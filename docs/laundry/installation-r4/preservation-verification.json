@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "base": "05515f9bc6b10fd7687ad8c9b66821285520cf40",
+  "glb_contract_pair_commerce_files": {
+    "models/lg/laundry/FG24EN/web/FG24EN-closed.glb": true,
+    "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb": true,
+    "models/lg/laundry/FG24EN/web/FG24EN-open.glb": true,
+    "models/lg/laundry/FX25EAR/web/FX25EAR-closed.glb": true,
+    "models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb": true,
+    "models/lg/laundry/FX25EAR/web/FX25EAR-open.glb": true,
+    "models/lg/laundry/FX25GAR/web/FX25GAR-closed.glb": true,
+    "models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb": true,
+    "models/lg/laundry/FX25GAR/web/FX25GAR-open.glb": true,
+    "models/lg/laundry/RD20ENER/web/RD20ENER-closed.glb": true,
+    "models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb": true,
+    "models/lg/laundry/RD20ENER/web/RD20ENER-open.glb": true,
+    "models/lg/laundry/RG20GN/web/RG20GN-closed.glb": true,
+    "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb": true,
+    "models/lg/laundry/RG20GN/web/RG20GN-open.glb": true,
+    "models/lg/laundry/FG24EN/metadata/contract.json": true,
+    "models/lg/laundry/FX25EAR/metadata/contract.json": true,
+    "models/lg/laundry/FX25GAR/metadata/contract.json": true,
+    "models/lg/laundry/RD20ENER/metadata/contract.json": true,
+    "models/lg/laundry/RG20GN/metadata/contract.json": true,
+    "models/lg/laundry/shared/compatibility.json": true,
+    "models/lg/laundry/shared/commerce.json": true
+  },
+  "protected_rule_functions": {
+    "compatibility": true,
+    "preview_sweep": true,
+    "reduce_status": true
+  },
+  "protected_door_functions": {
+    "applyLaundryPose": true,
+    "laundryDiagnostics": true
+  },
+  "original_app_files_unchanged": {
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\dist\\js\\viewer.js": true,
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\dist\\js\\remodel.js": true,
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\dist\\models\\products\\index.json": true,
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\tools\\serve_housetwin.py": true
+  },
+  "reviewed_manual_hashes": {
+    "FX25GAR": true,
+    "FX25EAR": true,
+    "FG24EN": true,
+    "RD20ENER": true,
+    "RG20GN": true
+  },
+  "new_glbs": 0,
+  "new_editable_shapes": 0,
+  "historical_appearance_scores_retested": false,
+  "field_installation_approved": false,
+  "rule_engine_change_authorized_in_r4": true
+}

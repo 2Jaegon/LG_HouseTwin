@@ -1,0 +1,18 @@
+[
+  {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-laundry-20261203\\HouseTwin-LG-laundry-web-checkpoint-20261203.zip",
+    "bytes": 42095695,
+    "sha256": "e90f84f7ea7df276c7c4cc6f3678cea5dd77ce39c7089852776bdf05b209fd6b",
+    "file_count": 224,
+    "zip_crc_verified": true,
+    "all_manifest_hashes_verified": true
+  },
+  {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-laundry-20261203\\HouseTwin-LG-laundry-editable-sources-20261203.zip",
+    "bytes": 47977975,
+    "sha256": "76162576c00e374c4aecbcd0894a94df26e5f32597e1426014c7a0f1af75f220",
+    "file_count": 21,
+    "zip_crc_verified": true,
+    "all_manifest_hashes_verified": true
+  }
+]

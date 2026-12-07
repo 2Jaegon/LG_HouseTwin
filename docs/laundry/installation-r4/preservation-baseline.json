@@ -1,0 +1,28 @@
+{
+  "git_base": "05515f9bc6b10fd7687ad8c9b66821285520cf40",
+  "files": {
+    "models/lg/laundry/FG24EN/web/FG24EN-closed.glb": "2850a662e689b0eac330cd8f888777109fe131c3590d8692696dae40be98774e",
+    "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb": "0e08339daeb284fb8e4eb0778d892c1d6f9e388229e8c13826234d3cace80b6d",
+    "models/lg/laundry/FG24EN/web/FG24EN-open.glb": "c8db49d41dd40eda5e46a2c64a9f7f8829b70fd83e069853f9f0b45851d75167",
+    "models/lg/laundry/FX25EAR/web/FX25EAR-closed.glb": "7e0a7319192a25337bb2c5d234a666d9f11fc07fcdc362f33e32d3b5601d8b27",
+    "models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb": "99a870560a1938b538bc54e74c4bb5838607bd523cb525d459b584f559568d62",
+    "models/lg/laundry/FX25EAR/web/FX25EAR-open.glb": "ad4110f5971535c4f2aff18af46a986e82d5076c988f483c044050c114b2f130",
+    "models/lg/laundry/FX25GAR/web/FX25GAR-closed.glb": "e0e702f9eba3905936ae0da2533c4482750315fd9c2366363049b931ec9e233c",
+    "models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb": "bc45aa1d181baeb7536dee1f0ab3d12fe0f8b2a993f8084ccaf974d4d69edd13",
+    "models/lg/laundry/FX25GAR/web/FX25GAR-open.glb": "3a7f4f3bd91fa550d7046d4e04ff78303264823f5cda953036e55a32aed722b9",
+    "models/lg/laundry/RD20ENER/web/RD20ENER-closed.glb": "9835e8eefa7056f46439db69e5a0ceda561363a84b665b10d88d948146c07790",
+    "models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb": "9c310e9fc262d74d5244a016aed64f5d244d9f7e86393b61bf0b821a91f1d191",
+    "models/lg/laundry/RD20ENER/web/RD20ENER-open.glb": "cf89b332cbc9e47c21f2a2a31d764a3c51de7db5ff3c6fb672193b9bcb030638",
+    "models/lg/laundry/RG20GN/web/RG20GN-closed.glb": "7f53367c248c3a237b39e1d5d6832a77ee9269015aa083fba421074554426f27",
+    "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb": "7453a8565535335108b34ca10005fb9ec5100db883f34b393c1daf145a9a74fa",
+    "models/lg/laundry/RG20GN/web/RG20GN-open.glb": "2e950f0b21737783e2dd4f4ac82ba0551a95c2d3b094f0e119dd84841e93384e",
+    "models/lg/laundry/FG24EN/metadata/contract.json": "cff39544fe75b6bcb003f3df456253865ac5c9c3e724b014354564ae11c7dd5e",
+    "models/lg/laundry/FX25EAR/metadata/contract.json": "8c47bb5a93e87ae27335a19059b29730201b052f9d7c99f8c269ed3587b0a7a7",
+    "models/lg/laundry/FX25GAR/metadata/contract.json": "0b8f433fe20f32f60d75f4875e86df09e8c951a344090d989630f3799541b345",
+    "models/lg/laundry/RD20ENER/metadata/contract.json": "800d311df63cc89cd08672529a006c1c1e836460c02eaa567998df520e967d55",
+    "models/lg/laundry/RG20GN/metadata/contract.json": "d2b903b08d9b569dc342504e287f97360c736d1b754c2bd6949b6ffafcebe3d9",
+    "models/lg/laundry/shared/compatibility.json": "fb7cfb07409c847d7e455a8a3fbb300cb6954bab10e4a9a402d11a016c8fa51c",
+    "models/lg/laundry/shared/commerce.json": "16deaced31fd48d21b921fae39a7da40573843aedbe23272e2f2da43d15a1fe5"
+  },
+  "scope": "GLB, SKU contracts, official pair table, commerce registry remain byte-identical"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "group": "LW-FX25",
+    "baseline": [
+      {
+        "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b27\\freestanding\\FX25\\cad\\FX25.f3d",
+        "sha256": "0070620f2f2525783652a25244505df52ce6072a12171d8c818d116a35ba2047"
+      },
+      {
+        "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b27\\freestanding\\FX25\\blender\\FX25.blend",
+        "sha256": "4286e2d27dcd8bf81f0ba44224e7627b9df569527ea3ba88b9329e2cbf2b9a11"
+      }
+    ],
+    "reuse": "controls, feet and side press details retained from editable Fusion source; closed filled body and door replaced to create aperture, hollow drum and separate moving door",
+    "changes": [
+      "open interior",
+      "independent door hierarchy",
+      "RD20 depth correction to824 if dryer"
+    ],
+    "baseline_untouched": true
+  },
+  {
+    "group": "LD-RD20ENER-824",
+    "baseline": [
+      {
+        "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b26-r1\\freestanding\\RD20\\cad\\RD20.f3d",
+        "sha256": "af48f2d046f97d5c87c78b50fa8876e83e3d88f5851714e2f073bae6be76891b"
+      },
+      {
+        "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b26-r1\\freestanding\\RD20\\blender\\RD20.blend",
+        "sha256": "8e569cfbb2b915021308335c484cd0251f25cb923284c9f6b5b346a7c878565c"
+      }
+    ],
+    "reuse": "controls, feet and side press details retained from editable Fusion source; closed filled body and door replaced to create aperture, hollow drum and separate moving door",
+    "changes": [
+      "open interior",
+      "independent door hierarchy",
+      "RD20 depth correction to824 if dryer"
+    ],
+    "baseline_untouched": true
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "washer": false,
+  "center_height_m": 0.55,
+  "door_radius_m": 0.3,
+  "drum_rear_m": 0.092,
+  "native_correspondence": "smooth cosmetic surfaces correspond to named CAD parts; photo estimates only",
+  "photographic_decals_used": false
+}

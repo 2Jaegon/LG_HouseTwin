@@ -1,0 +1,101 @@
+[
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium-interior01.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium-interior01.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/00.jpg",
+    "sha256": "0c1de3f8259e54faa34e7c0277090e4341578408dd7f9e02c430972f66dd9677",
+    "checked_at": "2026-12-03",
+    "bytes": 82172,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium01.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium01.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/01.jpg",
+    "sha256": "82360dd4a22324a12bfaa38dae19a4c08649ad77afa2a66cdc89a9f7f2ab457c",
+    "checked_at": "2026-12-03",
+    "bytes": 37612,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium02.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium02.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/02.jpg",
+    "sha256": "4d77265794bfe2d2540f05723da5513955b581777ba6dbdc9ac1ca1a5ef57896",
+    "checked_at": "2026-12-03",
+    "bytes": 35580,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium03.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium03.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/03.jpg",
+    "sha256": "f2c4c5fabd3cbbf142fb6e953654b8f93cd265e225b5d57e06cf946fe1d9c588",
+    "checked_at": "2026-12-03",
+    "bytes": 38328,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium04.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium04.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/04.jpg",
+    "sha256": "42b788a6fbc80abf146c52310faf1e85f1ad08856d440041df016c3599e92c31",
+    "checked_at": "2026-12-03",
+    "bytes": 45988,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium05.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium05.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/05.jpg",
+    "sha256": "cfe98bc21b725e261a9894fb2f4f799d4de3a1fce5cbe285d39c3fa0c8a47f76",
+    "checked_at": "2026-12-03",
+    "bytes": 13156,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium06.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium06.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/06.jpg",
+    "sha256": "dcc47f4d7216ac1aa4128818350e0928751c52785108a33f1b76c6c091f7ab32",
+    "checked_at": "2026-12-03",
+    "bytes": 12326,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium07.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium07.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/07.jpg",
+    "sha256": "5feaa52ffd5d3b2ff99a08f4c8f3cd4948f060394ea5a0832f52bb9401984973",
+    "checked_at": "2026-12-03",
+    "bytes": 22886,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium08.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium08.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/08.jpg",
+    "sha256": "a3199be381891ea4a92a2f5a000f353762ad0b5eabd5638617f404769b890ff3",
+    "checked_at": "2026-12-03",
+    "bytes": 28948,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium09.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium09.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/09.jpg",
+    "sha256": "0f6e9a73f6e880896ce09ad85613d62a62bbdbfa0811cb89690d111a3d58903d",
+    "checked_at": "2026-12-03",
+    "bytes": 16966,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium10.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10420859/gallery/medium10.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/10.jpg",
+    "sha256": "2243bdd34601de796aba956f6d3d3f06a682e15d2727bffb41d2817b59be6319",
+    "checked_at": "2026-12-03",
+    "bytes": 13148,
+    "alt": ""
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "path": "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824.blend",
+    "images": [
+      {
+        "name": "Drum perforation visual texture",
+        "packed": true
+      },
+      {
+        "name": "R2 stamped-hole albedo",
+        "packed": true
+      },
+      {
+        "name": "R2 stamped-hole tangent normal",
+        "packed": true
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Malgun Gothic Regular",
+        "packed": true
+      }
+    ]
+  },
+  {
+    "path": "models/lg/laundry/groups/LW-FX25/source/LW-FX25.blend",
+    "images": [
+      {
+        "name": "Drum perforation visual texture",
+        "packed": true
+      },
+      {
+        "name": "R2 stamped-hole albedo",
+        "packed": true
+      },
+      {
+        "name": "R2 stamped-hole tangent normal",
+        "packed": true
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Malgun Gothic Regular",
+        "packed": true
+      }
+    ]
+  }
+]

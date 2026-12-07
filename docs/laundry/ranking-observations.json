@@ -1,0 +1,1206 @@
+{
+  "checked_at": "2026-12-03",
+  "not_actual_sales": true,
+  "rows": [
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10762840",
+        "data-sku": "T19OZ0.AKOR",
+        "data-modelname": "T19OZ0",
+        "data-modeldisplayname": "LG 통돌이 컴포트 세탁기",
+        "data-obsoriginalprice": "1090000",
+        "data-obsmemberprice": "100000",
+        "data-obssellingprice": "990000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10762840/md10762840-350x350.jpg"
+      },
+      "url": "/washing-machines/t19oz0",
+      "rank_texts": [],
+      "official_rank": 1
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10732835",
+        "data-sku": "FX24KNTR.AKOR2",
+        "data-modelname": "FX24KNTR",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 세탁기",
+        "data-obsoriginalprice": "1850000",
+        "data-obsmemberprice": "470000",
+        "data-obssellingprice": "1380000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10596838/md10596838-350x350.jpg"
+      },
+      "url": "/washing-machines/fx24kntr",
+      "rank_texts": [],
+      "official_rank": 2
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10481829",
+        "data-sku": "TR15WV5.AKOR",
+        "data-modelname": "TR15WV5",
+        "data-modeldisplayname": "LG 통돌이 세탁기",
+        "data-obsoriginalprice": "550000",
+        "data-obsmemberprice": "100000",
+        "data-obssellingprice": "450000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10481829/md10481829-350x350.jpg"
+      },
+      "url": "/washing-machines/tr15wv5",
+      "rank_texts": [],
+      "official_rank": 3
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD09745829",
+        "data-sku": "T17DX3A.AKOR",
+        "data-modelname": "T17DX3A",
+        "data-modeldisplayname": "LG 통돌이 세탁기",
+        "data-obsoriginalprice": "610000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "610000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md09745829/md09745829-350x350.jpg"
+      },
+      "url": "/washing-machines/t17dx3a",
+      "rank_texts": [],
+      "official_rank": 4
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10732837",
+        "data-sku": "FX24ENER.AKOR2",
+        "data-modelname": "FX24ENER",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 세탁기",
+        "data-obsoriginalprice": "1850000",
+        "data-obsmemberprice": "410000",
+        "data-obssellingprice": "1440000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10596836/md10596836-350x350.jpg"
+      },
+      "url": "/washing-machines/fx24ener",
+      "rank_texts": [],
+      "official_rank": 5
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10732860",
+        "data-sku": "F19WDLPR.AKOR2",
+        "data-modelname": "F19WDLPR",
+        "data-modeldisplayname": "LG 트롬 세탁기",
+        "data-obsoriginalprice": "1450000",
+        "data-obsmemberprice": "410000",
+        "data-obssellingprice": "1040000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md09786827/md09786827-350x350.jpg"
+      },
+      "url": "/washing-machines/f19wdlpr",
+      "rank_texts": [],
+      "official_rank": 6
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10776836",
+        "data-sku": "T25OZ0.AKOR",
+        "data-modelname": "T25OZ0",
+        "data-modeldisplayname": "LG 통돌이 컴포트 세탁기",
+        "data-obsoriginalprice": "1390000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "1390000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10646828/md10646828-350x350.jpg"
+      },
+      "url": "/washing-machines/t25oz0",
+      "rank_texts": [],
+      "official_rank": 7
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10420859",
+        "data-sku": "FG24EN.AKOR2",
+        "data-modelname": "FG24EN",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 세탁기",
+        "data-obsoriginalprice": "1900000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "1900000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10420859/md10420859-350x350.jpg"
+      },
+      "url": "/washing-machines/fg24en-akor2",
+      "rank_texts": [],
+      "official_rank": 8
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10517831",
+        "data-sku": "TA25GZ9.AKOR",
+        "data-modelname": "TA25GZ9",
+        "data-modeldisplayname": "LG 통돌이 컴포트 세탁기",
+        "data-obsoriginalprice": "1490000",
+        "data-obsmemberprice": "80000",
+        "data-obssellingprice": "1410000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10517831/md10517831-350x350.jpg"
+      },
+      "url": "/washing-machines/ta25gz9",
+      "rank_texts": [],
+      "official_rank": 9
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10732831",
+        "data-sku": "FX25WSQR.AKOR2",
+        "data-modelname": "FX25WSQR",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 세탁기",
+        "data-obsoriginalprice": "2000000",
+        "data-obsmemberprice": "320000",
+        "data-obssellingprice": "1680000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10596842/md10596842-350x350.jpg"
+      },
+      "url": "/washing-machines/fx25wsqr",
+      "rank_texts": [],
+      "official_rank": 10
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10546835",
+        "data-sku": "T21GZ9.AKOR",
+        "data-modelname": "T21GZ9",
+        "data-modeldisplayname": "LG 통돌이 컴포트 세탁기",
+        "data-obsoriginalprice": "1240000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "1240000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10582836/md10582836-350x350.jpg"
+      },
+      "url": "/washing-machines/t21gz9",
+      "rank_texts": [],
+      "official_rank": 11
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10561839",
+        "data-sku": "FY9WT.AKOR",
+        "data-modelname": "FY9WT",
+        "data-modeldisplayname": "LG 트롬 건조 겸용 세탁기",
+        "data-obsoriginalprice": "770000",
+        "data-obsmemberprice": "50000",
+        "data-obssellingprice": "720000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10561839/md10561839-350x350.jpg"
+      },
+      "url": "/washing-machines/fy9wt",
+      "rank_texts": [],
+      "official_rank": 12
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD09745840",
+        "data-sku": "T18MX7.AKOR",
+        "data-modelname": "T18MX7",
+        "data-modeldisplayname": "LG 통돌이 세탁기",
+        "data-obsoriginalprice": "750000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "750000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md09745840/md09745840-350x350.jpg"
+      },
+      "url": "/washing-machines/t18mx7",
+      "rank_texts": [],
+      "official_rank": 13
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10757826",
+        "data-sku": "F17CTPR.AKOR1",
+        "data-modelname": "F17CTPR",
+        "data-modeldisplayname": "LG 트롬 세탁기",
+        "data-obsoriginalprice": "1250000",
+        "data-obsmemberprice": "280000",
+        "data-obssellingprice": "970000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10455831/md10455831-350x350.jpg"
+      },
+      "url": "/washing-machines/f17ctpr",
+      "rank_texts": [],
+      "official_rank": 14
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10732847",
+        "data-sku": "FG21WNR.AKOR2",
+        "data-modelname": "FG21WNR",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 세탁기",
+        "data-obsoriginalprice": "1600000",
+        "data-obsmemberprice": "440000",
+        "data-obssellingprice": "1160000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10412832/md10412832-350x350.jpg"
+      },
+      "url": "/washing-machines/fg21wnr",
+      "rank_texts": [],
+      "official_rank": 15
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD09889844",
+        "data-sku": "T19MX8A.AKOR",
+        "data-modelname": "T19MX8A",
+        "data-modeldisplayname": "LG 통돌이 세탁기",
+        "data-obsoriginalprice": "950000",
+        "data-obsmemberprice": "120000",
+        "data-obssellingprice": "830000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md09889844/md09889844-350x350.jpg"
+      },
+      "url": "/washing-machines/t19mx8a",
+      "rank_texts": [],
+      "official_rank": 16
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD09745832",
+        "data-sku": "T19MX7.AKOR",
+        "data-modelname": "T19MX7",
+        "data-modeldisplayname": "LG 통돌이 세탁기",
+        "data-obsoriginalprice": "800000",
+        "data-obsmemberprice": "105000",
+        "data-obssellingprice": "695000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md09745832/md09745832-350x350.jpg"
+      },
+      "url": "/washing-machines/t19mx7",
+      "rank_texts": [],
+      "official_rank": 17
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10374828",
+        "data-sku": "F9WTB.AKOR",
+        "data-modelname": "F9WTB",
+        "data-modeldisplayname": "LG 트롬 세탁기",
+        "data-obsoriginalprice": "610000",
+        "data-obsmemberprice": "40000",
+        "data-obssellingprice": "570000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10374828/md10374828-350x350.jpg"
+      },
+      "url": "/washing-machines/f9wtb",
+      "rank_texts": [],
+      "official_rank": 18
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD09745828",
+        "data-sku": "T17DX3.AKOR",
+        "data-modelname": "T17DX3",
+        "data-modeldisplayname": "LG 통돌이 세탁기",
+        "data-obsoriginalprice": "610000",
+        "data-obsmemberprice": "20000",
+        "data-obssellingprice": "590000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md09745828/md09745828-350x350.jpg"
+      },
+      "url": "/washing-machines/t17dx3",
+      "rank_texts": [],
+      "official_rank": 19
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10561838",
+        "data-sku": "FY9WTB.AKOR",
+        "data-modelname": "FY9WTB",
+        "data-modeldisplayname": "LG 트롬 건조 겸용 세탁기",
+        "data-obsoriginalprice": "750000",
+        "data-obsmemberprice": "50000",
+        "data-obssellingprice": "700000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10561838/md10561838-350x350.jpg"
+      },
+      "url": "/washing-machines/fy9wtb",
+      "rank_texts": [],
+      "official_rank": 20
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10732843",
+        "data-sku": "FG21ENR.AKOR2",
+        "data-modelname": "FG21ENR",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 세탁기",
+        "data-obsoriginalprice": "1750000",
+        "data-obsmemberprice": "490000",
+        "data-obssellingprice": "1260000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10412830/md10412830-350x350.jpg"
+      },
+      "url": "/washing-machines/fg21enr",
+      "rank_texts": [],
+      "official_rank": 21
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10578831",
+        "data-sku": "TR16MV6.AKOR",
+        "data-modelname": "TR16MV6",
+        "data-modeldisplayname": "LG 통돌이 세탁기",
+        "data-obsoriginalprice": "600000",
+        "data-obsmemberprice": "60000",
+        "data-obssellingprice": "540000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10578831/md10578831-350x350.jpg"
+      },
+      "url": "/washing-machines/tr16mv6",
+      "rank_texts": [],
+      "official_rank": 22
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10597883",
+        "data-sku": "FX25EFE.AKOR",
+        "data-modelname": "FX25EFE",
+        "data-modeldisplayname": "LG 트롬 AI 오브제컬렉션 세탁기",
+        "data-obsoriginalprice": "2200000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "2200000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10597883/md10597883-350x350.jpg"
+      },
+      "url": "/washing-machines/fx25efe",
+      "rank_texts": [],
+      "official_rank": 23
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10732862",
+        "data-sku": "F17HTPR.AKOR1",
+        "data-modelname": "F17HTPR",
+        "data-modeldisplayname": "LG 트롬 세탁기",
+        "data-obsoriginalprice": "1300000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "1300000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10455832/md10455832-350x350.jpg"
+      },
+      "url": "/washing-machines/f17htpr",
+      "rank_texts": [],
+      "official_rank": 24
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10374829",
+        "data-sku": "F9WTBQ.AKOR",
+        "data-modelname": "F9WTBQ",
+        "data-modeldisplayname": "LG 트롬 세탁기",
+        "data-obsoriginalprice": "580000",
+        "data-obsmemberprice": "30000",
+        "data-obssellingprice": "550000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10374829/md10374829-350x350.jpg"
+      },
+      "url": "/washing-machines/f9wtbq",
+      "rank_texts": [],
+      "official_rank": 25
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10732854",
+        "data-sku": "F24WDLPR.AKOR2",
+        "data-modelname": "F24WDLPR",
+        "data-modeldisplayname": "LG 트롬 세탁기",
+        "data-obsoriginalprice": "1650000",
+        "data-obsmemberprice": "230000",
+        "data-obssellingprice": "1420000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md09767828/md09767828-350x350.jpg"
+      },
+      "url": "/washing-machines/f24wdlpr",
+      "rank_texts": [],
+      "official_rank": 26
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD09745843",
+        "data-sku": "T21MX9A.AKOR",
+        "data-modelname": "T21MX9A",
+        "data-modeldisplayname": "LG 통돌이 세탁기",
+        "data-obsoriginalprice": "1100000",
+        "data-obsmemberprice": "240000",
+        "data-obssellingprice": "860000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md09745843/md09745843-350x350.jpg"
+      },
+      "url": "/washing-machines/t21mx9a",
+      "rank_texts": [],
+      "official_rank": 27
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10732853",
+        "data-sku": "F24VDSPR.AKOR2",
+        "data-modelname": "F24VDSPR",
+        "data-modeldisplayname": "LG 트롬 세탁기",
+        "data-obsoriginalprice": "1750000",
+        "data-obsmemberprice": "490000",
+        "data-obssellingprice": "1260000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md09922827/md09922827-350x350.jpg"
+      },
+      "url": "/washing-machines/f24vdspr",
+      "rank_texts": [],
+      "official_rank": 28
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10732857",
+        "data-sku": "F21VDSKR.AKOR2",
+        "data-modelname": "F21VDSKR",
+        "data-modeldisplayname": "LG 트롬 세탁기",
+        "data-obsoriginalprice": "1600000",
+        "data-obsmemberprice": "310000",
+        "data-obssellingprice": "1290000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md09922828/md09922828-350x350.jpg"
+      },
+      "url": "/washing-machines/f21vdskr",
+      "rank_texts": [],
+      "official_rank": 29
+    },
+    {
+      "category_snapshot": "washer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10374827",
+        "data-sku": "F9WT.AKOR",
+        "data-modelname": "F9WT",
+        "data-modeldisplayname": "LG 트롬 세탁기",
+        "data-obsoriginalprice": "630000",
+        "data-obsmemberprice": "40000",
+        "data-obssellingprice": "590000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/washing-machines/md10374827/md10374827-350x350.jpg"
+      },
+      "url": "/washing-machines/f9wt",
+      "rank_texts": [],
+      "official_rank": 30
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10908833",
+        "data-sku": "RD20KNTR.AKOR",
+        "data-modelname": "RD20KNTR",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1840000",
+        "data-obsmemberprice": "420000",
+        "data-obssellingprice": "1420000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09914828/md09914828-350x350.jpg"
+      },
+      "url": "/dryers/rd20kntr",
+      "rank_texts": [],
+      "official_rank": 1
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10908828",
+        "data-sku": "RD21ESER.AKOR",
+        "data-modelname": "RD21ESER",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "2140000",
+        "data-obsmemberprice": "300000",
+        "data-obssellingprice": "1840000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09843832/md09843832-350x350.jpg"
+      },
+      "url": "/dryers/rd21eser",
+      "rank_texts": [],
+      "official_rank": 2
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10908836",
+        "data-sku": "RD20WSQR.AKOR",
+        "data-modelname": "RD20WSQR",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1940000",
+        "data-obsmemberprice": "370000",
+        "data-obssellingprice": "1570000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09668836/md09668836-350x350.jpg"
+      },
+      "url": "/dryers/rd20wsqr",
+      "rank_texts": [],
+      "official_rank": 3
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10908834",
+        "data-sku": "RD20VNR.AKOR",
+        "data-modelname": "RD20VNR",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1790000",
+        "data-obsmemberprice": "380000",
+        "data-obssellingprice": "1410000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09669829/md09669829-350x350.jpg"
+      },
+      "url": "/dryers/rd20vnr",
+      "rank_texts": [],
+      "official_rank": 4
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10907845",
+        "data-sku": "RD25VSR.AKOR",
+        "data-modelname": "RD25VSR",
+        "data-modeldisplayname": "LG 트롬 AI 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "2440000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "2440000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10597909/md10597909-350x350.jpg"
+      },
+      "url": "/dryers/rd25vsr",
+      "rank_texts": [],
+      "official_rank": 5
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10907839",
+        "data-sku": "RD25ESER.AKOR",
+        "data-modelname": "RD25ESER",
+        "data-modeldisplayname": "LG 트롬 AI 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "2440000",
+        "data-obsmemberprice": "80000",
+        "data-obssellingprice": "2360000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10597905/md10597905-350x350.jpg"
+      },
+      "url": "/dryers/rd25eser",
+      "rank_texts": [],
+      "official_rank": 6
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10373836",
+        "data-sku": "RG20VN.AKOR",
+        "data-modelname": "RG20VN",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1690000",
+        "data-obsmemberprice": "360000",
+        "data-obssellingprice": "1330000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10373836/md10373836-350x350.jpg"
+      },
+      "url": "/dryers/rg20vn",
+      "rank_texts": [],
+      "official_rank": 7
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10947828",
+        "data-sku": "RD25VSR-KV.AKOR",
+        "data-modelname": "RD25VSR-KV",
+        "data-modeldisplayname": "LG 트롬 AI 오브제컬렉션 건조기 + 스태킹키트",
+        "data-obsoriginalprice": "2480000",
+        "data-obsmemberprice": "1110000",
+        "data-obssellingprice": "1370000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10947828/md10947828-350x350.jpg"
+      },
+      "url": "/dryers/rd25vsr-kv",
+      "rank_texts": [],
+      "official_rank": 8
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10907844",
+        "data-sku": "RD25TSR.AKOR",
+        "data-modelname": "RD25TSR",
+        "data-modeldisplayname": "LG 트롬 AI 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "2440000",
+        "data-obsmemberprice": "80000",
+        "data-obssellingprice": "2360000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10597910/md10597910-350x350.jpg"
+      },
+      "url": "/dryers/rd25tsr",
+      "rank_texts": [],
+      "official_rank": 9
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10908830",
+        "data-sku": "RD20ENER.AKOR",
+        "data-modelname": "RD20ENER",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1890000",
+        "data-obsmemberprice": "300000",
+        "data-obssellingprice": "1590000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09148838/md09148838-350x350.jpg"
+      },
+      "url": "/dryers/rd20ener",
+      "rank_texts": [],
+      "official_rank": 10
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10241826",
+        "data-sku": "RH10WTW.AKOR",
+        "data-modelname": "RH10WTW",
+        "data-modeldisplayname": "LG 트롬 건조기",
+        "data-obsoriginalprice": "1090000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "1090000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10241826/md10241826-350x350.jpg"
+      },
+      "url": "/dryers/rh10wtw-akor",
+      "rank_texts": [],
+      "official_rank": 11
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10373835",
+        "data-sku": "RG20KN.AKOR",
+        "data-modelname": "RG20KN",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1740000",
+        "data-obsmemberprice": "390000",
+        "data-obssellingprice": "1350000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10373835/md10373835-350x350.jpg"
+      },
+      "url": "/dryers/rg20kn",
+      "rank_texts": [],
+      "official_rank": 12
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10834844",
+        "data-sku": "RH10VTA.AKOR",
+        "data-modelname": "RH10VTA",
+        "data-modeldisplayname": "LG 트롬 건조기",
+        "data-obsoriginalprice": "1240000",
+        "data-obsmemberprice": "90000",
+        "data-obssellingprice": "1150000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10834844/md10834844-350x350.jpg"
+      },
+      "url": "/dryers/rh10vta-akor",
+      "rank_texts": [],
+      "official_rank": 13
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10373837",
+        "data-sku": "RG20WN.AKOR",
+        "data-modelname": "RG20WN",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1640000",
+        "data-obsmemberprice": "320000",
+        "data-obssellingprice": "1320000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10373837/md10373837-350x350.jpg"
+      },
+      "url": "/dryers/rg20wn",
+      "rank_texts": [],
+      "official_rank": 14
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD09922832",
+        "data-sku": "RH18WTSN.AKOR",
+        "data-modelname": "RH18WTSN",
+        "data-modeldisplayname": "LG 트롬 건조기",
+        "data-obsoriginalprice": "1490000",
+        "data-obsmemberprice": "300000",
+        "data-obssellingprice": "1190000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09922832/md09922832-350x350.jpg"
+      },
+      "url": "/dryers/rh18wtsn",
+      "rank_texts": [],
+      "official_rank": 15
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD09944840",
+        "data-sku": "RG19WN.AKOR",
+        "data-modelname": "RG19WN",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1590000",
+        "data-obsmemberprice": "280000",
+        "data-obssellingprice": "1310000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09944840/md09944840-350x350.jpg"
+      },
+      "url": "/dryers/rg19wn",
+      "rank_texts": [],
+      "official_rank": 16
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10908835",
+        "data-sku": "RD20WNR.AKOR",
+        "data-modelname": "RD20WNR",
+        "data-modeldisplayname": "LG 트롬 건조기",
+        "data-obsoriginalprice": "1690000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "1690000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09148899/md09148899-350x350.jpg"
+      },
+      "url": "/dryers/rd20wnr",
+      "rank_texts": [],
+      "official_rank": 17
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10834843",
+        "data-sku": "RH10WTA.AKOR",
+        "data-modelname": "RH10WTA",
+        "data-modeldisplayname": "LG 트롬 건조기",
+        "data-obsoriginalprice": "1190000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "1190000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10834843/md10834843-350x350.jpg"
+      },
+      "url": "/dryers/rh10wta-akor",
+      "rank_texts": [],
+      "official_rank": 18
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10404833",
+        "data-sku": "RG18WNST.AKOR",
+        "data-modelname": "RG18WNST",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1450000",
+        "data-obsmemberprice": "120000",
+        "data-obssellingprice": "1330000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10404833/md10404833-350x350.jpg"
+      },
+      "url": "/dryers/rg18wnst",
+      "rank_texts": [],
+      "official_rank": 19
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD09944838",
+        "data-sku": "RG19EN.AKOR",
+        "data-modelname": "RG19EN",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1740000",
+        "data-obsmemberprice": "340000",
+        "data-obssellingprice": "1400000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09944838/md09944838-350x350.jpg"
+      },
+      "url": "/dryers/rg19en",
+      "rank_texts": [],
+      "official_rank": 20
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10908829",
+        "data-sku": "RD21GSGR.AKOR",
+        "data-modelname": "RD21GSGR",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "2140000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "2140000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09843831/md09843831-350x350.jpg"
+      },
+      "url": "/dryers/rd21gsgr",
+      "rank_texts": [],
+      "official_rank": 21
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10404831",
+        "data-sku": "RG18WNT.AKOR",
+        "data-modelname": "RG18WNT",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1450000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "1450000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10404831/md10404831-350x350.jpg"
+      },
+      "url": "/dryers/rg18wnt",
+      "rank_texts": [],
+      "official_rank": 22
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10941852",
+        "data-sku": "RD21ESE-KER.AKOR",
+        "data-modelname": "RD21ESE-KER",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기 + 스태킹키트",
+        "data-obsoriginalprice": "2180000",
+        "data-obsmemberprice": "390000",
+        "data-obssellingprice": "1790000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09990856/md09990856-350x350.jpg"
+      },
+      "url": "/dryers/rd21ese-ker",
+      "rank_texts": [],
+      "official_rank": 23
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD09944839",
+        "data-sku": "RG19VN.AKOR",
+        "data-modelname": "RG19VN",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1640000",
+        "data-obsmemberprice": "290000",
+        "data-obssellingprice": "1350000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09944839/md09944839-350x350.jpg"
+      },
+      "url": "/dryers/rg19vn",
+      "rank_texts": [],
+      "official_rank": 24
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10907841",
+        "data-sku": "RD25GSGR.AKOR",
+        "data-modelname": "RD25GSGR",
+        "data-modeldisplayname": "LG 트롬 AI 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "2440000",
+        "data-obsmemberprice": "80000",
+        "data-obssellingprice": "2360000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10597903/md10597903-350x350.jpg"
+      },
+      "url": "/dryers/rd25gsgr",
+      "rank_texts": [],
+      "official_rank": 25
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10908832",
+        "data-sku": "RD20KNR.AKOR",
+        "data-modelname": "RD20KNR",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1840000",
+        "data-obsmemberprice": "350000",
+        "data-obssellingprice": "1490000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09668837/md09668837-350x350.jpg"
+      },
+      "url": "/dryers/rd20knr",
+      "rank_texts": [],
+      "official_rank": 26
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10908831",
+        "data-sku": "RD20GNGR.AKOR",
+        "data-modelname": "RD20GNGR",
+        "data-modeldisplayname": "LG 트롬 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "1890000",
+        "data-obsmemberprice": "190000",
+        "data-obssellingprice": "1700000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md09148833/md09148833-350x350.jpg"
+      },
+      "url": "/dryers/rd20gngr",
+      "rank_texts": [],
+      "official_rank": 27
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10907842",
+        "data-sku": "RD25ISR.AKOR",
+        "data-modelname": "RD25ISR",
+        "data-modeldisplayname": "LG 트롬 AI 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "2440000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "2440000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10597912/md10597912-350x350.jpg"
+      },
+      "url": "/dryers/rd25isr",
+      "rank_texts": [],
+      "official_rank": 28
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10905835",
+        "data-sku": "RD25ASR.AKOR",
+        "data-modelname": "RD25ASR",
+        "data-modeldisplayname": "LG 트롬 AI 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "2440000",
+        "data-obsmemberprice": "80000",
+        "data-obssellingprice": "2360000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10597911/md10597911-350x350.jpg"
+      },
+      "url": "/dryers/rd25asr",
+      "rank_texts": [],
+      "official_rank": 29
+    },
+    {
+      "category_snapshot": "dryer-ranking",
+      "attributes": {
+        "class": "ranking__item",
+        "data-modelid": "MD10597912",
+        "data-sku": "RD25IS.AKOR",
+        "data-modelname": "RD25IS",
+        "data-modeldisplayname": "LG 트롬 AI 오브제컬렉션 건조기",
+        "data-obsoriginalprice": "2440000",
+        "data-obsmemberprice": "0",
+        "data-obssellingprice": "2440000",
+        "data-obsdiscountprice": "0",
+        "data-obscoupondiscountprice": "0",
+        "data-modelstatuscode": "ACTIVE",
+        "data-mediumimageaddr": "/kr/images/dryers/md10597912/md10597912-350x350.jpg"
+      },
+      "url": "/dryers/rd25is",
+      "rank_texts": [],
+      "official_rank": 30
+    }
+  ]
+}

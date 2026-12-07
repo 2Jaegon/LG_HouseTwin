@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "sku": "FG24EN",
+  "full_sales_code": "FG24EN.AKOR2",
+  "name": "LG 트롬 오브제컬렉션 세탁기",
+  "category": "washer",
+  "outer_dimensions_mm": {
+    "width": 700,
+    "height": 990,
+    "depth": 830
+  },
+  "release_month": "2024-08",
+  "official_rank": null,
+  "commerce": {
+    "new_purchase_eligible": true,
+    "sale_status": {
+      "code": "ACTIVE",
+      "name": "판매중",
+      "statusMessage": ""
+    },
+    "state": "orderable",
+    "source": {
+      "url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+      "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+      "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN.html",
+      "sha256": "067473016c71ccaf51c3ce5f02cd26368d87769dfda05bb08fe138800e240f0f",
+      "checked_at": "2026-12-03",
+      "bytes": 872495
+    },
+    "url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+    "full_sales_code": "FG24EN.AKOR2",
+    "model_ready": true,
+    "purchase_catalog_visible": true
+  },
+  "finish": {
+    "name": "네이처 베이지",
+    "hex_approx": "#ece8dc",
+    "measured_color": false,
+    "calibration_note": "해당 SKU 공식 사진 기반 시각화 색. 실측 RGB 아님"
+  },
+  "geometry_group": "LW-FG24EN",
+  "asset": {
+    "file": "lg-laundry/FG24EN-interactive.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "floor_center"
+  },
+  "motion": {
+    "door_node": "DoorHinge",
+    "direction": "left_hinge_front_view",
+    "direction_evidence": "models/lg/laundry/shared/references/commerce-r3/FG24EN/04.jpg",
+    "official_pivot_mm": null,
+    "official_max_angle_deg": null,
+    "official_handle_projection_mm": null,
+    "official_open_depth": {
+      "value": 1410,
+      "unit": "mm",
+      "datum": "해당 단품 공식 규격도의 제품 후면 기준 열린 문 끝. 직렬 장착 좌표의 깊이가 아님",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+        "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN.html",
+        "sha256": "067473016c71ccaf51c3ce5f02cd26368d87769dfda05bb08fe138800e240f0f",
+        "checked_at": "2026-12-03",
+        "bytes": 872495
+      },
+      "locator": "스펙 / 크기 & 무게 / 도어 열림 시 크기",
+      "applies_to": "standalone"
+    },
+    "swept_envelope_official": null,
+    "preview": {
+      "pivot_m": [
+        -0.282,
+        0.55,
+        0.385
+      ],
+      "angle_deg": 140,
+      "angle_source": "해당 SKU 공식 열린 사진의 펼쳐진 자세 대응용 개별 시각화 추정. 실제 최대각 아님",
+      "physical_collision_eligible": false,
+      "rim_radius_m": 0.303
+    }
+  },
+  "installation": {
+    "profiles": {},
+    "dryer_drain_modes_verified": null,
+    "required_unverified": [
+      "exact_model_manual",
+      "exact_kit_assembly",
+      "actual_motion",
+      "delivery",
+      "power",
+      "water_and_drain",
+      "service_access"
+    ]
+  },
+  "sources": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+      "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+      "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN.html",
+      "sha256": "067473016c71ccaf51c3ce5f02cd26368d87769dfda05bb08fe138800e240f0f",
+      "checked_at": "2026-12-03",
+      "bytes": 872495
+    },
+    "set_composition": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
+      "file": "models/lg/laundry/shared/references/commerce-r3/KG24E-20G.html",
+      "sha256": "caf9790de98b69612abe4576b4f0f1302d67c6bb6294f7f6d13371a74d8b821c",
+      "checked_at": "2026-12-03",
+      "bytes": 971881
+    }
+  },
+  "qa": {
+    "appearance_closed_score": null,
+    "appearance_open_score": null,
+    "release_gate": "purchase_demo_visualization_only_appearance_unreviewed",
+    "appearance_revision": "r3-demo"
+  },
+  "geometry_reuse": {
+    "approved": false,
+    "basis": "기존 FG24-N 원본 / 기존 RD20 기반 편집 형상을 파생하고 해당 SKU 조작부·공식 깊이·색·문 사진을 별도 반영. 다른 SKU와 형상 동일성 승인 아님",
+    "appearance_review_pending": true
+  },
+  "visualization_scope": "standalone_and_set"
+}

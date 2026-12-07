@@ -1,0 +1,1095 @@
+{
+  "schema_version": 1,
+  "revision": "installation-r4",
+  "checked_at": "2026-12-04",
+  "models": {
+    "FX25GAR": {
+      "sku": "FX25GAR",
+      "kind": "washer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25GAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337,
+          "model": "FX25GAR",
+          "pdf_page": 47,
+          "printed_page": 47,
+          "locator": "설치하기 / PDF p.47",
+          "datum": "제품 설치면과 벽/장애물, 반입·문·정비 접근",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FX25GAR",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25GAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337,
+          "model": "FX25GAR",
+          "pdf_page": 48,
+          "printed_page": 48,
+          "locator": "설치하기 / PDF p.48",
+          "datum": "실제 연결 콘센트와 접지 내부 배선",
+          "unit": "V",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FX25GAR",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25GAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337,
+          "model": "FX25GAR",
+          "pdf_page": 53,
+          "printed_page": 53,
+          "locator": "설치하기 / PDF p.53",
+          "datum": "네 다리 접촉 바닥면·수평 조정 상태",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FX25GAR",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25GAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337,
+          "model": "FX25GAR",
+          "pdf_page": 50,
+          "printed_page": 50,
+          "locator": "설치하기 / PDF p.50",
+          "datum": "제품 접속구부터 설비 접속구까지 실제 경로",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FX25GAR",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25GAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337,
+          "model": "FX25GAR",
+          "pdf_page": 51,
+          "printed_page": 51,
+          "locator": "설치하기 / PDF p.51",
+          "datum": "냉수 급수구·수도꼭지 및 급수 수압",
+          "unit": "kPa",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FX25GAR",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "hose_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25GAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337,
+          "model": "FX25GAR",
+          "pdf_page": 49,
+          "printed_page": 49,
+          "locator": "설치하기 / PDF p.49",
+          "datum": "별매 호스 한 개의 명목 길이. 조립 후 총 사용 가능 길이/최대 경로 아님",
+          "unit": "mm",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FX25GAR",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 20,
+          "right": 20,
+          "rear": 100,
+          "top": 5
+        },
+        "stacked": null
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "extension_operator": null,
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": [
+          1250
+        ],
+        "extension_piece_lengths_mm": [
+          1000,
+          2000,
+          5000
+        ]
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": [
+          500,
+          1000,
+          1600
+        ],
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": false,
+        "height_datum_unresolved": false
+      },
+      "dryer_modes": null,
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "pump_filter"
+      ],
+      "unknown_numeric_requirements": [
+        "hose_total_limit",
+        "service_pullout_minimum",
+        "full_door_mechanics",
+        "floor_load_capacity",
+        "assembly_working_space",
+        "stack_installed_height"
+      ]
+    },
+    "FX25EAR": {
+      "sku": "FX25EAR",
+      "kind": "washer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25EAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337,
+          "model": "FX25EAR",
+          "pdf_page": 47,
+          "printed_page": 47,
+          "locator": "설치하기 / PDF p.47",
+          "datum": "제품 설치면과 벽/장애물, 반입·문·정비 접근",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FX25EAR",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25EAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337,
+          "model": "FX25EAR",
+          "pdf_page": 48,
+          "printed_page": 48,
+          "locator": "설치하기 / PDF p.48",
+          "datum": "실제 연결 콘센트와 접지 내부 배선",
+          "unit": "V",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FX25EAR",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25EAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337,
+          "model": "FX25EAR",
+          "pdf_page": 53,
+          "printed_page": 53,
+          "locator": "설치하기 / PDF p.53",
+          "datum": "네 다리 접촉 바닥면·수평 조정 상태",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FX25EAR",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25EAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337,
+          "model": "FX25EAR",
+          "pdf_page": 50,
+          "printed_page": 50,
+          "locator": "설치하기 / PDF p.50",
+          "datum": "제품 접속구부터 설비 접속구까지 실제 경로",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FX25EAR",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25EAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337,
+          "model": "FX25EAR",
+          "pdf_page": 51,
+          "printed_page": 51,
+          "locator": "설치하기 / PDF p.51",
+          "datum": "냉수 급수구·수도꼭지 및 급수 수압",
+          "unit": "kPa",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FX25EAR",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "hose_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25EAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337,
+          "model": "FX25EAR",
+          "pdf_page": 49,
+          "printed_page": 49,
+          "locator": "설치하기 / PDF p.49",
+          "datum": "별매 호스 한 개의 명목 길이. 조립 후 총 사용 가능 길이/최대 경로 아님",
+          "unit": "mm",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FX25EAR",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 20,
+          "right": 20,
+          "rear": 100,
+          "top": 5
+        },
+        "stacked": null
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "extension_operator": null,
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": [
+          1250
+        ],
+        "extension_piece_lengths_mm": [
+          1000,
+          2000,
+          5000
+        ]
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": [
+          500,
+          1000,
+          1600
+        ],
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": false,
+        "height_datum_unresolved": false
+      },
+      "dryer_modes": null,
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "pump_filter"
+      ],
+      "unknown_numeric_requirements": [
+        "hose_total_limit",
+        "service_pullout_minimum",
+        "full_door_mechanics",
+        "floor_load_capacity",
+        "assembly_working_space",
+        "stack_installed_height"
+      ]
+    },
+    "FG24EN": {
+      "sku": "FG24EN",
+      "kind": "washer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+          "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/manual-0.pdf",
+          "sha256": "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab",
+          "checked_at": "2026-12-04",
+          "bytes": 5953331,
+          "model": "FG24EN",
+          "pdf_page": 33,
+          "printed_page": 33,
+          "locator": "설치하기 / PDF p.33",
+          "datum": "제품 설치면과 벽/장애물, 반입·문·정비 접근",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FG24EN",
+          "mapping": "exact sales-page body-support mapping",
+          "common_manual": true
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+          "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/manual-0.pdf",
+          "sha256": "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab",
+          "checked_at": "2026-12-04",
+          "bytes": 5953331,
+          "model": "FG24EN",
+          "pdf_page": 33,
+          "printed_page": 33,
+          "locator": "설치하기 / PDF p.33",
+          "datum": "실제 연결 콘센트와 접지 내부 배선",
+          "unit": "V",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FG24EN",
+          "mapping": "exact sales-page body-support mapping",
+          "common_manual": true
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+          "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/manual-0.pdf",
+          "sha256": "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab",
+          "checked_at": "2026-12-04",
+          "bytes": 5953331,
+          "model": "FG24EN",
+          "pdf_page": 39,
+          "printed_page": 39,
+          "locator": "설치하기 / PDF p.39",
+          "datum": "네 다리 접촉 바닥면·수평 조정 상태",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FG24EN",
+          "mapping": "exact sales-page body-support mapping",
+          "common_manual": true
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+          "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/manual-0.pdf",
+          "sha256": "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab",
+          "checked_at": "2026-12-04",
+          "bytes": 5953331,
+          "model": "FG24EN",
+          "pdf_page": 36,
+          "printed_page": 36,
+          "locator": "설치하기 / PDF p.36",
+          "datum": "제품 접속구부터 설비 접속구까지 실제 경로",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FG24EN",
+          "mapping": "exact sales-page body-support mapping",
+          "common_manual": true
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+          "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/manual-0.pdf",
+          "sha256": "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab",
+          "checked_at": "2026-12-04",
+          "bytes": 5953331,
+          "model": "FG24EN",
+          "pdf_page": 37,
+          "printed_page": 37,
+          "locator": "설치하기 / PDF p.37",
+          "datum": "냉수 급수구·수도꼭지 및 급수 수압",
+          "unit": "kPa",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FG24EN",
+          "mapping": "exact sales-page body-support mapping",
+          "common_manual": true
+        },
+        "hose_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+          "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/manual-0.pdf",
+          "sha256": "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab",
+          "checked_at": "2026-12-04",
+          "bytes": 5953331,
+          "model": "FG24EN",
+          "pdf_page": 35,
+          "printed_page": 35,
+          "locator": "설치하기 / PDF p.35",
+          "datum": "별매 호스 한 개의 명목 길이. 조립 후 총 사용 가능 길이/최대 경로 아님",
+          "unit": "mm",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-FG24EN",
+          "mapping": "exact sales-page body-support mapping",
+          "common_manual": true
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 20,
+          "right": 20,
+          "rear": 100,
+          "top": 5
+        },
+        "stacked": null
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "extension_operator": null,
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": [
+          1250
+        ],
+        "extension_piece_lengths_mm": [
+          1000,
+          2000,
+          5000
+        ]
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": [
+          500,
+          1000,
+          1600
+        ],
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": false,
+        "height_datum_unresolved": false
+      },
+      "dryer_modes": null,
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "pump_filter"
+      ],
+      "unknown_numeric_requirements": [
+        "hose_total_limit",
+        "service_pullout_minimum",
+        "full_door_mechanics",
+        "floor_load_capacity",
+        "assembly_working_space",
+        "stack_installed_height"
+      ]
+    },
+    "RD20ENER": {
+      "sku": "RD20ENER",
+      "kind": "dryer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/installation-r4/RD20ENER/manual-0.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-04",
+          "bytes": 5008678,
+          "model": "RD20ENER",
+          "pdf_page": 38,
+          "printed_page": 38,
+          "locator": "설치하기 / PDF p.38",
+          "datum": "제품 설치면과 벽/장애물, 반입·문·정비 접근",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-RD20ENER",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/installation-r4/RD20ENER/manual-0.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-04",
+          "bytes": 5008678,
+          "model": "RD20ENER",
+          "pdf_page": 39,
+          "printed_page": 39,
+          "locator": "설치하기 / PDF p.39",
+          "datum": "실제 연결 콘센트와 접지 내부 배선",
+          "unit": "V",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-RD20ENER",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/installation-r4/RD20ENER/manual-0.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-04",
+          "bytes": 5008678,
+          "model": "RD20ENER",
+          "pdf_page": 41,
+          "printed_page": 41,
+          "locator": "설치하기 / PDF p.41",
+          "datum": "네 다리 접촉 바닥면·수평 조정 상태",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-RD20ENER",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/installation-r4/RD20ENER/manual-0.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-04",
+          "bytes": 5008678,
+          "model": "RD20ENER",
+          "pdf_page": 40,
+          "printed_page": 40,
+          "locator": "설치하기 / PDF p.40",
+          "datum": "제품 접속구부터 설비 접속구까지 실제 경로",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-RD20ENER",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/installation-r4/RD20ENER/manual-0.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-04",
+          "bytes": 5008678,
+          "model": "RD20ENER",
+          "pdf_page": 40,
+          "printed_page": 40,
+          "locator": "설치하기 / PDF p.40",
+          "datum": "냉수 급수구·수도꼭지 및 급수 수압",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-RD20ENER",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": 200
+        },
+        "stacked": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        }
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": 10,
+        "extension_operator": "<",
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": false,
+        "cold_only_allowed": false,
+        "hot_cold_separate": false,
+        "pressure_kpa": null,
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": null,
+        "extension_piece_lengths_mm": null
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": null,
+        "max_end_height_mm": null,
+        "height_datum": null,
+        "end_on_floor_required": false,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": true,
+        "height_datum_unresolved": true
+      },
+      "dryer_modes": {
+        "standalone": [
+          "tank",
+          "external_hose"
+        ],
+        "parallel": [
+          "tank",
+          "external_hose"
+        ],
+        "stacked": [
+          "external_hose"
+        ]
+      },
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "filter"
+      ],
+      "unknown_numeric_requirements": [
+        "hose_total_limit",
+        "service_pullout_minimum",
+        "full_door_mechanics",
+        "floor_load_capacity",
+        "assembly_working_space",
+        "stack_installed_height"
+      ]
+    },
+    "RG20GN": {
+      "sku": "RG20GN",
+      "kind": "dryer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+          "file": "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-0.pdf",
+          "sha256": "865dbaa3524b004b54172a703be346764806e9325aff0117d9296743d72a0c8c",
+          "checked_at": "2026-12-04",
+          "bytes": 4428076,
+          "model": "RG20GN",
+          "pdf_page": 32,
+          "printed_page": 32,
+          "locator": "설치하기 / PDF p.32",
+          "datum": "제품 설치면과 벽/장애물, 반입·문·정비 접근",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-RG20GN",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+          "file": "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-0.pdf",
+          "sha256": "865dbaa3524b004b54172a703be346764806e9325aff0117d9296743d72a0c8c",
+          "checked_at": "2026-12-04",
+          "bytes": 4428076,
+          "model": "RG20GN",
+          "pdf_page": 32,
+          "printed_page": 32,
+          "locator": "설치하기 / PDF p.32",
+          "datum": "실제 연결 콘센트와 접지 내부 배선",
+          "unit": "V",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-RG20GN",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+          "file": "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-0.pdf",
+          "sha256": "865dbaa3524b004b54172a703be346764806e9325aff0117d9296743d72a0c8c",
+          "checked_at": "2026-12-04",
+          "bytes": 4428076,
+          "model": "RG20GN",
+          "pdf_page": 36,
+          "printed_page": 36,
+          "locator": "설치하기 / PDF p.36",
+          "datum": "네 다리 접촉 바닥면·수평 조정 상태",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-RG20GN",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+          "file": "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-0.pdf",
+          "sha256": "865dbaa3524b004b54172a703be346764806e9325aff0117d9296743d72a0c8c",
+          "checked_at": "2026-12-04",
+          "bytes": 4428076,
+          "model": "RG20GN",
+          "pdf_page": 36,
+          "printed_page": 36,
+          "locator": "설치하기 / PDF p.36",
+          "datum": "제품 접속구부터 설비 접속구까지 실제 경로",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-RG20GN",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+          "file": "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-0.pdf",
+          "sha256": "865dbaa3524b004b54172a703be346764806e9325aff0117d9296743d72a0c8c",
+          "checked_at": "2026-12-04",
+          "bytes": 4428076,
+          "model": "RG20GN",
+          "pdf_page": 36,
+          "printed_page": 36,
+          "locator": "설치하기 / PDF p.36",
+          "datum": "냉수 급수구·수도꼭지 및 급수 수압",
+          "unit": null,
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ],
+          "support_url": "https://www.lge.co.kr/support/product-RG20GN",
+          "mapping": "exact display-model support link",
+          "common_manual": true
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": 200
+        },
+        "stacked": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        }
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": 10,
+        "extension_operator": "<",
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": false,
+        "cold_only_allowed": false,
+        "hot_cold_separate": false,
+        "pressure_kpa": null,
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": null,
+        "extension_piece_lengths_mm": null
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": null,
+        "max_end_height_mm": null,
+        "height_datum": null,
+        "end_on_floor_required": false,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": true,
+        "height_datum_unresolved": true
+      },
+      "dryer_modes": {
+        "standalone": [
+          "tank",
+          "external_hose"
+        ],
+        "parallel": [
+          "tank",
+          "external_hose"
+        ],
+        "stacked": null
+      },
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "filter"
+      ],
+      "unknown_numeric_requirements": [
+        "hose_total_limit",
+        "service_pullout_minimum",
+        "full_door_mechanics",
+        "floor_load_capacity",
+        "assembly_working_space",
+        "stack_installed_height"
+      ]
+    }
+  },
+  "product_types": {
+    "wash_tower": {
+      "one_body": true,
+      "separate_unit_pair_or_kit_inference_allowed": false,
+      "exact_sku_profile_required": true,
+      "rear_tap_technician_escape_width_mm": 300,
+      "source": {
+        "id": "official-setup-guide",
+        "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+        "resolved_url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+        "file": "models/lg/laundry/shared/references/installation-r4/setup-guide.html",
+        "sha256": "d3853a6fe41e2f8e81575bb9c42c408a05c937a93f0acc535d2717e73711bef5",
+        "checked_at": "2026-12-04",
+        "bytes": 1135611,
+        "model": "washer/dryer/WashTower product-type guidance",
+        "locator": "설치 공간·반입 경로 확인 / 워시타워 Q7-Q9",
+        "datum": "제품 설치 바닥·수도 위치·기사 후면 출입 통로",
+        "unit": "mm",
+        "not_exact_sku_numeric_approval": true
+      },
+      "unverified": [
+        "exact model manual",
+        "internal washer and dryer connections",
+        "installed assembly envelope",
+        "approved floor adjustment",
+        "load support",
+        "circuits"
+      ]
+    }
+  },
+  "common_source": {
+    "id": "official-setup-guide",
+    "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+    "resolved_url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+    "file": "models/lg/laundry/shared/references/installation-r4/setup-guide.html",
+    "sha256": "d3853a6fe41e2f8e81575bb9c42c408a05c937a93f0acc535d2717e73711bef5",
+    "checked_at": "2026-12-04",
+    "bytes": 1135611,
+    "model": "washer/dryer/WashTower product-type guidance",
+    "locator": "설치 공간·반입 경로 확인 / 워시타워 Q7-Q9",
+    "datum": "제품 설치 바닥·수도 위치·기사 후면 출입 통로",
+    "unit": "mm",
+    "not_exact_sku_numeric_approval": true
+  },
+  "evidence_policy": {
+    "geometric_sources": [
+      "measured",
+      "scan",
+      "field_confirmed",
+      "site_inspection",
+      "official_document"
+    ],
+    "hidden_condition_sources": [
+      "field_confirmed",
+      "site_inspection",
+      "official_document"
+    ],
+    "scan_cannot_verify": [
+      "floor_support",
+      "electrical_wiring",
+      "shared_circuit_load",
+      "hidden_pipes"
+    ],
+    "permission_is_not_completion": true,
+    "all_fit_statements_scoped_to_checks": true
+  },
+  "work_actions": [
+    "relocate_water",
+    "relocate_drain",
+    "replace_hose",
+    "new_outlet_or_circuit",
+    "floor_leveling",
+    "remove_obstacle",
+    "door_or_frame_work"
+  ],
+  "unknown_default": "needs_confirmation"
+}

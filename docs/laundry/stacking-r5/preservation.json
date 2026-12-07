@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "base_commit": "9e93cd3",
+  "glb_contract_pair_commerce": {
+    "models/lg/laundry/FG24EN/web/FG24EN-closed.glb": true,
+    "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb": true,
+    "models/lg/laundry/FG24EN/web/FG24EN-open.glb": true,
+    "models/lg/laundry/FX25EAR/web/FX25EAR-closed.glb": true,
+    "models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb": true,
+    "models/lg/laundry/FX25EAR/web/FX25EAR-open.glb": true,
+    "models/lg/laundry/FX25GAR/web/FX25GAR-closed.glb": true,
+    "models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb": true,
+    "models/lg/laundry/FX25GAR/web/FX25GAR-open.glb": true,
+    "models/lg/laundry/RD20ENER/web/RD20ENER-closed.glb": true,
+    "models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb": true,
+    "models/lg/laundry/RD20ENER/web/RD20ENER-open.glb": true,
+    "models/lg/laundry/RG20GN/web/RG20GN-closed.glb": true,
+    "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb": true,
+    "models/lg/laundry/RG20GN/web/RG20GN-open.glb": true,
+    "models/lg/laundry/FG24EN/metadata/contract.json": true,
+    "models/lg/laundry/FX25EAR/metadata/contract.json": true,
+    "models/lg/laundry/FX25GAR/metadata/contract.json": true,
+    "models/lg/laundry/RD20ENER/metadata/contract.json": true,
+    "models/lg/laundry/RG20GN/metadata/contract.json": true,
+    "models/lg/laundry/shared/compatibility.json": true,
+    "models/lg/laundry/shared/commerce.json": true
+  },
+  "installation_engine_and_rules_unchanged": true,
+  "door_functions_unchanged": true,
+  "original_app_and_other_catalog_unchanged": {
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\dist\\js\\viewer.js": true,
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\dist\\js\\remodel.js": true,
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\dist\\models\\products\\index.json": true,
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\tools\\serve_housetwin.py": true
+  },
+  "source_snapshots_verified": 4,
+  "new_unit_skus": 0,
+  "new_unique_shapes": 0,
+  "new_glbs": 0,
+  "field_installation_approved": false,
+  "appearance_retested": false
+}

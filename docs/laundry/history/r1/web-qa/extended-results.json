@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "actual_editor_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER"
+  ],
+  "sku_kit_swap": {
+    "before": "WMKITG",
+    "after": "WMKITE",
+    "wrong_kit_not_declared_impossible": true
+  },
+  "focused_slider_preserved_ms": 2300,
+  "restored": true,
+  "boundaries": [
+    {
+      "width": 699.9,
+      "status": "no_fit",
+      "verdict": "no_fit"
+    },
+    {
+      "width": 700,
+      "status": "pass",
+      "verdict": "no_fit"
+    },
+    {
+      "width": 700.1,
+      "status": "pass",
+      "verdict": "no_fit"
+    }
+  ],
+  "rule_renderer_fixtures_only": [
+    {
+      "name": "공식 F22 계열 제외 조건 표시용 합성 입력",
+      "combo": "조합: 호환 불가",
+      "bluetooth": "블루투스: 미확인",
+      "site": "확인 필요"
+    },
+    {
+      "name": "공식 근거 없는 교차 조합",
+      "combo": "조합: 호환 확인 필요",
+      "bluetooth": "블루투스: 미확인",
+      "site": "확인 필요"
+    },
+    {
+      "name": "공식 가이드 블루투스 미지원 예시",
+      "combo": "조합: 조합 호환 확인",
+      "bluetooth": "블루투스: 미지원",
+      "site": "확인 필요"
+    }
+  ],
+  "existing_seed_project_opened": [
+    "local-kitchen-check",
+    "local-ugscan"
+  ],
+  "hownee_ui_available": false,
+  "errors": []
+}

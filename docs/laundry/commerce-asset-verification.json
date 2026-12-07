@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "component_skus": 2,
+  "derived_geometry_groups": 2,
+  "appearance_approved_component_skus": 0,
+  "r2_web_assets_preserved": [
+    "models/lg/laundry/FX25GAR/web/FX25GAR-closed.glb",
+    "models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb",
+    "models/lg/laundry/FX25GAR/web/FX25GAR-open.glb",
+    "models/lg/laundry/FX25EAR/web/FX25EAR-closed.glb",
+    "models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb",
+    "models/lg/laundry/FX25EAR/web/FX25EAR-open.glb",
+    "models/lg/laundry/RD20ENER/web/RD20ENER-closed.glb",
+    "models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb",
+    "models/lg/laundry/RD20ENER/web/RD20ENER-open.glb"
+  ],
+  "baseline_cad_unchanged": true,
+  "pipeline_tolerance_mm": 1,
+  "manufacturer_tolerance": false,
+  "rows": [
+    {
+      "sku": "FG24EN",
+      "group": "LW-FG24EN",
+      "blend_reopened": true,
+      "resources_packed": true,
+      "appearance_approved": false,
+      "mechanical_motion_verified": false,
+      "glb": {
+        "closed": {
+          "sha256": "2850a662e689b0eac330cd8f888777109fe131c3590d8692696dae40be98774e",
+          "bytes": 2480264,
+          "textures_embedded": true,
+          "independent_door_node": true,
+          "clip": false
+        },
+        "interactive": {
+          "sha256": "0e08339daeb284fb8e4eb0778d892c1d6f9e388229e8c13826234d3cace80b6d",
+          "bytes": 2481340,
+          "textures_embedded": true,
+          "independent_door_node": true,
+          "clip": true
+        },
+        "open": {
+          "sha256": "c8db49d41dd40eda5e46a2c64a9f7f8829b70fd83e069853f9f0b45851d75167",
+          "bytes": 2480316,
+          "textures_embedded": true,
+          "independent_door_node": true,
+          "clip": false
+        }
+      },
+      "reimported_closed_size_m": [
+        0.7002390623092651,
+        0.8300000131130219,
+        0.9900000691413879
+      ],
+      "pipeline_error_mm": 0.23906230926518113
+    },
+    {
+      "sku": "RG20GN",
+      "group": "LD-RG20GN-820",
+      "blend_reopened": true,
+      "resources_packed": true,
+      "appearance_approved": false,
+      "mechanical_motion_verified": false,
+      "glb": {
+        "closed": {
+          "sha256": "7f53367c248c3a237b39e1d5d6832a77ee9269015aa083fba421074554426f27",
+          "bytes": 1900012,
+          "textures_embedded": true,
+          "independent_door_node": true,
+          "clip": false
+        },
+        "interactive": {
+          "sha256": "7453a8565535335108b34ca10005fb9ec5100db883f34b393c1daf145a9a74fa",
+          "bytes": 1901088,
+          "textures_embedded": true,
+          "independent_door_node": true,
+          "clip": true
+        },
+        "open": {
+          "sha256": "2e950f0b21737783e2dd4f4ac82ba0551a95c2d3b094f0e119dd84841e93384e",
+          "bytes": 1900080,
+          "textures_embedded": true,
+          "independent_door_node": true,
+          "clip": false
+        }
+      },
+      "reimported_closed_size_m": [
+        0.7000000476837158,
+        0.820000022649765,
+        0.9900000691413879
+      ],
+      "pipeline_error_mm": 6.914138794833491e-05
+    }
+  ]
+}

@@ -1,0 +1,1853 @@
+[
+  {
+    "sku": "FX25GAR",
+    "review_scope": "공식 사진과 실제 GLB 재가져오기 렌더의 보수적 정성 검수. 실물 동일성 비율/제조사 승인이 아님",
+    "closed": {
+      "total": 90.0,
+      "items": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/01.jpg",
+                "models/lg/laundry/FX25GAR/qa/closed-front.png",
+                "docs/laundry/native-verification.json"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "공식 명목 폭700/높이990mm 비율과 바닥 기준 외곽을 유지했다."
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/06.jpg",
+                "models/lg/laundry/FX25GAR/qa/closed-side.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "공식 명목 깊이830mm를 유지하며 문 전면과 후면 덮개를 분리했다. 국부 곡면 윤곽은 별도 부분점수다."
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/01.jpg",
+                "models/lg/laundry/FX25GAR/qa/closed-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 중심·링 비율을 사진에 맞게 조정하고 조작부·서랍/물통 위치를 대응시켰다."
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "evidence": [
+                "docs/laundry/visual/FX25GAR-comparison.jpg",
+                "docs/laundry/visual/FX25GAR-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "하단 서비스 해치의 둥근 모서리·절개선과 다리를 분리했다."
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/06.jpg",
+                "models/lg/laundry/FX25GAR/qa/closed-side.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "측면 프레스와 후면 덮개는 존재하지만 홈 개수·단면과 배관/국부 돌출의 세부 윤곽은 사진보다 단순하다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            0.5
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "evidence": [
+                "docs/laundry/visual/FX25GAR-comparison.jpg",
+                "docs/laundry/visual/FX25GAR-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "본체·문/손잡이·유리·잠금 수용부가 분리되어 열림에서도 올바른 계층을 유지한다."
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/02.jpg",
+                "models/lg/laundry/FX25GAR/qa/closed-threequarter.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "거친 원통 링을 둥근 단면·내외 경사·가느다란 가장자리의 연속 곡면으로 보완했다."
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 안쪽 곡선 손잡이 홈·립과 도어 파트가 함께 회전한다. 몰딩 단면의 세부 차이는 열림 항목에서 부분점수다."
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/10.jpg",
+                "models/lg/laundry/FX25GAR/qa/control-panel.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "서랍 외곽 절개선과 실제로 파인 손잡이, SKU별 어두운/베이지 내부 색을 구현했다."
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "평면 원판을 안쪽으로 볼록한 유리 볼·실링 비드와 외측 곡면으로 분리했다."
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "evidence": [
+                "docs/laundry/visual/FX25GAR-comparison.jpg",
+                "docs/laundry/visual/FX25GAR-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "힌지의 좌측 위치와 문 종속 관계는 구현했으나 공식 하드웨어의 세부 브라켓·핀 단면은 확인되지 않았다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.5
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "다이얼 내부 LCD",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/10.jpg",
+                "models/lg/laundry/FX25GAR/qa/control-panel.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "둥근 다이얼 베젤·검정 LCD 안 표준/보조 표시와 상단 옵션 글리프를 재현했다."
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/10.jpg",
+                "models/lg/laundry/FX25GAR/qa/control-panel.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "전원·재생 아이콘, 한글 터치 범례와 점등열을 각각 벡터/메시로 구분했다. 미세 글꼴·표시 문구 전체를 복제한 것은 아니다."
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/10.jpg",
+                "models/lg/laundry/FX25GAR/qa/control-panel.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "브랜드 표시를 공식 사진의 서랍 상단 왼쪽에 배치하고 SKU별 인쇄 대비를 보정했다."
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "하단 해치 경계와 손톱 탭을 구분했다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "points": 20.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/01.jpg",
+                "models/lg/laundry/FX25GAR/qa/closed-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "공식 그린의 어두운 색조로 조정했으나 조명/화이트밸런스 정합이 없어 도장 면에 밝기·채도 차이가 남는다."
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "evidence": [
+                "docs/laundry/visual/FX25GAR-comparison.jpg",
+                "docs/laundry/visual/FX25GAR-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "도장은 낮은 금속성과 중간 거칠기로, 표면과 금속 드럼/고무 사이의 재질 차이가 식별된다."
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "evidence": [
+                "docs/laundry/visual/FX25GAR-comparison.jpg",
+                "docs/laundry/visual/FX25GAR-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "검정 문 링의 반사와 거친 측판·고무의 무광이 구분되고 단색 금속처럼 보이지 않는다."
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/01.jpg",
+                "models/lg/laundry/FX25GAR/qa/closed-front.png",
+                "models/lg/laundry/FX25GAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "투과 유리·굴곡·IOR를 분리했지만 공식 사진의 유리 어둠·실내 반사와 굴절 대비가 일치하지 않는다."
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/02.jpg",
+                "models/lg/laundry/FX25GAR/qa/closed-threequarter.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "검정 측판·상판을 도장 전면과 다른 낮은 반사 재질로 구분했다."
+            }
+          ],
+          "grades": [
+            0.5,
+            1,
+            1,
+            0.5,
+            1
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "items": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "막힌 전면판을 실제 원형 개구와 안쪽 목으로 보완해 열린 상태의 내부를 확인할 수 있다."
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "고무 패킹의 둥근 단면·겹치는 안쪽 립을 별도 재질로 구현했다."
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "속이 빈 드럼 벽과 앞쪽 말린 금속 목을 구분해 깊이와 입구 연결을 표현했다."
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "3개 후면 구획과 원통 벽의 타공 알베도·노멀맵을 내장해 작은 구멍과 눌린 테두리를 구분했다."
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "3개 타공 구획과 곡면 후면은 구현했지만 프레스의 굴곡 폭·중앙 허브가 공식 사진과 다르다."
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "드럼 벽에 붙는 3개 리프터를 둥근 각기둥 형태로 분리해 내부 방향성을 표현했다."
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/open-front.png",
+                "models/lg/laundry/FX25GAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "하부 패킹·드럼 목과 서비스 해치가 연결된 위치에서 구분된다."
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/open-front.png",
+                "models/lg/laundry/FX25GAR/qa/open-threequarter.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "드럼 벽·후면·리프터와 유리 볼이 각각 다른 깊이에 있어 평면 원판처럼 막히지 않는다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            0.5,
+            1,
+            1,
+            1
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 안쪽 라이너 링과 실링 경계·상하 스톱을 분리했다."
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "유리 볼의 깊이와 가장자리 물림을 실제 곡면으로 표현했다. 광학 차이는 별도 재질 항목의 부분점수다."
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "곡선 그립 홈·립은 추가했지만 공식 사출물의 깊은 홈과 단면 굴곡 세부는 근사다."
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/latch-detail.png",
+                "models/lg/laundry/FX25GAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "래치 캐리어·금속 훅·중앙 슬롯과 나사를 추가하고 문과 동반 이동시켰다. 본체 잠금 수용부도 분리했다."
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 실링 비드와 본체 패킹이 분리되어 닫힘/열림 접점 위치가 구분된다. 실제 접촉력·수밀성 검증은 아니다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            0.5,
+            1,
+            1
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "해당 SKU의 공식 열린 사진처럼 정면 기준 왼쪽 힌지로 회전한다."
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "공식 열린 사진과 같은 방향·구성은 재현하지만 투영과 개방각이 완전히 정합되지는 않는다. 미리보기 각도를 실제 최대각으로 주장하지 않는다."
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/qa/closed-front.png",
+                "models/lg/laundry/FX25GAR/qa/mid-threequarter.png",
+                "models/lg/laundry/FX25GAR/qa/open-front.png",
+                "docs/laundry/web-qa/FX25GAR-r2-open-editor.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 링·유리·손잡이·래치·나사가 하나의 DoorHinge 아래에서 동반 이동한다."
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/qa/mid-threequarter.png",
+                "docs/laundry/web-qa/primary-results.json",
+                "docs/laundry/web-qa/appearance-r2-editor-results.json"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "닫힘→중간→열림이 연속 회전하며 실제 편집기에서도 독립 제어된다. 실제 간섭 통과가 아닌 시각화 자세 검수다."
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            1,
+            1
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "타공 금속과 매끄러운 프레스 면의 거칠기·금속성·노멀 차이가 식별된다."
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25GAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "유리는 투과 재질이지만 공식 유리의 옅은 착색·반사 하이라이트와 투과 대비 차이가 남는다."
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25GAR/qa/latch-detail.png",
+                "models/lg/laundry/FX25GAR/qa/drum-detail.png",
+                "models/lg/laundry/FX25GAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "금속 래치/나사, 무광 패킹·도어 라이너, 필터·도장 면의 재질이 구분된다."
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            1
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "target": 90,
+    "approved": true,
+    "specific_observation": "LCD·터치 범례와 오목한 손잡이, 곡면 문 링·유리 볼, 분리된 래치와 잠금 슬롯, 3개 후면 타공 구획 및 금속 노멀맵을 보완했다. 원래 단색/평면 인상이 줄었으며 표면 미세 윤곽은 여전히 사진 추정이다.",
+    "remaining_differences": [
+      "공식 사진의 스튜디오 조명·카메라와 완전 정합되지 않아 도장 색조와 유리 반사·굴절/투과 대비가 다름",
+      "측후면 프레스 홈과 후면 커버·배관·힌지의 세부 형상이 단순화됨",
+      "후면의 3개 타공 구획은 반영했으나 프레스 굴곡·중앙 허브의 세부 윤곽이 다름",
+      "내측 손잡이 홈의 몰딩 단면과 공식 열린 사진의 자세는 근사값",
+      "실제 피벗·최대각·손잡이 돌출·회전 전체 경로·키트 장착 치수 미확인; 외관 점수와 무관하게 설치 판정 보류"
+    ],
+    "evidence_images": [
+      {
+        "path": "models/lg/laundry/FX25GAR/references/gallery-akor2/01.jpg",
+        "sha256": "c1cdbc8ab72d01313e170e66b4a705edbdcb7261dd2f8efc68875885e6ac32c7"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/qa/closed-front.png",
+        "sha256": "ad64774c3bd842a08ac351fb46574010aa4ab0f3581ee7c6eb4149c59fc97327"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/references/gallery-akor2/02.jpg",
+        "sha256": "954737385def33f3a123d8cf0f6df99ec6653179c2cf11b738de9acfe3027605"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/qa/closed-threequarter.png",
+        "sha256": "bb56a509b65ccac50a008eef3b34c845bb8a2117872e30620ed6c7d3054895de"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/references/gallery-akor2/06.jpg",
+        "sha256": "627d98b983de5b84822a907447e23ec59e2f74795e9585819ae2d2c343694eca"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/qa/closed-side.png",
+        "sha256": "926940c39816b0d834c02ce425d7b9fd91ebc74d38d8c49cb50c3d3f4d744298"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+        "sha256": "c215cb07efe7d6f11e020f5b6072136cd1374e6219ef31d31444063360ceabff"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/qa/open-front.png",
+        "sha256": "53391a990e0ace8b2ea74d2116bde6e77455935c6e81f09962ae3e7af5747abc"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/references/gallery-akor2/10.jpg",
+        "sha256": "7f5bbd0699b05fd2578b6e86c96eba3fb3537f6a20a77dea805b513583759064",
+        "crop": [
+          88,
+          336,
+          916,
+          510
+        ]
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/qa/control-panel.png",
+        "sha256": "32c21c39802eeb11aa8bc3095bd059e4dd90cb91cec47c0c1dcbcb09f88ec340",
+        "crop": null
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/qa/drum-detail.png",
+        "sha256": "5722cffb6c58fff29651cc3ceef4e8b800749426a3202a969983800b9f83682f"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/qa/door-inner-detail.png",
+        "sha256": "3bb755efaa905a348d8feed666c8a7c2da42504e8914530436b4b8517f303850"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/qa/latch-detail.png",
+        "sha256": "00bb3b9d9536b742ff043c6eb38a79dfc774c6c0af227fa20f988fbc2fb17e37"
+      }
+    ],
+    "comparison": "docs\\laundry\\visual\\FX25GAR-comparison.jpg",
+    "appearance_revision": "r2",
+    "approval_scope": "공식 사진 기반 외관 정성 검수만. 제조사 승인/실제 설치 승인 아님",
+    "assessment_file": "docs\\laundry\\appearance-r2-assessments.json",
+    "assessment_sha256": "727f30d8caad7e199355d670808907d8fb63fb30512764941a55f974bcc5c3b3",
+    "details_comparison": "docs\\laundry\\visual\\FX25GAR-details.jpg",
+    "asset_sha256": {
+      "closed": "e0e702f9eba3905936ae0da2533c4482750315fd9c2366363049b931ec9e233c",
+      "interactive": "bc45aa1d181baeb7536dee1f0ab3d12fe0f8b2a993f8084ccaf974d4d69edd13",
+      "open": "3a7f4f3bd91fa550d7046d4e04ff78303264823f5cda953036e55a32aed722b9"
+    }
+  },
+  {
+    "sku": "FX25EAR",
+    "review_scope": "공식 사진과 실제 GLB 재가져오기 렌더의 보수적 정성 검수. 실물 동일성 비율/제조사 승인이 아님",
+    "closed": {
+      "total": 90.0,
+      "items": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/01.jpg",
+                "models/lg/laundry/FX25EAR/qa/closed-front.png",
+                "docs/laundry/native-verification.json"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "공식 명목 폭700/높이990mm 비율과 바닥 기준 외곽을 유지했다."
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/06.jpg",
+                "models/lg/laundry/FX25EAR/qa/closed-side.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "공식 명목 깊이830mm를 유지하며 문 전면과 후면 덮개를 분리했다. 국부 곡면 윤곽은 별도 부분점수다."
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/01.jpg",
+                "models/lg/laundry/FX25EAR/qa/closed-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 중심·링 비율을 사진에 맞게 조정하고 조작부·서랍/물통 위치를 대응시켰다."
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "evidence": [
+                "docs/laundry/visual/FX25EAR-comparison.jpg",
+                "docs/laundry/visual/FX25EAR-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "하단 서비스 해치의 둥근 모서리·절개선과 다리를 분리했다."
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/06.jpg",
+                "models/lg/laundry/FX25EAR/qa/closed-side.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "측면 프레스와 후면 덮개는 존재하지만 홈 개수·단면과 배관/국부 돌출의 세부 윤곽은 사진보다 단순하다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            0.5
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "evidence": [
+                "docs/laundry/visual/FX25EAR-comparison.jpg",
+                "docs/laundry/visual/FX25EAR-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "본체·문/손잡이·유리·잠금 수용부가 분리되어 열림에서도 올바른 계층을 유지한다."
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/02.jpg",
+                "models/lg/laundry/FX25EAR/qa/closed-threequarter.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "거친 원통 링을 둥근 단면·내외 경사·가느다란 가장자리의 연속 곡면으로 보완했다."
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 안쪽 곡선 손잡이 홈·립과 도어 파트가 함께 회전한다. 몰딩 단면의 세부 차이는 열림 항목에서 부분점수다."
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/10.jpg",
+                "models/lg/laundry/FX25EAR/qa/control-panel.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "서랍 외곽 절개선과 실제로 파인 손잡이, SKU별 어두운/베이지 내부 색을 구현했다."
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "평면 원판을 안쪽으로 볼록한 유리 볼·실링 비드와 외측 곡면으로 분리했다."
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "evidence": [
+                "docs/laundry/visual/FX25EAR-comparison.jpg",
+                "docs/laundry/visual/FX25EAR-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "힌지의 좌측 위치와 문 종속 관계는 구현했으나 공식 하드웨어의 세부 브라켓·핀 단면은 확인되지 않았다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.5
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "다이얼 내부 LCD",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/10.jpg",
+                "models/lg/laundry/FX25EAR/qa/control-panel.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "둥근 다이얼 베젤·검정 LCD 안 표준/보조 표시와 상단 옵션 글리프를 재현했다."
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/10.jpg",
+                "models/lg/laundry/FX25EAR/qa/control-panel.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "전원·재생 아이콘, 한글 터치 범례와 점등열을 각각 벡터/메시로 구분했다. 미세 글꼴·표시 문구 전체를 복제한 것은 아니다."
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/10.jpg",
+                "models/lg/laundry/FX25EAR/qa/control-panel.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "브랜드 표시를 공식 사진의 서랍 상단 왼쪽에 배치하고 SKU별 인쇄 대비를 보정했다."
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "하단 해치 경계와 손톱 탭을 구분했다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "points": 20.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/01.jpg",
+                "models/lg/laundry/FX25EAR/qa/closed-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "공식 베이지의 따뜻한 바탕색을 적용했으나 실제 렌더는 공식 사진보다 약간 회색으로 보인다."
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "evidence": [
+                "docs/laundry/visual/FX25EAR-comparison.jpg",
+                "docs/laundry/visual/FX25EAR-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "도장은 낮은 금속성과 중간 거칠기로, 표면과 금속 드럼/고무 사이의 재질 차이가 식별된다."
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "evidence": [
+                "docs/laundry/visual/FX25EAR-comparison.jpg",
+                "docs/laundry/visual/FX25EAR-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "검정 문 링의 반사와 거친 측판·고무의 무광이 구분되고 단색 금속처럼 보이지 않는다."
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/01.jpg",
+                "models/lg/laundry/FX25EAR/qa/closed-front.png",
+                "models/lg/laundry/FX25EAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "투과 유리·굴곡·IOR를 분리했지만 공식 사진의 유리 어둠·실내 반사와 굴절 대비가 일치하지 않는다."
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/02.jpg",
+                "models/lg/laundry/FX25EAR/qa/closed-threequarter.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "검정 측판·상판을 도장 전면과 다른 낮은 반사 재질로 구분했다."
+            }
+          ],
+          "grades": [
+            0.5,
+            1,
+            1,
+            0.5,
+            1
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "items": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "막힌 전면판을 실제 원형 개구와 안쪽 목으로 보완해 열린 상태의 내부를 확인할 수 있다."
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "고무 패킹의 둥근 단면·겹치는 안쪽 립을 별도 재질로 구현했다."
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "속이 빈 드럼 벽과 앞쪽 말린 금속 목을 구분해 깊이와 입구 연결을 표현했다."
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "3개 후면 구획과 원통 벽의 타공 알베도·노멀맵을 내장해 작은 구멍과 눌린 테두리를 구분했다."
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "3개 타공 구획과 곡면 후면은 구현했지만 프레스의 굴곡 폭·중앙 허브가 공식 사진과 다르다."
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "드럼 벽에 붙는 3개 리프터를 둥근 각기둥 형태로 분리해 내부 방향성을 표현했다."
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/open-front.png",
+                "models/lg/laundry/FX25EAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "하부 패킹·드럼 목과 서비스 해치가 연결된 위치에서 구분된다."
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/open-front.png",
+                "models/lg/laundry/FX25EAR/qa/open-threequarter.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "드럼 벽·후면·리프터와 유리 볼이 각각 다른 깊이에 있어 평면 원판처럼 막히지 않는다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            0.5,
+            1,
+            1,
+            1
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 안쪽 라이너 링과 실링 경계·상하 스톱을 분리했다."
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "유리 볼의 깊이와 가장자리 물림을 실제 곡면으로 표현했다. 광학 차이는 별도 재질 항목의 부분점수다."
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "곡선 그립 홈·립은 추가했지만 공식 사출물의 깊은 홈과 단면 굴곡 세부는 근사다."
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/latch-detail.png",
+                "models/lg/laundry/FX25EAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "래치 캐리어·금속 훅·중앙 슬롯과 나사를 추가하고 문과 동반 이동시켰다. 본체 잠금 수용부도 분리했다."
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 실링 비드와 본체 패킹이 분리되어 닫힘/열림 접점 위치가 구분된다. 실제 접촉력·수밀성 검증은 아니다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            0.5,
+            1,
+            1
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "해당 SKU의 공식 열린 사진처럼 정면 기준 왼쪽 힌지로 회전한다."
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "공식 열린 사진과 같은 방향·구성은 재현하지만 투영과 개방각이 완전히 정합되지는 않는다. 미리보기 각도를 실제 최대각으로 주장하지 않는다."
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/qa/closed-front.png",
+                "models/lg/laundry/FX25EAR/qa/mid-threequarter.png",
+                "models/lg/laundry/FX25EAR/qa/open-front.png",
+                "docs/laundry/web-qa/FX25EAR-r2-open-editor.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 링·유리·손잡이·래치·나사가 하나의 DoorHinge 아래에서 동반 이동한다."
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/qa/mid-threequarter.png",
+                "docs/laundry/web-qa/primary-results.json",
+                "docs/laundry/web-qa/appearance-r2-editor-results.json"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "닫힘→중간→열림이 연속 회전하며 실제 편집기에서도 독립 제어된다. 실제 간섭 통과가 아닌 시각화 자세 검수다."
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            1,
+            1
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "타공 금속과 매끄러운 프레스 면의 거칠기·금속성·노멀 차이가 식별된다."
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+                "models/lg/laundry/FX25EAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "유리는 투과 재질이지만 공식 유리의 옅은 착색·반사 하이라이트와 투과 대비 차이가 남는다."
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/FX25EAR/qa/latch-detail.png",
+                "models/lg/laundry/FX25EAR/qa/drum-detail.png",
+                "models/lg/laundry/FX25EAR/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "금속 래치/나사, 무광 패킹·도어 라이너, 필터·도장 면의 재질이 구분된다."
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            1
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "target": 90,
+    "approved": true,
+    "specific_observation": "LCD·터치 범례와 오목한 손잡이, 곡면 문 링·유리 볼, 분리된 래치와 잠금 슬롯, 3개 후면 타공 구획 및 금속 노멀맵을 보완했다. 원래 단색/평면 인상이 줄었으며 표면 미세 윤곽은 여전히 사진 추정이다.",
+    "remaining_differences": [
+      "공식 사진의 스튜디오 조명·카메라와 완전 정합되지 않아 도장 색조와 유리 반사·굴절/투과 대비가 다름",
+      "측후면 프레스 홈과 후면 커버·배관·힌지의 세부 형상이 단순화됨",
+      "후면의 3개 타공 구획은 반영했으나 프레스 굴곡·중앙 허브의 세부 윤곽이 다름",
+      "내측 손잡이 홈의 몰딩 단면과 공식 열린 사진의 자세는 근사값",
+      "실제 피벗·최대각·손잡이 돌출·회전 전체 경로·키트 장착 치수 미확인; 외관 점수와 무관하게 설치 판정 보류"
+    ],
+    "evidence_images": [
+      {
+        "path": "models/lg/laundry/FX25EAR/references/gallery-akor2/01.jpg",
+        "sha256": "0a0e406086ef63c8983b86bf30924a627c1391e23d8763e0658c2a5c4493b7cc"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/qa/closed-front.png",
+        "sha256": "9ff894f14d2cd698a44df1b0e939d0a445a8c472e835e892c9a26ad81862d655"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/references/gallery-akor2/02.jpg",
+        "sha256": "81fe1b29d652a1f47f2b271078a4e3bdecb62958c6251b6901a7086c5ceb827e"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/qa/closed-threequarter.png",
+        "sha256": "4b4363e6da85cfdfe0b8479c6db728b242330173d7c7a92ba6308c3bf0d72dba"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/references/gallery-akor2/06.jpg",
+        "sha256": "9cff134080000f4503cba5ff7b72e1f7d925bc76758e029b1de5df08e0ca8b8f"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/qa/closed-side.png",
+        "sha256": "7563745099e71091b4f6792316d50978e19e8d8381ca5600a45737381917e77a"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+        "sha256": "1871669def010e1fa6d6f5bbef031b8e688e5c3f9ec993a83ea19095f60a45ad"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/qa/open-front.png",
+        "sha256": "202ec0f4e6fcb41941a929066fadf58c2c9e8fc264614f5adc30c35d78bf5ef3"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/references/gallery-akor2/10.jpg",
+        "sha256": "5d837a79fb34dd67e9fac87e93d07900256f0a1d5dcf6aa47a1450aa46728c53",
+        "crop": [
+          88,
+          336,
+          916,
+          510
+        ]
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/qa/control-panel.png",
+        "sha256": "1ad1d3bc7e66c23bff971936b55d8004b13b2d453713fff603b43f64c8fd7d21",
+        "crop": null
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/qa/drum-detail.png",
+        "sha256": "a7f2810937072bfdafe578cc4c7b6770b399561c53689c60678f907b1b924b6c"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/qa/door-inner-detail.png",
+        "sha256": "88066fb50947d8a00adc424b318e6320dfaae3e34ea13d8cf6cb4f62398a7676"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/qa/latch-detail.png",
+        "sha256": "a153e03c53de47f3ec3b06c1ef2e156866e3e7a2a7c7cb328b14867827789147"
+      }
+    ],
+    "comparison": "docs\\laundry\\visual\\FX25EAR-comparison.jpg",
+    "appearance_revision": "r2",
+    "approval_scope": "공식 사진 기반 외관 정성 검수만. 제조사 승인/실제 설치 승인 아님",
+    "assessment_file": "docs\\laundry\\appearance-r2-assessments.json",
+    "assessment_sha256": "727f30d8caad7e199355d670808907d8fb63fb30512764941a55f974bcc5c3b3",
+    "details_comparison": "docs\\laundry\\visual\\FX25EAR-details.jpg",
+    "asset_sha256": {
+      "closed": "7e0a7319192a25337bb2c5d234a666d9f11fc07fcdc362f33e32d3b5601d8b27",
+      "interactive": "99a870560a1938b538bc54e74c4bb5838607bd523cb525d459b584f559568d62",
+      "open": "ad4110f5971535c4f2aff18af46a986e82d5076c988f483c044050c114b2f130"
+    }
+  },
+  {
+    "sku": "RD20ENER",
+    "review_scope": "공식 사진과 실제 GLB 재가져오기 렌더의 보수적 정성 검수. 실물 동일성 비율/제조사 승인이 아님",
+    "closed": {
+      "total": 90.0,
+      "items": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/01.jpg",
+                "models/lg/laundry/RD20ENER/qa/closed-front.png",
+                "docs/laundry/native-verification.json"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "공식 명목 폭700/높이990mm 비율과 바닥 기준 외곽을 유지했다."
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/07.jpg",
+                "models/lg/laundry/RD20ENER/qa/closed-side.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "공식 명목 깊이824mm를 유지하며 문 전면과 후면 덮개를 분리했다. 국부 곡면 윤곽은 별도 부분점수다."
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/01.jpg",
+                "models/lg/laundry/RD20ENER/qa/closed-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 중심·링 비율을 사진에 맞게 조정하고 조작부·서랍/물통 위치를 대응시켰다."
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "evidence": [
+                "docs/laundry/visual/RD20ENER-comparison.jpg",
+                "docs/laundry/visual/RD20ENER-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "세탁기 해치를 복사하지 않고 건조기 하단 면과 다리 형태를 유지했다."
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/07.jpg",
+                "models/lg/laundry/RD20ENER/qa/closed-side.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "측면 프레스와 후면 덮개는 존재하지만 홈 개수·단면과 배관/국부 돌출의 세부 윤곽은 사진보다 단순하다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            0.5
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "evidence": [
+                "docs/laundry/visual/RD20ENER-comparison.jpg",
+                "docs/laundry/visual/RD20ENER-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "본체·문/손잡이·유리·잠금 수용부가 분리되어 열림에서도 올바른 계층을 유지한다."
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/02.jpg",
+                "models/lg/laundry/RD20ENER/qa/closed-threequarter.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "거친 원통 링을 둥근 단면·내외 경사·가느다란 가장자리의 연속 곡면으로 보완했다."
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 안쪽 곡선 손잡이 홈·립과 도어 파트가 함께 회전한다. 몰딩 단면의 세부 차이는 열림 항목에서 부분점수다."
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/11.jpg",
+                "models/lg/laundry/RD20ENER/qa/control-panel.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "물통 외곽 절개선·실제 오목한 손잡이·베이지 내부 색을 구현했다."
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "평면 원판을 안쪽으로 볼록한 유리 볼·실링 비드와 외측 곡면으로 분리했다."
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "evidence": [
+                "docs/laundry/visual/RD20ENER-comparison.jpg",
+                "docs/laundry/visual/RD20ENER-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "힌지의 좌측 위치와 문 종속 관계는 구현했으나 공식 하드웨어의 세부 브라켓·핀 단면은 확인되지 않았다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.5
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "다이얼 내부 LCD",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/11.jpg",
+                "models/lg/laundry/RD20ENER/qa/control-panel.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "둥근 다이얼 베젤·검정 LCD 안 표준/보조 표시와 상단 옵션 글리프를 재현했다."
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/11.jpg",
+                "models/lg/laundry/RD20ENER/qa/control-panel.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "전원·재생 아이콘, 한글 터치 범례와 점등열을 각각 벡터/메시로 구분했다. 미세 글꼴·표시 문구 전체를 복제한 것은 아니다."
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/11.jpg",
+                "models/lg/laundry/RD20ENER/qa/control-panel.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "브랜드 표시를 공식 사진의 서랍 상단 왼쪽에 배치하고 SKU별 인쇄 대비를 보정했다."
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 개구 하단의 곡선 필터·환기 슬롯을 별도 부품으로 구분했다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "points": 20.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/01.jpg",
+                "models/lg/laundry/RD20ENER/qa/closed-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "공식 베이지의 따뜻한 바탕색을 적용했으나 실제 렌더는 공식 사진보다 약간 회색으로 보인다."
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "evidence": [
+                "docs/laundry/visual/RD20ENER-comparison.jpg",
+                "docs/laundry/visual/RD20ENER-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "도장은 낮은 금속성과 중간 거칠기로, 표면과 금속 드럼/고무 사이의 재질 차이가 식별된다."
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "evidence": [
+                "docs/laundry/visual/RD20ENER-comparison.jpg",
+                "docs/laundry/visual/RD20ENER-details.jpg"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "검정 문 링의 반사와 거친 측판·고무의 무광이 구분되고 단색 금속처럼 보이지 않는다."
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/01.jpg",
+                "models/lg/laundry/RD20ENER/qa/closed-front.png",
+                "models/lg/laundry/RD20ENER/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "투과 유리·굴곡·IOR를 분리했지만 공식 사진의 유리 어둠·실내 반사와 굴절 대비가 일치하지 않는다."
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/02.jpg",
+                "models/lg/laundry/RD20ENER/qa/closed-threequarter.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "검정 측판·상판을 도장 전면과 다른 낮은 반사 재질로 구분했다."
+            }
+          ],
+          "grades": [
+            0.5,
+            1,
+            1,
+            0.5,
+            1
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "items": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "막힌 전면판을 실제 원형 개구와 안쪽 목으로 보완해 열린 상태의 내부를 확인할 수 있다."
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "고무 패킹의 둥근 단면·겹치는 안쪽 립을 별도 재질로 구현했다."
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "속이 빈 드럼 벽과 앞쪽 말린 금속 목을 구분해 깊이와 입구 연결을 표현했다."
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "4개 후면 구획과 원통 벽의 타공 알베도·노멀맵을 내장해 작은 구멍과 눌린 테두리를 구분했다."
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "건조기 동심원·허브를 구현했지만 프레스 깊이와 구획 경계의 세부 단면은 공식 사진과 다르다."
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "드럼 벽에 붙는 3개 리프터를 둥근 각기둥 형태로 분리해 내부 방향성을 표현했다."
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/open-front.png",
+                "models/lg/laundry/RD20ENER/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "개구 하단의 곡선 보풀 필터와 작은 환기 슬롯을 추가했다. 실제 정비 접근 여유 검증과는 별개다."
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/open-front.png",
+                "models/lg/laundry/RD20ENER/qa/open-threequarter.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "드럼 벽·후면·리프터와 유리 볼이 각각 다른 깊이에 있어 평면 원판처럼 막히지 않는다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            0.5,
+            1,
+            1,
+            1
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 안쪽 라이너 링과 실링 경계·상하 스톱을 분리했다."
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "유리 볼의 깊이와 가장자리 물림을 실제 곡면으로 표현했다. 광학 차이는 별도 재질 항목의 부분점수다."
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "곡선 그립 홈·립은 추가했지만 공식 사출물의 깊은 홈과 단면 굴곡 세부는 근사다."
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/latch-detail.png",
+                "models/lg/laundry/RD20ENER/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "래치 캐리어·금속 훅·중앙 슬롯과 나사를 추가하고 문과 동반 이동시켰다. 본체 잠금 수용부도 분리했다."
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 실링 비드와 본체 패킹이 분리되어 닫힘/열림 접점 위치가 구분된다. 실제 접촉력·수밀성 검증은 아니다."
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            0.5,
+            1,
+            1
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "해당 SKU의 공식 열린 사진처럼 정면 기준 왼쪽 힌지로 회전한다."
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/open-front.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "공식 열린 사진과 같은 방향·구성은 재현하지만 투영과 개방각이 완전히 정합되지는 않는다. 미리보기 각도를 실제 최대각으로 주장하지 않는다."
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/qa/closed-front.png",
+                "models/lg/laundry/RD20ENER/qa/mid-threequarter.png",
+                "models/lg/laundry/RD20ENER/qa/open-front.png",
+                "docs/laundry/web-qa/RD20ENER-r2-open-editor.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "문 링·유리·손잡이·래치·나사가 하나의 DoorHinge 아래에서 동반 이동한다."
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/qa/mid-threequarter.png",
+                "docs/laundry/web-qa/primary-results.json",
+                "docs/laundry/web-qa/appearance-r2-editor-results.json"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "닫힘→중간→열림이 연속 회전하며 실제 편집기에서도 독립 제어된다. 실제 간섭 통과가 아닌 시각화 자세 검수다."
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            1,
+            1
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/drum-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "타공 금속과 매끄러운 프레스 면의 거칠기·금속성·노멀 차이가 식별된다."
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+                "models/lg/laundry/RD20ENER/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "유리는 투과 재질이지만 공식 유리의 옅은 착색·반사 하이라이트와 투과 대비 차이가 남는다."
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "evidence": [
+                "models/lg/laundry/RD20ENER/qa/latch-detail.png",
+                "models/lg/laundry/RD20ENER/qa/drum-detail.png",
+                "models/lg/laundry/RD20ENER/qa/door-inner-detail.png"
+              ],
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토",
+              "reason": "금속 래치/나사, 무광 패킹·도어 라이너, 필터·도장 면의 재질이 구분된다."
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            1
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "target": 90,
+    "approved": true,
+    "specific_observation": "동심원 후면·4개 타공 구획·하부 곡선 필터를 세탁기와 구분했다. 물통 손잡이와 한글 조작부, 문 안쪽 래치·나사 및 금속/고무/유리 재질을 보완했다.",
+    "remaining_differences": [
+      "공식 사진의 스튜디오 조명·카메라와 완전 정합되지 않아 도장 색조와 유리 반사·굴절/투과 대비가 다름",
+      "측후면 프레스 홈과 후면 커버·배관·힌지의 세부 형상이 단순화됨",
+      "동심원과 4개 타공 구획은 반영했으나 허브의 깊이·프레스 경계 세부가 다름",
+      "내측 손잡이 홈의 몰딩 단면과 공식 열린 사진의 자세는 근사값",
+      "실제 피벗·최대각·손잡이 돌출·회전 전체 경로·키트 장착 치수 미확인; 외관 점수와 무관하게 설치 판정 보류"
+    ],
+    "evidence_images": [
+      {
+        "path": "models/lg/laundry/RD20ENER/references/gallery/01.jpg",
+        "sha256": "afb8ddad237863e584d6770885e9fb25dcce6cb94b3fc6a52377b96881d4373e"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/qa/closed-front.png",
+        "sha256": "ef31cfdbd24ccdcabe982c89323399cf40d740bb73ad37a9faf1a234afef8aa8"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/references/gallery/02.jpg",
+        "sha256": "e96899d966992ca519b561ce612c054547a685e5e4d7aeb5049f21b5d7fb945d"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/qa/closed-threequarter.png",
+        "sha256": "fac0ee9fac17060acdea8c56d4d27edf1d1c5980d898230ca1d0129bdfb2cf8e"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/references/gallery/07.jpg",
+        "sha256": "1f3fee4005ecd785c415a82414ba0104f7ddab26948c3fcd57795b40cfaf2b8b"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/qa/closed-side.png",
+        "sha256": "2ba3b88ec1b060d948b7ead8b77de8843b49ce3f0c0fe2bf8322a8fb74dac481"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+        "sha256": "442955415b41cc241bcac456aeb728f0d799619325ea7dd3389917186a6faa97"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/qa/open-front.png",
+        "sha256": "46df210b86e3d42c21b7958496b83a43089176072a3a965f912ae8d014455b1c"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/references/gallery/11.jpg",
+        "sha256": "9de4ea5ff3a119efe04c34700f026e74024b0d65ab4c805370ea62120b953663",
+        "crop": [
+          82,
+          336,
+          916,
+          510
+        ]
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/qa/control-panel.png",
+        "sha256": "7a532930451b5f4cfe4ee67acf04a25fec0fa69f8e0ca7a5c78c5cc91eacd4b5",
+        "crop": null
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/qa/drum-detail.png",
+        "sha256": "595e1faa6e4cb327795277c11dd0f0ce1e34e0fe3c7ae744efe234a8c0a8f00d"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/qa/door-inner-detail.png",
+        "sha256": "0e86624946f12a73d8780269033530caeeea31f6592ed8aa2df0cfed0ce8dfc8"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/qa/latch-detail.png",
+        "sha256": "e0c554274aafa1949a4b14e9cb907e0213a768a708442dc6969715570c359e11"
+      }
+    ],
+    "comparison": "docs\\laundry\\visual\\RD20ENER-comparison.jpg",
+    "appearance_revision": "r2",
+    "approval_scope": "공식 사진 기반 외관 정성 검수만. 제조사 승인/실제 설치 승인 아님",
+    "assessment_file": "docs\\laundry\\appearance-r2-assessments.json",
+    "assessment_sha256": "727f30d8caad7e199355d670808907d8fb63fb30512764941a55f974bcc5c3b3",
+    "details_comparison": "docs\\laundry\\visual\\RD20ENER-details.jpg",
+    "asset_sha256": {
+      "closed": "9835e8eefa7056f46439db69e5a0ceda561363a84b665b10d88d948146c07790",
+      "interactive": "9c310e9fc262d74d5244a016aed64f5d244d9f7e86393b61bf0b821a91f1d191",
+      "open": "cf89b332cbc9e47c21f2a2a31d764a3c51de7db5ff3c6fb672193b9bcb030638"
+    }
+  }
+]

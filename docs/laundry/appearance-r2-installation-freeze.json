@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "official_dimensions_installation_rules_unchanged": true,
+  "combination_table_unchanged": true,
+  "formal_judgment_functions_unchanged": true,
+  "new_actual_mechanical_values_supplied": false,
+  "unknowns_still_block_fit": true,
+  "cosmetic_preview_changes": [
+    "door center photo correction to550mm",
+    "rim enclosure radii303mm washer/300mm dryer",
+    "shader/texture/finish photo calibration"
+  ],
+  "contracts": [
+    {
+      "path": "models/lg/laundry/FX25EAR/metadata/contract.json",
+      "official_and_installation_fields_unchanged": true
+    },
+    {
+      "path": "models/lg/laundry/FX25GAR/metadata/contract.json",
+      "official_and_installation_fields_unchanged": true
+    },
+    {
+      "path": "models/lg/laundry/RD20ENER/metadata/contract.json",
+      "official_and_installation_fields_unchanged": true
+    }
+  ]
+}

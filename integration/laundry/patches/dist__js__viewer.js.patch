@@ -1,0 +1,117 @@
+--- a/dist/js/viewer.js
++++ b/dist/js/viewer.js
+@@ -12,6 +12,7 @@
+ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+ import { toast } from "./core.js";
+ import { applyDishwasherPose, dishwasherDiagnostics } from "./dishwasher-controls.js";
++import { applyLaundryPose, laundryDiagnostics } from "./laundry-controls.js";
+ import { dressRoom, furnish, shadowShell } from "./room3d.js";
+ 
+ const VERDICT_HEX = { fit: 0x1e7a4f, conditional: 0xc98a00, no_fit: 0xb3261e, unknown: 0x5b6370 };
+@@ -34,7 +35,7 @@
+   const job = modelIndex.then((idx) => {
+     const entry = idx.models?.[sku];
+     if (!entry) return false; // 모델이 없으면 치수 상자로 둔다
+-    return gltf.loadAsync(MODEL_DIR + entry.file).then((g) => { g.scene.userData.dishwasherMotion=entry.dishwasher_motion; templates.set(sku, g.scene); return true; }, () => false);
++    return gltf.loadAsync(MODEL_DIR + entry.file).then((g) => { g.scene.userData.laundryMotion=entry.laundry_motion; g.scene.userData.dishwasherMotion=entry.dishwasher_motion; templates.set(sku, g.scene); return true; }, () => false);
+   });
+   pending.set(sku, job);
+   return job;
+@@ -264,7 +265,7 @@
+   // 고른 제품·스캔 가구를 살짝 띄워 커서를 따라오게 하고, 다시 누르면 내려놓는다.
+   const LIFT = 0.12;
+   const heldNodes = (item) => {
+-    if (item.kind === "placement") return products.children.filter((c) => c.userData.placementId === item.id);
++    if (item.kind === "placement") {const anchor=products.children.find(c=>c.userData.placementId===item.id);return products.children.filter(c=>c.userData.placementId===item.id||(anchor?.userData.laundryGroup&&anchor.userData.laundryMode!=="standalone"&&c.userData.laundryGroup===anchor.userData.laundryGroup));}
+     const out = [];
+     model?.traverse((o) => {
+       if (o.userData.objectId === item.id) out.push(o);                                    // Blender 가구 모델
+@@ -276,8 +277,9 @@
+   const rotY = (kind, yaw) => (kind === "placement" ? -(yaw - Math.PI / 2) : -yaw);
+   const placeHeld = () => {
+     if (!held) return;
+-    for (const { node, baseY } of held.nodes) {
+-      node.position.set(held.xz[0], baseY + held.lift, held.xz[1]);
++    for (const { node, baseY, orig } of held.nodes) {
++      const a=held.yaw-held.startYaw, dx=orig.x-held.startXZ[0], dz=orig.z-held.startXZ[1];
++      node.position.set(held.xz[0]+dx*Math.cos(a)-dz*Math.sin(a), baseY + held.lift, held.xz[1]+dx*Math.sin(a)+dz*Math.cos(a));
+       node.rotation.set(0, rotY(held.kind, held.yaw), 0);
+     }
+   };
+@@ -288,6 +290,7 @@
+     placeHeld();
+   }
+ 
++  const laundryStates = new Map();
+   const dishwasherStates = new Map();
+   const productBox = (p, { selected = false, preview = false } = {}) => {
+     const [w, h, d] = p.size_m;
+@@ -308,11 +311,12 @@
+         if (preview || (isFinish && p.hex)) {
+           o.material = o.material.clone();
+           o.userData.ownMaterial = true;
+-          if (isFinish && p.hex) o.material.color.set(p.hex);
++          if (isFinish && p.hex && !m.userData.laundryMotion) o.material.color.set(p.hex); // Laundry uses its SKU GLB calibrated PBR finish.
+           if (preview) Object.assign(o.material, { transparent: true, opacity: 0.5, depthWrite: false });
+         }
+       });
+-      applyDishwasherPose(m,dishwasherStates.get(p.placement_id)||p.dishwasher_state||{});
++      if(m.userData.laundryMotion) applyLaundryPose(m,laundryStates.get(p.placement_id)||p.laundry_state||{});
++      else applyDishwasherPose(m,dishwasherStates.get(p.placement_id)||p.dishwasher_state||{});
+       g.add(m);
+     } else {
+       if (p.sku) requestModel(p.sku);
+@@ -343,9 +347,10 @@
+     plate.position.y = 0.006;
+     plate.userData.verdictPlate = true;
+     g.add(plate);
+-    g.position.set(p.center_xz[0], 0, p.center_xz[1]);
++    if(p.laundry_kit_visual){const k=p.laundry_kit_visual;const kit=new THREE.Mesh(new THREE.BoxGeometry(k.width_m,k.thickness_m,k.depth_m),new THREE.MeshBasicMaterial({color:0xb98f49,wireframe:true}));kit.name="KitPreview_Unverified";kit.position.y=.99+k.thickness_m/2;g.add(kit);}
++    g.position.set(p.center_xz[0], p.elevation_m||0, p.center_xz[1]);
+     g.rotation.y = -((p.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
+-    g.userData = { placementId: p.placement_id };
++    g.userData = { placementId: p.placement_id, laundryGroup:p.laundry_group_id, laundryMode:p.laundry_mode };
+     return g;
+   };
+   const clear = (grp) => {
+@@ -410,7 +415,7 @@
+       // 제품 위에서 누르면 카메라 회전을 멈추고 끌기
+       ctl.enabled = false;
+       const g = products.children.find((c) => c.userData.placementId === hit.id);
+-      dragging = { id: hit.id, start: down.p, orig: g ? [g.position.x, g.position.z] : down.p, group: g, moved: false };
++      dragging = { nodes:heldNodes({kind:"placement",id:hit.id}).map(n=>({node:n,orig:n.position.clone()})), id: hit.id, start: down.p, orig: g ? [g.position.x, g.position.z] : down.p, group: g, moved: false };
+       renderer.domElement.setPointerCapture?.(e.pointerId);
+     }
+   };
+@@ -437,7 +442,7 @@
+       const c = [dragging.orig[0] + p[0] - dragging.start[0], dragging.orig[1] + p[1] - dragging.start[1]];
+       if (!dragging.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) dragging.moved = true;
+       if (dragging.moved) {
+-        dragging.group?.position.set(c[0], 0, c[1]);
++        for(const {node,orig} of dragging.nodes)node.position.set(orig.x+c[0]-dragging.orig[0],orig.y,orig.z+c[1]-dragging.orig[1]);
+         handlers.onDragMove?.(dragging.id, c);
+       }
+       return;
+@@ -520,7 +525,13 @@
+       const root=products.children.find(o=>o.userData.placementId===id);
+       return root?dishwasherDiagnostics(root):null;
+     },
++    setLaundryState(id,state) {
++      laundryStates.set(id,structuredClone(state));const saved=last.list.find(p=>p.placement_id===id);if(saved)saved.laundry_state=structuredClone(state);
++      const root=products.children.find(o=>o.userData.placementId===id);const model=root?.children.find(c=>c.userData.laundryMotion);return model?applyLaundryPose(model,state):false;
++    },
++    laundryDiagnostics(id){const root=products.children.find(o=>o.userData.placementId===id);const model=root?.children.find(c=>c.userData.laundryMotion);return model?{...laundryDiagnostics(model),position_m:root.position.toArray(),group:root.userData.laundryGroup}:null;},
+     setPlacements(list, selectedId) {
++      for(const p of list)if(p.laundry_state)laundryStates.set(p.placement_id,structuredClone(p.laundry_state));
+       for(const p of list)if(p.dishwasher_state)dishwasherStates.set(p.placement_id,structuredClone(p.dishwasher_state));
+       last = { ...last, list, selectedId };
+       if (dragging || (held?.kind === "placement" && !held.dropping)) return;
+@@ -571,7 +582,7 @@
+       api.cancelHold();
+       const nodes = heldNodes(item);
+       if (!nodes.length) return false;
+-      held = { ...item, nodes: nodes.map((n) => ({ node: n, baseY: n.position.y, orig: n.position.clone(), rot: n.rotation.y })),
++      held = { ...item, startYaw:item.yaw, startXZ:[...item.xz], nodes: nodes.map((n) => ({ node: n, baseY: n.position.y, orig: n.position.clone(), rot: n.rotation.y })),
+         lift: 0, dropping: false, grab: grabPoint ? [item.xz[0] - grabPoint[0], item.xz[1] - grabPoint[1]] : [0, 0] };
+       if (grid) grid.visible = true;
+       return true;
