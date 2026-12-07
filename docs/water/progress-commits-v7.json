@@ -1,0 +1,56 @@
+{
+  "branch": "jiyeonson",
+  "implementation_commit": "bbbbab667285397ec4e8820c1c5b050d560bd109",
+  "checkpoint_type": "integration fixes; no visual family accepted",
+  "sku_scope": [
+    "WD323ACB",
+    "WD323AWB",
+    "WD325AHB",
+    "WD325AS",
+    "WD520ACB",
+    "WD520AWB",
+    "WD520MC",
+    "WD520MH",
+    "WD520VCT",
+    "WD520VHT",
+    "WD522MC",
+    "WD522MH",
+    "WD522MN",
+    "WD523VCT",
+    "WD523VHT",
+    "WD525ACB",
+    "WD525AGB",
+    "WD525AHB",
+    "WD525AS",
+    "WD723RH",
+    "WS511SH",
+    "WS513SH",
+    "WU523ACB",
+    "WU523AWB",
+    "WU823AS",
+    "WU923ABB",
+    "WU923ACB",
+    "WU923ANB",
+    "WU923AS",
+    "WU923AWB"
+  ],
+  "completed": [
+    "30 existing native/GLB assets preserved",
+    "surface support and elevation input",
+    "desktop outlet motion without built-in pivot",
+    "contract-driven rotation controls",
+    "web and source ZIP separation"
+  ],
+  "unverified": [
+    "30 visual scores",
+    "actual development browser UI",
+    "complete SKU installation facts",
+    "physical installation"
+  ],
+  "next": [
+    "matched official photo scoring and evidence-based geometry corrections",
+    "actual editor UI verification when accessible",
+    "mandatory component and route evidence gaps"
+  ],
+  "production_deployed": false
+}

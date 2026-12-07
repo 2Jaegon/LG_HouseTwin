@@ -34,3 +34,7 @@ GLB m / +Y up / +Z front. 빌트인은 상부 기준점과 LowerAssembly 오프�
 inventory-v7.json 및 PROGRESS-v7.md: SKU별 작업 구분. geometry family는 검증된 고유 형상 수가 아닌 후보 분류다. final-glb-representatives-v7.json: 실제 GLB 입력으로 생성한 5종 방향별 렌더. 점수는 미검수 항목이 있어 null 유지. dimension-audit.json과 공식 출처는 치수 기준점을 별도로 기록한다. WD325AS의 419/460mm는 본체/전체 기준이고 AHB에는 근거 없이 상속하지 않는다.
 
 surface-tests-v7.json 및 기존 자동 검사: 코드 동작 검증. browser-qa-v7.json: 접속 차단. 실물 검증 없음. 공간 적합은 검사한 항목 범위이며 공사 허용만으로 적합으로 승격하지 않는다. 모델별 호스·필수 외장품·정비 치수 등 근거가 없는 값은 계속 확인 필요다.
+
+## v7 confirmed code fixes
+
+DesktopOutletPivot now moves without requiring a built-in WaterHeadPivot. Desktop instance isolation and saved-pose restoration are tested using the actual desktop node layout. Unrelated appliance groups remain untouched. Rotation controls use each contract motion range rather than two hard-coded SKU names. Surface selection is currently manual entry of the actual surface ID and measured boundaries; scene-object picking is not implemented or claimed. Packaged backend loads catalog/water-purifiers when native source folders are absent.

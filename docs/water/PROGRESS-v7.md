@@ -38,3 +38,64 @@
 브라우저: 개발 서버 실행 후 127.0.0.1과 localhost 접속 모두 ERR_CONNECTION_TIMED_OUT. UI 검수 0/30.
 대표 최종 GLB 렌더: WD522MC, WU523ACB, WU923ACB, WS511SH, WD325AS. 원본 재생성이 아닌 읽기 전용 검수.
 설치 규칙 엔진 자동 검사와 SKU별 공식 설치 조건 완전 검증은 구분한다. 공식 조건 완전 검증 0/30.
+
+## Local commit checkpoint
+
+```json
+{
+  "branch": "jiyeonson",
+  "implementation_commit": "bbbbab667285397ec4e8820c1c5b050d560bd109",
+  "checkpoint_type": "integration fixes; no visual family accepted",
+  "sku_scope": [
+    "WD323ACB",
+    "WD323AWB",
+    "WD325AHB",
+    "WD325AS",
+    "WD520ACB",
+    "WD520AWB",
+    "WD520MC",
+    "WD520MH",
+    "WD520VCT",
+    "WD520VHT",
+    "WD522MC",
+    "WD522MH",
+    "WD522MN",
+    "WD523VCT",
+    "WD523VHT",
+    "WD525ACB",
+    "WD525AGB",
+    "WD525AHB",
+    "WD525AS",
+    "WD723RH",
+    "WS511SH",
+    "WS513SH",
+    "WU523ACB",
+    "WU523AWB",
+    "WU823AS",
+    "WU923ABB",
+    "WU923ACB",
+    "WU923ANB",
+    "WU923AS",
+    "WU923AWB"
+  ],
+  "completed": [
+    "30 existing native/GLB assets preserved",
+    "surface support and elevation input",
+    "desktop outlet motion without built-in pivot",
+    "contract-driven rotation controls",
+    "web and source ZIP separation"
+  ],
+  "unverified": [
+    "30 visual scores",
+    "actual development browser UI",
+    "complete SKU installation facts",
+    "physical installation"
+  ],
+  "next": [
+    "matched official photo scoring and evidence-based geometry corrections",
+    "actual editor UI verification when accessible",
+    "mandatory component and route evidence gaps"
+  ],
+  "production_deployed": false
+}
+```
