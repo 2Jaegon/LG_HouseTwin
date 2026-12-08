@@ -845,7 +845,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         자리를 못 찾았거나 어림한 도면이면 3D는 스캔 그대로 두고, 못 찾았을 때만 길이가 비슷한 벽끼리 맞춘다.
         """
         from recommender.plandiff import reconcile
-        from recommender.planfit import calibrate_scan_objects, plan_structure
+        from recommender.planfit import calibrate_scan_objects, plan_structure, scan_beams
         from worker.orient import clear_side_walls, fix_wall_facing_fixtures
         from worker.outline import floor_outline
         from worker.plan_place import scan_faces
@@ -854,7 +854,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
 
         pid = p["project_id"]
         self._keep_base(pid)
-        room = self._from_base(self._scan_base(pid), room, drop=fp.get("objects") or (), calibrated=fp.get("calibrated"))
+        room = scan = self._from_base(self._scan_base(pid), room, drop=fp.get("objects") or (), calibrated=fp.get("calibrated"))
         dims = fp.get("scale_from") == "dimensions"
         changed, added, diffs, plan_objects, calibrated = [], [], [], [], {}
         if pl.found:
@@ -881,7 +881,9 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             # 도면과 스캔이 다를 때 (지예, 2026-12-07): 벽은 도면 그대로, 스캔에서 뚫린 곳만 도면 벽에 트인 곳으로 낸다.
             # 트인 곳은 벽 끝까지 갈 수 있어 문·창 자리 바로잡기(tidy_openings) 뒤에 낸다
             fixed_up = reconcile(faces.walls, room.walls, room.openings, floors)
-            room = room.model_copy(update={"walls": fixed_up.walls, "openings": fixed_up.openings})
+            # 보: 도면은 그리지 않는다. 스캔이 통로 위에 잰 윗벽은 도면 통로 위 천장 밑에 보로 남긴다 (벽은 세우지 않는다, 지예 2026-12-08)
+            beams = scan_beams(scan.walls, scan.openings, fixed_up.walls, ceiling_m=heights[len(heights) // 2])
+            room = room.model_copy(update={"walls": fixed_up.walls, "openings": fixed_up.openings, "beams": beams or None})
             diffs = fixed_up.diffs
             self._remap_walls(p, wall_map)
             fp = {**fp, "wall_map": {**(fp.get("wall_map") or {}), **wall_map}}  # 도면을 빼면 거꾸로 돌려놓는다
