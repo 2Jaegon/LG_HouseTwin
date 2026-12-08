@@ -329,3 +329,22 @@ test("세운 벽은 벽처럼 막고, 거기에 단 문으로는 지나간다", 
   assert.ok(step([1, 1.5], [2, 0], w)[0] > 3, "문을 지나 건너편으로");
   for (const y of [1.25, 1.75]) assert.ok(step([1, y], [2, 0], w)[0] > 2.5, `문에 조금 비껴도 문틀을 타고 지나간다 (y=${y})`);
 });
+
+test("스캔 바닥이 깔린 곳은 벽이 한 바퀴 닫지 못해도 걸어 들어간다 (우리 집: 주방에서 트인 통로를 지나 벽을 다 못 찍은 거실로)", () => {
+  // 주방(x 4 ~ 8)은 벽이 한 바퀴 닫혔고, 거실(x 0 ~ 4)은 벽 둘만 찍혔다. 사이 벽 w4는 y 0 ~ 2가 통로. 스캔 바닥은 둘 다 덮는다
+  const wall = (id, s, e) => ({ wall_id: id, start: s, end: e, thickness_m: 0.1 });
+  const home = {
+    walls: [wall("w1", [4, 0], [8, 0]), wall("w2", [8, 0], [8, 4]), wall("w3", [8, 4], [4, 4]), wall("w4", [4, 4], [4, 0]),
+      wall("w5", [0, 4], [4, 4]), wall("w6", [0, 4], [0, 1])],
+    openings: [{ opening_id: "op1", type: "opening", wall_id: "w4", offset_m: 2, width_m: 2, height_m: 2.12, sill_m: 0 }],
+    objects: [],
+    floors: [[[0, 0], [8, 0], [8, 4], [0, 4]]],
+  };
+  const world = buildWorld(home);
+  assert.equal(isBlocked([6, 1], world), false); // 주방
+  assert.equal(isBlocked([4, 1], world), false); // 통로 한가운데
+  assert.equal(isBlocked([2, 1], world), false); // 거실: 벽 테두리 밖이지만 스캔 바닥 안
+  assert.equal(isBlocked([4, 3], world), true);  // 통로 옆 막힌 벽
+  assert.equal(isBlocked([2, -1], world), true); // 스캔 바닥 밖
+  assert.equal(isBlocked([2, 1], buildWorld({ ...home, floors: null })), true); // 스캔 바닥이 없으면 전처럼 벽 테두리 안만
+});

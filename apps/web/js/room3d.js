@@ -566,6 +566,10 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
       fitBaseboard(o);
       add.push(bb);
       extra.push(bb);
+    } else if (kind === "beam") { // 보: 벽과 같은 칠, 걸레받이 없음
+      const old = o.material;
+      if (finishes.wall) { o.material = finishMaterial(finishes.wall, old.color, s.x, s.y); old.dispose(); }
+      else old.roughness = 0.92;
     } else if (kind === "window" || kind === "door") {
       openings.push(o);
     } else if (kind === "opening") {

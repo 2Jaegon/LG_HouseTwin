@@ -512,6 +512,72 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
     return walls, openings, added, kept, wall_map, labels, objects
 
 
+BEAM_MIN_DROP_M = 0.15  # 통로 윗선이 천장에서 이만큼은 내려와 있어야 스캔이 보를 잰 것이다
+BEAM_REACH_M = 0.6      # 통로 끝에서 이 안쪽의 도면 벽까지 보를 잇는다 (문·창 자리 바로잡기 MAX_SHIFT_M과 같은 거리)
+BEAM_MIN_LEN_M = 0.3
+
+
+def scan_beams(scan_walls, scan_openings, walls, ceiling_m: float):
+    """스캔이 잰 보를 도면 집에 얹는다. 순수 계산. walls = 스캔 좌표로 옮긴 도면 벽 (합친 집의 벽).
+
+    도면은 보를 그리지 않는다: 스캔 벽의 바닥부터 트인 통로 위에 벽이 BEAM_MIN_DROP_M 넘게 남아 있고, 그 자리에 도면 벽이 없으면
+    (도면에서는 그냥 통로) 그 윗벽만 보로 남긴다. 밑면은 스캔 통로 윗선, 윗면은 천장, 두께는 스캔 벽 두께.
+    길이는 도면 통로에 맞춘다: 통로 끝에서 BEAM_REACH_M 안에 있는 도면 벽(이어진 벽의 끝, 가로지르는 벽의 면)까지 늘이거나 줄이고,
+    이어진 도면 벽이 있으면 그 벽과 한 줄에 놓는다. 가까운 도면 벽이 없는 끝은 스캔 자리 그대로.
+    도면에 벽이 있는 자리의 통로는 그 도면 벽의 트인 곳으로 들어가 윗벽이 벽과 함께 그려지므로 보를 달지 않는다."""
+    from core.models import Beam
+
+    by = {w.wall_id: w for w in scan_walls}
+    out = []
+    for so in scan_openings:
+        sw = by.get(so.wall_id)
+        bottom = so.sill_m + so.height_m
+        if sw is None or so.type != "opening" or so.sill_m > SILL_OPEN_M:
+            continue
+        if min(sw.scanned.height_m, ceiling_m) - bottom < BEAM_MIN_DROP_M:
+            continue
+        (ox, oy), (ux, uy) = sw.start, _dir(sw)
+        a, b = so.offset_m, so.offset_m + so.width_m
+        mid = (a + b) / 2
+        along, across = [], []  # 통로 줄 위에서 도면 벽이 막는 구간: 이어진 벽 (시작, 끝, 벽), 가로지르는 벽 (앞면, 뒷면)
+        for w in walls:
+            wx, wy = _dir(w)
+            half = (w.thickness_m or DEFAULT_THICK_M) / 2
+            (t0, v0), (t1, v1) = (((p[0] - ox) * ux + (p[1] - oy) * uy, -(p[0] - ox) * uy + (p[1] - oy) * ux) for p in (w.start, w.end))
+            if abs(ux * wy - uy * wx) <= SNAP_SIN * 2:
+                if abs((v0 + v1) / 2) <= half + HOST_M:
+                    along.append((min(t0, t1), max(t0, t1), w))
+            elif min(v0, v1) - half <= 0 <= max(v0, v1) + half and abs(v1 - v0) > 1e-9:
+                t = t0 + (t1 - t0) * (0 - v0) / (v1 - v0)
+                across.append((t - half, t + half))
+        if any(s0 <= mid <= s1 for s0, s1, _ in along):
+            continue
+        stops = [(s0, s1) for s0, s1, _ in along] + across
+        before = max((s1 for _, s1 in stops if s1 <= mid), default=None)
+        after = min((s0 for s0, _ in stops if s0 >= mid), default=None)
+        if before is not None and before >= a - BEAM_REACH_M:
+            a = before
+        if after is not None and after <= b + BEAM_REACH_M:
+            b = after
+        if b - a < BEAM_MIN_LEN_M:
+            continue
+        p, q = (ox + ux * a, oy + uy * a), (ox + ux * b, oy + uy * b)
+        for s0, s1, w in along:  # 이어진 도면 벽이 있으면 그 벽 끝에서 그 벽 방향 그대로 뻗는다 (벽과 보가 한 줄)
+            if abs(s1 - a) < 1e-6 or abs(s0 - b) < 1e-6:
+                wx, wy = _dir(w)
+                k = 1 if wx * ux + wy * uy > 0 else -1
+                near = min((w.start, w.end), key=lambda e: math.dist(e, p if abs(s1 - a) < 1e-6 else q))
+                if abs(s1 - a) < 1e-6:
+                    p, q = near, (near[0] + k * wx * (b - a), near[1] + k * wy * (b - a))
+                else:
+                    p, q = (near[0] - k * wx * (b - a), near[1] - k * wy * (b - a)), near
+                break
+        rnd = lambda e: (round(e[0], 4), round(e[1], 4))
+        out.append(Beam(beam_id=f"b{len(out) + 1}", start=rnd(p), end=rnd(q), thickness_m=sw.thickness_m or DEFAULT_THICK_M,
+                        bottom_m=round(bottom, 4), top_m=round(ceiling_m, 4)))
+    return out
+
+
 WALL_SNAP_KINDS = frozenset({
     "storage", "refrigerator", "stove", "oven", "dishwasher", "washer",
     "washer_dryer", "sink", "toilet", "bathtub", "tvstand", "shelf", "dresser",

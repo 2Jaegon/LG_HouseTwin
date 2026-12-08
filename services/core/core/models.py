@@ -61,6 +61,16 @@ class Opening(_Strict):
     operation: Literal["swing", "sliding"] = "swing"
 
 
+class Beam(_Strict):
+    """보: 통로 위에 천장에서 내려온 벽. 스캔이 잰 것을 도면 집에 얹을 때만 쓴다 (도면은 보를 그리지 않는다). 밑으로 지나다닌다"""
+    beam_id: str
+    start: Point2
+    end: Point2
+    thickness_m: float
+    bottom_m: float  # 바닥에서 보 밑면까지
+    top_m: float     # 바닥에서 보 윗면(천장)까지
+
+
 class BBox(_Strict):
     w: float
     h: float
@@ -90,6 +100,7 @@ class Room(_Strict):
     labels: list[RoomLabel] = Field(default_factory=list)  # 방 이름 글자: 도면에 적힌 이름, 스캔 구역 이름
     floor: Optional[list[Point2]] = None  # 스캔 바닥 테두리 (m). 바닥이 여럿이면 가장 넓은 것
     floors: Optional[list[list[Point2]]] = None  # 방마다 따로인 스캔 바닥 테두리 전부 (m). 바닥은 이 모양들을 따른다
+    beams: Optional[list[Beam]] = None  # 스캔이 잰 보 (도면과 합친 집에서 도면 통로 위에 단다). 벽이 아니다
     turned_deg: Optional[float] = None  # 스캔을 벽 방향에 맞추려고 집 전체를 돌린 각도(°, 평면 x→y 쪽이 +). 안 돌렸으면 없음
 
     def wall(self, wall_id: str) -> Wall:

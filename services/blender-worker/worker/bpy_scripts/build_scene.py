@@ -330,6 +330,9 @@ def build(job):
                 box(f"{n}_top", top_c, (w_, 0.004, t_), b["yaw"], wall_top(b["color"]), coll)
         wall_obs[n] = ob
 
+    for b in (b for b in boxes if b["kind"] == "beam"):  # 보: 천장 밑에 뜬 상자 (밑은 통로)
+        box(b["name"], gl_to_bl(b["center"]), b["size"], b["yaw"], paint(b["color"]), coll)
+
     def host_wall(o):
         oc = gl_to_bl(o["center"])
         best, bd = None, 1e9

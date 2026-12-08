@@ -91,6 +91,10 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
         boxes.append({"name": w.wall_id, "kind": "wall", "center": [mx, h / 2, mz],
                       "size": [L + g0 + g1, h, w.thickness_m or 0.1], "yaw": math.atan2(dz, dx),
                       "color": (state.get("wall_colors") or {}).get(w.wall_id, colors["wall"])})
+    for b in room.beams or []:  # 보: 벽이 아니라 천장 밑에 뜬 상자 (밑은 통로)
+        dx, dz = b.end[0] - b.start[0], b.end[1] - b.start[1]
+        boxes.append({"name": b.beam_id, "kind": "beam", "center": [(b.start[0] + b.end[0]) / 2, (b.bottom_m + b.top_m) / 2, (b.start[1] + b.end[1]) / 2],
+                      "size": [math.hypot(dx, dz), b.top_m - b.bottom_m, b.thickness_m], "yaw": math.atan2(dz, dx), "color": colors["wall"]})
     walls = {w.wall_id: w for w in room.walls}
     for o in room.openings:
         w = walls.get(o.wall_id)
