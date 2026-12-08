@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 
 from worker.tidy import NoRoom
-from worker.wall_edit import edit_openings, edit_walls, log_edit, opening_span
+from worker.wall_edit import edit_openings, edit_walls, log_edit, log_hang, opening_span
 
 MIN_NEW_WALL_M = 0.2
 OUTSIDE_M = 3.0  # 새 벽 끝은 지금 집 테두리에서 이만큼 안
@@ -46,7 +46,8 @@ class WallMixin:
             "walls": [{"id": w.wall_id, "start": list(w.start), "end": list(w.end), "thickness_m": w.thickness_m or 0.1,
                        "height_m": w.scanned.height_m} for w in room.walls],
             "openings": [{"id": o.opening_id, "type": o.type, "wall_id": o.wall_id, "offset_m": o.offset_m, "width_m": o.width_m}
-                         for o in room.openings],            "labels": [{"text": x.text, "at": list(x.at)} for x in room.labels],
+                         for o in room.openings],
+            "labels": [{"text": x.text, "at": list(x.at)} for x in room.labels],
             "image": self._underlay(p, room, frame),
         }
 
@@ -124,6 +125,30 @@ class WallMixin:
         self._rebuild(pid)
         return {"project_id": pid, "removed": remove, "added": added, "openings_added": put_ids,
                 "version": self.get_project(pid)["version"]}
+
+    def set_opening_hang(self, pid: str, opening_id: str, hinge: str, swing: str) -> dict:
+        """문 여는 쪽을 정한다: 경첩(벽 start 쪽·end 쪽·양쪽)과 열리는 쪽(벽 start→end 방향의 왼쪽·오른쪽).
+        스캔 + 도면 집은 도면 좌표로 적어 두었다가 도면을 다시 맞출 때 다시 단다."""
+        from .service import Invalid, NotFound
+
+        room = self._load_room(pid)
+        p = self.get_project(pid)
+        op = next((o for o in room.openings if o.opening_id == opening_id), None)
+        if op is None:
+            raise NotFound(f"문·창 없음: {opening_id}")
+        if op.type != "door" or op.operation != "swing":
+            raise Invalid("여닫이문만 여는 쪽을 바꿀 수 있어요")
+        fixed = room.model_copy(update={"openings": [o.model_copy(update={"hinge": hinge, "swing": swing}) if o is op else o
+                                                    for o in room.openings]})
+        frame = self._drawing_frame(pid, p)
+        if p.get("floorplan") and frame is not None:
+            back = self._inverse(frame)
+            span = tuple(back(q) for q in opening_span(fixed, op))
+            p["floorplan"]["wall_edits"] = log_hang(p["floorplan"].get("wall_edits"), span, hinge, swing)
+        self._save_room(pid, fixed)
+        self._rejudge_all(self.get_room(pid), p)
+        self._save_project(p)
+        return self._rebuild(pid)
 
     @staticmethod
     def _inverse(frame):
