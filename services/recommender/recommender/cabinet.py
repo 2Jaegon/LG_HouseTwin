@@ -128,7 +128,8 @@ def envelope_mm(cab: dict) -> dict:
         top = max(top, FAUCET_H_MM)
     return {"front": front, "top": top}
 MODES = ("new", "existing")
-FINISH_PARTS = {"front": "panel", "body": "panel", "top": "top", "handle": "handle"}
+# accent: 걸레받이 포인트 마감 (예: 오크 걸레받이). 선택값이라 DEFAULT_FINISH에 없고, 없으면 몸통 마감을 쓴다.
+FINISH_PARTS = {"front": "panel", "body": "panel", "top": "top", "handle": "handle", "accent": "panel"}
 DEFAULT_FINISH = {"front": "warmwhite_matte", "body": "warmwhite_matte", "top": "stone_white", "handle": "steel"}
 OUTER_RANGE = {"w": (10, 4000), "h": (10, 3000), "d": (10, 1500)}
 
