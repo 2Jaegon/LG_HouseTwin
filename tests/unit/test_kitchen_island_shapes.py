@@ -1,0 +1,132 @@
+"""실제 다각형·선택 가전·예약 식탁으로 여러 아일랜드 외곽을 만든다."""
+from collections import Counter
+from copy import deepcopy
+import math
+
+import pytest
+
+from core.models import Room
+
+
+def options(polygon,**kw):
+    from core.island_shapes import variant_options
+    return variant_options(polygon,**kw)
+
+
+def test_large_zone_offers_multiple_real_sizes_and_shapes_without_using_home_area_as_kitchen_area():
+    polygon=[[0,0],[8,0],[8,7],[0,7]]
+    got=options(polygon,house_area_m2=66)
+    assert {x["island_shape"] for x in got}=={"rectangle","waterfall","l_return","dining_recess","peninsula"}
+    assert {x["island_variant"] for x in got}=={"compact","standard","generous"}
+    assert max(x["island_size_mm"][0] for x in got)>=3000
+    assert len({tuple(x["island_size_mm"]) for x in got})>=3
+    assert got==options(polygon,house_area_m2=149)
+
+
+def test_equal_area_different_proportions_give_different_size_options_and_shape_filter_is_explicit():
+    narrow=options([[0,0],[12,0],[12,3.5],[0,3.5]])
+    wide=options([[0,0],[7,0],[7,6],[0,6]])
+    assert narrow!=wide
+    assert not any(x["island_shape"]=="l_return" for x in narrow)
+    only=options([[0,0],[8,0],[8,7],[0,7]],shapes=["waterfall"])
+    assert only and all(x["island_shape"]=="waterfall" for x in only)
+
+
+def test_target_growth_changes_storage_instead_of_selected_appliances():
+    from core.kitchen_design import island_program
+    items={"sink":{"w":800,"d":600},"dishwasher":{"w":615,"d":620,"h":880,"sku":"DW"},
+           "cooktop":{"w":780,"d":600,"h":910,"sku":"LG"}}
+    before=deepcopy(items)
+    compact=island_program("mixed",items,shape="rectangle",target_size_mm=[2000,900])
+    generous=island_program("mixed",items,shape="rectangle",target_size_mm=[4200,1200])
+    assert generous["w"]>compact["w"] and generous["w"]>=4200
+    for program in (compact,generous):
+        assert Counter(m["sku"] for m in program["modules"] if m.get("sku"))==Counter(["DW","LG"])
+        assert next(m for m in program["modules"] if m.get("sku")=="DW")["w"]==615
+        assert next(m for m in program["modules"] if m.get("sku")=="LG")["w"]==780
+        assert all(m["w"]<=900 for m in program["modules"] if not m.get("sku") and m["role"]!="sink")
+    assert items==before
+
+
+def test_new_dining_recess_reserves_real_knee_depth_and_individual_seat_width():
+    from core.kitchen_design import island_program
+    got=island_program("storage",{},seating=4,shape="dining_recess",target_size_mm=[3000,1200])
+    assert got["w"]>=4*610 and got["knee_depth_mm"]>=381
+    assert got["seating_clearance_mm"]>=1118 and got["seating"]==4
+
+
+@pytest.fixture
+def island_env(tmp_path):
+    from core.service import Service
+    room=Room.model_validate({"walls":[{"wall_id":"w1","start":[0,0],"end":[8,0],"thickness_m":.1,
+                                       "scanned":{"length_m":8,"height_m":2.7}}],
+                              "floor":[[0,0],[8,0],[8,7],[0,7]]})
+    return Service(storage=tmp_path/"st"),room,{"scene_state":{"placements":[]}},("w1",{"finishes":{"countertops":[]}})
+
+
+def build(env,shape="rectangle",size=(2400,1000),**kw):
+    from core.kitchen_island import build as generate
+    service,room,project,wall_plan=env
+    apps=kw.pop("apps",{})
+    spec={"island_function":"storage","island_shape":shape,"island_variant":"standard","island_size_mm":list(size),
+          "scope":"kitchen","zone_id":"z","area":[room.floor],**kw}
+    return generate(service,room,project,spec,apps,wall_plan)
+
+
+@pytest.mark.parametrize("shape",["rectangle","waterfall","l_return","dining_recess"])
+def test_build_generates_actual_shape_geometry_and_reports_actual_outer_size(island_env,shape):
+    result=build(island_env,shape,size=(3000,1800) if shape=="l_return" else (3000,1100),island_seating=2 if shape=="dining_recess" else 0)
+    assert result is not None
+    assert result["shape"]==shape and result["variant"]=="standard"
+    assert result["actual_size_mm"][0]>=3000
+    placed=[x for x in island_env[2]["scene_state"]["placements"] if x.get("cab")]
+    assert placed and all(x["cab"]["parts"].get("island") for x in placed)
+    assert result["outline_m"]
+    if shape=="waterfall":
+        parts=[p for x in placed for p in x["cab"].get("worktop_extension_parts",[]) if p["name"].startswith("waterfall")]
+        assert len(parts)==2 and all(p["box"][1]==0 and p["box"][4]>=880 for p in parts)
+    elif shape=="l_return":
+        assert len({round(x["yaw_rad"]%math.pi,3) for x in placed})>=2
+        from core.kitchen_area import poly_area
+        xs,zs=zip(*result["outline_m"])
+        assert poly_area(result["outline_m"])<(max(xs)-min(xs))*(max(zs)-min(zs))*.9
+    elif shape=="dining_recess":
+        assert len(result["seating_bays"])==2
+        assert all(b["depth_mm"]>=381 and b["width_mm"]>=610 and b["clear_height_mm"]>=686 for b in result["seating_bays"])
+
+
+def test_generous_variant_is_physically_larger_than_compact(island_env):
+    service,room,_,wall_plan=island_env
+    a=(service,room,{"scene_state":{"placements":[]}},wall_plan)
+    b=(service,room,{"scene_state":{"placements":[]}},wall_plan)
+    small=build(a,size=(1500,700),island_variant="compact")
+    large=build(b,size=(3300,1200),island_variant="generous")
+    assert small and large
+    assert large["actual_size_mm"][0]>small["actual_size_mm"][0]+1500
+    assert large["actual_size_mm"][1]>small["actual_size_mm"][1]+300
+
+
+def test_reserved_separate_table_and_pullout_space_are_never_occupied(island_env):
+    service,room,project,wall_plan=island_env
+    before=deepcopy(project)
+    reserved={"table_polygon_m":[[0,0],[8,0],[8,7],[0,7]],"clearance_polygons_m":[]}
+    assert build(island_env,dining_reservation=reserved) is None
+    assert project==before
+
+
+def test_peninsula_shape_without_a_real_connection_is_rejected(island_env):
+    assert build(island_env,"peninsula") is None
+
+
+def test_cooktop_and_dishwasher_models_keep_dimensions_and_working_aisle(island_env):
+    service,room,project,wall_plan=island_env
+    apps={"dishwasher":{"sku":"DUE5BGL2E"},"cooktop":{"sku":"BEI3HRBLE"}}
+    result=build(island_env,"rectangle",size=(4200,1100),island_function="mixed",apps=apps)
+    assert result is not None
+    products=[x for x in project["scene_state"]["placements"] if x.get("in_cab")]
+    assert Counter(x["sku"] for x in products)==Counter(["DUE5BGL2E","BEI3HRBLE"])
+    for product in products:
+        dims=service.catalog.get(product["sku"]).product_dims_mm
+        assert product["size_m"]==[getattr(dims,a)/1000 for a in "whd"]
+    assert result["aisle_mm"]>=1190
+    assert all(x.get("utility_moved") for x in products if x["sku"]=="DUE5BGL2E")
