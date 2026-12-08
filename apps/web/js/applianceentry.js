@@ -51,13 +51,14 @@ export function planningEntryStart(start={}) {
 }
 
 /** 모든 맞춤가구 진입의 공통 문. 선택 취소/실패 동안 기존 편집기를 유지한다. */
-export function createApplianceEntry({getSelection,choose,enter,onError=()=>{}}) {
+export function createApplianceEntry({getSelection,choose,enter,prepare=null,onError=()=>{}}) {
   let pending=null;
   return (start={})=>{
     if(pending)return pending;
     let finish;
     const task=new Promise(resolve=>{finish=resolve;});pending=task;
     (async()=>{
+      if(prepare)await prepare();
       const current=getSelection(),seeded=mergeApplianceSeeds(current.skus,applianceSeeds(start));
       if(!hasConfirmedAppliances(current)||JSON.stringify(seeded)!==JSON.stringify(current.skus)){
         const selected=await choose({...current,skus:seeded});

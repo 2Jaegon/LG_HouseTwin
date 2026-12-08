@@ -1045,7 +1045,7 @@ export async function customer(pid) {
     }, start);
     syncUndo();
   };
-  const guardedRun=createApplianceEntry({getSelection:currentAppliances,choose:chooseDesignAppliances,enter:openSelectedRun,onError:e=>toast(e.message,true)});
+  const guardedRun=createApplianceEntry({prepare:async()=>{if(!project||!room||!homeInfo)await refresh();},getSelection:currentAppliances,choose:chooseDesignAppliances,enter:openSelectedRun,onError:e=>toast(e.message,true)});
   const openRun=(start={})=>{
     // 기존 제품을 감싸는 진입에서도 같은 모델의 선택 여부를 확인한다.
     if(start.anchor_app){const app=(realState||project.scene_state).placements.find(p=>p.placement_id===start.anchor_app);if(app?.sku)start={...start,rows:{...start.rows,base:(start.rows?.base||[]).map(m=>m.app?.id===start.anchor_app?{...m,app:{...m.app,sku:app.sku}}:m)}};}
@@ -4136,6 +4136,7 @@ export async function customer(pid) {
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
     [project, room, zones, ROOMS, homeInfo] = got;
+    if(!appliancePickPromise)renderDecorLib();
     viewer.setTurn(viewTurnDeg(project, room)); // 스캔 + 도면 집: 3D 첫 시점도 올린 도면 방향으로
     viewer.setHomeMarks(homeMarks(homeInfo));
     // 창은 한 번에 하나만 (지예 고객 점검, 2026-12-04): 도면 맞추기 → 우리 집 질문 → 둘러보기 안내 차례로

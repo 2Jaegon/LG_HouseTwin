@@ -1430,6 +1430,10 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .appliance-picker header p, .appliance-picker .hint-sm { font-size: 12px; color: var(--muted); }
 .appliance-picker .pfl-list { max-height: 360px; overflow-y: auto; overscroll-behavior: contain; }
 .appliance-picker .pfl-list li { gap: 8px; }
+.appliance-picker [data-ap-add] { flex-shrink: 0; white-space: nowrap; }
+.appliance-picker .pfl-picked li { flex-wrap: wrap; }
+.appliance-picker .pfl-picked li > span { flex-basis: 100%; }
+@media (min-width: 901px) { .studio:not(.app).appliance-picking { grid-template-columns: 390px minmax(0, 1fr); } }
 .appliance-picker .pfl-picked input { width: 62px; }
 .appliance-picker > .re-acts { position: sticky; bottom: 0; padding: 12px 0 2px; background: var(--sheet); border-top: 1px solid var(--line); }
 /* 3D 오른쪽에 붙인 패널 (3D를 덮지 않고 3D 폭만 줄인다): 고른 벽이 왼쪽 3D 가운데에 온다. 접으면 얇은 띠만 남는다 */
