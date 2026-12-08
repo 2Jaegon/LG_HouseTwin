@@ -6,7 +6,7 @@ import math
 from .kitchen_area import foot, room_outlines, near_or_in
 
 
-def island_program(function, items, seating=0):
+def island_program(function, items, seating=0, *, target_size_mm=None,shape=None,variant=None):
     """가전장 폭은 공식 치수 그대로, 작업·내려놓기 모듈만 더한다 (mm)."""
     def storage(role,width):
         return {"role":role,"w":width,"d":600,"preset":"base_drawer3","h":910}
@@ -19,14 +19,25 @@ def island_program(function, items, seating=0):
     if function in ("cooktop","mixed") and items.get("cooktop"):
         modules.append({"role":"cooktop","preset":"bay_cooktop",**items["cooktop"]})
     modules.append(storage("landing",300))
-    needed=seating*600-sum(m["w"] for m in modules)
+    explicit=shape is not None or target_size_mm is not None
+    if shape=="dining_recess" and not seating:
+        seating=2  # 형태를 직접 고른 경우의 표시용 기본값. 실측/사진에서 읽은 수가 아니다.
+    seat_width=610 if explicit else 600
+    desired=max(seating*seat_width,(target_size_mm or [0,0])[0])
+    needed=desired-sum(m["w"] for m in modules)
     if needed>0:
         from recommender.assembly import split_width
         i=next(i for i,m in enumerate(modules) if m["role"]=="prep")
         modules[i:i+1]=[storage("prep",w) for w in split_width(modules[i]["w"]+needed)]
-    d=max(600,max(m["d"] for m in modules))+(300 if seating else 0)
+    body_depth=max(600,max(m["d"] for m in modules))
+    knee=381 if explicit else 300
+    d=body_depth+((68+knee) if explicit and seating else 300 if seating else 68 if explicit else 0)
+    if target_size_mm and shape!="l_return":
+        d=max(d,target_size_mm[1])
     return {"function":function,"modules":modules,"w":sum(m["w"] for m in modules),"d":d,
-            "aisle_mm":1000,"seating":seating,"seating_clearance_mm":1100 if seating else 1000}
+            "aisle_mm":1000,"seating":seating,"seating_clearance_mm":(1118 if explicit else 1100) if seating else 1000,
+            "knee_depth_mm":knee if seating else 0,"seat_width_mm":seat_width,
+            "shape":shape,"variant":variant,"return_mm":max(600,(target_size_mm or [0,1500])[1]-d) if shape=="l_return" else 0}
 
 
 def rank_key(installation, movement, aesthetics):
