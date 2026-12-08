@@ -122,3 +122,12 @@ def test_explicit_table_follow_moves_as_a_unit_and_keeps_old_position_if_blocked
     s.p['scene_state']['placements'].append({'placement_id':'block','sku':'decor:storage','center_xz':[4,2],'size_m':[.8,2.5,.8],'base_m':0,'yaw_rad':0})
     s._sync_lights(s.p)
     assert light['center_xz']==[3,2] and light['state']=='blocked'
+
+
+def test_catalog_product_door_space_is_reserved_without_placement_metadata():
+    s=service();prepare(s)
+    s.catalog=SimpleNamespace(get=lambda sku:SimpleNamespace(category='refrigerator',install_type='freestanding',door_swing_mm=700))
+    s.p['scene_state']['placements']=[{'placement_id':'fridge','sku':'FRIDGE','center_xz':[3,2],'size_m':[.8,2,.7],'base_m':0,'yaw_rad':0}]
+    result=s.place_light('p',{'model':'floor1','center_xz':[4.1,2]})
+    assert result['check']['state']=='blocked'
+    assert any('문' in i['label'] for i in result['check']['issues'])
