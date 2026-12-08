@@ -71,3 +71,9 @@ test('확정한 제품의 기존 세트는 바로 열고 새 제품 상세에서
   assert.equal(await open({rows:{base:[{app:{sku:'T'}}]}}),true);
   assert.deepEqual(seed,['F','F','T']);assert.equal(asked,1);assert.equal(entered,2);
 });
+
+test('저장 응답의 순서가 달라도 같은 모델·수량이면 설계로 연결한다',async()=>{
+  let selection={skus:[],confirmed:false},entered=0;
+  const open=entry.createApplianceEntry({getSelection:()=>selection,choose:async()=>{selection={skus:['F','F','D'],confirmed:true};return ['F','D','F'];},enter:()=>entered++});
+  assert.equal(await open(),true);assert.equal(entered,1);
+});
