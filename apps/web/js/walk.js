@@ -74,6 +74,9 @@ export function doorHang(o, p1, p2, centre) {
 
 /** 미닫이문: 도면에 열리는 호 없이 문짝만 그린 문 (room.json operation). 문짝이 벽 줄 안에서 옆으로 비켜나 방으로 열리는 자리가 없다 */
 export const isSliding = (o) => o?.operation === "sliding";
+/** 미닫이 문짝 한 장이 비켜나는 길이: 바라는 만큼(want), 그러나 그쪽(side = 벽 "start"·"end")에 남은 벽(glb.py slide_room)까지만.
+ *  옆 벽보다 더 가면 문짝이 벽 끝을 지나 옆 벽 밖으로 나온다. 옆 벽 길이를 모르는 예전 집은 바라는 만큼 */
+export const slideReach = (o, side, want) => Math.min(want, o?.slide_room?.[side === "end" ? 1 : 0] ?? want);
 export const SLIDE_LAP_M = 0.04, SLIDE_TRACK_M = 0.02; // 닫힌 두 장이 가운데에서 겹치는 길이, 벽 가운데 줄에서 레일까지
 
 /** 닫힌 미닫이 문짝 두 장 (평면 좌표 선분 [[시작, 끝], [시작, 끝]]). 문 양 끝에서 가운데를 조금 넘어 서로 겹치고,

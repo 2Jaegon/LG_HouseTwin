@@ -273,6 +273,17 @@ test("미닫이문은 열리는 자리 없이 문 폭 그대로 지나간다", a
   assert.ok((a[0][0] - 3) * (b[0][0] - 3) < 0 && Math.abs(a[0][0] - 3) < 0.05);
 });
 
+// 2026-12-08: 전실 미닫이(d5)는 옆 벽이 0.36 m뿐인데 문짝이 0.48 m 비켜나 벽 끝을 지나 옆 벽 밖으로 나왔다.
+test("미닫이 문짝은 옆에 벽이 있는 만큼만 비켜난다", async () => {
+  const { slideReach } = await import("../../apps/web/js/walk.js");
+  assert.equal(slideReach({ operation: "sliding", slide_room: [0.36, 0.32] }, "start", 0.48), 0.36);
+  assert.equal(slideReach({ operation: "sliding", slide_room: [0.36, 0.32] }, "end", 0.48), 0.32);
+  assert.equal(slideReach({ operation: "sliding", slide_room: [2, 2] }, "start", 0.48), 0.48, "벽이 넉넉하면 다 열린다");
+  assert.equal(slideReach({ operation: "sliding" }, "end", 0.48), 0.48, "옆 벽 길이를 모르는 예전 집은 그대로");
+  const src = (await import("node:fs")).readFileSync(new URL("../../apps/web/js/room3d.js", import.meta.url), "utf8");
+  assert.ok(/slideReach\(/.test(src), "3D(room3d.js)가 그 길이로 문짝을 민다");
+});
+
 test("우리 집 전실(d5)·드레스룸(d14) 입구는 미닫이라 걸어 보기에 열린 문짝이 없다", async () => {
   const { doorLeaves } = await import("../../apps/web/js/walk.js");
   const fs = await import("node:fs");
