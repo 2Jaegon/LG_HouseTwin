@@ -150,8 +150,9 @@ def test_cabinetry_report_describes_only_actual_caps_and_adjacent_tall_units():
     placements[0]['cab']['ceiling_finish']['state']='need_ceiling'
     placements[1]['cab']['ceiling_finish']['parts']=[]
     runs[0]['cabinets'][1]['s0']=2000
-    missing=cabinetry_report(placements,runs)
+    missing=cabinetry_report(placements,runs,prefer_block=True)
     assert missing['applied']==[]
+    assert any('키큰장 블록' in x for x in missing['changed'])
 
 
 def test_exported_glb_contains_exact_reference_surfaces_and_light_material(tmp_path):

@@ -144,7 +144,14 @@ def test_C_island_reference_on_narrow_home(env):
     rep = r["report"]
     assert any(x.startswith("아일랜드") for x in rep["excluded"])
     assert any("레이아웃" in x for x in rep["changed"])
-    assert any("천장까지" in x for x in rep["applied"]) and any("키큰장 블록" in x for x in rep["applied"])
+    assert any("천장까지" in x and "시안" in x for x in rep["applied"])
+    # 좁은 방에서 오븐장을 뺀 뒤 냉장고장 하나만 남는 경우를 블록 적용으로 주장하지 않는다.
+    from recommender.cabinet import KINDS
+    tall=[p['cab']['kind'] for p in r['scene_state']['placements'] if p.get('cab')
+          and KINDS[p['cab']['kind']].get('band')=='tall']
+    assert tall==['fridge'],tall
+    assert not any("키큰장 블록" in x for x in rep["applied"])
+    assert any("키큰장 블록" in x for x in rep["changed"])
     assert r["finish"]["front"].endswith("_matte")
     assert not r["scene_state"]["kitchen_assembly"].get("island")
 
