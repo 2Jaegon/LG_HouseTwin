@@ -53,3 +53,38 @@ test('placement payload preserves model and explicit dimensions without treating
   assert.equal(body.model,'dome3');assert.equal(body.spacing_mm,700);assert.equal(body.dry_run,true);
   assert.deepEqual(body.site_checks,{support:false});assert.ok(Math.abs(body.row_rad-Math.PI/12)<1e-9);
 });
+test('ray picking ignores hidden light meshes and hidden ancestors',async()=>{
+  const {createLightLayer}=await policy(),scene=new THREE.Scene(),layer=createLightLayer(scene,{loadModel:async()=>fakeModel(model('floor1'))});
+  await layer.set([{light_id:'floor',model:'floor1',center_xz:[0,0],position_y_mm:0}],catalog);scene.updateMatrixWorld(true);
+  const ray=new THREE.Raycaster(new THREE.Vector3(0,0,2),new THREE.Vector3(0,0,-1));assert.equal(layer.pick(ray),'floor');
+  layer.group.children[0].visible=false;assert.equal(layer.pick(ray),null);
+  layer.group.children[0].visible=true;layer.group.visible=false;assert.equal(layer.pick(ray),null);layer.dispose();
+});
+
+class Host{
+  scrollTop=88;scrollLeft=0;elements=new Map();html='';
+  set innerHTML(value){this.html=value;this.elements.clear();}get innerHTML(){return this.html;}
+  querySelectorAll(selector){
+    if(!selector.startsWith('['))return [];
+    const attr=selector.slice(1,-1).split('=')[0],wanted=selector.match(/="([^"]+)"/)?.[1];
+    return [...this.html.matchAll(/<[^/!][^>]*>/g)].filter(m=>new RegExp('(?:^|\\s)'+attr+'(?:="([^"]*)")?(?=\\s|>)').test(m[0])).map(m=>{
+      const value=m[0].match(new RegExp(attr+'="([^"]*)"'))?.[1];if(wanted!==undefined&&value!==wanted)return null;
+      if(!this.elements.has(m.index)){const dataset={};for(const a of m[0].matchAll(/data-([\w-]+)="([^"]*)"/g))dataset[a[1].replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=a[2];
+        this.elements.set(m.index,{dataset,disabled:false,handlers:{},value:m[0].match(/value="([^"]*)"/)?.[1],addEventListener(k,fn){this.handlers[k]=fn;}});}
+      return this.elements.get(m.index);
+    }).filter(Boolean);
+  }
+  querySelector(selector){return this.querySelectorAll(selector)[0] || null;}
+}
+test('refreshContext preserves typed fields and scroll and ignores older mount responses',async()=>{
+  const {mountLighting}=await ui(),host=new Host(),pending=[];let nextContext=false;
+  const ctx={pid:'p',api:async path=>{if(path.endsWith('/models'))return catalog;if(nextContext)return new Promise(resolve=>pending.push(resolve));return {base:{mm:2600,confirmed:false,src:'scan'},mounts:{walls:[],supports:[]}};},getScene:()=>({ceiling_lights:[]}),arm(){},restore(){},toast(){},disarm(){}};
+  const handle=mountLighting(host,ctx);await handle.ready;
+  host.querySelector('[data-light-model="table1"]').handlers.click();
+  const field=host.querySelector('[data-light-field="row_deg"]');field.value='15';field.handlers.change();host.scrollTop=730;
+  nextContext=true;assert.equal(typeof handle.refreshContext,'function');const old=handle.refreshContext(),fresh=handle.refreshContext();
+  pending[1]({base:{mm:2600,confirmed:true,src:'measured'},mounts:{walls:[],supports:[{id:'new-table',kind:'surface',label:'새 식탁'}]}});await fresh;
+  assert.match(host.innerHTML,/new-table/);assert.equal(host.querySelector('[data-light-field="row_deg"]').value,'15');assert.equal(host.scrollTop,730);
+  pending[0]({mounts:{walls:[],supports:[{id:'old-table',kind:'surface',label:'옛 식탁'}]}});await old;
+  assert.doesNotMatch(host.innerHTML,/old-table/);handle.dispose();
+});
