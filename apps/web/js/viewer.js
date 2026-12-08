@@ -33,6 +33,7 @@ import { ceilingSurface, ceilingRings, ceilingGeometry } from "./ceiling.js";
 import { makeKitchenAreaLayer } from "./kitchenarea3d.js";
 import { buildReferenceInterior } from "./referenceinterior3d.js";
 import { makeDiningHintLayer } from "./dininghint3d.js";
+import { createLightLayer } from "./pendant3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
 import { sunLevels } from "./sunlight.js";
@@ -446,6 +447,7 @@ export function makeViewer(el, handlers = {}) {
     }
   };
   let wakeAt = 0; // 이때까지는 서 있어도 계속 그린다 (화면 크기가 바뀌었거나 문이 움직일 때)
+  const lightingLayer=createLightLayer(scene,{loadModel:loadAsset,wake:()=>{wakeAt=performance.now()+1000;warmNeeded=true;},onError:()=>toast('조명 3D 모델을 불러오지 못했어요',true)});
   const resize = () => {
     const w = el.clientWidth, h = el.clientHeight;
     if (!w || !h) return;
@@ -1166,7 +1168,7 @@ export function makeViewer(el, handlers = {}) {
   const pointFor = (e) => { const sf = handlers.onSurface?.(); return sf === "wall" ? wallPoint(e) : sf === "slot" ? cabPoint(e) || floorPoint(e) : sf ? surfacePoint(e, sf === true ? "router" : sf) : floorPoint(e); };
   const pick = (e) => {
     setNdc(e);
-    const targets = [...products.children];
+    const targets = [...products.children,lightingLayer.group];
     if (routerG.visible) targets.push(routerG);
     if (model) model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object" && o.visible) targets.push(o); });
     // 스캔한 문·창도 눌러서 고른다 (폭 바꾸기). 원래 상자는 안 보이지만 고르는 데 쓴다
@@ -1179,9 +1181,14 @@ export function makeViewer(el, handlers = {}) {
       return wh ? { type: "wall", id: wallHoverMode ? wallChainInfo().byId.get(wh.object.name)?.wall_id || wh.object.name : wh.object.name } : null;
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
-    const hit = ray.intersectObjects(targets, true).find((h) => h.object.visible && h.object.isMesh);
+    const hit = ray.intersectObjects(targets, true).find((h) => {
+      if(!h.object.isMesh)return false;
+      for(let node=h.object;node;node=node.parent)if(!node.visible)return false;
+      return true;
+    });
     if (!hit) return null;
     let o = hit.object;
+    if(o.userData.lightId)return {type:'light',id:o.userData.lightId};
     if (o.userData?.kind === "door" || o.userData?.kind === "window") return { type: "opening", id: o.name };
     while (o && !o.userData?.placementId && o.userData?.kind !== "object" && !o.userData?.router) o = o.parent;
     if (!o) return null;
@@ -1963,6 +1970,9 @@ export function makeViewer(el, handlers = {}) {
       const r = rigs.get(id);
       return r ? { open: r.d.anyOpen(), knock: typeof r.c.setKnockOn === "function", parts: r.d.parts, state: r.d.state() } : null;
     },
+    setCeilingLights(lights,catalog){return lightingLayer.set(lights,catalog);},
+    selectCeilingLight(id){lightingLayer.select(id);},
+    lightInfo(id){return lightingLayer.info(id);},
     /** 문 모두 열기·닫기 (천천히). 각도는 모델마다 전달본 사양대로 (공식 각도 또는 임시 상한) */
     setDoorsOpen(id, open) {
       const r = rigs.get(id);
@@ -2491,7 +2501,7 @@ export function makeViewer(el, handlers = {}) {
       gtao.output = mode === "debug" ? GTAOPass.OUTPUT.Denoise : GTAOPass.OUTPUT.Default;
       return gtao.enabled;
     },
-    dispose() { alive = false; kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
+    dispose() { alive = false; lightingLayer.dispose(); kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
   };
   api.scene = scene; // 점검 스크립트가 부재·재질을 본다
   el.viewer = api;

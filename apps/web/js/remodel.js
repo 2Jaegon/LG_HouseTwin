@@ -9,6 +9,8 @@ import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
 import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { mountAppliancePicker } from "./appliancepicker.js";
+import { mountLighting } from "./pendant.js";
+import { mountLaundryPanel } from "./laundrypanel.js";
 import { applianceSelection, confirmedApplianceSelection, createApplianceEntry, hasConfirmedAppliances, plannedApplianceProfile, planningEntryStart } from "./applianceentry.js";
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
@@ -73,6 +75,11 @@ const CATS_CLIP_PX = 72; // 품목 칩 두 줄 높이 (studio.css .cat-row .cat-
 export async function customer(pid) {
   const token = new URLSearchParams(location.hash.split("?")[1] || "").get("t");
   const saved = uiState(pid); // 다른 화면에 다녀와도 보던 그대로
+  let lighting=null,lightModels=[],lightArm=null,lightRealState=null,selectedLightId=null;
+  let laundryPanel=null,laundryRealState=null;
+  function previewStyle(){studio.classList.toggle('scene-preview',!!(lightRealState||laundryRealState));}
+  function restoreLightPreview(){if(lightRealState){project.scene_state=lightRealState;lightRealState=null;previewStyle();draw();}}
+  function restoreLaundryPreview(){if(laundryRealState){project.scene_state=laundryRealState;laundryRealState=null;previewStyle();draw();}}
   let leaveProbe = () => {}; // 화면이 다 준비되기 전에 마우스가 3D 밖으로 나가도 오류가 나지 않게 (준비가 끝나면 아래에서 바꾼다)
   $app.innerHTML = `
     <div class="studio" data-view="3d">
@@ -94,6 +101,7 @@ export async function customer(pid) {
           <!-- 카테고리 → 설치 방식 → 품목 → 가격 범위 → 상세 필터 순서 -->
           <nav class="lib-tabs" id="libTabs" role="tablist" aria-label="카테고리">
             <button role="tab" data-tab="all">전체</button><button role="tab" data-tab="lg">LG 가전</button><button role="tab" data-tab="furniture">가구</button><button role="tab" data-tab="storage">수납</button><button role="tab" data-tab="kitchen" title="빌트인 주방">주방</button><button role="tab" data-tab="decor">소품</button><button role="tab" data-tab="finish">벽지·바닥</button></nav>
+          <section id="lightingLib" aria-label="조명 배치" hidden></section>
           <section class="decor-lib" id="decorLib" aria-label="벽체·가구·수납·소품·벽지·바닥"></section>
           <!-- 대분류(주방·세탁·TV·공기)를 먼저 고르고, 그 안의 품목을 바로 아래 줄에서 고른다 (LGE.COM·삼성닷컴·다나와와 같은 순서) -->
           <section class="grp-pick lg-part" id="grpPick" aria-label="가전 대분류"></section>
@@ -538,10 +546,10 @@ export async function customer(pid) {
   };
   const viewer = makeViewer(document.getElementById("viewer"), {
     onWalkStop: () => setTouring(false), // 직접 걷거나 화면을 누르면 이어 보기를 멈춘다
-    canDrag: (id) => !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && id === selPl && !isLocked(id) && !hungId(id),
+    canDrag: (id) => !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && id === selPl && !isLocked(id) && !hungId(id),
     // 고른 물건만 누른 채 끌면 잡힌다 (IKEA·Planner 5D처럼 먼저 눌러 고르고 옮긴다). 안 고른 물건 위에서 끌면 화면이 돈다
     // 고정한 물건은 끌어도 안 움직인다. 잡은 채 휠이나 E+마우스로 돌린다
-    canGrab: (hit) => !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && !wallDraw && !wallPicking && !measuring && !furnPick
+    canGrab: (hit) => !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && !wallDraw && !wallPicking && !measuring && !furnPick
       && (hit.type === "placement" ? hit.id === selPl || (multi.size >= 2 && multi.has(cabHost(hit).id)) : hit.id === selObj) && !isLocked(hit.id),
     onGrab: (hit, point) => {
       hit = cabHost(hit);
@@ -565,9 +573,16 @@ export async function customer(pid) {
     onHoverHit: (h) => furnHover(h),
     onLeave: () => { hovering = false; leaveProbe(); },
     // 문 열리는 모델이 늦게 도착했으면, 고른 그 제품(또는 그것을 넣은 장) 패널을 다시 그려 '문 열어 보기'를 띄운다
-    onRig: (id) => { const x = selPl && project?.scene_state.placements.find((q) => q.placement_id === selPl); if (x && (x.placement_id === id || (x.cab && project.scene_state.placements.some((q) => q.placement_id === id && q.in_cab === x.placement_id)))) renderInspector(); },
+    onRig: (id) => { if(laundryRealState)return; const x = selPl && project?.scene_state.placements.find((q) => q.placement_id === selPl); if (x && (x.placement_id === id || (x.cab && project.scene_state.placements.some((q) => q.placement_id === id && q.in_cab === x.placement_id)))) renderInspector(); },
     onClick: ({ hit, point, event }) => {
       if (!project || !room) return; // 집을 다 받기 전에 누른 것은 넘긴다
+      if(lightArm&&point){lightArm(point,hit||{});return;}
+      if(laundryRealState){laundryPanel?.dispose();laundryPanel=null;}
+      if(hit?.type==='light'){
+        laundryPanel?.dispose();laundryPanel=null;selPl=null;selObj=null;
+        setLibTab('decor');openLib(true);lighting?.select(hit.id);draw();renderInspector();return;
+      }
+      if(!runEd&&(selectedLightId||lightRealState))lighting?.select(null);
       if (measuring) { if (hit?.type === "wall") measureWall(hit.id); return; }
       if (kitReal) return; // 하우니 주방 미리 보기 중: 저장 안 된 장면이라 고치지 않는다 (아래 막대에서 적용·그만 보기)
       if (runEd) { // 벽면 맞춤가구 편집 중: 벽을 누르면 그 벽, 장이나 냉장고(장 안 냉장고도)를 누르면 그것을 고른다
@@ -988,6 +1003,9 @@ export async function customer(pid) {
   const BAY_PRESET = { fridge: "bay_fridge", dishwasher: "bay_dishwasher", oven_tall: "bay_oven", cooktop_base: "bay_cooktop", tvwall: "tvwall" };
   // 브라우저 점검(tests/e2e)용: 지금 화면 장면과 고르기
   window.__lgbScene = () => project?.scene_state.placements || [];
+  window.__lgbLights = () => project?.scene_state.ceiling_lights || [];
+  window.__lgbLightInfo = id => viewer.lightInfo(id);
+  window.__lgbDoors = id => viewer.doorsOf(id);
   window.__lgbWallSpot = (id) => viewer.wallSpot(id);
   window.__lgbRunPick = (wid) => { if (runEd?.picking()) runEd.pickWall(wid); }; // 3D 벽 클릭과 같은 경로
   window.__lgbCam = (c) => viewer.setCamera(c);
@@ -1117,6 +1135,7 @@ export async function customer(pid) {
       <span class="dimg"><img src="img/decor/wall-remove.webp" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></span><span>${wallPicking ? "벽 고르는 중" : "벽 제거"}</span></button>`;
   function renderDecorLib() {
     const box = document.getElementById("decorLib");
+    document.getElementById('lightingLib').hidden=!['all','decor'].includes(libTab);
     renderDesignEntry();
     if (libTab === "finish") { renderFinishes(); return; }
     const groups = libTab === "all" ? SECTION : SECTION.filter(([g]) => g === libTab);
@@ -1148,6 +1167,7 @@ export async function customer(pid) {
   }
   let benefitMeta = null;
   const setLibTab = (t) => {
+    if(!['all','decor'].includes(t)&&(selectedLightId||lightArm||lightRealState))lighting?.select(null);
     libTab = t;
     libAside.dataset.tab = t;
     document.querySelectorAll("#libTabs [data-tab]").forEach((b) => { const on = b.dataset.tab === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
@@ -2859,6 +2879,7 @@ export async function customer(pid) {
     }
   };
   const renderInspector = () => {
+    laundryPanel?.dispose();laundryPanel=null;
     renderAct();
     studio.classList.remove("cab-sel"); // 맞춤장 패널을 띄웠을 때만 다시 붙인다
     const box = document.getElementById("insp");
@@ -2883,9 +2904,20 @@ export async function customer(pid) {
         ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
         ${dimsHtml(dimsBasis(x, p, viewer.drawnBox?.(x.placement_id)))}
         ${doorRowHtml(x.placement_id)}
+        ${['washer','dryer','washer_dryer','wash_tower'].includes(p.category)?'<div id="laundryPanel"></div>':''}
         <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${safeHref(p.source_url) && !p.demo_only ? `<a href="${esc(safeHref(p.source_url))}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p>`;
       box.querySelector("#inspDetail").onclick = () => openDetail(x.sku);
       wireDoorRow(box, x.placement_id);
+      const laundryHost=box.querySelector('#laundryPanel');
+      if(laundryHost)laundryPanel=mountLaundryPanel(laundryHost,{
+        pid,api,toast,nameOf,placements:()=>project.scene_state.placements,
+        ownedSkus:()=>[...(homeInfo?.owned||[]),...(homeInfo?.profile?.owned||[])].map(o=>o.sku).filter(Boolean),
+        restore:restoreLaundryPreview,
+        onScene:async response=>{
+          if(response.applied){laundryRealState=null;project.scene_state=response.scene_state;previewStyle();draw();await refresh(true);}
+          else if(response.scene_state){laundryRealState ||= project.scene_state;project.scene_state=response.scene_state;previewStyle();draw();}
+        },
+      },x);
       box.querySelector("#inspClose").onclick = () => { selPl = null; draw(); renderInspector(); renderPlacements(); };
       if (!p.demo_only) {
         const curSku = x.sku;
@@ -3537,6 +3569,8 @@ export async function customer(pid) {
     drawStopDots();
     if (!drag3d) viewer.setPlacements(project.scene_state.placements, selPl);
     viewer.setAssembly(project.scene_state.kitchen_assembly || null, project.scene_state.placements);
+    viewer.setCeilingLights(project.scene_state.ceiling_lights||[],lightModels);
+    viewer.selectCeilingLight(selectedLightId);
     viewer.setHoodCandidates(drag3d ? [] : hoodCands());
     syncBanner();
     syncDoors();
@@ -4133,7 +4167,7 @@ export async function customer(pid) {
     return (chain = chain.catch((e) => console.error("다시 읽기 실패", e)).then(() => load(force)));
   };
   const load = async (force) => {
-    if (drag || drag3d || runEd) return; // 맞춤가구 미리보기 중에는 저장된 장면으로 덮지 않는다
+    if (drag || drag3d || runEd || lightRealState || laundryRealState) return; // 미리보기 중에는 저장된 장면으로 덮지 않는다
     const seen = editSeq;
     const v = (await api(`/api/projects/${pid}/version`)).version;
     if (!force && v === version) return;
@@ -4143,6 +4177,7 @@ export async function customer(pid) {
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
     [project, room, zones, ROOMS, homeInfo] = got;
+    lighting?.refreshContext();
     if(!appliancePickPromise)renderDecorLib();
     viewer.setTurn(viewTurnDeg(project, room)); // 스캔 + 도면 집: 3D 첫 시점도 올린 도면 방향으로
     viewer.setHomeMarks(homeMarks(homeInfo));
@@ -4203,6 +4238,18 @@ export async function customer(pid) {
     }
   }
   if (project) {
+    lighting=mountLighting(document.getElementById('lightingLib'),{
+      pid,api,toast,getScene:()=>project.scene_state,
+      onModels:rows=>{lightModels=rows;draw();},restore:restoreLightPreview,
+      onSelect:id=>{selectedLightId=id;selPl=null;selObj=null;multi=new Set();draw();renderInspector();},
+      arm:fn=>{arm(null);viewer.cancelHold();lightArm=fn;setHint('조명을 달 위치 또는 실제 벽·가구 면을 눌러 주세요');},
+      disarm:()=>{lightArm=null;setHint();},
+      onScene:async response=>{
+        if(response.applied){lightRealState=null;selectedLightId=response.light?.light_id||null;project.scene_state=response.scene_state;previewStyle();draw();await refresh(true);}
+        else if(response.scene_state){lightRealState ||= project.scene_state;project.scene_state=response.scene_state;previewStyle();draw();}
+      },
+    });
+    cleanup.push(()=>{laundryPanel?.dispose();lighting?.dispose();});
     rememberHome(pid, token || project.share_token);
     // 저장 · 불러오기: 로그인을 안 했으면 누를 때 로그인을 안내한다
     const file = mountSaveBar(document.getElementById("savebar"), pid, () => token || project.share_token);

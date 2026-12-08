@@ -2015,3 +2015,5 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
   .ka .re-acts button, .ka-sum button { min-height: 44px; }
 }
 @media (max-width: 420px) { .ka-dims { grid-template-columns: 1fr; } }
+
+.studio.scene-preview .act-bar { display: none !important; }
