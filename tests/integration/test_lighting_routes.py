@@ -1,0 +1,52 @@
+"""업로드 조명의 실제 REST 입력·판정·저장 경계."""
+import copy
+
+import pytest
+from fastapi.testclient import TestClient
+from api import main
+from core.models import Room
+from core.service import Service
+
+
+@pytest.fixture
+def home(tmp_path, monkeypatch):
+    s = Service(storage=tmp_path / 'storage')
+    monkeypatch.setattr(s, '_rebuild', lambda pid, *a, **kw: {'project_id': pid, 'scene_state': s.get_project(pid)['scene_state']})
+    pid = s.create_project_from_usdz((main.config.ROOT / 'data/samples/synthetic_room.usdz').read_bytes(), 'sample.usdz')['project_id']
+    points = [[0, 0], [8, 0], [8, 7], [0, 7]]
+    s._save_room(pid, Room.model_validate({'floor': points, 'walls': [
+        {'wall_id': f'w{i}', 'start': points[i], 'end': points[(i+1) % 4], 'scanned': {'length_m': 8 if i % 2 == 0 else 7, 'height_m': 2.4}}
+        for i in range(4)]}))
+    main.app.dependency_overrides[main.get_service] = lambda: s
+    with TestClient(main.app) as client:
+        yield client, s, pid
+    main.app.dependency_overrides.clear()
+
+
+def test_light_catalog_contains_all_uploaded_mount_types(home):
+    client, _, _ = home
+    response = client.get('/api/ceiling-lights/models')
+    assert response.status_code == 200, response.text
+    rows = response.json()['models']
+    assert len(rows) == 15
+    assert len({row['key'] for row in rows}) == 15
+    assert {'floor1', 'sconce1', 'table1', 'downlight1', 'undercab1', 'dome1'} <= {row['key'] for row in rows}
+
+
+def test_unknown_ceiling_cannot_save_a_pendant(home):
+    client, s, pid = home
+    before = copy.deepcopy(s.get_project(pid)['scene_state'])
+    response = client.post(f'/api/projects/{pid}/ceiling-lights', json={'model': 'dome1', 'center_xz': [3, 3], 'dry_run': False})
+    assert response.status_code == 200, response.text
+    assert response.json()['applied'] is False
+    assert not s.get_project(pid)['scene_state'].get('ceiling_lights')
+    assert s.get_project(pid)['scene_state']['placements'] == before['placements']
+
+
+def test_lighting_routes_reject_unknown_fields_and_non_finite_values(home):
+    client, s, pid = home
+    before = copy.deepcopy(s.get_project(pid)['scene_state'])
+    for payload in ({'model': 'dome1', 'center_xz': [3, 3], 'force_install': True}, {'model': 'dome1', 'center_xz': [3, 3], 'gap_mm': 'NaN'}):
+        response = client.post(f'/api/projects/{pid}/ceiling-lights', json=payload)
+        assert response.status_code == 422, response.text
+    assert s.get_project(pid)['scene_state'] == before
