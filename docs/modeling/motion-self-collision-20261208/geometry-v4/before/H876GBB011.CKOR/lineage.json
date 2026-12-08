@@ -1,0 +1,29 @@
+{
+  "sku": "H876GBB011.CKOR",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/H876GBB011.CKOR/source/baseline/H87-standard.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.f3d",
+      "sha256": "66787f729c67b5957bcf7180db3868f44424ee276621be3c4c95b51bc6893aa1"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/H876GBB011.CKOR/source/baseline/H87-standard.step",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.step",
+      "sha256": "48040cdf432e7da05627697ff72086ed8e02c65f6b5d630bb2b6498a841ed84a"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/H876GBB011.CKOR/source/baseline/H87-standard.blend",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/blender/H87-standard.blend",
+      "sha256": "54d48c610bc009f3626b295c84ef25536855d806f85f39de8ebddcc8b2ff39f0"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/H876GBB011.CKOR/source/baseline/H87-standard.glb",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/web/H87-standard.glb",
+      "sha256": "56acda67ba57f1c789c6751ec70f72d6fafb7ffc02650da85bee94e6f4d6ed4c"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "baseline_is_closed_draft": true,
+  "selected_family": "H87-standard-b90",
+  "new_source_relation_required": false
+}

@@ -1,0 +1,466 @@
+{
+  "schema": "housetwin.installation-layout/1",
+  "revision": "2026-12-08-clearance-supplement",
+  "sku": "G646GBB341.AKOR",
+  "model": "G646GBB341",
+  "category": "refrigerators",
+  "type": {
+    "category": "kitchen_fit",
+    "official_label": "Fit & Max",
+    "source": "models/lg/refrigerators/G646GBB341.AKOR/references/installation-20261204/product.json",
+    "source_url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+    "exact_identity_verified": true,
+    "fully_integrated_panel_evidence": null
+  },
+  "nominal_whd_mm": [
+    914,
+    1860,
+    709
+  ],
+  "asset_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
+  "profiles": [
+    {
+      "id": "manual_general",
+      "label": "정확 모델 설명서 · 일반 배치 / 냉각 기본 간격 포함",
+      "context": "manual_general_standalone_conditions",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 25.0,
+        "left": 100,
+        "right": 100,
+        "top": 100
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+          "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+          "page": 26,
+          "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/7d86eee390a6-p26.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        "left": {
+          "category": "official_exact_support_linked_manual_general_troubleshooting",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+          "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+          "page": 32,
+          "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+          "render": "docs/modeling/clearance-audit-20261208/references/7d86eee390a6-p32.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim.",
+          "section": "고장 신고 전 확인하기 > 냉장·냉동 > 주위 공간",
+          "reviewed": "2026-12-08",
+          "scope": "General cooling troubleshooting advice only. Kept in manual_general; not copied into Fit & Max guide profile, not a universal clearance and not an actual airflow approval."
+        },
+        "right": {
+          "category": "official_exact_support_linked_manual_general_troubleshooting",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+          "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+          "page": 32,
+          "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+          "render": "docs/modeling/clearance-audit-20261208/references/7d86eee390a6-p32.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim.",
+          "section": "고장 신고 전 확인하기 > 냉장·냉동 > 주위 공간",
+          "reviewed": "2026-12-08",
+          "scope": "General cooling troubleshooting advice only. Kept in manual_general; not copied into Fit & Max guide profile, not a universal clearance and not an actual airflow approval."
+        },
+        "top": {
+          "category": "official_exact_support_linked_manual_general_troubleshooting",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+          "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+          "page": 32,
+          "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+          "render": "docs/modeling/clearance-audit-20261208/references/7d86eee390a6-p32.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim.",
+          "section": "고장 신고 전 확인하기 > 냉장·냉동 > 주위 공간",
+          "reviewed": "2026-12-08",
+          "scope": "General cooling troubleshooting advice only. Kept in manual_general; not copied into Fit & Max guide profile, not a universal clearance and not an actual airflow approval."
+        }
+      },
+      "sources": [
+        {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+          "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+          "page": 26,
+          "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/7d86eee390a6-p26.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        {
+          "category": "official_exact_support_linked_manual_general_troubleshooting",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+          "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+          "page": 32,
+          "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+          "render": "docs/modeling/clearance-audit-20261208/references/7d86eee390a6-p32.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim.",
+          "section": "고장 신고 전 확인하기 > 냉장·냉동 > 주위 공간",
+          "reviewed": "2026-12-08",
+          "scope": "General cooling troubleshooting advice only. Kept in manual_general; not copied into Fit & Max guide profile, not a universal clearance and not an actual airflow approval."
+        }
+      ],
+      "official_opening_whd_mm": [
+        null,
+        null,
+        null
+      ],
+      "recommended_depth_mm": null,
+      "conditions": [
+        {
+          "id": "manual_cabinet_application",
+          "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        },
+        {
+          "id": "general_troubleshooting_scope",
+          "label": "일반 냉각 문제 해결의 천장·좌우 100mm 지침을 적용한 배치 · 전용 밀착 설치가이드 조건과 혼합 금지"
+        }
+      ],
+      "unknown": [
+        "top gap unless ceiling explicitly stated",
+        "vent inlet/outlet area and flow",
+        "model-specific physical door/lid sweep"
+      ]
+    },
+    {
+      "id": "guide_single",
+      "label": "LG 설치가이드 · G646 단독 배치",
+      "context": "official_family_single_installation",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 2,
+        "left": 4,
+        "right": 4,
+        "top": 9
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "상냉장/하냉동 600L (26년형・G646)",
+          "drawings": [
+            {
+              "family": "G646",
+              "section": "상냉장/하냉동 600L (26년형・G646)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/G646_01.png",
+              "sha256": "1de83fedf7db5516abb57c1e1d824e95160a05c0da9cbf528a19cf79b47d54dd",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (G646) / 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            },
+            {
+              "family": "G646",
+              "section": "상냉장/하냉동 600L (26년형・G646)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/G646_02.png",
+              "sha256": "920a470ca94d812ff507742f403f97168dcf46d2278f7b34356cda710555466b",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (G646) / 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        },
+        "left": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "상냉장/하냉동 600L (26년형・G646)",
+          "drawings": [
+            {
+              "family": "G646",
+              "section": "상냉장/하냉동 600L (26년형・G646)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/G646_01.png",
+              "sha256": "1de83fedf7db5516abb57c1e1d824e95160a05c0da9cbf528a19cf79b47d54dd",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (G646) / 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            },
+            {
+              "family": "G646",
+              "section": "상냉장/하냉동 600L (26년형・G646)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/G646_02.png",
+              "sha256": "920a470ca94d812ff507742f403f97168dcf46d2278f7b34356cda710555466b",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (G646) / 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        },
+        "right": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "상냉장/하냉동 600L (26년형・G646)",
+          "drawings": [
+            {
+              "family": "G646",
+              "section": "상냉장/하냉동 600L (26년형・G646)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/G646_01.png",
+              "sha256": "1de83fedf7db5516abb57c1e1d824e95160a05c0da9cbf528a19cf79b47d54dd",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (G646) / 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            },
+            {
+              "family": "G646",
+              "section": "상냉장/하냉동 600L (26년형・G646)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/G646_02.png",
+              "sha256": "920a470ca94d812ff507742f403f97168dcf46d2278f7b34356cda710555466b",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (G646) / 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        },
+        "top": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "상냉장/하냉동 600L (26년형・G646)",
+          "drawings": [
+            {
+              "family": "G646",
+              "section": "상냉장/하냉동 600L (26년형・G646)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/G646_01.png",
+              "sha256": "1de83fedf7db5516abb57c1e1d824e95160a05c0da9cbf528a19cf79b47d54dd",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (G646) / 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            },
+            {
+              "family": "G646",
+              "section": "상냉장/하냉동 600L (26년형・G646)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/G646_02.png",
+              "sha256": "920a470ca94d812ff507742f403f97168dcf46d2278f7b34356cda710555466b",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (G646) / 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        }
+      },
+      "sources": [
+        {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "상냉장/하냉동 600L (26년형・G646)",
+          "drawings": [
+            {
+              "family": "G646",
+              "section": "상냉장/하냉동 600L (26년형・G646)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/G646_01.png",
+              "sha256": "1de83fedf7db5516abb57c1e1d824e95160a05c0da9cbf528a19cf79b47d54dd",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (G646) / 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            },
+            {
+              "family": "G646",
+              "section": "상냉장/하냉동 600L (26년형・G646)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/G646_02.png",
+              "sha256": "920a470ca94d812ff507742f403f97168dcf46d2278f7b34356cda710555466b",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (G646) / 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        }
+      ],
+      "official_opening_whd_mm": [
+        919,
+        1869,
+        700
+      ],
+      "recommended_depth_mm": 720,
+      "guide_product_whd_mm": [
+        911,
+        1860,
+        698
+      ],
+      "nominal_datum_differs": true,
+      "opening_includes_clearances": true,
+      "conditions": [
+        {
+          "id": "exact_guide_application",
+          "label": "제품 연식·정확 모델과 선택한 설치 도면의 적용 조건 확인"
+        },
+        {
+          "id": "source_to_mesh_datum",
+          "label": "공식 도면의 본체 기준과 보존된 전체 외형의 기준면 확인"
+        },
+        {
+          "id": "required_kit",
+          "label": "단독/조합 설치용 FM-KIT1 적용 및 구성 확인"
+        },
+        {
+          "id": "rear_handles",
+          "label": "700mm 최소 도면의 후면 운반핸들 제외 조건 확인 · 현재 전체 외형은 축소하지 않음"
+        }
+      ],
+      "kit": "FM-KIT1",
+      "unknown": [
+        "source-to-mesh datum requires confirmation",
+        "physical full door/lid path",
+        "actual site airflow and obstacles"
+      ]
+    }
+  ],
+  "default_profile": "guide_single",
+  "source_conflicts": [
+    {
+      "field": "rear",
+      "manual": 25.0,
+      "guide": 2,
+      "resolution": "Separate applicable contexts. General troubleshooting and exact dedicated installation guide must not be silently merged or substituted."
+    },
+    {
+      "field": "left",
+      "manual": 100,
+      "guide": 4,
+      "resolution": "Separate applicable contexts. General troubleshooting and exact dedicated installation guide must not be silently merged or substituted."
+    },
+    {
+      "field": "right",
+      "manual": 100,
+      "guide": 4,
+      "resolution": "Separate applicable contexts. General troubleshooting and exact dedicated installation guide must not be silently merged or substituted."
+    },
+    {
+      "field": "top",
+      "manual": 100,
+      "guide": 9,
+      "resolution": "Separate applicable contexts. General troubleshooting and exact dedicated installation guide must not be silently merged or substituted."
+    }
+  ],
+  "physical_installation": "needs_verification",
+  "physical_door_path_verified": false,
+  "no_unknown_value_defaults": true,
+  "model_geometry_preserved": true,
+  "site_requirements": {
+    "schema": "housetwin.site-requirements/1",
+    "sku": "G646GBB341.AKOR",
+    "revision": "2026-12-04-v2",
+    "ventilation": {
+      "continuous_inlet_outlet_path_required": true,
+      "minimum_inlet_area_cm2": null,
+      "minimum_outlet_area_cm2": null,
+      "area_source": null,
+      "source_note": "Rear-gap compliance alone is insufficient; exact ventilation openings/route and current cabinet conditions must be verified."
+    },
+    "water": {
+      "required": false,
+      "required_for": null,
+      "sources": [
+        {
+          "category": "official_exact_product_spec",
+          "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+          "file": "models/lg/refrigerators/G646GBB341.AKOR/references/installation-20261204/site-product.json",
+          "html_sha256": "b8e0a0f1bcab92d3007b78cb39f14c17b11c756c7868ba9a58a0880d0ac981df",
+          "section": "얼음/정수 시스템",
+          "field": "디스펜서"
+        },
+        {
+          "category": "official_exact_product_spec",
+          "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+          "file": "models/lg/refrigerators/G646GBB341.AKOR/references/installation-20261204/site-product.json",
+          "html_sha256": "b8e0a0f1bcab92d3007b78cb39f14c17b11c756c7868ba9a58a0880d0ac981df",
+          "section": "얼음/정수 시스템",
+          "field": "아이스메이커"
+        }
+      ],
+      "pressure_kpa": null,
+      "pressure_source": null,
+      "upper_pressure_boundary_warning": false,
+      "maximum_hose_length_mm": null,
+      "minimum_bend_radius_mm": null,
+      "approved_hose_length_source": null,
+      "unknown": [
+        "manufacturer maximum hose length/bend rule unless subsequently sourced",
+        "current full connection-to-inlet route, penetrations, crossing and isolated island"
+      ]
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "frequency_hz": 60,
+      "source": {
+        "category": "official_exact_product_spec",
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+        "file": "models/lg/refrigerators/G646GBB341.AKOR/references/installation-20261204/site-product.json",
+        "html_sha256": "b8e0a0f1bcab92d3007b78cb39f14c17b11c756c7868ba9a58a0880d0ac981df",
+        "section": "고지정보",
+        "field": "정격전압 (V/Hz)"
+      },
+      "grounding_required": true,
+      "grounding_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+        "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+        "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+        "page": 4
+      },
+      "dedicated_socket_required": true,
+      "dedicated_socket_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+        "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+        "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+        "page": 27
+      },
+      "minimum_circuit_current_a": null,
+      "cord_length_mm": null
+    },
+    "floor": {
+      "adjustable_leg_extension_range_mm": null,
+      "maximum_floor_step_mm": null,
+      "maximum_slope_degrees": null,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+        "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+        "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+        "page": 28
+      },
+      "note": "Door-height adjustment and leg extension are distinct; no numeric leg travel is invented."
+    },
+    "motion": {
+      "required_actions": [
+        "door_lower_left",
+        "door_lower_right",
+        "door_upper_left",
+        "door_upper_right",
+        "drawer_freezer_left_1",
+        "drawer_freezer_left_2",
+        "drawer_freezer_left_3",
+        "drawer_freezer_right_1",
+        "drawer_freezer_right_2",
+        "drawer_freezer_right_3",
+        "drawer_upper_left_fresh",
+        "drawer_upper_left_produce",
+        "drawer_upper_right_fresh",
+        "drawer_upper_right_produce"
+      ],
+      "whole_continuous_path_required": true,
+      "physical_model_path_verified": false,
+      "physical_path_source": null,
+      "required_obstacle_categories": [
+        "wall_molding",
+        "furniture_toe_kick",
+        "adjacent_appliance",
+        "adjacent_furniture"
+      ]
+    },
+    "delivery": {
+      "packed_or_disassembled_envelope_whd_mm": null,
+      "source": null,
+      "turns_and_full_route_required": true
+    },
+    "maintenance": {
+      "minimum_extraction_mm": null,
+      "source": null
+    },
+    "physical_installation": "needs_verification"
+  }
+}

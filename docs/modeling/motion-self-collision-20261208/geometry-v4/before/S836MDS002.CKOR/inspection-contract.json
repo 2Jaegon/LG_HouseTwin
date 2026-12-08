@@ -1,0 +1,133 @@
+{
+  "sku": "S836MDS002.CKOR",
+  "revision": "inspection-v1",
+  "product_type": "freestanding",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/S836MDS002.CKOR/integration/selected-controller.mjs",
+  "controller_factory": "createFridgeController",
+  "controller_sha256": "77ce12c52dd67b7c19ab2bf32e0f1e14af5ac47a267b8f54a04613333723873a",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "3936726b30cfc4be39b3b6c426a715250907efd7e140ba70ed022b5314ed1740",
+  "asset": "web/S836MDS002-inspection.glb",
+  "asset_sha256": "15e47be35efc34d772b698f414efe39336d532bc202ddfc7ef31f399b876955c",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "60774d1cbae2983e62fb13e0686ad97995a1a14b3b14e2d43e3a369f3f935782",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "bc08822b06aa11b915e23bb62aeadda0be0bc559c1ae72b5938d1b661625f0e2",
+  "controller_code_sha256_LF": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
+  "motion_semantic_sha256": "85aa47e776c0eb031c6d2cb4faac475c513b462d4ebbc4b0c922cbb57244a841",
+  "shapes_semantic_sha256": "9985b130c7ec4f9c6d7404c8d5fe21a67d030824cc9ed86811976b2050e3d453",
+  "policy_semantic_sha256": "6ab6a252a78a10f3cbb9f79e699f9840f34a94084a00f58a6d8e363c9c08abcf",
+  "nominal_whd_mm": [
+    913,
+    1790,
+    913
+  ],
+  "closed_actual_whd_mm": [
+    912.9999876022339,
+    1789.9999618530273,
+    912.9999876022339
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.45649999380111694,
+      0,
+      -0.45649999380111694
+    ],
+    "max": [
+      0.45649999380111694,
+      1.7899999618530273,
+      0.45649999380111694
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.34150001406669617,
+    "door_face_z_m": 0.45649999380111694,
+    "handle_front_z_m": 0.44999998807907104
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_left": {
+      "official_max_deg": null,
+      "software_max_deg": 120,
+      "photo_pose_deg": 120,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/s836mds002"
+    },
+    "door_right": {
+      "official_max_deg": null,
+      "software_max_deg": 120,
+      "photo_pose_deg": 120,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/s836mds002"
+    }
+  },
+  "drawer_ranges": {
+    "drawer_left_1": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_left_2": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_right_1": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_right_2": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    }
+  },
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": true,
+    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "shelf_animation_correction": null,
+    "BIN_chunk_sha256": "d521cfb549d51dfaf131a6d10ae0cd8d3f3d25512d44533ebc83c4dc19ecf7ba",
+    "original_interactive_glb": "web/S836MDS002-interactive.glb",
+    "original_sha256": "2d37424ffc0615d55d50e78d71619544c0854235e67dce768d6d3179167ed22c",
+    "preserved_node_count": 145
+  },
+  "editable_sources": {
+    "CAD": "source/v3/S836MDS002-v3.f3d",
+    "STEP": "source/v3/S836MDS002-v3.step",
+    "BLEND": "source/v3/S836MDS002-v3.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": [],
+  "editable_source_sha256": {
+    "source/v3/S836MDS002-v3.f3d": "f85d45b734346b41021c0d8221d0e09b0f31215e9eb628347850416269d5eb99",
+    "source/v3/S836MDS002-v3.step": "b6b933c5abcea4a9ac24d7f90fb7ecd7a65df69394908af2a18b4f8aca87f241",
+    "source/v3/S836MDS002-v3.blend": "dcf7e26571f89c0e1869045b37c6064d481af1df862bf8d8f3e69ded1b53365a"
+  },
+  "inspection_values": "metadata/inspection-values.json",
+  "inspection_values_sha256": "591257e468541b7625eb61e94e43fdb77290c7847c82d475b302441840858d2f",
+  "space_input_schema": "docs/modeling/space-input.schema.json",
+  "inspection_engine": "tools/modeling/viewer/inspection-engine.mjs",
+  "inspection_engine_sha256_LF": "e1896cbfc5a19d780159f0a97607d2a1fac03c7d4bdaaa80a18f45e5170e5f1f",
+  "delivery_state": "additional_inspection_complete_public_physical_gaps_separated"
+}

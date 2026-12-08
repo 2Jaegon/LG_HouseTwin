@@ -1,0 +1,325 @@
+{
+  "sku": "H876GBB011.CKOR",
+  "official_spec": {
+    "nominal_whd_mm": [
+      914,
+      1860,
+      918
+    ],
+    "upper_refrigerator_max_deg": 135,
+    "features": {
+      "sku": "H876GBB011.CKOR",
+      "model": "H876GBB011",
+      "whd": [
+        914,
+        1860,
+        918
+      ],
+      "upper_official_max_deg": 135,
+      "magic_count": 0,
+      "fold": true,
+      "finish": "글라스",
+      "color": "오브제컬렉션 베이지 / 베이지",
+      "metal_back": false,
+      "product_url": "https://www.lge.co.kr/product/refrigerators/h876gbb011",
+      "gallery": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_medium10.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_h876gbb011.akor_2p.jpg"
+      ]
+    },
+    "source": "https://www.lge.co.kr/product/refrigerators/h876gbb011",
+    "local_file": "references/official-product.json"
+  },
+  "measured": [],
+  "related_model_reference": [],
+  "visualization_estimate": {
+    "hinge_axes_and_path": "not manufacturer verified; see parts-motion.json",
+    "freezer_and_outer_door_max_deg": null,
+    "drawer_travel_mm": null,
+    "internal_profiles_RGB_roughness": "photo reconstruction, not measured",
+    "hinges": {
+      "door_upper_left": {
+        "axis_CAD_mm": [
+          -430,
+          -441,
+          859.0
+        ],
+        "closed_position_GLB_parent_local_m": [
+          -0.4300000071525574,
+          0.859000027179718,
+          0.4410000145435333
+        ],
+        "software_max_deg": 135,
+        "official_max_deg": 135,
+        "path": {
+          "inward_mm": 0,
+          "forward_mm": 0,
+          "source": "authored display proxy, not measured"
+        },
+        "category": "visualization_estimate except explicitly official upper limit",
+        "source": "metadata/parts-motion.json#/hinges/door_upper_left"
+      },
+      "door_lower_left": {
+        "axis_CAD_mm": [
+          -430,
+          -441,
+          25
+        ],
+        "closed_position_GLB_parent_local_m": [
+          -0.4300000071525574,
+          0.02500000037252903,
+          0.4410000145435333
+        ],
+        "software_max_deg": 110,
+        "official_max_deg": null,
+        "path": {
+          "inward_mm": 0,
+          "forward_mm": 0,
+          "source": "authored display proxy, not measured"
+        },
+        "category": "visualization_estimate except explicitly official upper limit",
+        "source": "metadata/parts-motion.json#/hinges/door_lower_left"
+      },
+      "door_upper_right": {
+        "axis_CAD_mm": [
+          430,
+          -441,
+          859.0
+        ],
+        "closed_position_GLB_parent_local_m": [
+          0.4300000071525574,
+          0.859000027179718,
+          0.4410000145435333
+        ],
+        "software_max_deg": 135,
+        "official_max_deg": 135,
+        "path": {
+          "inward_mm": 0,
+          "forward_mm": 0,
+          "source": "authored display proxy, not measured"
+        },
+        "category": "visualization_estimate except explicitly official upper limit",
+        "source": "metadata/parts-motion.json#/hinges/door_upper_right"
+      },
+      "door_lower_right": {
+        "axis_CAD_mm": [
+          430,
+          -441,
+          25
+        ],
+        "closed_position_GLB_parent_local_m": [
+          0.4300000071525574,
+          0.02500000037252903,
+          0.4410000145435333
+        ],
+        "software_max_deg": 110,
+        "official_max_deg": null,
+        "path": {
+          "inward_mm": 0,
+          "forward_mm": 0,
+          "source": "authored display proxy, not measured"
+        },
+        "category": "visualization_estimate except explicitly official upper limit",
+        "source": "metadata/parts-motion.json#/hinges/door_lower_right"
+      }
+    },
+    "drawers": {
+      "drawer_freezer_left_1": {
+        "software_travel_mm": 280,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_freezer_left_1"
+      },
+      "drawer_freezer_left_2": {
+        "software_travel_mm": 280,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_freezer_left_2"
+      },
+      "drawer_freezer_left_3": {
+        "software_travel_mm": 280,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_freezer_left_3"
+      },
+      "drawer_freezer_right_1": {
+        "software_travel_mm": 280,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_freezer_right_1"
+      },
+      "drawer_freezer_right_2": {
+        "software_travel_mm": 280,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_freezer_right_2"
+      },
+      "drawer_freezer_right_3": {
+        "software_travel_mm": 280,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_freezer_right_3"
+      },
+      "drawer_veg_left": {
+        "software_travel_mm": 265,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_veg_left"
+      },
+      "drawer_veg_right": {
+        "software_travel_mm": 265,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_veg_right"
+      }
+    },
+    "auxiliaries": {
+      "mullion_fold": {
+        "position_mm": [
+          -8,
+          -348,
+          891.3599137931035
+        ],
+        "parent": "door_upper_left",
+        "kind": "rotation",
+        "axis": 2,
+        "end": 70
+      },
+      "fold_shelf": {
+        "position_mm": [
+          0,
+          0,
+          0
+        ],
+        "parent": null,
+        "kind": "translation",
+        "axis": 1,
+        "end": 210
+      }
+    },
+    "internal_part_dimensions": "Every unmeasured part bound/profile/radius in parts-motion.json is a photo reconstruction estimate",
+    "material_constants": "RGB/roughness/transmission values in selected_parts.py are visual estimates, not measured material properties"
+  },
+  "installation_sweep": {
+    "status": "needs_verification",
+    "label": "확인 필요",
+    "use_visualization_for_verdict": false
+  },
+  "engineering_gaps": [
+    "H876GBB011.CKOR model-specific hinge plan or measured top-view video",
+    "Body-side maximum door/handle projection and whole physical sweep",
+    "Independent freezer/outer-door maximum and measured drawer/removal clearance"
+  ],
+  "manual_review": "qa/manual-review.json",
+  "installation_rules": [
+    {
+      "id": "wall_general",
+      "value": 25,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product and stated wall plane; not a door sweep envelope",
+      "conditional": false,
+      "applies_to": "H876GBB011.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+        "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+        "page": 20,
+        "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+      }
+    },
+    {
+      "id": "left_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "H876GBB011.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+        "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+        "page": 25,
+        "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+      }
+    },
+    {
+      "id": "right_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "H876GBB011.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+        "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+        "page": 25,
+        "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+      }
+    },
+    {
+      "id": "ceiling",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "H876GBB011.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+        "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+        "page": 25,
+        "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+      }
+    },
+    {
+      "id": "overhead_cabinet",
+      "value": 25.0,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "door top to overhead cabinet",
+      "conditional": true,
+      "applies_to": "H876GBB011.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+        "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+        "page": 20,
+        "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+      }
+    }
+  ]
+}

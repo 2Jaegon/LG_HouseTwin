@@ -1,0 +1,130 @@
+{
+  "schema": "housetwin.site-requirements/1",
+  "sku": "M876GBB582.AKOR",
+  "revision": "2026-12-04-v2",
+  "ventilation": {
+    "continuous_inlet_outlet_path_required": true,
+    "minimum_inlet_area_cm2": null,
+    "minimum_outlet_area_cm2": null,
+    "area_source": null,
+    "source_note": "Rear-gap compliance alone is insufficient; exact ventilation openings/route and current cabinet conditions must be verified."
+  },
+  "water": {
+    "required": true,
+    "required_for": "published ice/water features",
+    "sources": [
+      {
+        "category": "official_exact_product_spec",
+        "url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+        "file": "models/lg/refrigerators/M876GBB582.AKOR/references/installation-20261204/site-product.json",
+        "html_sha256": "3d56a64db8fb00802d81da0e87b3f9bc3407cf44eaafbc1e2187f66fe1b43c25",
+        "section": "얼음/정수 시스템",
+        "field": "아이스메이커"
+      },
+      {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+        "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+        "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+        "page": 32,
+        "render": "docs/modeling/installation-20261204/site-assessment-v2/pages/M876GBB582-32.png"
+      }
+    ],
+    "pressure_kpa": [
+      138,
+      827
+    ],
+    "pressure_source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+      "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+      "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+      "page": 32,
+      "render": "docs/modeling/installation-20261204/site-assessment-v2/pages/M876GBB582-32.png"
+    },
+    "upper_pressure_boundary_warning": true,
+    "maximum_hose_length_mm": null,
+    "minimum_bend_radius_mm": null,
+    "approved_hose_length_source": null,
+    "unknown": [
+      "manufacturer maximum hose length/bend rule unless subsequently sourced",
+      "current full connection-to-inlet route, penetrations, crossing and isolated island"
+    ]
+  },
+  "electrical": {
+    "voltage_v": 220,
+    "frequency_hz": 60,
+    "source": {
+      "category": "official_exact_product_spec",
+      "url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+      "file": "models/lg/refrigerators/M876GBB582.AKOR/references/installation-20261204/site-product.json",
+      "html_sha256": "3d56a64db8fb00802d81da0e87b3f9bc3407cf44eaafbc1e2187f66fe1b43c25",
+      "section": "고지정보",
+      "field": "정격전압 (V/Hz)"
+    },
+    "grounding_required": true,
+    "grounding_source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+      "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+      "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+      "page": 4
+    },
+    "dedicated_socket_required": true,
+    "dedicated_socket_source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+      "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+      "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+      "page": 32
+    },
+    "minimum_circuit_current_a": null,
+    "cord_length_mm": null
+  },
+  "floor": {
+    "adjustable_leg_extension_range_mm": null,
+    "maximum_floor_step_mm": null,
+    "maximum_slope_degrees": null,
+    "source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+      "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+      "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+      "page": 33
+    },
+    "note": "Door-height adjustment and leg extension are distinct; no numeric leg travel is invented."
+  },
+  "motion": {
+    "required_actions": [
+      "door_lower_left",
+      "door_lower_right",
+      "door_magic_left",
+      "door_magic_right",
+      "door_upper_left",
+      "door_upper_right",
+      "drawer_freezer_left_1",
+      "drawer_freezer_left_2",
+      "drawer_freezer_left_3",
+      "drawer_freezer_right_1",
+      "drawer_freezer_right_2",
+      "drawer_freezer_right_3",
+      "drawer_upper_left_lower",
+      "drawer_upper_left_upper",
+      "drawer_upper_right_fresh"
+    ],
+    "whole_continuous_path_required": true,
+    "physical_model_path_verified": false,
+    "physical_path_source": null,
+    "required_obstacle_categories": [
+      "wall_molding",
+      "furniture_toe_kick",
+      "adjacent_appliance",
+      "adjacent_furniture"
+    ]
+  },
+  "delivery": {
+    "packed_or_disassembled_envelope_whd_mm": null,
+    "source": null,
+    "turns_and_full_route_required": true
+  },
+  "maintenance": {
+    "minimum_extraction_mm": null,
+    "source": null
+  },
+  "physical_installation": "needs_verification"
+}

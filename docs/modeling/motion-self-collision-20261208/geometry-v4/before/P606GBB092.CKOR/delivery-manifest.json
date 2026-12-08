@@ -1,0 +1,113 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "revision": "inspection-v1",
+  "date": "2026-12-02",
+  "latest_source_revision": "v3",
+  "interactive_asset": "web/P606GBB092-inspection.glb",
+  "final_files": [
+    {
+      "path": "source/v3/P606GBB092-v3.f3d",
+      "bytes": 1707887,
+      "sha256": "bccbbfa371a6e1ea0b2d171cfcd6e5b5f876745ab60c855d8313275f3b898ab4"
+    },
+    {
+      "path": "source/v3/P606GBB092-v3.step",
+      "bytes": 2845084,
+      "sha256": "7d5166ca5bf787b05293f86b25eda469828e82cf86de96004c04c63eac43638b"
+    },
+    {
+      "path": "source/v3/P606GBB092-v3.blend",
+      "bytes": 311542,
+      "sha256": "874d2369d850caafaf3d2560b0159a6a4b68d77f84d41fe9bc7f0c15a45d6139"
+    },
+    {
+      "path": "web/P606GBB092-inspection.glb",
+      "bytes": 3447472,
+      "sha256": "ef1f7e60f9e9a72d650da7f2144c29d9957483426936ba5ab9ac92faed566b79"
+    },
+    {
+      "path": "web/P606GBB092-closed.glb",
+      "bytes": 3435376,
+      "sha256": "d060da4e5e251b5eeda9fa64ccff836c021f3a21b5bf160e698c1bd14c9c03ea"
+    },
+    {
+      "path": "web/P606GBB092-doors-open.glb",
+      "bytes": 3435516,
+      "sha256": "d695f46432701475bc949de6fbe75873cd04210bab37bcd9b3f77e79affcdb89"
+    },
+    {
+      "path": "web/P606GBB092-drawers-open.glb",
+      "bytes": 3435496,
+      "sha256": "4500b328d9633cec8f1a25860fffad42a7a260952bac23a37260b36fc2bb97b3"
+    },
+    {
+      "path": "web/P606GBB092-open.glb",
+      "bytes": 3435640,
+      "sha256": "a5599c83eba20f51460c2122976ead772eb306119e8c76aa6e828a36e4ce4beb"
+    }
+  ],
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
+  "scores": {
+    "closed_score": 90.625,
+    "open_score": 90.625
+  },
+  "physical_accuracy_percent": null,
+  "installation_sweep": "needs_verification",
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/P606GBB092-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null,
+  "installation_layout": {
+    "revision": "site-assessment-20261204-v2",
+    "contract": {
+      "path": "metadata/installation-layout.json",
+      "sha256": "e75ed93910c75690c71fbf495f09b351f93d0af904daa7e24477efc3ecc0623b"
+    },
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "2ba750f80a80a869c0f67521d216de5eebe3abd00c3ea43d4fff45b47b3b2066"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
+    "normalized_type": "kitchen_fit",
+    "default_profile": "manual_general",
+    "registry": "docs/modeling/installation-20261204/registry.json",
+    "viewer": "tools/modeling/installation/index.html?sku=P606GBB092.CKOR",
+    "engine": "tools/modeling/installation/layout-engine.mjs",
+    "rig_adapter": "tools/modeling/installation/rig-adapter.mjs",
+    "legacy_policy_scope": "Historical sweep/scene evidence only. Current rear clearance and automatic cabinet planning MUST use installation-layout.json; do not merge profiles.",
+    "qa": "qa/installation-layout.json",
+    "physical_installation": "needs_verification",
+    "ventilation_performance": "needs_verification",
+    "source_and_GLB_geometry_unchanged": true,
+    "production_deployed": false
+  },
+  "motion_safety": {
+    "path": "metadata/motion-safety.json",
+    "sha256": "c794e0344754dec8a038d88abc84fe7eea294ac41549d44ee620fd6cb168ed66",
+    "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
+    "source_scope": "software self-contact guard; not manufacturer full extraction limit",
+    "QA": "qa/motion-self-collision.json"
+  },
+  "motion_verification": {
+    "path": "metadata/motion-verification.json",
+    "sha256": "0275ab18c559151563eec458f4a3185f286684cce7c3f5d418b51b6bed344c96",
+    "configured_full_extension": "blocked_by_rendered_contact",
+    "physical_kinematics": "needs_verification",
+    "verification_complete": false
+  },
+  "clearance_coverage": {
+    "path": "metadata/clearance-coverage.json",
+    "sha256": "40f533785c7fa696bea78e336493e38e20b2b8c9248542da1a91cc26eb9b48f1",
+    "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
+  }
+}

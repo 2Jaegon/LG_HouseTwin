@@ -1,0 +1,28 @@
+{
+  "sku": "G646GBB341.AKOR",
+  "asset_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
+  "contract_sha256": "a002bf8b46d256f04e4330cae000de9dfdc5db4f2d1456bce1bee02d2166f876",
+  "category": "refrigerators",
+  "type": "kitchen_fit",
+  "default_profile": "guide_single",
+  "rear_mm": 2,
+  "left_mm": 4,
+  "right_mm": 4,
+  "top_mm": 9,
+  "minimum_cabinet_whd_mm": [
+    919,
+    1869,
+    700
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general",
+    "guide_single"
+  ]
+}

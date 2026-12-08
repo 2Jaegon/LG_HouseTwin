@@ -1,0 +1,57 @@
+{
+  "sku": "G646GBB341.AKOR",
+  "rules": [],
+  "schema_version": 2,
+  "product_type": "fit_max",
+  "product_type_source": "references/inspection-v1/official-product.json",
+  "installation_situations": [
+    "standalone",
+    "existing_niche",
+    "new_cabinet_design",
+    "multiple_products"
+  ],
+  "selected_profile": "not_selected",
+  "profiles": [
+    {
+      "id": "general_manual",
+      "rules": [],
+      "application": "Only exact support-linked document and stated configuration, independent from FitMax guide",
+      "source": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide",
+      "category": "official_family_guide",
+      "source": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "local_source": "docs/modeling/inspection-references/installation-guide.html",
+      "section": "상냉장/하냉동600L(26년형G646)",
+      "date": "2026-12-02",
+      "values": {
+        "plan_width_mm": 911,
+        "plan_niche_width_mm": 919,
+        "overall_product_width_mm": 914,
+        "min_niche_depth_mm": 700,
+        "recommended_niche_depth_mm": 720,
+        "min_niche_height_mm": 1869,
+        "door_top_to_cabinet_mm": 9,
+        "side_body_to_panel_mm": 4,
+        "handle_excluded_depth_mm": 698,
+        "upper_angle_deg": 110,
+        "opened_side_space_mm": 135,
+        "opened_forward_from_rear_door_line_mm": 442,
+        "illustrated_upper_door_thickness_mm": 66
+      },
+      "conditions": [
+        "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+        "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+        "Pair needs separate compatible kit/profile"
+      ],
+      "datum_mapping_verified": false,
+      "unresolved": "914 full envelope vs911 plan excludes minor projections; do not shrink geometry or substitute135 as a side gap/forward shift"
+    }
+  ],
+  "door_and_drawer_sweep": "needs_verification",
+  "use_visualization_for_verdict": false,
+  "physical_tolerance_mm": null,
+  "water_supply_applicability": null,
+  "ventilation_performance_verified": false
+}

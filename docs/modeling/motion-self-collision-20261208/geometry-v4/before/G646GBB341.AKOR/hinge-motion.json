@@ -1,0 +1,92 @@
+{
+  "revision": "g646-guide-path-v1",
+  "basis": "G646_03.png:110deg,135mm side projection,442mm projection from rear door line,66mm thickness",
+  "engineering_linkage_claim": false,
+  "profile_scope": "G646 only; not a generic built-in or freestanding profile",
+  "by_door": {
+    "door_upper_left": {
+      "type": "guide_constrained_virtual_two_axis",
+      "closed_position_glb_m": [
+        -0.4555000364780426,
+        0.8600000143051147,
+        0.28850001096725464
+      ],
+      "panel_width_mm": 453.0000363010913,
+      "panel_thickness_mm": 66.00001454353333,
+      "guide_angle_deg": 110,
+      "target_side_projection_mm": 135,
+      "target_forward_from_rear_mm": 442,
+      "inward_end_mm": 81.95489198557573,
+      "forward_end_mm": 16.319248667432873,
+      "virtual_arc_coeff_mm": [
+        49.1370703265043,
+        32.81782165907143
+      ],
+      "numerical_parameters_status": "Derived from source panel bounds and published plan endpoint; intermediate angle law is reconstructed",
+      "official_technology_scope": "Exact-model Zero Clearance hinge and upper limit confirmed; numerical axis geometry not published"
+    },
+    "door_upper_right": {
+      "type": "guide_constrained_virtual_two_axis",
+      "closed_position_glb_m": [
+        0.4555000364780426,
+        0.8600000143051147,
+        0.28850001096725464
+      ],
+      "panel_width_mm": 453.0000363010913,
+      "panel_thickness_mm": 66.00001454353333,
+      "guide_angle_deg": 110,
+      "target_side_projection_mm": 135,
+      "target_forward_from_rear_mm": 442,
+      "inward_end_mm": 81.95489198557573,
+      "forward_end_mm": 16.319248667432873,
+      "virtual_arc_coeff_mm": [
+        49.1370703265043,
+        32.81782165907143
+      ],
+      "numerical_parameters_status": "Derived from source panel bounds and published plan endpoint; intermediate angle law is reconstructed",
+      "official_technology_scope": "Exact-model Zero Clearance hinge and upper limit confirmed; numerical axis geometry not published"
+    },
+    "door_lower_left": {
+      "type": "guide_constrained_virtual_two_axis",
+      "closed_position_glb_m": [
+        -0.4555000364780426,
+        0.027000000700354576,
+        0.28850001096725464
+      ],
+      "panel_width_mm": 453.0000363010913,
+      "panel_thickness_mm": 66.00001454353333,
+      "guide_angle_deg": 110,
+      "target_side_projection_mm": 135,
+      "target_forward_from_rear_mm": 442,
+      "inward_end_mm": 81.95486398055331,
+      "forward_end_mm": 16.31920867211585,
+      "virtual_arc_coeff_mm": [
+        49.13703632633458,
+        32.81782765421873
+      ],
+      "numerical_parameters_status": "Derived from source panel bounds and published plan endpoint; intermediate angle law is reconstructed",
+      "official_technology_scope": "G646 installation-envelope reconstruction only; lower hinge geometry and official maximum not independently confirmed"
+    },
+    "door_lower_right": {
+      "type": "guide_constrained_virtual_two_axis",
+      "closed_position_glb_m": [
+        0.4555000364780426,
+        0.027000000700354576,
+        0.28850001096725464
+      ],
+      "panel_width_mm": 453.0000363010913,
+      "panel_thickness_mm": 66.00001454353333,
+      "guide_angle_deg": 110,
+      "target_side_projection_mm": 135,
+      "target_forward_from_rear_mm": 442,
+      "inward_end_mm": 81.95489198557573,
+      "forward_end_mm": 16.319248667432873,
+      "virtual_arc_coeff_mm": [
+        49.1370703265043,
+        32.81782165907143
+      ],
+      "numerical_parameters_status": "Derived from source panel bounds and published plan endpoint; intermediate angle law is reconstructed",
+      "official_technology_scope": "G646 installation-envelope reconstruction only; lower hinge geometry and official maximum not independently confirmed"
+    }
+  }
+}

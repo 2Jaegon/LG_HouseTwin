@@ -1,0 +1,251 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "official_spec": {
+    "nominal_whd_mm": [
+      913,
+      1790,
+      913
+    ],
+    "upper_refrigerator_max_deg": null,
+    "features": {
+      "sku": "S834MEE111.CKOR",
+      "model": "S834MEE111",
+      "whd": [
+        913,
+        1790,
+        913
+      ],
+      "upper_official_max_deg": null,
+      "magic_count": 1,
+      "fold": false,
+      "finish": "메탈",
+      "color": "오브제컬렉션 베이지 베이지",
+      "metal_back": false,
+      "product_url": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+      "gallery": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_medium10.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_medium12.jpg",
+        "references/gallery/13_s834mee111.akor_2p.jpg"
+      ]
+    },
+    "source": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+    "local_file": "references/official-product.json"
+  },
+  "measured": [],
+  "related_model_reference": [],
+  "visualization_estimate": {
+    "hinge_axes_and_path": "not manufacturer verified; see parts-motion.json",
+    "freezer_and_outer_door_max_deg": null,
+    "drawer_travel_mm": null,
+    "internal_profiles_RGB_roughness": "photo reconstruction, not measured",
+    "hinges": {
+      "door_left": {
+        "axis_CAD_mm": [
+          -456.5,
+          -350,
+          25
+        ],
+        "closed_position_GLB_parent_local_m": [
+          -0.45650002360343933,
+          0.02500000037252903,
+          0.3500000238418579
+        ],
+        "software_max_deg": 120,
+        "official_max_deg": null,
+        "path": {
+          "inward_mm": 0,
+          "forward_mm": 0
+        },
+        "category": "visualization_estimate except explicitly official upper limit",
+        "source": "metadata/parts-motion.json#/hinges/door_left"
+      },
+      "door_right": {
+        "axis_CAD_mm": [
+          456.5,
+          -350,
+          25
+        ],
+        "closed_position_GLB_parent_local_m": [
+          0.45650002360343933,
+          0.02500000037252903,
+          0.3500000238418579
+        ],
+        "software_max_deg": 120,
+        "official_max_deg": null,
+        "path": {
+          "inward_mm": 0,
+          "forward_mm": 0
+        },
+        "category": "visualization_estimate except explicitly official upper limit",
+        "source": "metadata/parts-motion.json#/hinges/door_right"
+      },
+      "door_magic_right": {
+        "axis_CAD_mm": [
+          448,
+          -453,
+          850
+        ],
+        "closed_position_GLB_parent_local_m": [
+          -0.008500009775161743,
+          0.8250000476837158,
+          0.1029999852180481
+        ],
+        "software_max_deg": 110,
+        "official_max_deg": null,
+        "path": {
+          "inward_mm": 0,
+          "forward_mm": 0
+        },
+        "category": "visualization_estimate except explicitly official upper limit",
+        "source": "metadata/parts-motion.json#/hinges/door_magic_right"
+      }
+    },
+    "drawers": {
+      "drawer_left_1": {
+        "software_travel_mm": 260,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_left_1"
+      },
+      "drawer_left_2": {
+        "software_travel_mm": 260,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_left_2"
+      },
+      "drawer_right_1": {
+        "software_travel_mm": 260,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_right_1"
+      },
+      "drawer_right_2": {
+        "software_travel_mm": 260,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_right_2"
+      }
+    },
+    "auxiliaries": {},
+    "internal_part_dimensions": "Every unmeasured part bound/profile/radius in parts-motion.json is a photo reconstruction estimate",
+    "material_constants": "RGB/roughness/transmission values in selected_parts.py are visual estimates, not measured material properties"
+  },
+  "installation_sweep": {
+    "status": "needs_verification",
+    "label": "확인 필요",
+    "use_visualization_for_verdict": false
+  },
+  "engineering_gaps": [
+    "S834MEE111.CKOR model-specific hinge plan or measured top-view video",
+    "Body-side maximum door/handle projection and whole physical sweep",
+    "Independent freezer/outer-door maximum and measured drawer/removal clearance"
+  ],
+  "manual_review": "qa/manual-review.json",
+  "installation_rules": [
+    {
+      "id": "rear_wall",
+      "value": 25,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product and stated wall plane; not a door sweep envelope",
+      "conditional": false,
+      "applies_to": "S834MEE111.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+        "file": "references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+        "page": 21,
+        "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668"
+      }
+    },
+    {
+      "id": "left_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "S834MEE111.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+        "file": "references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+        "page": 25,
+        "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668"
+      }
+    },
+    {
+      "id": "right_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "S834MEE111.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+        "file": "references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+        "page": 25,
+        "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668"
+      }
+    },
+    {
+      "id": "ceiling",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "S834MEE111.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+        "file": "references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+        "page": 25,
+        "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668"
+      }
+    },
+    {
+      "id": "overhead_cabinet",
+      "value": 25.0,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "door top to overhead cabinet",
+      "conditional": true,
+      "applies_to": "S834MEE111.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+        "file": "references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+        "page": 21,
+        "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668"
+      }
+    }
+  ]
+}

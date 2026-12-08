@@ -1,0 +1,216 @@
+{
+  "sku": "T876MEE012.CKOR",
+  "rules": [
+    {
+      "id": "wall_general",
+      "value": 25,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product and stated wall plane; not a door sweep envelope",
+      "conditional": false,
+      "applies_to": "T876MEE012.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+        "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+        "page": 20,
+        "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+      }
+    },
+    {
+      "id": "left_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "T876MEE012.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+        "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+        "page": 25,
+        "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+      }
+    },
+    {
+      "id": "right_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "T876MEE012.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+        "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+        "page": 25,
+        "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+      }
+    },
+    {
+      "id": "ceiling",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "T876MEE012.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+        "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+        "page": 25,
+        "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+      }
+    },
+    {
+      "id": "overhead_cabinet",
+      "value": 25,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "door top to overhead cabinet",
+      "conditional": true,
+      "applies_to": "T876MEE012.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+        "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+        "page": 20,
+        "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+      }
+    }
+  ],
+  "door_and_drawer_sweep": "needs_verification",
+  "use_visualization_for_verdict": false,
+  "source_review": "qa/manual-review.json",
+  "remaining_measurements": [
+    "T876MEE012.CKOR model-specific hinge plan or measured top-view video",
+    "Body-side maximum door/handle projection and whole physical sweep",
+    "Independent freezer/outer-door maximum and measured drawer/removal clearance"
+  ],
+  "production_installation_tested": false,
+  "schema_version": 2,
+  "product_type": "freestanding",
+  "product_type_source": "references/inspection-v1/official-product.json",
+  "installation_situations": [
+    "standalone",
+    "existing_niche",
+    "new_cabinet_design",
+    "multiple_products"
+  ],
+  "selected_profile": "not_selected",
+  "profiles": [
+    {
+      "id": "general_manual",
+      "rules": [
+        {
+          "id": "wall_general",
+          "value": 25,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product and stated wall plane; not a door sweep envelope",
+          "conditional": false,
+          "applies_to": "T876MEE012.CKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+            "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+            "page": 20,
+            "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+          }
+        },
+        {
+          "id": "left_wall",
+          "value": 100,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+          "conditional": false,
+          "applies_to": "T876MEE012.CKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+            "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+            "page": 25,
+            "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+          }
+        },
+        {
+          "id": "right_wall",
+          "value": 100,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+          "conditional": false,
+          "applies_to": "T876MEE012.CKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+            "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+            "page": 25,
+            "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+          }
+        },
+        {
+          "id": "ceiling",
+          "value": 100,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+          "conditional": false,
+          "applies_to": "T876MEE012.CKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+            "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+            "page": 25,
+            "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+          }
+        },
+        {
+          "id": "overhead_cabinet",
+          "value": 25,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "door top to overhead cabinet",
+          "conditional": true,
+          "applies_to": "T876MEE012.CKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+            "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+            "page": 20,
+            "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d"
+          }
+        }
+      ],
+      "application": "Only exact support-linked document and stated configuration, independent from FitMax guide",
+      "source": "qa/manual-review.json"
+    }
+  ],
+  "physical_tolerance_mm": null,
+  "water_supply_applicability": null,
+  "ventilation_performance_verified": false
+}

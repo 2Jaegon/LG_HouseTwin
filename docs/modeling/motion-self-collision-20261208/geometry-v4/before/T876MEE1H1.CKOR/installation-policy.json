@@ -1,0 +1,79 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "schema": "housetwin.t876-evidence-gate/1",
+  "nominal_whd_mm": [
+    914,
+    1787,
+    918
+  ],
+  "door_sweep_verdict": "needs_verification",
+  "use_visual_animation_for_installation": false,
+  "approved_hinge_path": null,
+  "legacy_T876_contract_preserved_at_input": true,
+  "checked_rules": [
+    {
+      "id": "wall_left",
+      "minimum_mm": 100,
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw",
+      "printed_page": 27,
+      "file": "references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+      "scope": "벽 또는 천장; 옆장 개폐 판정과 구분"
+    },
+    {
+      "id": "wall_right",
+      "minimum_mm": 100,
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw",
+      "printed_page": 27,
+      "file": "references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+      "scope": "벽 또는 천장; 옆장 개폐 판정과 구분"
+    },
+    {
+      "id": "wall_rear",
+      "minimum_mm": 100,
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw",
+      "printed_page": 22,
+      "file": "references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+      "scope": "벽 또는 천장; 옆장 개폐 판정과 구분"
+    },
+    {
+      "id": "wall_ceiling",
+      "minimum_mm": 100,
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw",
+      "printed_page": 27,
+      "file": "references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+      "scope": "벽 또는 천장; 옆장 개폐 판정과 구분"
+    },
+    {
+      "id": "overhead_cabinet",
+      "minimum_mm": 25,
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw",
+      "printed_page": 22,
+      "file": "references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+      "scope": "상부 가구가 있을 때 문 위쪽과 가구 사이; 센서 유무로 면제하지 않음"
+    }
+  ],
+  "scope": "T876-only partial assessment. No replacement of common catalog, no production deployment; all other installation requirements require host integration.",
+  "schema_version": 2,
+  "product_type": "freestanding",
+  "product_type_source": "references/inspection-v1/official-product.json",
+  "installation_situations": [
+    "standalone",
+    "existing_niche",
+    "new_cabinet_design",
+    "multiple_products"
+  ],
+  "selected_profile": "not_selected",
+  "profiles": [
+    {
+      "id": "general_manual",
+      "rules": [],
+      "application": "Only exact support-linked document and stated configuration, independent from FitMax guide",
+      "source": null
+    }
+  ],
+  "door_and_drawer_sweep": "needs_verification",
+  "use_visualization_for_verdict": false,
+  "physical_tolerance_mm": null,
+  "water_supply_applicability": null,
+  "ventilation_performance_verified": false
+}

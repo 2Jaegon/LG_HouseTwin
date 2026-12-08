@@ -1,0 +1,29 @@
+{
+  "sku": "S836MDS002.CKOR",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/S836MDS002.CKOR/source/baseline/S836-002.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/cad/S836-002.f3d",
+      "sha256": "5b0df3486a2878ea76dd44feb30036d5799196b7ef0812dea7a5daf0e911d44c"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/S836MDS002.CKOR/source/baseline/S836-002.step",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/cad/S836-002.step",
+      "sha256": "09d8bb77277b36f92ff5fb52aafdc72246d27d8bca52007bf3c98aba95b94309"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/S836MDS002.CKOR/source/baseline/S836-002.blend",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/blender/S836-002.blend",
+      "sha256": "6ba3bbc3fc7d6e11e2dfc855b9505b6a65abbdac5af17254b2abec4cc2c4abbe"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/S836MDS002.CKOR/source/baseline/S836-002.glb",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/web/S836-002.glb",
+      "sha256": "90b1b6c25bf5017834999a874e37eaf42947e5b761a92bc1755b88a43bd65ff2"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "baseline_is_closed_draft": true,
+  "selected_family": "S836-002-b88",
+  "new_source_relation_required": false
+}

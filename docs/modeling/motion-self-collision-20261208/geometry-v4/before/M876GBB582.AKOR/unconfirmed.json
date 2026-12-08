@@ -1,0 +1,14 @@
+{
+  "official_upper_max_deg": 135,
+  "official_lower_max_deg": null,
+  "official_magicspace_max_deg": null,
+  "lower_software_cap_deg": 135,
+  "magicspace_software_cap_deg": 110,
+  "factory_motion_verified": false,
+  "items": [
+    "Freezer official maximum opening angle; software cap135 retained",
+    "Outer MagicSpace official maximum angle; software cap110 retained",
+    "Manufacturer hidden hinge axes/linkage, damping and drawer runner geometry",
+    "Photo-estimated internal depths/radii and material colors are not measured physical values"
+  ]
+}

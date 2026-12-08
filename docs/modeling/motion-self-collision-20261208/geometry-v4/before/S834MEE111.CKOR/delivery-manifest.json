@@ -1,0 +1,118 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "revision": "inspection-v1",
+  "date": "2026-12-02",
+  "latest_source_revision": "v3",
+  "interactive_asset": "web/S834MEE111-inspection.glb",
+  "final_files": [
+    {
+      "path": "source/v3/S834MEE111-v3.f3d",
+      "bytes": 1447843,
+      "sha256": "c9dafe401b82e0340d6518bfee9253ff6e1d5bccb0a7dc8c9f538e88c0456345"
+    },
+    {
+      "path": "source/v3/S834MEE111-v3.step",
+      "bytes": 1974130,
+      "sha256": "2cec8882d5cf209ab4fe10fc2abc23a03f45903ba607bd1ad43eaf2d6aed9519"
+    },
+    {
+      "path": "source/v3/S834MEE111-v3.blend",
+      "bytes": 4566249,
+      "sha256": "952c710cb94e3b80a5e32b3172b8f11b46870ac2b7ade9f6021ee72fac4483c9"
+    },
+    {
+      "path": "web/S834MEE111-inspection.glb",
+      "bytes": 5893648,
+      "sha256": "4d91130e2946e2ab82aee40c88532fa18c594bc7035d94bd0c93a7370c473dcc"
+    },
+    {
+      "path": "web/S834MEE111-closed.glb",
+      "bytes": 5887400,
+      "sha256": "694f9605937f6d2abd6fed9ce97a9e04aba8066199d560ee30e270a8c220ea81"
+    },
+    {
+      "path": "web/S834MEE111-left-open.glb",
+      "bytes": 5887448,
+      "sha256": "68351b96201f178febc16e06dbf5ed513cfc82f6b39b1b261d20813dff765c26"
+    },
+    {
+      "path": "web/S834MEE111-magic-open.glb",
+      "bytes": 5887448,
+      "sha256": "bc949f42fc75bdde411d97ed4e9e3f633b764a5664522eb66b7a2b542eb7e3fb"
+    },
+    {
+      "path": "web/S834MEE111-open.glb",
+      "bytes": 5887508,
+      "sha256": "149269311d32b2184574134189fe42ba3ef8d6cf65663db8d7ecff1e16cc5e95"
+    },
+    {
+      "path": "web/S834MEE111-right-open.glb",
+      "bytes": 5887456,
+      "sha256": "6370648c81ec5b0e0ce912930169e80008d7e89612cb81d2850c2b92a1450d18"
+    }
+  ],
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
+  "scores": {
+    "closed_score": 93.75,
+    "open_score": 91.25
+  },
+  "physical_accuracy_percent": null,
+  "installation_sweep": "needs_verification",
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/S834MEE111-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null,
+  "installation_layout": {
+    "revision": "site-assessment-20261204-v2",
+    "contract": {
+      "path": "metadata/installation-layout.json",
+      "sha256": "3c3dd125dc26eafb12391660e52d4e16dae805d8dbcab268d6c3c637a72c0dfb"
+    },
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "d5dab65595bfcb0cceba0a49d7bd12fb4e04884ef4d55a28d897bf105468fdca"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
+    "normalized_type": "freestanding",
+    "default_profile": "manual_general",
+    "registry": "docs/modeling/installation-20261204/registry.json",
+    "viewer": "tools/modeling/installation/index.html?sku=S834MEE111.CKOR",
+    "engine": "tools/modeling/installation/layout-engine.mjs",
+    "rig_adapter": "tools/modeling/installation/rig-adapter.mjs",
+    "legacy_policy_scope": "Historical sweep/scene evidence only. Current rear clearance and automatic cabinet planning MUST use installation-layout.json; do not merge profiles.",
+    "qa": "qa/installation-layout.json",
+    "physical_installation": "needs_verification",
+    "ventilation_performance": "needs_verification",
+    "source_and_GLB_geometry_unchanged": true,
+    "production_deployed": false
+  },
+  "motion_safety": {
+    "path": "metadata/motion-safety.json",
+    "sha256": "9f5bc51e8cb42619da1cdc3fdc0fc536d2c90dbeef99be8b6ac42f5866fe09f2",
+    "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
+    "source_scope": "software self-contact guard; not manufacturer full extraction limit",
+    "QA": "qa/motion-self-collision.json"
+  },
+  "motion_verification": {
+    "path": "metadata/motion-verification.json",
+    "sha256": "a6ce3a25f73228b13863bf0bd1e68e425756c1e974c4c49b2be7880058df2aae",
+    "configured_full_extension": "blocked_by_rendered_contact",
+    "physical_kinematics": "needs_verification",
+    "verification_complete": false
+  },
+  "clearance_coverage": {
+    "path": "metadata/clearance-coverage.json",
+    "sha256": "c9a8f7c959a11410618bdd4c9b569f228481492d70e145bb992964e2bc0c0724",
+    "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
+  }
+}

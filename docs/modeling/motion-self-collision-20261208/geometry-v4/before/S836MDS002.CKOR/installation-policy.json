@@ -1,0 +1,216 @@
+{
+  "sku": "S836MDS002.CKOR",
+  "rules": [
+    {
+      "id": "rear_wall",
+      "value": 25,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product and stated wall plane; not a door sweep envelope",
+      "conditional": false,
+      "applies_to": "S836MDS002.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+        "file": "references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+        "page": 21,
+        "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba"
+      }
+    },
+    {
+      "id": "left_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "S836MDS002.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+        "file": "references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+        "page": 25,
+        "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba"
+      }
+    },
+    {
+      "id": "right_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "S836MDS002.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+        "file": "references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+        "page": 25,
+        "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba"
+      }
+    },
+    {
+      "id": "ceiling",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "S836MDS002.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+        "file": "references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+        "page": 25,
+        "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba"
+      }
+    },
+    {
+      "id": "overhead_cabinet",
+      "value": 25,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "door top to overhead cabinet",
+      "conditional": true,
+      "applies_to": "S836MDS002.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+        "file": "references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+        "page": 21,
+        "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba"
+      }
+    }
+  ],
+  "door_and_drawer_sweep": "needs_verification",
+  "use_visualization_for_verdict": false,
+  "source_review": "qa/manual-review.json",
+  "remaining_measurements": [
+    "S836MDS002.CKOR model-specific hinge plan or measured top-view video",
+    "Body-side maximum door/handle projection and whole physical sweep",
+    "Independent freezer/outer-door maximum and measured drawer/removal clearance"
+  ],
+  "production_installation_tested": false,
+  "schema_version": 2,
+  "product_type": "freestanding",
+  "product_type_source": "references/inspection-v1/official-product.json",
+  "installation_situations": [
+    "standalone",
+    "existing_niche",
+    "new_cabinet_design",
+    "multiple_products"
+  ],
+  "selected_profile": "not_selected",
+  "profiles": [
+    {
+      "id": "general_manual",
+      "rules": [
+        {
+          "id": "rear_wall",
+          "value": 25,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product and stated wall plane; not a door sweep envelope",
+          "conditional": false,
+          "applies_to": "S836MDS002.CKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+            "file": "references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+            "page": 21,
+            "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba"
+          }
+        },
+        {
+          "id": "left_wall",
+          "value": 100,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+          "conditional": false,
+          "applies_to": "S836MDS002.CKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+            "file": "references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+            "page": 25,
+            "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba"
+          }
+        },
+        {
+          "id": "right_wall",
+          "value": 100,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+          "conditional": false,
+          "applies_to": "S836MDS002.CKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+            "file": "references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+            "page": 25,
+            "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba"
+          }
+        },
+        {
+          "id": "ceiling",
+          "value": 100,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+          "conditional": false,
+          "applies_to": "S836MDS002.CKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+            "file": "references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+            "page": 25,
+            "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba"
+          }
+        },
+        {
+          "id": "overhead_cabinet",
+          "value": 25,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "door top to overhead cabinet",
+          "conditional": true,
+          "applies_to": "S836MDS002.CKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+            "file": "references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+            "page": 21,
+            "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba"
+          }
+        }
+      ],
+      "application": "Only exact support-linked document and stated configuration, independent from FitMax guide",
+      "source": "qa/manual-review.json"
+    }
+  ],
+  "physical_tolerance_mm": null,
+  "water_supply_applicability": null,
+  "ventilation_performance_verified": false
+}

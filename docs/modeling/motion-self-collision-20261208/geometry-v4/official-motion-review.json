@@ -1,0 +1,86 @@
+[
+  {
+    "url": "https://static.lge.co.kr/kr/images/refrigerators/md10780840/refrigerator-lg-dios-ai-objet-ai-saving-mode-swing-knock-on-pc.mp4",
+    "linked_skus": [
+      "G646GBB341.AKOR"
+    ],
+    "sha256": "bc1da757d090ee8f888182f2db4584a03dbbbf477d0ee2a3598e3defa897bf71",
+    "bytes": 1438417,
+    "frames": "docs/modeling/motion-self-collision-20261208/geometry-v4/official-motion-0.jpg",
+    "scope": "Official product-page linked demonstration, may be family-shared; no numerical hinge/travel measurement inferred"
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/refrigerators/md10681841/h876_011_storage_pc.mp4",
+    "linked_skus": [
+      "H876GBB011.CKOR"
+    ],
+    "sha256": "a29f3885a1fea372efbf0b781f760e28b36363833e2c8c669abdf283c32b0927",
+    "bytes": 403026,
+    "frames": "docs/modeling/motion-self-collision-20261208/geometry-v4/official-motion-1.jpg",
+    "scope": "Official product-page linked demonstration, may be family-shared; no numerical hinge/travel measurement inferred"
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/refrigerators/md10597854/magic_mo.mp4",
+    "linked_skus": [
+      "H876GBB111.CKOR",
+      "M876GBB231.AKOR",
+      "M876GBB582.AKOR",
+      "T876MEE1H1.CKOR",
+      "T876MQQ1H1.CKOR"
+    ],
+    "sha256": "9074d414724f92440adcc244d19d00297a831c9e1c5104573f6435546c5d5a31",
+    "bytes": 211004,
+    "frames": "docs/modeling/motion-self-collision-20261208/geometry-v4/official-motion-2.jpg",
+    "scope": "Official product-page linked demonstration, may be family-shared; no numerical hinge/travel measurement inferred"
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/M616_0M1_storage_pc.mp4",
+    "linked_skus": [
+      "M616GBB0M1.AKOR"
+    ],
+    "sha256": "25b63b209c3c9621173d41b37b84cb3657c3e27aedb3d27ca22c1b9e6936eefa",
+    "bytes": 320321,
+    "frames": "docs/modeling/motion-self-collision-20261208/geometry-v4/official-motion-3.jpg",
+    "scope": "Official product-page linked demonstration, may be family-shared; no numerical hinge/travel measurement inferred"
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/refrigerators/md10781902/refrigerator-lg-dios-ai-objet-d646-11-auto-closing-door-pc.mp4",
+    "linked_skus": [
+      "P606GBB092.CKOR"
+    ],
+    "sha256": "1394aa33eb5369bc87d296541a743b60337d151aa716a700927cce0ef2c3fff0",
+    "bytes": 182503,
+    "frames": "docs/modeling/motion-self-collision-20261208/geometry-v4/official-motion-4.jpg",
+    "scope": "Official product-page linked demonstration, may be family-shared; no numerical hinge/travel measurement inferred"
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/refrigerators/md10635830/refrigerator-lg-dios-ai-objet-collection-01-storage-aifreshcare-pc.mp4.mp4",
+    "linked_skus": [
+      "S834MEE111.CKOR"
+    ],
+    "sha256": "e12423691d672251542d2551c00ec4d2b7b9e2b1cae17f64144b427484f85831",
+    "bytes": 373645,
+    "frames": "docs/modeling/motion-self-collision-20261208/geometry-v4/official-motion-5.jpg",
+    "scope": "Official product-page linked demonstration, may be family-shared; no numerical hinge/travel measurement inferred"
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/refrigerators/md10559846/autoclosing_doubledoor_pc_mo.mp4",
+    "linked_skus": [
+      "S836MEE022.CKOR"
+    ],
+    "sha256": "1877a9914a559fa81bebfce22dc286f34d262f27da6944e0babc9d335d0635a9",
+    "bytes": 291625,
+    "frames": "docs/modeling/motion-self-collision-20261208/geometry-v4/official-motion-6.jpg",
+    "scope": "Official product-page linked demonstration, may be family-shared; no numerical hinge/travel measurement inferred"
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/refrigerators/md10681855/T876_011,012_storage_pc.mp4",
+    "linked_skus": [
+      "T876MEE012.CKOR"
+    ],
+    "sha256": "f746552dd790792f4c7a75610f33dfddd59edd33d24b4e97cc82dbe3fb74d5fe",
+    "bytes": 386093,
+    "frames": "docs/modeling/motion-self-collision-20261208/geometry-v4/official-motion-7.jpg",
+    "scope": "Official product-page linked demonstration, may be family-shared; no numerical hinge/travel measurement inferred"
+  }
+]

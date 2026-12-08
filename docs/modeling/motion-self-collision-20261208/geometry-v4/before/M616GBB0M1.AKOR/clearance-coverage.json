@@ -1,0 +1,27 @@
+{
+  "sku": "M616GBB0M1.AKOR",
+  "asset_sha256": "63c1614148b8bd5e9fe535604cf4bf93f1a47dbc2b338efc689a42de24222a41",
+  "contract_sha256": "d93e643cea1f75b8e729a6fd7314e00e6b7abc7739240a462ad7b6a408607aa5",
+  "category": "refrigerators",
+  "type": "kitchen_fit",
+  "default_profile": "manual_general",
+  "rear_mm": 25.0,
+  "left_mm": 100,
+  "right_mm": 100,
+  "top_mm": 100,
+  "minimum_cabinet_whd_mm": [
+    null,
+    null,
+    null
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "sku": "H876GBB111.CKOR",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/H876GBB111.CKOR/source/baseline/H87-magic.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.f3d",
+      "sha256": "610257e961903638e855f364dcf7fb83b7475c7db85bf8c34b84d59cc3c761f9"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/H876GBB111.CKOR/source/baseline/H87-magic.step",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.step",
+      "sha256": "b3804b6765c2760144fe464886c10f54932e89f5bc597d1773cd704a8b8d2c7d"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/H876GBB111.CKOR/source/baseline/H87-magic.blend",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/blender/H87-magic.blend",
+      "sha256": "0f67c1e84b1685157be764877075ca41e5e1f0818189a3a8328bc75d9f202ce9"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/H876GBB111.CKOR/source/baseline/H87-magic.glb",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/web/H87-magic.glb",
+      "sha256": "bf405022b5d0591ae21add05803e81cf7b4bdf13be82e4807cf775d4f5bbcee1"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "baseline_is_closed_draft": true,
+  "selected_family": "H87-magic-b90",
+  "new_source_relation_required": false
+}

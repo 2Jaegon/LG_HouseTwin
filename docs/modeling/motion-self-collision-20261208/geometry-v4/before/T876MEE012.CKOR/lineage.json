@@ -1,0 +1,29 @@
+{
+  "sku": "T876MEE012.CKOR",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/T876MEE012.CKOR/source/baseline/T87-standard.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/cad/T87-standard.f3d",
+      "sha256": "35f33c3d1ca2cd97815cd60ad13b3d1e8e9915acfb4bbce5c43e00e3bec53ef0"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/T876MEE012.CKOR/source/baseline/T87-standard.step",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/cad/T87-standard.step",
+      "sha256": "215f24dd2a505a7a83285cd9af17a5695b3d2d55ed06fd796185269008d78125"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/T876MEE012.CKOR/source/baseline/T87-standard.blend",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/blender/T87-standard.blend",
+      "sha256": "492467d79598468ddbce4a3da9bdc36b0ff5c7d416fed14e1b3ce7f556b71130"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/T876MEE012.CKOR/source/baseline/T87-standard.glb",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/web/T87-standard.glb",
+      "sha256": "50ddb32ed548292c35a329de5f4fdef8e5a8572b943f585aa1ba4e14fbc86830"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "baseline_is_closed_draft": true,
+  "selected_family": "T87-standard-b91",
+  "new_source_relation_required": false
+}

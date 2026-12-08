@@ -1811,5 +1811,26 @@
     "all_installation_clearances_verified": false,
     "production_deployed": false,
     "csv": "docs/modeling/clearance-audit-20261208/model-clearances.csv"
+  },
+  "remaining14_motion_revision": {
+    "status": "WIP references reviewed; source edits and r160 review pending",
+    "models": [
+      "G646GBB341.AKOR",
+      "H876GBB011.CKOR",
+      "H876GBB111.CKOR",
+      "M616GBB0M1.AKOR",
+      "M876GBB231.AKOR",
+      "M876GBB582.AKOR",
+      "P606GBB092.CKOR",
+      "S834MEE111.CKOR",
+      "S836MDS002.CKOR",
+      "S836MEE022.CKOR",
+      "T873MEE111.CKOR",
+      "T876MEE012.CKOR",
+      "T876MEE1H1.CKOR",
+      "T876MQQ1H1.CKOR"
+    ],
+    "official_unknowns_stay_pending": true,
+    "production_deployed": false
   }
 }

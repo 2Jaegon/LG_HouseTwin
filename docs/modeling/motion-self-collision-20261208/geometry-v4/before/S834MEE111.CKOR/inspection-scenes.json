@@ -1,0 +1,1334 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "revision": "inspection-v1",
+  "input_units": "m Y-up +Z-front",
+  "scenarios": [
+    {
+      "id": "side_behind",
+      "source_category": "synthetic_design_example",
+      "not_customer_measurement": true,
+      "cabinet": {
+        "rear_reference_z_m": -0.5565,
+        "usable_inner_min_m": [
+          -0.4965,
+          0,
+          -0.5565
+        ],
+        "usable_inner_max_m": [
+          0.4965,
+          1.8900000000000001,
+          0.4364999938011169
+        ],
+        "side_panel_front_z_m": 0.35649999380111697,
+        "finish_plane": {
+          "point_m": [
+            0,
+            0,
+            0.4364999938011169
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "adjacent_wall_front_z_m": null
+      },
+      "obstacles": [
+        {
+          "id": "side_panel",
+          "min_m": [
+            -0.5165,
+            0,
+            -0.5565
+          ],
+          "max_m": [
+            -0.4965,
+            1.8900000000000001,
+            0.35649999380111697
+          ],
+          "enabled": true
+        },
+        {
+          "id": "back_panel",
+          "min_m": [
+            -0.7,
+            0,
+            -0.6065
+          ],
+          "max_m": [
+            0.7,
+            1.94,
+            -0.5865
+          ],
+          "enabled": false
+        },
+        {
+          "id": "upper_cabinet",
+          "min_m": [
+            -0.6,
+            1.82,
+            -0.4565
+          ],
+          "max_m": [
+            0.6,
+            2.14,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "molding",
+          "min_m": [
+            -0.6,
+            1.8,
+            0.4364999938011169
+          ],
+          "max_m": [
+            0.6,
+            1.83,
+            0.4964999938011169
+          ],
+          "enabled": false
+        },
+        {
+          "id": "filler",
+          "min_m": [
+            0.4665,
+            0,
+            -0.4565
+          ],
+          "max_m": [
+            0.4965,
+            1.79,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "plinth",
+          "min_m": [
+            -0.6,
+            0,
+            -0.47650000000000003
+          ],
+          "max_m": [
+            0.6,
+            0.12,
+            -0.3965
+          ],
+          "enabled": false
+        },
+        {
+          "id": "brace",
+          "min_m": [
+            -0.6,
+            0.7,
+            -0.47650000000000003
+          ],
+          "max_m": [
+            0.6,
+            0.76,
+            -0.41650000000000004
+          ],
+          "enabled": false
+        },
+        {
+          "id": "plug_and_cable",
+          "min_m": [
+            -0.2,
+            0.25,
+            -0.5365
+          ],
+          "max_m": [
+            -0.08,
+            0.4,
+            -0.4315
+          ],
+          "enabled": false
+        },
+        {
+          "id": "adjacent_handle",
+          "min_m": [
+            0.48650000000000004,
+            0.9,
+            0.4364999938011169
+          ],
+          "max_m": [
+            0.5165,
+            1.05,
+            0.506499993801117
+          ],
+          "enabled": false
+        },
+        {
+          "id": "island",
+          "min_m": [
+            -0.8,
+            0,
+            1.1064999938011169
+          ],
+          "max_m": [
+            0.8,
+            0.9,
+            1.6064999938011169
+          ],
+          "enabled": false
+        }
+      ],
+      "neighbor": {
+        "enabled": false,
+        "position_m": [
+          1.033,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      "placement": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      "alternatives": [
+        {
+          "id": "forward_50_example",
+          "position_delta_m": [
+            0,
+            0,
+            0.05
+          ],
+          "side_panel_front_delta_m": 0
+        },
+        {
+          "id": "right_30_example",
+          "position_delta_m": [
+            0.03,
+            0,
+            0
+          ],
+          "side_panel_front_delta_m": 0
+        },
+        {
+          "id": "shorten_side_100_example",
+          "position_delta_m": [
+            0,
+            0,
+            0
+          ],
+          "side_panel_front_delta_m": -0.1
+        }
+      ],
+      "alternatives_are_not_minimum_required_adjustments": true
+    },
+    {
+      "id": "side_aligned",
+      "source_category": "synthetic_design_example",
+      "not_customer_measurement": true,
+      "cabinet": {
+        "rear_reference_z_m": -0.5565,
+        "usable_inner_min_m": [
+          -0.4965,
+          0,
+          -0.5565
+        ],
+        "usable_inner_max_m": [
+          0.4965,
+          1.8900000000000001,
+          0.4364999938011169
+        ],
+        "side_panel_front_z_m": 0.45649999380111694,
+        "finish_plane": {
+          "point_m": [
+            0,
+            0,
+            0.4364999938011169
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "adjacent_wall_front_z_m": null
+      },
+      "obstacles": [
+        {
+          "id": "side_panel",
+          "min_m": [
+            -0.5165,
+            0,
+            -0.5565
+          ],
+          "max_m": [
+            -0.4965,
+            1.8900000000000001,
+            0.45649999380111694
+          ],
+          "enabled": true
+        },
+        {
+          "id": "back_panel",
+          "min_m": [
+            -0.7,
+            0,
+            -0.6065
+          ],
+          "max_m": [
+            0.7,
+            1.94,
+            -0.5865
+          ],
+          "enabled": false
+        },
+        {
+          "id": "upper_cabinet",
+          "min_m": [
+            -0.6,
+            1.82,
+            -0.4565
+          ],
+          "max_m": [
+            0.6,
+            2.14,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "molding",
+          "min_m": [
+            -0.6,
+            1.8,
+            0.4364999938011169
+          ],
+          "max_m": [
+            0.6,
+            1.83,
+            0.4964999938011169
+          ],
+          "enabled": false
+        },
+        {
+          "id": "filler",
+          "min_m": [
+            0.4665,
+            0,
+            -0.4565
+          ],
+          "max_m": [
+            0.4965,
+            1.79,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "plinth",
+          "min_m": [
+            -0.6,
+            0,
+            -0.47650000000000003
+          ],
+          "max_m": [
+            0.6,
+            0.12,
+            -0.3965
+          ],
+          "enabled": false
+        },
+        {
+          "id": "brace",
+          "min_m": [
+            -0.6,
+            0.7,
+            -0.47650000000000003
+          ],
+          "max_m": [
+            0.6,
+            0.76,
+            -0.41650000000000004
+          ],
+          "enabled": false
+        },
+        {
+          "id": "plug_and_cable",
+          "min_m": [
+            -0.2,
+            0.25,
+            -0.5365
+          ],
+          "max_m": [
+            -0.08,
+            0.4,
+            -0.4315
+          ],
+          "enabled": false
+        },
+        {
+          "id": "adjacent_handle",
+          "min_m": [
+            0.48650000000000004,
+            0.9,
+            0.4364999938011169
+          ],
+          "max_m": [
+            0.5165,
+            1.05,
+            0.506499993801117
+          ],
+          "enabled": false
+        },
+        {
+          "id": "island",
+          "min_m": [
+            -0.8,
+            0,
+            1.1064999938011169
+          ],
+          "max_m": [
+            0.8,
+            0.9,
+            1.6064999938011169
+          ],
+          "enabled": false
+        }
+      ],
+      "neighbor": {
+        "enabled": false,
+        "position_m": [
+          1.033,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      "placement": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      "alternatives": [
+        {
+          "id": "forward_50_example",
+          "position_delta_m": [
+            0,
+            0,
+            0.05
+          ],
+          "side_panel_front_delta_m": 0
+        },
+        {
+          "id": "right_30_example",
+          "position_delta_m": [
+            0.03,
+            0,
+            0
+          ],
+          "side_panel_front_delta_m": 0
+        },
+        {
+          "id": "shorten_side_100_example",
+          "position_delta_m": [
+            0,
+            0,
+            0
+          ],
+          "side_panel_front_delta_m": -0.1
+        }
+      ],
+      "alternatives_are_not_minimum_required_adjustments": true
+    },
+    {
+      "id": "side_ahead",
+      "source_category": "synthetic_design_example",
+      "not_customer_measurement": true,
+      "cabinet": {
+        "rear_reference_z_m": -0.5565,
+        "usable_inner_min_m": [
+          -0.4965,
+          0,
+          -0.5565
+        ],
+        "usable_inner_max_m": [
+          0.4965,
+          1.8900000000000001,
+          0.4364999938011169
+        ],
+        "side_panel_front_z_m": 0.5564999938011169,
+        "finish_plane": {
+          "point_m": [
+            0,
+            0,
+            0.4364999938011169
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "adjacent_wall_front_z_m": null
+      },
+      "obstacles": [
+        {
+          "id": "side_panel",
+          "min_m": [
+            -0.5165,
+            0,
+            -0.5565
+          ],
+          "max_m": [
+            -0.4965,
+            1.8900000000000001,
+            0.5564999938011169
+          ],
+          "enabled": true
+        },
+        {
+          "id": "back_panel",
+          "min_m": [
+            -0.7,
+            0,
+            -0.6065
+          ],
+          "max_m": [
+            0.7,
+            1.94,
+            -0.5865
+          ],
+          "enabled": false
+        },
+        {
+          "id": "upper_cabinet",
+          "min_m": [
+            -0.6,
+            1.82,
+            -0.4565
+          ],
+          "max_m": [
+            0.6,
+            2.14,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "molding",
+          "min_m": [
+            -0.6,
+            1.8,
+            0.4364999938011169
+          ],
+          "max_m": [
+            0.6,
+            1.83,
+            0.4964999938011169
+          ],
+          "enabled": false
+        },
+        {
+          "id": "filler",
+          "min_m": [
+            0.4665,
+            0,
+            -0.4565
+          ],
+          "max_m": [
+            0.4965,
+            1.79,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "plinth",
+          "min_m": [
+            -0.6,
+            0,
+            -0.47650000000000003
+          ],
+          "max_m": [
+            0.6,
+            0.12,
+            -0.3965
+          ],
+          "enabled": false
+        },
+        {
+          "id": "brace",
+          "min_m": [
+            -0.6,
+            0.7,
+            -0.47650000000000003
+          ],
+          "max_m": [
+            0.6,
+            0.76,
+            -0.41650000000000004
+          ],
+          "enabled": false
+        },
+        {
+          "id": "plug_and_cable",
+          "min_m": [
+            -0.2,
+            0.25,
+            -0.5365
+          ],
+          "max_m": [
+            -0.08,
+            0.4,
+            -0.4315
+          ],
+          "enabled": false
+        },
+        {
+          "id": "adjacent_handle",
+          "min_m": [
+            0.48650000000000004,
+            0.9,
+            0.4364999938011169
+          ],
+          "max_m": [
+            0.5165,
+            1.05,
+            0.506499993801117
+          ],
+          "enabled": false
+        },
+        {
+          "id": "island",
+          "min_m": [
+            -0.8,
+            0,
+            1.1064999938011169
+          ],
+          "max_m": [
+            0.8,
+            0.9,
+            1.6064999938011169
+          ],
+          "enabled": false
+        }
+      ],
+      "neighbor": {
+        "enabled": false,
+        "position_m": [
+          1.033,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      "placement": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      "alternatives": [
+        {
+          "id": "forward_50_example",
+          "position_delta_m": [
+            0,
+            0,
+            0.05
+          ],
+          "side_panel_front_delta_m": 0
+        },
+        {
+          "id": "right_30_example",
+          "position_delta_m": [
+            0.03,
+            0,
+            0
+          ],
+          "side_panel_front_delta_m": 0
+        },
+        {
+          "id": "shorten_side_100_example",
+          "position_delta_m": [
+            0,
+            0,
+            0
+          ],
+          "side_panel_front_delta_m": -0.1
+        }
+      ],
+      "alternatives_are_not_minimum_required_adjustments": true
+    },
+    {
+      "id": "long_wall",
+      "source_category": "synthetic_design_example",
+      "not_customer_measurement": true,
+      "cabinet": {
+        "rear_reference_z_m": -0.5565,
+        "usable_inner_min_m": [
+          -0.4965,
+          0,
+          -0.5565
+        ],
+        "usable_inner_max_m": [
+          0.4965,
+          1.8900000000000001,
+          0.4364999938011169
+        ],
+        "side_panel_front_z_m": 2.456499993801117,
+        "finish_plane": {
+          "point_m": [
+            0,
+            0,
+            0.4364999938011169
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "adjacent_wall_front_z_m": 2.456499993801117
+      },
+      "obstacles": [
+        {
+          "id": "side_panel",
+          "min_m": [
+            -0.5165,
+            0,
+            -0.5565
+          ],
+          "max_m": [
+            -0.4965,
+            1.8900000000000001,
+            2.456499993801117
+          ],
+          "enabled": true
+        },
+        {
+          "id": "back_panel",
+          "min_m": [
+            -0.7,
+            0,
+            -0.6065
+          ],
+          "max_m": [
+            0.7,
+            1.94,
+            -0.5865
+          ],
+          "enabled": false
+        },
+        {
+          "id": "upper_cabinet",
+          "min_m": [
+            -0.6,
+            1.82,
+            -0.4565
+          ],
+          "max_m": [
+            0.6,
+            2.14,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "molding",
+          "min_m": [
+            -0.6,
+            1.8,
+            0.4364999938011169
+          ],
+          "max_m": [
+            0.6,
+            1.83,
+            0.4964999938011169
+          ],
+          "enabled": false
+        },
+        {
+          "id": "filler",
+          "min_m": [
+            0.4665,
+            0,
+            -0.4565
+          ],
+          "max_m": [
+            0.4965,
+            1.79,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "plinth",
+          "min_m": [
+            -0.6,
+            0,
+            -0.47650000000000003
+          ],
+          "max_m": [
+            0.6,
+            0.12,
+            -0.3965
+          ],
+          "enabled": false
+        },
+        {
+          "id": "brace",
+          "min_m": [
+            -0.6,
+            0.7,
+            -0.47650000000000003
+          ],
+          "max_m": [
+            0.6,
+            0.76,
+            -0.41650000000000004
+          ],
+          "enabled": false
+        },
+        {
+          "id": "plug_and_cable",
+          "min_m": [
+            -0.2,
+            0.25,
+            -0.5365
+          ],
+          "max_m": [
+            -0.08,
+            0.4,
+            -0.4315
+          ],
+          "enabled": false
+        },
+        {
+          "id": "adjacent_handle",
+          "min_m": [
+            0.48650000000000004,
+            0.9,
+            0.4364999938011169
+          ],
+          "max_m": [
+            0.5165,
+            1.05,
+            0.506499993801117
+          ],
+          "enabled": false
+        },
+        {
+          "id": "island",
+          "min_m": [
+            -0.8,
+            0,
+            1.1064999938011169
+          ],
+          "max_m": [
+            0.8,
+            0.9,
+            1.6064999938011169
+          ],
+          "enabled": false
+        }
+      ],
+      "neighbor": {
+        "enabled": false,
+        "position_m": [
+          1.033,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      "placement": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      "alternatives": [
+        {
+          "id": "forward_50_example",
+          "position_delta_m": [
+            0,
+            0,
+            0.05
+          ],
+          "side_panel_front_delta_m": 0
+        },
+        {
+          "id": "right_30_example",
+          "position_delta_m": [
+            0.03,
+            0,
+            0
+          ],
+          "side_panel_front_delta_m": 0
+        },
+        {
+          "id": "shorten_side_100_example",
+          "position_delta_m": [
+            0,
+            0,
+            0
+          ],
+          "side_panel_front_delta_m": -0.1
+        }
+      ],
+      "alternatives_are_not_minimum_required_adjustments": true
+    },
+    {
+      "id": "front_island",
+      "source_category": "synthetic_design_example",
+      "not_customer_measurement": true,
+      "cabinet": {
+        "rear_reference_z_m": -0.5565,
+        "usable_inner_min_m": [
+          -0.4965,
+          0,
+          -0.5565
+        ],
+        "usable_inner_max_m": [
+          0.4965,
+          1.8900000000000001,
+          0.4364999938011169
+        ],
+        "side_panel_front_z_m": 0.45649999380111694,
+        "finish_plane": {
+          "point_m": [
+            0,
+            0,
+            0.4364999938011169
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "adjacent_wall_front_z_m": null
+      },
+      "obstacles": [
+        {
+          "id": "side_panel",
+          "min_m": [
+            -0.5165,
+            0,
+            -0.5565
+          ],
+          "max_m": [
+            -0.4965,
+            1.8900000000000001,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "back_panel",
+          "min_m": [
+            -0.7,
+            0,
+            -0.6065
+          ],
+          "max_m": [
+            0.7,
+            1.94,
+            -0.5865
+          ],
+          "enabled": false
+        },
+        {
+          "id": "upper_cabinet",
+          "min_m": [
+            -0.6,
+            1.82,
+            -0.4565
+          ],
+          "max_m": [
+            0.6,
+            2.14,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "molding",
+          "min_m": [
+            -0.6,
+            1.8,
+            0.4364999938011169
+          ],
+          "max_m": [
+            0.6,
+            1.83,
+            0.4964999938011169
+          ],
+          "enabled": false
+        },
+        {
+          "id": "filler",
+          "min_m": [
+            0.4665,
+            0,
+            -0.4565
+          ],
+          "max_m": [
+            0.4965,
+            1.79,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "plinth",
+          "min_m": [
+            -0.6,
+            0,
+            -0.47650000000000003
+          ],
+          "max_m": [
+            0.6,
+            0.12,
+            -0.3965
+          ],
+          "enabled": false
+        },
+        {
+          "id": "brace",
+          "min_m": [
+            -0.6,
+            0.7,
+            -0.47650000000000003
+          ],
+          "max_m": [
+            0.6,
+            0.76,
+            -0.41650000000000004
+          ],
+          "enabled": false
+        },
+        {
+          "id": "plug_and_cable",
+          "min_m": [
+            -0.2,
+            0.25,
+            -0.5365
+          ],
+          "max_m": [
+            -0.08,
+            0.4,
+            -0.4315
+          ],
+          "enabled": false
+        },
+        {
+          "id": "adjacent_handle",
+          "min_m": [
+            0.48650000000000004,
+            0.9,
+            0.4364999938011169
+          ],
+          "max_m": [
+            0.5165,
+            1.05,
+            0.506499993801117
+          ],
+          "enabled": false
+        },
+        {
+          "id": "island",
+          "min_m": [
+            -0.8,
+            0,
+            1.1064999938011169
+          ],
+          "max_m": [
+            0.8,
+            0.9,
+            1.6064999938011169
+          ],
+          "enabled": true
+        }
+      ],
+      "neighbor": {
+        "enabled": false,
+        "position_m": [
+          1.033,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      "placement": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      "alternatives": [
+        {
+          "id": "forward_50_example",
+          "position_delta_m": [
+            0,
+            0,
+            0.05
+          ],
+          "side_panel_front_delta_m": 0
+        },
+        {
+          "id": "right_30_example",
+          "position_delta_m": [
+            0.03,
+            0,
+            0
+          ],
+          "side_panel_front_delta_m": 0
+        },
+        {
+          "id": "shorten_side_100_example",
+          "position_delta_m": [
+            0,
+            0,
+            0
+          ],
+          "side_panel_front_delta_m": -0.1
+        }
+      ],
+      "alternatives_are_not_minimum_required_adjustments": true
+    },
+    {
+      "id": "simultaneous_neighbor",
+      "source_category": "synthetic_design_example",
+      "not_customer_measurement": true,
+      "cabinet": {
+        "rear_reference_z_m": -0.5565,
+        "usable_inner_min_m": [
+          -0.4965,
+          0,
+          -0.5565
+        ],
+        "usable_inner_max_m": [
+          0.4965,
+          1.8900000000000001,
+          0.4364999938011169
+        ],
+        "side_panel_front_z_m": 0.45649999380111694,
+        "finish_plane": {
+          "point_m": [
+            0,
+            0,
+            0.4364999938011169
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "adjacent_wall_front_z_m": null
+      },
+      "obstacles": [
+        {
+          "id": "side_panel",
+          "min_m": [
+            -0.5165,
+            0,
+            -0.5565
+          ],
+          "max_m": [
+            -0.4965,
+            1.8900000000000001,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "back_panel",
+          "min_m": [
+            -0.7,
+            0,
+            -0.6065
+          ],
+          "max_m": [
+            0.7,
+            1.94,
+            -0.5865
+          ],
+          "enabled": false
+        },
+        {
+          "id": "upper_cabinet",
+          "min_m": [
+            -0.6,
+            1.82,
+            -0.4565
+          ],
+          "max_m": [
+            0.6,
+            2.14,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "molding",
+          "min_m": [
+            -0.6,
+            1.8,
+            0.4364999938011169
+          ],
+          "max_m": [
+            0.6,
+            1.83,
+            0.4964999938011169
+          ],
+          "enabled": false
+        },
+        {
+          "id": "filler",
+          "min_m": [
+            0.4665,
+            0,
+            -0.4565
+          ],
+          "max_m": [
+            0.4965,
+            1.79,
+            0.45649999380111694
+          ],
+          "enabled": false
+        },
+        {
+          "id": "plinth",
+          "min_m": [
+            -0.6,
+            0,
+            -0.47650000000000003
+          ],
+          "max_m": [
+            0.6,
+            0.12,
+            -0.3965
+          ],
+          "enabled": false
+        },
+        {
+          "id": "brace",
+          "min_m": [
+            -0.6,
+            0.7,
+            -0.47650000000000003
+          ],
+          "max_m": [
+            0.6,
+            0.76,
+            -0.41650000000000004
+          ],
+          "enabled": false
+        },
+        {
+          "id": "plug_and_cable",
+          "min_m": [
+            -0.2,
+            0.25,
+            -0.5365
+          ],
+          "max_m": [
+            -0.08,
+            0.4,
+            -0.4315
+          ],
+          "enabled": false
+        },
+        {
+          "id": "adjacent_handle",
+          "min_m": [
+            0.48650000000000004,
+            0.9,
+            0.4364999938011169
+          ],
+          "max_m": [
+            0.5165,
+            1.05,
+            0.506499993801117
+          ],
+          "enabled": false
+        },
+        {
+          "id": "island",
+          "min_m": [
+            -0.8,
+            0,
+            1.1064999938011169
+          ],
+          "max_m": [
+            0.8,
+            0.9,
+            1.6064999938011169
+          ],
+          "enabled": false
+        }
+      ],
+      "neighbor": {
+        "enabled": true,
+        "position_m": [
+          1.033,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      "placement": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      "alternatives": [
+        {
+          "id": "forward_50_example",
+          "position_delta_m": [
+            0,
+            0,
+            0.05
+          ],
+          "side_panel_front_delta_m": 0
+        },
+        {
+          "id": "right_30_example",
+          "position_delta_m": [
+            0.03,
+            0,
+            0
+          ],
+          "side_panel_front_delta_m": 0
+        },
+        {
+          "id": "shorten_side_100_example",
+          "position_delta_m": [
+            0,
+            0,
+            0
+          ],
+          "side_panel_front_delta_m": -0.1
+        }
+      ],
+      "alternatives_are_not_minimum_required_adjustments": true
+    }
+  ],
+  "all_dimensions_are_synthetic": true
+}

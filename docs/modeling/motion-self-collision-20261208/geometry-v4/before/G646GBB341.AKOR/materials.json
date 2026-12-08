@@ -1,0 +1,244 @@
+{
+  "basis": "official gallery01/03/05/06; photograph estimates, not measured RGB",
+  "materials": [
+    {
+      "material": "door_finish",
+      "linear_base_color": [
+        0.7,
+        0.664,
+        0.607
+      ],
+      "roughness": 0.24,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "case_finish",
+      "linear_base_color": [
+        0.015,
+        0.017,
+        0.021
+      ],
+      "roughness": 0.42,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "knock_frame",
+      "linear_base_color": [
+        0.003,
+        0.0035,
+        0.004
+      ],
+      "roughness": 0.105,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "knock_glass",
+      "linear_base_color": [
+        0.9,
+        0.94,
+        0.97
+      ],
+      "roughness": 0.005,
+      "metallic": 0,
+      "transmission": 1,
+      "alpha": 1,
+      "ior": 1.45
+    },
+    {
+      "material": "liner_ivory",
+      "linear_base_color": [
+        0.86,
+        0.88,
+        0.885
+      ],
+      "roughness": 0.29,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "clear_smoke_basket",
+      "linear_base_color": [
+        0.9,
+        0.94,
+        0.97
+      ],
+      "roughness": 0.005,
+      "metallic": 0,
+      "transmission": 1,
+      "alpha": 1,
+      "ior": 1.45
+    },
+    {
+      "material": "smoked_clear_drawer",
+      "linear_base_color": [
+        0.075,
+        0.09,
+        0.11
+      ],
+      "roughness": 0.1,
+      "metallic": 0,
+      "transmission": 0.2,
+      "alpha": 0.92,
+      "ior": 1.25
+    },
+    {
+      "material": "freezer_translucent",
+      "linear_base_color": [
+        0.78,
+        0.82,
+        0.86
+      ],
+      "roughness": 0.1,
+      "metallic": 0,
+      "transmission": 0.25,
+      "alpha": 0.3,
+      "ior": 1.22
+    },
+    {
+      "material": "fresh_satin_front",
+      "linear_base_color": [
+        0.57,
+        0.59,
+        0.61
+      ],
+      "roughness": 0.27,
+      "metallic": 0.28,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "freezer_front_frosted",
+      "linear_base_color": [
+        0.3,
+        0.34,
+        0.38
+      ],
+      "roughness": 0.18,
+      "metallic": 0,
+      "transmission": 0.18,
+      "alpha": 0.84,
+      "ior": 1.38
+    },
+    {
+      "material": "clear_edge",
+      "linear_base_color": [
+        0.09,
+        0.12,
+        0.15
+      ],
+      "roughness": 0.13,
+      "metallic": 0,
+      "transmission": 0.35,
+      "alpha": 0.77,
+      "ior": 1.45
+    },
+    {
+      "material": "shelf_glass",
+      "linear_base_color": [
+        0.89,
+        0.94,
+        0.95
+      ],
+      "roughness": 0.015,
+      "metallic": 0,
+      "transmission": 0.98,
+      "alpha": 0.42,
+      "ior": 1.46
+    },
+    {
+      "material": "silver_trim",
+      "linear_base_color": [
+        0.24,
+        0.28,
+        0.31
+      ],
+      "roughness": 0.22,
+      "metallic": 0.52,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "flexible_gasket",
+      "linear_base_color": [
+        0.008,
+        0.01,
+        0.012
+      ],
+      "roughness": 0.69,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "dark_handle_insert",
+      "linear_base_color": [
+        0.022,
+        0.028,
+        0.035
+      ],
+      "roughness": 0.26,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "interior_led",
+      "linear_base_color": [
+        0.88,
+        0.94,
+        1
+      ],
+      "roughness": 0.24,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    }
+  ],
+  "web_requirements": [
+    "Preserve original PBR materials",
+    "Enable transparent rendering and leave depthWrite false for blended clear shells",
+    "Supply neutral environment/lighting; do not replace every mesh material with a single product color"
+  ],
+  "object_material_overrides_from_actual_glb": {
+    "drawer_freezer_left_1_front": [
+      "freezer_front_frosted"
+    ],
+    "drawer_freezer_left_2_front": [
+      "freezer_front_frosted"
+    ],
+    "drawer_freezer_left_3_front": [
+      "freezer_front_frosted"
+    ],
+    "drawer_freezer_right_1_front": [
+      "freezer_front_frosted"
+    ],
+    "drawer_freezer_right_2_front": [
+      "freezer_front_frosted"
+    ],
+    "drawer_freezer_right_3_front": [
+      "freezer_front_frosted"
+    ],
+    "drawer_upper_left_fresh_front": [
+      "fresh_satin_front"
+    ],
+    "drawer_upper_right_fresh_front": [
+      "fresh_satin_front"
+    ]
+  }
+}

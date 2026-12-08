@@ -1,0 +1,27 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "rules": [],
+  "schema_version": 2,
+  "product_type": "fit_max",
+  "product_type_source": "references/inspection-v1/official-product.json",
+  "installation_situations": [
+    "standalone",
+    "existing_niche",
+    "new_cabinet_design",
+    "multiple_products"
+  ],
+  "selected_profile": "not_selected",
+  "profiles": [
+    {
+      "id": "general_manual",
+      "rules": [],
+      "application": "Only exact support-linked document and stated configuration, independent from FitMax guide",
+      "source": null
+    }
+  ],
+  "door_and_drawer_sweep": "needs_verification",
+  "use_visualization_for_verdict": false,
+  "physical_tolerance_mm": null,
+  "water_supply_applicability": null,
+  "ventilation_performance_verified": false
+}

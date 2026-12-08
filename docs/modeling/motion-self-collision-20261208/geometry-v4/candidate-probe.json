@@ -1,0 +1,1625 @@
+{
+  "scope": "Candidate display reference transforms; no source saved or official value promoted by this probe",
+  "models": [
+    {
+      "sku": "G646GBB341.AKOR",
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            0,
+            0,
+            0.000029802322387695312
+          ],
+          "inward_peak_mm": 66.00001454353333,
+          "forward_peak_mm": 16.319248667432873,
+          "forward_endpoint_mm": 16.319248667432873,
+          "source_primary_leaf_depth_mm": 64.2000138759613,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4555000364780426,
+              0.8600000739097595,
+              0.288500040769577
+            ],
+            "max": [
+              -0.002500000176951289,
+              1.8600001335144043,
+              0.35450005531311035
+            ]
+          },
+          "method": "G646-specific open-pose reference with retained display compound-motion amplitude and forward endpoint",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 110,
+            "official_max_deg": 110,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 110,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            0,
+            0,
+            0.000029802322387695312
+          ],
+          "inward_peak_mm": 66.00001454353333,
+          "forward_peak_mm": 16.319248667432873,
+          "forward_endpoint_mm": 16.319248667432873,
+          "source_primary_leaf_depth_mm": 64.2000138759613,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.002500000176951289,
+              0.8600000739097595,
+              0.288500040769577
+            ],
+            "max": [
+              0.4555000364780426,
+              1.8600001335144043,
+              0.35450005531311035
+            ]
+          },
+          "method": "G646-specific open-pose reference with retained display compound-motion amplitude and forward endpoint",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 110,
+            "official_max_deg": 110,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 110,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            0,
+            0,
+            0
+          ],
+          "inward_peak_mm": 66.00001454353333,
+          "forward_peak_mm": 16.31920867211585,
+          "forward_endpoint_mm": 16.31920867211585,
+          "source_primary_leaf_depth_mm": 64.2000138759613,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4555000364780426,
+              0.027000000700354576,
+              0.28850001096725464
+            ],
+            "max": [
+              -0.002500000176951289,
+              0.8130000233650208,
+              0.35450002551078796
+            ]
+          },
+          "method": "G646-specific open-pose reference with retained display compound-motion amplitude and forward endpoint",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 110,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 110,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            0,
+            0,
+            0.000029802322387695312
+          ],
+          "inward_peak_mm": 66.00001454353333,
+          "forward_peak_mm": 16.319248667432873,
+          "forward_endpoint_mm": 16.319248667432873,
+          "source_primary_leaf_depth_mm": 64.2000138759613,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.002500000176951289,
+              0.027000000700354576,
+              0.288500040769577
+            ],
+            "max": [
+              0.4555000364780426,
+              0.8130000233650208,
+              0.35450005531311035
+            ]
+          },
+          "method": "G646-specific open-pose reference with retained display compound-motion amplitude and forward endpoint",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 110,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 110,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "H876GBB011.CKOR",
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4569999873638153,
+              0.8539999723434448,
+              0.34549999237060547
+            ],
+            "max": [
+              -0.0024999999441206455,
+              1.8600000143051147,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4569999873638153,
+              0.02500000037252903,
+              0.34549999237060547
+            ],
+            "max": [
+              -0.0024999999441206455,
+              0.8109999895095825,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0024999999441206455,
+              0.8539999723434448,
+              0.34549999237060547
+            ],
+            "max": [
+              0.4569999873638153,
+              1.8600000143051147,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0024999999441206455,
+              0.02500000037252903,
+              0.34549999237060547
+            ],
+            "max": [
+              0.4569999873638153,
+              0.8109999895095825,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "H876GBB111.CKOR",
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4569999873638153,
+              0.8539999723434448,
+              0.34549999237060547
+            ],
+            "max": [
+              -0.0024999999441206455,
+              1.8600000143051147,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4569999873638153,
+              0.02500000037252903,
+              0.34549999237060547
+            ],
+            "max": [
+              -0.0024999999441206455,
+              0.8109999895095825,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            26.49998664855957,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.003000000026077032,
+              0.859000027179718,
+              0.34549999237060547
+            ],
+            "max": [
+              0.45649999380111694,
+              1.8600000143051147,
+              0.414000004529953
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0024999999441206455,
+              0.02500000037252903,
+              0.34549999237060547
+            ],
+            "max": [
+              0.4569999873638153,
+              0.8109999895095825,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "M616GBB0M1.AKOR",
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -25.499999523162842,
+            0,
+            -48.0593740940094
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 57.20001459121704,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4555000066757202,
+              0.9020000100135803,
+              0.28999999165534973
+            ],
+            "max": [
+              -0.0024999999441206455,
+              1.8600000143051147,
+              0.3490000069141388
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -25.499999523162842,
+            0,
+            -48.0593740940094
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 57.20001459121704,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4555000066757202,
+              0.027000000700354576,
+              0.28999999165534973
+            ],
+            "max": [
+              -0.0024999999441206455,
+              0.8600000143051147,
+              0.3490000069141388
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 110,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 110,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            25.499999523162842,
+            0,
+            -48.0593740940094
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 57.20001459121704,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0024999999441206455,
+              0.9020000100135803,
+              0.28999999165534973
+            ],
+            "max": [
+              0.4555000066757202,
+              1.8600000143051147,
+              0.3490000069141388
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            25.499999523162842,
+            0,
+            -48.0593740940094
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 57.20001459121704,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0024999999441206455,
+              0.027000000700354576,
+              0.28999999165534973
+            ],
+            "max": [
+              0.4555000066757202,
+              0.8600000143051147,
+              0.3490000069141388
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 110,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 110,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "M876GBB231.AKOR",
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -25.499999523162842,
+            0,
+            -81.00000023841858
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 97.19997644424438,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4555000066757202,
+              0.8569999933242798,
+              0.36000001430511475
+            ],
+            "max": [
+              -0.0024999999441206455,
+              1.8600000143051147,
+              0.45719999074935913
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -25.499999523162842,
+            0,
+            -81.00000023841858
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 97.19997644424438,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4555000066757202,
+              0.027000000700354576,
+              0.36000001430511475
+            ],
+            "max": [
+              -0.0024999999441206455,
+              0.8149999976158142,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            25.499999523162842,
+            0,
+            -81.00000023841858
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 97.19997644424438,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0024999999441206455,
+              0.8569999933242798,
+              0.36000001430511475
+            ],
+            "max": [
+              0.4555000066757202,
+              1.8600000143051147,
+              0.45719999074935913
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            25.499999523162842,
+            0,
+            -81.00000023841858
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 97.19997644424438,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0024999999441206455,
+              0.027000000700354576,
+              0.36000001430511475
+            ],
+            "max": [
+              0.4555000066757202,
+              0.8149999976158142,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.000030279159546,
+            0,
+            -92.00000762939453
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 76.00000500679016,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4555000364780426,
+              0.8570000529289246,
+              0.3490000069141388
+            ],
+            "max": [
+              -0.002500000176951289,
+              1.8600001335144043,
+              0.42500001192092896
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.000030279159546,
+            0,
+            -92.00000762939453
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 108.20001363754272,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4555000364780426,
+              0.027000000700354576,
+              0.3490000069141388
+            ],
+            "max": [
+              -0.002500000176951289,
+              0.815000057220459,
+              0.45900002121925354
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.000030279159546,
+            0,
+            -92.00000762939453
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 76.00000500679016,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.002500000176951289,
+              0.8570000529289246,
+              0.3490000069141388
+            ],
+            "max": [
+              0.4555000364780426,
+              1.8600001335144043,
+              0.42500001192092896
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.000030279159546,
+            0,
+            -92.00000762939453
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 108.20001363754272,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.002500000176951289,
+              0.027000000700354576,
+              0.3490000069141388
+            ],
+            "max": [
+              0.4555000364780426,
+              0.815000057220459,
+              0.45900002121925354
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -23.499995470046997,
+            0,
+            -44.50002312660217
+          ],
+          "inward_peak_mm": 13,
+          "forward_peak_mm": 6,
+          "forward_endpoint_mm": 70.20002603530884,
+          "source_primary_leaf_depth_mm": 70.20002603530884,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.455499995470047,
+              0.8579999403953552,
+              0.28349997687339784
+            ],
+            "max": [
+              -0.0014999888073652934,
+              1.8629999952316285,
+              0.3544999866485596
+            ]
+          },
+          "method": "P606 own dispenser upper leaf: source-leaf-depth display advance to reproduce housing/mouth separation in gallery06; not an official translation distance; lower drawer rig preserved",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 110,
+            "official_max_deg": 110,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 110,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            23.499995470046997,
+            0,
+            -44.499993324279785
+          ],
+          "inward_peak_mm": 13,
+          "forward_peak_mm": 6,
+          "forward_endpoint_mm": 70.20002603530884,
+          "source_primary_leaf_depth_mm": 70.20002603530884,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0014999888073652934,
+              0.8579999403953552,
+              0.28350000667572023
+            ],
+            "max": [
+              0.455499995470047,
+              1.8629999952316285,
+              0.35370003271102907
+            ]
+          },
+          "method": "P606 own dispenser upper leaf: source-leaf-depth display advance to reproduce housing/mouth separation in gallery06; not an official translation distance; lower drawer rig preserved",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 110,
+            "official_max_deg": 110,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 110,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "S834MEE111.CKOR",
+      "hinges": {
+        "door_left": {
+          "virtual_origin_offset_glb_mm": [
+            0.000029802322387695312,
+            0,
+            -12.500017881393433
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.45649999380111694,
+              0.02500000037252903,
+              0.3375000059604645
+            ],
+            "max": [
+              -0.06350000202655792,
+              1.7899999618530273,
+              0.45649999380111694
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 120,
+            "software_max_deg": 140,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 140,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_right": {
+          "virtual_origin_offset_glb_mm": [
+            -0.000029802322387695312,
+            0,
+            -12.500017881393433
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.05849999934434891,
+              0.02500000037252903,
+              0.3375000059604645
+            ],
+            "max": [
+              0.45649999380111694,
+              1.7899999618530273,
+              0.45649999380111694
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 120,
+            "software_max_deg": 140,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 140,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "S836MDS002.CKOR",
+      "hinges": {
+        "door_left": {
+          "virtual_origin_offset_glb_mm": [
+            0.000029802322387695312,
+            0,
+            -12.500017881393433
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.45649999380111694,
+              0.02500000037252903,
+              0.3375000059604645
+            ],
+            "max": [
+              -0.06350000202655792,
+              1.7899999618530273,
+              0.45649999380111694
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 120,
+            "software_max_deg": 140,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 140,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_right": {
+          "virtual_origin_offset_glb_mm": [
+            -0.000029802322387695312,
+            0,
+            -12.500017881393433
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.05849999934434891,
+              0.02500000037252903,
+              0.3375000059604645
+            ],
+            "max": [
+              0.45649999380111694,
+              1.7899999618530273,
+              0.45649999380111694
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 120,
+            "software_max_deg": 140,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 140,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "S836MEE022.CKOR",
+      "hinges": {
+        "door_left": {
+          "virtual_origin_offset_glb_mm": [
+            0.000029802322387695312,
+            0,
+            -12.500017881393433
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.45649999380111694,
+              0.02500000037252903,
+              0.3375000059604645
+            ],
+            "max": [
+              -0.06350000202655792,
+              1.7899999618530273,
+              0.45649999380111694
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 120,
+            "software_max_deg": 140,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 140,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_right": {
+          "virtual_origin_offset_glb_mm": [
+            -0.000029802322387695312,
+            0,
+            -12.500017881393433
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.05849999934434891,
+              0.02500000037252903,
+              0.3375000059604645
+            ],
+            "max": [
+              0.45649999380111694,
+              1.7899999618530273,
+              0.45649999380111694
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 120,
+            "software_max_deg": 140,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 140,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "T873MEE111.CKOR",
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4569999873638153,
+              0.8539999723434448,
+              0.34549999237060547
+            ],
+            "max": [
+              -0.0024999999441206455,
+              1.7869999408721924,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4569999873638153,
+              0.02500000037252903,
+              0.34549999237060547
+            ],
+            "max": [
+              -0.0024999999441206455,
+              0.8109999895095825,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            26.49998664855957,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.003000000026077032,
+              0.859000027179718,
+              0.34549999237060547
+            ],
+            "max": [
+              0.45649999380111694,
+              1.7869999408721924,
+              0.414000004529953
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0024999999441206455,
+              0.02500000037252903,
+              0.34549999237060547
+            ],
+            "max": [
+              0.4569999873638153,
+              0.8109999895095825,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "T876MEE012.CKOR",
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4569999873638153,
+              0.8539999723434448,
+              0.34549999237060547
+            ],
+            "max": [
+              -0.0024999999441206455,
+              1.7869999408721924,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4569999873638153,
+              0.02500000037252903,
+              0.34549999237060547
+            ],
+            "max": [
+              -0.0024999999441206455,
+              0.8109999895095825,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0024999999441206455,
+              0.8539999723434448,
+              0.34549999237060547
+            ],
+            "max": [
+              0.4569999873638153,
+              1.7869999408721924,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0024999999441206455,
+              0.02500000037252903,
+              0.34549999237060547
+            ],
+            "max": [
+              0.4569999873638153,
+              0.8109999895095825,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "T876MEE1H1.CKOR",
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4569999873638153,
+              0.8539999723434448,
+              0.34549999237060547
+            ],
+            "max": [
+              -0.0024999999441206455,
+              1.7869999408721924,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4569999873638153,
+              0.02500000037252903,
+              0.34549999237060547
+            ],
+            "max": [
+              -0.0024999999441206455,
+              0.8109999895095825,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            26.49998664855957,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.003000000026077032,
+              0.859000027179718,
+              0.34549999237060547
+            ],
+            "max": [
+              0.45649999380111694,
+              1.7869999408721924,
+              0.414000004529953
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0024999999441206455,
+              0.02500000037252903,
+              0.34549999237060547
+            ],
+            "max": [
+              0.4569999873638153,
+              0.8109999895095825,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    },
+    {
+      "sku": "T876MQQ1H1.CKOR",
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4569999873638153,
+              0.8539999723434448,
+              0.34549999237060547
+            ],
+            "max": [
+              -0.0024999999441206455,
+              1.7869999408721924,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              -0.4569999873638153,
+              0.02500000037252903,
+              0.34549999237060547
+            ],
+            "max": [
+              -0.0024999999441206455,
+              0.8109999895095825,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            26.49998664855957,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.003000000026077032,
+              0.859000027179718,
+              0.34549999237060547
+            ],
+            "max": [
+              0.45649999380111694,
+              1.7869999408721924,
+              0.414000004529953
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 135,
+            "software_max_deg": 135,
+            "official_max_deg": 135,
+            "category": "unchanged_official_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            26.999980211257935,
+            0,
+            -95.50002217292786
+          ],
+          "inward_peak_mm": 0,
+          "forward_peak_mm": 0,
+          "forward_endpoint_mm": 0,
+          "source_primary_leaf_depth_mm": 4.999995231628418,
+          "source_seam_bounds_glb_m": {
+            "min": [
+              0.0024999999441206455,
+              0.02500000037252903,
+              0.34549999237060547
+            ],
+            "max": [
+              0.4569999873638153,
+              0.8109999895095825,
+              0.45899999141693115
+            ]
+          },
+          "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+          "limits": {
+            "previous_software_max_deg": 110,
+            "software_max_deg": 135,
+            "official_max_deg": null,
+            "category": "temporary_visualization_limit",
+            "photo_pose_estimate_deg": 135,
+            "not_a_measured_angle": true
+          }
+        }
+      },
+      "candidate_crossings": []
+    }
+  ]
+}
