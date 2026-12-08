@@ -42,7 +42,7 @@ import { bodiesFrom, body as colBody, moveThrough, wallLines } from "./collide.j
 import { slotPose, DOOR_BACK_M } from "./slot.js";
 import { stretchTo, handlesFor } from "./stretch.js";
 import { hangAtRay, hangNear, defaultBase, clampBase } from "./wallmount.js";
-import { partsOf, partOfMaterial, partColours, lookOf, runOf } from "./furncolors.js";
+import { partsOf, partOfMaterial, partColours, lookOfObject, ceilingOf, runOf } from "./furncolors.js";
 import { straighten, snapStart } from "./wallsnap.js";
 import { comboPopHtml, comboCardsHtml, bindComboCards, mountComboPop } from "./combos.js";
 import { fetchProjectBenefits, benefitsBarHtml, compactBenefitHtml, orderBenefitsHtml } from "./benefits.js";
@@ -2568,7 +2568,7 @@ export async function customer(pid) {
   // 색 고르기: 3D 메뉴가 색 점 줄로 바뀐다. 누르면 바로 입혀진다 (놓은 가구도, 스캔한 가구도)
   let colouring = null;
   let dooring = null; // 문 열어 보기 막대를 띄운 배치 id (3D 위 메뉴의 '문 열기')
-  const paintOf = (x, o) => (x ? x.sku.slice(x.sku.indexOf(":") + 1) : o ? lookOf(o.category, o.bbox_m.h) : null);
+  const paintOf = (x, o) => (x ? x.sku.slice(x.sku.indexOf(":") + 1) : o ? lookOfObject(o, ceilingOf(room)) : null);
   // 설치한 LG 가전의 색: 그 모델에 실제로 있는 색만 (같은 사양에서 색만 다른 모델로 바꾼다)
   const lgColours = (x) => {
     const f = x && !isDecor(x.sku) && familyOf(x.sku);
@@ -2607,7 +2607,7 @@ export async function customer(pid) {
         const vs = familyOf(x.sku).variants, was = vs.find((v) => v.sku === x.sku)?.price_krw, now = vs.find((v) => v.sku === to.sku)?.price_krw;
         if (typeof now === "number" && now !== was) toast(`${to.name}은 ${now.toLocaleString("ko-KR")}원이에요`); // 색에 따라 값이 다르면 알려 준다
       } else if (x) await api(`/api/projects/${pid}/placements/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(part.field ? { [part.field]: hex || "" } : { hex: hex || "", ...which }) });
-      else for (const oid of runOf(room.objects, o.object_id)) await put(`/api/projects/${pid}/objects/${oid}/color`, { hex: hex || null, ...which }); // 붙어 있는 한 줄은 같이
+      else for (const oid of runOf(room.objects, o.object_id, ceilingOf(room))) await put(`/api/projects/${pid}/objects/${oid}/color`, { hex: hex || null, ...which }); // 붙어 있는 한 줄은 같이
       await refresh(true);
     });
     actBar.querySelectorAll("[data-part]").forEach((b) => (b.onclick = () => { colourPart = b.dataset.part; renderAct(); }));
