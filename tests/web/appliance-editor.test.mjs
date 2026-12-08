@@ -49,7 +49,7 @@ function report(body){
     run:{run_id:body.run_id||'r',wall_id:'w1',rows},modules,scene_state:{placements},fridges:[],openings:[],fit:[],utilities:[],issues:[],notes:[],required:{items:[],missing:[]},
     usage:{base:{free:[[0,6000]],used_mm:modules.length*1000},wall:{free:[[0,6000]],used_mm:0}}};
 }
-function setup({selected=['F'],start={},previewPending=false,autoPending=false,applyPending=false,refitPending=false,legacy=false,assembly=false}={}){
+function setup({selected=['F'],start={},previewPending=false,autoPending=false,applyPending=false,refitPending=false,runsPending=false,sitePending=false,legacy=false,assembly=false}={}){
   globalThis.document={getElementById:()=>null,dispatchEvent(){}};globalThis.window={};
   const mount=new Mount(),requests=[],previews=[],toasts=[],picked=[],change=deferred(),ready={},saved=[];
   let selectedNow=[...selected],changes=0,runs=[];
@@ -62,7 +62,7 @@ function setup({selected=['F'],start={},previewPending=false,autoPending=false,a
     api:async(path,opts)=>{
       const body=opts?.body?JSON.parse(opts.body):undefined;requests.push({path,body});
       if(path.endsWith('/zones'))return [zone];
-      if(path.endsWith('/context'))return {site_checks:{},wall_options:[{wall_id:'w1',length_mm:6000,ranges_mm:[[0,6000]]}]};
+      if(path.endsWith('/context'))return sitePending&&opts?.method==='PATCH'?(ready.site=deferred()).promise:{site_checks:{},wall_options:[{wall_id:'w1',length_mm:6000,ranges_mm:[[0,6000]]}]};
       if(path.endsWith('/recommendations'))return {planning_context:{},recommendations:[]};
       if(path.endsWith('/references'))return {references:[]};
       if(path.endsWith('/plans')){
@@ -73,7 +73,7 @@ function setup({selected=['F'],start={},previewPending=false,autoPending=false,a
       if(path.endsWith('/candidates/apply'))return applyPending?(ready.apply=deferred()).promise:{ok:true,scene_state:{placements:[{sku:'F'}]}};
       if(path.endsWith('/refit/preview'))return refitPending?(ready.refit=deferred()).promise:{ok:true,scene_state:{placements:[]}};
       if(path.endsWith('/autofill/preview'))return autoPending?(ready.auto=deferred()).promise:{ok:false,plan:{issues:[{label:'테스트 미리보기'}]}};
-      if(path.endsWith('/runs/preview'))return report(body);
+      if(path.endsWith('/runs/preview'))return runsPending?(ready.runs=deferred()).promise:report(body);
       if(path.endsWith('/runs'))return {run:{run:report(body).run,modules:report(body).modules},scene_state:report(body).scene_state};
       throw Error('unexpected '+path);
     }};
@@ -158,4 +158,39 @@ test('an old refit response cannot restore the previous selection',async()=>{
   const changing=x.editor.changeAppliances();x.change.resolve(['D']);await changing;
   x.ready.refit.resolve({ok:true,scene_state:{placements:[{sku:'OLD'}]}});await old;
   assert.equal(x.previews.length,before);assert.deepEqual(x.editor.planningRequest().skus,['D']);x.editor.cancel();
+});
+test('manual flow entry buttons seed the current confirmed selection',async()=>{
+  for(const start of [{rows:{base:[],wall:[]}},{wall_id:'w1'}]){
+    const x=setup({selected:['F','F'],start});if(start.wall_id)await previewTick();
+    await x.mount.fire(start.wall_id?'#rePlans':'#reToPlans');assert.deepEqual(x.editor.planningRequest().skus,['F','F']);x.editor.cancel();
+  }
+});
+test('site saving blocks external selection and closing an open picker does not reopen the editor',async()=>{
+  const x=setup({sitePending:true});await location(x);await x.mount.fire('[data-pf-site="hood_support"]','change','ok');
+  const save=x.mount.fire('[data-pf-site-save]');await tick();assert.equal(await x.editor.changeAppliances(),false);assert.equal(x.changes,0);
+  x.ready.site.resolve({site_checks:{hood_support:{state:'ok',origin:'reported'}}});await save;
+  const change=x.editor.changeAppliances();x.editor.cancel();x.change.resolve(['F','F']);await change;
+  assert.equal(x.mount.hidden,true);assert.equal(x.mount.innerHTML,'');
+});
+test('late manual preview is invalidated when the confirmed models change',async()=>{
+  const x=setup({runsPending:true,start:{wall_id:'w1',rows:{base:[{preset:'bay_fridge',app:{sku:'F'}}],wall:[]}}});await previewTick();
+  const body=x.requests.find(r=>r.path.endsWith('/runs/preview')).body;
+  const change=x.editor.changeAppliances();x.change.resolve(['D']);await change;
+  x.ready.runs.resolve(report(body));await tick();assert.equal(x.previews.length,0);assert.deepEqual(x.editor.planningRequest().skus,['D']);x.editor.cancel();
+});
+test('manual draft and history survive cancellation and do not trap confirmed changes behind a forbidden save',async()=>{
+  const x=setup({start:{run:{run_id:'r',wall_id:'w1',rows:{base:[{id:'old',s_mm:50,fill:true}],wall:[]}}}});await previewTick();
+  x.editor.select('old');await x.mount.fire('#reW','change','900');await previewTick();const history=x.editor.hist();
+  const cancel=x.editor.beginApplianceChange();assert.equal(x.editor.finishApplianceChange(cancel),true);await previewTick();
+  assert.deepEqual(x.editor.hist(),history);assert.equal(x.requests.filter(r=>r.path.endsWith('/runs/preview')).at(-1).body.rows.base[0].outer_mm.w,900);
+  const change=x.editor.changeAppliances();x.change.resolve(['D']);await change;
+  await x.mount.fire('[data-pf-manual]');await x.mount.fire('#rePlans');
+  assert.deepEqual(x.editor.planningRequest().skus,['D']);assert.equal(x.saved.length,0);x.editor.cancel();
+});
+test('automatic host assignment consumes only the confirmed duplicate quantity',async()=>{
+  const x=setup({selected:['F','F'],start:{run:{run_id:'r',wall_id:'w1',rows:{base:[{id:'old',s_mm:50,fill:true}],wall:[]}}}});await previewTick();
+  await x.mount.fire('#reAddBtn');await x.mount.fire('[data-add="bay_fridge"]');await previewTick();
+  assert.deepEqual(x.requests.filter(r=>r.path.endsWith('/runs/preview')).at(-1).body.rows.base.at(-1).app,{sku:'F'});
+  await x.mount.fire('#rePlace');await previewTick();await x.mount.fire('#reAddBtn');await x.mount.fire('[data-add="bay_fridge"]');await previewTick();
+  assert.equal(x.requests.filter(r=>r.path.endsWith('/runs/preview')).at(-1).body.rows.base.at(-1).app,undefined);x.editor.cancel();
 });
