@@ -127,6 +127,9 @@ def _plan_side(c: dict, z: dict, a: float, b: float, side: str, ends: dict) -> d
     seq += storage(tail)
     if tail_fill:
         seq.append(_mod(f"fl_base_{far}", "base", "filler", None, "filler", fw, BASE_H, 20))
+    if not any(m["role"]!="filler" for m in seq):
+        return {"ok":False,"issues":issues+[{"code":"no_room","level":"no",
+            "label":f"이 구간({round(b-a):,} mm)은 수납장 최소 폭 {round(smin):,} mm를 확보할 수 없어요"}]}
     if side == "r":
         seq.reverse()
     for i, m in enumerate(seq):  # 틈막이판은 옆 장 앞면까지 (앞선이 한 줄로)
