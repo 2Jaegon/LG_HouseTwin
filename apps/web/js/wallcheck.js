@@ -1,0 +1,237 @@
+// 도면 벽 확인 화면: 3D를 만들기 전에 잘못 읽힌 벽은 눌러 지우고, 빠진 벽은 두 점을 찍어 그린다.
+// 밑에 올린 도면을 깔아 견줘 본다. 계산(고르기·스냅·되돌리기)은 walledit.js, 저장은 PUT /api/projects/{pid}/walls.
+import { api, apiUrl, esc, toast } from "./core.js";
+import { snapPoint, createEdit, viewBox, hitWall } from "./walledit.js";
+
+const TAP_PX = 8;    // 이보다 많이 움직이면 누르기가 아니라 끌기
+const REACH_PX = 16; // 손가락·마우스가 벽에 닿았다고 보는 거리 (화면 px)
+const LOW_M = 1.8;   // 이보다 낮으면 난간·턱
+const HINT = {
+  erase: "지울 벽을 누르세요. 지운 벽을 다시 누르면 살아나요.",
+  draw: "벽이 시작하는 곳과 끝나는 곳을 차례로 누르세요. 벽 끝과 직각에 맞춰 붙어요.",
+  second: "끝나는 곳을 누르세요. 그만두려면 Esc를 누르거나 시작점을 다시 누르세요.",
+};
+const mmText = (a, b) => `${Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) * 1000).toLocaleString("ko-KR")} mm`;
+
+/** 벽이 도면에서 온 집이면 확인 화면을 열고, '이대로 만들기'까지 기다린다.
+ *  → "done"(확인함) | "skip"(볼 벽이 없음) | "left"(다른 화면으로 나감) */
+export async function openWallCheck({ pid, token }) {
+  const data = await api(`/api/projects/${pid}/walls/check`).catch(() => null); // 서버가 아직 예전이면 건너뛴다
+  if (!data?.needed || !data.walls.length) return "skip";
+  return new Promise((resolve) => mount(pid, token, data, resolve));
+}
+
+function mount(pid, token, data, resolve) {
+  const edit = createEdit(data.walls);
+  const deg = data.turn_deg || 0;
+  const home = viewBox(data.walls, deg);
+  let view = [...home], mode = "erase", from = null, hover = null, saving = false;
+
+  const el = document.createElement("section");
+  el.className = "wc";
+  el.setAttribute("role", "dialog");
+  el.setAttribute("aria-modal", "true");
+  el.setAttribute("aria-labelledby", "wcTitle");
+  el.innerHTML = `
+    <header class="wc-head">
+      <div><h2 id="wcTitle">벽을 확인해 주세요</h2><p>도면과 다른 곳만 고치면 돼요. 맞으면 바로 만드세요.</p></div>
+      <button type="button" class="primary" id="wcDone">이대로 만들기</button>
+    </header>
+    <div class="wc-bar" role="toolbar" aria-label="벽 고치기">
+      <div class="seg" role="group" aria-label="하는 일">
+        <button type="button" data-mode="erase">지우기</button><button type="button" data-mode="draw">벽 그리기</button>
+      </div>
+      <button type="button" class="ghost" id="wcUndo" title="되돌리기 (Ctrl+Z)">되돌리기</button>
+      <span class="wc-count" id="wcCount" aria-live="polite"></span>
+      <span class="spacer"></span>
+      ${data.image ? `<label class="wc-under"><input type="checkbox" id="wcImg" checked> 도면 같이 보기</label>` : ""}
+      <div class="wc-zoom" role="group" aria-label="크게·작게">
+        <button type="button" class="ghost" data-zoom="0.8" aria-label="크게 보기">+</button>
+        <button type="button" class="ghost" data-zoom="1.25" aria-label="작게 보기">−</button>
+        <button type="button" class="ghost" data-zoom="fit">전체</button>
+      </div>
+    </div>
+    <div class="wc-stage"><svg id="wcSvg" preserveAspectRatio="xMidYMid meet" aria-label="우리 집 평면">
+      <g id="wcPlan" transform="rotate(${deg})">
+        ${data.image ? `<image id="wcImage" href="${esc(apiUrl(`/api/projects/${pid}/files/floorplan`))}" width="${data.image.w}" height="${data.image.h}" transform="matrix(${data.image.matrix.join(" ")})" preserveAspectRatio="none"/>` : ""}
+        <g id="wcWalls"></g><g id="wcOpenings"></g><g id="wcLabels"></g><g id="wcDraft"></g>
+      </g></svg></div>
+    <p class="wc-hint" id="wcHint" aria-live="polite"></p>`;
+  document.body.append(el);
+  const $ = (id) => el.querySelector(`#${id}`);
+  const svg = $("wcSvg"), plan = $("wcPlan");
+
+  const line = (a, b, cls, width, extra = "") => `<line class="${cls}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke-width="${width}"${extra}/>`;
+  // 글자는 크게 쓰고 줄인다 (SVG 글자 크기를 m로 주면 Chrome이 잘못 잰다). 도면을 돌려 보여도 글자는 바로 선다
+  const text = (at, str, cls, size) => `<text class="${cls}" transform="translate(${at[0]} ${at[1]}) rotate(${-deg}) scale(${size / 100})" font-size="100" text-anchor="middle" dominant-baseline="middle">${esc(str)}</text>`;
+
+  const drawWalls = () => {
+    const all = [...data.walls, ...edit.added()];
+    $("wcWalls").innerHTML = all.map((w) => {
+      const gone = edit.removed.has(w.id), isNew = w.id.startsWith("new");
+      const cls = gone ? "wc-wall gone" : isNew ? "wc-wall new" : (w.height_m ?? 2.4) < LOW_M ? "wc-wall low" : "wc-wall";
+      const label = `${isNew ? "새로 그린 벽" : "벽"} ${mmText(w.start, w.end)}. ${gone ? "지움. 누르면 살리기" : "누르면 지우기"}`;
+      return line(w.start, w.end, cls, gone ? 0.05 : Math.max(w.thickness_m || 0.1, 0.07),
+        ` data-wall="${esc(w.id)}" tabindex="0" role="button" aria-label="${esc(label)}"`);
+    }).join("");
+    // 문·창 자리 (벽을 지우면 같이 없어진다)
+    const byId = Object.fromEntries(data.walls.map((w) => [w.id, w]));
+    $("wcOpenings").innerHTML = data.openings.map((o) => {
+      const w = byId[o.wall_id];
+      if (!w || edit.removed.has(w.id)) return "";
+      const len = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) || 1;
+      const at = (t) => [w.start[0] + ((w.end[0] - w.start[0]) * t) / len, w.start[1] + ((w.end[1] - w.start[1]) * t) / len];
+      return line(at(o.offset_m), at(o.offset_m + o.width_m), `wc-op ${o.type}`, (w.thickness_m || 0.1) * 0.7);
+    }).join("");
+  };
+
+  $("wcLabels").innerHTML = data.labels.map((x) => text(x.at, x.text, "wc-label", 0.26)).join("");
+
+  const drawDraft = () => {
+    if (mode !== "draw" || !hover && !from) { $("wcDraft").innerHTML = ""; return; }
+    const px = 1 / scale();
+    const dot = (p, cls) => `<circle class="${cls}" cx="${p[0]}" cy="${p[1]}" r="${6 * px}" stroke-width="${2 * px}"/>`;
+    let out = from ? dot(from, "wc-dot") : "";
+    if (hover) {
+      if (from) {
+        const mid = [(from[0] + hover.point[0]) / 2, (from[1] + hover.point[1]) / 2];
+        out += line(from, hover.point, "wc-draft", 0.1) + text(mid, mmText(from, hover.point), "wc-len", 15 * px);
+      }
+      out += dot(hover.point, hover.kind === "free" ? "wc-dot" : "wc-dot snap");
+    }
+    $("wcDraft").innerHTML = out;
+  };
+
+  const render = () => {
+    drawWalls();
+    drawDraft();
+    el.querySelectorAll("[data-mode]").forEach((b) => { const on = b.dataset.mode === mode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    el.dataset.mode = mode;
+    $("wcUndo").disabled = !edit.canUndo() || saving;
+    $("wcDone").disabled = saving;
+    const n = edit.removed.size, m = edit.added().length;
+    $("wcCount").textContent = n || m ? [n && `지운 벽 ${n}`, m && `새 벽 ${m}`].filter(Boolean).join(" · ") : "";
+    $("wcHint").textContent = HINT[mode === "draw" && from ? "second" : mode];
+  };
+
+  const setView = (v) => { view = v; svg.setAttribute("viewBox", v.join(" ")); };
+  const scale = () => Math.hypot(plan.getScreenCTM()?.a || 1, plan.getScreenCTM()?.b || 0); // 화면 px / m
+  const toPlan = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(plan.getScreenCTM().inverse()); return [p.x, p.y]; };
+  const toBox = (x, y) => new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse());
+  const zoom = (k, at = null) => {
+    const [x, y, w, h] = view, c = at || { x: x + w / 2, y: y + h / 2 };
+    const z = Math.min(Math.max(k, (home[2] / 8) / w), (home[2] * 1.6) / w);
+    setView([c.x - (c.x - x) * z, c.y - (c.y - y) * z, w * z, h * z]);
+    drawDraft();
+  };
+
+  const toggle = (id) => { edit.toggle(id); render(); };
+  const undo = () => { if (!saving) { edit.undo(); from = null; render(); } };
+  const setMode = (m) => { mode = m; from = null; hover = null; render(); };
+  const tap = (e) => {
+    if (saving) return;
+    const p = toPlan(e), tol = REACH_PX / scale();
+    if (mode === "erase") {
+      const w = hitWall(p, [...edit.added(), ...data.walls], tol);
+      if (w) toggle(w.id);
+      return;
+    }
+    const s = snapPoint(p, edit.standing(), { from, tol: Math.max(tol, 0.2) });
+    if (!from) from = s.point;
+    else if (Math.hypot(s.point[0] - from[0], s.point[1] - from[1]) < tol) from = null;
+    else if (edit.add(from, s.point)) from = null;
+    else toast("벽이 너무 짧아요. 조금 더 멀리 눌러 주세요", true);
+    hover = null;
+    render();
+  };
+
+  // 누르기 · 끌어서 옮기기 · 두 손가락 확대
+  const touches = new Map();
+  let down = null, pinch = 0;
+  svg.addEventListener("pointerdown", (e) => {
+    if (e.button) return;
+    svg.setPointerCapture(e.pointerId);
+    touches.set(e.pointerId, [e.clientX, e.clientY]);
+    down = touches.size === 1 ? { x: e.clientX, y: e.clientY, last: [e.clientX, e.clientY], moved: false } : null;
+    pinch = 0;
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if (touches.has(e.pointerId)) touches.set(e.pointerId, [e.clientX, e.clientY]);
+    if (touches.size === 2) {
+      const [a, b] = [...touches.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pinch && d) zoom(pinch / d, toBox((a[0] + b[0]) / 2, (a[1] + b[1]) / 2));
+      pinch = d;
+      return;
+    }
+    if (down) {
+      if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > TAP_PX) down.moved = true;
+      if (down.moved) {
+        const was = toBox(...down.last), now = toBox(e.clientX, e.clientY);
+        setView([view[0] - (now.x - was.x), view[1] - (now.y - was.y), view[2], view[3]]);
+        down.last = [e.clientX, e.clientY];
+      }
+      return;
+    }
+    if (mode === "draw" && !saving) { hover = snapPoint(toPlan(e), edit.standing(), { from, tol: Math.max(REACH_PX / scale(), 0.2) }); drawDraft(); }
+  });
+  const lift = (e, tapped) => {
+    touches.delete(e.pointerId);
+    if (tapped && down && !down.moved) tap(e);
+    down = null;
+    pinch = 0;
+  };
+  svg.addEventListener("pointerup", (e) => lift(e, true));
+  svg.addEventListener("pointercancel", (e) => lift(e, false));
+  svg.addEventListener("wheel", (e) => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, toBox(e.clientX, e.clientY)); }, { passive: false });
+  // 키보드: 벽에 초점을 두고 Enter·Space로 지우기
+  svg.addEventListener("keydown", (e) => {
+    const id = e.target.dataset?.wall;
+    if (!id || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault();
+    toggle(id);
+    el.querySelector(`[data-wall="${CSS.escape(id)}"]`)?.focus();
+  });
+  el.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
+  el.querySelectorAll("[data-zoom]").forEach((b) => (b.onclick = () => (b.dataset.zoom === "fit" ? (setView([...home]), drawDraft()) : zoom(+b.dataset.zoom))));
+  $("wcUndo").onclick = undo;
+  // 방 이름은 도면에 이미 적혀 있다: 도면을 끄면 보여 준다
+  const img = $("wcImg");
+  const showImage = () => { const on = !!img?.checked; if (img) $("wcImage").style.display = on ? "" : "none"; $("wcLabels").style.display = on ? "none" : ""; };
+  if (img) img.onchange = showImage;
+  showImage();
+
+  const onKey = (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undo(); }
+    else if (e.key === "Escape" && from) { from = null; hover = null; render(); }
+  };
+  const close = (result) => {
+    document.removeEventListener("keydown", onKey);
+    window.removeEventListener("hashchange", onLeave);
+    el.remove();
+    resolve(result);
+  };
+  const onLeave = () => close("left");
+  document.addEventListener("keydown", onKey);
+  window.addEventListener("hashchange", onLeave);
+
+  $("wcDone").onclick = async () => {
+    if (!edit.dirty()) return close("done");
+    saving = true;
+    from = null;
+    $("wcDone").textContent = "고친 벽으로 만드는 중…";
+    render();
+    try {
+      await api(`/api/projects/${pid}/walls`, { method: "PUT", body: JSON.stringify(edit.payload()), headers: { "x-share-token": token } });
+      close("done");
+    } catch (e) {
+      saving = false;
+      $("wcDone").textContent = "이대로 만들기";
+      render();
+      toast(e.message, true);
+    }
+  };
+
+  setView(view);
+  render();
+  $("wcDone").focus({ preventScroll: true });
+}

@@ -141,11 +141,11 @@ export async function selfScan() {
     go.classList.add("busy");
     let fp = null;
     try {
-      // 올리는 동안 설문을 먼저 묻고, 그다음 3D가 만들어지는 과정을 게이지와 함께 보여 준다 (makeflow.js)
+      // 벽 확인(도면)·설문을 하는 동안 3D 화면을 밑에서 먼저 그려 둔다 (makeflow.js)
       let p, fallbackPlanOnly = false;
       try {
         p = await makeHome({
-          scan: picked.scan, plan: picked.scan ? null : picked.plan,
+          scan: picked.scan, plan: picked.scan ? null : picked.plan, open: openHome,
           // 스캔과 도면을 같이 올리면 스캔으로 집을 만든 뒤 도면 치수로 맞춘다. 도면에서 탈이 나도 집은 그대로 연다
           extra: picked.scan && picked.plan ? async (made) => {
             fp = (await uploadFloorplan(made.project_id, picked.plan, made.share_token).catch((e) => ({ floorplan: { note: e.message } }))).floorplan;
@@ -154,13 +154,12 @@ export async function selfScan() {
       } catch (err) {
         if (picked.scan && picked.plan && err?.status === 422 && String(err.message || "").includes("벽")) {
           fallbackPlanOnly = true;
-          p = await makeHome({ scan: null, plan: picked.plan });
+          p = await makeHome({ scan: null, plan: picked.plan, open: openHome });
         } else throw err;
       }
       if (fallbackPlanOnly) toast("스캔 파일에 벽 구조가 없어 도면 기준으로 집을 만들었어요");
       else if ((!picked.scan || fallbackPlanOnly) && p.scan?.scale_from === "door_width") toast(ROUGH_SCALE);
       if (fp) toast(planResult(fp), !fp.applied);
-      openHome(p);
     } catch (e) { go.disabled = false; go.classList.remove("busy"); throw e; }
   });
 
