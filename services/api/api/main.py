@@ -1347,6 +1347,11 @@ class AsmFinishIn(BaseModel):
     handle: Optional[str] = Field(None, max_length=40)
 
 
+class AsmPaletteIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    palette_id: str = Field(max_length=60)
+
+
 class RefApplyIn(BaseModel):
     model_config = {"extra": "forbid"}
     reference_id: Optional[str] = Field(None, max_length=40)
@@ -1412,6 +1417,16 @@ def apply_asm_module(pid: str, body: AsmModuleIn, s: Service = S):
 @app.post("/api/projects/{pid}/assembly/finish")
 def asm_finish(pid: str, body: AsmFinishIn, s: Service = S):
     return s.assembly_finish(pid, body.model_dump(exclude_none=True))
+
+
+@app.get("/api/kitchen-palettes")
+def list_kitchen_palettes(s: Service = S):
+    return s.kitchen_palettes()
+
+
+@app.post("/api/projects/{pid}/assembly/palette")
+def asm_palette(pid: str, body: AsmPaletteIn, s: Service = S):
+    return s.assembly_palette(pid, body.palette_id)
 
 
 @app.post("/api/projects/{pid}/assembly/undo")

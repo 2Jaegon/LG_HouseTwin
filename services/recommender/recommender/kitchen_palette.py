@@ -9,16 +9,14 @@ from __future__ import annotations
 import json
 import re
 
-from .cabinet import FINISHES_PATH, palette as cabinet_palette
+from .cabinet import FINISHES_PATH, KINDS, palette as cabinet_palette
 
 PALETTES_PATH = FINISHES_PATH.with_name("kitchen_palettes.json")
 
-# 장 종류 → 그룹. 섬(island)은 종류가 아니라 설계안의 asm.island.placement_ids로 정한다.
-GROUP_KINDS = {
-    "upper": frozenset({"wall", "glass_wall", "hood_cab"}),
-    "lower": frozenset({"base", "sink", "cooktop_base", "dishwasher", "corner", "drawer"}),
-    "tall": frozenset({"tall", "glass_tall", "fridge", "oven_tall", "pantry"}),
-}
+# 장 종류 → 그룹: 종류의 band(wall·base·tall)를 그대로 따른다. 섬(island)은 종류가 아니라 asm.island.placement_ids로 정한다.
+_BAND = {"upper": "wall", "lower": "base", "tall": "tall"}
+GROUP_KINDS = {g: frozenset(k for k, v in KINDS.items() if v.get("band") == b) for g, b in _BAND.items()}
+TALL_MM = 1500  # 하부 줄에 선 틈막이판·마감판이 이보다 높으면 키큰장 그룹으로 본다
 CAB_GROUPS = ("upper", "lower", "tall", "island")
 GROUPS = CAB_GROUPS + ("counter", "island_counter", "glass")
 SLOTS = {"front": "panel", "body": "panel", "accent": "panel", "handle": "handle"}
@@ -33,6 +31,15 @@ ID_RE = re.compile(r"^pal_k\d{2}_[a-z0-9_]+$")
 HEX_RE = re.compile(r"^#[0-9A-F]{6}$")
 
 _cache: list[dict] | None = None
+
+
+def group_of(kind: str, tier: str | None, h_mm: float) -> str:
+    """설계안 줄의 장 하나가 어느 그룹(upper·lower·tall)인지. 벽에 거는 줄(tier wall)의 틈막이판은 상부장이다."""
+    if tier == "wall":
+        return "upper"
+    if kind in GROUP_KINDS["tall"] or h_mm >= TALL_MM:
+        return "tall"
+    return "lower"
 
 
 def _ids(group: str) -> set[str]:

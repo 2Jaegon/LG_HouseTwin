@@ -3,7 +3,7 @@ import copy
 
 import pytest
 
-from recommender.kitchen_palette import GROUP_KINDS, PARTS, get, palettes, validate
+from recommender.kitchen_palette import GROUP_KINDS, PARTS, get, group_of, palettes, validate
 
 
 @pytest.fixture
@@ -25,6 +25,22 @@ def test_group_kinds_do_not_overlap():
     for kinds in GROUP_KINDS.values():
         assert not (seen & kinds)
         seen |= kinds
+
+
+def test_group_kinds_follow_cabinet_bands():
+    from recommender.cabinet import KINDS
+    band = {"upper": "wall", "lower": "base", "tall": "tall"}
+    for g, kinds in GROUP_KINDS.items():
+        assert kinds == {k for k, v in KINDS.items() if v.get("band") == band[g]}, g
+
+
+@pytest.mark.parametrize("kind, tier, h, want", [
+    ("sink", "base", 870, "lower"), ("wall", "wall", 700, "upper"), ("glass_wall", "wall", 700, "upper"),
+    ("fridge", "base", 1850, "tall"), ("filler", "wall", 700, "upper"), ("filler", "base", 870, "lower"),
+    ("filler", "base", 2100, "tall"), ("end_panel", "base", 870, "lower"),
+])
+def test_group_of_cabinet(kind, tier, h, want):
+    assert group_of(kind, tier, h) == want
 
 
 def test_unknown_palette_is_refused():
