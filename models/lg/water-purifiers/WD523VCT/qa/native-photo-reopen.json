@@ -1,0 +1,14 @@
+[
+  {
+    "format": "f3d",
+    "solid_count": 7,
+    "sha256": "4d7617501127b979ef4095fbda6262caf61e7604f35aa6db9d077a9f50358f3e",
+    "reopened": true
+  },
+  {
+    "format": "step",
+    "solid_count": 7,
+    "sha256": "334f9c1608462e0e3b58f4c78a0ba98c2ca897621ebf41cf982a8b26704fb03a",
+    "reopened": true
+  }
+]

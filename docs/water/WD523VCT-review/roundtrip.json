@@ -1,0 +1,18 @@
+{
+  "sku": "WD523VCT",
+  "source_pipeline": "existing Fusion modification -> reopened STEP -> STEP-derived OBJ -> existing Blender -> GLB reimport",
+  "native_parts_modified": [
+    "ControlHead",
+    "ControlPanel",
+    "WaterNozzle",
+    "NozzleCollar"
+  ],
+  "blend_reopened": true,
+  "glb_reimported": true,
+  "texture_embedded": true,
+  "glb_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545",
+  "render_configuration": "tray removed to match official gallery; shipped asset retains removable tray",
+  "detail_dimensions_official": false,
+  "colorimetry_verified": false,
+  "physical_motion_verified": false
+}

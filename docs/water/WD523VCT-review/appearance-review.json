@@ -1,0 +1,199 @@
+{
+  "sku": "WD523VCT",
+  "date": "2026-12-08",
+  "score": 57.5,
+  "denominator": 100,
+  "unreviewed_points": 5,
+  "status": "below_threshold_incomplete_evidence",
+  "passed": false,
+  "items": [
+    {
+      "domain": "silhouette_proportion",
+      "item": "front",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Front proportions improved; lower cover seam missing"
+    },
+    {
+      "domain": "silhouette_proportion",
+      "item": "side",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Side outline retained; side cover and feet absent"
+    },
+    {
+      "domain": "silhouette_proportion",
+      "item": "threequarter",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Same general direction; camera elevation differs, seam and feet absent"
+    },
+    {
+      "domain": "silhouette_proportion",
+      "item": "head_body_ratio",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Head width reduced using official photo ratio"
+    },
+    {
+      "domain": "silhouette_proportion",
+      "item": "tray_configuration",
+      "max_points": 5,
+      "grade": null,
+      "points": null,
+      "reason": "Tray omitted in official comparison gallery; not verified"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "moving_head",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Head and control plate separated; approximate depth"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "panel_outline",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Cream rectangular face matches photo outline"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "chrome_collar",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Chrome collar added; reflection and thickness still approximate"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "nozzle",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Cylinder replaces box; nozzle exposure appears short in oblique view"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "base_details",
+      "max_points": 5,
+      "grade": 0,
+      "points": 0,
+      "reason": "Official feet and plinth details missing"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "seams",
+      "max_points": 5,
+      "grade": 0,
+      "points": 0,
+      "reason": "Side cover and lower front seam missing"
+    },
+    {
+      "domain": "controls_detail",
+      "item": "logo",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Official gallery logo texture embedded"
+    },
+    {
+      "domain": "controls_detail",
+      "item": "temperature_volume_labels",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Official temperature and volume markings embedded"
+    },
+    {
+      "domain": "controls_detail",
+      "item": "dispense_icon",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Official dispense icon texture embedded"
+    },
+    {
+      "domain": "controls_detail",
+      "item": "label_position",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Perspective crop and label placement approximate"
+    },
+    {
+      "domain": "color_material",
+      "item": "body_color",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Closer to official cream; lighting and white balance not calibrated"
+    },
+    {
+      "domain": "color_material",
+      "item": "roughness",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Roughness inferred from photographs"
+    },
+    {
+      "domain": "color_material",
+      "item": "chrome",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Metallic response approximate; not measured"
+    },
+    {
+      "domain": "color_material",
+      "item": "print_contrast",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Texture photograph includes lighting; contrast not independently calibrated"
+    },
+    {
+      "domain": "color_material",
+      "item": "side_material",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Side appearance broadly similar, cover boundary missing"
+    }
+  ],
+  "glb_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545",
+  "rubric_sha256": "6fc74c9722d9a0ba08c8794bee6bbc92e491055ab8d73ab45354bcb010a3fe02",
+  "before_image": "threequarter-before.png",
+  "before_after_camera_identical": false,
+  "comparison_views": [
+    {
+      "view": "front",
+      "official": "front-official.png",
+      "render": "front-after.png",
+      "official_sha256": "49558fc3598524f3198b47ba74f59a4f589f1f9e5053c1dfb5b89f24c0a5aa02",
+      "render_sha256": "73290a0974854f6cea5a815bfabd2c0a7dde4bfced5f4b2e51282a12e795c229"
+    },
+    {
+      "view": "side",
+      "official": "side-official.png",
+      "render": "side-after.png",
+      "official_sha256": "57130b32b71a8bc0faed28a4f6c1c72c4f5873b0b05c64ebf7e1d3706db25529",
+      "render_sha256": "0bc3d46e40e4dfe694af0f3703b7d30b32ee41dcc84a838fe234741676adc042"
+    },
+    {
+      "view": "threequarter",
+      "official": "threequarter-official.png",
+      "render": "threequarter-after.png",
+      "official_sha256": "1d6323206dc497fc659eb9f0f7c6c6eaea0f0756e8c6064f0d792efb4e7f9cc8",
+      "render_sha256": "fe128f9880883dfd28c40c323ef8d3374d170f5fa8a8dfcd4d49e5575250fbc9"
+    }
+  ],
+  "physical_installation_verified": false
+}

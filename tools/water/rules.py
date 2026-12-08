@@ -34,7 +34,16 @@ def sweep(start,end,pivot,length,radius,obstacles):
 def overlap(a,b):return all(a['min'][i]<b['max'][i] and b['min'][i]<a['max'][i] for i in range(3))
 def evaluate(m,s):
  rows=[]
- def add(group,key,actual,expected,verdict,remaining='',source=None):rows.append(dict(group=group,id=key,actual=actual,official=expected,verdict=verdict,remaining=remaining,source=source))
+ def add(group,key,actual,expected,verdict,remaining='',source=None):
+  fact=source if isinstance(source,dict) else {}
+  rows.append(dict(group=group,id=key,actual=actual,official=expected,verdict=verdict,remaining=remaining,source=source,measurement_point=fact.get('datum'),unit=fact.get('unit')))
+ for rule in m.get('installation_checks',[]):
+  actual=s.get(rule['key']);expected=rule['expected']
+  valid=isinstance(actual,bool) if isinstance(expected,bool) else finite(actual)
+  add('급수·배수·전원',rule['key'],actual,expected,'fit' if valid and actual==expected else 'no_fit' if valid else 'unknown','연결 위치에서 실측 또는 현장 확인' if not valid else '',rule)
+ if m.get('maintenance',{}).get('required') and m.get('placement')!='under_sink':
+  actual=s.get('service_access_confirmed');confirmed=s.get('service_access_source') in ['measured','site_confirmed'] and isinstance(actual,bool)
+  add('정비 공간','filter_access',actual,m['maintenance'],'fit' if confirmed and actual else 'no_fit' if confirmed else 'unknown','전면 덮개 인출·필터 상승/인출 동선 현장 확인; 숫자 여유 미공개',m['maintenance'])
  def check(group,key):
   v=s.get(key);add(group,key,v,'확인된 현장 조건', 'fit' if v is True else 'no_fit' if v is False else 'unknown','실측·현장 확인' if v is None else '')
  check('상판 고정·지지' if m['placement']!='floor_standing' else '바닥 지지','support')

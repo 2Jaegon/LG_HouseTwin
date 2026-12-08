@@ -1,0 +1,43 @@
+{
+  "frozen_before_render_comparison": true,
+  "points_per_criterion": 5,
+  "denominator": 100,
+  "domains": {
+    "silhouette_proportion": [
+      "front",
+      "side",
+      "threequarter",
+      "head_body_ratio",
+      "tray_configuration"
+    ],
+    "outlet_parts": [
+      "moving_head",
+      "panel_outline",
+      "chrome_collar",
+      "nozzle",
+      "base_details",
+      "seams"
+    ],
+    "controls_detail": [
+      "logo",
+      "temperature_volume_labels",
+      "dispense_icon",
+      "label_position"
+    ],
+    "color_material": [
+      "body_color",
+      "roughness",
+      "chrome",
+      "print_contrast",
+      "side_material"
+    ]
+  },
+  "grades": [
+    0,
+    0.5,
+    1,
+    null
+  ],
+  "null_is_not_full_credit": true,
+  "pass_threshold": "strictly greater than 90; required multiview evidence present"
+}

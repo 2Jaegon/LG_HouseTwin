@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-08",
+  "server_command": "python tools/water/serve_sync.py",
+  "cwd": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG_HouseTwin",
+  "reported_bind": "127.0.0.1:4195",
+  "same_pc_http": "WinError 10013",
+  "http_verified": false,
+  "browser": "existing error page blocked by URL policy; stopped",
+  "first_failure": "connect",
+  "classification": "environment_blocked",
+  "editor_pass": false,
+  "security_settings_changed": false
+}

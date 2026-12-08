@@ -10,6 +10,7 @@
   "node_names": [
     "ControlHead",
     "ControlPanel",
+    "NozzleCollar",
     "WaterNozzle",
     "DesktopOutletPivot",
     "Body",
@@ -61,5 +62,5 @@
     "checked_at": "2026-12-07"
   },
   "physical_motion_path_verified": false,
-  "glb_sha256": "189550a106203702a10226d20c41d68b3f53cb6610c87b7876c580eb1f34cc6a"
+  "glb_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545"
 }

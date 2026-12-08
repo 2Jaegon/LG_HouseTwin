@@ -7,8 +7,8 @@
   "geometry_group": "fixed520",
   "supply": "mains",
   "storage": "direct_flow",
-  "drainage": "unknown",
-  "manual_verified": false,
+  "drainage": "sink_connection",
+  "manual_verified": true,
   "faucet": null,
   "rotation": {
     "value": null,
@@ -66,11 +66,10 @@
     "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
   },
   "unknowns": [
-    "정확 SKU 설치 설명서 대조 미완료",
-    "연결점·실제 호스 경로·허용 길이",
-    "배수 조건 및 전원 연결",
-    "정비·필터교환 공간",
-    "연결부와 부품 상세 치수"
+    "연결점 좌표·확인된 실제 호스 경로·구간별 허용 길이",
+    "현장 배수·전원 연결 및 호스 눌림 확인",
+    "필터 교환·본체 인출 공간 실측; 숫자 여유 미공개",
+    "연결부·필수 외장품 전체 목록 및 상세 치수"
   ],
   "appearance": {
     "score": null,
@@ -127,5 +126,112 @@
   },
   "family": "fixed520",
   "default_elevation_mm": 850,
-  "model_detail_status": "preview_only"
+  "model_detail_status": "preview_only",
+  "installation_facts": {
+    "wall_gap_mm": {
+      "value": 100,
+      "unit": "mm",
+      "datum": "제품 외면과 벽면 사이 최단 여유; 본체 중심 간 거리 아님",
+      "status": "verified",
+      "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+      "page": 24,
+      "sku": "WD520VHT",
+      "installation": "countertop",
+      "applicability": "p.32 WD523V*** / WD520V**"
+    },
+    "ambient_c": {
+      "value": [
+        5,
+        35
+      ],
+      "unit": "degC",
+      "datum": "설치 위치 주변 온도",
+      "status": "verified",
+      "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+      "page": 24,
+      "sku": "WD520VHT",
+      "installation": "countertop",
+      "applicability": "p.32 WD523V*** / WD520V**"
+    },
+    "water_pressure_kpa": {
+      "value": [
+        147,
+        780
+      ],
+      "unit": "kPa",
+      "datum": "연결 냉수 식수관 공급 수압",
+      "status": "verified",
+      "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+      "page": 24,
+      "sku": "WD520VHT",
+      "installation": "countertop",
+      "applicability": "p.32 WD523V*** / WD520V**"
+    }
+  },
+  "manual_review_scope": {
+    "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+    "pages": [
+      4,
+      7,
+      21,
+      22,
+      24,
+      32
+    ],
+    "installation_full_verified": false
+  },
+  "maintenance": {
+    "required": true,
+    "filter_access": "front cover pulls forward, filter head lifts and filter pulls outward",
+    "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+    "pages": [
+      21,
+      22
+    ],
+    "clearance_mm": null,
+    "numeric_clearance_status": "not_published",
+    "external_filter": false
+  },
+  "drainage_evidence": {
+    "sku": "WD520VHT",
+    "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+    "pages": [
+      4,
+      24
+    ],
+    "condition": "배수 호스를 하수구에 고정; 온수 안전밸브 연결 관은 대기 개방·하향·동결 방지",
+    "route_limit_mm": null,
+    "tray_is_drain": false
+  },
+  "installation_checks": [
+    {
+      "key": "cold_potable_supply",
+      "expected": true,
+      "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+      "page": 24,
+      "datum": "연결 원수관은 냉수 식수관"
+    },
+    {
+      "key": "grounding_confirmed",
+      "expected": true,
+      "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+      "page": 24,
+      "datum": "접지 또는 설명서에 따른 전문기술자 보호조치 확인"
+    },
+    {
+      "key": "exclusive_outlet",
+      "expected": true,
+      "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+      "page": 24,
+      "datum": "같은 콘센트에 다른 가전 동시 연결 없음; 전용 회로와 다름"
+    },
+    {
+      "key": "voltage_v",
+      "expected": 220,
+      "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+      "page": 24,
+      "unit": "V",
+      "datum": "연결 콘센트 정격 전압"
+    }
+  ]
 }

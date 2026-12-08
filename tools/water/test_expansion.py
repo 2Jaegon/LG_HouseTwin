@@ -12,7 +12,12 @@ s.import_local_room(pid,dict(units='m',source='synthetic_qa_only',walls=[dict(wa
 for sku,m in CONTRACTS.items():
  p=s.catalog.get(sku);assert p.product_dims_mm.h==(264 if m['placement']=='under_sink' else m['dimensions']['value'][1])
  assert m['sales']['channel']=='consumer_purchase' and m['dimensions']['sku']==sku
- assert m['supply']=='mains' and m['appearance']['score'] is None
+ assert m['supply']=='mains'
+ if m['appearance']['score'] is not None:
+  evidence=R/m['appearance']['evidence'];review=json.loads(evidence.read_text('utf8'))
+  assert review['score']==m['appearance']['score'] and review['denominator']==100
+  assert review['glb_sha256']==m['asset']['glb_sha256']
+  assert not review['passed'] or (review['score']>90 and not review.get('unreviewed_points'))
 for sku in ['WS511SH','WS513SH','WD520MH','WD525AHB']:
  pid='expansion-'+sku
  s.import_local_room(pid,dict(units='m',source='synthetic_qa_only',walls=[dict(wall_id='wall',start=[-5,0],end=[5,0],thickness_m=.08,scanned=dict(length_m=10,height_m=3))],objects=[],openings=[]),'Expansion QA','synthetic_qa_only')

@@ -1,0 +1,89 @@
+{
+  "base_commit": "4cf257d0",
+  "files": [
+    {
+      "path": "tools/water/rules.py",
+      "expected_before_sha256": "3b8a7a6a9963ad7a7b6140965f74be33a4db2da4c805b31e08819284b80cc9dc",
+      "after_sha256": "2e785652446c2bf64a66426257c65819810fca35f6acc2263b197e12e0ff25d8"
+    },
+    {
+      "path": "tools/water/water-site-controls.js",
+      "expected_before_sha256": "89babab3e86246af394557779be2834df12109cc0def7d7f4ebbc00a739bb2a9",
+      "after_sha256": "8547eae0a14500ac668ac92ff460ce25e8db399402efa6ab02c3508f72c13f77"
+    },
+    {
+      "path": "tools/water/test_manual_wd523.py",
+      "expected_before_sha256": null,
+      "after_sha256": "26971279f1b0b5445bb653ace26eea8a0c85061d5c0028f22c14f87d72eed134"
+    },
+    {
+      "path": "tools/water/test_expansion.py",
+      "expected_before_sha256": "4232d59cbb3d6f5838d0e2dd21687ade76aaf68884926a0fc2bf6b0625bc8a68",
+      "after_sha256": "61092af66df9557d2625ef2700cac4869999fbe09af000c2d9f3e46e9ab49057"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD523VCT/metadata/contract.json",
+      "expected_before_sha256": "8a51ff91a1b537bd5e3a30e1c58fa84a1e8f7ec7bb558177c74e38f46e574fcf",
+      "after_sha256": "d7755a9a92845ee9519f70e4d211e052b02782df7301bf9d34c08fcf109896cc"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD523VHT/metadata/contract.json",
+      "expected_before_sha256": "fa138d830ff967f9fe099b17d222dd320b5b5c854486f121a033076412cf319d",
+      "after_sha256": "5a86c9fbfaa95e513b53f14962cf3bb9ed908cc44d09490206ce313a1a3ad5ae"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520VCT/metadata/contract.json",
+      "expected_before_sha256": "b25891f432b1d193516b83d3c487e5d6c13cbc4e48ec6d7671be7150c55e815c",
+      "after_sha256": "c8810d4c06ee5a1c1bc97627afb091042f97c09bc29de219adb8cd93012f05c8"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520VHT/metadata/contract.json",
+      "expected_before_sha256": "171c263f77c9658e922b8a8387865bad798b45fadeb21fdd55f122c60e1db0f6",
+      "after_sha256": "00a9fd798bc55b86d9bff532fb51bce331d46e911212ca06933077ecb4fc62a1"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD523VCT/web/WD523VCT.glb",
+      "expected_before_sha256": "189550a106203702a10226d20c41d68b3f53cb6610c87b7876c580eb1f34cc6a",
+      "after_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD523VCT/metadata/parts-motion.json",
+      "expected_before_sha256": "3e89ab2c7c8781e82a41647922264f0ce8135014c4218d1fc6185711a5e8e159",
+      "after_sha256": "4dbb85a92a6b092c0d7481d6499ed0f34fd5b70839aa5637b54c33ad65be6e61"
+    },
+    {
+      "path": "integration/water/catalog/water-purifiers/WD523VCT.json",
+      "expected_before_sha256": "8a51ff91a1b537bd5e3a30e1c58fa84a1e8f7ec7bb558177c74e38f46e574fcf",
+      "after_sha256": "d7755a9a92845ee9519f70e4d211e052b02782df7301bf9d34c08fcf109896cc"
+    },
+    {
+      "path": "integration/water/catalog/water-purifiers/WD523VHT.json",
+      "expected_before_sha256": "fa138d830ff967f9fe099b17d222dd320b5b5c854486f121a033076412cf319d",
+      "after_sha256": "5a86c9fbfaa95e513b53f14962cf3bb9ed908cc44d09490206ce313a1a3ad5ae"
+    },
+    {
+      "path": "integration/water/catalog/water-purifiers/WD520VCT.json",
+      "expected_before_sha256": "b25891f432b1d193516b83d3c487e5d6c13cbc4e48ec6d7671be7150c55e815c",
+      "after_sha256": "c8810d4c06ee5a1c1bc97627afb091042f97c09bc29de219adb8cd93012f05c8"
+    },
+    {
+      "path": "integration/water/catalog/water-purifiers/WD520VHT.json",
+      "expected_before_sha256": "171c263f77c9658e922b8a8387865bad798b45fadeb21fdd55f122c60e1db0f6",
+      "after_sha256": "00a9fd798bc55b86d9bff532fb51bce331d46e911212ca06933077ecb4fc62a1"
+    },
+    {
+      "path": "integration/water/overlay/dist/js/water-site-controls.js",
+      "expected_before_sha256": "89babab3e86246af394557779be2834df12109cc0def7d7f4ebbc00a739bb2a9",
+      "after_sha256": "8547eae0a14500ac668ac92ff460ce25e8db399402efa6ab02c3508f72c13f77"
+    },
+    {
+      "path": "integration/water/overlay/dist/models/products/water-purifiers/WD523VCT.glb",
+      "expected_before_sha256": "189550a106203702a10226d20c41d68b3f53cb6610c87b7876c580eb1f34cc6a",
+      "after_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545"
+    }
+  ],
+  "merge_only": [
+    "index-delta.json models.WD523VCT",
+    "catalog-delta.json products by sku, four entries"
+  ]
+}

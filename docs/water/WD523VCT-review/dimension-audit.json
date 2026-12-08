@@ -1,0 +1,112 @@
+{
+  "sku": "WD523VCT",
+  "scope": "CAD recipe mesh bounds only; photo-derived details not official dimensions",
+  "glb_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545",
+  "rows": [
+    {
+      "part": "Body",
+      "cad_xyz_mm": [
+        168,
+        400,
+        398
+      ],
+      "glb_reimport_xyz_mm": [
+        168.0000126361847,
+        400.00002086162567,
+        398.000031709671
+      ],
+      "max_error_mm": 3.170967102050781e-05,
+      "within_0_1mm": true
+    },
+    {
+      "part": "DripTray",
+      "cad_xyz_mm": [
+        168,
+        85,
+        16
+      ],
+      "glb_reimport_xyz_mm": [
+        168.0000126361847,
+        84.99999344348907,
+        16.00000075995922
+      ],
+      "max_error_mm": 1.2636184692382812e-05,
+      "within_0_1mm": true
+    },
+    {
+      "part": "TrayGrid",
+      "cad_xyz_mm": [
+        154,
+        73,
+        2
+      ],
+      "glb_reimport_xyz_mm": [
+        154.00001406669617,
+        72.9999989271164,
+        2.0000003278255463
+      ],
+      "max_error_mm": 1.4066696166992188e-05,
+      "within_0_1mm": true
+    },
+    {
+      "part": "ControlHead",
+      "cad_xyz_mm": [
+        98,
+        84,
+        174
+      ],
+      "glb_reimport_xyz_mm": [
+        98.00000488758087,
+        84.00000631809235,
+        173.99999499320984
+      ],
+      "max_error_mm": 6.318092346191406e-06,
+      "within_0_1mm": true
+    },
+    {
+      "part": "ControlPanel",
+      "cad_xyz_mm": [
+        96,
+        1,
+        166
+      ],
+      "glb_reimport_xyz_mm": [
+        96.00000083446503,
+        1.0000020265579224,
+        166.00002348423004
+      ],
+      "max_error_mm": 2.3484230041503906e-05,
+      "within_0_1mm": true
+    },
+    {
+      "part": "WaterNozzle",
+      "cad_xyz_mm": [
+        14,
+        14,
+        12
+      ],
+      "glb_reimport_xyz_mm": [
+        13.944803737103939,
+        13.972371816635132,
+        11.99999451637268
+      ],
+      "max_error_mm": 0.055196262896060944,
+      "within_0_1mm": true
+    },
+    {
+      "part": "NozzleCollar",
+      "cad_xyz_mm": [
+        76,
+        52,
+        8
+      ],
+      "glb_reimport_xyz_mm": [
+        76.00000500679016,
+        52.000001072883606,
+        8.000001311302185
+      ],
+      "max_error_mm": 5.0067901611328125e-06,
+      "within_0_1mm": true
+    }
+  ]
+}

@@ -801,7 +801,9 @@
       "finish": {
         "name": "카밍 베이지",
         "hex_approx": "#c8c0ad",
-        "colorimetry_verified": false
+        "colorimetry_verified": false,
+        "render_hex_approx": "#e7e4dd",
+        "render_color_basis": "official photo approximation, not measured color"
       },
       "water_motion": {
         "rotation": {
@@ -839,6 +841,7 @@
       "parts": [
         "ControlHead",
         "ControlPanel",
+        "NozzleCollar",
         "WaterNozzle",
         "DesktopOutletPivot",
         "Body",
@@ -849,7 +852,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "189550a106203702a10226d20c41d68b3f53cb6610c87b7876c580eb1f34cc6a"
+      "glb_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545"
     },
     "WD523VHT": {
       "file": "water-purifiers/WD523VHT.glb",
