@@ -2005,6 +2005,12 @@ class PlanPlaceIn(BaseModel):
     ty: float | None = None
 
 
+@app.get("/api/projects/{pid}/floorplan/compare")
+def get_floorplan_compare(pid: str, s: Service = S):
+    """도면에 적힌 치수와 만든 집의 같은 구간 길이 비교"""
+    return s.floorplan_compare(pid)
+
+
 class NewWallIn(_Strict):
     start: XZ
     end: XZ

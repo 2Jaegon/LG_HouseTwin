@@ -375,6 +375,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": "customer"}
         self.db.put("project", pid, self._new_project(pid, name, scan, user))
         self.set_floorplan(pid, data, filename)  # 읽은 도면은 그대로 붙여 둔다 (도면·실측 창에서 다시 볼 수 있게)
+        (d / "plan" / "read.json").write_text(plan.model_dump_json(), encoding="utf-8")  # 도면 치수 대조에 쓴다
         stage("scene")
         self._rebuild(pid)
         return self.get_project(pid)
@@ -775,6 +776,39 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Invalid("도면을 아직 읽지 못했어요. 도면을 다시 올려 주세요")
         return room_from_plan(PlanRead.model_validate_json(f.read_text(encoding="utf-8")))
 
+    def floorplan_compare(self, pid: str) -> dict:
+        """도면에 적힌 치수 숫자와 만든 집의 같은 구간 길이 (recommender.dimcompare). 비교할 수 없으면 까닭을 준다."""
+        from recommender.dimcompare import TOL_MM, compare
+        from worker.plan_room import PlanRead
+        from worker.plan_vector import to_mm
+
+        from .plan_read import SIZE_ONLY_NOTE
+
+        p = self.get_project(pid)
+        fp = p.get("floorplan")
+        plan_only = p["scan"].get("source") == "floorplan_image"
+
+        def no(reason: str) -> dict:
+            return {"available": False, "reason": reason, "rows": [], "conflicts": [], "notes": [],
+                    "ok": 0, "check": 0, "tolerance_mm": TOL_MM}
+
+        if not fp:
+            return no("도면을 올리면 도면에 적힌 치수와 비교할 수 있어요")
+        f = self.pdir(pid) / "plan" / "read.json"
+        if not f.exists():
+            return no("이 집은 도면에서 읽은 치수를 저장하기 전에 만들었어요. 도면으로 집을 다시 만들면 비교할 수 있어요")
+        read = PlanRead.model_validate_json(f.read_text(encoding="utf-8"))
+        if not read.dim_values or SIZE_ONLY_NOTE in read.notes:
+            return no("이 도면에서는 치수 숫자를 따로 읽지 못해 비교할 수 없어요")
+        if not plan_only and (fp.get("applied") or {}).get("by") != "plan":
+            return no("도면에서 이 집 자리를 아직 못 찾았어요. '도면 맞추기'로 자리를 잡으면 비교할 수 있어요")
+        rot = 0.0 if plan_only else fp["place"]["rot_deg"]
+        out = compare(self._load_room(pid).walls, to_mm(read.dim_values, []), rot_deg=rot)
+        # 두 치수줄이 다르다는 안내는 아래 conflicts로 한 번만 알린다
+        told = [(f"{c['a']['mm']:,}", f"{c['b']['mm']:,}") for c in out["conflicts"]]
+        notes = [n for n in read.notes if not any(a in n and b in n for a, b in told)]
+        return {"available": True, "reason": "", "notes": notes, **out}
+
     def _plan_image(self, fp: dict, plan: Room) -> dict | None:
         """도면 집 좌표(m) → 그림 픽셀: px = o + x·px_per_m. 그림 속 집 테두리(두꺼운 벽선)에 도면 집 테두리를 맞춘다."""
         if not fp["content_type"].startswith("image/"):
@@ -850,6 +884,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         """
         from recommender.plandiff import reconcile
         from recommender.planfit import calibrate_scan_objects, plan_structure, plan_transform, scan_beams
+        from worker.ceiling import scan_ceiling_m
         from worker.orient import clear_side_walls, fix_wall_facing_fixtures
         from worker.outline import floor_outline
         from worker.plan_place import scan_faces
@@ -869,11 +904,11 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             # 치수가 적힌 도면은 도면 길이 그대로, 어림한 도면은 모양만 도면이고 크기는 스캔에 맞춘다.
             lengths = {}
             place = (pl.rot_deg, pl.scale, pl.tx, pl.ty)
-            heights = sorted(w.scanned.height_m for w in room.walls) or [2.4]
+            ceiling = scan_ceiling_m(room.walls)  # 천장은 스캔 벽의 최대 높이 (지예, 2026-12-08)
             faces = scan_faces(room)  # 도면 벽 면은 스캔이 잰 방 쪽 면에 맞춘다 (벽선은 두께 가운데 줄)
             floors = room.floors or ([room.floor] if room.floor else [o for o in [floor_outline(room.walls)] if o])
             walls, openings, added, changed, wall_map, labels, plan_objects = plan_structure(
-                faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2],
+                faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=ceiling,
                 plan_labels=plan.labels, plan_objects=plan.objects, scan_floors=floors, outside_walls=outside_walls(plan),
                 scan_objects=room.objects)
             scan_objs = calibrate_scan_objects(room.objects, faces.walls, walls)
@@ -891,7 +926,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             # 트인 곳은 벽 끝까지 갈 수 있어 문·창 자리 바로잡기(tidy_openings) 뒤에 낸다
             fixed_up = reconcile(faces.walls, room.walls, room.openings, floors)
             # 보: 도면은 그리지 않는다. 스캔이 통로 위에 잰 윗벽은 도면 통로 위 천장 밑에 보로 남긴다 (벽은 세우지 않는다, 지예 2026-12-08)
-            beams = scan_beams(scan.walls, scan.openings, fixed_up.walls, ceiling_m=heights[len(heights) // 2])
+            beams = scan_beams(scan.walls, scan.openings, fixed_up.walls, ceiling_m=ceiling)
             room = room.model_copy(update={"walls": fixed_up.walls, "openings": fixed_up.openings, "beams": beams or None})
             diffs = fixed_up.diffs
             gone = []

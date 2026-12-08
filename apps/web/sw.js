@@ -1,7 +1,7 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v200"; // v200: 도면 벽 확인 화면(wallcheck.js)·설문 중 3D 미리 그리기. 주방 설계 개선과 최신 도면·스캔·화면 개선 통합
+const VERSION = "lgb-shell-v202"; // v202: 평면도 벽 이름·길이 표기와 치수 재기 창. v201: 가구 끌기 벽 넘어가기·문 자리 통과. v200: 도면 벽 확인 화면·설문 중 3D 미리 그리기
 const SHELL = [
-  "./js/visit.js",
+  "./js/visit.js", "./js/wallnames.js", "./js/measureview.js",
   "./js/panelstate.js", "./js/kitchenrecommendations.js", "./js/dininghint3d.js",
   "./js/referencegallery.js", "./js/referenceinterior3d.js",
   "./js/kitchensite.js", "./js/ceiling.js",

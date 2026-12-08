@@ -248,8 +248,9 @@ def _split_conflicts(walls: list[PxWall], ax: _Axis, ay: _Axis, warn: list[str] 
                 # 두 눈금이 그림에서 같은 자리다: 그림은 곧은 한 벽이고 숫자만 서로 다르다. 숫자대로 나누면 없는 꺾임이 생긴다
                 if warn is not None:
                     p, q = min(((p, q) for p in lo for q in hi), key=lambda pq: abs(pq[0].px - pq[1].px))
-                    warn.append(f"같은 벽 자리를 {_side_ko(p.side)} 치수는 {_mm(p.mm)}, {_side_ko(q.side)} 치수는 {_mm(q.mm)}로 다르게 적었어요. "
-                                "그림에는 곧은 한 벽이라 가까운 쪽 치수 하나에 맞췄어요")
+                    start = "맨 위 치수선 시작에서" if w.horiz else "왼쪽 바깥선에서"
+                    warn.append(f"{start} 같은 벽까지 거리를 {_side_ko(p.side)} 치수줄은 {_mm(p.mm)}, {_side_ko(q.side)} 치수줄은 {_mm(q.mm)}로 "
+                                "다르게 적었어요 (벽 길이가 아니라 그 벽이 선 자리예요). 그림에는 곧은 한 벽이라 가까운 쪽 치수 하나에 맞췄어요")
                 out.append(w)
                 continue
             g = max(w.gaps, key=lambda g: g[1] - g[0])
