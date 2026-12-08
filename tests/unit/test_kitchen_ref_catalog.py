@@ -121,3 +121,42 @@ def test_no_photo_files_are_tracked():
     assert imgs
     tracked = {hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in imgs}
     assert not shas & tracked
+
+
+def _kitchen_targets(ref_id: str) -> list[str]:
+    ref = next(r for r in _refs() if r.referenceId == ref_id)
+    pm = _pm()
+    return [c["target"] for p in ref.analyzed_by["photo_ids"] for c in pm[str(p)]["crops"]]
+
+
+def test_lineup_uses_only_this_kitchens_modules_with_its_palette():
+    """갤러리 썸네일 줄 세우기: 그 주방 사진 크롭이 가리킨 모듈만, 그 주방 마감 조합을 입혀서."""
+    for ref in _refs():
+        lu = mod.lineup(ref.referenceId)
+        pal = kitchen_palette.get(ref.paletteId)
+        ids = [r["module_id"] for r in lu["modules"]]
+        assert lu["palette_id"] == ref.paletteId and ids, ref.referenceId
+        assert len(ids) == len(set(ids))
+        assert set(ids) <= set(_kitchen_targets(ref.referenceId)), ref.referenceId
+        for r in lu["modules"]:
+            g = pal["groups"][r["palette_group"]]
+            assert r["finish"]["front"] == g["front"] and r["finish"]["body"] == g["body"], (ref.referenceId, r["module_id"])
+            if r["palette_group"] == "island" and "island_counter" in pal["groups"]:
+                assert r["finish"]["top"] == pal["groups"]["island_counter"]["top"]
+            if r["palette_group"] == "lower" and "counter" in pal["groups"]:
+                assert r["finish"]["top"] == pal["groups"]["counter"]["top"]
+            assert ("accent" in r["finish"]) == ("accent" in g)
+
+
+def test_lineup_rows_do_not_overlap_and_wall_units_hang_above_counter():
+    for ref in _refs():
+        lu = mod.lineup(ref.referenceId)
+        rows = {}
+        for r in lu["modules"]:
+            rows.setdefault(r["row"], []).append(r)
+        for row, rs in rows.items():
+            spans = sorted((r["place_mm"]["x"], r["place_mm"]["x"] + r["outer_mm"]["w"]) for r in rs)
+            assert all(a[1] <= b[0] + 0.5 for a, b in zip(spans, spans[1:])), (ref.referenceId, row)
+        for r in rows.get("wall", []):
+            assert r["place_mm"]["y"] >= 1400
+        assert set(rows) <= {"back", "wall", "island"}

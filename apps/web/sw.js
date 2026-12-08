@@ -1,9 +1,9 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v200"; // 주방 사진 마감(결 대리석·트래버틴·미장·홈 손잡이)
+const VERSION = "lgb-shell-v201"; // 주방 레퍼런스 대표 표시·마감 조합 고르기
 const SHELL = [
   "./js/visit.js",
   "./js/panelstate.js", "./js/kitchenrecommendations.js", "./js/dininghint3d.js",
-  "./js/referencegallery.js", "./js/referenceinterior3d.js",
+  "./js/referencegallery.js", "./js/referenceinterior3d.js", "./js/palettepicker.js",
   "./js/kitchensite.js", "./js/ceiling.js",
   "./js/planclient.js", "./js/wallspan.js", "./js/kitchenarea.js", "./js/kitchenarea3d.js", "./js/benefit.js", "./js/benefits.js", "./js/sunlight.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./make.css", "./app.js", "./manifest.webmanifest",

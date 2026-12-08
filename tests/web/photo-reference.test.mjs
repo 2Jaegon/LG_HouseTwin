@@ -156,3 +156,18 @@ class Mount{
   async fire(selector,type='click'){const el=this.querySelector(selector);assert.ok(el,selector);assert.equal(el.disabled,false,selector+' enabled');return el.handlers[type]?.({target:el,preventDefault(){},stopPropagation(){}});}
 }
 class HomeBox{isConnected=true;root=null;querySelector(s){return s==='.hc'?this.root:null;}insertAdjacentHTML(_,html){this.setHtml(html);}setHtml(html){this.root=new Mount(html);Object.defineProperty(this.root,'outerHTML',{set:v=>this.setHtml(v)});}async fire(s){return this.root.fire(s);}}
+
+test('대표 레퍼런스는 대표 표시가 붙고 서버 순서를 그대로 쓴다', async () => {
+  const {referenceGalleryHtml} = await import('../../apps/web/js/referencegallery.js');
+  const refs = [
+    {id: 'ref_k01_marble_island', title: 'K1', image: '/img/kitchen-references/ref_k01_marble_island.png', featured: 1},
+    {id: 'ref_k07_warmwhite_l', title: 'K7', image: null, featured: 2},
+    {id: 'ref_k02_greige_wenge', title: 'K2', image: '/img/kitchen-references/ref_k02_greige_wenge.png', featured: null},
+  ];
+  const h = referenceGalleryHtml({references: refs});
+  const order = [...h.matchAll(/data-rg-select="([^"]*)"/g)].map(m => m[1]);
+  assert.deepEqual(order, ['', 'ref_k01_marble_island', 'ref_k07_warmwhite_l', 'ref_k02_greige_wenge']);
+  assert.equal((h.match(/class="rg-badge"/g) || []).length, 2);
+  const k2 = h.slice(h.indexOf('data-rg-select="ref_k02_greige_wenge"'));
+  assert.doesNotMatch(k2.slice(0, k2.indexOf('</button>')), /rg-badge/);
+});

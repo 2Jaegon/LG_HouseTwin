@@ -1,0 +1,44 @@
+// 마감 조합 고르기. 견본 색은 마감 항목의 미리보기 근사색이다 (사진 픽셀 색을 원색으로 쓰지 않는다).
+// 관찰 상태(사진에서 확인 · 추정 · 확인 불가)와 배색 해석은 서버 데이터 그대로 보여 준다.
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const list = x => Array.isArray(x) ? x : [];
+
+const GROUP_KO = {upper: '상부장', lower: '하부장', tall: '키큰장', island: '아일랜드', counter: '상판', island_counter: '아일랜드 상판'};
+const PART_KO = {...GROUP_KO, backsplash: '작업벽', glass: '유리', handle: '손잡이', accent: '포인트', floor: '바닥', end_panel: '측판'};
+const STATUS_KO = {photo: '사진에서 확인', estimate: '추정', unknown: '확인 불가'};
+
+function finishIndex(finishes) {
+  const out = {};
+  for (const [group, items] of Object.entries(finishes || {})) for (const f of list(items)) if (f?.id) out[f.id] = {...f, group};
+  return out;
+}
+
+function swatches(pal, index) {
+  return Object.entries(GROUP_KO).map(([g, ko]) => {
+    const fid = pal.groups?.[g]?.front || pal.groups?.[g]?.top, f = fid && index[fid];
+    return f?.hex ? `<span class="pal-sw k-${esc(f.kind)}" title="${esc(ko)} · ${esc(f.label)}" style="--sw:${esc(f.hex)}"><i></i></span>` : '';
+  }).join('');
+}
+
+function observedRows(pal) {
+  return list(pal.observed).map(o => `<li><span>${esc(PART_KO[o.part] || o.part)}</span><em class="pal-st st-${esc(o.status)}">${esc(STATUS_KO[o.status] || '확인 불가')}</em></li>`).join('');
+}
+
+function principleRows(pal) {
+  return list(pal.principles).map(p => `<li><em class="pal-st st-interp">해석</em> ${esc(p.text)}</li>`).join('');
+}
+
+/** palettes: GET /api/kitchen-palettes의 palettes. finishes: 마감 항목 묶음 (panel·top·handle·glass). */
+export function paletteCardsHtml(palettes, currentId, finishes) {
+  const index = finishIndex(finishes);
+  const cards = list(palettes).map(pal => {
+    const on = pal.palette_id === currentId;
+    return `<div class="pal-card${on ? ' on' : ''}"><button type="button" class="pal-pick" data-pal="${esc(pal.palette_id)}" aria-pressed="${on}"><span class="pal-sws">${swatches(pal, index)}</span><b>${esc(pal.label)}</b></button>`
+      + `<details class="pal-more"><summary>부위별 관찰</summary><ul class="pal-obs">${observedRows(pal)}</ul>${pal.principles?.length ? `<ul class="pal-why">${principleRows(pal)}</ul>` : ''}</details></div>`;
+  }).join('');
+  return `<div class="pal-list" role="group" aria-label="마감 조합">${cards}</div><p class="hint-sm">색은 미리보기 근사예요. 마감만 바뀌고 장 위치·치수·판정은 그대로예요.</p>`;
+}
+
+export function wirePalettePicker(root, {apply} = {}) {
+  root.querySelectorAll('[data-pal]').forEach(b => b.addEventListener('click', () => apply?.(b.dataset.pal)));
+}

@@ -7,7 +7,10 @@
     "photo_checked": true,
     "prompt_version": "manual-2026-12-08",
     "model": null,
-    "image": null,
+    "image": "/img/kitchen-references/ref_k03_charcoal_wood.webp",
+    "sha256": "ba9691402a434d1643687e11f0572962786880eb29da15143f598922b4d32937",
+    "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
+    "photo_sha256": ["43d6bc471d37c16a88e8b06ec7e400b7ff9a421e9c331c587302ca7e5300603e"],
     "photo_ids": [
       4
     ],

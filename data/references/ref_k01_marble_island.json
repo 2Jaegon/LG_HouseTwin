@@ -7,7 +7,10 @@
     "photo_checked": true,
     "prompt_version": "manual-2026-12-08",
     "model": null,
-    "image": null,
+    "image": "/img/kitchen-references/ref_k01_marble_island.webp",
+    "sha256": "c3490d88d61f0232546d34a993da2a4d34ef66dbc9527231a3caac5f15fb2233",
+    "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
+    "photo_sha256": ["d876cc565e8de1183e390aa24972ca1ded2244c289f66d03b730a73a780191fc", "5a2d9772d6e58381d624edac163c419726a24ce368a9e08344a4a15e81aef5fa"],
     "photo_ids": [1, 2],
     "evidence": [
       "뒤 벽: 빌트인 오븐 키큰장 → 창 위 상부장과 하부장 → 키큰장",

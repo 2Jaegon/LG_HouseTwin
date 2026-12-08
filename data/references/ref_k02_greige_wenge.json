@@ -7,7 +7,10 @@
     "photo_checked": true,
     "prompt_version": "manual-2026-12-08",
     "model": null,
-    "image": null,
+    "image": "/img/kitchen-references/ref_k02_greige_wenge.webp",
+    "sha256": "4f84023168b8e830fcaa50ba4bbd893828a21deb7af850a47cd9fb80f44b2bba",
+    "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
+    "photo_sha256": ["062e4fd07c844858bf9ec6eb499c741e19696d240c6f64e2c857ba14aea712ba"],
     "photo_ids": [
       3
     ],

@@ -7,7 +7,10 @@
     "photo_checked": true,
     "prompt_version": "manual-2026-12-08",
     "model": null,
-    "image": null,
+    "image": "/img/kitchen-references/ref_k07_warmwhite_l.webp",
+    "sha256": "aa31b6f406b8a6b779749a76343aa11201f42f261d1041d0cf2cccd9ad6f0930",
+    "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
+    "photo_sha256": ["889921ccf5dbdb5b867506d9316bcd39e00a770a894d7fcd06f8135144417671"],
     "photo_ids": [
       9
     ],

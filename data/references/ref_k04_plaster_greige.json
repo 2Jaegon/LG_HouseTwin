@@ -7,7 +7,10 @@
     "photo_checked": true,
     "prompt_version": "manual-2026-12-08",
     "model": null,
-    "image": null,
+    "image": "/img/kitchen-references/ref_k04_plaster_greige.webp",
+    "sha256": "a42d6d6cdadbb8095c12d4950cec4a7041b68a42e83037e30161fafad6f3f540",
+    "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
+    "photo_sha256": ["7d3af7a15a4a07aa1927b5afdc1b54f0a8227705014aa13f44b689dc079a6ae2", "745379c1b61d3dcc141803291ef74213814d39f85d3f5b578934f35da0571e47"],
     "photo_ids": [
       5,
       6

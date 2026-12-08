@@ -7,7 +7,10 @@
     "photo_checked": true,
     "prompt_version": "manual-2026-12-08",
     "model": null,
-    "image": null,
+    "image": "/img/kitchen-references/ref_k05_smoked_oak_travertine.webp",
+    "sha256": "f34a3de7cb731af4282ccf1072223b1409e3005f79dba832722f54797b2b5dc6",
+    "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
+    "photo_sha256": ["d7f5a51d2b9800d3fd54912ec71f279cad74d7beb9ad00cd59b5f688512255a1"],
     "photo_ids": [
       7
     ],

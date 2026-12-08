@@ -5,7 +5,11 @@
 - 모듈마다: <out>/thumbs/<id>.png (512, 사선) · <out>/renders/<id>_front.png · _oblique.png · _photo.png
   사진 각도는 모듈 기록의 photo_view {az, el, lens}가 있으면 그 값, 없으면 눈높이 사선(계획 추정)
 
-실행: blender -b --factory-startup --python tools/furniture/kitchen_ref/bl_render.py -- --out <폴더> [--only km_...]
+- --lineup: <out>/build/lineups.json(modules.py)의 주방별 줄 세우기를 같은 스튜디오에서 한 장씩 → <out>/lineups/<ref_id>.png
+  갤러리 썸네일용. 모듈 기록 그대로 상자를 만든다 (GLB를 다시 열지 않음). 가전 칸은 비워 둔다 (가전을 지어내지 않음)
+  뒷벽·바닥은 렌더 전용 중간 회색 (사진 색이 아님)
+
+실행: blender -b --factory-startup --python tools/furniture/kitchen_ref/bl_render.py -- --out <폴더> [--only km_...] [--lineup]
 """
 import argparse
 import json
@@ -31,6 +35,7 @@ def _args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--lineup", action="store_true", help="주방별 줄 세우기 렌더 (갤러리 썸네일)")
     return ap.parse_args(argv)
 
 
@@ -133,9 +138,60 @@ def render(rec: dict, out: Path) -> list:
     return done
 
 
+LINEUP_VIEW = {"az": -24, "el": 15, "lens": 35, "res": (960, 720), "margin": 0.9}
+
+
+def lineup(lu: dict, out: Path, fins: dict) -> Path:
+    """주방 하나의 줄 세우기. place_mm(왼쪽 끝 x · 바닥 y · 뒷면 z)를 기록 상자 좌표 이동으로 바꾼다."""
+    sys.path.insert(0, str(Path(__file__).parent))
+    import bl_modules  # 같은 상자·재질 함수 (GLB와 같은 모양·마감)
+    cam = studio(floor=True)
+    coll = bpy.context.scene.collection
+    objs = []
+    for r in lu["modules"]:
+        p, o = r["place_mm"], r["outer_mm"]
+        t = (p["x"] + o["w"] / 2, p["y"], p["z"] + (o["d"] / 2 if r["anchor"] == "floor_center" else 0.0))
+        for part in r["parts"]:
+            b = part["box"]
+            box = [b[0] + t[0], b[1] + t[1], b[2] + t[2], b[3] + t[0], b[4] + t[1], b[5] + t[2]]
+            fid, group = r["part_material"][part["name"]], r["part_group"][part["name"]]
+            f = fins[group].get(fid) or {"id": fid, "hex": "#808080", "kind": "matte"}
+            objs.append(bl_modules.box(f"{r['module_id']}__{part['name']}", box, bl_modules.material(fid, f, out / "textures"), coll, None))
+    # 렌더 전용 배경: 중간 회색 뒷벽·바닥 (흰 장이 바닥에 묻히지 않게). 화각은 모듈만으로 잡는다
+    xs = [b for r in lu["modules"] for b in (r["place_mm"]["x"], r["place_mm"]["x"] + r["outer_mm"]["w"])]
+    back = bpy.data.materials.new("_studio_wall")
+    back.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.36, 0.35, 0.335, 1)
+    back.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.95
+    bl_modules.box("_studio_wall", [min(xs) - 400, 0, -30, max(xs) + 400, 2700, 0], back, coll, None)
+    floor = bpy.data.objects.get("_studio_floor")
+    if floor:
+        floor.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.30, 0.295, 0.285, 1)
+    sc = bpy.context.scene
+    sc.render.film_transparent = True
+    sc.render.image_settings.file_format = "PNG"
+    sc.render.image_settings.color_mode = "RGBA"
+    v = LINEUP_VIEW
+    sc.render.resolution_x, sc.render.resolution_y = v["res"]
+    frame(cam, objs, v["az"], v["el"], v["lens"], v["margin"])
+    path = out / "lineups" / f"{lu['reference_id']}.png"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sc.render.filepath = str(path)
+    bpy.ops.render.render(write_still=True)
+    return path
+
+
 def main():
     a = _args()
     out = Path(a.out)
+    if a.lineup:
+        sys.path.insert(0, str(Path(__file__).parent))
+        import bl_modules
+        data = json.loads(bl_modules.FINISHES.read_text(encoding="utf-8"))
+        fins = {g: {f["id"]: f for f in v} for g, v in data.items() if not g.startswith("_")}
+        lus = json.loads((out / "build" / "lineups.json").read_text(encoding="utf-8"))
+        done = [lineup(lu, out, fins) for lu in lus if not a.only or lu["reference_id"] in a.only]
+        print(f"줄 세우기 {len(done)}장")
+        return
     recs = json.loads((out / "build" / "modules.json").read_text(encoding="utf-8"))
     n = sum(len(render(r, out)) for r in recs if not a.only or r["module_id"] in a.only)
     print(f"렌더 {n}장")

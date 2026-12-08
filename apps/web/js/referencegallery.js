@@ -22,10 +22,12 @@ export function referenceGalleryHtml(state, {context='plan'}={}) {
   const refs = list(state.references || state.refs), selected = state.reference_id || null;
   const attr = context === 'home' ? 'data-ref' : 'data-pf-reference';
   const failed = list(state.referenceImageFailures), busy = !!state.referenceApplying;
-  const options = [{id:'',title:'기본 구성 · 직접 고르기'},...refs.filter(ref=>imagePath(ref.image)),...refs.filter(ref=>!imagePath(ref.image))];
+  // 서버가 대표(featured)를 맨 앞에 두고 정렬해 보낸다. 그 순서를 그대로 쓴다.
+  const options = [{id:'',title:'기본 구성 · 직접 고르기'},...refs];
   const cards = options.map(ref=>{
     const id = referenceId(ref) || '', active = (selected || '') === id, image = !failed.includes(id) && imagePath(ref.image);
-    return `<button type="button" class="rg-card${active ? ' on' : ''}" data-rg-select="${esc(id)}" ${attr}="${esc(id)}" aria-pressed="${active}"${busy ? ' disabled' : ''}><span class="rg-media">${image ? `<img data-rg-image="${esc(id)}" src="${esc(image)}" alt="" loading="lazy">` : ''}<span class="rg-fallback"${image ? ' hidden' : ''}>${id ? '사진 준비 중' : '내 조건으로 설계'}</span></span><b>${esc(ref.title || '주방 스타일')}</b></button>`;
+    const badge = ref.featured ? '<span class="rg-badge">대표</span>' : '';
+    return `<button type="button" class="rg-card${active ? ' on' : ''}" data-rg-select="${esc(id)}" ${attr}="${esc(id)}" aria-pressed="${active}"${busy ? ' disabled' : ''}><span class="rg-media">${badge}${image ? `<img data-rg-image="${esc(id)}" src="${esc(image)}" alt="" loading="lazy">` : ''}<span class="rg-fallback"${image ? ' hidden' : ''}>${id ? '사진 준비 중' : '내 조건으로 설계'}</span></span><b>${esc(ref.title || '주방 스타일')}</b></button>`;
   }).join('');
   const current = refs.find(ref=>referenceId(ref) === selected);
   return `<section class="reference-gallery" aria-label="주방 사진 스타일"><h4>사진 스타일 고르기 <small>선택 사항</small></h4><p class="hint-sm">사진만으로 치수·설치 조건을 확정하지 않아요. 선택한 영역과 가전은 그대로 유지해요.</p><div class="rg-list">${cards}</div>${state.referencesLoading ? '<p class="hint-sm">사진 스타일을 읽는 중…</p>' : ''}${state.referenceError ? `<p class="pfl-err" role="alert">${esc(state.referenceError)}</p><button class="ghost small" data-rg-retry>사진 목록 다시 읽기</button>` : ''}${current ? designSummary(current) : ''}</section>`;

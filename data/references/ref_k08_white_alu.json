@@ -7,7 +7,10 @@
     "photo_checked": true,
     "prompt_version": "manual-2026-12-08",
     "model": null,
-    "image": null,
+    "image": "/img/kitchen-references/ref_k08_white_alu.webp",
+    "sha256": "e810488ad073209d9560b8d6d137c42a82739d0fa4dc2bc4972dd506e9a82b1f",
+    "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
+    "photo_sha256": ["86cb7b3742ff9174f0c41f547ddfadd2680d075ffe4a0f5d716a51f6f8912f84"],
     "photo_ids": [
       10
     ],

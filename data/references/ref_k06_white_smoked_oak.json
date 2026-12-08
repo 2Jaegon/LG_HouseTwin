@@ -7,7 +7,10 @@
     "photo_checked": true,
     "prompt_version": "manual-2026-12-08",
     "model": null,
-    "image": null,
+    "image": "/img/kitchen-references/ref_k06_white_smoked_oak.webp",
+    "sha256": "29101264041cad112f4ffafcc64219ea86c5f76d9a5c075240d350b3453d13a6",
+    "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
+    "photo_sha256": ["06493ae0fc0bceb7497ffe054df9073f22d3ca749830d3c6cebd7b766d474a7e"],
     "photo_ids": [
       8
     ],

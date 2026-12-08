@@ -1861,6 +1861,28 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .rg-card b { padding: 7px 8px; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
 .rg-media { display: block; position: relative; width: 100%; aspect-ratio: 16 / 10; background: #f5f0e9; }
 .rg-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rg-badge { position: absolute; left: 6px; top: 6px; z-index: 1; padding: 1px 7px; border-radius: 999px; background: var(--lg, #a50034); color: #fff; font-size: 11px; font-weight: 700; }
+/* 마감 조합 카드: 견본은 마감 항목 미리보기 근사색, 관찰 상태는 데이터 그대로 */
+.pal-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.pal-card { border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); overflow: hidden; }
+.pal-card.on { border-color: var(--lg, #a50034); box-shadow: inset 0 0 0 1px var(--lg, #a50034); }
+.pal-pick { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 8px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: none; }
+.pal-pick b { font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.pal-sws { display: flex; gap: 3px; }
+.pal-sw { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); }
+.pal-sw i { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--sw); }
+.pal-sw.k-wood i { background: repeating-linear-gradient(100deg, rgba(70, 45, 25, .18) 0 1px, transparent 1px 4px), var(--sw); }
+.pal-sw.k-stone_veined i { background: linear-gradient(140deg, transparent 45%, rgba(90, 85, 80, .35) 47%, transparent 50%), var(--sw); }
+.pal-more { padding: 0 8px 8px; font-size: 11px; }
+.pal-more summary { cursor: pointer; color: var(--sub, #666); }
+.pal-obs, .pal-why { margin: 4px 0 0; padding: 0; list-style: none; }
+.pal-obs li { display: flex; justify-content: space-between; gap: 6px; padding: 1px 0; }
+.pal-why li { padding: 2px 0; line-height: 1.4; }
+.pal-st { font-style: normal; padding: 0 5px; border-radius: 4px; background: #eee; white-space: nowrap; }
+.pal-st.st-photo { background: #e3f0e6; }
+.pal-st.st-estimate { background: #f5ecd9; }
+.pal-st.st-unknown { background: #eee; color: #777; }
+.pal-st.st-interp { background: #e8e6f3; }
 .rg-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; color: var(--graphite); font-size: 11px; }
 .rg-media img[hidden], .rg-fallback[hidden] { display: none; }
 .rg-summary { padding: 9px 10px; border-radius: 10px; background: #fbf7f2; font-size: 12px; }

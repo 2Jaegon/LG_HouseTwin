@@ -47,7 +47,9 @@ def test_k1_reference_is_featured_and_points_to_its_palette():
     assert r.cabinetRules.handle == "groove" and r.detailPreferences.end_panel == "panel"  # K1 아일랜드 끝은 대리석 도어 판 (워터폴 아님)
     assert r.detailPreferences.accent_band is True and r.materialPreferences.island_kind == "stone"
     assert {"dimensions", "appliance_models", "utilities", "ceiling_height"} <= set(r.unknownFields)
-    assert r.analyzed_by.get("image") is None  # 사진은 저장소에 넣지 않는다
+    # 사진은 저장소에 넣지 않는다. 갤러리 이미지는 우리 모듈 줄 세우기 렌더이고, 사진은 해시로만 남는다
+    assert r.analyzed_by["image"].endswith(".webp") and "렌더" in r.analyzed_by["image_source"]
+    assert r.analyzed_by["sha256"] not in r.analyzed_by["photo_sha256"]
     kinds = {x.kind for x in r.presetRules.relations}
     assert kinds == {"observed", "recommended", "required"}
     assert r.presetRules.wallSequences and r.presetRules.checks

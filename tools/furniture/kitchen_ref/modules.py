@@ -14,6 +14,7 @@ import copy
 import json
 from pathlib import Path
 
+from recommender import kitchen_palette, style_ref
 from recommender.assembly import HOST_KINDS, rule
 from recommender.cabinet import DEFAULT_FINISH, envelope_mm, interior, normalize
 from recommender.runs import preset_cfg
@@ -148,6 +149,64 @@ def module_record(m: dict, w: float | None = None) -> dict:
     }
 
 
+PHOTO_MAP = Path(__file__).with_name("photo_map.json")
+WALL_Y_MM, ISLAND_AISLE_MM = 1450.0, 1100.0  # 줄 세우기 그림용 (배치 규칙이 아님)
+
+
+def _palette_group(m: dict, cab: dict) -> str:
+    if (m["cab"].get("parts") or {}).get("island"):
+        return "island"
+    return kitchen_palette.group_of(cab["kind"], "wall" if m["mount"] == "wall" else None, cab["outer_mm"]["h"])
+
+
+def lineup(ref_id: str) -> dict:
+    """갤러리 썸네일용 줄 세우기. 그 주방 사진 크롭이 가리킨 모듈만, 크롭 순서대로, 그 주방 마감 조합을 입힌다.
+    배치안이 아니다 (치수 맞춤·동선 판정 없음). place_mm = 왼쪽 끝 x · 바닥 y · 뒷면 z (mm, 정면 +Z).
+    마감은 설계안에 마감 조합을 입힐 때(_asm_apply_palette)와 같다: 그룹 마감 + 상판(counter·island_counter), accent는 조합에 있을 때만."""
+    ref = next(r for r in style_ref.builtin() if r.referenceId == ref_id)
+    pal = kitchen_palette.get(ref.paletteId)
+    pm = json.loads(PHOTO_MAP.read_text(encoding="utf-8"))
+    by_id = {m["module_id"]: m for m in MODULES}
+    order: list[str] = []
+    for p in ref.analyzed_by["photo_ids"]:
+        for c in pm[str(p)]["crops"]:
+            if c["target"] in by_id and c["target"] not in order:
+                order.append(c["target"])
+    groups = pal["groups"]
+    tops = {"lower": groups.get("counter"), "island": groups.get("island_counter")}
+    recs = []
+    for mid in order:
+        m = by_id[mid]
+        g = _palette_group(m, _cab(m))
+        fin = {k: v for k, v in m["cab"]["finish"].items() if k != "accent"}
+        fin.update(groups.get(g) or {})
+        fin.update(tops.get(g) or {})
+        r = module_record({**m, "cab": {**m["cab"], "finish": fin}})
+        r["palette_group"] = g
+        r["row"] = "island" if g == "island" else "wall" if m["mount"] == "wall" else "back"
+        recs.append(r)
+    back = [r for r in recs if r["row"] == "back"]
+    x = 0.0
+    for r in back:
+        r["place_mm"] = {"x": x, "y": 0.0, "z": 0.0}
+        x += r["outer_mm"]["w"]
+    back_w, back_d = x, max((r["outer_mm"]["d"] for r in back), default=600.0)
+    tall = [(r["place_mm"]["x"], r["place_mm"]["x"] + r["outer_mm"]["w"]) for r in back if r["palette_group"] == "tall"]
+    x = next((r["place_mm"]["x"] for r in back if r["palette_group"] == "lower"), 0.0)
+    for r in (r for r in recs if r["row"] == "wall"):
+        w = r["outer_mm"]["w"]
+        while (hit := next((t for t in tall if x < t[1] and x + w > t[0]), None)):
+            x = hit[1]
+        r["place_mm"] = {"x": x, "y": WALL_Y_MM, "z": 0.0}
+        x += w
+    isl = [r for r in recs if r["row"] == "island"]
+    x = max(0.0, (back_w - sum(r["outer_mm"]["w"] for r in isl)) / 2)
+    for r in isl:
+        r["place_mm"] = {"x": x, "y": 0.0, "z": back_d + ISLAND_AISLE_MM}
+        x += r["outer_mm"]["w"]
+    return {"reference_id": ref_id, "palette_id": ref.paletteId, "title": ref.title, "modules": recs}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", required=True, help="기록을 쓸 폴더 (저장소 밖)")
@@ -156,7 +215,10 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     recs = [module_record(m) for m in MODULES]
     (out / "modules.json").write_text(json.dumps(recs, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"모듈 {len(recs)}개 → {out / 'modules.json'}")
+    refs = sorted(r.referenceId for r in style_ref.builtin() if r.referenceId.startswith("ref_k"))
+    lus = [lineup(rid) for rid in refs]
+    (out / "lineups.json").write_text(json.dumps(lus, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"모듈 {len(recs)}개 → {out / 'modules.json'}, 줄 세우기 {len(lus)}개 → {out / 'lineups.json'}")
 
 
 if __name__ == "__main__":
