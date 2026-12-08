@@ -41,7 +41,8 @@ const server=http.createServer((req,res)=>{
     page.on('console',m=>{if(m.type()==='error')console.error('CONSOLE:',m.text());});
     page.on('requestfailed',r=>console.error('REQUEST:',new URL(r.url()).pathname,r.failure()?.errorText));
     await page.coverage.startJSCoverage();await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>window.ready);
-    const result=await page.evaluate(async()=>{
+    const lightCatalog={models:[{...JSON.parse(fs.readFileSync(path.join(repo,'data/lights/pendants.json'))).models.find(m=>m.key==='dome1'),place:'pendant'},JSON.parse(fs.readFileSync(path.join(repo,'data/lights/fixtures.json'))).models.find(m=>m.key==='floor1')]};
+    const result=await page.evaluate(async(lightCatalog)=>{
       const v=window.viewer,T=window.THREE,canvas=document.querySelector('#view canvas');
       const floor=new T.Mesh(new T.PlaneGeometry(12,12),new T.MeshStandardMaterial({color:0xf8f8f8,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;v.scene.add(floor);
       v.setCamera({pos:[4,4,6],target:[0,.4,0]});
@@ -55,6 +56,14 @@ const server=http.createServer((req,res)=>{
       v.setLite(false);await frame();const clean=capture();
       const diff=(a,b)=>{let pixels=0,max=0,sum=0;for(let i=0;i<a.length;i+=4){const delta=Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]));if(delta>4)pixels++;max=Math.max(max,delta);sum+=delta;}return {pixels,max,mean:sum/(a.length/4)};};
       const answer={width:canvas.width,height:canvas.height,occlusionBefore:before,occlusionAfter:after,immediateVsClean:diff(immediate.pixels,clean.pixels),casterVsEmpty:diff(caster.pixels,empty.pixels),beforePng:caster.png,afterPng:immediate.png,referencePng:clean.png,products:v.stats().products};
+      await v.setCeilingLights([{light_id:'floor',model:'floor1',center_xz:[0,0],position_y_mm:0}],lightCatalog);await frame();
+      v.setLite(true);await frame();await v.setCeilingLights([],lightCatalog);await frame();const lightRemoved=capture();v.setLite(false);await frame();const lightClean=capture();
+      answer.lightDeletionVsClean=diff(lightRemoved.pixels,lightClean.pixels);
+      const pendant=cord=>({light_id:'pendant',model:'dome1',center_xz:[0,0],row_rad:0,lamps:[{anchor_xz:[0,0],anchor_y_mm:2600,cord_mm:cord}]});
+      await v.setCeilingLights([pendant(900)],lightCatalog);await frame();const lightBefore=v.renderInfo().occlusionFrames;
+      await v.setCeilingLights([pendant(500)],lightCatalog);await frame();const lightChanged=v.renderInfo().occlusionFrames;
+      await v.setCeilingLights([pendant(500)],lightCatalog);v.selectCeilingLight('pendant');await frame();answer.lightGeometryUpdates=lightChanged-lightBefore;answer.lightRepeatUpdates=v.renderInfo().occlusionFrames-lightChanged;
+      await v.setCeilingLights([],lightCatalog);
       if(typeof v.setSceneVisibility==='function'){
         v.setObjects([{object_id:'scan',category:'table'}]);v.load('/fixture/room.glb');
         for(let i=0;i<120&&!v.scene.getObjectByName('scan');i++)await frame();
@@ -70,7 +79,7 @@ const server=http.createServer((req,res)=>{
         if(v.scene.getObjectByName('oldFixture'))throw Error('stale old scene resurrected furniture');answer.staleGlbIgnored=true;
       }
       v.load('/fixture/old.glb');v.dispose();await new Promise(resolve=>setTimeout(resolve,250));return answer;
-    });
+    },lightCatalog);
     fs.mkdirSync(output,{recursive:true});
     for(const [key,file] of [['beforePng','before.png'],['afterPng','next-frame.png'],['referencePng','clean-reference.png']]){fs.writeFileSync(path.join(output,file),Buffer.from(result[key].split(',')[1],'base64'));delete result[key];}
     const coverage=await page.coverage.stopJSCoverage();fs.writeFileSync(path.join(output,'coverage.json'),JSON.stringify(coverage.filter(x=>x.url.includes('/js/viewer.js'))));
@@ -78,6 +87,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(errors.length,0,'브라우저 예외');assert(result.casterVsEmpty.pixels>1000,'실제로 그린 가구/그림자가 있어야 함');
     assert.equal(result.products,0,'기하는 삭제되어야 함');assert(result.immediateVsClean.pixels<10,'삭제 다음 프레임에 그림자/GTAO 잔상이 남음');
     assert.equal(result.occlusionAfter.occlusionFrames,result.occlusionBefore.occlusionFrames+1,'기하 변경 다음 프레임에 한 번 갱신');
+    assert(result.lightDeletionVsClean.pixels<10,'조명 삭제 뒤 그림자 잔상');assert.equal(result.lightGeometryUpdates,1,'조명 줄 길이 변경은 한 번 갱신');assert.equal(result.lightRepeatUpdates,0,'동일 조명과 선택 강조는 갱신하지 않음');
     console.log('PASS actual WebGL: removed geometry shadow matches a clean render on the next frame');
   }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;});

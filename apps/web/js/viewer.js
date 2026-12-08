@@ -473,6 +473,13 @@ export function makeViewer(el, handlers = {}) {
   };
   let wakeAt = 0; // 이때까지는 서 있어도 계속 그린다 (화면 크기가 바뀌었거나 문이 움직일 때)
   const lightingLayer=createLightLayer(scene,{loadModel:loadAsset,wake:()=>{wakeAt=performance.now()+1000;warmNeeded=true;},onError:()=>toast('조명 3D 모델을 불러오지 못했어요',true)});
+  let lightSetGeneration = 0, lightGeometrySig = "[]";
+  const updateLightOcclusion = (lights) => {
+    const models = new Map((lights || []).map((light) => [light.light_id, light.model]));
+    const sig = JSON.stringify(lightingLayer.info().map((info) => [info.light_id, models.get(info.light_id), info.visible, info.bounds_m, info.lamps])
+      .sort(([a], [b]) => a.localeCompare(b)));
+    if (sig !== lightGeometrySig) { lightGeometrySig = sig; invalidateOcclusion(); }
+  };
   const resize = () => {
     const w = el.clientWidth, h = el.clientHeight;
     if (!w || !h) return;
@@ -2037,7 +2044,12 @@ export function makeViewer(el, handlers = {}) {
       const r = rigs.get(id);
       return r ? { open: r.d.anyOpen(), knock: typeof r.c.setKnockOn === "function", parts: r.d.parts, state: r.d.state() } : null;
     },
-    setCeilingLights(lights,catalog){return lightingLayer.set(lights,catalog);},
+    setCeilingLights(lights,catalog){
+      const generation = ++lightSetGeneration;
+      const pending = lightingLayer.set(lights,catalog);
+      updateLightOcclusion(lights); // 삭제와 이미 받은 모델의 길이 변경은 같은 작업에서 바로 반영한다.
+      return Promise.resolve(pending).then(() => { if (alive && generation === lightSetGeneration) updateLightOcclusion(lights); });
+    },
     selectCeilingLight(id){lightingLayer.select(id);},
     lightInfo(id){return lightingLayer.info(id);},
     /** 문 모두 열기·닫기 (천천히). 각도는 모델마다 전달본 사양대로 (공식 각도 또는 임시 상한) */
