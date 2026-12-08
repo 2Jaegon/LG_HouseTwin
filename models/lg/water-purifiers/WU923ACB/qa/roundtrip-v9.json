@@ -1,0 +1,24 @@
+{
+  "sku": "WU923ACB",
+  "revision": "v9",
+  "reopened_blend": true,
+  "reimported_glb": true,
+  "step_derived_parts": [
+    "WashArm",
+    "WashCollar",
+    "WashNozzle",
+    "HeadNozzle"
+  ],
+  "assembly_transforms_preserved": true,
+  "embedded_texture": true,
+  "bounds_xyz_mm": [
+    170.00000178813934,
+    469.0000116825104,
+    954.0000557899475
+  ],
+  "appearance_score": null,
+  "appearance_verified": false,
+  "installation_evidence_complete": false,
+  "browser_verified": false,
+  "glb_sha256": "b91bc21629a6d74ef54486d39c3bc0d2a6382c8a6b2fbf44dc749f7bcbab84e9"
+}
