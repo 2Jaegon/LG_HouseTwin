@@ -81,3 +81,12 @@ def test_preview_reports_full_body_outside_and_legacy_object_can_be_brought_back
     i=put(s,p);q=s.get_project(p);s._find_placement(q,i)['center_xz']=[5,2];s._save_project(q)
     r=s.move_placement(p,i,[2,2],snap=False,slot=False)
     assert r['placement']['center_xz']==pytest.approx([2,2])
+
+
+def test_carried_child_limits_parent_translation_and_rotation_without_losing_ids(home):
+    s,p,_=home;host=put(s,p,(2,1),(.6,.8,.6));child=put(s,p,(3,1),(.6,.2,.6))
+    q=s.get_project(p);s._find_placement(q,child)['on']=host;s._save_project(q)
+    r=s.move_placement(p,host,[8,1],snap=False,slot=False)
+    assert r['placement']['center_xz'][0]==pytest.approx(2.7,abs=2e-5)
+    assert get(s,p,child)['center_xz'][0]==pytest.approx(3.7,abs=2e-5)
+    assert {x['placement_id'] for x in s.get_project(p)['scene_state']['placements']}=={host,child}

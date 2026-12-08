@@ -54,6 +54,12 @@ def test_legacy_outside_can_return_inside_but_cannot_make_a_new_outside_pose():
     assert c.sweep([box(4.5)],[.5,0],[],floors=SQUARE)['delta']==[0,0]
 
 
+def test_legacy_return_cannot_cross_a_whole_room_and_outside_gap_into_another():
+    floors=[[[0,0],[2,0],[2,4],[0,4]],[[3,0],[6,0],[6,4],[3,4]]]
+    r=c.sweep([box(-.5)],[5,0],[],floors=floors)
+    assert r['hit']=='__floor__' and r['delta'][0]==pytest.approx(2.2,abs=2e-5)
+
+
 def test_missing_floor_uses_closed_actual_wall_outline_not_a_bounding_rectangle():
     p=NOTCH[0]
     walls=[dict(wall_id=str(i),start=a,end=b) for i,(a,b) in enumerate(zip(p,p[1:]+p[:1]))]
