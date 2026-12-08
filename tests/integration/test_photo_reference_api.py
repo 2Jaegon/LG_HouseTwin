@@ -101,7 +101,7 @@ def test_photo_reference_does_not_approve_known_bad_hood(kitchen):
 
 
 def physical_scene(scene):
-    return sorted(({"sku":x.get("sku"),"size":x["size"],"center":x["center"],"yaw":x.get("yaw"),
+    return sorted(({"sku":x.get("sku"),"size":x["size_m"],"center":x["center_xz"],"yaw":x.get("yaw_rad"),
                     "kind":(x.get("cab") or {}).get("kind"),"parts":(x.get("cab") or {}).get("parts"),
                     "finish":(x.get("cab") or {}).get("finish")} for x in scene["placements"]),key=str)
 
@@ -112,6 +112,8 @@ def test_photo_preview_apply_share_real_finishes_parts_and_manifest(kitchen):
     candidate = plans["candidates"][0]
     assert candidate["reference_result"]["applied"]
     assert candidate["composition"][0]["requested"]["upper"] == "niche_mixed"
+    niche=next(f for f in candidate['furniture'] if f['style']=='niche')
+    assert niche['label']=='하단 오픈 니치 상부장'
     before = copy.deepcopy(svc.get_project(pid)["scene_state"])
     body = {"spec":candidate["spec"],"apps":candidate["apps"]}
     preview = c.post(f"/api/projects/{pid}/assembly/candidates/preview",json=body)
