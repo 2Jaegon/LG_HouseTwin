@@ -103,6 +103,9 @@ def test_exported_glb_contains_exact_reference_surfaces_and_light_material(tmp_p
     import json,struct
     from worker.glb import boxes_for_room,write_glb
     room,state,spec,ref,walls=setup()
+    from recommender.cabinet import normalize
+    state['placements'][0]['cab']=normalize({'kind':'wall','outer_mm':{'w':1000,'h':800,'d':370}})
+    state['kitchen_assembly']['runs'][0]['finishes']['countertops'][0]['box'].update(center_xz=[2,.34],yaw_rad=math.pi/2)
     design=build(room,state,spec,ref,walls)
     state['kitchen_assembly']['reference_design']=design
     boxes=boxes_for_room(room,state)
