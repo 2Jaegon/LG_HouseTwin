@@ -1722,12 +1722,53 @@
     "zip_manifest": "docs/modeling/installation-20261204/aggregate-package.json"
   },
   "motion_self_collision": {
-    "status": "runtime_guard_complete_real_kinematics_unverified",
+    "status": "runtime_checked_full_extraction_NOT_verified",
     "model_count": 47,
     "raw_affected_models": 20,
     "guarded_affected_models": 0,
     "report": "docs/modeling/motion-self-collision-20261208/handoff.json",
     "physical_installation": "needs_verification",
     "production_deployed": false
+  },
+  "motion_geometry_verification": {
+    "revision": "motion-evidence-20261208-v2",
+    "verification_run_complete": false,
+    "verification_complete": false,
+    "runtime_checked_models": null,
+    "configured_full_extension_blocked_models": [
+      "D646GBB041.CKOR",
+      "D646MEE021.CKOR",
+      "D646SLL041.CKOR",
+      "G646GBB021.AKOR",
+      "G646GBB031.AKOR",
+      "G646GBB341.AKOR",
+      "G646MEE021.AKOR",
+      "H876GBB011.CKOR",
+      "H876GBB111.CKOR",
+      "M616GBB0M1.AKOR",
+      "M876GBB231.AKOR",
+      "M876GBB582.AKOR",
+      "P606GBB092.CKOR",
+      "S834MEE111.CKOR",
+      "S836MDS002.CKOR",
+      "S836MEE022.CKOR",
+      "T873MEE111.CKOR",
+      "T876MEE012.CKOR",
+      "T876MEE1H1.CKOR",
+      "T876MQQ1H1.CKOR"
+    ],
+    "physical_kinematics_verified_models": 0,
+    "official_G646_upper_angle_deg": 110,
+    "official_G646_family_drawing": "G646_03.png",
+    "official_freezer_maximum_deg": null,
+    "official_full_drawer_travel_mm": null,
+    "original_angle_and_drawer_limits_preserved": true,
+    "original_source_and_GLB_geometry_preserved": true,
+    "production_deployed": false,
+    "next_required_evidence": [
+      "G646MEE021.AKOR freezer door opening plan or real top-view video over the entire motion, with fixed body datum and maximum protrusion",
+      "G646MEE021.AKOR freezer drawer outer width/depth, inner door cross-section and measured rail full travel",
+      "Equivalent exact-SKU evidence for the other blocked models; do not copy G646 hinge assumptions into freestanding or other families"
+    ]
   }
 }

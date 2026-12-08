@@ -1,0 +1,42 @@
+[
+  {
+    "file": "docs/modeling/motion-self-collision-20261208/geometry-v2/G646_03.png",
+    "archived_in_delivery": true,
+    "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_03.png",
+    "sha256": "29eb016902690e3bd0f1ccfb439fd3fbbb90fb7188db5c12f26a94406aafa8e2",
+    "accessed": "2026-12-08",
+    "exact_model_or_family": "G646MEE021 product / G646 family installation guide / exact SKU linked common manual",
+    "measured": false
+  },
+  {
+    "file": "tmp/motion-geometry-research/G646MEE021-product.html",
+    "archived_in_delivery": false,
+    "url": "https://www.lge.co.kr/product/refrigerators/g646mee021",
+    "sha256": "d09953d233b4aa3423d9327e3818b80c80d20ec94c84d8b02870def4b66e5dea",
+    "accessed": "2026-12-08",
+    "exact_model_or_family": "G646MEE021 product / G646 family installation guide / exact SKU linked common manual",
+    "measured": false
+  },
+  {
+    "file": "docs/modeling/motion-self-collision-20261208/geometry-v2/G646-manual-drawers.html",
+    "archived_in_delivery": true,
+    "url": "https://gscs-manual.lge.com/CNZ/MFL05882501/ko-kr/topics/topic_29.html",
+    "sha256": "c50b7a51023eb7228cb6e5930d33da5aa8ed6bf31e4814bbb641fa923c0dbde6",
+    "accessed": "2026-12-08",
+    "exact_model_or_family": "G646MEE021 product / G646 family installation guide / exact SKU linked common manual",
+    "measured": false
+  },
+  {
+    "file": "models/lg/refrigerators/G646MEE021.AKOR/references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NYAphZ9a82JCSLvQ7MY4Zw",
+    "sha256": "2f3585aa015207520c2da17e59b3d53941b4ca140730422f3f97224ef531e19a",
+    "reviewed_pages": [
+      12,
+      19,
+      20
+    ],
+    "render_folder": "docs/modeling/motion-self-collision-20261208/geometry-v2",
+    "scope": "Targeted hinge description and drawer procedures; not a full-manual physical certification",
+    "numerical_hinge_path_or_drawer_travel_confirmed": false
+  }
+]

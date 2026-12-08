@@ -97,5 +97,12 @@
     "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
     "source_scope": "software self-contact guard; not manufacturer full extraction limit",
     "QA": "qa/motion-self-collision.json"
+  },
+  "motion_verification": {
+    "path": "metadata/motion-verification.json",
+    "sha256": "98466170cc5764dab9dce6bf1590e89da7f2eb2c7a354fd37c983f707aba6286",
+    "configured_full_extension": "blocked_by_rendered_contact",
+    "physical_kinematics": "needs_verification",
+    "verification_complete": false
   }
 }

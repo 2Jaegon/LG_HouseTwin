@@ -12,7 +12,7 @@ def text(p,s):
 def finalize(final=False):
  registry=read(D/'registry.json');reg=read(D/'regressions.json');assert reg['model_count']==47
  counts={k:sum(c['type']['category']==k for c in registry['models']) for k in ['freestanding','kitchen_fit','fully_integrated','unknown']}
- files=['layout-engine.mjs','rig-adapter.mjs','self-collision.mjs','viewer.mjs','index.html','verify.mjs','verify_self_collision.mjs','audit_self_collision.mjs','site-assessment.mjs','site-ui.mjs','verify_site.mjs']
+ files=['layout-engine.mjs','rig-adapter.mjs','self-collision.mjs','motion-verification.mjs','viewer.mjs','index.html','verify.mjs','verify_self_collision.mjs','audit_self_collision.mjs','verify_motion_evidence.mjs','review_motion_evidence.mjs','site-assessment.mjs','site-ui.mjs','verify_site.mjs']
  runtime={f:sha(R/'tools/modeling/installation'/f) for f in files}
  live=read(D/'r160-live-review.json') if final else None
  if final:
@@ -49,7 +49,7 @@ def finalize(final=False):
   'viewer':'tools/modeling/installation/index.html','runtime_sha256':runtime,'registry_sha256':sha(D/'registry.json'),
   'node_regression':{'path':'docs/modeling/installation-20261204/regressions.json','cases':reg['cases'],'passed_models':47},
   'actual_browser':{'path':'docs/modeling/installation-20261204/r160-live-review.json','passed_models':47 if final else None,'revision':'160'},
-  'current_revision_tool_use':{'Fusion':'not used; previous F3D/STEP preserved, hashes verified','Blender':'not used; previous BLEND and all GLBs preserved, hashes verified','Three.js':'actual r160 browser GLB decoding/rendering, individual original controllers, independent clones, placement and rotation'},
+  'current_revision_tool_use':{'Fusion':'not used; previous F3D/STEP preserved, hashes verified','Blender':'G646MEE021 v3 BLEND and inspection GLB actually opened in Blender 5.3 at frame 0; 268 named mesh world bounds compared. Read-only verification, no source save or GLB export. Evidence: docs/modeling/motion-self-collision-20261208/geometry-v2/blender-source-verification.json and .log. Other models not opened in Blender during this verification.','Three.js':'actual r160 browser GLB decoding/rendering, original controllers, independent clones, placement and rotation; runtime success separated from blocked full extraction and unverified physical kinematics'},
   'site_assessment':{'version':'site-assessment-20261204-v2','rule_files':'model metadata/site-requirements.json','tests':'docs/modeling/installation-20261204/site-assessment-v2/regressions.json','checks':read(D/'site-assessment-v2/regressions.json')['checks'],'outcomes':['space_satisfied','additional_work_required','not_feasible_current_conditions','needs_verification'],'actual_site_approval':False,'appearance_accuracy_validation':False},
   'remaining_implementation_WIP':[] if final else ['final browser UI edge cases and aggregate ZIP'],
   'physical_installation':'needs_verification','production_deployed':False}

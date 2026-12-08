@@ -1,0 +1,26 @@
+{
+  "sku": "G646MEE021.AKOR",
+  "actual_tool": "Blender 5.3.0",
+  "purpose": "Source/GLB inspection only; no geometry/material editing, source save or GLB export",
+  "comparison_frame": 0,
+  "comparison_pose_note": "Normalize first imported glTF animation to its time-zero closed pose; frame 1 would already be one playback frame into the clip.",
+  "source": "models/lg/refrigerators/G646MEE021.AKOR/source/v3/G646MEE021-v3.blend",
+  "source_sha256": "5d14b17d195dae73a9925e1405f72c5d2da32ee3958612f0f0e029f5d032acf3",
+  "asset": "models/lg/refrigerators/G646MEE021.AKOR/web/G646MEE021-inspection.glb",
+  "asset_sha256": "a16966bb6d9f5eaa4999afe86dfd68864d3d762cc0c4a3bab6eb2ee4d260c414",
+  "source_meshes": 268,
+  "GLB_meshes": 270,
+  "matched_names": 268,
+  "source_only": [],
+  "GLB_only": [
+    "graphic_UV_filter_body",
+    "graphic_upper_display"
+  ],
+  "world_bounds_max_delta_mm": 3.166496753692627e-05,
+  "bounds_mismatches_over_0_02mm": {},
+  "source_actions": 15,
+  "source_materials": 19,
+  "passed": true,
+  "source_and_GLB_unchanged": true,
+  "physical_hinge_or_full_travel_verified": false
+}

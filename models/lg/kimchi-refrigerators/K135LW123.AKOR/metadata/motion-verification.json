@@ -1,0 +1,17 @@
+{
+  "revision": "motion-evidence-20261208-v2",
+  "asset_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
+  "configured_full_extension": "not_applicable",
+  "missing_controls": [],
+  "limited_drawers": [],
+  "unguarded_geometry": "no_strict_surface_crossing_detected_in_tested_pose",
+  "physical_kinematics": "needs_verification",
+  "physical_installation": "needs_verification",
+  "verification_complete": false,
+  "scope": "Requested linear drawer movement in the current rendered geometry; no manufacturer hinge/travel certification.",
+  "sku": "K135LW123.AKOR",
+  "original_angle_limits_preserved": true,
+  "continuous_linear_contact_guard": "tools/modeling/installation/self-collision.mjs",
+  "native_full_pose_surface_crossings": 0,
+  "door_change_retracts_drawers": true
+}

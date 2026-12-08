@@ -1,0 +1,17 @@
+{
+  "revision": "motion-evidence-20261208-v2",
+  "asset_sha256": "2df08ca7d82525e4b2d8f82d484b28cb1f0bee137d5d69f60150a6ee8796f87c",
+  "configured_full_extension": "configured_request_reached",
+  "missing_controls": [],
+  "limited_drawers": [],
+  "unguarded_geometry": "no_strict_surface_crossing_detected_in_tested_pose",
+  "physical_kinematics": "needs_verification",
+  "physical_installation": "needs_verification",
+  "verification_complete": false,
+  "scope": "Requested linear drawer movement in the current rendered geometry; no manufacturer hinge/travel certification.",
+  "sku": "Z386SVV261.AKOR",
+  "original_angle_limits_preserved": true,
+  "continuous_linear_contact_guard": "tools/modeling/installation/self-collision.mjs",
+  "native_full_pose_surface_crossings": 0,
+  "door_change_retracts_drawers": true
+}

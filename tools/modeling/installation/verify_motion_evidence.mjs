@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';import {assessMotionEvidence as assess} from './motion-verification.mjs';
+const c=[{id:'freezer',kind:'translation',max:260}];
+const blocked=assess(c,{freezer:1},{freezer:31.27/260},{rawCrossings:1});
+assert.equal(blocked.configured_full_extension,'blocked_by_rendered_contact');
+assert.equal(blocked.verification_complete,false);assert.equal(blocked.physical_installation,'needs_verification');
+assert.equal(assess(c,{freezer:1},{}).configured_full_extension,'needs_verification');
+assert.equal(assess(c,{freezer:1},{freezer:NaN}).configured_full_extension,'needs_verification');
+const full=assess(c,{freezer:1},{freezer:1},{rawCrossings:0});assert.equal(full.configured_full_extension,'configured_request_reached');assert.equal(full.physical_kinematics,'needs_verification');
+assert.equal(assess([],{},{},{rawCrossings:0}).configured_full_extension,'not_applicable');
+assert.equal(assess(c,{freezer:1},{freezer:1},{physicalEvidence:{exact_sku:true,complete_motion_path:true,measured_full_travel:true,independent_review:true}}).physical_kinematics,'needs_verification');
+console.log('MOTION_EVIDENCE_GATE_PASS 9');

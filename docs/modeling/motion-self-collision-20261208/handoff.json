@@ -18,8 +18,46 @@
   "actual_r160_models_passed": 47,
   "actual_r160_review": "docs/modeling/installation-20261204/r160-live-review.json",
   "scope": "Linear drawer movement versus currently fixed rendered door surfaces. Door angle change first retracts all drawers. No claim about actual physical hinge motion, actual full drawer travel, door/body or all door/door combinations.",
-  "status": "runtime_guard_complete_real_kinematics_unverified",
+  "status": "runtime_checked_full_extraction_NOT_verified",
   "physical_installation": "needs_verification",
   "appearance_accuracy_rescored": false,
-  "production_deployed": false
+  "production_deployed": false,
+  "verification_complete": false,
+  "configured_full_extension_blocked_models": [
+    "D646GBB041.CKOR",
+    "D646MEE021.CKOR",
+    "D646SLL041.CKOR",
+    "G646GBB021.AKOR",
+    "G646GBB031.AKOR",
+    "G646GBB341.AKOR",
+    "G646MEE021.AKOR",
+    "H876GBB011.CKOR",
+    "H876GBB111.CKOR",
+    "M616GBB0M1.AKOR",
+    "M876GBB231.AKOR",
+    "M876GBB582.AKOR",
+    "P606GBB092.CKOR",
+    "S834MEE111.CKOR",
+    "S836MDS002.CKOR",
+    "S836MEE022.CKOR",
+    "T873MEE111.CKOR",
+    "T876MEE012.CKOR",
+    "T876MEE1H1.CKOR",
+    "T876MQQ1H1.CKOR"
+  ],
+  "physical_kinematics_verified_models": 0,
+  "actual_r160_runtime_checked_models": null,
+  "verification_report": "docs/modeling/motion-self-collision-20261208/geometry-v2/verification.json",
+  "geometry_correction_WIP": [
+    "Exact-model hinge path/inner door section and measured full drawer travel are absent; do not invent an axis or shrink drawers to force a pass."
+  ],
+  "runtime_module_sha256": {
+    "viewer.mjs": "631068fbdc05bc2525c0f94dd988183f21b9bfb07ec44b71700697a1f0b4bda0",
+    "rig-adapter.mjs": "37d2da41b7dd7e27d232df6bfb82537d2587311b05b819a435be55fe720bbc58",
+    "self-collision.mjs": "43fdbf426a5a7bfcc90ba518bb3f7f038345286ae3b8cdceb7a270cab13c13b8",
+    "motion-verification.mjs": "90878508a79e2030fd398360be0b7ff4c8abf78fc6ee24edfb648183212efcfb",
+    "verify_motion_evidence.mjs": "21f33b28cfe8d9235cc46ba0d369fcf6066f0b9111b0e088de774d19ebdb71a5",
+    "review_motion_evidence.mjs": "8be1903fb342d9aeec3beb48e2da5d8b4cb4fd16795dfcf5bd8a5738f455a5ac"
+  },
+  "actual_r160_models_passed_scope": "Runtime control/placement only; not full extraction or physical fidelity."
 }

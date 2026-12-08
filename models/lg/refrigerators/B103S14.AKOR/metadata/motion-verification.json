@@ -1,0 +1,17 @@
+{
+  "revision": "motion-evidence-20261208-v2",
+  "asset_sha256": "5c7692b3ceef121e7fbec19088fc0f0d86a28cc3c60b5f99b1f4154082a4ef54",
+  "configured_full_extension": "not_applicable",
+  "missing_controls": [],
+  "limited_drawers": [],
+  "unguarded_geometry": "no_strict_surface_crossing_detected_in_tested_pose",
+  "physical_kinematics": "needs_verification",
+  "physical_installation": "needs_verification",
+  "verification_complete": false,
+  "scope": "Requested linear drawer movement in the current rendered geometry; no manufacturer hinge/travel certification.",
+  "sku": "B103S14.AKOR",
+  "original_angle_limits_preserved": true,
+  "continuous_linear_contact_guard": "tools/modeling/installation/self-collision.mjs",
+  "native_full_pose_surface_crossings": 0,
+  "door_change_retracts_drawers": true
+}
