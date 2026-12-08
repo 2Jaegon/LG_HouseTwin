@@ -8,10 +8,10 @@
     "unknown": 0
   },
   "combined_47": {
-    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-motion-guard-20261208\\LG-fridges-and-kimchi-47-source-motion-v3-20261208.zip",
-    "bytes": 1058944937,
-    "sha256": "91a93eeb5a34db2692bbd5a214bd3613c92050dda64a10c420591d853c1c29ce",
-    "entries": 4862,
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-motion-guard-20261208\\LG-fridges-and-kimchi-47-preview-motion-v4-20261208.zip",
+    "bytes": 1234350556,
+    "sha256": "9de7604d4a3f3d33efa76465f26e7a2d0cb4d035fc02c7b5ac60fdb92b43948a",
+    "entries": 5254,
     "crc_test": true
   },
   "baseline_package_preserved": {
@@ -23,10 +23,12 @@
   },
   "all_previous_source_and_GLB_payloads_preserved": true,
   "preserved_binary_entries": 329,
-  "overlay_files": 1073,
+  "overlay_files": 1519,
   "actual_r160_runtime_controls_checked": 47,
   "modeling_verification_complete": false,
-  "configured_full_extension_blocked_models": [
+  "configured_full_extension_blocked_models": [],
+  "physical_kinematics_verified_models": 0,
+  "newly_revised_models": [
     "G646GBB341.AKOR",
     "H876GBB011.CKOR",
     "H876GBB111.CKOR",
@@ -42,26 +44,49 @@
     "T876MEE1H1.CKOR",
     "T876MQQ1H1.CKOR"
   ],
-  "physical_kinematics_verified_models": 0,
+  "additional_body_contact_review": {
+    "models": [
+      "G646GBB341.AKOR",
+      "M876GBB582.AKOR",
+      "P606GBB092.CKOR"
+    ],
+    "passed": false,
+    "scope": "One-degree external-body samples, retaining unverified liner/frame/mullion contacts; not continuous rotational certification",
+    "physical_installation": "needs_verification"
+  },
   "source_motion_modified_models": [
-    "G646MEE021.AKOR",
-    "G646GBB031.AKOR",
-    "G646GBB021.AKOR",
     "D646GBB041.CKOR",
     "D646MEE021.CKOR",
-    "D646SLL041.CKOR"
+    "D646SLL041.CKOR",
+    "G646GBB021.AKOR",
+    "G646GBB031.AKOR",
+    "G646GBB341.AKOR",
+    "G646MEE021.AKOR",
+    "H876GBB011.CKOR",
+    "H876GBB111.CKOR",
+    "M616GBB0M1.AKOR",
+    "M876GBB231.AKOR",
+    "M876GBB582.AKOR",
+    "P606GBB092.CKOR",
+    "S834MEE111.CKOR",
+    "S836MDS002.CKOR",
+    "S836MEE022.CKOR",
+    "T873MEE111.CKOR",
+    "T876MEE012.CKOR",
+    "T876MEE1H1.CKOR",
+    "T876MQQ1H1.CKOR"
   ],
   "geometry_WIP": [
-    "Exact-SKU freezer door opening plan or fixed-camera top-view real video through the complete range, including maximum body-referenced protrusion",
-    "Exact-SKU drawer outer dimensions and rail full extension travel, and applicable removal procedure",
-    "G646GBB341 separate review: existing guide-endpoint reconstruction is not replaced by another model; remaining 13 different-family models are not assigned G646 kinematics"
+    "Exact-SKU main/freezer/MagicSpace door opening plan or fixed-camera real top-view video through full motion, including body-side datum and maximum protrusion",
+    "Exact-SKU drawer outer geometry, rail travel and applicable bin/removal procedure",
+    "Factory hinge axes/linkage and model-specific intermediate paths; scene geometry and adjacent furniture must be surveyed separately"
   ],
   "motion_guard": "drawer-contact-20261208-v1",
   "real_full_drawer_extraction_and_hinge_kinematics": "needs_verification",
   "physical_installation": "needs_verification",
   "production_deployed": false,
   "zip_local_only": true,
-  "implementation_commit": "0d682a16cb7f56bb790e6229220feb488a77f458",
+  "implementation_commit": "1b7456971c6f7ae213939786980fb43d53f90688",
   "clearance_audit": {
     "manifest": "docs/modeling/clearance-audit-20261208/handoff.json",
     "registered_default_gap_counts": {
