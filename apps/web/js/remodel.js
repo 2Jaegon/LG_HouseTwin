@@ -2778,6 +2778,9 @@ export async function customer(pid) {
       try {
         const r = await post(`/api/projects/${pid}/placements/${x.placement_id}/alternatives/apply`, { sku: b.dataset.altApply });
         altShown = null;
+        // 되돌리기: 새 제품을 지우고 원래 제품을 원래 자리에 다시 놓는다
+        remember({ kind: "multi", steps: [{ kind: "remove", id: r.placement.placement_id },
+          { kind: "add", id: x.placement_id, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.color ? { color: x.color } : {}) } }] });
         selPl = r.placement.placement_id;
         toast(r.placement.verdict === "fit" ? "같은 자리에 바꿔 놓았어요" : "바꿔 놓았어요. 남은 설치 전 확인을 봐 주세요");
         await refresh(true);
