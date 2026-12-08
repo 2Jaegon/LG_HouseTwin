@@ -1267,6 +1267,7 @@ class PlansIn(BaseModel):
 
 class RecommendationsIn(BaseModel):
     model_config = {"extra":"forbid"}
+    before_area: bool = Field(False,strict=True)
     scope: Literal["kitchen","wall"] = "kitchen"
     zone_id: Optional[str] = Field(None,max_length=40)
     wall_id: Optional[str] = Field(None,max_length=40)
