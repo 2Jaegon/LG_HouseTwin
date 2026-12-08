@@ -1,0 +1,85 @@
+"""레퍼런스 마감도 선택한 영역·실제 벽·창을 지키는 표시용 부재다."""
+from copy import deepcopy
+import math
+
+import pytest
+from core.models import Room
+from core.kitchen_area import near_or_in
+
+
+def setup():
+    room=Room.model_validate({'floor':[[0,0],[4,0],[4,3],[0,3]],'walls':[
+        {'wall_id':'w1','start':[0,0],'end':[4,0],'thickness_m':.1,'scanned':{'length_m':4,'height_m':2.6}}],
+        'openings':[{'opening_id':'win','type':'window','wall_id':'w1','offset_m':1,'width_m':1,'sill_m':1.1,'height_m':.8}]})
+    upper={'placement_id':'u1','sku':'decor:cab_wall','wall_id':'w1','center_xz':[3,.25],
+           'yaw_rad':math.pi/2,'size_m':[1,.8,.37],'base_m':1.6,'cab':{'kind':'wall'}}
+    state={'placements':[upper,{'placement_id':'keep','sku':'LG_KEEP','size_m':[.9,1.8,.7],'center_xz':[3,2],'yaw_rad':0}],
+           'materials':{'floor':'#123456'},'kitchen_assembly':{'runs':[{'wall_id':'w1','cabinets':[{'placement_id':'u1','tier':'wall','s0':2500,'w':1000}],
+           'finishes':{'countertops':[{'s0':200,'s1':3800,'box':{'base_m':.88,'size_m':[3.6,.03,.62]}}]}}]}}
+    spec={'reference_id':'manual_ref','zone_id':'selected','area':[[[0,0],[4,0],[4,3],[0,3]]], 'walls':[{'wall_id':'w1'}]}
+    ref={'referenceId':'manual_ref','materialPreferences':{'floor':'#d4c3a4','backsplash':'#eeece6'},
+         'detailPreferences':{'floor_kind':'wood','backsplash_pattern':'brick'},'finishPreferences':{'indirect_light':True}}
+    walls={'w1':{'start':[0,0],'end':[4,0],'thickness_m':.1,'inward_hint':[2,2],'ceiling':{'mm':2600,'ok':True,'confirmed':False}}}
+    return room,state,spec,ref,walls
+
+
+def build(*args):
+    from core.reference_interior import build_interior
+    return build_interior(*args)
+
+
+def test_actual_backsplash_avoids_window_and_light_is_a_proposal_with_unconfirmed_power():
+    args=setup();before=deepcopy(args)
+    result=build(*args)
+    splash=[p for p in result['parts'] if p['kind']=='reference_backsplash']
+    lights=[p for p in result['parts'] if p['kind']=='reference_light']
+    assert splash and lights
+    for p in splash:
+        cx,y,cz=p['center'];w,h,d=p['size']
+        assert y+h/2<=1.6+.0001 and y-h/2>=.91-.0001
+        # w1의 폭 축은 세계X. 창의 x=1..2 / y=1.1..1.9는 덮지 않는다.
+        assert min(cx+w/2,2)-max(cx-w/2,1)<=1e-6 or min(y+h/2,1.9)-max(y-h/2,1.1)<=1e-6
+        assert cz-d/2>=.05-1e-6
+    assert all(p['extras']['proposal'] for p in lights)
+    assert any(c['code']=='reference_lighting' and c['status']=='check' for c in result['checks'])
+    assert result['zone_id']=='selected' and result['reference_id']=='manual_ref'
+    assert args==before
+
+
+@pytest.mark.parametrize('polygon',[
+    [[0,0],[4,0],[4,1],[1,1],[1,3],[0,3]],
+    [[0,0],[4,0],[3,3],[1,2],[0,3]],
+])
+def test_floor_pattern_is_clipped_to_one_selected_concave_region(polygon):
+    args=list(setup());args[2]['area']=[polygon];args[3]['detailPreferences']['floor_kind']='tile'
+    result=build(*args)
+    floors=[p for p in result['parts'] if p['kind']=='reference_floor']
+    assert floors and len(floors)<500
+    area=0
+    for part in floors:
+        surface=part['extras']['reference_surface']
+        points=surface['polygon_m']
+        assert all(near_or_in(v,polygon,1e-7) for v in points)
+        for a,b in zip(points,points[1:]+points[:1]):
+            assert near_or_in([(a[0]+b[0])/2,(a[1]+b[1])/2],polygon,1e-7)
+        area+=abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(points,points[1:]+points[:1])))/2
+    wanted=abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(polygon,polygon[1:]+polygon[:1])))/2
+    assert .96*wanted<area<=wanted+1e-6
+
+
+def test_missing_region_does_not_repaint_the_whole_home_and_open_edge_is_not_a_wall():
+    args=list(setup());args[2]['area']=[];args[2]['zone_id']=None;args[2]['walls']=[]
+    result=build(*args)
+    assert not result['parts']
+    assert result['report']['excluded']
+    args=list(setup());args[4]={}
+    result=build(*args)
+    assert not any(p['kind']=='reference_backsplash' for p in result['parts'])
+
+
+def test_refreshed_region_removes_old_parts_and_unknown_preferences_create_nothing():
+    args=list(setup());args[1]['kitchen_assembly']['reference_design']={'reference_id':'old','parts':[{'name':'old'}]}
+    args[3]={'referenceId':'manual_ref'}
+    result=build(*args)
+    assert result['parts']==[]
+    assert result['reference_id']=='manual_ref'
