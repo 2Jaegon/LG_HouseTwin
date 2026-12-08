@@ -2948,6 +2948,7 @@ export async function customer(pid) {
     const sel0 = selPl && project.scene_state.placements.find((q) => q.placement_id === selPl);
     // 지예: 가구·가벽을 골라도 오른쪽은 그대로. 조절은 3D 위 메뉴에서만 (이동·회전·크기·복사·삭제)
     const x = sel0 && !isDecor(sel0.sku) ? sel0 : null;
+    studio.classList.toggle('laundry-sel',!!x&&['washer','dryer','washer_dryer','wash_tower'].includes(prodOf(x.sku)?.category));
     document.getElementById("plBox").hidden = !!(x || selObj);
     document.getElementById("chkBox").hidden = !!(x || selObj);
     studio.classList.toggle("has-sel", !!(x || selObj));

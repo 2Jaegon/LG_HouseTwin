@@ -1402,6 +1402,11 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .studio:not(.app).cab-sel .side #mapSlot, .studio:not(.app).cab-sel .side #suggSlot { display: none; }
 /* 장을 고치는 동안은 합계 카드를 접어 패널이 3D 위쪽 스위치를 가리지 않게 한다 (닫으면 돌아온다) */
 .studio:not(.app).cab-sel .side .order-bar { display: none; }
+/* 적층은 선택한 실제 세탁 가전의 기존 속성 카드에서 조작한다. */
+.studio:not(.app).laundry-sel .side { margin-right: 92px; }
+.studio:not(.app).laundry-sel .side .side-body { display: flex; pointer-events: auto; width: 340px; margin-left: -40px; max-height: calc(100vh - 300px); min-height: 0; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: thin; margin-bottom: 10px; padding: 14px; border-radius: 16px; background: var(--sheet); box-shadow: var(--shadow-float); }
+.studio:not(.app).laundry-sel .side :is(#mapSlot, #suggSlot, .order-bar) { display: none; }
 .cab-num select { width: 100%; padding: 7px 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--sheet); font: inherit; font-size: 13px; color: var(--ink); }
 
 /* ---------- 벽면 맞춤가구 편집기 (wallrun.js) ----------
