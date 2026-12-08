@@ -86,7 +86,7 @@ def test_door_goes_where_the_customer_tapped_with_a_usual_size():
     after, [oid] = edit_openings(room, put=[("w1", "door", 1.0, 0.9)])
     d = next(o for o in after.openings if o.opening_id == oid)
     assert (d.type, d.wall_id, d.offset_m, d.width_m, d.sill_m) == ("door", "w1", 1.0, 0.9, 0.0)
-    assert d.height_m == 2.1 and d.operation == "swing" and d.hinge and d.swing
+    assert d.height_m == 2.1 and d.operation == "swing" and d.hinge is None and d.swing is None  # 집 가운데 쪽으로 열린다
 
 
 def test_window_sits_on_a_sill_and_stays_under_the_ceiling():

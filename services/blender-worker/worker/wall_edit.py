@@ -118,7 +118,7 @@ def edit_openings(room: Room, put: list[tuple] = (), take: set[str] = frozenset(
         taken.add(oid)
         new.append(Opening(opening_id=oid, type=kind, wall_id=wid, offset_m=round(min(max(float(offset), 0.0), L - width), 3),
                            width_m=round(width, 3), height_m=round(height, 3), sill_m=round(sill, 3),
-                           hinge="start" if kind == "door" else None, swing="left" if kind == "door" else None))
+                           hinge=None, swing=None))  # 여는 쪽은 모른다: 3D·평면도가 집 가운데 쪽으로 연다 (walk.js doorHang)
     fixed = tidy_openings(room.model_copy(update={"openings": openings + new}))
     left = {o.opening_id for o in fixed.openings}
     if any(o.opening_id not in left for o in new):
