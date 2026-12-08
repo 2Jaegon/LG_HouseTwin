@@ -91,6 +91,30 @@ test('별도 패널의 이전 사진 응답과 취소 후 응답은 새로운 �
   assert.equal(h.st.refPreview,null);assert.equal(h.previews.length,1);
 });
 
+test('기본 구성으로 돌아와도 현재 사진 미리보기를 복원하고 같은 가전·영역·유지 조건으로 계산한다',async()=>{
+  const h=await planner();await h.open();await h.mount.fire('[data-pf-clear="o1"]');await pause();
+  await h.mount.fire(`[data-pf-reference="${IDS[0]}"]`);await h.mount.fire('[data-pf-run]');await pause();
+  await h.mount.fire(`[data-pf-card="${IDS[0]}"]`);await pause();await h.mount.fire('[data-pf-reference=""]');
+  assert.equal(h.restores.length,1);await h.mount.fire('[data-pf-run]');await pause();
+  const req=h.calls.filter(c=>c.path.endsWith('/plans')&&c.body.skus.length).at(-1).body;
+  assert.equal('reference_id' in req,false);assert.equal(req.zone_id,'two');assert.deepEqual(req.skus,['F','F','D']);assert.deepEqual(req.clear,['o1']);h.editor.cancel();
+});
+
+test('별도 패널의 미리보기 뒤 선택 영역이 바뀌면 예전 사진 안을 적용 요청하지 않는다',async()=>{
+  const h=home();let context={zone_id:'two',skus:['F','F','D'],clear:['o1']};h.ctx.referenceContext=()=>context;
+  mountHomeCombos(h.box,h.ctx,h.st);await h.box.fire(`[data-ref="${IDS[0]}"]`);
+  context={...context,zone_id:'one'};await h.box.fire('[data-ref-apply]');
+  assert.equal(h.applied.length,0);assert.equal(h.calls.some(c=>c.path.endsWith('/assembly/reference')),false);assert.equal(h.st.refPreview,null);
+});
+
+test('예전 추천 계산이 진행 중이거나 실패해도 사진 선택은 독립적으로 동작한다',async()=>{
+  for(const state of [{busy:true},{error:'추천 계산 연결 실패'}]){
+    const h=home();Object.assign(h.st,state);mountHomeCombos(h.box,h.ctx,h.st);
+    await h.box.fire(`[data-ref="${IDS[0]}"]`);
+    assert.equal(h.st.refPreview.id,IDS[0]);assert.equal(h.previews.length,1);assert.equal(h.st.error,null);
+  }
+});
+
 test('사진을 고른 요청은 구형 서버 대체계산으로 스타일을 조용히 버리지 않는다',async()=>{
   const calls=[];const r=await requestPlans(async path=>{calls.push(path);throw Object.assign(Error('old'),{status:405});},'p',{scope:'wall',wall_id:'w1',skus:['F'],reference_id:IDS[0]});
   assert.equal(calls.length,1);assert.equal(r.candidates.length,0);assert.equal(r.adjustments[0].can_apply,false);
@@ -100,7 +124,7 @@ async function planner(){
   globalThis.document={getElementById:()=>null,dispatchEvent(){}};globalThis.window={};
   const {openRunEditor}=await import('../../apps/web/js/wallrun.js');
   const h={mount:new Mount(),calls:[],saved:[],previews:[],restores:[],holdPlans:null,holdPreview:null};
-  h.result=req=>({scope:'kitchen',walls_allowed:['w1','w2'],walls_auto:['w1','w2'],items:[{id:'o1',label:'수납장'}],not_placed:[],partial:[],excluded:[],candidates:req.skus.length?[{id:req.reference_id||'default',layout:'straight',layout_ko:'일자형',walls:[],apps:{fridges:[{sku:'F'},{sku:'F'}],dishwasher:{sku:'D'}},unplaced:[],replaces:[],notes:[],checks:[],spec:{layout:'straight',walls:[],scope:'kitchen',zone_id:req.zone_id,requested_skus:req.skus,clear_objects:req.clear||[],reference_id:req.reference_id,reference_revision:'ref-revision',conditions_revision:'latest'},reference:REFS.find(r=>r.id===req.reference_id),reference_result:{applied:['화이트 도어 반영'],changed:['싱크 위 닫힌 수납 유지'],skipped:['유리장 설치 자리 부족'],checks:['조명 위치 현장 확인']},furniture:[{label:'닫힌 상부장',count:2}]}]:[]});
+  h.result=req=>({scope:'kitchen',walls_allowed:['w1','w2'],walls_auto:['w1','w2'],items:[{id:'o1',label:'수납장'}],not_placed:[],partial:[],excluded:[],candidates:req.skus.length?[{id:req.reference_id||'default',layout:'straight',layout_ko:'일자형',walls:[],apps:{fridges:[{sku:'F'},{sku:'F'}],dishwasher:{sku:'D'}},unplaced:[],replaces:[],notes:[],checks:[],spec:{layout:'straight',walls:[],scope:'kitchen',zone_id:req.zone_id,requested_skus:req.skus,clear_objects:req.clear||[],reference_id:req.reference_id,reference_revision:'ref-revision',conditions_revision:'latest'},reference:REFS.find(r=>r.id===req.reference_id),reference_result:req.reference_id?{applied:['화이트 도어 반영'],changed:['싱크 위 닫힌 수납 유지'],excluded:['유리장 설치 자리 부족'],unknown:['조명 위치 현장 확인']}:undefined,furniture:[{label:'닫힌 상부장',count:2}]}]:[]});
   const ctx={pid:'p',room:ROOM,presets:{presets:[],sources:{}},kinds:{},finishes:{panel:[]},placed:()=>[],runs:()=>[],doors:()=>[],planned:()=>({skus:['F','F','D']}),category:()=> 'refrigerator',planProducts:()=>[{sku:'F',name:'냉장고'}],nameOf:s=>s,wallPick(){},markKitchenArea(){},restore:()=>h.restores.push(true),preview:ss=>h.previews.push(ss),toast(){},saved:r=>h.saved.push(r),confirmed(){},api:async(path,opts)=>{
     const body=opts?.body&&JSON.parse(opts.body);h.calls.push({path,body});
     if(path==='/api/references')return{references:REFS};if(path.endsWith('/zones'))return ZONES;if(path.endsWith('/context'))return{site_checks:{}};
