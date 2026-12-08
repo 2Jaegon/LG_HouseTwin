@@ -120,13 +120,13 @@ const check = (name, ok, detail = '') => {
     await picker().locator('[data-ap-cat="refrigerator"]').click();
     const fridgeAdd = picker().locator('[data-ap-add]:not([disabled])').first();
     const fridge = await fridgeAdd.getAttribute('data-ap-add');
-    await fridgeAdd.click();
+    await picker().locator(`[data-ap-add=${JSON.stringify(fridge)}]:not([disabled])`).first().click();
     await picker().locator(`[data-ap-qty=${JSON.stringify(fridge)}]`).fill('2');
     await picker().locator(`[data-ap-qty=${JSON.stringify(fridge)}]`).press('Tab');
     await picker().locator('[data-ap-cat="dishwasher"]').click();
     const dishwasherAdd = picker().locator('[data-ap-add]:not([disabled])').first();
     const dishwasher = await dishwasherAdd.getAttribute('data-ap-add');
-    await dishwasherAdd.click();
+    await picker().locator(`[data-ap-add=${JSON.stringify(dishwasher)}]:not([disabled])`).first().click();
     await selectionWrites(() => picker().locator('[data-ap-confirm]').click());
     await page.locator('#runEd [data-pf-scope="kitchen"]').waitFor({ state: 'visible' });
     await readonlySummary(fridge, dishwasher, 2);
@@ -150,7 +150,7 @@ const check = (name, ok, detail = '') => {
     await page.locator('#runEd [data-pf-card]').first().waitFor({ state: 'visible', timeout: 180000 });
     const request = calls.filter(c => c.path.endsWith('/assembly/plans') && c.body?.skus?.length).at(-1)?.body;
     check('실제 배치 요청에 영역과 정확한 2+1 모델 수량 유지', request?.scope === 'kitchen' && !!request.zone_id && count(request.skus, fridge) === 2 && count(request.skus, dishwasher) === 1);
-    await page.locator('#runEd [data-pf-card]').first().click();
+    await page.locator('#runEd [data-pf-card]').first().locator('header').click();
     await page.locator('#runEd [data-pf-apply]').waitFor({ state: 'visible', timeout: 60000 });
     const previewScene = await scene();
     check('실제 후보 미리보기가 장면에 반영', previewScene !== originalScene);
