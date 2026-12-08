@@ -2,7 +2,7 @@
 import { esc, OBJ, PURPOSE } from "./core.js";
 import { furnitureSymbol, hasSymbol, roomOutline } from "./symbols.js";
 import { lookOf } from "./furncolors.js";
-import { doorHang } from "./walk.js";
+import { doorHang, isSliding, slidePanels } from "./walk.js";
 
 const WALL_MIN_PX = 5;   // 멀리서 봐도 벽이 이보다 가늘어지지 않게
 const symbolAt = (kind, x, y, deg, w, d, extra = "") => `<g class="sym${extra}" transform="translate(${x} ${y}) rotate(${deg})">${furnitureSymbol(kind, w, d)}</g>`;
@@ -87,6 +87,8 @@ export function planView(svg, room, opts = {}) {
     if (o.type === "opening") continue; // 문 없이 트인 곳: 벽만 비운다 (문짝·여는 호 없음)
     if (o.type === "window") { // 창: 벽 두께만큼 비우고 가운데 유리 선
       doors += `<line class="glass" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}"/>`;
+    } else if (isSliding(o)) { // 미닫이문: 열리는 호 없이 벽 줄 위에 겹친 문짝 두 장
+      for (const [a, b] of slidePanels(p1, p2)) doors += `<line class="swing slide" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
     } else { // 문: 문짝과 열리는 호. 경첩 끝과 열리는 쪽은 walk.js doorHang (3D·걸어 보기와 같은 규칙):
       // 도면에서 읽은 값 그대로, 모르면(스캔한 문) 문 시작 쪽이 경첩이고 집 가운데 쪽으로
       const { ends: hinges, n } = doorHang(o, p1, p2, [(wx0 + wx1) / 2, (wy0 + wy1) / 2]), r = o.width_m / hinges.length;

@@ -908,6 +908,7 @@ export async function customer(pid) {
       .sort((a, b) => b.rule - a.rule || a.name.localeCompare(b.name, "ko"));
   };
   // 구매 예정 가전 → 맞춤가구 배치안 가전 목록 (모델을 고른 빌트인만 미리 담고, 종류만 고른 건 그 종류 목록부터 연다)
+  let chosenSkus = null; // 맞춤가구 배치안에서 고른 가전 (고르기 전에는 null)
   const plannedForFlow = () => {
     const cats = APP_CATS.map(([c]) => c), mine = (homeInfo?.profile?.planned || []).filter((x) => cats.includes(x.category));
     const skus = mine.filter((x) => x.sku && ["built_in", "built_in_look"].includes(prodOf(x.sku)?.install_type)).map((x) => x.sku);
@@ -935,6 +936,7 @@ export async function customer(pid) {
       pid, room, presets: cabPresets, finishes: cabInfo.finishes, kinds: Object.fromEntries(cabInfo.kinds.map((k) => [k.kind, k])),
       api, toast, nameOf, candidates: cabCandidates, category: (sku) => prodOf(sku)?.category,
       planned: plannedForFlow, // 온보딩에서 고른 구매 예정 가전을 배치안 가전 목록에 미리 담는다
+      picked: (skus) => { chosenSkus = [...skus]; }, // 주방 탭 '우리 집 추천 조합'도 같은 가전으로 만든다
       builtIn: (sku) => ["built_in", "built_in_look"].includes(prodOf(sku)?.install_type), // 빌트인·빌트인 핏만 맞춤장에 넣는다
       placed: () => (realState || project.scene_state).placements,
       preview: (ss) => { project.scene_state = ss; draw(); },
@@ -1062,7 +1064,9 @@ export async function customer(pid) {
   let homeReal = null, benefitMeta = null;
   const homeSt = { auto: true };
   const homeCtx = {
-    api, pid, toast, nameOf: (sku) => nameOf(sku), priceOf: (sku) => prodOf(sku)?.price_krw ?? null,
+    api, pid, toast, nameOf: (sku) => nameOf(sku),
+    skus: () => chosenSkus ?? plannedForFlow().skus, // 맞춤가구에서 고른 가전, 없으면 온보딩 구매 예정 가전
+    priceOf: (sku) => prodOf(sku)?.price_krw ?? null,
     benefitOf: (sku) => prodOf(sku)?.benefit ?? null, get benefitMeta() { return benefitMeta; },
     preview: (ss) => { if (!homeReal) homeReal = project.scene_state; selPl = null; selObj = null; multi = new Set(); project.scene_state = ss; draw(); renderInspector(); },
     restore: () => { if (homeReal) project.scene_state = homeReal; homeReal = null; draw(); },
