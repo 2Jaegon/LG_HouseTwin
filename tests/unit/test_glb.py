@@ -75,3 +75,19 @@ def test_sliding_door_tells_the_web_how_it_opens(tmp_path):
     assert by["d1"].get("operation") == "sliding"
     assert "operation" not in by["win1"]   # 여닫이·창은 적지 않는다 (예전 glb와 같다)
 
+
+def test_sliding_door_tells_the_web_how_far_each_leaf_can_go(tmp_path):
+    """미닫이 문짝은 옆 벽이 있는 만큼만 비켜난다: 벽 시작 쪽·끝 쪽으로 남은 벽 길이 (같은 벽의 다른 문·창까지)"""
+    import math
+    d1 = next(o for o in ROOM.openings if o.opening_id == "d1")
+    w = next(w for w in ROOM.walls if w.wall_id == d1.wall_id)
+    L = math.dist(w.start, w.end)
+    near = d1.model_copy(update={"opening_id": "dn", "type": "window", "offset_m": d1.offset_m + d1.width_m + 0.25, "width_m": 0.1})
+    ops = [o.model_copy(update={"operation": "sliding"}) if o.opening_id == "d1" else o for o in ROOM.openings]
+    *_, js = _read(room_to_glb(ROOM.model_copy(update={"openings": ops}), tmp_path / "s.glb"))
+    by = {n["name"]: n.get("extras", {}) for n in js["nodes"]}
+    assert by["d1"]["slide_room"] == [round(d1.offset_m, 3), round(L - d1.offset_m - d1.width_m, 3)]
+    *_, js = _read(room_to_glb(ROOM.model_copy(update={"openings": ops + [near]}), tmp_path / "n.glb"))
+    by = {n["name"]: n.get("extras", {}) for n in js["nodes"]}
+    assert by["d1"]["slide_room"][1] == 0.25
+
