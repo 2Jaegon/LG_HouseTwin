@@ -1,3 +1,5 @@
+import { recommendationBadge } from './kitchenrecommendations.js';
+
 // 앞 단계에서 확정한 SKU 배열이 설계의 원본이다. 반복 SKU는 수량이며 자동 정리하지 않는다.
 const validList=skus=>Array.isArray(skus)&&skus.length>0&&skus.length<=12&&skus.every(s=>typeof s==='string'&&s.trim().length>0&&s.length<=40);
 const sameModels=(a,b)=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
@@ -80,10 +82,12 @@ export function createApplianceEntry({getSelection,choose,enter,prepare=null,onE
 
 const htmlEsc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const selectable=p=>p&&!p.demo_only&&p.listed!==false&&['ACTIVE','SOLD_OUT'].includes(p.sale_status)&&['w','h','d'].every(k=>Number.isFinite(p.product_dims_mm?.[k])&&p.product_dims_mm[k]>0);
-export function inlineApplianceCardHtml(product,state){
+export function inlineApplianceCardHtml(product,state,recommendations={}){
   if(product?.demo_only)return '';
   const sku=product.sku,n=state.skus.filter(s=>s===sku).length,blocked=!selectable(product)||state.saving&&state.editing;
-  return `<div class="design-model" data-design-model="${htmlEsc(sku)}"><button type="button" class="small ghost" data-design-add="${htmlEsc(sku)}"${blocked||state.skus.length>=12?' disabled':''}>${n?'설계에 1대 더 선택':'설계에 선택'}</button><label>설계 수량 <input type="number" min="0" max="12" step="1" data-design-qty="${htmlEsc(sku)}" aria-label="${htmlEsc(sku)} 설계 수량" value="${n}"${blocked?' disabled':''}></label>${!selectable(product)?'<small>실제 판매 모델·제품 치수 확인 필요</small>':''}</div>`;
+  const rec=recommendations.recommendations?.find(r=>r.sku===sku);
+  const reasons=rec?.reasons?.map(r=>typeof r==='string'?r:r?.label||r?.reason||'').filter(Boolean).join(' · ');
+  return `<div class="design-model" data-design-model="${htmlEsc(sku)}">${rec?`<span class="kit-tag check">${htmlEsc(recommendationBadge(recommendations))}</span>${reasons?`<small>${htmlEsc(reasons)}</small>`:''}`:''}<button type="button" class="small ghost" data-design-add="${htmlEsc(sku)}"${blocked||state.skus.length>=12?' disabled':''}>${n?'설계에 1대 더 선택':'설계에 선택'}</button><label>설계 수량 <input type="number" min="0" max="12" step="1" data-design-qty="${htmlEsc(sku)}" aria-label="${htmlEsc(sku)} 설계 수량" value="${n}"${blocked?' disabled':''}></label>${!selectable(product)?'<small>실제 판매 모델·제품 치수 확인 필요</small>':''}</div>`;
 }
 export function inlineApplianceEntryHtml(state,nameOf=s=>s){
   return `<h3>맞춤가구 설계</h3><p>현재 선택 ${state.skus.length}대 · 모델별 수량을 LG 제품 목록에서 골라 주세요.</p>${state.skus.length?`<p>${[...new Set(state.skus)].map(s=>`${htmlEsc(nameOf(s))} ${state.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:''}${state.saving?'<p role="status">선택을 저장하는 중…</p>':''}${state.error?`<p class="pfl-err" role="alert">${htmlEsc(state.error)}</p><button type="button" class="ghost small" data-design-retry>다시 저장</button>`:''}${state.editing?`<button type="button" class="primary" data-design-commit${state.saving||!state.skus.length?' disabled':''}>변경 완료</button><button type="button" class="ghost" data-design-cancel${state.saving?' disabled':''}>변경 취소</button>`:`<button type="button" class="primary" data-run-new${state.ready?'':' disabled'}>선택한 가전으로 맞춤가구 설계</button>`}`;

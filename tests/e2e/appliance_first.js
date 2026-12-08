@@ -15,7 +15,7 @@ const base = new URL(baseArg || process.env.APPLIANCE_FIRST_BASE || 'http://127.
 const fixturePath = fixtureArg || process.env.APPLIANCE_FIRST_FIXTURE || path.resolve(__dirname, '../../work/appliance-first-browser-project.json');
 const fixture = fs.existsSync(fixturePath) ? JSON.parse(fs.readFileSync(fixturePath, 'utf8')) : {};
 const rawCustomer = customerArg || process.env.APPLIANCE_FIRST_CUSTOMER_URL || fixture.url;
-assert(base.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(base.hostname) && base.port === '8013', '격리 loopback 8013 서버만 실행할 수 있습니다');
+assert(base.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(base.hostname) && ['8013','8015'].includes(base.port), '격리 loopback 8013/8015 서버만 실행할 수 있습니다');
 assert(rawCustomer, 'customerURL 또는 격리 fixture JSON을 지정해 주세요');
 const customer = new URL(rawCustomer, base);
 const decoded = decodeURIComponent(customer.pathname + customer.hash);
@@ -77,7 +77,8 @@ const check = (name, ok, detail = '') => {
       await page.locator('[data-run-new]:visible').first().waitFor();
     };
     const entry = () => page.locator('[data-run-new]:visible').first().click();
-    const picker = () => page.locator('#designAppliances .appliance-picker');
+    const picker = () => page.locator('.appliance-picker');
+    const quantity=sku=>page.locator(`#lib [data-design-qty=${JSON.stringify(sku)}]`);
     const readonlySummary = async (fridge, dishwasher, fridgeCount) => {
       const summary = page.locator('#runEd section[data-panel-section="appliances"]');
       await summary.waitFor({ state: 'visible' });
@@ -109,32 +110,29 @@ const check = (name, ok, detail = '') => {
     await page.goto(customerUrl, { waitUntil: 'domcontentloaded' });
     await page.locator('#libTabs').waitFor();
     for (const name of ['kitchen', 'furniture', 'all']) {
-      await tab(name); await entry(); await picker().waitFor({ state: 'visible' });
-      check(`${name}: 외부 picker 먼저 표시`, await picker().isVisible() && !await page.locator('#runEd').isVisible());
-      check('picker는 .lib 안에 표시', await page.locator('.lib.appliance-picking #designAppliances .appliance-picker').count() === 1);
-      await picker().locator('[data-ap-cancel]').click();
-      await picker().waitFor({ state: 'hidden' });
+      await tab(name);
+      check(`${name}: 미선택 설계는 잠김`, await page.locator('[data-run-new]:visible').first().isDisabled());
+      check('별도 picker를 열지 않음', await picker().count()===0&&!await page.locator('#runEd').isVisible());
     }
-    check('미확정 진입·취소는 선택 저장 없음', profileWrites().length === 0 && plannedSkus(await home()).length === 0);
-
-    stage = '모델 2대와 식기세척기 1대 확정';
-    await tab('kitchen'); await entry(); await picker().waitFor({ state: 'visible' });
-    await picker().locator('[data-ap-cat="refrigerator"]').click();
-    const fridgeAdd = picker().locator('[data-ap-add]:not([disabled])').first();
-    const fridge = await fridgeAdd.getAttribute('data-ap-add');
-    await picker().locator(`[data-ap-add=${JSON.stringify(fridge)}]:not([disabled])`).first().click();
-    await picker().locator(`[data-ap-qty=${JSON.stringify(fridge)}]`).fill('2');
-    await picker().locator(`[data-ap-qty=${JSON.stringify(fridge)}]`).press('Tab');
-    await picker().locator('[data-ap-cat="dishwasher"]').click();
-    const dishwasherAdd = picker().locator('[data-ap-add]:not([disabled])').first();
-    const dishwasher = await dishwasherAdd.getAttribute('data-ap-add');
-    await picker().locator(`[data-ap-add=${JSON.stringify(dishwasher)}]:not([disabled])`).first().click();
-    await selectionWrites(() => picker().locator('[data-ap-confirm]').click());
-    await page.locator('#runEd [data-pf-scope="kitchen"]').waitFor({ state: 'visible' });
-    await readonlySummary(fridge, dishwasher, 2);
-    const firstWrite = profileWrites().at(-1)?.body;
-    const stored = plannedSkus(await home());
-    check('profile에 동일 SKU 2대가 중복 레코드로 저장', count(stored, fridge) === 2 && count(stored, dishwasher) === 1 && count((firstWrite?.planned || []).map(p => p.sku), fridge) === 2);
+    check('미확정 진입은 선택 저장 없음', profileWrites().length===0&&plannedSkus(await home()).length===0);
+    stage='LG 목록에서 모델 2대와 식기세척기 1대 선택·자동 저장';
+    await tab('lg');
+    const productResponse=await ctx.request.get(`${base.origin}/api/catalog`);
+    const catalog=await productResponse.json();
+    const eligible=p=>p.listed!==false&&!p.demo_only&&['ACTIVE','SOLD_OUT'].includes(p.sale_status)&&['w','h','d'].every(k=>Number.isFinite(p.product_dims_mm?.[k])&&p.product_dims_mm[k]>0);
+    const fridge=catalog.find(p=>p.category==='refrigerator'&&eligible(p)).sku;
+    const dishwasher=catalog.find(p=>p.category==='dishwasher'&&eligible(p)).sku;
+    await page.locator('#q').fill(fridge);await quantity(fridge).waitFor({state:'visible'});
+    await selectionWrites(()=>page.locator(`#lib [data-design-add=${JSON.stringify(fridge)}]`).click());
+    await selectionWrites(()=>quantity(fridge).fill('2'));
+    await page.locator('#q').fill(dishwasher);await quantity(dishwasher).waitFor({state:'visible'});
+    await selectionWrites(()=>page.locator(`#lib [data-design-add=${JSON.stringify(dishwasher)}]`).click());
+    await page.locator('#designEntry [data-run-new]:not([disabled])').waitFor();
+    check('LG 목록 저장 성공 뒤 설계 버튼 열림',await picker().count()===0&&await page.locator('#designEntry').innerText().then(t=>t.includes('3대')));
+    const firstWrite=profileWrites().at(-1)?.body,stored=plannedSkus(await home());
+    check('profile에 동일 SKU 2대가 중복 레코드로 저장',count(stored,fridge)===2&&count(stored,dishwasher)===1&&count((firstWrite?.planned||[]).map(p=>p.sku),fridge)===2);
+    await entry();await page.locator('#runEd [data-pf-scope="kitchen"]').waitFor({state:'visible'});
+    await readonlySummary(fridge,dishwasher,2);
 
     stage = '실제 영역과 후보 미리보기';
     await page.locator('#runEd [data-pf-scope="kitchen"]').click();
@@ -163,12 +161,12 @@ const check = (name, ok, detail = '') => {
 
     stage = '가전 변경 취소의 영역·설정·스크롤 보존';
     await page.locator('#runEd [data-pf-change-appliances]').click();
-    await picker().waitFor({ state: 'visible' });
-    check('변경도 .lib 외부 picker에서 진행', await page.locator('.lib.appliance-picking #designAppliances .appliance-picker').count() === 1 && !await page.locator('#runEd').isVisible());
+    await page.locator('#designEntry [data-design-commit]').waitFor({state:'visible'});
+    check('변경도 기존 LG 제품 목록에서 진행',await picker().count()===0&&!await page.locator('#runEd').isVisible());
+    await page.locator('#q').fill(fridge);
     if(shots) await page.screenshot({path:path.join(shots,'appliance-selection.png')});
-    await picker().locator(`[data-ap-qty=${JSON.stringify(fridge)}]`).fill('3');
-    await picker().locator(`[data-ap-qty=${JSON.stringify(fridge)}]`).press('Tab');
-    await picker().locator('[data-ap-cancel]').click();
+    await quantity(fridge).fill('3');
+    await page.locator('#designEntry [data-design-cancel]').click();
     await page.locator('#runEd').waitFor({ state: 'visible' });
     const afterCancel = await flowSnapshot();
     check('취소 시 영역·설정 유지', JSON.stringify({ ...afterCancel, scroll: 0 }) === JSON.stringify({ ...beforeCancel, scroll: 0 }));
@@ -176,10 +174,9 @@ const check = (name, ok, detail = '') => {
     check('취소 시 기존 미리보기·선택·저장 상태 유지', await scene() === previewScene && await page.locator('#runEd [data-pf-apply]').count() === 1 && profileWrites().length === writesBeforeCancel && count(plannedSkus(await home()), fridge) === 2);
 
     stage = '변경 확정과 이전 후보 무효화';
-    await page.locator('#runEd [data-pf-change-appliances]').click(); await picker().waitFor({ state: 'visible' });
-    await picker().locator(`[data-ap-qty=${JSON.stringify(fridge)}]`).fill('3');
-    await picker().locator(`[data-ap-qty=${JSON.stringify(fridge)}]`).press('Tab');
-    await selectionWrites(() => picker().locator('[data-ap-confirm]').click());
+    await page.locator('#runEd [data-pf-change-appliances]').click(); await page.locator('#designEntry [data-design-commit]').waitFor({state:'visible'});
+    await page.locator('#q').fill(fridge);await quantity(fridge).fill('3');
+    await selectionWrites(()=>page.locator('#designEntry [data-design-commit]').click());
     await readonlySummary(fridge, dishwasher, 3);
     check('변경 확정 시 이전 후보·적용 버튼 무효화', await page.locator('#runEd [data-pf-apply], #runEd [data-pf-card]').count() === 0 && await scene() === originalScene);
     check('변경한 3+1 수량 저장', count(plannedSkus(await home()), fridge) === 3 && count(plannedSkus(await home()), dishwasher) === 1);
