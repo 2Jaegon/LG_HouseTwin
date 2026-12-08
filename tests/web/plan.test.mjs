@@ -283,3 +283,30 @@ test("두 점을 재는 동안에는 벽 이름 상자를 띄우지 않는다 (t
   assert.equal(d.pv.tip("mid"), "");
   assert.ok(d.named.size >= 4, "벽 이름표는 그대로");
 });
+
+// 벽 선의 끝: 3D 벽 상자와 같은 자리에서 끝나야 한다 (2026-12-08 스캔 집 평면도: 모서리마다 벽이 8 cm씩 삐져나왔다)
+function wallLines(home) {
+  const svg = { setAttribute() {}, innerHTML: "" };
+  planView(svg, home, {});
+  return Object.fromEntries([...svg.innerHTML.matchAll(/<line class="wall[^"]*" data-wall="([^"]+)"([^>]*)>/g)].map(([, id, attrs]) => {
+    const num = (a) => +new RegExp(` ${a}="(-?[0-9.e-]+)"`).exec(attrs)[1];
+    return [id, { a: [num("x1"), num("y1")], b: [num("x2"), num("y2")], butt: /stroke-linecap:\s*butt/.test(attrs) }];
+  }));
+}
+
+test("스캔 벽은 잰 끝에서 끝난다: 닿는 벽 면에서 멈춘 벽 끝과 혼자 선 벽 끝을 두께 반만큼 더 그리지 않는다", () => {
+  // RoomPlan 모서리: w0은 w1 바깥 면까지, w1은 w0 안쪽 면에서 시작. w2는 한쪽 끝이 어디에도 닿지 않는다
+  const home = { walls: [wall("w0", [0, 0], [4.08, 0]), wall("w1", [4, 0.08], [4, 3]), wall("w2", [1, 0.08], [1, 1.5])], objects: [], openings: [] };
+  const ls = wallLines(home);
+  for (const w of home.walls) {
+    assert.ok(ls[w.wall_id].butt, `${w.wall_id}: 끝을 네모로 덧그린다`);
+    assert.deepEqual([ls[w.wall_id].a, ls[w.wall_id].b], [w.start, w.end]);
+  }
+});
+
+test("가운데 줄 끝이 한 점에서 만나는 모서리(도면 벽)는 두 벽을 상대 벽 두께 반만큼 늘여 귀퉁이를 채운다", () => {
+  const ls = wallLines(room);
+  assert.ok(ls.w0.butt);
+  assert.deepEqual([ls.w0.a, ls.w0.b], [[-0.08, 0], [4.08, 0]]);
+  assert.deepEqual([ls.w1.a, ls.w1.b], [[4, -0.08], [4, 3.08]]);
+});
