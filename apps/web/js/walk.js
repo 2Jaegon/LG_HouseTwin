@@ -72,6 +72,31 @@ export function doorHang(o, p1, p2, centre) {
   return { ends: o.hinge === "both" ? ["start", "end"] : [o.hinge === "end" ? "end" : "start"], n: [nx + 0, ny + 0] };
 }
 
+/** 벽들의 가운데 (평면 좌표, 벽 끝점 테두리 상자의 가운데). 문이 모르면 이쪽으로 열린다 */
+function wallsCentre(room) {
+  const pts = (room.walls || []).flatMap((w) => [w.start, w.end]);
+  const cx = (Math.min(...pts.map((p) => p[0])) + Math.max(...pts.map((p) => p[0]))) / 2;
+  const cy = (Math.min(...pts.map((p) => p[1])) + Math.max(...pts.map((p) => p[1]))) / 2;
+  return [cx, cy];
+}
+
+/** 문이 지금 달린 모양 { hinge, swing }. 정해 두지 않은 값은 화면이 그리는 기본값(doorHang)으로 채운다. 벽이 없으면 null */
+export function hangOf(room, o) {
+  const w = (room.walls || []).find((v) => v.wall_id === o.wall_id);
+  if (!w) return null;
+  const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
+  const at = (m) => [w.start[0] + (dx * m) / L, w.start[1] + (dy * m) / L];
+  const { n } = doorHang(o, at(o.offset_m), at(o.offset_m + o.width_m), wallsCentre(room));
+  const left = n[0] * -dy + n[1] * dx > 0;
+  return { hinge: o.hinge || "start", swing: left ? "left" : "right" };
+}
+
+/** 안팎 바꾸기(what = "swing")·경첩 바꾸기("hinge"). 양여닫이는 경첩이 양쪽이라 경첩 바꾸기가 그대로다 */
+export function flipHang(h, what) {
+  if (what === "swing") return { ...h, swing: h.swing === "left" ? "right" : "left" };
+  return { ...h, hinge: h.hinge === "both" ? "both" : h.hinge === "end" ? "start" : "end" };
+}
+
 /** 미닫이문: 도면에 열리는 호 없이 문짝만 그린 문 (room.json operation). 문짝이 벽 줄 안에서 옆으로 비켜나 방으로 열리는 자리가 없다 */
 export const isSliding = (o) => o?.operation === "sliding";
 /** 미닫이 문짝 한 장이 비켜나는 길이: 바라는 만큼(want), 그러나 그쪽(side = 벽 "start"·"end")에 남은 벽(glb.py slide_room)까지만.
@@ -95,9 +120,7 @@ export function slidePanels(p1, p2) {
 export function doorLeaves(room, hiddenOpenings = [], hiddenWalls = []) {
   const shut = new Set(hiddenOpenings || []), noWall = new Set(hiddenWalls || []);
   const walls = Object.fromEntries((room.walls || []).filter((w) => !noWall.has(w.wall_id)).map((w) => [w.wall_id, w]));
-  const pts = (room.walls || []).flatMap((w) => [w.start, w.end]);
-  const cx = (Math.min(...pts.map((p) => p[0])) + Math.max(...pts.map((p) => p[0]))) / 2;
-  const cy = (Math.min(...pts.map((p) => p[1])) + Math.max(...pts.map((p) => p[1]))) / 2;
+  const [cx, cy] = wallsCentre(room);
   const out = [];
   for (const o of room.openings || []) {
     const w = walls[o.wall_id];

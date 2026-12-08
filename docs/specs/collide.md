@@ -88,6 +88,7 @@
 - `node --test tests/web/collide.test.mjs` (벽 넘어가기, 문 자리)
 - `uv run pytest tests/integration/test_multi_clear.py` (여러 개 이동, 모두 치우기·되돌리기)
 - 실제 편집기: `node tests/e2e/collide_group.js`, `node tests/e2e/multi_clear.js` (서버를 켠 뒤. 헤드리스로 5분쯤)
+- 우리 집에서 벽 넘어가기·문 자리 끌기: `node tests/e2e/move_through_home.js <웹 주소> <집 id>` (도면 집. 스캔 집은 `HOUSE=scan`, 배포본은 `TOKEN=<고객 링크 토큰>`. 놓인 제품을 다 지우니 시험용 집에서만)
 
 ## 아직 안 한 것
 
