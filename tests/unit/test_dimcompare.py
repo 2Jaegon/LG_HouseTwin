@@ -100,3 +100,12 @@ def test_a_line_of_several_walls_is_named_by_its_longest_one_and_lists_them_all(
     assert rows(out, "top")[2]["to_wall"] == "hall"
     assert out["conflicts"][0]["wall_id"] == "hall"
     assert out["conflicts"][0]["line_walls"] == ["stub", "hall", "low"]
+
+
+def test_a_line_missing_from_the_house_is_not_paired_with_a_wall_far_away():
+    """도면 오른쪽 위 800처럼 계단·엘리베이터 선(집에 넣지 않은 벽)을 가리키는 눈금은 350 mm 떨어진 다른 벽에 짝짓지 않는다"""
+    house = HOUSE + [wall("stair", 1150, 0, 1150, 3000)]
+    out = compare(house, {"top": [[800, 10170]]})
+    first, second = out["rows"]
+    assert (first["status"], first["to_wall"], first["built_mm"]) == ("no_wall", None, None)
+    assert (second["status"], second["from_wall"], second["to_wall"]) == ("no_wall", None, "b")
