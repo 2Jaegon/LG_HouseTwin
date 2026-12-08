@@ -35,6 +35,7 @@ test('requires_existing_upper 모델은 보유·기존 배치가 없으면 구�
   const missing=await open(t,{placed:[lower],load});assert.match(missing.host.innerHTML,/보유|기존/);assert.equal(missing.host.querySelector('[data-lp-candidate="0"]').disabled,true);
   assert.equal(missing.host.querySelector('[data-lp-preview]')?.disabled??true,true);assert.equal(missing.calls.length,1);
   const owned=await open(t,{placed:[lower],owned:['D'],load});assert.match(owned.host.innerHTML,/보유 제품 1대 배치/);assert.doesNotMatch(owned.host.innerHTML,/새 제품 1대 추가/);
+  await owned.host.fire('[data-lp-target]','change','owned');
   await owned.host.fire('[data-lp-preview]');assert.equal(owned.calls.at(-1).body.upper_sku,'D');assert.equal('upper_id' in owned.calls.at(-1).body,false);
 });
 
