@@ -198,9 +198,9 @@ def test_explicit_glass_upper_description_wins_over_flat_shape_and_frame_finish(
     assert from_reference(ref)["upper"]=="glass_mixed"
 
 
-def test_flat_shape_alone_does_not_mean_closed_or_remove_glass_direction():
+def test_flat_shape_without_explicit_glass_evidence_keeps_closed_upper():
     from recommender.kitchen_composition import from_reference
-    assert from_reference({"cabinetRules":{"door_style":"flat"}})["upper"]=="glass_mixed"
+    assert from_reference({"cabinetRules":{"door_style":"flat"}})["upper"]=="closed"
 
 
 def test_upper_none_preserves_explicit_function_over_glass_material():
