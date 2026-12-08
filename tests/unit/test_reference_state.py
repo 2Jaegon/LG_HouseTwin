@@ -161,3 +161,58 @@ def test_partial_overlap_clips_one_remaining_side(selected,wanted,center_x):
     assert len(kept)==1 and kept[0]["extras"]["wall_range_mm"]==wanted
     assert kept[0]["center"]==pytest.approx([center_x,1,3])
     assert kept[0]["size"]==pytest.approx([(wanted[1]-wanted[0])/1000,.2,.006])
+
+
+def world_polygon(points,center,yaw):
+    return [[center[0]+math.cos(yaw)*x-math.sin(yaw)*z,
+             center[2]+math.sin(yaw)*x+math.cos(yaw)*z] for x,z in points]
+
+
+@pytest.mark.parametrize("yaw",[0,.43,math.pi/2])
+def test_whole_zone_after_unzoned_wall_photo_clips_the_real_overlap(yaw):
+    old=ranged_part("old_wall",[0,1000]);old.update(center=[2,1.3,3],size=[1,.2,.006],yaw=yaw)
+    polygon=world_polygon([[-.2,-1],[.2,-1],[.2,1],[-.2,1]],old["center"],yaw)
+    assembly={"reference_design":design(None,parts=[old])}
+    replace(assembly,{"scope":"kitchen","zone_id":"selected","walls":[{"wall_id":"w1"}],"area":[polygon]})
+    kept=assembly["reference_design"]["parts"]
+    assert len(kept)==2
+    for actual,wanted in zip(kept,([0,300],[700,1000])):
+        assert actual["extras"]["wall_range_mm"]==pytest.approx(wanted)
+    assert [p["size"][0] for p in kept]==pytest.approx([.3,.3])
+    assert not assembly["reference_design"]["report"]["furniture"]
+
+
+def test_whole_zone_does_not_erase_an_explicit_different_zone_even_if_it_overlaps():
+    old=ranged_part("other_owner",[0,1000]);old.update(center=[2,1.3,3],size=[1,.2,.006],yaw=0)
+    other=design("other",parts=[part("other_floor"),old]);assembly={"reference_design":deepcopy(other)}
+    replace(assembly,{"scope":"kitchen","zone_id":"selected","walls":[{"wall_id":"w1"}],
+                      "area":[[[1,2],[3,2],[3,4],[1,4]]]})
+    assert assembly["reference_designs"]["zone:other"]==other
+
+
+def test_unzoned_wall_polygon_cut_preserves_concave_gap_between_separate_selected_arms():
+    old=ranged_part("crossing_wall",[0,4000]);old.update(center=[2,1.3,0],size=[4,.2,.02],yaw=0)
+    polygon=[[0,-1],[1,-1],[1,1],[3,1],[3,-1],[4,-1],[4,2],[0,2]]
+    assembly={"reference_design":design(None,parts=[old])}
+    replace(assembly,{"scope":"kitchen","zone_id":"selected","walls":[{"wall_id":"w1"}],"area":[polygon]})
+    kept=assembly["reference_design"]["parts"]
+    assert len(kept)==1 and kept[0]["extras"]["wall_range_mm"]==pytest.approx([1000,3000])
+    assert kept[0]["center"]==pytest.approx([2,1.3,0]) and kept[0]["size"][0]==pytest.approx(2)
+
+
+def test_polygon_intersection_uses_depth_when_the_width_centerline_is_outside():
+    old=ranged_part("thick_light",[0,1000]);old.update(center=[2,1.3,3],size=[1,.2,.2],yaw=0)
+    assembly={"reference_design":design(None,parts=[old])}
+    replace(assembly,{"scope":"kitchen","zone_id":"selected","walls":[{"wall_id":"w1"}],
+                      "area":[[[1.8,3.06],[2.2,3.06],[2.2,3.2],[1.8,3.2]]]})
+    kept=assembly["reference_design"]["parts"]
+    assert len(kept)==2
+    assert [p["size"][0] for p in kept]==pytest.approx([.3,.3])
+
+
+def test_unzoned_wall_only_touching_polygon_boundary_remains_unchanged():
+    old=ranged_part("touching",[0,1000]);old.update(center=[2,1.3,3],size=[1,.2,.2],yaw=0)
+    value=design(None,parts=[old]);assembly={"reference_design":deepcopy(value)}
+    replace(assembly,{"scope":"kitchen","zone_id":"selected","walls":[{"wall_id":"w1"}],
+                      "area":[[[1.8,3.1],[2.2,3.1],[2.2,3.2],[1.8,3.2]]]})
+    assert next(iter(assembly["reference_designs"].values()))==value
