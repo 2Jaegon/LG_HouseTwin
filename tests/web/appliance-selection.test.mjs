@@ -5,6 +5,12 @@ import * as entry from '../../apps/web/js/applianceentry.js';
 
 const catalog={F:{sku:'F',category:'refrigerator'},D:{sku:'D',category:'dishwasher'},T:{sku:'T',category:'tv'}};
 
+test('초기화 실패·화면 이탈은 준비 대기 중인 설계 진입을 취소한다',async()=>{
+  let reads=0,entered=0;
+  const run=entry.createApplianceEntry({prepare:async()=>false,getSelection:()=>{reads++;return {skus:['F'],confirmed:true};},choose:()=>assert.fail('선택을 열면 안 된다'),enter:()=>entered++});
+  assert.equal(await run(),false);assert.equal(reads,0);assert.equal(entered,0);
+});
+
 test('새로고침 직후 진입은 저장된 가전 읽기를 기다리고 중복 선택 화면을 열지 않는다',async()=>{
   let selection={skus:[],confirmed:false},chosen=0,entered=0;
   const run=entry.createApplianceEntry({prepare:async()=>{await Promise.resolve();selection={skus:['F','F'],confirmed:true};},getSelection:()=>selection,choose:()=>{chosen++;return null;},enter:()=>{entered++;}});
