@@ -84,6 +84,27 @@ test('비동기 재판정 뒤에도 선택 입력과 스크롤을 유지하고 G
   const pending=h.host.fire('[data-lp-preview]');wait.resolve(result(false));await pending;assert.equal(h.host.scrollTop,480);assert.equal(h.host.ownerDocument.activeElement,h.host.querySelector('[data-lp-target]'));
 });
 
+test('기존 건조기가 있는 후보를 먼저 재사용하고 새 모델은 명시 선택 전까지 요청하지 않는다',async t=>{
+  const h=await open(t,{load:context({candidates:[candidate('E'),candidate('D')]})});
+  await h.host.fire('[data-lp-preview]');assert.equal(h.calls.at(-1).body.upper_id,'dryer');
+  await h.host.fire('[data-lp-candidate="0"]');assert.equal(h.host.querySelector('[data-lp-preview]').disabled,true);
+  const n=h.calls.length;await h.host.fire('[data-lp-preview]');assert.equal(h.calls.length,n);
+  await h.host.fire('[data-lp-target]','change','new');await h.host.fire('[data-lp-preview]');assert.equal(h.calls.at(-1).body.upper_sku,'E');assert.equal('upper_id' in h.calls.at(-1).body,false);
+});
+
+test('POST 연결 예외 뒤 apply를 막고 같은 조합을 다시 미리 볼 수 있다',async t=>{
+  let reject=false;const h=await open(t,{api:(_,body)=>{if(!body)return context();if(reject)throw Error('<연결 실패>');return result(false);}});
+  await h.host.fire('[data-lp-preview]');reject=true;await h.host.fire('[data-lp-apply]');
+  assert.equal(h.restores,1);assert.equal(h.host.querySelector('[data-lp-apply]'),null);assert.match(h.host.innerHTML,/&lt;연결 실패&gt;/);
+  reject=false;await h.host.fire('[data-lp-preview]');assert.ok(h.host.querySelector('[data-lp-apply]'));
+});
+
+test('실제 apply 뒤 부모가 같은 host를 다시 만들고 dispose해도 임시 화면으로 되돌리지 않는다',async t=>{
+  const h=await open(t,{onScene:(r,current)=>{if(r.applied){current.host.innerHTML='<p>새 속성 패널</p>';current.handle.dispose();}}});
+  await h.host.fire('[data-lp-preview]');await h.host.fire('[data-lp-apply]');
+  assert.equal(h.host.innerHTML,'<p>새 속성 패널</p>');assert.equal(h.restores,0);assert.equal(h.scenes.at(-1).applied,true);
+});
+
 class Host{
   elements=new Map();ownerDocument={activeElement:null};scrollTop=0;scrollLeft=0;scrollHeight=2000;clientHeight=600;
   set innerHTML(value){this.html=value;this.elements.clear();this.scrollTop=0;}get innerHTML(){return this.html||'';}
