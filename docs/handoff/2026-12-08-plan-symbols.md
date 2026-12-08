@@ -52,7 +52,7 @@ AI 없이 다시 만드는 법은 [2026-12-07-plan-fixes2.md](2026-12-07-plan-fi
 - `plan_vector.vectorize`: 끊긴 자리에 호가 없고 구분선이 있으면(문짝 두 짝 넘게) 미닫이. 전에는 경첩 양쪽인 여닫이 두 짝이었다.
 - `plan_spaces.open_sealed_rooms`: 창 기호처럼 읽혔다가 문이 된 두 짝 자리도 미닫이.
 - `plan_room.room_from_plan`, `planfit.plan_structure`, `glb._door_extras`: 여는 방식을 room.json → 스캔 + 도면 → glb로 옮긴다.
-- 웹 (`sw.js` v194): `walk.js` `isSliding`·`slidePanels`, `plan.js`(호 없이 겹친 문짝 두 장), `room3d.fittedOpening`(반 폭 문짝 두 장을 앞뒤 레일에, 벽 줄을 따라 비켜남),
+- 웹 (`sw.js` v195): `walk.js` `isSliding`·`slidePanels`, `plan.js`(호 없이 겹친 문짝 두 장), `room3d.fittedOpening`(반 폭 문짝 두 장을 앞뒤 레일에, 벽 줄을 따라 비켜남),
   `viewer.js`(다가가면 미끄러져 열림), `walk.doorLeaves`(열린 문짝 없음).
 
 ## 테스트

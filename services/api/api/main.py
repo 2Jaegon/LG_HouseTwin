@@ -1192,11 +1192,12 @@ class CandApplyIn(BaseModel):
 class CandsIn(BaseModel):
     model_config = {"extra": "forbid"}
     apps: Optional[AsmAppsIn] = None
+    skus: list[str] = Field(default_factory=list, max_length=12)  # 고객이 고른 가전 (apps보다 먼저 본다)
 
 
 @app.post("/api/projects/{pid}/assembly/candidates")
 def assembly_candidates(pid: str, body: CandsIn, s: Service = S):
-    return s.assembly_candidates(pid, body.apps.model_dump() if body.apps else None)
+    return s.assembly_candidates(pid, body.apps.model_dump() if body.apps else None, body.skus)
 
 
 class PlansIn(BaseModel):

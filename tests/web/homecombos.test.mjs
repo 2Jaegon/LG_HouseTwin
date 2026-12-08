@@ -66,3 +66,23 @@ test("레퍼런스 미리보기: 반영·바꾼 것·뺀 것과 출처(사진 �
   assert.match(h, /사진 확인 전/);
   assert.equal(refsHtml({ refs: [] }), "");
 });
+test("고른 가전으로 만든 조합인지, 추천 제품으로 채운 조합인지 알려 주고 못 넣은 가전은 까닭과 같이", async () => {
+  const chosen = combosHtml({ list: [card({ apps: { fridges: [{ sku: "F1", recommended: false }], dishwasher: null, cooktop: { sku: "C9", recommended: false } } })],
+    forSkus: ["F1", "C9", "X1"], notPlaced: [{ sku: "X1", why: "빌트인 배치안에서 아직 다루지 않는 종류예요" }] }, { nameOf: (s) => ({ X1: "세탁기 X1" })[s] || s });
+  assert.match(chosen, /고른 가전으로 만든 조합/);
+  assert.doesNotMatch(chosen, /추천 제품/);
+  assert.match(chosen, /세탁기 X1<\/b> 빌트인 배치안에서 아직 다루지 않는 종류예요/);
+  const dflt = combosHtml({ list: [card()], forSkus: [] });
+  assert.match(dflt, /고른 가전이 없어 추천 제품으로 채웠어요/);
+});
+
+test("요청 본문: 고른 가전이 있으면 skus, 미리보기·적용은 카드에 쓴 가전 그대로", async () => {
+  const { candsBody, pickBody, sameSkus } = await import("../../apps/web/js/homecombos.js");
+  assert.deepEqual(JSON.parse(candsBody(["F1", "C9"])), { skus: ["F1", "C9"] });
+  assert.deepEqual(JSON.parse(candsBody([])), {});
+  const c = card();
+  assert.deepEqual(JSON.parse(pickBody(c)), { spec: c.spec, apps: c.apps });
+  assert.ok(sameSkus(["A", "B"], ["A", "B"]));
+  assert.ok(!sameSkus(["A", "B"], ["A"]));
+  assert.ok(!sameSkus(undefined, ["A"]));
+});

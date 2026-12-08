@@ -9,6 +9,12 @@ const ROLE_KO = { tall: "냉장고장", sink: "싱크", dishwasher: "식기세�
 const PART_KO = { flow: "동선", counter: "작업대", storage: "수납", keep: "구조 유지", design: "일체감" };
 const won = (v) => `${Math.round(v).toLocaleString("ko-KR")}원`;
 
+/** 조합 요청 본문: 고객이 고른 가전이 있으면 그 모델로 (서버가 종류를 나누고 못 넣는 것은 not_placed로) */
+export const candsBody = (skus) => JSON.stringify(skus && skus.length ? { skus: [...skus] } : {});
+/** 미리보기·적용 본문: 카드에 보여 준 가전 그대로 (안 보내면 서버가 기본 추천 모델로 채운다) */
+export const pickBody = (c) => JSON.stringify({ spec: c.spec, apps: c.apps });
+export const sameSkus = (a, b) => JSON.stringify(a || []) === JSON.stringify(b || []);
+
 /** 서버 결과 → 카드 HTML (순수 함수, 테스트용). st: {list, busy, previewId, note, error} */
 export function combosHtml(st, { nameOf = (s) => s, priceOf = () => null, benefitOf = () => null, benefitMeta = null } = {}) {
   const head = `<div class="hc-head"><h3>우리 집 추천 조합</h3><button class="ghost small" data-hc-run ${st.busy ? "disabled" : ""}>${st.list ? "다시 만들기" : "추천 받기"}</button></div>`;
@@ -17,6 +23,8 @@ export function combosHtml(st, { nameOf = (s) => s, priceOf = () => null, benefi
   if (st.error) return `<section class="dsec hc">${head}<p class="hint-sm">${esc(st.error)}</p></section>`;
   if (!st.list) return `<section class="dsec hc">${head}<p class="hint-sm">빈 공간에서 하나씩 놓지 않아도 돼요. 이 집 구조에 맞춘 빌트인 조합을 바로 보여 드려요.</p></section>`;
   if (!st.list.length) return `<section class="dsec hc">${head}<p class="hint-sm">${esc(st.note || "이 집에서는 자동으로 만들 수 있는 조합이 없었어요. 벽 길이를 실측하거나 벽면 맞춤가구로 직접 만들어 주세요.")}</p>${ex}${refsHtml(st)}</section>`;
+  const left = (st.notPlaced || []).length ? `<div class="hc-left"><b>조합에 넣지 못한 가전</b><ul>${st.notPlaced.map((x) => `<li><b>${esc(nameOf(x.sku))}</b> ${esc(x.why)}</li>`).join("")}</ul></div>` : "";
+  const basis = `<p class="hint-sm">${(st.forSkus || []).length ? `고른 가전으로 만든 조합이에요` : "고른 가전이 없어 추천 제품으로 채웠어요. 벽면 맞춤가구에서 가전을 고르면 그 모델로 다시 만들어요"}</p>${left}`;
   const cards = st.list.map((c) => {
     const apps = [...(c.apps.fridges || []), c.apps.dishwasher, c.apps.cooktop].filter((a) => a && a.sku);
     const prices = apps.map((a) => priceOf(a.sku));
@@ -37,7 +45,7 @@ export function combosHtml(st, { nameOf = (s) => s, priceOf = () => null, benefi
       <div class="re-acts">${on ? `<button class="primary small" data-hc-apply>이 조합 적용</button><button class="ghost small" data-hc-cancel>미리보기 끄기</button>`
         : `<button class="ghost small" data-hc-preview ${st.previewId || st.refPreview ? "disabled" : ""}>3D로 미리보기</button>`}</div></article>`;
   }).join("");
-  return `<section class="dsec hc">${head}${st.note ? `<p class="hint-sm">${esc(st.note)}</p>` : ""}<div class="hc-list">${cards}</div>${ex}${refsHtml(st)}</section>`;
+  return `<section class="dsec hc">${head}${basis}${st.note ? `<p class="hint-sm">${esc(st.note)}</p>` : ""}<div class="hc-list">${cards}</div>${ex}${refsHtml(st)}</section>`;
 }
 
 /** 레퍼런스로 만들기: 기본 레퍼런스(미리 분석한 JSON)를 이 집 구조에 맞게 바꾼 결과 + 반영·변경·제외와 까닭 */
@@ -62,13 +70,16 @@ export function mountHomeCombos(box, ctx, st) {
     wire();
   };
   const run = async () => {
+    const seq = (st.seq = (st.seq || 0) + 1); // 고른 가전이 바뀌어 다시 부르면 늦게 온 예전 답은 버린다
+    const skus = [...(ctx.skus?.() || [])];
     st.busy = true; st.error = null; draw();
     try {
-      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates`, { method: "POST", body: "{}" });
-      st.list = r.candidates; st.note = r.note; st.excluded = r.excluded || [];
+      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates`, { method: "POST", body: candsBody(skus) });
+      if (seq !== st.seq) return;
+      st.list = r.candidates; st.note = r.note; st.excluded = r.excluded || []; st.forSkus = skus; st.notPlaced = r.not_placed || [];
       if (!st.refs) st.refs = (await ctx.api("/api/references")).references;
-    } catch (e) { st.error = e.message || "조합을 만들지 못했어요"; }
-    finally { st.busy = false; draw(); }
+    } catch (e) { if (seq === st.seq) st.error = e.message || "조합을 만들지 못했어요"; }
+    finally { if (seq === st.seq) { st.busy = false; if (box.isConnected) draw(); } }
   };
   const wire = () => {
     const el = box.querySelector(".hc");
@@ -100,7 +111,7 @@ export function mountHomeCombos(box, ctx, st) {
       const c = st.list.find((x) => x.id === card.dataset.hc);
       card.querySelector("[data-hc-preview]")?.addEventListener("click", async () => {
         try {
-          const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/preview`, { method: "POST", body: JSON.stringify({ spec: c.spec }) });
+          const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/preview`, { method: "POST", body: pickBody(c) });
           if (!r.ok) { ctx.toast((r.issues[0] || {}).label || "이 조합은 지금 미리 볼 수 없어요", true); return; }
           st.previewId = c.id; ctx.preview(r.scene_state); draw();
         } catch (e) { ctx.toast(e.message, true); }
@@ -108,7 +119,7 @@ export function mountHomeCombos(box, ctx, st) {
       card.querySelector("[data-hc-cancel]")?.addEventListener("click", () => { st.previewId = null; ctx.restore(); draw(); });
       card.querySelector("[data-hc-apply]")?.addEventListener("click", async () => {
         try {
-          const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/apply`, { method: "POST", body: JSON.stringify({ spec: c.spec }) });
+          const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/apply`, { method: "POST", body: pickBody(c) });
           st.previewId = null;
           await ctx.applied(r);
           if (box.isConnected) draw();
@@ -117,6 +128,11 @@ export function mountHomeCombos(box, ctx, st) {
       });
     });
   };
+  // 조합을 만든 뒤 고른 가전이 바뀌었으면 예전 조합·미리보기는 버리고 다시 만든다
+  if ((st.list || st.error) && !sameSkus(ctx.skus?.() || [], st.forSkus)) {
+    if (st.previewId) ctx.restore();
+    st.list = null; st.error = null; st.previewId = null; st.notPlaced = [];
+  }
   draw();
   if (!st.list && !st.busy && !st.error && st.auto) run(); // 처음 주방 탭을 열면 바로 만든다
 }
