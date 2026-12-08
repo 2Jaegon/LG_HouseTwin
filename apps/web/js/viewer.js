@@ -24,6 +24,7 @@ import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 import { toast } from "./core.js";
+import { announceScene } from "./sceneready.js";
 import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.js";
 import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
@@ -38,6 +39,11 @@ import { ensureF2, f2Of } from "./furniture2.js";
 import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
+
+// 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
+let assetsLoading = false;
+THREE.DefaultLoadingManager.onStart = () => { assetsLoading = true; };
+THREE.DefaultLoadingManager.onLoad = () => { assetsLoading = false; };
 
 const VERDICT_HEX = { fit: 0x1e7a4f, conditional: 0x1e7a4f, no_fit: 0xb3261e, unknown: 0x5b6370 };
 // 고른 것도 판정 색 그대로 (빨강 = 안 들어감으로 읽히므로 선택·필요 공간에 LG 레드를 쓰지 않는다)
@@ -1636,7 +1642,8 @@ export function makeViewer(el, handlers = {}) {
         if (!framed) { frame(keepCam); framed = true; }
         applySun();
         if (flagLast[0]) { flagged = null; api.flagWall(...flagLast); }
-      }, undefined, () => toast("3D 파일을 불러오지 못했습니다", true));
+        announceScene(url, true, () => assetsLoading); // 만드는 중 화면이 3D가 다 그려지길 기다린다
+      }, undefined, () => { announceScene(url, false); toast("3D 파일을 불러오지 못했습니다", true); });
     },
     /** 놓은 제품을 다시 그린다. 끌고 있는 중이면 건너뛴다. */
     setPlacements(list, selectedId) {
