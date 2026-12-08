@@ -77,3 +77,20 @@ test('저장 응답의 순서가 달라도 같은 모델·수량이면 설계로
   const open=entry.createApplianceEntry({getSelection:()=>selection,choose:async()=>{selection={skus:['F','F','D'],confirmed:true};return ['F','D','F'];},enter:()=>entered++});
   assert.equal(await open(),true);assert.equal(entered,1);
 });
+
+test('서버에 실제 저장된 모델·수량이 다르면 확정 상태로 표시하지 않는다',()=>{
+  assert.equal(typeof entry.confirmedApplianceSelection,'function');
+  const home={profile:{planned:[{category:'refrigerator',sku:'F'},{category:'refrigerator',sku:'F'},{category:'dishwasher',sku:'D'}]}};
+  assert.deepEqual(entry.confirmedApplianceSelection(home,['F','D','F']).skus,['F','D','F']);
+  assert.throws(()=>entry.confirmedApplianceSelection(home,['F','D']));
+});
+
+test('여러 임시 가구행은 첫 가전만 놓지 않고 전체 선택의 배치안으로 연결한다',()=>{
+  assert.equal(typeof entry.planningEntryStart,'function');
+  const start={wall_id:'w1',room:'kitchen',rows:{base:[{app:{sku:'F'}},{app:{sku:'D'}}],wall:[]}};
+  const before=structuredClone(start),next=entry.planningEntryStart(start);
+  assert.equal(next.rows,undefined);assert.equal(next.wall_id,undefined);assert.equal(next.room,'kitchen');
+  assert.deepEqual(start,before);
+  const saved={run:{run_id:'saved',rows:start.rows}};
+  assert.equal(entry.planningEntryStart(saved),saved);
+});
