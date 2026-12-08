@@ -53,7 +53,16 @@ test('실제 후보의 아일랜드 형태·변형·치수를 서버값 그대�
 });
 
 test('집 면적 입력은 변경하지 않았으면 전송하지 않고 빈 값은 명시적인 삭제로 구분한다',async()=>{
-  globalThis.document={getElementById:()=>null};const home=await import('../../apps/web/js/homeinfo.js');assert.equal(typeof home.homeAreaPatch,'function');
+  globalThis.document={getElementById:()=>null};globalThis.window={};const home=await import('../../apps/web/js/homeinfo.js');assert.equal(typeof home.homeAreaPatch,'function');
   assert.deepEqual(home.homeAreaPatch(84,false),{});assert.deepEqual(home.homeAreaPatch('',true),{area_m2:null});assert.deepEqual(home.homeAreaPatch('84.5',true),{area_m2:84.5});
   assert.equal(home.homeAreaPatch('-1',true),null);
+});
+
+test('레퍼런스 조합도 형태·식사와 가구 외형 선택을 빠뜨리지 않고 복사한다',async()=>{
+  const {referenceSelection}=await import('../../apps/web/js/referencegallery.js');
+  const fs=flow.newFlow({skus:['KEEP','KEEP']});flow.setScope(fs,'kitchen');flow.setZone(fs,zone('z'));
+  flow.setDining(fs,'island',5);flow.setIslandShapes(fs,['waterfall']);
+  const request=flow.planRequest(fs),selected=referenceSelection(request);
+  for(const key of ['skus','zone_id','island_shapes','island_functions','island_seating','dining_mode','dining_seats','display_tall','hood_style'])assert.deepEqual(selected[key],request[key],key);
+  selected.island_shapes.push('rectangle');assert.deepEqual(request.island_shapes,['waterfall']);
 });
