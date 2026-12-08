@@ -48,6 +48,8 @@ def plan(v):
 
 
 walls = [t for t in truth if t["kind"] == "wall"]
+# 높이만은 잰 값 그대로가 아니다: 천장은 스캔 벽의 최대 높이이고, 천장까지 선 벽(최대에서 0.3 m 안)은 그 높이로 세운다 (worker/ceiling.py)
+ceiling = max(t["ymax"] for t in walls)
 for i, t in enumerate(walls):
     n = nodes.get(f"w{i + 1}")
     if not n:
@@ -56,9 +58,10 @@ for i, t in enumerate(walls):
     d = (plan(n["c"]) - plan(t["center"])).length
     ang = math.degrees(math.acos(min(1.0, abs(plan(n["x"]).normalized().dot(plan(t["x_axis"]).normalized())))))
     L, H, T = n["size"]
-    check(f"벽 {t['name']}→w{i + 1}", d < TOL and ang < TOL_DEG and abs(L - t["size"][0]) < TOL and abs(H - t["ymax"]) < TOL
+    want_h = ceiling if t["ymax"] >= ceiling - 0.3 else t["ymax"]
+    check(f"벽 {t['name']}→w{i + 1}", d < TOL and ang < TOL_DEG and abs(L - t["size"][0]) < TOL and abs(H - want_h) < TOL
           and abs(T - t["size"][2]) < TOL, f"가운데 {d * 1000:.1f}mm 각 {ang:.2f}° 길이 {L:.4f}/{t['size'][0]:.4f} "
-          f"높이 {H:.4f}/{t['ymax']:.4f} 두께 {T:.3f}/{t['size'][2]:.3f}")
+          f"높이 {H:.4f}/{want_h:.4f} (스캔 {t['ymax']:.4f}) 두께 {T:.3f}/{t['size'][2]:.3f}")
 
 ops = {k: v for k, v in nodes.items() if k.startswith(("d", "win", "op")) and k[-1].isdigit()}
 for t in (t for t in truth if t["kind"] in ("door", "window", "opening")):
@@ -87,9 +90,11 @@ for t in (t for t in truth if t["kind"] == "object"):
     place_ok = (front_moved < TOL and side < 0.1) if (deep or t["cat"] in BUILT_IN) else d < TOL
     note = f" (앞면 {front_moved * 1000:.1f}mm 안에서 그대로, 벽까지 {grown * 1000:.0f}mm 깊어짐)" if deep else (
         f" (옆으로 {side * 1000:.0f}mm 옮김)" if d >= TOL and place_ok else "")
-    check(f"{t['cat']} {t['name']}→{k}", place_ok and abs(n["c"].y - t["center"][1]) < TOL and abs(W - t["size"][0]) < TOL
-          and (deep or abs(grown) < TOL) and abs(H - t["size"][1]) < TOL and front < TOL_DEG,
-          f"가운데 {d * 1000:.1f}mm{note} 폭 {W:.3f}/{t['size'][0]:.3f} 깊이 {D:.3f}/{t['size'][2]:.3f} 높이 {H:.3f}/{t['size'][1]:.3f} 앞쪽 {front:.1f}°")
+    # 높이: 밑면은 잰 그대로, 윗면은 천장을 넘지 않는다 (천장 위로 나온 스캔 상자는 천장에서 자른다)
+    y0, y1 = t["center"][1] - t["size"][1] / 2, min(t["center"][1] + t["size"][1] / 2, ceiling)
+    check(f"{t['cat']} {t['name']}→{k}", place_ok and abs(n["c"].y - H / 2 - y0) < TOL and abs(W - t["size"][0]) < TOL
+          and (deep or abs(grown) < TOL) and abs(n["c"].y + H / 2 - y1) < TOL and front < TOL_DEG,
+          f"가운데 {d * 1000:.1f}mm{note} 폭 {W:.3f}/{t['size'][0]:.3f} 깊이 {D:.3f}/{t['size'][2]:.3f} 높이 {H:.3f}/{y1 - y0:.3f} 앞쪽 {front:.1f}°")
 
 print("\n".join(rows))
 print(f"\n{len(rows) - fails}/{len(rows)} 통과")

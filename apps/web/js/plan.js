@@ -82,7 +82,8 @@ export function planView(svg, room, opts = {}) {
   }
   for (const w of room.walls) {
     const sel = opts.selectedWall === w.wall_id ? " sel" : "";
-    html += `<line class="wall${w.measured ? " measured" : ""}${sel}" data-wall="${w.wall_id}" x1="${w.start[0]}" y1="${w.start[1]}" x2="${w.end[0]}" y2="${w.end[1]}" style="stroke-width:${Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX))}px;cursor:pointer"/>`;
+    const [a, b] = wallSpan(w, room.walls);
+    html += `<line class="wall${w.measured ? " measured" : ""}${sel}" data-wall="${w.wall_id}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke-width:${Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX))}px;stroke-linecap:butt;cursor:pointer"/>`;
   }
   for (const b of room.beams || []) { // 보: 천장 밑에 있는 것이라 벽 선이 아니라 양쪽 면 점선 두 줄 (밑은 통로)
     const dx = b.end[0] - b.start[0], dy = b.end[1] - b.start[1], L = Math.hypot(dx, dy) || 1, h = b.thickness_m / 2;
@@ -171,6 +172,17 @@ function wireWallTip(svg, tip, selected) {
   svg.addEventListener("pointerover", (e) => { const id = e.target?.dataset?.wall; if (id) show(id); });
   svg.addEventListener("pointerdown", (e) => show(e.target?.dataset?.wall ?? null));
   svg.addEventListener("pointerout", (e) => { if (e.target?.dataset?.wall && e.pointerType !== "touch") show(null); });
+}
+
+/** 벽 선을 그릴 양 끝. 3D 벽 상자와 같다 (worker/wall_gaps.corner_fill): 벽은 잰 끝에서 끝나고,
+ *  다른 벽과 가운데 줄 끝이 한 점에서 만나는 모서리(도면 벽)만 상대 벽 두께 반만큼 늘여 귀퉁이를 채운다 */
+const MEET_M = 0.005;
+function wallSpan(w, walls) {
+  const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
+  const grow = (p) => Math.max(0, ...walls.filter((o) => o !== w && [o.start, o.end].some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < MEET_M))
+    .map((o) => (o.thickness_m || 0.1) / 2));
+  const g0 = grow(w.start), g1 = grow(w.end), r = (v) => +v.toFixed(4);
+  return [[r(w.start[0] - (dx / L) * g0), r(w.start[1] - (dy / L) * g0)], [r(w.end[0] + (dx / L) * g1), r(w.end[1] + (dy / L) * g1)]];
 }
 
 /** 벽 끝 눈금: 벽을 가로지르는 짧은 선 (집 좌표). reach = 벽 두께 밖으로 더 나가는 길이 */
