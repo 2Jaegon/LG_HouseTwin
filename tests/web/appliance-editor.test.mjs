@@ -1,0 +1,140 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+globalThis.document={getElementById:()=>null,dispatchEvent(){}};globalThis.window={};
+const {openRunEditor}=await import('../../apps/web/js/wallrun.js');
+
+const tick=()=>new Promise(r=>setTimeout(r,0));
+const previewTick=()=>new Promise(r=>setTimeout(r,170));
+const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
+class Mount {
+  hidden=false;dataset={};classList={toggle(){}};elements=new Map();scrollTop=0;scrollLeft=0;
+  getBoundingClientRect(){return {top:0,bottom:700};}
+  set innerHTML(value){this.html=value;this.elements.clear();this.pfl=value.includes('class="pfl"')?{scrollTop:0,scrollLeft:0,getBoundingClientRect:()=>({top:0,bottom:700}),querySelectorAll:s=>this.tags(s),hasAttribute:()=>false}:null;}
+  get innerHTML(){return this.html;}
+  querySelectorAll(selector){return this.tags(selector);}
+  querySelector(selector){return selector==='#elSvg'?null:selector==='.pfl'?this.pfl:this.tags(selector)[0]||null;}
+  tags(selector){
+    if(!selector.startsWith('[')&&!selector.startsWith('#'))return [];
+    const attr=selector.startsWith('#')?'id':selector.slice(1,-1).split('=')[0];
+    const wanted=selector.startsWith('#')?selector.slice(1):selector.match(/="([^"]+)"/)?.[1];
+    return [...(this.html||'').matchAll(/<[^/!][^>]*>/g)].filter(m=>new RegExp('(?:^|\\s)'+attr+'(?:="([^"]*)")?(?=\\s|>)').test(m[0])).map(m=>{
+      const value=m[0].match(new RegExp(attr+'="([^"]*)"'))?.[1];if(wanted!==undefined&&value!==wanted)return null;
+      if(!this.elements.has(m.index)){
+        const dataset={};for(const a of m[0].matchAll(/data-([\w-]+)="([^"]*)"/g))dataset[a[1].replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=a[2];
+        this.elements.set(m.index,{dataset,handlers:{},disabled:/\sdisabled(?=\s|>)/.test(m[0]),value:m[0].match(/value="([^"]*)"/)?.[1],
+          addEventListener(type,fn){this.handlers[type]=fn;},closest(){return null;}});
+      }return this.elements.get(m.index);
+    }).filter(Boolean);
+  }
+  fire(selector,type='click',value){const el=this.querySelector(selector);assert.ok(el,selector);assert.equal(el.disabled,false,selector+' enabled');return el.handlers[type]?.({target:value===undefined?el:{value},preventDefault(){}});}
+}
+const kinds={fridge:{label:'냉장고장',host:['refrigerator','kimchi_refrigerator'],band:'tall'},dishwasher:{host:['dishwasher'],band:'base'},sink:{band:'base'}};
+const presets={presets:[{id:'bay_fridge',kind:'fridge',label:'냉장고장',room:'kitchen',options:{}},{id:'bay_dishwasher',kind:'dishwasher',label:'식세기장',room:'kitchen',options:{}}],sources:{}};
+const room={walls:[{wall_id:'w1',start:[0,0],end:[6,0]},{wall_id:'w2',start:[6,0],end:[6,5]}],floor:[[0,0],[6,0],[6,5],[0,5]]};
+const zone={zone_id:'z',purpose:'kitchen',polygon_m:[[0,0],[6,0],[6,5],[0,5]]};
+const category=sku=>sku==='D'?'dishwasher':sku==='C'?'cooktop':sku==='TV'?'tv':'refrigerator';
+function report(body){
+  const placements=[],modules=[];
+  const rows={base:[],wall:[]};
+  for(const tier of ['base','wall'])for(const [idx,m] of (body.rows?.[tier]||[]).entries()){
+    const id=m.id||`${tier}${idx}`,kind=m.preset==='bay_dishwasher'?'dishwasher':'fridge';
+    const cab={kind,preset:m.preset||'bay_fridge',outer_mm:{w:1000,h:2200,d:700,...m.outer_mm},parts:{},finish:{}};
+    const sku=m.app?.sku||(m.app?.id?'F':null);
+    const app=sku?{id:id+'_app',sku,cab_made:true}:null;
+    placements.push({placement_id:id,cab,sku:'decor:cab_'+kind});if(app)placements.push({placement_id:app.id,sku,in_cab:id});
+    modules.push({id,tier,idx,label:'장',s0:m.s_mm||50,s1:(m.s_mm||50)+cab.outer_mm.w,y0:0,fill_state:'none',app});
+    rows[tier].push({id,s_mm:m.s_mm||50,fill:m.fill||false});
+  }
+  return {wall:{wall_id:'w1',length_mm:6000,start:[0,0],end:[6,0]},kitchen:{ceiling:{mm:2400,ok:true}},
+    run:{run_id:body.run_id||'r',wall_id:'w1',rows},modules,scene_state:{placements},fridges:[],openings:[],fit:[],utilities:[],issues:[],notes:[],required:{items:[],missing:[]},
+    usage:{base:{free:[[0,6000]],used_mm:modules.length*1000},wall:{free:[[0,6000]],used_mm:0}}};
+}
+function setup({selected=['F'],start={},previewPending=false,autoPending=false,legacy=false}={}){
+  globalThis.document={getElementById:()=>null,dispatchEvent(){}};globalThis.window={};
+  const mount=new Mount(),requests=[],previews=[],toasts=[],picked=[],change=deferred(),ready={},saved=[];
+  let selectedNow=[...selected],changes=0,runs=[];
+  if(start.run)runs=[start.run];
+  const ctx={pid:'p',room,presets,kinds,finishes:{panel:[],top:[],handle:[],glass:[]},placed:()=>[],runs:()=>runs,doors:()=>[],
+    planned:()=>({skus:['OLD'],people:'3인'}),category,nameOf:s=>s,wallPick(){},markKitchenArea(){},restore(){},toast:(...x)=>toasts.push(x),
+    picked:skus=>picked.push([...skus]),preview:ss=>previews.push(ss),candidates:()=>[{sku:'UNSELECTED',name:'내부 카탈로그 모델',rule:true}],
+    planProducts:()=>['F','D','C','OLD'].map(s=>({sku:s,name:s,category:category(s)})),assembly:()=>null,
+    saved:r=>{saved.push(r);if(r.run?.run)runs=[r.run.run];},confirmed(){},
+    api:async(path,opts)=>{
+      const body=opts?.body?JSON.parse(opts.body):undefined;requests.push({path,body});
+      if(path.endsWith('/zones'))return [zone];
+      if(path.endsWith('/context'))return {site_checks:{},wall_options:[{wall_id:'w1',length_mm:6000,ranges_mm:[[0,6000]]}]};
+      if(path.endsWith('/recommendations'))return {planning_context:{},recommendations:[]};
+      if(path.endsWith('/references'))return {references:[]};
+      if(path.endsWith('/plans')){
+        const apps={fridges:body.skus.filter(s=>category(s)==='refrigerator').map(sku=>({sku})),dishwasher:body.skus.includes('D')?{sku:'D'}:null,cooktop:body.skus.includes('C')?{sku:'C'}:null};
+        return {scope:body.scope,candidates:body.skus.length?[{id:'good',layout_ko:'일자형',spec:{...body},apps,unplaced:[],notes:[],checks:[],replaces:[],walls:[]}]:[],partial:[],excluded:[],not_placed:[],walls_allowed:['w1'],items:[]};
+      }
+      if(path.endsWith('/candidates/preview'))return previewPending?(ready.preview=deferred()).promise:{ok:true,scene_state:{placements:[]}};
+      if(path.endsWith('/autofill/preview'))return autoPending?(ready.auto=deferred()).promise:{ok:false,plan:{issues:[{label:'테스트 미리보기'}]}};
+      if(path.endsWith('/runs/preview'))return report(body);
+      if(path.endsWith('/runs'))return {run:{run:report(body).run,modules:report(body).modules},scene_state:report(body).scene_state};
+      throw Error('unexpected '+path);
+    }};
+  if(!legacy){ctx.selectedSkus=()=>[...selectedNow];ctx.changeAppliances=async()=>{changes++;const next=await change.promise;if(next)selectedNow=[...next];return next;};}
+  const editor=openRunEditor(mount,ctx,start);
+  return {mount,editor,ctx,requests,previews,toasts,picked,change,ready,saved,get changes(){return changes;}};
+}
+async function location(x,scope='wall'){
+  await x.mount.fire(`[data-pf-scope="${scope}"]`);await tick();
+  if(scope==='wall'){x.editor.pickWall('w1');await tick();}else{await x.mount.fire('[data-pf-zone="z"]');await tick();}
+}
+
+test('all wizard entry points use the confirmed duplicate SKU list and readonly summary',async()=>{
+  const x=setup({selected:['F','F','D']});assert.deepEqual(x.editor.planningRequest().skus,['F','F','D']);
+  await location(x);assert.match(x.mount.innerHTML,/data-pf-change-appliances/);assert.doesNotMatch(x.mount.innerHTML,/data-pf-add|data-pf-drop|id="pfQ"/);
+  x.editor.cancel();
+});
+test('external cancellation preserves zone, settings and scroll without reopening the editor',async()=>{
+  const x=setup();await location(x,'kitchen');await x.mount.fire('[data-pf-dining-seats]','change','5');
+  const before=x.editor.planningRequest();x.mount.scrollTop=820;x.mount.querySelector('.pfl').scrollTop=1430;
+  assert.equal(typeof x.editor.changeAppliances,'function');const pending=x.editor.changeAppliances();
+  assert.equal(x.mount.hidden,true);x.change.resolve(null);await pending;
+  assert.deepEqual(x.editor.planningRequest(),before);assert.equal(x.mount.scrollTop,820);assert.equal(x.mount.querySelector('.pfl').scrollTop,1430);
+  assert.equal(x.changes,1);assert.equal(x.mount.hidden,false);x.editor.cancel();
+});
+test('confirmed external selection rejects late previews and keeps wall range/settings',async()=>{
+  const x=setup({previewPending:true});await location(x);await x.mount.fire('[data-pf-range="0"]','change','200');await x.mount.fire('[data-pf-run]');
+  const old=x.mount.fire('[data-pf-card="good"]');await tick();
+  assert.equal(typeof x.editor.changeAppliances,'function');const changing=x.editor.changeAppliances();x.change.resolve(['F','F','D']);await changing;
+  x.ready.preview.resolve({ok:true,scene_state:{placements:[{sku:'OLD'}]}});await old;
+  assert.equal(x.previews.length,0);assert.deepEqual(x.editor.planningRequest().skus,['F','F','D']);assert.deepEqual(x.editor.planningRequest().wall_range_mm,[200,6000]);
+  assert.doesNotMatch(x.mount.innerHTML,/data-pf-apply/);await x.mount.fire('[data-pf-run]');
+  assert.deepEqual(x.requests.filter(r=>r.path.endsWith('/plans')&&r.body.skus.length).at(-1).body.skus,['F','F','D']);x.editor.cancel();
+});
+test('manual host properties contain no new SKU catalog and use the common external picker',async()=>{
+  const x=setup({start:{wall_id:'w1',rows:{base:[{preset:'bay_fridge',app:{sku:'F'}}],wall:[]}}});await previewTick();
+  assert.doesNotMatch(x.mount.innerHTML,/id="reApp"|UNSELECTED|data-swap/);assert.match(x.mount.innerHTML,/data-pf-change-appliances/);
+  const pending=x.mount.fire('[data-pf-change-appliances]');x.change.resolve(null);await pending;assert.equal(x.changes,1);x.editor.cancel();
+});
+test('manual automatic fill sends every confirmed model explicitly',async()=>{
+  const x=setup({selected:['F','F','D','C'],start:{wall_id:'w1'}});await previewTick();await x.mount.fire('#reAuto');
+  const request=x.requests.find(r=>r.path.endsWith('/autofill/preview'));
+  assert.deepEqual(request.body.apps,{fridges:[{sku:'F'},{sku:'F'}],dishwasher:{sku:'D'},cooktop:{sku:'C'}});x.editor.cancel();
+});
+test('unsupported duplicate appliance slots are not dropped to call default automatic fill',async()=>{
+  const x=setup({selected:['F','D','D'],start:{wall_id:'w1'}});await previewTick();await x.mount.fire('#reAuto');
+  assert.equal(x.requests.some(r=>r.path.endsWith('/autofill/preview')),false);assert.deepEqual(x.editor.planningRequest().skus,['F','D','D']);
+  assert.match(x.toasts.flat().join(' '),/수량|2대|여러|배치안/);x.editor.cancel();
+});
+test('a late automatic preview cannot revive the old model after external confirmation',async()=>{
+  const x=setup({autoPending:true,start:{wall_id:'w1'}});await previewTick();const old=x.mount.fire('#reAuto');await tick();
+  assert.equal(typeof x.editor.changeAppliances,'function');const change=x.editor.changeAppliances();x.change.resolve(['D']);await change;
+  x.ready.auto.resolve({ok:true,plan:{tall_side:'l',modules:[],finishes:{countertops:[],plinths:[]},issues:[]},apps:{fridges:[{sku:'F'}]},scene_state:{placements:[{sku:'F'}]}});await old;
+  assert.equal(x.previews.length,1,'only the original valid runs preview was shown');assert.deepEqual(x.editor.planningRequest().skus,['D']);x.editor.cancel();
+});
+test('public tokens cannot be reused and confirmed changes do not save an old manual draft',async()=>{
+  const x=setup({start:{wall_id:'w1',rows:{base:[{preset:'bay_fridge',app:{sku:'F'}}],wall:[]}}});await previewTick();
+  assert.equal(typeof x.editor.beginApplianceChange,'function');const token=x.editor.beginApplianceChange();
+  assert.ok(token);assert.equal(x.editor.finishApplianceChange(token,{confirmed:true,skus:['D']}),true);
+  assert.equal(x.editor.finishApplianceChange(token,{confirmed:true,skus:['F']}),false);
+  assert.equal(x.saved.length,0);assert.deepEqual(x.editor.planningRequest().skus,['D']);x.editor.cancel();
+});
+test('legacy test contexts retain existing model selection controls',async()=>{
+  const x=setup({legacy:true,start:{wall_id:'w1',rows:{base:[{preset:'bay_fridge',app:{sku:'F'}}],wall:[]}}});await previewTick();
+  assert.match(x.mount.innerHTML,/id="reApp"/);x.editor.cancel();
+});
