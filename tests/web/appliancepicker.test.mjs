@@ -87,6 +87,34 @@ test('검색·추천 재그리기가 현재 스크롤과 입력 포커스·커�
   assert.equal(h.mount.scrollTop,700);assert.equal(h.mount.ownerDocument.activeElement,h.mount.querySelector('[data-ap-q]'));assert.doesNotMatch(h.mount.innerHTML,/인원수 기반 추천/);
 });
 
+test('수량 입력 뒤 추천이 DOM을 교체해 change가 발생하지 않아도 표시한 3대를 확정한다',async t=>{
+  const wait=deferred(),h=await open(t,{requestRecommendations:()=>wait.promise},{skus:['F','F']});
+  h.mount.querySelector('[data-ap-qty="F"]').focus();await h.mount.fire('[data-ap-qty="F"]','input','3');
+  wait.resolve({recommendations:[],planning_context:{}});await tick();assert.equal(h.mount.querySelector('[data-ap-qty="F"]').value,'3');
+  // 실제 Chrome: 새 input.value를 프로그램으로 복원하면 confirm click에서 change가 나지 않는다.
+  await h.mount.fire('[data-ap-confirm]');assert.deepEqual(h.confirmed,[['F','F','F']]);
+});
+
+test('추천 중의 잘못된 수량은 이전 값으로 몰래 확정하지 않고 수정할 때까지 막는다',async t=>{
+  const wait=deferred(),h=await open(t,{requestRecommendations:()=>wait.promise},{skus:['F','F']});
+  h.mount.querySelector('[data-ap-qty="F"]').focus();await h.mount.fire('[data-ap-qty="F"]','input','20');
+  wait.resolve({recommendations:[],planning_context:{}});await tick();assert.equal(h.mount.querySelector('[data-ap-qty="F"]').value,'20');
+  assert.deepEqual(h.picker.getSelection().skus,['F','F']);assert.equal(h.mount.querySelector('[data-ap-confirm]').disabled,true);
+  await h.mount.fire('[data-ap-confirm]');assert.equal(h.confirmed.length,0);
+  await h.mount.fire('[data-ap-qty="F"]','input','3');assert.equal(h.mount.querySelector('[data-ap-confirm]').disabled,false);
+  await h.mount.fire('[data-ap-confirm]');assert.equal(h.confirmed[0].length,3);
+});
+
+test('input 시점에도 빈 값·음수·소수·총 12대 초과를 막으며 0과 전체 12대는 유지한다',async t=>{
+  const h=await open(t,{}, {skus:['F','F','D']});
+  for(const value of ['', '-1', '1.5', '12']){
+    await h.mount.fire('[data-ap-qty="F"]','input',value);assert.equal(h.mount.querySelector('[data-ap-confirm]').disabled,true,value);assert.deepEqual(h.picker.getSelection().skus,['F','F','D']);
+  }
+  await h.mount.fire('[data-ap-qty="F"]','input','11');assert.equal(h.picker.getSelection().skus.length,12);assert.equal(h.mount.querySelector('[data-ap-confirm]').disabled,false);
+  await h.mount.fire('[data-ap-qty="F"]','input','0');assert.deepEqual(h.picker.getSelection().skus,['D']);
+  await h.mount.fire('[data-ap-qty="D"]','input','0');assert.deepEqual(h.picker.getSelection().skus,[]);assert.equal(h.mount.querySelector('[data-ap-confirm]').disabled,true);
+});
+
 class Mount {
   elements=new Map();ownerDocument={activeElement:null};scrollTop=0;scrollLeft=0;scrollHeight=2400;clientHeight=600;
   set innerHTML(value){this.html=value;this.elements.clear();this.scrollTop=0;}get innerHTML(){return this.html || '';}
