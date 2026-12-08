@@ -56,15 +56,66 @@ export function snapPoint(p, walls, { from = null, tol = 0.25 } = {}) {
   return best === null ? { point: q, kind: "free" } : { point: [from[0] + u[0] * best, from[1] + u[1] * best], kind: "align" };
 }
 
-/** 지우기·그리기·되돌리기. 원래 벽은 그대로 두고 지울 것과 새로 그린 것만 모은다. */
+export const OPENING_W = { door: 0.9, window: 1.2 }; // 넣을 때 폭 (m). 크기는 3D에서 바꾼다
+
+const wallLen = (w) => dist(w.start, w.end);
+
+/** 문·창이 벽 위에서 차지하는 두 끝 */
+export function openingEnds(o, w) {
+  const L = wallLen(w) || 1, at = (t) => [w.start[0] + ((w.end[0] - w.start[0]) * t) / L, w.start[1] + ((w.end[1] - w.start[1]) * t) / L];
+  return [at(o.offset_m), at(o.offset_m + o.width_m)];
+}
+
+/** 누른 자리에서 tol(m) 안에 있는 가장 가까운 문·창. ops: {wall(벽 id), offset_m, width_m} */
+export function hitOpening(p, ops, walls, tol) {
+  const byId = Object.fromEntries(walls.map((w) => [w.id, w]));
+  let best = null, gap = Infinity;
+  for (const o of ops) {
+    const w = byId[o.wall];
+    if (!w) continue;
+    const [a, b] = openingEnds(o, w);
+    const d = wallDist(p, { start: a, end: b });
+    if (d <= tol && d < gap) { best = o; gap = d; }
+  }
+  return best;
+}
+
+/** 지우기·그리기·문·창 넣고 빼기·되돌리기. 원래 벽·문은 그대로 두고 바꾼 것만 모은다. */
 export function createEdit(walls) {
-  const removed = new Set(), history = [];
-  let added = [], seq = 0;
+  const removed = new Set(), gone = new Set(), history = [];
+  let added = [], ops = [], seq = 0, opSeq = 0;
+  const standing = () => [...walls.filter((w) => !removed.has(w.id)), ...added];
   return {
     removed,
+    gone,
     added: () => added,
     /** 지금 서 있는 벽 (남긴 원래 벽 + 그린 벽) */
-    standing: () => [...walls.filter((w) => !removed.has(w.id)), ...added],
+    standing,
+    /** 넣은 문·창 가운데 벽이 남아 있는 것 */
+    openings: () => { const ids = new Set(standing().map((w) => w.id)); return ops.filter((o) => ids.has(o.wall)); },
+    /** 벽 w의 점 p를 가운데로 문·창을 넣는다. 벽 끝을 넘으면 안으로 들인다. 벽이 짧으면 null */
+    putOpening(w, type, p) {
+      const L = wallLen(w), width = OPENING_W[type];
+      if (!width || L < width + 0.1) return null;
+      const t = ((p[0] - w.start[0]) * (w.end[0] - w.start[0]) + (p[1] - w.start[1]) * (w.end[1] - w.start[1])) / (L || 1);
+      const offset_m = Math.round(Math.min(Math.max(t - width / 2, 0), L - width) * 1000) / 1000;
+      const o = { id: `op${++opSeq}`, wall: w.id, type, offset_m, width_m: width };
+      ops.push(o);
+      history.push(() => { ops = ops.filter((x) => x !== o); });
+      return o.id;
+    },
+    /** 넣은 문·창은 빼고, 읽힌 문·창은 빼기 ↔ 살리기 */
+    toggleOpening(id) {
+      const o = ops.find((x) => x.id === id);
+      if (o) {
+        ops = ops.filter((x) => x !== o);
+        history.push(() => ops.push(o));
+      } else if (gone.delete(id)) history.push(() => gone.add(id));
+      else {
+        gone.add(id);
+        history.push(() => gone.delete(id));
+      }
+    },
     toggle(id) {
       const i = added.findIndex((w) => w.id === id);
       if (i >= 0) {
@@ -87,8 +138,22 @@ export function createEdit(walls) {
     },
     undo: () => history.pop()?.(),
     canUndo: () => history.length > 0,
-    payload: () => ({ remove: [...removed], add: added.map((w) => ({ start: w.start, end: w.end })) }),
-    dirty: () => removed.size > 0 || added.length > 0,
+    payload() {
+      const live = this.openings(), body = (o) => ({ type: o.type, offset_m: o.offset_m, width_m: o.width_m });
+      const mine = new Set(added.map((w) => w.id));
+      const out = {
+        remove: [...removed],
+        add: added.map((w) => {
+          const on = live.filter((o) => o.wall === w.id).map(body);
+          return on.length ? { start: w.start, end: w.end, openings: on } : { start: w.start, end: w.end };
+        }),
+      };
+      const onOld = live.filter((o) => !mine.has(o.wall)).map((o) => ({ wall_id: o.wall, ...body(o) }));
+      if (onOld.length) out.openings = onOld;
+      if (gone.size) out.remove_openings = [...gone];
+      return out;
+    },
+    dirty() { return removed.size > 0 || added.length > 0 || gone.size > 0 || this.openings().length > 0; },
   };
 }
 

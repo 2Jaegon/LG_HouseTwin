@@ -95,6 +95,13 @@ body:has(.mk, .wc) { overflow: hidden; }
 .wc-wall:focus-visible { outline: none; stroke: var(--ink); stroke-opacity: 1; }
 .wc-op { stroke: var(--sheet); pointer-events: none; }
 .wc-op.window { stroke: #9fc3dd; }
+/* 넣은 문·창은 점선(문은 그린 벽처럼 빨강), 뺀 것은 지운 벽처럼 */
+.wc-op.new { stroke-dasharray: .12 .06; }
+.wc-op.door.new { stroke: var(--lg); }
+.wc-op.gone { stroke: var(--lg-active); stroke-opacity: .45; }
+.wc[data-mode="door"] .wc-stage svg, .wc[data-mode="window"] .wc-stage svg { cursor: copy; }
+.wc-acts { display: flex; flex: none; gap: 8px; }
+.wc-acts button { min-height: 44px; }
 .wc-draft { stroke: var(--lg); stroke-opacity: .55; pointer-events: none; }
 .wc-dot { fill: var(--sheet); stroke: var(--lg); pointer-events: none; }
 .wc-dot.snap { fill: var(--lg); }

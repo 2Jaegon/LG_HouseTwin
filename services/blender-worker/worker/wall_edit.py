@@ -10,9 +10,9 @@ import math
 import re
 from statistics import median
 
-from core.models import Room, ScannedDims, Wall
+from core.models import Opening, Room, ScannedDims, Wall
 
-from .tidy import tidy_openings
+from .tidy import NoRoom, tidy_openings
 
 DEFAULT_T, DEFAULT_H = 0.1, 2.4
 SAME_LINE_M = 0.15   # 이만큼 안에서 같은 줄·같은 벽으로 본다
@@ -81,6 +81,59 @@ def edit_walls(room: Room, remove: set[str], add: list[Seg], unseen: bool = Fals
     return tidy_openings(room.model_copy(update={"walls": keep + new, "openings": openings})), [w.wall_id for w in new]
 
 
+DOOR_H, WINDOW_H, WINDOW_SILL = 2.1, 1.2, 0.9
+HEAD_GAP = 0.05  # 문·창 위로 남기는 벽 (천장에 닿지 않게)
+
+
+def _new_id(taken: set[str]) -> str:
+    n = 1
+    while f"c{n}" in taken:
+        n += 1
+    return f"c{n}"
+
+
+def edit_openings(room: Room, put: list[tuple] = (), take: set[str] = frozenset()) -> tuple[Room, list[str]]:
+    """고객이 벽 확인에서 넣은 문·창을 세우고(put), 잘못 읽힌 문·창을 뺀다(take). (고친 집, 새 문·창 id).
+
+    put: [(벽 id, "door" | "window", 벽 start에서 m, 폭 m)]. 벽 끝을 넘으면 안으로 들이고, 닿는 벽·옆 문을 비켜
+    가까운 빈자리로 조금 옮긴다(tidy). 들어갈 자리가 없으면 NoRoom, 없는 벽이면 KeyError."""
+    walls = {w.wall_id: w for w in room.walls}
+    openings = [o for o in room.openings if o.opening_id not in take]
+    taken = {o.opening_id for o in room.openings}
+    new = []
+    for wid, kind, offset, width in put:
+        if kind not in ("door", "window"):
+            raise ValueError(kind)
+        w = walls[wid]
+        L, width = math.dist(w.start, w.end), float(width)
+        if width > L:
+            raise NoRoom(wid)
+        top = ((w.measured.height_m if w.measured else None) or w.scanned.height_m or DEFAULT_H) - HEAD_GAP
+        if kind == "door":
+            sill, height = 0.0, min(DOOR_H, top)
+        else:
+            sill = min(WINDOW_SILL, max(0.0, top - WINDOW_H))
+            height = min(WINDOW_H, top - sill)
+        oid = _new_id(taken)
+        taken.add(oid)
+        new.append(Opening(opening_id=oid, type=kind, wall_id=wid, offset_m=round(min(max(float(offset), 0.0), L - width), 3),
+                           width_m=round(width, 3), height_m=round(height, 3), sill_m=round(sill, 3),
+                           hinge=None, swing=None))  # 여는 쪽은 모른다: 3D·평면도가 집 가운데 쪽으로 연다 (walk.js doorHang)
+    fixed = tidy_openings(room.model_copy(update={"openings": openings + new}))
+    left = {o.opening_id for o in fixed.openings}
+    if any(o.opening_id not in left for o in new):
+        raise NoRoom(next(o.wall_id for o in new if o.opening_id not in left))
+    return fixed, [o.opening_id for o in new]
+
+
+def opening_span(room: Room, o: Opening) -> Seg:
+    """문·창이 벽 위에서 차지하는 두 끝 (집 좌표)"""
+    w = room.wall(o.wall_id)
+    L = math.dist(w.start, w.end) or 1.0
+    at = lambda t: (w.start[0] + (w.end[0] - w.start[0]) * t / L, w.start[1] + (w.end[1] - w.start[1]) * t / L)  # noqa: E731
+    return at(o.offset_m), at(o.offset_m + o.width_m)
+
+
 def _covered(a, b, seg) -> bool:
     """선분 a-b가 seg 위에 놓이는가 (같은 벽을 나눠 다시 만든 조각도 포함)"""
     length = math.dist(seg[0], seg[1])
@@ -88,19 +141,36 @@ def _covered(a, b, seg) -> bool:
                for t, d in (_off(p, seg[0], seg[1]) for p in (a, b)))
 
 
-def log_edit(log: dict | None, removed: list[Seg], added: list[Seg]) -> dict:
-    """지금까지 고객이 지운 벽과 그린 벽. 직접 그린 벽을 다시 지우면 '그린 것'에서만 뺀다."""
+def _mid(s) -> tuple[float, float]:
+    return (s[0][0] + s[1][0]) / 2, (s[0][1] + s[1][1]) / 2
+
+
+def log_edit(log: dict | None, removed: list[Seg], added: list[Seg], put: list = (), take: list[Seg] = ()) -> dict:
+    """지금까지 고객이 지운 벽과 그린 벽, 넣은 문·창(put: (끝, 끝, 종류))과 뺀 문·창(take).
+    직접 그린 벽·넣은 문을 다시 지우면 '그린 것'·'넣은 것'에서만 뺀다."""
     def row(s):
         return [[round(float(v), 3) for v in s[0]], [round(float(v), 3) for v in s[1]]]
 
-    gone = list((log or {}).get("removed") or [])
-    drawn = list((log or {}).get("added") or [])
+    log = log or {}
+    gone = list(log.get("removed") or [])
+    drawn = list(log.get("added") or [])
     for s in removed:
         left = [d for d in drawn if not _covered(d[0], d[1], s)]
         if len(left) == len(drawn):
             gone.append(row(s))
         drawn = left
-    return {"removed": gone, "added": drawn + [row(s) for s in added]}
+    doors = list(log.get("doors") or [])
+    no_doors = list(log.get("no_doors") or [])
+    for s in take:
+        left = [d for d in doors if not _covered(_mid(d), _mid(d), s)]
+        if len(left) == len(doors):
+            no_doors.append(row(s))
+        doors = left
+    out = {"removed": gone, "added": drawn + [row(s) for s in added]}
+    doors += [[*row((a, b)), kind] for a, b, kind in put]
+    if doors or no_doors:
+        out.update(doors=doors, no_doors=no_doors)
+    return out
 
 
 def replay(room: Room, log: dict, at) -> tuple[Room, list[str], list[str]]:
@@ -110,4 +180,21 @@ def replay(room: Room, log: dict, at) -> tuple[Room, list[str], list[str]]:
     gone = [(at(a), at(b)) for a, b in log.get("removed") or []]
     remove = [w.wall_id for w in room.walls if any(_covered(w.start, w.end, s) for s in gone)]
     room, added = edit_walls(room, set(remove), [(at(a), at(b)) for a, b in log.get("added") or []], unseen=True)
+    # 문·창: 뺀 것은 가운데가 적어 둔 자리에 오는 것, 넣은 것은 두 끝이 놓이는 벽에 다시 넣는다 (벽이 없으면 건너뛴다)
+    no = [(at(a), at(b)) for a, b in log.get("no_doors") or []]
+    ids = {w.wall_id for w in room.walls}
+    take = {o.opening_id for o in room.openings if o.wall_id in ids and
+            any(_covered(_mid(opening_span(room, o)), _mid(opening_span(room, o)), s) for s in no)}
+    if take:
+        room, _ = edit_openings(room, take=take)
+    for a, b, kind in log.get("doors") or []:
+        a, b = at(a), at(b)
+        w = next((w for w in room.walls if _covered(a, b, (w.start, w.end))), None)
+        if w is None:
+            continue
+        t0, t1 = sorted((_off(a, w.start, w.end)[0], _off(b, w.start, w.end)[0]))
+        try:
+            room, _ = edit_openings(room, put=[(w.wall_id, kind, round(t0, 3), round(t1 - t0, 3))])
+        except (NoRoom, ValueError):
+            continue
     return room, remove, added
