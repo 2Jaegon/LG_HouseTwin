@@ -352,9 +352,10 @@ class AsmEditMixin:
         out["palette_counts"] = counts
         return out
 
-    def _asm_apply_palette(self, p: dict, pal: dict) -> dict[str, int]:
+    def _asm_apply_palette(self, p: dict, pal: dict, placement_ids=None) -> dict[str, int]:
         """그룹별로 마감을 입힌다: 상부·하부·키큰장은 설계안 줄의 장, 섬은 asm.island 장. 그룹에 장이 없으면 0으로 건너뛴다.
-        counter는 하부장 상판, island_counter는 섬 상판으로 간다. 팔레트에 없는 accent는 지운다. 돌려줌: 그룹별 바꾼 장 수."""
+        counter는 하부장 상판, island_counter는 섬 상판으로 간다. 팔레트에 없는 accent는 지운다.
+        placement_ids: 이 장들만 (레퍼런스가 벽 하나만 다시 만들 때). 돌려줌: 그룹별 바꾼 장 수."""
         asm = self._asm(p)
         if not asm:
             raise self._invalid("빌트인 설계안이 없어요")
@@ -368,6 +369,8 @@ class AsmEditMixin:
                 if i in by and i not in island:
                     cab = by[i]["cab"]
                     members[kitchen_palette.group_of(cab["kind"], cb.get("tier"), cab["outer_mm"]["h"])].append(i)
+        if placement_ids is not None:
+            members = {g: [i for i in ids if i in placement_ids] for g, ids in members.items()}
         groups = pal["groups"]
         tops = {"lower": groups.get("counter"), "island": groups.get("island_counter")}
         counts = {}

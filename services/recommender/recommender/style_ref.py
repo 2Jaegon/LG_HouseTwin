@@ -57,7 +57,7 @@ class CabinetRules(_M):
     upper: Literal["to_ceiling", "standard", "none", "open_shelf", "unknown"] = "unknown"
     lower: Literal["drawers", "doors", "mixed", "unknown"] = "unknown"
     door_style: Literal["flat", "shaker", "glass", "mixed", "unknown"] = "unknown"
-    handle: Literal["handleless", "bar", "knob", "unknown"] = "unknown"
+    handle: Literal["handleless", "bar", "knob", "groove", "unknown"] = "unknown"  # groove: 문 끝 홈 손잡이
 
 
 class Zones(_M):
@@ -83,8 +83,10 @@ class Materials(_M):
     lower_kind: Kind = "unknown"
     tall_kind: Kind = "unknown"
     counter_kind: Literal["stone", "wood", "steel", "unknown"] = "unknown"
+    island: Optional[str] = None       # 아일랜드를 하부장과 따로 칠할 때
+    island_kind: Kind = "unknown"
 
-    @field_validator("upper", "lower", "tall", "counter", "backsplash", "floor")
+    @field_validator("upper", "lower", "tall", "counter", "backsplash", "floor", "island")
     @classmethod
     def _v(cls, v):
         return _hex(v)
@@ -101,6 +103,62 @@ class DetailPreferences(_M):
     appliance_niche: Tri = None
     backsplash_pattern: Literal["brick", "vertical", "solid", "unknown"] = "unknown"
     floor_kind: Literal["wood", "tile", "unknown"] = "unknown"
+    end_panel: Literal["waterfall", "panel", "unknown"] = "unknown"  # 아일랜드 끝: 상판 재질이 바닥까지(waterfall) / 도어 판
+    accent_band: Tri = None  # 서랍 줄 사이 다른 재질 띠 (홈 손잡이를 다른 마감으로 칠한 것)
+
+
+# 프리셋 규칙의 모듈 이름: cabinet_presets.json id 또는 appliance:<카탈로그 분류>. "a|b"는 둘 중 하나면 된다.
+APPLIANCE_CATS = frozenset({"refrigerator", "kimchi_refrigerator", "freezer", "oven", "microwave", "dishwasher", "cooktop",
+                            "water_purifier", "wine_cellar"})
+
+
+def _module(v: str) -> str:
+    from .runs import presets
+    for part in v.split("|"):
+        if part.startswith("appliance:"):
+            if part[len("appliance:"):] not in APPLIANCE_CATS:
+                raise ValueError(f"없는 가전 분류: {part}")
+        elif part not in presets()["by_id"]:
+            raise ValueError(f"없는 장 프리셋: {part}")
+    return v
+
+
+class WallSequence(_M):
+    wall: str = Field(max_length=30)                       # 사진 기준 이름 (예: 뒤 벽, 아일랜드)
+    photo_ids: list[int] = Field(min_length=1, max_length=12)
+    visible: str = Field(max_length=80)                    # 사진에 실제로 보이는 범위
+    modules: list[str] = Field(default_factory=list, max_length=20)
+
+    @field_validator("photo_ids")
+    @classmethod
+    def _photos(cls, v):
+        if any(not 1 <= n <= 12 for n in v):
+            raise ValueError("사진 번호는 1~12")
+        return v
+
+    @field_validator("modules")
+    @classmethod
+    def _mods(cls, v):
+        return [_module(x) for x in v]
+
+
+class Relation(_M):
+    text: str = Field(max_length=120)
+    kind: Literal["observed", "recommended", "required"]  # 사진에서 봄 / 권장 / 필수
+
+
+class PresetRules(_M):
+    """사진에서 본 배치 규칙. 엔진은 읽지 않고 화면·보고에만 쓴다 (좌표·치수는 늘 규칙 엔진이 정한다)."""
+    wallSequences: list[WallSequence] = Field(default_factory=list, max_length=6)
+    relations: list[Relation] = Field(default_factory=list, max_length=12)
+    requiredModules: list[str] = Field(default_factory=list, max_length=12)
+    optionalModules: list[str] = Field(default_factory=list, max_length=16)
+    checks: list[str] = Field(default_factory=list, max_length=12)
+
+    @field_validator("requiredModules", "optionalModules")
+    @classmethod
+    def _mods(cls, v):
+        return [_module(x) for x in v]
 
 
 class ReferenceAnalysis(_M):
@@ -122,11 +180,22 @@ class ReferenceAnalysis(_M):
     adaptationRules: list[str] = Field(default_factory=list, max_length=10)
     confidence: float = Field(0.0, ge=0, le=1)
     unknownFields: list[str] = Field(default_factory=list, max_length=40)
+    paletteId: Optional[str] = Field(None, max_length=60)  # 기본 마감 조합 (data/finishes/kitchen_palettes.json)
+    featured: Optional[int] = Field(None, ge=1, le=99)    # 목록 맨 앞 대표 (작을수록 앞)
+    presetRules: Optional[PresetRules] = None
 
     @field_validator("colorPalette")
     @classmethod
     def _p(cls, v):
         return [_hex(x) for x in v]
+
+    @field_validator("paletteId")
+    @classmethod
+    def _pal(cls, v):
+        if v is not None:
+            from .kitchen_palette import get
+            get(v)
+        return v
 
 
 def validate(data: dict) -> ReferenceAnalysis:
@@ -155,14 +224,38 @@ def describe(ref: ReferenceAnalysis) -> dict:
         labels.append("하단 오픈 니치")
     if d["appliance_niche"]:
         labels.append("가전 니치")
-    if ref.cabinetRules.handle == "handleless":
-        labels.append("무손잡이")
+    labels += [x for x in ({"handleless": "무손잡이", "groove": "홈 손잡이"}.get(ref.cabinetRules.handle),
+                           {"waterfall": "석재 측판"}.get(d["end_panel"]),
+                           "서랍 사이 포인트 띠" if d["accent_band"] else None) if x]
     labels += [x for x in ({"brick":"벽돌 패턴 벽면","vertical":"세로 타일","solid":"단색 작업벽"}.get(d["backsplash_pattern"]),
                            {"wood":"목재 바닥","tile":"타일 바닥"}.get(d["floor_kind"])) if x]
     if ref.finishPreferences.indirect_light:
         labels.append("간접조명")
     return {"id":ref.referenceId,"title":ref.title,"image":ref.analyzed_by.get("image"),
-            "details":d,"summary":" · ".join(labels),"evidence":list(ref.analyzed_by.get("evidence") or [])}
+            "details":d,"summary":" · ".join(labels),"evidence":list(ref.analyzed_by.get("evidence") or []),
+            "paletteId":ref.paletteId,"featured":ref.featured}
+
+
+MISSING_REASON = "이 집 설계안에 자리가 없어 넣지 않았어요 (자동으로 추가하지 않음)"
+
+
+def preset_report(ref: ReferenceAnalysis, placements: list[dict], category_of) -> dict | None:
+    """프리셋 규칙과 이 집 설계안을 나란히 보여 준다. 아무것도 넣지 않는다. 빠진 필수 모듈은 이유와 함께 적는다.
+    placements: 이 설계안이 만든 장·가전. 장은 cab.preset, 가전은 category_of(sku)로 센다. 규칙이 없으면 None."""
+    rules = ref.presetRules
+    if rules is None:
+        return None
+    have = {(x.get("cab") or {}).get("preset") for x in placements} - {None}
+    have |= {f"appliance:{c}" for x in placements if x.get("sku") and (c := category_of(x["sku"]))}
+
+    def placed(module: str) -> bool:
+        return any(part in have for part in module.split("|"))
+    by = lambda k: [r.text for r in rules.relations if r.kind == k]  # noqa: E731
+    return {"observed": by("observed"), "recommended": by("recommended"), "required": by("required"),
+            "wall_sequences": [w.model_dump() for w in rules.wallSequences],
+            "missing_required": [{"module": m, "reason": MISSING_REASON} for m in rules.requiredModules if not placed(m)],
+            "optional_not_added": [m for m in rules.optionalModules if not placed(m)],
+            "checks": list(rules.checks)}
 
 
 def _rgb(h: str) -> tuple[int, int, int]:
@@ -193,10 +286,10 @@ def finishes_for(ref: ReferenceAnalysis, palette: dict) -> dict:
     top = nearest_finish(m.counter, palette.get("top", []), m.counter_kind)
     if top:
         out["top"] = top
-    if ref.cabinetRules.handle == "handleless":
-        handle = next((x for x in palette.get("handle", []) if x["id"] == "push"), None)
-        if handle:
-            out["handle"] = handle
+    want = {"handleless": "push", "groove": "groove_alu"}.get(ref.cabinetRules.handle)  # 홈 색은 마감 조합(paletteId)이 정한다
+    handle = next((x for x in palette.get("handle", []) if x["id"] == want), None)
+    if handle:
+        out["handle"] = handle
     return out
 
 

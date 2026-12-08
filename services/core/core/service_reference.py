@@ -19,7 +19,8 @@ OVEN_CATS = ("oven",)
 
 class ReferenceMixin:
     def references(self) -> dict:
-        refs = style_ref.builtin()
+        """기본 제공 레퍼런스 목록. 대표(featured)가 맨 앞, 나머지는 id 순."""
+        refs = sorted(style_ref.builtin(), key=lambda r: (r.featured is None, r.featured or 0, r.referenceId))
         return {"references": [{**style_ref.describe(r), "layout": r.layoutPreferences.primary,
                                 "layout_ko": style_ref.LAYOUT_KO.get(r.layoutPreferences.primary, "모름"),
                                 "colors": r.colorPalette, "source": r.analyzed_by.get("source"),
@@ -36,6 +37,11 @@ class ReferenceMixin:
         if r is None:
             raise self._invalid(f"없는 레퍼런스: {ref_id}")
         return r
+
+    def _category_of(self):
+        """가전 sku → 카탈로그 분류 (프리셋 리포트가 가전을 셀 때). 없는 sku(장 등)는 None."""
+        cats = {p.sku: p.category for p in self.catalog.products}
+        return cats.get
 
     def _ref_oven(self) -> dict | None:
         """오븐: 카탈로그에 있는 빌트인 오븐만 (지어낸 모델 없음). 없으면 None."""
@@ -79,7 +85,7 @@ class ReferenceMixin:
         summary = self._cands_out(cands, why, specs, apps, [])
         if chosen is None:
             return {"ok": False, "reference": ref.model_dump(), "issues": ["이 집에서는 자동으로 만들 수 있는 조합이 없어 레퍼런스를 적용하지 못했어요"],
-                    "excluded": summary["excluded"]}
+                    "excluded": summary["excluded"], "preset": style_ref.preset_report(ref, [], self._category_of())}
         pal = palette()
         fin = style_ref.finishes_for(ref, pal)
         walls = {w["wall_id"] for w in chosen["spec"]["walls"]}
@@ -109,7 +115,8 @@ class ReferenceMixin:
                "layout_ko": style_ref.LAYOUT_KO[chosen["layout"]], "fit": fit, "report": report, "spec": spec, "apps": apps,
                "finish": {k: v["id"] for k, v in fin.items()}, "score": chosen["score"],"assessment":chosen.get("assessment"),
                "conditions_revision":revision,"reference_revision":current_ref_revision,"zone_id":zone_id,
-               "reference_result":copy.deepcopy(res.get("reference_result") or report)}
+               "reference_result":copy.deepcopy(res.get("reference_result") or report),
+               "preset":copy.deepcopy(report.get("preset")),"palette_id":asm.get("palette_id")}
         if not commit:
             return {**out, "preview": True, "scene_state": q["scene_state"]}
         self._renumber(q)
@@ -138,13 +145,15 @@ class ReferenceMixin:
             return {"ok":False,"not_placed":[],"issues":["배치할 가전을 먼저 선택해 주세요"]}
         if scope=="kitchen" and not zone_id and not wall_id:
             return {"ok":False,"requires_zone_selection":True,"issues":["설계할 주방 영역 한 개를 먼저 선택해 주세요"]}
+        if ref.detailPreferences.end_panel=="waterfall" and planning_options.get("island_shapes") is None:
+            planning_options["island_shapes"]=["waterfall"]  # 사진의 석재 측판 → 기존 워터폴 섬 모양 (고객이 고른 모양이 있으면 그것)
         plans = self.assembly_plans(pid,scope,wall_id,skus,clear=clear,zone_id=zone_id,wall_range_mm=wall_range_mm,
                                     reference_id=ref.referenceId,reference_analysis=analysis,**planning_options)
         chosen,fit = style_ref.match(ref,plans["candidates"])
         if plans.get("not_placed") or not chosen:
             return {"ok":False,"reference":style_ref.describe(ref),"not_placed":plans.get("not_placed",[]),
                     "issues":[plans.get("note") or "선택한 가전과 설치 조건을 모두 유지하는 배치가 없어요"],
-                    "excluded":plans.get("excluded",[])}
+                    "excluded":plans.get("excluded",[]),"preset":style_ref.preset_report(ref,[],self._category_of())}
         result = self.assembly_apply_candidate(pid,chosen["spec"],chosen["apps"],commit=commit)
         if not result.get("ok",True):
             return result
@@ -153,7 +162,8 @@ class ReferenceMixin:
                "fit":fit,"report":report,"reference_result":report,"spec":chosen["spec"],"apps":chosen["apps"],
                "score":chosen["score"],"assessment":chosen.get("assessment"),"zone_id":zone_id,
                "conditions_revision":revision,"reference_revision":style_ref.fingerprint(ref),
-               "furniture":chosen.get("furniture",[]),"composition":chosen.get("composition",[])}
+               "furniture":chosen.get("furniture",[]),"composition":chosen.get("composition",[]),
+               "preset":copy.deepcopy(report.get("preset"))}
         if commit:
             result["assembly_result"] = {**result.get("assembly_result",{}),**out}
             return result
