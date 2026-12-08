@@ -8,7 +8,7 @@
     "prompt_version": "manual-2026-12-08",
     "model": null,
     "image": "/img/kitchen-references/ref_k06_white_smoked_oak.webp",
-    "sha256": "29101264041cad112f4ffafcc64219ea86c5f76d9a5c075240d350b3453d13a6",
+    "sha256": "11b2f135c1b486cb14f283f215fad7b44e7a5131bf35e8d6102fc7f41bdc6098",
     "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
     "photo_sha256": ["06493ae0fc0bceb7497ffe054df9073f22d3ca749830d3c6cebd7b766d474a7e"],
     "photo_ids": [
@@ -72,12 +72,12 @@
     "lower_kind": "matte",
     "tall_kind": "matte",
     "counter_kind": "stone",
-    "island": "#7b6f62",
+    "island": "#4b3b2d",
     "island_kind": "wood"
   },
   "colorPalette": [
     "#f3efe7",
-    "#7b6f62",
+    "#4b3b2d",
     "#eeede9"
   ],
   "finishPreferences": {

@@ -65,12 +65,29 @@ def _veins(rng, a: int, b: int, warp: float, width: float, fade: float) -> np.nd
 
 
 def marble(base: str, vein: str, rng) -> np.ndarray:
-    """흰 바탕에 비스듬히 흐르는 결: 굵은 결 한두 줄(옅은 번짐 포함) + 다른 각도의 가는 결 + 옅은 구름."""
-    v = np.clip(.8 * _veins(rng, 1, 1, 1.5, .006, 1.0) + .45 * _veins(rng, 2, 1, 2.0, .002, 1.2)
-                + .25 * _veins(rng, 3, 2, 2.6, .0008, 1.4), 0, 1)
+    """흰 바탕에 한쪽(비스듬히)으로 길게 흐르는 결 + 결 방향으로 번진 옅은 회색 띠 + 옅은 구름.
+    휨(warp)을 작게 둔다: 크면 결이 고리·소용돌이로 말려 사진(K1 아일랜드)의 길게 흐르는 결과 달라진다."""
+    v = np.clip(.85 * _veins(rng, 1, 1, .55, .004, .9) + .45 * _veins(rng, 2, 1, .7, .0013, 1.1)
+                + .22 * _veins(rng, 3, 2, .9, .0005, 1.3), 0, 1)
+    wash = np.clip(_aniso(rng, 240, 60, -45), 0, 1) ** 1.5 * .22   # (1, 1) 결과 같은 방향
     cloud = .03 * _noise(rng, 140)
     b, c = _rgb(base), _rgb(vein)
-    return np.clip(b[None, None] * (1 + cloud[..., None]) * (1 - v[..., None]) + c[None, None] * v[..., None], 0, 1)
+    t = np.clip(v + wash * (1 - v), 0, 1)
+    return np.clip(b[None, None] * (1 + cloud[..., None]) * (1 - t[..., None]) + c[None, None] * t[..., None], 0, 1)
+
+
+def marble_bold(base: str, vein: str, rng) -> np.ndarray:
+    """굵은 결 대리석 (vein_style bold): 가장자리가 또렷한 굵은 결 + 결 둘레에 모인 짙은 얼룩 + 가는 결가지.
+    사진(K2 상판)처럼 검은 결이 빽빽하다. 가는 결 대리석(marble)은 그대로 둔다."""
+    main = np.clip((_veins(rng, 1, 1, .8, .05, .5) - .3) * 2.2, 0, 1)
+    v = np.clip(main + .9 * _veins(rng, 2, 1, 1.0, .012, .8)
+                + .7 * _veins(rng, 3, 2, 1.2, .004, 1.0) + .5 * _veins(rng, 5, 3, 1.4, .0012, 1.2), 0, 1)
+    near = np.clip(_veins(rng, 1, 1, .8, .45, .4) * 1.5, 0, 1)
+    patch = np.clip((_fbm(rng, (150, 55, 20, 7), (1, .6, .35, .2)) * near + .02) * 6, 0, 1)
+    t = np.clip(np.maximum(v, patch), 0, 1)
+    b, c = _rgb(base), _rgb(vein)
+    cloud = .03 * _noise(rng, 140)
+    return np.clip(b[None, None] * (1 + cloud[..., None]) * (1 - t[..., None]) + c[None, None] * t[..., None], 0, 1)
 
 
 def wood(base: str, rng, horizontal: bool) -> np.ndarray:
@@ -108,7 +125,8 @@ def texture_for(f: dict, seed: int) -> np.ndarray | None:
     rng = np.random.default_rng(seed)
     kind = f.get("kind")
     if kind == "stone_veined":
-        return marble(f["hex"], f.get("vein_hex") or "#8E8984", rng)
+        draw = marble_bold if f.get("vein_style") == "bold" else marble
+        return draw(f["hex"], f.get("vein_hex") or "#8E8984", rng)
     if kind == "wood":
         return wood(f["hex"], rng, f.get("grain") == "h")
     if kind == "travertine":

@@ -8,7 +8,7 @@
     "prompt_version": "manual-2026-12-08",
     "model": null,
     "image": "/img/kitchen-references/ref_k02_greige_wenge.webp",
-    "sha256": "4f84023168b8e830fcaa50ba4bbd893828a21deb7af850a47cd9fb80f44b2bba",
+    "sha256": "354e604e00f8d8d06ad16f5b4c5f35c8741f9e0d42228263917e1dd3c42b1c07",
     "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
     "photo_sha256": ["062e4fd07c844858bf9ec6eb499c741e19696d240c6f64e2c857ba14aea712ba"],
     "photo_ids": [
@@ -64,9 +64,9 @@
     "corner_joined": null
   },
   "materialPreferences": {
-    "upper": "#cfc6b8",
-    "lower": "#cfc6b8",
-    "tall": "#cfc6b8",
+    "upper": "#8a8074",
+    "lower": "#8a8074",
+    "tall": "#8a8074",
     "counter": "#dcd6d0",
     "backsplash": "#2b261e",
     "floor": null,
@@ -78,7 +78,7 @@
     "island_kind": "wood"
   },
   "colorPalette": [
-    "#cfc6b8",
+    "#8a8074",
     "#3b3027",
     "#dcd6d0"
   ],

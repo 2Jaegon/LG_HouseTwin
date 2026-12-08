@@ -37,9 +37,9 @@
       "label": "그레이지 벽장 + 웬지 아일랜드 + 짙은 결 대리석",
       "photo_ids": [3],
       "groups": {
-        "upper": {"front": "greige_matte", "body": "greige_matte", "handle": "push"},
-        "lower": {"front": "greige_matte", "body": "greige_matte", "handle": "push"},
-        "tall": {"front": "greige_matte", "body": "greige_matte", "handle": "push"},
+        "upper": {"front": "taupe_greige_matte", "body": "taupe_greige_matte", "handle": "push"},
+        "lower": {"front": "taupe_greige_matte", "body": "taupe_greige_matte", "handle": "push"},
+        "tall": {"front": "taupe_greige_matte", "body": "taupe_greige_matte", "handle": "push"},
         "island": {"front": "wenge_dark", "body": "wenge_dark", "handle": "groove_black"},
         "counter": {"top": "marble_darkvein"},
         "island_counter": {"top": "marble_darkvein"}
@@ -124,7 +124,7 @@
       "label": "스모크 오크 키큰장 + 트래버틴 상판·측판",
       "photo_ids": [7],
       "groups": {
-        "upper": {"front": "smoked_oak", "body": "smoked_oak", "handle": "black"},
+        "upper": {"front": "smoked_oak", "body": "smoked_oak", "handle": "push"},
         "lower": {"front": "smoked_oak", "body": "smoked_oak", "handle": "push"},
         "tall": {"front": "smoked_oak", "body": "smoked_oak", "handle": "black"},
         "island": {"front": "smoked_oak", "body": "smoked_oak", "handle": "push"},
@@ -157,7 +157,7 @@
         "upper": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
         "lower": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
         "tall": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "groove_alu"},
-        "island": {"front": "smoked_oak", "body": "smoked_oak", "handle": "groove_black"},
+        "island": {"front": "smoked_oak_dark", "body": "smoked_oak_dark", "handle": "groove_black"},
         "counter": {"top": "stone_white"},
         "island_counter": {"top": "stone_white"}
       },

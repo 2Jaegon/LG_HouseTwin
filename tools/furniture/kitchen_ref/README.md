@@ -53,6 +53,30 @@ blender -b --factory-startup --python tools/furniture/kitchen_ref/bl_render.py -
 - 배경은 투명이다. 바닥은 렌더 전용 회색 판이고, 벽장에는 바닥을 깔지 않는다.
 - 사진 각도: 모듈 기록에 `photo_view {az, el, lens}`가 있으면 그 값을 쓴다. 없으면 눈높이 사선(계획 추정)을 쓴다.
 - 렌더는 검수용이다. 점수는 사진 크롭·같은 각도 렌더·중립 컷을 나란히 놓고 외형·재질을 따로 매긴다 (평균 내지 않음).
+- `--lineup`: 주방(레퍼런스)마다 그 마감 조합을 입힌 모듈을 한 줄로 세운 렌더 → `lineups/<ref_id>.png`. `gallery.py`가 이것으로 웹 카드 그림(webp)과 레퍼런스 JSON의 sha를 바꾼다.
+- `--review`: 주방마다 마감 조합을 입힌 모듈을 사진 각도·정면으로 렌더 → `review/renders/<ref_id>/<module_id>_{photo,front}.png`. `--only <ref_id> …`로 일부만.
+
+## 비교 시트·점수 (`review.py`, `scores.json`)
+
+```
+blender -b --factory-startup --python tools/furniture/kitchen_ref/bl_render.py -- --out <out> --review
+uv run python tools/furniture/kitchen_ref/review.py --out <out> --refs <사진 폴더> [--only <ref_id> …]
+```
+
+- 시트 한 장 = 주방 하나. 줄마다 사진 크롭 · 같은 각도 렌더(마감 조합 적용) · 중립 정면 컷. 모듈이 없는 크롭은 "마감만"·"코너 프리셋"·"보류"로 적는다.
+- 시트에는 사진 크롭이 들어 있어 `<out>/review/`에만 두고 저장소·패키지에 넣지 않는다.
+- `scores.json`: 마감 조합마다 외형(appearance)·재질(material) 점수와 이유, 비교한 크롭(`compared`), 판단하지 못한 것(`not_judgeable`). 평균·합계는 두지 않는다. 둘 다 각각 70 이상이어야 하고(테스트), 목표는 80이다. 80 미만은 이유에 적는다.
+- 사진 픽셀은 조명·그림자·화이트밸런스가 든 값이라 원색으로 보지 않는다. 같은 사진 안 상대 밝기로만 판단한다.
+
+## 패키지 (`package.py`)
+
+```
+uv run python tools/furniture/kitchen_ref/package.py --out <out> [--dest <폴더>] [--date 20261208]
+```
+
+- 웹 ZIP `HouseTwin-kitchen-ref-web-<날짜>.zip`: GLB, 썸네일·줄 세우기 PNG, 편집기 검수 화면, `qa-glb.json`·`qa-editor.json`, `catalog/`(마감 조합·마감 추가분·모듈·레퍼런스 JSON), README.
+- 원본 ZIP `HouseTwin-kitchen-ref-source-<날짜>.zip`: 이 폴더 도구·사진 매핑표(`photo_map.json`, 픽셀 없음), Fusion 애드인, .blend, 텍스처.
+- 사진(`refs/`, `.webp`), 비교 시트(`review/`), 개발용 뷰어는 넣지 않는다. 사진 매핑표의 sha256과 같은 파일이 섞이면 멈춘다.
 
 ## 웹 로더 확인
 
