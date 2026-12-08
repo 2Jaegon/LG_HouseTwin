@@ -18,8 +18,8 @@ const issueMessage = (r, fallback) => {
 export function combosHtml(st, { nameOf = (s) => s, priceOf = () => null, benefitOf = () => null, benefitMeta = null } = {}) {
   const head = `<div class="hc-head"><h3>우리 집 추천 조합</h3><button class="ghost small" data-hc-run ${st.busy ? "disabled" : ""}>${st.list ? "다시 만들기" : "추천 받기"}</button></div>`;
   const ex = (st.excluded || []).length ? `<details class="hc-ex"><summary>이 집에서 뺀 레이아웃 ${st.excluded.length}개</summary><ul>${st.excluded.map((x) => `<li><b>${esc(x.layout_ko)}</b> ${esc(x.why)}</li>`).join("")}</ul></details>` : "";
-  if (st.busy) return `<section class="dsec hc">${head}<p class="hint-sm">이 집 벽·창·문에 맞는 조합을 만들고 있어요…</p></section>`;
-  if (st.error) return `<section class="dsec hc">${head}<p class="hint-sm">${esc(st.error)}</p></section>`;
+  if (st.busy) return `<section class="dsec hc">${head}<p class="hint-sm">이 집 벽·창·문에 맞는 조합을 만들고 있어요…</p>${refsHtml(st)}</section>`;
+  if (st.error) return `<section class="dsec hc">${head}<p class="hint-sm">${esc(st.error)}</p>${refsHtml(st)}</section>`;
   if (!st.list) return `<section class="dsec hc">${head}<p class="hint-sm">빈 공간에서 하나씩 놓지 않아도 돼요. 이 집 구조에 맞춘 빌트인 조합을 바로 보여 드려요.</p>${refsHtml(st)}</section>`;
   if (!st.list.length) return `<section class="dsec hc">${head}<p class="hint-sm">${esc(st.note || "이 집에서는 자동으로 만들 수 있는 조합이 없었어요. 벽 길이를 실측하거나 벽면 맞춤가구로 직접 만들어 주세요.")}</p>${ex}${refsHtml(st)}</section>`;
   const cards = st.list.map((c) => {
@@ -82,7 +82,7 @@ export function mountHomeCombos(box, ctx, st) {
   };
   const selectReference = async id => {
     if(st.referenceApplying)return;
-    const seq=advance();restore();st.reference_id=id;st.refBusy=!!id;st.busy=false;
+    const seq=advance();restore();st.reference_id=id;st.refBusy=!!id;st.busy=false;st.error=null;
     if(!id){draw();return;}
     const selection=referenceSelection(currentContext()), context=fingerprint();
     const request={reference_id:id,...selection};draw();
