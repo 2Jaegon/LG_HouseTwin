@@ -112,11 +112,17 @@ _HANDLE_SET_BACK = {"sink", "drawer", "base", "corner", "island_storage", "cookt
 _NO_HANDLE = {"dishwasher", "counter", "filler", "end_panel"}
 
 
+def handle_protrudes(cab: dict) -> bool:
+    """손잡이가 문 앞면 밖으로 나오는지. 푸시(손잡이 없음)와 홈 손잡이(groove_*)는 나오지 않는다."""
+    h = (cab.get("finish") or {}).get("handle")
+    return h != "push" and not str(h or "").startswith("groove_")
+
+
 def envelope_mm(cab: dict) -> dict:
     """장 본체(outer_mm) 밖으로 나온 만큼: front = 손잡이, top = 천장 마감판·수전 (mm). 겹침·통로 검사가 쓴다 (⑥ Q1)."""
     kind, parts = cab.get("kind"), cab.get("parts") or {}
     front = 0
-    if kind not in _NO_HANDLE and (cab.get("finish") or {}).get("handle") != "push":
+    if kind not in _NO_HANDLE and handle_protrudes(cab):
         front = HANDLE_OUT_MM - (COUNTER_OVERHANG_MM if kind in _HANDLE_SET_BACK else 0)
     if kind == "island_storage" or parts.get("island") or cab.get("island"):
         top = 0

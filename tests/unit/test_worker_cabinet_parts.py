@@ -27,6 +27,13 @@ CASES += [
     ("one-drawer", normalize({"kind": "drawer", "parts": {"drawers": 1}})),
     ("no-bowl", normalize({"kind": "sink", "parts": {"bowl": False}})),
     ("cutout", normalize({"kind": "cooktop_base", "parts": {"cutout_w": 560, "cutout_d": 490}})),
+    # 홈 손잡이 (주방 사진 레퍼런스): 앞판을 줄이고 들어간 프로파일
+    ("groove-drawer3", normalize({**preset_cfg("base_drawer3"), "finish": {"handle": "groove_alu"}})),
+    ("groove-door-900", normalize({**preset_cfg("base_door"), "outer_mm": {"w": 900, "h": 910, "d": 600}, "finish": {"handle": "groove_brass"}})),
+    ("groove-tall", normalize({**preset_cfg("tall_pantry"), "finish": {"handle": "groove_bronze"}})),
+    ("groove-sink", normalize({**preset_cfg("sink_800"), "finish": {"handle": "groove_oak"}})),
+    ("groove-wall", normalize({**preset_cfg("wall_door"), "finish": {"handle": "groove_black"}})),
+    ("groove-legacy-drawer", normalize({"kind": "drawer", "finish": {"handle": "groove_alu"}})),
     ("counter-holes", {"kind": "counter", "outer_mm": {"w": 2000, "h": 30, "d": 650},
                         "parts": {"holes": [[-400, -200, 100, 200], [-100, -250, 400, 240], [500, 400, 550, 500]]}}),
 ]
