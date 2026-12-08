@@ -79,7 +79,7 @@ class HomeMixin:
         h = p["scene_state"].get("home") or {"pending": False}
         prof = _blank_profile()
         got = h.get("profile") or {}
-        for k in ("people", "remodel", "planned"):
+        for k in ("people", "remodel", "planned", "area_m2"):
             if k in got:
                 prof[k] = got[k]
         for s in SPACES:
@@ -163,6 +163,11 @@ class HomeMixin:
         p = self.get_project(pid)
         h = self._home(p)
         prof = _blank_profile()
+        if "area_m2" in body or "area_m2" in h["profile"]:
+            area = body.get("area_m2") if "area_m2" in body else h["profile"].get("area_m2")
+            if area is not None and (isinstance(area,bool) or not isinstance(area,(int,float)) or not math.isfinite(area) or not 0 < area <= 2000):
+                raise self._bad("집 전용면적은 0보다 큰 2000㎡ 이하 숫자로 입력해 주세요")
+            prof["area_m2"] = area
         prof["people"] = body.get("people") or "unknown"
         prof["remodel"] = body.get("remodel") or "unknown"
         if prof["people"] not in PEOPLE or prof["remodel"] not in REMODEL:

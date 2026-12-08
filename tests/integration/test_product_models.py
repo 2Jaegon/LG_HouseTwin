@@ -1,6 +1,6 @@
 """제품 3D 모델(apps/web/models/products/*.glb)이 카탈로그 치수와 맞는지 확인한다.
 
-지금 화면은 전달받은 모델 묶음(LG-WEB-DEVELOPER-01, 485 SKU)만 쓴다. tools/catalog/import_lg_handoff.mjs가 제품군별 파일로 줄여 담는다.
+지금 화면은 판매 확인된 전달본 474 SKU를 쓴다. 기존 묶음과 2026-12-07 첨부 80개를 정규 SKU로 연결한다.
 치수는 카탈로그(LGE.COM) 값이고, 세부 모양과 색은 사진을 보고 맞춘 화면용 표현이다.
 """
 import json
@@ -72,6 +72,7 @@ def bbox_mm(gltf: dict) -> dict:
 LINEUP = json.loads((ROOT / "data/catalog/lineup.json").read_text(encoding="utf-8"))["models"]
 SHOWN = [p for p in CATALOG if p["sku"] in LINEUP]  # 화면에 내놓는 모델. 직접 만든 모델은 archive/own-models-2026-11-24에 따로 둔다
 MAX_TOTAL_MB = 210  # 묶음 원본은 1.5 GB다. 저장소에는 줄인 것만 둔다. 문 열리는 냉장고 27개(약 55 MB)·식기세척기 21개(약 22 MB)·김치냉장고 20개(약 33 MB)·광파오븐 14개(약 27 MB)는 부품을 합치지 않아 크다
+MAX_UPLOADED_MB = 10  # 첨부 80 SKU/50 GLB를 형상·색상·재질 축소 없이 추가한 별도 예산
 
 
 @pytest.fixture(scope="module")
@@ -93,7 +94,16 @@ def test_index_lists_exactly_the_lineup(index):
     used = {e["file"] for e in index["models"].values()} | {c["file"] for c in companions().values()}
     assert {f.name for f in MODELS.glob("*.glb")} == used
     assert all(e["layout"] == "handoff" for e in index["models"].values())
-    assert sum(f.stat().st_size for f in MODELS.glob("*.glb")) < MAX_TOTAL_MB * 1e6
+    manifest = json.loads((ROOT / "data/models/uploaded-appliances-2026-12-07.json").read_text(encoding="utf-8"))
+    added = {f["output_file"] for f in manifest["files"]}
+    total = sum(f.stat().st_size for f in MODELS.glob("*.glb"))
+    incoming = sum((MODELS / f).stat().st_size for f in added)
+    assert total - incoming < MAX_TOTAL_MB * 1e6
+    assert incoming < MAX_UPLOADED_MB * 1e6
+    assert total < (MAX_TOTAL_MB + MAX_UPLOADED_MB) * 1e6
+    assert incoming == manifest["budget"]["new_files_bytes"]
+    assert total - incoming == manifest["budget"]["retained_bytes"]
+    assert total == manifest["budget"]["active_bytes"]
 
 
 def test_lineup_is_only_what_lge_sells_now():
@@ -146,8 +156,19 @@ def test_handoff_models_keep_their_datum_and_colour():
     models = handoff()
     assert set(models) == set(LINEUP)
     by_sku = {p["sku"]: p for p in CATALOG}
-    noted = [s for s, info in models.items() if "size_note" in info]
+    noted = [s for s, info in models.items() if "size_note" in info and not info.get("model_review")]
     assert len(noted) <= 10, noted
+    reviewed = {s: info for s, info in models.items() if info.get("model_review")}
+    assert len(reviewed) == 14
+    for sku, info in reviewed.items():
+        review = info["model_review"]
+        assert info["size_note"] and review["state"] == "check"
+        assert review["source_url"] == by_sku[sku]["source_url"]
+        assert review["official_dims_mm"] == by_sku[sku]["product_dims_mm"]
+        assert len(review["raw_sha256"]) == 64
+        for axis in ("w", "h", "d"):
+            assert review["delta_mm"][axis] == pytest.approx(review["model_bbox_mm"][axis] - review["official_dims_mm"][axis], abs=.01)
+        assert max(abs(v) for v in review["delta_mm"].values()) > 10
     for sku, info in models.items():
         names = {m["name"] for m in read_glb(MODELS / json.loads((MODELS / "index.json").read_text(encoding="utf-8"))["models"][sku]["file"])["materials"]}
         assert not names & {"finish", "glass"}, f"{sku}: 화면이 덧칠하는 재질 이름과 겹친다"

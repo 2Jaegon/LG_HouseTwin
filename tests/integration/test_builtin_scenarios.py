@@ -69,10 +69,16 @@ def test_A_narrow_straight_pick_and_swap_fridge(env):
 def test_B_l_shape_ceiling_pantry_to_glass_colour_keeps_counter_and_corner(env):
     c, home = env
     pid = home("mid")
-    r = c.post(f"/api/projects/{pid}/assembly/candidates", json={}).json()
-    lspec = next(x["spec"] for x in r["candidates"] if x["layout"] == "l")
-    res = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": {**lspec, "pantry": True}})
+    svc = main.app.dependency_overrides[main.get_service]()
+    candidates, _, _ = svc._all_candidates(svc.get_room(pid), svc.get_project(pid), svc._asm_default_apps())
+    # 가구 편집 시나리오는 순위와 별개로, 실제 생성·판정된 팬트리 L형을 고른다.
+    # 첫 L형에 pantry=True를 덧붙이면 짧은 벽에 464mm가 부족한 다른 설계가 된다.
+    options = [x for x in candidates if x["layout"] == "l" and x["spec"].get("pantry") and not x["blocking"]]
+    assert options, [{"spec": x["spec"], "blocking": x["blocking"]} for x in candidates if x["layout"] == "l"]
+    lspec = options[0]["spec"]
+    res = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": lspec})
     assert res.status_code == 200, res.text
+    assert res.json().get("assembly_result", res.json())["ok"], res.text
     # 편집기에서 '천장 2,400 mm가 맞아요'를 누르고 저장 (고객 순서 그대로): 설계안 상부장이 천장까지 다시 맞춰진다
     a0 = asm(c, pid)
     run0 = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["cab_runs"] if x["run_id"] == a0["runs"][0]["run_id"])
@@ -114,6 +120,22 @@ def test_B_l_shape_ceiling_pantry_to_glass_colour_keeps_counter_and_corner(env):
     assert fridge_run["fill_spec"]["corner"]  # 냉장고 벽 줄은 코너까지 (틈막이판·측면 마감 없이)
 
 
+def test_B_short_l_pantry_is_rejected_without_saving(env):
+    c, home = env
+    pid = home("mid")
+    svc = main.app.dependency_overrides[main.get_service]()
+    specs = svc._layout_specs(svc.get_room(pid), svc.get_project(pid))
+    short = next(s for s in specs if s["layout"] == "l" and s.get("pantry")
+                 and s["walls"][0]["wall_id"] == "w3" and s["walls"][1]["wall_id"] == "w2")
+    before = c.get(f"/api/projects/{pid}").json()["scene_state"]
+    response = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": short})
+    assert response.status_code == 200
+    out = response.json()
+    assert out["ok"] is False
+    assert any(i["code"] == "no_room" and "mm" in i["label"] for i in out["issues"])
+    assert c.get(f"/api/projects/{pid}").json()["scene_state"] == before
+
+
 def test_C_island_reference_on_narrow_home(env):
     c, home = env
     pid = home("narrow")
@@ -122,7 +144,14 @@ def test_C_island_reference_on_narrow_home(env):
     rep = r["report"]
     assert any(x.startswith("아일랜드") for x in rep["excluded"])
     assert any("레이아웃" in x for x in rep["changed"])
-    assert any("천장까지" in x for x in rep["applied"]) and any("키큰장 블록" in x for x in rep["applied"])
+    assert any("천장까지" in x and "시안" in x for x in rep["applied"])
+    # 좁은 방에서 오븐장을 뺀 뒤 냉장고장 하나만 남는 경우를 블록 적용으로 주장하지 않는다.
+    from recommender.cabinet import KINDS
+    tall=[p['cab']['kind'] for p in r['scene_state']['placements'] if p.get('cab')
+          and KINDS[p['cab']['kind']].get('band')=='tall']
+    assert tall==['fridge'],tall
+    assert not any("키큰장 블록" in x for x in rep["applied"])
+    assert any("키큰장 블록" in x for x in rep["changed"])
     assert r["finish"]["front"].endswith("_matte")
     assert not r["scene_state"]["kitchen_assembly"].get("island")
 
@@ -164,14 +193,16 @@ def test_E_edit_then_preview_other_then_reload(env):
     c, home = env
     pid = home("wide")
     r = c.post(f"/api/projects/{pid}/assembly/candidates", json={}).json()
-    assert c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": r["candidates"][0]["spec"]}).status_code == 200
+    chosen = _mod.editable_candidate(r["candidates"])
+    assert c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": chosen["spec"]}).status_code == 200
     run = max(asm(c, pid)["runs"], key=lambda x: sum(1 for cb in x["cabinets"] if cb["variable"] and cb["tier"] == "base"))
     v = next(cb for cb in base_row(run) if cb["variable"])
     want = v["w"] - 100 if v["w"] - 100 >= v["min_w"] else v["w"] + 100
     assert c.post(f"/api/projects/{pid}/assembly/module", json={"run_id": run["run_id"], "placement_id": v["placement_id"],
                                                                "action": "resize", "w": want}).status_code == 200
     saved = c.get(f"/api/projects/{pid}").json()["scene_state"]
-    pv = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": r["candidates"][1]["spec"]}).json()
+    other = next(cand for cand in r["candidates"] if cand["id"] != chosen["id"])
+    pv = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": other["spec"]}).json()
     assert pv["ok"]
     assert c.get(f"/api/projects/{pid}").json()["scene_state"] == saved  # 미리보기는 저장된 수정을 건드리지 않는다
     r2 = next(x for x in asm(c, pid)["runs"] if x["run_id"] == run["run_id"])

@@ -13,17 +13,17 @@
    "note": null
   },
   "BEI3ANHLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3AN-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3AN-E:인덕션",
    "handoff_sku": "BEI3ANHLE.AKOR",
    "note": null
   },
   "BEI3ANBLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3AN-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3AN-E:인덕션",
    "handoff_sku": "BEI3ANBLE.AKOR",
    "note": null
   },
   "BEI3ANPLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3AN-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3AN-E:인덕션",
    "handoff_sku": "BEI3ANPLE.AKOR",
    "note": null
   },
@@ -123,17 +123,17 @@
    "note": null
   },
   "BEI3HKHLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3HK-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3HK-E:인덕션",
    "handoff_sku": "BEI3HKHLE.AKOR",
    "note": null
   },
   "BEI3HKBLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3HK-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3HK-E:인덕션",
    "handoff_sku": "BEI3HKBLE.AKOR",
    "note": null
   },
   "BEI3HKSLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3HK-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3HK-E:인덕션",
    "handoff_sku": "BEI3HKSLE.AKOR",
    "note": null
   },
@@ -153,12 +153,12 @@
    "note": null
   },
   "BEI3HRBLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3QH-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3QH-E:인덕션",
    "handoff_sku": "BEI3HRBLE.AKOR",
    "note": null
   },
   "BEI3HSBLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3QH-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3QH-E:인덕션",
    "handoff_sku": "BEI3HSBLE.AKOR",
    "note": null
   },
@@ -308,27 +308,27 @@
    "note": null
   },
   "BEI3QKBLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3QK-OE",
+   "family_id": "uploaded-20261207:cooktop:BEI3QK-OE:인덕션",
    "handoff_sku": "BEI3QKBLOE.AKOR",
    "note": null
   },
   "BEF3AMB4E": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEF3AMB4-E",
+   "family_id": "uploaded-20261207:cooktop:BEF3AMB4-E:인덕션",
    "handoff_sku": "BEF3AMB4E.AKOR",
    "note": null
   },
   "BEF3ASMLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEF3ASML-E",
+   "family_id": "uploaded-20261207:cooktop:BEF3ASML-E:인덕션",
    "handoff_sku": "BEF3ASMLE.AKOR",
    "note": null
   },
   "WU523AWB": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:WU523-reuse-r1",
+   "family_id": "uploaded-20261207:water_purifier:BUILTIN-WU523-body:냉온정수기",
    "handoff_sku": "WU523AWB.AKOR",
    "note": null
   },
   "WU523ACB": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:WU523-reuse-r1",
+   "family_id": "uploaded-20261207:water_purifier:BUILTIN-WU523-body:냉온정수기",
    "handoff_sku": "WU523ACB.AKOR",
    "note": null
   },
@@ -448,9 +448,9 @@
    "note": null
   },
   "65QNED65BBA": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:65QNED65BBA-reuse-r1",
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-65-stand:QNED",
    "handoff_sku": "65QNED65BBS.AKRG",
-   "note": null
+   "note": "판매 코드 65QNED65BBS"
   },
   "OLED77B6BNA": {
    "family_id": "handoffs/LG-team-reuse-20261124-r1:OLED77B6BNA-reuse-r1",
@@ -468,17 +468,17 @@
    "note": null
   },
   "AS305DWWL": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:AS305DWWL-reuse-r1",
+   "family_id": "uploaded-20261207:air_purifier:PLUS-2T-floor:360˚ 공기청정기",
    "handoff_sku": "AS305DWWL.AKOR",
    "note": null
   },
   "AS356NSMA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b20:AS356NSMA-reuse-r1",
+   "family_id": "uploaded-20261207:air_purifier:OBJET-M-2T-floor:360˚ 공기청정기",
    "handoff_sku": "AS356NSMA.AKOR",
    "note": null
   },
   "AS186HWWL": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:AS186HWWL-reuse-r1",
+   "family_id": "uploaded-20261207:air_purifier:HIT-360-floor:360˚ 공기청정기",
    "handoff_sku": "AS186HWWL.AKOR",
    "note": null
   },
@@ -508,7 +508,7 @@
    "note": null
   },
   "BEI3AMB4E": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3AMB4-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3AMB4-E:인덕션",
    "handoff_sku": "BEI3AMB4E.AKOR",
    "note": null
   },
@@ -563,7 +563,7 @@
    "note": null
   },
   "BEI3AMBLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3AMBL-OE",
+   "family_id": "uploaded-20261207:cooktop:BEI3AMBL-OE:인덕션",
    "handoff_sku": "BEI3AMBLOE.AKOR",
    "note": null
   },
@@ -598,7 +598,7 @@
    "note": null
   },
   "BEI3QKHLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3QK-OE",
+   "family_id": "uploaded-20261207:cooktop:BEI3QK-OE:인덕션",
    "handoff_sku": "BEI3QKHLOE.AKOR",
    "note": null
   },
@@ -623,7 +623,7 @@
    "note": null
   },
   "BEI3ASMLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3ASML-OE",
+   "family_id": "uploaded-20261207:cooktop:BEI3ASML-OE:인덕션",
    "handoff_sku": "BEI3ASMLOE.AKOR",
    "note": null
   },
@@ -658,7 +658,7 @@
    "note": null
   },
   "BEF3ANHLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEF3ANHL-E",
+   "family_id": "uploaded-20261207:cooktop:BEF3ANHL-E:인덕션",
    "handoff_sku": "BEF3ANHLE.AKOR",
    "note": null
   },
@@ -698,22 +698,22 @@
    "note": null
   },
   "AS186HWWA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b24:AS186-A-b24",
+   "family_id": "uploaded-20261207:air_purifier:HIT-360-floor:360˚ 공기청정기",
    "handoff_sku": "AS186HWWA.AKOR",
    "note": null
   },
   "AS305DWWA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b24:AS305-A-b24",
+   "family_id": "uploaded-20261207:air_purifier:PLUS-2T-floor:360˚ 공기청정기",
    "handoff_sku": "AS305DWWA.AKOR",
    "note": null
   },
   "BEF3ANHLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEF3ANHL-E",
+   "family_id": "uploaded-20261207:cooktop:BEF3ANHL-E:인덕션",
    "handoff_sku": "BEF3ANHLOE.AKOR",
    "note": null
   },
   "BEF3ASMLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEF3ASML-E",
+   "family_id": "uploaded-20261207:cooktop:BEF3ASML-E:인덕션",
    "handoff_sku": "BEF3ASMLOE.AKOR",
    "note": null
   },
@@ -738,22 +738,22 @@
    "note": null
   },
   "AS156HWWC": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b25:AS156-b25",
+   "family_id": "uploaded-20261207:air_purifier:HIT-360-floor:360˚ 공기청정기",
    "handoff_sku": "AS156HWWC.AKOR",
    "note": null
   },
   "AS156HWWL": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b25:AS156-b25",
+   "family_id": "uploaded-20261207:air_purifier:HIT-360-floor:360˚ 공기청정기",
    "handoff_sku": "AS156HWWL.AKOR",
    "note": null
   },
   "BEI3QEBLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3QH-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3QH-E:인덕션",
    "handoff_sku": "BEI3QEBLOE.AKOR",
    "note": null
   },
   "BEI3QMBLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3QH-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3QH-E:인덕션",
    "handoff_sku": "BEI3QMBLOE.AKOR",
    "note": null
   },
@@ -958,7 +958,7 @@
    "note": null
   },
   "AS195DWWA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b30:AS185-195-b30",
+   "family_id": "uploaded-20261207:air_purifier:PLUS-1T-floor:360˚ 공기청정기",
    "handoff_sku": "AS195DWWA.AKOR",
    "note": null
   },
@@ -993,7 +993,7 @@
    "note": null
   },
   "AS235DWSA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b31:AS235-285-b31",
+   "family_id": "uploaded-20261207:air_purifier:PLUS-2T-floor:360˚ 공기청정기",
    "handoff_sku": "AS235DWSA.AKOR",
    "note": null
   },
@@ -1013,22 +1013,22 @@
    "note": null
   },
   "AS185LGAA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b32:WallFit-LG-b32",
+   "family_id": "uploaded-20261207:air_purifier:WALLFIT-S-slat-stand:스탠드 공기청정기",
    "handoff_sku": "AS185LGAA.AKOR",
    "note": null
   },
   "AS186LSAA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b32:WallFit-LS-b32",
+   "family_id": "uploaded-20261207:air_purifier:WALLFIT-S-perf-stand:스탠드 공기청정기",
    "handoff_sku": "AS186LSAA.AKOR",
    "note": null
   },
   "AS206NSHA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b32:AS206-b32",
+   "family_id": "uploaded-20261207:air_purifier:OBJET-M5-1T-floor:360˚ 공기청정기",
    "handoff_sku": "AS206NSHA.AKOR",
    "note": null
   },
   "AS356NSLL": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b32:AS356-LL-b32",
+   "family_id": "uploaded-20261207:air_purifier:OBJET-M-2T-floor:360˚ 공기청정기",
    "handoff_sku": "AS356NSLL.AKOR",
    "note": null
   },
@@ -1738,17 +1738,17 @@
    "note": null
   },
   "AS105GWJC": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b54:AS105-b54",
+   "family_id": "uploaded-20261207:air_purifier:AERO-HIT-floor:에어로시리즈",
    "handoff_sku": "AS105GWJC.AKOR",
    "note": null
   },
   "AS155GWDL": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b54:AS155-b54",
+   "family_id": "uploaded-20261207:air_purifier:AERO-BOOSTER-floor:에어로시리즈",
    "handoff_sku": "AS155GWDL.AKOR",
    "note": null
   },
   "AS076MWHC": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b55:AS076-b55",
+   "family_id": "uploaded-20261207:air_purifier:AERO-MINI-floor:에어로시리즈",
    "handoff_sku": "AS076MWHC.AKOR",
    "note": null
   },
@@ -1973,17 +1973,17 @@
    "note": null
   },
   "WU823AS": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b66:WU823",
+   "family_id": "uploaded-20261207:water_purifier:BUILTIN-DUAL-WU9X3-body:냉정수기",
    "handoff_sku": "WU823AS.AKOR",
    "note": null
   },
   "WU923ACB": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b66:WU923",
+   "family_id": "uploaded-20261207:water_purifier:BUILTIN-DUAL-WU9X3-body:냉온정수기",
    "handoff_sku": "WU923ACB.AKOR",
    "note": null
   },
   "WU923AS": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b66:WU923",
+   "family_id": "uploaded-20261207:water_purifier:BUILTIN-DUAL-WU9X3-body:냉온정수기",
    "handoff_sku": "WU923AS.AKOR",
    "note": null
   },
@@ -2181,6 +2181,196 @@
    "note": null,
    "family_id": "HouseTwin-LG-laundry-web-20261203:LW-FG24EN",
    "handoff_sku": "FG24EN.AKOR2"
+  },
+  "115QNED90BS": {
+   "family_id": "uploaded-20261207:tv:115QNED90-stand:mini LED",
+   "handoff_sku": "115QNED90BS.AKRQ",
+   "note": null
+  },
+  "115QNED90BW": {
+   "family_id": "uploaded-20261207:tv:115QNED90-wall:mini LED",
+   "handoff_sku": "115QNED90BW.AKRQ",
+   "note": null
+  },
+  "32LB650BENA": {
+   "family_id": "uploaded-20261207:tv:32LB650-stand:일반 LED",
+   "handoff_sku": "32LB650BES.AKRG",
+   "note": "판매 코드 32LB650BES"
+  },
+  "86MRGB83BEA": {
+   "family_id": "uploaded-20261207:tv:86MRGB83-stand:Mini RGB evo",
+   "handoff_sku": "86MRGB83BES.AKRG",
+   "note": "판매 코드 86MRGB83BES"
+  },
+  "86MRGB83BEW": {
+   "family_id": "uploaded-20261207:tv:86MRGB83-wall:Mini RGB",
+   "handoff_sku": "86MRGB83BEW.AKRG",
+   "note": null
+  },
+  "55NU850BENA": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-55-stand:NANO 4K UHD",
+   "handoff_sku": "55NU850BES.AKRG",
+   "note": "판매 코드 55NU850BES"
+  },
+  "65NU850BENA": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-65-stand:NANO 4K UHD",
+   "handoff_sku": "65NU850BES.AKRG",
+   "note": "판매 코드 65NU850BES"
+  },
+  "65QNED8MBEA": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-65-stand:QNED",
+   "handoff_sku": "65QNED8MBES.AKRG",
+   "note": "판매 코드 65QNED8MBES"
+  },
+  "65NU850BEW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-65-wall:LED",
+   "handoff_sku": "65NU850BEW.AKRG",
+   "note": null
+  },
+  "65QNED8MBEW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-65-wall:mini LED",
+   "handoff_sku": "65QNED8MBEW.AKRG",
+   "note": null
+  },
+  "85QNED8MBEA": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-85-stand:QNED",
+   "handoff_sku": "85QNED8MBES.AKRG",
+   "note": "판매 코드 85QNED8MBES"
+  },
+  "85NU850BEW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-85-wall:LED",
+   "handoff_sku": "85NU850BEW.AKRG",
+   "note": null
+  },
+  "85QNED8MBEW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-85-wall:mini LED",
+   "handoff_sku": "85QNED8MBEW.AKRG",
+   "note": null
+  },
+  "75NU850BENA": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-75-stand:NANO 4K UHD",
+   "handoff_sku": "75NU850BES.AKRG",
+   "note": "판매 코드 75NU850BES"
+  },
+  "75QNED8MBEA": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-75-stand:QNED",
+   "handoff_sku": "75QNED8MBES.AKRG",
+   "note": "판매 코드 75QNED8MBES"
+  },
+  "75NU850BEW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-75-wall:LED",
+   "handoff_sku": "75NU850BEW.AKRG",
+   "note": null
+  },
+  "75QNED8MBEW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-75-wall:mini LED",
+   "handoff_sku": "75QNED8MBEW.AKRG",
+   "note": null
+  },
+  "75QNED65BBW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-75-wall:mini LED",
+   "handoff_sku": "75QNED65BBW.AKRG",
+   "note": null
+  },
+  "OLED77C6QW": {
+   "family_id": "uploaded-20261207:tv:OLED77C6-wall:올레드",
+   "handoff_sku": "OLED77C6QW.AKRG",
+   "note": null
+  },
+  "AS065CWHA": {
+   "family_id": "uploaded-20261207:air_purifier:AERO-CATTOWER-floor:에어로시리즈",
+   "handoff_sku": "AS065CWHA.AKOR",
+   "note": null
+  },
+  "AS065PWHA": {
+   "family_id": "uploaded-20261207:air_purifier:AERO-FURNITURE-floor:에어로시리즈",
+   "handoff_sku": "AS065PWHA.AKOR",
+   "note": null
+  },
+  "FS065PSKA": {
+   "family_id": "uploaded-20261207:air_purifier:AERO-TOWER-floor:에어로시리즈",
+   "handoff_sku": "FS065PSKA.AKOR",
+   "note": null
+  },
+  "AS356LSAA": {
+   "family_id": "uploaded-20261207:air_purifier:WALLFIT-L-stand:스탠드 공기청정기",
+   "handoff_sku": "AS356LSAA.AKOR",
+   "note": null
+  },
+  "WD520VHT": {
+   "family_id": "uploaded-20261207:water_purifier:DESK-168-desk:냉온정수기",
+   "handoff_sku": "WD520VHT.AKOR",
+   "note": null
+  },
+  "WD523VCT": {
+   "family_id": "uploaded-20261207:water_purifier:DESK-168-desk:냉온정수기",
+   "handoff_sku": "WD523VCT.AKOR",
+   "note": null
+  },
+  "WD520AWB": {
+   "family_id": "uploaded-20261207:water_purifier:DESK-168-desk:냉온정수기",
+   "handoff_sku": "WD520AWB.AKOR",
+   "note": null
+  },
+  "WD524VHMT": {
+   "family_id": "uploaded-20261207:water_purifier:DESK-168-desk:냉온정수기",
+   "handoff_sku": "WD524VHMT.AKOR",
+   "note": null
+  },
+  "WD323ACB": {
+   "family_id": "uploaded-20261207:water_purifier:DESK-168-desk:냉정수기",
+   "handoff_sku": "WD323ACB.AKOR",
+   "note": null
+  },
+  "WD723RH": {
+   "family_id": "uploaded-20261207:water_purifier:ICE-WD72X-nocover:냉동얼음정수기",
+   "handoff_sku": "WD723RH.AKOR",
+   "note": null
+  },
+  "WD724RE": {
+   "family_id": "uploaded-20261207:water_purifier:ICE-WD72X-cover:냉동얼음정수기",
+   "handoff_sku": "WD724RE.AKOR",
+   "note": null
+  },
+  "WD721RE": {
+   "family_id": "uploaded-20261207:water_purifier:ICE-WD72X-cover:냉동얼음정수기",
+   "handoff_sku": "WD721RE.AKOR",
+   "note": null
+  },
+  "WD520MH": {
+   "family_id": "uploaded-20261207:water_purifier:LIGHTON-CH-desk:냉온정수기",
+   "handoff_sku": "WD520MH.AKOR",
+   "note": null
+  },
+  "WD121MCB": {
+   "family_id": "uploaded-20261207:water_purifier:LIGHTON-S-desk:정수전용",
+   "handoff_sku": "WD121MCB.AKOR",
+   "note": null
+  },
+  "WD221MCB": {
+   "family_id": "uploaded-20261207:water_purifier:LIGHTON-S-desk:온정수기",
+   "handoff_sku": "WD221MCB.AKOR",
+   "note": null
+  },
+  "WD522MH": {
+   "family_id": "uploaded-20261207:water_purifier:SLIM-WD522-desk:냉온정수기",
+   "handoff_sku": "WD522MH.AKOR",
+   "note": null
+  },
+  "WS511SH": {
+   "family_id": "uploaded-20261207:water_purifier:STAND-SLIM-WS511-stand:냉온정수기",
+   "handoff_sku": "WS511SH.AKOR",
+   "note": null
+  },
+  "WS513SH": {
+   "family_id": "uploaded-20261207:water_purifier:STAND-WS513-stand:냉온정수기",
+   "handoff_sku": "WS513SH.AKOR",
+   "note": null
+  },
+  "WD525ACB": {
+   "family_id": "uploaded-20261207:water_purifier:WD525-MOVING-desk:냉온정수기",
+   "handoff_sku": "WD525ACB.AKOR",
+   "note": null
   }
  }
 }

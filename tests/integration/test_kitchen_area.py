@@ -76,7 +76,7 @@ def test_picked_walls_limit_the_plan(env):
     assert sorted(r["walls_auto"]) == ["w1", "w2", "w3", "w4"]
     for cand in r["candidates"] + r["clear_plans"]:
         assert {w["wall_id"] for w in cand["spec"]["walls"]} <= {"w1", "w4"}
-    assert plans(c, pid, walls=["w4"])["walls_allowed"] == ["w1", "w4"]  # 고른 벽은 늘 들어간다
+    assert plans(c, pid, walls=["w4"])["walls_allowed"] == ["w4"]  # 전체 주방은 시작 벽을 강제로 포함하지 않는다
 
 
 def test_unknown_object_to_clear_is_refused(env):

@@ -14,6 +14,7 @@ import math
 from pathlib import Path
 
 from .cabinet import KINDS
+from .ceiling_finish import eligible, plan_finish
 
 PRESETS_PATH = Path(__file__).resolve().parents[3] / "data" / "catalog" / "cabinet_presets.json"
 TIERS = ("base", "wall")
@@ -21,9 +22,9 @@ FILLER_MAX_MM = 100      # 벽과 이 안으로 떨어지면 틈막이판으로 
 WALL_GAP_MM = 5          # 벽 면과 장 등 사이 (스캔 벽이 반듯하지 않아 딱 붙이면 벽을 뚫는다)
 LINE_TOL_MM = 2          # 앞선·상판선이 이만큼 안으로 다르면 맞는 것으로 본다
 FILL_MAX_MM = 600        # 마감판이 이보다 높으면 장 높이를 키우는 편이 낫다고 알린다
-# 천장까지 마감판을 올릴 수 있는 장: 키큰장·냉장고장·상부장 (싱크대·하부장은 상판 높이 그대로, 후드장은 배기 때문에 뺀다)
+# 키큰장·냉장고장·상부장·후드장: 몸체 위 별도 부재. 가전/후드는 통풍·정비용 열린 탈착 전면만 제안한다.
 FILL_BANDS = ("tall", "wall")
-NO_FILL_KINDS = ("hood_cab", "corner", "island_storage")
+NO_FILL_KINDS = ("corner", "island_storage")
 
 _presets: dict | None = None
 
@@ -285,43 +286,37 @@ def layout(wall: dict, run: dict, cfgs: dict) -> dict:
 
 
 def can_fill(cfg: dict) -> bool:
-    return band(cfg) in FILL_BANDS and cfg["kind"] not in NO_FILL_KINDS
+    return eligible(cfg)
 
 
 def _fills(wall: dict, modules: list[dict], ops: list[dict], say, name) -> None:
     """천장까지 마감: 장 몸체는 그대로 두고 장 위에서 천장까지 마감판(top_fill_mm)을 따로 둔다.
     천장 높이를 확인하지 않았으면 그리지 않고 확인해 달라고 한다. 창·문과 겹치는 구간은 채우지 않는다."""
     ceil = wall.get("ceiling") or {}
-    ok, cmm = bool(ceil.get("ok")), ceil.get("mm")
     asked = False
     for m in modules:
         m["top_fill_mm"] = None
-        if not can_fill(m["cfg"]):
-            m["fill_state"] = "none"
-            continue
-        if not m["fill"]:
-            m["fill_state"] = "off"
-            continue
-        if not ok or not cmm:
-            m["fill_state"] = "need_ceiling"
+        top = m["y0"] + m["cfg"]["outer_mm"]["h"]
+        blocked = any(min(m["s1"], o["s1"]) - max(m["s0"], o["s0"]) > .5
+                      and min(o["y1"], ceil.get("mm") or top) - max(o["y0"], top) > .5 for o in ops)
+        cf = plan_finish({**m["cfg"], "base_mm": m["y0"]}, ceil, enabled=m["fill"], blocked_opening=blocked)
+        m["ceiling_finish"], m["fill_state"] = cf, cf["state"]
+        if cf["state"] == "need_ceiling":
             if not asked:
                 say("ceiling_unknown", "check", None, "천장 높이를 확인해야 천장까지 마감할 수 있어요")
                 asked = True
             continue
-        top = m["y0"] + m["cfg"]["outer_mm"]["h"]
-        fill = cmm - top
-        if fill < -0.5:
-            m["fill_state"] = "above_ceiling"
-            say("above_ceiling", "no", m, f"{josa(name(m), '이가')} 천장보다 {round(-fill):,} mm 높아요")
+        if cf["state"] == "above_ceiling":
+            say("above_ceiling", "no", m, f"{josa(name(m), '이가')} 천장보다 {round(top - ceil['mm']):,} mm 높아요")
             continue
-        if any(min(m["s1"], o["s1"]) - max(m["s0"], o["s0"]) > 0.5 and o["y1"] > top + 0.5 for o in ops):
-            m["fill_state"] = "blocked_opening"
+        if cf["state"] == "blocked_opening":
             say("fill_opening", "info", m, f"{name(m)} 위는 창·문과 겹쳐 천장 마감판을 두지 않았어요")
             continue
-        m["top_fill_mm"] = round(max(0.0, fill), 1)
-        m["fill_state"] = "on"
-        if fill > FILL_MAX_MM:
-            say("fill_tall", "info", m, f"{name(m)} 위 마감판이 {round(fill):,} mm예요. 장 높이를 키우는 편이 보기 좋아요")
+        m["top_fill_mm"] = cf["height_mm"]
+        for check in cf["checks"]:
+            say(check["code"], check["status"], m, check["label"])
+        if (cf["height_mm"] or 0) > FILL_MAX_MM and cf.get("mode") != "storage":
+            say("fill_tall", "info", m, f"{name(m)} 위 마감판이 {round(cf['height_mm']):,} mm예요. 장 높이를 키우는 편이 보기 좋아요")
 
 
 def _gaps(lay: dict, band_: str) -> list[tuple[float, float]]:

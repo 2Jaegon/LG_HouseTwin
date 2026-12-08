@@ -23,28 +23,28 @@
    "package_id": "HouseTwin-LG-Induction-v01",
    "family_id": "BEI3AN-E",
    "handoff_sku": "BEI3ANHLE.AKOR",
-   "color": "조작부 미스트 에센스 화이트 · 조리부 화이트",
+   "color": "화이트(조작부: 미스트 에센스 화이트)",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3AN-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-web-v01.zip"
   },
   "BEI3ANBLE": {
    "package_id": "HouseTwin-LG-Induction-v01",
    "family_id": "BEI3AN-E",
    "handoff_sku": "BEI3ANBLE.AKOR",
-   "color": "조작부 미스트 베이지 · 조리부 화이트",
+   "color": "화이트(조작부: 미스트 베이지)",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3AN-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-web-v01.zip"
   },
   "BEI3ANPLE": {
    "package_id": "HouseTwin-LG-Induction-v01",
    "family_id": "BEI3AN-E",
    "handoff_sku": "BEI3ANPLE.AKOR",
-   "color": "조작부 미스트 핑크 · 조리부 화이트",
+   "color": "화이트(조작부: 미스트 핑크)",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3AN-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-web-v01.zip"
   },
   "MLJ39EW": {
    "package_id": "LG-ovens-20-web-20261203-r2",
@@ -221,28 +221,28 @@
    "package_id": "HouseTwin-LG-Induction-v01",
    "family_id": "BEI3HK-E",
    "handoff_sku": "BEI3HKHLE.AKOR",
-   "color": "화이트 / 조작부 미스트 에센스 화이트",
+   "color": "화이트(조작부: 미스트 에센스 화이트)",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3HK-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip"
   },
   "BEI3HKBLE": {
    "package_id": "HouseTwin-LG-Induction-v01",
    "family_id": "BEI3HK-E",
    "handoff_sku": "BEI3HKBLE.AKOR",
-   "color": "화이트 / 조작부 미스트 베이지",
+   "color": "화이트(조작부: 미스트 베이지)",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3HK-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip"
   },
   "BEI3HKSLE": {
    "package_id": "HouseTwin-LG-Induction-v01",
    "family_id": "BEI3HK-E",
    "handoff_sku": "BEI3HKSLE.AKOR",
-   "color": "화이트 / 조작부 미스트 크림 스카이",
+   "color": "화이트(조작부: 미스트 크림 스카이)",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3HK-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip"
   },
   "MWJ20EDN": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -275,19 +275,19 @@
    "package_id": "HouseTwin-LG-Induction-v01",
    "family_id": "BEI3QH-E",
    "handoff_sku": "BEI3HRBLE.AKOR",
-   "color": "블랙 / 세라믹 글라스",
+   "color": "블랙",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3QH-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip"
   },
   "BEI3HSBLE": {
    "package_id": "HouseTwin-LG-Induction-v01",
    "family_id": "BEI3QH-E",
    "handoff_sku": "BEI3HSBLE.AKOR",
-   "color": "블랙 / 세라믹 글라스",
+   "color": "블랙",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3QH-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip"
   },
   "MWJ25E": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -620,7 +620,7 @@
    "color": "화이트(조작부: 미스트 베이지)",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3QK-OE"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3QK-OE-web-v01.zip"
   },
   "BEI3QKHLOE": {
    "package_id": "HouseTwin-LG-Induction-v01",
@@ -629,7 +629,7 @@
    "color": "화이트(조작부: 미스트 에센스 화이트)",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3QK-OE"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3QK-OE-web-v01.zip"
   },
   "BEF3AMB4E": {
    "package_id": "HouseTwin-LG-Induction-v01",
@@ -638,7 +638,7 @@
    "color": "블랙",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEF3AMB4-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEF3AMB4-E-web-v01.zip"
   },
   "BEF3ASMLE": {
    "package_id": "HouseTwin-LG-Induction-v01",
@@ -647,25 +647,25 @@
    "color": "무광블랙",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEF3ASML-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEF3ASML-E-web-v01.zip"
   },
   "WU523AWB": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "WU523-reuse-r1",
+   "family_id": "BUILTIN-WU523",
    "handoff_sku": "WU523AWB.AKOR",
    "color": "솔리드 크림 화이트",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-team-reuse-20261124-r1"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip"
   },
   "WU523ACB": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "WU523-reuse-r1",
+   "family_id": "BUILTIN-WU523",
    "handoff_sku": "WU523ACB.AKOR",
    "color": "솔리드 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-team-reuse-20261124-r1"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip"
   },
   "W1213GG": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -966,12 +966,12 @@
   },
   "65QNED65BBA": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "65QNED65BBA-reuse-r1",
+   "family_id": "LCD-STD-55-65-85",
    "handoff_sku": "65QNED65BBS.AKRG",
    "color": "블랙",
-   "datum": "support_surface_center",
+   "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-team-reuse-20261124-r1"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
   },
   "OLED77B6BNA": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -1002,21 +1002,21 @@
   },
   "AS305DWWL": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS305DWWL-reuse-r1",
+   "family_id": "PLUS-2T",
    "handoff_sku": "AS305DWWL.AKOR",
    "color": "크리미스노우",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-team-reuse-20261124-r1"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip"
   },
   "AS356NSMA": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS356NSMA-reuse-r1",
+   "family_id": "OBJET-M-2T",
    "handoff_sku": "AS356NSMA.AKOR",
    "color": "카밍 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b20"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-OBJET-M-2T-web-v01.zip"
   },
   "AS356NGMA": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -1029,12 +1029,12 @@
   },
   "AS186HWWL": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS186HWWL-reuse-r1",
+   "family_id": "HIT-360",
    "handoff_sku": "AS186HWWL.AKOR",
-   "color": "화이트 (그릴: 다크 그레이)",
+   "color": "화이트 (그릴 : 다크 그레이)",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-team-reuse-20261124-r1"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip"
   },
   "HY706RWUAB": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -1076,10 +1076,10 @@
    "package_id": "HouseTwin-LG-Induction-v01",
    "family_id": "BEI3AMB4-E",
    "handoff_sku": "BEI3AMB4E.AKOR",
-   "color": "미라듀어 글라스 · 공식 색상명 미공개",
+   "color": "블랙",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3AMB4-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3AMB4-E-web-v01.zip"
   },
   "BEI3ASB4E": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -1142,7 +1142,7 @@
    "color": "블랙",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3AMBL-OE"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3AMBL-OE-web-v01.zip"
   },
   "BEI3ASB2OE": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -1169,7 +1169,7 @@
    "color": "무광블랙",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3ASML-OE"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3ASML-OE-web-v01.zip"
   },
   "RD21ENR": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -1187,7 +1187,7 @@
    "color": "화이트(조작부: 미스트 에센스 화이트)",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEF3ANHL-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEF3ANHL-E-web-v01.zip"
   },
   "BEF3ANBLE": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -1254,39 +1254,39 @@
   },
   "AS186HWWA": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS186-A-b24",
+   "family_id": "HIT-360",
    "handoff_sku": "AS186HWWA.AKOR",
    "color": "화이트 (그릴 : 다크 그레이)",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b24"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip"
   },
   "AS305DWWA": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS305-A-b24",
+   "family_id": "PLUS-2T",
    "handoff_sku": "AS305DWWA.AKOR",
    "color": "크리미스노우",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b24"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip"
   },
   "BEF3ANHLOE": {
    "package_id": "HouseTwin-LG-Induction-v01",
    "family_id": "BEF3ANHL-E",
    "handoff_sku": "BEF3ANHLOE.AKOR",
-   "color": "화이트",
+   "color": "화이트(조작부: 미스트 에센스 화이트)",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEF3ANHL-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEF3ANHL-E-web-v01.zip"
   },
   "BEF3ASMLOE": {
    "package_id": "HouseTwin-LG-Induction-v01",
    "family_id": "BEF3ASML-E",
    "handoff_sku": "BEF3ASMLOE.AKOR",
-   "color": "무광 블랙",
+   "color": "무광블랙",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEF3ASML-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEF3ASML-E-web-v01.zip"
   },
   "DUE6BGL3E": {
    "package_id": "LG-dishwashers-21-web-20261203",
@@ -1326,21 +1326,21 @@
   },
   "AS156HWWC": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS156-b25",
+   "family_id": "HIT-360",
    "handoff_sku": "AS156HWWC.AKOR",
    "color": "화이트 (그릴 : 다크 그레이)",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b25"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip"
   },
   "AS156HWWL": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS156-b25",
+   "family_id": "HIT-360",
    "handoff_sku": "AS156HWWL.AKOR",
    "color": "화이트 (그릴 : 다크 그레이)",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b25"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip"
   },
   "BEI3QEBLOE": {
    "package_id": "HouseTwin-LG-Induction-v01",
@@ -1349,7 +1349,7 @@
    "color": "블랙",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3QH-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip"
   },
   "BEI3QMBLOE": {
    "package_id": "HouseTwin-LG-Induction-v01",
@@ -1358,7 +1358,7 @@
    "color": "블랙",
    "datum": "countertop_contact_plane_center",
    "y0_mm": -55,
-   "revision": "HouseTwin-LG-Induction-v01 BEI3QH-E"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip"
   },
   "FX23ENER": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -1722,12 +1722,12 @@
   },
   "AS195DWWA": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS185-195-b30",
+   "family_id": "PLUS-1T",
    "handoff_sku": "AS195DWWA.AKOR",
    "color": "크리미스노우",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b30"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-PLUS-1T-web-v01.zip"
   },
   "DUE1BGL1E": {
    "package_id": "LG-dishwashers-21-web-20261203",
@@ -1785,12 +1785,12 @@
   },
   "AS235DWSA": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS235-285-b31",
+   "family_id": "PLUS-2T",
    "handoff_sku": "AS235DWSA.AKOR",
    "color": "크리미스노우",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b31"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip"
   },
   "AS285DWWA": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -1821,41 +1821,134 @@
   },
   "AS185LGAA": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "WallFit-LG-b32",
+   "family_id": "WALLFIT-S",
    "handoff_sku": "AS185LGAA.AKOR",
    "color": "카밍 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b32",
-   "size_note": "모델 560x624x180 / 스펙 표 560x540x180"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 560,
+     "h": 540,
+     "d": 180
+    },
+    "model_bbox_mm": {
+     "w": 560,
+     "h": 624,
+     "d": 180
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 84,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as185lgaa",
+    "source_checked_at": "2026-12-07",
+    "raw_sha256": "64616eb0d8fa8af8974704818e33376a6e9295e107363989a307a1abfdc12c7b",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "세로 슬랫 커버 (사진 m01)"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 84, D 0. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/air-purifier/as185lgaa",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 560,
+     "h": 540,
+     "d": 180
+    },
+    "model_bbox_mm": {
+     "w": 560,
+     "h": 624,
+     "d": 180
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 84,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as185lgaa",
+    "raw_sha256": "64616eb0d8fa8af8974704818e33376a6e9295e107363989a307a1abfdc12c7b"
+   }
   },
   "AS186LSAA": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "WallFit-LS-b32",
+   "family_id": "WALLFIT-S",
    "handoff_sku": "AS186LSAA.AKOR",
    "color": "카밍 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b32",
-   "size_note": "모델 560x624x180 / 스펙 표 560x540x180"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 560,
+     "h": 540,
+     "d": 180
+    },
+    "model_bbox_mm": {
+     "w": 560,
+     "h": 624,
+     "d": 180
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 84,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as186lsaa",
+    "source_checked_at": "2026-12-07",
+    "raw_sha256": "2303f086348258260aac13b07168f8b0da1de798b05fa5cbe6bfbaba2655db22",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "갤러리 사진 일부/전부가 다른 모델 폴더(md10698828)에 있음. 제품 페이지가 그렇게 연결함",
+     "네모 타공 커버 (사진 f01)"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 84, D 0. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/air-purifier/as186lsaa",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 560,
+     "h": 540,
+     "d": 180
+    },
+    "model_bbox_mm": {
+     "w": 560,
+     "h": 624,
+     "d": 180
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 84,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as186lsaa",
+    "raw_sha256": "2303f086348258260aac13b07168f8b0da1de798b05fa5cbe6bfbaba2655db22"
+   }
   },
   "AS206NSHA": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS206-b32",
+   "family_id": "OBJET-M5-1T",
    "handoff_sku": "AS206NSHA.AKOR",
    "color": "카밍 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b32"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-OBJET-M5-1T-web-v01.zip"
   },
   "AS356NSLL": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS356-LL-b32",
+   "family_id": "OBJET-M-2T",
    "handoff_sku": "AS356NSLL.AKOR",
    "color": "카밍 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b32"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-OBJET-M-2T-web-v01.zip"
   },
   "HY505RWLAH": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -3136,30 +3229,75 @@
   },
   "AS105GWJC": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS105-b54",
+   "family_id": "AERO-HIT",
    "handoff_sku": "AS105GWJC.AKOR",
    "color": "화이트",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261125-b54"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-AERO-HIT-web-v01.zip"
   },
   "AS155GWDL": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS155-b54",
+   "family_id": "AERO-BOOSTER",
    "handoff_sku": "AS155GWDL.AKOR",
    "color": "에센스 화이트",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261125-b54"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-AERO-BOOSTER-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 240,
+     "h": 997,
+     "d": 240
+    },
+    "model_bbox_mm": {
+     "w": 266,
+     "h": 997,
+     "d": 265.96
+    },
+    "delta_mm": {
+     "w": 26,
+     "h": 0,
+     "d": 25.96
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as155gwdl",
+    "source_checked_at": "2026-12-07",
+    "raw_sha256": "b5f350633074868d0a915458d72994ffc408ea63eda714e9957e2abb81d0fd83",
+    "review_status": "model_envelope_difference",
+    "model_notes": []
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 26, H 0, D 25.96. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/air-purifier/as155gwdl",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 240,
+     "h": 997,
+     "d": 240
+    },
+    "model_bbox_mm": {
+     "w": 266,
+     "h": 997,
+     "d": 265.96
+    },
+    "delta_mm": {
+     "w": 26,
+     "h": 0,
+     "d": 25.96
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as155gwdl",
+    "raw_sha256": "b5f350633074868d0a915458d72994ffc408ea63eda714e9957e2abb81d0fd83"
+   }
   },
   "AS076MWHC": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "AS076-b55",
+   "family_id": "AERO-MINI",
    "handoff_sku": "AS076MWHC.AKOR",
    "color": "화이트",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261125-b55"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-AERO-MINI-web-v01.zip"
   },
   "AS405BWRP": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -3559,30 +3697,30 @@
   },
   "WU823AS": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "WU-dual-body-b66",
+   "family_id": "BUILTIN-DUAL-WU9X3",
    "handoff_sku": "WU823AS.AKOR",
    "color": "실버",
-   "datum": "support_surface_bottom_center",
+   "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261125-b66"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip"
   },
   "WU923ACB": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "WU-dual-body-b66",
+   "family_id": "BUILTIN-DUAL-WU9X3",
    "handoff_sku": "WU923ACB.AKOR",
    "color": "솔리드 베이지",
-   "datum": "support_surface_bottom_center",
+   "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261125-b66"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip"
   },
   "WU923AS": {
    "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "WU-dual-body-b66",
+   "family_id": "BUILTIN-DUAL-WU9X3",
    "handoff_sku": "WU923AS.AKOR",
    "color": "실버",
-   "datum": "support_surface_bottom_center",
+   "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261125-b66"
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip"
   },
   "WU923AWB": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -3934,6 +4072,880 @@
    "datum": "floor_center",
    "y0_mm": 0,
    "revision": "HouseTwin-LG-laundry-web-20261203 LW-FG24EN"
+  },
+  "115QNED90BS": {
+   "package_id": "HouseTwin-LG-TV-115QNED90-web-v01",
+   "family_id": "115QNED90",
+   "handoff_sku": "115QNED90BS.AKRQ",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-115QNED90-web-v01.zip"
+  },
+  "115QNED90BW": {
+   "package_id": "HouseTwin-LG-TV-115QNED90-web-v01",
+   "family_id": "115QNED90",
+   "handoff_sku": "115QNED90BW.AKRQ",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-115QNED90-web-v01.zip"
+  },
+  "32LB650BENA": {
+   "package_id": "HouseTwin-LG-TV-32LB650-web-v01",
+   "family_id": "32LB650",
+   "handoff_sku": "32LB650BES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-32LB650-web-v01.zip"
+  },
+  "86MRGB83BEA": {
+   "package_id": "HouseTwin-LG-TV-86MRGB83-web-v01",
+   "family_id": "86MRGB83",
+   "handoff_sku": "86MRGB83BES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-86MRGB83-web-v01.zip"
+  },
+  "86MRGB83BEW": {
+   "package_id": "HouseTwin-LG-TV-86MRGB83-web-v01",
+   "family_id": "86MRGB83",
+   "handoff_sku": "86MRGB83BEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-86MRGB83-web-v01.zip"
+  },
+  "55NU850BENA": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "55NU850BES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "65NU850BENA": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "65NU850BES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "65QNED8MBEA": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "65QNED8MBES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "65NU850BEW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "65NU850BEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "65QNED8MBEW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "65QNED8MBEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "85QNED8MBEA": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "85QNED8MBES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "85NU850BEW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "85NU850BEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "85QNED8MBEW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "85QNED8MBEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "75NU850BENA": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-75-web-v01",
+   "family_id": "LCD-STD-75",
+   "handoff_sku": "75NU850BES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-75-web-v01.zip"
+  },
+  "75QNED8MBEA": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-75-web-v01",
+   "family_id": "LCD-STD-75",
+   "handoff_sku": "75QNED8MBES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-75-web-v01.zip"
+  },
+  "75NU850BEW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-75-web-v01",
+   "family_id": "LCD-STD-75",
+   "handoff_sku": "75NU850BEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-75-web-v01.zip"
+  },
+  "75QNED8MBEW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-75-web-v01",
+   "family_id": "LCD-STD-75",
+   "handoff_sku": "75QNED8MBEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-75-web-v01.zip"
+  },
+  "75QNED65BBW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-75-web-v01",
+   "family_id": "LCD-STD-75",
+   "handoff_sku": "75QNED65BBW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-75-web-v01.zip"
+  },
+  "OLED77C6QW": {
+   "package_id": "HouseTwin-LG-TV-OLED77C6-WALL-web-v01",
+   "family_id": "OLED77C6-WALL",
+   "handoff_sku": "OLED77C6QW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-OLED77C6-WALL-web-v01.zip"
+  },
+  "AS065CWHA": {
+   "package_id": "HouseTwin-LG-AirPurifier-AERO-CATTOWER-web-v01",
+   "family_id": "AERO-CATTOWER",
+   "handoff_sku": "AS065CWHA.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-AERO-CATTOWER-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 710,
+     "h": 800,
+     "d": 422
+    },
+    "model_bbox_mm": {
+     "w": 421.99,
+     "h": 799.99,
+     "d": 710
+    },
+    "delta_mm": {
+     "w": -288.01,
+     "h": -0.01,
+     "d": 288
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as065cwha",
+    "source_checked_at": "2026-12-07",
+    "raw_sha256": "691908043c3a166add7f8995671beb745bc28035a673998516780f35e0ba028b",
+    "review_status": "axis_basis_review_required",
+    "model_notes": []
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W -288.01, H -0.01, D 288. 공식 W/D 측정축과 앱의 로고·스툴 정면(+Z) 축이 달라 현장 규격·배치 방향 확인 필요. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/air-purifier/as065cwha",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 710,
+     "h": 800,
+     "d": 422
+    },
+    "model_bbox_mm": {
+     "w": 421.99,
+     "h": 799.99,
+     "d": 710
+    },
+    "delta_mm": {
+     "w": -288.01,
+     "h": -0.01,
+     "d": 288
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as065cwha",
+    "raw_sha256": "691908043c3a166add7f8995671beb745bc28035a673998516780f35e0ba028b",
+    "axis_basis_review_required": true,
+    "axis_basis": {
+     "state": "check",
+     "code": "axis_basis_review_required",
+     "front_axis": "+Z",
+     "front_evidence": "LG logo, dome status indicators and stool face +Z; source WEB-DEVELOPER-KO.md section 2 and official gallery agree",
+     "source_documents": [
+      "metadata/family.json",
+      "integration/WEB-DEVELOPER-KO.md"
+     ],
+     "source_centroids_mm": {
+      "Body_z": -152,
+      "Logo_z": -46.4636,
+      "Icons_z": 28.5356,
+      "StoolTop_z": 217.2
+     },
+     "official_url": "https://www.lge.co.kr/product/air-purifier/as065cwha",
+     "official_photos": [
+      "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m01.jpg",
+      "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m04.jpg"
+     ],
+     "decision": "Preserve raw +Z working front and raw bbox. Official nominal W/D use a different measurement-axis basis. No rotation or scale correction.",
+     "checked_at": "2026-12-07"
+    }
+   }
+  },
+  "AS065PWHA": {
+   "package_id": "HouseTwin-LG-AirPurifier-AERO-FURNITURE-web-v01",
+   "family_id": "AERO-FURNITURE",
+   "handoff_sku": "AS065PWHA.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-AERO-FURNITURE-web-v01.zip"
+  },
+  "FS065PSKA": {
+   "package_id": "HouseTwin-LG-AirPurifier-AERO-TOWER-web-v01",
+   "family_id": "AERO-TOWER",
+   "handoff_sku": "FS065PSKA.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-AERO-TOWER-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 265,
+     "h": 1120,
+     "d": 265
+    },
+    "model_bbox_mm": {
+     "w": 353.98,
+     "h": 1140,
+     "d": 353.99
+    },
+    "delta_mm": {
+     "w": 88.98,
+     "h": 20,
+     "d": 88.99
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/fs065pska",
+    "source_checked_at": "2026-12-07",
+    "raw_sha256": "6f5273b33759e7245f5cb6b29e1eb7faaf19e7c826b402d3087196f4f13fd8ee",
+    "review_status": "model_envelope_difference",
+    "model_notes": []
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 88.98, H 20, D 88.99. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/air-purifier/fs065pska",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 265,
+     "h": 1120,
+     "d": 265
+    },
+    "model_bbox_mm": {
+     "w": 353.98,
+     "h": 1140,
+     "d": 353.99
+    },
+    "delta_mm": {
+     "w": 88.98,
+     "h": 20,
+     "d": 88.99
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/fs065pska",
+    "raw_sha256": "6f5273b33759e7245f5cb6b29e1eb7faaf19e7c826b402d3087196f4f13fd8ee"
+   }
+  },
+  "AS356LSAA": {
+   "package_id": "HouseTwin-LG-AirPurifier-WALLFIT-L-web-v01",
+   "family_id": "WALLFIT-L",
+   "handoff_sku": "AS356LSAA.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-WALLFIT-L-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 1011,
+     "h": 540,
+     "d": 180
+    },
+    "model_bbox_mm": {
+     "w": 1011,
+     "h": 624,
+     "d": 180
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 84,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as356lsaa",
+    "source_checked_at": "2026-12-07",
+    "raw_sha256": "389d81ab4082ca99803e78aff961fbe864c271f54c21563757ac93ade65fa0a0",
+    "review_status": "model_envelope_difference",
+    "model_notes": []
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 84, D 0. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/air-purifier/as356lsaa",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 1011,
+     "h": 540,
+     "d": 180
+    },
+    "model_bbox_mm": {
+     "w": 1011,
+     "h": 624,
+     "d": 180
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 84,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as356lsaa",
+    "raw_sha256": "389d81ab4082ca99803e78aff961fbe864c271f54c21563757ac93ade65fa0a0"
+   }
+  },
+  "WD520VHT": {
+   "package_id": "HouseTwin-LG-WaterPurifier-DESK-168-web-v01",
+   "family_id": "DESK-168",
+   "handoff_sku": "WD520VHT.AKOR",
+   "color": "카밍 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520vht",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760",
+    "review_status": "model_envelope_difference",
+    "model_notes": []
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 20, D 85. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd520vht",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520vht",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760"
+   }
+  },
+  "WD523VCT": {
+   "package_id": "HouseTwin-LG-WaterPurifier-DESK-168-web-v01",
+   "family_id": "DESK-168",
+   "handoff_sku": "WD523VCT.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760",
+    "review_status": "model_envelope_difference",
+    "model_notes": []
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 20, D 85. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd523vct",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760"
+   }
+  },
+  "WD520AWB": {
+   "package_id": "HouseTwin-LG-WaterPurifier-DESK-168-web-v01",
+   "family_id": "DESK-168",
+   "handoff_sku": "WD520AWB.AKOR",
+   "color": "카밍 크림 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520awb",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "온수(℃) 40·75·85 빨간 글자, 냉수 아이콘은 '*' 로 단순화"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 20, D 85. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd520awb",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520awb",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760"
+   }
+  },
+  "WD524VHMT": {
+   "package_id": "HouseTwin-LG-WaterPurifier-DESK-168-web-v01",
+   "family_id": "DESK-168",
+   "handoff_sku": "WD524VHMT.AKOR",
+   "color": "카밍 에센스 화이트-크림스카이 패널",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd524vhmt",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "갤러리 사진이 다른 모델 폴더(md10597838) 것. 색·패널 차이는 사진으로 확인 못 할 수 있음",
+     "아래 앞판 크림하늘색(사진 맞춤). '*음성인식' 연분홍 글자"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 20, D 85. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd524vhmt",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd524vhmt",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760"
+   }
+  },
+  "WD323ACB": {
+   "package_id": "HouseTwin-LG-WaterPurifier-DESK-168-web-v01",
+   "family_id": "DESK-168",
+   "handoff_sku": "WD323ACB.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd323acb",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "냉정수기: 온수 버튼 없음(정수·냉수), 옆판이 앞판보다 밝은 베이지"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 20, D 85. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd323acb",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd323acb",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760"
+   }
+  },
+  "WD723RH": {
+   "package_id": "HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01",
+   "family_id": "ICE-WD72X",
+   "handoff_sku": "WD723RH.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip"
+  },
+  "WD724RE": {
+   "package_id": "HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01",
+   "family_id": "ICE-WD72X",
+   "handoff_sku": "WD724RE.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip"
+  },
+  "WD721RE": {
+   "package_id": "HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01",
+   "family_id": "ICE-WD72X",
+   "handoff_sku": "WD721RE.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip"
+  },
+  "WD520MH": {
+   "package_id": "HouseTwin-LG-WaterPurifier-LIGHTON-CH-web-v01",
+   "family_id": "LIGHTON-CH",
+   "handoff_sku": "WD520MH.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-LIGHTON-CH-web-v01.zip"
+  },
+  "WD121MCB": {
+   "package_id": "HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01",
+   "family_id": "LIGHTON-S",
+   "handoff_sku": "WD121MCB.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 230
+    },
+    "model_bbox_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 292
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 62
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd121mcb",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "3201e52b668c41b781077306f5023342e03e2bcf450bc3508207e4c8e0b097c0",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "정수전용: 윗면 버튼 조명·용량"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 0, D 62. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd121mcb",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 230
+    },
+    "model_bbox_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 292
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 62
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd121mcb",
+    "raw_sha256": "3201e52b668c41b781077306f5023342e03e2bcf450bc3508207e4c8e0b097c0"
+   }
+  },
+  "WD221MCB": {
+   "package_id": "HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01",
+   "family_id": "LIGHTON-S",
+   "handoff_sku": "WD221MCB.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 230
+    },
+    "model_bbox_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 292
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 62
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd221mcb",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "3201e52b668c41b781077306f5023342e03e2bcf450bc3508207e4c8e0b097c0",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "온정: 윗면 정수·맞춤·온수 줄 추가"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 0, D 62. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd221mcb",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 230
+    },
+    "model_bbox_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 292
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 62
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd221mcb",
+    "raw_sha256": "3201e52b668c41b781077306f5023342e03e2bcf450bc3508207e4c8e0b097c0"
+   }
+  },
+  "WD522MH": {
+   "package_id": "HouseTwin-LG-WaterPurifier-SLIM-WD522-web-v01",
+   "family_id": "SLIM-WD522",
+   "handoff_sku": "WD522MH.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-SLIM-WD522-web-v01.zip"
+  },
+  "WS511SH": {
+   "package_id": "HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-web-v01",
+   "family_id": "STAND-SLIM-WS511",
+   "handoff_sku": "WS511SH.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-web-v01.zip"
+  },
+  "WS513SH": {
+   "package_id": "HouseTwin-LG-WaterPurifier-STAND-WS513-web-v01",
+   "family_id": "STAND-WS513",
+   "handoff_sku": "WS513SH.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-STAND-WS513-web-v01.zip"
+  },
+  "WD525ACB": {
+   "package_id": "HouseTwin-LG-WaterPurifier-WD525-MOVING-web-v01",
+   "family_id": "WD525-MOVING",
+   "handoff_sku": "WD525ACB.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-WD525-MOVING-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 170,
+     "h": 419,
+     "d": 550
+    },
+    "model_bbox_mm": {
+     "w": 170,
+     "h": 460,
+     "d": 550
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 41,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd525acb",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "304efde32ad4511a88aa7d4326a4be85bd2cbf9c0bb5c12fcd2e466fd163ac04",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "무빙 출수탭·로테이션 트레이는 공식 사진 기본 위치"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 41, D 0. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd525acb",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 170,
+     "h": 419,
+     "d": 550
+    },
+    "model_bbox_mm": {
+     "w": 170,
+     "h": 460,
+     "d": 550
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 41,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd525acb",
+    "raw_sha256": "304efde32ad4511a88aa7d4326a4be85bd2cbf9c0bb5c12fcd2e466fd163ac04"
+   }
   }
  }
 }

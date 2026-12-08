@@ -13,8 +13,11 @@ from typing import Iterable
 
 from core.models import Room
 from core.store import atomic_write_bytes
+from recommender.ceiling_finish import surface_for_state
+from recommender.cabinet import palette
 
 from .outline import floor_outline
+from .cabinet_parts import cabinet_layout, counter_holes
 from .wall_gaps import corner_fill, slabs_of_walls
 
 DEFAULT_COLORS = {
@@ -114,15 +117,130 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
                       "category": ob.category})
     for pl in state.get("placements") or []:
         w_, h_, d_ = pl["size_m"]
-        boxes.append({"name": f"product:{pl['sku']}", "kind": "product",
+        body = cabinet_layout(pl["cab"]) if pl.get("cab") else None
+        if body is not None:
+            boxes.extend(_cabinet_part_boxes(pl, body["parts"], "cabinet", {}))
+        else:
+            boxes.append({"name": f"product:{pl['sku']}", "kind": "product",
                       "center": [pl["center_xz"][0], (pl.get("base_m") or 0.0) + h_ / 2, pl["center_xz"][1]], "size": [w_, h_, d_],
                       # placement yaw는 벽 안쪽 법선 방향 → 제품 정면 축과 맞추기 위해 90° 보정
-                      "yaw": pl["yaw_rad"] - math.pi / 2, "color": pl.get("hex") or colors["product"]})
+                      "yaw": pl["yaw_rad"] - math.pi / 2, "color": pl.get("hex") or colors["product"],
+                      **({"extras": {"cabinet_fallback": True, "placement_id": pl.get("placement_id")}} if pl.get("cab") else {})})
         boxes.extend(cover_boxes(pl))
+        boxes.extend(ceiling_finish_boxes(pl))
+        boxes.extend(worktop_extension_boxes(pl))
+        boxes.extend(rear_finish_boxes(pl))
+    boxes.extend(assembly_finish_boxes(state))
+    boxes.extend((state.get("kitchen_assembly") or {}).get("reference_design",{}).get("parts") or [])
+    surface = surface_for_state(state)
+    if surface:
+        xs, zs = zip(*surface["polygon_m"])
+        boxes.append({"name": f"kitchen_ceiling:{surface['zone_id']}", "kind": "ceiling", "skip": True,
+                      "center": [(min(xs)+max(xs))/2, surface["height_m"], (min(zs)+max(zs))/2],
+                      "size": [max(xs)-min(xs), .001, max(zs)-min(zs)], "yaw": 0, "color": "#F6F6F3",
+                      "extras": {"ceiling_surface": surface}})
     return boxes
 
 
 STONE_HEX, CABINET_HEX = "#E8E4DC", "#F2F2F0"
+
+
+def _cabinet_material(cab, role):
+    """Palette role rules match cabinet3d.matFor; glass stays transparent."""
+    fin = cab.get("finish") or {}
+    if role == "light":
+        return {"color":"#FFD6A0", "material":{"opacity":1, "roughness":.4,
+                "metallic":0, "emissive":"#FFD6A0"}}
+    if role == "frame" and (cab.get("parts") or {}).get("display"):
+        f = {"hex":"#1F1F1F", "kind":"metal", "id":"black"}
+    elif role in {"bowl", "faucet"}:
+        f = {"hex": "#C9CBCC", "kind": "metal", "id": "steel"}
+    elif role in {"gap", "cable"}:
+        f = {"hex": "#2B2A28", "kind": "matte"}
+    else:
+        group = "top" if role == "top" else "handle" if role in {"handle", "frame"} else "glass" if role == "glass" else "panel"
+        selected = cab.get("glass", "clear") if role == "glass" else fin.get("handle") if group == "handle" else fin.get("top" if role == "top" else "front" if role == "front" else "body")
+        if selected == "push":
+            selected = "steel"
+        choices = palette()[group]
+        f = next((f for f in choices if f["id"] == selected), choices[0])
+    kind = f["kind"]
+    rough = {"gloss": .16, "wood": .62, "stone": .5 if f.get("id") == "ceramic_dark" else .28,
+             "metal": .45 if f.get("id") == "black" else .28, "glass": .04, "glass_ribbed": .35}.get(kind, .88)
+    return {"color": f["hex"], "material": {"opacity": f.get("opacity", 1), "roughness": rough,
+            "metallic": (.4 if f.get("id") == "black" else .95) if kind == "metal" else 0,
+            "glass": role == "glass"}}
+
+
+def _cabinet_part_boxes(pl,parts,prefix,extras,*,default_role="top",part=None):
+    """웹과 같은 로컬 mm 상자 부재의 공통 좌표·재질 변환."""
+    cab = pl.get("cab") or {}
+    q,out = pl["yaw_rad"]-math.pi/2,[]
+    for p in parts:
+        b,role = p["box"],p.get("role",default_role)
+        x,y,z = ((b[i]+b[i+3])/2000 for i in range(3))
+        out.append({"name":f"{prefix}:{pl.get('placement_id',pl['sku'])}:{p['name']}","kind":"product","part":part or role,
+                    "center":[pl["center_xz"][0]+math.cos(q)*x-math.sin(q)*z,(pl.get("base_m") or 0)+y,
+                              pl["center_xz"][1]+math.sin(q)*x+math.cos(q)*z],
+                    "size":[(b[i+3]-b[i])/1000 for i in range(3)],"yaw":q,**_cabinet_material(cab,role),
+                    "extras":{"placement_id":pl.get("placement_id"),**extras,
+                              **({"cabinet_role":role,**{k:p[k] for k in ("door","open","hinge","dir") if k in p}}
+                                 if prefix=="cabinet" else {})}})
+    return out
+
+
+def assembly_finish_boxes(state):
+    """viewer.setAssembly: continuous top/plinth, with the same actual holes."""
+    by_id = {p.get("placement_id"):p for p in state.get("placements") or []}
+    result = []
+    for index, run in enumerate((state.get("kitchen_assembly") or {}).get("runs") or []):
+        under = [by_id[q["placement_id"]] for q in run.get("cabinets") or [] if by_id.get(q.get("placement_id"),{}).get("cab")]
+        for group, kind in (("countertops","counter"),("plinths","filler")):
+            for n, finish in enumerate((run.get("finishes") or {}).get(group) or []):
+                box = finish.get("box")
+                if not box:
+                    continue
+                row = next((q for q in run.get("cabinets") or [] if q.get("tier")=="base" and
+                            q.get("s0",0)>=finish["s0"]-.5 and q.get("s0",0)<finish["s1"]-.5 and
+                            by_id.get(q.get("placement_id"),{}).get("cab")),{})
+                cfg = {"kind":kind,"outer_mm":dict(zip("whd",(s*1000 for s in box["size_m"]))),
+                       "parts":{"holes":counter_holes(box,under)} if kind=="counter" else {},
+                       "finish":(by_id.get(row.get("placement_id"),{}).get("cab") or {}).get("finish") or {}}
+                proxy = {**box,"yaw_rad":box.get("yaw_rad",math.pi/2),"sku":"assembly",
+                         "placement_id":f"{run.get('run_id',index)}:{'counter' if kind=='counter' else 'plinth'}{n}","cab":cfg}
+                result.extend(_cabinet_part_boxes(proxy,cabinet_layout(cfg)["parts"],"assembly",{"assembly_finish":kind}))
+    return result
+
+
+def rear_finish_boxes(pl):
+    return _cabinet_part_boxes(pl,((pl.get("cab") or {}).get("rear_finish") or {}).get("parts") or [],"rear",
+                              {"rear_finish":True,"installation_verified":False},default_role="body")
+
+
+def worktop_extension_boxes(pl: dict) -> list[dict]:
+    """좌석 쪽 돌출 상판의 공통 local-mm 부재. 몸체/가전 치수와 기존 타공은 그대로다."""
+    cab = pl.get("cab") or {}
+    parts = cab.get("worktop_extension_parts") or []
+    if not parts:
+        return []
+    return _cabinet_part_boxes(pl,parts,"worktop",{"worktop_extension":True})
+
+
+def ceiling_finish_boxes(pl: dict) -> list[dict]:
+    """cabinet.js와 같은 로컬 부재를 월드 좌표로 옮긴다. 제품/가구 몸체는 늘리지 않는다."""
+    cab = pl.get("cab") or {}
+    if not cab or (cab.get("parts") or {}).get("island") or pl.get("island") or cab.get("kind") == "island_storage":
+        return []
+    finish = cab.get("ceiling_finish")
+    if finish is not None:
+        parts = finish.get("parts") or []
+    elif (cab.get("top_fill_mm") or 0) > 0:  # 이전 저장본도 웹과 같은 모양
+        w, h, d = (cab["outer_mm"][a] for a in "whd")
+        parts = [{"name": "top_fill", "box": [-w/2, h, d/2-18, w/2, h+cab["top_fill_mm"], d/2]}]
+    else:
+        return []
+    return _cabinet_part_boxes(pl,parts,"ceiling",{"ceiling_finish":True,"ceiling":(finish or {}).get("ceiling"),
+                                                     "installation_verified":False},default_role="front",part="ceiling_finish")
 
 
 def cover_boxes(pl: dict) -> list[dict]:
@@ -162,39 +280,65 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
     for _ in _FACES:
         idx += struct.pack("<6H", base, base + 1, base + 2, base, base + 2, base + 3)
         base += 4
-    bin_ = bytes(pos + nrm + idx)
+    bin_ = bytearray(pos + nrm + idx)
+    views = [{"buffer": 0, "byteOffset": 0, "byteLength": len(pos), "target": 34962},
+             {"buffer": 0, "byteOffset": len(pos), "byteLength": len(nrm), "target": 34962},
+             {"buffer": 0, "byteOffset": len(pos)+len(nrm), "byteLength": len(idx), "target": 34963}]
+    accessors = [{"bufferView": 0, "componentType": 5126, "count": 24, "type": "VEC3", "min": [-.5,-.5,-.5], "max": [.5,.5,.5]},
+                 {"bufferView": 1, "componentType": 5126, "count": 24, "type": "VEC3"},
+                 {"bufferView": 2, "componentType": 5123, "count": 36, "type": "SCALAR"}]
+
+    def add_accessor(values, vec=False):
+        bin_.extend(b"\0" * (-len(bin_) % 4))
+        payload = b"".join(struct.pack("<3f", *v) if vec else struct.pack("<I", v) for v in values)
+        views.append({"buffer": 0, "byteOffset": len(bin_), "byteLength": len(payload), "target": 34962 if vec else 34963})
+        bin_.extend(payload)
+        a = {"bufferView": len(views)-1, "componentType": 5126 if vec else 5125,
+             "count": len(values), "type": "VEC3" if vec else "SCALAR"}
+        if vec:
+            a.update(min=[min(v[i] for v in values) for i in range(3)], max=[max(v[i] for v in values) for i in range(3)])
+        accessors.append(a)
+        return len(accessors)-1
     materials, mat_index, meshes, nodes = [], {}, [], []
     for b in boxes:
-        key = b["color"].upper()
+        color, mat = b["color"].upper(), b.get("material") or {}
+        alpha = mat.get("opacity", .55 if b["kind"]=="window" else 1)
+        rough, metal = mat.get("roughness",.8), mat.get("metallic",0)
+        emissive=mat.get("emissive")
+        key = (color,alpha,rough,metal,emissive)
         if key not in mat_index:
             mat_index[key] = len(materials)
-            alpha = 0.55 if b["kind"] == "window" else 1.0
-            m = {"name": key, "pbrMetallicRoughness": {"baseColorFactor": hex_rgba(key, alpha), "metallicFactor": 0.0,
-                                                        "roughnessFactor": 0.8}}
+            m = {"name": color, "pbrMetallicRoughness": {"baseColorFactor": hex_rgba(color,alpha), "metallicFactor": metal,
+                                                        "roughnessFactor": rough}}
             if alpha < 1:
                 m["alphaMode"] = "BLEND"
+            if mat.get("glass"):
+                m["doubleSided"] = True
+            if emissive:
+                m["emissiveFactor"]=hex_rgba(emissive)[:3]
             materials.append(m)
-        meshes.append({"name": b["name"], "primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1}, "indices": 2,
-                                                          "material": mat_index[key]}]})
+        is_floor_surface=bool(b.get("extras",{}).get("reference_surface"))
+        sf = b.get("extras", {}).get("ceiling_surface") or b.get("extras",{}).get("reference_surface")
+        if sf:
+            vertices = [[x,sf["height_m"],z] for x,z in sf["polygon_m"]]
+            attrs = {"POSITION": add_accessor(vertices, True), "NORMAL": add_accessor([[0,1 if is_floor_surface else -1,0]]*len(vertices), True)}
+            indices = add_accessor([i for tri in sf["triangles"] for i in (list(reversed(tri)) if is_floor_surface else tri)])
+            materials[mat_index[key]]["doubleSided"] = True
+        else:
+            attrs, indices = {"POSITION": 0, "NORMAL": 1}, 2
+        meshes.append({"name": b["name"], "primitives": [{"attributes": attrs, "indices": indices, "material": mat_index[key]}]})
         nodes.append({"name": b["name"], "mesh": len(meshes) - 1, "translation": [float(c) for c in b["center"]],
                       "rotation": _quat_y(b["yaw"]), "scale": [max(float(s), 1e-4) for s in b["size"]],
                       "extras": {"kind": b["kind"], **({"category": b["category"]} if b.get("category") else {}),
                                  **{k: b[k] for k in ("outline", "outlines") if b.get(k)}, **b.get("extras", {})}})
+        if sf:
+            nodes[-1].update(translation=[0,0,0], rotation=[0,0,0,1], scale=[1,1,1])
     gltf = {
         "asset": {"version": "2.0", "generator": "lg-ax-builtin glb fallback"},
         "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": meshes,
         "materials": materials,
         "buffers": [{"byteLength": len(bin_)}],
-        "bufferViews": [
-            {"buffer": 0, "byteOffset": 0, "byteLength": len(pos), "target": 34962},
-            {"buffer": 0, "byteOffset": len(pos), "byteLength": len(nrm), "target": 34962},
-            {"buffer": 0, "byteOffset": len(pos) + len(nrm), "byteLength": len(idx), "target": 34963},
-        ],
-        "accessors": [
-            {"bufferView": 0, "componentType": 5126, "count": 24, "type": "VEC3", "min": [-.5, -.5, -.5], "max": [.5, .5, .5]},
-            {"bufferView": 1, "componentType": 5126, "count": 24, "type": "VEC3"},
-            {"bufferView": 2, "componentType": 5123, "count": 36, "type": "SCALAR"},
-        ],
+        "bufferViews": views, "accessors": accessors,
     }
     js = json.dumps(gltf, separators=(",", ":")).encode()
     js += b" " * (-len(js) % 4)

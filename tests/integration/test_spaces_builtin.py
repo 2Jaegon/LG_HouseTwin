@@ -31,6 +31,12 @@ SPACES = {
 }
 
 
+def editable_candidate(candidates):
+    """폭을 나눠 조정하는 시나리오는 같은 벽에 가변 하부장이 둘 이상인 안을 쓴다. 추천 순위와는 별개다."""
+    return next(c for c in candidates if any(sum(m["tier"] == "base" and m["role"] in ("prep", "storage")
+                                               for m in w["modules"]) >= 2 for w in c["walls"]))
+
+
 @pytest.fixture(scope="module")
 def env(tmp_path_factory):
     svc = Service(storage=tmp_path_factory.mktemp("st") / "st")
@@ -74,7 +80,7 @@ def test_recommendations_differ_by_structure_not_colour(env):
 def test_module_resize_replace_delete_lock_finish_undo(env):
     c, pids, cands = env
     pid = pids["wide"]
-    best = cands["wide"]["candidates"][0]
+    best = editable_candidate(cands["wide"]["candidates"])
     assert c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": best["spec"]}).status_code == 200
     runs = c.get(f"/api/projects/{pid}/assembly").json()["assembly"]["runs"]
     ar = max(runs, key=lambda r: sum(1 for cb in r["cabinets"] if cb["tier"] == "base" and cb["variable"]))
@@ -130,7 +136,7 @@ def test_module_resize_replace_delete_lock_finish_undo(env):
 
 
 def test_swap_on_multi_wall_layout_keeps_wall_roles(env):
-    """ㄷ자·ㄱ자 조합의 냉장고 벽에서 냉장고를 바꿔도 그 벽은 냉장고 줄로 남는다 (벽별 역할·코너 설정을 잃지 않는다)."""
+    """냉장고 벽에 세척 기능도 배분된 안을 포함해, 교체 전후 벽별 기능·코너를 유지한다."""
     c, pids, cands = env
     pid = pids["square"]
     multi = next((x for x in cands["square"]["candidates"] if x["layout"] in ("u", "l")), None)
@@ -143,7 +149,10 @@ def test_swap_on_multi_wall_layout_keeps_wall_roles(env):
     pv = c.post(f"/api/projects/{pid}/assembly/swap/preview", json={"run_id": fr["run_id"], "slot_id": "slot_fridge1", "sku": "Z386GBB281"}).json()
     assert pv["ok"], pv.get("plan", {}).get("issues")
     roles = {m["role"] for m in pv["plan"]["modules"] if m["tier"] == "base"}
-    assert "sink" not in roles and "cooktop" not in roles  # 냉장고 벽은 그대로 냉장고 벽
+    functional = {"sink", "dishwasher", "cooktop"}
+    assert roles & functional == set(fr["fill_spec"]["roles"]) & functional
+    assert all(sum(m["role"] == role for m in pv["plan"]["modules"] if m["tier"] == "base") == 1
+               for role in roles & functional)  # 같은 기능을 중복 생성하지 않는다
 
 
 def test_candidates_still_work_after_a_design_is_applied(env):

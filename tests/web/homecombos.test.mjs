@@ -1,7 +1,7 @@
 // 우리 집 추천 조합 카드 (apps/web/js/homecombos.js). 실행: node --test tests/web/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { combosHtml } from "../../apps/web/js/homecombos.js";
+import { combosHtml, mountHomeCombos } from "../../apps/web/js/homecombos.js";
 
 const card = (over = {}) => ({
   id: "cand_1", type_ko: "균형형", layout_ko: "일자형", spec: {}, island: null, checks: ["천장 높이 확인"],
@@ -66,6 +66,95 @@ test("레퍼런스 미리보기: 반영·바꾼 것·뺀 것과 출처(사진 �
   assert.match(h, /사진 확인 전/);
   assert.equal(refsHtml({ refs: [] }), "");
 });
+
+test("레퍼런스 미리보기의 최신 조건과 선택 영역을 실제 적용 요청까지 보존한다",async()=>{
+  const {box,st,calls,applied}=homeHarness();
+  await box.fire('[data-ref="ref_3"]');
+  assert.equal(st.refPreview.conditions_revision,'latest-stamp');assert.equal(st.refPreview.zone_id,'selected-zone');
+  await box.fire('[data-ref-apply]');
+  assert.deepEqual(calls.find(c=>c.path.endsWith('/assembly/reference')).body,{reference_id:'ref_3',conditions_revision:'latest-stamp',zone_id:'selected-zone'});
+  assert.equal(applied.length,1);assert.equal(st.refPreview,null);
+});
+
+test("레퍼런스 stale 적용과 일반 후보의 ok:false는 저장 성공 처리하지 않는다",async()=>{
+  for(const ref of [true,false])for(const issue of [{code:'planning_stale',label:'조건이 바뀌었어요'},'설치 조건 재확인']){
+    const {box,st,applied,toasts,restores}=homeHarness({applyIssue:issue});
+    if(ref)await box.fire('[data-ref="ref_3"]');else await box.fire('[data-hc-preview]');
+    await box.fire(ref?'[data-ref-apply]':'[data-hc-apply]');
+    assert.equal(applied.length,0,'거절 응답은 applied 콜백에 전달하지 않는다');
+    assert.deepEqual(toasts.at(-1),[typeof issue==='string'?issue:issue.label,true]);
+    assert.equal(st.refPreview,null);assert.equal(st.previewId,null);assert.equal(restores.length,1);
+    assert.equal(box.root.querySelector(ref?'[data-ref-apply]':'[data-hc-apply]'),null);
+  }
+});
+
+test("레퍼런스와 일반 후보의 실패 미리보기는 객체 label과 문자열 문제를 모두 안내한다",async()=>{
+  for(const ref of [true,false])for(const issue of [{code:'blocked',label:'후드를 설치할 수 없어요'},'현장 확인 필요']){
+    const {box,st,applied,toasts,previews}=homeHarness({previewIssue:issue});
+    await box.fire(ref?'[data-ref="ref_3"]':'[data-hc-preview]');
+    assert.equal(applied.length,0);assert.equal(previews.length,0);assert.equal(st.refPreview,null);assert.equal(st.previewId,null);
+    assert.deepEqual(toasts.at(-1),[typeof issue==='string'?issue:issue.label,true]);
+  }
+});
+
+test("통합 후에도 추천 조합 생성은 선택한 모델과 중복 수량을 그대로 보낸다", async()=>{
+  const skus=['F1','F1','D1'];
+  const {box,calls,st}=homeHarness({skus});
+  await box.fire('[data-hc-run]');
+  assert.deepEqual(calls.find(c=>c.path.endsWith('/assembly/candidates')).body,{skus});
+  assert.deepEqual(st.forSkus,skus);
+});
+
+test("가전 선택을 바꾼 뒤 늦게 도착한 일반 조합 미리보기는 표시하지 않는다",async()=>{
+  const skus=['F1'];
+  const {box,ctx,previews}=homeHarness({skus});
+  let finish;
+  ctx.api=()=>new Promise(resolve=>{finish=resolve;});
+  const pending=box.fire('[data-hc-preview]');
+  skus.push('D1');
+  finish({ok:true,scene_state:{placements:[]}});
+  await pending;
+  assert.equal(previews.length,0);
+});
+
+function homeHarness({applyIssue,previewIssue,skus}={}){
+  const box=new ComboBox(),calls=[],applied=[],toasts=[],restores=[],previews=[];
+  const st={list:[card()],refs:[{id:'ref_3',title:'기본 주방'}],previewId:null,refPreview:null};
+  if(skus)st.forSkus=[...skus];
+  const ctx={pid:'p',preview:ss=>previews.push(ss),restore:()=>restores.push(true),applied:r=>applied.push(r),toast:(...args)=>toasts.push(args),api:async(path,opts)=>{
+    calls.push({path,body:JSON.parse(opts.body)});
+    if(path.endsWith('/assembly/candidates'))return {candidates:[card()],not_placed:[]};
+    if(path.endsWith('/preview'))return previewIssue?{ok:false,issues:[previewIssue]}:{ok:true,conditions_revision:'latest-stamp',zone_id:'selected-zone',layout_ko:'일자형',fit:1,report:{applied:[],changed:[],excluded:[]},scene_state:{placements:[]}};
+    return applyIssue?{ok:false,issues:[applyIssue]}:{ok:true,scene_state:{placements:[]}};
+  }};
+  if(skus)ctx.skus=()=>skus;
+  mountHomeCombos(box,ctx,st);return{box,ctx,st,calls,applied,toasts,restores,previews};
+}
+
+class ComboBox {
+  isConnected=true;root=null;
+  querySelector(selector){return selector==='.hc'?this.root:null;}
+  insertAdjacentHTML(_,html){this.setHtml(html);}
+  setHtml(html){this.root=new ComboSurface(this,html);}
+  async fire(selector){let el=this.root.querySelector(selector);if(!el?.handlers?.click)el=this.root.querySelectorAll('[data-hc]').map(card=>card.querySelector(selector)).find(el=>el?.handlers?.click)||el;assert.ok(el,selector);return el.handlers.click?.({target:el});}
+}
+class ComboSurface {
+  constructor(box,html,dataset={}){this.box=box;this.html=html;this.dataset=dataset;this.cache=new Map();}
+  set outerHTML(html){this.box.setHtml(html);}
+  querySelector(selector){return this.querySelectorAll(selector)[0]||null;}
+  querySelectorAll(selector){
+    const attr=selector.slice(1,-1).split('=')[0],wanted=selector.match(/="([^"]+)"/)?.[1];
+    const tags=selector==='[data-hc]'?[...this.html.matchAll(/<article\b[^>]*data-hc="[^"]*"[^>]*>[\s\S]*?<\/article>/g)]:[...this.html.matchAll(/<button\b[^>]*>/g)];
+    return tags.filter(m=>new RegExp('(?:^|\\s)'+attr+'(?:="([^"]*)")?(?=\\s|>)').test(m[0])).map(m=>{
+      const value=m[0].match(new RegExp(attr+'="([^"]*)"'))?.[1];if(wanted!==undefined&&value!==wanted)return null;
+      const key=m.index;if(!this.cache.has(key)){
+        const dataset={};for(const a of m[0].matchAll(/data-([\w-]+)="([^"]*)"/g))dataset[a[1].replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=a[2];
+        const el=selector==='[data-hc]'?new ComboSurface(this.box,m[0],dataset):{dataset,handlers:{},addEventListener(type,fn){this.handlers[type]=fn;}};
+        this.cache.set(key,el);
+      }return this.cache.get(key);
+    }).filter(Boolean);
+  }
+}
 test("고른 가전으로 만든 조합인지, 추천 제품으로 채운 조합인지 알려 주고 못 넣은 가전은 까닭과 같이", async () => {
   const chosen = combosHtml({ list: [card({ apps: { fridges: [{ sku: "F1", recommended: false }], dishwasher: null, cooktop: { sku: "C9", recommended: false } } })],
     forSkus: ["F1", "C9", "X1"], notPlaced: [{ sku: "X1", why: "빌트인 배치안에서 아직 다루지 않는 종류예요" }] }, { nameOf: (s) => ({ X1: "세탁기 X1" })[s] || s });

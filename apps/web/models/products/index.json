@@ -22,7 +22,7 @@
    "rig": "rigs/DUE6GLE.json"
   },
   "BEI3ANHLE": {
-   "file": "BEI3AN-E-dd2e5e.glb",
+   "file": "BEI3AN-E-8b742d.glb",
    "variant": "BEI3ANHLE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -32,7 +32,7 @@
    }
   },
   "BEI3ANBLE": {
-   "file": "BEI3AN-E-dd2e5e.glb",
+   "file": "BEI3AN-E-8b742d.glb",
    "variant": "BEI3ANBLE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -42,7 +42,7 @@
    }
   },
   "BEI3ANPLE": {
-   "file": "BEI3AN-E-dd2e5e.glb",
+   "file": "BEI3AN-E-8b742d.glb",
    "variant": "BEI3ANPLE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -240,7 +240,7 @@
    }
   },
   "BEI3HKHLE": {
-   "file": "BEI3HK-E-717e07.glb",
+   "file": "BEI3HK-E-ef6828.glb",
    "variant": "BEI3HKHLE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -250,7 +250,7 @@
    }
   },
   "BEI3HKBLE": {
-   "file": "BEI3HK-E-717e07.glb",
+   "file": "BEI3HK-E-ef6828.glb",
    "variant": "BEI3HKBLE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -260,7 +260,7 @@
    }
   },
   "BEI3HKSLE": {
-   "file": "BEI3HK-E-717e07.glb",
+   "file": "BEI3HK-E-ef6828.glb",
    "variant": "BEI3HKSLE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -299,7 +299,7 @@
    }
   },
   "BEI3HRBLE": {
-   "file": "BEI3QH-E-2e14fb.glb",
+   "file": "BEI3QH-E-4e5396.glb",
    "variant": "BEI3HRBLE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -309,7 +309,7 @@
    }
   },
   "BEI3HSBLE": {
-   "file": "BEI3QH-E-2e14fb.glb",
+   "file": "BEI3QH-E-4e5396.glb",
    "variant": "BEI3HSBLE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -675,7 +675,7 @@
    }
   },
   "BEI3QKBLOE": {
-   "file": "BEI3QK-OE-cd7134.glb",
+   "file": "BEI3QK-OE-e5a65e.glb",
    "variant": "BEI3QKBLOE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -685,7 +685,7 @@
    }
   },
   "BEI3QKHLOE": {
-   "file": "BEI3QK-OE-cd7134.glb",
+   "file": "BEI3QK-OE-e5a65e.glb",
    "variant": "BEI3QKHLOE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -695,7 +695,7 @@
    }
   },
   "BEF3AMB4E": {
-   "file": "BEF3AMB4-E-44afce.glb",
+   "file": "BEF3AMB4-E-4d479e.glb",
    "variant": "BEF3AMB4E.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -705,7 +705,7 @@
    }
   },
   "BEF3ASMLE": {
-   "file": "BEF3ASML-E-4e3cb9.glb",
+   "file": "BEF3ASML-E-5632c5.glb",
    "variant": "BEF3ASMLE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -715,7 +715,7 @@
    }
   },
   "WU523AWB": {
-   "file": "WU523-reuse-r1-3c87ee.glb",
+   "file": "BUILTIN-WU523-body-ac42fe.glb",
    "variant": "WU523AWB.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -725,7 +725,7 @@
    }
   },
   "WU523ACB": {
-   "file": "WU523-reuse-r1-3c87ee.glb",
+   "file": "BUILTIN-WU523-body-ac42fe.glb",
    "variant": "WU523ACB.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1057,7 +1057,8 @@
    }
   },
   "65QNED65BBA": {
-   "file": "65QNED65BBA-reuse-r1-ba5c1c.glb",
+   "file": "LCD-STD-55-65-85-65-stand-9b95ea.glb",
+   "variant": "65QNED65BBS.AKRG",
    "layout": "handoff",
    "bbox_mm": {
     "w": 1447,
@@ -1093,7 +1094,8 @@
    }
   },
   "AS305DWWL": {
-   "file": "AS305DWWL-reuse-r1-314f02.glb",
+   "file": "PLUS-2T-floor-e17526.glb",
+   "variant": "AS305DWWL.AKOR",
    "layout": "handoff",
    "bbox_mm": {
     "w": 376,
@@ -1102,7 +1104,7 @@
    }
   },
   "AS356NSMA": {
-   "file": "AS356NSMA-reuse-r1-ef1795.glb",
+   "file": "OBJET-M-2T-floor-6bd48d.glb",
    "variant": "AS356NSMA.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1122,7 +1124,8 @@
    }
   },
   "AS186HWWL": {
-   "file": "AS186HWWL-reuse-r1-94408d.glb",
+   "file": "HIT-360-floor-abce2b.glb",
+   "variant": "AS186HWWL.AKOR",
    "layout": "handoff",
    "bbox_mm": {
     "w": 315,
@@ -1171,7 +1174,7 @@
    }
   },
   "BEI3AMB4E": {
-   "file": "BEI3AMB4-E-823ca2.glb",
+   "file": "BEI3AMB4-E-e15cf5.glb",
    "variant": "BEI3AMB4E.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1240,7 +1243,7 @@
    }
   },
   "BEI3AMBLOE": {
-   "file": "BEI3AMBL-OE-0d4d76.glb",
+   "file": "BEI3AMBL-OE-e245b6.glb",
    "variant": "BEI3AMBLOE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1268,7 +1271,7 @@
    }
   },
   "BEI3ASMLOE": {
-   "file": "BEI3ASML-OE-075c23.glb",
+   "file": "BEI3ASML-OE-d92247.glb",
    "variant": "BEI3ASMLOE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1287,7 +1290,7 @@
    }
   },
   "BEF3ANHLE": {
-   "file": "BEF3ANHL-E-14a78c.glb",
+   "file": "BEF3ANHL-E-44c325.glb",
    "variant": "BEF3ANHLE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1367,7 +1370,8 @@
    }
   },
   "AS186HWWA": {
-   "file": "AS186-A-b24-c2ac48.glb",
+   "file": "HIT-360-floor-abce2b.glb",
+   "variant": "AS186HWWA.AKOR",
    "layout": "handoff",
    "bbox_mm": {
     "w": 315,
@@ -1376,7 +1380,8 @@
    }
   },
   "AS305DWWA": {
-   "file": "AS305-A-b24-125b34.glb",
+   "file": "PLUS-2T-floor-e17526.glb",
+   "variant": "AS305DWWA.AKOR",
    "layout": "handoff",
    "bbox_mm": {
     "w": 376,
@@ -1385,7 +1390,7 @@
    }
   },
   "BEF3ANHLOE": {
-   "file": "BEF3ANHL-E-14a78c.glb",
+   "file": "BEF3ANHL-E-44c325.glb",
    "variant": "BEF3ANHLOE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1395,7 +1400,7 @@
    }
   },
   "BEF3ASMLOE": {
-   "file": "BEF3ASML-E-4e3cb9.glb",
+   "file": "BEF3ASML-E-5632c5.glb",
    "variant": "BEF3ASMLOE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1445,7 +1450,7 @@
    }
   },
   "AS156HWWC": {
-   "file": "AS156-b25-50102c.glb",
+   "file": "HIT-360-floor-abce2b.glb",
    "variant": "AS156HWWC.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1455,7 +1460,7 @@
    }
   },
   "AS156HWWL": {
-   "file": "AS156-b25-50102c.glb",
+   "file": "HIT-360-floor-abce2b.glb",
    "variant": "AS156HWWL.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1465,7 +1470,7 @@
    }
   },
   "BEI3QEBLOE": {
-   "file": "BEI3QH-E-2e14fb.glb",
+   "file": "BEI3QH-E-4e5396.glb",
    "variant": "BEI3QEBLOE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1475,7 +1480,7 @@
    }
   },
   "BEI3QMBLOE": {
-   "file": "BEI3QH-E-2e14fb.glb",
+   "file": "BEI3QH-E-4e5396.glb",
    "variant": "BEI3QMBLOE.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1877,7 +1882,7 @@
    }
   },
   "AS195DWWA": {
-   "file": "AS185-195-b30-3c55af.glb",
+   "file": "PLUS-1T-floor-f5dd5e.glb",
    "variant": "AS195DWWA.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1947,7 +1952,7 @@
    "rig": "rigs/DUE6BGLE.json"
   },
   "AS235DWSA": {
-   "file": "AS235-285-b31-399545.glb",
+   "file": "PLUS-2T-floor-e17526.glb",
    "variant": "AS235DWSA.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -1987,7 +1992,8 @@
    }
   },
   "AS185LGAA": {
-   "file": "WallFit-LG-b32-9cc0a1.glb",
+   "file": "WALLFIT-S-slat-stand-8b6511.glb",
+   "variant": "AS185LGAA.AKOR",
    "layout": "handoff",
    "bbox_mm": {
     "w": 560,
@@ -1996,7 +2002,8 @@
    }
   },
   "AS186LSAA": {
-   "file": "WallFit-LS-b32-bdeb23.glb",
+   "file": "WALLFIT-S-perf-stand-bae200.glb",
+   "variant": "AS186LSAA.AKOR",
    "layout": "handoff",
    "bbox_mm": {
     "w": 560,
@@ -2005,7 +2012,8 @@
    }
   },
   "AS206NSHA": {
-   "file": "AS206-b32-eec922.glb",
+   "file": "OBJET-M5-1T-floor-b14767.glb",
+   "variant": "AS206NSHA.AKOR",
    "layout": "handoff",
    "bbox_mm": {
     "w": 347,
@@ -2014,7 +2022,8 @@
    }
   },
   "AS356NSLL": {
-   "file": "AS356-LL-b32-575ef6.glb",
+   "file": "OBJET-M-2T-floor-6bd48d.glb",
+   "variant": "AS356NSLL.AKOR",
    "layout": "handoff",
    "bbox_mm": {
     "w": 377,
@@ -3405,7 +3414,8 @@
    }
   },
   "AS105GWJC": {
-   "file": "AS105-b54-818b4a.glb",
+   "file": "AERO-HIT-floor-e2d142.glb",
+   "variant": "AS105GWJC.AKOR",
    "layout": "handoff",
    "bbox_mm": {
     "w": 240,
@@ -3414,16 +3424,18 @@
    }
   },
   "AS155GWDL": {
-   "file": "AS155-b54-c494a2.glb",
+   "file": "AERO-BOOSTER-floor-f19f45.glb",
+   "variant": "AS155GWDL.AKOR",
    "layout": "handoff",
    "bbox_mm": {
-    "w": 240,
+    "w": 266,
     "h": 997,
-    "d": 240
+    "d": 266
    }
   },
   "AS076MWHC": {
-   "file": "AS076-b55-9b9f9d.glb",
+   "file": "AERO-MINI-floor-dd5a70.glb",
+   "variant": "AS076MWHC.AKOR",
    "layout": "handoff",
    "bbox_mm": {
     "w": 250,
@@ -3866,7 +3878,7 @@
    }
   },
   "WU823AS": {
-   "file": "WU-dual-body-b66-facec5.glb",
+   "file": "BUILTIN-DUAL-WU9X3-body-989698.glb",
    "variant": "WU823AS.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -3876,7 +3888,7 @@
    }
   },
   "WU923ACB": {
-   "file": "WU-dual-body-b66-facec5.glb",
+   "file": "BUILTIN-DUAL-WU9X3-body-989698.glb",
    "variant": "WU923ACB.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -3886,7 +3898,7 @@
    }
   },
   "WU923AS": {
-   "file": "WU-dual-body-b66-facec5.glb",
+   "file": "BUILTIN-DUAL-WU9X3-body-989698.glb",
    "variant": "WU923AS.AKOR",
    "layout": "handoff",
    "bbox_mm": {
@@ -4274,6 +4286,386 @@
     "d": 830
    },
    "rig": "rigs/FG24EN.json"
+  },
+  "115QNED90BS": {
+   "file": "115QNED90-stand-bce1b8.glb",
+   "variant": "115QNED90BS.AKRQ",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 2565,
+    "h": 1524,
+    "d": 465
+   }
+  },
+  "115QNED90BW": {
+   "file": "115QNED90-wall-7899ed.glb",
+   "variant": "115QNED90BW.AKRQ",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 2565,
+    "h": 1469,
+    "d": 58.9
+   }
+  },
+  "32LB650BENA": {
+   "file": "32LB650-stand-3e4821.glb",
+   "variant": "32LB650BES.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 719,
+    "h": 456,
+    "d": 180
+   }
+  },
+  "86MRGB83BEA": {
+   "file": "86MRGB83-stand-44284b.glb",
+   "variant": "86MRGB83BES.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1929,
+    "h": 1174,
+    "d": 359
+   }
+  },
+  "86MRGB83BEW": {
+   "file": "86MRGB83-wall-2c3b42.glb",
+   "variant": "86MRGB83BEW.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1929,
+    "h": 1108,
+    "d": 51.9
+   }
+  },
+  "55NU850BENA": {
+   "file": "LCD-STD-55-65-85-55-stand-be8a9e.glb",
+   "variant": "55NU850BES.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1228,
+    "h": 776,
+    "d": 230
+   }
+  },
+  "65NU850BENA": {
+   "file": "LCD-STD-55-65-85-65-stand-9b95ea.glb",
+   "variant": "65NU850BES.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1447,
+    "h": 901,
+    "d": 269
+   }
+  },
+  "65QNED8MBEA": {
+   "file": "LCD-STD-55-65-85-65-stand-9b95ea.glb",
+   "variant": "65QNED8MBES.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1447,
+    "h": 901,
+    "d": 269
+   }
+  },
+  "65NU850BEW": {
+   "file": "LCD-STD-55-65-85-65-wall-5a6dcb.glb",
+   "variant": "65NU850BEW.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1447,
+    "h": 838,
+    "d": 70.8
+   }
+  },
+  "65QNED8MBEW": {
+   "file": "LCD-STD-55-65-85-65-wall-5a6dcb.glb",
+   "variant": "65QNED8MBEW.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1447,
+    "h": 838,
+    "d": 70.8
+   }
+  },
+  "85QNED8MBEA": {
+   "file": "LCD-STD-55-65-85-85-stand-e67db3.glb",
+   "variant": "85QNED8MBES.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1890,
+    "h": 1148,
+    "d": 362
+   }
+  },
+  "85NU850BEW": {
+   "file": "LCD-STD-55-65-85-85-wall-60167e.glb",
+   "variant": "85NU850BEW.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1890,
+    "h": 1088,
+    "d": 72.4
+   }
+  },
+  "85QNED8MBEW": {
+   "file": "LCD-STD-55-65-85-85-wall-60167e.glb",
+   "variant": "85QNED8MBEW.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1890,
+    "h": 1088,
+    "d": 72.4
+   }
+  },
+  "75NU850BENA": {
+   "file": "LCD-STD-75-stand-ef7580.glb",
+   "variant": "75NU850BES.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1669,
+    "h": 1026,
+    "d": 361
+   }
+  },
+  "75QNED8MBEA": {
+   "file": "LCD-STD-75-stand-ef7580.glb",
+   "variant": "75QNED8MBES.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1669,
+    "h": 1026,
+    "d": 361
+   }
+  },
+  "75NU850BEW": {
+   "file": "LCD-STD-75-wall-ab133b.glb",
+   "variant": "75NU850BEW.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1669,
+    "h": 963,
+    "d": 72.1
+   }
+  },
+  "75QNED8MBEW": {
+   "file": "LCD-STD-75-wall-ab133b.glb",
+   "variant": "75QNED8MBEW.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1669,
+    "h": 963,
+    "d": 72.1
+   }
+  },
+  "75QNED65BBW": {
+   "file": "LCD-STD-75-wall-ab133b.glb",
+   "variant": "75QNED65BBW.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1669,
+    "h": 963,
+    "d": 72.1
+   }
+  },
+  "OLED77C6QW": {
+   "file": "OLED77C6-wall-383c31.glb",
+   "variant": "OLED77C6QW.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1711,
+    "h": 982,
+    "d": 47.1
+   }
+  },
+  "AS065CWHA": {
+   "file": "AERO-CATTOWER-floor-3cdce0.glb",
+   "variant": "AS065CWHA.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 422,
+    "h": 800,
+    "d": 710
+   }
+  },
+  "AS065PWHA": {
+   "file": "AERO-FURNITURE-floor-581deb.glb",
+   "variant": "AS065PWHA.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 410,
+    "h": 561,
+    "d": 410
+   }
+  },
+  "FS065PSKA": {
+   "file": "AERO-TOWER-floor-2eeaaf.glb",
+   "variant": "FS065PSKA.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 354,
+    "h": 1140,
+    "d": 354
+   }
+  },
+  "AS356LSAA": {
+   "file": "WALLFIT-L-stand-5adaaf.glb",
+   "variant": "AS356LSAA.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1011,
+    "h": 624,
+    "d": 180
+   }
+  },
+  "WD520VHT": {
+   "file": "DESK-168-desk-a728af.glb",
+   "variant": "WD520VHT.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 168,
+    "h": 418,
+    "d": 485
+   }
+  },
+  "WD523VCT": {
+   "file": "DESK-168-desk-a728af.glb",
+   "variant": "WD523VCT.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 168,
+    "h": 418,
+    "d": 485
+   }
+  },
+  "WD520AWB": {
+   "file": "DESK-168-desk-a728af.glb",
+   "variant": "WD520AWB.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 168,
+    "h": 418,
+    "d": 485
+   }
+  },
+  "WD524VHMT": {
+   "file": "DESK-168-desk-a728af.glb",
+   "variant": "WD524VHMT.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 168,
+    "h": 418,
+    "d": 485
+   }
+  },
+  "WD323ACB": {
+   "file": "DESK-168-desk-a728af.glb",
+   "variant": "WD323ACB.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 168,
+    "h": 418,
+    "d": 485
+   }
+  },
+  "WD723RH": {
+   "file": "ICE-WD72X-nocover-af5435.glb",
+   "variant": "WD723RH.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 240,
+    "h": 465,
+    "d": 497
+   }
+  },
+  "WD724RE": {
+   "file": "ICE-WD72X-cover-4db7f0.glb",
+   "variant": "WD724RE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 240,
+    "h": 465,
+    "d": 497
+   }
+  },
+  "WD721RE": {
+   "file": "ICE-WD72X-cover-4db7f0.glb",
+   "variant": "WD721RE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 240,
+    "h": 465,
+    "d": 497
+   }
+  },
+  "WD520MH": {
+   "file": "LIGHTON-CH-desk-a0fff3.glb",
+   "variant": "WD520MH.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 132,
+    "h": 363,
+    "d": 425
+   }
+  },
+  "WD121MCB": {
+   "file": "LIGHTON-S-desk-ed7fa2.glb",
+   "variant": "WD121MCB.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 132,
+    "h": 358,
+    "d": 292
+   }
+  },
+  "WD221MCB": {
+   "file": "LIGHTON-S-desk-ed7fa2.glb",
+   "variant": "WD221MCB.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 132,
+    "h": 358,
+    "d": 292
+   }
+  },
+  "WD522MH": {
+   "file": "SLIM-WD522-desk-f8a6b1.glb",
+   "variant": "WD522MH.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 132,
+    "h": 363,
+    "d": 451
+   }
+  },
+  "WS511SH": {
+   "file": "STAND-SLIM-WS511-stand-7cd690.glb",
+   "variant": "WS511SH.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 260,
+    "h": 1158,
+    "d": 467
+   }
+  },
+  "WS513SH": {
+   "file": "STAND-WS513-stand-918e48.glb",
+   "variant": "WS513SH.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 360,
+    "h": 1257,
+    "d": 462
+   }
+  },
+  "WD525ACB": {
+   "file": "WD525-MOVING-desk-bbfae0.glb",
+   "variant": "WD525ACB.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 170,
+    "h": 460,
+    "d": 550
+   }
   }
  }
 }

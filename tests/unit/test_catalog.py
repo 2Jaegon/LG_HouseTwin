@@ -1,5 +1,6 @@
 """카탈로그 규칙 (docs/specs/catalog.md): 실데이터는 출처 필수, 가상 데이터는 표시."""
 import json
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -17,7 +18,12 @@ def test_real_products_have_source(p):
     assert not prod.demo_only
     assert prod.source_url and prod.source_url.startswith("https://www.lge.co.kr/")
     assert prod.source_checked_at
-    assert prod.sku.lower() in prod.source_url
+    source_path=urlsplit(prod.source_url).path.lower()
+    if prod.sku.lower() not in source_path:
+        # LG 판매 코드와 본체 모델명이 다른 TV는 공식 JSON-LD의 대응을
+        # test_uploaded_tv_catalog가 직접 검증한다. query에 SKU를 붙여 우회하지 않는다.
+        assert prod.options.get("sales_code")==prod.sku
+        assert prod.options.get("model_code") and prod.options["model_code"].lower() in source_path
 
 
 def test_demo_products_are_marked():

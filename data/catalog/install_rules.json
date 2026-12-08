@@ -49,6 +49,18 @@
     },
     {
       "id": "dw-builtin-du",
+      "door_front": {
+        "mm": 590,
+        "confirmed": true,
+        "source": {
+          "kind": "official_install_guide",
+          "url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
+          "title": "LG 식기세척기 설치가이드 DU* 일반 걸레받이용 도어 오픈 공간",
+          "checked_at": "2026-12-07",
+          "scope": "LG가 명시한 DU* 빌트인 전용 일반 걸레받이용. applies_to의 exact SKU만 사용",
+          "reference_plane": "product_front"
+        }
+      },
       "title": "식기세척기 빌트인 전용 일반 걸레받이용 (DU로 시작하는 모델)",
       "applies_to": ["DUE6BGE", "DUE6EWL2E", "DUE6BGL2E", "DUE5BGL2E", "DUE5MBL2E", "DUE6BGL3E", "DUE5BGL1E", "DUE5BGE",
                      "DUE6PFL3E", "DUE5BGHE", "DUE6GLHE", "DUE4BGL1E", "DUE1BGL1E", "DUE1BGLE", "DUE4BGE", "DUB61TBE", "DUE6GLE",

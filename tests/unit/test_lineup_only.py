@@ -1,5 +1,6 @@
 """내놓는 모델 목록(data/catalog/lineup.json): 전달받은 묶음에 3D 모델이 있는 제품만 목록·추천에 나온다."""
 import json
+from datetime import date
 
 from core import config
 from core.service import Catalog
@@ -17,7 +18,7 @@ def test_lineup_is_the_handed_over_models_on_sale_and_all_are_in_the_catalog():
     cat = catalog()
     # 485 SKU 묶음 가운데 2026-11-25에 LGE.COM에서 팔던 412개 + 2026-12-03 냉장고 전달본(27개)으로 새로 올린 16개
     # + 2026-12-03 김치냉장고 6개 다시 올림, MLJ32PWSO 추가, 세탁 전달본으로 새로 올린 FG24EN
-    assert len(MODELS) == 436
+    assert len(MODELS) == 474  # 기존 436 + 첨부에서 새로 선택 가능해진 정규 모델 38
     assert set(MODELS) <= {p.sku for p in cat.products}
     assert {p.sku for p in cat.products if p.listed} == set(MODELS)
 
@@ -27,7 +28,9 @@ def test_every_lineup_row_has_lgecom_source_and_checked_sale_status():
         if not p.listed:
             continue
         assert p.source_url.startswith("https://www.lge.co.kr/"), p.sku
-        assert p.source_checked_at and p.sale_checked_at in ("2026-11-25", "2026-12-03", None), p.sku
+        assert p.source_checked_at and date.fromisoformat(p.source_checked_at) <= date.today(), p.sku
+        if p.sale_checked_at:
+            assert date.fromisoformat(p.sale_checked_at) <= date.today(), p.sku
         d = p.product_dims_mm
         assert None not in (d.w, d.h, d.d), p.sku
         if p.sale_status in ("ACTIVE", "SOLD_OUT"):
@@ -62,7 +65,7 @@ def test_families_follow_the_handed_over_grouping():
         assert len(groups) == 1, f["family_id"]  # 치수가 같아도 다른 제품군은 섞이지 않는다
         by_first[groups.pop()] = f
     # 냉장고·김치냉장고·광파오븐 전달본(2026-12-03)은 모델마다 하나, 식기세척기·세탁 전달본은 형상 그룹(DW-01~14, LW-FX25 등)마다 하나
-    assert len(by_first) == 261
+    assert len(by_first) == 292  # 동일 GLB라도 디스플레이 종류가 다른 TV는 별도 제품군
     dw03 = {v["sku"] for v in by_first["LG-dishwashers-21-web-20261203:DW-03"]["variants"]}
     assert dw03 == {"DUE6BGE", "DUE6GLE"}  # 색만 다른 모델은 한 제품군
     fx25 = {v["sku"] for v in by_first["HouseTwin-LG-laundry-web-20261203:LW-FX25"]["variants"]}
