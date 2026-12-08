@@ -66,3 +66,12 @@ def test_slotted_builtin_gets_a_countertop_box_and_a_back_filler_when_the_cabine
     pl["slot"] = {**pl["slot"], "depth_m": 0.6, "off_m": 0.0035, "look": "basecab"}
     assert len(cover_boxes(pl)) == 1
     assert cover_boxes({**pl, "slot": None}) == []
+
+
+def test_sliding_door_tells_the_web_how_it_opens(tmp_path):
+    ops = [o.model_copy(update={"operation": "sliding"}) if o.opening_id == "d1" else o for o in ROOM.openings]
+    *_, js = _read(room_to_glb(ROOM.model_copy(update={"openings": ops}), tmp_path / "s.glb"))
+    by = {n["name"]: n.get("extras", {}) for n in js["nodes"]}
+    assert by["d1"].get("operation") == "sliding"
+    assert "operation" not in by["win1"]   # 여닫이·창은 적지 않는다 (예전 glb와 같다)
+

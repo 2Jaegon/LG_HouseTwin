@@ -409,3 +409,18 @@ def test_scan_window_on_a_wall_the_plan_draws_further_out_moves_to_that_plan_wal
     door = [op("d9", "door", "w3", 2.0, 0.9)]
     _, openings, *_ = plan_structure(scan, door, plan, [], (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4, scan_floors=[floor])
     assert openings == []
+
+
+def test_plan_structure_carries_the_sliding_door_over_from_the_plan():
+    """도면이 미닫이로 읽은 문은 스캔과 합쳐도 미닫이다: 스캔 문과 짝지어진 것도, 도면에만 있는 것도 (지예 2026-12-08)"""
+    from recommender.planfit import plan_structure
+
+    scan, plan = _box_walls("w", 0, 0, 6, 4), _box_walls("", 0, 0, 6, 4)
+    slide = lambda oid, wall, off: op(oid, "door", wall, off, 1.05).model_copy(update={"operation": "sliding"})
+    plan_ops = [slide("d5", "1", 1.0), slide("d14", "3", 2.0), op("d1", "door", "2", 1.0, 0.9).model_copy(update={"hinge": "end", "swing": "left"})]
+    _, openings, *_ = plan_structure(scan, [op("d7", "door", "w1", 1.0, 1.0, h=2.2)], plan, plan_ops, (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4)
+    by = {o.opening_id: o for o in openings}
+    assert (by["d7"].operation, by["d7"].hinge) == ("sliding", None)      # 스캔 문과 짝지어진 도면 미닫이
+    assert (by["fd14"].operation, by["fd14"].hinge) == ("sliding", None)  # 도면에만 있는 미닫이
+    assert (by["fd1"].operation, by["fd1"].hinge, by["fd1"].swing) == ("swing", "end", "left")
+

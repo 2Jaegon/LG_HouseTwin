@@ -66,6 +66,8 @@ class PlanOpening(BaseModel):
     # 문 경첩이 벽의 어느 끝인지(both = 양개문), 벽 (x1, y1)→(x2, y2)를 따라 서서 어느 쪽으로 열리는지. 그림에서 코드가 찾는다
     hinge: SkipJsonSchema[Literal["start", "end", "both"] | None] = None
     swing: SkipJsonSchema[Literal["left", "right"] | None] = None
+    # 여는 방식: 열리는 호가 없고 문짝 두 짝만 그린 문(뒤가 방·통로)은 미닫이. 그림에서 코드가 찾는다
+    operation: SkipJsonSchema[Literal["swing", "sliding"]] = "swing"
     closet: SkipJsonSchema[bool] = False  # 붙박이장 문 (창처럼 그렸지만 뒤가 얕은 수납 칸). 그림에서 코드가 찾는다
     leaves: SkipJsonSchema[int | None] = None  # 붙박이장 문 짝 수 (구분선 + 1). 그림에서 코드가 찾는다
 
@@ -239,6 +241,8 @@ def room_from_plan(plan: PlanRead) -> Room:
         dims = CLOSET_FRONT if o.closet else {"door": DOOR, "sliding_door": SLIDING, "balcony_window": BALCONY}.get(o.type, WINDOW)
         count[kind] = count.get(kind, 0) + 1
         swing = {k: v for k, v in (("hinge", o.hinge), ("swing", o.swing)) if v} if kind == "door" else {}
+        if kind == "door" and o.operation == "sliding":
+            swing = {"operation": "sliding"}
         prefix = {"door": "d", "window": "win", "opening": "op"}[kind]
         oid = f"{prefix}{count[kind]}"
         if kind == "opening" and (o.leaves or 0) >= 2:

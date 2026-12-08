@@ -388,8 +388,8 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
             swing = {}
             if how:  # pos가 커지는 쪽(+1): 가로벽(x+ 방향)은 y+ = 왼쪽, 세로벽(y+ 방향)은 x+ = 오른쪽
                 swing = {"hinge": how[0], "swing": ("left" if how[1] > 0 else "right") if w.horiz else ("right" if how[1] > 0 else "left")}
-            elif kind == "door" and back is None and leaves >= 2:  # 호 없이 구분선으로 그린 두 짝 접이·미닫이문(드레스룸 등)
-                swing = {"hinge": "both"}
+            elif kind == "door" and back is None and leaves >= 2:  # 호 없이 구분선으로 그린 두 짝 문(드레스룸 등)은 미닫이
+                swing = {"operation": "sliding"}
             if back is not None:
                 swing = {"leaves": leaves}
             openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width, closet=back is not None,

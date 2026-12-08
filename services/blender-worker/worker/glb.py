@@ -98,7 +98,7 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
         boxes.append({"name": o.opening_id, "kind": o.type, "center": [cx, o.sill_m + o.height_m / 2, cz],
                       "size": [o.width_m, o.height_m, (w.thickness_m or 0.1) + 0.02], "yaw": math.atan2(dz, dx),
                       "color": colors.get(o.type, colors["opening"]),
-                      **({"extras": {k: v for k, v in (("hinge", o.hinge), ("swing", o.swing)) if v}} if o.hinge else {})})
+                      **({"extras": extras} if (extras := _door_extras(o)) else {})})
     for ob in room.objects:
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],
@@ -200,6 +200,12 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
         + bn
     )
     return atomic_write_bytes(out, payload)
+
+
+def _door_extras(o) -> dict:
+    """웹 3D가 문짝을 다는 데 쓰는 값: 경첩·열리는 쪽(도면에서 읽은 문), 미닫이면 여는 방식"""
+    out = {k: v for k, v in (("hinge", o.hinge), ("swing", o.swing)) if v} if o.hinge else {}
+    return {**out, "operation": o.operation} if o.operation == "sliding" else out
 
 
 def room_to_glb(room: Room, out: str | Path, state: dict | None = None) -> Path:
