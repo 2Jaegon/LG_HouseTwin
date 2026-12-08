@@ -130,3 +130,44 @@ def test_cooktop_and_dishwasher_models_keep_dimensions_and_working_aisle(island_
         assert product["size_m"]==[getattr(dims,a)/1000 for a in "whd"]
     assert result["aisle_mm"]>=1190
     assert all(x.get("utility_moved") for x in products if x["sku"]=="DUE5BGL2E")
+
+
+@pytest.mark.parametrize("shape",["dining_recess","l_return"])
+def test_seat_knee_void_and_chair_pullout_do_not_intersect_actual_island_parts(island_env,shape):
+    from worker.glb import boxes_for_room
+    from recommender.pose import overlaps,rect
+    result=build(island_env,shape,size=(3000,2000) if shape=="l_return" else (3000,1100),island_seating=4)
+    assert result is not None
+    service,room,project,_=island_env
+    bodies=boxes_for_room(room,project["scene_state"])
+    actual=[b for b in bodies if b.get("extras",{}).get("placement_id") in result["placement_ids"]]
+    assert actual
+    for bay in result["seating_bays"]:
+        assert bay["chair_clearance_polygon_m"]
+        for b in actual:
+            if b["center"][1]-b["size"][1]/2>=.686 or b["center"][1]+b["size"][1]/2<=0:
+                continue
+            poly=rect((b["center"][0],b["center"][2]),b["yaw"],b["size"][0],b["size"][2])
+            assert not overlaps(poly,bay["polygon_m"]),(shape,b["name"],bay)
+            assert not overlaps(poly,bay["chair_clearance_polygon_m"]),(shape,b["name"],bay)
+
+
+def test_waterfall_stone_sides_are_exported_as_real_full_height_parts(island_env):
+    from worker.glb import boxes_for_room
+    result=build(island_env,"waterfall",size=(3000,1000))
+    assert result
+    boxes=boxes_for_room(island_env[1],island_env[2]["scene_state"])
+    sides=[b for b in boxes if "waterfall" in b["name"]]
+    assert len(sides)==2
+    assert all(b["size"][1]>=.88 and b["center"][1]-b["size"][1]/2==pytest.approx(0) for b in sides)
+
+
+def test_only_reserved_chair_pullout_can_reject_a_separate_table(island_env):
+    from recommender.pose import overlaps
+    first=build(island_env,"rectangle",size=(2400,1000))
+    assert first
+    # 실제 table body는 영역 밖에 있고, 요청받은 의자 인출/통행 예약만 선택 영역 전체를 차지한다.
+    service,room,_project,wall_plan=island_env
+    env=(service,room,{"scene_state":{"placements":[]}},wall_plan)
+    reservation={"table_polygon_m":[[20,20],[21,20],[21,21],[20,21]],"clearance_polygons_m":[room.floor]}
+    assert build(env,dining_reservation=reservation) is None
