@@ -11,6 +11,12 @@ const ROOM={walls:[{wall_id:'w1',start:[0,0],end:[6,0]},{wall_id:'w2',start:[6,0
 const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
 const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return{promise,resolve};};
 
+test('기본 후보의 빈 API 보고에는 사진 스타일 반영 안내를 표시하지 않는다',async()=>{
+  const {referenceResultHtml}=await import('../../apps/web/js/referencegallery.js');
+  for(const report of [{},{applied:[],changed:[],excluded:[],unknown:[],furniture:[]}])
+    assert.equal(referenceResultHtml(report),'');
+});
+
 test('사진 스타일 선택은 SKU 대수·선택 영역·치울 가구를 보존하고 요청/미리보기 버전을 바꾼다',()=>{
   const fs=flow.newFlow({skus:['F','F','D']});flow.setScope(fs,'kitchen');flow.setZone(fs,ZONES[1]);fs.clear=['o1'];
   const old=flow.planRequest(fs);fs.plans={candidates:[]};fs.previewId='old';
