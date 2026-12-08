@@ -140,3 +140,25 @@ def test_explicit_empty_selection_never_adds_default_models(kitchen,monkeypatch)
     out = c.post(f"/api/projects/{pid}/assembly/reference/preview",json={"reference_id":RID,"zone_id":zid,"skus":[]})
     assert out.status_code == 200,out.text
     assert out.json()["ok"] is False and not out.json().get("apps")
+
+
+def test_returning_to_basic_candidates_removes_old_photo_parts_in_preview_and_apply(kitchen):
+    c,svc,pid=kitchen
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    request={'scope':'kitchen','zone_id':zid,'skus':[FRIDGE],'island_functions':[]}
+    photo=post_plans(c,pid,**request,reference_id=RID)['candidates'][0]
+    applied=c.post(f'/api/projects/{pid}/assembly/candidates/apply',json={'spec':photo['spec'],'apps':photo['apps']})
+    assert applied.status_code==200 and applied.json().get('ok',True)
+    old=svc.get_project(pid)['scene_state']
+    assert old['kitchen_assembly']['reference_design']['parts']
+    basic_result=post_plans(c,pid,**request)
+    assert basic_result['candidates'],basic_result
+    basic=basic_result['candidates'][0]
+    body={'spec':basic['spec'],'apps':basic['apps']}
+    for action in ('preview','apply'):
+        response=c.post(f'/api/projects/{pid}/assembly/candidates/{action}',json=body)
+        assert response.status_code==200 and response.json().get('ok',True),response.text
+        scene=response.json()['scene_state'] if action=='preview' else svc.get_project(pid)['scene_state']
+        assembly=scene['kitchen_assembly']
+        assert not assembly.get('reference')
+        assert not (assembly.get('reference_design') or {}).get('parts')
