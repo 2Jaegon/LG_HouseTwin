@@ -96,3 +96,19 @@ def test_unknown_pair_cannot_produce_a_stack_pose(pair):
     upper=product('RD20ENER','dryer')
     result=review(product('UNKNOWN','washer'),upper,rules={"pairs":[pair]})
     with pytest.raises(ValueError):stack_geometry(lower,upper,result)
+
+
+def test_packaged_registry_keeps_seven_exact_rows_including_pairs_outside_the_56_models():
+    from core.laundry_stack import read_rules
+    rows=read_rules()['pairs']
+    assert len(rows)==7
+    assert any(row['lower']=='FX24KNTR' and row['upper']=='RD20KNT' for row in rows)
+    assert any(row['lower']=='FX25ESC' and row['recommended_kit'] is None for row in rows)
+    assert all(row['mounting']['installed_height_mm'] is None for row in rows)
+    assert all(row['preview']['physical_dimensions_verified'] is False for row in rows)
+
+
+def test_default_registry_can_plan_the_live_verified_green_pair_without_claiming_field_approval():
+    result=review(product('FX25GAR','washer'),product('RD20ENER','dryer'))
+    assert result['can_stack'] is True and result['status']=='check'
+    assert result['checks'][0]['source']['checked_at']=='2026-12-08'
