@@ -28,8 +28,8 @@ export function applianceSeeds(start={}) {
 }
 
 /** PUT 기본값으로 가족·공간을 지우지 않는다. owned를 생략해 기존 보유 가전 위치를 유지한다. */
-export function plannedApplianceProfile(profile={},skus,productOf) {
-  if(!validList(skus))throw new Error('설계에 사용할 가전을 1~12대 선택해 주세요');
+export function plannedApplianceProfile(profile={},skus,productOf,{allowEmpty=false}={}) {
+  if(!(allowEmpty&&Array.isArray(skus)&&!skus.length)&&!validList(skus))throw new Error('설계에 사용할 가전을 1~12대 선택해 주세요');
   const planned=skus.map(sku=>{
     const product=productOf(sku);
     if(!product||typeof product.category!=='string'||!product.category)throw new Error('선택한 모델 정보를 확인해 주세요');
@@ -51,7 +51,7 @@ export function planningEntryStart(start={}) {
 }
 
 /** 모든 맞춤가구 진입의 공통 문. 선택 취소/실패 동안 기존 편집기를 유지한다. */
-export function createApplianceEntry({getSelection,choose,enter,prepare=null,onError=()=>{}}) {
+export function createApplianceEntry({getSelection,choose,enter,prepare=null,onError=()=>{},requireSaved=false}) {
   let pending=null;
   return (start={})=>{
     if(pending)return pending;
@@ -61,6 +61,7 @@ export function createApplianceEntry({getSelection,choose,enter,prepare=null,onE
       if(prepare&&await prepare()===false)return false;
       const current=getSelection(),seeded=mergeApplianceSeeds(current.skus,applianceSeeds(start));
       if(!hasConfirmedAppliances(current)||JSON.stringify(seeded)!==JSON.stringify(current.skus)){
+        if(requireSaved){onError(new Error('LG 제품 목록에서 사용할 모델과 수량을 선택·저장한 뒤 설계해 주세요'));return false;}
         const selected=await choose({...current,skus:seeded});
         if(!validList(selected))return false;
         const latest=getSelection();
@@ -75,4 +76,57 @@ export function createApplianceEntry({getSelection,choose,enter,prepare=null,onE
     })().then(result=>{pending=null;finish(result);},error=>{pending=null;onError(error);finish(false);});
     return task;
   };
+}
+
+const htmlEsc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const selectable=p=>p&&!p.demo_only&&p.listed!==false&&['ACTIVE','SOLD_OUT'].includes(p.sale_status)&&['w','h','d'].every(k=>Number.isFinite(p.product_dims_mm?.[k])&&p.product_dims_mm[k]>0);
+export function inlineApplianceCardHtml(product,state){
+  if(product?.demo_only)return '';
+  const sku=product.sku,n=state.skus.filter(s=>s===sku).length,blocked=!selectable(product)||state.saving&&state.editing;
+  return `<div class="design-model" data-design-model="${htmlEsc(sku)}"><button type="button" class="small ghost" data-design-add="${htmlEsc(sku)}"${blocked||state.skus.length>=12?' disabled':''}>${n?'설계에 1대 더 선택':'설계에 선택'}</button><label>설계 수량 <input type="number" min="0" max="12" step="1" data-design-qty="${htmlEsc(sku)}" aria-label="${htmlEsc(sku)} 설계 수량" value="${n}"${blocked?' disabled':''}></label>${!selectable(product)?'<small>실제 판매 모델·제품 치수 확인 필요</small>':''}</div>`;
+}
+export function inlineApplianceEntryHtml(state,nameOf=s=>s){
+  return `<h3>맞춤가구 설계</h3><p>현재 선택 ${state.skus.length}대 · 모델별 수량을 LG 제품 목록에서 골라 주세요.</p>${state.skus.length?`<p>${[...new Set(state.skus)].map(s=>`${htmlEsc(nameOf(s))} ${state.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:''}${state.saving?'<p role="status">선택을 저장하는 중…</p>':''}${state.error?`<p class="pfl-err" role="alert">${htmlEsc(state.error)}</p><button type="button" class="ghost small" data-design-retry>다시 저장</button>`:''}${state.editing?`<button type="button" class="primary" data-design-commit${state.saving||!state.skus.length?' disabled':''}>변경 완료</button><button type="button" class="ghost" data-design-cancel${state.saving?' disabled':''}>변경 취소</button>`:`<button type="button" class="primary" data-run-new${state.ready?'':' disabled'}>선택한 가전으로 맞춤가구 설계</button>`}`;
+}
+
+/** 일반 목록은 직렬 자동 저장, 설계에서 돌아온 변경은 완료 전까지 로컬 초안이다. */
+export function createInlineApplianceSelection({initial={},productOf,save,onChange=()=>{},onSaved=()=>{}}){
+  const st={skus:[...(initial.skus||[])],confirmed:!!initial.confirmed,saving:false,error:null,editing:false};
+  let disposed=false,seq=0,pending=null,dirty=false,baseline=null;
+  const state=()=>({...st,skus:[...st.skus],ready:!st.saving&&!st.error&&!st.editing&&!dirty&&hasConfirmedAppliances(st)});
+  const emit=()=>{if(!disposed)onChange(state());};
+  function flush(){
+    if(pending)return pending;
+    st.saving=true;emit();
+    pending=(async()=>{
+      let accepted=null;
+      while(dirty&&!disposed){
+        dirty=false;const mine=seq,skus=[...st.skus];
+        try{
+          const saved=await save(skus);
+          if(disposed)return null;
+          if(mine!==seq){dirty=true;continue;}
+          if(!Array.isArray(saved?.skus)||!sameModels(saved.skus,skus)||skus.length&&!hasConfirmedAppliances(saved))throw Error('서버에 저장한 모델·수량을 확인해 주세요');
+          st.confirmed=skus.length>0;st.error=null;accepted=skus;onSaved(saved);
+        }catch(error){if(disposed)return null;if(mine!==seq){dirty=true;continue;}st.confirmed=false;st.error=error.message||'선택 저장에 실패했어요';accepted=null;break;}
+      }
+      return accepted;
+    })().finally(()=>{pending=null;st.saving=false;emit();});
+    return pending;
+  }
+  const api={state,
+    setQuantity(sku,n){
+      if(disposed||st.editing&&st.saving)return false;
+      const old=st.skus.filter(s=>s===sku).length;
+      if(!Number.isInteger(n)||n<0||st.skus.length-old+n>12||n>old&&!selectable(productOf(sku))){st.error='실제 모델의 수량을 0~12대, 전체 12대 이내로 골라 주세요';st.confirmed=false;emit();return false;}
+      if(n>old)st.skus.push(...Array(n-old).fill(sku));else{let remove=old-n;st.skus=st.skus.filter(s=>s!==sku||remove--<=0);}
+      seq++;dirty=true;st.confirmed=false;st.error=null;emit();if(!st.editing)flush();return true;
+    },
+    beginEdit(){if(disposed||st.saving)return false;baseline={...st,skus:[...st.skus]};st.editing=true;emit();return true;},
+    async commit(){if(!st.editing||!st.skus.length)return null;dirty=true;const saved=await flush();if(saved&&!disposed){st.editing=false;baseline=null;emit();}return saved;},
+    cancel(){if(!st.editing||st.saving)return;seq++;dirty=false;Object.assign(st,baseline,{skus:[...baseline.skus],editing:false});baseline=null;emit();},
+    retry(){if(disposed||st.editing)return api.commit();dirty=true;st.error=null;return flush();},
+    sync(selection){if(disposed||st.saving||st.editing||dirty||st.error)return;Object.assign(st,{skus:[...selection.skus],confirmed:!!selection.confirmed,error:null});emit();},
+    dispose(){disposed=true;seq++;},
+  };return api;
 }

@@ -8,10 +8,10 @@ import { setCabinetKinds } from "./cabinet3d.js";
 import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
 import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
-import { mountAppliancePicker } from "./appliancepicker.js";
+import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { mountLighting } from "./pendant.js";
 import { mountLaundryPanel } from "./laundrypanel.js";
-import { applianceSelection, confirmedApplianceSelection, createApplianceEntry, hasConfirmedAppliances, plannedApplianceProfile, planningEntryStart } from "./applianceentry.js";
+import { applianceSelection, confirmedApplianceSelection, createApplianceEntry, createInlineApplianceSelection, inlineApplianceCardHtml, inlineApplianceEntryHtml, hasConfirmedAppliances, plannedApplianceProfile, planningEntryStart } from "./applianceentry.js";
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
@@ -97,7 +97,6 @@ export async function customer(pid) {
 
       <aside class="lib" data-panel="lib" aria-label="공간 꾸미기 라이브러리">
         <div class="lib-side">
-          <section id="designAppliances" class="design-appliances" aria-label="설계할 가전 선택" hidden></section>
           <!-- 카테고리 → 설치 방식 → 품목 → 가격 범위 → 상세 필터 순서 -->
           <nav class="lib-tabs" id="libTabs" role="tablist" aria-label="카테고리">
             <button role="tab" data-tab="all">전체</button><button role="tab" data-tab="lg">LG 가전</button><button role="tab" data-tab="furniture">가구</button><button role="tab" data-tab="storage">수납</button><button role="tab" data-tab="kitchen" title="빌트인 주방">주방</button><button role="tab" data-tab="decor">소품</button><button role="tab" data-tab="finish">벽지·바닥</button></nav>
@@ -948,57 +947,52 @@ export async function customer(pid) {
       .sort((a, b) => b.rule - a.rule || a.name.localeCompare(b.name, "ko"));
   };
   // 앞 단계에서 확정한 모델·수량을 그대로 설계에 전달한다.
-  let confirmedDesignAppliances=null;
-  const currentAppliances = () => confirmedDesignAppliances||applianceSelection(homeInfo?.profile,(realState||project?.scene_state)?.kitchen_assembly);
+  let confirmedDesignAppliances=null,inlineAppliances=null;
+  const currentAppliances = () => inlineAppliances&&!inlineAppliances.state().editing?inlineAppliances.state():confirmedDesignAppliances||applianceSelection(homeInfo?.profile,(realState||project?.scene_state)?.kitchen_assembly);
   const plannedForFlow = () => {
     return {...currentAppliances(),people:homeInfo?.profile?.people||"unknown",externalAppliances:true};
   };
-  let appliancePicker=null,appliancePickPromise=null,appliancePickFinish=null,applianceEntryDisposed=false;
+  let appliancePickPromise=null,appliancePickFinish=null,applianceEntryDisposed=false;
   function renderDesignEntry() {
     const box=document.getElementById('designEntry');if(!box)return;
-    const selection=currentAppliances(),ready=hasConfirmedAppliances(selection);
-    box.innerHTML=`<h3>가전 선택 → 맞춤가구 설계</h3><p class="hint-sm">${ready?`선택한 가전 ${selection.skus.length}대의 모델과 수량으로 설계해요.`:'사용할 가전을 먼저 고른 뒤 배치와 맞춤가구를 확인해요.'}</p>${ready?`<p>${[...new Set(selection.skus)].map(s=>`${esc(nameOf(s))} ${selection.skus.filter(x=>x===s).length}대`).join(' · ')}</p><button class="ghost small" data-design-change>가전 변경</button>`:''}<button class="primary" data-run-new>${ready?'벽면 맞춤가구 설계':'가전 먼저 고르기'}</button>`;
-    box.querySelector('[data-run-new]').onclick=()=>openRun();
-    box.querySelector('[data-design-change]')?.addEventListener('click',()=>runEd?.changeAppliances?runEd.changeAppliances():chooseDesignAppliances(currentAppliances()));
+    const state=inlineAppliances?.state()||{...currentAppliances(),ready:false};
+    box.innerHTML=inlineApplianceEntryHtml(state,nameOf);
+    box.querySelector('[data-run-new]')?.addEventListener('click',()=>openRun());
+    box.querySelector('[data-design-retry]')?.addEventListener('click',()=>inlineAppliances.retry());
+    box.querySelector('[data-design-cancel]')?.addEventListener('click',()=>{inlineAppliances.cancel();appliancePickFinish?.(null);});
+    box.querySelector('[data-design-commit]')?.addEventListener('click',async()=>{const selected=await inlineAppliances.commit();if(selected)appliancePickFinish?.(selected);});
   }
-  function chooseDesignAppliances(initial=currentAppliances()) {
+  function chooseDesignAppliances() {
     if(appliancePickPromise)return appliancePickPromise;
-    if(applianceEntryDisposed||!catalog?.length){toast('가전 목록을 아직 불러오는 중이에요',true);return Promise.resolve(null);}
-    let resolve;
-    appliancePickPromise=new Promise(done=>{resolve=done;});const task=appliancePickPromise;
-    const host=document.getElementById('designAppliances'),aside=studio.querySelector('.lib');
-    const previous={run:studio.classList.contains('run-on'),open:studio.classList.contains('lib-open'),top:aside.scrollTop,side:aside.querySelector('.lib-side')?.scrollTop||0};
-    const finish=skus=>{
-      appliancePicker?.dispose();appliancePicker=null;appliancePickPromise=null;appliancePickFinish=null;
-      if(host.isConnected&&document.getElementById('designAppliances')===host){
-        host.hidden=true;aside.classList.remove('appliance-picking');studio.classList.remove('appliance-picking');
-        if(previous.run&&runEd)studio.classList.add('run-on');openLib(previous.open);
-        renderDesignEntry();renderDecorLib();aside.scrollTop=previous.top;
-        const side=aside.querySelector('.lib-side');if(side)side.scrollTop=previous.side;
-      }
+    if(applianceEntryDisposed||!inlineAppliances.beginEdit())return Promise.resolve(null);
+    const aside=studio.querySelector('.lib'),editor=document.getElementById('runEd');
+    const previous={run:studio.classList.contains('run-on'),open:studio.classList.contains('lib-open'),tab:libTab,top:aside.scrollTop,side:aside.querySelector('.lib-side')?.scrollTop||0};
+    appliancePickPromise=new Promise(resolve=>{appliancePickFinish=skus=>{
+      appliancePickPromise=null;appliancePickFinish=null;studio.classList.remove('appliance-picking');
+      if(previous.run&&runEd){studio.classList.add('run-on');editor.hidden=false;}
+      setLibTab(previous.tab);openLib(previous.open);aside.scrollTop=previous.top;
+      const side=aside.querySelector('.lib-side');if(side)side.scrollTop=previous.side;
       resolve(skus?[...skus]:null);
-    };
-    appliancePickFinish=finish;
-    studio.classList.remove('run-on');studio.classList.add('appliance-picking');aside.classList.add('appliance-picking');
-    host.hidden=false;openLib(true);aside.scrollTop=0;
-    const categories=[...APP_CATS,...Object.entries(CATEGORY).filter(([id])=>!APP_CATS.some(([cat])=>cat===id)&&catalog.some(p=>p.category===id&&!p.demo_only))];
-    appliancePicker=mountAppliancePicker(host,{
-      products:()=>catalog,categories,nameOf,
-      requestRecommendations:()=>api(`/api/projects/${pid}/assembly/recommendations`,{method:'POST',body:JSON.stringify({before_area:true})}),
-      onCancel:()=>finish(null),
-      onConfirm:async skus=>{
-        const latest=await api(`/api/projects/${pid}/home`);
-        const body=plannedApplianceProfile(latest.profile,skus,prodOf);
-        const updated=await api(`/api/projects/${pid}/home/profile`,{method:'PUT',body:JSON.stringify(body)});
-        if(applianceEntryDisposed||!host.isConnected)return true;
-        const confirmed=confirmedApplianceSelection(updated,skus);
-        homeInfo=updated;confirmedDesignAppliances={...confirmed,cat:initial.cat||confirmed.cat};
-        finish(skus);return true;
-      },
-    },initial);
-    return task;
+    };});
+    studio.classList.remove('run-on');studio.classList.add('appliance-picking');editor.hidden=true;
+    setLibTab('lg');openLib(true);renderDesignEntry();renderLib();
+    return appliancePickPromise;
   }
-  cleanup.push(()=>{applianceEntryDisposed=true;appliancePickFinish?.(null);appliancePicker?.dispose();});
+  inlineAppliances=createInlineApplianceSelection({initial:applianceSelection(homeInfo?.profile),productOf:prodOf,
+    save:async skus=>{
+      editSeq++;
+      try{
+        const latest=await api(`/api/projects/${pid}/home`);
+        const body=plannedApplianceProfile(latest.profile,skus,prodOf,{allowEmpty:true});
+        const home=await api(`/api/projects/${pid}/home/profile`,{method:'PUT',body:JSON.stringify(body)});
+        const selection=skus.length?confirmedApplianceSelection(home,skus):{skus:[],confirmed:false};
+        return {...selection,home};
+      }finally{editSeq++;}
+    },
+    onSaved:selection=>{if(applianceEntryDisposed)return;homeInfo=selection.home;confirmedDesignAppliances={...selection,skus:[...selection.skus]};saveUiState(pid,{designSkus:[...selection.skus]});},
+    onChange:()=>{if(applianceEntryDisposed)return;const panel=capturePanelState(studio.querySelector('.lib'));renderDecorLib();renderLib();restorePanelState(studio.querySelector('.lib'),panel);},
+  });
+  cleanup.push(()=>{applianceEntryDisposed=true;appliancePickFinish?.(null);inlineAppliances.dispose();});
   // ---- 벽면 맞춤가구 편집기 (wallrun.js): 미리보기는 화면에만, 확정해야 저장 ----
   const BAY_PRESET = { fridge: "bay_fridge", dishwasher: "bay_dishwasher", oven_tall: "bay_oven", cooktop_base: "bay_cooktop", tvwall: "tvwall" };
   // 브라우저 점검(tests/e2e)용: 지금 화면 장면과 고르기
@@ -1070,7 +1064,7 @@ export async function customer(pid) {
     if(!await designReady||!studio.isConnected)return false;
     if(!homeInfo){homeInfo=await api(`/api/projects/${pid}/home`);if(studio.isConnected)renderDecorLib();}
     return studio.isConnected;
-  },getSelection:currentAppliances,choose:chooseDesignAppliances,enter:openSelectedRun,onError:e=>toast(e.message,true)});
+  },getSelection:currentAppliances,choose:chooseDesignAppliances,requireSaved:true,enter:openSelectedRun,onError:e=>toast(e.message,true)});
   const openRun=(start={})=>{
     // 기존 제품을 감싸는 진입에서도 같은 모델의 선택 여부를 확인한다.
     if(start.anchor_app){const app=(realState||project.scene_state).placements.find(p=>p.placement_id===start.anchor_app);if(app?.sku)start={...start,rows:{...start.rows,base:(start.rows?.base||[]).map(m=>m.app?.id===start.anchor_app?{...m,app:{...m.app,sku:app.sku}}:m)}};}
@@ -1161,7 +1155,7 @@ export async function customer(pid) {
     box.querySelector("[data-go]")?.addEventListener("click", () => setLibTab("lg"));
     if (["all", "furniture", "kitchen"].includes(libTab) && cabPresets) {
       const ready=hasConfirmedAppliances(currentAppliances());
-      box.insertAdjacentHTML("afterbegin", `<button class="run-cta" data-run-new><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 20V11h7v9M13 20V4h7v16M4 15h7M16 9v2M7 13v1"/></svg><span><b>${ready?'벽면 맞춤가구 만들기':'가전 먼저 고르기'}</b><small>${ready?`선택한 가전 ${currentAppliances().skus.length}대로 배치와 가구를 설계해요`:'모델과 수량을 정한 뒤 맞춤가구를 설계해요'}</small></span></button>`);
+      box.insertAdjacentHTML("afterbegin", `<button class="run-cta" data-run-new${inlineAppliances?.state().ready?'':' disabled'}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 20V11h7v9M13 20V4h7v16M4 15h7M16 9v2M7 13v1"/></svg><span><b>벽면 맞춤가구 설계</b><small>${ready?`선택한 가전 ${currentAppliances().skus.length}대로 배치와 가구를 설계해요`:'LG 제품 목록에서 모델·수량을 선택하고 저장해 주세요'}</small></span></button>`);
       box.querySelector("[data-run-new]").onclick = () => { openLib(false); openRun(); };
     }
   }
@@ -1406,6 +1400,7 @@ export async function customer(pid) {
     el.onfocus = () => el.select();
   }
   const renderLib = () => {
+    const panel=capturePanelState(studio.querySelector(".lib"));
     const q = qEl.value.trim();
     const fW = fWEl.value, fH = fHEl.value;
     const scope = shop.filter((f) => inScope(f.category));
@@ -1457,8 +1452,10 @@ export async function customer(pid) {
           ${f.demo_only ? `<span class="badge demo">가상 데이터 · 실제 제품 아님</span>` : ""}</div>
         <div class="card-foot">
           ${v.color ? `<div class="color-row"><span class="vk">색상</span>${many ? `<span class="variants" role="radiogroup" aria-label="색상 고르기">${dots.slice(0, MAX_DOTS).map((x) => { const on = x.color === v.color && x.hex === v.hex; return `<button class="vsw ${on ? "on" : ""}" data-fam="${esc(f.family_id)}" data-pick="${esc(on ? sku : x.sku)}" title="${esc(finishLabel(x))}" aria-label="${esc(finishLabel(x))}" role="radio" aria-checked="${on}"><i style="background:${esc(x.hex || "#fff")}"></i></button>`; }).join("")}${dots.length > MAX_DOTS ? `<span class="more-dots" title="상세에서 색상 ${dots.length}가지를 모두 볼 수 있어요">+${dots.length - MAX_DOTS}</span>` : ""}</span>` : `<span class="one-color">${esc(v.color)}</span>`}</div>` : `<span></span>`}
-          ${sized && !f.demo_only ? `<button class="small place-btn" data-place="${esc(sku)}" aria-label="${esc(f.name)} 공간에 배치하기" title="공간에 배치하기">배치하기</button>` : ""}</div></li>`;
+          ${inlineApplianceCardHtml({...prodOf(sku),sku,demo_only:f.demo_only},inlineAppliances.state())}${sized && !f.demo_only ? `<button class="small place-btn" data-place="${esc(sku)}" aria-label="${esc(f.name)} 공간에 배치하기" title="공간에 배치하기">배치하기</button>` : ""}</div></li>`;
     }).join("") || `<li class="muted">해당 제품이 없습니다.</li>`;
+    document.querySelectorAll('#lib [data-design-add]').forEach(button=>{button.onclick=e=>{e.stopPropagation();const sku=button.dataset.designAdd;inlineAppliances.setQuantity(sku,inlineAppliances.state().skus.filter(s=>s===sku).length+1);};});
+    document.querySelectorAll('#lib [data-design-qty]').forEach(input=>{input.onclick=e=>e.stopPropagation();input.oninput=e=>{e.stopPropagation();inlineAppliances.setQuantity(input.dataset.designQty,input.value.trim()===''?NaN:Number(input.value));};});
     document.querySelectorAll("#lib [data-pick]").forEach((b) => {
       b.onclick = (e) => {
         e.stopPropagation();
@@ -1480,8 +1477,9 @@ export async function customer(pid) {
         if (e.target !== li) return;
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard(); }
       };
-      li.ondragstart = (e) => e.dataTransfer.setData("text/sku", li.dataset.sku);
+      li.ondragstart = (e) => {if(e.target.closest(".design-model")){e.preventDefault();return;}e.dataTransfer.setData("text/sku", li.dataset.sku);};
     });
+    restorePanelState(studio.querySelector(".lib"),panel);
   };
   // ---- 제품 상세 창: 사진·모델명·크기·색상 ----
   // 카탈로그 spec_notes(근거)·필요 공간 같은 숫자는 판정에만 쓰고 화면에는 내지 않는다
@@ -1939,6 +1937,7 @@ export async function customer(pid) {
   svg.onpointerdown = (e) => {
     if (!pv) return;
     const p = pv.toWorld(e);
+    if(lightArm){const placed=e.target.closest('[data-pl]'),object=e.target.closest('[data-obj]');lightArm(p,placed?{type:'placement',id:placed.dataset.pl}:object?{type:'object',id:object.dataset.obj}:{});return;}
     if (mode === "move") {
       if (floorAction(p)) return;
       const g = e.target.closest("[data-pl]");
@@ -3567,6 +3566,7 @@ export async function customer(pid) {
     drawDraft();
     pv.layer.insertAdjacentHTML("beforeend", `<g id="stopDots"></g><defs><radialGradient id="camFade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#a50034" stop-opacity=".5"/><stop offset=".55" stop-color="#a50034" stop-opacity=".2"/><stop offset="1" stop-color="#a50034" stop-opacity="0"/></radialGradient></defs><polygon class="cam-mark" id="camMark" points="0,0 0,0 0,0" style="fill:url(#camFade);stroke:none"/><circle class="cam-dot" id="camDot" r="${pv.sw(5)}"/>`);
     drawStopDots();
+    viewer.setSceneVisibility?.(project.scene_state);
     if (!drag3d) viewer.setPlacements(project.scene_state.placements, selPl);
     viewer.setAssembly(project.scene_state.kitchen_assembly || null, project.scene_state.placements);
     viewer.setCeilingLights(project.scene_state.ceiling_lights||[],lightModels);
@@ -4173,10 +4173,11 @@ export async function customer(pid) {
     if (!force && v === version) return;
     const got = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`),
       api(`/api/projects/${pid}/rooms`).catch(() => ({ rooms: [], sides: {} })), api(`/api/projects/${pid}/home`).catch(() => null)]);
-    if (seen !== editSeq) return; // 저장이 끝나면 다시 읽는다
+    if (seen !== editSeq || drag || drag3d || runEd || lightRealState || laundryRealState || inlineAppliances?.state().saving) return; // await 동안 시작한 편집·미리보기는 덮지 않는다
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
     [project, room, zones, ROOMS, homeInfo] = got;
+    inlineAppliances?.sync(applianceSelection(homeInfo?.profile,project.scene_state?.kitchen_assembly));
     lighting?.refreshContext();
     if(!appliancePickPromise)renderDecorLib();
     viewer.setTurn(viewTurnDeg(project, room)); // 스캔 + 도면 집: 3D 첫 시점도 올린 도면 방향으로
