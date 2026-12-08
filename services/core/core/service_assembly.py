@@ -67,7 +67,7 @@ class AssemblyMixin:
         """spec: 이 벽이 맡을 기능(roles: tall·sink·dishwasher·cooktop, 없으면 전부), 코너(corner: {l|r: 옆 벽 장이 차지한 mm}),
         코너에서 시작하는 줄이면 lead. 여러 벽 레이아웃(ㄱ·ㄷ·11자)은 벽마다 이 spec으로 나눠 채운다."""
         ends, spec = ends or {}, spec or {}
-        roles = set(spec.get("roles") or ROLES)
+        roles = set(ROLES if spec.get("roles") is None else spec["roles"])
         corner = spec.get("corner") or {}
         wall = self._wall_info(room, wall_id, p)
         fr = frame(wall)
@@ -102,6 +102,8 @@ class AssemblyMixin:
                         else "wall" if fr["left" if s == "l" else "right"] > 0 else "open" for s in ("l", "r")},
                "corner_mm": corner, "lead": bool(spec.get("lead")),
                "ceiling": {"mm": ceil.get("mm"), "ok": bool(ceil.get("ok")), "confirmed": ceil.get("confirmed", True)}, "tall": talls, "base": base, "tall_side": tall_side}
+        if spec.get("composition") is not None:
+            ctx["composition"] = copy.deepcopy(spec["composition"])
         return ctx, wall
 
     def _scan_things(self, room, p: dict, fr: dict, L: float) -> list[dict]:
@@ -127,8 +129,9 @@ class AssemblyMixin:
         """다른 벽 문이 열리는 자리(문 폭 × 문 폭, 방 안쪽으로 연다고 보수적으로 가정)가 이 벽 장 깊이 안에 들어오면 그 구간을 비운다.
         자리를 다 놓은 뒤 판정(door_blocked)에서 걸리기 전에 처음부터 피한다."""
         out, depth = [], WALL_GAP_MM + 600 + 20
+        members = self._wall_info(room, wall_id, p).get("wall_ids", [wall_id])
         for o in room.openings:
-            if o.wall_id == wall_id or o.type not in ("door", "opening"):
+            if o.wall_id in members or o.type not in ("door", "opening"):
                 continue
             try:
                 ofr = frame(self._wall_info(room, o.wall_id, p))
@@ -165,14 +168,16 @@ class AssemblyMixin:
             if m.get("doors") is not None:
                 parts["doors"] = m["doors"]
             for s in ("l", "r"):
-                if m.get(f"end_{s}") and f"end_{s}" in KINDS[m["kind"]]["parts"]:
-                    parts[f"end_{s}"] = 18
-                if m.get(f"filler_{s}") and f"filler_{s}" in KINDS[m["kind"]]["parts"]:
-                    parts[f"filler_{s}"] = m[f"filler_{s}"]
+                # 계획이 계산한 외경과 일치시킨다. 생략하면 같은 preset의 예전 측판/필러가 병합되어 남는다.
+                if f"end_{s}" in KINDS[m["kind"]]["parts"]:
+                    parts[f"end_{s}"] = 18 if m.get(f"end_{s}") else 0
+                if f"filler_{s}" in KINDS[m["kind"]]["parts"]:
+                    parts[f"filler_{s}"] = m.get(f"filler_{s}") or 0
             if parts:
                 row["parts"] = parts
-            if m["role"] in ("storage", "prep", "upper"):  # 가변 모듈: 폭(상부는 높이까지)은 계산한 값
-                row["outer_mm"] = {"w": m["w"], **({"h": m["h"]} if m["tier"] == "wall" else {})}
+            if m["role"] in ("storage", "prep", "upper", "tall"):
+                # 기능 preset을 바꿔도 계획에서 검증한 외경을 그대로 생성한다.
+                row["outer_mm"] = {k: m[k] for k in "whd"}
             elif m["kind"] in KINDS and KINDS[m["kind"]].get("host"):
                 # 가전 장: 계획에 쓴 외경(_asm_item = 모델 공식 기준, 없으면 프리셋 기본) 그대로. 안 넘기면 이어 쓰는 장은
                 # 예전 모델 치수가 남아(기준 없는 모델은 suggest가 None) 옆 장과 겹친다
@@ -283,14 +288,39 @@ class AssemblyMixin:
         영역을 지웠으면 구간 제한을 뺀다. 벽이 지금 영역에 안 닿으면 False."""
         if not spec or not spec.get("limit"):
             return spec
-        areas = self._kitchen_area(p)
+        if spec.get("range_source") == "wall":
+            return spec
+        areas = self._kitchen_area(p,spec.get("zone_id"))
         if not areas:
             return {k: v for k, v in spec.items() if k != "limit"}
         lim = self._area_limit(room, p, wall_id, areas)
         return {**spec, "limit": lim} if lim else False
 
+    @staticmethod
+    def _asm_washing_corner(plan: dict, ctx: dict) -> dict:
+        """0 mm 예약 코너에는 싱크를 두어 DW 문 앞을 옆 벽 수납이 막지 않게 한다."""
+        out = copy.deepcopy(plan)
+        base = sorted((m for m in out["modules"] if m["tier"] == "base"), key=lambda m: m["s0"])
+        sink = next((m for m in base if m["role"] == "sink"), None)
+        dw = next((m for m in base if m["role"] == "dishwasher"), None)
+        if not sink or not dw or abs(base.index(sink)-base.index(dw)) != 1:
+            return out
+        a, b = sorted((sink, dw), key=lambda m: m["s0"])
+        if abs(a["s0"]+a["w"]-b["s0"]) > .5:
+            return out
+        depth = max(m["d"] for m in base if m["role"] != "tall") + WALL_GAP_MM + rule("counter_overhang")
+        for side, reserved in (ctx.get("corner_mm") or {}).items():
+            near = dw["s0"] if side == "l" else ctx["length_mm"]-dw["s0"]-dw["w"]
+            if reserved != 0 or near >= depth or (dw is a) != (side == "l"):
+                continue
+            b["s0"], a["s0"] = a["s0"], a["s0"]+b["w"]
+            out["finishes"] = finishes(out["modules"])
+            break
+        return out
+
     def _asm_fill(self, room, p: dict, wall_id: str, apps: dict | None, tall_side: str | None, commit: bool,
                   spec: dict | None = None) -> dict:
+        wall_id = self._wall_info(room, wall_id, p)["wall_id"]
         asm = self._asm(p)
         old = next((r for r in self._runs(p) if r["wall_id"] == wall_id), None)
         old_ar = next((r for r in (asm or {}).get("runs", []) if old and r["run_id"] == old["run_id"]), None)
@@ -311,6 +341,7 @@ class AssemblyMixin:
             plan = fill_wall(ctx)
         if not plan["ok"]:
             return {"ok": False, "plan": plan, "apps": apps}
+        plan = self._asm_washing_corner(plan, ctx)
         old_ids = {c["module_id"]: c["placement_id"] for c in (old_ar or {}).get("cabinets", []) if c.get("placement_id")}
         by = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
         old_cabs = {i: (by.get(i) or {}).get("cab") or {} for i in old_ids.values()}
@@ -329,6 +360,8 @@ class AssemblyMixin:
         wr = wall_run(rid, wall_id, plan, keys)
         wr["apps"] = apps
         wr["fill_spec"] = spec
+        if plan.get("composition"):
+            wr["composition"] = copy.deepcopy(plan["composition"])
         locks = {c["placement_id"] for c in (old_ar or {}).get("cabinets", []) if c.get("locked")}
         for c in wr["cabinets"]:  # 다시 채워도 잠금은 이어 간다
             c["locked"] = c.get("placement_id") in locks

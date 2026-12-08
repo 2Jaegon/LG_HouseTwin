@@ -1836,6 +1836,46 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .pfl-scope { text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--sheet); display: flex; flex-direction: column; gap: 3px; font: inherit; cursor: pointer; }
 .pfl-scope b { font-size: 13.5px; } .pfl-scope small { font-size: 12px; color: var(--graphite); line-height: 1.4; }
 .pfl-scope.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #fbf7f2; }
+.pfl-site { padding: 9px 10px; border: 1px solid var(--line-soft); border-radius: 10px; font-size: 12.5px; }
+.pfl-site summary { cursor: pointer; font-weight: 600; }
+.pfl-site summary small { color: var(--graphite); font-weight: 400; }
+.pfl-site[open] > * + * { margin-top: 9px; }
+.pfl-site-question { display: flex; flex-direction: column; gap: 4px; }
+.pfl-site-question select, .pfl-site-question input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 36px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--sheet); color: var(--ink); font: inherit; }
+.pfl-site-question small { color: var(--graphite); font-size: 11px; }
+.pfl-island { display: flex; align-items: center; gap: 7px; padding: 4px 0; }
+.pfl-island input { width: auto; margin: 0; }
+.pfl-recommendations { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; margin: 8px 0; background: #f5f9fa; }
+.pfl-recommendations p { margin: 5px 0; }
+.pfl-recommendations small { color: var(--graphite); }
+.pfl-list .kit-tag { display: inline-block; align-self: flex-start; margin: 3px 0; }
+.pfl-site .re-chips { flex-wrap: wrap; }
+.dining-hint { pointer-events: none; }
+.pfl-card[role="group"] { cursor: default; }
+.reference-gallery { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.reference-gallery h4 { margin: 0; font-size: 14px; }
+.reference-gallery h4 small { color: var(--graphite); font-size: 11px; font-weight: 400; }
+.rg-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.rg-card { display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.rg-card.on { border-color: var(--lg, #a50034); box-shadow: inset 0 0 0 1px var(--lg, #a50034); }
+.rg-card b { padding: 7px 8px; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.rg-media { display: block; position: relative; width: 100%; aspect-ratio: 16 / 10; background: #f5f0e9; }
+.rg-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rg-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; color: var(--graphite); font-size: 11px; }
+.rg-media img[hidden], .rg-fallback[hidden] { display: none; }
+.rg-summary { padding: 9px 10px; border-radius: 10px; background: #fbf7f2; font-size: 12px; }
+.rg-summary p { margin: 5px 0; font-size: 12px; line-height: 1.5; }
+.rg-summary small { color: var(--graphite); }
+.rg-report-group { margin-top: 7px; }
+.rg-report-group ul { margin: 3px 0; padding-left: 17px; }
+.reference-gallery button:focus-visible { outline: 2px solid var(--lg, #a50034); outline-offset: 2px; }
+.pfl-assessment { padding: 6px 8px; border-radius: 8px; background: #fbf7f2; }
+.pfl-assessment summary { cursor: pointer; font-weight: 600; }
+.pfl-assessment[open] > * + * { margin-top: 5px; }
+.pfl-routes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.pfl-routes li { display: flex; flex-direction: column; gap: 2px; }
+.pfl-routes li span { font-size: 11.5px; overflow-wrap: anywhere; }
+.pfl button:focus-visible, .pfl select:focus-visible, .pfl input:focus-visible { outline: 2px solid var(--lg, #a50034); outline-offset: 2px; }
 .pfl-on { color: var(--ink) !important; font-weight: 600; } .pfl-on small { font-weight: 400; color: var(--graphite); margin-left: 4px; }
 .pfl .re-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .pfl .re-chip.on { border-color: var(--ink); background: var(--ink); color: #fff; }

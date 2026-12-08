@@ -10,7 +10,9 @@ PAL = {"panel": [{"id": "walnut", "label": "월넛", "hex": "#6E4C34", "kind": "
 
 def test_builtin_references_pass_schema():
     refs = builtin()
-    assert [r.referenceId for r in refs] == ["ref_1", "ref_2", "ref_3", "ref_4", "ref_5"]
+    assert [r.referenceId for r in refs[:5]] == ["ref_1", "ref_2", "ref_3", "ref_4", "ref_5"]
+    assert len(refs) == 9
+    assert {r.referenceId for r in refs[5:]} == {"ref_softwhite_display","ref_white_vertical","ref_white_integrated","ref_warmivory_u"}
     for r in refs:
         assert r.analyzed_by["photo_checked"] is True and r.analyzed_by["source"]  # 사진을 보고 분석한 것과 출처
         assert "dimensions" in r.unknownFields  # 사진 속 치수는 받지 않는다

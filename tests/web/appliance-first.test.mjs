@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { placementErrors } from '../../apps/web/js/wallbuild.js';
-import { newFlow, addSku, setScope, setWall, flowHtml } from '../../apps/web/js/planflow.js';
+import { newFlow, addSku, setScope, setWall, setWallRange, flowHtml } from '../../apps/web/js/planflow.js';
 
 const report = () => ({ wall: { length_mm: 3000 }, kitchen: { ceiling: { mm: 2400, ok: true } }, issues: [], modules: [{ id: 'c1', label: '위 수납장', s0: 100, s1: 800, y0: 1900 }] });
 const cabs = () => ({ c1: { outer_mm: { w: 700, h: 400, d: 650 } } });
@@ -29,17 +29,16 @@ test('wall overflow, below-floor and server blockers cannot be saved', () => {
   assert.equal(placementErrors(r, cabs()).length, 3);
 });
 const helpers = { products: () => [{ sku: 'A', name: '냉장고 A' }], product: () => null, nameOf: s => s, wallNo: () => 3 };
-test('new customer selects an appliance before scope or layout actions', () => {
-  const fs = newFlow(), html = flowHtml(fs, helpers);
-  assert.match(html, /놓을 가전 먼저 선택/);
-  assert.doesNotMatch(html, /data-pf-run|data-pf-scope/);
-  addSku(fs, 'A');
-  assert.ok(flowHtml(fs, helpers).indexOf('놓을 가전 먼저 선택') < flowHtml(fs, helpers).indexOf('data-pf-scope'));
-  setScope(fs, 'wall'); setWall(fs, 'w3');
-  assert.match(flowHtml(fs, helpers), /data-pf-run/);
+test('new customer selects scope and usable wall range before appliance actions', () => {
+  const fs=newFlow(),html=flowHtml(fs,helpers);
+  assert.match(html,/data-pf-scope/);assert.doesNotMatch(html,/data-pf-add|data-pf-run/);
+  setScope(fs,'wall');setWall(fs,'w3');setWallRange(fs,[0,3000]);
+  assert.ok(flowHtml(fs,helpers).indexOf('data-pf-scope')<flowHtml(fs,helpers).indexOf('data-pf-add'));
 });
+
 test('identical placed models remain separate by placement id and position; labels escape HTML', () => {
-  const html = flowHtml(newFlow(), { ...helpers, placed: () => [
+  const fs=newFlow();setScope(fs,'wall');setWall(fs,'w3');setWallRange(fs,[0,3000]);
+  const html = flowHtml(fs, { ...helpers, placed: () => [
     { id: 'first', name: '<냉장고>', sku: 'A', wallNo: 3, s: 700 },
     { id: 'second', name: '<냉장고>', sku: 'A', wallNo: 3, s: 1500 },
   ] });
@@ -66,13 +65,13 @@ const tick = () => new Promise(resolve => setTimeout(resolve, 175));
 test('editor waits for latest preview, blocks oversized apply, and keeps failed previews unsavable', async () => {
   globalThis.document = { getElementById: () => null }; globalThis.window = {};
   const { openRunEditor } = await import('../../apps/web/js/wallrun.js');
-  const mount = new Mount(), requests = [], writes = [];
+  const mount = new Mount(), requests = [], writes = [], looks = [];
   const fridge = { id: 'fr1', label: '냉장고', s0: 100, s1: 800, h: 1850, check: { items: [], verdict: 'unknown' } };
   const ctx = {
     pid: 'test', room: { walls: [{ wall_id: 'w3', start: [0, 0], end: [3, 0] }] },
     presets: { presets: [{ id: 'over_fridge', kind: 'upper', label: '위 수납장', room: 'kitchen', options: {} }], sources: {} },
     kinds: { upper: { band: 'wall' } }, finishes: { panel: [] }, placed: () => [], runs: () => [], doors: () => [],
-    restore() {}, preview() {}, toast() {}, wallPick() {}, nameOf: s => s,
+    restore() {}, preview() {}, toast() {}, wallPick() {}, nameOf: s => s, look: xz => looks.push(xz),
     api: (path, opts) => {
       const spec = JSON.parse(opts.body);
       if (!path.endsWith('/preview')) { writes.push(spec); throw Error('unexpected write'); }
@@ -81,7 +80,8 @@ test('editor waits for latest preview, blocks oversized apply, and keeps failed 
   };
   const respond = req => {
     const mods = req.spec.rows.wall.map((m, idx) => ({ id: 'c' + idx, label: '위 수납장', tier: 'wall', idx, s0: 100, s1: 800, y0: 1900, fill_state: 'none' }));
-    return { ...report(), fridges: [fridge], modules: mods, openings: [], fit: [], utilities: [], notes: [], simulation: true,
+    return { ...report(), wall: { length_mm: 5000, start: [0, 0], end: [5, 0] },
+      fridges: [fridge], modules: mods, openings: [], fit: [], utilities: [], notes: [], simulation: true,
       kitchen: { scope: 'fridge', ceiling: { mm: 2400, ok: true } }, required: { items: [], missing: [] },
       usage: { base: { free: [], used_mm: 0 }, wall: { free: [], used_mm: 700 } },
       scene_state: { placements: mods.map((m, i) => ({ placement_id: m.id, cab: { kind: 'upper', preset: 'over_fridge', outer_mm: { w: 700, h: 400, d: 650, ...req.spec.rows.wall[i].outer_mm }, parts: {}, finish: {} } })) },
@@ -89,6 +89,7 @@ test('editor waits for latest preview, blocks oversized apply, and keeps failed 
   };
   const editor = openRunEditor(mount, ctx, { wall_id: 'w3' });
   await tick(); requests[0].resolve(respond(requests[0])); await tick();
+  assert.deepEqual(looks, [[2.5, 0]]); // center the entire face, not its first short source segment
   mount.fire('reTargetOver', 'click'); assert.equal(mount.querySelector('#rePlace').disabled, true);
   await tick(); requests[1].resolve(respond(requests[1])); await tick();
   assert.equal(mount.querySelector('#rePlace').disabled, false);
@@ -104,5 +105,6 @@ test('editor waits for latest preview, blocks oversized apply, and keeps failed 
   assert.equal(mount.querySelector('#rePlace').disabled, true);
   requests[4].reject(Error('검증 서버 연결 실패')); await tick();
   assert.equal(writes.length, 0);
+  assert.equal(looks.length, 1); // editing a cabinet must not move the camera again
   editor.cancel();
 });

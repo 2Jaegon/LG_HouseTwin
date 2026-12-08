@@ -19,7 +19,7 @@ from pathlib import Path
 from recommender.cmf import rank_cmf
 from recommender.benefits import LgbClient, estimate_benefits as calc_benefits
 from recommender.finishes import TEXTURE_KO, load_finishes, rank_finishes
-from recommender.fit import FitConfig, check_fit
+from recommender.fit import FitConfig, Verdict, check_fit
 from recommender.install import install_checklist
 from recommender.gaps import fill_width, measure as measure_gaps
 from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
@@ -27,7 +27,7 @@ from sim.regions import REGIONS
 from recommender.mount import REACH_M as MOUNT_REACH_M, WALL, hang, mount_kind
 from recommender.geometry import point_segment_distance
 from recommender.slot import DOOR_BACK_M as SLOT_HOSTS, cover as slot_cover, slot_in, slotable
-from recommender.finder import Conditions, find_products
+from recommender.finder import Conditions, find_products, _ORDER as FIND_ORDER, _slack as find_slack
 from recommender import reference
 from recommender.recommend import recommend_zone
 from recommender.variants import families, shape_key
@@ -38,7 +38,7 @@ from .ai_style import interpret_style
 from .accounts import Accounts, Conflict, Forbidden, is_approved_tech
 from .store import Store, atomic_write_text
 from .decor import MAX_MM as MAX_DECOR_MM, TOP_COLOUR_SKUS, cab_kind, decor_product, is_decor, is_flat
-from .model_datum import drop_m as model_drop_m, env_m as model_env_m
+from .model_datum import drop_m as model_drop_m, env_m as model_env_m, review_for as model_review_for, review_product as model_review_product
 from recommender.cabinet import KINDS as CAB_KINDS
 from recommender.cabinet import cavity_floor_mm, envelope_mm as cab_envelope_mm
 from .models import MeasuredDims, Product, Room, Zone
@@ -139,7 +139,8 @@ class Catalog:
             out = [p for p in out if p.install_type == install_type]
         if query:
             q = query.lower()
-            out = [p for p in out if q in p.name.lower() or q in p.sku.lower() or q in p.category]
+            out = [p for p in out if any(q in str(value or "").lower() for value in
+                   (p.name,p.sku,p.category,p.options.get("sales_code"),p.options.get("model_code")))]
         return out
 
     def families(self) -> list[dict]:
@@ -508,6 +509,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         p["customer_url"] = f"{config.public_base_url()}/#/c/{pid}?t={p['share_token']}"
         p["technician_url"] = f"{config.public_base_url()}/#/t/{pid}"
         self._fix_cooktop_height(p)
+        self._model_review_placements(p)
         return p
 
     @staticmethod
@@ -522,6 +524,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
 
     def _save_project(self, p: dict) -> dict:
         p = {k: v for k, v in p.items() if k not in ("customer_url", "technician_url")}
+        self._model_review_placements(p)
         rt = (p.get("scene_state") or {}).get("router")
         if rt and p.get("scan"):  # 책상을 치우거나 옮기면 그 위 공유기도 같이 내려온다
             rt["height_m"] = self._surface_top(p, tuple(rt["center_xz"]))
@@ -1307,7 +1310,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     def place_product(self, pid: str, zone_id: str, sku: str, color: str | None = None) -> dict:
         prod = self.catalog.get(sku)
         room, zone = self.get_room(pid), self._zone_model(pid, zone_id)
-        fit = check_fit(room, zone, prod, self.fit_cfg)
+        fit = self._model_fit(room, zone, prod)
         if fit.placement is None:
             raise Invalid(f"배치할 수 없습니다: {fit.verdict.label} ({', '.join(fit.notes) or '치수 부족'})")
         opt = None
@@ -1604,8 +1607,85 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         elif prod.sku in self.CABINETS:
             others = [x for x in others if not self._inset(x.get("sku"))]
         host = surface_under(pose.center_xz, self._tops(room, p, prod, exclude)) if can_sit(prod) else None
-        return check_pose(room, prod, pose, self.fit_cfg, others=others, hidden=self._blocked_off(p), host=host, base_m=base_m,
-                          window_walls=window_walls)
+        visual, shift = model_review_product(prod)
+        checked_pose = Pose((pose.center_xz[0]+math.cos(pose.yaw_rad)*shift, pose.center_xz[1]+math.sin(pose.yaw_rad)*shift), pose.yaw_rad, pose.wall_id) if shift else pose
+        result = check_pose(room, visual, checked_pose, self.fit_cfg, others=others, hidden=self._blocked_off(p), host=host, base_m=base_m,
+                            window_walls=window_walls)
+        return self._model_pose_result(prod, result, shift)
+
+    @staticmethod
+    def _model_note(review: dict) -> str:
+        return f"{review['label']} · 첨부 모델 외곽과 공식 본체의 큰 값 기준 · 출처: {review.get('source_url') or '확인 필요'}"
+
+    def _model_pose_result(self, prod: Product, result, shift: float = 0.):
+        review = model_review_for(prod.sku)
+        if review is None:
+            return result
+        if shift:
+            at, yaw = result.pose.center_xz, result.pose.yaw_rad
+            result.pose = Pose((round(at[0]-math.cos(yaw)*shift,12),round(at[1]-math.sin(yaw)*shift,12)),yaw,result.pose.wall_id)
+        result.size_m = product_size(prod)
+        if result.verdict == Verdict.FIT:
+            result.verdict = Verdict.CONDITIONAL
+        result.reasons.append({"code":"model_review","label":self._model_note(review),"ref":prod.sku,
+                               "verdict":"conditional","source":review})
+        return result
+
+    def _model_fit_dict(self, prod: Product, result: dict | None) -> dict | None:
+        review = model_review_for(prod.sku)
+        if review is None or result is None:
+            return result
+        out = copy.deepcopy(result)
+        if out["verdict"] == "fit":
+            out["verdict"], out["label"] = "conditional", Verdict.CONDITIONAL.label
+        note = self._model_note(review)
+        if note not in out.setdefault("notes",[]):
+            out["notes"].append(note)
+        placement = out.get("placement")
+        if out["verdict"] == "no_fit":
+            out["placement"] = None
+        elif placement:
+            _, shift = model_review_product(prod)
+            yaw = placement["yaw_rad"]
+            placement["center_xz"] = [round(placement["center_xz"][0]-math.cos(yaw)*shift,4),
+                                      round(placement["center_xz"][1]-math.sin(yaw)*shift,4)]
+            size = product_size(prod)
+            if size is not None:
+                placement["size_m"] = list(size)
+        return out
+
+    def _model_fit(self, room: Room, zone: Zone, prod: Product):
+        visual, _ = model_review_product(prod)
+        result = check_fit(room, zone, visual, self.fit_cfg)
+        if model_review_for(prod.sku) is not None:
+            # 벽 실측 깊이가 넉넉해도 사용자가 고른 다각형을 넘어갈 수 없다.
+            from .kitchen_area import foot, polygon_inside
+            # FitResult의 4자리 좌표/yaw 반올림에만 0.1 mm 계산 여유를 둔다.
+            # 본체·모델 치수는 그대로이며 제조사 설치 공차가 아니다.
+            outline = foot(result.placement) if result.placement else []
+            if outline and not polygon_inside(outline, zone.polygon_m, tol=1e-4, interior_tol=1e-4):
+                result.verdict, result.placement = Verdict.NO_FIT, None
+                result.notes.append("첨부 모델 외곽 기준으로 선택 영역 밖으로 나가요")
+            checked = self._model_fit_dict(prod, result.to_dict())
+            result.verdict, result.notes, result.placement = Verdict(checked["verdict"]), checked["notes"], checked["placement"]
+        return result
+
+    def _model_review_placements(self, p: dict) -> None:
+        """읽기·저장·최종 장 동기화 뒤 공통 처리. 공식 size_m·더 나쁜 판정은 유지한다."""
+        for x in (p.get("scene_state") or {}).get("placements") or []:
+            review = model_review_for(x.get("sku"))
+            if review is None:
+                continue
+            x["model_review"] = review
+            if x.get("size_m"):
+                envelope = self._env_m(x)
+                if envelope:
+                    x["env_m"] = envelope
+            if x.get("verdict") == "fit":
+                x["verdict"] = "conditional"
+            x["reasons"] = [r for r in x.get("reasons") or [] if r.get("code") != "model_review"]
+            x["reasons"].append({"code":"model_review","label":self._model_note(review),"ref":x.get("sku"),
+                                 "verdict":"conditional","source":copy.deepcopy(review)})
 
     # 작은 가전을 올려 둘 수 있는 가구 (윗면이 SURFACE_MAX_M 이하일 때). 스캔 가구는 탁자·수납장
     HOSTS = frozenset({"decor:table", "decor:coffee", "decor:desk", "decor:dresser", "decor:basecab", "decor:island", "decor:islandtable",
@@ -1769,6 +1849,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 x["float" if prod.category == ISLAND_HOOD else "hung"] = True  # 걸거나 매단 것: base_m이 고른 높이
         self._sync_hoods(room, p)
         self._cabinets_sync(p, room)  # 장 판정은 옆 장까지 다 놓인 뒤에
+        self._model_review_placements(p)
 
     def pose_check(self, pid: str, sku: str, center_xz, yaw_rad: float = 0.0, snap: bool = True,
                    placement_id: str | None = None, size_m=None, base_m: float | None = None, slot: bool = True) -> dict:
@@ -1828,8 +1909,10 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         if is_flat(prod.sku):
             return None
         near = self._counters(room, p) if prod.category == "dishwasher" and prod.install_type == "built_in" else ()
-        return find_spot(room, prod, self.fit_cfg, others=self._others(p, exclude), hidden=self._blocked_off(p), step_m=step_m,
-                         near=near, window_walls={o.wall_id for o in room.openings if o.type == "window" and o.wall_id} or None)
+        visual, shift = model_review_product(prod)
+        result = find_spot(room, visual, self.fit_cfg, others=self._others(p, exclude), hidden=self._blocked_off(p), step_m=step_m,
+                           near=near, window_walls={o.wall_id for o in room.openings if o.type == "window" and o.wall_id} or None)
+        return self._model_pose_result(prod, result, shift) if result is not None else None
 
     def _middle(self, room: Room, p: dict, prod: Product, exclude: str | None = None):
         """벽을 따라 자리가 없을 때(러그·큰 가구): 방 가운데 근처 빈자리. 못 찾으면 None."""
@@ -2706,12 +2789,25 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
 
     # ---- F8·F9 추천 ----
     def check_fit(self, pid: str, zone_id: str, sku: str) -> dict:
-        return check_fit(self.get_room(pid), self._zone_model(pid, zone_id), self.catalog.get(sku), self.fit_cfg).to_dict()
+        return self._model_fit(self.get_room(pid), self._zone_model(pid, zone_id), self.catalog.get(sku)).to_dict()
 
     def recommend(self, pid: str, zone_id: str, category: str | None = None, include_no_fit: bool = True) -> dict:
         zone = self._zone_model(pid, zone_id)
         prods = self.catalog.search(category=category)
-        items = recommend_zone(self.get_room(pid), zone, prods, self.fit_cfg, include_no_fit=include_no_fit)
+        room = self.get_room(pid)
+        visual = [model_review_product(p)[0] for p in prods]
+        items = recommend_zone(room, zone, visual, self.fit_cfg, include_no_fit=include_no_fit)
+        reviewed = False
+        for item in items:
+            prod = self.catalog.get(item["product"]["sku"])
+            if model_review_for(prod.sku) is not None:
+                reviewed = True
+                item["product"] = prod.model_dump()
+                item["fit"] = self._model_fit(room,zone,prod).to_dict()
+        if reviewed:
+            if not include_no_fit:
+                items = [x for x in items if x["fit"]["verdict"] != "no_fit"]
+            items.sort(key=lambda x:(FIND_ORDER.index(x["fit"]["verdict"]),-(x["cmf"][0]["score"] if x["cmf"] else 0)))
         return {"zone": self.get_zone(pid, zone_id), "items": items,
                 "margins_mm": {"scanned": self.fit_cfg.margin_scanned_mm, "measured": self.fit_cfg.margin_measured_mm}}
 
@@ -2730,8 +2826,23 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
 
                 def zone_fit(p: Product):
                     z = next((z for z in zones if z.purpose in p.zone_fit), None)
-                    return check_fit(room, z, p, self.fit_cfg).to_dict() if z else None
-        res = find_products(self.catalog.products, replace(cond, limit=None), self.fit_cfg, zone_fit)
+                    return self._model_fit(room, z, self.catalog.get(p.sku)).to_dict() if z else None
+        visual = [model_review_product(p)[0] for p in self.catalog.products]
+        res = find_products(visual, replace(cond, limit=None), self.fit_cfg, zone_fit)
+        reviewed = False
+        for item in res["items"]:
+            prod = self.catalog.get(item["product"]["sku"])
+            review = model_review_for(prod.sku)
+            if review is not None:
+                reviewed = True
+                item["product"] = prod.model_dump()
+                # zone callback 결과는 이미 사본 중심을 본체 중심으로 되돌렸다.
+                if (item.get("fit") or {}).get("source") != "zone":
+                    item["fit"] = self._model_fit_dict(prod,item.get("fit"))
+                item["reasons"].append(self._model_note(review))
+        if reviewed and cond.sort == "recommended":
+            res["items"].sort(key=lambda x:(FIND_ORDER.index(x["fit"]["verdict"]) if x.get("fit") else 0,
+                                            find_slack(x["fit"]) if x.get("fit") and x["fit"]["verdict"] != "no_fit" else 0))
         fam_of = {v["sku"]: (f, v) for f in self.catalog.families() for v in f["variants"]}
         seen, items = set(), []
         for it in res["items"]:

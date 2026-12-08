@@ -13,6 +13,9 @@ from recommender import bay
 from recommender.cabinet import KINDS, cavity_floor_mm, leg_lift_mm, kinds_list, normalize, palette, suggest
 from recommender.cabinet_fit import judge, load_rules
 from recommender.fronts import door_front_z, handles
+from recommender.door_clearance import door_front_context, wall_solid_obstacles
+from recommender.collide import span
+from recommender.pose import rect
 
 from .decor import PREFIX, cab_kind
 
@@ -70,6 +73,12 @@ class CabinetMixin:
                 left = right = p.get("side_w", 0)
             du = (left - right) / 2 / 1000 + off_mm / 1000
             df = (-o["d"] / 2 + p.get("back", 0)) / 1000 + size_m[2] / 2
+            if c["kind"] == "cooktop_base":
+                from recommender.cooktop_install import rules_for
+                rule = rules_for(sku)
+                clearance = ((rule or {}).get("clearances") or {}).get("front_side_back_from_wall_min") or {}
+                back = max(p.get("back",0),clearance.get("value") or 0)
+                df=(-o["d"]/2+back)/1000+size_m[2]/2
         u, f = _uf(cab["yaw_rad"])
         x, z = cab["center_xz"]
         return [x + u[0] * du + f[0] * df, z + u[1] * du + f[1] * df], cab["yaw_rad"]
@@ -204,7 +213,35 @@ class CabinetMixin:
         if rule is not None:  # 가전 기준 맞춤장 (docs/specs/appliance-bay.md)
             ctx = {**self._bay_ctx(p, cab, rule, room), "offset_mm": app.get("cab_off_mm") or 0}
             return bay.as_check(bay.review(rule, prod, c, ctx), prod)
-        return judge(prod, c, self.cab_rules.get(prod.sku), self._cab_neighbours(p, cab))
+        neighbours = self._cab_neighbours(p, cab)
+        if prod.category == "dishwasher":
+            neighbours.update(self._cab_front_context(p, cab, app, room))
+        return judge(prod, c, self.cab_rules.get(prod.sku), neighbours)
+
+    def _cab_front_context(self, p: dict, cab: dict, app: dict, room=None) -> dict:
+        """실제 제품 전면에서 현재 scene의 벽 solid·배치·scan까지 계산한다."""
+        from .kitchen_area import foot
+        scene, obstacles = p["scene_state"], []
+        for x in scene.get("placements") or []:
+            if x.get("placement_id") in (cab["placement_id"], app["placement_id"]) or x.get("sku") in ("decor:rug", "decor:window"):
+                continue
+            if not x.get("center_xz") or not x.get("size_m"):
+                obstacles.append({"id": x.get("placement_id")})
+                continue
+            y0, y1 = span(x, outer=True)
+            obstacles.append({"id": x.get("placement_id"), "label": self._thing_label(x), "poly": foot(x), "y0": y0, "y1": y1})
+        if room is None:
+            obstacles.append({"id": "room_geometry_unknown"})
+        else:
+            obstacles += wall_solid_obstacles(room, scene.get("hidden_walls") or [], scene.get("hidden_openings") or [])
+            hidden = set(scene.get("hidden_objects") or [])
+            for obj in room.objects:
+                if obj.object_id in hidden:
+                    continue
+                b, pos = obj.bbox_m, obj.position
+                obstacles.append({"id": obj.object_id, "label": "스캔한 가구", "poly": rect((pos[0], pos[2]), obj.yaw_rad, b.w, b.d),
+                                  "y0": pos[1]-b.h/2, "y1": pos[1]+b.h/2})
+        return door_front_context(app, obstacles, exclude_ids={cab["placement_id"], app["placement_id"]})
 
     def _cabinets_sync(self, p: dict, room=None) -> None:
         """장 안 가전을 장 자리로 옮기고 장 판정을 다시 한다. 장이 없어진 가전은 끈을 푼다."""

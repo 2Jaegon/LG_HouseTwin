@@ -66,7 +66,12 @@ def signature(c: dict) -> tuple:
     """후보 구조 서명: 레이아웃 · 쓰는 벽 · 벽마다 맡은 기능 · 키큰장 쪽 · 아일랜드 · 팬트리. 색만 다른 조합은 같은 서명이다."""
     walls = tuple(sorted((w["wall_id"], tuple(sorted(w["roles"])), w.get("tall_side") if "tall" in w["roles"] else None)
                          for w in c["walls"]))
-    return (c["layout"], walls, bool(c.get("island")), bool(c.get("pantry")))
+    furniture=tuple(sorted((f["kind"],f.get("style",""),f.get("preset",""),f["count"]) for f in c.get("furniture",[])))
+    spec=c.get("spec") or {}
+    island=c.get("island") if isinstance(c.get("island"),dict) else {}
+    geometry=(island.get("shape") or spec.get("island_shape"),
+              tuple(island.get("actual_size_mm") or spec.get("island_size_mm") or []),island.get("seating"))
+    return (c["layout"], walls, bool(c.get("island")), bool(c.get("pantry")),spec.get("island_function"),furniture,geometry)
 
 
 PICK = (("balanced", "균형형", lambda c: (c["score"]["total"] or 0,)),
@@ -79,6 +84,17 @@ def pick(cands: list[dict], n: int = 4) -> list[dict]:
     """서로 다른 기본 조합: 균형 · 수납 · 작업대 · 개방감(장 수가 적은 것) 순으로, 앞에서 고른 것과 구조가 같으면 다음 후보.
     막힌(설치 불가) 후보는 빼고, 유효 후보가 모자라면 있는 만큼만 돌려준다 (억지로 채우지 않는다)."""
     ok = [c for c in cands if not c.get("blocking")]
+    if any(c.get("assessment") for c in ok):
+        ok=[c for c in ok if (c.get("assessment") or {}).get("installation",{}).get("status")!="blocked"]
+        seen,out=set(),[]
+        for c in sorted(ok,key=lambda c:tuple(c["assessment"]["rank_key"])+(c["id"],)):
+            sig=signature(c)
+            if sig not in seen:
+                seen.add(sig)
+                out.append({**c,"type":"priority","type_ko":"설치 · 동선 · 미관 순"})
+            if len(out)>=n:
+                break
+        return out
     seen, out = set(), []
     for kind, label, key in PICK:
         used = {c["layout"] for c in out}

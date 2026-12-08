@@ -11,6 +11,7 @@ import { EYE_H, RUN, WALK, easeVel, isBlocked, moveVector, spawnPoint, step } fr
 import { lookYaw } from "./stops.js";
 import { viewToWorld } from "./planmath.js";
 import { wallFade } from "./cutaway.js";
+import { selectableWallChains } from "./wallspan.js";
 import { pointerAngle, turnTo, snapTurn, degLabel } from "./rotring.js";
 import { reachOf, HANDLE_OUT_M } from "./stretch.js";
 import { DOOR_BACK_M } from "./slot.js";
@@ -27,6 +28,10 @@ import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.
 import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
 import { counterHoles } from "./cabinet.js";
+import { ceilingSurface, ceilingRings, ceilingGeometry } from "./ceiling.js";
+import { makeKitchenAreaLayer } from "./kitchenarea3d.js";
+import { buildReferenceInterior } from "./referenceinterior3d.js";
+import { makeDiningHintLayer } from "./dininghint3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
 import { sunLevels } from "./sunlight.js";
@@ -250,6 +255,10 @@ export function makeViewer(el, handlers = {}) {
   let overlayTurn = 0;
   overlay.renderOrder = 1;
   scene.add(overlay);
+  const kitchenAreaLayer = makeKitchenAreaLayer(THREE);
+  scene.add(kitchenAreaLayer.group);
+  const diningHintLayer=makeDiningHintLayer(THREE,{label:textSprite});
+  scene.add(diningHintLayer.group);
   const wifiLayer = makeWifiLayer(scene); // 와이파이: 연속 히트맵 + 등고선 + 탐침 (wifi/heat3d.js)
   const products = new THREE.Group();
   // 빌트인 설계안의 연속 상판·걸레받이 (고르기 대상이 아니라 products와 따로 둔다)
@@ -565,6 +574,43 @@ export function makeViewer(el, handlers = {}) {
   ceilingMesh.receiveShadow = true;
   ceilingMesh.visible = false;
   scene.add(ceilingMesh);
+  const kitchenCeiling = new THREE.Mesh(new THREE.BufferGeometry(), ceilingMesh.material);
+  kitchenCeiling.receiveShadow = true;
+  kitchenCeiling.visible = false;
+  scene.add(kitchenCeiling);
+  let kitchenCeilingSurface = null;
+  const refreshCeilings = () => {
+    const c = shell?.userData.ceiling;
+    if (!c) return;
+    const rings = ceilingRings(c, kitchenCeilingSurface);
+    ceilingMesh.geometry.dispose();
+    ceilingMesh.geometry = ceilingGeometry(THREE, rings.outer, rings.holes);
+    ceilingMesh.rotation.set(0,0,0);
+    ceilingMesh.scale.set(1,1,1);
+    ceilingMesh.position.set(0,c.y,0);
+    ceilingMesh.material.side = THREE.DoubleSide;
+    kitchenCeiling.geometry.dispose();
+    kitchenCeiling.geometry = kitchenCeilingSurface ? ceilingGeometry(THREE,kitchenCeilingSurface.polygon_m) : new THREE.BufferGeometry();
+    kitchenCeiling.position.y = kitchenCeilingSurface?.height_m || 0;
+    kitchenCeiling.visible = !!walk && !!kitchenCeilingSurface;
+    // shadowShell의 전집 천장도 같은 구멍을 둔다. 영역 밖 벽과 천장 높이는 그대로다.
+    const roof = shell.children.find(o=>o.isMesh && (o.userData.ceilingRoof || Math.abs(o.position.y-c.y-.03)<.005));
+    if (roof) {
+      roof.geometry.dispose();
+      roof.geometry = ceilingGeometry(THREE,rings.outer,rings.holes);
+      roof.position.set(0,c.y,0); roof.userData.ceilingRoof = true;
+      roof.material.side = THREE.DoubleSide;
+      const old = shell.children.find(o=>o.userData.kitchenCeilingRoof);
+      if (old) { shell.remove(old); old.geometry.dispose(); }
+      if (kitchenCeilingSurface) {
+        const patch = new THREE.Mesh(ceilingGeometry(THREE,kitchenCeilingSurface.polygon_m),roof.material);
+        patch.position.y = kitchenCeilingSurface.height_m;
+        patch.castShadow = true; patch.raycast = ()=>{};
+        patch.userData.kitchenCeilingRoof = true;
+        shell.add(patch);
+      }
+    }
+  };
   const solidWalls = () => {
     for (const w of walls) {
       setFade(w, 1);
@@ -690,6 +736,7 @@ export function makeViewer(el, handlers = {}) {
     shell = shadowShell(model, spots.filter((s) => !s.door));
     shell.visible = !!realSun;
     model.add(shell);
+    refreshCeilings();
     renderer.shadowMap.needsUpdate = true;
   };
   const roomC = new THREE.Vector3();
@@ -1123,7 +1170,7 @@ export function makeViewer(el, handlers = {}) {
       const walls = [];
       model.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible) walls.push(o); });
       const wh = ray.intersectObjects(walls, false)[0];
-      return wh ? { type: "wall", id: wh.object.name } : null;
+      return wh ? { type: "wall", id: wallHoverMode ? wallChainInfo().byId.get(wh.object.name)?.wall_id || wh.object.name : wh.object.name } : null;
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
     const hit = ray.intersectObjects(targets, true).find((h) => h.object.visible && h.object.isMesh);
@@ -1302,7 +1349,26 @@ export function makeViewer(el, handlers = {}) {
     if (g.moved && g.now) handlers.onStretchEnd?.(g.base, g.now, g.axis);
   };
   let wallPick = false; // 벽 철거: 벽을 눌러 고르는 중
-  let wallHoverMode = false, hovered = null; // 맞춤가구 벽 고르기: 커서가 올라간 벽만 물들인다
+  let wallHoverMode = false, hovered = []; // 맞춤가구: 이어진 벽면 전체를 한 번에 고른다
+  let chainCache = null;
+  const wallChainInfo = () => {
+    const meshes = [];
+    model?.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible) meshes.push(o); });
+    const runs = [...new Map(last.list.filter((p) => p.cab?.run && p.wall_id).map((p) => [p.cab.run.id,
+      { wall_id: p.wall_id, ...(p.cab.run.wall_ids ? { wall_ids: p.cab.run.wall_ids } : {}) }])).values()];
+    const key = meshes.map((o) => [o.uuid, ...o.position.toArray(), ...o.scale.toArray(), ...o.quaternion.toArray()].join(",")).join(";") + JSON.stringify(runs);
+    if (chainCache?.model === model && chainCache.key === key) return chainCache;
+    const data = meshes.map((o) => {
+      o.updateWorldMatrix(true, false);
+      const a = o.localToWorld(new THREE.Vector3(-.5, 0, 0)), b = o.localToWorld(new THREE.Vector3(.5, 0, 0));
+      const size = o.getWorldScale(new THREE.Vector3());
+      return { wall_id: o.name, start: [a.x, a.z], end: [b.x, b.z], thickness_m: size.z, scanned: { height_m: size.y } };
+    });
+    const chains = selectableWallChains(data, runs), byId = new Map();
+    for (const chain of chains) for (const id of chain.wall_ids) byId.set(id, chain);
+    chainCache = { model, key, meshes, data, byId };
+    return chainCache;
+  };
   // 벽 물들이기: 원래 재질을 두고 복제본에 빛을 넣는다. k = 0이면 원래대로.
   // 철거는 붉게, 맞춤가구 벽 고르기는 경고로 보이지 않게 '놓을 수 있어요'와 같은 초록빛으로
   const wallGlow = (o, k, hex = "#A50034") => {
@@ -1314,10 +1380,13 @@ export function makeViewer(el, handlers = {}) {
     if (!k && o.userData.pickMat) { [].concat(o.material).forEach((m) => m.dispose()); o.material = o.userData.pickMat; delete o.userData.pickMat; }
   };
   const hoverWall = (o) => {
-    if (hovered === o) return;
-    if (hovered) wallGlow(hovered, 0);
-    hovered = o;
-    if (o) wallGlow(o, wallHoverMode ? 0.26 : 0.22, wallHoverMode ? "#4f8a5b" : undefined);
+    const info = o && wallHoverMode ? wallChainInfo() : null;
+    const ids = info?.byId.get(o.name)?.wall_ids || [];
+    const next = info ? info.meshes.filter((m) => ids.includes(m.name)) : o ? [o] : [];
+    if (hovered.length === next.length && hovered.every((m, i) => m === next[i])) return;
+    hovered.forEach((m) => wallGlow(m, 0));
+    hovered = next;
+    hovered.forEach((m) => wallGlow(m, wallHoverMode ? 0.26 : 0.22, wallHoverMode ? "#4f8a5b" : undefined));
   };
   let look = null; // 둘러보기에서 마우스를 못 잠글 때(터치 등) 끌어서 둘러보기
   const onDown = (e) => {
@@ -1531,8 +1600,8 @@ export function makeViewer(el, handlers = {}) {
             o.castShadow = kind === "object";
             o.material.envMapIntensity = 0.25; // 방은 반사를 약하게: 해 그림자가 보이게
           }
-          if (o.isMesh && (kind === "wall" || kind === "door" || kind === "window" || kind === "beam")) walls.push(o); // 보도 카메라 쪽이면 벽처럼 흐려진다
-          if (kind === "product") o.visible = false; // 제품은 화면에서 직접 그린다
+          if (o.isMesh && (kind === "wall" || kind === "door" || kind === "window" || kind === "beam")) walls.push(o);
+          if (kind === "product" || kind === "ceiling" || kind?.startsWith("reference_")) o.visible = false; // 상태 기반 미리보기와 이중 표시하지 않는다
         });
         shell = null;
         openWalls(last.list, true); // 창 자리 벽을 뚫고 그림자용 벽을 만든다 (dressRoom이 창 두께를 바꾸기 전에)
@@ -1583,6 +1652,9 @@ export function makeViewer(el, handlers = {}) {
     /** 빌트인 설계안(kitchen_assembly)의 연속 상판·걸레받이를 그린다. 장마다 따로 있던 상판·걸레받이는 cabinet.js가 숨긴다.
      *  마감 색은 그 구간 첫 장의 상판·몸통 마감을 따른다. asm이 없으면 지운다. */
     setAssembly(asm, list = []) {
+      diningHintLayer.set(asm?.dining_reservation || null);
+      kitchenCeilingSurface = ceilingSurface(asm,list);
+      refreshCeilings();
       const runs = asm?.runs || [];
       const byId = new Map(list.map((p) => [p.placement_id, p]));
       const items = [];
@@ -1597,7 +1669,7 @@ export function makeViewer(el, handlers = {}) {
         for (const ct of f.countertops || []) if (ct.box) items.push({ kind: "counter", box: ct.box, finish: fin(ct.s0, ct.s1), holes: counterHoles(ct.box, under) });
         for (const pl of f.plinths || []) if (pl.box) items.push({ kind: "filler", box: pl.box, finish: fin(pl.s0, pl.s1) });
       }
-      const sig = JSON.stringify(items);
+      const sig = JSON.stringify({items,reference:asm?.reference_design});
       if (sig === asmSig) return;
       asmSig = sig;
       clear(asmG);
@@ -1613,6 +1685,7 @@ export function makeViewer(el, handlers = {}) {
         g.userData = { asmFinish: it.kind };
         asmG.add(g);
       }
+      asmG.add(buildReferenceInterior(asm?.reference_design));
       roomEnvDirty = true;
     },
     /** 고른 제품이 차지하는 공간(본체 + 문 여는 공간 + 이격)을 바닥에 점선으로. null이면 지운다. pts: 평면 좌표 [[x, y], …] */
@@ -2037,7 +2110,7 @@ export function makeViewer(el, handlers = {}) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
       const hidden = [];
       const hide = (o) => { if (o?.visible) { o.visible = false; hidden.push(o); } };
-      [overlay, wifiLayer.group, ghost, need, walkersG, starter, grid, rotRing, stretchG, carveG, hoodCandG].forEach(hide); // 채광·와이파이·동선 표시와 고르기 손잡이는 빼고
+      [overlay, kitchenAreaLayer.group, diningHintLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid, rotRing, stretchG, carveG, hoodCandG].forEach(hide); // 채광·와이파이·동선 표시와 고르기 손잡이는 빼고
       products.traverse((o) => { if (o.userData.verdictPlate || o.isLineSegments) hide(o); });
       // 화면에 보이는 그대로(같은 비율·같은 구도)를 찍고, 이미지 AI가 받는 3:2 판 가운데에 둔다. 남는 위아래(또는 양옆)는
       // 바탕색으로 채우고, 서버가 결과를 이 자리(frame)만 잘라 돌려준다
@@ -2098,7 +2171,7 @@ export function makeViewer(el, handlers = {}) {
     thumb(W = 480, H = 320) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
       const hidden = [];
-      [overlay, wifiLayer.group, ghost, need, walkersG, starter, grid].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
+      [overlay, kitchenAreaLayer.group, diningHintLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
       renderer.setPixelRatio(1); composer.setPixelRatio(1);
       renderer.setSize(W, H, false); composer.setSize(W, H);
       cam.aspect = W / H; cam.updateProjectionMatrix();
@@ -2131,7 +2204,7 @@ export function makeViewer(el, handlers = {}) {
           g.traverse((o) => { if (o.userData.verdictPlate || o.isLineSegments) o.visible = false; });
           products.add(g); temp.push(g);
         }
-        [overlay, wifiLayer.group, ghost, need, walkersG, starter, grid, routerG, rotRing, stretchG, carveG].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
+        [overlay, kitchenAreaLayer.group, diningHintLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid, routerG, rotRing, stretchG, carveG].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
         model.traverse((o) => {
           const tone = o.isMesh && tones[o.userData?.kind];
           if (!tone || !o.material?.color) return;
@@ -2212,6 +2285,11 @@ export function makeViewer(el, handlers = {}) {
       wallMarkG.clear();
       wallMarkG.visible = !!seg;
       if (!seg) return;
+      if (wallHoverMode) {
+        const info = wallChainInfo(), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < .002;
+        const member = info.data.find((w) => (near(w.start, seg.start) && near(w.end, seg.end)) || (near(w.start, seg.end) && near(w.end, seg.start)));
+        seg = member && info.byId.get(member.wall_id) || seg;
+      }
       const [ax, az] = seg.start, [bx, bz] = seg.end, len = Math.hypot(bx - ax, bz - az);
       const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.02, 0.12), wallMarkMat);
       m.renderOrder = 51;
@@ -2238,6 +2316,7 @@ export function makeViewer(el, handlers = {}) {
       flagG.rotation.y = -Math.atan2(bz - az, bx - ax);
     },
     /** 방 테두리 표시. poly = [[x, z], ...] (평면 좌표), 없으면 지운다 */
+    markKitchenArea(poly) { if (kitchenAreaLayer.set(poly)) wakeAt = performance.now() + 200; },
     markRoom(poly) {
       roomMark.children.forEach((c) => c.geometry.dispose());
       roomMark.clear();
@@ -2291,7 +2370,7 @@ export function makeViewer(el, handlers = {}) {
         if (grid) grid.visible = false;
         solidWalls();
         const c = shell?.userData.ceiling;
-        if (c) { ceilingMesh.scale.set(c.w, c.d, 1); ceilingMesh.position.set(c.x, c.y, c.z); ceilingMesh.visible = true; }
+        if (c) { refreshCeilings(); ceilingMesh.visible = true; kitchenCeiling.visible = !!kitchenCeilingSurface; }
         const s = spawnPoint(world);
         // 가장 멀리 트인 쪽을 보고 선다
         let bestYaw = 0, best = -1;
@@ -2323,6 +2402,7 @@ export function makeViewer(el, handlers = {}) {
         if (plc.isLocked) plc.unlock();
         walkHud.hidden = cross.hidden = true;
         ceilingMesh.visible = false;
+        kitchenCeiling.visible = false;
         cam.fov = sv.fov;
         cam.updateProjectionMatrix();
         cam.position.copy(sv.pos);
@@ -2403,7 +2483,7 @@ export function makeViewer(el, handlers = {}) {
       gtao.output = mode === "debug" ? GTAOPass.OUTPUT.Denoise : GTAOPass.OUTPUT.Default;
       return gtao.enabled;
     },
-    dispose() { alive = false; clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
+    dispose() { alive = false; kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
   };
   api.scene = scene; // 점검 스크립트가 부재·재질을 본다
   el.viewer = api;

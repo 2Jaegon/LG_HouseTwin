@@ -2501,11 +2501,14 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 1,447 x 901 x 269: 제품 페이지 스펙 표",
-        "스탠드 포함 크기. 스탠드 제외 1,447 x 838 x 70.8, 스탠드 1,185 x 269"
+        "스탠드 포함 크기. 스탠드 제외 1,447 x 838 x 70.8, 스탠드 1,185 x 269",
+        "공식 PDP 2026-12-07 재확인: 판매 코드 65QNED65BBS, 본체 모델 65QNED65BBA, 설치 형태 stand. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함."
       ],
       "options": {
         "kind": "QNED",
-        "screen_cm": 163
+        "screen_cm": 163,
+        "sales_code": "65QNED65BBS",
+        "model_code": "65QNED65BBA"
       },
       "cmf_options": [
         {
@@ -2525,7 +2528,8 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_form": "stand"
     },
     {
       "sku": "OLED77B6BNA",
@@ -33502,11 +33506,14 @@
         "크기 (WxHxD) 1,669 x 1,026 x 361: 제품 페이지 스펙 표",
         "벽걸이형은 스탠드 제외 크기, 스탠드형은 스탠드 포함 크기",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: QNED"
+        "구분: QNED",
+        "공식 PDP 2026-12-07 재확인: 판매 코드 75QNED8MBES, 본체 모델 75QNED8MBEA, 설치 형태 stand. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함."
       ],
       "options": {
         "kind": "QNED",
-        "screen_cm": 189
+        "screen_cm": 189,
+        "sales_code": "75QNED8MBES",
+        "model_code": "75QNED8MBEA"
       },
       "cmf_options": [
         {
@@ -33526,7 +33533,8 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_form": "stand"
     },
     {
       "sku": "85QNED92AGA",
@@ -34042,11 +34050,14 @@
         "크기 (WxHxD) 1,890 x 1,148 x 362: 제품 페이지 스펙 표",
         "벽걸이형은 스탠드 제외 크기, 스탠드형은 스탠드 포함 크기",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: QNED"
+        "구분: QNED",
+        "공식 PDP 2026-12-07 재확인: 판매 코드 85QNED8MBES, 본체 모델 85QNED8MBEA, 설치 형태 stand. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함."
       ],
       "options": {
         "kind": "QNED",
-        "screen_cm": 214
+        "screen_cm": 214,
+        "sales_code": "85QNED8MBES",
+        "model_code": "85QNED8MBEA"
       },
       "cmf_options": [
         {
@@ -34066,7 +34077,8 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_form": "stand"
     },
     {
       "sku": "75QNED85AKA",
@@ -34162,11 +34174,14 @@
         "크기 (WxHxD) 1,447 x 901 x 269: 제품 페이지 스펙 표",
         "벽걸이형은 스탠드 제외 크기, 스탠드형은 스탠드 포함 크기",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: QNED"
+        "구분: QNED",
+        "공식 PDP 2026-12-07 재확인: 판매 코드 65QNED8MBES, 본체 모델 65QNED8MBEA, 설치 형태 stand. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함."
       ],
       "options": {
         "kind": "QNED",
-        "screen_cm": 163
+        "screen_cm": 163,
+        "sales_code": "65QNED8MBES",
+        "model_code": "65QNED8MBEA"
       },
       "cmf_options": [
         {
@@ -34186,7 +34201,8 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_form": "stand"
     },
     {
       "sku": "85NU850BENA",
@@ -35002,11 +35018,14 @@
         "크기 (WxHxD) 1,669 x 1,026 x 361: 제품 페이지 스펙 표",
         "벽걸이형은 스탠드 제외 크기, 스탠드형은 스탠드 포함 크기",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: NANO 4K UHD"
+        "구분: NANO 4K UHD",
+        "공식 PDP 2026-12-07 재확인: 판매 코드 75NU850BES, 본체 모델 75NU850BENA, 설치 형태 stand. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함."
       ],
       "options": {
         "kind": "NANO 4K UHD",
-        "screen_cm": 189
+        "screen_cm": 189,
+        "sales_code": "75NU850BES",
+        "model_code": "75NU850BENA"
       },
       "cmf_options": [
         {
@@ -35026,7 +35045,8 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_form": "stand"
     },
     {
       "sku": "75NU810BENA",
@@ -35182,11 +35202,14 @@
         "크기 (WxHxD) 1,929 x 1,174 x 359: 제품 페이지 스펙 표",
         "벽걸이형은 스탠드 제외 크기, 스탠드형은 스탠드 포함 크기",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: Mini RGB evo"
+        "구분: Mini RGB evo",
+        "공식 PDP 2026-12-07 재확인: 판매 코드 86MRGB83BES, 본체 모델 86MRGB83BEA, 설치 형태 stand. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함."
       ],
       "options": {
         "kind": "Mini RGB evo",
-        "screen_cm": 217
+        "screen_cm": 217,
+        "sales_code": "86MRGB83BES",
+        "model_code": "86MRGB83BEA"
       },
       "cmf_options": [
         {
@@ -35206,7 +35229,8 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_form": "stand"
     },
     {
       "sku": "65NU850BENA",
@@ -35242,11 +35266,14 @@
         "크기 (WxHxD) 1,447 x 901 x 269: 제품 페이지 스펙 표",
         "벽걸이형은 스탠드 제외 크기, 스탠드형은 스탠드 포함 크기",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: NANO 4K UHD"
+        "구분: NANO 4K UHD",
+        "공식 PDP 2026-12-07 재확인: 판매 코드 65NU850BES, 본체 모델 65NU850BENA, 설치 형태 stand. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함."
       ],
       "options": {
         "kind": "NANO 4K UHD",
-        "screen_cm": 163
+        "screen_cm": 163,
+        "sales_code": "65NU850BES",
+        "model_code": "65NU850BENA"
       },
       "cmf_options": [
         {
@@ -35266,7 +35293,8 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_form": "stand"
     },
     {
       "sku": "65NU810BENA",
@@ -35482,11 +35510,14 @@
         "크기 (WxHxD) 719 x 456 x 180: 제품 페이지 스펙 표",
         "벽걸이형은 스탠드 제외 크기, 스탠드형은 스탠드 포함 크기",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 일반 LED"
+        "구분: 일반 LED",
+        "공식 PDP 2026-12-07 재확인: 판매 코드 32LB650BES, 본체 모델 32LB650BENA, 설치 형태 stand. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함."
       ],
       "options": {
         "kind": "일반 LED",
-        "screen_cm": 80
+        "screen_cm": 80,
+        "sales_code": "32LB650BES",
+        "model_code": "32LB650BENA"
       },
       "cmf_options": [
         {
@@ -35506,7 +35537,8 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_form": "stand"
     },
     {
       "sku": "32LB650BCNA",
@@ -36682,11 +36714,14 @@
         "크기 (WxHxD) 1,228 x 776 x 230: 제품 페이지 스펙 표",
         "벽걸이형은 스탠드 제외 크기, 스탠드형은 스탠드 포함 크기",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: NANO 4K UHD"
+        "구분: NANO 4K UHD",
+        "공식 PDP 2026-12-07 재확인: 판매 코드 55NU850BES, 본체 모델 55NU850BENA, 설치 형태 stand. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함."
       ],
       "options": {
         "kind": "NANO 4K UHD",
-        "screen_cm": 138
+        "screen_cm": 138,
+        "sales_code": "55NU850BES",
+        "model_code": "55NU850BENA"
       },
       "cmf_options": [
         {
@@ -36706,7 +36741,8 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_form": "stand"
     },
     {
       "sku": "55NU810BENA",
@@ -72895,6 +72931,711 @@
         "cord_hole_dia": 55,
         "hose_hole_dia": 15
       }
+    },
+    {
+      "sku": "115QNED90BS",
+      "name": "LG QNED evo AI (스탠드형)",
+      "category": "tv",
+      "zone_fit": [
+        "living",
+        "bedroom"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 2565.0,
+        "h": 1524,
+        "d": 465.0
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "공식 PDP 2026-12-07 재확인: 판매 코드 115QNED90BS, 본체 모델 115QNED90BK, 설치 형태 stand. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함.",
+        "스탠드 포함 본체 치수.",
+        "설치 공간·이격·전원·벽 구조 지지·브래킷 호환은 별도 확인 필요. 시각 모델은 설치 승인 근거가 아님.",
+        "공식 스탠드 포함 높이는 1524 / 1554 mm 두 단계. 첨부 시각 모델과 같은 낮은 단계 1524 mm를 선택함. 높은 단계·설치 조건의 승인을 뜻하지 않음."
+      ],
+      "options": {
+        "sales_code": "115QNED90BS",
+        "model_code": "115QNED90BK",
+        "kind": "mini LED",
+        "screen_cm": 290.0
+      },
+      "cmf_options": [
+        {
+          "color": null,
+          "material": null,
+          "finish": null,
+          "hex_approx": null
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/tvs/115qned90bk-stand",
+      "source_checked_at": "2026-12-07",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-07",
+      "price_krw": 29000000,
+      "price_checked_at": "2026-12-07",
+      "energy_grade": null,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-07",
+      "install_form": "stand",
+      "install_mm": {},
+      "needs_drain": null,
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "115QNED90BW",
+      "name": "LG QNED evo AI (벽걸이형)",
+      "category": "tv",
+      "zone_fit": [
+        "living",
+        "bedroom"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 2565.0,
+        "h": 1469.0,
+        "d": 58.9
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "공식 PDP 2026-12-07 재확인: 판매 코드 115QNED90BW, 본체 모델 115QNED90BK, 설치 형태 wall. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함.",
+        "스탠드 제외 본체 치수. 벽걸이 브래킷 포함 돌출 깊이가 아님.",
+        "설치 공간·이격·전원·벽 구조 지지·브래킷 호환은 별도 확인 필요. 시각 모델은 설치 승인 근거가 아님."
+      ],
+      "options": {
+        "sales_code": "115QNED90BW",
+        "model_code": "115QNED90BK",
+        "kind": "mini LED",
+        "screen_cm": 290.0
+      },
+      "cmf_options": [
+        {
+          "color": null,
+          "material": null,
+          "finish": null,
+          "hex_approx": null
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/tvs/115qned90bk-wall",
+      "source_checked_at": "2026-12-07",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-07",
+      "price_krw": 29000000,
+      "price_checked_at": "2026-12-07",
+      "energy_grade": null,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-07",
+      "install_form": "wall",
+      "install_mm": {},
+      "needs_drain": null,
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "86MRGB83BEW",
+      "name": "LG Mini RGB evo AI (벽걸이형)",
+      "category": "tv",
+      "zone_fit": [
+        "living",
+        "bedroom"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 1929.0,
+        "h": 1108.0,
+        "d": 51.9
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "공식 PDP 2026-12-07 재확인: 판매 코드 86MRGB83BEW, 본체 모델 86MRGB83BEA, 설치 형태 wall. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함.",
+        "스탠드 제외 본체 치수. 벽걸이 브래킷 포함 돌출 깊이가 아님.",
+        "설치 공간·이격·전원·벽 구조 지지·브래킷 호환은 별도 확인 필요. 시각 모델은 설치 승인 근거가 아님."
+      ],
+      "options": {
+        "sales_code": "86MRGB83BEW",
+        "model_code": "86MRGB83BEA",
+        "kind": "Mini RGB",
+        "screen_cm": 217.0
+      },
+      "cmf_options": [
+        {
+          "color": null,
+          "material": null,
+          "finish": null,
+          "hex_approx": null
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/tvs/86mrgb83bea-wall",
+      "source_checked_at": "2026-12-07",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-07",
+      "price_krw": 4590000,
+      "price_checked_at": "2026-12-07",
+      "energy_grade": null,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-07",
+      "install_form": "wall",
+      "install_mm": {},
+      "needs_drain": null,
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "65NU850BEW",
+      "name": "LG NANO 4K UHD AI (벽걸이형)",
+      "category": "tv",
+      "zone_fit": [
+        "living",
+        "bedroom"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 1447.0,
+        "h": 838.0,
+        "d": 70.8
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "공식 PDP 2026-12-07 재확인: 판매 코드 65NU850BEW, 본체 모델 65NU850BENA, 설치 형태 wall. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함.",
+        "스탠드 제외 본체 치수. 벽걸이 브래킷 포함 돌출 깊이가 아님.",
+        "설치 공간·이격·전원·벽 구조 지지·브래킷 호환은 별도 확인 필요. 시각 모델은 설치 승인 근거가 아님."
+      ],
+      "options": {
+        "sales_code": "65NU850BEW",
+        "model_code": "65NU850BENA",
+        "kind": "LED",
+        "screen_cm": 163.0
+      },
+      "cmf_options": [
+        {
+          "color": null,
+          "material": null,
+          "finish": null,
+          "hex_approx": null
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/tvs/65nu850bena-wall",
+      "source_checked_at": "2026-12-07",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-07",
+      "price_krw": 1120000,
+      "price_checked_at": "2026-12-07",
+      "energy_grade": 1,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-07",
+      "install_form": "wall",
+      "install_mm": {},
+      "needs_drain": null,
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "65QNED8MBEW",
+      "name": "LG QNED evo AI (벽걸이형)",
+      "category": "tv",
+      "zone_fit": [
+        "living",
+        "bedroom"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 1447.0,
+        "h": 838.0,
+        "d": 70.8
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "공식 PDP 2026-12-07 재확인: 판매 코드 65QNED8MBEW, 본체 모델 65QNED8MBEA, 설치 형태 wall. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함.",
+        "스탠드 제외 본체 치수. 벽걸이 브래킷 포함 돌출 깊이가 아님.",
+        "설치 공간·이격·전원·벽 구조 지지·브래킷 호환은 별도 확인 필요. 시각 모델은 설치 승인 근거가 아님."
+      ],
+      "options": {
+        "sales_code": "65QNED8MBEW",
+        "model_code": "65QNED8MBEA",
+        "kind": "mini LED",
+        "screen_cm": 163.0
+      },
+      "cmf_options": [
+        {
+          "color": null,
+          "material": null,
+          "finish": null,
+          "hex_approx": null
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/tvs/65qned8mbea-wall",
+      "source_checked_at": "2026-12-07",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-07",
+      "price_krw": 1690000,
+      "price_checked_at": "2026-12-07",
+      "energy_grade": 1,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-07",
+      "install_form": "wall",
+      "install_mm": {},
+      "needs_drain": null,
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "85NU850BEW",
+      "name": "LG NANO 4K UHD AI (벽걸이형)",
+      "category": "tv",
+      "zone_fit": [
+        "living",
+        "bedroom"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 1890.0,
+        "h": 1088.0,
+        "d": 72.4
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "공식 PDP 2026-12-07 재확인: 판매 코드 85NU850BEW, 본체 모델 85NU850BENA, 설치 형태 wall. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함.",
+        "스탠드 제외 본체 치수. 벽걸이 브래킷 포함 돌출 깊이가 아님.",
+        "설치 공간·이격·전원·벽 구조 지지·브래킷 호환은 별도 확인 필요. 시각 모델은 설치 승인 근거가 아님."
+      ],
+      "options": {
+        "sales_code": "85NU850BEW",
+        "model_code": "85NU850BENA",
+        "kind": "LED",
+        "screen_cm": 214.0
+      },
+      "cmf_options": [
+        {
+          "color": null,
+          "material": null,
+          "finish": null,
+          "hex_approx": null
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/tvs/85nu850bena-wall",
+      "source_checked_at": "2026-12-07",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-07",
+      "price_krw": 1890000,
+      "price_checked_at": "2026-12-07",
+      "energy_grade": 1,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-07",
+      "install_form": "wall",
+      "install_mm": {},
+      "needs_drain": null,
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "85QNED8MBEW",
+      "name": "LG QNED evo AI (벽걸이형)",
+      "category": "tv",
+      "zone_fit": [
+        "living",
+        "bedroom"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 1890.0,
+        "h": 1088.0,
+        "d": 72.4
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "공식 PDP 2026-12-07 재확인: 판매 코드 85QNED8MBEW, 본체 모델 85QNED8MBEA, 설치 형태 wall. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함.",
+        "스탠드 제외 본체 치수. 벽걸이 브래킷 포함 돌출 깊이가 아님.",
+        "설치 공간·이격·전원·벽 구조 지지·브래킷 호환은 별도 확인 필요. 시각 모델은 설치 승인 근거가 아님."
+      ],
+      "options": {
+        "sales_code": "85QNED8MBEW",
+        "model_code": "85QNED8MBEA",
+        "kind": "mini LED",
+        "screen_cm": 214.0
+      },
+      "cmf_options": [
+        {
+          "color": null,
+          "material": null,
+          "finish": null,
+          "hex_approx": null
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/tvs/85qned8mbea-wall",
+      "source_checked_at": "2026-12-07",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-07",
+      "price_krw": 2990000,
+      "price_checked_at": "2026-12-07",
+      "energy_grade": 1,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-07",
+      "install_form": "wall",
+      "install_mm": {},
+      "needs_drain": null,
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "75NU850BEW",
+      "name": "LG NANO 4K UHD AI (벽걸이형)",
+      "category": "tv",
+      "zone_fit": [
+        "living",
+        "bedroom"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 1669.0,
+        "h": 963.0,
+        "d": 72.1
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "공식 PDP 2026-12-07 재확인: 판매 코드 75NU850BEW, 본체 모델 75NU850BENA, 설치 형태 wall. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함.",
+        "스탠드 제외 본체 치수. 벽걸이 브래킷 포함 돌출 깊이가 아님.",
+        "설치 공간·이격·전원·벽 구조 지지·브래킷 호환은 별도 확인 필요. 시각 모델은 설치 승인 근거가 아님."
+      ],
+      "options": {
+        "sales_code": "75NU850BEW",
+        "model_code": "75NU850BENA",
+        "kind": "LED",
+        "screen_cm": 189.0
+      },
+      "cmf_options": [
+        {
+          "color": null,
+          "material": null,
+          "finish": null,
+          "hex_approx": null
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/tvs/75nu850bena-wall",
+      "source_checked_at": "2026-12-07",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-07",
+      "price_krw": 1340000,
+      "price_checked_at": "2026-12-07",
+      "energy_grade": 1,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-07",
+      "install_form": "wall",
+      "install_mm": {},
+      "needs_drain": null,
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "75QNED8MBEW",
+      "name": "LG QNED evo AI (벽걸이형)",
+      "category": "tv",
+      "zone_fit": [
+        "living",
+        "bedroom"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 1669.0,
+        "h": 963.0,
+        "d": 72.1
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "공식 PDP 2026-12-07 재확인: 판매 코드 75QNED8MBEW, 본체 모델 75QNED8MBEA, 설치 형태 wall. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함.",
+        "스탠드 제외 본체 치수. 벽걸이 브래킷 포함 돌출 깊이가 아님.",
+        "설치 공간·이격·전원·벽 구조 지지·브래킷 호환은 별도 확인 필요. 시각 모델은 설치 승인 근거가 아님."
+      ],
+      "options": {
+        "sales_code": "75QNED8MBEW",
+        "model_code": "75QNED8MBEA",
+        "kind": "mini LED",
+        "screen_cm": 189.0
+      },
+      "cmf_options": [
+        {
+          "color": null,
+          "material": null,
+          "finish": null,
+          "hex_approx": null
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/tvs/75qned8mbea-wall",
+      "source_checked_at": "2026-12-07",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-07",
+      "price_krw": 2090000,
+      "price_checked_at": "2026-12-07",
+      "energy_grade": 1,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-07",
+      "install_form": "wall",
+      "install_mm": {},
+      "needs_drain": null,
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "75QNED65BBW",
+      "name": "LG QNED AI (벽걸이형)",
+      "category": "tv",
+      "zone_fit": [
+        "living",
+        "bedroom"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 1669.0,
+        "h": 963.0,
+        "d": 72.1
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "공식 PDP 2026-12-07 재확인: 판매 코드 75QNED65BBW, 본체 모델 75QNED65BBA, 설치 형태 wall. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함.",
+        "스탠드 제외 본체 치수. 벽걸이 브래킷 포함 돌출 깊이가 아님.",
+        "설치 공간·이격·전원·벽 구조 지지·브래킷 호환은 별도 확인 필요. 시각 모델은 설치 승인 근거가 아님."
+      ],
+      "options": {
+        "sales_code": "75QNED65BBW",
+        "model_code": "75QNED65BBA",
+        "kind": "mini LED",
+        "screen_cm": 189.0
+      },
+      "cmf_options": [
+        {
+          "color": null,
+          "material": null,
+          "finish": null,
+          "hex_approx": null
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/tvs/75qned65bba-wall",
+      "source_checked_at": "2026-12-07",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-07",
+      "price_krw": 1680000,
+      "price_checked_at": "2026-12-07",
+      "energy_grade": 1,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-07",
+      "install_form": "wall",
+      "install_mm": {},
+      "needs_drain": null,
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "OLED77C6QW",
+      "name": "LG 올레드 evo AI (벽걸이형)",
+      "category": "tv",
+      "zone_fit": [
+        "living",
+        "bedroom"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 1711.0,
+        "h": 982.0,
+        "d": 47.1
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "공식 PDP 2026-12-07 재확인: 판매 코드 OLED77C6QW, 본체 모델 OLED77C6QNA, 설치 형태 wall. 공식 확인 값만 추가하고 기존 SKU·제품 치수·할인 기준 가격은 유지함.",
+        "스탠드 제외 본체 치수. 벽걸이 브래킷 포함 돌출 깊이가 아님.",
+        "설치 공간·이격·전원·벽 구조 지지·브래킷 호환은 별도 확인 필요. 시각 모델은 설치 승인 근거가 아님."
+      ],
+      "options": {
+        "sales_code": "OLED77C6QW",
+        "model_code": "OLED77C6QNA",
+        "kind": "올레드",
+        "screen_cm": 194.0
+      },
+      "cmf_options": [
+        {
+          "color": null,
+          "material": null,
+          "finish": null,
+          "hex_approx": null
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/tvs/oled77c6qna-wall",
+      "source_checked_at": "2026-12-07",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-07",
+      "price_krw": 6190000,
+      "price_checked_at": "2026-12-07",
+      "energy_grade": 4,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-07",
+      "install_form": "wall",
+      "install_mm": {},
+      "needs_drain": null,
+      "model_3d": null,
+      "demo_only": false
     }
   ]
 }
