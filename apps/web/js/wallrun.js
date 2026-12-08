@@ -4,7 +4,8 @@
 import { bayCardHtml } from "./baycard.js";
 import { esc } from "./core.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
-import { addSku, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, samePlanRequest, setIsland, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
+import { addSku, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, samePlanRequest, setIsland, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
+import { wireReferenceGallery } from "./referencegallery.js";
 import { siteAnswer } from "./kitchensite.js";
 import { requestPlans } from "./planclient.js";
 import { josa, nextState, placeable, placementErrors, snapS, swapKinds } from "./wallbuild.js";
@@ -584,6 +585,15 @@ export function openRunEditor(mount, ctx, start = {}) {
     } catch(e) { fs.siteError = e.message || "연결을 확인해 주세요"; }
     finally { fs.siteLoading = false; if (st.flow === fs) render(); }
   };
+  const referenceLoad = async fs => {
+    if (fs.references !== undefined || fs.referencesLoading) return;
+    fs.referencesLoading = true; fs.referenceError = null;
+    try {
+      const r = await ctx.api('/api/references');
+      if (st.flow === fs) fs.references = Array.isArray(r.references) ? r.references : [];
+    } catch(e) { if (st.flow === fs) fs.referenceError = e.message || '사진 목록을 읽지 못했어요'; }
+    finally { fs.referencesLoading = false; if (st.flow === fs) render({keepPlanScroll:true}); }
+  };
   const siteSave = async fs => {
     if (!fs.siteDirty || fs.siteSaving) return;
     flowOff(); invalidateFlow(fs); fs.siteSaving = true; fs.siteError = null; render();
@@ -673,6 +683,12 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (fs.scope && !fs.siteError) siteLoad(fs);
     if (fs.scope === "wall" && fs.wall_id && !fs.wallRangeError) wallRangeLoad(fs);
     if (fs.scope === "kitchen" && fs.zone?.zone_id && !fs.contextError) contextLoad(fs);
+    if (locationReady(fs) && !fs.referenceError) referenceLoad(fs);
+    wireReferenceGallery(mount,{
+      select:id=>{if(id===fs.reference_id || !id && !fs.reference_id)return;flowOff();setReference(fs,id);render({keepPlanScroll:true});},
+      imageFailed:id=>{if(!fs.referenceImageFailures.includes(id))fs.referenceImageFailures.push(id);},
+      retry:()=>{fs.referenceError=null;referenceLoad(fs);},
+    });
     mount.querySelector("[data-ka-retry]")?.addEventListener("click", () => { fs.zoneError = null; zoneLoad(fs); });
     mount.querySelector("[data-ka-open]")?.addEventListener("click", () => {
       if (fs.busy) return;
@@ -1229,6 +1245,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (fridgeOf(pid)) selectFridge(pid);
     },
     picking: () => st.picking,
+    planningRequest: () => st.flow ? planRequest(st.flow) : null,
     has: (pid) => !!modOf(pid) || !!fridgeOf(pid),
     cancel: () => close(),
     redraw: () => { if (st.rep) { st.doors = ctx.doors(st.rep.scene_state) || []; render(); } },

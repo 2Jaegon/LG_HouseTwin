@@ -1,8 +1,9 @@
 // 벽면 맞춤가구 패널의 시작 흐름: 범위 → 벽 → 가전 여러 개 → 배치안 미리보기 → 적용 (docs/builtin-layout/PROGRESS.md 2026-12-03)
-// 배치안은 서버 규칙 엔진(/assembly/plans)이 만든다. 하우니·레퍼런스·AI 없이. 카드를 누르면 미리보기만, '이 배치안 적용'을 눌러야 저장.
+// 사진은 디자인 방향만 고르고 배치·판정은 서버 규칙 엔진(/assembly/plans)이 계산한다. '이 배치안 적용'을 눌러야 저장.
 // 여기는 상태 → HTML (순수 함수, node 테스트용)과 상태 바꾸기만. 서버 호출·3D는 wallrun.js가 한다.
 import { editorHtml, zoneSummaryHtml, zonePickerHtml } from "./kitchenarea.js";
 import { normalizeSite, siteHtml } from "./kitchensite.js";
+import { referenceGalleryHtml, referenceResultHtml } from "./referencegallery.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -21,7 +22,8 @@ export function newFlow(pre = {}) { // pre: 온보딩에서 고른 구매 예정
   return { scope: null, wall_id: null, skus: [...(pre.skus || [])], cat: pre.cat || "refrigerator", q: "", plans: null, busy: false, error: null, previewId: null, requestSeq: 0,
     walls: null, clear: [], area: null, zones: undefined, zone: undefined, ka: null, status: null,
     wall_range_mm: null, wallOptions: [], site: undefined, siteDirty: false, siteSaving: false,
-    island_functions: ["storage", "sink", "cooktop", "mixed"], island_seating: 0 };
+    island_functions: ["storage", "sink", "cooktop", "mixed"], island_seating: 0,
+    reference_id: null, references: undefined, referenceImageFailures: [] };
 }
 
 export const invalidateFlow = (fs) => { fs.plans = null; fs.previewId = null; fs.error = null; fs.busy = false; fs.status = null; fs.requestSeq = (fs.requestSeq || 0) + 1; };
@@ -54,6 +56,11 @@ export function setSite(fs, site) {
 export function setIsland(fs, functions, seating = 0) {
   fs.island_functions = [...new Set(functions)].filter(x => ["storage","sink","cooktop","mixed"].includes(x));
   fs.island_seating = Math.min(6, Math.max(0, Math.round(Number(seating) || 0))); reset(fs);
+}
+export function setReference(fs, id) {
+  const selected = id || null;
+  if (fs.reference_id === selected) return false;
+  fs.reference_id = selected; reset(fs); return true;
 }
 export const locationReady = fs => fs.scope === "kitchen" ? !!fs.zone?.zone_id : fs.scope === "wall" && !!fs.wall_id && !!fs.wall_range_mm;
 export const planReady = fs => !!locationReady(fs) && fs.skus.length > 0 && !fs.siteDirty && !fs.siteSaving && !fs.ka;
@@ -94,6 +101,7 @@ export function planRequest(fs) {
   if (fs.scope === "kitchen") { req.island_functions = [...fs.island_functions]; req.island_seating = fs.island_seating; }
   if (fs.scope === "kitchen" && fs.walls) req.walls = [...fs.walls];
   if (fs.scope === "kitchen" && fs.clear?.length) req.clear = [...fs.clear];
+  if (fs.reference_id) req.reference_id = fs.reference_id;
   Object.defineProperty(req, "_context", { value: JSON.stringify([fs.zone?.polygon_m, fs.site]) });
   return req;
 }
@@ -178,6 +186,7 @@ function cardHtml(c, fs, h, partial) {
     ${c.assessment?.construction_review?.length ? `<p class="pfl-note">공사 검토: ${esc(c.assessment.construction_review.map(checkText).join(" · "))}</p>` : c.assessment?.construction_review === true ? '<p class="pfl-note">공사 검토가 필요해요</p>' : ""}
     ${assessmentHtml(c.assessment)}
     ${compositionHtml(c.composition)}
+    ${referenceResultHtml(c.reference_result)}
     <ul class="pfl-apps">${appsList(c.apps).map((s) => `<li>${esc(h.nameOf(s))}</li>`).join("")}</ul>
     ${c.unplaced.length ? `<ul class="pfl-un">${c.unplaced.map((u) => `<li><b>${esc(h.nameOf(u.sku))}</b> 빠짐 <small>${esc(u.why)}</small></li>`).join("")}</ul>` : ""}
     ${c.replaces.map((r) => `<p class="pfl-rep">${esc(r.label)}</p>`).join("")}
@@ -208,7 +217,7 @@ export function flowHtml(fs, h) {
   const island = fs.scope === "kitchen" ? `<details class="pfl-site"><summary>아일랜드 기능·좌석</summary><p class="hint-sm">선택한 기능을 각각 검토하고, 실제 영역과 통로에 맞는 안을 비교해요.</p>${[["storage","작업·수납"],["sink","싱크 + 식기세척기"],["cooktop","인덕션"],["mixed","싱크 + 인덕션"]].map(([v,t])=>`<label class="pfl-island"><input type="checkbox" data-pf-island="${v}"${fs.island_functions.includes(v) ? " checked" : ""}>${t}</label>`).join("")}<label class="pfl-site-question"><span>필요한 좌석 수</span><input type="number" min="0" max="6" step="1" data-pf-seating value="${fs.island_seating}"></label></details>` : "";
   const context = `<section class="pfl-step"><h4>3. 기존 가구·설비 확인</h4><p class="hint-sm">기존 가구는 유지해요. 아래에서 치우기로 고른 가구만 배치안 적용 시 숨겨요.</p>${fs.contextError ? `<p class="pfl-err">${esc(fs.contextError)}</p><button class="ghost small" data-pf-context-retry>기존 가구 다시 읽기</button>` : fs.contextLoading ? '<p class="hint-sm">영역의 벽과 기존 가구를 확인하는 중…</p>' : ""}${fs.scope === "kitchen" ? areaHtml(fs,h) : ""}${siteHtml(fs)}${island}</section>`;
   const run = `<section class="pfl-step"><h4>5. 배치안 비교 → 미리보기 → 적용</h4><button class="primary" data-pf-run${!planReady(fs) || fs.busy ? " disabled" : ""}>${fs.busy ? "만드는 중…" : runLabel(fs.scope)}</button>${!fs.skus.length ? '<p class="hint-sm">가전을 선택하면 배치안을 만들 수 있어요.</p>' : ""}${fs.status ? statusHtml(fs.status,h) : ""}${plansHtml(fs,h)}</section>`;
-  return `<div class="pfl">${scope}${selection}${context}${apps}${run}${manual}</div>`;
+  return `<div class="pfl">${scope}${selection}${context}${apps}${referenceGalleryHtml(fs)}${run}${manual}</div>`;
 }
 
 /** 주방 전체: 쓸 벽 칩 + 벽 앞 스캔 가구 유지/치우기. 배치안을 한 번 계산한 뒤부터 보인다 */
