@@ -28,8 +28,8 @@ class Mount {
   }
   fire(selector,type='click',value){const el=this.querySelector(selector);assert.ok(el,selector);assert.equal(el.disabled,false,selector+' enabled');if(value!==undefined)el.value=value;return el.handlers[type]?.({target:el,preventDefault(){}});}
 }
-const kinds={fridge:{label:'냉장고장',host:['refrigerator','kimchi_refrigerator'],band:'tall'},dishwasher:{host:['dishwasher'],band:'base'},sink:{band:'base'}};
-const presets={presets:[{id:'bay_fridge',kind:'fridge',label:'냉장고장',room:'kitchen',options:{}},{id:'bay_dishwasher',kind:'dishwasher',label:'식세기장',room:'kitchen',options:{}}],sources:{}};
+const kinds={fridge:{label:'냉장고장',host:['refrigerator','kimchi_refrigerator'],band:'tall'},dishwasher:{host:['dishwasher'],band:'base'},sink:{band:'base'},tvwall:{host:['tv'],band:'tall'}};
+const presets={presets:[{id:'bay_fridge',kind:'fridge',label:'냉장고장',room:'kitchen',options:{}},{id:'bay_dishwasher',kind:'dishwasher',label:'식세기장',room:'kitchen',options:{}},{id:'tvwall',kind:'tvwall',label:'TV장',room:'living',options:{}}],sources:{}};
 const room={walls:[{wall_id:'w1',start:[0,0],end:[6,0]},{wall_id:'w2',start:[6,0],end:[6,5]}],floor:[[0,0],[6,0],[6,5],[0,5]]};
 const zone={zone_id:'z',purpose:'kitchen',polygon_m:[[0,0],[6,0],[6,5],[0,5]]};
 const category=sku=>sku==='D'?'dishwasher':sku==='C'?'cooktop':sku==='TV'?'tv':'refrigerator';
@@ -37,7 +37,7 @@ function report(body){
   const placements=[],modules=[];
   const rows={base:[],wall:[]};
   for(const tier of ['base','wall'])for(const [idx,m] of (body.rows?.[tier]||[]).entries()){
-    const id=m.id||`${tier}${idx}`,kind=m.preset==='bay_dishwasher'?'dishwasher':'fridge';
+    const id=m.id||`${tier}${idx}`,kind=m.preset==='tvwall'?'tvwall':m.preset==='bay_dishwasher'?'dishwasher':'fridge';
     const cab={kind,preset:m.preset||'bay_fridge',outer_mm:{w:1000,h:2200,d:700,...m.outer_mm},parts:{},finish:{}};
     const sku=m.app?.sku||(m.app?.id||m.id?'F':null);
     const app=sku?{id:id+'_app',sku,cab_made:true}:null;
@@ -198,4 +198,13 @@ test('wall picking is suspended while the external selector owns the interaction
   const x=setup();await location(x);const before=x.editor.planningRequest();
   const token=x.editor.beginApplianceChange();x.editor.pickWall('w2');
   x.editor.finishApplianceChange(token);assert.deepEqual(x.editor.planningRequest(),before);x.editor.cancel();
+});
+test('a selected freestanding TV keeps its explicit host seed without an internal candidate list',async()=>{
+  const x=setup({selected:['TV'],start:{room:'living',wall_id:'w1',rows:{base:[{preset:'tvwall',app:{sku:'TV'}}],wall:[]}}});await previewTick();
+  assert.deepEqual(x.requests.filter(r=>r.path.endsWith('/runs/preview')).at(-1).body.rows.base[0].app,{sku:'TV'});
+  assert.doesNotMatch(x.mount.innerHTML,/id="reApp"|UNSELECTED/);assert.match(x.mount.innerHTML,/>TV</);x.editor.cancel();
+});
+test('even an empty manual wall shows the confirmed model quantities and external change action',async()=>{
+  const x=setup({selected:['F','F'],start:{wall_id:'w1'}});await previewTick();
+  assert.match(x.mount.innerHTML,/data-pf-change-appliances/);assert.match(x.mount.innerHTML,/F/);assert.match(x.mount.innerHTML,/2대/);x.editor.cancel();
 });
