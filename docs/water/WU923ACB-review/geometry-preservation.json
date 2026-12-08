@@ -1,0 +1,13 @@
+{
+  "all_eight_part_bounds_unchanged": true,
+  "tolerance_mm": 0.001,
+  "lower_width_height_depth_mm": [
+    170,
+    420,
+    410
+  ],
+  "cad_unchanged": {
+    "f3d": "5a695a72b9cfad1b0ecb79711aecafcf983e7843ebe753acc28f5d64f8e31626",
+    "step": "8e10851e9ae143f3e126cb912e28aab8a11ec966b8299388008b6e370dc43c73"
+  }
+}

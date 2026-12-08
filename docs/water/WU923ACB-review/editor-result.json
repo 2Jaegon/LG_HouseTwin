@@ -1,0 +1,37 @@
+{
+  "sku": "WU923ACB",
+  "actual_editor_pass": false,
+  "build_base": "26172738",
+  "reviewed_glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
+  "control": {
+    "url": "http://127.0.0.1:4194/#/lg-pilot",
+    "http_ui_loaded": true,
+    "observed": "DUE6BGE GLB 로드 완료 표시",
+    "screenshot": "control-browser.jpg",
+    "verified_laundry_project_loaded": false,
+    "server_identity_confirmed": false
+  },
+  "water": {
+    "url": "http://127.0.0.1:4195",
+    "first_failure_stage": "connect",
+    "error": "ERR_CONNECTION_TIMED_OUT",
+    "http_status": null,
+    "server_stdout_pid": 25176,
+    "server_reported_listen": "127.0.0.1:4195",
+    "os_listen_independently_confirmed": false
+  },
+  "exec_connect": {
+    "control": 10013,
+    "water": 10013
+  },
+  "conclusion": "브라우저에서는 4194만 접속됨. 실행 셸의 10013을 전체 브라우저 장애로 일반화할 수 없음. 정상 세탁기 URL/서버 식별 필요.",
+  "not_executed": [
+    "WU923ACB catalog",
+    "placement",
+    "selected instance motion",
+    "lower move/hide",
+    "verdict card",
+    "save/reload"
+  ],
+  "security_settings_changed": false
+}

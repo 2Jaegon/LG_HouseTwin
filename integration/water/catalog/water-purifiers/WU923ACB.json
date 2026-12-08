@@ -352,5 +352,61 @@
     "installation_dimensions_changed": false,
     "control_texture": "embedded",
     "score": null
+  },
+  "sink_bowl_mounting": {
+    "sink_hole": {
+      "value": 28,
+      "unit": "mm",
+      "applies_to_skus": [
+        "WU923ACB"
+      ],
+      "sku": "WU923ACB",
+      "installation": "under_sink / sink_bowl_mount",
+      "status": "verified",
+      "source_url": "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide",
+      "page": null,
+      "section": "빌트인 정수기 순서 2 / 싱크볼 환경",
+      "datum": "싱크볼 출수부 고정 구멍 지름; 전선 통과 구멍과 별개",
+      "checked_at": "2026-12-08",
+      "applicability": "Exact WU923ACB PDP links this installation guide; sink-bowl section is general built-in mounting guidance. WU923AS size example is not used to infer part dimensions.",
+      "manual_page_29_crosscheck": "pending: supplied PDF and official HTML could not be retrieved"
+    },
+    "ring_seating": {
+      "value": 52,
+      "unit": "mm",
+      "applies_to_skus": [
+        "WU923ACB"
+      ],
+      "sku": "WU923ACB",
+      "installation": "under_sink / sink_bowl_mount",
+      "status": "verified",
+      "source_url": "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide",
+      "page": null,
+      "section": "빌트인 정수기 순서 2 / 싱크볼 환경",
+      "datum": "구멍 중심 주위 상면 데코링이 연속 평탄하게 안착하는 원형 영역 지름",
+      "checked_at": "2026-12-08",
+      "applicability": "Exact WU923ACB PDP links this installation guide; sink-bowl section is general built-in mounting guidance. WU923AS size example is not used to infer part dimensions.",
+      "manual_page_29_crosscheck": "pending: supplied PDF and official HTML could not be retrieved"
+    },
+    "underside_fixing": {
+      "value": [
+        102,
+        70
+      ],
+      "unit": "mm",
+      "applies_to_skus": [
+        "WU923ACB"
+      ],
+      "sku": "WU923ACB",
+      "installation": "under_sink / sink_bowl_mount",
+      "status": "verified",
+      "source_url": "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide",
+      "page": null,
+      "section": "빌트인 정수기 순서 2 / 싱크볼 환경",
+      "datum": "싱크볼 하판 출수부 고정 위치의 유효 가로×세로; 배관·보강대 침범 제외",
+      "checked_at": "2026-12-08",
+      "applicability": "Exact WU923ACB PDP links this installation guide; sink-bowl section is general built-in mounting guidance. WU923AS size example is not used to infer part dimensions.",
+      "manual_page_29_crosscheck": "pending: supplied PDF and official HTML could not be retrieved"
+    }
   }
 }

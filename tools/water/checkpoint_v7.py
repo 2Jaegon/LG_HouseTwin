@@ -9,7 +9,7 @@ copied=0
 prefixes=[v for v in os.environ.get('WATER_COPY_PREFIXES','').split(',') if v]
 for rel in paths:
  for p in (R/rel).rglob('*'):
-  if not p.is_file() or any(x=='__pycache__' or 'backup' in x.lower() or x.startswith('before-v') for x in p.relative_to(R).parts) or p.suffix in ['.pyc','.blend1','.log']:continue
+  if not p.is_file() or any(x=='__pycache__' or 'backup' in x.lower() or x.startswith('before-') for x in p.relative_to(R).parts) or p.suffix in ['.pyc','.blend1','.log']:continue
   if prefixes and not any(p.relative_to(R).as_posix().startswith(v) for v in prefixes):continue
   dst=T/p.relative_to(R)
   if dst.exists() and hashlib.sha256(dst.read_bytes()).digest()==hashlib.sha256(p.read_bytes()).digest():continue

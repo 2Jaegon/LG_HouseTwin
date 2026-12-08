@@ -1,0 +1,138 @@
+{
+  "glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
+  "views": [
+    {
+      "view": "front",
+      "head_deg": 0,
+      "wash_deg": 0,
+      "wash_arm_world_bounds": {
+        "min_xyz_mm": [
+          -22.00000174343586,
+          -137.99166679382324,
+          181.0000091791153
+        ],
+        "max_xyz_mm": [
+          22.00000174343586,
+          21.991649642586708,
+          205.00001311302185
+        ],
+        "size_xyz_mm": [
+          44.00000348687172,
+          159.98331643640995,
+          24.000003933906555
+        ]
+      },
+      "camera_xyz_m": [
+        0,
+        -4,
+        1.0
+      ],
+      "target_xyz_m": [
+        0.0,
+        -0.03999999910593033,
+        0.13199999928474426
+      ],
+      "camera_calibration": "photo-view approximation; not manufacturer calibration"
+    },
+    {
+      "view": "side",
+      "head_deg": 0,
+      "wash_deg": 180,
+      "wash_arm_world_bounds": {
+        "min_xyz_mm": [
+          -22.00000360608101,
+          -21.991651505231857,
+          181.0000091791153
+        ],
+        "max_xyz_mm": [
+          22.000012919306755,
+          137.99166679382324,
+          205.00001311302185
+        ],
+        "size_xyz_mm": [
+          44.000016525387764,
+          159.9833182990551,
+          24.000003933906555
+        ]
+      },
+      "camera_xyz_m": [
+        -4,
+        0,
+        1.45
+      ],
+      "target_xyz_m": [
+        0.0,
+        -0.03999999910593033,
+        0.13199999928474426
+      ],
+      "camera_calibration": "photo-view approximation; not manufacturer calibration"
+    },
+    {
+      "view": "threequarter",
+      "head_deg": 0,
+      "wash_deg": 180,
+      "wash_arm_world_bounds": {
+        "min_xyz_mm": [
+          -22.00000360608101,
+          -21.991651505231857,
+          181.0000091791153
+        ],
+        "max_xyz_mm": [
+          22.000012919306755,
+          137.99166679382324,
+          205.00001311302185
+        ],
+        "size_xyz_mm": [
+          44.000016525387764,
+          159.9833182990551,
+          24.000003933906555
+        ]
+      },
+      "camera_xyz_m": [
+        -3,
+        -4,
+        2.6
+      ],
+      "target_xyz_m": [
+        0.0,
+        -0.03999999910593033,
+        0.13199999928474426
+      ],
+      "camera_calibration": "photo-view approximation; not manufacturer calibration"
+    },
+    {
+      "view": "controls",
+      "head_deg": 0,
+      "wash_deg": 90,
+      "wash_arm_world_bounds": {
+        "min_xyz_mm": [
+          -21.991651505231857,
+          -22.00002782046795,
+          181.0000091791153
+        ],
+        "max_xyz_mm": [
+          137.99165189266205,
+          22.00000360608101,
+          205.00001311302185
+        ],
+        "size_xyz_mm": [
+          159.9833033978939,
+          44.00003142654896,
+          24.000003933906555
+        ]
+      },
+      "camera_xyz_m": [
+        0,
+        -4,
+        2.5
+      ],
+      "target_xyz_m": [
+        0.0,
+        -0.03999999910593033,
+        0.13199999928474426
+      ],
+      "camera_calibration": "photo-view approximation; not manufacturer calibration"
+    }
+  ],
+  "lower_official_photo_available": false
+}

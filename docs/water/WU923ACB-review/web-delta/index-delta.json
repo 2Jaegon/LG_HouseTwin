@@ -1,0 +1,66 @@
+{
+  "merge_key": "models",
+  "models": {
+    "WU923ACB": {
+      "file": "water-purifiers/WU923ACB.glb",
+      "catalog": "catalog/water-purifiers/WU923ACB.json",
+      "size_m": [
+        0.048,
+        0.264,
+        0.188
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "faucet mounting center",
+      "geometry_group": "dual",
+      "finish": {
+        "name": "솔리드 베이지",
+        "hex_approx": "#e6e3df",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": [
+            0,
+            180
+          ],
+          "enabled": true
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": true
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "FixedBase",
+        "FixedColumn",
+        "FixedAssembly",
+        "LowerBody",
+        "LowerAssembly",
+        "WashArm",
+        "WashCollar",
+        "WashNozzle",
+        "WashHeadPivot",
+        "HeadArm",
+        "HeadNozzle",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Existing Fusion F3D amended -> STEP reopened -> named OBJ mm parts -> existing Blender m -> GLB Y-up"
+    }
+  }
+}

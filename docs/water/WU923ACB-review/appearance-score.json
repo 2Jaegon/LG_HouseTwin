@@ -1,0 +1,204 @@
+{
+  "sku": "WU923ACB",
+  "rubric": "rubric.json",
+  "earned_points": 47.5,
+  "denominator": 100,
+  "unreviewed_points": 15,
+  "reviewed_criteria": 17,
+  "total_criteria": 20,
+  "pass_appearance": false,
+  "status": "수정 필요 / 하부 외관 근거 대기",
+  "before_earned_points": 42.5,
+  "after_earned_points": 47.5,
+  "rows": [
+    {
+      "domain": "silhouette_proportion",
+      "criterion": "upper_front",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "정면 구성은 일치하나 암/노즐의 노출 비례와 모서리가 다름. 카메라는 사진 방향 근사."
+    },
+    {
+      "domain": "silhouette_proportion",
+      "criterion": "upper_side",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "반대 방향의 두 암을 재현했으나 기둥 대비 암 길이와 끝단 비례 차이."
+    },
+    {
+      "domain": "silhouette_proportion",
+      "criterion": "upper_threequarter",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "두 출수부 구조는 일치하나 공식 사진 대비 모서리/단면의 단순화가 보임."
+    },
+    {
+      "domain": "silhouette_proportion",
+      "criterion": "upper_control_plan",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "음용 출수부 상면의 긴 캡슐형 윤곽과 조작부 배치는 일치."
+    },
+    {
+      "domain": "silhouette_proportion",
+      "criterion": "lower_silhouette",
+      "max_points": 5,
+      "grade": null,
+      "points": null,
+      "reason": "하부 본체의 같은 방향 공식 외관 사진 미확보. 치수 확인과 외관 채점을 분리."
+    },
+    {
+      "domain": "outlet_parts",
+      "criterion": "fixed_base_column",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "고정 원통과 얇은 하단 베이스의 기본 형태 일치. 숨은 고정 구조는 평가 제외."
+    },
+    {
+      "domain": "outlet_parts",
+      "criterion": "drinking_arm",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "음용 암의 기본 형상은 맞지만 끝단과 하부 접합부 세부가 단순함."
+    },
+    {
+      "domain": "outlet_parts",
+      "criterion": "washing_arm",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "세척수 암의 폭/두께는 사진 추정이며 공식 사진 대비 끝단 비례가 남음."
+    },
+    {
+      "domain": "outlet_parts",
+      "criterion": "metal_nozzles",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "노즐 두 개와 위치는 재현. 림/단차와 노출 길이는 사진 근사."
+    },
+    {
+      "domain": "outlet_parts",
+      "criterion": "rotating_seams",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "회전 경계는 있으나 공식 사진의 얇은 이음새와 차이."
+    },
+    {
+      "domain": "outlet_parts",
+      "criterion": "lower_details",
+      "max_points": 5,
+      "grade": null,
+      "points": null,
+      "reason": "하부 본체 연결부/패널 공식 비교 사진 미확보."
+    },
+    {
+      "domain": "controls_detail",
+      "criterion": "drinking_labels",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "문자 배치는 복원됐으나 대비와 작은 글자 선명도 부족."
+    },
+    {
+      "domain": "controls_detail",
+      "criterion": "drinking_button",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "상단 출수 버튼의 청색 테두리와 위치 재현."
+    },
+    {
+      "domain": "controls_detail",
+      "criterion": "wash_button",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "세척 버튼 인쇄 복원. 사진 투영 근사로 크기/대비는 부분 일치."
+    },
+    {
+      "domain": "controls_detail",
+      "criterion": "column_branding",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "ThinQ 인쇄 복원, 사각 사진 배경 제거. 크기/대비는 부분 일치."
+    },
+    {
+      "domain": "color_material",
+      "criterion": "upper_color",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "흰색 계열은 맞지만 렌더가 공식 사진보다 회색으로 보임. 촬영 조명 차이 포함."
+    },
+    {
+      "domain": "color_material",
+      "criterion": "upper_roughness",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "매트한 표현은 있으나 공식 사진의 표면 하이라이트와 차이."
+    },
+    {
+      "domain": "color_material",
+      "criterion": "nozzle_metal",
+      "max_points": 5,
+      "grade": 0,
+      "points": 0,
+      "reason": "노즐이 회색으로 렌더되어 공식 사진의 크롬 반사 표현에 미달."
+    },
+    {
+      "domain": "color_material",
+      "criterion": "control_print_contrast",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "공식 사진보다 조작부 인쇄 대비가 낮음."
+    },
+    {
+      "domain": "color_material",
+      "criterion": "lower_material",
+      "max_points": 5,
+      "grade": null,
+      "points": null,
+      "reason": "하부 본체의 공식 색/재질 비교 사진 미확보."
+    }
+  ],
+  "changes": {
+    "material_only": true,
+    "cad_hashes_unchanged": {
+      "f3d": "5a695a72b9cfad1b0ecb79711aecafcf983e7843ebe753acc28f5d64f8e31626",
+      "step": "8e10851e9ae143f3e126cb912e28aab8a11ec966b8299388008b6e370dc43c73"
+    },
+    "old_glb_sha256": "b91bc21629a6d74ef54486d39c3bc0d2a6382c8a6b2fbf44dc749f7bcbab84e9",
+    "new_glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
+    "changes": [
+      "washing button print",
+      "column ThinQ print"
+    ],
+    "reopened_blend": true
+  },
+  "dimensions": "after/measurements.json",
+  "views": "after/views.json",
+  "before_views": "before/views.json",
+  "camera_limit": "방향·암 자세를 맞춘 비교. 제조사 카메라/조명 보정값은 미공개.",
+  "mandatory_missing": [
+    "lower front",
+    "lower side",
+    "lower threequarter",
+    "lower detail/material"
+  ],
+  "next_geometry": [
+    "노즐 림/단차를 공식 사진과 비교하여 Fusion 원본에서 수정",
+    "암 끝단/모서리 비교 후 Fusion→STEP→Blender 경로로 수정"
+  ],
+  "not_a_physical_accuracy_percentage": true
+}

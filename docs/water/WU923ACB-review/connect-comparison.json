@@ -1,0 +1,20 @@
+[
+  {
+    "name": "laundry_control",
+    "host": "127.0.0.1",
+    "port": 4194,
+    "connect_ex": 10013,
+    "first_failure": "connect",
+    "http_status": null,
+    "python": "C:\\Users\\aicam\\Documents\\ChatGPT\\3\ucc28 \ud504\ub85c\uc81d\ud2b8\\housetwin-redesign\\.venv-local\\Scripts\\python.exe"
+  },
+  {
+    "name": "water",
+    "host": "127.0.0.1",
+    "port": 4195,
+    "connect_ex": 10013,
+    "first_failure": "connect",
+    "http_status": null,
+    "python": "C:\\Users\\aicam\\Documents\\ChatGPT\\3\ucc28 \ud504\ub85c\uc81d\ud2b8\\housetwin-redesign\\.venv-local\\Scripts\\python.exe"
+  }
+]

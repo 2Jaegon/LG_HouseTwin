@@ -1,0 +1,8 @@
+{
+  "unittest_cases": 41,
+  "passed": true,
+  "new_sink_mount_tests": 9,
+  "threejs_motion_assertions": 6,
+  "actual_browser_pass": false,
+  "physical_installation_pass": false
+}

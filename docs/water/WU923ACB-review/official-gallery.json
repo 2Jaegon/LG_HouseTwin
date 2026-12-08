@@ -1,0 +1,18 @@
+{
+  "front": {
+    "url": "https://static.lge.co.kr/kr/images/water-purifiers/md10017839/gallery/medium06.jpg",
+    "sha256": "c0608400cf981320d2ca1b5183352fb78569e574950a7a15169e820994c5ff69"
+  },
+  "side": {
+    "url": "https://static.lge.co.kr/kr/images/water-purifiers/md10017839/gallery/medium02.jpg",
+    "sha256": "4f828336c1853c71f335e58bf0564f4d970e616dc050a8b6deb286f923450de5"
+  },
+  "threequarter": {
+    "url": "https://static.lge.co.kr/kr/images/water-purifiers/md10017839/gallery/medium01.jpg",
+    "sha256": "8dd8bf5fa49f7f73372b6b22190989edc3fd491ca5160f5a0016ab7548cdb32f"
+  },
+  "controls": {
+    "url": "https://static.lge.co.kr/kr/images/water-purifiers/md10017839/gallery/medium05.jpg",
+    "sha256": "909ee9242df2bad398b5d887d380cea33f411f33bd9b53d1db0c437e18528713"
+  }
+}

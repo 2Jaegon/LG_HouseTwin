@@ -1,0 +1,12 @@
+{
+  "source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3\ucc28 \ud504\ub85c\uc81d\ud2b8\\HouseTwin-laundry-upload-r5-20261207\\tmp\\housetwin-dev",
+  "isolated_copy": "C:\\Users\\aicam\\Documents\\ChatGPT\\3\ucc28 \ud504\ub85c\uc81d\ud2b8\\LG_HouseTwin\\tmp\\water-review-laundry-control",
+  "hashes": {
+    "tools/serve_housetwin.py": "8e7ff8cd00af4dd989dbc89fdb066068079a89768c842d9873c9bef6c85d0061",
+    "tools/local_bootstrap.py": "a951f55af1b1749fe035ced6dd24f3acf46c6142dd889eaa9d496648d363d547",
+    "dist/js/viewer.js": "ad2b1c217c985a71948ab7736827fd04d37c3bca3fa62f159ede24629525433b",
+    "dist/js/remodel.js": "65cc5f010e6038ebf83541b5b2c6e1e27a37b8ca4fe85b1782b45b7d13daeff0",
+    "dist/models/products/index.json": "9d4e57dc189837deec1dc6f43bfe8658e65f876d255ab428eb9f44837e22b3e8"
+  },
+  "laundry_source_modified": false
+}
