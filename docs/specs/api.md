@@ -181,3 +181,5 @@ products: {
 | GET | `/api/projects/{pid}/utility-check` | 놓은 LG 제품마다 `{placement_id, verdict, headline, utility{items, summary, plan_kind, work_ko, missing}, default_hidden, owned_moves}` + `owned_unlocated` |
 
 `POST /assembly/plans` 응답에 `work_plans`(기본 추천에서 뺀 공사 필요 안)와 `blocked_by_owned`가 더해졌다.
+
+`POST /api/projects/{pid}/assembly/recommendations`의 선택적 `before_area: true`는 가전 선선택 화면용이다. `scope`는 `kitchen`이며 `zone_id`, `wall_id`, `wall_range_mm`를 같이 보내면 422다. 집 전용면적·가구원 정보로 모델을 비교하되 주방 영역·벽을 자동 지정하지 않는다. 주방 치수는 미확인, 추천 상태는 확인 필요로 유지한다. 생략하면 기존 영역 기반 모드다. 선택 모델·수량은 `PUT home/profile`의 `planned[{category,sku}, ...]` 반복 레코드로 저장한다.
