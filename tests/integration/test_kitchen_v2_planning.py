@@ -63,10 +63,20 @@ def test_dining_hint_is_not_a_table_placement_and_survives_preview_apply(kitchen
     assert preview.status_code == 200 and preview.json()["ok"], preview.text
     scene = preview.json()["scene_state"]
     assert scene["kitchen_assembly"]["dining_reservation"] == candidate["dining_reservation"]
+    assert scene["kitchen_assembly"]["plan_options"]["island_shapes"] == body["island_shapes"]
     assert not any(x.get("sku") in {"decor:table", "decor:chair"} for x in scene["placements"])
     applied = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json=payload)
-    assert applied.status_code == 200 and applied.json()["ok"], applied.text
+    assert applied.status_code == 200 and applied.json()["assembly_result"]["ok"], applied.text
     assert svc.get_project(pid)["scene_state"]["kitchen_assembly"]["dining_reservation"] == scene["kitchen_assembly"]["dining_reservation"]
+
+
+def test_search_options_survive_candidate_validation_without_replacing_actual_shape():
+    options={"island_shapes":["rectangle","waterfall"],"dining_mode":"separate","dining_seats":4,
+             "display_tall":"prefer","hood_style":"hidden","island_functions":["storage"],"island_seating":0}
+    spec=main.CandSpecIn.model_validate({"layout":"island","walls":[{"wall_id":"w1","roles":["sink"]}],
+        "island_shape":"waterfall","island_variant":"generous","island_size_mm":[3600,1200],"planning_options":options})
+    assert spec.model_dump()["planning_options"]==options
+    assert spec.island_shape=="waterfall"
 
 
 def test_changed_family_invalidates_preview_instead_of_reusing_dining_assumptions(kitchen):
@@ -82,3 +92,44 @@ def test_changed_family_invalidates_preview_instead_of_reusing_dining_assumption
         assert r.status_code == 200 and not r.json()["ok"], r.text
         assert any(x["code"] == "planning_stale" for x in r.json()["issues"])
         assert svc.get_project(pid)["scene_state"] == before
+
+
+def test_island_dining_keeps_requested_seats_without_separate_table(kitchen):
+    c, svc, pid, zid = kitchen
+    r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope":"kitchen", "zone_id":zid,
+        "skus":["G646MEE021"],"island_functions":["storage"],"island_shapes":["dining_recess"],
+        "dining_mode":"island","dining_seats":3})
+    assert r.status_code == 200 and r.json()["candidates"], r.text
+    candidate = r.json()["candidates"][0]
+    assert candidate["island"]["seating"] == 3
+    assert candidate["dining_reservation"]["mode"] == "island"
+    assert not candidate["dining_reservation"]["table_polygon_m"]
+    assert candidate["spec"]["island_shape"] == "dining_recess"
+    result = c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]})
+    assert result.status_code==200 and result.json()["ok"],result.text
+
+
+def test_shaped_cooking_island_cannot_override_impossible_required_hood(kitchen):
+    c, svc, pid, zid = kitchen
+    c.patch(f"/api/projects/{pid}/assembly/context",json={"site_checks":{"hood_support":{"state":"bad","origin":"measured"}}})
+    r = c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"kitchen","zone_id":zid,
+        "skus":["G646MEE021","BEI3HRBLE"],"island_functions":["cooktop","mixed"],
+        "island_shapes":["waterfall"],"dining_mode":"none"})
+    assert r.status_code==200,r.text
+    assert all(x["spec"].get("island_function") not in {"cooktop","mixed"} for x in r.json()["candidates"])
+    assert any(x["assessment"]["installation"]["status"]=="blocked" for x in r.json()["rejected"])
+    assert any(x["layout"]=="straight" for x in r.json()["candidates"])
+
+
+def test_table_hint_is_server_recomputed_and_forged_hint_cannot_apply(kitchen):
+    c,svc,pid,zid=kitchen
+    r=c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"kitchen","zone_id":zid,"skus":["G646MEE021"],
+        "dining_mode":"separate","dining_seats":2,"island_shapes":[]})
+    assert r.status_code==200 and r.json()["candidates"],r.text
+    candidate=r.json()["candidates"][0]
+    spec={**candidate["spec"],"dining_hint_id":"fabricated"}
+    before=copy.deepcopy(svc.get_project(pid)["scene_state"])
+    out=c.post(f"/api/projects/{pid}/assembly/candidates/apply",json={"spec":spec,"apps":candidate["apps"]})
+    assert out.status_code==200 and not out.json()["ok"],out.text
+    assert out.json()["issues"][0]["code"]=="dining_space"
+    assert svc.get_project(pid)["scene_state"]==before
