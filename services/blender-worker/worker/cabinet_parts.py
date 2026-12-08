@@ -79,12 +79,13 @@ def _fronts(cab, out, style, x0, x1, y0, y1, zf, *, pre="", n=1, drawers=3,
         side = ("l" if cab.get("parts", {}).get("hinge") == "l" else "r") if k == 1 else ("l" if i < k / 2 else "r")
         meta = {"door": True} if legacy else {"door": True, "open": "door", "hinge": side, "dir": direction}
         if glass:
-            for suffix, box in (("l", [a, y0, za, a + 22, y1, zb]), ("r", [b - 22, y0, za, b, y1, zb]),
-                                ("b", [a + 22, y0, za, b - 22, y0 + 22, zb]),
-                                ("t", [a + 22, y1 - 22, za, b - 22, y1, zb])):
+            rw = cab.get("parts", {}).get("frame_w", 22)
+            for suffix, box in (("l", [a, y0, za, a + rw, y1, zb]), ("r", [b - rw, y0, za, b, y1, zb]),
+                                ("b", [a + rw, y0, za, b - rw, y0 + rw, zb]),
+                                ("t", [a + rw, y1 - rw, za, b - rw, y1, zb])):
                 out.append(_bx(name + "_frame_" + suffix, "frame", box, **meta))
-            out.append(_bx(name + "_glass", "glass", [a + 22, y0 + 22, (za + zb) / 2 - 2,
-                                                        b - 22, y1 - 22, (za + zb) / 2 + 2], **meta))
+            out.append(_bx(name + "_glass", "glass", [a + rw, y0 + rw, (za + zb) / 2 - 2,
+                                                        b - rw, y1 - rw, (za + zb) / 2 + 2], **meta))
         else:
             out.append(_bx(name, "front", [a, y0, za, b, y1, zb], **meta))
         right = (k == 1 or i < k / 2) if legacy else side == "l"
@@ -92,6 +93,32 @@ def _fronts(cab, out, style, x0, x1, y0, y1, zf, *, pre="", n=1, drawers=3,
         high = (k == 1 if legacy else True) and y1 - y0 > 1200
         hy = y0 + min(50, (y1 - y0) / 2) if horizontal_handle else y0 + 120 if handle_low else y0 + min(1000, (y1 - y0) / 2) if high else y1 - 120
         _grip(cab, out, name + "_handle", hx, hy, zh, not horizontal_handle, direction)
+
+
+def hood_parts(cab):
+    """모델 미지정 후드 시안. 중앙 덕트가 빈 실제 커버/필터 부재이며 설치 증거가 아니다."""
+    p, o, out = cab.get("parts", {}), cab["outer_mm"], []
+    w,h,d = (o[a] for a in "whd")
+    zb,zf = -d/2,d/2
+    chimney = p.get("hood_style") == "chimney"
+    half, depth = min(128,w/3),min(238,d-18)
+    for name,b in (("l",[-half,32,zb,-half+8,h,zb+depth]),("r",[half-8,32,zb,half,h,zb+depth]),
+                   ("front",[-half+8,32,zb+depth-8,half-8,h,zb+depth])):
+        out.append(_bx("hood_duct_"+name,"handle",b))
+    out.append(_bx("hood_canopy","handle",[-w/2,10,zb,w/2,32,zf]))
+    for i in range(6):
+        z=zb+15+(d-30)*i/6
+        out.append(_bx(f"hood_filter{i}","gap",[-w/2+20,0,z,w/2-20,10,z+min(18,(d-30)/8)]))
+    if not chimney:
+        out.extend([_bx("side_l","body",[-w/2,32,zb,-w/2+18,h,zf-18]),
+                    _bx("side_r","body",[w/2-18,32,zb,w/2,h,zf-18])])
+        # 덕트가 지나갈 중앙 위쪽은 판으로 막지 않는다.
+        for name,b in (("l",[-w/2+18,h-18,zb,-half,h,zf-18]),("r",[half,h-18,zb,w/2-18,h,zf-18]),
+                       ("front",[-half,h-18,zb+depth,half,h,zf-18])):
+            if all(b[i+3]>b[i] for i in range(3)):
+                out.append(_bx("hood_top_"+name,"body",b))
+        _fronts(cab,out,"door",-w/2+1,w/2-1,34,h-2,zf,n=p.get("doors") or 1,handle_low=True)
+    return {"parts":out,"cavity":[-half+8,32,zb,half-8,h,zb+depth-8]}
 
 
 def slab_parts(w, h, d, holes=()):
@@ -126,6 +153,8 @@ def _body(cab):
         return {"parts": slab_parts(w, h, d, p.get("holes")), "cavity": None}
     if kind in {"filler", "end_panel"}:
         return {"parts": [_bx(kind, "body", [-w / 2, 0, zb, w / 2, h, d / 2])], "cavity": None}
+    if kind == "hood_cab":
+        return hood_parts(cab)
     if kind in {"fridge", "dishwasher"}:
         fridge, uh, ct, back = kind == "fridge", p.get("upper_h", 0), p.get("counter", 0), p.get("back", 0)
         xl, xr = _frame(cab, out, 0, h if fridge else h - ct, zb, d / 2)
@@ -199,6 +228,9 @@ def _body(cab):
         _fronts(cab, out, st, fx0, fx1, fy0, fy1, zf, n=count(fx1 - fx0) if new else p.get("doors") or 1,
                 drawers=p.get("drawers") or 3, handle_low=kind in {"wall", "glass_wall", "hood_cab"},
                 glass=kind in {"glass_wall", "glass_tall"}, legacy=not new)
+        if kind == "glass_tall" and p.get("display") and p.get("internal_light"):
+            for side,x in (("l",xl+5),("r",xr-11)):
+                out.append(_bx("display_light_"+side,"light",[x,tk+30,zf-55,x+6,top-30,zf-49]))
     if ct > 0:
         sink = kind == "sink" and p.get("bowl")
         cw, cd = p.get("cutout_w", 0), p.get("cutout_d", 0)
@@ -227,6 +259,15 @@ def cabinet_layout(cab):
     if cab.get("kind") not in SUPPORTED:
         return None
     result = _body(cab)
+    if cab.get("kind") == "hood_cab" and cab.get("installation_voids_mm"):
+        from recommender.ceiling_finish import _subtract
+        clipped = []
+        for part in result["parts"]:
+            pieces = [part["box"]]
+            for void in cab["installation_voids_mm"]:
+                pieces = [a for b in pieces for a in _subtract(b, void)]
+            clipped.extend({**part,"name":part["name"] if len(pieces)==1 else part["name"]+f"_void{i}","box":b} for i,b in enumerate(pieces))
+        result["parts"] = clipped
     asm = cab.get("asm") or {}
     result["parts"] = [p for p in result["parts"] if not (asm.get("counter") and p["role"] == "top")
                        and not (asm.get("plinth") and p["role"] == "kick")]

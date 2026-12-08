@@ -84,6 +84,7 @@ function finishMat(f, role) {
     case "wood": m = new THREE.MeshStandardMaterial({ color: hex, map: woodTex(), roughness: 0.62, metalness: 0, envMapIntensity: 0.4 }); break;
     case "stone": m = new THREE.MeshPhysicalMaterial({ color: hex, map: stoneTex(), roughness: f.id === "ceramic_dark" ? 0.5 : 0.28, clearcoat: f.id === "ceramic_dark" ? 0.2 : 0.5, clearcoatRoughness: 0.2, envMapIntensity: 0.7 }); break;
     case "metal": m = new THREE.MeshStandardMaterial({ color: hex, roughness: f.id === "black" ? 0.45 : 0.28, metalness: f.id === "black" ? 0.4 : 0.95, envMapIntensity: 1 }); break;
+    case "light": m = new THREE.MeshStandardMaterial({color:hex,emissive:hex,emissiveIntensity:.65,roughness:.4,metalness:0}); break;
     case "glass":
     case "glass_ribbed":
       m = new THREE.MeshPhysicalMaterial({ color: hex, transparent: true, opacity: f.opacity ?? 0.15, roughness: f.kind === "glass_ribbed" ? 0.35 : 0.04,
@@ -100,6 +101,8 @@ const STEEL = { id: "steel_fix", hex: "#C9CBCC", kind: "metal" };
 const SHADOW_GAP = { id: "gap", hex: "#2b2a28", kind: "matte" };
 function matFor(cab, role) {
   const fin = cab.finish || {};
+  if (role === "light") return finishMat({id:"display_light_proposal",hex:"#FFD6A0",kind:"light"},"light");
+  if (role === "frame" && cab.parts?.display) return finishMat({id:"black",hex:"#1F1F1F",kind:"metal"},"frame");
   if (role === "front") return finishMat(find("panel", fin.front), "front");
   if (role === "top") return finishMat(find("top", fin.top), "top");
   if (role === "handle" || role === "frame") return finishMat(find("handle", fin.handle === "push" ? "steel" : fin.handle), "handle");

@@ -11,6 +11,8 @@ import math
 from .cabinet import KINDS
 
 PANEL_MM = 18
+SCRIBE_MAX_MM = 60  # 프로젝트 제작 가정. 사진 실측/제조사 설치 기준이 아니다.
+MODULE_MAX_H_MM = 600
 APPLIANCE_KINDS = {"fridge", "oven_tall", "hood_cab", "tvwall"}
 
 
@@ -59,7 +61,7 @@ def _subtract(box: list, void: list) -> list[list]:
 def plan_finish(cab: dict, ceiling: dict, *, enabled: bool = True, blocked_opening: bool = False) -> dict:
     """몸체 위~천장 사이 부재를 생성한다. 미확인 천장은 수치가 있을 때만 제안 형상을 만든다."""
     ceiling = copy.deepcopy(ceiling)
-    out = {"state": "none", "height_mm": None, "ceiling": ceiling, "parts": [], "checks": [],
+    out = {"state": "none", "mode": None, "height_mm": None, "ceiling": ceiling, "parts": [], "checks": [], "modules": [], "design_voids_mm": [],
            "reserved_voids_mm": validated_voids(cab.get("installation_voids_mm")), "installation_verified": False}
     if not eligible(cab):
         return out
@@ -84,24 +86,66 @@ def plan_finish(cab: dict, ceiling: dict, *, enabled: bool = True, blocked_openi
     if gap <= .5:
         return out
     vented = cab["kind"] in APPLIANCE_KINDS
+    zb, zf = -d / 2, d / 2
     if vented:
-        # 뒤/상면을 막지 않는 탈착형 환기 전면. 18mm 살 사이를 열어 두며 실제 필요 개방면적은 별도 확인한다.
-        count = max(2, math.ceil(gap / 72))
-        rail = min(PANEL_MM, gap / (2 * count))
-        ys = [h + (gap - rail) * i / (count - 1) for i in range(count)]
-        boards = [[-w / 2, y, d / 2 - min(PANEL_MM, d), w / 2, y + rail, d / 2] for y in ys]
+        # 공식 공간과 구분한 프로젝트 제안. 실제 개방면적·덕트 규격은 모델 자료로 별도 검증한다.
+        if cab["kind"] == "hood_cab":
+            dw, dd = min(220, w / 2), min(220, d - PANEL_MM)
+            out["design_voids_mm"] = [[-dw/2, h, zb, dw/2, h+gap, zb+dd]]
+        else:
+            air = min(40, gap / 3)
+            out["design_voids_mm"] = [
+                [-w/2, h, zb, w/2, h+gap, zb+min(80, d/4)],
+                [-w/2, h, zf-PANEL_MM, w/2, h+air, zf],
+                [-w/2, h+gap-air, zf-PANEL_MM, w/2, h+gap, zf],
+            ]
         out["checks"].append({"code": "finish_ventilation", "status": "check",
-                              "label": "환기 전면은 탈착형 제안이에요. 모델별 필요 개방면적·흡배기·정비 공간과 후드 덕트를 확인해 주세요"})
-    else:
-        boards = [[-w / 2, h, d / 2 - min(PANEL_MM, d), w / 2, h + gap, d / 2]]
-    for board in boards:
-        fragments = [board]
-        for void in out["reserved_voids_mm"]:
+                              "label": "상부 수납은 탈착형 제안이에요. 제안 공기 통로는 제조사 확인값이 아니며 모델별 개방면적·흡배기·정비·덕트 조건을 확인해야 해요"})
+    voids = out["reserved_voids_mm"] + out["design_voids_mm"]
+    def add(name, role, box, **meta):
+        fragments = [box]
+        for void in voids:
             fragments = [p for b in fragments for p in _subtract(b, void)]
-        for b in fragments:
-            out["parts"].append({"name": f"ceiling_{'vent' if vented else 'fill'}_{len(out['parts'])}",
-                                 "role": "front", "box": [round(v, 4) for v in b], "removable": True})
-    face_area = sum((p["box"][3] - p["box"][0]) * (p["box"][4] - p["box"][1]) for p in out["parts"])
+        for i, b in enumerate(fragments):
+            out["parts"].append({"name": name if len(fragments)==1 else f"{name}_{i}", "role": role,
+                                 "box": [round(v, 4) for v in b], "removable": True, **meta})
+    chimney = cab["kind"] == "hood_cab" and (cab.get("parts") or {}).get("hood_style") == "chimney"
+    if chimney:
+        out["mode"] = "chimney"
+        # 中空 덕트 커버만 연장. 도형은 실제 호환 후드/배기 경로의 증거가 아니다.
+        half, depth = min(128, w/3), min(238, d-PANEL_MM)
+        for name, b in (("l",[-half,h,zb,-half+8,h+gap,zb+depth]),("r",[half-8,h,zb,half,h+gap,zb+depth]),
+                        ("front",[-half+8,h,zb+depth-8,half-8,h+gap,zb+depth])):
+            add("ceiling_chimney_"+name,"handle",b)
+    elif gap <= SCRIBE_MAX_MM:
+        out["mode"] = "scribe"
+        add("ceiling_scribe", "front", [-w/2,h,zf-min(PANEL_MM,d),w/2,h+gap,zf])
+    elif w < 240 or d < 160:
+        out["mode"] = "unavailable"
+        out["checks"].append({"code":"ceiling_storage_clearance","status":"check","label":"상부 수납 몸체를 둘 폭·깊이가 부족해 임의의 큰 마감판으로 막지 않았어요"})
+    else:
+        out["mode"] = "storage"
+        count = math.ceil(gap / MODULE_MAX_H_MM)
+        for i in range(count):
+            y0, y1 = h+gap*i/count, h+gap*(i+1)/count
+            mid = f"ceiling_m{i}"
+            out["modules"].append({"id":mid,"height_mm":round(y1-y0,4),"outer_mm":{"w":w,"h":round(y1-y0,4),"d":d},
+                                   "base_local_mm":round(y0,4),"installation_verified":False})
+            boards = (("side_l",[-w/2,y0,zb,-w/2+PANEL_MM,y1,zf-PANEL_MM]),
+                      ("side_r",[w/2-PANEL_MM,y0,zb,w/2,y1,zf-PANEL_MM]),
+                      ("bottom",[-w/2+PANEL_MM,y0,zb,w/2-PANEL_MM,y0+PANEL_MM,zf-PANEL_MM]),
+                      ("top",[-w/2+PANEL_MM,y1-PANEL_MM,zb,w/2-PANEL_MM,y1,zf-PANEL_MM]),
+                      ("back",[-w/2+PANEL_MM,y0+PANEL_MM,zb,w/2-PANEL_MM,y1-PANEL_MM,zb+9]))
+            for name, b in boards:
+                add(mid+"_"+name,"body",b,module_id=mid)
+            if y1-y0 >= 250:
+                ym = (y0+y1)/2
+                add(mid+"_shelf","shelf",[-w/2+PANEL_MM,ym-9,zb+9,w/2-PANEL_MM,ym+9,zf-PANEL_MM-4],module_id=mid)
+            doors = 2 if w > 650 else 1
+            for j in range(doors):
+                a,b = -w/2+w*j/doors+2,-w/2+w*(j+1)/doors-2
+                add(mid+f"_door{j+1}","front",[a,y0+2,zf-PANEL_MM,b,y1-2,zf],module_id=mid,door=True,open="door",hinge="l" if j==0 else "r")
+    face_area = sum((p["box"][3]-p["box"][0])*(p["box"][4]-p["box"][1]) for p in out["parts"] if p["role"]=="front")
     out["ventilation"] = {"state": "unknown" if vented else "not_applicable",
                           "open_face_ratio": round(max(0, 1 - face_area / (w * gap)), 4)}
     return out

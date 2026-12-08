@@ -33,6 +33,9 @@ PART_RANGE: dict[str, tuple] = {
     "hinge": (ENUM, ("l", "r")),               # 한 짝 문이 열리는 쪽 (경첩 쪽)
     "niche_y": (0, 2000), "niche_h": (0, 1500),  # 키큰장 가운데 열린 칸·가전 칸 (밑면 높이, 높이)
     "niche_dividers": (0, 4),                  # 상부장 하단 니치의 얇은 세로 구획 수
+    "display": (False, True), "internal_light": (False, True),
+    "frame_w": (8, 40),                       # 진열장 프레임 형상, 제조사 설치 규격 아님
+    "hood_style": (ENUM, ("hidden", "chimney")),
     "leg_b": (300, 1500),                      # 코너장: 옆 벽을 따라 차지하는 길이
     "corner": (ENUM, ("l", "r")),              # 코너장: 꺾이는 쪽 (정면에서 봤을 때)
     "door_leg": (ENUM, ("a", "b")),            # 코너장: 문이 달린 쪽 (a = 이 벽, b = 옆 벽)
@@ -76,7 +79,8 @@ KINDS: dict[str, dict] = {
     "glass_wall": {"label": "유리 상부장", "stage": 1, "hang": 1450, "band": "wall", "outer": (800, 700, 370), "glass": True,
                    "parts": {**FRAME, "back": 9, "shelves": 2, "doors": 2}},
     "glass_tall": {"label": "유리 키큰장", "stage": 1, "band": "tall", "outer": (600, 2080, 400), "glass": True,
-                   "parts": {**FRAME, "back": 9, "toe_kick": 80, "toe_recess": 50, "shelves": 4, **DOOR}},
+                   "parts": {**FRAME, "back": 9, "toe_kick": 80, "toe_recess": 50, "shelves": 4, **DOOR,
+                             "display": False, "internal_light": False, "frame_w": 22}},
     "low": {"label": "낮은 수납장", "stage": 1, "band": "base", "outer": (1200, 380, 400),
             "parts": {**FRAME, "back": 9, "toe_kick": 0, "toe_recess": 0, "style": "door", "doors": 2, "hinge": "r", "drawers": 2, "shelves": 1}},
     "low_wall": {"label": "벽걸이 하부장", "stage": 1, "hang": 300, "band": "base", "outer": (1800, 380, 400),
@@ -93,7 +97,7 @@ KINDS: dict[str, dict] = {
                   "parts": {**FRAME, "back": 0, "toe_kick": 80, "toe_recess": 50, "niche_y": 850, "niche_h": 600, "drawers": 2, "doors": 1}},
     "cooktop_base": {"label": "인덕션 하부장", "stage": 1, "band": "base", "host": ("cooktop",), "outer": (800, 910, 600),
                      "parts": {**BASE2, "back": 9, "drawers": 2, "cutout_w": 0, "cutout_d": 0}},
-    "hood_cab": {"label": "후드 상부장", "stage": 1, "hang": 1600, "band": "wall", "outer": (600, 400, 350), "parts": {**FRAME, "back": 9, "doors": 1}},
+    "hood_cab": {"label": "후드 상부장", "stage": 1, "hang": 1600, "band": "wall", "outer": (600, 400, 350), "parts": {**FRAME, "back": 9, "doors": 1, "hood_style":"hidden"}},
     "counter": {"label": "연속 상판", "stage": 1, "outer": (1800, 30, 620), "base": 820, "parts": {}},
     "filler": {"label": "틈막이판", "stage": 1, "band": "base", "outer": (50, 850, 20), "parts": {}},
     "end_panel": {"label": "측면 마감판", "stage": 1, "band": "base", "outer": (20, 880, 620), "parts": {}},

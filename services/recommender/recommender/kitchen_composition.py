@@ -18,6 +18,7 @@ COMPOSITION_PROFILES = {
 }
 PANTRY_KEY = "composition_pantry"
 APPLIANCE_NICHE_KEY = "composition_appliance_niche"
+DISPLAY_KEY = "composition_display_tall"
 MIN_FEATURE_W_MM = 400  # 프로젝트 설계 기본값. 해당 preset의 시작 폭, 가전 설치 기준이 아님.
 DESIGN_SOURCES = (
     ("IKEA 유리 상부장·닫힌 수납장 조합", "https://www.ikea.com/kr/ko/rooms/kitchen/gallery/high-gloss-white-kitchen-cabinets-with-lots-of-storage-pub92899050/"),
@@ -32,7 +33,8 @@ def normalize_composition(value: dict | None) -> dict | None:
     if value is None:
         return None
     choices = {"lower":{"mixed","drawers","doors"},"upper":{"closed","glass_mixed","niche_mixed","open","none"},
-               "pantry":{"off","prefer"},"appliance_niche":{"off","prefer"}}
+               "pantry":{"off","prefer"},"appliance_niche":{"off","prefer"},
+               "display_tall":{"off","prefer"},"hood_style":{"hidden","chimney"}}
     if not isinstance(value,dict) or set(value)-set(choices)-{"reference_id"}:
         raise ValueError("지원하지 않는 주방 가구 구성 필드예요")
     out = copy.deepcopy(COMPOSITION_PROFILES["balanced"])
@@ -82,6 +84,10 @@ def from_reference(ref) -> dict:
     out["pantry"] = "prefer" if "pantry" in (ref.get("tallUnitPreferences") or {}).get("contents",[]) else "off"
     if "appliance_niche" in details:
         out["appliance_niche"] = "prefer" if details["appliance_niche"] is True else "off"
+    if "display_tall" in details:
+        out["display_tall"] = "prefer" if details["display_tall"] is True else "off"
+    if details.get("hood_style") in ("hidden","chimney"):
+        out["hood_style"] = details["hood_style"]
     if ref.get("referenceId"):
         out["reference_id"] = ref["referenceId"]
     return normalize_composition(out)
@@ -91,16 +97,17 @@ def pantry_request(context: dict) -> tuple[dict | None,str | None]:
     """추가할 비가전 키큰장 또는 생략 사유. 실제 폭/창/작업대 검사는 fill_wall를 재사용한다."""
     profile = normalize_composition(context.get("composition"))
     niche = profile is not None and profile.get("appliance_niche") == "prefer"
-    if profile is None or (profile["pantry"] != "prefer" and not niche):
+    display = profile is not None and profile.get("display_tall") == "prefer" and not niche
+    if profile is None or (profile["pantry"] != "prefer" and not niche and not display):
         return None,None
-    feature = "가전 니치" if niche else "팬트리"
+    feature = "가전 니치" if niche else "프레임 유리 진열장" if display else "팬트리"
     tall = context.get("tall") or []
     if any(t.get("kind") in ("tall","pantry","glass_tall") and not t.get("sku") for t in tall):
-        return (None,"기존 키큰 수납장을 유지하기 위해 가전 니치를 중복 추가하지 않았어요") if niche else (None,None)
+        return (None,f"기존 키큰 수납장을 유지하기 위해 {feature}를 중복 추가하지 않았어요") if niche or display else (None,None)
     anchors = [t for t in tall if t.get("kind") in ("fridge","oven_tall")]
     if not anchors:
         return None,f"키큰장 블록이 없는 벽에는 {feature}를 추가하지 않았어요"
-    preset = "tall_cafe" if niche else "tall_pullout"
+    preset = "tall_cafe" if niche else "display_tall" if display else "tall_pullout"
     cfg = normalize(preset_cfg(preset))
     ceiling = context.get("ceiling") or {}
     required_h = max(cfg["outer_mm"]["h"],*(t["h"] for t in anchors))
@@ -108,7 +115,7 @@ def pantry_request(context: dict) -> tuple[dict | None,str | None]:
         return None,f"천장 높이를 확인해야 추가 {feature}의 높이를 결정할 수 있어요"
     if ceiling["mm"] < required_h:
         return None,f"천장 높이 안에 키큰장과 추가 {feature}를 맞출 수 없어 생략했어요"
-    return {"key":APPLIANCE_NICHE_KEY if niche else PANTRY_KEY,"preset":preset,"kind":cfg["kind"],
+    return {"key":APPLIANCE_NICHE_KEY if niche else DISPLAY_KEY if display else PANTRY_KEY,"preset":preset,"kind":cfg["kind"],
             **{a:cfg["outer_mm"][a] for a in "whd"}},None
 
 
@@ -198,7 +205,27 @@ def compose(plan: dict, context: dict, *, pantry_reason: str | None = None) -> d
                     "label":"빈 가전 니치는 실제 제품 모델·치수·전원·발열·통풍·정비 공간을 확인해야 해요. 설치 조건이 충족된 가전장이 아니에요"})
             if profile["pantry"]=="prefer":
                 skipped.append({"feature":"pantry","reason":"필수 작업대를 지키며 추가할 키큰장 한 칸은 요청한 가전 니치로 구성해 별도 팬트리를 생략했어요"})
+        elif m["key"]==DISPLAY_KEY:
+            applied.append({"feature":"display_tall","key":m["key"],"preset":m["preset"],"installation_verified":False,
+                            "reason":"냉장고·키큰장 옆 여유에 긴 유리문과 얇은 검정 프레임·선반·내부 조명 시안이 있는 키큰 진열장을 구성했어요"})
+            out.setdefault("issues",[]).append({"code":"display_lighting_unverified","level":"check",
+                    "label":"유리 진열장 내부 조명은 제안이에요. 전원·발열·배선·고정·선반 하중을 확인해야 해요"})
+            if profile["pantry"]=="prefer":
+                skipped.append({"feature":"pantry","reason":"필수 작업대를 지키며 추가할 키큰장 한 칸을 유리 진열장으로 사용해 별도 팬트리를 생략했어요"})
+    if profile.get("hood_style"):
+        hood = [m for m in mods if m["role"]=="hood" and m["key"] not in protected and not any(m.get(k) for k in ("locked","preserve","existing"))]
+        for m in hood:
+            preset="hood_chimney" if profile["hood_style"]=="chimney" else "bay_hood"
+            use(m,preset,"hood_style","사진의 후드 형태를 표현했어요. 실제 호환 후드 모델·덕트·전원은 별도 검증해야 해요")
+        if hood:
+            out.setdefault("issues",[]).append({"code":"hood_model_unverified","level":"check",
+                    "label":"후드 도형은 설치된 제품이 아니에요. 선택 LG 인덕션과 호환 모델·설치 높이·배기·전원·고정 조건을 확인해야 해요"})
+        else:
+            skipped.append({"feature":"hood_style","reason":"선택 조리기기 위의 실제 후드 자리가 없거나 보호된 기존 후드여서 새 후드 도형을 추가하지 않았어요"})
+    if profile.get("display_tall")=="prefer" and profile.get("appliance_niche")=="prefer":
+        skipped.append({"feature":"display_tall","reason":"가전 니치가 추가 키큰장 한 칸을 사용해 유리 진열장은 생략했어요"})
     if pantry_reason:
-        skipped.append({"feature":"appliance_niche" if profile.get("appliance_niche")=="prefer" else "pantry","reason":pantry_reason})
+        feature="appliance_niche" if profile.get("appliance_niche")=="prefer" else "display_tall" if profile.get("display_tall")=="prefer" else "pantry"
+        skipped.append({"feature":feature,"reason":pantry_reason.replace("팬트리","유리 진열장") if feature=="display_tall" else pantry_reason})
     out["issues"] = [*out.get("issues",[]),*({"code":"composition_skipped","level":"info","label":s["reason"]} for s in skipped)]
     return out

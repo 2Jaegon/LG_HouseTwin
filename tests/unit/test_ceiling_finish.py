@@ -85,7 +85,9 @@ def test_functional_island_marker_survives_normalization_and_never_fills():
 def test_appliance_finish_stays_open_for_air_and_service_and_does_not_verify_installation(kind):
     p = finish(cabinet(kind))
     assert p["parts"] and all(x.get("removable") for x in p["parts"])
-    assert p["ventilation"]["open_face_ratio"] >= .5
+    # 옛 전면 슬랫의 50% 개방률은 제조사 기준이 아니었다. 새 수납 부재는 분리된 공기/덕트 통로를 비운다.
+    assert p["design_voids_mm"]
+    assert all(not overlap(x["box"], v) for x in p["parts"] for v in p["design_voids_mm"])
     assert p["ventilation"]["state"] == "unknown"
     assert p["installation_verified"] is False
     assert any(x["code"] == "finish_ventilation" and x["status"] == "check" for x in p["checks"])
