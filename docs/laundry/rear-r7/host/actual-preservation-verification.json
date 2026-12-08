@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "actual_editor_origin": "http://localhost:8010",
+  "host_baseline_commit": "cc272656",
+  "host_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+  "physical_installation_approved": false,
+  "production_deployed": false,
+  "merge_performed_by_this_task": false,
+  "purchase_performed": false,
+  "private_data_published": false,
+  "unrelated_model_records_preserved": 477,
+  "tower_registry_records_preserved": 20,
+  "old_laundry_glbs_preserved_for_existing_urls": 36,
+  "new_rear_glbs_verified": 36,
+  "unexplained_extra_glbs": 0,
+  "original_documents_unchanged": 13,
+  "original_project_files_unchanged": 6,
+  "previously_existing_glbs_unchanged": 290,
+  "laundry_urls_already_absent_in_external_cc272656_baseline": [
+    "apps/web/models/products/F19-WDW-round-b63-4edeae.glb",
+    "apps/web/models/products/FG24EN-interactive-e84374.glb",
+    "apps/web/models/products/RD20-b26-fc524b.glb",
+    "apps/web/models/products/RD20KNTR-reuse-r1-f1994f.glb",
+    "apps/web/models/products/RD21ESER-reuse-r1-5abe7e.glb"
+  ],
+  "prior_baseline_changes_performed_by_this_task": false,
+  "original_document_identifiers_and_bodies_omitted": true
+}

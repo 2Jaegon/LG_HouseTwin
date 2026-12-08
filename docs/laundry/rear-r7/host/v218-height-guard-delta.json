@@ -1,0 +1,26 @@
+{
+  "previous_manifest_sha256": "22ecff92a68d326cdb9b599cb4464ac42e32db9d6f97b9bd523fdbdb3e7392f3",
+  "new_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+  "changed_existing_payload_files": [
+    {
+      "path": "services/core/core/service_laundry.py",
+      "old_after_sha256": "76e3d7847da1625c7a9913df0ebafb09cb0c4c2c71f202bae52da171ef9667d3",
+      "after_sha256": "4bacca0f72be63a47ae625db7cc38cea55882db1da753ba52a023a4cf8a5df15",
+      "bytes": 23164
+    },
+    {
+      "path": "apps/web/sw.js",
+      "old_after_sha256": "4b3b6836ad853c3f409832d5a40cc432ac0937e4e84178d739ba5a53236f5c14",
+      "after_sha256": "78e9779a49a09ad1da44a35488d0ce39ee15ed9d84397ee1ef2c66e22a4074bb",
+      "bytes": 7467
+    }
+  ],
+  "new_payload_files": 0,
+  "unchanged_previous_payload_files": 47,
+  "changed_functions": [
+    "LaundryMixin._laundry_cap"
+  ],
+  "sw_version": "lgb-shell-v218",
+  "body_height_sum_used_as_installation_minimum": false,
+  "actual_host_written": false
+}

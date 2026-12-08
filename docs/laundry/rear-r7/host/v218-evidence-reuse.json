@@ -1,0 +1,151 @@
+{
+  "passed": true,
+  "previous_manifest_sha256": "22ecff92a68d326cdb9b599cb4464ac42e32db9d6f97b9bd523fdbdb3e7392f3",
+  "actual_host_read_only_baseline": "v217",
+  "changed_python_functions": [
+    "LaundryMixin._laundry_cap"
+  ],
+  "python_function_source_proofs": {
+    "_registered_laundry_models": {
+      "previous_sha256": "946bb87ea1c0b5380aeedd302c16067dbdae3260fba188cf4821b725135f6688",
+      "new_sha256": "946bb87ea1c0b5380aeedd302c16067dbdae3260fba188cf4821b725135f6688",
+      "unchanged": true
+    },
+    "LaundryMixin._laundry_models": {
+      "previous_sha256": "f80e84d7770dd7b5ca5bc997dec9cfcfcb662c4950f9433d2da380ec82fd6172",
+      "new_sha256": "f80e84d7770dd7b5ca5bc997dec9cfcfcb662c4950f9433d2da380ec82fd6172",
+      "unchanged": true
+    },
+    "LaundryMixin._laundry_site_reason": {
+      "previous_sha256": "5a6658aa48a04b221ca101b6758166d21f82a40cb16c68b3ab6d65dc86172f9b",
+      "new_sha256": "5a6658aa48a04b221ca101b6758166d21f82a40cb16c68b3ab6d65dc86172f9b",
+      "unchanged": true
+    },
+    "LaundryMixin._laundry_read_review": {
+      "previous_sha256": "bb146f55027d06d5f21a4f23fd02a5cc4b6990c4091fc6518fb92a1e5c01e386",
+      "new_sha256": "bb146f55027d06d5f21a4f23fd02a5cc4b6990c4091fc6518fb92a1e5c01e386",
+      "unchanged": true
+    },
+    "LaundryMixin._laundry_fit_dict": {
+      "previous_sha256": "960359e2f7252e5f25c6b310a145da9cc3a56ef644565a365a5aae42f8e96e2c",
+      "new_sha256": "960359e2f7252e5f25c6b310a145da9cc3a56ef644565a365a5aae42f8e96e2c",
+      "unchanged": true
+    },
+    "LaundryMixin._laundry_fit_result": {
+      "previous_sha256": "549011787dee25648422c571f66d82c64a006840b7657bdbf19b46e980e0fb75",
+      "new_sha256": "549011787dee25648422c571f66d82c64a006840b7657bdbf19b46e980e0fb75",
+      "unchanged": true
+    },
+    "LaundryMixin._laundry_review": {
+      "previous_sha256": "04d0666ef78e7b09dac3807657c66824f5c64ec732b78cb35749d1d67a9524b8",
+      "new_sha256": "04d0666ef78e7b09dac3807657c66824f5c64ec732b78cb35749d1d67a9524b8",
+      "unchanged": true
+    },
+    "LaundryMixin._laundry_sync": {
+      "previous_sha256": "f4dc1caad73eb4d678a7610c79712176e651409398f77207942844531dc3efe2",
+      "new_sha256": "f4dc1caad73eb4d678a7610c79712176e651409398f77207942844531dc3efe2",
+      "unchanged": true
+    },
+    "LaundryMixin._laundry_host": {
+      "previous_sha256": "f2882cadd765a1249bd3e5432c0e821aa601902c789d64923f602bc5bce9a184",
+      "new_sha256": "f2882cadd765a1249bd3e5432c0e821aa601902c789d64923f602bc5bce9a184",
+      "unchanged": true
+    },
+    "LaundryMixin._laundry_cap": {
+      "previous_sha256": "9425c48f22cc9d2beb0a64fa7db769d89634b1e21c94dd92def297f26cc13e0b",
+      "new_sha256": "6c1b9e21a70b22760170855f6f733a7200fe029fdfb370c0e83e2e5932d6266e",
+      "unchanged": false
+    },
+    "LaundryMixin._laundry_linked": {
+      "previous_sha256": "fd69f5190f2ae665d0b2343027222d8681c3ff37be27f3949f7a8e503da80e53",
+      "new_sha256": "fd69f5190f2ae665d0b2343027222d8681c3ff37be27f3949f7a8e503da80e53",
+      "unchanged": true
+    },
+    "LaundryMixin.laundry_options": {
+      "previous_sha256": "faece09620d237b5ad7876d8f9a8167ad0ae85b868ef82740ffaed23672dfbe8",
+      "new_sha256": "faece09620d237b5ad7876d8f9a8167ad0ae85b868ef82740ffaed23672dfbe8",
+      "unchanged": true
+    },
+    "LaundryMixin.laundry_stack": {
+      "previous_sha256": "a1b184dd2331c1e59d0116d6dd08380d8d3e9c8cb9cc2df8af3dd7302c89c06f",
+      "new_sha256": "a1b184dd2331c1e59d0116d6dd08380d8d3e9c8cb9cc2df8af3dd7302c89c06f",
+      "unchanged": true
+    },
+    "LaundryMixin.laundry_unstack": {
+      "previous_sha256": "d6c92583a428a4835c87e1671067d52884910398a644d6d944f856470c912a5a",
+      "new_sha256": "d6c92583a428a4835c87e1671067d52884910398a644d6d944f856470c912a5a",
+      "unchanged": true
+    },
+    "LaundryMixin._laundry_door_values": {
+      "previous_sha256": "27528c3812fecc07e1f11c38edcb4d55dd32d17c3fcb1decb74d0928b5680c83",
+      "new_sha256": "27528c3812fecc07e1f11c38edcb4d55dd32d17c3fcb1decb74d0928b5680c83",
+      "unchanged": true
+    },
+    "LaundryMixin.laundry_door_state": {
+      "previous_sha256": "49fb86fb0d75f7686d2fa68feb238ad1349d933689fc6069f842fbccc1c8e921",
+      "new_sha256": "49fb86fb0d75f7686d2fa68feb238ad1349d933689fc6069f842fbccc1c8e921",
+      "unchanged": true
+    },
+    "LaundryMixin.set_laundry_doors": {
+      "previous_sha256": "95cce27bbb4caf7c01408ee7d114e0bb95f00e813e9d16d056a50294667349d9",
+      "new_sha256": "95cce27bbb4caf7c01408ee7d114e0bb95f00e813e9d16d056a50294667349d9",
+      "unchanged": true
+    }
+  },
+  "unchanged_runtime_js": [
+    {
+      "path": "apps/web/js/laundrypanel.js",
+      "sha256": "17dd3a8910f9c6f629cdb82a581aa426636f76f6169d862272df1edbb0e12075",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/js/rigs/laundry.js",
+      "sha256": "141ec5603785c804c684d70c12325ab1ebd0ba0b0b4a249bfb11600894329849",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/js/viewer.js",
+      "sha256": "9084bdef537f976f57f9f28727dfaf0664335b070ec26a2c7efe38bedf24d955",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/js/remodel.js",
+      "sha256": "796db85317844778e992795b691977b8dea71f6bad25c131130f8b1e0052b596",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/js/guide.js",
+      "sha256": "2ccac3f35a34bf1591117f375563a412d1fb80ad011bf28b983820a3a3e37849",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/js/rigs/parts.js",
+      "sha256": "61d19b5130d3a78c1e315b85723a3c11047462b0b3eaab324c7fa8d76d00395c",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/js/rigs/laundry-r6-models.js",
+      "sha256": "0ba39dc8cad007af3e88222a8c8f8412e5a4cac7792348983231f409187ba6d6",
+      "unchanged": true
+    }
+  ],
+  "sw_change_only_version_217_to_218": true,
+  "actual_js6_record_note": "Previous HOST_SOURCES list includes sw.js; its bytes change only the required cache version. Five listed runtime files plus parts/SKU registry are byte-identical. Do not claim all6 files including sw are byte-identical.",
+  "service_py_and_get_project_file_unchanged": true,
+  "api_main_file_unchanged": true,
+  "previous_motion_evidence": {
+    "path": "docs/laundry/rear-r7/editor/checkpoint-motion.json",
+    "file_sha256": "58eb963fb75bf16d991f08d0cd4c262d2af4f03578c9577c157d8a7fb8e03137",
+    "evidence_manifest_sha256": "22ecff92a68d326cdb9b599cb4464ac42e32db9d6f97b9bd523fdbdb3e7392f3",
+    "motion_complete": true,
+    "matched_previous_http_assets": 56,
+    "scope": "Reuse explicitly as v217 motion/independent-door evidence, not a full v218 motion rerun"
+  },
+  "new_actual_checks_required": [
+    "v218 cold56 restoration + upper installation unknown display",
+    "new height boundary API/UI",
+    "four official stacks"
+  ],
+  "physical_installation_approved": false,
+  "new_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027"
+}

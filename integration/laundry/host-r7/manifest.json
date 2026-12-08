@@ -1,0 +1,360 @@
+{
+  "revision": "laundry-host-r7",
+  "baseline": "cc272656",
+  "supersedes_unapplied_baseline": "3f394da0",
+  "source_reuse": "Current integrated host R6; do not replace lighting/floor/appliance selection work",
+  "files": {
+    "services/core/core/service_laundry.py": {
+      "before_sha256": "566410e41669c14c8cb7bb2f7c6815c9ad41df4add33e17271df0e2f29fe474a",
+      "after_sha256": "4bacca0f72be63a47ae625db7cc38cea55882db1da753ba52a023a4cf8a5df15",
+      "bytes": 23164
+    },
+    "services/core/core/laundry_stack.py": {
+      "before_sha256": "156c6f58cfc0aaf4e042efbed8d1e31405a39c9cccb8f08b587658240feea1bd",
+      "after_sha256": "9053607ea4102243502bafce4dd48380ab861e7eafe2a5820b556b36794610ec",
+      "bytes": 5446
+    },
+    "apps/web/js/laundrypanel.js": {
+      "before_sha256": "f0425668e364bafa5988c79ccbea2b5164851cecc0cb51a4cc526c7773c09700",
+      "after_sha256": "17dd3a8910f9c6f629cdb82a581aa426636f76f6169d862272df1edbb0e12075",
+      "bytes": 18568
+    },
+    "services/api/api/main.py": {
+      "before_sha256": "1c486b778b6d4657fc003ee17d98b0a0c610afc6477abc52ca9c2a41cb1dbcfb",
+      "after_sha256": "77f9c7d4b76a924d05977c26c9800aa6b0dccd0932f8efce52ce26bfd800971e",
+      "bytes": 94049
+    },
+    "apps/web/js/viewer.js": {
+      "before_sha256": "2136f4682cbbcedfd56c41effe0222400e60fbfecec1ef91cb80a5be4cf76613",
+      "after_sha256": "9084bdef537f976f57f9f28727dfaf0664335b070ec26a2c7efe38bedf24d955",
+      "bytes": 156693
+    },
+    "apps/web/js/remodel.js": {
+      "before_sha256": "f8861e4f2ff4029a5df4ea58794ac3882459f781762017dc188d4cdd76401b5c",
+      "after_sha256": "796db85317844778e992795b691977b8dea71f6bad25c131130f8b1e0052b596",
+      "bytes": 342320
+    },
+    "apps/web/sw.js": {
+      "before_sha256": "3615bd183098dcfc354f2f4569a66e77419f619eedbb8640710305f1810e5357",
+      "after_sha256": "78e9779a49a09ad1da44a35488d0ce39ee15ed9d84397ee1ef2c66e22a4074bb",
+      "bytes": 7467
+    },
+    "data/catalog/laundry_r6.json": {
+      "before_sha256": "1d677d715d196b2e45c97a9eb49f737248d0c26191fc78a805e5c4deb8d343f0",
+      "after_sha256": "ec734672512553f325f200c7ca87c0ff1db14b09018b7fa2120b904e0500e73c",
+      "bytes": 289411
+    },
+    "apps/web/models/products/index.json": {
+      "before_sha256": "68a0a8db307f29b1228f180495694ffa96192795aedc0462e0d60963bfef498c",
+      "after_sha256": "ed0249e68f489aa9b6684a375095ea8248152c639942eb38c6263ca1da6e6115",
+      "bytes": 95055
+    },
+    "apps/web/models/products/handoff.json": {
+      "before_sha256": "6d113c02bc51d53d8799ec7ad3c3573050cdebc492a4eb4f38465fd30f3b96b0",
+      "after_sha256": "2308d8097af90533d38d56bda31fdf8adb28f8af1f803f942b9f4778c250cfd1",
+      "bytes": 193086
+    },
+    "apps/web/models/products/RD20KNTR-interactive-a887e4.glb": {
+      "before_sha256": null,
+      "after_sha256": "a887e4d849890a9a055a5942bbd5d2b97fc566ea999101a8c4dc101fe637f073",
+      "bytes": 1287560
+    },
+    "apps/web/models/products/RD21ESER-interactive-d45114.glb": {
+      "before_sha256": null,
+      "after_sha256": "d45114c77050142eb302a8f2a18d5a24da804298bf68c20d220286dd8831bb03",
+      "bytes": 1306388
+    },
+    "apps/web/models/products/RD20WSQR-interactive-b61aec.glb": {
+      "before_sha256": null,
+      "after_sha256": "b61aecedf3bb920d02e8364d8550b2745362679672203636eab58801e3591540",
+      "bytes": 1306396
+    },
+    "apps/web/models/products/RD20VNR-interactive-d7fed6.glb": {
+      "before_sha256": null,
+      "after_sha256": "d7fed62e47883e0ef6caf2d0544ea49c0f2c6626a52504ba9370365add449101",
+      "bytes": 1287560
+    },
+    "apps/web/models/products/RD25VSR-interactive-d95b98.glb": {
+      "before_sha256": null,
+      "after_sha256": "d95b986e1b4a3a76354fb8ca96f8ff140ef64fd28ad2688ce7617be5d4662407",
+      "bytes": 1349300
+    },
+    "apps/web/models/products/RD25ESER-interactive-bba4a3.glb": {
+      "before_sha256": null,
+      "after_sha256": "bba4a376573605223933e66c2b08f7eacf8bb4280527a77bc9fca2b51e47a8d9",
+      "bytes": 1349304
+    },
+    "apps/web/models/products/RD25TSR-interactive-2f9fee.glb": {
+      "before_sha256": null,
+      "after_sha256": "2f9fee1c83337b176273ca5aeaca62479d82c05931a0c08a198dca5fbfede8a0",
+      "bytes": 1349300
+    },
+    "apps/web/models/products/RD20ENER-interactive-5f8df1.glb": {
+      "before_sha256": null,
+      "after_sha256": "5f8df192f556a4e0cbe55cf2b15de52626bd620f8039d40806cf9a9277f8fbc2",
+      "bytes": 1286968
+    },
+    "apps/web/models/products/RD20WNR-interactive-eb5a77.glb": {
+      "before_sha256": null,
+      "after_sha256": "eb5a770a553259cb6456457d0eb703a0309462efa000c93b98b467caab77f7b3",
+      "bytes": 1328356
+    },
+    "apps/web/models/products/RD21GSGR-interactive-c6df2e.glb": {
+      "before_sha256": null,
+      "after_sha256": "c6df2e4096ac96afa8dad98ac3ce88a09d73f0f140e35b1f188952088eff0ee4",
+      "bytes": 1340760
+    },
+    "apps/web/models/products/RD25GSGR-interactive-71667a.glb": {
+      "before_sha256": null,
+      "after_sha256": "71667a9677f3a942841c65746b2ff02ccb3a7c20189ce012a7e238bb39440578",
+      "bytes": 1349304
+    },
+    "apps/web/models/products/RD20GNGR-interactive-fd6318.glb": {
+      "before_sha256": null,
+      "after_sha256": "fd6318f82120291c1aa6e6d8bb43bfe60299b0252cbd9e58669538dd11718653",
+      "bytes": 1321924
+    },
+    "apps/web/models/products/RD20KNR-interactive-80dc75.glb": {
+      "before_sha256": null,
+      "after_sha256": "80dc752cfb72e5904fa98db355f9029cfbb2843e281aabe45e84df5f84b629bd",
+      "bytes": 1321920
+    },
+    "apps/web/models/products/RD25ASR-interactive-22ee2b.glb": {
+      "before_sha256": null,
+      "after_sha256": "22ee2b65eed55554fdf9ad9796a3a6c35eb9813ab66e281b0d163c5d81968c34",
+      "bytes": 1349304
+    },
+    "apps/web/models/products/RD25ISR-interactive-b2e433.glb": {
+      "before_sha256": null,
+      "after_sha256": "b2e433bf345bad13618dd5aed697490ef5d3d4d40f0d54711d71dfc4e10d63a5",
+      "bytes": 1349296
+    },
+    "apps/web/models/products/RH10VTA-interactive-6159e5.glb": {
+      "before_sha256": null,
+      "after_sha256": "6159e555c5f81aa97e0db455de51f6385d988223018cbd0383aacec817cdb849",
+      "bytes": 996716
+    },
+    "apps/web/models/products/RH10WTW-interactive-35f91b.glb": {
+      "before_sha256": null,
+      "after_sha256": "35f91beb7492be3ae1922d1e8e264dd46802f6f329e9746ddcf29b1cb5292e0b",
+      "bytes": 996720
+    },
+    "apps/web/models/products/RH10WTA-interactive-2db93b.glb": {
+      "before_sha256": null,
+      "after_sha256": "2db93bd29c5307aaef2f4a1143738351f2926f523538c8caac9726e43bc77110",
+      "bytes": 996732
+    },
+    "apps/web/models/products/F24WDLPR-interactive-905279.glb": {
+      "before_sha256": null,
+      "after_sha256": "9052793202258296ebf653d0d54f545623af1f75024a51284d8df22d2b885535",
+      "bytes": 1250980
+    },
+    "apps/web/models/products/F24VDSPR-interactive-684343.glb": {
+      "before_sha256": null,
+      "after_sha256": "684343fc2fcd2fab06534d240d64ef7087e8dc3c0346ba72d48fc8a675d79864",
+      "bytes": 1250980
+    },
+    "apps/web/models/products/F21VDSKR-interactive-e78c93.glb": {
+      "before_sha256": null,
+      "after_sha256": "e78c938f149fb1d8a5bfeead7cbd03686143b826b5952aa52d9339b82b126427",
+      "bytes": 1255756
+    },
+    "apps/web/models/products/F17NTPR-interactive-587183.glb": {
+      "before_sha256": null,
+      "after_sha256": "58718322a3e06e241a1abf6355cf657688333ca309884eb0ea97fba09e353d91",
+      "bytes": 1001776
+    },
+    "apps/web/models/products/F19WDWPR-interactive-078349.glb": {
+      "before_sha256": null,
+      "after_sha256": "078349e5a87fc46d3f06cabf1a9c0e20e69995f93bb17b780d0d1a37e1d4767a",
+      "bytes": 1367252
+    },
+    "apps/web/models/products/F24WDWPR-interactive-8af338.glb": {
+      "before_sha256": null,
+      "after_sha256": "8af338b07f6f1c774aef4227a2b8e5c044a82b37c4ec41b64b7f06a0b1b71f57",
+      "bytes": 1250984
+    },
+    "apps/web/models/products/FG19VNR-interactive-4a425e.glb": {
+      "before_sha256": null,
+      "after_sha256": "4a425e8fe752cc4c5626e4e8aee81088077e2ee871a9d31a6110b08da2a60c9f",
+      "bytes": 1101084
+    },
+    "apps/web/models/products/FG19WNR-interactive-d709db.glb": {
+      "before_sha256": null,
+      "after_sha256": "d709db53178d8f6055aec1d8e45daebd92b18ae314df753873831a99ce116bf0",
+      "bytes": 1101076
+    },
+    "apps/web/models/products/FG21GNR-interactive-0dfc21.glb": {
+      "before_sha256": null,
+      "after_sha256": "0dfc218c3ca4ad894e1355e14ed73456fc4ca9aae1bebba456ed1a9fede722e0",
+      "bytes": 1101092
+    },
+    "apps/web/models/products/FG21KNR-interactive-e5eb90.glb": {
+      "before_sha256": null,
+      "after_sha256": "e5eb90fdcd4991a8a05d801610a042f8a806c253ce245be09feae171dca22211",
+      "bytes": 1101080
+    },
+    "apps/web/models/products/FG21VNR-interactive-0b75c6.glb": {
+      "before_sha256": null,
+      "after_sha256": "0b75c601fbe9fcc07d7ff126ca4b4de02ecded876c2cd9404dd15a0a9f88afc6",
+      "bytes": 1101068
+    },
+    "apps/web/models/products/FX23GNGR-interactive-da7886.glb": {
+      "before_sha256": null,
+      "after_sha256": "da7886353061e7c8b95d5f32d27aed45418f928910154b501da27f37789d0428",
+      "bytes": 1126624
+    },
+    "apps/web/models/products/FX23WNAR-interactive-89c123.glb": {
+      "before_sha256": null,
+      "after_sha256": "89c1235da0c4ab14e65f4f6fb0627c4854c0d043a472f02fbca16c2962708587",
+      "bytes": 1126600
+    },
+    "apps/web/models/products/RD25IS-interactive-a7f0d1.glb": {
+      "before_sha256": null,
+      "after_sha256": "a7f0d1f439ce1930f3280e1ff7a4289a0db7f81b5f3609e31678951005bff541",
+      "bytes": 1349296
+    },
+    "apps/web/models/products/FX25EAR-interactive-747e65.glb": {
+      "before_sha256": null,
+      "after_sha256": "747e6587359d8c85efbbd01c63aa48b0b6109e199bc05e185909f070bae2df92",
+      "bytes": 1519648
+    },
+    "apps/web/models/products/FX25GAR-interactive-902425.glb": {
+      "before_sha256": null,
+      "after_sha256": "9024257fe06138bd4447b291e90720a967d46aca34e0fb5ef5122321d1d6fd5e",
+      "bytes": 1519660
+    },
+    "apps/web/models/products/FG24EN-interactive-489ca2.glb": {
+      "before_sha256": null,
+      "after_sha256": "489ca2c4244af71e264d04d6487c9527fff36d098506eecc7e919dcab8a4f959",
+      "bytes": 1394284
+    },
+    "apps/web/models/products/RG20GN-interactive-655acb.glb": {
+      "before_sha256": null,
+      "after_sha256": "655acbc5b5fbb1eb3eb5f56f1e410a08a77ca8b708f8858bf2e02cd30ff00294",
+      "bytes": 1237892
+    },
+    "apps/web/js/rigs/parts.js": {
+      "before_sha256": "29abdadd93592c4cb85fba01095c42501d96192efd4a988ea40a27ac84357c8b",
+      "after_sha256": "61d19b5130d3a78c1e315b85723a3c11047462b0b3eaab324c7fa8d76d00395c",
+      "bytes": 9895
+    },
+    "services/core/core/service.py": {
+      "before_sha256": "9ced8278ae4c7461625fb4924fd26af82a4dba9d878d7d5033971d33962201f2",
+      "after_sha256": "ee3b67df9425a438c106b84b20d1e5d9d355f3a25dc1818ee5c7d6c162886e2e",
+      "bytes": 181227
+    },
+    "apps/web/js/guide.js": {
+      "before_sha256": "f228772b0b4934e165bef50a94e73afb2352a717ec37165977a88dcfa1c2dffd",
+      "after_sha256": "2ccac3f35a34bf1591117f375563a412d1fb80ad011bf28b983820a3a3e37849",
+      "bytes": 4749
+    }
+  },
+  "source_model_skus": [
+    "W2320WANR",
+    "WL2521WDUR",
+    "WL2521EGZUR",
+    "WL2522EGZUR",
+    "W2520WZNM",
+    "W2321EEAM",
+    "W2420WDR",
+    "W2421EEAMR",
+    "W2421EGAMR",
+    "W2421GEAMR",
+    "W2421GGAMR",
+    "W2421WAMR",
+    "WA2323EGZNR",
+    "RD20KNTR",
+    "WL2521EGNR",
+    "RD21ESER",
+    "RD20WSQR",
+    "WA2525YMP6R",
+    "RD20VNR",
+    "RD25VSR",
+    "WA2525TTP6R",
+    "RD25ESER",
+    "RD25TSR",
+    "WA2525UUP6R",
+    "RD20ENER",
+    "W2420EGZR",
+    "WA2525TAP6R",
+    "WA2525EGP6R",
+    "RD20WNR",
+    "RD21GSGR",
+    "RD25GSGR",
+    "RD20GNGR",
+    "RD20KNR",
+    "RD25ASR",
+    "RD25ISR",
+    "RH10VTA",
+    "RH10WTW",
+    "RH10WTA",
+    "F24WDLPR",
+    "F24VDSPR",
+    "F21VDSKR",
+    "F17NTPR",
+    "F19WDWPR",
+    "F24WDWPR",
+    "FG19VNR",
+    "FG19WNR",
+    "FG21GNR",
+    "FG21KNR",
+    "FG21VNR",
+    "FX23GNGR",
+    "FX23WNAR",
+    "RD25IS",
+    "FX25EAR",
+    "FX25GAR",
+    "FG24EN",
+    "RG20GN"
+  ],
+  "asset_model_skus": [
+    "RD20KNTR",
+    "RD21ESER",
+    "RD20WSQR",
+    "RD20VNR",
+    "RD25VSR",
+    "RD25ESER",
+    "RD25TSR",
+    "RD20ENER",
+    "RD20WNR",
+    "RD21GSGR",
+    "RD25GSGR",
+    "RD20GNGR",
+    "RD20KNR",
+    "RD25ASR",
+    "RD25ISR",
+    "RH10VTA",
+    "RH10WTW",
+    "RH10WTA",
+    "F24WDLPR",
+    "F24VDSPR",
+    "F21VDSKR",
+    "F17NTPR",
+    "F19WDWPR",
+    "F24WDWPR",
+    "FG19VNR",
+    "FG19WNR",
+    "FG21GNR",
+    "FG21KNR",
+    "FG21VNR",
+    "FX23GNGR",
+    "FX23WNAR",
+    "RD25IS",
+    "FX25EAR",
+    "FX25GAR",
+    "FG24EN",
+    "RG20GN"
+  ],
+  "preserved_one_body_models": 20,
+  "storage_touched": false,
+  "other_appliance_glbs_touched": false,
+  "asset_encoding": {
+    "method": "meshopt FILTER; no texture recompression",
+    "canonical_source_untouched": true,
+    "models": 36,
+    "preserved_one_body_models": 20,
+    "internal_export_criterion_mm": 0.1,
+    "manufacturer_tolerance": false
+  }
+}

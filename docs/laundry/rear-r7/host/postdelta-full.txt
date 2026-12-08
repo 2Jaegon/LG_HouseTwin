@@ -1,0 +1,158 @@
+POSTDELTA cc272656 + sealed R7; ASCII isolated test temp C:\Users\aicam\AppData\Local\Temp\ht-r7-postdelta-full-c2b0416p
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+.F...................................................................... [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+..................s..................................................... [ 76%]
+........................................................................ [ 78%]
+.x...........x..........x............................................... [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+..................................................F..................... [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+...F............................                                         [100%]
+================================== FAILURES ===================================
+__________________ test_simple_layout_from_corrected_mockup ___________________
+[gw7] win32 -- Python 3.13.14 C:\Users\aicam\Documents\Codex\2026-12-07\https-github-com-2jaegon-lg-housetwin-2\work\LG_HouseTwin\.venv\Scripts\python.exe
+
+    def test_simple_layout_from_corrected_mockup():
+        """지예: 탭·토글이 많아 지저분하다 → 오른쪽 탭 없음, 3D 위·아래 조작 버튼, 살아 보기는 버튼 하나."""
+        # 탭은 왼쪽 라이브러리(전체/LG 가전/가구/수납/소품/벽지·바닥) 하나뿐, 오른쪽은 탭 없음
+        assert "side-tabs" not in REMODEL and REMODEL.count('data-tab="') == 7  # 빌트인 주방 탭이 늘었다
+        assert 'id="guideBar"' not in REMODEL and 'data-view="split"' not in REMODEL
+        for el in ('id="undo"', 'id="redo"', 'id="fullBtn"', 'id="actBar"', 'id="fitBadge"', 'id="liveBtn"',
+                   'data-tab="finish"', 'id="extraBtn"', 'id="saveBtn"', 'id="sugg"', 'id="moreFilter"', 'id="resetFilter"'):
+            assert el in REMODEL, el
+        # 조작은 서버 계산을 그대로: 자동 정렬, 알맞은 자리, 이 집에 들어가는 제품
+        for path in ("/auto-align", "/auto-place", "/suggest"):
+            assert path in REMODEL, path
+        # 지예: 들어가는 건 굳이 표시하지 않고, 안 되는 것만 알린다 ('확인 필요'·'들어가요' 표시 없음)
+        # 예외(지예, 2026-12-03): 도면에만 있는 벽 앞은 스캔이 못 본 곳이라 '확인 필요'로 보인다 (plan_only 줄에서만)
+        lines = [ln for ln in (REMODEL + GUIDE).splitlines() if "확인 필요" in ln and "현장 확인" not in ln]
+>       assert 'badge rec' not in REMODEL and all(("onPlanWall" in ln or "planOnly" in ln or "plan_only" in ln or "도면에만" in ln) for ln in lines), lines
+E       AssertionError: ["    }).catch(error=>toast('문 상태 저장 확인 필요 · '+error.message,true)).finally(()=>{laundryDoorSavePending--;});", '     ... 곳이라 실제 길이를 재야 확정)", '    if (planOnly && r.label === "벽 길이") return { ...r, verdict: "conditional", word: "확인 필요" };']
+E       assert ('badge rec' not in 'import { LA.../div>`;\n}\n'
+E         
+E         'badge rec' is contained here:
+E           </div>`;
+E           } and False)
+E        +  where False = all(<generator object test_simple_layout_from_corrected_mockup.<locals>.<genexpr> at 0x000002B0202E52F0>)
+
+tests\unit\test_web_guide.py:100: AssertionError
+_____________________ test_index_lists_exactly_the_lineup _____________________
+[gw6] win32 -- Python 3.13.14 C:\Users\aicam\Documents\Codex\2026-12-07\https-github-com-2jaegon-lg-housetwin-2\work\LG_HouseTwin\.venv\Scripts\python.exe
+
+index = {'_note': '제품 3D 모델 목록. 전달받은 모델 묶음(LG-WEB-DEVELOPER-01)만 쓴다. 색만 다른 모델은 파일 하나를 같이 쓰고 variant로 색을 고른다. tools/catalog/imp...EI3AN-E-8b742d.glb', 'variant': 'BEI3ANBLE.AKOR', 'layout': 'handoff', 'bbox_mm': {'w': 580, 'h': 59, 'd': 520}}, ...}}
+
+    def test_index_lists_exactly_the_lineup(index):
+        assert set(index["models"]) == set(LINEUP) | OWNED_ONLY
+        assert set(LINEUP) == {p["sku"] for p in SHOWN}
+        assert all(p['options'].get('purchase_eligible') == 'false' for p in CATALOG if p['sku'] in OWNED_ONLY)
+        used = {e["file"] for e in index["models"].values()} | {c["file"] for c in companions().values()}
+>       assert {f.name for f in MODELS.glob("*.glb")} == used
+E       AssertionError: assert {'115QNED90-s...84b.glb', ...} == {'115QNED90-s...84b.glb', ...}
+E         
+E         Extra items in the left set:
+E         'FG24EN-interactive-53a394.glb'
+E         'FX23GNGR-interactive-ac6bfe.glb'
+E         'FG19VNR-interactive-a44bc3.glb'
+E         'RH10WTA-interactive-96be6c.glb'
+E         'F19WDWPR-interactive-969a12.glb'...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\integration\test_product_models.py:99: AssertionError
+____________________ test_all_api_urls_go_through_api_base ____________________
+[gw2] win32 -- Python 3.13.14 C:\Users\aicam\Documents\Codex\2026-12-07\https-github-com-2jaegon-lg-housetwin-2\work\LG_HouseTwin\.venv\Scripts\python.exe
+
+    def test_all_api_urls_go_through_api_base():
+        """'/api/...' 주소는 core.js의 api()/post()/put()/apiUrl()로만 만든다. 다른 서버에 API가 있어도 끊기지 않게."""
+        core = (WEB / "js" / "core.js").read_text(encoding="utf-8")
+        assert "window.LGB_API" in core and "export const apiUrl" in core
+        bad = []
+        for f in sorted((WEB / "js").glob("*.js")) + [WEB / "app.js"]:
+            for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+                for m in re.finditer(r"[\"`]/api/", line):
+                    before = line[: m.start()].rstrip()
+                    if not re.search(r"(api|post|put|apiUrl)\($", before) and not (f.name == "core.js"):
+                        bad.append(f"{f.name}:{n}: {line.strip()[:90]}")
+>       assert not bad, "API 주소를 apiUrl()로 감싸지 않은 곳:\n" + "\n".join(bad)
+E       AssertionError: API 주소를 apiUrl()로 감싸지 않은 곳:
+E         laundrypanel.js:19: const lowerId=placement.placement_id,base=`/api/projects/${encodeURIComponent(ctx.pid)}`;
+E       assert not ['laundrypanel.js:19: const lowerId=placement.placement_id,base=`/api/projects/${encodeURIComponent(ctx.pid)}`;']
+
+tests\integration\test_deploy.py:96: AssertionError
+============================= slowest 6 durations =============================
+85.58s call     tests/integration/test_decor_placement.py::test_every_decor_item_can_be_placed_in_the_real_scan[False]
+51.89s setup    tests/integration/test_collide_group.py::test_upper_cabinet_over_base_cabinet_is_not_blocked
+51.47s call     tests/integration/test_blender_render.py::test_blender_renders_room_and_keeps_web_glb
+46.67s call     tests/integration/test_kitchen_plans.py::test_wall_scope_stays_on_the_wall_and_keeps_other_walls
+39.31s call     tests/unit/test_plan_read_pixels.py::test_tilted_scan_is_straightened_before_cropping_rows
+34.53s call     tests/unit/test_plan_read_spaces.py::test_cell_numbers_the_ai_did_not_get_are_ignored_and_failures_do_not_stop_the_upload
+=========================== short test summary info ===========================
+FAILED tests/unit/test_web_guide.py::test_simple_layout_from_corrected_mockup
+FAILED tests/integration/test_product_models.py::test_index_lists_exactly_the_lineup
+FAILED tests/integration/test_deploy.py::test_all_api_urls_go_through_api_base
+3 failed, 5065 passed, 1 skipped, 3 xfailed in 487.61s (0:08:07)

@@ -1,0 +1,1183 @@
+✔ 서버에 닿지 못하면(fetch 실패) 영어 오류 대신 우리말 안내를 낸다 (82.6283ms)
+✔ 서버 오류(5xx)에 까닭이 없으면 빈 말 대신 안내와 코드를 낸다 (1.516ms)
+✔ 형식 검사 오류(422 목록)는 원본 JSON 대신 우리말로: 넣은 값(비밀번호)이 화면에 나오면 안 된다 (1.4215ms)
+✔ 서버가 까닭(detail)을 주면 그 말을 그대로 쓴다 (0.9654ms)
+(node:22808) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all wizard entry points use the confirmed duplicate SKU list and readonly summary (142.266ms)
+✔ external cancellation preserves zone, settings and scroll without reopening the editor (109.0529ms)
+[배치안] {
+  scope: 'wall',
+  wall_id: 'w1',
+  wall_range_mm: [ 200, 6000 ],
+  skus: [ 'F' ],
+  display_tall: 'prefer',
+  hood_style: 'hidden'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+[배치안] {
+  scope: 'wall',
+  wall_id: 'w1',
+  wall_range_mm: [ 200, 6000 ],
+  skus: [ 'F', 'F', 'D' ],
+  display_tall: 'prefer',
+  hood_style: 'hidden'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ confirmed external selection rejects late previews and keeps wall range/settings (146.3063ms)
+✔ manual host properties contain no new SKU catalog and use the common external picker (207.6347ms)
+✔ manual automatic fill sends every confirmed model explicitly (190.9301ms)
+✔ unsupported duplicate appliance slots are not dropped to call default automatic fill (211.4113ms)
+✔ a late automatic preview cannot revive the old model after external confirmation (222.6485ms)
+✔ public tokens cannot be reused and confirmed changes do not save an old manual draft (195.3199ms)
+✔ legacy test contexts retain existing model selection controls (184.9854ms)
+[배치안] {
+  scope: 'wall',
+  wall_id: 'w1',
+  wall_range_mm: [ 0, 6000 ],
+  skus: [ 'F' ],
+  display_tall: 'prefer',
+  hood_style: 'hidden'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ an in-flight apply cannot be cancelled by opening the external selector (71.9148ms)
+✔ assembly model swap controls also go to the external selector (189.4068ms)
+✔ an old refit response cannot restore the previous selection (217.3992ms)
+✔ manual flow entry buttons seed the current confirmed selection (206.5635ms)
+✔ site saving blocks external selection and closing an open picker does not reopen the editor (72.5022ms)
+✔ late manual preview is invalidated when the confirmed models change (219.4193ms)
+✔ manual draft and history survive cancellation and do not trap confirmed changes behind a forbidden save (585.7062ms)
+✔ automatic host assignment consumes only the confirmed duplicate quantity (801.0857ms)
+✔ wall picking is suspended while the external selector owns the interaction (62.9532ms)
+✔ a selected freestanding TV keeps its explicit host seed without an internal candidate list (195.4576ms)
+✔ even an empty manual wall shows the confirmed model quantities and external change action (193.3217ms)
+[배치안] {
+  scope: 'wall',
+  wall_id: 'w1',
+  wall_range_mm: [ 0, 6000 ],
+  skus: [ 'F' ],
+  display_tall: 'prefer',
+  hood_style: 'hidden'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ cancelling external selection restores completed candidates, preview and the exact scene (105.3483ms)
+[배치안] {
+  scope: 'wall',
+  wall_id: 'w1',
+  wall_range_mm: [ 0, 6000 ],
+  skus: [ 'F' ],
+  display_tall: 'prefer',
+  hood_style: 'hidden'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ cancellation keeps finished candidate results but never accepts the previous pending preview (98.8091ms)
+✔ a completed manual preview is restored on cancellation without a redundant request (406.2835ms)
+✔ edited pending manual geometry stays unsavable until a new generation revalidates it (555.2005ms)
+[배치안] {
+  scope: 'wall',
+  wall_id: 'w1',
+  wall_range_mm: [ 0, 6000 ],
+  skus: [ 'F' ],
+  display_tall: 'prefer',
+  hood_style: 'hidden'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ restored candidate status rejects model callbacks from before cancellation (118.1771ms)
+✔ cancellation restores scroll after the hidden parent panel becomes visible at the next frame (79.6129ms)
+✔ 외부에서 확정한 모델과 수량은 설계 안에서 요약과 변경만 보인다 (13.3135ms)
+✔ 외부 가전이 없으면 범위나 수동 설계로 선택 단계를 우회하지 못한다 (1.3705ms)
+✔ 외부 모델 변경은 중복 수량을 보존하고 영역·범위·취향을 유지하며 이전 결과만 무효화한다 (6.8755ms)
+✔ 가전 확정 뒤에는 조건을 요약하고 식사 방식만 먼저 보이며 취향은 선택 사항으로 묶는다 (46.3601ms)
+(node:29700) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ valid geometry does not invent missing installation criteria (5.1821ms)
+✔ 5000 mm cabinet and scan ceiling overflow are blocked (1.2629ms)
+✔ zero, negative, nonfinite and missing dimensions cannot be applied (0.812ms)
+✔ wall overflow, below-floor and server blockers cannot be saved (0.5348ms)
+✔ new customer selects scope and usable wall range before appliance actions (6.9336ms)
+✔ identical placed models remain separate by placement id and position; labels escape HTML (32.6277ms)
+✔ editor waits for latest preview, blocks oversized apply, and keeps failed previews unsavable (1732.3464ms)
+✔ 초기화 실패·화면 이탈은 준비 대기 중인 설계 진입을 취소한다 (3.5687ms)
+✔ 새로고침 직후 진입은 저장된 가전 읽기를 기다리고 중복 선택 화면을 열지 않는다 (2.2619ms)
+✔ 이전 화면의 실제 모델은 중복 수량과 TV까지 보존하며 종류만 선택한 상태는 미확정이다 (2.9177ms)
+✔ 옛 설계의 선택 모델은 새 외부 선택 화면의 초안으로 복원하고 확인을 생략하지 않는다 (0.9071ms)
+✔ 제품 상세·기존 편집에서 가져온 가전은 최대 수량으로 합치고 몰래 중복하거나 잘라내지 않는다 (0.7568ms)
+✔ 모델 선택 저장은 가구원·공간·리모델링 정보를 유지하고 보유 가전 위치를 덮어쓰지 않는다 (1.1958ms)
+✔ 알 수 없는 가전이나 빈 선택을 일부만 저장하는 대신 거부한다 (2.2694ms)
+✔ 모든 편집 진입은 선택이 끝나기 전까지 현재 편집기를 건드리지 않는다 (1.2815ms)
+✔ 선택 취소와 저장 실패는 편집 진입 없이 종료하고 중복 클릭은 한 번만 처리한다 (0.9118ms)
+✔ 확정한 제품의 기존 세트는 바로 열고 새 제품 상세에서는 추가 모델을 먼저 확인한다 (4.7028ms)
+✔ 저장 응답의 순서가 달라도 같은 모델·수량이면 설계로 연결한다 (1.131ms)
+✔ 서버에 실제 저장된 모델·수량이 다르면 확정 상태로 표시하지 않는다 (0.6431ms)
+✔ 여러 임시 가구행은 첫 가전만 놓지 않고 전체 선택의 배치안으로 연결한다 (0.8253ms)
+✔ 외부 화면에서 모델과 대수를 함께 고르고 확정 전에는 원본 선택을 변경하지 않는다 (150.35ms)
+✔ 빈 선택은 확정할 수 없고 같은 모델도 최대 12대까지만 고른다 (40.7431ms)
+✔ 판매중 실제 모델을 기본으로 보여 주고 치수 미확인 제품은 사유와 함께 선택을 막는다 (5.1408ms)
+✔ 기존 미확인·판매종료 SKU는 조용히 빼지 않고 요약에서 수정할 때까지 확정을 막는다 (16.1853ms)
+✔ 종류와 모델 검색을 바꿔도 이미 고른 SKU 수량은 그대로 남는다 (9.5669ms)
+✔ 확정 실패 false와 예외는 화면·대수를 유지하고 처리 중 중복 확정과 변경을 막는다 (15.3779ms)
+✔ 성공 시 부모가 같은 mount에 바꾼 화면을 지우거나 다시 그리지 않는다 (5.1752ms)
+✔ 취소·dispose 뒤 늦은 추천 응답이 화면을 되살리거나 선택을 저장하지 않는다 (23.1162ms)
+✔ 추천은 서버 근거가 있을 때만 배지·순서로 보이고 모델을 자동 추가·교체하지 않는다 (13.0817ms)
+✔ 검색·추천 재그리기가 현재 스크롤과 입력 포커스·커서를 보존한다 (15.1639ms)
+✔ 수량 입력 뒤 추천이 DOM을 교체해 change가 발생하지 않아도 표시한 3대를 확정한다 (15.5464ms)
+✔ 추천 중의 잘못된 수량은 이전 값으로 몰래 확정하지 않고 수정할 때까지 막는다 (16.3506ms)
+✔ input 시점에도 빈 값·음수·소수·총 12대 초과를 막으며 0과 전체 12대는 유지한다 (6.4557ms)
+✔ 로그인 창에는 고객·기사 고르기가 없고 이메일과 비밀번호만 묻는다 (6.0826ms)
+✔ 기사 화면에서 연 로그인 창은 '기사 로그인'이고 가입 링크도 기사가 먼저다 (1.5183ms)
+✔ 고객 가입은 이름까지만 묻고, 기사 가입으로 갈 수 있다 (0.8643ms)
+✔ 기사 가입은 서비스센터·사번·연락처를 더 묻고 승인이 필요하다고 알린다 (0.2628ms)
+✔ 왜 로그인해야 하는지 보여 주고, 글자는 그대로 넣지 않고 바꿔서 넣는다 (0.301ms)
+✔ 보내기 전에 빠진 칸을 칸 순서대로 알려 준다 (조사는 받침에 맞게) (1.1249ms)
+✔ 이메일 모양과 비밀번호 길이는 가입에서만 본다 (서버가 모양을 안 보는 관리자 계정의 로그인을 막지 않게) (0.3747ms)
+✔ 비밀번호는 눌러서 볼 수 있고, 오류 글은 칸에 이을 수 있게 이름표가 있다 (0.3821ms)
+✔ 옆 사진은 꾸밈이라 읽어 주지 않고 설명 글도 달지 않는다 (0.6151ms)
+✔ 제품 가격 한 줄: 쿠폰, 확인 필요, 할인 없음 (30.1131ms)
+✔ 합계: 쿠폰은 확정 할인으로 빼고, 판매가가 다른 제품과 가격 없는 제품은 따로 센다 (2.9193ms)
+✔ 단짝 번들: 두 제품을 같이 놓고 쿠폰가보다 쌀 때만 번들가로 합계를 낸다 (2.132ms)
+✔ 결제 수단: 자동이면 할인이 가장 큰 수단, 금액은 결제 금액 × 할인율에서 100원 미만 버림 (3.1737ms)
+✔ 결제 수단: 제휴카드는 켰을 때만 고른다 (1.5647ms)
+✔ 결제 수단: 최소 결제 금액에 못 미치면 0원과 모자란 금액, 한도를 넘으면 자른다 (1.0585ms)
+✔ 결제 수단: 결제혜택 표가 없는 제품은 카드 결제일 할인 규칙(대상 카드사)으로, 그마저 없으면 빠진 개수 (0.9637ms)
+✔ 조건부 혜택: 금액 없이 목록만, 다품목은 서로 다른 제품군 2개 이상일 때 (1.0382ms)
+✔ 합계 HTML: 간단히(오른쪽 합계)는 합계와 결제 수단 한 줄만 (1.8766ms)
+✔ 합계 HTML: 신청 창은 결제 수단 고르기·제휴카드·다품목 안내·확인 필요 목록까지 (5.5853ms)
+✔ 합계 HTML: 간편결제를 고르면 다품목 캐시백이 빠질 수 있다고 알린다 (2.6029ms)
+✔ 합계 HTML: 할인도 결제 수단도 없으면 아무것도 안 붙인다 (0.5908ms)
+✔ 합계 HTML: 글자는 이스케이프한다 (0.8413ms)
+✔ 정상 할인 시 하단 요약 바와 신청 시트 HTML에 예상가·출처·결제시점 안내가 들어간다 (35.5452ms)
+✔ health_status가 warn이면 혜택 정보 확인 중 배너가 뜨고 금액을 강조하지 않는다 (2.4107ms)
+✔ 번들 적용 및 API 장애 폴백 시 안전하게 기본가와 안내를 보여 준다 (2.0624ms)
+✔ safeHref로 비-HTTP 스킴 URL을 차단하고 확장된 카드사 목록을 제공한다 (1.4769ms)
+✔ warn·fallback_used·기준가 불일치 시 안전하게 안내하고 할인을 과장하지 않는다 (1.0031ms)
+✔ 공통 혜택은 '공통' 배지로, 구독 공통 혜택은 '구독' 배지로 표시한다 (3.3176ms)
+✔ 적용 모델·대상 가전·이벤트 기간·카드 조건·다품목 배지 및 최대 한도 라벨을 렌더링한다 (2.6103ms)
+✔ 카드 드롭다운 확장·제휴카드 토글·선택 카드 요약·다품목 상시 안내 패널을 중복 없이 렌더링한다 (5.6544ms)
+✔ Red-Team UI 회귀: 실패 시 컨트롤·재시도 보존, NONE 체크해제, warn/카탈로그역전/0원·NaN 방어 (2.3667ms)
+✔ 냉장고장: 좌우 측판과 위 수납장이 있고 제품 자리는 비어 있다 (7.1503ms)
+✔ 측판을 두껍게 하면 외경은 그대로, 측판 자리가 바뀌고 빈 공간이 줄어든다 (1.143ms)
+✔ 식기세척기 자리: 상판 아래 비어 있고, 걸레받이를 앞까지 이으면 판이 생긴다 (1.0314ms)
+✔ 유리 상부장: 유리판과 프레임이 나뉘고, 몸통·선반은 불투명 (3.6941ms)
+✔ 하부장·팬트리는 문짝·서랍 앞판과 손잡이를 따로 낸다 (1.7584ms)
+✔ 문짝 모양: 넓은 냉장고는 양문, 좁은 것은 한 문, 식기세척기는 아래 경첩 (0.6731ms)
+✔ 빈 곳에서는 90°까지 3°마다 열어 봐도 안 걸린다 (5.1056ms)
+✔ 냉장고 문 앞 옆에 직각으로 붙은 장이 있으면 몇 도부터 걸리는지 알려 준다 (2.4279ms)
+✔ 식기세척기 문: 걸레받이가 문 밑보다 높으면 걸리고, 낮추거나 빼면 풀린다 (4.1305ms)
+✔ 식기세척기 문을 내리는 자리에 아일랜드가 있으면 걸린다 (1.9156ms)
+✔ 다른 장은 부재마다 걸림 대상이 되고, 손잡이는 따로 이름이 붙는다 (1.1088ms)
+✔ 빌트인 설계안에 묶인 장: 상판·걸레받이는 장에서 빼고(연속 상판이 따로 그린다) 치수는 그대로 (0.7057ms)
+✔ 싱크볼 자리: 볼 안쪽 테두리와 같은 크기, 상판 아래로 깊이가 있다 (0.5652ms)
+✔ 연속 상판에 구멍을 내면 구멍 자리에는 판이 없고 나머지 면적은 그대로 (0.6353ms)
+✔ 상판 구멍 자리: 싱크장의 볼과 공식 타공을 아는 인덕션장만, 상판 좌표(mm)로 (1.1693ms)
+✔ 누르고 있는 키대로 가려는 속도가 정해진다. 반대 키를 같이 누르면 선다 (1.8385ms)
+✔ 속도는 한 번에 바뀌지 않고 부드럽게 따라간다. 화면이 느려도 넘치지 않는다 (2.6338ms)
+✔ 서버의 천장 부재를 그대로 사용하고 예전 통판을 중복 생성하지 않는다 (4.6372ms)
+✔ 천장 미확인으로 부재가 비면 예전 top_fill 값으로 채우지 않는다 (0.7127ms)
+✔ 이전 저장본 top_fill은 호환하며 기능형 아일랜드는 마감하지 않는다 (0.2309ms)
+✔ 높이가 조금씩 다른 벽: 가장 낮은 벽 높이에 천장 (틈이 안 생긴다) (1.0013ms)
+✔ 허리벽·난간 같은 낮은 벽은 천장 높이를 끌어내리지 않는다 (0.1858ms)
+✔ 벽이 없으면 2.4 m (0.0836ms)
+✔ 벽을 조금 넘게 끌면 그대로 벽에 붙어 선다 (17.6522ms)
+✔ 포인터가 벽 너머로 정한 거리 넘게 벌어지면 건너편 벽에 붙은 자리로 넘어간다 (7.8225ms)
+✔ 건너편이 비어 있으면 포인터가 가리키는 자리까지 간다 (1.9681ms)
+✔ 넘어간 뒤에 같은 곳을 가리키면 다시 되넘어가지 않는다 (4.4468ms)
+✔ 벽 너머가 집 밖이면 벽에 붙은 채로 있는다 (4.5995ms)
+✔ 건너편 자리에 가구가 있으면 겹치지 않는 자리에 선다 (10.325ms)
+✔ 벽이 없는 가구는 아무리 멀리 가리켜도 건너뛰지 않는다 (3.178ms)
+✔ 벽 앞 가구에 먼저 막혀도 포인터가 벽 너머면 넘어간다 (2.8728ms)
+✔ 문 자리는 벽이 아니라서 문으로 끌고 지나간다 (7.832ms)
+✔ 문보다 키가 큰 가구는 문 위 벽에 걸린다 (3.2287ms)
+✔ 창턱이 있는 창 자리는 계속 벽이다 (1.5552ms)
+✔ 바깥벽에 문이 있어도 그 너머는 집 밖이라 벽을 넘어가지 않는다 (2.5177ms)
+✔ 벽에 걸쳐 생긴 가전도 어느 쪽으로든 빼낼 수 있다 (1.8915ms)
+✔ 벽에 건 것은 가리키는 건너편 벽 자리로만 넘어간다 (0.9893ms)
+✔ 카메라가 있는 쪽 벽은 흐려지고, 반대쪽·옆쪽 벽은 그대로 선다 (7.9581ms)
+✔ 흐려도 벽이 통째로 사라져 보이지 않는다 (어느 각도에서도 FADE 밑으로 안 내려간다) (2.1913ms)
+✔ 돌릴 때 벽이 갑자기 사라지거나 나타나지 않는다 (2°씩 돌리면 조금씩만 바뀐다) (7.6321ms)
+✔ 내려다보는 각도를 바꿀 때도 서서히 바뀌고, 위에서 거의 내려다보면 흐리지 않는다 (0.6299ms)
+✔ 가운데에 딱 붙은 벽은 방향이 없으니 흐리지 않는다 (0.3549ms)
+✔ 검사 상자는 배치 크기와 놓는 면에서 잰 높이 (상판에 묻힌 인덕션은 아래로) (6.4091ms)
+✔ 화면 모델이 공식 치수보다 크면 축마다 짚고, 겹침 검사는 그 외곽(env_m)으로 본다고 적는다 (24.3269ms)
+✔ 화면 모델이 겹침 검사 외곽과 다르면 경고한다 (같은 데이터가 아니라는 뜻) (1.6026ms)
+✔ 화면을 아직 못 재면 검사 치수만 보여 준다 (2.1513ms)
+✔ 장: 본체 밖으로 나온 손잡이·천장 마감판·수전을 따로 적는다 (5.4507ms)
+✔ 식사 자리는 클릭을 가로채지 않는 선과 라벨이며 실제 table·의자 모델을 추가하지 않는다 (41.8591ms)
+✔ 식탁 겸용 아일랜드에서는 별도 식탁 외곽을 그리지 않고 좌석 사용 공간만 표시한다 (3.7545ms)
+✔ 2D 안내도 pointer-events를 끄고 예약 라벨만 그리며 미리보기 취소 시 지울 수 있다 (2.4797ms)
+✔ 같은 예약은 다시 만들지 않고 변경·취소 시 라벨 재질을 회수하되 공유 텍스처는 보존한다 (8.8644ms)
+✔ 정하지 않은 문은 화면이 그리는 대로: 시작 쪽 경첩, 집 가운데 쪽으로 (4.2322ms)
+✔ 정해 둔 문은 그대로 (1.1427ms)
+✔ 안팎 바꾸기는 열리는 쪽만, 경첩 바꾸기는 경첩 끝만 뒤집는다 (0.4918ms)
+✔ 벽이 없는 문은 모른다 (0.5407ms)
+✔ 문 없는 제품(공기청정기 등)에는 아무것도 안 보인다 (3.0841ms)
+✔ 문이 있는데 데이터가 없는 모델은 '준비 중'이라고만 하고 버튼은 없다 (1.6392ms)
+✔ 여러 문·서랍도 모두 열기와 모두 닫기 두 버튼만 표시하고 공식 최대각 안내는 유지한다 (16.7998ms)
+✔ 공식 근거 없는 식기세척기는 미리보기로 남기며 자동문열림·래크 개별 조작은 숨긴다 (11.7252ms)
+✔ 문 간섭: 맞춤장 근사 검사 결과가 있으면 걸린 각도를, 없으면 확인 필요 (1.5742ms)
+✔ 문 상태와 판정은 따로라는 안내가 있다 (18.0964ms)
+✔ 한 문만 열린 상태에서도 모두 열기는 나머지 문·서랍을 열고 닫기는 전부 닫는다 (8.9529ms)
+✔ wire는 없는 패널과 준비 중인 세탁·건조 모델에서 조작하지 않는다 (1.1827ms)
+✔ 냉장고 4도어: 문 넷과 서랍이 각각 이름을 갖고, 공식 각도가 있는 문만 공식으로 표시된다 (8.9019ms)
+✔ 문마다 닫힘·중간·완전 열림이 있고, 중간은 최대 각도의 절반이다 (모든 문에 90°를 강제하지 않는다) (18.3405ms)
+✔ 공식 각도가 있으면 °를 보여 주고, 없으면 미리보기라고만 한다 (8.1579ms)
+✔ 문 하나짜리 냉장고(A202)는 spec.door의 공식 각도를 본다 (9.5805ms)
+✔ 식기세척기: 아래로 여는 문, 자동문열림은 완전 개방과 다른 상태, 래크 셋 (8.6274ms)
+✔ 트레이처럼 서랍 안의 서랍은 바깥 서랍을 먼저 뺀다 (10.0229ms)
+✔ 문 지원 구분: 데이터 있음 · 문은 있는데 데이터 준비 중 · 문 없는 제품 (1.0223ms)
+✔ 이름표: 알 수 없는 부위도 빈 이름이 되지 않는다 (0.5962ms)
+✔ 이름표: 광파오븐 문과 김치냉장고 뚜껑 (0.6143ms)
+✔ 서랍을 열면 붙은 문을 먼저 열고, 문이 다 열린 뒤에 서랍이 나온다 (8.3499ms)
+✔ 한 문만 연다: 다른 문 상태는 그대로 (10.4802ms)
+✔ 문을 닫으면 그 문에 붙은 서랍 상태도 닫힘으로 바뀐다 (9.681ms)
+✔ 트레이를 빼면 바깥 서랍을 먼저 뺀다 (10.2787ms)
+✔ 모두 열기·닫기 후 상태와 다시 그릴 때 되살리기 (9.9348ms)
+✔ 컨트롤러가 거부해도 화면이 멈추지 않는다 (10.0321ms)
+✔ 세탁기·건조기처럼 옆으로 여는 DoorHinge 하나짜리는 '문', 자동문열림 없음 (0.4625ms)
+✔ 김치냉장고: 문 말고 가운데·아래 서랍도 하나씩 뺄 수 있다 (앞으로 빼는 서랍이라 붙은 문 없음) (23.6108ms)
+✔ 광파오븐: 트레이는 문이 85° 넘게 열려야 나온다 (6.1726ms)
+✔ 광파오븐 트레이를 빼면 문부터 끝까지 내리고, 문을 올리면 트레이도 들어간다 (3.9142ms)
+✔ P606 트레이는 바깥 서랍에 붙은 다른 모양이라 오븐 트레이로 잡지 않는다 (17.7719ms)
+✔ 모두 열기는 4개 문 뒤 10개 서랍까지 목표에 포함한다 (14.8354ms)
+✔ 실제 G646GBB341: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (454.9434ms)
+✔ 실제 M876GBB582: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (683.773ms)
+✔ 실제 P606GBB092: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (206.4007ms)
+✔ 실제 A202S: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (301.1556ms)
+✔ 실제 A202W: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (235.0576ms)
+✔ 실제 B053S14: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (194.6646ms)
+✔ 실제 B053W14: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (118.8149ms)
+✔ 실제 B103S14: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (197.0255ms)
+✔ 실제 T876MEE1H1: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (172.4962ms)
+✔ 실제 D646GBB041: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (193.5117ms)
+✔ 실제 G646GBB031: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (284.3151ms)
+✔ 실제 G646GBB021: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (109.6142ms)
+✔ 실제 G646MEE021: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (124.1404ms)
+✔ 실제 D646MEE021: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (173.7748ms)
+✔ 실제 D646SLL041: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (102.0524ms)
+✔ 실제 H876GBB011: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (158.8589ms)
+✔ 실제 H876GBB111: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (185.1989ms)
+✔ 실제 M616GBB0M1: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (99.9958ms)
+✔ 실제 M876GBB231: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (130.2608ms)
+✔ 실제 Q405MEE131: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (126.2979ms)
+✔ 실제 Q405MEE133: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (129.6952ms)
+✔ 실제 S834MEE111: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (98.2505ms)
+✔ 실제 S836MDS002: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (90.4059ms)
+✔ 실제 S836MEE022: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (97.5158ms)
+✔ 실제 T873MEE111: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (205.8464ms)
+✔ 실제 T876MEE012: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (141.3539ms)
+✔ 실제 T876MQQ1H1: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (123.4288ms)
+✔ 실제 DEE6BGE: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (46.8111ms)
+✔ 실제 DEE6EWE: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (39.5677ms)
+✔ 실제 DUB61TBE: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (46.973ms)
+✔ 실제 DUE1BGL1E: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (110.637ms)
+✔ 실제 DUE1BGLE: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (30.9272ms)
+✔ 실제 DUE4BGE: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (46.0587ms)
+✔ 실제 DUE4BGL1E: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (44.3181ms)
+✔ 실제 DUE5BGE: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (44.4537ms)
+✔ 실제 DUE5BGHE: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (40.0716ms)
+✔ 실제 DUE5BGL1E: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (39.4971ms)
+✔ 실제 DUE5BGL2E: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (38.9271ms)
+✔ 실제 DUE5MBL2E: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (42.5411ms)
+✔ 실제 DUE6BGE: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (40.1823ms)
+✔ 실제 DUE6BGL1E: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (39.3737ms)
+✔ 실제 DUE6BGL2E: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (87.6683ms)
+✔ 실제 DUE6BGL3E: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (39.9894ms)
+✔ 실제 DUE6BGLE: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (44.7914ms)
+✔ 실제 DUE6EWL2E: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (41.1429ms)
+✔ 실제 DUE6GLE: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (42.8967ms)
+✔ 실제 DUE6GLHE: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (37.587ms)
+✔ 실제 DUE6PFL3E: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (35.7627ms)
+✔ 실제 K135LW123: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (73.4658ms)
+✔ 실제 K220S111: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (78.4776ms)
+✔ 실제 K225MB131: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (114.3681ms)
+✔ 실제 Z135MEE123: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (139.6591ms)
+✔ 실제 Z225MEE151: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (88.8008ms)
+✔ 실제 Z330MEEF11: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (91.8428ms)
+✔ 실제 Z386GBB221: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (88.415ms)
+✔ 실제 Z386GBB281: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (115.142ms)
+✔ 실제 Z386GQQ261: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (189.4097ms)
+✔ 실제 Z386MEE241: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (107.9017ms)
+✔ 실제 Z386MQQ221: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (101.0851ms)
+✔ 실제 Z386SLL261: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (122.8016ms)
+✔ 실제 Z386SLL281: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (236.1099ms)
+✔ 실제 Z386SVV261: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (140.5837ms)
+✔ 실제 Z386SVV281: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (110.1327ms)
+✔ 실제 Z484GBB172: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (280.3645ms)
+✔ 실제 Z484GBB173: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (180.6513ms)
+✔ 실제 Z490MPSF11: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (219.8579ms)
+✔ 실제 Z495GBB261: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (176.9157ms)
+✔ 실제 Z495GBB271: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (148.6597ms)
+✔ 실제 MLJ39HW: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (63.9738ms)
+✔ 실제 MLJ39KR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (163.617ms)
+✔ 실제 MLJ39PR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (53.5577ms)
+✔ 실제 MLJ39ER: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (55.9209ms)
+✔ 실제 MLJ32EWSO: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (43.8098ms)
+✔ 실제 MLJ32PWSO: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (46.2413ms)
+✔ 실제 MLJ32HWS: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (57.5596ms)
+✔ 실제 MLJ32ERS: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (96.4917ms)
+✔ 실제 MLJ32HRS: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (57.9014ms)
+✔ 실제 MLJ32MRS: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (69.1954ms)
+✔ 실제 MLJ39EWO: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (190.2016ms)
+✔ 실제 MLJ39WW: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (89.0452ms)
+✔ 실제 MLJ39EW: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (76.1299ms)
+✔ 실제 ML39BW: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (125.0108ms)
+✔ 실제 FX25GAR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (163.4941ms)
+✔ 실제 FX25EAR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (150.2036ms)
+✔ 실제 RD20ENER: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (77.0647ms)
+✔ 실제 FG24EN: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (83.5718ms)
+✔ 실제 W2320WANR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (169.2917ms)
+✔ 실제 WL2521WDUR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (70.4382ms)
+✔ 실제 WL2521EGZUR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (65.5284ms)
+✔ 실제 WL2522EGZUR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (57.3207ms)
+✔ 실제 W2520WZNM: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (95.8767ms)
+✔ 실제 W2321EEAM: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (181.3775ms)
+✔ 실제 W2420WDR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (97.7414ms)
+✔ 실제 W2421EEAMR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (101.2185ms)
+✔ 실제 W2421EGAMR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (159.7886ms)
+✔ 실제 W2421GEAMR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (110.864ms)
+✔ 실제 W2421GGAMR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (130.6979ms)
+✔ 실제 W2421WAMR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (76.3177ms)
+✔ 실제 WA2323EGZNR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (104.8389ms)
+✔ 실제 RD20KNTR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (77.8869ms)
+✔ 실제 WL2521EGNR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (62.6784ms)
+✔ 실제 RD21ESER: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (99.9298ms)
+✔ 실제 RD20WSQR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (106.6716ms)
+✔ 실제 WA2525YMP6R: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (178.3842ms)
+✔ 실제 RD20VNR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (71.9137ms)
+✔ 실제 RD25VSR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (94.2806ms)
+✔ 실제 WA2525TTP6R: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (48.0535ms)
+✔ 실제 RD25ESER: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (73.4491ms)
+✔ 실제 RD25TSR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (137.9856ms)
+✔ 실제 WA2525UUP6R: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (51.5911ms)
+✔ 실제 W2420EGZR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (77.2187ms)
+✔ 실제 WA2525TAP6R: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (72.8718ms)
+✔ 실제 WA2525EGP6R: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (83.273ms)
+✔ 실제 RD20WNR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (73.3665ms)
+✔ 실제 RD21GSGR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (113.1296ms)
+✔ 실제 RD25GSGR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (90.2559ms)
+✔ 실제 RD20GNGR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (71.7179ms)
+✔ 실제 RD20KNR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (90.7376ms)
+✔ 실제 RD25ASR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (155.3368ms)
+✔ 실제 RD25ISR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (87.1432ms)
+✔ 실제 RH10VTA: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (98.2047ms)
+✔ 실제 RH10WTW: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (90.2519ms)
+✔ 실제 RH10WTA: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (155.899ms)
+✔ 실제 F24WDLPR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (65.0823ms)
+✔ 실제 F24VDSPR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (79.9133ms)
+✔ 실제 F21VDSKR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (80.1224ms)
+✔ 실제 F17NTPR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (66.3299ms)
+✔ 실제 F19WDWPR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (118.8742ms)
+✔ 실제 F24WDWPR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (82.1391ms)
+✔ 실제 FG19VNR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (55.2503ms)
+✔ 실제 FG19WNR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (67.8374ms)
+✔ 실제 FG21GNR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (56.4685ms)
+✔ 실제 FG21KNR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (124.9397ms)
+✔ 실제 FG21VNR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (45.3175ms)
+✔ 실제 FX23GNGR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (51.6235ms)
+✔ 실제 FX23WNAR: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (50.5334ms)
+✔ 실제 RD25IS: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (65.2471ms)
+✔ 실제 RG20GN: 모두 열기·닫기가 모든 문·서랍과 부모 조건을 지킨다 (83.7194ms)
+✔ 1~5등급은 등급 글자와 다섯 칸 눈금으로 보여 준다 (2.1975ms)
+✔ 등급이 없거나 범위 밖이면 아무것도 보여 주지 않는다 (16.2387ms)
+✔ 등급이 둘인 제품은 이름을 붙여 나란히 보여 준다 (1.2451ms)
+✔ 아무것도 안 골랐으면 적용된 필터가 없다 (5.224ms)
+✔ 적용된 필터는 화면 순서대로: 설치 방식 → 품목 → 가격 → 상세 조건 → 검색어 (23.6211ms)
+✔ 상세 필터 개수는 접힌 칸 안의 조건만 센다 (설치 방식·품목·가격은 빼고) (0.2602ms)
+✔ 칩의 ×를 누르면 그 조건만 빠지고 원래 상태는 그대로다 (0.2498ms)
+✔ 품목을 빼면 그 품목에만 있던 상세 조건도 같이 빠진다 (설치 방식은 남는다) (0.2043ms)
+✔ 금액은 만 원 단위로 읽기 쉽게 (0.4698ms)
+✔ 직접 넣은 금액(만 원)은 범위 안으로 맞추고 간격에 붙인다 (0.8135ms)
+✔ 설치 방식 개수: 빌트인 핏은 빌트인으로 센다 (0.2147ms)
+✔ 가격 칩: 한쪽 끝이 범위 끝에 닿아 있으면 이하·이상으로 짧게 (0.4324ms)
+✔ 설치 방식 개수는 목록과 같은 단위(모델)로 센다: 색만 다른 제품은 하나 (0.2557ms)
+✔ 옵션 칩의 숫자도 모델 수다 (1.7848ms)
+✔ 같은 색은 이름이 조금 달라도 한 칩으로 모은다 (0.5235ms)
+✔ 검색은 띄어 쓴 낱말이 모두 들어 있으면 찾는다 (0.2615ms)
+✔ 검색에 용량을 어림수로 넣으면 그 근처 용량을 찾는다 (800 → 800리터대) (0.0926ms)
+✔ 대분류를 바꾸면 품목은 비운다 (0.1267ms)
+✔ 다른 대분류의 품목을 고르면 대분류도 그쪽으로 (추천 보기·하우니에서 골라도) (0.1083ms)
+✔ 품목만 빼면 대분류는 남는다 (0.0398ms)
+✔ 저장된 화면 상태를 되살릴 때 품목이 지워지지 않는다 (0.1083ms)
+✔ 중심이 안쪽이어도 회전 본체와 모델의 표시 외곽이 밖이면 거부 (4.5831ms)
+✔ 꼭짓점 사이의 좁은 오목부와 여러 방 바닥 사이 내부 빈 곳을 검사 (3.8812ms)
+✔ 그룹 모두가 같은 이동량으로 첫 도면 경계에서 멈춤 (11.5858ms)
+✔ 밖에 남아 있던 가구는 복귀 후 다른 방으로 바깥 틈을 건너뛰지 않음 (7.9123ms)
+✔ 실측 바닥 우선, 없으면 실제 벽을 따르며 오목부를 감싸는 네모로 바꾸지 않음 (1.8746ms)
+✔ 문으로 뚫린 외벽을 넘어도 도면 밖이면 넘어가기를 하지 않음 (2.8899ms)
+✔ 소파는 천을, 수납장은 문짝을, 식탁은 나무를 칠한다 (3.7836ms)
+✔ 칠할 데가 없는 것은 색을 고르지 않는다 (1.0944ms)
+✔ 재질에 맞는 색만 보여 준다: 천은 천 색, 나무는 나무 색 (4.0578ms)
+✔ 색 이름은 한 팔레트 안에서 겹치지 않는다 (6.0668ms)
+✔ 붙어 있는 하부장 한 줄은 색을 같이 바꾼다. 떨어진 장이나 다른 가구는 그대로 (4.339ms)
+✔ 의자·탁자처럼 따로 쓰는 가구는 붙어 있어도 고른 하나만 바꾼다 (3.609ms)
+✔ 가구마다 부위별로 색을 바꾼다: 의자는 방석·등받이·다리, 침대는 헤드부터 (7.7925ms)
+✔ 부위마다 색은 6~10가지, 이름은 겹치지 않고, 부위 이름은 서버가 받는 꼴 (37.2101ms)
+✔ 스캔 수납장 모양: 천장까지 닿으면 키큰장(민문), 벽에 걸렸으면 상부장(민문), 허리 높이면 하부장, 그 밖은 가운데 칸 있는 수납장 (2.1994ms)
+✔ 잘 들어가면 아무것도 띄우지 않는다 (9.1197ms)
+✔ 필요한 값이 없는 틈(가구)은 말하지 않는다 (1.1442ms)
+✔ 모자란 틈은 무엇과 얼마나 띄워야 하는지 한 문장으로 (5.7426ms)
+✔ 겹쳐 있으면 필요한 값만큼, 소수는 올림 (1.3886ms)
+✔ 양옆이 같은 말이면 한 번만 말한다 (0.9537ms)
+✔ 가격은 카탈로그 값만 더하고 모르면 지어내지 않는다 (69.1569ms)
+✔ 할인 시트 쿠폰이 있으면 쿠폰 적용 합계와 카드 최대 할인을 붙이고, 없으면 할인 정보 없음 (9.6748ms)
+✔ 계산 안 한 점수는 점수로 보이지 않는다 · 추천 제품 표시 (1.1438ms)
+✔ 미리보기 중인 카드만 적용 버튼, 나머지는 미리보기 잠금 (1.0541ms)
+✔ 빈 결과·처음 상태 안내 (0.5787ms)
+✔ 뺀 것·더한 것과 이 집에서 뺀 레이아웃의 까닭을 보여 준다 (0.7664ms)
+✔ 레퍼런스 미리보기: 반영·바꾼 것·뺀 것과 출처(사진 확인 전)를 보여 준다 (1.9788ms)
+✔ 레퍼런스 미리보기의 최신 조건과 선택 영역을 실제 적용 요청까지 보존한다 (44.1677ms)
+✔ 레퍼런스 stale 적용과 일반 후보의 ok:false는 저장 성공 처리하지 않는다 (14.7064ms)
+✔ 레퍼런스와 일반 후보의 실패 미리보기는 객체 label과 문자열 문제를 모두 안내한다 (6.7429ms)
+✔ 통합 후에도 추천 조합 생성은 선택한 모델과 중복 수량을 그대로 보낸다 (3.82ms)
+✔ 가전 선택을 바꾼 뒤 늦게 도착한 일반 조합 미리보기는 표시하지 않는다 (2.5154ms)
+✔ 고른 가전으로 만든 조합인지, 추천 제품으로 채운 조합인지 알려 주고 못 넣은 가전은 까닭과 같이 (2.5775ms)
+✔ 요청 본문: 고른 가전이 있으면 skus, 미리보기·적용은 카드에 쓴 가전 그대로 (1.8376ms)
+(node:50348) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 위치를 모르는 보유 가전은 3D에 그리지 않는다 (4.2768ms)
+✔ 핀 이름표는 종류와 상태를 같이 적는다 (0.8869ms)
+✔ 설치 전 확인 목록에는 제품별 판정과 위치 미확인 가전이 들어가고 성공 확률은 없다 (1.0381ms)
+✔ 관련 가전을 고르지 않은 공간은 연결점 질문을 하지 않는다 (0.661ms)
+✔ 전원만 필요한 가전이면 급배수 문구를 뺀다 (0.6487ms)
+✔ 급배수가 필요한 가전이 있으면 전원·급배수를 같이 묻는다 (0.5766ms)
+✔ 모델을 아는 보유 가전은 3D에 그 모델로, 이름표에 '보유'를 붙인다 (0.8152ms)
+✔ 배치 화면에는 제품마다 남은 설비 확인 항목만, 공기청정기는 콘센트만 (13.2455ms)
+✔ 목록 수량을 직접 고르고 서버가 같은 모델·수량을 저장한 뒤만 설계 버튼을 연다 (7.7207ms)
+✔ 저장 중 바꾼 수량은 직렬로 최신 값만 확정하며 실패·빈 선택·미확인 모델은 잠근다 (2.1792ms)
+✔ 설계에서 변경하면 같은 목록의 초안만 편집하고 취소는 저장하지 않으며 완료만 저장한다 (0.9989ms)
+✔ 미선택 설계 진입은 별도 picker나 자동 SKU 추가를 실행하지 않는다 (1.4259ms)
+✔ 기존 서버 인원·공간 추천을 LG 선택 카드에 표시해도 모델·수량은 자동 변경하지 않는다 (1.7068ms)
+✔ 빈 선택 저장·수량 경계·재시도·이탈 후 응답은 모델을 주입하거나 잠금을 풀지 않는다 (5.467ms)
+✔ 조회 대기 중 drag 시작 뒤 도착한 실제 load 응답이 미리보기를 덮지 않는다 (14.3512ms)
+✔ 조회 대기 중 drag3d 시작 뒤 도착한 실제 load 응답이 미리보기를 덮지 않는다 (3.3048ms)
+✔ 조회 대기 중 runEd 시작 뒤 도착한 실제 load 응답이 미리보기를 덮지 않는다 (3.7286ms)
+✔ 조회 대기 중 lightRealState 시작 뒤 도착한 실제 load 응답이 미리보기를 덮지 않는다 (5.0685ms)
+✔ 조회 대기 중 laundryRealState 시작 뒤 도착한 실제 load 응답이 미리보기를 덮지 않는다 (5.9968ms)
+✔ 평면 조명 arm은 바닥 hit를 서버 preview 경로에 먼저 전달하고 drag를 시작하지 않는다 (5.1793ms)
+✔ 평면 조명 arm은 placement hit를 서버 preview 경로에 먼저 전달하고 drag를 시작하지 않는다 (3.4533ms)
+✔ 평면 조명 arm은 object hit를 서버 preview 경로에 먼저 전달하고 drag를 시작하지 않는다 (4.3667ms)
+✔ 분리형 후면 마감과 상판 strip은 공통 부재대로 그리고 실제 문짝으로 만들지 않는다 (6.1179ms)
+✔ 후면 마감 빈 배열은 옛 가림판이나 문짝으로 채우지 않는다 (1.2261ms)
+✔ 3D 선택 면은 평면 m 좌표를 그대로 쓰고 오목한 부분을 채우지 않는다 (39.2425ms)
+✔ 선택한 경계와 각 꼭짓점은 정확한 위치에 있고 장면 선택을 가로채지 않는다 (5.9941ms)
+✔ 드래프트 변경은 기존 면을 해제하고 같은 좌표 재표시는 다시 만들지 않는다 (6.8101ms)
+✔ 취소·닫기·잘못된 경계는 잔상을 남기지 않고 부재를 해제한다 (20.7137ms)
+✔ 선택 영역의 천장 출처와 실제 높이를 사용하고 전집 천장은 영역만 비운다 (3.5577ms)
+✔ 미확인 높이 또는 벽한면 legacy에 영역천장을 만들지 않는다 (0.5145ms)
+✔ THREE 실제 천장 삼각형은 오목영역을 가로지르지 않고 전집 천장에서 같은 면적을 뺀다 (6.0143ms)
+✔ 배치안은 실제 가구의 종류와 수량을 보여 주며 내부 preset 코드를 노출하지 않는다 (52.8396ms)
+✔ 가구 구성 요청·반영·생략과 디자인 출처는 접힌 상세에 설치 기준과 구분해 표시한다 (3.1659ms)
+✔ 식기세척기 문을 연 경로는 서버의 통행 가능·확인 필요·통행 불가·해당 없음을 구분한다 (7.6437ms)
+✔ 문 열림 치수 출처와 디자인 출처를 섞지 않으며 출처 객체도 안전하게 표시한다 (1.2326ms)
+✔ 구성·문 열림 평가가 없는 기존 응답에 확인되지 않은 내용을 추가하지 않는다 (0.6355ms)
+✔ 여러 형태의 전체 주방 탐색은 15초 뒤에도 실제 서버 결과를 기다린다 (15.4675ms)
+✔ 전체 주방 다중 형태도 120초가 넘으면 취소하고 생성되지 않은 조정안으로 남긴다 (1.6865ms)
+✔ 벽 구간·단일 형태의 연결 대기 기본값은 15초를 유지한다 (0.5809ms)
+✔ 호출자가 지정한 짧은 연결 예산을 전체 주방 기본값으로 덮어쓰지 않는다 (0.3236ms)
+✔ 전체 주방 연결 실패 검토안은 생성한 한 면 초안으로 표시하지 않는다 (2.3583ms)
+(node:52276) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 설계 시작은 범위 선택이며 전체 주방에는 시작 벽을 강제하지 않는다 (27.5185ms)
+✔ 두 영역 중 선택한 한 영역과 오목 다각형을 그대로 유지한다 (5.2607ms)
+✔ 오목 영역 편집 저장은 경계를 사각형으로 넓히지 않으며 직접 꼭짓점을 편집한다 (1.8803ms)
+✔ 동일 모델을 두 대 선택하고 한 대만 빼며 요청과 상태가 수량을 보존한다 (0.8114ms)
+✔ 벽 한 면은 벽과 사용 구간을 먼저 선택하고 범위 밖 가전 이동을 요청하지 않는다 (0.458ms)
+✔ 영역·설비 답·아일랜드 기능 변경은 배치안과 기존 미리보기를 무효화한다 (0.6087ms)
+✔ 설치불가·부분안은 전체 적용하지 않고 확인 필요·공사 검토를 구분한다 (2.0904ms)
+✔ 서버 추천 순서를 유지하고 설치→동선→미관 비교 순서를 표시한다 (2.5054ms)
+✔ 후보별 서버 동선·미관 수치와 경로 문제 및 설치 이유를 함께 보여 준다 (6.2675ms)
+✔ 알 수 없는 경로 수치와 미관 값은 0점·적합으로 표시하지 않고 문자열을 이스케이프한다 (1.7517ms)
+✔ 설치 조건 40개는 상태 배지와 접힌 상세로 비교하고 모든 조건을 펼쳐 볼 수 있다 (2.4746ms)
+✔ 설치불가는 막힌 핵심 이유를 항상 표시하고 나머지 확인 조건은 접어 둔다 (0.6848ms)
+✔ 명시 영역·벽 구간은 구형 서버 대체계산에서 조용히 무시하지 않는다 (2.7874ms)
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ 전체 주방 적용은 null 벽의 수동편집기를 열지 않고 실제 저장 후 완료한다 (236.8326ms)
+✔ 설비 답은 미상·출처를 보존하고 사용자 변경은 보고값이며 공식 증거로 바뀌지 않는다 (3.2703ms)
+✔ 선택 두 대 중 한 대만 있는 후보는 unplaced 표시를 빠뜨려도 적용하지 않는다 (1.4916ms)
+✔ 닫은 뒤 도착한 영역 응답은 편집기를 다시 열지 않는다 (8.0779ms)
+✔ 배치안 흐름의 닫기 버튼도 실제 편집기를 닫는다 (4.6867ms)
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'one',
+  skus: [ 'F' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ 이전 미리보기 응답은 새 영역 선택 뒤 무시하고 stale 적용은 저장하지 않는다 (181.7585ms)
+✔ 천장 정면도는 공통 부재의 분리된 통풍 공간을 통판으로 덮지 않는다 (2.1219ms)
+✔ 3D는 선택한 한 영역·편집 초안·취소 복귀·범위 전환·닫기를 따른다 (83.9481ms)
+✔ 오른쪽 숫자 편집과 취소가 저장 요청 없이 왼쪽 3D에 즉시 반영된다 (64.3044ms)
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden'
+} 전체 2개 · 일부 0개 · 시도 undefined개 []
+✔ 미리보기 응답·모델 로딩 갱신에도 사용자가 현재 보던 배치안 위치를 유지한다 (109.9274ms)
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden'
+} 전체 2개 · 일부 0개 · 시도 undefined개 []
+✔ 다음 배치안 선택과 미리보기 끄기도 목록을 맨 위로 되돌리지 않는다 (119.8238ms)
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ 미리보기 뒤에도 펼쳐 놓은 설치·동선 상세를 유지해 카드 높이가 갑자기 줄지 않는다 (116.1906ms)
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F', 'F' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 5,
+  island_shapes: [ 'waterfall' ],
+  dining_mode: 'island',
+  dining_seats: 5,
+  display_tall: 'off',
+  hood_style: 'chimney'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ 형태·식사·후드·유리장과 가전 수량 이벤트가 패널 위치를 보존한 채 실제 요청에 연결된다 (140.5317ms)
+✔ 늦은 추천 응답·공간 재조회는 현재 스크롤과 사용자가 고른 대수를 덮어쓰지 않는다 (80.243ms)
+✔ display has long transparent doors, thin frames and actual inner light strips (3.5241ms)
+✔ chimney is exposed metal with a hollow duct and no fake cabinet door (1.5871ms)
+(node:17568) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 전체 주방은 별도 식사 공간이 기본이며 4인 이상을 정확한 4명 확인값으로 바꾸지 않는다 (5.2401ms)
+✔ 형태·식사 방식·프레임 유리장·후드 외형 선택은 요청에 유지되고 가전 수량을 바꾸지 않는다 (2.517ms)
+✔ 추천 API는 공간 문맥만 요청하고 늦은 영역 응답·추천이 선택한 모델과 대수를 바꾸지 않는다 (3.5006ms)
+✔ 추천 순서·면적 근거를 표시하되 인원 미상일 때 인원수 기반 배지를 붙이지 않는다 (29.2423ms)
+✔ 실제 후보의 아일랜드 치수가 없으면 설계 목표라고 명시한다 (3.3614ms)
+✔ 후보 카드는 설계 목표보다 실제 생성한 아일랜드 형상과 치수를 우선 표시한다 (1.1802ms)
+✔ 집 면적 입력은 변경하지 않았으면 전송하지 않고 빈 값은 명시적인 삭제로 구분한다 (88.803ms)
+✔ 레퍼런스 조합도 형태·식사와 가구 외형 선택을 빠뜨리지 않고 복사한다 (7.6729ms)
+✔ 새 형태·식사 옵션은 구형 서버 대체계산에서 조용히 버리지 않는다 (31.4138ms)
+✔ 저장한 안에서 사진을 다시 비교해도 식사·형태·가구 선호와 같은 가전 대수를 복원한다 (1.4728ms)
+✔ 식사 자리 안내는 임시 예약과 좌석 가정을 구분하여 가구 설치 완료로 말하지 않는다 (1.1344ms)
+✔ 벽 구간·설비·가구 정보 변경은 추천을 다시 읽으며 실패·취소·재시도는 선택 모델을 바꾸지 않는다 (1.5613ms)
+✔ 가구원 정보는 수정하지 않은 임시 좌석만 갱신하고 사용자가 고른 좌석을 덮어쓰지 않는다 (0.5405ms)
+✔ 방 테두리는 바닥 → 벽 끝점 순으로 잡는다 (2.7735ms)
+✔ 사각형 ↔ 다각형 (0.9938ms)
+✔ 옮기면 방 안에서 멈춘다 (0.3892ms)
+✔ 모서리로 키우고 줄이면 맞은편 모서리는 그대로이고 0.5 m보다 작아지지 않는다 (0.3091ms)
+✔ 숫자 입력은 mm, 위치는 방 왼쪽·위쪽 끝에서 잰다 (0.3103ms)
+✔ 벽을 따라 기본 영역: 시작 벽 전체 길이, 방 안쪽으로 2.4 m (0.5375ms)
+✔ 저장한 주방 영역이 있으면 그 영역에서 편집을 시작한다 (0.4962ms)
+✔ 편집기: 반투명 사각형, 네 모서리 손잡이, 가로·세로 치수, 숫자 칸, 초기화·취소·확정 (25.4375ms)
+✔ 영역 요약: 저장 전에는 그리기, 저장 뒤에는 크기와 고치기 (0.8877ms)
+✔ 업로드한 세탁 56모델 모두 실제 뷰어 문 컨트롤러에 등록된다 (2.8816ms)
+✔ R6 단품은 기존 숫자 API와 공통 문ID API를 모두 지원한다 (3.1469ms)
+✔ 워시타워는 단일 제품의 세탁부·건조부 문을 독립 조작하고 각각 시각화 각도로 제한한다 (2.4561ms)
+✔ 누락된 두번째 문과 모르는 문ID는 정상 조작처럼 조용히 무시하지 않는다 (1.1479ms)
+✔ dryer official lower choices do not also claim that there is no stacking candidate (10.7204ms)
+✔ an unstacked washer keeps its genuine empty-candidate message without implying a 15mm layout (6.5545ms)
+✔ a confirmed current stack retains the explicit estimated 15mm disclaimer (3.7325ms)
+✔ actual rig maximum creates a unit slider; integer50 then0 drives that exact door (15.5168ms)
+✔ one-body washer and dryer have two independent controls (5.1609ms)
+✔ late GLB readiness exposes controls without reloading the panel or changing the project (5.0484ms)
+✔ a confirmed stack exposes both existing unit doors without duplicating a product (2.7302ms)
+(node:39852) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a shared laundry unknown reason stays conditional and is visible in the generic installation card (2.8912ms)
+✔ intermediate manual angle is open even when generic open=false; original other appliance behavior is preserved (0.4255ms)
+✔ motion bounds are display-only and cannot become closed-size mismatch or physical collision approval (21.905ms)
+✔ 문 각도만큼 Y축으로 반대로 돈다 (5.7978ms)
+✔ 전달본 각도(115°)를 넘기거나 음수면 잘라 낸다 (0.5751ms)
+✔ 열어 보기는 끝까지, 닫기는 0°, 치우면 닫힌다 (0.43ms)
+✔ 천천히 열 때는 update로 다가간다 (1.3794ms)
+✔ 원래 회전값에서 더한다 (모델이 비스듬히 온 경우) (0.2514ms)
+✔ 모델에 문이 없으면 알려 준다 (1.1521ms)
+✔ 공식 후보·필요 키트·확인 필요를 표시하고 기존 동일 SKU 배치를 재사용해 미리 본다 (57.3115ms)
+✔ 새 제품은 사용자가 명시한 경우에만 새 1대로 요청하고 이전 preview를 취소한다 (7.2537ms)
+✔ requires_existing_upper 모델은 보유·기존 배치가 없으면 구매를 막고 보유품이면 구분해 배치한다 (11.1048ms)
+✔ 일체형 워시타워는 한 제품으로 안내하고 추가 적층 요청을 제공하지 않는다 (1.9349ms)
+✔ 미지원 조합·잘못된 키트 후보는 이유를 표시하고 선택·요청을 막는다 (3.8468ms)
+✔ 미리보기 이후 적용은 같은 조건을 dry_run false로 매번 서버에 다시 검증한다 (8.5823ms)
+✔ preview 실패·차단 review·잘못된 applied 응답 뒤에는 적용을 제공하지 않는다 (9.3372ms)
+✔ apply의 최신 서버 검사가 거절되면 임시 장면을 복원하고 다시 적용하지 않는다 (7.4969ms)
+✔ 선택 변경 뒤 늦은 preview와 dispose 뒤 늦은 GET이 패널·장면을 되살리지 않는다 (4.1031ms)
+✔ 미리보기 취소와 dispose는 restore하고 부모가 교체한 같은 host DOM을 유지한다 (4.5785ms)
+✔ 비동기 재판정 뒤에도 선택 입력과 스크롤을 유지하고 GET·POST 오류를 재시도할 수 있다 (8.2161ms)
+✔ 기존 건조기가 있는 후보를 먼저 재사용하고 새 모델은 명시 선택 전까지 요청하지 않는다 (7.2273ms)
+✔ POST 연결 예외 뒤 apply를 막고 같은 조합을 다시 미리 볼 수 있다 (7.7477ms)
+✔ 실제 apply 뒤 부모가 같은 host를 다시 만들고 dispose해도 임시 화면으로 되돌리지 않는다 (3.7983ms)
+✔ dome1 preserves shade geometry and adjusts only cord nodes (29.756ms)
+✔ dome3 preserves shade geometry and adjusts only cord nodes (4.6836ms)
+✔ wave1 preserves shade geometry and adjusts only cord nodes (3.2742ms)
+✔ bell2 preserves shade geometry and adjusts only cord nodes (5.198ms)
+✔ saucer1 preserves shade geometry and adjusts only cord nodes (2.9299ms)
+✔ globe1 preserves shade geometry and adjusts only cord nodes (1.3643ms)
+✔ pebble6 preserves shade geometry and adjusts only cord nodes (1.5026ms)
+✔ ribbon2 preserves shade geometry and adjusts only cord nodes (1.5014ms)
+✔ loop1 preserves shade geometry and adjusts only cord nodes (1.8927ms)
+✔ linear1 preserves shade geometry and adjusts only cord nodes (1.3278ms)
+✔ under-cabinet stretch changes profile span and end caps without scaling the body root (0.9308ms)
+✔ late 3D loads cannot resurrect a deleted or replaced light (1.0545ms)
+✔ library distinguishes all 15 mount types and labels them as unverified planning models (29.7844ms)
+✔ placement payload preserves model and explicit dimensions without treating unknown checks as true (1.0934ms)
+✔ ray picking ignores hidden light meshes and hidden ancestors (7.7199ms)
+✔ refreshContext preserves typed fields and scroll and ignores older mount responses (18.3502ms)
+✔ controller previews before apply, invalidates edited input, restores cancellation and deletes saved lights (40.928ms)
+✔ saving ceiling information preserves the already loaded real mounting surfaces (12.184ms)
+✔ an in-flight apply keeps its generation when stale model, field and cancel handlers fire (14.8864ms)
+✔ 권한이 없으면(401·403) 받은 링크 전체로 다시 열라고 하고, 다시 시도는 권하지 않는다 (2.1362ms)
+✔ 서버 오류(5xx)는 잠시 뒤 다시 시도하게 하고 코드를 같이 보인다 (1.3663ms)
+✔ 연결 자체가 안 되면(상태 코드 없음) 같은 안내, 코드는 붙이지 않는다 (0.3829ms)
+✔ 그 밖의 오류는 서버가 준 까닭과 코드를 보이고 다시 시도할 수 있다 (0.1829ms)
+✔ 화면이 초당 2번만 그려져도 게이지는 정해진 시간쯤에 다 찬다 (3.1198ms)
+✔ 탭이 뒤에 있어 1초에 한 번만 돌아도 게이지는 정해진 시간쯤에 다 찬다 (0.7374ms)
+✔ 빠른 화면에서도 정해진 시간보다 빨리 차지 않는다 (0.5854ms)
+✔ 실제 진행보다 앞서가지 않는다 (1.2282ms)
+✔ 오래 멈췄다 돌아와도 한 번에 끝까지 뛰지 않는다 (0.4871ms)
+✔ 실제 진행이 낮아져도 게이지는 뒤로 가지 않는다 (0.383ms)
+✔ 시간이 거꾸로 들어와도 게이지는 그대로다 (0.4401ms)
+✔ 거의 다 찼으면 100%로 맞춘다 (0.2118ms)
+✔ 3D를 다 그렸으면 남은 게이지는 금방 채운다 (0.7609ms)
+✔ mm로 넣은 값을 m로 읽는다 (4.247ms)
+✔ 줄자 눈금대로 cm나 m로 넣어도 스캔 길이에 가까운 쪽으로 읽는다 (1.2074ms)
+✔ 글자나 0, 음수는 읽지 않는다 (0.4306ms)
+✔ 어느 단위로도 스캔과 맞지 않으면 mm로 읽어 서버가 다시 묻게 한다 (0.4326ms)
+✔ 길이는 mm에 쉼표를 찍어 보여 준다 (18.5742ms)
+✔ 입력 카드는 벽 발치 아래에 두고 화면 밖으로 나가지 않는다 (2.8886ms)
+✔ 벽 근처를 누르면 누른 쪽 벽 면에 붙는다 (2.1654ms)
+✔ 방 안쪽 모서리 가까이는 두 벽 면이 만나는 점에 붙는다 (다른 벽 속에 숨은 면 끝은 아니다) (0.4929ms)
+✔ 둘레에 벽이 없으면 누른 자리 그대로 (0.5657ms)
+✔ 마주 보는 벽을 누르면 첫 점에서 곧게 잇는 자리에 붙어 방 안쪽 폭이 나온다 (4.2556ms)
+✔ 거리는 mm 정수 (0.2269ms)
+(node:45164) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 대조표는 도면 숫자와 집 길이, 차이, OK·확인 필요를 나란히 적는다 (26.8667ms)
+✔ 구간 밑 누적 거리는 어느 벽부터 더한 값인지 적는다 (바깥선·치수선 같은 말 대신 벽 이름) (1.8454ms)
+✔ 14,520은 벽 길이가 아니라 왼쪽 바깥선에서 그 벽까지 거리라고 한 줄로 알린다 (1.8941ms)
+✔ 비교할 수 없으면 까닭만 적는다 (0.6555ms)
+✔ 구간 표시선은 두 벽 사이를 그 치수줄 쪽에 긋는다 (벽에서 선까지 보조선) (3.6624ms)
+✔ 돌려 그린 평면도에서도 구간은 화면의 가로·세로로 긋는다 (1.6356ms)
+✔ 두 점 끝이 어디에 붙었는지 말로 (1.2013ms)
+✔ 줄자 값을 넣기 전에 집이 어떻게 바뀌는지 알린다 (서버 규칙: 도면에 맞춘 스캔 집만 늘리지 않는다) (0.4389ms)
+✔ 저장한 뒤에는 집 전체를 얼마나 고쳤는지 말한다 (0.6624ms)
+✔ 줄이 방 여럿을 지나면 문이 난 방으로 짧게 부른다 (방 이름 여덟 개를 늘어놓지 않는다) (2.9359ms)
+✔ 평면도 치수줄: 도면처럼 구간마다 집 치수를 적고, 도면과 다르면 도면 숫자를 같이 붉게 적는다 (3.3674ms)
+✔ 평면도 치수줄은 줄마다 바깥으로 한 칸씩 물러나 겹치지 않는다 (나눈 줄 안쪽, 전체 줄 바깥) (1.7504ms)
+✔ 트레이만 따로 뺄 수 있다: 문이 85° 아래면 거부, 넘으면 0.2 m까지 (2.2702ms)
+✔ 천천히 뺄 때는 update로 나온다, 없는 부위는 거부 (1.5432ms)
+✔ lighting and laundry keep authenticated relative routes with API_BASE=same origin (29.1399ms)
+✔ lighting and laundry keep authenticated relative routes with API_BASE=https://api.example.test/ (17.9546ms)
+✔ 재렌더가 모든 패널 입력의 보던 위치·펼친 상세·포커스·커서를 보존한다 (30.072ms)
+✔ 패널 밖으로 옮긴 포커스를 빼앗지 않고 앵커가 없어져도 스크롤을 0으로 만들지 않는다 (1.8315ms)
+(node:25528) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 기본 후보의 빈 API 보고에는 사진 스타일 반영 안내를 표시하지 않는다 (2.395ms)
+✔ 사진 스타일 선택은 SKU 대수·선택 영역·치울 가구를 보존하고 요청/미리보기 버전을 바꾼다 (3.3112ms)
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F', 'F', 'D' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden',
+  clear: [ 'o1' ]
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F', 'F', 'D' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden',
+  clear: [ 'o1' ],
+  reference_id: 'ref_softwhite_display'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ 영역 선택 후 사진 네 개를 고르고 실제 후보 spec을 미리보기·적용에 동일하게 보낸다 (301.2152ms)
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F', 'F', 'D' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden',
+  reference_id: 'ref_softwhite_display'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F', 'F', 'D' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden',
+  reference_id: 'ref_white_integrated'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ 스타일 변경은 현재 3D 미리보기를 복원하고 이전 스타일의 늦은 배치 응답을 폐기한다 (176.0716ms)
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F', 'F', 'D' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden',
+  reference_id: 'ref_softwhite_display'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ 스타일 변경 뒤 늦게 도착한 후보 미리보기는 3D를 덮어쓰지 않는다 (123.3879ms)
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F', 'F', 'D' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden',
+  reference_id: 'ref_softwhite_display'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ 실제 생성 보고의 반영·변경·생략·현장확인을 보여 주고 요청한 가구를 임의로 성공 처리하지 않는다 (97.8498ms)
+✔ 이미지가 없는 기존 참조와 이미지 오류는 동작하는 대체 표시를 제공한다 (2.1138ms)
+✔ 별도 레퍼런스 패널도 사진 목록과 선택한 SKU·영역·clear를 적용까지 보존한다 (6.1615ms)
+✔ 별도 패널의 이전 사진 응답과 취소 후 응답은 새로운 선택을 덮어쓰지 않는다 (5.3451ms)
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F', 'F', 'D' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden',
+  clear: [ 'o1' ]
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F', 'F', 'D' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden',
+  clear: [ 'o1' ],
+  reference_id: 'ref_softwhite_display'
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+[배치안] {
+  scope: 'kitchen',
+  zone_id: 'two',
+  skus: [ 'F', 'F', 'D' ],
+  island_functions: [ 'storage', 'sink', 'cooktop', 'mixed' ],
+  island_seating: 0,
+  island_shapes: [ 'rectangle', 'waterfall', 'l_return', 'peninsula' ],
+  dining_mode: 'separate',
+  dining_seats: 2,
+  display_tall: 'prefer',
+  hood_style: 'hidden',
+  clear: [ 'o1' ]
+} 전체 1개 · 일부 0개 · 시도 undefined개 []
+✔ 기본 구성으로 돌아와도 현재 사진 미리보기를 복원하고 같은 가전·영역·유지 조건으로 계산한다 (254.8256ms)
+✔ 별도 패널의 미리보기 뒤 선택 영역이 바뀌면 예전 사진 안을 적용 요청하지 않는다 (7.2876ms)
+✔ 예전 추천 계산이 진행 중이거나 실패해도 사진 선택은 독립적으로 동작한다 (4.363ms)
+✔ 사진을 고른 요청은 구형 서버 대체계산으로 스타일을 조용히 버리지 않는다 (1.909ms)
+(node:45324) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 평면도 글자는 글자 크기 1 이상으로 쓰고 scale로 줄인다 (Chrome 자간 겹침) (35.7778ms)
+✔ 보이는 글자 크기와 자리는 그대로다 (1.2565ms)
+✔ 문 없이 트인 곳은 문짝·여는 호 없이 비워 둔다 (스캔 거실-주방 사이 2.8 m 트인 곳이 큰 문처럼 보였다) (2.5967ms)
+✔ 양개문(경첩 양쪽)은 반 폭 문짝 두 개와 호 두 개로 그린다 (4.7687ms)
+✔ 벽 이름표는 서로 겹치지 않는다 (짧은 벽·가까운 나란한 벽은 긴 벽 이름표에 자리를 내준다) (8.4471ms)
+✔ 도면에서 읽은 문은 경첩 끝과 열리는 쪽 그대로 돈다 (4.08ms)
+✔ 양개문도 그린 쪽으로 연다 (4.712ms)
+✔ 미닫이문은 호 없이 벽 줄 위에 겹친 문짝 두 장으로 그린다 (2.6825ms)
+✔ 운영 집 house-plan: 벽 이름표가 벽 선·문 자리·다른 글자와 겹치지 않고 평면도 안에 있다 (75.7416ms)
+✔ 운영 집 house-merged: 벽 이름표가 벽 선·문 자리·다른 글자와 겹치지 않고 평면도 안에 있다 (55.1946ms)
+✔ 운영 집 house-merged (도면 방향으로 돌림): 벽 이름표가 벽 선·문 자리·다른 글자와 겹치지 않고 평면도 안에 있다 (54.7908ms)
+✔ 운영 집 house-scan: 벽 이름표가 벽 선·문 자리·다른 글자와 겹치지 않고 평면도 안에 있다 (24.0293ms)
+✔ 스캔 + 도면 집은 도면을 놓은 각도만큼 돌려 그린다: 올린 도면처럼 가로로 길고, 글자는 똑바로 (78.0792ms)
+✔ 보는 평면도에 벽이 아니라 점선 두 줄로 그린다 (밑은 통로, 벽 목록·벽 길이 이름표에 없다) (2.6707ms)
+✔ 벽 이름표는 사람이 아는 이름과 괄호 안 mm 길이다. w번호와 m 소수 표기는 없다 (2.4631ms)
+✔ 짧은 안쪽 칸막이는 처음에는 이름이 없고, 올리거나 누르면 이름·길이·어디부터 어디까지가 보인다 (2.7108ms)
+✔ 이름을 보이는 벽은 양 끝에 눈금을 그어 어디부터 어디까지인지 보인다 (2.2409ms)
+✔ 방 이름이 평면도에 있어야 벽 이름이 어디인지 안다 (같은 이름은 번호) (3.0786ms)
+✔ 올리기·누르기는 기존 평면도 조작을 덮어쓰지 않고, 한 번만 붙는다 (3.0907ms)
+✔ 그릴 칸 크기를 알려 주면 글자·선 굵기가 실제 화면 px에 맞는다 (큰 치수 재기 창) (2.8647ms)
+✔ 큰 집도 왼쪽·오른쪽 바깥벽 두 줄 이름표가 들어갈 여백이 있다 (26.5163ms)
+✔ 두 점을 재는 동안에는 벽 이름 상자를 띄우지 않는다 (tips: false) (1.9577ms)
+✔ 스캔 벽은 잰 끝에서 끝난다: 닿는 벽 면에서 멈춘 벽 끝과 혼자 선 벽 끝을 두께 반만큼 더 그리지 않는다 (3.5457ms)
+✔ 가운데 줄 끝이 한 점에서 만나는 모서리(도면 벽)는 두 벽을 상대 벽 두께 반만큼 늘여 귀퉁이를 채운다 (2.97ms)
+✔ 405: the legacy POST receives the exact selected SKUs; drafts cannot apply (4.6007ms)
+✔ legacy results from another wall are never presented as this wall's plan (0.6385ms)
+✔ the selected wall is rechecked through server preview when absent from legacy top results (0.7375ms)
+✔ a dropped selected SKU is explicitly partial; extra unknown SKUs remain visible (0.517ms)
+✔ disconnection and bounded timeout still yield a labelled adjustment draft (26.5291ms)
+✔ authentication and input errors are not retried through another API (3.3222ms)
+✔ a modern empty response is completed with a non-applicable adjustment; work plans are preserved (1.3731ms)
+✔ unknown SKUs never become a supposed partial plan containing no selected appliance (2.1003ms)
+✔ 조정안은 선택 모델과 조치를 보여 주며 미리보기·적용 대상으로 찾을 수 없다 (8.7146ms)
+✔ 공사 검토안과 호환 초안은 표시하지만 적용을 활성화하지 않는다 (3.1089ms)
+✔ 계산 중 SKU나 벽을 바꿨다가 되돌려도 이전 요청 버전은 폐기된다 (0.9223ms)
+✔ 범위를 먼저 고르고 영역·벽 구간을 정하기 전에는 가전을 요청하지 않는다 (0.5088ms)
+✔ 여러 가전을 고르고, 범위·벽을 바꿔도 목록은 남고 배치안만 지운다 (1.2273ms)
+✔ 버튼 이름은 범위를 따른다 (0.1519ms)
+✔ 배치안 카드: 미리보기 중인 카드에만 적용 버튼, 일부만 넣은 안은 따로, 막힌 까닭을 보여 준다 (0.9366ms)
+✔ 온보딩에서 고른 구매 예정 가전이 처음부터 골라져 있고, 범위를 바꿔도 남는다 (0.251ms)
+✔ 주방 전체는 영역과 겹친 실제 벽만 켜고 끄며 필수 시작 벽은 없다 (26.1383ms)
+✔ 주방 전체: 벽 앞 스캔 가구를 유지/치우기로 고르고, 치우면 되는 안은 따로 보여 준다 (4.172ms)
+✔ 제품별 상태: 위치 계산 · 3D 표시 · 모델 실패(치수 상자) · 배치 못 함을 따로 보여 준다 (0.6466ms)
+✔ 주방 전체인데 한 면 초안만 나오면 '주방 전체 검토 미완료 · 한 면 초안'과 뺀 까닭을 보여 준다 (0.6034ms)
+✔ 서버 배치안(주방 전체)이면 한 면 초안 표시를 하지 않고, 뺀 형태는 접어서 보여 준다 (0.424ms)
+✔ 범위를 바꾸면 열어 둔 주방 영역 편집기를 닫는다 (0.1758ms)
+✔ 주방 영역을 못 읽으면 '없음'으로 보지 않고 다시 읽기를 보여 준다 (영역이 두 개 생기지 않게) (0.295ms)
+✔ 자리는 서버와 같은 식: 도면 = 배율·회전·스캔 + 옮기기 (20.2893ms)
+✔ 돌리기·키우기는 고른 점을 제자리에 두고 한다 (0.5104ms)
+✔ 90°의 배수 가까이면 붙고 Alt면 안 붙는다 (0.1991ms)
+✔ 못 찾은 스캔은 도면 가운데에서 시작한다 (0.295ms)
+✔ 잡기 면은 벽 끝점의 볼록 껍질 (0.2445ms)
+✔ 화면을 돌릴 각도: 스캔한 집에 도면을 놓은 자리를 찾았을 때만 그 각도 (0.7678ms)
+✔ 3D 첫 시점도 같은 만큼: 돌린 화면에서 보면 늘 같은 쪽(아래·왼쪽)에서 본다 (1.3224ms)
+✔ 칩을 누르면 목적은 하나만(다시 누르면 해제), 가전은 여러 개. 원래 답은 바꾸지 않는다 (2.2672ms)
+✔ 눌림 표시는 있는 단추를 그 자리에서 바꾼다 (0.7976ms)
+✔ 새 고객 계정에만 묻는다: 답했거나 건너뛰었으면, 기사·관리자면 묻지 않는다 (0.2712ms)
+✔ 둘러보기면 샘플 집을 앞에, 이사·입주면 도면만으로 되는 것을 알려 준다 (0.5748ms)
+✔ 관심 가전은 제품 목록에서 앞으로 (0.1893ms)
+✔ 새 집 설문의 '살 가전'은 관심 가전으로 미리 골라 둔다. 이미 답한 집은 건드리지 않는다 (0.1707ms)
+✔ 설문 창: 목적 넷 중 하나, 가전은 여러 개, 건너뛸 수 있고 고른 것은 눌려 있다 (0.7101ms)
+✔ 첨부 초대형 TV가 추가돼도 일반 가격 눈금과 이상의 열린 끝을 유지한다 (2.7272ms)
+✔ 고가 제품만 따로 보거나 일반 가격을 볼 때 실제 가격을 유지한다 (0.8986ms)
+✔ 서버의 실제 마감 부재 좌표·면·발광 소재를 그대로 표시한다 (6.6798ms)
+✔ 영역을 전환하거나 취소해 상세가 없으면 이전 마감을 재생성하지 않는다 (1.273ms)
+✔ 상부장 하단은 실제 열린 칸이고 위쪽에만 문짝과 수납 선반이 있다 (5.9996ms)
+✔ 높이를 바꿔도 니치와 상부 문짝이 본체 안에 있으며 천장 마감은 별도 보존된다 (2.0509ms)
+✔ 실제 blockMove는 바닥 가구의 본체 전체를 집 바닥 안에 멈춘다 (17.3449ms)
+✔ 실제 blockMove는 상판 위 제품의 본체 전체를 집 바닥 안에 멈춘다 (6.2769ms)
+✔ 실제 blockMove는 선택 영역 대신 여러 실제 집 바닥과 그룹 모든 본체를 사용한다 (19.9587ms)
+✔ 실제 스캔 가구 이동도 스캔 yaw와 집 바닥 경계를 적용한다 (10.0405ms)
+✔ 실제 회전 후보 검사에서 본체 회전 모서리가 밖으로 나가면 현재 pose를 보존한다 (4.8936ms)
+✔ 부모의 회전·이동은 상판 위 자식 외곽도 함께 검사한다 (1.9574ms)
+✔ 실제 평면 그룹 드래그는 클릭한 가구를 기준으로 경계에 멈추고 같은 delta를 저장한다 (33.4237ms)
+✔ 기준 폭이면 그대로 (14.45ms)
+✔ 세 배로 늘리면 살 간격은 거의 그대로, 개수가 는다 (0.8618ms)
+✔ 간격은 모두 같다 (0.27ms)
+✔ 줄이면 개수가 줄고, 아주 좁아도 양 끝 두 개는 남는다 (0.2804ms)
+✔ 하나뿐이거나 비어 있으면 늘리기만 한다 (1.6153ms)
+✔ 고리 손잡이 각도는 물건 가운데에서 본 커서 방향이다 (3D y 회전과 같은 쪽) (5.9576ms)
+✔ 잡은 자리를 기준으로 돈다: 손잡이를 조금 비껴 잡아도 물건이 튀지 않는다 (0.8868ms)
+✔ 45°마다 자석처럼 붙고, 그 사이는 자유롭게 돈다 (0.4304ms)
+✔ Shift를 누르면 15°씩만 돈다 (0.2056ms)
+✔ 고리는 물건보다 조금 크고, 너무 작거나 크지 않다 (0.3163ms)
+✔ 화면에 보이는 각도는 0~359° (0.3357ms)
+✔ Alt를 누르면 45° 근처에서도 붙지 않는다 (0.1981ms)
+✔ 그 집 3D가 다 그려지면 알려 준다 (12.1479ms)
+✔ 다른 집(p_10) 신호에는 반응하지 않고, 기다리다 지치면 false (33.1312ms)
+✔ 3D 파일을 못 받아도 기다림은 끝난다 (1.6995ms)
+✔ 가구 모델·무늬를 받는 동안에는 알리지 않는다 (66.592ms)
+✔ 끝없이 받는 중이어도 언젠가는 알린다 (1.1842ms)
+✔ 하부장 위로 가져가면 문짝 앞면에 맞춰 장과 같은 쪽을 본다 (5.2831ms)
+✔ 장 끝 가까이에서는 끝에 맞춘다 (0.6022ms)
+✔ 멀리 있으면 그대로 둔다 (0.1552ms)
+✔ 빈 칸에는 가까운 쪽 장에 붙는다 (0.5665ms)
+✔ 자를 수 없는 장 위로는 끼우지 않고, 옆에는 붙는다 (0.3369ms)
+✔ 낮은 제품은 키큰장에, 키 큰 제품은 하부장에 끼우지 않는다 (0.2639ms)
+✔ 장보다 깊은 냉장고는 등을 장 등에 맞추고 옆 여유를 남긴다 (0.3211ms)
+✔ 장 가운데에 가져가면 양쪽 조각과 덮는 상판이 나온다 (0.4743ms)
+✔ 장 옆에 붙이면 자르는 것 없이 상판만 이어진다 (1.919ms)
+✔ 딱 맞는 폭이거나 자투리만 남으면 장이 없어진다 (1.0645ms)
+✔ 싱크대는 끝에서만 줄고, 좁으면 옆에 붙는다 (2.9762ms)
+✔ 아일랜드 식탁은 앉는 자리를 비우고 몸통 등에 맞춘다 (1.6838ms)
+✔ 스캔한 장은 문짝 턱 없이 앞면에 맞춘다 (0.5594ms)
+✔ 벽 가까이 가면 등을 벽에 붙이고 정면을 방 안으로 돌린다 (2.5163ms)
+✔ 벽에서 멀면 그대로 둔다 (0.3838ms)
+✔ 가전은 뒤 여유만큼 띄워서 붙는다 (0.3715ms)
+✔ 옆 가전에 붙을 때 가전이 요구하는 옆 여유를 남긴다 (0.4464ms)
+✔ 왼쪽에서도 같은 틈으로 붙는다 (0.3387ms)
+✔ 옆에서 멀면 옆으로는 안 붙는다 (0.2385ms)
+✔ 구석에서는 옆 벽에도 붙는다 (0.2261ms)
+✔ 방 가운데에서는 옆 가구의 방향과 등 선에 맞춘다 (2.3282ms)
+✔ 맞은편에 앞뒤로 떨어진 가구에는 붙지 않는다 (0.4937ms)
+✔ 직접 돌려 둔 방향은 벽이 다시 돌려놓지 않는다: 옆면을 벽에 붙인다 (0.4323ms)
+✔ 돌려 둔 것이 등을 벽 쪽으로 하고 있으면 전처럼 등을 붙인다 (0.4238ms)
+✔ 정면이 벽을 보게 돌려 둔 것도 그대로 둔다 (0.3818ms)
+✔ 비스듬히 돌려 둔 것은 벽에 붙이지 않는다 (0.7414ms)
+✔ 등을 벽에 대야 하는 제품은 옆으로 돌려 두면 벽에 붙지 않는다 (0.6872ms)
+✔ 돌린 적 없는 것은 전처럼 정면을 방 안으로 돌린다 (0.3948ms)
+✔ 문 앞에서 시작하고 창 앞, 가구 앞, 놓은 가전 앞에 들른다 (13.059ms)
+✔ 서는 자리는 모두 걸을 수 있는 곳이고 서로 떨어져 있다 (4.1858ms)
+✔ 현관에서는 방 안쪽을, 가전 앞에서는 가전을, 창 앞에서는 창밖을 본다 (5.2237ms)
+✔ 가전을 안 놓았거나 가구를 치우면 그 곳은 빠진다 (5.5567ms)
+✔ 문이 없는 방도 들를 곳이 하나는 있다 (1.378ms)
+✔ 들를 곳은 여덟 곳을 넘지 않는다 (5.9135ms)
+✔ 길은 가구를 돌아서 간다 (13.8644ms)
+✔ 갈 수 없는 곳이면 길이 없다 (0.5269ms)
+✔ 보는 방향: yaw 0은 -z, 왼쪽으로 돌면 커진다 (0.2195ms)
+✔ 지금 선 곳에서 가까운 들를 곳을 찾는다 (2.0277ms)
+✔ 가구 위를 고르면 그 옆 설 수 있는 자리를 준다 (6.7376ms)
+✔ 창 앞은 창이 가려지지 않는 자리에 선다 (사이에 큰 장이 있으면 그 앞이 아니라 창 쪽) (3.3884ms)
+✔ 가구·가전을 볼 때도 사이에 다른 가구가 끼지 않는 자리를 고른다 (3.7199ms)
+✔ 도면에 현관이 적힌 집은 그 옆 집 밖으로 난 문이 현관이다: 방 사이 문이 더 넓어도 그 문이 아니다 (1.3424ms)
+✔ 큰 집에서 먼 발코니까지 가는 길도 0.2초 안에 찾는다 (264.5375ms)
+✔ 갈 수 없는 곳은 집 전체를 한 번만 훑고 길이 없다고 답한다 (128.393ms)
+✔ 도면만 올린 집: 현관에서는 맞은편 벽이 아니라 집 안으로 들어가는 중문 쪽을 본다 (81.0297ms)
+✔ 스캔 + 도면을 합친 집: 현관에서는 맞은편 벽이 아니라 집 안으로 들어가는 중문 쪽을 본다 (71.5836ms)
+✔ 현관 앞이 벽으로 막혔고 보이는 안쪽 문도 없으면 집 가운데 쪽을 본다 (1.0568ms)
+✔ 몸이 겨우 지나가는 좁은 문도 칸 자리와 상관없이 길을 찾는다 (5.0767ms)
+✔ 오른쪽 끝을 끌면 왼쪽 끝은 그대로 있다 (2.6479ms)
+✔ 왼쪽 끝을 끌면 오른쪽 끝은 그대로 있다 (0.7953ms)
+✔ 1 cm 단위로 맞춘다 (0.2149ms)
+✔ 옆 가전 가까이 가면 딱 닿게 멈추고, 요구하는 옆 여유는 남긴다 (0.5179ms)
+✔ 멀리 있는 것, 옆으로 비켜 있는 것, 뒤쪽 것에는 안 붙는다 (0.3423ms)
+✔ Alt를 누르면 붙지 않는다 (0.1555ms)
+✔ 너무 짧거나 길게는 안 된다 (0.2451ms)
+✔ 돌려 놓은 장도 제 방향으로 늘어난다 (0.2ms)
+✔ 깊이는 90° 돌려 놓은 장으로 보면 같은 계산이다: 앞쪽 손잡이를 끌면 뒤는 그대로 (0.3382ms)
+✔ 늘릴 수 있는 가구에는 손잡이가 나오고, 책상·의자·소품에는 안 나온다 (2.6985ms)
+✔ 한낮 그늘은 까맣지 않다: 하늘빛과 주변 반사가 충분히 남는다 (4.2237ms)
+✔ 직사광은 그대로: 창으로 든 볕이 그늘보다 몇 배 밝다 (0.4848ms)
+✔ 해가 지면 볕은 꺼지고 어두운 밤 빛만 남는다 (0.3194ms)
+✔ 박명에는 낮과 밤 사이: 하늘빛이 서서히 준다 (0.2377ms)
+✔ sky 값이 없으면 해가 떠 있는지로 본다 (1.0999ms)
+✔ 재질 글자와 색 이름으로 겉면 종류를 정한다 (19.8785ms)
+✔ 재질을 모르면 모델을 건드리지 않는다 (0.7533ms)
+✔ 금속은 금속답게, 유리는 맑은 겉칠로 (0.3626ms)
+✔ 문짝·앞판에만 입히고, 금속이면 몸통까지 (0.934ms)
+✔ 상세 창에 보일 재질 글자 (0.4123ms)
+✔ 책상 높이 평면과 만나는 점을 준다 (1.0059ms)
+✔ 같은 광선이라도 바닥 평면이면 더 멀리 간다 (책상 위 물건이 바닥 점을 따라가면 튄다) (3.6345ms)
+✔ 평면과 나란하거나 위를 보는 광선은 점이 없다 (0.5739ms)
+✔ 잡은 자리와 물건 가운데 차이를 기억해서 처음 움직일 때 튀지 않는다 (0.9627ms)
+✔ 소파·의자·침대·식탁·수납장·화분은 저마다 다른 기호로 그린다 (4.9227ms)
+✔ 기호는 가구 크기 밖으로 나가지 않는다 (1.3382ms)
+✔ 긴 소파는 방석이 늘고, 넓은 수납장은 문이 는다 (0.4298ms)
+✔ 아주 작은 크기에도 음수 치수를 만들지 않는다 (1.5752ms)
+✔ 벽 순서가 뒤섞여 있어도 방 테두리를 한 바퀴로 잇는다. 안 이어지면 바닥을 칠하지 않는다 (2.0602ms)
+✔ 방을 나누는 안쪽 벽이 있어도, 꺾인 집이어도 바깥벽을 따라 바닥 모양을 찾는다 (1.7474ms)
+✔ canonical app SKU and incoming variant are distinct but exact bindings (109.9147ms)
+✔ duplicate canonical keys or unverified variant/source/companion are rejected (3.4201ms)
+✔ plan path traversal and hidden extra files cannot reach assets (1.2072ms)
+﹣ dry-run leaves public assets unchanged, apply preserves shared binaries and archives originals (0.1457ms) # optional model-import dependencies not installed
+﹣ FILTER packing preserves origin, hierarchy, animation, variants and material values (1.7452ms) # optional model-import dependencies not installed
+﹣ external resources and unknown extensions are rejected before reading (0.2281ms) # optional model-import dependencies not installed
+✔ content hashes are filenames and existing different bytes are never overwritten (254.442ms)
+✔ thumbnail selection follows the incoming SKU and never selects comparison/other colour (2.2531ms)
+﹣ thumbnail output is a 360px webp from the uploaded image (0.6248ms) # optional model-import dependencies not installed
+✔ archive preserves shared files and byte hashes, and is idempotent (289.7194ms)
+✔ archive path escape, symlinks and pre-existing different archive bytes never remove sources (70.2905ms)
+✔ 판매 코드와 본체 모델명을 같은 제품으로 검색하고 설치 방식·다른 모델을 섞지 않는다 (1.5242ms)
+✔ 첨부 판매 코드를 찾으면 같은 형상의 다른 TV 대신 정확한 모델을 카드와 배치 대상으로 선택한다 (0.526ms)
+✔ removing a placement removes geometry and dirties the shadow map before the next frame (10.3756ms)
+✔ unchanged placements do not force another shadow/GTAO refresh (4.9096ms)
+✔ one dirty geometry frame refreshes GTAO even in forced lite mode and then returns to lite rendering (9.9098ms)
+✔ a slower old scene.glb response cannot resurrect deleted furniture (9.2908ms)
+✔ late scene load success and failure after disposal do not mutate or announce the viewer (5.5186ms)
+✔ hidden scan furniture and its late fitted mesh disappear without waiting for scene.glb (6.5801ms)
+✔ removing a wall rebuilds its shadow shell and hides its attached baseboard (3.869ms)
+✔ rebuilt shadow shell excludes explicitly removed walls while retaining other walls (3.206ms)
+✔ a late furnish job applies current hidden IDs before the next animation frame (10.4629ms)
+✔ light deletion invalidates shadow/GTAO immediately while identical sets and highlight do not (4.2314ms)
+✔ actual light length and model changes invalidate occlusion even when the light ID is unchanged (4.364ms)
+✔ async light model load invalidates once after actual geometry arrives (4.5521ms)
+✔ ring rotation asks canPose before changing nodes and retains the last valid yaw when rejected (5.6804ms)
+✔ ring rotation preserves accepted and unspecified canPose behavior: true (2.1124ms)
+✔ ring rotation preserves accepted and unspecified canPose behavior: undefined (2.0119ms)
+✔ rotateHeld rejects an invalid proposed yaw without changing held geometry or notifying a move (1.3762ms)
+✔ rotateHeld still rotates when there is no pose hook and respects wall and group restrictions (0.8105ms)
+✔ E plus mouse rotation rejects an invalid yaw before changing spin, yaw or notifications (1.1903ms)
+✔ E plus mouse still accepts Shift snapping when a pose hook permits it (2.0347ms)
+✔ 한국 전화번호 입력은 숫자에 맞춰 자동으로 하이픈이 붙는다 (13.5348ms)
+✔ 방문 스캔 입력 검사는 빈 칸·잘못된 전화번호·짧은 주소·과거 일시를 잡는다 (6.7217ms)
+✔ 빠른 방문 시간 칩은 내일 오전·오후·주말·일정 상관없음을 오늘 날짜 기준으로 만든다 (3.5355ms)
+✔ 서버 전송 payload는 공백을 정리하고 희망 일시에 KST 오프셋(+09:00)을 붙인다 (1.4031ms)
+✔ 눈높이는 1.6 m, 몸 반지름은 사람 어깨 정도 (8.6083ms)
+✔ W는 보는 쪽으로, D는 오른쪽으로, 대각선은 빨라지지 않는다 (1.8523ms)
+✔ 벽 가까이는 못 간다 (벽 두께 반 + 몸 반지름) (3.733ms)
+✔ 벽으로 비스듬히 걸으면 벽을 따라 미끄러진다 (3.3396ms)
+✔ 한 번에 크게 움직여도 벽을 뚫고 방 밖으로 나가지 않는다 (11.6135ms)
+✔ 스캔 가구와 부딪힌다 (돌아간 가구도) (4.6523ms)
+✔ 치운 가구는 안 막는다 (1.0557ms)
+✔ 놓은 제품과 부딪힌다 (제품 yaw는 벽 안쪽 법선: 상자는 yaw-90°) (1.6002ms)
+✔ 시작 자리는 방 안의 빈 곳 (7.8284ms)
+✔ 시작 자리는 가구·제품 코앞이 아니라 둘레가 트인 곳 (첫 화면이 냉장고 옆면으로 가득 차지 않게) (3.2587ms)
+✔ 둘러보기: 화면을 끝에서 끝까지 끌어도 시야각의 절반도 안 돈다 (휙 돌지 않는다) (2.6575ms)
+✔ 문이 있는 칸막이 벽은 문 자리로 지나간다 (4.6958ms)
+✔ 문 쪽으로 비스듬히 걸어도 문틀에 걸려 멈추지 않는다 (1.6771ms)
+✔ 좁은 문(70 cm)도 지나간다 (3.008ms)
+✔ 벽 끝 문짝 없이 뚫린 곳(opening)과 바닥까지 내려온 유리문도 지나간다 (18.6058ms)
+✔ 없앤 문은 벽, 없앤 벽은 지나간다, 옮긴 스캔 가구는 옮긴 자리에서 부딪힌다 (1.9723ms)
+✔ 꾸미기로 단 문(decor:door)은 그 벽에 길을 낸다, 문짝 상자로 막지 않는다 (2.7301ms)
+✔ 방이 여러 개라 벽이 한 줄로 안 이어져도 집 밖으로는 못 나간다 (1.0194ms)
+✔ 열린 문짝: 평면도처럼 문 시작 쪽 경첩에서 집 가운데 쪽으로 90° 열린 자리, 그 문짝에도 부딪힌다 (1.7906ms)
+✔ 도면에서 읽은 문짝은 그린 경첩 끝과 열리는 쪽 그대로 (평면도·3D와 같은 자리) (1.3928ms)
+✔ 양개문(경첩 양쪽)은 반 폭 문짝 두 장, 양 끝 경첩에서 같은 쪽으로 (1.481ms)
+✔ 문짝 다는 법: 열리는 쪽을 모르는 양개문도 두 짝, 집 가운데 쪽으로 (0.9209ms)
+✔ 운영 집의 swing 없는 양개문은 걸어 보기에서 반 폭 두 짝이고, 3D도 같은 doorHang으로 단다 (14.1258ms)
+✔ 미닫이문은 열리는 자리 없이 문 폭 그대로 지나간다 (3.1008ms)
+✔ 미닫이 문짝은 옆에 벽이 있는 만큼만 비켜난다 (3.102ms)
+✔ 우리 집 전실(d5)·드레스룸(d14) 입구는 미닫이라 걸어 보기에 열린 문짝이 없다 (17.4476ms)
+✔ 비스듬한 벽도 따라 미끄러진다 (멈춰 서지 않는다) (2.9544ms)
+✔ 러그처럼 납작한 것은 밟고 지나간다 (1.0532ms)
+✔ 걷기 시작·멈춤은 부드럽게, 화면이 느려도 같은 빠르기로 (2.2549ms)
+✔ 세운 벽은 벽처럼 막고, 거기에 단 문으로는 지나간다 (3.4986ms)
+✔ 스캔 바닥이 깔린 곳은 벽이 한 바퀴 닫지 못해도 걸어 들어간다 (우리 집: 주방에서 트인 통로를 지나 벽을 다 못 찍은 거실로) (1.1759ms)
+✔ 두꺼운 벽의 문도 문 폭 그대로 지나간다 (벽 끝이 문 자리로 튀어나오지 않는다) (1.2045ms)
+✔ 경로 길이는 구간 길이의 합 (2.0627ms)
+✔ 걸은 거리에 맞는 자리와 바라보는 방향 (0.5571ms)
+✔ 범위 밖 거리는 양 끝에 멈춘다 (0.9213ms)
+✔ 점 하나·빈 경로도 깨지지 않는다 (0.2795ms)
+✔ 걷는 빠르기는 사람 보통 걸음(1.2~1.4 m/s) (0.2144ms)
+✔ 시간이 지나면 끝까지 걷고 잠깐 선 뒤 다시 처음부터 (0.4873ms)
+✔ 격자 지그재그를 펴서 방향이 갑자기 꺾이지 않는다 (6.1485ms)
+✔ 직각 모퉁이는 둥글게 돈다 (길이는 거의 그대로) (1.4975ms)
+✔ 출발할 때 천천히 가속하고 도착 전에 감속한다 (0.6047ms)
+✔ 왕복: 끝에 닿으면 처음으로 순간 이동하지 않고 돌아서 걸어온다 (1.9572ms)
+✔ 한 사람이 길마다 차례로 왕복한다 (끝나면 첫 길부터 다시) (1.4969ms)
+✔ 길을 바꿀 때는 출발 자리에 서 있다가 바뀐다 (순간 이동 없음) (5.186ms)
+✔ 길이 하나도 없으면 서 있는다 (0.9012ms)
+✔ 끌어 옮길 때 옆 장 모서리 가까이 가면 붙고, 아니면 10 mm 단위로 (7.5181ms)
+✔ 놓을 수 있는 구간: 하부는 문을 빼고, 상부는 창까지 뺀다. 너무 짧은 틈은 버린다 (1.6136ms)
+✔ 필수 구성 상태 이름: 배치됨과 설치 조건 확인됨은 다르다 (0.4389ms)
+✔ 조사는 받침을 따른다 (0.9183ms)
+✔ 먼저 넣을 가전 칩: 빌트인으로 넣을 수 있는 가전만, 같은 모델은 하나로 묶어 개수를 붙인다 (0.4829ms)
+✔ swapKinds: 키큰장은 키큰장끼리, 하부장은 하부장끼리, 가전 장·거실장은 빼고 (0.4647ms)
+✔ 첫 점은 가까운 벽 끝(모서리)에 붙는다 (4.8962ms)
+✔ 첫 점이 벽 가까이면 벽 위로 붙는다 (0.943ms)
+✔ 벽에서 멀면 찍은 자리 그대로 (0.6106ms)
+✔ 둘째 점은 직각으로 반듯해지고, 맞은편 벽에 가까우면 그 벽에 닿는다 (1.3306ms)
+✔ 둘째 점은 다른 벽 끝과 줄을 맞춘다 (0.6998ms)
+✔ 둘째 점이 벽 끝에 가까우면 그 끝에 붙는다 (0.4841ms)
+✔ 시작점 자신에게는 붙지 않는다 (0.4304ms)
+✔ 벽을 누르면 지우고, 다시 누르면 살린다 (2.6156ms)
+✔ 그린 벽은 저장할 목록에 들어가고, 그린 벽을 누르면 없어진다 (6.576ms)
+✔ 너무 짧은 벽은 그리지 않는다 (1.2472ms)
+✔ 되돌리기는 마지막 일부터 하나씩 (1.1506ms)
+✔ 저장 값은 mm까지만 (0.5528ms)
+✔ 집 전체가 보이는 화면 크기는 돌린 각도를 따른다 (0.8446ms)
+✔ 누른 자리에서 가장 가까운 벽을 고른다. 멀면 없다 (0.408ms)
+✔ 모서리가 조금 어긋나 있으면 비스듬히 잇지 않고 직각을 지키며 길이만 맞춘다 (0.638ms)
+✔ 대각선으로 크게 벗어난 모서리를 누르면 그 모서리로 잇는다 (0.614ms)
+✔ 벽을 누른 자리를 가운데로 문이 들어가고, 벽 끝을 넘으면 안으로 들어온다 (1.2564ms)
+✔ 벽이 문보다 짧으면 넣지 않는다 (0.8274ms)
+✔ 새로 그린 벽에 넣은 문은 그 벽과 같이 보내고, 벽을 지우면 같이 없어진다 (1.2899ms)
+✔ 원래 벽을 지우면 거기 넣은 문은 보내지 않는다 (0.8463ms)
+✔ 읽힌 문을 누르면 빼고 다시 누르면 살린다. 넣은 문은 누르면 없어진다. 모두 되돌릴 수 있다 (1.0112ms)
+✔ 누른 자리에 가장 가까운 문·창을 고른다 (0.9188ms)
+✔ 벽을 가리키면 그 자리에 등을 붙이고 가리킨 높이에 가운데가 온다 (4.3204ms)
+✔ 천장과 바닥을 넘지 않는다 (7.2185ms)
+✔ 벽 끝을 넘지 않게 당긴다 (27.4703ms)
+✔ 방 밖에서 보면 가까운 벽을 지나 건너편 벽에 건다 (5.7016ms)
+✔ 바닥을 가리키면 벽을 못 찾는다 (1.5666ms)
+✔ 가벽은 보이는 쪽 면에 건다 (1.1424ms)
+✔ 바닥 점에서는 가장 가까운 벽에 건다 (1.1532ms)
+✔ 제품보다 짧은 벽은 건너뛴다 (0.7745ms)
+✔ 모서리 근처에서 방 안으로 튀어나온 벽을 피해 옆으로 민다 (46.4819ms)
+✔ 처음 거는 높이: TV는 눈높이, 에어컨은 천장 아래 (1.5584ms)
+✔ 바깥벽은 방 이름 + 그 방의 어느 쪽인지, 안쪽 벽은 양쪽 방 사이 (22.4787ms)
+✔ 이름에 괄호 안 길이를 mm 천 단위 쉼표로 붙인다 (34.328ms)
+✔ 벽이 어디부터 어디까지인지: 왼쪽(위) 끝부터 만나는 벽 이름 (1.6162ms)
+✔ 같은 방 이름은 위·왼쪽부터 번호를 붙이고, 같은 벽 이름도 번호로 가른다 (14.7068ms)
+✔ 방 이름을 모르면 '바깥벽 1' · '안쪽 벽 1' 식 (2.8568ms)
+✔ 방향은 화면에 돌려 그린 대로: 90° 돌리면 집의 위쪽 벽이 화면 오른쪽 벽 (10.6748ms)
+✔ 기본으로 이름을 보이는 벽: 바깥벽과 긴 벽 (2.1814ms)
+✔ 지예 집: 벽마다 서로 다른 이름이 있고 w1 같은 번호표는 없다 (82.5416ms)
+✔ 발코니 창 밖 턱처럼 바깥 선이 한 겹 더 있으면 그 안쪽 방 이름을 쓴다 (4.0884ms)
+✔ 어디부터 어디까지: 양 끝에서 만나는 벽 이름, 없으면 열린 끝 (1.0748ms)
+✔ 조금 비뚤게 끌어도 기존 벽과 나란하거나 직각으로 선다 (8.13ms)
+✔ 길이는 5 cm 단위로 떨어진다 (0.8341ms)
+✔ 끝이 다른 벽 가까이 가면 그 벽에 딱 붙는다 (0.5871ms)
+✔ 비스듬한 집에서는 그 집 벽 방향을 따른다 (0.4257ms)
+✔ 벽이 하나도 없으면 가로세로에 맞춘다 (0.5592ms)
+✔ 시작점도 벽 가까이에서 누르면 벽에 붙는다. 멀면 그대로 (2.6149ms)
+✔ any piece of a continuous face maps to one full wall, including reversed segments (13.4167ms)
+✔ corners, missing sections, parallel walls and lower walls remain separate (1.1963ms)
+✔ rounding seams join but local tolerances cannot make a bent wall (2.3669ms)
+✔ saved legacy furniture preserves its original wall and full spans keep their saved members (2.555ms)
+✔ 주파수: 같은 조건이면 5 GHz가 2.4 GHz보다 어디서나 약하고, 1 m에서 약 6.4 dB 차이 (11.3449ms)
+✔ 거리는 3D로 잰다: 공유기 높이가 다르면 더 멀다 (0.9258ms)
+✔ 콘크리트 150 mm 벽 하나는 5 GHz에서 약 22 dB, 300 mm면 약 44 dB (2.4233ms)
+✔ 비스듬히 지나면 더 잃되 +10 dB까지만 (1.5896ms)
+✔ 개구부를 지나는 길은 벽 손실이 0이고, 창이면 유리 손실만 (1.831ms)
+✔ 벽 높이보다 위로 지나가는 길은 막지 않는다 (낮은 가벽) (0.3852ms)
+✔ 냉장고 뒤쪽에 그림자가 생긴다 (1.9581ms)
+✔ 공유기가 바닥에 있으면 하부장이 가리고, 1.8 m로 올리면 그림자가 사라진다 (0.4661ms)
+✔ 안테나는 도넛 모양: 바로 아래는 같은 거리 옆보다 약하다 (0.3865ms)
+✔ 금속 함 안에 넣으면 15 dB, 장식장 안이면 5 dB 약하다 (0.3965ms)
+✔ 원인별 값을 더하면 받는 세기가 된다 (탐침 막대가 맞는다) (0.7603ms)
+✔ 반사: 콘크리트 벽 가까이에서는 반사가 신호를 보탠다 (0.4739ms)
+✔ 회절: 문 모서리 뒤 그림자 경계에 계단이 없다 (10.3355ms)
+✔ 회절: 2.4 GHz는 5 GHz보다 그림자 경계가 넓고 부드럽다 (13.5658ms)
+✔ 전자레인지를 켜면 2.4 GHz SNR·속도만 떨어지고 세기는 그대로 (2.2476ms)
+✔ 노이즈 바닥: 20 MHz ≈ -94 dBm, 80 MHz ≈ -88 dBm, 혼잡하면 오른다 (0.4692ms)
+✔ 격자: 계단 없이 이어지고, 원인 ID와 SNR도 같이 나온다 (68.5862ms)
+✔ 성능: 10×8 m를 0.3 m는 16 ms, 0.1 m는 150 ms 안에 (971.135ms)
+✔ 좋은 공유기 자리 3곳: -67 dBm 이상 면적이 넓은 순서 (32.3438ms)
+✔ 색: 끊김 없이 이어지고, 제1·제2색약으로 봐도 강약 순서가 구분된다 (4.57ms)
+✔ 집 → 계산 입력: 바깥벽은 철근콘크리트, 안쪽은 콘크리트, 고른 재질이 이기고, 단 문은 벽 구멍이 된다 (26.6302ms)
+✔ 굵은 등고선 글자 자리: 원 모양 등고선 위 한 점 (35.8764ms)
+✔ 속도는 SNR에 따라 끊기지 않고 오른다 (1.4279ms)
+ℹ tests 906
+ℹ suites 0
+ℹ pass 902
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 19167.1575

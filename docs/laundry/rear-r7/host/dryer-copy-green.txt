@@ -1,0 +1,11 @@
+✔ dryer official lower choices do not also claim that there is no stacking candidate (10.4381ms)
+✔ an unstacked washer keeps its genuine empty-candidate message without implying a 15mm layout (5.4392ms)
+✔ a confirmed current stack retains the explicit estimated 15mm disclaimer (2.686ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326.4666

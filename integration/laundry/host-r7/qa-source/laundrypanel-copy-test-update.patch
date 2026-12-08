@@ -1,0 +1,13 @@
+--- a/tests/web/laundrypanel.test.mjs
++++ b/tests/web/laundrypanel.test.mjs
+@@ -18,8 +18,9 @@
+ 
+ test('공식 후보·필요 키트·확인 필요를 표시하고 기존 동일 SKU 배치를 재사용해 미리 본다',async t=>{
+   const h=await open(t);assert.equal(h.calls[0].path,'/api/projects/p/placements/washer/laundry');
+-  assert.match(h.host.innerHTML,/모델 D/);assert.match(h.host.innerHTML,/KIT/);assert.match(h.host.innerHTML,/확인 필요/);assert.match(h.host.innerHTML,/15\s*mm/);assert.match(h.host.innerHTML,/공식 설치 치수.*아니/);
++  assert.match(h.host.innerHTML,/모델 D/);assert.match(h.host.innerHTML,/KIT/);assert.match(h.host.innerHTML,/확인 필요/);assert.doesNotMatch(h.host.innerHTML,/15\s*mm/);
+   assert.doesNotMatch(h.host.innerHTML,/설치 적합/);await h.host.fire('[data-lp-preview]');
++  assert.match(h.host.innerHTML,/15\s*mm/);assert.match(h.host.innerHTML,/공식 설치 치수.*아니/);
+   assert.deepEqual(h.calls.at(-1),{path:'/api/projects/p/laundry-stacks',body:{lower_id:'washer',upper_id:'dryer',kit_sku:'KIT',dry_run:true}});
+   assert.equal(h.scenes.length,1);assert.equal(h.scenes[0].applied,false);assert.ok(h.host.querySelector('[data-lp-apply]'));
+ });

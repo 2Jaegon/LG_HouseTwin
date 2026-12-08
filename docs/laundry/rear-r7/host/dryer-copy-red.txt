@@ -1,0 +1,63 @@
+✖ dryer official lower choices do not also claim that there is no stacking candidate (43.3593ms)
+✖ an unstacked washer keeps its genuine empty-candidate message without implying a 15mm layout (20.4648ms)
+✔ a confirmed current stack retains the explicit estimated 15mm disclaimer (3.7262ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 494.4937
+
+✖ failing tests:
+
+test at tmp\host-r7\current-app\tests\web\laundry-r7-copy.test.mjs:12:1
+✖ dryer official lower choices do not also claim that there is no stacking candidate (43.3593ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /이 모델의 적층 후보가 없어요/. Input:
+  
+  '<section class="laundry-panel" data-laundry-panel aria-label="세탁기·건조기 적층"><h3>세탁기·건조기 적층</h3><div data-laundry-motion></div>\n' +
+    '      <section data-laundry-dryer-choices><h4>이 건조기를 세탁기 위에 둘 수 있나요?</h4><article><p>아래 세탁기 <b>FX25GAR</b> · 필요 키트 <b>WMKITG</b></p><p>공식 조합 호환 확인 · 현장 설치 확인 필요</p><p>이 세탁기를 공간에 먼저 배치한 뒤 선택해 주세요. 제품을 자동으로 추가하거나 교체하지 않아요.</p></article></section>\n' +
+    '      \n' +
+    '      <p class="hint-sm">선택한 건조기 RD20ENER. 아래에 둘 세탁기를 선택하면 공식 직렬 후보를 확인할 수 있어요.</p>\n' +
+    '      \n' +
+    '      <div class="pfl-cards"><p>이 모델의 적층 후보가 없어요. 공식 호환 모델·키트를 확인해 주세요.</p></div>\n' +
+    '      \n' +
+    '      <p class="hint-sm">3D 모델의 15 mm 간격은 공식 설치 치수가 아니에요. 설치 높이·키트·전원·배기·제품 간 공간은 현장 확인이 필요해요.</p>\n' +
+    '      </section>'
+  
+      at TestContext.<anonymous> (file:///C:/Users/aicam/Documents/ChatGPT/3%EC%B0%A8%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/HouseTwin-laundry-upload-r5-20261207/tmp/host-r7/current-app/tests/web/laundry-r7-copy.test.mjs:15:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<section class="laundry-panel" data-laundry-panel aria-label="세탁기·건조기 적층"><h3>세탁기·건조기 적층</h3><div data-laundry-motion></div>\n      <section data-laundry-dryer-choices><h4>이 건조기를 세탁기 위에 둘 수 있나요?</h4><article><p>아래 세탁기 <b>FX25GAR</b> · 필요 키트 <b>WMKITG</b></p><p>공식 조합 호환 확인 · 현장 설치 확인 필요</p><p>이 세탁기를 공간에 먼저 배치한 뒤 선택해 주세요. 제품을 자동으로 추가하거나 교체하지 않아요.</p></article></section>\n      \n      <p class="hint-sm">선택한 건조기 RD20ENER. 아래에 둘 세탁기를 선택하면 공식 직렬 후보를 확인할 수 있어요.</p>\n      \n      <div class="pfl-cards"><p>이 모델의 적층 후보가 없어요. 공식 호환 모델·키트를 확인해 주세요.</p></div>\n      \n      <p class="hint-sm">3D 모델의 15 mm 간격은 공식 설치 치수가 아니에요. 설치 높이·키트·전원·배기·제품 간 공간은 현장 확인이 필요해요.</p>\n      </section>',
+    expected: /이 모델의 적층 후보가 없어요/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tmp\host-r7\current-app\tests\web\laundry-r7-copy.test.mjs:18:1
+✖ an unstacked washer keeps its genuine empty-candidate message without implying a 15mm layout (20.4648ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /15 mm/. Input:
+  
+  '<section class="laundry-panel" data-laundry-panel aria-label="세탁기·건조기 적층"><h3>세탁기·건조기 적층</h3><div data-laundry-motion></div>\n' +
+    '      \n' +
+    '      \n' +
+    '      <p class="hint-sm">선택한 세탁기 FX25GAR. 기존 건조기를 먼저 재사용해요.</p>\n' +
+    '      \n' +
+    '      <div class="pfl-cards"><p>이 모델의 적층 후보가 없어요. 공식 호환 모델·키트를 확인해 주세요.</p></div>\n' +
+    '      \n' +
+    '      <p class="hint-sm">3D 모델의 15 mm 간격은 공식 설치 치수가 아니에요. 설치 높이·키트·전원·배기·제품 간 공간은 현장 확인이 필요해요.</p>\n' +
+    '      </section>'
+  
+      at TestContext.<anonymous> (file:///C:/Users/aicam/Documents/ChatGPT/3%EC%B0%A8%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/HouseTwin-laundry-upload-r5-20261207/tmp/host-r7/current-app/tests/web/laundry-r7-copy.test.mjs:19:83)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<section class="laundry-panel" data-laundry-panel aria-label="세탁기·건조기 적층"><h3>세탁기·건조기 적층</h3><div data-laundry-motion></div>\n      \n      \n      <p class="hint-sm">선택한 세탁기 FX25GAR. 기존 건조기를 먼저 재사용해요.</p>\n      \n      <div class="pfl-cards"><p>이 모델의 적층 후보가 없어요. 공식 호환 모델·키트를 확인해 주세요.</p></div>\n      \n      <p class="hint-sm">3D 모델의 15 mm 간격은 공식 설치 치수가 아니에요. 설치 높이·키트·전원·배기·제품 간 공간은 현장 확인이 필요해요.</p>\n      </section>',
+    expected: /15 mm/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

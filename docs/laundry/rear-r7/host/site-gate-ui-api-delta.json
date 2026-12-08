@@ -1,0 +1,48 @@
+{
+  "previous_manifest_sha256": "ef86fa39ccce6119e2de04163e5d4f197b7c0311a2b3afed0f354a80b59cce9f",
+  "new_manifest_sha256": "22ecff92a68d326cdb9b599cb4464ac42e32db9d6f97b9bd523fdbdb3e7392f3",
+  "changed_existing_payload_files": [
+    {
+      "path": "services/core/core/service_laundry.py",
+      "old_after_sha256": "6a2ea34a0b6c7a7c956c457b5ae6a08da625cb9d66fcbefb86989eadf842ae5d",
+      "after_sha256": "76e3d7847da1625c7a9913df0ebafb09cb0c4c2c71f202bae52da171ef9667d3",
+      "bytes": 20638
+    },
+    {
+      "path": "apps/web/js/laundrypanel.js",
+      "old_after_sha256": "1e5a2429b300d931e7778d218d051da1ab7495860ce4242c0ac7726285687de5",
+      "after_sha256": "17dd3a8910f9c6f629cdb82a581aa426636f76f6169d862272df1edbb0e12075",
+      "bytes": 18568
+    },
+    {
+      "path": "apps/web/js/remodel.js",
+      "old_after_sha256": "b36ceb54176c801903e7fc07ebc00a91aefea6a29e8efb15ec9211d965d4271e",
+      "after_sha256": "796db85317844778e992795b691977b8dea71f6bad25c131130f8b1e0052b596",
+      "bytes": 342320
+    },
+    {
+      "path": "apps/web/sw.js",
+      "old_after_sha256": "53b18ab53a5e5d45d608a93908191f6fd1af9eb8e159871cbc31e9839a61d85e",
+      "after_sha256": "4b3b6836ad853c3f409832d5a40cc432ac0937e4e84178d739ba5a53236f5c14",
+      "bytes": 7467
+    }
+  ],
+  "new_payload_files": [
+    {
+      "path": "services/core/core/service.py",
+      "before_sha256": "9ced8278ae4c7461625fb4924fd26af82a4dba9d878d7d5033971d33962201f2",
+      "after_sha256": "ee3b67df9425a438c106b84b20d1e5d9d355f3a25dc1818ee5c7d6c162886e2e",
+      "bytes": 181227
+    },
+    {
+      "path": "apps/web/js/guide.js",
+      "before_sha256": "f228772b0b4934e165bef50a94e73afb2352a717ec37165977a88dcfa1c2dffd",
+      "after_sha256": "2ccac3f35a34bf1591117f375563a412d1fb80ad011bf28b983820a3a3e37849",
+      "bytes": 4749
+    }
+  ],
+  "unchanged_previous_payload_files": 43,
+  "asset_files_changed_from_v216": 0,
+  "door_motion_or_persistence_code_changed": false,
+  "sw_version": "lgb-shell-v217"
+}

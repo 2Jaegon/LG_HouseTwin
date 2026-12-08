@@ -1,0 +1,12 @@
+✔ actual rig maximum creates a unit slider; integer50 then0 drives that exact door (5.0127ms)
+✔ one-body washer and dryer have two independent controls (0.7655ms)
+✔ late GLB readiness exposes controls without reloading the panel or changing the project (0.5958ms)
+✔ a confirmed stack exposes both existing unit doors without duplicating a product (0.6213ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.0476

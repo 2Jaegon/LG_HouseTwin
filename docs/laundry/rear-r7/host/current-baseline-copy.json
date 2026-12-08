@@ -1,0 +1,15 @@
+{
+  "baseline": "cc272656",
+  "source_files": {
+    "services/core/core/service.py": "9ced8278ae4c7461625fb4924fd26af82a4dba9d878d7d5033971d33962201f2",
+    "services/core/core/service_laundry.py": "566410e41669c14c8cb7bb2f7c6815c9ad41df4add33e17271df0e2f29fe474a",
+    "services/api/api/main.py": "1c486b778b6d4657fc003ee17d98b0a0c610afc6477abc52ca9c2a41cb1dbcfb",
+    "apps/web/js/remodel.js": "f8861e4f2ff4029a5df4ea58794ac3882459f781762017dc188d4cdd76401b5c",
+    "apps/web/js/viewer.js": "2136f4682cbbcedfd56c41effe0222400e60fbfecec1ef91cb80a5be4cf76613",
+    "apps/web/sw.js": "3615bd183098dcfc354f2f4569a66e77419f619eedbb8640710305f1810e5357",
+    "data/catalog/products.json": "c145a4e09088fcc4dc8d760714c465350f7727de0a9bd9707bdc9c17575faf12",
+    "data/catalog/laundry_r6.json": "1d677d715d196b2e45c97a9eb49f737248d0c26191fc78a805e5c4deb8d343f0"
+  },
+  "stable_before_after_copy": true,
+  "original_storage_copied": false
+}

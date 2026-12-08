@@ -1,0 +1,37 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_________ test_host_exposes_the_same_pair_check_for_preview_and_apply _________
+
+    def test_host_exposes_the_same_pair_check_for_preview_and_apply():
+>       assert callable(getattr(Service, 'laundry_stack', None)), '8010 host has no guarded stack operation'
+E       AssertionError: 8010 host has no guarded stack operation
+E       assert False
+E        +  where False = callable(None)
+E        +    where None = getattr(Service, 'laundry_stack', None)
+
+tests\integration\test_host_r7_contract.py:5: AssertionError
+___________ test_host_exposes_pair_options_without_mutating_project ___________
+
+    def test_host_exposes_pair_options_without_mutating_project():
+>       assert callable(getattr(Service, 'laundry_options', None)), '8010 host has no exact-pair options'
+E       AssertionError: 8010 host has no exact-pair options
+E       assert False
+E        +  where False = callable(None)
+E        +    where None = getattr(Service, 'laundry_options', None)
+
+tests\integration\test_host_r7_contract.py:8: AssertionError
+_________ test_host_keeps_connected_elevation_during_generic_rejudge __________
+
+    def test_host_keeps_connected_elevation_during_generic_rejudge():
+>       assert callable(getattr(Service, '_laundry_sync', None)), 'generic host rejudge drops the upper appliance'
+E       AssertionError: generic host rejudge drops the upper appliance
+E       assert False
+E        +  where False = callable(None)
+E        +    where None = getattr(Service, '_laundry_sync', None)
+
+tests\integration\test_host_r7_contract.py:11: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_host_r7_contract.py::test_host_exposes_the_same_pair_check_for_preview_and_apply
+FAILED tests/integration/test_host_r7_contract.py::test_host_exposes_pair_options_without_mutating_project
+FAILED tests/integration/test_host_r7_contract.py::test_host_keeps_connected_elevation_during_generic_rejudge
+3 failed in 4.72s

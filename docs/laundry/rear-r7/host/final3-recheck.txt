@@ -1,0 +1,31 @@
+bringing up nodes...
+bringing up nodes...
+
+..F                                                                      [100%]
+================================== FAILURES ===================================
+_____________________ test_index_lists_exactly_the_lineup _____________________
+[gw10] win32 -- Python 3.13.14 C:\Users\aicam\Documents\Codex\2026-12-07\https-github-com-2jaegon-lg-housetwin-2\work\LG_HouseTwin\.venv\Scripts\python.exe
+
+index = {'_note': '제품 3D 모델 목록. 전달받은 모델 묶음(LG-WEB-DEVELOPER-01)만 쓴다. 색만 다른 모델은 파일 하나를 같이 쓰고 variant로 색을 고른다. tools/catalog/imp...EI3AN-E-8b742d.glb', 'variant': 'BEI3ANBLE.AKOR', 'layout': 'handoff', 'bbox_mm': {'w': 580, 'h': 59, 'd': 520}}, ...}}
+
+    def test_index_lists_exactly_the_lineup(index):
+        assert set(index["models"]) == set(LINEUP) | OWNED_ONLY
+        assert set(LINEUP) == {p["sku"] for p in SHOWN}
+        assert all(p['options'].get('purchase_eligible') == 'false' for p in CATALOG if p['sku'] in OWNED_ONLY)
+        used = {e["file"] for e in index["models"].values()} | {c["file"] for c in companions().values()}
+>       assert {f.name for f in MODELS.glob("*.glb")} == used
+E       AssertionError: assert {'115QNED90-s...84b.glb', ...} == {'115QNED90-s...84b.glb', ...}
+E         
+E         Extra items in the left set:
+E         'RD20WSQR-interactive-ef295f.glb'
+E         'F21VDSKR-interactive-034cb1.glb'
+E         'FX25EAR-interactive-4db2a8.glb'
+E         'RD25GSGR-interactive-12fbf8.glb'
+E         'RD20GNGR-interactive-35e117.glb'...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\integration\test_product_models.py:99: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_product_models.py::test_index_lists_exactly_the_lineup
+1 failed, 2 passed in 6.94s

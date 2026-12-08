@@ -1,0 +1,322 @@
+{
+  "passed": true,
+  "passed_scope": "v218 new height guard10 and112 focused code regressions; scoped v217 full/motion evidence reuse declared; actual v218 editor acceptance and field approval separate",
+  "manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+  "baseline": "cc272656",
+  "payload_files": 49,
+  "updated_unit_assets": 36,
+  "preserved_tower_assets": 20,
+  "code_metadata_files": 13,
+  "code_metadata_after_sha256": {
+    "services/core/core/service_laundry.py": "4bacca0f72be63a47ae625db7cc38cea55882db1da753ba52a023a4cf8a5df15",
+    "services/core/core/laundry_stack.py": "9053607ea4102243502bafce4dd48380ab861e7eafe2a5820b556b36794610ec",
+    "apps/web/js/laundrypanel.js": "17dd3a8910f9c6f629cdb82a581aa426636f76f6169d862272df1edbb0e12075",
+    "services/api/api/main.py": "77f9c7d4b76a924d05977c26c9800aa6b0dccd0932f8efce52ce26bfd800971e",
+    "apps/web/js/viewer.js": "9084bdef537f976f57f9f28727dfaf0664335b070ec26a2c7efe38bedf24d955",
+    "apps/web/js/remodel.js": "796db85317844778e992795b691977b8dea71f6bad25c131130f8b1e0052b596",
+    "apps/web/sw.js": "78e9779a49a09ad1da44a35488d0ce39ee15ed9d84397ee1ef2c66e22a4074bb",
+    "data/catalog/laundry_r6.json": "ec734672512553f325f200c7ca87c0ff1db14b09018b7fa2120b904e0500e73c",
+    "apps/web/models/products/index.json": "ed0249e68f489aa9b6684a375095ea8248152c639942eb38c6263ca1da6e6115",
+    "apps/web/models/products/handoff.json": "2308d8097af90533d38d56bda31fdf8adb28f8af1f803f942b9f4778c250cfd1",
+    "apps/web/js/rigs/parts.js": "61d19b5130d3a78c1e315b85723a3c11047462b0b3eaab324c7fa8d76d00395c",
+    "services/core/core/service.py": "ee3b67df9425a438c106b84b20d1e5d9d355f3a25dc1818ee5c7d6c162886e2e",
+    "apps/web/js/guide.js": "2ccac3f35a34bf1591117f375563a412d1fb80ad011bf28b983820a3a3e37849"
+  },
+  "all_original_python_tests_passed": false,
+  "full_python_before_last_js_changes": {
+    "passed": 5065,
+    "failed": 3,
+    "skipped": 1,
+    "xfailed": 3,
+    "full_original_suite_all_passed": false,
+    "baseline_ab_same_three_checks": {
+      "passed": 3,
+      "failed": 0
+    },
+    "final_targeted_recheck": {
+      "passed": 2,
+      "failed": 1
+    },
+    "resolved_failures": [
+      {
+        "test": "test_simple_layout_from_corrected_mockup",
+        "cause": "New door-save error toast contained generic 확인 필요 phrase prohibited by legacy guide static test",
+        "fix": "Door save error now says 문 상태를 저장하지 못했어요; installation unknown states preserved"
+      },
+      {
+        "test": "test_all_api_urls_go_through_api_base",
+        "cause": "Laundry endpoint prefix was stored as a raw string although all calls used injected core api wrapper",
+        "fix": "Endpoint path now appears directly in requestApi wrapper's ctx.api call; core apiUrl/share-token/auth handling retained"
+      }
+    ],
+    "remaining_expected_failure": {
+      "test": "test_index_lists_exactly_the_lineup",
+      "cause": "Strict directory==current-index test rejects the 36 retired unit GLBs intentionally retained for existing cached project URLs",
+      "existing_test_modified": false,
+      "replacement_scope_verification": "verify_preservation.py",
+      "retired_original_glbs_exact_hash": 36,
+      "unexpected_orphans": 0,
+      "new_current_glbs_exact_hash": 36,
+      "unrelated_index_and_handoff_records_exact": 477,
+      "tower_registry_records_exact": 20
+    },
+    "unexplained_regressions": 0
+  },
+  "final_checks": {
+    "focused_python": {
+      "passed": 48,
+      "failed": 0,
+      "scope": "exact pair guards, unknown and prohibited cases, kit/Bluetooth/procurement separation, unstack, independent door-state persistence"
+    },
+    "real_json_api": {
+      "passed": 2,
+      "failed": 0,
+      "scope": "integer0/50/115/120 and fraction57.5, reject bool/string/nonfinite/out-of-range, metadata-only save without rebuild"
+    },
+    "final_web": {
+      "passed": 902,
+      "failed": 0,
+      "skipped": 4,
+      "total": 906,
+      "test_concurrency": 4,
+      "existing_test_expectation_patch": "qa-source/laundrypanel-copy-test-update.patch",
+      "actual_host_test_files_modified": false
+    },
+    "new_individual_motion_ui": {
+      "red_confirmed": 3,
+      "green_passed": 4,
+      "scope": "actual rig max, unit integer50 then0, onebody2 independent doors, lazy readiness, confirmed stack2 existing IDs"
+    },
+    "apply_and_rollback": {
+      "passed": 4,
+      "failed": 0,
+      "scope": "preflight exact hashes, rollback conflicts, preserve concurrent edits"
+    },
+    "syntax_three_final_js_files": true,
+    "isolated_installed_hashes": {
+      "passed": 49,
+      "failed": 0
+    },
+    "dryer_render_copy": {
+      "red_failures": 2,
+      "red_existing_passed": 1,
+      "green_passed": 3,
+      "green_failed": 0,
+      "scope": "dryer lower choices have no contradictory upper-candidate fallback; no15mm before preview; confirmed current stack retains estimated gap disclaimer"
+    },
+    "web_first_v216_attempt": {
+      "passed": 897,
+      "failed": 2,
+      "skipped": 4,
+      "causes": [
+        "Existing test expected15mm before preview; updated QA-only expectation now asserts absence before and presence after preview",
+        "Unchanged pathfinder timing threshold200ms measured352ms under concurrent system load; all tests pass at concurrency4"
+      ],
+      "unexplained_regressions": 0
+    },
+    "focused_v217_python": {
+      "passed": 102,
+      "failed": 0,
+      "scope": "read-only GET DB unchanged; current/new pose/place; typed purchase/hauni search reason; spatial no-fit; exact pairs/kit; independent door persistence; nonlaundry finder; guide/deploy regression"
+    },
+    "shared_site_unknown_ui": {
+      "red_failed": 3,
+      "green_passed": 3,
+      "scope": "new common-card reason is not softened to fit, intermediate angle despite open=false, current AABB display-only"
+    },
+    "shared_site_unknown_api": {
+      "red_failed": 4,
+      "red_preservation_passed": 1,
+      "green_passed": 6,
+      "scope": "shared review across read/pose/place/typed finder; DB read does not write, no guessed/pin approvals"
+    },
+    "v218_height_guard": {
+      "red_failed": 8,
+      "red_existing_preservation_passed": 2,
+      "green_passed": 10,
+      "focused_regression_passed": 112,
+      "focused_regression_failed": 0,
+      "qa_only_existing_test_expectation_patch": "qa-source/laundry-stack-height-test-update.patch",
+      "scope": "unverified mounting completion height deferred in first _judge and cap; body-height sum not a minimum; proven lower individual height/planar/official order failures and readonly DB preservation retained"
+    }
+  },
+  "metric_unsupported_or_unknown_is_passed": false,
+  "physical_installation_approved": false,
+  "actual_editor_verified_by_this_report": false,
+  "unverified_rear_projection_remains_null": true,
+  "source_geometry_or_front_reverified_by_this_code_report": false,
+  "actual_8010_parent_apply_reported": "v2182 guarded forward files installed and server restarted by parent;49 hashes and original13docs/6files/477 records preserved; editor supplemental acceptance separate",
+  "sw_version": "lgb-shell-v218",
+  "final_copy_delta": {
+    "previous_manifest_sha256": "11ddd60d97e65a53134f74184e12ccbb81f22eef30722c77a06e21cf8742bf28",
+    "files": [
+      "apps/web/js/laundrypanel.js",
+      "apps/web/sw.js"
+    ],
+    "angle_or_persistence_code_changed": false,
+    "non_laundry_or_source_glbs_changed": false
+  },
+  "latest_full_python_v217": {
+    "status": "complete",
+    "passed": 5073,
+    "failed": 1,
+    "skipped": 1,
+    "xfailed": 3,
+    "elapsed_seconds": 679.07,
+    "all_original_tests_passed": false,
+    "failure": "tests/integration/test_product_models.py::test_index_lists_exactly_the_lineup",
+    "cause": "Exactly36 original GLBs intentionally retained for old project/cache URLs; used-file-only static assertion conflicts with preservation requirement",
+    "unexpected_orphans": 0,
+    "unexplained_regressions": 0,
+    "test_modified_to_hide_failure": false,
+    "log": "site-full.txt",
+    "junit": "site-full.xml",
+    "evidence_manifest_sha256": "22ecff92a68d326cdb9b599cb4464ac42e32db9d6f97b9bd523fdbdb3e7392f3"
+  },
+  "site_rule_implementation_scope": {
+    "managed_skus": 56,
+    "shared_reason_code": "laundry_site_unknown",
+    "status": "check",
+    "full_model_site_measurement_engine_implemented": false,
+    "unverified_rules_or_measurements_can_pass": false,
+    "get_project_writes_db": false,
+    "known_no_fit_overridden": false,
+    "api_scopes": [
+      "project GET",
+      "pose_check",
+      "new and moved placement",
+      "zone check_fit/recommend",
+      "typed/zone find used by purchase and hauni"
+    ],
+    "sales_eligibility_changed": false
+  },
+  "final_site_delta": {
+    "previous_manifest_sha256": "ef86fa39ccce6119e2de04163e5d4f197b7c0311a2b3afed0f354a80b59cce9f",
+    "new_manifest_sha256": "22ecff92a68d326cdb9b599cb4464ac42e32db9d6f97b9bd523fdbdb3e7392f3",
+    "changed_existing_payload_files": [
+      {
+        "path": "services/core/core/service_laundry.py",
+        "old_after_sha256": "6a2ea34a0b6c7a7c956c457b5ae6a08da625cb9d66fcbefb86989eadf842ae5d",
+        "after_sha256": "76e3d7847da1625c7a9913df0ebafb09cb0c4c2c71f202bae52da171ef9667d3",
+        "bytes": 20638
+      },
+      {
+        "path": "apps/web/js/laundrypanel.js",
+        "old_after_sha256": "1e5a2429b300d931e7778d218d051da1ab7495860ce4242c0ac7726285687de5",
+        "after_sha256": "17dd3a8910f9c6f629cdb82a581aa426636f76f6169d862272df1edbb0e12075",
+        "bytes": 18568
+      },
+      {
+        "path": "apps/web/js/remodel.js",
+        "old_after_sha256": "b36ceb54176c801903e7fc07ebc00a91aefea6a29e8efb15ec9211d965d4271e",
+        "after_sha256": "796db85317844778e992795b691977b8dea71f6bad25c131130f8b1e0052b596",
+        "bytes": 342320
+      },
+      {
+        "path": "apps/web/sw.js",
+        "old_after_sha256": "53b18ab53a5e5d45d608a93908191f6fd1af9eb8e159871cbc31e9839a61d85e",
+        "after_sha256": "4b3b6836ad853c3f409832d5a40cc432ac0937e4e84178d739ba5a53236f5c14",
+        "bytes": 7467
+      }
+    ],
+    "new_payload_files": [
+      {
+        "path": "services/core/core/service.py",
+        "before_sha256": "9ced8278ae4c7461625fb4924fd26af82a4dba9d878d7d5033971d33962201f2",
+        "after_sha256": "ee3b67df9425a438c106b84b20d1e5d9d355f3a25dc1818ee5c7d6c162886e2e",
+        "bytes": 181227
+      },
+      {
+        "path": "apps/web/js/guide.js",
+        "before_sha256": "f228772b0b4934e165bef50a94e73afb2352a717ec37165977a88dcfa1c2dffd",
+        "after_sha256": "2ccac3f35a34bf1591117f375563a412d1fb80ad011bf28b983820a3a3e37849",
+        "bytes": 4749
+      }
+    ],
+    "unchanged_previous_payload_files": 43,
+    "asset_files_changed_from_v216": 0,
+    "door_motion_or_persistence_code_changed": false,
+    "sw_version": "lgb-shell-v217"
+  },
+  "actual_editor_save_queue_diagnostic": {
+    "status": "harness_budget_and_initial_skip_issue_resolved_without_product_code_change",
+    "source_changed": false,
+    "agent_reported_stage_passed": [
+      "cold initial56 server-to-node restoration",
+      "all56 closed-mid-full-closed",
+      "all20 onebody independent washer and dryer phases",
+      "every PUT200 and response state matches"
+    ],
+    "full_actual_acceptance_complete": false,
+    "remaining_parent_acceptance": [
+      "all56 refresh restoration",
+      "four official stack cases and negative scenarios"
+    ],
+    "observation": "Original batch used90seconds for a sequential queue of up to76 door saves at about2.1sec each. Agent increased request-count-based budget and verified server-aware skips/initial controller restoration. No product save loss reproduced."
+  },
+  "stack_height_boundary_issue": {
+    "status": "resolved_in_v218_guard",
+    "analysis_report": "stack-preview-boundary-analysis.json",
+    "source_changed": false,
+    "actual_host_or_project_changed": false,
+    "case": "FX25GAR+RD20ENER+WMKITG",
+    "body_height_sum_mm": 1980,
+    "mounting_verified": false,
+    "installed_height_mm": null,
+    "preview_gap_mm": 15,
+    "observed_false_hard_blocks_at_measured_heights_mm": [
+      1990,
+      1995,
+      2000,
+      2030
+    ],
+    "preview_top_clearance_threshold_mm": 2045,
+    "existing_protection_insufficient": "unknown/preview=false metadata does not gate check_pose no_fit promotion",
+    "required_fix_scope": "Defer failures dependent on unverified mounting height; retain proven body-sum lower-bound failure and independently proven non-height failures",
+    "resolved_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+    "actual_v218_supplemental_acceptance": "pending_parent",
+    "body_height_sum_used_as_installation_minimum": false
+  },
+  "latest_full_python_v218": {
+    "executed": false,
+    "reason": "Only LaundryMixin._laundry_cap changes; new10 boundary cases and112 focused regression executed; unchanged other function/runtime/GLB evidence explicitly recorded against v217"
+  },
+  "v218_motion_evidence_reuse": "v218-evidence-reuse.json",
+  "v218_delta": {
+    "previous_manifest_sha256": "22ecff92a68d326cdb9b599cb4464ac42e32db9d6f97b9bd523fdbdb3e7392f3",
+    "new_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+    "changed_existing_payload_files": [
+      {
+        "path": "services/core/core/service_laundry.py",
+        "old_after_sha256": "76e3d7847da1625c7a9913df0ebafb09cb0c4c2c71f202bae52da171ef9667d3",
+        "after_sha256": "4bacca0f72be63a47ae625db7cc38cea55882db1da753ba52a023a4cf8a5df15",
+        "bytes": 23164
+      },
+      {
+        "path": "apps/web/sw.js",
+        "old_after_sha256": "4b3b6836ad853c3f409832d5a40cc432ac0937e4e84178d739ba5a53236f5c14",
+        "after_sha256": "78e9779a49a09ad1da44a35488d0ce39ee15ed9d84397ee1ef2c66e22a4074bb",
+        "bytes": 7467
+      }
+    ],
+    "new_payload_files": 0,
+    "unchanged_previous_payload_files": 47,
+    "changed_functions": [
+      "LaundryMixin._laundry_cap"
+    ],
+    "sw_version": "lgb-shell-v218",
+    "body_height_sum_used_as_installation_minimum": false,
+    "actual_host_written": false
+  },
+  "actual_8010_v218_parent_apply": {
+    "reported_passed": true,
+    "manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+    "forward_files": 2,
+    "verified_installed_files": 49,
+    "original_project_documents_preserved": 13,
+    "original_project_files_preserved": 6,
+    "other_model_records_preserved": 477,
+    "server_restart_by_parent": true,
+    "actual_editor_supplemental_acceptance": "running separately: v218 cold56 restore/status, height boundaries, four stacks"
+  }
+}

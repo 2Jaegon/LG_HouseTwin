@@ -1,0 +1,25 @@
+{
+  "previous_manifest_sha256": "ae955bd8988a35be83efaffbb6623838a68c7a7a320234b2eeddccd8a2ce9610",
+  "changed_existing_payload_files": [
+    {
+      "path": "apps/web/js/laundrypanel.js",
+      "old_after_sha256": "24e56b0c78fb8d39ee7b07d67db89aedd092e2d90bb81abc50bcbe720fecc0a6",
+      "after_sha256": "41aff18de14c2c6f0e67b8d2855799c4606df9919ce1598e0a84928a09090a9b",
+      "bytes": 17486
+    },
+    {
+      "path": "apps/web/js/remodel.js",
+      "old_after_sha256": "5a3e1cb93923245b9543dd3b9816a5f2eb30d6914e9027e84a91eccb12819fa5",
+      "after_sha256": "b36ceb54176c801903e7fc07ebc00a91aefea6a29e8efb15ec9211d965d4271e",
+      "bytes": 341487
+    },
+    {
+      "path": "apps/web/sw.js",
+      "old_after_sha256": "09519fe59683ba4c6495cf95d8456b348d1d7aa06e397a74cf792434083a6f27",
+      "after_sha256": "0c01b96a3ffb66e1bc4cb91bdb1e9b36498ceec37dca14537aa228446b60f8fe",
+      "bytes": 7467
+    }
+  ],
+  "new_payload_files": 0,
+  "original_baseline_preserved": "cc272656"
+}

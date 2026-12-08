@@ -1,0 +1,532 @@
+{
+  "source_manifest": "22ecff92a68d326cdb9b599cb4464ac42e32db9d6f97b9bd523fdbdb3e7392f3",
+  "isolated_fixture_only": true,
+  "actual_host_changed": false,
+  "source_changed": false,
+  "body_height_sum_mm": 1980.0,
+  "preview_gap_mm": 15,
+  "upper_catalog_top_clearance_mm": null,
+  "cases": [
+    {
+      "measured_ceiling_mm": 1970,
+      "ok": false,
+      "review_status": "blocked",
+      "compatibility": "confirmed",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null
+      },
+      "preview": {
+        "gap_mm": 15,
+        "confirmed": false
+      },
+      "blocking_checks": [
+        {
+          "code": "ceiling_low",
+          "label": "천장이 낮음",
+          "ref": "w0",
+          "verdict": "no_fit",
+          "status": "blocked"
+        },
+        {
+          "code": "laundry_stack",
+          "label": "적층 호환과 현장 설치 조건을 확인해 주세요",
+          "verdict": "no_fit",
+          "ref": "pl_001",
+          "source": {
+            "status": "check",
+            "compatibility": "confirmed",
+            "can_stack": true,
+            "kit_sku": "WMKITG",
+            "recommended_kit": "WMKITG",
+            "bluetooth": "unverified",
+            "kit_procurement_confirmed": false,
+            "field_installation_approved": false,
+            "checks": [
+              {
+                "code": "laundry_pair",
+                "label": "공식 자료의 정확한 세탁기·건조기 조합이에요",
+                "status": "pass",
+                "source": {
+                  "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+                  "checked_at": "2026-12-08"
+                }
+              },
+              {
+                "code": "laundry_mounting_unknown",
+                "label": "표시용 키트 간격 15 mm는 추정치예요. 실제 장착 높이·정렬·체결 치수는 확인이 필요해요",
+                "status": "check",
+                "source": null
+              },
+              {
+                "code": "laundry_site_unknown",
+                "label": "전문 설치 기사의 바닥 지지·수평, 전원, 급수·배수, 문·필터·정비 공간 확인이 필요해요",
+                "status": "check",
+                "source": {
+                  "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
+                }
+              }
+            ],
+            "source_urls": [
+              "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+              "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
+            ],
+            "mounting": {
+              "offset_m": null,
+              "installed_height_mm": null,
+              "front_alignment_mm": null
+            },
+            "preview": {
+              "gap_mm": 15,
+              "confirmed": false
+            }
+          },
+          "status": "blocked"
+        }
+      ]
+    },
+    {
+      "measured_ceiling_mm": 1980,
+      "ok": false,
+      "review_status": "blocked",
+      "compatibility": "confirmed",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null
+      },
+      "preview": {
+        "gap_mm": 15,
+        "confirmed": false
+      },
+      "blocking_checks": [
+        {
+          "code": "ceiling_low",
+          "label": "천장이 낮음",
+          "ref": "w0",
+          "verdict": "no_fit",
+          "status": "blocked"
+        },
+        {
+          "code": "laundry_stack",
+          "label": "적층 호환과 현장 설치 조건을 확인해 주세요",
+          "verdict": "no_fit",
+          "ref": "pl_001",
+          "source": {
+            "status": "check",
+            "compatibility": "confirmed",
+            "can_stack": true,
+            "kit_sku": "WMKITG",
+            "recommended_kit": "WMKITG",
+            "bluetooth": "unverified",
+            "kit_procurement_confirmed": false,
+            "field_installation_approved": false,
+            "checks": [
+              {
+                "code": "laundry_pair",
+                "label": "공식 자료의 정확한 세탁기·건조기 조합이에요",
+                "status": "pass",
+                "source": {
+                  "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+                  "checked_at": "2026-12-08"
+                }
+              },
+              {
+                "code": "laundry_mounting_unknown",
+                "label": "표시용 키트 간격 15 mm는 추정치예요. 실제 장착 높이·정렬·체결 치수는 확인이 필요해요",
+                "status": "check",
+                "source": null
+              },
+              {
+                "code": "laundry_site_unknown",
+                "label": "전문 설치 기사의 바닥 지지·수평, 전원, 급수·배수, 문·필터·정비 공간 확인이 필요해요",
+                "status": "check",
+                "source": {
+                  "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
+                }
+              }
+            ],
+            "source_urls": [
+              "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+              "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
+            ],
+            "mounting": {
+              "offset_m": null,
+              "installed_height_mm": null,
+              "front_alignment_mm": null
+            },
+            "preview": {
+              "gap_mm": 15,
+              "confirmed": false
+            }
+          },
+          "status": "blocked"
+        }
+      ]
+    },
+    {
+      "measured_ceiling_mm": 1990,
+      "ok": false,
+      "review_status": "blocked",
+      "compatibility": "confirmed",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null
+      },
+      "preview": {
+        "gap_mm": 15,
+        "confirmed": false
+      },
+      "blocking_checks": [
+        {
+          "code": "ceiling_low",
+          "label": "천장이 낮음",
+          "ref": "w0",
+          "verdict": "no_fit",
+          "status": "blocked"
+        },
+        {
+          "code": "laundry_stack",
+          "label": "적층 호환과 현장 설치 조건을 확인해 주세요",
+          "verdict": "no_fit",
+          "ref": "pl_001",
+          "source": {
+            "status": "check",
+            "compatibility": "confirmed",
+            "can_stack": true,
+            "kit_sku": "WMKITG",
+            "recommended_kit": "WMKITG",
+            "bluetooth": "unverified",
+            "kit_procurement_confirmed": false,
+            "field_installation_approved": false,
+            "checks": [
+              {
+                "code": "laundry_pair",
+                "label": "공식 자료의 정확한 세탁기·건조기 조합이에요",
+                "status": "pass",
+                "source": {
+                  "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+                  "checked_at": "2026-12-08"
+                }
+              },
+              {
+                "code": "laundry_mounting_unknown",
+                "label": "표시용 키트 간격 15 mm는 추정치예요. 실제 장착 높이·정렬·체결 치수는 확인이 필요해요",
+                "status": "check",
+                "source": null
+              },
+              {
+                "code": "laundry_site_unknown",
+                "label": "전문 설치 기사의 바닥 지지·수평, 전원, 급수·배수, 문·필터·정비 공간 확인이 필요해요",
+                "status": "check",
+                "source": {
+                  "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
+                }
+              }
+            ],
+            "source_urls": [
+              "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+              "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
+            ],
+            "mounting": {
+              "offset_m": null,
+              "installed_height_mm": null,
+              "front_alignment_mm": null
+            },
+            "preview": {
+              "gap_mm": 15,
+              "confirmed": false
+            }
+          },
+          "status": "blocked"
+        }
+      ]
+    },
+    {
+      "measured_ceiling_mm": 1995,
+      "ok": false,
+      "review_status": "blocked",
+      "compatibility": "confirmed",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null
+      },
+      "preview": {
+        "gap_mm": 15,
+        "confirmed": false
+      },
+      "blocking_checks": [
+        {
+          "code": "ceiling_low",
+          "label": "천장이 낮음",
+          "ref": "w0",
+          "verdict": "no_fit",
+          "source": {
+            "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+            "checked_at": "2026-12-08",
+            "minimum_clearance_mm": 50
+          },
+          "status": "blocked"
+        },
+        {
+          "code": "laundry_stack",
+          "label": "적층 호환과 현장 설치 조건을 확인해 주세요",
+          "verdict": "no_fit",
+          "ref": "pl_001",
+          "source": {
+            "status": "check",
+            "compatibility": "confirmed",
+            "can_stack": true,
+            "kit_sku": "WMKITG",
+            "recommended_kit": "WMKITG",
+            "bluetooth": "unverified",
+            "kit_procurement_confirmed": false,
+            "field_installation_approved": false,
+            "checks": [
+              {
+                "code": "laundry_pair",
+                "label": "공식 자료의 정확한 세탁기·건조기 조합이에요",
+                "status": "pass",
+                "source": {
+                  "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+                  "checked_at": "2026-12-08"
+                }
+              },
+              {
+                "code": "laundry_mounting_unknown",
+                "label": "표시용 키트 간격 15 mm는 추정치예요. 실제 장착 높이·정렬·체결 치수는 확인이 필요해요",
+                "status": "check",
+                "source": null
+              },
+              {
+                "code": "laundry_site_unknown",
+                "label": "전문 설치 기사의 바닥 지지·수평, 전원, 급수·배수, 문·필터·정비 공간 확인이 필요해요",
+                "status": "check",
+                "source": {
+                  "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
+                }
+              }
+            ],
+            "source_urls": [
+              "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+              "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
+            ],
+            "mounting": {
+              "offset_m": null,
+              "installed_height_mm": null,
+              "front_alignment_mm": null
+            },
+            "preview": {
+              "gap_mm": 15,
+              "confirmed": false
+            }
+          },
+          "status": "blocked"
+        }
+      ]
+    },
+    {
+      "measured_ceiling_mm": 2000,
+      "ok": false,
+      "review_status": "blocked",
+      "compatibility": "confirmed",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null
+      },
+      "preview": {
+        "gap_mm": 15,
+        "confirmed": false
+      },
+      "blocking_checks": [
+        {
+          "code": "ceiling_low",
+          "label": "천장이 낮음",
+          "ref": "w0",
+          "verdict": "no_fit",
+          "source": {
+            "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+            "checked_at": "2026-12-08",
+            "minimum_clearance_mm": 50
+          },
+          "status": "blocked"
+        },
+        {
+          "code": "laundry_stack",
+          "label": "적층 호환과 현장 설치 조건을 확인해 주세요",
+          "verdict": "no_fit",
+          "ref": "pl_001",
+          "source": {
+            "status": "check",
+            "compatibility": "confirmed",
+            "can_stack": true,
+            "kit_sku": "WMKITG",
+            "recommended_kit": "WMKITG",
+            "bluetooth": "unverified",
+            "kit_procurement_confirmed": false,
+            "field_installation_approved": false,
+            "checks": [
+              {
+                "code": "laundry_pair",
+                "label": "공식 자료의 정확한 세탁기·건조기 조합이에요",
+                "status": "pass",
+                "source": {
+                  "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+                  "checked_at": "2026-12-08"
+                }
+              },
+              {
+                "code": "laundry_mounting_unknown",
+                "label": "표시용 키트 간격 15 mm는 추정치예요. 실제 장착 높이·정렬·체결 치수는 확인이 필요해요",
+                "status": "check",
+                "source": null
+              },
+              {
+                "code": "laundry_site_unknown",
+                "label": "전문 설치 기사의 바닥 지지·수평, 전원, 급수·배수, 문·필터·정비 공간 확인이 필요해요",
+                "status": "check",
+                "source": {
+                  "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
+                }
+              }
+            ],
+            "source_urls": [
+              "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+              "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
+            ],
+            "mounting": {
+              "offset_m": null,
+              "installed_height_mm": null,
+              "front_alignment_mm": null
+            },
+            "preview": {
+              "gap_mm": 15,
+              "confirmed": false
+            }
+          },
+          "status": "blocked"
+        }
+      ]
+    },
+    {
+      "measured_ceiling_mm": 2030,
+      "ok": false,
+      "review_status": "blocked",
+      "compatibility": "confirmed",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null
+      },
+      "preview": {
+        "gap_mm": 15,
+        "confirmed": false
+      },
+      "blocking_checks": [
+        {
+          "code": "ceiling_low",
+          "label": "천장이 낮음",
+          "ref": "w0",
+          "verdict": "no_fit",
+          "source": {
+            "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+            "checked_at": "2026-12-08",
+            "minimum_clearance_mm": 50
+          },
+          "status": "blocked"
+        },
+        {
+          "code": "laundry_stack",
+          "label": "적층 호환과 현장 설치 조건을 확인해 주세요",
+          "verdict": "no_fit",
+          "ref": "pl_001",
+          "source": {
+            "status": "check",
+            "compatibility": "confirmed",
+            "can_stack": true,
+            "kit_sku": "WMKITG",
+            "recommended_kit": "WMKITG",
+            "bluetooth": "unverified",
+            "kit_procurement_confirmed": false,
+            "field_installation_approved": false,
+            "checks": [
+              {
+                "code": "laundry_pair",
+                "label": "공식 자료의 정확한 세탁기·건조기 조합이에요",
+                "status": "pass",
+                "source": {
+                  "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+                  "checked_at": "2026-12-08"
+                }
+              },
+              {
+                "code": "laundry_mounting_unknown",
+                "label": "표시용 키트 간격 15 mm는 추정치예요. 실제 장착 높이·정렬·체결 치수는 확인이 필요해요",
+                "status": "check",
+                "source": null
+              },
+              {
+                "code": "laundry_site_unknown",
+                "label": "전문 설치 기사의 바닥 지지·수평, 전원, 급수·배수, 문·필터·정비 공간 확인이 필요해요",
+                "status": "check",
+                "source": {
+                  "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
+                }
+              }
+            ],
+            "source_urls": [
+              "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+              "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
+            ],
+            "mounting": {
+              "offset_m": null,
+              "installed_height_mm": null,
+              "front_alignment_mm": null
+            },
+            "preview": {
+              "gap_mm": 15,
+              "confirmed": false
+            }
+          },
+          "status": "blocked"
+        }
+      ]
+    },
+    {
+      "measured_ceiling_mm": 2045,
+      "ok": true,
+      "review_status": "check",
+      "compatibility": "confirmed",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null
+      },
+      "preview": {
+        "gap_mm": 15,
+        "confirmed": false
+      },
+      "blocking_checks": []
+    },
+    {
+      "measured_ceiling_mm": 2060,
+      "ok": true,
+      "review_status": "check",
+      "compatibility": "confirmed",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null
+      },
+      "preview": {
+        "gap_mm": 15,
+        "confirmed": false
+      },
+      "blocking_checks": []
+    }
+  ]
+}

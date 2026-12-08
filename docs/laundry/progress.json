@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
-  "revision": "r6-final56",
-  "status": "all56_models_and_web_delivery_verified_field_values_pending",
+  "revision": "r7-rear",
+  "status": "v218_height_guard_applied_final_editor_acceptance_in_progress",
   "upload_branch": "jiyeonson",
   "operational_deployment": false,
   "merge_performed": false,
@@ -101,23 +101,28 @@
   "new_compatibility_rows_this_batch": 0,
   "last_completed_sku": "WA2525EGP6R.AKOR",
   "current_batch": {
-    "new_completed_skus": 0,
-    "all56_reverified": true,
-    "used_geometry_groups": 17,
-    "new_unique_geometry_groups": 0,
-    "code_tests_passed": 160,
-    "actual_editor": "expansion-60/final/editor/results.json",
-    "existing_editor_regression": "expansion-60/final/editor-regression/results.json",
-    "existing_project_and_appliance_checks": "expansion-60/final/editor-existing",
-    "packages": "expansion-60/final/packages.json",
-    "delivery_verification": "expansion-60/final/package-application.json",
-    "remote_verification": "expansion-60/final/remote-verification.json",
-    "packages_verified": true,
-    "pushed_and_independently_downloaded": true,
-    "verified_payload_commit": "844b462799e2816df60a6fc9384bae7ed72a7fde",
-    "remote_payload_files_verified": 281,
-    "remote_core_inventory_files_verified": 463,
-    "remote_unique_lfs_objects_verified": 304
+    "revision": "r7",
+    "new_skus": 0,
+    "rear_revised_units": 36,
+    "preserved_one_body_skus": 20,
+    "canonical_glbs_revised": 108,
+    "canonical_tower_glbs_preserved": 60,
+    "model_source_and_render_verified": true,
+    "actual_8010_applied_files": 49,
+    "actual_8010_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+    "actual_editor_final_verified": false,
+    "sealed_zip_verified": false,
+    "remote_verified": false,
+    "code_focused_python_passed": 102,
+    "code_full_python_passed": 5073,
+    "code_full_python_known_retention_failures": 1,
+    "code_web_passed": 902,
+    "v217_model_motion_verified_skus": 56,
+    "v217_independent_one_body_models_verified": 20,
+    "v217_official_stacks_verified": 4,
+    "v217_negative_stack_cases_verified": 4,
+    "current_focused_python_passed": 112,
+    "full_python_evidence_revision": "v217"
   },
   "physical_installation_approved": false,
   "installation_unknowns": [
@@ -129,9 +134,21 @@
     "actual_service_delivery_assembly_workspace"
   ],
   "next_actions": [
-    "No unfinished modeling SKU remains in the accepted56.",
-    "Recheck exact current official sales before a later demo.",
-    "Keep unverified physical installation/mechanical values pending; external main-chat integration is outside the verified editor help scope."
+    "Complete actual8010 56-SKU acceptance and4 official modeled stacks",
+    "SealWeb/Sources/QA ZIP and execute delivered apply/rollback",
+    "Normalpush jiyeonson preserving latest unrelated changes; independently downloadGit/LFS",
+    "Keep rear dimensions/materials, kit offsets, full door sweeps and field utilities pending"
   ],
-  "history": "history/r6/progress-after-batch12.json"
+  "history": "history/r6/progress-after-batch12.json",
+  "revision_history": [
+    {
+      "date": "2026-12-08",
+      "revision": "r6-final56",
+      "status": "all56_models_and_web_delivery_verified_field_values_pending",
+      "note": "Previous56-SKU release preserved; R7 adds rear revisions without new SKU."
+    }
+  ],
+  "rear_revised_unit_skus": 36,
+  "rear_revised_native_families": 12,
+  "preserved_one_body_skus": 20
 }

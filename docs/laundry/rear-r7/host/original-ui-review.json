@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "revision": "r7",
+  "host_manifest_sha256": "22ecff92a68d326cdb9b599cb4464ac42e32db9d6f97b9bd523fdbdb3e7392f3",
+  "actual_editor_origin": "http://localhost:8010",
+  "method": "Parent CUA read-only reload and product selection in the user-referenced existing project; accessibility observations",
+  "existing_project_opened_after_v217": true,
+  "existing_two_product_placements_retained": true,
+  "site_unknown_reason_visible_in_generic_installation_card": true,
+  "installation_heading": "현장 확인이 필요해요",
+  "closed_dimensions_label": "닫힘 검사 외형",
+  "unconfirmed_existing_pair_remained_unconfirmed": true,
+  "exact_documented_lower_partners_and_kit_recommendations_visible": true,
+  "contradictory_no_candidates_message_absent": true,
+  "estimated_gap_message_absent_without_stack_preview": true,
+  "door_or_position_or_sku_modified": false,
+  "save_or_order_submitted": false,
+  "customer_project_identifiers_or_capabilities_published": false,
+  "customer_home_screenshot_saved_or_packaged": false,
+  "physical_installation_approved": false,
+  "scope": "One original project was visually reopened read-only. All original stored documents and files are independently hash checked. Synthetic 56-SKU interactive acceptance is separate."
+}

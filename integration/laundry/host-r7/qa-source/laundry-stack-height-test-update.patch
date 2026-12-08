@@ -1,0 +1,32 @@
+--- a/tests/integration/test_laundry_stack_service.py
++++ b/tests/integration/test_laundry_stack_service.py
+@@ -75,7 +75,7 @@
+ 
+ def test_known_ceiling_collision_blocks_apply_without_overriding_unknown_installation(home):
+     svc,pid,_,_,room=home
+-    for wall in room.walls:wall.scanned.height_m=1.8
++    for wall in room.walls:wall.scanned.height_m=.9
+     svc._save_room(pid,room)
+     before=state(svc,pid)
+     result=stack(home)
+@@ -126,14 +126,16 @@
+     assert state(svc,pid)==before
+ 
+ 
+-def test_official_stack_height_clearance_blocks_a_room_that_only_fits_the_closed_bodies(home):
++def test_unverified_complete_stack_height_keeps_2020mm_pending(home):
+     svc,pid,_,_,room=home
+     for wall in room.walls:wall.scanned.height_m=2.02
+     svc._save_room(pid,room)
+     before=state(svc,pid)
+-    result=stack(home)
+-    assert not result['ok'] and state(svc,pid)==before
+-    assert any(check.get('code')=='ceiling_low' for check in result['review']['checks'])
++    result=stack(home,dry_run=True)
++    assert result['ok'] and result['review']['status']=='check' and state(svc,pid)==before
++    upper=next(x for x in result['scene_state']['placements'] if x.get('stack_on'))
++    assert upper['verdict']=='conditional'
++    assert any(r.get('source',{}).get('unverified_stack_height') for r in upper['reasons'])
+ 
+ 
+ def test_official_stack_rear_clearance_is_checked_in_apply_and_generic_rejudge(home):

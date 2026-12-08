@@ -1,0 +1,14 @@
+[
+  {
+    "path": "services/core/core/service.py",
+    "before_sha256": "9ced8278ae4c7461625fb4924fd26af82a4dba9d878d7d5033971d33962201f2",
+    "cc272656_blob_sha256": "8114b21bb44d518e22f5efca7e7f1eef9aa0a17eb3dc5f5787907ddf34c5e3de",
+    "normalized_equal": true
+  },
+  {
+    "path": "apps/web/js/guide.js",
+    "before_sha256": "f228772b0b4934e165bef50a94e73afb2352a717ec37165977a88dcfa1c2dffd",
+    "cc272656_blob_sha256": "fb633f05e73d1929255c1ad2887891a3c1fcaeb731a6f5b05c8d0ba8a84522bc",
+    "normalized_equal": true
+  }
+]

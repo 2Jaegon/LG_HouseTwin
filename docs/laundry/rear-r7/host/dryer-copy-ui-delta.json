@@ -1,0 +1,20 @@
+{
+  "previous_manifest_sha256": "11ddd60d97e65a53134f74184e12ccbb81f22eef30722c77a06e21cf8742bf28",
+  "changed_existing_payload_files": [
+    {
+      "path": "apps/web/js/laundrypanel.js",
+      "old_after_sha256": "41aff18de14c2c6f0e67b8d2855799c4606df9919ce1598e0a84928a09090a9b",
+      "after_sha256": "1e5a2429b300d931e7778d218d051da1ab7495860ce4242c0ac7726285687de5",
+      "bytes": 17726
+    },
+    {
+      "path": "apps/web/sw.js",
+      "old_after_sha256": "0c01b96a3ffb66e1bc4cb91bdb1e9b36498ceec37dca14537aa228446b60f8fe",
+      "after_sha256": "53b18ab53a5e5d45d608a93908191f6fd1af9eb8e159871cbc31e9839a61d85e",
+      "bytes": 7467
+    }
+  ],
+  "new_payload_files": 0,
+  "angle_or_persistence_code_changed": false,
+  "sw_version": "lgb-shell-v216"
+}

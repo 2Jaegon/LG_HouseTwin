@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "manifest_sha256": "ef86fa39ccce6119e2de04163e5d4f197b7c0311a2b3afed0f354a80b59cce9f",
+  "baseline": "cc272656",
+  "payload_files": 47,
+  "canonical_asset_hashes_verified": 56,
+  "host_asset_hashes_verified": 56,
+  "updated_unit_host_assets": 36,
+  "preserved_one_body_host_assets_and_metadata": 20,
+  "rear_evidence_records": 36,
+  "original_project_storage_touched": false,
+  "other_appliance_glb_paths_changed": [],
+  "physical_installation_approved": false,
+  "operational_deployment": false
+}

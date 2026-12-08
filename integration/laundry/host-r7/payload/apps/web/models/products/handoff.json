@@ -1,0 +1,5654 @@
+{
+ "note": "전달받은 모델 묶음(LG-WEB-DEVELOPER-01)에서 가져온 제품. 색은 모델에 들어 있어서 finish 재질이 없다. LG 공식 3D가 아니고 세부 모양과 색은 사진을 보고 맞춘 것이다",
+ "models": {
+  "DUE6BGE": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE6BGE-interactive",
+   "handoff_sku": "DUE6BGE.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-03"
+  },
+  "DUE6GLE": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE6GLE-interactive",
+   "handoff_sku": "DUE6GLE.AKOR",
+   "color": "솔리드그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-03"
+  },
+  "BEI3ANHLE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3AN-E",
+   "handoff_sku": "BEI3ANHLE.AKOR",
+   "color": "화이트(조작부: 미스트 에센스 화이트)",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-web-v01.zip"
+  },
+  "BEI3ANBLE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3AN-E",
+   "handoff_sku": "BEI3ANBLE.AKOR",
+   "color": "화이트(조작부: 미스트 베이지)",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-web-v01.zip"
+  },
+  "BEI3ANPLE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3AN-E",
+   "handoff_sku": "BEI3ANPLE.AKOR",
+   "color": "화이트(조작부: 미스트 핑크)",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-web-v01.zip"
+  },
+  "MLJ39EW": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ39EW",
+   "handoff_sku": "MLJ39EW.CKOR",
+   "color": "미스트 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV03"
+  },
+  "MW23BDI": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW23-mirror",
+   "handoff_sku": "MW23BDI.CKOR",
+   "color": "블랙",
+   "datum": "support_plane_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch02"
+  },
+  "MW23GDI": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW23-mirror",
+   "handoff_sku": "MW23GDI.CKOR",
+   "color": "화이트 외함 · 검정 글라스 전면",
+   "datum": "support_plane_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch02"
+  },
+  "MW23FDI": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW23-mirror",
+   "handoff_sku": "MW23FDI.CKOR",
+   "color": "크리스탈 베이지 외함 · 검정 글라스 전면",
+   "datum": "support_plane_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch02"
+  },
+  "MW23WDI": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW23-window",
+   "handoff_sku": "MW23WDI.CKOR",
+   "color": "화이트",
+   "datum": "support_plane_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch02"
+  },
+  "B053S14": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "B053S14-interactive",
+   "handoff_sku": "B053S14.AKOR",
+   "color": "퓨어",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (web_assets_ready_full_browser_review_blocked)"
+  },
+  "B053W14": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "B053W14-interactive",
+   "handoff_sku": "B053W14.AKOR",
+   "color": "슈퍼화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (web_assets_ready_full_browser_review_blocked)"
+  },
+  "B182W13": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B182-batch03",
+   "handoff_sku": "B182W13.AKOR",
+   "color": "화이트",
+   "datum": "floor_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch03"
+  },
+  "B182DS13": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B182-batch03",
+   "handoff_sku": "B182DS13.AKOR",
+   "color": "다크 그라파이트",
+   "datum": "floor_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch03"
+  },
+  "W0082GLE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "W0082-batch04",
+   "handoff_sku": "W0082GLE.AKOR",
+   "color": "크림 라벤더",
+   "datum": "floor_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch04"
+  },
+  "W0082GBE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "W0082-batch04",
+   "handoff_sku": "W0082GBE.AKOR",
+   "color": "베이지",
+   "datum": "floor_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch04"
+  },
+  "W0082GPE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "W0082-batch04",
+   "handoff_sku": "W0082GPE.AKOR",
+   "color": "핑크",
+   "datum": "floor_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch04"
+  },
+  "W0082GCB": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "W0082-batch04",
+   "handoff_sku": "W0082GCB.AKOR",
+   "color": "클레이 브라운",
+   "datum": "floor_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch04"
+  },
+  "W0082GTB": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "W0082-batch04",
+   "handoff_sku": "W0082GTB.AKOR",
+   "color": "클레이 민트",
+   "datum": "floor_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch04"
+  },
+  "B124W14": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B124W-batch06",
+   "handoff_sku": "B124W14.AKOR",
+   "color": "화이트",
+   "datum": "floor_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch06"
+  },
+  "MW20CDN": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW20-batch06",
+   "handoff_sku": "MW20CDN.CKOR",
+   "color": "블랙",
+   "datum": "support_surface_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch06"
+  },
+  "MW20GDN": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW20-batch06",
+   "handoff_sku": "MW20GDN.CKOR",
+   "color": "화이트",
+   "datum": "support_surface_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch06"
+  },
+  "MW30BDN": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW30-batch06",
+   "handoff_sku": "MW30BDN.CKOR",
+   "color": "블랙",
+   "datum": "support_surface_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch06"
+  },
+  "MW30EDN": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW30-batch06",
+   "handoff_sku": "MW30EDN.CKOR",
+   "color": "화이트",
+   "datum": "support_surface_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch06"
+  },
+  "BEI3HKHLE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3HK-E",
+   "handoff_sku": "BEI3HKHLE.AKOR",
+   "color": "화이트(조작부: 미스트 에센스 화이트)",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip"
+  },
+  "BEI3HKBLE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3HK-E",
+   "handoff_sku": "BEI3HKBLE.AKOR",
+   "color": "화이트(조작부: 미스트 베이지)",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip"
+  },
+  "BEI3HKSLE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3HK-E",
+   "handoff_sku": "BEI3HKSLE.AKOR",
+   "color": "화이트(조작부: 미스트 크림 스카이)",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip"
+  },
+  "MWJ20EDN": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MWJ20-batch07",
+   "handoff_sku": "MWJ20EDN.CKOR",
+   "color": "크리스탈 베이지 / 외관 스킨 베이지",
+   "datum": "support_surface_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch07"
+  },
+  "MWJ23EI": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MWJ23I-batch07",
+   "handoff_sku": "MWJ23EI.CKOR",
+   "color": "크리스탈 베이지 / 외관 미스트 베이지",
+   "datum": "support_surface_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch07"
+  },
+  "MWJ23PI": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MWJ23I-batch07",
+   "handoff_sku": "MWJ23PI.CKOR",
+   "color": "크리스탈 핑크 / 외관 미스트 베이지",
+   "datum": "support_surface_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch07"
+  },
+  "BEI3HRBLE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3QH-E",
+   "handoff_sku": "BEI3HRBLE.AKOR",
+   "color": "블랙",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip"
+  },
+  "BEI3HSBLE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3QH-E",
+   "handoff_sku": "BEI3HSBLE.AKOR",
+   "color": "블랙",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip"
+  },
+  "MWJ25E": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MWJ25-batch08",
+   "handoff_sku": "MWJ25E.CKOR",
+   "color": "크리스탈 베이지 / 외관 스킨 베이지",
+   "datum": "support_surface_bottom_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch08"
+  },
+  "B245W22": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B245-batch09",
+   "handoff_sku": "B245W22.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch09"
+  },
+  "B245DS22": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B245-batch09",
+   "handoff_sku": "B245DS22.AKOR",
+   "color": "다크 그라파이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch09"
+  },
+  "MW25B": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW25-batch09",
+   "handoff_sku": "MW25B.CKOR",
+   "color": "블랙",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch09"
+  },
+  "DUE5BGE": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE5BGE-interactive",
+   "handoff_sku": "DUE5BGE.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-12"
+  },
+  "DUE5BGHE": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE5BGHE-interactive",
+   "handoff_sku": "DUE5BGHE.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-11"
+  },
+  "MW22CA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW22-batch10",
+   "handoff_sku": "MW22CA.CKOR",
+   "color": "블랙",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch10"
+  },
+  "DUE6GLHE": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE6GLHE-interactive",
+   "handoff_sku": "DUE6GLHE.AKOR",
+   "color": "솔리드그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-14"
+  },
+  "B312W31": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B312-batch11",
+   "handoff_sku": "B312W31.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch11"
+  },
+  "B312S31": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B312-batch11",
+   "handoff_sku": "B312S31.AKOR",
+   "color": "퓨어",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch11"
+  },
+  "B312DS31": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B312-batch11",
+   "handoff_sku": "B312DS31.AKOR",
+   "color": "다크 그라파이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch11"
+  },
+  "DUE6BG": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DUE6Legacy-batch12",
+   "handoff_sku": "DUE6BG.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch12"
+  },
+  "B332W34": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B332-batch12",
+   "handoff_sku": "B332W34.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch12"
+  },
+  "B332S34": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B332-batch12",
+   "handoff_sku": "B332S34.AKOR",
+   "color": "퓨어",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "deliverables/color-library-batch12"
+  },
+  "B103S14": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "B103S14-interactive",
+   "handoff_sku": "B103S14.AKOR",
+   "color": "퓨어",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (web_assets_ready_full_browser_review_blocked)"
+  },
+  "B103W14": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B103-batch13",
+   "handoff_sku": "B103W14.AKOR",
+   "color": "슈퍼화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/02-LG-additions-B103"
+  },
+  "B315W11": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B315-batch14",
+   "handoff_sku": "B315W11.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/02-LG-additions-r2"
+  },
+  "B315DS11": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "B315-batch14",
+   "handoff_sku": "B315DS11.AKOR",
+   "color": "다크 그라파이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/02-LG-additions-r2"
+  },
+  "DUE4BGE": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE4BGE-interactive",
+   "handoff_sku": "DUE4BGE.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-01"
+  },
+  "DUE4BGL1E": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE4BGL1E-interactive",
+   "handoff_sku": "DUE4BGL1E.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-01"
+  },
+  "G646GBB031": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "G646GBB031-interactive",
+   "handoff_sku": "G646GBB031.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (G031_web_handoff_complete_with_evidence_gated_physical_limits)"
+  },
+  "G646MEE021": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "G646MEE021-interactive",
+   "handoff_sku": "G646MEE021.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "G646SVV031": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "G646-team-r1",
+   "handoff_sku": "G646SVV031.AKOR",
+   "color": "오브제컬렉션 실버 / 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b22"
+  },
+  "G646GQQ031": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "G646-team-r1",
+   "handoff_sku": "G646GQQ031.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b22"
+  },
+  "Z386GBB281": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386GBB281-interactive",
+   "handoff_sku": "Z386GBB281.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z386MEE221": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z386-team-r1",
+   "handoff_sku": "Z386MEE221.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b22"
+  },
+  "Z386SLL281": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386SLL281-interactive",
+   "handoff_sku": "Z386SLL281.AKOR",
+   "color": "오브제컬렉션 럭스 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z386GQQ281": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z386-team-r1",
+   "handoff_sku": "Z386GQQ281.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b22"
+  },
+  "Z386SVV281": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386SVV281-interactive",
+   "handoff_sku": "Z386SVV281.AKOR",
+   "color": "오브제컬렉션 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "M616GBB0M1": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "M616GBB0M1-interactive",
+   "handoff_sku": "M616GBB0M1.AKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "D646GBB041": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "D646GBB041-interactive",
+   "handoff_sku": "D646GBB041.CKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (D646_web_handoff_complete_with_evidence_gated_physical_limits)"
+  },
+  "Z484GBB172": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z484GBB172-interactive",
+   "handoff_sku": "Z484GBB172.AKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z484GGG172S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z484-team-r1",
+   "handoff_sku": "Z484GGG172S.AKOR",
+   "color": "오브제컬렉션 토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b21"
+  },
+  "Z484GGA172S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z484-team-r1",
+   "handoff_sku": "Z484GGA172S.AKOR",
+   "color": "오브제컬렉션 토프 / 아몬드",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b21"
+  },
+  "Z484GAG172S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z484-team-r1",
+   "handoff_sku": "Z484GAG172S.AKOR",
+   "color": "오브제컬렉션 아몬드 / 토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b21"
+  },
+  "Z484GQQ172S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z484-team-r1",
+   "handoff_sku": "Z484GQQ172S.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b21"
+  },
+  "BEI3QKBLOE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3QK-OE",
+   "handoff_sku": "BEI3QKBLOE.AKOR",
+   "color": "화이트(조작부: 미스트 베이지)",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3QK-OE-web-v01.zip"
+  },
+  "BEI3QKHLOE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3QK-OE",
+   "handoff_sku": "BEI3QKHLOE.AKOR",
+   "color": "화이트(조작부: 미스트 에센스 화이트)",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3QK-OE-web-v01.zip"
+  },
+  "BEF3AMB4E": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEF3AMB4-E",
+   "handoff_sku": "BEF3AMB4E.AKOR",
+   "color": "블랙",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEF3AMB4-E-web-v01.zip"
+  },
+  "BEF3ASMLE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEF3ASML-E",
+   "handoff_sku": "BEF3ASMLE.AKOR",
+   "color": "무광블랙",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEF3ASML-E-web-v01.zip"
+  },
+  "WU523AWB": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BUILTIN-WU523",
+   "handoff_sku": "WU523AWB.AKOR",
+   "color": "솔리드 크림 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip"
+  },
+  "WU523ACB": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BUILTIN-WU523",
+   "handoff_sku": "WU523ACB.AKOR",
+   "color": "솔리드 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip"
+  },
+  "W1213GG": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "W121-reuse-r1",
+   "handoff_sku": "W1213GG.AKOR",
+   "color": "오브제컬렉션 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "W1212GB": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "W121-reuse-r1",
+   "handoff_sku": "W1212GB.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "FX24KNTR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "FX24-reuse-r1",
+   "handoff_sku": "FX24KNTR.AKOR2",
+   "color": "스페이스 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b23"
+  },
+  "FX24ENER": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "FX24-reuse-r1",
+   "handoff_sku": "FX24ENER.AKOR2",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b23"
+  },
+  "FX24GNGR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "FX24-reuse-r1",
+   "handoff_sku": "FX24GNGR.AKOR2",
+   "color": "네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b23"
+  },
+  "FX24WNR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "FX24-reuse-r1",
+   "handoff_sku": "FX24WNR.AKOR2",
+   "color": "릴리 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b23"
+  },
+  "FX24WSR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "FX24-reuse-r1",
+   "handoff_sku": "FX24WSR.AKOR2",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b23"
+  },
+  "SC5GMR80S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5-reuse-r1",
+   "handoff_sku": "SC5GMR80S.AKOR",
+   "color": "블랙틴트미러",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "SC5MBR80S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5-reuse-r1",
+   "handoff_sku": "SC5MBR80S.AKOR",
+   "color": "샌드 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "SC5MSR82A": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5-reuse-r1",
+   "handoff_sku": "SC5MSR82A.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "SS4RHS60E": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SS4R-reuse-r1",
+   "handoff_sku": "SS4RHS60E.AKOR",
+   "color": "에센스 그라파이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "SS4RWS60E": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SS4R-reuse-r1",
+   "handoff_sku": "SS4RWS60E.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "WL21WDU": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "WL21-reuse-r1",
+   "handoff_sku": "WL21WDU.AKOR",
+   "color": "릴리 화이트 / 릴리 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "WL21EGZU": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "WL21-reuse-r1",
+   "handoff_sku": "WL21EGZU.AKOR",
+   "color": "네이처 베이지 / 네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "DUE6EWL2E": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE6EWL2E-interactive",
+   "handoff_sku": "DUE6EWL2E.AKOR",
+   "color": "네이처 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-04"
+  },
+  "Y323MEF": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y323MEF-reuse-r1",
+   "handoff_sku": "Y323MEF.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "Z323MEF": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z323MEF-reuse-r1",
+   "handoff_sku": "Z323MEF.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "X323MEF": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X323MEF-reuse-r1",
+   "handoff_sku": "X323MEF.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "Y324GB7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y324GB7-reuse-r1",
+   "handoff_sku": "Y324GB7.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "X324GB7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X324GB7-reuse-r1",
+   "handoff_sku": "X324GB7.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b21"
+  },
+  "MLJ32ERS": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ32ERS",
+   "handoff_sku": "MLJ32ERS.CKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV02"
+  },
+  "MLJ32MRS": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ32MRS",
+   "handoff_sku": "MLJ32MRS.CKOR",
+   "color": "카밍 클레이 민트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV02"
+  },
+  "MLJ32PRS": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MLJ32ERS-reuse-r1",
+   "handoff_sku": "MLJ32PRS.CKOR",
+   "color": "카밍 핑크 / 블랙",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b20"
+  },
+  "MLJ32HWS": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ32HWS",
+   "handoff_sku": "MLJ32HWS.CKOR",
+   "color": "카밍 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV02"
+  },
+  "MLJ32HRS": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ32HRS",
+   "handoff_sku": "MLJ32HRS.CKOR",
+   "color": "카밍 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV02"
+  },
+  "MLJ39ER": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ39ER",
+   "handoff_sku": "MLJ39ER.CKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV01"
+  },
+  "MLJ39PR": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ39PR",
+   "handoff_sku": "MLJ39PR.CKOR",
+   "color": "카밍 핑크",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV01"
+  },
+  "MLJ39KR": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ39KR",
+   "handoff_sku": "MLJ39KR.CKOR",
+   "color": "카밍 매트 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV01"
+  },
+  "FH25KA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "FH25KA-reuse-r1",
+   "handoff_sku": "FH25KA.AKOR",
+   "color": "스페이스 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "RD20KNTR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD20ENER-824",
+   "handoff_sku": "RD20KNTR.AKOR",
+   "color": "스페이스 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "11d8b42f6aad258be4ff7a9f2f91904d327063bc55569e57a619f859a88f3cf6",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd20kntr?modelId=MD10908833&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/RD20KNTR/web/RD20KNTR-interactive.glb",
+   "r7_contract_sha256": "bb4c9bfe12597f45e249709b5145930e3068002ac35b0f5570f82f78e2bc9623"
+  },
+  "RD21ESER": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD20-Steam-824-r6",
+   "handoff_sku": "RD21ESER.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "92fd8b275789cf7303c4797e7ab3ae48fdac1514fcb06a8fdead32737b4c0337",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/RD21ESER/web/RD21ESER-interactive.glb",
+   "r7_contract_sha256": "8fdf817b3418a3d825638578199a7b4ba6d2729476bfbb39baa5758c015e91ac"
+  },
+  "RD21GSGR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD20-Steam-824-r6",
+   "handoff_sku": "RD21GSGR.AKOR",
+   "color": "네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "5251c00781d60366c8fad02926f85bd08b2b5c468511196bd35729a7d71c60af",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd21gsgr?modelId=MD10908829&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/RD21GSGR/web/RD21GSGR-interactive.glb",
+   "r7_contract_sha256": "5e2d0918301bf653525934001f39806c114b800f23cd8181308b00325b02b9a1"
+  },
+  "OLED65C5ENA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "OLED65C5ENA-reuse-r1",
+   "handoff_sku": "OLED65C5EW.AKRG",
+   "color": "블랙",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "65QNED65BBA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "65QNED65BBS.AKRG",
+   "color": "블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "OLED77B6BNA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "OLED77B6BNA-reuse-r1",
+   "handoff_sku": "OLED77B6BS.AKRG",
+   "color": "블랙",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "27LX6TPGA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "27LX6TPGA-reuse-r1",
+   "handoff_sku": "27LX6TPGA.AKR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "32LX6BPGA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "32LX6BPGA-reuse-r1",
+   "handoff_sku": "32LX6BPGA.AKR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-team-reuse-20261124-r1"
+  },
+  "AS305DWWL": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "PLUS-2T",
+   "handoff_sku": "AS305DWWL.AKOR",
+   "color": "크리미스노우",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip"
+  },
+  "AS356NSMA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "OBJET-M-2T",
+   "handoff_sku": "AS356NSMA.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-OBJET-M-2T-web-v01.zip"
+  },
+  "AS356NGMA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS356NSMA-reuse-r1",
+   "handoff_sku": "AS356NGMA.AKOR",
+   "color": "네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b20"
+  },
+  "AS186HWWL": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "HIT-360",
+   "handoff_sku": "AS186HWWL.AKOR",
+   "color": "화이트 (그릴 : 다크 그레이)",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip"
+  },
+  "HY706RWUAB": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "HY706RWUAB-reuse-r1",
+   "handoff_sku": "HY706RWUAB.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b23"
+  },
+  "HY706RSUAB": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "HY706RWUAB-reuse-r1",
+   "handoff_sku": "HY706RSUAB.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b23"
+  },
+  "DQ235MWGA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DQ235MWGA-reuse-r1",
+   "handoff_sku": "DQ235MWGA.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b20"
+  },
+  "DQ235MEGA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DQ235MWGA-reuse-r1",
+   "handoff_sku": "DQ235MEGA.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b20"
+  },
+  "BEI3AMB4E": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3AMB4-E",
+   "handoff_sku": "BEI3AMB4E.AKOR",
+   "color": "블랙",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3AMB4-E-web-v01.zip"
+  },
+  "BEI3ASB4E": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3A-framed-b19",
+   "handoff_sku": "BEI3ASB4E.AKOR",
+   "color": "세라믹 글라스 · 공식 색상명 미공개",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b19"
+  },
+  "BEI3ASMLE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3ASML-b19",
+   "handoff_sku": "BEI3ASMLE.AKOR",
+   "color": "매트라인 글라스 · 공식 색상명 미공개",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b19"
+  },
+  "BEI3ANHLOE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3AN-O-b20",
+   "handoff_sku": "BEI3ANHLOE.AKOR",
+   "color": "화이트(조작부: 미스트 에센스 화이트)",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b21"
+  },
+  "BEI3ANBLOE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3AN-O-b20",
+   "handoff_sku": "BEI3ANBLOE.AKOR",
+   "color": "화이트(조작부: 미스트 베이지)",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b21"
+  },
+  "BEI3ANPLOE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3AN-O-b20",
+   "handoff_sku": "BEI3ANPLOE.AKOR",
+   "color": "화이트(조작부: 미스트 핑크)",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b21"
+  },
+  "BEI3ANSLOE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3AN-O-b20",
+   "handoff_sku": "BEI3ANSLOE.AKOR",
+   "color": "화이트(조작부: 미스트 크림 스카이)",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b21"
+  },
+  "BEI3AMBLOE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3AMBL-OE",
+   "handoff_sku": "BEI3AMBLOE.AKOR",
+   "color": "블랙",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3AMBL-OE-web-v01.zip"
+  },
+  "BEI3ASB2OE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3ASB2O-b20",
+   "handoff_sku": "BEI3ASB2OE.AKOR",
+   "color": "블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b20"
+  },
+  "BEI3ASS4E": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3ASS4-b22",
+   "handoff_sku": "BEI3ASS4E.AKOR",
+   "color": "크리스탈 코튼 실버",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b22"
+  },
+  "BEI3ASMLOE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3ASML-OE",
+   "handoff_sku": "BEI3ASMLOE.AKOR",
+   "color": "무광블랙",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3ASML-OE-web-v01.zip"
+  },
+  "RD21ENR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "RD21ENR-b23",
+   "handoff_sku": "RD21ENR.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b23"
+  },
+  "BEF3ANHLE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEF3ANHL-E",
+   "handoff_sku": "BEF3ANHLE.AKOR",
+   "color": "화이트(조작부: 미스트 에센스 화이트)",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEF3ANHL-E-web-v01.zip"
+  },
+  "BEF3ANBLE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEF3AN-b23",
+   "handoff_sku": "BEF3ANBLE.AKOR",
+   "color": "화이트(조작부: 미스트 베이지)",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b23"
+  },
+  "BEF3ANPLE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEF3AN-b23",
+   "handoff_sku": "BEF3ANPLE.AKOR",
+   "color": "화이트(조작부: 미스트 핑크)",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b23"
+  },
+  "BEF3ANSLE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEF3AN-b23",
+   "handoff_sku": "BEF3ANSLE.AKOR",
+   "color": "화이트(조작부: 미스트 크림 스카이)",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b23"
+  },
+  "SC5GMR60S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5-60-b24",
+   "handoff_sku": "SC5GMR60S.BKOR",
+   "color": "블랙틴트미러",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b24"
+  },
+  "SC5MBR60S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5-60-b24",
+   "handoff_sku": "SC5MBR60S.BKOR",
+   "color": "샌드 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b24"
+  },
+  "SC5MFR60S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5-60-b24",
+   "handoff_sku": "SC5MFR60S.BKOR",
+   "color": "토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b24"
+  },
+  "SC5MHR60S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5-60-b24",
+   "handoff_sku": "SC5MHR60S.BKOR",
+   "color": "에센스 그라파이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b24"
+  },
+  "AS186HWWA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "HIT-360",
+   "handoff_sku": "AS186HWWA.AKOR",
+   "color": "화이트 (그릴 : 다크 그레이)",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip"
+  },
+  "AS305DWWA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "PLUS-2T",
+   "handoff_sku": "AS305DWWA.AKOR",
+   "color": "크리미스노우",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip"
+  },
+  "BEF3ANHLOE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEF3ANHL-E",
+   "handoff_sku": "BEF3ANHLOE.AKOR",
+   "color": "화이트(조작부: 미스트 에센스 화이트)",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEF3ANHL-E-web-v01.zip"
+  },
+  "BEF3ASMLOE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEF3ASML-E",
+   "handoff_sku": "BEF3ASMLOE.AKOR",
+   "color": "무광블랙",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEF3ASML-E-web-v01.zip"
+  },
+  "DUE6BGL3E": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE6BGL3E-interactive",
+   "handoff_sku": "DUE6BGL3E.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-08"
+  },
+  "DUE6PFL3E": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE6PFL3E-interactive",
+   "handoff_sku": "DUE6PFL3E.AKOR",
+   "color": "네이처 프라임 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-08"
+  },
+  "DQ256MEGA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DQ256-b25",
+   "handoff_sku": "DQ256MEGA.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b25"
+  },
+  "DQ256MWGA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DQ256-b25",
+   "handoff_sku": "DQ256MWGA.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b25"
+  },
+  "AS156HWWC": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "HIT-360",
+   "handoff_sku": "AS156HWWC.AKOR",
+   "color": "화이트 (그릴 : 다크 그레이)",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip"
+  },
+  "AS156HWWL": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "HIT-360",
+   "handoff_sku": "AS156HWWL.AKOR",
+   "color": "화이트 (그릴 : 다크 그레이)",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip"
+  },
+  "BEI3QEBLOE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3QH-E",
+   "handoff_sku": "BEI3QEBLOE.AKOR",
+   "color": "블랙",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip"
+  },
+  "BEI3QMBLOE": {
+   "package_id": "HouseTwin-LG-Induction-v01",
+   "family_id": "BEI3QH-E",
+   "handoff_sku": "BEI3QMBLOE.AKOR",
+   "color": "블랙",
+   "datum": "countertop_contact_plane_center",
+   "y0_mm": -55,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip"
+  },
+  "FX23ENER": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "FX23-b26",
+   "handoff_sku": "FX23ENER.AKOR2",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b26-r1"
+  },
+  "FX23GNGR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-FX25",
+   "handoff_sku": "FX23GNGR.AKOR2",
+   "color": "네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "af1ba81d61c573a2a8b748f56c0872ae17257b6656feace563f7937f288b9824",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/fx23gngr?modelId=MD10732841&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/FX23GNGR/web/FX23GNGR-interactive.glb",
+   "r7_contract_sha256": "c36dfb3c9f7b44d82eff737b532ef54e1bdcd077f68be951e87ba42b754a7ccb"
+  },
+  "FX23WNAR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-FX25",
+   "handoff_sku": "FX23WNAR.AKOR2",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "341cedfb082dfb2f5d20ee2af4170334d0a0d4f9128ca32e263636aab4399478",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/fx23wnar?modelId=MD10732840&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/FX23WNAR/web/FX23WNAR-interactive.glb",
+   "r7_contract_sha256": "aec75ce5286a4c6b1fe7e5e9bc1108557c311f0a38bd94781bb2163f0a895a42"
+  },
+  "RD20ENER": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD20ENER-824",
+   "handoff_sku": "RD20ENER.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "3eeb4fae157b2e2b6c5e49c6a1f5ab11b8af0d84e66e051a264c39be29dea281",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd20ener?modelId=MD10908830&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb",
+   "r7_contract_sha256": "202bd12755734463343c86c3ec33f9874b4c8a1003d9b797c0da7c0ce369adc8"
+  },
+  "RD20GNGR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD20ENER-824",
+   "handoff_sku": "RD20GNGR.AKOR",
+   "color": "네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "f07f7e5aa435e0e858ed37699a54c6befd581e587d9d3901c051179ffe7837e4",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/RD20GNGR/web/RD20GNGR-interactive.glb",
+   "r7_contract_sha256": "0f3766adb949b3d03748ad95fd08fcbb2164348e88d3711992fe3d9c640113e9"
+  },
+  "RD20WNR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD20ENER-824",
+   "handoff_sku": "RD20WNR.AKOR",
+   "color": "릴리 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "80a9e9a8e8db076ea29cf8863b98980578e6e52eb363d6b4b56665dd107db01a",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd20wnr?modelId=MD10908835&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/RD20WNR/web/RD20WNR-interactive.glb",
+   "r7_contract_sha256": "9b12d6a1c7c6761bfd15a32eeea0af2067c6cc49d4a660e0dda6fa1cb67bc23f"
+  },
+  "DQ154MWGA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DQ154-185-214-b26",
+   "handoff_sku": "DQ154MWGA.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b26-r1"
+  },
+  "DQ214MWGA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DQ154-185-214-b26",
+   "handoff_sku": "DQ214MWGA.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b26-r1"
+  },
+  "BEI3CSQE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3CSQE-b26",
+   "handoff_sku": "BEI3CSQE.AKOR",
+   "color": "크리스탈 코튼 실버",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b26-r1"
+  },
+  "BEI3QRBLE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3QRBLE-b26",
+   "handoff_sku": "BEI3QRBLE.AKOR",
+   "color": "블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b26-r1"
+  },
+  "FX25ENR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "FX25-b27",
+   "handoff_sku": "FX25ENR.AKOR2",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b27"
+  },
+  "FX25GNR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "FX25-b27",
+   "handoff_sku": "FX25GNR.AKOR2",
+   "color": "네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b27"
+  },
+  "FX25WSQR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "FX25-b27",
+   "handoff_sku": "FX25WSQR.AKOR2",
+   "color": "릴리 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b27"
+  },
+  "FX25EAR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-FX25",
+   "handoff_sku": "FX25EAR.AKOR2",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "cfc67873ac22846f179afb4d16cae5941a3196c4c274e0a0495b38eadb6f74db",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb",
+   "r7_contract_sha256": "9c55c4dead6ca02f9fed514947308d5a1789e679fefcc353176b82dd2333dc11"
+  },
+  "FX25GAR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-FX25",
+   "handoff_sku": "FX25GAR.AKOR2",
+   "color": "네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "c6181f2a8ca950321aa91417a913b71c6a8d6046a57a1fb7640c108858416b72",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/fx25gar-akor2",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb",
+   "r7_contract_sha256": "09ecc5cd2387ac47d928e22ed27c4b470117defad42d5230e68a49f93ff86cb1"
+  },
+  "SC5GMR4ES": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5-R4-b27",
+   "handoff_sku": "SC5GMR4ES.AKOR",
+   "color": "블랙틴트미러",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b27"
+  },
+  "SC5MBR4ES": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5-R4-b27",
+   "handoff_sku": "SC5MBR4ES.AKOR",
+   "color": "샌드 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b27"
+  },
+  "SC5MBR42S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5-R4-b27",
+   "handoff_sku": "SC5MBR42S.AKOR",
+   "color": "샌드 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b27"
+  },
+  "SC5MRR42S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5-R4-b27",
+   "handoff_sku": "SC5MRR42S.AKOR",
+   "color": "클레이 브라운",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b27"
+  },
+  "OLED77B6SNA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "OLED77B6S-b27",
+   "handoff_sku": "OLED77B6SS.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b27"
+  },
+  "OLED55B6BNA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "OLED55B6-b28",
+   "handoff_sku": "OLED55B6BS.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b28"
+  },
+  "OLED55B6ENA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "OLED55B6-b28",
+   "handoff_sku": "OLED55B6ES.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b28"
+  },
+  "OLED55B6KNA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "OLED55B6-b28",
+   "handoff_sku": "OLED55B6KS.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b28"
+  },
+  "OLED65B6BNA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "OLED65B6-b28",
+   "handoff_sku": "OLED65B6BS.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b28"
+  },
+  "OLED65B6ENA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "OLED65B6-b28",
+   "handoff_sku": "OLED65B6ES.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b28"
+  },
+  "OLED65B6SNA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "OLED65B6-b28",
+   "handoff_sku": "OLED65B6SS.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b28"
+  },
+  "SC5MSR40S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5MSR40S-b28",
+   "handoff_sku": "SC5MSR40S.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b28"
+  },
+  "SC5MSR42CS": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5MSR42CS-b28",
+   "handoff_sku": "SC5MSR42CS.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b28"
+  },
+  "SC5MSR42S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "SC5MSR42S-b28",
+   "handoff_sku": "SC5MSR42S.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b28"
+  },
+  "65QNED65BNA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "QNED65B6-b28",
+   "handoff_sku": "65QNED65BNS.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b28"
+  },
+  "55QNED65BEA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "QNED55B6-b28",
+   "handoff_sku": "55QNED65BES.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b28"
+  },
+  "75QNED65BBA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "QNED75-65B-b29",
+   "handoff_sku": "75QNED65BBS.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b29"
+  },
+  "75QNED65BNA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "QNED75-65B-b29",
+   "handoff_sku": "75QNED65BNS.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b29"
+  },
+  "85QNED65BBA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "QNED85-65B-b29",
+   "handoff_sku": "85QNED65BBS.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b29"
+  },
+  "85QNED65BNA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "QNED85-65B-b29",
+   "handoff_sku": "85QNED65BNS.AKRG",
+   "color": "공식 색상명 미공개",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b29"
+  },
+  "DUE6BGL1E": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE6BGL1E-interactive",
+   "handoff_sku": "DUE6BGL1E.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-06"
+  },
+  "DUE6BGL2E": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE6BGL2E-interactive",
+   "handoff_sku": "DUE6BGL2E.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-04"
+  },
+  "DQ205PEGA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DQ205-b30",
+   "handoff_sku": "DQ205PEGA.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b30"
+  },
+  "DQ205PSVA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DQ205-b30",
+   "handoff_sku": "DQ205PSVA.AKOR",
+   "color": "실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b30"
+  },
+  "AS185DWWD": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS185-195-b30",
+   "handoff_sku": "AS185DWWD.AKOR",
+   "color": "크리미스노우",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b30"
+  },
+  "AS195DWWA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "PLUS-1T",
+   "handoff_sku": "AS195DWWA.AKOR",
+   "color": "크리미스노우",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-PLUS-1T-web-v01.zip"
+  },
+  "DUE1BGL1E": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE1BGL1E-interactive",
+   "handoff_sku": "DUE1BGL1E.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-02"
+  },
+  "DUE1BGLE": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE1BGLE-interactive",
+   "handoff_sku": "DUE1BGLE.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-02"
+  },
+  "DUE5BGL1E": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE5BGL1E-interactive",
+   "handoff_sku": "DUE5BGL1E.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-07"
+  },
+  "DUE5BGL2E": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE5BGL2E-interactive",
+   "handoff_sku": "DUE5BGL2E.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-09"
+  },
+  "DUE5MBL2E": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE5MBL2E-interactive",
+   "handoff_sku": "DUE5MBL2E.AKOR",
+   "color": "네이처 맨해튼 미드나잇",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-09"
+  },
+  "DUE6BGLE": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUE6BGLE-interactive",
+   "handoff_sku": "DUE6BGLE.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-13"
+  },
+  "AS235DWSA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "PLUS-2T",
+   "handoff_sku": "AS235DWSA.AKOR",
+   "color": "크리미스노우",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip"
+  },
+  "AS285DWWA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS235-285-b31",
+   "handoff_sku": "AS285DWWA.AKOR",
+   "color": "크리미스노우",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b31"
+  },
+  "AS285DWWC": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS235-285-b31",
+   "handoff_sku": "AS285DWWC.AKOR",
+   "color": "크리미스노우",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b31"
+  },
+  "AS285DWWD": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS235-285-b31",
+   "handoff_sku": "AS285DWWD.AKOR",
+   "color": "크리미스노우",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b31"
+  },
+  "AS185LGAA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "WALLFIT-S",
+   "handoff_sku": "AS185LGAA.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 560,
+     "h": 540,
+     "d": 180
+    },
+    "model_bbox_mm": {
+     "w": 560,
+     "h": 624,
+     "d": 180
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 84,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as185lgaa",
+    "source_checked_at": "2026-12-07",
+    "raw_sha256": "64616eb0d8fa8af8974704818e33376a6e9295e107363989a307a1abfdc12c7b",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "세로 슬랫 커버 (사진 m01)"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 84, D 0. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/air-purifier/as185lgaa",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 560,
+     "h": 540,
+     "d": 180
+    },
+    "model_bbox_mm": {
+     "w": 560,
+     "h": 624,
+     "d": 180
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 84,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as185lgaa",
+    "raw_sha256": "64616eb0d8fa8af8974704818e33376a6e9295e107363989a307a1abfdc12c7b"
+   }
+  },
+  "AS186LSAA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "WALLFIT-S",
+   "handoff_sku": "AS186LSAA.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 560,
+     "h": 540,
+     "d": 180
+    },
+    "model_bbox_mm": {
+     "w": 560,
+     "h": 624,
+     "d": 180
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 84,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as186lsaa",
+    "source_checked_at": "2026-12-07",
+    "raw_sha256": "2303f086348258260aac13b07168f8b0da1de798b05fa5cbe6bfbaba2655db22",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "갤러리 사진 일부/전부가 다른 모델 폴더(md10698828)에 있음. 제품 페이지가 그렇게 연결함",
+     "네모 타공 커버 (사진 f01)"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 84, D 0. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/air-purifier/as186lsaa",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 560,
+     "h": 540,
+     "d": 180
+    },
+    "model_bbox_mm": {
+     "w": 560,
+     "h": 624,
+     "d": 180
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 84,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as186lsaa",
+    "raw_sha256": "2303f086348258260aac13b07168f8b0da1de798b05fa5cbe6bfbaba2655db22"
+   }
+  },
+  "AS206NSHA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "OBJET-M5-1T",
+   "handoff_sku": "AS206NSHA.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-OBJET-M5-1T-web-v01.zip"
+  },
+  "AS356NSLL": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "OBJET-M-2T",
+   "handoff_sku": "AS356NSLL.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-OBJET-M-2T-web-v01.zip"
+  },
+  "HY505RWLAH": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "HY505-b32",
+   "handoff_sku": "HY505RWLAH.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b32"
+  },
+  "DFE5BGE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DFE5-b33",
+   "handoff_sku": "DFE5BGE.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b33"
+  },
+  "DFE6BGE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DFE6-b33",
+   "handoff_sku": "DFE6BGE.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b33"
+  },
+  "DFE6BGHE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DFE6-b33",
+   "handoff_sku": "DFE6BGHE.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b33"
+  },
+  "DUB61TBE": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DUB61TBE-interactive",
+   "handoff_sku": "DUB61TBE.AKOR",
+   "color": "스테인리스",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-10"
+  },
+  "DEE6BGE": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DEE6BGE-interactive",
+   "handoff_sku": "DEE6BGE.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-05"
+  },
+  "BEY3GS2E": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEY-GS2-b34",
+   "handoff_sku": "BEY3GS2E.AKOR",
+   "color": "블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -50,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b34"
+  },
+  "BEY3GSU1E": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEY-Frame-b34",
+   "handoff_sku": "BEY3GSU1E.AKOR",
+   "color": "블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -50,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b34"
+  },
+  "BEY3MSE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEY-Frame-b34",
+   "handoff_sku": "BEY3MSE.AKOR",
+   "color": "블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -50,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b34"
+  },
+  "BEY3SRBLE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEY-Plain-b34",
+   "handoff_sku": "BEY3SRBLE.AKOR",
+   "color": "블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -50,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b34"
+  },
+  "HEI1V9E": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "HEI1-b34",
+   "handoff_sku": "HEI1V9E.CKOR",
+   "color": "블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b34"
+  },
+  "ML39BW": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "ML39BW",
+   "handoff_sku": "ML39BW.CKOR",
+   "color": "블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV04"
+  },
+  "MLJ39EWO": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ39EWO",
+   "handoff_sku": "MLJ39EWO.CKOR",
+   "color": "미스트 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV03"
+  },
+  "MLJ39WW": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ39WW",
+   "handoff_sku": "MLJ39WW.CKOR",
+   "color": "미스트 크림 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV03"
+  },
+  "MLJ28ERN": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MLJ28-b34",
+   "handoff_sku": "MLJ28ERN.DKOR",
+   "color": "미스트 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b34"
+  },
+  "MLJ39HW": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ39HW",
+   "handoff_sku": "MLJ39HW.CKOR",
+   "color": "카밍 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV01"
+  },
+  "MLJ32EWSO": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ32EWSO",
+   "handoff_sku": "MLJ32EWSO.CKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV02"
+  },
+  "MW23BPI": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW23-b34",
+   "handoff_sku": "MW23BPI.CKOR",
+   "color": "블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b34"
+  },
+  "MWE25HD": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MWE25-b34",
+   "handoff_sku": "MWE25HD.CKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b34"
+  },
+  "D646GBB021": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D646-b35",
+   "handoff_sku": "D646GBB021.CKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+  },
+  "D646GBB091": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D646-b35",
+   "handoff_sku": "D646GBB091.CKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+  },
+  "D646MEE021": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "D646MEE021-interactive",
+   "handoff_sku": "D646MEE021.CKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "D646SLL041": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "D646SLL041-interactive",
+   "handoff_sku": "D646SLL041.CKOR",
+   "color": "오브제컬렉션 럭스 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "D646SLL091": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D646-b35",
+   "handoff_sku": "D646SLL091.CKOR",
+   "color": "오브제컬렉션 럭스 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+  },
+  "Z386GBB221": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386GBB221-interactive",
+   "handoff_sku": "Z386GBB221.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z386GQQ261": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386GQQ261-interactive",
+   "handoff_sku": "Z386GQQ261.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z386MEE241": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386MEE241-interactive",
+   "handoff_sku": "Z386MEE241.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z386MQQ221": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386MQQ221-interactive",
+   "handoff_sku": "Z386MQQ221.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z386SLL261": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386SLL261-interactive",
+   "handoff_sku": "Z386SLL261.AKOR",
+   "color": "오브제컬렉션 럭스 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z386SVV261": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386SVV261-interactive",
+   "handoff_sku": "Z386SVV261.AKOR",
+   "color": "오브제컬렉션 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z484GBB123": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z484-b35",
+   "handoff_sku": "Z484GBB123.AKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+  },
+  "Z484GBB152": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z484-b35",
+   "handoff_sku": "Z484GBB152.AKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+  },
+  "Z484GBB173": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z484GBB173-interactive",
+   "handoff_sku": "Z484GBB173.AKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z484GQQ123S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z484-b35",
+   "handoff_sku": "Z484GQQ123S.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+  },
+  "Z484SVV123S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z484-b35",
+   "handoff_sku": "Z484SVV123S.AKOR",
+   "color": "오브제컬렉션 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+  },
+  "G646GBB021": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "G646GBB021-interactive",
+   "handoff_sku": "G646GBB021.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "G646GBB032": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "G646-b36",
+   "handoff_sku": "G646GBB032.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b36"
+  },
+  "G646GBB071": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "G646-b36",
+   "handoff_sku": "G646GBB071.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b36"
+  },
+  "G646GBB081": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "G646-b36",
+   "handoff_sku": "G646GBB081.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b36"
+  },
+  "G646GBB091": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "G646-b36",
+   "handoff_sku": "G646GBB091.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b36"
+  },
+  "G646MEE032": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "G646-b36",
+   "handoff_sku": "G646MEE032.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b36"
+  },
+  "G646SLL031": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "G646-b36",
+   "handoff_sku": "G646SLL031.AKOR",
+   "color": "오브제컬렉션 럭스 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b36"
+  },
+  "G646SLL091": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "G646-b36",
+   "handoff_sku": "G646SLL091.AKOR",
+   "color": "오브제컬렉션 럭스 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b36"
+  },
+  "G646SVV091": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "G646-b36",
+   "handoff_sku": "G646SVV091.AKOR",
+   "color": "오브제컬렉션 실버 / 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b36"
+  },
+  "G646GBB341": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "G646GBB341-interactive",
+   "handoff_sku": "G646GBB341.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (web_handoff_accepted_with_documented_limits)"
+  },
+  "M516GBB012S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M516-b36",
+   "handoff_sku": "M516GBB012S.CKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b36"
+  },
+  "M516MQQ012S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M516-b36",
+   "handoff_sku": "M516MQQ012S.CKOR",
+   "color": "오브제컬렉션 에센스 화이트 / 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b36"
+  },
+  "M516SVV012S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M516-b36",
+   "handoff_sku": "M516SVV012S.CKOR",
+   "color": "오브제컬렉션 실버 / 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b36"
+  },
+  "Z495GBB212": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z495-b37",
+   "handoff_sku": "Z495GBB212.AKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b37"
+  },
+  "Z495GBB261": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z495GBB261-interactive",
+   "handoff_sku": "Z495GBB261.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z495GBB271": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z495GBB271-interactive",
+   "handoff_sku": "Z495GBB271.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z495GQQ251": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z495-b37",
+   "handoff_sku": "Z495GQQ251.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b37"
+  },
+  "Z495MQQ212": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z495-b37",
+   "handoff_sku": "Z495MQQ212.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b37"
+  },
+  "Z495MQQ261": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z495-b37",
+   "handoff_sku": "Z495MQQ261.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b37"
+  },
+  "Z495SVV271": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z495-b37",
+   "handoff_sku": "Z495SVV271.AKOR",
+   "color": "오브제컬렉션 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b37"
+  },
+  "Z330MEEF11": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z330MEEF11-interactive",
+   "handoff_sku": "Z330MEEF11.AKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z330MQQF21": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z330-b38",
+   "handoff_sku": "Z330MQQF21.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b38"
+  },
+  "Z330MRRF21": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z330-b38",
+   "handoff_sku": "Z330MRRF21.AKOR",
+   "color": "오브제컬렉션 크림 그레이 / 크림 그레이",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b38"
+  },
+  "Z334SGS171": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z334-b39",
+   "handoff_sku": "Z334SGS171.AKOR",
+   "color": "오브제컬렉션 그린 / 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b39"
+  },
+  "Z509MEEF33": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z509-b39",
+   "handoff_sku": "Z509MEEF33.AKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b39"
+  },
+  "Z509MHHF23": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z509-b39",
+   "handoff_sku": "Z509MHHF23.AKOR",
+   "color": "오브제컬렉션 크림 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b39"
+  },
+  "Z509MPSF13": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z509-b39",
+   "handoff_sku": "Z509MPSF13.AKOR",
+   "color": "프라임 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b39"
+  },
+  "X321GB3S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X321-b40",
+   "handoff_sku": "X321GB3S.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b40",
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+  },
+  "X321MB3S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X321-b40",
+   "handoff_sku": "X321MB3S.AKOR",
+   "color": "오브제컬렉션 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b40",
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+  },
+  "X321SG3S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X321-b40",
+   "handoff_sku": "X321SG3S.AKOR",
+   "color": "오브제컬렉션 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b40",
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+  },
+  "Y321GB3S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y321-b40",
+   "handoff_sku": "Y321GB3S.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b40",
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+  },
+  "Y321MW3S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y321-b40",
+   "handoff_sku": "Y321MW3S.AKOR",
+   "color": "오브제컬렉션 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b40",
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+  },
+  "Y321SS3S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y321-b40",
+   "handoff_sku": "Y321SS3S.AKOR",
+   "color": "오브제컬렉션 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b40",
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+  },
+  "Z321GC3CS": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z321-b40",
+   "handoff_sku": "Z321GC3CS.AKOR",
+   "color": "오브제컬렉션 클레이 브라운",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b40",
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+  },
+  "Z321SG3CS": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z321-b40",
+   "handoff_sku": "Z321SG3CS.AKOR",
+   "color": "오브제컬렉션 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b40",
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+  },
+  "X324GB3": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X324-b41",
+   "handoff_sku": "X324GB3.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b41"
+  },
+  "Y324GB3": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y324-b41",
+   "handoff_sku": "Y324GB3.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b41"
+  },
+  "Z324GB7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z324-b41",
+   "handoff_sku": "Z324GB7.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b41"
+  },
+  "X326GB3": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X326-b41",
+   "handoff_sku": "X326GB3.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b41"
+  },
+  "X326GB7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X326-b41",
+   "handoff_sku": "X326GB7.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b41"
+  },
+  "Y326GB3": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y326-b41",
+   "handoff_sku": "Y326GB3.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b41"
+  },
+  "Y326GB7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y326-b41",
+   "handoff_sku": "Y326GB7.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b41"
+  },
+  "Z326GB3": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z326-b41",
+   "handoff_sku": "Z326GB3.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b41"
+  },
+  "Z326GB7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z326-b41",
+   "handoff_sku": "Z326GB7.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261124-b41"
+  },
+  "X326GG3": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X326-b41",
+   "handoff_sku": "X326GG3.AKOR",
+   "color": "오브제컬렉션 토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b42"
+  },
+  "X326GG7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X326-b41",
+   "handoff_sku": "X326GG7.AKOR",
+   "color": "오브제컬렉션 토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b42"
+  },
+  "X326GQ3": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X326-b41",
+   "handoff_sku": "X326GQ3.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b42"
+  },
+  "X326GQ7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X326-b41",
+   "handoff_sku": "X326GQ7.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b42"
+  },
+  "Y326GG3": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y326-b41",
+   "handoff_sku": "Y326GG3.AKOR",
+   "color": "오브제컬렉션 토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b42"
+  },
+  "Y326GG7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y326-b41",
+   "handoff_sku": "Y326GG7.AKOR",
+   "color": "오브제컬렉션 토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b42"
+  },
+  "Y326GQ3": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y326-b41",
+   "handoff_sku": "Y326GQ3.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b42"
+  },
+  "Y326GQ7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y326-b41",
+   "handoff_sku": "Y326GQ7.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b42"
+  },
+  "Z326GG3": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z326-b41",
+   "handoff_sku": "Z326GG3.AKOR",
+   "color": "오브제컬렉션 토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b42"
+  },
+  "Z326GG7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z326-b41",
+   "handoff_sku": "Z326GG7.AKOR",
+   "color": "오브제컬렉션 토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b42"
+  },
+  "Z326GQ3": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z326-b41",
+   "handoff_sku": "Z326GQ3.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b42"
+  },
+  "Z326GQ7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z326-b41",
+   "handoff_sku": "Z326GQ7.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b42"
+  },
+  "X324GB5": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "X324-b41",
+   "handoff_sku": "X324GB5.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b43"
+  },
+  "Y324GB5": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Y324-b41",
+   "handoff_sku": "Y324GB5.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b43"
+  },
+  "Z324GB5": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "Z324-b41",
+   "handoff_sku": "Z324GB5.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b43"
+  },
+  "D215MEE13": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D215-b44",
+   "handoff_sku": "D215MEE13.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b44"
+  },
+  "D215MHH13": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D215-b44",
+   "handoff_sku": "D215MHH13.AKOR",
+   "color": "오브제컬렉션 크림 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b44"
+  },
+  "D265MEE22": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D265-b44",
+   "handoff_sku": "D265MEE22.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b44"
+  },
+  "D312MBE31": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D312-b44",
+   "handoff_sku": "D312MBE31.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b44"
+  },
+  "D315MHH31": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D315-b44",
+   "handoff_sku": "D315MHH31.AKOR",
+   "color": "오브제컬렉션 크림 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b44"
+  },
+  "D315MPS31": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D315-b44",
+   "handoff_sku": "D315MPS31.AKOR",
+   "color": "프라임 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b44"
+  },
+  "D332MBE34": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D332-b44",
+   "handoff_sku": "D332MBE34.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b44"
+  },
+  "D463MEE33": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D463-b45",
+   "handoff_sku": "D463MEE33.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b45"
+  },
+  "D463MHH33": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D463-b45",
+   "handoff_sku": "D463MHH33.AKOR",
+   "color": "오브제컬렉션 크림 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b45"
+  },
+  "D463MRR33": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D463-b45",
+   "handoff_sku": "D463MRR33.AKOR",
+   "color": "오브제컬렉션 크림 그레이",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b45"
+  },
+  "D502MEE33": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D502-33-b45",
+   "handoff_sku": "D502MEE33.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b45"
+  },
+  "D502MEE53": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D502-53-b45",
+   "handoff_sku": "D502MEE53.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b45"
+  },
+  "D604MEE33": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D604-33-b45",
+   "handoff_sku": "D604MEE33.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b45"
+  },
+  "D604MPS33": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D604-33-b45",
+   "handoff_sku": "D604MPS33.AKOR",
+   "color": "프라임 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b45"
+  },
+  "D604MQQ33": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D604-33-b45",
+   "handoff_sku": "D604MQQ33.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b45"
+  },
+  "D604MEE52": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D604-52-b45",
+   "handoff_sku": "D604MEE52.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b45"
+  },
+  "D604MPS52": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D604-52-b45",
+   "handoff_sku": "D604MPS52.AKOR",
+   "color": "프라임 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b45"
+  },
+  "D604MQQ52": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "D604-52-b45",
+   "handoff_sku": "D604MQQ52.AKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b45"
+  },
+  "DF165ME": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DF165-b46",
+   "handoff_sku": "DF165ME.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b46"
+  },
+  "DF165MH": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DF165-b46",
+   "handoff_sku": "DF165MH.AKOR",
+   "color": "오브제컬렉션 크림 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b46"
+  },
+  "DL195ME": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DL195-b46",
+   "handoff_sku": "DL195ME.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b46"
+  },
+  "DL195MH": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DL195-b46",
+   "handoff_sku": "DL195MH.AKOR",
+   "color": "오브제컬렉션 크림 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b46"
+  },
+  "DEE6EWE": {
+   "package_id": "LG-dishwashers-21-web-20261203",
+   "family_id": "DEE6EWE-interactive",
+   "handoff_sku": "DEE6EWE.AKOR",
+   "color": "네이처 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-dishwashers-21-web-20261203 DW-05"
+  },
+  "DUE2BGE": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DUE2-b46",
+   "handoff_sku": "DUE2BGE.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b46"
+  },
+  "DQ134MWEC": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DQ134-b47",
+   "handoff_sku": "DQ134MWEC.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b47"
+  },
+  "MW23BD": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW23Mirror-b48",
+   "handoff_sku": "MW23BD.CKOR",
+   "color": "블랙 / 도어 블랙",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b48"
+  },
+  "MW23GD": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW23Mirror-b48",
+   "handoff_sku": "MW23GD.CKOR",
+   "color": "화이트 / 도어 블랙",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b48"
+  },
+  "MW23BP": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW23Window-b48",
+   "handoff_sku": "MW23BP.CKOR",
+   "color": "블랙 / 도어 블랙",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b48"
+  },
+  "MW23WD": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW23Window-b48",
+   "handoff_sku": "MW23WD.CKOR",
+   "color": "화이트 / 도어 화이트",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b48"
+  },
+  "MW23FD": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "MW23FD-b48",
+   "handoff_sku": "MW23FD.CKOR",
+   "color": "미스트 베이지 / 도어 미스트 베이지",
+   "datum": "support_surface_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b48"
+  },
+  "M301S31": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M301-b49",
+   "handoff_sku": "M301S31.AKOR",
+   "color": "샤인",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b49"
+  },
+  "M336DS123": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M336-b49",
+   "handoff_sku": "M336DS123.AKOR",
+   "color": "다크 그라파이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b49"
+  },
+  "M336MB122": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M336-b49",
+   "handoff_sku": "M336MB122.AKOR",
+   "color": "몽블랑 네이처",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b49"
+  },
+  "M344MB14": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M344-b49",
+   "handoff_sku": "M344MB14.AKOR",
+   "color": "몽블랑 네이처",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b49"
+  },
+  "M451MC53": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M451-b49",
+   "handoff_sku": "M451MC53.AKOR",
+   "color": "오브제컬렉션 맨해튼 미드나잇",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b49"
+  },
+  "M451PS53": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M451-b49",
+   "handoff_sku": "M451PS53.AKOR",
+   "color": "프라임 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b49"
+  },
+  "M516GAG012S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M516-b36",
+   "handoff_sku": "M516GAG012S.CKOR",
+   "color": "오브제컬렉션 아몬드 / 토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b50"
+  },
+  "M516GCB012S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M516-b36",
+   "handoff_sku": "M516GCB012S.CKOR",
+   "color": "오브제컬렉션 클레이 브라운 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b50"
+  },
+  "M516GGA012S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M516-b36",
+   "handoff_sku": "M516GGA012S.CKOR",
+   "color": "오브제컬렉션 토프 / 아몬드",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b50"
+  },
+  "M516GGG012S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M516-b36",
+   "handoff_sku": "M516GGG012S.CKOR",
+   "color": "오브제컬렉션 토프 / 토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b50"
+  },
+  "M516GQQ012S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M516-b36",
+   "handoff_sku": "M516GQQ012S.CKOR",
+   "color": "오브제컬렉션 에센스 화이트 / 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b50"
+  },
+  "M516MNQ012S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M516-b36",
+   "handoff_sku": "M516MNQ012S.CKOR",
+   "color": "오브제컬렉션 네이비 / 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b50"
+  },
+  "M516MRQ012S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M516-b36",
+   "handoff_sku": "M516MRQ012S.CKOR",
+   "color": "오브제컬렉션 크림 그레이 / 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b50"
+  },
+  "M516SGS012S": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "M516-b36",
+   "handoff_sku": "M516SGS012S.CKOR",
+   "color": "오브제컬렉션 그린 / 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b50"
+  },
+  "AS206NGHA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS206-b32",
+   "handoff_sku": "AS206NGHA.AKOR",
+   "color": "네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b52"
+  },
+  "AS356NSHH": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS356-LL-b32",
+   "handoff_sku": "AS356NSHH.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b52"
+  },
+  "DQ205PBBC": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "DQ205-b30",
+   "handoff_sku": "DQ205PBBC.AKOR",
+   "color": "블루",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b52"
+  },
+  "AS105GWJC": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AERO-HIT",
+   "handoff_sku": "AS105GWJC.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-AERO-HIT-web-v01.zip"
+  },
+  "AS155GWDL": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AERO-BOOSTER",
+   "handoff_sku": "AS155GWDL.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-AERO-BOOSTER-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 240,
+     "h": 997,
+     "d": 240
+    },
+    "model_bbox_mm": {
+     "w": 266,
+     "h": 997,
+     "d": 265.96
+    },
+    "delta_mm": {
+     "w": 26,
+     "h": 0,
+     "d": 25.96
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as155gwdl",
+    "source_checked_at": "2026-12-07",
+    "raw_sha256": "b5f350633074868d0a915458d72994ffc408ea63eda714e9957e2abb81d0fd83",
+    "review_status": "model_envelope_difference",
+    "model_notes": []
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 26, H 0, D 25.96. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/air-purifier/as155gwdl",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 240,
+     "h": 997,
+     "d": 240
+    },
+    "model_bbox_mm": {
+     "w": 266,
+     "h": 997,
+     "d": 265.96
+    },
+    "delta_mm": {
+     "w": 26,
+     "h": 0,
+     "d": 25.96
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as155gwdl",
+    "raw_sha256": "b5f350633074868d0a915458d72994ffc408ea63eda714e9957e2abb81d0fd83"
+   }
+  },
+  "AS076MWHC": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AERO-MINI",
+   "handoff_sku": "AS076MWHC.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-AERO-MINI-web-v01.zip"
+  },
+  "AS405BWRP": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS405-b56",
+   "handoff_sku": "AS405BWRP.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b56"
+  },
+  "AS405BWRR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS405-b56",
+   "handoff_sku": "AS405BWRR.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b56"
+  },
+  "AS520HA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS5-Air-b57",
+   "handoff_sku": "AS520HA.CKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center_reference_only",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b57"
+  },
+  "AS520WA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS5-Air-b57",
+   "handoff_sku": "AS520WA.CKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center_reference_only",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b57"
+  },
+  "AS527WA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS5-Air-b57",
+   "handoff_sku": "AS527WA.CKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center_reference_only",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b57"
+  },
+  "AS720WA": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "AS720-b57",
+   "handoff_sku": "AS720WA.CKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center_reference_only",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b57"
+  },
+  "TR10MV4": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "TR10-13-b58",
+   "handoff_sku": "TR10MV4.AKOR2",
+   "color": "미드 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b58"
+  },
+  "TR10WV4": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "TR10-13-b58",
+   "handoff_sku": "TR10WV4.AKOR2",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b58"
+  },
+  "TR13MV4": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "TR10-13-b58",
+   "handoff_sku": "TR13MV4.AKOR2",
+   "color": "미드 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b58"
+  },
+  "TR13WV4": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "TR10-13-b58",
+   "handoff_sku": "TR13WV4.AKOR2",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b58"
+  },
+  "TR15DV5": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "TR15-16-b58",
+   "handoff_sku": "TR15DV5.AKOR",
+   "color": "미드 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b62"
+  },
+  "TR15MV5": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "TR15-16-b58",
+   "handoff_sku": "TR15MV5.AKOR",
+   "color": "미드프리실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b62"
+  },
+  "TR15WV5": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "TR15-16-b58",
+   "handoff_sku": "TR15WV5.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b62"
+  },
+  "TR16DV6": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "TR15-16-b58",
+   "handoff_sku": "TR16DV6.AKOR",
+   "color": "미드프리실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b62"
+  },
+  "TR16MV6": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "TR15-16-b58",
+   "handoff_sku": "TR16MV6.AKOR",
+   "color": "미드 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b62"
+  },
+  "TR16WV6": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "TR15-16-b58",
+   "handoff_sku": "TR16WV6.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b62"
+  },
+  "T18DX7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T18-b59",
+   "handoff_sku": "T18DX7.AKOR",
+   "color": "미드프리실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b59"
+  },
+  "T18MX7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T18-b59",
+   "handoff_sku": "T18MX7.AKOR",
+   "color": "미드 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b59"
+  },
+  "T18MX7A": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T18-b59",
+   "handoff_sku": "T18MX7A.AKOR",
+   "color": "미드 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b59"
+  },
+  "T19DX7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T19-X-b60",
+   "handoff_sku": "T19DX7.AKOR",
+   "color": "미드프리실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b60"
+  },
+  "T19DX8": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T19-X-b60",
+   "handoff_sku": "T19DX8.AKOR",
+   "color": "미드프리실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b60"
+  },
+  "T19MX7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T19-X-b60",
+   "handoff_sku": "T19MX7.AKOR",
+   "color": "미드 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b60"
+  },
+  "T19MX7A": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T19-X-b60",
+   "handoff_sku": "T19MX7A.AKOR",
+   "color": "미드 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b60"
+  },
+  "T19MX8A": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T19-X-b60",
+   "handoff_sku": "T19MX8A.AKOR",
+   "color": "미드 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b60"
+  },
+  "T19OZ0": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T19-OZ-b60",
+   "handoff_sku": "T19OZ0.AKOR",
+   "color": "오닉스 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CORRECTION-20261125-b60-oz-r2"
+  },
+  "T21MX9A": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T21-25-X-b61",
+   "handoff_sku": "T21MX9A.AKOR",
+   "color": "미드 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b61"
+  },
+  "T23PX9": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T21-25-X-b61",
+   "handoff_sku": "T23PX9.AKOR",
+   "color": "플래티늄 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b61"
+  },
+  "T23PX9A": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T21-25-X-b61",
+   "handoff_sku": "T23PX9A.AKOR",
+   "color": "플래티넘 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b61"
+  },
+  "T25PX9A": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T21-25-X-b61",
+   "handoff_sku": "T25PX9A.AKOR",
+   "color": "플래티늄 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b61"
+  },
+  "T21GZ9": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T21-22-Z9-b61",
+   "handoff_sku": "T21GZ9.AKOR",
+   "color": "에센스 그라파이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b61"
+  },
+  "T25OZ0": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T25-OZ0-b61",
+   "handoff_sku": "T25OZ0.AKOR",
+   "color": "오닉스 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b61"
+  },
+  "T18PZ7": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "T18PZ7-b62",
+   "handoff_sku": "T18PZ7.AKOR",
+   "color": "플래티넘 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b62"
+  },
+  "F17CTPR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "F17-TPR-b63",
+   "handoff_sku": "F17CTPR.AKOR1",
+   "color": "글로우 에센스 화이트(유광)",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b63"
+  },
+  "F17HTPR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "F17-TPR-b63",
+   "handoff_sku": "F17HTPR.AKOR1",
+   "color": "에센스 그라파이트(무광)",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b63"
+  },
+  "F17ITPR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "F17-TPR-b63",
+   "handoff_sku": "F17ITPR.AKOR1",
+   "color": "네이처 에센스 화이트(무광)",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b63"
+  },
+  "F17NTPR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-F17-650-780-r6",
+   "handoff_sku": "F17NTPR.AKOR1",
+   "color": "네이처 에센스 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "193c917c75a0e79fd5cefc700da8155d8e1e259e65a8e3f89fd496087dc2a100",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/f17ntpr?modelId=MD10732863&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/F17NTPR/web/F17NTPR-interactive.glb",
+   "r7_contract_sha256": "27c0645fec5d9a67f9d2973caaeebd0cf3265ea4618c94f54095cb1334ebdb1b"
+  },
+  "F19WDLPR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "F19-21-D-glass-b63",
+   "handoff_sku": "F19WDLPR.AKOR2",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b63"
+  },
+  "F21VDSKR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-F21-Traditional-770-r6",
+   "handoff_sku": "F21VDSKR.AKOR2",
+   "color": "스테인리스 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "c40ff1f4c2244dd6817e0081120860ad22720318fede4b7ef55b7cf6cae00a74",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/f21vdskr?modelId=MD10732857&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/F21VDSKR/web/F21VDSKR-interactive.glb",
+   "r7_contract_sha256": "cade78a81d02de0543131f4a8bc771ce5593a2579d857f146eb8679c3d8331fa"
+  },
+  "F21WDLPR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "F19-21-D-glass-b63",
+   "handoff_sku": "F21WDLPR.AKOR2",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b63"
+  },
+  "F19WDWPR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-F19-WhiteDoor-770-r6",
+   "handoff_sku": "F19WDWPR.AKOR2",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "1a5ed5b1e2e1d27ecf2b89354ad3bbd7d798ced6e5a1435e8bf8183f94514acf",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/f19wdwpr?modelId=MD10732861&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/F19WDWPR/web/F19WDWPR-interactive.glb",
+   "r7_contract_sha256": "ed073e56926f5c734b89253e15281fd0a39de62ee782eff9066ac0529702c645"
+  },
+  "F24VDLPR": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "F24-D-glass-b64",
+   "handoff_sku": "F24VDLPR.AKOR2",
+   "color": "스테인리스 실버",
+   "datum": null,
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b64"
+  },
+  "F24VDSPR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-F24-Traditional-830-r6",
+   "handoff_sku": "F24VDSPR.AKOR2",
+   "color": "스테인리스 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "7388a78329fa2fb5e137c834f4a372bea23b4beae5181288b6e600b885628b08",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/f24vdspr?modelId=MD10732853&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/F24VDSPR/web/F24VDSPR-interactive.glb",
+   "r7_contract_sha256": "f58917574a96afb0b4cab0708a3e65a0dd52f7a0860c8d17a5b1d37dabd8febb"
+  },
+  "F24WDLPR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-F24-Traditional-830-r6",
+   "handoff_sku": "F24WDLPR.AKOR2",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "67617557db606fde1bc26d2850d5fffb8fef8934c93b08e862c841ac31efe881",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/F24WDLPR/web/F24WDLPR-interactive.glb",
+   "r7_contract_sha256": "3d0e6a9b8b29c9bafce2d211a0cb42a5cbb5e31210b53db9f6c9f8f01ee4f1e3"
+  },
+  "F24WDWPR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-F24-Traditional-830-r6",
+   "handoff_sku": "F24WDWPR.AKOR2",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "e003bb25cf1d8bb93242821bf0ce34ee6b28345ba92c45ad3ed15a8a1fe2603a",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/f24wdwpr?modelId=MD10732856&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/F24WDWPR/web/F24WDWPR-interactive.glb",
+   "r7_contract_sha256": "a7618d09fe448260a9f9593efb20d834d9210c19b06566b0cb064506db12582c"
+  },
+  "WU823AS": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BUILTIN-DUAL-WU9X3",
+   "handoff_sku": "WU823AS.AKOR",
+   "color": "실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip"
+  },
+  "WU923ACB": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BUILTIN-DUAL-WU9X3",
+   "handoff_sku": "WU923ACB.AKOR",
+   "color": "솔리드 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip"
+  },
+  "WU923AS": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BUILTIN-DUAL-WU9X3",
+   "handoff_sku": "WU923AS.AKOR",
+   "color": "실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip"
+  },
+  "WU923AWB": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "WU-dual-body-b66",
+   "handoff_sku": "WU923AWB.AKOR",
+   "color": "솔리드 크림 화이트",
+   "datum": "support_surface_bottom_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b66"
+  },
+  "BEI3AMB4": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3AMB4-b67",
+   "handoff_sku": "BEI3AMB4.AKOR",
+   "color": "블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b67"
+  },
+  "BEF3AMB4": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEF3AMB4-b67",
+   "handoff_sku": "BEF3AMB4.AKOR",
+   "color": "블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b67"
+  },
+  "BEI3ASML": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3ASML-b67",
+   "handoff_sku": "BEI3ASML.AKOR",
+   "color": "무광블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b67"
+  },
+  "BEI3ANBL": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3AN-b68",
+   "handoff_sku": "BEI3ANBL.AKOR1",
+   "color": "화이트(조작부: 미스트 베이지)",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b68"
+  },
+  "BEI3ANHLO": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEI3AN-b68",
+   "handoff_sku": "BEI3ANHLO.AKOR1",
+   "color": "화이트(조작부: 미스트 에센스 화이트)",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b68"
+  },
+  "BEF3ANPL": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEF3ANPL-b68",
+   "handoff_sku": "BEF3ANPL.AKOR1",
+   "color": "화이트(조작부: 미스트 핑크)",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b68"
+  },
+  "BEF3MQ1": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEF3MQ1-b69",
+   "handoff_sku": "BEF3MQ1.AKOR",
+   "color": "블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -55,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b69"
+  },
+  "BEF3WBQT": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEF3WBQT-b70",
+   "handoff_sku": "BEF3WBQT.AKOR",
+   "color": "화이트(조작부: 미스트 베이지)",
+   "datum": "countertop_surface_center",
+   "y0_mm": -53,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b70"
+  },
+  "BEY3GS2": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEY3GS2-b70",
+   "handoff_sku": "BEY3GS2.AKOR1",
+   "color": "블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -50,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b70"
+  },
+  "BEY3MS": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEY3MS-b70",
+   "handoff_sku": "BEY3MS.AKOR1",
+   "color": "블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -50,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b70"
+  },
+  "BEY3SRBL": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "BEY3SRBL-b70",
+   "handoff_sku": "BEY3SRBL.AKOR",
+   "color": "블랙",
+   "datum": "countertop_surface_center",
+   "y0_mm": -50,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b70"
+  },
+  "HW300BBB": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "HW300-b71",
+   "handoff_sku": "HW300BBB.AKOR",
+   "color": "라이트 블루",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b71"
+  },
+  "HW300DBL": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "HW300-b71",
+   "handoff_sku": "HW300DBL.AKOR",
+   "color": "라임",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b71"
+  },
+  "HW500DAS": {
+   "package_id": "LG-WEB-DEVELOPER-01",
+   "family_id": "HW500-b71",
+   "handoff_sku": "HW500DAS.AKOR1",
+   "color": "라이트 블루",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "handoffs/LG-CONTINUATION-20261125-b71"
+  },
+  "M876GBB582": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "M876GBB582-interactive",
+   "handoff_sku": "M876GBB582.AKOR",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (web_handoff_ready_with_documented_limits)"
+  },
+  "P606GBB092": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "P606GBB092-interactive",
+   "handoff_sku": "P606GBB092.CKOR",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (web_assets_ready_full_browser_review_blocked)"
+  },
+  "A202S": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "A202S-interactive",
+   "handoff_sku": "A202S.AKOR",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (web_assets_ready_full_browser_review_blocked)"
+  },
+  "A202W": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "A202W-interactive",
+   "handoff_sku": "A202W.AKOR",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (web_assets_ready_full_browser_review_blocked)"
+  },
+  "T876MEE1H1": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "T876MEE1H1-interactive",
+   "handoff_sku": "T876MEE1H1.CKOR",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (T876_web_handoff_evidence_gated_review_complete)"
+  },
+  "H876GBB111": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "H876GBB111-interactive",
+   "handoff_sku": "H876GBB111.CKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "Q405MEE131": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "Q405MEE131-interactive",
+   "handoff_sku": "Q405MEE131.AKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "S836MDS002": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "S836MDS002-interactive",
+   "handoff_sku": "S836MDS002.CKOR",
+   "color": "다크 그라파이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "T876MEE012": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "T876MEE012-interactive",
+   "handoff_sku": "T876MEE012.CKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "T876MQQ1H1": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "T876MQQ1H1-interactive",
+   "handoff_sku": "T876MQQ1H1.CKOR",
+   "color": "오브제컬렉션 에센스화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "H876GBB011": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "H876GBB011-interactive",
+   "handoff_sku": "H876GBB011.CKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "Q405MEE133": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "Q405MEE133-interactive",
+   "handoff_sku": "Q405MEE133.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "S834MEE111": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "S834MEE111-interactive",
+   "handoff_sku": "S834MEE111.CKOR",
+   "color": "오브제컬렉션 베이지 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "M876GBB231": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "M876GBB231-interactive",
+   "handoff_sku": "M876GBB231.AKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "S836MEE022": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "S836MEE022-interactive",
+   "handoff_sku": "S836MEE022.CKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "T873MEE111": {
+   "package_id": "LG-fridges-all-handoff-20261202",
+   "family_id": "T873MEE111-interactive",
+   "handoff_sku": "T873MEE111.CKOR",
+   "color": "오브제컬렉션 베이지 / 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "K135LW123": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "K135LW123-interactive",
+   "handoff_sku": "K135LW123.AKOR",
+   "color": "린넨 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "K220S111": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "K220S111-interactive",
+   "handoff_sku": "K220S111.AKOR",
+   "color": "퓨어",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "K225MB131": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "K225MB131-interactive",
+   "handoff_sku": "K225MB131.AKOR",
+   "color": "몽블랑 네이처",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z135MEE123": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z135MEE123-interactive",
+   "handoff_sku": "Z135MEE123.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z225MEE151": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z225MEE151-interactive",
+   "handoff_sku": "Z225MEE151.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z490MPSF11": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z490MPSF11-interactive",
+   "handoff_sku": "Z490MPSF11.AKOR",
+   "color": "프라임 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "MLJ32PWSO": {
+   "package_id": "LG-ovens-20-web-20261203-r2",
+   "family_id": "MLJ32PWSO",
+   "handoff_sku": "MLJ32PWSO.CKOR",
+   "color": "카밍 핑크",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-ovens-20-web-20261203-r2 OV02"
+  },
+  "FG24EN": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-FG24EN",
+   "handoff_sku": "FG24EN.AKOR2",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "39b3f238e682f313f7b6e167a11bd52295e0b4950d897e75713121a51a1459c9",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "preserved_existing",
+   "raw_asset_origin": "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb",
+   "r7_contract_sha256": "ba0d2f0375a75b20dffaa91d02817d2ab1ba008a3e82e5ed0d5ae5d0b4da1a32"
+  },
+  "115QNED90BS": {
+   "package_id": "HouseTwin-LG-TV-115QNED90-web-v01",
+   "family_id": "115QNED90",
+   "handoff_sku": "115QNED90BS.AKRQ",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-115QNED90-web-v01.zip"
+  },
+  "115QNED90BW": {
+   "package_id": "HouseTwin-LG-TV-115QNED90-web-v01",
+   "family_id": "115QNED90",
+   "handoff_sku": "115QNED90BW.AKRQ",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-115QNED90-web-v01.zip"
+  },
+  "32LB650BENA": {
+   "package_id": "HouseTwin-LG-TV-32LB650-web-v01",
+   "family_id": "32LB650",
+   "handoff_sku": "32LB650BES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-32LB650-web-v01.zip"
+  },
+  "86MRGB83BEA": {
+   "package_id": "HouseTwin-LG-TV-86MRGB83-web-v01",
+   "family_id": "86MRGB83",
+   "handoff_sku": "86MRGB83BES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-86MRGB83-web-v01.zip"
+  },
+  "86MRGB83BEW": {
+   "package_id": "HouseTwin-LG-TV-86MRGB83-web-v01",
+   "family_id": "86MRGB83",
+   "handoff_sku": "86MRGB83BEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-86MRGB83-web-v01.zip"
+  },
+  "55NU850BENA": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "55NU850BES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "65NU850BENA": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "65NU850BES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "65QNED8MBEA": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "65QNED8MBES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "65NU850BEW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "65NU850BEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "65QNED8MBEW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "65QNED8MBEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "85QNED8MBEA": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "85QNED8MBES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "85NU850BEW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "85NU850BEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "85QNED8MBEW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01",
+   "family_id": "LCD-STD-55-65-85",
+   "handoff_sku": "85QNED8MBEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip"
+  },
+  "75NU850BENA": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-75-web-v01",
+   "family_id": "LCD-STD-75",
+   "handoff_sku": "75NU850BES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-75-web-v01.zip"
+  },
+  "75QNED8MBEA": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-75-web-v01",
+   "family_id": "LCD-STD-75",
+   "handoff_sku": "75QNED8MBES.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-75-web-v01.zip"
+  },
+  "75NU850BEW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-75-web-v01",
+   "family_id": "LCD-STD-75",
+   "handoff_sku": "75NU850BEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-75-web-v01.zip"
+  },
+  "75QNED8MBEW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-75-web-v01",
+   "family_id": "LCD-STD-75",
+   "handoff_sku": "75QNED8MBEW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-75-web-v01.zip"
+  },
+  "75QNED65BBW": {
+   "package_id": "HouseTwin-LG-TV-LCD-STD-75-web-v01",
+   "family_id": "LCD-STD-75",
+   "handoff_sku": "75QNED65BBW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-LCD-STD-75-web-v01.zip"
+  },
+  "OLED77C6QW": {
+   "package_id": "HouseTwin-LG-TV-OLED77C6-WALL-web-v01",
+   "family_id": "OLED77C6-WALL",
+   "handoff_sku": "OLED77C6QW.AKRG",
+   "color": null,
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-TV-OLED77C6-WALL-web-v01.zip"
+  },
+  "AS065CWHA": {
+   "package_id": "HouseTwin-LG-AirPurifier-AERO-CATTOWER-web-v01",
+   "family_id": "AERO-CATTOWER",
+   "handoff_sku": "AS065CWHA.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-AERO-CATTOWER-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 710,
+     "h": 800,
+     "d": 422
+    },
+    "model_bbox_mm": {
+     "w": 421.99,
+     "h": 799.99,
+     "d": 710
+    },
+    "delta_mm": {
+     "w": -288.01,
+     "h": -0.01,
+     "d": 288
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as065cwha",
+    "source_checked_at": "2026-12-07",
+    "raw_sha256": "691908043c3a166add7f8995671beb745bc28035a673998516780f35e0ba028b",
+    "review_status": "axis_basis_review_required",
+    "model_notes": []
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W -288.01, H -0.01, D 288. 공식 W/D 측정축과 앱의 로고·스툴 정면(+Z) 축이 달라 현장 규격·배치 방향 확인 필요. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/air-purifier/as065cwha",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 710,
+     "h": 800,
+     "d": 422
+    },
+    "model_bbox_mm": {
+     "w": 421.99,
+     "h": 799.99,
+     "d": 710
+    },
+    "delta_mm": {
+     "w": -288.01,
+     "h": -0.01,
+     "d": 288
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as065cwha",
+    "raw_sha256": "691908043c3a166add7f8995671beb745bc28035a673998516780f35e0ba028b",
+    "axis_basis_review_required": true,
+    "axis_basis": {
+     "state": "check",
+     "code": "axis_basis_review_required",
+     "front_axis": "+Z",
+     "front_evidence": "LG logo, dome status indicators and stool face +Z; source WEB-DEVELOPER-KO.md section 2 and official gallery agree",
+     "source_documents": [
+      "metadata/family.json",
+      "integration/WEB-DEVELOPER-KO.md"
+     ],
+     "source_centroids_mm": {
+      "Body_z": -152,
+      "Logo_z": -46.4636,
+      "Icons_z": 28.5356,
+      "StoolTop_z": 217.2
+     },
+     "official_url": "https://www.lge.co.kr/product/air-purifier/as065cwha",
+     "official_photos": [
+      "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m01.jpg",
+      "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m04.jpg"
+     ],
+     "decision": "Preserve raw +Z working front and raw bbox. Official nominal W/D use a different measurement-axis basis. No rotation or scale correction.",
+     "checked_at": "2026-12-07"
+    }
+   }
+  },
+  "AS065PWHA": {
+   "package_id": "HouseTwin-LG-AirPurifier-AERO-FURNITURE-web-v01",
+   "family_id": "AERO-FURNITURE",
+   "handoff_sku": "AS065PWHA.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-AERO-FURNITURE-web-v01.zip"
+  },
+  "FS065PSKA": {
+   "package_id": "HouseTwin-LG-AirPurifier-AERO-TOWER-web-v01",
+   "family_id": "AERO-TOWER",
+   "handoff_sku": "FS065PSKA.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-AERO-TOWER-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 265,
+     "h": 1120,
+     "d": 265
+    },
+    "model_bbox_mm": {
+     "w": 353.98,
+     "h": 1140,
+     "d": 353.99
+    },
+    "delta_mm": {
+     "w": 88.98,
+     "h": 20,
+     "d": 88.99
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/fs065pska",
+    "source_checked_at": "2026-12-07",
+    "raw_sha256": "6f5273b33759e7245f5cb6b29e1eb7faaf19e7c826b402d3087196f4f13fd8ee",
+    "review_status": "model_envelope_difference",
+    "model_notes": []
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 88.98, H 20, D 88.99. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/air-purifier/fs065pska",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 265,
+     "h": 1120,
+     "d": 265
+    },
+    "model_bbox_mm": {
+     "w": 353.98,
+     "h": 1140,
+     "d": 353.99
+    },
+    "delta_mm": {
+     "w": 88.98,
+     "h": 20,
+     "d": 88.99
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/fs065pska",
+    "raw_sha256": "6f5273b33759e7245f5cb6b29e1eb7faaf19e7c826b402d3087196f4f13fd8ee"
+   }
+  },
+  "AS356LSAA": {
+   "package_id": "HouseTwin-LG-AirPurifier-WALLFIT-L-web-v01",
+   "family_id": "WALLFIT-L",
+   "handoff_sku": "AS356LSAA.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-AirPurifier-WALLFIT-L-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 1011,
+     "h": 540,
+     "d": 180
+    },
+    "model_bbox_mm": {
+     "w": 1011,
+     "h": 624,
+     "d": 180
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 84,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as356lsaa",
+    "source_checked_at": "2026-12-07",
+    "raw_sha256": "389d81ab4082ca99803e78aff961fbe864c271f54c21563757ac93ade65fa0a0",
+    "review_status": "model_envelope_difference",
+    "model_notes": []
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 84, D 0. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/air-purifier/as356lsaa",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 1011,
+     "h": 540,
+     "d": 180
+    },
+    "model_bbox_mm": {
+     "w": 1011,
+     "h": 624,
+     "d": 180
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 84,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/air-purifier/as356lsaa",
+    "raw_sha256": "389d81ab4082ca99803e78aff961fbe864c271f54c21563757ac93ade65fa0a0"
+   }
+  },
+  "WD520VHT": {
+   "package_id": "HouseTwin-LG-WaterPurifier-DESK-168-web-v01",
+   "family_id": "DESK-168",
+   "handoff_sku": "WD520VHT.AKOR",
+   "color": "카밍 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520vht",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760",
+    "review_status": "model_envelope_difference",
+    "model_notes": []
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 20, D 85. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd520vht",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520vht",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760"
+   }
+  },
+  "WD523VCT": {
+   "package_id": "HouseTwin-LG-WaterPurifier-DESK-168-web-v01",
+   "family_id": "DESK-168",
+   "handoff_sku": "WD523VCT.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760",
+    "review_status": "model_envelope_difference",
+    "model_notes": []
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 20, D 85. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd523vct",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760"
+   }
+  },
+  "WD520AWB": {
+   "package_id": "HouseTwin-LG-WaterPurifier-DESK-168-web-v01",
+   "family_id": "DESK-168",
+   "handoff_sku": "WD520AWB.AKOR",
+   "color": "카밍 크림 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520awb",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "온수(℃) 40·75·85 빨간 글자, 냉수 아이콘은 '*' 로 단순화"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 20, D 85. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd520awb",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520awb",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760"
+   }
+  },
+  "WD524VHMT": {
+   "package_id": "HouseTwin-LG-WaterPurifier-DESK-168-web-v01",
+   "family_id": "DESK-168",
+   "handoff_sku": "WD524VHMT.AKOR",
+   "color": "카밍 에센스 화이트-크림스카이 패널",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd524vhmt",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "갤러리 사진이 다른 모델 폴더(md10597838) 것. 색·패널 차이는 사진으로 확인 못 할 수 있음",
+     "아래 앞판 크림하늘색(사진 맞춤). '*음성인식' 연분홍 글자"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 20, D 85. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd524vhmt",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd524vhmt",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760"
+   }
+  },
+  "WD323ACB": {
+   "package_id": "HouseTwin-LG-WaterPurifier-DESK-168-web-v01",
+   "family_id": "DESK-168",
+   "handoff_sku": "WD323ACB.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd323acb",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "냉정수기: 온수 버튼 없음(정수·냉수), 옆판이 앞판보다 밝은 베이지"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 20, D 85. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd323acb",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 168,
+     "h": 398,
+     "d": 400
+    },
+    "model_bbox_mm": {
+     "w": 168,
+     "h": 418,
+     "d": 485
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 20,
+     "d": 85
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd323acb",
+    "raw_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760"
+   }
+  },
+  "WD723RH": {
+   "package_id": "HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01",
+   "family_id": "ICE-WD72X",
+   "handoff_sku": "WD723RH.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip"
+  },
+  "WD724RE": {
+   "package_id": "HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01",
+   "family_id": "ICE-WD72X",
+   "handoff_sku": "WD724RE.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip"
+  },
+  "WD721RE": {
+   "package_id": "HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01",
+   "family_id": "ICE-WD72X",
+   "handoff_sku": "WD721RE.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip"
+  },
+  "WD520MH": {
+   "package_id": "HouseTwin-LG-WaterPurifier-LIGHTON-CH-web-v01",
+   "family_id": "LIGHTON-CH",
+   "handoff_sku": "WD520MH.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-LIGHTON-CH-web-v01.zip"
+  },
+  "WD121MCB": {
+   "package_id": "HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01",
+   "family_id": "LIGHTON-S",
+   "handoff_sku": "WD121MCB.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 230
+    },
+    "model_bbox_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 292
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 62
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd121mcb",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "3201e52b668c41b781077306f5023342e03e2bcf450bc3508207e4c8e0b097c0",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "정수전용: 윗면 버튼 조명·용량"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 0, D 62. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd121mcb",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 230
+    },
+    "model_bbox_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 292
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 62
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd121mcb",
+    "raw_sha256": "3201e52b668c41b781077306f5023342e03e2bcf450bc3508207e4c8e0b097c0"
+   }
+  },
+  "WD221MCB": {
+   "package_id": "HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01",
+   "family_id": "LIGHTON-S",
+   "handoff_sku": "WD221MCB.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 230
+    },
+    "model_bbox_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 292
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 62
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd221mcb",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "3201e52b668c41b781077306f5023342e03e2bcf450bc3508207e4c8e0b097c0",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "온정: 윗면 정수·맞춤·온수 줄 추가"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 0, D 62. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd221mcb",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 230
+    },
+    "model_bbox_mm": {
+     "w": 132,
+     "h": 358,
+     "d": 292
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 62
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd221mcb",
+    "raw_sha256": "3201e52b668c41b781077306f5023342e03e2bcf450bc3508207e4c8e0b097c0"
+   }
+  },
+  "WD522MH": {
+   "package_id": "HouseTwin-LG-WaterPurifier-SLIM-WD522-web-v01",
+   "family_id": "SLIM-WD522",
+   "handoff_sku": "WD522MH.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-SLIM-WD522-web-v01.zip"
+  },
+  "WS511SH": {
+   "package_id": "HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-web-v01",
+   "family_id": "STAND-SLIM-WS511",
+   "handoff_sku": "WS511SH.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-web-v01.zip"
+  },
+  "WS513SH": {
+   "package_id": "HouseTwin-LG-WaterPurifier-STAND-WS513-web-v01",
+   "family_id": "STAND-WS513",
+   "handoff_sku": "WS513SH.AKOR",
+   "color": "에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-STAND-WS513-web-v01.zip"
+  },
+  "WD525ACB": {
+   "package_id": "HouseTwin-LG-WaterPurifier-WD525-MOVING-web-v01",
+   "family_id": "WD525-MOVING",
+   "handoff_sku": "WD525ACB.AKOR",
+   "color": "카밍 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "uploaded-appliances-2026-12-07 HouseTwin-LG-WaterPurifier-WD525-MOVING-web-v01.zip",
+   "size_comparison": {
+    "official_body_mm": {
+     "w": 170,
+     "h": 419,
+     "d": 550
+    },
+    "model_bbox_mm": {
+     "w": 170,
+     "h": 460,
+     "d": 550
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 41,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd525acb",
+    "source_checked_at": "2026-12-05",
+    "raw_sha256": "304efde32ad4511a88aa7d4326a4be85bd2cbf9c0bb5c12fcd2e466fd163ac04",
+    "review_status": "model_envelope_difference",
+    "model_notes": [
+     "무빙 출수탭·로테이션 트레이는 공식 사진 기본 위치"
+    ]
+   },
+   "size_note": "전달 GLB 축 기준 외형과 공식 본체 치수 차이(mm): W 0, H 41, D 0. 모델 축소·회전 없이 전달 외형 보존. https://www.lge.co.kr/product/water-purifiers/wd525acb",
+   "model_review": {
+    "state": "check",
+    "code": "uploaded_model_envelope",
+    "label": "첨부 3D 외형과 공식 제품 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 170,
+     "h": 419,
+     "d": 550
+    },
+    "model_bbox_mm": {
+     "w": 170,
+     "h": 460,
+     "d": 550
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 41,
+     "d": 0
+    },
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd525acb",
+    "raw_sha256": "304efde32ad4511a88aa7d4326a4be85bd2cbf9c0bb5c12fcd2e466fd163ac04"
+   }
+  },
+  "W2320WANR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-W-Classic-D20-830-r6",
+   "handoff_sku": "W2320WANR.AKOR1",
+   "color": "릴리 화이트 / 릴리 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-W-Classic-D20-830-r6",
+   "raw_sha256": "4eb10c63206aecad8c4d3c174eee98a0c50ed385b734b852426b04c301bfa483",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "WL2521WDUR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-WL-LCD-Recessed-830-r6",
+   "handoff_sku": "WL2521WDUR.AKOR",
+   "color": "릴리 화이트 / 릴리 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-WL-LCD-Recessed-830-r6",
+   "raw_sha256": "99b8240699157bf6c3f367c5319d4271fe3f03a62c0ce43f096f1472f5d57b17",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "WL2521EGZUR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-WL-LCD-Recessed-830-r6",
+   "handoff_sku": "WL2521EGZUR.AKOR",
+   "color": "네이처 베이지 / 네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-WL-LCD-Recessed-830-r6",
+   "raw_sha256": "664431ddf6d40eeec160a0c103950e3702e9b64fd327b5162a23f12bc5a3ef7f",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "WL2522EGZUR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-WL-LCD-Recessed-830-r6",
+   "handoff_sku": "WL2522EGZUR.AKOR",
+   "color": "네이처 베이지 / 네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-WL-LCD-Recessed-830-r6",
+   "raw_sha256": "c05ee57295a11b2e4f55b8b240931c0098f95630e8115e8343ae981f99731a1b",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "W2520WZNM": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-W-Classic-D20-830-r6",
+   "handoff_sku": "W2520WZNM.AKOR3",
+   "color": "릴리 화이트 / 릴리 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-W-Classic-D20-830-r6",
+   "raw_sha256": "f10ed265503a0e7ca8d6e1f5837b58beedee5ddb700e1831462aa6c906a3e499",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2520wznm-akor3?modelId=MD10906834&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "W2321EEAM": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-W-Classic-830-r6",
+   "handoff_sku": "W2321EEAM.AKOR1",
+   "color": "네이처 베이지 / 네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-W-Classic-830-r6",
+   "raw_sha256": "bd5e65969cad16b347f6c7180e289000ad8013ac2e1ce99b9fddac6ed0d02ae5",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "W2420WDR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-W-Classic-D20-830-r6",
+   "handoff_sku": "W2420WDR.AKOR1",
+   "color": "릴리 화이트 / 릴리 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-W-Classic-D20-830-r6",
+   "raw_sha256": "a04599afe0154a2bcded89f69253124871be153df3a7cf4cacd48df1cfbca857",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420wdr-akor1?modelId=MD10888841&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "W2421EEAMR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-W-Classic-830-r6",
+   "handoff_sku": "W2421EEAMR.AKOR1",
+   "color": "네이처 베이지 / 네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-W-Classic-830-r6",
+   "raw_sha256": "39c3868107c3769bc5ff2b0db0aa57f6ba311dbcabf4470f5d067afc0d08b976",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421eeamr-akor1?modelId=MD10888837&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "W2421EGAMR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-W-Classic-830-r6",
+   "handoff_sku": "W2421EGAMR.AKOR1",
+   "color": "네이처 베이지 / 네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-W-Classic-830-r6",
+   "raw_sha256": "bf210fd09df8750c862c7ed3b98e7dbcc020131537bb18dd71c98d53c266b6ec",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "W2421GEAMR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-W-Classic-830-r6",
+   "handoff_sku": "W2421GEAMR.AKOR1",
+   "color": "네이처 그린 / 네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-W-Classic-830-r6",
+   "raw_sha256": "94a1fa1145108e0243b646a8cf0cf42cf0ba5ed3ac5e1a9e8137b311e3ca12b6",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "W2421GGAMR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-W-Classic-830-r6",
+   "handoff_sku": "W2421GGAMR.AKOR1",
+   "color": "네이처 그린 / 네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-W-Classic-830-r6",
+   "raw_sha256": "70d481276aa62a7dd1d0bed9425e59ba8044c1cbc4f4fb7eb3189fbb51f99cb0",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "W2421WAMR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-W-Classic-830-r6",
+   "handoff_sku": "W2421WAMR.AKOR1",
+   "color": "릴리 화이트 / 릴리 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-W-Classic-830-r6",
+   "raw_sha256": "5cd093b935a2ad6e7223c5121c98c106e7580713980bbf95c9d6ca5106c12847",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "WA2323EGZNR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-WA-LCD-Recessed-830-r6",
+   "handoff_sku": "WA2323EGZNR.AKOR",
+   "color": "네이처 베이지 / 네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-WA-LCD-Recessed-830-r6",
+   "raw_sha256": "3fee4eec241ef25aaeb470356a93d62c3aa08d1f27595640fa90b17872b7f004",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "WL2521EGNR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-WL-LCD-Recessed-830-r6",
+   "handoff_sku": "WL2521EGNR.AKOR",
+   "color": "네이처 베이지 / 네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-WL-LCD-Recessed-830-r6",
+   "raw_sha256": "a4fadb8adb934585a81c17b1df7bd04b48c20f50bd4cc5c094e05b2c67b81ea0",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "RD20WSQR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD20-Steam-824-r6",
+   "handoff_sku": "RD20WSQR.AKOR",
+   "color": "릴리 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "5b1284bb17b53945400c69e65cb0529d8c66412d2b0238aeebacc274a261ef5a",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RD20WSQR/web/RD20WSQR-interactive.glb",
+   "r7_contract_sha256": "7f3d859f1ba90ddd379e177e9028180e0cec87f56ecd3ab309ff961a1497ba2b"
+  },
+  "WA2525YMP6R": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525YMP6R.AKOR",
+   "color": "네이처 네이비 / 네이처 크림 그레이",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-WA-LCD-Flush-830-r6",
+   "raw_sha256": "ff23520f1fc55a563032385eb0cde978e06cec4233ca762f9e615b632e07f30f",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "RD20VNR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD20ENER-824",
+   "handoff_sku": "RD20VNR.AKOR",
+   "color": "모던 스테인리스",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "0b85ca3a37f69043dea74742884cbf6b5163eca47c7fd0996aecf293e5217078",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RD20VNR/web/RD20VNR-interactive.glb",
+   "r7_contract_sha256": "c5522b9ad9bec71cc861d062703dfdd8fa75306cb53e4b7e3ab5bf6e4045354b"
+  },
+  "RD25VSR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25VSR.AKOR",
+   "color": "모던 스테인리스",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "8ef9c93865dd098ac78105efb52a0076130f6f424eac525e6e49ad840669a078",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd25vsr?modelId=MD10907845&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RD25VSR/web/RD25VSR-interactive.glb",
+   "r7_contract_sha256": "9736f504a099a7608a9d6cc03d1e17c5e1b1d156575a4105d63cbc497b6cf33c"
+  },
+  "WA2525TTP6R": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525TTP6R.AKOR",
+   "color": "토프 / 토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-WA-LCD-Flush-830-r6",
+   "raw_sha256": "5832dda3d9cb8cc935039b8e37f93b3f7016457e3b22967c40027ba0941bdb8b",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "RD25ESER": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25ESER.AKOR",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "d845edc96c0045fb526158bed09242a73856a4f8c7e2d1a6b7f519c31e482dc9",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd25eser?modelId=MD10907839&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RD25ESER/web/RD25ESER-interactive.glb",
+   "r7_contract_sha256": "56866885ae7491e8182d10ff7c459e10f13345de0715a883d25fe40da743c2df"
+  },
+  "RD25TSR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25TSR.AKOR",
+   "color": "토프",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "ad5cd84a5b4f114ba444c380db80be78844211a150f752f2ee87d02d1b11bb58",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd25tsr?modelId=MD10907844&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RD25TSR/web/RD25TSR-interactive.glb",
+   "r7_contract_sha256": "6055068b18508d1d4055c8e50c4c5a67257bee5cd8e8737f31e4900201dfdf6a"
+  },
+  "WA2525UUP6R": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525UUP6R.AKOR",
+   "color": "럭스 실버 / 럭스 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-WA-LCD-Flush-830-r6",
+   "raw_sha256": "68807ca5770c976d95a3a436c33cabcf97dd0d1d0caa26d6acf1bcbcf5c34e26",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "W2420EGZR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-W-Classic-D20-830-r6",
+   "handoff_sku": "W2420EGZR.AKOR1",
+   "color": "네이처 베이지 / 네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-W-Classic-D20-830-r6",
+   "raw_sha256": "a9936ed8c31c5fce7a32aea012c0f086a6f99160604ad0a88d0ca8d6a96a6700",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1?modelId=MD10888833&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "WA2525TAP6R": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525TAP6R.AKOR",
+   "color": "토프 / 아몬드",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-WA-LCD-Flush-830-r6",
+   "raw_sha256": "31b108ea98984a13b5178cc1b647671feb393877af07929d1c667ae614dff587",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "WA2525EGP6R": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525EGP6R.AKOR",
+   "color": "네이처 베이지 / 네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R6-56-Web LT-WA-LCD-Flush-830-r6",
+   "raw_sha256": "f18cf8d30e1c73c95f2442e3e735d1d9de495746a70e70000188976b5a017170",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render"
+  },
+  "RD25GSGR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25GSGR.AKOR",
+   "color": "네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "a906d11ec55d08ca121f4afac9cf4a424d03bceb64c39c6dc48d58527ea59177",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd25gsgr?modelId=MD10907841&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RD25GSGR/web/RD25GSGR-interactive.glb",
+   "r7_contract_sha256": "44adcb6a3c6926f34ad25338a4b4b0d48ad69b6cfb90d4e9344e7a123dd82115"
+  },
+  "RD20KNR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD20ENER-824",
+   "handoff_sku": "RD20KNR.AKOR",
+   "color": "스페이스 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "47f2a64b031e1bbe56583d2741a04a6cb1432d2daae8305f1a65b141eb5c6cbe",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd20knr?modelId=MD10908832&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RD20KNR/web/RD20KNR-interactive.glb",
+   "r7_contract_sha256": "dcc924261474d75e15a187774816cb363d9ef35dbf4338a6402792418b5a3cb1"
+  },
+  "RD25ASR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25ASR.AKOR",
+   "color": "아몬드",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "a15d0896ab21f54f9194a8efa4e425518ab38fcb2b16e0cfd5fd2f91264db5f5",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd25asr?modelId=MD10905835&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RD25ASR/web/RD25ASR-interactive.glb",
+   "r7_contract_sha256": "753ca1df384756dbe89e5ff9f8403d263b8f5476eee114f9d5281aac4a25da7c"
+  },
+  "RD25ISR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25ISR.AKOR",
+   "color": "네이처 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "e17c114359544f9dce20d4d3a1e6ede5ad5be530225d83457507c34247dfc884",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RD25ISR/web/RD25ISR-interactive.glb",
+   "r7_contract_sha256": "ce40dbaa00beb683e041969e355b0777c1c66b3db8d6655901d9865d4ad87bde"
+  },
+  "RH10VTA": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RH10-600-660-r6",
+   "handoff_sku": "RH10VTA.AKOR",
+   "color": "모던 스테인리스",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "09846b88bb2cb3762befc2bad89942182c2590f2262788bcc2ea9c9dd8ae9d9f",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rh10vta-akor?modelId=MD10834844&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RH10VTA/web/RH10VTA-interactive.glb",
+   "r7_contract_sha256": "ed978a7d8eebd268ed44fc123417dc5a3917eb01faf71f9203f21a64670bb7c6"
+  },
+  "RH10WTW": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RH10-600-660-r6",
+   "handoff_sku": "RH10WTW.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "6bfb6fda95c5e653521d8730e3288b739e7a33ec911bed43e2b54275c093238c",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rh10wtw-akor?modelId=MD10241826&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RH10WTW/web/RH10WTW-interactive.glb",
+   "r7_contract_sha256": "5aca2bc3ec5fd7b1bb458cb2b91f2b8043511102b53105c37f51b0e98c8f5f55"
+  },
+  "RH10WTA": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RH10-600-660-r6",
+   "handoff_sku": "RH10WTA.AKOR",
+   "color": "화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "05eb69f4134670e63dde01fb88317a2eda53ba2ea94c328c4580a3a05fdc6f7b",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RH10WTA/web/RH10WTA-interactive.glb",
+   "r7_contract_sha256": "28df1eddea98ca6c3ea16efa1bc4b020b0092b1e839e6f5b96e294d234d0ddea"
+  },
+  "FG19VNR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-FG19-21-770-r6",
+   "handoff_sku": "FG19VNR.AKOR2",
+   "color": "모던 스테인리스",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "dd169139aa68ca33db7a78e4db3ad3c18b5b9ee4129fa476fad9835f95c94569",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/fg19vnr?modelId=MD10732850&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/FG19VNR/web/FG19VNR-interactive.glb",
+   "r7_contract_sha256": "9c2a701a622307e2252e5c9ef424a07792d362e6f850ca19c423836c9933a547"
+  },
+  "FG19WNR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-FG19-21-770-r6",
+   "handoff_sku": "FG19WNR.AKOR2",
+   "color": "릴리 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "80448b8c1bc6e3619a3e38aab45c4b25f1d3a5c9d0cfd4a39ab6958fbb779baa",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/fg19wnr?modelId=MD10732851&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/FG19WNR/web/FG19WNR-interactive.glb",
+   "r7_contract_sha256": "aa9bbce5c6c9d9d067167f0d9a79c23246ab10daf31b0bf1e3cb83b9ea177e15"
+  },
+  "FG21GNR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-FG19-21-770-r6",
+   "handoff_sku": "FG21GNR.AKOR2",
+   "color": "네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "82eb03b5a7a2e36cdd7e97c6e96ca4bcd8617411b71ecf6651da1b778adce77e",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/fg21gnr?modelId=MD10732844&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/FG21GNR/web/FG21GNR-interactive.glb",
+   "r7_contract_sha256": "64e3f8e4a7f0f79a7785275a8e7ee8a8f76ad17c976a15eadfbcb34e2335dd41"
+  },
+  "FG21KNR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-FG19-21-770-r6",
+   "handoff_sku": "FG21KNR.AKOR2",
+   "color": "스페이스 블랙",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "5b2396e195ecdf133ed59934c618bbcb39a1230870a6abd8d04a77617f5cfcfa",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/fg21knr?modelId=MD10732845&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/FG21KNR/web/FG21KNR-interactive.glb",
+   "r7_contract_sha256": "1182936c443b10bf5de2acc80f15a066466179e57771fbbd82a5ed08532aaea1"
+  },
+  "FG21VNR": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LW-FG19-21-770-r6",
+   "handoff_sku": "FG21VNR.AKOR2",
+   "color": "모던 스테인리스",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "f1c0f1ffffaec13164a2df45167337cc826c7e494288557a2283499302b420bc",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/washing-machines/fg21vnr?modelId=MD10732846&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/FG21VNR/web/FG21VNR-interactive.glb",
+   "r7_contract_sha256": "feab4a614117fe45765859e08527cf9b02dd9fab6530b838bcc07dfd8927a24e"
+  },
+  "RD25IS": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25IS.AKOR",
+   "color": "네이처 에센스 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "f0caa5709d87a9d005d164b3870d71c8e86d0479041528f353fd0735f9a2d14f",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rd25is?modelId=MD10597912&pdpType=PURCHASE",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RD25IS/web/RD25IS-interactive.glb",
+   "r7_contract_sha256": "db352504f0126df963f5fb43f9b57fec108ef7cd21e573c6bfc81d62b1489928"
+  },
+  "RG20GN": {
+   "package_id": "LG-Laundry-R6-56-Web",
+   "family_id": "LD-RG20GN-820",
+   "handoff_sku": "RG20GN.AKOR",
+   "color": "네이처 그린",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-Laundry-R7 rear evidence correction",
+   "raw_sha256": "ba030b15d17a82006d51cd4c53726069a3b8f8d3e4ba21e252d95123afaaa6c0",
+   "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+   "source_url": "https://www.lge.co.kr/product/dryers/rg20gn",
+   "source_checked_at": "2026-12-08",
+   "thumbnail_source": "interactive_glb_render",
+   "raw_asset_origin": "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb",
+   "r7_contract_sha256": "45deba4cd418cded6ca0b93f7127c7f2a6d3794ead159cfd70b46b27bb56de4b"
+  }
+ }
+}

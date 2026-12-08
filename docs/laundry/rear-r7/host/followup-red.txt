@@ -1,0 +1,55 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+______ test_existing_unconfirmed_cross_pair_is_visible_and_cannot_stack _______
+
+home = (<core.service.Service object at 0x0000022FFAFA2120>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+
+    def test_existing_unconfirmed_cross_pair_is_visible_and_cannot_stack(home):
+        svc,pid,lower,upper,_=home
+        p=svc.get_project(pid)
+        next(x for x in p['scene_state']['placements'] if x['placement_id']==lower)['sku']='FG24EN'
+        svc._save_project(p)
+        before=state(svc,pid)
+        candidates=svc.laundry_options(pid,lower)['candidates']
+        row=next((x for x in candidates if x['upper_sku']=='RD20ENER'),None)
+>       assert row is not None,'The actual existing dryer must be shown even when the pair is unconfirmed'
+E       AssertionError: The actual existing dryer must be shown even when the pair is unconfirmed
+E       assert None is not None
+
+tests\integration\test_host_r7_followup.py:12: AssertionError
+___ test_unstack_reuses_both_skus_ids_and_door_states_with_a_ground_preview ___
+
+home = (<core.service.Service object at 0x0000022FD7533ED0>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+
+    def test_unstack_reuses_both_skus_ids_and_door_states_with_a_ground_preview(home):
+        svc,pid,lower,upper,_=home
+        assert stack(home)['ok']
+        p=svc.get_project(pid)
+        next(x for x in p['scene_state']['placements'] if x['placement_id']==upper)['door_state']={'door_deg':35}
+        svc._save_project(p)
+        before=state(svc,pid)
+>       assert callable(getattr(svc,'laundry_unstack',None)),'Need an explicit reversible parallel/standalone action'
+E       AssertionError: Need an explicit reversible parallel/standalone action
+E       assert False
+E        +  where False = callable(None)
+E        +    where None = getattr(<core.service.Service object at 0x0000022FD7533ED0>, 'laundry_unstack', None)
+
+tests\integration\test_host_r7_followup.py:23: AssertionError
+_ test_confirmed_stack_retains_independent_bluetooth_and_procurement_unknown __
+
+home = (<core.service.Service object at 0x0000022FD7554A50>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+
+    def test_confirmed_stack_retains_independent_bluetooth_and_procurement_unknown(home):
+        svc,pid,lower,upper,_=home
+        candidate=svc.laundry_options(pid,lower)['candidates'][0]
+>       assert candidate.get('bluetooth')=='unverified'
+E       AssertionError: assert None == 'unverified'
+E        +  where None = <built-in method get of dict object at 0x0000022FD91DBC80>('bluetooth')
+E        +    where <built-in method get of dict object at 0x0000022FD91DBC80> = {'status': 'check', 'compatibility': 'confirmed', 'can_stack': True, 'kit_sku': 'WMKITG', ...}.get
+
+tests\integration\test_host_r7_followup.py:37: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_host_r7_followup.py::test_existing_unconfirmed_cross_pair_is_visible_and_cannot_stack
+FAILED tests/integration/test_host_r7_followup.py::test_unstack_reuses_both_skus_ids_and_door_states_with_a_ground_preview
+FAILED tests/integration/test_host_r7_followup.py::test_confirmed_stack_retains_independent_bluetooth_and_procurement_unknown
+3 failed in 5.51s

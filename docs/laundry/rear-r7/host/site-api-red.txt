@@ -1,0 +1,79 @@
+bringing up nodes...
+bringing up nodes...
+
+.FFFF                                                                    [100%]
+================================== FAILURES ===================================
+_ test_clear_spatial_failure_remains_no_fit_while_site_requirements_remain_unknown _
+[gw9] win32 -- Python 3.13.14 C:\Users\aicam\Documents\Codex\2026-12-07\https-github-com-2jaegon-lg-housetwin-2\work\LG_HouseTwin\.venv\Scripts\python.exe
+
+home = (<core.service.Service object at 0x00000242F911ABA0>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+
+    def test_clear_spatial_failure_remains_no_fit_while_site_requirements_remain_unknown(home):
+     svc,pid,*_=home
+     checked=svc.pose_check(pid,'FX25GAR',[-5,-5],snap=False,slot=False)
+>    assert checked['verdict']=='no_fit' and reason(checked)
+E    AssertionError: assert ('no_fit' == 'no_fit'
+E      
+E        no_fit and None)
+E     +  where None = reason({'verdict': 'no_fit', 'label': '불가', 'pose': {'center_xz': [-5.0, -5.0], 'yaw_rad': 0.0, 'wall_id': None}, 'reasons': ...'conditional'}, {'code': 'outside_floor', 'label': '가구 전체가 도면의 바닥 안에 들어와야 해요', 'ref': None, 'verdict': 'no_fit'}], ...})
+
+tests\integration\test_host_r7_site.py:32: AssertionError
+_ test_read_projection_uses_same_unknown_reason_without_writing_existing_document _
+[gw7] win32 -- Python 3.13.14 C:\Users\aicam\Documents\Codex\2026-12-07\https-github-com-2jaegon-lg-housetwin-2\work\LG_HouseTwin\.venv\Scripts\python.exe
+
+home = (<core.service.Service object at 0x000002A6D777ABA0>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002A6D7722780>
+
+    def test_read_projection_uses_same_unknown_reason_without_writing_existing_document(home,monkeypatch):
+     svc,pid,lower,upper,_=home
+     original=svc.db.get('project',pid)
+     for row in original['scene_state']['placements']:row.update(verdict='fit',reasons=[])
+     svc.db.put('project',pid,original)
+     before=copy.deepcopy(svc.db.get('project',pid))
+     def no_write(*a,**k):raise AssertionError('Read projection must not save or rebuild')
+     monkeypatch.setattr(svc.db,'put',no_write);monkeypatch.setattr(svc,'_rebuild',no_write)
+     project=svc.get_project(pid)
+     for row in project['scene_state']['placements']:
+>     assert row['verdict']=='conditional';r=reason(row);assert r and r['source']['status']=='check'
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError: assert 'fit' == 'conditional'
+E       
+E       - conditional
+E       + fit
+
+tests\integration\test_host_r7_site.py:17: AssertionError
+_ test_preview_and_new_placement_share_the_site_reason_even_without_an_existing_id _
+[gw8] win32 -- Python 3.13.14 C:\Users\aicam\Documents\Codex\2026-12-07\https-github-com-2jaegon-lg-housetwin-2\work\LG_HouseTwin\.venv\Scripts\python.exe
+
+home = (<core.service.Service object at 0x00000136ADF2ABA0>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+
+    def test_preview_and_new_placement_share_the_site_reason_even_without_an_existing_id(home):
+     svc,pid,lower,upper,_=home
+     checked=svc.pose_check(pid,'FX25GAR',[2,3.7],snap=False,slot=False)
+>    assert checked['verdict']=='conditional';r=reason(checked);assert r
+                                                                ^^^^^^^^
+E    assert None
+
+tests\integration\test_host_r7_site.py:25: AssertionError
+_______ test_a_pin_or_user_approval_cannot_promote_unchecked_utilities ________
+[gw11] win32 -- Python 3.13.14 C:\Users\aicam\Documents\Codex\2026-12-07\https-github-com-2jaegon-lg-housetwin-2\work\LG_HouseTwin\.venv\Scripts\python.exe
+
+home = (<core.service.Service object at 0x00000287BD5DABA0>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+
+    def test_a_pin_or_user_approval_cannot_promote_unchecked_utilities(home):
+     svc,pid,lower,*_=home;p=svc.get_project(pid);p['scene_state']['laundry_site']={'approved':True,'electrical':{'x':2,'z':2},'drain':{'x':2,'z':2}}
+     row=next(r for r in p['scene_state']['placements'] if r['placement_id']==lower);row['verdict']='fit';svc._save_project(p)
+     shown=next(r for r in svc.get_project(pid)['scene_state']['placements'] if r['placement_id']==lower)
+>    assert shown['verdict']=='conditional' and reason(shown)['source']['field_installation_approved'] is False
+E    AssertionError: assert ('fit' == 'conditional'
+E      
+E      - conditional
+E      + fit)
+
+tests\integration\test_host_r7_site.py:43: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_host_r7_site.py::test_clear_spatial_failure_remains_no_fit_while_site_requirements_remain_unknown
+FAILED tests/integration/test_host_r7_site.py::test_read_projection_uses_same_unknown_reason_without_writing_existing_document
+FAILED tests/integration/test_host_r7_site.py::test_preview_and_new_placement_share_the_site_reason_even_without_an_existing_id
+FAILED tests/integration/test_host_r7_site.py::test_a_pin_or_user_approval_cannot_promote_unchecked_utilities
+4 failed, 1 passed in 17.17s

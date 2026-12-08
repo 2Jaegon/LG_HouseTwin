@@ -1,0 +1,97 @@
+FFFFFF                                                                   [100%]
+================================== FAILURES ===================================
+_ test_door_defaults_are_read_only_and_independent_states_survive_service_reload _
+
+home = (<core.service.Service object at 0x0000019516DC2120>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+
+    def test_door_defaults_are_read_only_and_independent_states_survive_service_reload(home):
+        svc,pid,lower,upper,_=home
+        before=state(svc,pid)
+>       assert callable(getattr(svc,'laundry_door_state',None)),'Need persisted laundry door-state read API'
+E       AssertionError: Need persisted laundry door-state read API
+E       assert False
+E        +  where False = callable(None)
+E        +    where None = getattr(<core.service.Service object at 0x0000019516DC2120>, 'laundry_door_state', None)
+
+tests\integration\test_host_r7_doors.py:9: AssertionError
+______ test_invalid_door_states_never_save_or_approve_installation[bad0] ______
+
+home = (<core.service.Service object at 0x0000019516D96FD0>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+bad = {'Unknown': 10}
+
+    @pytest.mark.parametrize('bad',[{'Unknown':10},{'DoorHinge':999},{'DoorHinge':True},{'DoorHinge':float('nan')}])
+    def test_invalid_door_states_never_save_or_approve_installation(home,bad):
+        svc,pid,lower,upper,_=home
+>       assert callable(getattr(svc,'set_laundry_doors',None)),'Need model-scoped state validation'
+E       AssertionError: Need model-scoped state validation
+E       assert False
+E        +  where False = callable(None)
+E        +    where None = getattr(<core.service.Service object at 0x0000019516D96FD0>, 'set_laundry_doors', None)
+
+tests\integration\test_host_r7_doors.py:24: AssertionError
+______ test_invalid_door_states_never_save_or_approve_installation[bad1] ______
+
+home = (<core.service.Service object at 0x00000195737ECB90>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+bad = {'DoorHinge': 999}
+
+    @pytest.mark.parametrize('bad',[{'Unknown':10},{'DoorHinge':999},{'DoorHinge':True},{'DoorHinge':float('nan')}])
+    def test_invalid_door_states_never_save_or_approve_installation(home,bad):
+        svc,pid,lower,upper,_=home
+>       assert callable(getattr(svc,'set_laundry_doors',None)),'Need model-scoped state validation'
+E       AssertionError: Need model-scoped state validation
+E       assert False
+E        +  where False = callable(None)
+E        +    where None = getattr(<core.service.Service object at 0x00000195737ECB90>, 'set_laundry_doors', None)
+
+tests\integration\test_host_r7_doors.py:24: AssertionError
+______ test_invalid_door_states_never_save_or_approve_installation[bad2] ______
+
+home = (<core.service.Service object at 0x000001957547C180>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+bad = {'DoorHinge': True}
+
+    @pytest.mark.parametrize('bad',[{'Unknown':10},{'DoorHinge':999},{'DoorHinge':True},{'DoorHinge':float('nan')}])
+    def test_invalid_door_states_never_save_or_approve_installation(home,bad):
+        svc,pid,lower,upper,_=home
+>       assert callable(getattr(svc,'set_laundry_doors',None)),'Need model-scoped state validation'
+E       AssertionError: Need model-scoped state validation
+E       assert False
+E        +  where False = callable(None)
+E        +    where None = getattr(<core.service.Service object at 0x000001957547C180>, 'set_laundry_doors', None)
+
+tests\integration\test_host_r7_doors.py:24: AssertionError
+______ test_invalid_door_states_never_save_or_approve_installation[bad3] ______
+
+home = (<core.service.Service object at 0x000001957547C770>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+bad = {'DoorHinge': nan}
+
+    @pytest.mark.parametrize('bad',[{'Unknown':10},{'DoorHinge':999},{'DoorHinge':True},{'DoorHinge':float('nan')}])
+    def test_invalid_door_states_never_save_or_approve_installation(home,bad):
+        svc,pid,lower,upper,_=home
+>       assert callable(getattr(svc,'set_laundry_doors',None)),'Need model-scoped state validation'
+E       AssertionError: Need model-scoped state validation
+E       assert False
+E        +  where False = callable(None)
+E        +    where None = getattr(<core.service.Service object at 0x000001957547C770>, 'set_laundry_doors', None)
+
+tests\integration\test_host_r7_doors.py:24: AssertionError
+______ test_one_body_two_doors_persist_separately_and_remain_one_product ______
+
+home = (<core.service.Service object at 0x000001953EEB6B10>, 'p_001', 'pl_001', 'pl_002', Room(units='m', source='ugscan_room...jects=[], labels=[], floor=[(0.0, 0.0), (6.0, 0.0), (6.0, 5.0), (0.0, 5.0)], floors=None, beams=None, turned_deg=None))
+
+    def test_one_body_two_doors_persist_separately_and_remain_one_product(home):
+        svc,pid,lower,upper,_=home
+>       assert callable(getattr(svc,'set_laundry_doors',None)),'Need independent one-body channels'
+E       AssertionError: Need independent one-body channels
+E       assert False
+E        +  where False = callable(None)
+E        +    where None = getattr(<core.service.Service object at 0x000001953EEB6B10>, 'set_laundry_doors', None)
+
+tests\integration\test_host_r7_doors.py:31: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_host_r7_doors.py::test_door_defaults_are_read_only_and_independent_states_survive_service_reload
+FAILED tests/integration/test_host_r7_doors.py::test_invalid_door_states_never_save_or_approve_installation[bad0]
+FAILED tests/integration/test_host_r7_doors.py::test_invalid_door_states_never_save_or_approve_installation[bad1]
+FAILED tests/integration/test_host_r7_doors.py::test_invalid_door_states_never_save_or_approve_installation[bad2]
+FAILED tests/integration/test_host_r7_doors.py::test_invalid_door_states_never_save_or_approve_installation[bad3]
+FAILED tests/integration/test_host_r7_doors.py::test_one_body_two_doors_persist_separately_and_remain_one_product
+6 failed in 25.53s
