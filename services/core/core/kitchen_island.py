@@ -155,11 +155,17 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
     shape=spec.get("island_shape") or "rectangle"
     if shape not in SHAPES or shape=="peninsula" and not spec.get("peninsula"):
         return None
+    reservations=spec.get("dining_reservations")
+    if reservations is None:
+        reservations=[spec.get("dining_reservation")]
+    if not reservations:
+        return None
     wid,plan=wall_plan;fr=frame(service._wall_info(room,wid,project))
     function=spec.get("island_function") or "storage"
-    items={"sink":service._asm_item("sink","sink_800",None,False)}
+    items={"sink":service._asm_item("sink","sink_800",None,False)} if function in ("sink","mixed") else {}
     for role,pre in (("dishwasher","bay_dishwasher"),("cooktop","bay_cooktop")):
-        if apps.get(role):items[role]=service._asm_item(role,pre,apps[role]["sku"],False)
+        moved=function in (("sink","mixed") if role=="dishwasher" else ("cooktop","mixed"))
+        if moved and apps.get(role):items[role]=service._asm_item(role,pre,apps[role]["sku"],False)
     program=island_program(function,items,spec.get("island_seating") or 0,shape=shape,
                            target_size_mm=spec.get("island_size_mm"),variant=spec.get("island_variant"))
     width=program["w"];seating=program["seating"];templates=[];front_min=1067;front_preferred=1067
@@ -246,8 +252,7 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
     obstacles=[foot(p) for p in existing if p.get("size_m") and (p.get("base_m") or 0)<1.4 and not p.get("in_cab")]
     detached=[foot(p) for p in existing if p.get("size_m") and (p.get("base_m") or 0)<1.4 and not p.get("in_cab")
               and not (p.get("wall_id")==wid and p.get("cab"))]
-    extras=reservation_polygons(spec)
-    extras += [rect((o.position[0],o.position[2]),o.yaw_rad,o.bbox_m.w,o.bbox_m.d) for o in room.objects
+    extras = [rect((o.position[0],o.position[2]),o.yaw_rad,o.bbox_m.w,o.bbox_m.d) for o in room.objects
                if o.object_id not in hidden and o.position[1]-o.bbox_m.h/2<1.4]
     extras += [w["poly"] for w in wall_solid_obstacles(room,scene.get("hidden_walls") or [],scene.get("hidden_openings") or [])
                if w.get("poly") and w["y0"]<1.4 and w["y1"]>0]
@@ -278,10 +283,14 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
                 anchor[1]+(-math.cos(yaw)*r+math.sin(yaw)*f)/1000]
     def polygon(anchor,yaw,box):
         return [world(anchor,yaw,r,f) for r,f in ((box[0],box[1]),(box[2],box[1]),(box[2],box[3]),(box[0],box[3]))]
-    chosen=None
-    for anchor,yaw,aisle in candidates:
+    base_cache={}
+    def base_pose(index):
+        if index in base_cache:
+            return base_cache[index]
+        base_cache[index]=None
+        anchor,yaw,aisle=candidates[index]
         bodies=[polygon(anchor,yaw,r) for r in local_rects]
-        if areas and not all(any(polygon_inside(poly,a) for a in areas) for poly in bodies):continue
+        if areas and not all(any(polygon_inside(poly,a) for a in areas) for poly in bodies):return None
         clears=[]
         for r,t in zip(local_rects,templates):
             back=program["seating_clearance_mm"] if seating else 1000
@@ -291,10 +300,25 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
                 clear=[r[0]-(1000 if pen["side"]=="l" else 0),r[1]-1000,r[2]+(0 if pen["side"]=="l" else 1000),r[3]+1000]
             else:clear=[r[0]-1000,r[1]-back,r[2]+1000,r[3]+front_min]
             clears.append(polygon(anchor,yaw,clear))
-        if areas and not all(any(polygon_inside(poly,a) for a in areas) for poly in clears):continue
-        if any(overlaps(poly,ob) for poly in bodies for ob in obstacles):continue
-        if any(overlaps(poly,ob) for poly in clears for ob in (detached if pen else obstacles)):continue
-        chosen=(anchor,yaw,aisle);break
+        if areas and not all(any(polygon_inside(poly,a) for a in areas) for poly in clears):return None
+        if any(overlaps(poly,ob) for poly in bodies for ob in obstacles):return None
+        if any(overlaps(poly,ob) for poly in clears for ob in (detached if pen else obstacles)):return None
+        base_cache[index]=(bodies,clears)
+        return base_cache[index]
+    chosen=None;selected_reservation=None
+    # 예약 우선순위는 유지한다. 단, 예약과 무관한 설정/장애물/각 위치의 실제 외곽은 한 번만 계산한다.
+    # lazy cache로 첫 예약/첫 위치가 바로 가능한 경우에도 불필요한 나머지 위치를 계산하지 않는다.
+    for reservation in reservations:
+        reserved=reservation_polygons({"dining_reservation":reservation})
+        for index in range(len(candidates)):
+            geometry=base_pose(index)
+            if geometry is None:continue
+            bodies,clears=geometry
+            if any(overlaps(poly,ob) for poly in bodies for ob in reserved):continue
+            if any(overlaps(poly,ob) for poly in clears for ob in reserved):continue
+            chosen=candidates[index];selected_reservation=reservation
+            break
+        if chosen is not None:break
     if chosen is None:return None
     anchor,yaw,aisle=chosen;ids=[]
     for i,t in enumerate(templates):
@@ -319,6 +343,7 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
     service._rejudge_all(room,project)
     outline=[world(anchor,yaw,r,f) for r,f in rectangle_union_outline(local_rects)]
     return {"placement_id":ids[0],"placement_ids":ids,"function":function,"shape":shape,"variant":spec.get("island_variant") or "standard",
+            "dining_hint_id":(selected_reservation or {}).get("hint_id"),
             "w":bounds[2]-bounds[0],"d":bounds[3]-bounds[1],"actual_size_mm":[bounds[2]-bounds[0],bounds[3]-bounds[1]],
             "outline_m":outline,"seating_bays":bays,"aisle_mm":aisle,"seating":seating,"peninsula":bool(pen),
             "modules":[t["module"] for t in templates],"workface":{"wall_id":wid,"front":"working_aisle","yaw_rad":yaw},
