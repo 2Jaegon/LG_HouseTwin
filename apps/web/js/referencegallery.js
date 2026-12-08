@@ -43,7 +43,7 @@ export function wireReferenceGallery(root, {select,imageFailed,retry}={}) {
 }
 
 export function referenceResultHtml(report, {title='사진 스타일 반영 결과'}={}) {
-  if (!report) return '';
+  if (!report || !['applied','changed','excluded','skipped','unknown','checks'].some(key=>list(report[key]).length)) return '';
   const group = (label,items) => !items.length ? '' : `<div class="rg-report-group"><b>${label}</b><ul>${items.map(x=>`<li>${esc(text(x) || '상세 확인 필요')}</li>`).join('')}</ul></div>`;
   return `<details class="pfl-assessment rg-report"><summary>${esc(title)}</summary>${group('반영한 것',list(report.applied))}${group('바꾼 것',list(report.changed))}${group('뺀 것',[...list(report.excluded),...list(report.skipped)])}${group('현장 확인',[...list(report.unknown),...list(report.checks)])}<p class="hint-sm">실제 가구 구성과 함께 확인해 주세요. 사진의 치수·전원·배관·후드 조건을 확정한 결과는 아니에요.</p></details>`;
 }
