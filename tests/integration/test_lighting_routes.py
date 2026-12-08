@@ -50,3 +50,12 @@ def test_lighting_routes_reject_unknown_fields_and_non_finite_values(home):
         response = client.post(f'/api/projects/{pid}/ceiling-lights', json=payload)
         assert response.status_code == 422, response.text
     assert s.get_project(pid)['scene_state'] == before
+
+
+def test_stack_route_requires_exactly_one_explicit_upper_and_never_adds_defaults(home):
+    client, s, pid = home
+    before = copy.deepcopy(s.get_project(pid)['scene_state'])
+    for payload in ({'lower_id': 'pl_lower'}, {'lower_id': 'pl_lower', 'upper_id': 'pl_upper', 'upper_sku': 'RD20ENER'}, {'lower_id': 'pl_lower', 'upper_sku': 'RD20ENER', 'force_install': True}):
+        response = client.post(f'/api/projects/{pid}/laundry-stacks', json=payload)
+        assert response.status_code == 422, response.text
+    assert s.get_project(pid)['scene_state'] == before
