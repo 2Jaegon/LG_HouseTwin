@@ -137,6 +137,23 @@ def test_reference_palette_updates_only_owned_cabinets_and_not_another_zone(tmp_
     assert p['scene_state']['kitchen_assembly']['style']=={'front':'walnut'}
 
 
+def test_cabinetry_report_describes_only_actual_caps_and_adjacent_tall_units():
+    from core.reference_interior import cabinetry_report
+    placements=[{'placement_id':name,'cab':{'kind':'fridge' if name=='f' else 'tall',
+        'ceiling_finish':{'state':'on','height_mm':120,'parts':[{'name':'ceiling_fill_0'}],
+          'checks':[{'label':'천장 높이 확인 필요'}]}}} for name in ('f','t')]
+    runs=[{'cabinets':[{'placement_id':'f','s0':0,'w':900},{'placement_id':'t','s0':900,'w':600}]}]
+    out=cabinetry_report(placements,runs)
+    assert any('천장까지' in x and '시안' in x for x in out['applied'])
+    assert any('키큰장 블록' in x for x in out['applied'])
+    assert '천장 높이 확인 필요' in out['unknown']
+    placements[0]['cab']['ceiling_finish']['state']='need_ceiling'
+    placements[1]['cab']['ceiling_finish']['parts']=[]
+    runs[0]['cabinets'][1]['s0']=2000
+    missing=cabinetry_report(placements,runs)
+    assert missing['applied']==[]
+
+
 def test_exported_glb_contains_exact_reference_surfaces_and_light_material(tmp_path):
     import json,struct
     from worker.glb import boxes_for_room,write_glb
