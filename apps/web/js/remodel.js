@@ -26,6 +26,7 @@ import { floorplanBox, installRequestBox } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
+import { MADE } from "./sceneready.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
@@ -671,7 +672,8 @@ export async function customer(pid) {
   const svg = document.getElementById("plan");
   let mode = "move", draft = [], dragging = null, version = -1, zoneSel = null, project, room, zones, pv;
   let homeInfo = null, onbShown = false, tourLater = null; // 우리 집 정보 (온보딩·보유 가전·설비 핀)
-  const popupOpen = () => !!document.querySelector(".pf, .onb");
+  // 만드는 중 화면(.mk) 밑에서 먼저 그려 두는 동안에도 안내창은 열지 않는다
+  const popupOpen = () => !!document.querySelector(".mk, .pf, .onb");
   // 도면을 붙였는데 아직 맞추기 창을 안 보여 준 집 (그 창이 먼저다)
   const fitPending = () => { const at = project?.floorplan?.uploaded_at; return !!(project?.floorplan?.place && at && uiState(pid).planFitAsked !== at); };
   // 앞 창이 닫히면: 도면 맞춘 결과를 한 문장으로 알리고, 아직 안 물은 우리 집 질문 → 둘러보기 안내 차례로 연다
@@ -681,6 +683,14 @@ export async function customer(pid) {
     if (homeInfo?.pending && !onbShown) { onbShown = true; setTimeout(() => openOnb(), 300); return; }
     if (tourLater) { const t = tourLater; tourLater = null; setTimeout(t, 400); }
   };
+  // 만드는 중 화면이 닫히면 다시 읽어, 미뤄 둔 창(도면 맞추기 → 우리 집 질문 → 둘러보기)을 차례대로 연다
+  const onMade = async () => {
+    const fit = fitPending();
+    await (chain = chain.catch(() => {}).then(() => load(true)));
+    if (!fit && !onbShown && tourLater) { const t = tourLater; tourLater = null; setTimeout(t, 400); }
+  };
+  document.addEventListener(MADE, onMade);
+  cleanup.push(() => document.removeEventListener(MADE, onMade));
   let tabletop = () => false; // 카탈로그를 받은 뒤 채운다
   let mountOf = () => null;   // 설치 방식: wall(벽에 건다) · flush(뒷면을 벽에) · builtin(벽이나 장에). 서버가 정한다
   let slotOf = () => false;   // 하부장·키큰장 칸에 끼워 넣는 빌트인인지 (서버가 정한다)

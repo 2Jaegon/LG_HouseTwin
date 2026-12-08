@@ -2005,6 +2005,28 @@ class PlanPlaceIn(BaseModel):
     ty: float | None = None
 
 
+class NewWallIn(_Strict):
+    start: XZ
+    end: XZ
+
+
+class WallsIn(_Strict):
+    remove: list[Annotated[str, Field(min_length=1, max_length=40)]] = Field(default_factory=list, max_length=300)
+    add: list[NewWallIn] = Field(default_factory=list, max_length=100)
+
+
+@app.get("/api/projects/{pid}/walls/check")
+def get_wall_check(pid: str, s: Service = S):
+    """도면 벽 확인 화면: 벽·문·창과 밑에 깔 도면 그림 자리. 도면에서 온 벽이 아니면 needed=false"""
+    return s.wall_check(pid)
+
+
+@app.put("/api/projects/{pid}/walls")
+async def put_walls(pid: str, body: WallsIn, s: Service = S):
+    """벽 확인 결과를 한 번에 저장: 지울 벽과 새로 그린 벽 (m). 3D를 다시 만든다"""
+    return await run_in_threadpool(s.edit_walls, pid, body.remove, [(w.start, w.end) for w in body.add])
+
+
 @app.get("/api/projects/{pid}/floorplan/place")
 def get_floorplan_place(pid: str, s: Service = S):
     return s.floorplan_place(pid)

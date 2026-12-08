@@ -41,8 +41,8 @@ export function straighten(a, p, walls) {
 }
 
 /** 시작점이 벽 가까이면 벽 위로 옮긴다 */
-export function snapStart(p, walls) {
-  let best = p, gap = REACH_M;
+export function snapStart(p, walls, reach = REACH_M) {
+  let best = p, gap = reach;
   for (const w of walls) {
     const ex = w.end[0] - w.start[0], ez = w.end[1] - w.start[1], l2 = ex * ex + ez * ez;
     if (!l2) continue;

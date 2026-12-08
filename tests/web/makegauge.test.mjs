@@ -49,3 +49,9 @@ test("시간이 거꾸로 들어와도 게이지는 그대로다", () => {
 test("거의 다 찼으면 100%로 맞춘다", () => {
   assert.equal(stepGauge(0.9985, 1, 1 / 60), 1);
 });
+
+test("3D를 다 그렸으면 남은 게이지는 금방 채운다", () => {
+  let shown = 0.3, t = 0;
+  while (shown < 1 && t < 10) { shown = stepGauge(shown, 1, 1 / 30, 0.6); t += 1 / 30; }
+  assert.ok(t < 2.5, `${t}초 걸림`);
+});
