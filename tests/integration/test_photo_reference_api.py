@@ -98,3 +98,43 @@ def test_photo_reference_does_not_approve_known_bad_hood(kitchen):
     rejected = [x for x in out["rejected"] if x["spec"].get("island_function") == "cooktop"]
     assert rejected and all(x["assessment"]["installation"]["status"] == "blocked" for x in rejected)
     assert all(x["assessment"]["installation"]["status"] != "pass" for x in out["candidates"])
+
+
+def physical_scene(scene):
+    return sorted(({"sku":x.get("sku"),"size":x["size"],"center":x["center"],"yaw":x.get("yaw"),
+                    "kind":(x.get("cab") or {}).get("kind"),"parts":(x.get("cab") or {}).get("parts"),
+                    "finish":(x.get("cab") or {}).get("finish")} for x in scene["placements"]),key=str)
+
+
+def test_photo_preview_apply_share_real_finishes_parts_and_manifest(kitchen):
+    c, svc, pid = kitchen
+    plans = post_plans(c,pid,scope="wall",wall_id="w1",skus=[FRIDGE,DW,COOK],reference_id=RID)
+    candidate = plans["candidates"][0]
+    assert candidate["reference_result"]["applied"]
+    assert candidate["composition"][0]["requested"]["upper"] == "niche_mixed"
+    before = copy.deepcopy(svc.get_project(pid)["scene_state"])
+    body = {"spec":candidate["spec"],"apps":candidate["apps"]}
+    preview = c.post(f"/api/projects/{pid}/assembly/candidates/preview",json=body)
+    assert preview.status_code == 200,preview.text
+    assert preview.json()["ok"],preview.json()
+    assert svc.get_project(pid)["scene_state"] == before
+    scene = preview.json()["scene_state"]
+    assert all(x["cab"]["finish"]["handle"] == "push" for x in scene["placements"] if x.get("cab"))
+    assert scene["kitchen_assembly"]["reference_design"]["reference_id"] == RID
+    applied = c.post(f"/api/projects/{pid}/assembly/candidates/apply",json=body)
+    assert applied.status_code == 200,applied.text
+    assert applied.json().get("ok",True),applied.json()
+    actual = svc.get_project(pid)["scene_state"]
+    assert physical_scene(actual) == physical_scene(scene)
+    assert actual["kitchen_assembly"]["reference_design"] == scene["kitchen_assembly"]["reference_design"]
+
+
+def test_explicit_empty_selection_never_adds_default_models(kitchen,monkeypatch):
+    c,svc,pid = kitchen
+    zid = zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    def forbidden(*_a,**_kw):
+        raise AssertionError("빈 명시 선택에 가전을 추가했어요")
+    monkeypatch.setattr(svc,"_asm_default_apps",forbidden)
+    out = c.post(f"/api/projects/{pid}/assembly/reference/preview",json={"reference_id":RID,"zone_id":zid,"skus":[]})
+    assert out.status_code == 200,out.text
+    assert out.json()["ok"] is False and not out.json().get("apps")
