@@ -73636,6 +73636,189 @@
       "needs_drain": null,
       "model_3d": null,
       "demo_only": false
+    },
+    {
+      "sku": "WL2521WDUR",
+      "name": "LG 트롬 오브제컬렉션 워시타워",
+      "category": "wash_tower",
+      "zone_fit": [
+        "utility"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 700,
+        "h": 1890,
+        "d": 830
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": 580,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "LG 공식 제품 본체 치수. 적층 키트 실장 높이·현장 설치 승인이 아니다.",
+        "도어 열림 깊이는 전체 제품의 공식 열린 깊이에서 닫힌 깊이를 뺀 값이며, 개별 문 각도·스윕·적층 위치를 뜻하지 않는다.",
+        "전달받은 모델 묶음 R6로 표현한다. 제조사 설치 도면을 대신하지 않는다."
+      ],
+      "options": {
+        "purchase_eligible": "true",
+        "wash_kg": 25,
+        "dry_kg": 21
+      },
+      "cmf_options": [
+        {
+          "color": "릴리 화이트 / 릴리 화이트",
+          "material": null,
+          "finish": null,
+          "hex_approx": "#efefed"
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
+      "source_checked_at": "2026-12-08",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-08",
+      "price_krw": 3240000,
+      "price_checked_at": "2026-12-08",
+      "energy_grade": null,
+      "energy_parts": {
+        "세탁": 1,
+        "건조": 1
+      },
+      "energy_checked_at": "2026-12-08",
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "name": "LG 트롬 오브제컬렉션 워시타워",
+      "category": "wash_tower",
+      "zone_fit": [
+        "utility"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 700,
+        "h": 1890,
+        "d": 830
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": 580,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "LG 공식 제품 본체 치수. 적층 키트 실장 높이·현장 설치 승인이 아니다.",
+        "도어 열림 깊이는 전체 제품의 공식 열린 깊이에서 닫힌 깊이를 뺀 값이며, 개별 문 각도·스윕·적층 위치를 뜻하지 않는다.",
+        "전달받은 모델 묶음 R6로 표현한다. 제조사 설치 도면을 대신하지 않는다."
+      ],
+      "options": {
+        "purchase_eligible": "true",
+        "wash_kg": 25,
+        "dry_kg": 21
+      },
+      "cmf_options": [
+        {
+          "color": "네이처 베이지 / 네이처 그린",
+          "material": null,
+          "finish": null,
+          "hex_approx": "#ece8dc"
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
+      "source_checked_at": "2026-12-08",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-08",
+      "price_krw": 3310000,
+      "price_checked_at": "2026-12-08",
+      "energy_grade": null,
+      "energy_parts": {
+        "세탁": 1,
+        "건조": 1
+      },
+      "energy_checked_at": "2026-12-08",
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "RG20GN",
+      "name": "LG 트롬 오브제컬렉션 건조기",
+      "category": "dryer",
+      "zone_fit": [
+        "utility"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 700,
+        "h": 990,
+        "d": 820
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": 560,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "LG 공식 제품 본체 치수. 적층 키트 실장 높이·현장 설치 승인이 아니다.",
+        "도어 열림 깊이는 전체 제품의 공식 열린 깊이에서 닫힌 깊이를 뺀 값이며, 개별 문 각도·스윕·적층 위치를 뜻하지 않는다.",
+        "LGE.COM은 제품정보만 제공한다. 신규 구매 추천에서 제외하고 명시한 기존 보유품으로만 사용한다.",
+        "전달받은 모델 묶음 R6로 표현한다. 제조사 설치 도면을 대신하지 않는다."
+      ],
+      "options": {
+        "purchase_eligible": "false",
+        "dry_kg": 20
+      },
+      "cmf_options": [
+        {
+          "color": "네이처 그린",
+          "material": null,
+          "finish": null,
+          "hex_approx": "#202e29"
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/product/dryers/rg20gn",
+      "source_checked_at": "2026-12-08",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-08",
+      "price_krw": 1790000,
+      "price_checked_at": "2026-12-08",
+      "energy_grade": 3,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-08",
+      "model_3d": null,
+      "demo_only": false
     }
   ]
 }

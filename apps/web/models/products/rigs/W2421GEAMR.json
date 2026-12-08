@@ -1,0 +1,21 @@
+{
+ "sku": "W2421GEAMR.AKOR1",
+ "package_id": "LG-Laundry-R6-56-Web",
+ "hinges": {
+  "DoorHingeWasher": {
+   "min_deg": 0,
+   "max_deg": 115,
+   "official_max_deg": null
+  },
+  "DoorHingeDryer": {
+   "min_deg": 0,
+   "max_deg": 120,
+   "official_max_deg": null
+  }
+ },
+ "axis": "-Y",
+ "direction": "two_left_hinged_doors_front_view",
+ "physical_collision_eligible": false,
+ "evidence": "해당 공식 사진에 맞춘 표시 추정이며 최대 문 각도·실제 스윕 검증이 아니다.",
+ "geometry_group": "LT-W-Classic-830-r6"
+}

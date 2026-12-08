@@ -13,6 +13,7 @@ from api import main
 from core.service import Service
 from fastapi.testclient import TestClient
 from PIL import Image
+from recommender.collide import body, fits_floor, floors_from
 
 pytestmark = pytest.mark.slow  # 실사 이미지를 만들고 합쳐서 오래 걸린다
 
@@ -88,9 +89,13 @@ def shot(**kw):
 @pytest.fixture
 def scene(c, pid):
     """침대·식탁, 식탁 위 공유기, 스캔한 의자 하나가 화면에 보인다"""
-    bed = place(c, pid, "decor:bed", [1.0, 1.0])
-    table = place(c, pid, "decor:table", [3.0, 3.0])
-    assert c.put(f"/api/projects/{pid}/router", json={"center_xz": [3.0, 3.0]}).status_code == 200
+    # 실제 스캔 도면 오른쪽 경계(x≈1.3)를 피하고 침대·식탁 본체 전체를 안쪽에 둔다.
+    bed = place(c, pid, "decor:bed", [-3.0, 0.0])
+    table = place(c, pid, "decor:table", [-2.5, 2.5])
+    room = c.get(f"/api/projects/{pid}/room").json()
+    placed = c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]
+    assert fits_floor([body(p) for p in placed], [0, 0], floors_from(room))
+    assert c.put(f"/api/projects/{pid}/router", json={"center_xz": [-2.5, 2.5]}).status_code == 200
     objs = [{"ref": bed, "box": [0.7, 0.55, 0.98, 0.95]}, {"ref": table, "box": [0.4, 0.5, 0.6, 0.7]},
             {"ref": "router", "box": [0.48, 0.5, 0.52, 0.55]}, {"ref": "obj:o2", "box": [0.1, 0.2, 0.15, 0.3]}]
     return objs

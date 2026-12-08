@@ -7,6 +7,9 @@ import {
 } from "./visit.js";
 import { makeViewer } from "./viewer.js";
 import { planView } from "./plan.js";
+import { viewTurnDeg } from "./planmath.js";
+import { wallNames, wallSpan } from "./wallnames.js";
+import { fmtMm, readLength } from "./measure.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { openLogin } from "./account.js";
 import { makeHome } from "./makeflow.js";
@@ -141,11 +144,11 @@ export async function selfScan() {
     go.classList.add("busy");
     let fp = null;
     try {
-      // 올리는 동안 설문을 먼저 묻고, 그다음 3D가 만들어지는 과정을 게이지와 함께 보여 준다 (makeflow.js)
+      // 벽 확인(도면)·설문을 하는 동안 3D 화면을 밑에서 먼저 그려 둔다 (makeflow.js)
       let p, fallbackPlanOnly = false;
       try {
         p = await makeHome({
-          scan: picked.scan, plan: picked.scan ? null : picked.plan,
+          scan: picked.scan, plan: picked.scan ? null : picked.plan, open: openHome,
           // 스캔과 도면을 같이 올리면 스캔으로 집을 만든 뒤 도면 치수로 맞춘다. 도면에서 탈이 나도 집은 그대로 연다
           extra: picked.scan && picked.plan ? async (made) => {
             fp = (await uploadFloorplan(made.project_id, picked.plan, made.share_token).catch((e) => ({ floorplan: { note: e.message } }))).floorplan;
@@ -154,13 +157,12 @@ export async function selfScan() {
       } catch (err) {
         if (picked.scan && picked.plan && err?.status === 422 && String(err.message || "").includes("벽")) {
           fallbackPlanOnly = true;
-          p = await makeHome({ scan: null, plan: picked.plan });
+          p = await makeHome({ scan: null, plan: picked.plan, open: openHome });
         } else throw err;
       }
       if (fallbackPlanOnly) toast("스캔 파일에 벽 구조가 없어 도면 기준으로 집을 만들었어요");
       else if ((!picked.scan || fallbackPlanOnly) && p.scan?.scale_from === "door_width") toast(ROUGH_SCALE);
       if (fp) toast(planResult(fp), !fp.applied);
-      openHome(p);
     } catch (e) { go.disabled = false; go.classList.remove("busy"); throw e; }
   });
 
@@ -629,21 +631,33 @@ export function installRequestBox(el, pid, project, onDone) {
 // ---------- 공용: 벽 실측 표 · 도면 ----------
 export const BY = { technician: "기사", customer: "고객", floorplan: "도면" };
 
-export function wallTable(tbody, pid, room, { by, sel, onChange }) {
-  tbody.innerHTML = room.walls.map((w) => `
+/** 기사 화면 벽 표: 벽 이름(어디부터 어디까지)과 mm. 칸에 넣은 mm는 m로 바꿔 보낸다 (줄자 눈금대로 cm·m로 넣어도 읽는다).
+ *  deg = 평면도를 돌려 그린 각도: 이름의 방향 말(위·왼쪽…)이 평면도와 같게 */
+export function wallTable(tbody, pid, room, { by, sel, onChange, deg = 0 }) {
+  const names = wallNames(room, deg), mmOf = (m) => (m == null ? "" : Math.round(m * 1000));
+  const field = (name, m, extra = "") => `<td><input class="mono" name="${name}" inputmode="numeric" autocomplete="off" size="7" ${extra || `value="${mmOf(m)}"`}></td>`;
+  tbody.innerHTML = room.walls.map((w) => { const n = names[w.wall_id];
+    return `
     <tr data-row="${w.wall_id}" ${sel === w.wall_id ? 'style="background:var(--lg-soft)"' : ""}>
-      <td><b>${w.wall_id}</b>${w.measured?.by ? ` <span class="badge src">${w.measured.by === "floorplan" ? "도면 치수" : w.measured.by === "reference" ? "잰 벽 기준" : `${BY[w.measured.by] || esc(w.measured.by)} 실측`}</span>` : ""}</td>
-      <td class="mono">${w.scanned.length_m.toFixed(3)}</td><td class="mono">${w.scanned.height_m.toFixed(3)}</td>
-      <td><input class="mono" name="length_m" type="number" step="0.001" min="0.05" max="30" ${w.measured?.by === "reference" ? `placeholder="${w.measured.length_m}"` : `value="${w.measured?.length_m ?? ""}"`}></td>
-      <td><input class="mono" name="height_m" type="number" step="0.001" min="0.05" max="30" value="${w.measured?.height_m ?? ""}"></td>
-      <td><input class="mono" name="depth_m" type="number" step="0.001" min="0.05" max="30" value="${w.measured?.depth_m ?? ""}"></td>
-      <td class="row"><button class="small" data-save="${w.wall_id}">저장</button>${w.measured && w.measured.by !== "reference" ? `<button class="small ghost" data-clear="${w.wall_id}">초기화</button>` : ""}</td></tr>`).join("");
+      <td><b>${esc(n?.name ?? w.wall_id)}</b> <span class="muted mono">${esc(w.wall_id)}</span>${w.measured?.by ? ` <span class="badge src">${w.measured.by === "floorplan" ? "도면 치수" : w.measured.by === "reference" ? "잰 벽 기준" : `${BY[w.measured.by] || esc(w.measured.by)} 실측`}</span>` : ""}
+        ${n ? `<br><small class="muted">${esc(wallSpan(n))}</small>` : ""}</td>
+      <td class="mono">${fmtMm(w.scanned.length_m)}</td><td class="mono">${fmtMm(w.scanned.height_m)}</td>
+      ${field("length_m", w.measured?.length_m, w.measured?.by === "reference" ? `placeholder="${mmOf(w.measured.length_m)}"` : "")}
+      ${field("height_m", w.measured?.height_m)}
+      ${field("depth_m", w.measured?.depth_m)}
+      <td class="row"><button class="small" data-save="${w.wall_id}">저장</button>${w.measured && w.measured.by !== "reference" ? `<button class="small ghost" data-clear="${w.wall_id}">초기화</button>` : ""}</td></tr>`; }).join("");
+  const near = (w, name) => (name === "length_m" ? w.scanned.length_m : name === "height_m" ? w.scanned.height_m : 0);
   tbody.querySelectorAll("[data-save]").forEach((b) => (b.onclick = guard(async () => {
-    const body = { by };
-    b.closest("tr").querySelectorAll("input").forEach((i) => { if (i.value !== "") body[i.name] = parseFloat(i.value); });
+    const w = room.walls.find((x) => x.wall_id === b.dataset.save), body = { by };
+    for (const i of b.closest("tr").querySelectorAll("input")) {
+      if (i.value.trim() === "") continue;
+      const m = readLength(i.value, near(w, i.name));
+      if (m == null) { toast("mm 숫자로 넣어 주세요 (예: 2946)", true); i.focus(); return; }
+      body[i.name] = m;
+    }
     if (Object.keys(body).length === 1) { toast("값을 하나 이상 넣어 주세요", true); return; }
     await put(`/api/projects/${pid}/walls/${b.dataset.save}/measured`, body);
-    toast(`${b.dataset.save} 실측값 저장`);
+    toast(`${names[w.wall_id]?.name ?? w.wall_id} 실측값 저장`);
     onChange();
   })));
   tbody.querySelectorAll("[data-clear]").forEach((b) => (b.onclick = guard(async () => {
@@ -652,7 +666,7 @@ export function wallTable(tbody, pid, room, { by, sel, onChange }) {
   })));
 }
 
-export const WALL_HEAD = `<thead><tr><th>벽</th><th>스캔 길이</th><th>스캔 높이</th><th>실측 길이 (m)</th><th>실측 높이 (m)</th><th>벽 앞 깊이 (m)</th><th></th></tr></thead>`;
+export const WALL_HEAD = `<thead><tr><th>벽</th><th>스캔 길이 (mm)</th><th>스캔 높이 (mm)</th><th>실측 길이 (mm)</th><th>실측 높이 (mm)</th><th>벽 앞 깊이 (mm)</th><th></th></tr></thead>`;
 
 /** token: 방금 만든 집처럼 아직 주소에 링크가 없을 때 그 집 링크 토큰 (집을 바꾸는 요청은 링크를 가진 사람만) */
 export async function uploadFloorplan(pid, f, token) {
@@ -808,9 +822,10 @@ export async function technician(pid) {
     document.getElementById("open").href = `#/c/${pid}?t=${p.share_token}`;
     document.getElementById("copy").onclick = () => navigator.clipboard.writeText(p.customer_url).then(() => toast("고객 링크를 복사했습니다"));
     const svg = document.getElementById("plan");
-    planView(svg, room, { selectedWall: sel });
+    const deg = viewTurnDeg(p, room);
+    planView(svg, room, { selectedWall: sel, viewDeg: deg });
     svg.onclick = (e) => { const w = e.target.dataset?.wall; if (w) { sel = w; load(); document.querySelector(`[data-row="${w}"] input`)?.focus(); } };
-    wallTable(document.getElementById("walls"), pid, room, { by: "technician", sel, onChange: load });
+    wallTable(document.getElementById("walls"), pid, room, { by: "technician", sel, onChange: load, deg });
     floorplanBox(document.getElementById("fpBox"), pid, p, load);
     installCheck(document.getElementById("icBox"), pid);
     viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`));

@@ -6,7 +6,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { finishTexture, tileMeters, BUMP, ROUGH } from "./finishes.js";
 import { partsOf, partColours, lookOf } from "./furncolors.js";
 import { rowXs } from "./repeat.js";
-import { ceilingHeight, doorHang, isSliding, SLIDE_LAP_M, SLIDE_TRACK_M } from "./walk.js";
+import { ceilingHeight, doorHang, isSliding, SLIDE_LAP_M, SLIDE_TRACK_M, slideReach } from "./walk.js";
 
 const FURN_DIR = "models/furniture/";
 const PLANK_M = 2.4;          // 바닥 무늬 한 장이 덮는 길이 (m)
@@ -157,13 +157,14 @@ export function tintFurniture(group, look, hex, partColors = null, topHex = null
 /** 스캔 가구 상자를 모델로 바꾼다. 상자는 안 보이게 두고 고르기(raycast)에만 쓴다. */
 export function furnish(model, isCurrent, categoryOf = () => null, colorOf = () => null, partColorsOf = () => null) {
   const boxes = [];
-  model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object") boxes.push(o); });
+  let ceiling = 0; // 천장 높이 = 가장 높은 벽
+  model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object") boxes.push(o); else if (o.isMesh && o.userData?.kind === "wall") ceiling = Math.max(ceiling, o.scale.y); });
   for (const box of boxes) {
     // 예전에 만든 집의 3D 파일에는 종류가 없다 → room.json의 종류로 채운다
     const cat = box.userData.category || categoryOf(box.name);
     if (!cat) continue;
-    // 허리 높이 수납장은 주방 하부장이다: 상판 있는 하부장 모델로 그린다
-    const look = lookOf(cat, box.scale.y);
+    // 허리 높이 수납장은 주방 하부장(상판 있는 모델), 천장까지 닿거나 벽에 걸린 장은 민문 장 (furncolors.lookOf)
+    const look = lookOf(cat, box.scale.y, { base: box.position.y - box.scale.y / 2, ceiling, width: box.scale.x });
     // 스캔 레인지가 몇 cm 두께면 상판에 얹힌 쿡탑이다: 서 있는 레인지 모델을 눌러 담지 않고 검은 유리판으로
     const flat = cat === "stove" && box.scale.y < COOKTOP_MAX_M;
     (flat ? Promise.resolve({ cooktop: true }) : furnitureTemplate(look)).then((t) => {
@@ -615,7 +616,7 @@ const SLIDE_OPEN = 0.92; // 미닫이 문짝이 다 열렸을 때 제 폭의 이
 /** 모델을 스캔한 자리 크기에 맞추고, 같은 재질끼리 한 덩이로 합친다 (창 하나에 그리는 횟수 서너 번). 안쪽 면이 방을 본다.
  *  방문은 문짝(leaf*)을 따로 떼어 경첩에 단다: 도면에서 읽은 문은 그린 대로, 모르는 것은 문 시작 쪽이 경첩이고 집 가운데 쪽으로 열린다 (walk.js doorHang).
  *  양개문(hinge both, 열리는 쪽을 몰라도)은 반 폭 문짝 두 장을 양 끝 경첩에 단다. doors에 문짝마다 {pivot, hinge, mid}를 넣어 둔다.
- *  미닫이문(walk.js isSliding)은 반 폭 문짝 두 장을 앞뒤 레일에 가운데가 겹치게 세운다. 돌지 않고 벽 줄을 따라 제 끝 쪽으로 비켜난다 (slide = 비켜나는 길이) */
+ *  미닫이문(walk.js isSliding)은 반 폭 문짝 두 장을 앞뒤 레일에 가운데가 겹치게 세운다. 돌지 않고 벽 줄을 따라 제 끝 쪽으로 비켜난다 (slide = 비켜나는 길이. 옆 벽이 있는 만큼만: walk.js slideReach) */
 function fittedOpening(o, t, roomMid, house, doors) {
   const s = o.scale, depth = Math.max(t.ref.d, s.z + 0.04), isDoor = o.userData.kind === "door";
   const g = fitFurniture(t.scene, t.ref, new THREE.Vector3(s.x, s.y, depth));
@@ -690,7 +691,7 @@ function fittedOpening(o, t, roomMid, house, doors) {
     if (i === 1) { hold = new THREE.Group(); hold.scale.x = -1; hold.add(pivot); }
     root.add(hold);
     const at = i === 1 ? far : hinge;
-    doors.push({ pivot, hinge: [at.x, at.z], mid: [o.position.x, o.position.z], open: 0, ...(sliding ? { slide: full * k * SLIDE_OPEN, x0: pivot.position.x } : {}) });
+    doors.push({ pivot, hinge: [at.x, at.z], mid: [o.position.x, o.position.z], open: 0, ...(sliding ? { slide: slideReach(o.userData, (i === 0) === !atEnd ? "start" : "end", full * k * SLIDE_OPEN), x0: pivot.position.x } : {}) });
   });
   root.add(...out);
   const all = [...out, ...leaves.flat()];

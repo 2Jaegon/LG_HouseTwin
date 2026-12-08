@@ -245,3 +245,21 @@ def test_cabinet_deepened_to_an_unseen_wall_keeps_its_scanned_front_when_the_pla
     assert abs(back) < 0.005, back                     # 등은 도면 벽 면
     assert aisle == pytest.approx(1.16, abs=0.005)     # 잰 앞면은 제자리
     assert row.bbox_m.d > 0.9 and row.scan_depth_m == pytest.approx(0.6, abs=0.002)  # 옮기지 않고 깊이로 메웠다
+
+
+def _store_scan_heights(pid, heights):
+    """천장 맞추기 전에 만든 집: room.json에 벽마다 잰 높이가 그대로 남아 있다"""
+    svc = main.app.dependency_overrides[main.get_service]()
+    room = svc._load_room(pid)
+    for w, h in zip(room.walls, heights):
+        w.scanned.height_m = h
+    svc._save_room(pid, room)
+
+
+@pytest.mark.parametrize("scanned, ceiling", [((2.30, 2.45, 2.31, 2.30), 2.45), ((2.30, 3.50, 2.31, 2.30), 2.4)])
+def test_merged_walls_stand_at_the_tallest_scanned_wall_unless_it_is_an_outlier(client, scanned, ceiling):
+    pid = _project(client)
+    _store_scan_heights(pid, scanned)
+    _reader(client, _whole_plan())
+    client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")})
+    assert {w["scanned"]["height_m"] for w in _room(client, pid)["walls"]} == {ceiling}

@@ -31,7 +31,9 @@ def test_every_product_has_a_photo_rendered_from_its_model():
     """제품 사진은 3D 모델을 Blender로 렌더한 것 (LG 사진을 가져다 쓰지 않는다). 내놓는 모델에만 둔다."""
     shown = json.loads((ROOT / "data/catalog/lineup.json").read_text(encoding="utf-8"))["models"]
     have = {f.stem for f in (WEB / "img/products").glob("*.webp")}
-    assert have == set(shown), sorted(have ^ set(shown))
+    owned = {p['sku'] for p in CAT if p.get('options',{}).get('purchase_eligible')=='false'}
+    assert owned == {'RG20GN'}  # 보유품 선택에서도 실제 모델 사진을 쓴다.
+    assert have == set(shown)|owned, sorted(have ^ (set(shown)|owned))
 
 
 def test_product_drawer_picks_by_photo():

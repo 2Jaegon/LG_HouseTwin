@@ -151,6 +151,7 @@ export function driveRig(c, parts) {
   function setAll(open, opts) {
     if (!open) for (const p of parts) if (p.kind === "drawer" && goal[p.id] > 0) closeDrawer(p.id);
     for (const p of parts) if (p.kind === "door") set(p.id, open ? p.max : 0, opts);
+    if (open) for (const p of parts) if (p.kind === "drawer") set(p.id, p.max, opts);
   }
   // 다시 그린 모델에 문 상태를 그대로 (움직임 없이). 서랍은 문이 열린 다음 프레임에 나온다
   function restore(saved = {}) {

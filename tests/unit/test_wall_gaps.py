@@ -66,6 +66,7 @@ def test_wall_drawn_as_one_straight_line_stays_one_wall_when_the_numbers_disagre
     warn = []
     assert _split_conflicts([wall], ax, _Axis([], 40.8), warn) == [wall]
     assert len(warn) == 1 and "14,520" in warn[0] and "14,700" in warn[0]
+    assert "왼쪽 바깥선에서" in warn[0] and "벽 길이가 아니라" in warn[0]  # 14,520은 벽 하나의 길이가 아니다
 
 
 def test_two_walls_drawn_a_little_apart_but_found_as_one_line_are_still_split():
