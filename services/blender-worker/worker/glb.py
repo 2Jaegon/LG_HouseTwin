@@ -139,7 +139,12 @@ STONE_HEX, CABINET_HEX = "#E8E4DC", "#F2F2F0"
 def _cabinet_material(cab, role):
     """Palette role rules match cabinet3d.matFor; glass stays transparent."""
     fin = cab.get("finish") or {}
-    if role in {"bowl", "faucet"}:
+    if role == "light":
+        return {"color":"#FFD6A0", "material":{"opacity":1, "roughness":.4,
+                "metallic":0, "emissive":"#FFD6A0"}}
+    if role == "frame" and (cab.get("parts") or {}).get("display"):
+        f = {"hex":"#1F1F1F", "kind":"metal", "id":"black"}
+    elif role in {"bowl", "faucet"}:
         f = {"hex": "#C9CBCC", "kind": "metal", "id": "steel"}
     elif role in {"gap", "cable"}:
         f = {"hex": "#2B2A28", "kind": "matte"}

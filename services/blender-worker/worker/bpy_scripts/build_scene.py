@@ -435,6 +435,10 @@ def build(job):
         mat = principled(f"cabinet_{o['color']}_{o.get('part')}_{props.get('roughness')}", color,
                          rough=props.get("roughness",0.35 if top else 0.5), metal=props.get("metallic",0),
                          **({"Transmission Weight":1-color[3],"Alpha":color[3],"IOR":1.45} if glass else {}))
+        if props.get("emissive"):
+            shader=mat.node_tree.nodes.get("Principled BSDF")
+            shader.inputs["Emission Color"].default_value=lin(props["emissive"])
+            shader.inputs["Emission Strength"].default_value=.65
         obj = box(o["name"], gl_to_bl(o["center"]), o["size"], o["yaw"], mat, coll)
         if glass:
             obj.visible_shadow = False
