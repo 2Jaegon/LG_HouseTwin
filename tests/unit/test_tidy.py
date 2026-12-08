@@ -116,3 +116,18 @@ def test_resize_height_only():
     room = box([door("d1", "w1", 2.0)])
     d = by_id(resize_opening(room, "d1", None, 2.0))["d1"]
     assert d.height_m == 2.0 and d.width_m == 0.9 and d.offset_m == 2.0
+
+
+def test_door_drawn_from_wall_face_to_wall_face_is_kept():
+    # 도면 현관 양개문·전실 문처럼 두 벽 면 사이를 꽉 채운 문 (2026-12-08): 벽 두께를 그린 대로 세우니
+    # 면 옆에 남기는 틈(5 cm) 둘을 빼면 자리가 모자라 문이 빠졌다. 틈은 못 남겨도 면 사이에는 들어간다
+    a, b = wall("p1", (2.0, 0), (2.0, 2), 0.2), wall("p2", (3.6, 0), (3.6, 2), 0.2)
+    got = by_id(tidy_openings(box([door("d1", "w1", 2.1, 1.4)], [a, b])))["d1"]
+    assert (got.offset_m, got.width_m) == (2.1, 1.4)
+
+
+def test_door_a_little_wider_than_the_faces_is_trimmed_to_them():
+    a, b = wall("p1", (2.0, 0), (2.0, 2), 0.2), wall("p2", (3.6, 0), (3.6, 2), 0.2)
+    got = by_id(tidy_openings(box([door("d1", "w1", 2.09, 1.43)], [a, b])))["d1"]
+    assert got.offset_m == pytest.approx(2.1) and got.width_m == pytest.approx(1.4)
+    assert "d2" not in by_id(tidy_openings(box([door("d2", "w1", 2.0, 1.6)], [a, b])))  # 벽을 덮는 문은 여전히 뺀다
