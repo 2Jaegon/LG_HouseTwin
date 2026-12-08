@@ -67,13 +67,8 @@ def _shared(name: str) -> bool:
     return any(w in name for w in SHARED_WORDS)
 
 
-def drop_shared(room: Room) -> Room:
-    """계단·엘리베이터 칸과 거기 붙은 이름 없는 칸(현관 밖 공용 로비)을 뺀다.
-    그 칸들이나 집 밖만 보는 벽은 빼고, 집 쪽 칸을 한 면이라도 보는 벽(현관문 벽 등)은 남긴다.
-    벽은 split_at_joints로 나눈 다음에 부른다 (벽 한 장이 집과 공용부에 걸치지 않게)."""
-    if not any(_shared(l.text) for l in room.labels):
-        return room
-    rooms, sides = find_rooms(room.walls)
+def _shared_cells(room: Room, rooms: list[dict], sides: dict) -> tuple[dict[str, list[str]], set[str]]:
+    """(칸마다 적힌 이름, 공용부 칸들). 공용부 = 계단·엘리베이터 칸과, 거기서 문·트인 곳으로 이어지는 이름 없는 칸들"""
     named: dict[str, list[str]] = {}
     for l in room.labels:
         c = cell_at(rooms, l.at)
@@ -96,6 +91,17 @@ def drop_shared(room: Room) -> Room:
             if nb not in shared and nb not in named:
                 shared.add(nb)
                 grow.append(nb)
+    return named, shared
+
+
+def drop_shared(room: Room) -> Room:
+    """계단·엘리베이터 칸과 거기 붙은 이름 없는 칸(현관 밖 공용 로비)을 뺀다.
+    그 칸들이나 집 밖만 보는 벽은 빼고, 집 쪽 칸을 한 면이라도 보는 벽(현관문 벽 등)은 남긴다.
+    벽은 split_at_joints로 나눈 다음에 부른다 (벽 한 장이 집과 공용부에 걸치지 않게)."""
+    if not any(_shared(l.text) for l in room.labels):
+        return room
+    rooms, sides = find_rooms(room.walls)
+    _, shared = _shared_cells(room, rooms, sides)
     gone = set()
     for w in room.walls:
         seen = {r for side in sides.get(w.wall_id, {}).values() for *_, r in side}
@@ -310,6 +316,54 @@ OUT_PROBE_M = 0.15  # 벽 빈 쪽으로 이만큼 나간 점이 집 테두리 �
 
 ENTRY_WORDS = ("현관",)
 ENTRY_IN_M = 0.9  # 현관 이름은 현관문에서 이만큼 안쪽에
+
+
+def name_entry(room: Room) -> Room:
+    """현관 칸에 '현관' 이름을 준다. 방 이름을 읽는 쪽이 현관을 옆 칸(거실) 이름에 섞어 적거나 아예 못 읽어도
+    현관은 제 칸으로 남는다 (이름 없는 칸은 계단·엘리베이터에 붙은 공용 로비로 보고 현관문째 뺀다. 2026-12-06 읽기).
+    현관 칸 = 이름 없는 칸인데 문으로 집 칸과 이어지고, 또 다른 문(현관문)으로 이름 없는 공용 로비와 이어지는 칸.
+    공용부가 그려지지 않은 도면에서는 '현관'이 다른 이름과 섞여 적혔을 때만, 집 밖으로 문이 난 이름 없는 옆 칸을 현관으로 본다.
+    벽을 나눈 뒤, drop_shared 앞에 부른다."""
+    rooms, sides = find_rooms(room.walls)
+    named, shared = _shared_cells(room, rooms, sides)
+    by_id = {w.wall_id: w for w in room.walls}
+    doors: dict[str, set] = {}  # 칸 → 문 너머 칸들 (집 밖은 None)
+    for o in room.openings:
+        if o.type != "door" or o.wall_id not in by_id:
+            continue
+        left, right = _seen(sides, o.wall_id)
+        for a in left or {None}:
+            for b in right or {None}:
+                doors.setdefault(a, set()).add(b)
+                doors.setdefault(b, set()).add(a)
+    home = set(named) - shared
+    # 현관문 밖 = 이름 없는 공용 로비. 계단실·엘리베이터로 바로 난 문은 로비의 문이지 현관문이 아니다 (엘리베이터 문)
+    out = (shared - set(named)) if shared else {None}
+
+    def entry_of(cells) -> str | None:
+        got = {u for h in cells for u in doors.get(h, ()) if u is not None and u not in named
+               and any(x != u and x in out for x in doors.get(u, ()))}
+        return next(iter(got)) if len(got) == 1 else None
+
+    by_cell = {c["room_id"]: c for c in rooms}
+
+    def point(rid: str) -> tuple[float, float]:
+        poly = by_cell[rid]["polygon"]
+        xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+        return _spot(poly, 0.5, ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2))
+
+    entry = [l for l in room.labels if any(w in l.text for w in ENTRY_WORDS)]
+    if not entry:
+        u = entry_of(home) if shared else None
+        return room if u is None else room.model_copy(update={"labels": [*room.labels, RoomLabel(text=ENTRY_WORDS[0], at=point(u))]})
+    labels = list(room.labels)
+    for i, l in enumerate(labels):
+        c = cell_at(rooms, l.at) if l in entry else None
+        if c is None or len(named.get(c["room_id"], [])) < 2:
+            continue  # 현관 혼자 있는 칸은 그대로
+        if (u := entry_of({c["room_id"]})) is not None:
+            labels[i] = l.model_copy(update={"at": point(u)})
+    return room.model_copy(update={"labels": labels})
 
 
 def entry_label(room: Room) -> Room:
