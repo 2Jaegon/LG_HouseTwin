@@ -30,8 +30,8 @@ export function mountWaterControls({box,placement,pid,viewer,api,put}){
  for(const k of ['[data-equipment]','[data-height]'])panel.querySelector(k).addEventListener('change',guard(()=>save({state:state()})));
  panel.querySelector('[data-move]')?.addEventListener('click',guard(()=>save({state:{...state(),lower_offset_mm:[...panel.querySelectorAll('[data-lower]')].map(e=>Number(e.value))}})));
  panel.querySelector('[data-site]').onclick=guard(()=>save({site:JSON.parse(panel.querySelector('textarea').value)}));show();
- if(data.contract.dual && data.contract.motion?.preview_range_deg){
- const label=document.createElement('label');label.innerHTML=`세척수 출수구 회전 미리보기 <input aria-label="세척수 출수구 회전" data-wash type="range" min="${data.contract.motion.preview_range_deg[0]}" max="${data.contract.motion.preview_range_deg[1]}" value="${data.state.wash_head_deg||0}">`;
+ if(data.contract.dual && data.contract.motion?.secondary_preview_range_deg){
+ const label=document.createElement('label');label.innerHTML=`세척수 출수구 회전 미리보기 <input aria-label="세척수 출수구 회전" data-wash type="range" min="${data.contract.motion.secondary_preview_range_deg[0]}" max="${data.contract.motion.secondary_preview_range_deg[1]}" value="${data.state.wash_head_deg||0}">`;
  panel.querySelector('[data-result]').before(label);
  label.querySelector('input').oninput=e=>viewer.setWaterState(placement.placement_id,{...data.state,wash_head_deg:Number(e.target.value)});
  label.querySelector('input').onchange=guard(e=>save({state:{...data.state,wash_head_deg:Number(e.target.value)}}));

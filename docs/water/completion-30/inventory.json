@@ -1,0 +1,700 @@
+{
+  "denominator": 30,
+  "material_modified": 25,
+  "native_reopened": 30,
+  "appearance_pass": 0,
+  "installation_full_verified": 0,
+  "actual_editor_pass": 0,
+  "products": [
+    {
+      "sku": "WD323ACB",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "a7743c8acd56eec686fd039ad7656866a987dae0afc0364188127017e1ee36a3",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD323AWB",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "6b132c4d97e8a0423f72ffb54cd37a1114a8af0e7159d4416cba14990843335a",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD325AHB",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "fd065752bca2821cfdd7236c1070fb128080afde989156744a0a8bc2ae37d2fd",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD325AS",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "29083d9fc932909efc943166e916f884d1e440fba13bc977fd0c12e3e5766b1a",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD520ACB",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "7b32150db09b04ffc91503a26cfd4b24614be21c67fbd355aab1a9166478a61f",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD520AWB",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "c072557b6abdddcbf34e6b7878aa647199504f4605820e9b90b0f32c54e20d98",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD520MC",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "fc096e8161144be0230660aab9d9252e9d9d5fabdca42a6b34ffa25c1829b878",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD520MH",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "ce456b8fb35fcb51c859d4c584daf72a95854875f7520aa82737b922b18ccd39",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD520VCT",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "50b9effa36aa5329ba670c751ef264e67f9e2c78b313e003a99bd067ba91efdf",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD520VHT",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "65dec4ca7d18d45ac27209d9a62ad5a98779ff7b0f64691230173e9030fb9993",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD522MC",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": false,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "형상·재질 유지"
+      ],
+      "glb_sha256": "ebed62dc8b5ee34bf8c27f5f49b08fef2dfd2bdb156ca96acc291a26bc2262ac",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD522MH",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": false,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "형상·재질 유지"
+      ],
+      "glb_sha256": "9251cd95240fb10add4ea934859d1f3704a15378d98def046ea607fe6b948fc1",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD522MN",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": false,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "형상·재질 유지"
+      ],
+      "glb_sha256": "ccdedba785af51d100a7b357c76a1db0d5e59b4a7948d2d217f270fbbe77e992",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD523VCT",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "189550a106203702a10226d20c41d68b3f53cb6610c87b7876c580eb1f34cc6a",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD523VHT",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "8b723bd0aa3e04623ab28dbcf815033b1d20314a33cb04ae31ed28bd85ff87fc",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD525ACB",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "bb75fa994cb82dc323027b5c765d5f4205c4ee7c0d5b62847624981a632755cc",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD525AGB",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "4d922dc64f0f776fd39b5d06a29edf9f14b26e3b2f5ad52f70e4e2b2ca42afc0",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD525AHB",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "d8bb57cba35eed70218c2725441e546f4d0b0000f283526aee7cbc532ccd2461",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD525AS",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "8f82981f4df9c0a9aa05227dfa7df1a40e29825e2992ccb046df94ee64821c0d",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WD723RH",
+      "placement": "countertop",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "b99a22268d5e6163c8d284d4c04ea38462bf00f8062fff326ab5c51040d5ac33",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WS511SH",
+      "placement": "floor_standing",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "40962b077f7581c34c64ad9048ddc42993ab7391860224d2a13631b30de16542",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WS513SH",
+      "placement": "floor_standing",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "51732d3890dc0210d4c1d70d6db1cf6c8cafa72fbba645f0c44963f7efe20042",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WU523ACB",
+      "placement": "under_sink",
+      "source_reopened": true,
+      "material_modified": false,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "형상·재질 유지"
+      ],
+      "glb_sha256": "70f1ab472d0fa288f97375de1e4e23b029fb88b61ca7cb883788760d28979332",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WU523AWB",
+      "placement": "under_sink",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "8d229f5a61076bf40e194ff40d8d570205655db3ce08f5b7434175eba3b865ff",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WU823AS",
+      "placement": "under_sink",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "52a6ae170aaa1b3f0152db253278ebfe21a1b005c5de71febd390b7d9eb1e415",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WU923ABB",
+      "placement": "under_sink",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "87a163fe804f7f8744d623dc9f4611546ac8de0b66a4e0e6f01fddc19f379cf3",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WU923ACB",
+      "placement": "under_sink",
+      "source_reopened": true,
+      "material_modified": false,
+      "geometry_modified_this_batch": false,
+      "appearance_score": 47.5,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "형상·재질 유지"
+      ],
+      "glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WU923ANB",
+      "placement": "under_sink",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "033c5b31c69f8d708061103c6b720b90cc7b5966ec6985707bb3f3fa589b582f",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WU923AS",
+      "placement": "under_sink",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "8589a7956634d3c33b61fdd9dd56c221675861bb48e6b46699ad8ea33187d4c6",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    },
+    {
+      "sku": "WU923AWB",
+      "placement": "under_sink",
+      "source_reopened": true,
+      "material_modified": true,
+      "geometry_modified_this_batch": false,
+      "appearance_score": null,
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false,
+      "status": [
+        "설치 데이터 보완",
+        "웹 연결 보완",
+        "근거 대기",
+        "재질 수정"
+      ],
+      "glb_sha256": "09362c68edfb12bb83afb94d6d942ec4f6918a7cd35493e760656f04ea4697bc",
+      "remaining": [
+        "공식 동일 방향 다면 사진 대조",
+        "후면 연결부·회전축 및 정비 공간 근거",
+        "최종 GLB를 실제 개발 편집기에서 검수"
+      ]
+    }
+  ]
+}

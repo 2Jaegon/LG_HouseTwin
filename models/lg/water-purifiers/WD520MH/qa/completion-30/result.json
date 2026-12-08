@@ -1,0 +1,32 @@
+{
+  "sku": "WD520MH",
+  "material_edits": [
+    {
+      "material": "SKU_WD520MH",
+      "before": [
+        0.9372549057006836,
+        0.9333333373069763,
+        0.9058823585510254,
+        1.0
+      ],
+      "after": [
+        0.8631572134541023,
+        0.8549926081242338,
+        0.799102738014409,
+        1
+      ],
+      "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+    }
+  ],
+  "geometry_unchanged": true,
+  "max_bounds_delta_mm": 0.0,
+  "source_reopened": true,
+  "glb_reimported": true,
+  "empty_nodes_preserved": true,
+  "old_glb_sha256": "b480196170e6529409f7e049f40e2cb5d5e53d085f98d394dca208243dbe73e0",
+  "glb_sha256": "ce456b8fb35fcb51c859d4c584daf72a95854875f7520aa82737b922b18ccd39",
+  "colorimetry_verified": false,
+  "appearance_score": null,
+  "appearance_pass": false,
+  "editor_pass": false
+}

@@ -37,7 +37,9 @@ def evaluate(m,s):
  def add(group,key,actual,expected,verdict,remaining='',source=None):rows.append(dict(group=group,id=key,actual=actual,official=expected,verdict=verdict,remaining=remaining,source=source))
  def check(group,key):
   v=s.get(key);add(group,key,v,'확인된 현장 조건', 'fit' if v is True else 'no_fit' if v is False else 'unknown','실측·현장 확인' if v is None else '')
- for k in ['support','mount']:check('상판 고정·지지',k)
+ check('상판 고정·지지' if m['placement']!='floor_standing' else '바닥 지지','support')
+ if m['placement']=='under_sink' or m.get('mounting_required') is True:
+  check('상판 고정·지지','mount')
  for key,f in m.get('installation_facts',{}).items():
   if key not in ['water_pressure_kpa','ambient_c','wall_gap_mm']:continue
   actual=s.get(key);official=f.get('value');valid=finite(actual) and f.get('status')=='verified'
@@ -56,7 +58,7 @@ def evaluate(m,s):
  for c in connections:
   r=s.get('routes',{}).get(c['id'],{});value=route_length(r.get('points_mm'));bound=c.get('max_mm')
   valid=c.get('verified') and finite(bound) and r.get('confirmed') is True and r.get('pose_revision')==s.get('pose_revision',0) and value is not None
-  if valid and value<=bound and not route_anchored(c,r,s):valid=False
+  if valid and not route_anchored(c,r,s):valid=False
   add('급수·배수·전원',c['id'],value,bound,('fit' if value<=bound else 'no_fit') if valid else 'unknown','실제 경로 및 현재 배치에서 재확인' if not valid else '',c.get('source'))
  if not m.get('external_components',{}).get('inventory_complete'):add('하부장 수납·정비','component_inventory',None,None,'unknown','필수 외장품 구성과 크기 확인')
  for hit in s.get('collisions',[]):add('하부장 수납·정비',hit['id'],'간섭','간섭 없음','no_fit' if hit.get('verified') else 'unknown','추정 형상은 미리보기 간섭')

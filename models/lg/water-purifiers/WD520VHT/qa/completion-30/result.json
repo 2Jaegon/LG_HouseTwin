@@ -1,0 +1,32 @@
+{
+  "sku": "WD520VHT",
+  "material_edits": [
+    {
+      "material": "SKU_WD520VHT",
+      "before": [
+        0.9372549057006836,
+        0.9333333373069763,
+        0.9058823585510254,
+        1.0
+      ],
+      "after": [
+        0.8631572134541023,
+        0.8549926081242338,
+        0.799102738014409,
+        1
+      ],
+      "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+    }
+  ],
+  "geometry_unchanged": true,
+  "max_bounds_delta_mm": 0.0,
+  "source_reopened": true,
+  "glb_reimported": true,
+  "empty_nodes_preserved": true,
+  "old_glb_sha256": "52712180b5c2487fa930b7e9eb810f3e715d90e7e8cb736d1efacddff7a776f1",
+  "glb_sha256": "65dec4ca7d18d45ac27209d9a62ad5a98779ff7b0f64691230173e9030fb9993",
+  "colorimetry_verified": false,
+  "appearance_score": null,
+  "appearance_pass": false,
+  "editor_pass": false
+}

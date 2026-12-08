@@ -20,14 +20,22 @@ def travel(sku):
  v=CONTRACTS[sku].get('motion',{}).get('vertical_movement',{});return v.get('travel_mm',0) if v.get('enabled') else 0
 def turn_limit(sku):
  r=CONTRACTS[sku].get('motion',{}).get('preview_range_deg');return r[1] if r else 0
+def wash_turn_limit(sku):
+ r=CONTRACTS[sku].get('motion',{}).get('secondary_preview_range_deg');return r[1] if r else 0
+def purchase_eligible(m):
+ sales=m.get('sales',{})
+ return sales.get('channel')=='consumer_purchase' and sales.get('status')=='purchase_ui_and_delivery_dates_observed'
+def catalog_dimensions(m):
+ return m['faucet']['value'] if m['placement']=='under_sink' else m['dimensions']['value']
 class WaterCatalog(DishwasherCatalog):
  def __init__(self):
   super().__init__();self.products=[p for p in self.products if p.sku not in CONTRACTS]
   for sku,m in CONTRACTS.items():
-   dims=m['dimensions']['value'] if m['placement']!='under_sink' else [48,264,188]
+   if not purchase_eligible(m):continue
+   dims=catalog_dimensions(m)
    self.products.append(Product(sku=sku,name=m['name'],category='water_purifier',zone_fit=['kitchen'],install_type='freestanding' if m['placement']!='under_sink' else 'built_in',product_dims_mm=dict(zip(['w','h','d'],dims)),cmf_options=[{'color':m['finish']['name'],'hex_approx':m['finish']['hex_approx']}],source_url=m['sales']['source_url'],source_checked_at=m['sales']['checked_at'],sale_status='ACTIVE',sale_checked_at=m['sales']['checked_at'],model_3d=m['asset']['file'],spec_notes=['설치 확인 필요 · 외관 미검증 모델']))
  def families(self):
-  old=super().families();return old+[dict(family_id='water-'+sku,name=m['name'],category='water_purifier',demo_only=False,product_dims_mm=dict(zip(['w','h','d'],m['dimensions']['value'] if m['placement']!='under_sink' else [48,264,188])),variants=[dict(sku=sku,color=m['finish']['name'],hex=m['finish']['hex_approx'])]) for sku,m in CONTRACTS.items() if not any(v['sku']==sku for f in old for v in f['variants'])]
+  old=super().families();return old+[dict(family_id='water-'+sku,name=m['name'],category='water_purifier',demo_only=False,product_dims_mm=dict(zip(['w','h','d'],catalog_dimensions(m))),variants=[dict(sku=sku,color=m['finish']['name'],hex=m['finish']['hex_approx'])]) for sku,m in CONTRACTS.items() if purchase_eligible(m) and not any(v['sku']==sku for f in old for v in f['variants'])]
 class WaterService(DishwasherService):
  def __init__(self,storage):super().__init__(storage=storage);self.catalog=WaterCatalog()
  def _judge(self,room,p,prod,pose,exclude=None):
@@ -110,7 +118,7 @@ class WaterService(DishwasherService):
     if set(state)-set(DEFAULT):raise Invalid('지원하지 않는 상태 필드')
     merged={**defaults(x['sku']),**x.get('water_state',{}),**state}
     if not finite(merged['outlet_drop_mm']) or not 0<=merged['outlet_drop_mm']<=travel(x['sku']):raise Invalid('Invalid outlet travel')
-    for key,maximum in [('head_deg',turn_limit(x['sku'])),('wash_head_deg',180 if x['sku']=='WU923ACB' else 0),('elevation_mm',3000)]:
+    for key,maximum in [('head_deg',turn_limit(x['sku'])),('wash_head_deg',wash_turn_limit(x['sku'])),('elevation_mm',3000)]:
      if not finite(merged[key]) or not 0<=merged[key]<=maximum:raise Invalid('동작/높이 범위 오류')
     offset=merged['lower_offset_mm']
     if not isinstance(offset,list) or len(offset)!=3 or any(not finite(v) or abs(v)>10000 for v in offset):raise Invalid('하부 위치 오류')

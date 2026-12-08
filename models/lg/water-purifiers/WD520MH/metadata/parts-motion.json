@@ -19,12 +19,8 @@
     "WaterHeadPivot"
   ],
   "controls": {
-    "node": "WaterHeadPivot",
-    "axis_web": [
-      0,
-      1,
-      0
-    ],
+    "node": null,
+    "axis_web": null,
     "official_pivot_mm": null,
     "official_limits_deg": null,
     "preview_only": true,
@@ -35,7 +31,8 @@
       "travel_mm": null,
       "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520mh",
       "section": "제품 상세 스펙 / 상하 무빙"
-    }
+    },
+    "node_note": "No enabled rotary controller. Empty GLB nodes do not establish movement support."
   },
   "binding": "per placement clone; never use global scene.getObjectByName for selected instance",
   "hidden_lower_remains_in_installation_checks": true,
@@ -52,5 +49,5 @@
     "checked_at": "2026-12-07"
   },
   "physical_motion_path_verified": false,
-  "glb_sha256": "b480196170e6529409f7e049f40e2cb5d5e53d085f98d394dca208243dbe73e0"
+  "glb_sha256": "ce456b8fb35fcb51c859d4c584daf72a95854875f7520aa82737b922b18ccd39"
 }

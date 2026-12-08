@@ -1,0 +1,23 @@
+{
+  "sku": "WU923ABB",
+  "placement": "under_sink",
+  "source_reopened": true,
+  "material_modified": true,
+  "geometry_modified_this_batch": false,
+  "appearance_score": null,
+  "appearance_pass": false,
+  "installation_full_verified": false,
+  "editor_pass": false,
+  "status": [
+    "설치 데이터 보완",
+    "웹 연결 보완",
+    "근거 대기",
+    "재질 수정"
+  ],
+  "glb_sha256": "87a163fe804f7f8744d623dc9f4611546ac8de0b66a4e0e6f01fddc19f379cf3",
+  "remaining": [
+    "공식 동일 방향 다면 사진 대조",
+    "후면 연결부·회전축 및 정비 공간 근거",
+    "최종 GLB를 실제 개발 편집기에서 검수"
+  ]
+}

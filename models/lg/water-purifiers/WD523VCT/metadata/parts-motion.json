@@ -19,16 +19,32 @@
     "WaterHeadPivot"
   ],
   "controls": {
-    "node": "WaterHeadPivot",
-    "axis_web": [
-      0,
-      1,
-      0
-    ],
+    "node": null,
+    "axis_web": null,
     "official_pivot_mm": null,
     "official_limits_deg": null,
     "preview_only": true,
-    "preview_range_deg": null
+    "preview_range_deg": null,
+    "node_note": "No enabled rotary controller. Empty GLB nodes do not establish movement support.",
+    "vertical_movement": {
+      "supported": true,
+      "enabled": true,
+      "travel_mm": 70,
+      "source_value": 7,
+      "source_unit": "cm",
+      "unit": "mm",
+      "node": "DesktopOutletPivot",
+      "sku": "WD523VCT",
+      "installation": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct?modelId=MD10801834&pdpType=PURCHASE",
+      "page": null,
+      "section": "상하 무빙 출수구 세부정보",
+      "datum": "maximum relative travel; raised local pose is illustrative; moving part path unverified",
+      "status": "travel_verified_moving_geometry_unverified",
+      "preview_only": true,
+      "checked_at": "2026-12-08",
+      "evidence_ref": "turn139776484view1 L668-L671"
+    }
   },
   "binding": "per placement clone; never use global scene.getObjectByName for selected instance",
   "hidden_lower_remains_in_installation_checks": true,
@@ -45,5 +61,5 @@
     "checked_at": "2026-12-07"
   },
   "physical_motion_path_verified": false,
-  "glb_sha256": "94f4cb3059012aa1db26141ebabf13900ec8b769708e621f0d898c31d7d3d882"
+  "glb_sha256": "189550a106203702a10226d20c41d68b3f53cb6610c87b7876c580eb1f34cc6a"
 }

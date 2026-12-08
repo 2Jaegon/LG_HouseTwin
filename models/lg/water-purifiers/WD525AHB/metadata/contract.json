@@ -37,12 +37,8 @@
   "support_footprint": null,
   "service_envelope": null,
   "motion": {
-    "node": "WaterHeadPivot",
-    "axis_web": [
-      0,
-      1,
-      0
-    ],
+    "node": null,
+    "axis_web": null,
     "official_pivot_mm": null,
     "official_limits_deg": null,
     "preview_only": true,
@@ -56,7 +52,8 @@
       "section": "국내 최초 상하좌우 무빙 출수탭 / 세부정보",
       "datum": "최대 상대 이동량; 모델 영점 추정",
       "preview_only": true
-    }
+    },
+    "node_note": "No enabled rotary controller. Empty GLB nodes do not establish movement support."
   },
   "asset": {
     "file": "water-purifiers/WD525AHB.glb",
@@ -67,7 +64,9 @@
     "lower_node": null,
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
-    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified"
+    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
+    "glb_sha256": "d8bb57cba35eed70218c2725441e546f4d0b0000f283526aee7cbc532ccd2461",
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
   },
   "unknowns": [
     "정확 SKU 설치 설명서 대조 미완료",
@@ -88,7 +87,18 @@
     "source_url": "https://www.lge.co.kr/product/water-purifiers/wd525ahb",
     "order_submitted": false,
     "subscription_separate": true,
-    "evidence_section": "구매 / 배송일 지정 / 구매하기"
+    "evidence_section": "구매 / 배송일 지정 / 구매하기",
+    "page_text_recheck": {
+      "sku": "WD525AHB",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd525ahb",
+      "retrieved_at": "2026-12-08",
+      "source_ref": "turn319520794view7",
+      "purchase_button_in_official_page": true,
+      "delivery_dates_in_retrieved_excerpt": true,
+      "checkout_submitted": false,
+      "live_browser_checkout_verified": false,
+      "note": "Official page text rechecked; excerpts may be cached. Prior consumer purchase evidence retained separately."
+    }
   },
   "dimensions": {
     "value": [

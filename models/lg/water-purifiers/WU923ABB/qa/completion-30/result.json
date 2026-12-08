@@ -1,0 +1,32 @@
+{
+  "sku": "WU923ABB",
+  "material_edits": [
+    {
+      "material": "SKU_WU923ABB",
+      "before": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20000000298023224,
+        1.0
+      ],
+      "after": [
+        0.033104766570885055,
+        0.033104766570885055,
+        0.033104766570885055,
+        1
+      ],
+      "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+    }
+  ],
+  "geometry_unchanged": true,
+  "max_bounds_delta_mm": 0.0,
+  "source_reopened": true,
+  "glb_reimported": true,
+  "empty_nodes_preserved": true,
+  "old_glb_sha256": "ea5e4566f24af4d3f337271c0772ee280920a2ad5e01e08c40267de1e9eba04f",
+  "glb_sha256": "87a163fe804f7f8744d623dc9f4611546ac8de0b66a4e0e6f01fddc19f379cf3",
+  "colorimetry_verified": false,
+  "appearance_score": null,
+  "appearance_pass": false,
+  "editor_pass": false
+}

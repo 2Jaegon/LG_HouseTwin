@@ -32,7 +32,11 @@
     "official_pivot_mm": null,
     "official_limits_deg": null,
     "preview_only": true,
-    "preview_range_deg": null
+    "preview_range_deg": [
+      0,
+      180
+    ],
+    "preview_zero": "illustrative front; not manufacturer datum"
   },
   "binding": "per placement clone; never use global scene.getObjectByName for selected instance",
   "hidden_lower_remains_in_installation_checks": true,
@@ -49,5 +53,5 @@
     "checked_at": "2026-12-07"
   },
   "physical_motion_path_verified": false,
-  "glb_sha256": "9eb06eef4f4461ae601a388f6731f6c11020517cf0bee6427da8a328f2e74367"
+  "glb_sha256": "09362c68edfb12bb83afb94d6d942ec4f6918a7cd35493e760656f04ea4697bc"
 }

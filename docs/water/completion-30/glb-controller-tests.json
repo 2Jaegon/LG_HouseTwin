@@ -1,0 +1,186 @@
+{
+  "count": 30,
+  "results": [
+    {
+      "sku": "WD323ACB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD323AWB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD325AHB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD325AS",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD520ACB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD520AWB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD520MC",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD520MH",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD520VCT",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD520VHT",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD522MC",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD522MH",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD522MN",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD523VCT",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD523VHT",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD525ACB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD525AGB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD525AHB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD525AS",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WD723RH",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WS511SH",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WS513SH",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WU523ACB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WU523AWB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WU823AS",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WU923ABB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WU923ACB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WU923ANB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WU923AS",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    },
+    {
+      "sku": "WU923AWB",
+      "passed": true,
+      "actual_glb_node_graph": true,
+      "rendered_browser": false
+    }
+  ],
+  "browser_pass": false
+}

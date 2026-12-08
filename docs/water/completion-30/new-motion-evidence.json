@@ -1,0 +1,110 @@
+[
+  {
+    "sku": "WU523AWB",
+    "official_rotation": {
+      "value": 180,
+      "unit": "degree",
+      "sku": "WU523AWB",
+      "installation": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu523awb",
+      "page": null,
+      "section": "180˚ 스윙 출수구",
+      "datum": "total angular travel only; mechanical zero/end stops and pivot coordinates unpublished",
+      "status": "verified",
+      "checked_at": "2026-12-08",
+      "evidence_ref": "turn506625266view2"
+    },
+    "physical_collision_certified": false,
+    "secondary_control_enabled": false
+  },
+  {
+    "sku": "WU823AS",
+    "official_rotation": {
+      "value": 180,
+      "unit": "degree",
+      "sku": "WU823AS",
+      "installation": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu823as",
+      "page": null,
+      "section": "180˚ 듀얼 스윙 출수구",
+      "datum": "total angular travel only; mechanical zero/end stops and pivot coordinates unpublished",
+      "status": "verified",
+      "checked_at": "2026-12-08",
+      "evidence_ref": "turn857954183view3"
+    },
+    "physical_collision_certified": false,
+    "secondary_control_enabled": false
+  },
+  {
+    "sku": "WU923ABB",
+    "official_rotation": {
+      "value": 180,
+      "unit": "degree",
+      "sku": "WU923ABB",
+      "installation": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923abb",
+      "page": null,
+      "section": "180˚ 듀얼 스윙 출수구",
+      "datum": "total angular travel only; mechanical zero/end stops and pivot coordinates unpublished",
+      "status": "verified",
+      "checked_at": "2026-12-08",
+      "evidence_ref": "turn857954183view0"
+    },
+    "physical_collision_certified": false,
+    "secondary_control_enabled": false
+  },
+  {
+    "sku": "WU923ANB",
+    "official_rotation": {
+      "value": 180,
+      "unit": "degree",
+      "sku": "WU923ANB",
+      "installation": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923anb",
+      "page": null,
+      "section": "180˚ 듀얼 스윙 출수구",
+      "datum": "total angular travel only; mechanical zero/end stops and pivot coordinates unpublished",
+      "status": "verified",
+      "checked_at": "2026-12-08",
+      "evidence_ref": "turn857954183view1"
+    },
+    "physical_collision_certified": false,
+    "secondary_control_enabled": false
+  },
+  {
+    "sku": "WU923AS",
+    "official_rotation": {
+      "value": 180,
+      "unit": "degree",
+      "sku": "WU923AS",
+      "installation": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923as",
+      "page": null,
+      "section": "180˚ 듀얼 스윙 출수구",
+      "datum": "total angular travel only; mechanical zero/end stops and pivot coordinates unpublished",
+      "status": "verified",
+      "checked_at": "2026-12-08",
+      "evidence_ref": "turn857954183view2"
+    },
+    "physical_collision_certified": false,
+    "secondary_control_enabled": false
+  },
+  {
+    "sku": "WU923AWB",
+    "official_rotation": {
+      "value": 180,
+      "unit": "degree",
+      "sku": "WU923AWB",
+      "installation": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923awb",
+      "page": null,
+      "section": "180˚ 듀얼 스윙 출수구",
+      "datum": "total angular travel only; mechanical zero/end stops and pivot coordinates unpublished",
+      "status": "verified",
+      "checked_at": "2026-12-08",
+      "evidence_ref": "turn506625266view3"
+    },
+    "physical_collision_certified": false,
+    "secondary_control_enabled": false
+  }
+]

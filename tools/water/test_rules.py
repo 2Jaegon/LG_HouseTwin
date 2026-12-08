@@ -19,7 +19,18 @@ class RulesTests(unittest.TestCase):
   self.s.pop('water_pin');self.assertEqual(evaluate(self.m,self.s)['verdict'],'unknown')
  def test_segment_not_sum(self):
   self.s['routes']['head_bracket']['points_mm'][1][0]=131;self.s['routes']['bracket_body']['points_mm'][1][0]=599
+  self.s['connection_points_mm']['head_bracket:to']['position']=[131,0,0]
+  self.s['connection_points_mm']['bracket_body:to']['position']=[599,0,0]
   self.assertEqual(evaluate(self.m,self.s)['verdict'],'no_fit')
+ def test_overlength_unanchored_unknown(self):
+  self.s['routes']['head_bracket']['points_mm'][1][0]=131
+  self.assertEqual(evaluate(self.m,self.s)['verdict'],'unknown')
+ def test_countertop_does_not_require_mount_hole(self):
+  self.m['placement']='countertop';self.s.pop('mount')
+  self.assertNotIn('mount',[r['id'] for r in evaluate(self.m,self.s)['rows']])
+ def test_floor_does_not_inherit_sink_mount(self):
+  self.m['placement']='floor_standing';self.s.pop('mount')
+  self.assertNotIn('mount',[r['id'] for r in evaluate(self.m,self.s)['rows']])
  def test_segment_boundary(self):self.assertEqual(evaluate(self.m,self.s)['verdict'],'fit')
  def test_stale_route(self):
   self.s['pose_revision']=1;self.assertEqual(evaluate(self.m,self.s)['verdict'],'unknown')

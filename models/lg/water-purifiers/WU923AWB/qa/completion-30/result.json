@@ -1,0 +1,32 @@
+{
+  "sku": "WU923AWB",
+  "material_edits": [
+    {
+      "material": "SKU_WU923AWB",
+      "before": [
+        0.9372549057006836,
+        0.9333333373069763,
+        0.9058823585510254,
+        1.0
+      ],
+      "after": [
+        0.8631572134541023,
+        0.8549926081242338,
+        0.799102738014409,
+        1
+      ],
+      "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+    }
+  ],
+  "geometry_unchanged": true,
+  "max_bounds_delta_mm": 0.0,
+  "source_reopened": true,
+  "glb_reimported": true,
+  "empty_nodes_preserved": true,
+  "old_glb_sha256": "9eb06eef4f4461ae601a388f6731f6c11020517cf0bee6427da8a328f2e74367",
+  "glb_sha256": "09362c68edfb12bb83afb94d6d942ec4f6918a7cd35493e760656f04ea4697bc",
+  "colorimetry_verified": false,
+  "appearance_score": null,
+  "appearance_pass": false,
+  "editor_pass": false
+}

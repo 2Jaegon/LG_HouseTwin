@@ -37,16 +37,24 @@
   "support_footprint": null,
   "service_envelope": null,
   "motion": {
-    "node": "WaterHeadPivot",
-    "axis_web": [
-      0,
-      1,
-      0
-    ],
+    "node": null,
+    "axis_web": null,
     "official_pivot_mm": null,
     "official_limits_deg": null,
     "preview_only": true,
-    "preview_range_deg": null
+    "preview_range_deg": null,
+    "node_note": "No enabled rotary controller. Empty GLB nodes do not establish movement support.",
+    "vertical_movement": {
+      "supported": true,
+      "enabled": false,
+      "travel_mm": null,
+      "node": "DesktopOutletPivot",
+      "sku": "WD523VHT",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+      "section": "선택의 이유 / 자동 높낮이 조절",
+      "status": "function_confirmed_numeric_travel_unknown",
+      "preview_only": true
+    }
   },
   "asset": {
     "file": "water-purifiers/WD523VHT.glb",
@@ -57,7 +65,9 @@
     "lower_node": null,
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
-    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified"
+    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
+    "glb_sha256": "8b723bd0aa3e04623ab28dbcf815033b1d20314a33cb04ae31ed28bd85ff87fc",
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
   },
   "unknowns": [
     "정확 SKU 설치 설명서 대조 미완료",
@@ -78,7 +88,18 @@
     "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
     "order_submitted": false,
     "subscription_separate": true,
-    "evidence_section": "구매 / 배송일 지정 / 구매하기"
+    "evidence_section": "구매 / 배송일 지정 / 구매하기",
+    "page_text_recheck": {
+      "sku": "WD523VHT",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+      "retrieved_at": "2026-12-08",
+      "source_ref": "turn319520794view4",
+      "purchase_button_in_official_page": true,
+      "delivery_dates_in_retrieved_excerpt": true,
+      "checkout_submitted": false,
+      "live_browser_checkout_verified": false,
+      "note": "Official page text rechecked; excerpts may be cached. Prior consumer purchase evidence retained separately."
+    }
   },
   "dimensions": {
     "value": [
@@ -115,5 +136,18 @@
     418,
     485
   ],
-  "model_detail_status": "preview_only"
+  "model_detail_status": "preview_only",
+  "installation_orientations": {
+    "value": [
+      "lengthwise",
+      "crosswise"
+    ],
+    "status": "verified_supported_types_only",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+    "section": "가로/세로 설치",
+    "sku": "WD523VHT",
+    "unit": "enum",
+    "datum": "Installer-selected configuration; reconfiguration is an installation service, not unrestricted head swivel",
+    "configuration_geometry_verified": false
+  }
 }

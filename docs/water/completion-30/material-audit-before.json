@@ -1,0 +1,1457 @@
+[
+  {
+    "sku": "WD323ACB",
+    "finish": {
+      "name": "카밍 베이지",
+      "hex_approx": "#c8c0ad",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD323ACB",
+        "rgb": [
+          0.7843137383460999,
+          0.7529411911964417,
+          0.6784313917160034,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD323AWB",
+    "finish": {
+      "name": "카밍 크림 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.001",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.001",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD323AWB",
+        "rgb": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD325AHB",
+    "finish": {
+      "name": "에센스 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.002",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.002",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD325AHB",
+        "rgb": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD325AS",
+    "finish": {
+      "name": "실버",
+      "hex_approx": "#a5a7a9",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD325AS",
+        "rgb": [
+          0.6470588445663452,
+          0.6549019813537598,
+          0.6627451181411743,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD520ACB",
+    "finish": {
+      "name": "카밍 베이지",
+      "hex_approx": "#c8c0ad",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.004",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.004",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD520ACB",
+        "rgb": [
+          0.7843137383460999,
+          0.7529411911964417,
+          0.6784313917160034,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD520AWB",
+    "finish": {
+      "name": "카밍 크림 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD520AWB",
+        "rgb": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD520MC",
+    "finish": {
+      "name": "카밍 베이지",
+      "hex_approx": "#c8c0ad",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.001",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.001",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD520MC",
+        "rgb": [
+          0.7843137383460999,
+          0.7529411911964417,
+          0.6784313917160034,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD520MH",
+    "finish": {
+      "name": "에센스 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.002",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.002",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD520MH",
+        "rgb": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD520VCT",
+    "finish": {
+      "name": "카밍 베이지",
+      "hex_approx": "#c8c0ad",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.003",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.003",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD520VCT",
+        "rgb": [
+          0.7843137383460999,
+          0.7529411911964417,
+          0.6784313917160034,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD520VHT",
+    "finish": {
+      "name": "카밍 에센스 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.004",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.004",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD520VHT",
+        "rgb": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD522MC",
+    "finish": {
+      "name": "카밍 베이지",
+      "hex_approx": "#e8e1d7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer",
+        "rgb": [
+          0.03500000014901161,
+          0.03799999877810478,
+          0.03999999910593033,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Finish_Preview_Beige",
+        "rgb": [
+          0.8069522380828857,
+          0.7529422044754028,
+          0.6795424818992615,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "WD522MC_NozzleSteel",
+        "rgb": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "WD522MC_OfficialFront_ControlPrint",
+        "rgb": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "textured": true
+      }
+    ],
+    "nodes": [
+      "LowerAssembly",
+      "WaterHeadPivot",
+      "FixedAssembly",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD522MH",
+    "finish": {
+      "name": "에센스 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer",
+        "rgb": [
+          0.03500000014901161,
+          0.03799999877810478,
+          0.03999999910593033,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD522MH",
+        "rgb": [
+          0.8631572127342224,
+          0.8549926280975342,
+          0.7991027235984802,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "WD522MC_NozzleSteel",
+        "rgb": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "WD522MC_OfficialFront_ControlPrint",
+        "rgb": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "textured": true
+      }
+    ],
+    "nodes": [
+      "LowerAssembly",
+      "WaterHeadPivot",
+      "FixedAssembly",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD522MN",
+    "finish": {
+      "name": "카밍 클레이 브라운",
+      "hex_approx": "#8b7768",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer",
+        "rgb": [
+          0.03500000014901161,
+          0.03799999877810478,
+          0.03999999910593033,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD522MN",
+        "rgb": [
+          0.2581828534603119,
+          0.18447498977184296,
+          0.1384316086769104,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "WD522MC_NozzleSteel",
+        "rgb": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "WD522MC_OfficialFront_ControlPrint",
+        "rgb": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "textured": true
+      }
+    ],
+    "nodes": [
+      "LowerAssembly",
+      "WaterHeadPivot",
+      "FixedAssembly",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD523VCT",
+    "finish": {
+      "name": "카밍 베이지",
+      "hex_approx": "#c8c0ad",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.007",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.007",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD523VCT",
+        "rgb": [
+          0.7843137383460999,
+          0.7529411911964417,
+          0.6784313917160034,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD523VHT",
+    "finish": {
+      "name": "카밍 에센스 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.008",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.008",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD523VHT",
+        "rgb": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD525ACB",
+    "finish": {
+      "name": "카밍 베이지",
+      "hex_approx": "#c8c0ad",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.009",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.009",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD525ACB",
+        "rgb": [
+          0.7843137383460999,
+          0.7529411911964417,
+          0.6784313917160034,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD525AGB",
+    "finish": {
+      "name": "카밍 그린",
+      "hex_approx": "#797b66",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.010",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.010",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD525AGB",
+        "rgb": [
+          0.4745098054409027,
+          0.48235294222831726,
+          0.4000000059604645,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD525AHB",
+    "finish": {
+      "name": "카밍 에센스 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.011",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.011",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD525AHB",
+        "rgb": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD525AS",
+    "finish": {
+      "name": "실버",
+      "hex_approx": "#a5a7a9",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.012",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.012",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD525AS",
+        "rgb": [
+          0.6470588445663452,
+          0.6549019813537598,
+          0.6627451181411743,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WD723RH",
+    "finish": {
+      "name": "에센스 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.013",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.013",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WD723RH",
+        "rgb": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WS511SH",
+    "finish": {
+      "name": "에센스 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Nozzle_Metal",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WS511SH",
+        "rgb": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "WS511SH_OfficialFront_ControlPrint",
+        "rgb": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "textured": true
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WS513SH",
+    "finish": {
+      "name": "에센스 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Dark_Polymer.001",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.001",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WS513SH",
+        "rgb": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot"
+    ]
+  },
+  {
+    "sku": "WU523ACB",
+    "finish": {
+      "name": "솔리드 베이지",
+      "hex_approx": "#e6e3df",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Finish_Preview_Beige.001",
+        "rgb": [
+          0.5799999833106995,
+          0.5400000214576721,
+          0.46000000834465027,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Lower_Enclosure.001",
+        "rgb": [
+          0.3499999940395355,
+          0.3700000047683716,
+          0.38999998569488525,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "WU523ACB_NozzleSteel",
+        "rgb": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "WU523ACB_OfficialTop_ControlPrint",
+        "rgb": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "textured": true
+      }
+    ],
+    "nodes": [
+      "LowerAssembly",
+      "WaterHeadPivot",
+      "FixedAssembly"
+    ]
+  },
+  {
+    "sku": "WU523AWB",
+    "finish": {
+      "name": "솔리드 크림 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.016",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.016",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WU523AWB",
+        "rgb": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot",
+      "LowerAssembly"
+    ]
+  },
+  {
+    "sku": "WU823AS",
+    "finish": {
+      "name": "실버",
+      "hex_approx": "#a5a7a9",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.017",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.017",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WU823AS",
+        "rgb": [
+          0.6470588445663452,
+          0.6549019813537598,
+          0.6627451181411743,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot",
+      "LowerAssembly",
+      "WashHeadPivot"
+    ]
+  },
+  {
+    "sku": "WU923ABB",
+    "finish": {
+      "name": "솔리드 블랙",
+      "hex_approx": "#333333",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.018",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.018",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WU923ABB",
+        "rgb": [
+          0.20000000298023224,
+          0.20000000298023224,
+          0.20000000298023224,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot",
+      "LowerAssembly",
+      "WashHeadPivot"
+    ]
+  },
+  {
+    "sku": "WU923ACB",
+    "finish": {
+      "name": "솔리드 베이지",
+      "hex_approx": "#e6e3df",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Finish_Preview_Beige.002",
+        "rgb": [
+          0.5799999833106995,
+          0.5400000214576721,
+          0.46000000834465027,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "FixedColumn_PortablePrint",
+        "rgb": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "textured": true
+      },
+      {
+        "name": "Lower_Enclosure.002",
+        "rgb": [
+          0.3499999940395355,
+          0.3700000047683716,
+          0.38999998569488525,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "WashArm_PortablePrint",
+        "rgb": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "textured": true
+      },
+      {
+        "name": "WU923ACB_Official_ControlPrint",
+        "rgb": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "textured": true
+      },
+      {
+        "name": "WU923ACB_OutletSteel",
+        "rgb": [
+          0.36000001430511475,
+          0.36000001430511475,
+          0.36000001430511475,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "LowerAssembly",
+      "WaterHeadPivot",
+      "FixedAssembly",
+      "WashHeadPivot"
+    ]
+  },
+  {
+    "sku": "WU923ANB",
+    "finish": {
+      "name": "솔리드 클레이 브라운",
+      "hex_approx": "#8b7768",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.019",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.019",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WU923ANB",
+        "rgb": [
+          0.545098066329956,
+          0.46666666865348816,
+          0.40784314274787903,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot",
+      "LowerAssembly",
+      "WashHeadPivot"
+    ]
+  },
+  {
+    "sku": "WU923AS",
+    "finish": {
+      "name": "실버",
+      "hex_approx": "#a5a7a9",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.020",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.020",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WU923AS",
+        "rgb": [
+          0.6470588445663452,
+          0.6549019813537598,
+          0.6627451181411743,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot",
+      "LowerAssembly",
+      "WashHeadPivot"
+    ]
+  },
+  {
+    "sku": "WU923AWB",
+    "finish": {
+      "name": "솔리드 크림 화이트",
+      "hex_approx": "#efeee7",
+      "colorimetry_verified": false
+    },
+    "materials": [
+      {
+        "name": "Dark_Polymer.021",
+        "rgb": [
+          0.08235294371843338,
+          0.09019608050584793,
+          0.09803921729326248,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "Nozzle_Metal.021",
+        "rgb": [
+          0.5960784554481506,
+          0.6078431606292725,
+          0.615686297416687,
+          1.0
+        ],
+        "textured": false
+      },
+      {
+        "name": "SKU_WU923AWB",
+        "rgb": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "textured": false
+      }
+    ],
+    "nodes": [
+      "FixedAssembly",
+      "WaterHeadPivot",
+      "DesktopOutletPivot",
+      "LowerAssembly",
+      "WashHeadPivot"
+    ]
+  }
+]

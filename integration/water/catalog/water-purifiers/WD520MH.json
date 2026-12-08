@@ -37,12 +37,8 @@
   "support_footprint": null,
   "service_envelope": null,
   "motion": {
-    "node": "WaterHeadPivot",
-    "axis_web": [
-      0,
-      1,
-      0
-    ],
+    "node": null,
+    "axis_web": null,
     "official_pivot_mm": null,
     "official_limits_deg": null,
     "preview_only": true,
@@ -53,7 +49,8 @@
       "travel_mm": null,
       "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520mh",
       "section": "제품 상세 스펙 / 상하 무빙"
-    }
+    },
+    "node_note": "No enabled rotary controller. Empty GLB nodes do not establish movement support."
   },
   "asset": {
     "file": "water-purifiers/WD520MH.glb",
@@ -64,7 +61,9 @@
     "lower_node": null,
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
-    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified"
+    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
+    "glb_sha256": "ce456b8fb35fcb51c859d4c584daf72a95854875f7520aa82737b922b18ccd39",
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
   },
   "unknowns": [
     "정확 SKU 설치 설명서 대조 미완료",
@@ -85,7 +84,18 @@
     "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520mh",
     "order_submitted": false,
     "subscription_separate": true,
-    "evidence_section": "구매 / 배송일 지정 / 구매하기"
+    "evidence_section": "구매 / 배송일 지정 / 구매하기",
+    "page_text_recheck": {
+      "sku": "WD520MH",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520mh",
+      "retrieved_at": "2026-12-08",
+      "source_ref": "turn687018620view7",
+      "purchase_button_in_official_page": true,
+      "delivery_dates_in_retrieved_excerpt": true,
+      "checkout_submitted": false,
+      "live_browser_checkout_verified": false,
+      "note": "Official page text rechecked; excerpts may be cached. Prior consumer purchase evidence retained separately."
+    }
   },
   "dimensions": {
     "value": [

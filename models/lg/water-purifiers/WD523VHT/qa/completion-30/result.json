@@ -1,0 +1,32 @@
+{
+  "sku": "WD523VHT",
+  "material_edits": [
+    {
+      "material": "SKU_WD523VHT",
+      "before": [
+        0.9372549057006836,
+        0.9333333373069763,
+        0.9058823585510254,
+        1.0
+      ],
+      "after": [
+        0.8631572134541023,
+        0.8549926081242338,
+        0.799102738014409,
+        1
+      ],
+      "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+    }
+  ],
+  "geometry_unchanged": true,
+  "max_bounds_delta_mm": 0.0,
+  "source_reopened": true,
+  "glb_reimported": true,
+  "empty_nodes_preserved": true,
+  "old_glb_sha256": "827ab6219e0f93a3882eb0b5c6ab1d5e065a802f77c84b96f894a7c0edd56b1a",
+  "glb_sha256": "8b723bd0aa3e04623ab28dbcf815033b1d20314a33cb04ae31ed28bd85ff87fc",
+  "colorimetry_verified": false,
+  "appearance_score": null,
+  "appearance_pass": false,
+  "editor_pass": false
+}

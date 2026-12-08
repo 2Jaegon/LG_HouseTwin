@@ -1,0 +1,32 @@
+{
+  "sku": "WD520AWB",
+  "material_edits": [
+    {
+      "material": "SKU_WD520AWB",
+      "before": [
+        0.9372549057006836,
+        0.9333333373069763,
+        0.9058823585510254,
+        1.0
+      ],
+      "after": [
+        0.8631572134541023,
+        0.8549926081242338,
+        0.799102738014409,
+        1
+      ],
+      "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+    }
+  ],
+  "geometry_unchanged": true,
+  "max_bounds_delta_mm": 0.0,
+  "source_reopened": true,
+  "glb_reimported": true,
+  "empty_nodes_preserved": true,
+  "old_glb_sha256": "be3a5615f5171d2348b124d1050ac1f99aff54e06fb557c9387de3aa6d65a6c6",
+  "glb_sha256": "c072557b6abdddcbf34e6b7878aa647199504f4605820e9b90b0f32c54e20d98",
+  "colorimetry_verified": false,
+  "appearance_score": null,
+  "appearance_pass": false,
+  "editor_pass": false
+}

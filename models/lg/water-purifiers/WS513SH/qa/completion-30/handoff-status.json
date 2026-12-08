@@ -1,0 +1,23 @@
+{
+  "sku": "WS513SH",
+  "placement": "floor_standing",
+  "source_reopened": true,
+  "material_modified": true,
+  "geometry_modified_this_batch": false,
+  "appearance_score": null,
+  "appearance_pass": false,
+  "installation_full_verified": false,
+  "editor_pass": false,
+  "status": [
+    "설치 데이터 보완",
+    "웹 연결 보완",
+    "근거 대기",
+    "재질 수정"
+  ],
+  "glb_sha256": "51732d3890dc0210d4c1d70d6db1cf6c8cafa72fbba645f0c44963f7efe20042",
+  "remaining": [
+    "공식 동일 방향 다면 사진 대조",
+    "후면 연결부·회전축 및 정비 공간 근거",
+    "최종 GLB를 실제 개발 편집기에서 검수"
+  ]
+}

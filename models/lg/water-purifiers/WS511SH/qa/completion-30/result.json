@@ -1,0 +1,32 @@
+{
+  "sku": "WS511SH",
+  "material_edits": [
+    {
+      "material": "SKU_WS511SH",
+      "before": [
+        0.9372549057006836,
+        0.9333333373069763,
+        0.9058823585510254,
+        1.0
+      ],
+      "after": [
+        0.8631572134541023,
+        0.8549926081242338,
+        0.799102738014409,
+        1
+      ],
+      "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+    }
+  ],
+  "geometry_unchanged": true,
+  "max_bounds_delta_mm": 0.0,
+  "source_reopened": true,
+  "glb_reimported": true,
+  "empty_nodes_preserved": true,
+  "old_glb_sha256": "36a17e5e3fe830284367bb2b3e0137d11975c885ef04d84fdd51d067b7e65f0c",
+  "glb_sha256": "40962b077f7581c34c64ad9048ddc42993ab7391860224d2a13631b30de16542",
+  "colorimetry_verified": false,
+  "appearance_score": null,
+  "appearance_pass": false,
+  "editor_pass": false
+}

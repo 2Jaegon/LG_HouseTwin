@@ -1,0 +1,32 @@
+{
+  "sku": "WD525AGB",
+  "material_edits": [
+    {
+      "material": "SKU_WD525AGB",
+      "before": [
+        0.4745098054409027,
+        0.48235294222831726,
+        0.4000000059604645,
+        1.0
+      ],
+      "after": [
+        0.19120168274079138,
+        0.19806931955994886,
+        0.13286832155381798,
+        1
+      ],
+      "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+    }
+  ],
+  "geometry_unchanged": true,
+  "max_bounds_delta_mm": 0.0,
+  "source_reopened": true,
+  "glb_reimported": true,
+  "empty_nodes_preserved": true,
+  "old_glb_sha256": "08d71ba7fb3619844f707f263948005992676149c47eb591d6ac462abf78c0b0",
+  "glb_sha256": "4d922dc64f0f776fd39b5d06a29edf9f14b26e3b2f5ad52f70e4e2b2ca42afc0",
+  "colorimetry_verified": false,
+  "appearance_score": null,
+  "appearance_pass": false,
+  "editor_pass": false
+}

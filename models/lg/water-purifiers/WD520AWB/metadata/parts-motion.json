@@ -20,16 +20,13 @@
     "WaterHeadPivot"
   ],
   "controls": {
-    "node": "WaterHeadPivot",
-    "axis_web": [
-      0,
-      1,
-      0
-    ],
+    "node": null,
+    "axis_web": null,
     "official_pivot_mm": null,
     "official_limits_deg": null,
     "preview_only": true,
-    "preview_range_deg": null
+    "preview_range_deg": null,
+    "node_note": "No enabled rotary controller. Empty GLB nodes do not establish movement support."
   },
   "binding": "per placement clone; never use global scene.getObjectByName for selected instance",
   "hidden_lower_remains_in_installation_checks": true,
@@ -46,5 +43,5 @@
     "checked_at": "2026-12-07"
   },
   "physical_motion_path_verified": false,
-  "glb_sha256": "be3a5615f5171d2348b124d1050ac1f99aff54e06fb557c9387de3aa6d65a6c6"
+  "glb_sha256": "c072557b6abdddcbf34e6b7878aa647199504f4605820e9b90b0f32c54e20d98"
 }

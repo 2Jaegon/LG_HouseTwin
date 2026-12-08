@@ -26,16 +26,17 @@
     "checked_at": "2026-12-07"
   },
   "rotation": {
-    "value": null,
+    "value": 180,
     "unit": "degree",
     "sku": "WU923AWB",
     "installation": "under_sink",
     "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923awb",
     "page": null,
-    "section": "제품 상세 스펙",
-    "datum": "총 회전량; 축과 영점 미확인",
-    "status": "unknown",
-    "checked_at": "2026-12-07"
+    "section": "180˚ 듀얼 스윙 출수구",
+    "datum": "total angular travel only; mechanical zero/end stops and pivot coordinates unpublished",
+    "status": "verified",
+    "checked_at": "2026-12-08",
+    "evidence_ref": "turn506625266view3"
   },
   "finish": {
     "name": "솔리드 크림 화이트",
@@ -61,7 +62,11 @@
     "official_pivot_mm": null,
     "official_limits_deg": null,
     "preview_only": true,
-    "preview_range_deg": null
+    "preview_range_deg": [
+      0,
+      180
+    ],
+    "preview_zero": "illustrative front; not manufacturer datum"
   },
   "asset": {
     "file": "water-purifiers/WU923AWB.glb",
@@ -72,7 +77,9 @@
     "lower_node": "LowerAssembly",
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
-    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified"
+    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
+    "glb_sha256": "09362c68edfb12bb83afb94d6d942ec4f6918a7cd35493e760656f04ea4697bc",
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
   },
   "unknowns": [
     "정확 SKU 설치 설명서 대조 미완료",
@@ -93,7 +100,18 @@
     "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923awb",
     "order_submitted": false,
     "subscription_separate": true,
-    "evidence_section": "구매 / 배송일 지정 / 구매하기"
+    "evidence_section": "구매 / 배송일 지정 / 구매하기",
+    "page_text_recheck": {
+      "sku": "WU923AWB",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923awb",
+      "retrieved_at": "2026-12-08",
+      "source_ref": "turn548065465view9",
+      "purchase_button_in_official_page": true,
+      "delivery_dates_in_retrieved_excerpt": false,
+      "checkout_submitted": false,
+      "live_browser_checkout_verified": false,
+      "note": "Official page text rechecked; excerpts may be cached. Prior consumer purchase evidence retained separately."
+    }
   },
   "dimensions": {
     "value": [

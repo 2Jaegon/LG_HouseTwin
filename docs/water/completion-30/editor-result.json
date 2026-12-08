@@ -1,0 +1,8 @@
+{
+  "status": "environment_blocked",
+  "browser_pass": false,
+  "tested_asset_build": null,
+  "fail_stage": "connect/browser tool initialization",
+  "details": "Current browser createBrowserTab timed out and reset; prior isolated localhost:4195 connect timeout. Supplied production refrigerator catalog was previously visible but does not contain this reviewed asset build. No editor pass inferred from node or service tests.",
+  "security_settings_changed": false
+}

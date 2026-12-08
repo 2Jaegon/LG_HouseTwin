@@ -1,0 +1,217 @@
+{
+  "count": 30,
+  "results": [
+    {
+      "sku": "WD323ACB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD323AWB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD325AHB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD325AS",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD520ACB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD520AWB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD520MC",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD520MH",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD520VCT",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD520VHT",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD522MC",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD522MH",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD522MN",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD523VCT",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD523VHT",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD525ACB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD525AGB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD525AHB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD525AS",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WD723RH",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WS511SH",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WS513SH",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WU523ACB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WU523AWB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WU823AS",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WU923ABB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WU923ACB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WU923ANB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WU923AS",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    },
+    {
+      "sku": "WU923AWB",
+      "missing_utilities_not_fit": true,
+      "hide_preserves_result": true,
+      "persistence_pass": true,
+      "independent_limits_pass": true
+    }
+  ],
+  "browser_verified": false,
+  "physical_verified": false
+}

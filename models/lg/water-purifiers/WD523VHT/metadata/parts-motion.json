@@ -19,16 +19,24 @@
     "WaterHeadPivot"
   ],
   "controls": {
-    "node": "WaterHeadPivot",
-    "axis_web": [
-      0,
-      1,
-      0
-    ],
+    "node": null,
+    "axis_web": null,
     "official_pivot_mm": null,
     "official_limits_deg": null,
     "preview_only": true,
-    "preview_range_deg": null
+    "preview_range_deg": null,
+    "node_note": "No enabled rotary controller. Empty GLB nodes do not establish movement support.",
+    "vertical_movement": {
+      "supported": true,
+      "enabled": false,
+      "travel_mm": null,
+      "node": "DesktopOutletPivot",
+      "sku": "WD523VHT",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+      "section": "선택의 이유 / 자동 높낮이 조절",
+      "status": "function_confirmed_numeric_travel_unknown",
+      "preview_only": true
+    }
   },
   "binding": "per placement clone; never use global scene.getObjectByName for selected instance",
   "hidden_lower_remains_in_installation_checks": true,
@@ -45,5 +53,5 @@
     "checked_at": "2026-12-07"
   },
   "physical_motion_path_verified": false,
-  "glb_sha256": "827ab6219e0f93a3882eb0b5c6ab1d5e065a802f77c84b96f894a7c0edd56b1a"
+  "glb_sha256": "8b723bd0aa3e04623ab28dbcf815033b1d20314a33cb04ae31ed28bd85ff87fc"
 }

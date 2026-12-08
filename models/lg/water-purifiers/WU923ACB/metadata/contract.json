@@ -12,7 +12,18 @@
     "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
     "order_submitted": false,
     "subscription_separate": true,
-    "evidence_section": "구매 / 배송일 지정 / 구매하기"
+    "evidence_section": "구매 / 배송일 지정 / 구매하기",
+    "page_text_recheck": {
+      "sku": "WU923ACB",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+      "retrieved_at": "2026-12-08",
+      "source_ref": "turn548065465view6",
+      "purchase_button_in_official_page": true,
+      "delivery_dates_in_retrieved_excerpt": false,
+      "checkout_submitted": false,
+      "live_browser_checkout_verified": false,
+      "note": "Official page text rechecked; excerpts may be cached. Prior consumer purchase evidence retained separately."
+    }
   },
   "supply": "mains",
   "storage": "direct_flow",
@@ -188,7 +199,7 @@
     "lower_node": "LowerAssembly",
     "source_pipeline": "Existing Fusion F3D amended -> STEP reopened -> named OBJ mm parts -> existing Blender m -> GLB Y-up",
     "glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
-    "review_status": "source_modified_or_family_reused; appearance acceptance pending"
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
   },
   "unknowns": [
     "배수 요구와 연결점",

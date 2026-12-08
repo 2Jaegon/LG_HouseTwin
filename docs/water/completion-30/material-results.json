@@ -1,0 +1,877 @@
+[
+  {
+    "sku": "WD323ACB",
+    "material_edits": [
+      {
+        "material": "SKU_WD323ACB",
+        "before": [
+          0.7843137383460999,
+          0.7529411911964417,
+          0.6784313917160034,
+          1.0
+        ],
+        "after": [
+          0.5775804404296506,
+          0.5271151257058131,
+          0.4178850708481375,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "ba0b4ab2057adcd3eee5e0f59a4bcf142cca74332e775d48de6135de5b4f4644",
+    "glb_sha256": "a7743c8acd56eec686fd039ad7656866a987dae0afc0364188127017e1ee36a3",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD323AWB",
+    "material_edits": [
+      {
+        "material": "SKU_WD323AWB",
+        "before": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "after": [
+          0.8631572134541023,
+          0.8549926081242338,
+          0.799102738014409,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "427569910494dee582da6eded3fbc847796bc29475f695627c32926d579efb01",
+    "glb_sha256": "6b132c4d97e8a0423f72ffb54cd37a1114a8af0e7159d4416cba14990843335a",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD325AHB",
+    "material_edits": [
+      {
+        "material": "SKU_WD325AHB",
+        "before": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "after": [
+          0.8631572134541023,
+          0.8549926081242338,
+          0.799102738014409,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "2ac7b32ee099f9c05d6a059c5c5a9c31574f7dedf86f3c172692b4a99698a2fe",
+    "glb_sha256": "fd065752bca2821cfdd7236c1070fb128080afde989156744a0a8bc2ae37d2fd",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD325AS",
+    "material_edits": [
+      {
+        "material": "SKU_WD325AS",
+        "before": [
+          0.6470588445663452,
+          0.6549019813537598,
+          0.6627451181411743,
+          1.0
+        ],
+        "after": [
+          0.3762621229909065,
+          0.386429433787049,
+          0.39675523072562685,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "5de6701517422894926f039642ac9b517619b6380575129699fbc036016381f0",
+    "glb_sha256": "29083d9fc932909efc943166e916f884d1e440fba13bc977fd0c12e3e5766b1a",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD520ACB",
+    "material_edits": [
+      {
+        "material": "SKU_WD520ACB",
+        "before": [
+          0.7843137383460999,
+          0.7529411911964417,
+          0.6784313917160034,
+          1.0
+        ],
+        "after": [
+          0.5775804404296506,
+          0.5271151257058131,
+          0.4178850708481375,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "9c74150b77d780cb5c1e27a1e5410e83324908a7f9557aa0b2073a95238b8eaa",
+    "glb_sha256": "7b32150db09b04ffc91503a26cfd4b24614be21c67fbd355aab1a9166478a61f",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD520AWB",
+    "material_edits": [
+      {
+        "material": "SKU_WD520AWB",
+        "before": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "after": [
+          0.8631572134541023,
+          0.8549926081242338,
+          0.799102738014409,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "be3a5615f5171d2348b124d1050ac1f99aff54e06fb557c9387de3aa6d65a6c6",
+    "glb_sha256": "c072557b6abdddcbf34e6b7878aa647199504f4605820e9b90b0f32c54e20d98",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD520MC",
+    "material_edits": [
+      {
+        "material": "SKU_WD520MC",
+        "before": [
+          0.7843137383460999,
+          0.7529411911964417,
+          0.6784313917160034,
+          1.0
+        ],
+        "after": [
+          0.5775804404296506,
+          0.5271151257058131,
+          0.4178850708481375,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "d30616a37454f2b30f8645ab415c2a7af649de271f680d3883e6aa0a4d647e53",
+    "glb_sha256": "fc096e8161144be0230660aab9d9252e9d9d5fabdca42a6b34ffa25c1829b878",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD520MH",
+    "material_edits": [
+      {
+        "material": "SKU_WD520MH",
+        "before": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "after": [
+          0.8631572134541023,
+          0.8549926081242338,
+          0.799102738014409,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "b480196170e6529409f7e049f40e2cb5d5e53d085f98d394dca208243dbe73e0",
+    "glb_sha256": "ce456b8fb35fcb51c859d4c584daf72a95854875f7520aa82737b922b18ccd39",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD520VCT",
+    "material_edits": [
+      {
+        "material": "SKU_WD520VCT",
+        "before": [
+          0.7843137383460999,
+          0.7529411911964417,
+          0.6784313917160034,
+          1.0
+        ],
+        "after": [
+          0.5775804404296506,
+          0.5271151257058131,
+          0.4178850708481375,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "c70db5872693b94e287edb19a8821bca447b0d614ba9ab81784413f3ab333546",
+    "glb_sha256": "50b9effa36aa5329ba670c751ef264e67f9e2c78b313e003a99bd067ba91efdf",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD520VHT",
+    "material_edits": [
+      {
+        "material": "SKU_WD520VHT",
+        "before": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "after": [
+          0.8631572134541023,
+          0.8549926081242338,
+          0.799102738014409,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "52712180b5c2487fa930b7e9eb810f3e715d90e7e8cb736d1efacddff7a776f1",
+    "glb_sha256": "65dec4ca7d18d45ac27209d9a62ad5a98779ff7b0f64691230173e9030fb9993",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD522MC",
+    "material_edits": [],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "ebed62dc8b5ee34bf8c27f5f49b08fef2dfd2bdb156ca96acc291a26bc2262ac",
+    "glb_sha256": "ebed62dc8b5ee34bf8c27f5f49b08fef2dfd2bdb156ca96acc291a26bc2262ac",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD522MH",
+    "material_edits": [],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "9251cd95240fb10add4ea934859d1f3704a15378d98def046ea607fe6b948fc1",
+    "glb_sha256": "9251cd95240fb10add4ea934859d1f3704a15378d98def046ea607fe6b948fc1",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD522MN",
+    "material_edits": [],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "ccdedba785af51d100a7b357c76a1db0d5e59b4a7948d2d217f270fbbe77e992",
+    "glb_sha256": "ccdedba785af51d100a7b357c76a1db0d5e59b4a7948d2d217f270fbbe77e992",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD523VCT",
+    "material_edits": [
+      {
+        "material": "SKU_WD523VCT",
+        "before": [
+          0.7843137383460999,
+          0.7529411911964417,
+          0.6784313917160034,
+          1.0
+        ],
+        "after": [
+          0.5775804404296506,
+          0.5271151257058131,
+          0.4178850708481375,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "94f4cb3059012aa1db26141ebabf13900ec8b769708e621f0d898c31d7d3d882",
+    "glb_sha256": "189550a106203702a10226d20c41d68b3f53cb6610c87b7876c580eb1f34cc6a",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD523VHT",
+    "material_edits": [
+      {
+        "material": "SKU_WD523VHT",
+        "before": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "after": [
+          0.8631572134541023,
+          0.8549926081242338,
+          0.799102738014409,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "827ab6219e0f93a3882eb0b5c6ab1d5e065a802f77c84b96f894a7c0edd56b1a",
+    "glb_sha256": "8b723bd0aa3e04623ab28dbcf815033b1d20314a33cb04ae31ed28bd85ff87fc",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD525ACB",
+    "material_edits": [
+      {
+        "material": "SKU_WD525ACB",
+        "before": [
+          0.7843137383460999,
+          0.7529411911964417,
+          0.6784313917160034,
+          1.0
+        ],
+        "after": [
+          0.5775804404296506,
+          0.5271151257058131,
+          0.4178850708481375,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "41d25fa3378a228f20e8d462787ac1e06875dda5bf811852c06a541e07dbfa42",
+    "glb_sha256": "bb75fa994cb82dc323027b5c765d5f4205c4ee7c0d5b62847624981a632755cc",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD525AGB",
+    "material_edits": [
+      {
+        "material": "SKU_WD525AGB",
+        "before": [
+          0.4745098054409027,
+          0.48235294222831726,
+          0.4000000059604645,
+          1.0
+        ],
+        "after": [
+          0.19120168274079138,
+          0.19806931955994886,
+          0.13286832155381798,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "08d71ba7fb3619844f707f263948005992676149c47eb591d6ac462abf78c0b0",
+    "glb_sha256": "4d922dc64f0f776fd39b5d06a29edf9f14b26e3b2f5ad52f70e4e2b2ca42afc0",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD525AHB",
+    "material_edits": [
+      {
+        "material": "SKU_WD525AHB",
+        "before": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "after": [
+          0.8631572134541023,
+          0.8549926081242338,
+          0.799102738014409,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "32cd92d1846d14b13a365a0990b0584502969c9059673396dffa782512f721e5",
+    "glb_sha256": "d8bb57cba35eed70218c2725441e546f4d0b0000f283526aee7cbc532ccd2461",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD525AS",
+    "material_edits": [
+      {
+        "material": "SKU_WD525AS",
+        "before": [
+          0.6470588445663452,
+          0.6549019813537598,
+          0.6627451181411743,
+          1.0
+        ],
+        "after": [
+          0.3762621229909065,
+          0.386429433787049,
+          0.39675523072562685,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "c619c5ad7355e4d9297fbfda0fbd9d800be410ec2b087a51970d5a4859df7f10",
+    "glb_sha256": "8f82981f4df9c0a9aa05227dfa7df1a40e29825e2992ccb046df94ee64821c0d",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WD723RH",
+    "material_edits": [
+      {
+        "material": "SKU_WD723RH",
+        "before": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "after": [
+          0.8631572134541023,
+          0.8549926081242338,
+          0.799102738014409,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "462e164b4d23affef8983eee4bd994ab989c59706e8175329844270343e2743e",
+    "glb_sha256": "b99a22268d5e6163c8d284d4c04ea38462bf00f8062fff326ab5c51040d5ac33",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WS511SH",
+    "material_edits": [
+      {
+        "material": "SKU_WS511SH",
+        "before": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "after": [
+          0.8631572134541023,
+          0.8549926081242338,
+          0.799102738014409,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "36a17e5e3fe830284367bb2b3e0137d11975c885ef04d84fdd51d067b7e65f0c",
+    "glb_sha256": "40962b077f7581c34c64ad9048ddc42993ab7391860224d2a13631b30de16542",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WS513SH",
+    "material_edits": [
+      {
+        "material": "SKU_WS513SH",
+        "before": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "after": [
+          0.8631572134541023,
+          0.8549926081242338,
+          0.799102738014409,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "f5be6945f54840fc6dd8fe7c1ab1f618ed2fea60ecce95546ee190c37b3afedd",
+    "glb_sha256": "51732d3890dc0210d4c1d70d6db1cf6c8cafa72fbba645f0c44963f7efe20042",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WU523ACB",
+    "material_edits": [],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "70f1ab472d0fa288f97375de1e4e23b029fb88b61ca7cb883788760d28979332",
+    "glb_sha256": "70f1ab472d0fa288f97375de1e4e23b029fb88b61ca7cb883788760d28979332",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WU523AWB",
+    "material_edits": [
+      {
+        "material": "SKU_WU523AWB",
+        "before": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "after": [
+          0.8631572134541023,
+          0.8549926081242338,
+          0.799102738014409,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "76cd95b3c3580556ca45ff8c529ed2b73c682cef04283829d47acfe6e245af59",
+    "glb_sha256": "8d229f5a61076bf40e194ff40d8d570205655db3ce08f5b7434175eba3b865ff",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WU823AS",
+    "material_edits": [
+      {
+        "material": "SKU_WU823AS",
+        "before": [
+          0.6470588445663452,
+          0.6549019813537598,
+          0.6627451181411743,
+          1.0
+        ],
+        "after": [
+          0.3762621229909065,
+          0.386429433787049,
+          0.39675523072562685,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "1f8664b631f399b6638706c60aff81a2f01a6057125b15013e9f2493db459327",
+    "glb_sha256": "52a6ae170aaa1b3f0152db253278ebfe21a1b005c5de71febd390b7d9eb1e415",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WU923ABB",
+    "material_edits": [
+      {
+        "material": "SKU_WU923ABB",
+        "before": [
+          0.20000000298023224,
+          0.20000000298023224,
+          0.20000000298023224,
+          1.0
+        ],
+        "after": [
+          0.033104766570885055,
+          0.033104766570885055,
+          0.033104766570885055,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "ea5e4566f24af4d3f337271c0772ee280920a2ad5e01e08c40267de1e9eba04f",
+    "glb_sha256": "87a163fe804f7f8744d623dc9f4611546ac8de0b66a4e0e6f01fddc19f379cf3",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WU923ACB",
+    "material_edits": [],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
+    "glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WU923ANB",
+    "material_edits": [
+      {
+        "material": "SKU_WU923ANB",
+        "before": [
+          0.545098066329956,
+          0.46666666865348816,
+          0.40784314274787903,
+          1.0
+        ],
+        "after": [
+          0.2581828529215958,
+          0.184474994500441,
+          0.13843161503245183,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "accffaa21c2a0cdadab09b784baf08d9218d2d3530d5377b294299d2bec0ff6f",
+    "glb_sha256": "033c5b31c69f8d708061103c6b720b90cc7b5966ec6985707bb3f3fa589b582f",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WU923AS",
+    "material_edits": [
+      {
+        "material": "SKU_WU923AS",
+        "before": [
+          0.6470588445663452,
+          0.6549019813537598,
+          0.6627451181411743,
+          1.0
+        ],
+        "after": [
+          0.3762621229909065,
+          0.386429433787049,
+          0.39675523072562685,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "a16e7690a4012de21c637e9000320534f8a037786d745e587aa194094f33c6b8",
+    "glb_sha256": "8589a7956634d3c33b61fdd9dd56c221675861bb48e6b46699ad8ea33187d4c6",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  },
+  {
+    "sku": "WU923AWB",
+    "material_edits": [
+      {
+        "material": "SKU_WU923AWB",
+        "before": [
+          0.9372549057006836,
+          0.9333333373069763,
+          0.9058823585510254,
+          1.0
+        ],
+        "after": [
+          0.8631572134541023,
+          0.8549926081242338,
+          0.799102738014409,
+          1
+        ],
+        "reason": "Stored sRGB channel values were used directly as linear shader inputs"
+      }
+    ],
+    "geometry_unchanged": true,
+    "max_bounds_delta_mm": 0.0,
+    "source_reopened": true,
+    "glb_reimported": true,
+    "empty_nodes_preserved": true,
+    "old_glb_sha256": "9eb06eef4f4461ae601a388f6731f6c11020517cf0bee6427da8a328f2e74367",
+    "glb_sha256": "09362c68edfb12bb83afb94d6d942ec4f6918a7cd35493e760656f04ea4697bc",
+    "colorimetry_verified": false,
+    "appearance_score": null,
+    "appearance_pass": false,
+    "editor_pass": false
+  }
+]

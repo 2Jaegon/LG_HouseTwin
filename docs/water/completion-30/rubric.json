@@ -1,0 +1,17 @@
+{
+ "frozen_before_new_render_review":true,
+ "date":"2026-12-08",
+ "reference":"HouseTwin-laundry-upload-r5-20261207/docs/laundry/expansion-60/batch-01/visual-review.json",
+ "adaptation":"R6 weights 25/30/20/25 retained. Door-specific criteria replaced by purifier components; no copied door rules.",
+ "grades":{"1":"visible agreement","0.5":"visible partial agreement","0":"visible mismatch","null":"insufficient reference evidence"},
+ "points_per_criterion":5,
+ "total_denominator":100,
+ "pass_requires":"score strictly >90 AND all required upper/lower view evidence; null is not full credit",
+ "domains":[
+ {"id":"silhouette_proportion","weight":25,"criteria":["upper_front","upper_side","upper_threequarter","upper_control_plan","lower_silhouette"]},
+ {"id":"outlet_parts","weight":30,"criteria":["fixed_base_column","drinking_arm","washing_arm","metal_nozzles","rotating_seams","lower_details"]},
+ {"id":"controls_detail","weight":20,"criteria":["drinking_labels","drinking_button","wash_button","column_branding"]},
+ {"id":"color_material","weight":25,"criteria":["upper_color","upper_roughness","nozzle_metal","control_print_contrast","lower_material"]}
+ ],
+ "separate_checks":["official dimensions","motion authority","installation rules","actual editor"]
+}
