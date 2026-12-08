@@ -445,3 +445,34 @@ body:has(.mk) .onb-card {
   padding: 6px 10px; border-radius: 8px; background: var(--sheet);
   color: var(--ink); font-size: var(--t-xs); border: 1px solid var(--line-soft);
 }
+
+/* ---- 2026-12-08 한 겹 더: 그림자는 3D·화면 위에 떠 있는 것에만 하나, 빨강은 아껴 두고 강조는 굵기로 ----
+   (awesome-design-skills의 claude 원칙에서 우리 브랜드에 맞는 것만: 가는 선으로 나누기, 강조색 아끼기, 상태 분명히) */
+:root {
+  /* 화면 흐름 안의 판(라이브러리·3D 판·오른쪽 판)은 선만 */
+  --shadow-elevated: none;
+  /* 떠 있는 것(말풍선·작은 지도·하우니·창)은 작고 옅은 그림자 하나 */
+  --shadow-float: 0 1px 2px rgba(29, 28, 26, .06), 0 10px 24px -14px rgba(29, 28, 26, .26);
+}
+/* 판 안 버튼에는 그림자 대신 선 */
+.stage .toolbar .icon-row, .stage .toolbar #pinBtn, .stage .toolbar #homeBtn, .stage .toolbar .furn-btn { box-shadow: none; }
+.stage .toolbar .icon-btn:hover:not(:disabled) { box-shadow: none; }
+.sim-switches { box-shadow: var(--shadow-float); }
+.minimap :is(.mini-grow, .pip-swap) { box-shadow: none; border: 1px solid var(--line); }
+
+/* 도구 이름이 10.5px라 읽기 힘들었다 */
+.stage .toolbar .icon-btn[data-l] { min-width: 56px; }
+.stage .toolbar .icon-btn[data-l]::after { font-size: 11.5px; }
+
+/* 도면과 다른 벽 알림: 분홍 띠 대신 흰 띠에 왼쪽 빨간 선. 빨강은 아이콘과 '스캔대로 둘게요' 하나에만 */
+.stage > .diff-bar { background: var(--sheet); box-shadow: inset 3px 0 0 var(--lg); }
+@media (max-width: 720px) {
+  /* 폰: 알림이 3D 화면 1/3을 덮고 하우니 버튼이 글을 가렸다. 글은 두 줄, 버튼은 한 줄로 줄이고 하우니 자리는 비워 둔다 */
+  .stage > .diff-bar { gap: 6px; padding: 8px 10px; font-size: 12.5px; }
+  .stage > .diff-bar p { padding-right: 60px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
+  .stage > .diff-bar button { min-height: 32px; padding: 5px 11px; font-size: 12.5px; }
+  .stage > .diff-bar .diff-tag { display: none; } /* 왼쪽 빨간 선이 대신 알린다. 느낌표가 혼자 한 줄을 차지했다 */
+}
+
+/* 설문 창: 무거운 그림자 대신 선과 옅은 그림자 */
+html body .onb .onb-card { border: 1px solid var(--line-soft); box-shadow: 0 1px 2px rgba(29, 28, 26, .06), 0 20px 48px -24px rgba(29, 28, 26, .3); }
