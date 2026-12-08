@@ -27,6 +27,8 @@ const customerUrl = new URL(customer.pathname + customer.search + customer.hash,
 const shareToken = new URLSearchParams(customer.hash.split('?')[1] || '').get('t') || customer.searchParams.get('t');
 const safe = value => String(value).replace(/([?&](?:t|token|share_token)=)[^&\s"']+/g, '$1[redacted]').replaceAll(shareToken || '\0', '[redacted]');
 const count = (items, sku) => items.filter(x => x === sku).length;
+const shots = process.env.APPLIANCE_FIRST_SHOTS;
+if (shots) fs.mkdirSync(shots, {recursive:true});
 let stage = '격리 브라우저 시작';
 const check = (name, ok, detail = '') => {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` · ${safe(detail)}` : ''}`);
@@ -35,7 +37,7 @@ const check = (name, ok, detail = '') => {
 
 (async () => {
   const { chromium } = require('playwright'); // NODE_PATH로 외부 설치를 사용한다.
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||undefined});
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
   const errors = [], unsafeRequests = [], calls = [];
   let page;
@@ -143,7 +145,7 @@ const check = (name, ok, detail = '') => {
       for (const box of await shapeDetails.locator('[data-pf-island]').all()) await box.setChecked(await box.getAttribute('data-pf-island') === 'storage');
       // 다중 형태 요청 예산을 쓰되 이 테스트에는 두 형태·수납 기능만 필요하다.
       for (const box of await shapeDetails.locator('[data-pf-shape]').all()) await box.setChecked(['rectangle', 'waterfall'].includes(await box.getAttribute('data-pf-shape')));
-      await shapeDetails.locator('[data-pf-dining-mode="none"]').click();
+      await page.locator('#runEd [data-pf-dining-mode="none"]').click();
     }
     const originalScene = await scene();
     await page.locator('#runEd [data-pf-run]').click();
@@ -154,15 +156,16 @@ const check = (name, ok, detail = '') => {
     await page.locator('#runEd [data-pf-apply]').waitFor({ state: 'visible', timeout: 60000 });
     const previewScene = await scene();
     check('실제 후보 미리보기가 장면에 반영', previewScene !== originalScene);
-    await page.locator('#runEd .pfl').evaluate(el => { el.scrollTop = Math.min(420, el.scrollHeight - el.clientHeight); });
-    // Playwright가 버튼을 보이게 이동한 뒤의 위치가 실제 사용자의 취소 복귀 기준이다.
-    await page.locator('#runEd [data-pf-change-appliances]').scrollIntoViewIfNeeded();
+    if(shots) await page.screenshot({path:path.join(shots,'designer-preview.png')});
+    await page.locator('#runEd [data-pf-change-appliances]').waitFor({state:'visible'});
+    await page.locator('#runEd .pfl').evaluate(el => { el.scrollTop = Math.min(80, el.scrollHeight - el.clientHeight); });
     const beforeCancel = await flowSnapshot(), writesBeforeCancel = profileWrites().length;
 
     stage = '가전 변경 취소의 영역·설정·스크롤 보존';
     await page.locator('#runEd [data-pf-change-appliances]').click();
     await picker().waitFor({ state: 'visible' });
     check('변경도 .lib 외부 picker에서 진행', await page.locator('.lib.appliance-picking #designAppliances .appliance-picker').count() === 1 && !await page.locator('#runEd').isVisible());
+    if(shots) await page.screenshot({path:path.join(shots,'appliance-selection.png')});
     await picker().locator(`[data-ap-qty=${JSON.stringify(fridge)}]`).fill('3');
     await picker().locator(`[data-ap-qty=${JSON.stringify(fridge)}]`).press('Tab');
     await picker().locator('[data-ap-cancel]').click();
@@ -193,6 +196,9 @@ const check = (name, ok, detail = '') => {
     check('원본 서버·다른 프로젝트 접근 없음', unsafeRequests.length === 0, unsafeRequests.join(' | '));
     check('페이지·console 오류 없음', errors.length === 0, errors.slice(0, 3).join(' | '));
     console.log(`\n모두 통과 · 격리 ${base.origin} / ${projectId}`);
+  } catch(error) {
+    if(page){console.error('진입 진단 '+JSON.stringify(await page.evaluate(()=>({editorHidden:document.querySelector('#runEd')?.hidden,editorText:document.querySelector('#runEd')?.innerText.slice(0,300),toasts:[...document.querySelectorAll('.toast')].map(e=>e.textContent)})).catch(()=>({}))));}
+    throw error;
   } finally {
     await ctx.close();
     await browser.close();
