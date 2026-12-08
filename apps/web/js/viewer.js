@@ -34,6 +34,8 @@ import { buildReferenceInterior } from "./referenceinterior3d.js";
 import { makeDiningHintLayer } from "./dininghint3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
+import { ensureF2, f2Of } from "./furniture2.js";
+import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
@@ -132,11 +134,19 @@ function loadModel(sku) {
   if (pending.has(sku)) return pending.get(sku);
   if (sku.startsWith("decor:")) {
     // 공간 꾸미기 가구: 기준 크기 모델을 배치 크기에 맞춰 부품별로 늘린다 (room3d.fitFurniture)
-    const job = furnitureTemplate(sku.slice(6)).then((t) => {
-      if (!t) return false;
-      templates.set(sku, { decor: true, scene: t.scene, ref: t.ref });
+    // 기본 가구에 없으면 v2 가구 (furniture2.js): 크기마다 모델 하나, 늘이지 않고 그대로 그린다
+    const job = furnitureTemplate(sku.slice(6)).then(async (t) => {
+      if (t) {
+        templates.set(sku, { decor: true, scene: t.scene, ref: t.ref });
+        return true;
+      }
+      await ensureF2();
+      const f2 = f2Of(sku);
+      if (!f2) return false;
+      const g = await gltf.loadAsync(f2.v2.glb);
+      templates.set(sku, { f2, scene: g.scene });
       return true;
-    });
+    }).catch((e) => { console.warn(`가구 모델을 못 불러와 치수 상자로 그려요: ${sku}`, e); return false; });
     pending.set(sku, job);
     return job;
   }
@@ -1004,7 +1014,7 @@ export function makeViewer(el, handlers = {}) {
       g.add(m);
     } else if (tmpl) {
       // Blender로 만든 제품 모델 (models/products/<sku>.glb, 바닥 가운데 원점, 정면 +Z). 꾸미기 가구는 크기에 맞춰 늘린다
-      const m = tmpl.decor ? fitFurniture(tmpl.scene, tmpl.ref, new THREE.Vector3(w, h, d)) : tmpl.clone(true);
+      const m = tmpl.decor ? fitFurniture(tmpl.scene, tmpl.ref, new THREE.Vector3(w, h, d)) : tmpl.f2 ? f2Model(tmpl, w, h, d) : tmpl.clone(true);
       m.traverse((o) => {
         if (!o.isMesh) return;
         o.userData.shared = true;
@@ -1076,14 +1086,22 @@ export function makeViewer(el, handlers = {}) {
     Object.assign(g.userData, { placementId: p.placement_id, sku: p.sku, surface: p.hung ? "wall" : p.tabletop ? "product" : null }); // 문 컨트롤러(rig·rigId)는 남긴다
     return g;
   };
+  // v2 가구 (furniture2.js): 모델을 그대로 복제한다. 판정 상자가 카탈로그 치수와 다를 때만(옛 배치 등) 그 상자에 맞춘다
+  const f2Model = (tmpl, w, h, d) => {
+    const m = tmpl.scene.clone(true), s = tmpl.f2.size_mm;
+    m.scale.set(w / (s.w / 1000), h / (s.h / 1000), d / (s.d / 1000));
+    return m;
+  };
   // 문 열리는 모델: 배치마다 컨트롤러 하나. 다시 그려도(고르기·옮기기) 문 상태는 배치 id로 이어진다
+  // LG 가전은 전달본 rig(rigs/handoff.js), v2 가구는 카탈로그 motions(rigs/furniture2.js)
   const bindRig = (m, p, g) => {
     const spec = rigSpecs.get(modelKey(p)), make = RIG_MAKERS[modelKey(p)];
-    if (!spec || !make) return;
+    const motions = f2Of(p.sku)?.v2.motions;
+    if (!(spec && make) && !motions?.length) return;
     try {
-      const c = make(m, spec);
+      const c = spec && make ? make(m, spec) : createF2Controller(m, motions);
       // 문 위치·경첩 궤적은 전달본 컨트롤러가 정한다 (옆판을 파고들지 않게 안쪽으로 비켜 여는 모델도 있다). 판정에는 쓰지 않는다
-      const r = { c, d: driveRig(c, rigParts(spec)) };
+      const r = { c, d: driveRig(c, spec && make ? rigParts(spec) : f2Parts(motions)) };
       if (rigState.has(p.placement_id)) r.d.restore(rigState.get(p.placement_id));
       rigs.set(p.placement_id, r);
       g.userData.rig = r;

@@ -23,8 +23,9 @@ const row = (p, value) => {
     <div class="dp-seg" role="group" aria-label="${esc(p.label)}">${btns}</div></div>`;
 };
 
-/** category = 카탈로그 제품군, doors = viewer.doorsOf(id) (없으면 null), report = 맞춤장 문 간섭 결과 */
-export function doorPanelHtml({ category, doors, report = null }) {
+/** category = 카탈로그 제품군, doors = viewer.doorsOf(id) (없으면 null), report = 맞춤장 문 간섭 결과,
+ *  generic = v2 가구(사진 참고 일반 가구, furniture2.js): 가전 맞춤장 간섭 대신 가구 안내를 단다 */
+export function doorPanelHtml({ category, doors, report = null, generic = false }) {
   const support = doorSupport(category, !!doors);
   if (support === "none") return "";
   if (support === "pending") {
@@ -40,21 +41,22 @@ export function doorPanelHtml({ category, doors, report = null }) {
       <button type="button" class="ghost small" id="doorKnock" title="안쪽 불이 켜지고 10초 뒤 꺼져요">노크온</button>` : ""}</header>
     ${ds.map((p) => row(p, doors.state[p.id] || 0)).join("")}
     ${dr.length ? `<details class="dp-more"${dr.some((p) => doors.state[p.id] > 0) ? " open" : ""}><summary>${rack ? "래크" : "서랍"} ${dr.length}개</summary>${dr.map((p) => row(p, doors.state[p.id] || 0)).join("")}</details>` : ""}
-    <p class="dp-note">${official ? "°는 LGE.COM 공식 최대 각도가 있는 문만 적었어요. " : ""}'미리보기'는 전달받은 모델의 화면 재현 동작이에요. 문을 열고 닫아도 설치 판정은 바뀌지 않아요.</p>
-    <p class="dp-check ${report ? (report.clear ? "ok" : "bad") : "unk"}"><b>문 간섭</b> ${esc(interferenceText(report))}</p>
+    ${generic ? `<p class="dp-note">사진 참고 가구의 문 동작 미리보기예요. 문을 열고 닫아도 배치 판정은 바뀌지 않고, 문 앞 공간은 따로 검사하지 않아요.</p>`
+    : `<p class="dp-note">${official ? "°는 LGE.COM 공식 최대 각도가 있는 문만 적었어요. " : ""}'미리보기'는 전달받은 모델의 화면 재현 동작이에요. 문을 열고 닫아도 설치 판정은 바뀌지 않아요.</p>
+    <p class="dp-check ${report ? (report.clear ? "ok" : "bad") : "unk"}"><b>문 간섭</b> ${esc(interferenceText(report))}</p>`}
   </section>`;
 }
 
 /** 버튼 연결. viewer = makeViewer 결과, after() = 다 바꾼 뒤 부를 것 (메뉴 갱신 등) */
-export function wireDoorPanel(box, id, viewer, { category, report = null, after } = {}) {
+export function wireDoorPanel(box, id, viewer, { category, report = null, generic = false, after } = {}) {
   const sec = box.querySelector("#doorPanel");
   if (!sec || sec.classList.contains("pending")) return;
   const redraw = () => {
     const keep = sec.querySelector(".dp-more")?.open;
-    sec.outerHTML = doorPanelHtml({ category, doors: viewer.doorsOf(id), report });
+    sec.outerHTML = doorPanelHtml({ category, doors: viewer.doorsOf(id), report, generic });
     const more = box.querySelector("#doorPanel .dp-more");
     if (more && keep) more.open = true;
-    wireDoorPanel(box, id, viewer, { category, report, after });
+    wireDoorPanel(box, id, viewer, { category, report, generic, after });
     after?.();
   };
   sec.querySelector("#doorOpen")?.addEventListener("click", () => { viewer.setDoorsOpen(id, !viewer.doorsOf(id)?.open); redraw(); });

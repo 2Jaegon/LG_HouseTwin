@@ -47,3 +47,14 @@ test("문 상태와 판정은 따로라는 안내가 있다", () => {
   const h = doorPanelHtml({ category: "refrigerator", doors: doorsFor("A202S") });
   assert.match(h, /설치 판정은 바뀌지 않아요/);
 });
+
+test("v2 가구(generic): 문 버튼은 같고, 가전 맞춤장 간섭 문구 대신 가구 안내를 단다", async () => {
+  const { f2Parts } = await import("../../apps/web/js/rigs/furniture2.js");
+  const parts = f2Parts([{ node: "Door_00", type: "hinge", axis: "Y", closed: 0, open: -Math.PI / 2 }]);
+  const doors = { open: false, knock: false, parts, state: { Door_00: 0 } };
+  const h = doorPanelHtml({ category: undefined, doors, generic: true });
+  assert.match(h, /문 1/);
+  assert.match(h, /data-part="Door_00"/);
+  assert.doesNotMatch(h, /맞춤장|LGE\.COM/);
+  assert.match(h, /사진 참고 가구/);
+});

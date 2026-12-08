@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v199"; // 주방 설계 개선과 최신 도면·스캔·화면 개선 통합
+const VERSION = "lgb-shell-v201"; // v201: 가구·수납 탭에 v2 가구(사진 참고 177개, furniture2.js) 분류·크기 고르기와 문 열기. v199: 주방 설계 개선과 최신 도면·스캔·화면 개선 통합
 const SHELL = [
   "./js/visit.js",
   "./js/panelstate.js", "./js/kitchenrecommendations.js", "./js/dininghint3d.js",
@@ -7,7 +7,7 @@ const SHELL = [
   "./js/kitchensite.js", "./js/ceiling.js",
   "./js/planclient.js", "./js/wallspan.js", "./js/kitchenarea.js", "./js/kitchenarea3d.js", "./js/benefit.js", "./js/benefits.js", "./js/sunlight.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./make.css", "./app.js", "./manifest.webmanifest",
-  "./js/core.js", "./js/viewer.js", "./js/room3d.js", "./js/plan.js", "./js/pages.js", "./js/remodel.js", "./js/install.js", "./js/finishes.js", "./js/account.js", "./js/authview.js", "./js/prefs.js", "./js/josa.js", "./js/options.js", "./js/filters.js", "./js/measure.js", "./js/guide.js", "./js/tour.js", "./js/combos.js", "./js/hauni.js", "./js/kitchenplan.js", "./js/snap.js", "./js/collide.js", "./js/gapnote.js", "./js/energy.js", "./js/surface.js", "./js/cabinet.js", "./js/cabinet3d.js", "./js/kitchen.js", "./js/wallrun.js", "./js/homecombos.js", "./js/planflow.js", "./js/dimsbasis.js", "./js/wallbuild.js", "./js/baycard.js", "./js/hoodcard.js", "./js/planfit.js", "./js/planmath.js", "./js/plandiff.js", "./js/loadfail.js", "./js/homeinfo.js", "./js/makeflow.js", "./js/makegauge.js", "./js/makescene.js", "./vendor/anatomy/iso-kit.js", "./js/rigs/handoff.js", "./js/rigs/g646.js", "./js/rigs/g646-kinematics.mjs", "./js/rigs/m876.js", "./js/rigs/p606.js", "./js/rigs/a202.js", "./js/rigs/b053.js", "./js/rigs/b053-b053w14.js", "./js/rigs/b103.js", "./js/rigs/t876.js", "./js/rigs/d646.js", "./js/rigs/g031.js", "./js/rigs/selected.js", "./js/rigs/dishwasher.js", "./js/rigs/laundry.js", "./js/rigs/kimchi.js", "./js/rigs/kimchi-controller.js", "./js/rigs/oven.js", "./js/rigs/parts.js", "./js/doorpanel.js",
+  "./js/core.js", "./js/viewer.js", "./js/room3d.js", "./js/plan.js", "./js/pages.js", "./js/remodel.js", "./js/install.js", "./js/finishes.js", "./js/account.js", "./js/authview.js", "./js/prefs.js", "./js/josa.js", "./js/options.js", "./js/filters.js", "./js/measure.js", "./js/guide.js", "./js/tour.js", "./js/combos.js", "./js/hauni.js", "./js/kitchenplan.js", "./js/snap.js", "./js/collide.js", "./js/gapnote.js", "./js/energy.js", "./js/surface.js", "./js/cabinet.js", "./js/cabinet3d.js", "./js/kitchen.js", "./js/wallrun.js", "./js/homecombos.js", "./js/planflow.js", "./js/dimsbasis.js", "./js/wallbuild.js", "./js/baycard.js", "./js/hoodcard.js", "./js/planfit.js", "./js/planmath.js", "./js/plandiff.js", "./js/loadfail.js", "./js/homeinfo.js", "./js/makeflow.js", "./js/makegauge.js", "./js/makescene.js", "./vendor/anatomy/iso-kit.js", "./js/rigs/handoff.js", "./js/rigs/g646.js", "./js/rigs/g646-kinematics.mjs", "./js/rigs/m876.js", "./js/rigs/p606.js", "./js/rigs/a202.js", "./js/rigs/b053.js", "./js/rigs/b053-b053w14.js", "./js/rigs/b103.js", "./js/rigs/t876.js", "./js/rigs/d646.js", "./js/rigs/g031.js", "./js/rigs/selected.js", "./js/rigs/dishwasher.js", "./js/rigs/laundry.js", "./js/rigs/kimchi.js", "./js/rigs/kimchi-controller.js", "./js/rigs/oven.js", "./js/rigs/parts.js", "./js/doorpanel.js", "./js/furniture2.js", "./js/rigs/furniture2.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon.svg",
   "./vendor/fonts/PretendardVariable.woff2", "./img/hero-kitchen.webp", "./img/hero-kitchen-m.webp",
   "./vendor/three/three.module.min.js",
@@ -17,7 +17,7 @@ const SHELL = [
   "./js/wifi/materials.js", "./js/wifi/propagation.js", "./js/wifi/palette.js", "./js/wifi/scene.js", "./js/wifi/client.js", "./js/wifi/worker.js", "./js/wifi/heat3d.js", "./js/wifi/contours.js", "./js/wifi/ui.js",
   "./vendor/three/addons/utils/SkeletonUtils.js", "./models/devices/router.glb", "./models/people/walker.glb",
   "./vendor/three/addons/environments/RoomEnvironment.js",
-  "./models/products/index.json", "./models/furniture/index.json",
+  "./models/products/index.json", "./models/furniture/index.json", "./models/furniture2/catalog.json",
   "./vendor/three/addons/utils/BufferGeometryUtils.js",
   // 후처리 (GTAO 접촉 그림자 + 톤 매핑)
   "./vendor/three/addons/postprocessing/EffectComposer.js",
@@ -52,8 +52,8 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.startsWith("/api/")) return; // 스캔·판정 데이터는 캐시하지 않음 (API가 다른 주소에 있어도)
   // 화면 파일: 네트워크 먼저 받아 캐시를 갱신하고, 끊기면 캐시로
   // 같은 서버 파일은 매번 서버에 바뀌었는지 묻는다(no-cache): 앱을 고친 뒤 옛 CSS·JS가 남지 않게
-  // 제품 사진(img/products/<sku>.webp)·모델(models/products/*.glb): 캐시에 있으면 바로 (오프라인 시연)
-  if (url.origin === location.origin && /\/(img|models)\/products\/[^/]+\.(webp|glb)$/.test(url.pathname)) {
+  // 제품 사진(img/products/<sku>.webp)·모델(models/products/*.glb), v2 가구 모델·썸네일(models/furniture2/…): 캐시에 있으면 바로 (오프라인 시연)
+  if (url.origin === location.origin && (/\/(img|models)\/products\/[^/]+\.(webp|glb)$/.test(url.pathname) || /\/models\/furniture2\/(models\/[^/]+|previews)\/[^/]+\.(webp|glb)$/.test(url.pathname))) {
     e.respondWith(caches.open(VERSION).then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
       if (res.ok) c.put(e.request, res.clone());
       return res;

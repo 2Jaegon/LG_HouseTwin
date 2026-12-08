@@ -255,3 +255,19 @@ def test_built_in_water_purifier_and_its_cabinet_move_together(c, pid):
     assert w4["yaw_rad"] == pytest.approx(cabs[0]["yaw_rad"], abs=1e-6)
     d = math.dist(w4["center_xz"], cabs[0]["center_xz"])
     assert d == pytest.approx(math.hypot(*off), abs=1e-4)
+
+
+V2_CABINET = "decor:storage_metal_modular_white_m"  # v2 가구 (apps/web/models/furniture2): 문 달린 수납장
+
+
+def test_v2_furniture_places_with_catalog_size(c, pid):
+    r = c.post(f"/api/projects/{pid}/auto-place", json={"sku": V2_CABINET})
+    assert r.status_code == 200, r.text
+    pl = r.json()["placement"]
+    assert pl["sku"] == V2_CABINET and pl["kind"] == "decor" and pl["verdict"] in {"fit", "conditional"}
+    assert pl["size_m"] == pytest.approx([2.3286, 0.9925, 0.3998], abs=1e-3)  # 카탈로그 dimensionsMm (폭·높이·깊이)
+
+
+def test_v2_wall_cupboard_is_not_placeable_yet(c, pid):
+    r = c.post(f"/api/projects/{pid}/auto-place", json={"sku": "decor:cupboard_upper_shelf_white_m"})
+    assert r.status_code == 404, r.text

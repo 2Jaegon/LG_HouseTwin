@@ -574,6 +574,20 @@
 .dtile.on { border-color: var(--lg); background: var(--lg-soft); color: var(--lg); font-weight: 600; }
 .dtile .dimg { display: block; width: 100%; aspect-ratio: 1 / .78; border-radius: 11px 11px 0 0; background: linear-gradient(180deg, #fbfaf8, var(--warm-grey)); overflow: hidden; }
 .dtile .dimg img { width: 100%; height: 100%; object-fit: contain; }
+/* v2 가구 (js/furniture2.js): 분류 칩 · 크기 S·M·L · 형태별 타일 (치수·좌석 수 한 줄) */
+.f2sec h3 { display: flex; align-items: center; gap: 6px; }
+.f2-tag { padding: 1px 7px; border-radius: 999px; background: var(--warm-grey); color: var(--graphite); font-size: 11px; font-weight: 500; cursor: help; }
+.f2-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
+.f2-cats { display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto; }
+.f2-chip { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); color: var(--graphite); font-size: 12px; }
+.f2-chip:hover { color: var(--ink); border-color: var(--ink); }
+.f2-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.f2-size { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.f2-size button { min-width: 30px; padding: 4px 8px; border: 0; background: var(--sheet); color: var(--graphite); font-size: 12px; font-weight: 600; }
+.f2-size button[aria-pressed="true"] { background: var(--lg); color: #fff; }
+.f2sec .dgrid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.f2tile > span:not(.dimg) { padding: 0 6px; text-align: center; line-height: 1.3; }
+.f2tile .f2-dim { padding: 0 6px; color: var(--graphite); font-size: 10.5px; text-align: center; line-height: 1.3; }
 .dsec-lg { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--drafting); font-size: 13px; font-weight: 600; color: var(--ink); }
 .dsec-lg:hover { border-color: var(--lg); color: var(--lg); }
 /* 고른 꾸미기 가구: 배치 설정 */
