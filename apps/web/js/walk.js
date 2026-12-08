@@ -166,10 +166,12 @@ function insidePoly([x, y], poly) {
   return c;
 }
 
-const segDist = ([px, py], [ax, ay], [bx, by]) => {
-  const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy || 1e-9;
-  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L));
-  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+/** 벽(a → b, 두께 t)은 상자다: 옆면은 중심선에서 t/2, 끝은 a·b에서 끝난다 (문틀 면. 끝을 둥글게 치면 두꺼운 벽일수록 문이 좁아진다).
+ *  점에서 벽 상자까지: [끝을 지나친 거리(벽 줄 방향, 부호 있음), 옆면까지 거리(벽 안이면 0), 중심선에서 옆으로(부호 있음), 벽 방향] */
+const wallGap = ([px, py], w) => {
+  const dx = w.b[0] - w.a[0], dy = w.b[1] - w.a[1], L = Math.hypot(dx, dy) || 1e-9, ux = dx / L, uy = dy / L;
+  const u = (px - w.a[0]) * ux + (py - w.a[1]) * uy, v = -(px - w.a[0]) * uy + (py - w.a[1]) * ux;
+  return [u < 0 ? u : Math.max(0, u - L), Math.max(0, Math.abs(v) - w.t / 2), v, [ux, uy]];
 };
 
 /** 상자 가장자리까지 거리 (안이면 0) */
@@ -186,7 +188,7 @@ export function isBlocked(p, world, r = RADIUS, minH = 0) {
   const [x0, y0, x1, y1] = world.bounds;
   if (p[0] < x0 || p[0] > x1 || p[1] < y0 || p[1] > y1) return true;
   if (world.poly && !insidePoly(p, world.poly) && !(world.floors || []).some((r) => insidePoly(p, r))) return true;
-  for (const w of world.walls) if (segDist(p, w.a, w.b) < w.t / 2 + r) return true;
+  for (const w of world.walls) { const [past, side] = wallGap(p, w); if (Math.hypot(past, side) < r) return true; }
   for (const b of world.boxes) if ((b.h ?? Infinity) >= minH && boxDist(p, b) < r) return true;
   return false;
 }
@@ -209,9 +211,13 @@ function pushOut(p, world) {
   for (let k = 0; k < 4; k++) {
     let moved = false;
     for (const w of world.walls) {
-      const dx = w.b[0] - w.a[0], dy = w.b[1] - w.a[1], L = dx * dx + dy * dy || 1e-9;
-      const t = Math.max(0, Math.min(1, ((x - w.a[0]) * dx + (y - w.a[1]) * dy) / L));
-      const nx = x - (w.a[0] + t * dx), ny = y - (w.a[1] + t * dy), dist = Math.hypot(nx, ny), need = w.t / 2 + RADIUS;
+      const [past, side, v, [ux, uy]] = wallGap([x, y], w), sv = Math.sign(v);
+      let nx, ny, dist, need;
+      if (past) { // 벽 끝(문틀) 너머: 끝 면·모서리에서 몸 반지름
+        nx = past * ux - sv * side * uy; ny = past * uy + sv * side * ux; dist = Math.hypot(past, side); need = RADIUS;
+      } else { // 벽 옆: 중심선에서 두께 반 + 몸 반지름
+        nx = -v * uy; ny = v * ux; dist = Math.abs(v); need = w.t / 2 + RADIUS;
+      }
       if (dist >= need) continue;
       if (dist < 1e-6) return null;
       x += (nx / dist) * (need - dist + 1e-4); y += (ny / dist) * (need - dist + 1e-4); moved = true;

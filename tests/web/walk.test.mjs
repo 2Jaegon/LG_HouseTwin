@@ -359,3 +359,20 @@ test("스캔 바닥이 깔린 곳은 벽이 한 바퀴 닫지 못해도 걸어 �
   assert.equal(isBlocked([2, -1], world), true); // 스캔 바닥 밖
   assert.equal(isBlocked([2, 1], buildWorld({ ...home, floors: null })), true); // 스캔 바닥이 없으면 전처럼 벽 테두리 안만
 });
+
+// 2026-12-08: 도면 벽을 그린 두께(안벽 0.2, 바깥벽 0.3 m)로 세우니 문마다 길이 좁아졌다. 벽 끝을 둥글게(벽 두께 반만큼
+// 문 자리로 튀어나오게) 쳐서, 0.85 m 문에 몸 중심이 설 자리가 0.16 m뿐이었다. 벽은 상자다: 문틀 면에서 끝난다
+test("두꺼운 벽의 문도 문 폭 그대로 지나간다 (벽 끝이 문 자리로 튀어나오지 않는다)", () => {
+  const thick = { ...TWO, walls: TWO.walls.map((w) => (w.wall_id === "w5" ? { ...w, thickness_m: 0.3 } : w)),
+    openings: [{ ...TWO.openings[0], type: "opening", width_m: 0.8 }] }; // 문 y 1.0 ~ 1.8, 벽 x 2.85 ~ 3.15
+  const w = buildWorld(thick, [], []);
+  assert.equal(isBlocked([3, 1.4], w), false, "문 한가운데");
+  assert.equal(isBlocked([3, 1.0 + RADIUS + 0.02], w), false, "문틀에서 몸 반지름만큼");
+  assert.equal(isBlocked([3, 1.0 + RADIUS - 0.03], w), true, "문틀에 몸이 걸린다");
+  assert.equal(isBlocked([3.15 + RADIUS - 0.03, 0.5], w), true, "벽 면에 몸이 걸린다");
+  assert.equal(isBlocked([3.15 + RADIUS + 0.02, 0.5], w), false, "벽 면에서 몸 반지름만큼");
+  assert.equal(isBlocked([3.15 + 0.15, 1.0 + 0.15], w), true, "문틀 모서리 (모서리에서 0.21 m)");
+  let p = [1.5, 1.4];
+  p = walkTo(p, [4.5, 1.4], w);
+  assert.ok(p[0] > 4, `문을 지나 옆 방으로 ${p}`);
+});
