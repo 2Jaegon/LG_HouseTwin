@@ -375,6 +375,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": "customer"}
         self.db.put("project", pid, self._new_project(pid, name, scan, user))
         self.set_floorplan(pid, data, filename)  # 읽은 도면은 그대로 붙여 둔다 (도면·실측 창에서 다시 볼 수 있게)
+        (d / "plan" / "read.json").write_text(plan.model_dump_json(), encoding="utf-8")  # 도면 치수 대조에 쓴다
         stage("scene")
         self._rebuild(pid)
         return self.get_project(pid)
@@ -774,6 +775,39 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         if not f.exists():
             raise Invalid("도면을 아직 읽지 못했어요. 도면을 다시 올려 주세요")
         return room_from_plan(PlanRead.model_validate_json(f.read_text(encoding="utf-8")))
+
+    def floorplan_compare(self, pid: str) -> dict:
+        """도면에 적힌 치수 숫자와 만든 집의 같은 구간 길이 (recommender.dimcompare). 비교할 수 없으면 까닭을 준다."""
+        from recommender.dimcompare import TOL_MM, compare
+        from worker.plan_room import PlanRead
+        from worker.plan_vector import to_mm
+
+        from .plan_read import SIZE_ONLY_NOTE
+
+        p = self.get_project(pid)
+        fp = p.get("floorplan")
+        plan_only = p["scan"].get("source") == "floorplan_image"
+
+        def no(reason: str) -> dict:
+            return {"available": False, "reason": reason, "rows": [], "conflicts": [], "notes": [],
+                    "ok": 0, "check": 0, "tolerance_mm": TOL_MM}
+
+        if not fp:
+            return no("도면을 올리면 도면에 적힌 치수와 비교할 수 있어요")
+        f = self.pdir(pid) / "plan" / "read.json"
+        if not f.exists():
+            return no("이 집은 도면에서 읽은 치수를 저장하기 전에 만들었어요. 도면으로 집을 다시 만들면 비교할 수 있어요")
+        read = PlanRead.model_validate_json(f.read_text(encoding="utf-8"))
+        if not read.dim_values or SIZE_ONLY_NOTE in read.notes:
+            return no("이 도면에서는 치수 숫자를 따로 읽지 못해 비교할 수 없어요")
+        if not plan_only and (fp.get("applied") or {}).get("by") != "plan":
+            return no("도면에서 이 집 자리를 아직 못 찾았어요. '도면 맞추기'로 자리를 잡으면 비교할 수 있어요")
+        rot = 0.0 if plan_only else fp["place"]["rot_deg"]
+        out = compare(self._load_room(pid).walls, to_mm(read.dim_values, []), rot_deg=rot)
+        # 두 치수줄이 다르다는 안내는 아래 conflicts로 한 번만 알린다
+        told = [(f"{c['a']['mm']:,}", f"{c['b']['mm']:,}") for c in out["conflicts"]]
+        notes = [n for n in read.notes if not any(a in n and b in n for a, b in told)]
+        return {"available": True, "reason": "", "notes": notes, **out}
 
     def _plan_image(self, fp: dict, plan: Room) -> dict | None:
         """도면 집 좌표(m) → 그림 픽셀: px = o + x·px_per_m. 그림 속 집 테두리(두꺼운 벽선)에 도면 집 테두리를 맞춘다."""

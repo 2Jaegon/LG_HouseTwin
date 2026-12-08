@@ -394,6 +394,10 @@ def _from_pixels(data: bytes, content_type: str, filename: str, client, provider
         return None
 
 
+# 이 안내가 붙은 읽기의 dim_values는 도면에 적힌 숫자가 아니라 AI가 어림한 집 크기다 (도면 치수 대조에서 뺀다)
+SIZE_ONLY_NOTE = "치수 숫자를 읽지 못해 집 전체 크기로만 맞췄어요. 칸마다 길이는 그림 비율이에요"
+
+
 def _size_values(read: PlanRead | None, chains) -> dict[str, list[list[float]]] | None:
     """AI가 읽은 벽 좌표에서 집 전체 가로·세로만 빌려, 축마다 그림에서 가장 긴 치수선 하나에 건다.
     AI 크기와 그림 속 집 모양(가로:세로)이 다르면 쓰지 않는다 (다른 그림을 읽은 것)"""
@@ -463,7 +467,7 @@ def _from_pixels_inner(data: bytes, content_type: str, filename: str, client, pr
             values = None
         res = _fits(img, values, walls)
         if res is not None:
-            res.warnings.append("치수 숫자를 읽지 못해 집 전체 크기로만 맞췄어요. 칸마다 길이는 그림 비율이에요")
+            res.warnings.append(SIZE_ONLY_NOTE)
     if res is None:
         return None
     for n in res.warnings:
