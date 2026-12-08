@@ -1,0 +1,77 @@
+// 치수 재기 창 (apps/web/js/measureview.js)의 화면 없는 부분: 도면 대조표, 구간 표시선, 두 점 끝 설명
+import test from "node:test";
+import assert from "node:assert/strict";
+
+globalThis.document = { getElementById: () => null };
+globalThis.window = globalThis;
+const { compareHtml, spanMarks, endText, tapeHint, savedText } = await import("../../apps/web/js/measureview.js");
+
+const wall = (id, s, e) => ({ wall_id: id, start: s, end: e, thickness_m: 0.1 });
+const room = { walls: [wall("l", [0, 0], [0, 9]), wall("entry", [14.52, 1], [14.52, 7]), wall("top", [0, 0], [19.86, 0]), wall("r", [19.86, 0], [19.86, 9])] };
+const names = { l: { name: "거실 왼쪽 바깥벽" }, entry: { name: "현관 오른쪽 벽", rooms: ["현관"] }, hall: { name: "침실 3 왼쪽 벽", rooms: ["침실 3"] }, top: { name: "거실 위쪽 바깥벽" }, r: { name: "침실 오른쪽 바깥벽" } };
+const row = (extra) => ({ side: "top", row: 0, index: 0, total: false, drawing_mm: 3550, built_mm: 3550, diff_mm: 0, status: "ok",
+  from_wall: "l", to_wall: "entry", sum_mm: 14520, sum_built_mm: 14520, ...extra });
+const result = {
+  available: true, reason: "", tolerance_mm: 30, ok: 1, check: 2, notes: ["오른쪽 치수가 서로 맞지 않아요"],
+  rows: [row({}), row({ side: "bottom", drawing_mm: 3800, built_mm: 3620, diff_mm: -180, status: "check", sum_mm: 14700 }),
+    row({ side: "top", row: 1, total: true, drawing_mm: 19860, built_mm: null, diff_mm: null, status: "no_wall", to_wall: null, sum_built_mm: null })],
+  conflicts: [{ axis: "x", a: { side: "top", mm: 14520 }, b: { side: "bottom", mm: 14700 }, built_mm: 14520, from_wall: "l", wall_id: "entry", line_walls: ["entry", "hall"] }],
+};
+const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+
+test("대조표는 도면 숫자와 집 길이, 차이, OK·확인 필요를 나란히 적는다", () => {
+  const t = text(compareHtml(result, names));
+  assert.match(t, /3곳 중 1곳 OK · 확인 필요 2곳/);
+  assert.match(t, /거실 왼쪽 바깥벽 → 현관 오른쪽 벽/);
+  assert.match(t, /3,550 3,550 0 OK/);
+  assert.match(t, /3,800 3,620 −180 확인 필요/);
+  assert.match(t, /벽 없음/);
+  assert.match(t, /계단·엘리베이터처럼 집에 넣지 않은 자리일 수 있어요/);
+  assert.match(t, /30 mm/);
+});
+
+test("14,520은 벽 길이가 아니라 왼쪽 바깥선에서 그 벽까지 거리라고 한 줄로 알린다", () => {
+  const t = text(compareHtml(result, names));
+  assert.match(t, /왼쪽 바깥선에서 현관·침실 3 옆 세로줄까지: 위 치수줄 14,520, 아래 치수줄 14,700\..*집은 14,520에 맞췄어요/);
+  assert.match(t, /벽 길이가 아니라/);
+  assert.match(t, /오른쪽 치수가 서로 맞지 않아요/);
+});
+
+test("비교할 수 없으면 까닭만 적는다", () => {
+  const html = compareHtml({ available: false, reason: "도면을 올리면 비교할 수 있어요", rows: [], conflicts: [], notes: [] }, names);
+  assert.match(text(html), /도면을 올리면/);
+  assert.ok(!html.includes("<table"));
+});
+
+test("구간 표시선은 두 벽 사이를 그 치수줄 쪽에 긋는다 (벽에서 선까지 보조선)", () => {
+  const top = spanMarks(room, "top", "l", "entry", 0, 0.5);
+  assert.deepEqual([top.a, top.b], [[0, -0.5], [14.52, -0.5]]);
+  assert.deepEqual(top.ext, [[[0, 0], [0, -0.5]], [[14.52, 1], [14.52, -0.5]]]);
+  const bottom = spanMarks(room, "bottom", "l", "entry", 0, 0.5);
+  assert.equal(bottom.a[1], 9.5);
+  assert.deepEqual([top.out, bottom.out], [[0, -1], [0, 1]]); // 길이 글자는 집 바깥쪽에 (벽 이름표와 겹치지 않게)
+  assert.equal(spanMarks(room, "top", "l", null, 0, 0.5), null);
+});
+
+test("돌려 그린 평면도에서도 구간은 화면의 가로·세로로 긋는다", () => {
+  const m = spanMarks(room, "left", "l", "r", 90, 0.5); // 90° 돌리면 세로벽이 가로벽
+  assert.ok(Math.abs(Math.hypot(m.b[0] - m.a[0], m.b[1] - m.a[1]) - 19.86) < 1e-9);
+});
+
+test("두 점 끝이 어디에 붙었는지 말로", () => {
+  assert.equal(endText({ kind: "face", wall_id: "l" }, names), "거실 왼쪽 바깥벽 면");
+  assert.equal(endText({ kind: "corner", wall_id: "l" }, names), "거실 왼쪽 바깥벽 모서리");
+  assert.equal(endText({ kind: "free", wall_id: null }, names), "벽이 없는 자리");
+});
+
+test("줄자 값을 넣기 전에 집이 어떻게 바뀌는지 알린다 (서버 규칙: 도면에 맞춘 스캔 집만 늘리지 않는다)", () => {
+  assert.match(tapeHint({ floorplan: { applied: { by: "plan" } } }), /이 벽에만 적어요/);
+  assert.match(tapeHint({ floorplan: {} }), /집 전체 치수를 바로잡아요/);
+  assert.match(tapeHint({}), /집 전체 치수를 바로잡아요/);
+});
+
+test("저장한 뒤에는 집 전체를 얼마나 고쳤는지 말한다", () => {
+  assert.equal(savedText({ scene_state: { house_scale: 0.996 } }), "잰 벽에 맞춰 집 전체를 0.4% 줄였어요");
+  assert.equal(savedText({ scene_state: { house_scale: 1.05 } }), "잰 벽에 맞춰 집 전체를 5% 늘렸어요");
+  assert.equal(savedText({ scene_state: {} }), "잰 길이를 저장했어요");
+});
