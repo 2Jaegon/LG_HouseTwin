@@ -170,7 +170,9 @@
     "preserved_node_count": 323,
     "closed_geometry_and_materials_preserved": true,
     "door_animation_change": "remaining14-photo-20261208-v4",
-    "previous_source_and_assets_preserved": true
+    "previous_source_and_assets_preserved": true,
+    "closed_nominal_envelope_preserved": true,
+    "graphics_revision": null
   },
   "editable_sources": {
     "CAD": "source/v3/M876GBB231-v3.f3d",

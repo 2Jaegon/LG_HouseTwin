@@ -1223,8 +1223,8 @@
       "model": "P606GBB092",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/P606GBB092.CKOR",
-      "asset": "web/P606GBB092-inspection-v4.glb",
-      "asset_sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
+      "asset": "web/P606GBB092-inspection-v4r2.glb",
+      "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
       "nominal_whd_mm": [
         914,
         1863,
@@ -1281,10 +1281,42 @@
         {
           "path": "web/P606GBB092-inspection-v4.glb",
           "sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc"
+        },
+        {
+          "path": "source/v4r1/P606GBB092-v4r1.blend",
+          "sha256": "1931a95a2710a541a466aff004d03e00e7fe147d845fbf887c5d26867ec821ba"
+        },
+        {
+          "path": "web/P606GBB092-closed-v4r1.glb",
+          "sha256": "cc67121d78ebe435b9a80e533082267d22971f911fb2cae505b5d7526a0d41b8"
+        },
+        {
+          "path": "web/P606GBB092-open-v4r1.glb",
+          "sha256": "2f25fd947728f10190c974cf10909b36931918cce53dc3ed07559b68e10d1500"
+        },
+        {
+          "path": "web/P606GBB092-inspection-v4r1.glb",
+          "sha256": "c04b66df69de0389750db50eb913962b0b0adfed57921018f8fef2daeb98d00e"
+        },
+        {
+          "path": "source/v4r2/P606GBB092-v4r2.blend",
+          "sha256": "bbbfc1b2c93cb952e1cea1bfe4fd798d4a00dd13406303346bc91c38596d95a3"
+        },
+        {
+          "path": "web/P606GBB092-closed-v4r2.glb",
+          "sha256": "aa62a5571945d11ce62052fdca74e7aac43ea1db86bb4fdd79ad32d56f7126c6"
+        },
+        {
+          "path": "web/P606GBB092-open-v4r2.glb",
+          "sha256": "74dac73c4e3bcb75c829d1d5fc19729e3687b642f5045edfe65b616b4753e8da"
+        },
+        {
+          "path": "web/P606GBB092-inspection-v4r2.glb",
+          "sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a"
         }
       ],
       "contract": "models/lg/refrigerators/P606GBB092.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "2fe7ff05d9cdccffc3d525a6595f5c002becf629f9056d1f6ce90192667e9033",
+      "contract_sha256": "8be27651ccb258769d01f69590d6ac6fa2bb0210b45e5bd6fd2019c1f65ebf36",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",

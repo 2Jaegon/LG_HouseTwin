@@ -80,11 +80,12 @@
     "ventilation_performance": "needs_verification",
     "source_and_GLB_geometry_unchanged": false,
     "production_deployed": false,
-    "closed_mesh_geometry_preserved": true
+    "closed_mesh_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
-    "sha256": "4053c1c8bb97b8de6d4c04634d8f52b39ab3386db616102ec6851a86dd7f9490",
+    "sha256": "bdaa4b22cdafc7d5b269a9c4d8458a71300b30e91f0595d291f5986c4a10cf93",
     "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
     "source_scope": "software self-contact guard; not manufacturer full extraction limit",
     "QA": "qa/motion-self-collision.json"
@@ -106,8 +107,10 @@
     "controller": "models/lg/refrigerators/M876GBB231.AKOR/integration/motion-v4-controller.mjs",
     "source": "models/lg/refrigerators/M876GBB231.AKOR/source/v4/M876GBB231-v4.blend",
     "closed_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true,
+    "graphics_revision": null,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened, clips/runtime matched; browser review pending"
+    "QA": "source reopened, exported clips/runtime matched; actual r160 checked"
   },
   "previous_final_files_preserved": [
     {
@@ -154,6 +157,26 @@
       "path": "web/M876GBB231-upper-open.glb",
       "bytes": 4873064,
       "sha256": "af6a8f9adaee56adbd9e41d1212c2e4e8f36c67e562bb80e9ec473ac247227e1"
+    },
+    {
+      "path": "source/v4/M876GBB231-v4.blend",
+      "bytes": 1643897,
+      "sha256": "641154d4488b736716b85e32c2ef13c9dad493a070b2919e51c80368609068c0"
+    },
+    {
+      "path": "web/M876GBB231-closed-v4.glb",
+      "sha256": "a6c9b4318bac004899daa783cfa99b5be4dc8a79f6a43922d675e8a61e88f92f",
+      "bytes": 4873752
+    },
+    {
+      "path": "web/M876GBB231-open-v4.glb",
+      "sha256": "03b7463d470a3a99c38a090b4f00b9c3c2f5d97b2a653363c7784c9ea2c22656",
+      "bytes": 4873960
+    },
+    {
+      "path": "web/M876GBB231-inspection-v4.glb",
+      "sha256": "711f2c8214c1474401d6ebf59ec9ebb371cd957c423cb97ded05454325ae3ada",
+      "bytes": 4889804
     }
   ]
 }

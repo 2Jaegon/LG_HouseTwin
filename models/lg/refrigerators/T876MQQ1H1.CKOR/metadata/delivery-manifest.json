@@ -80,11 +80,12 @@
     "ventilation_performance": "needs_verification",
     "source_and_GLB_geometry_unchanged": false,
     "production_deployed": false,
-    "closed_mesh_geometry_preserved": true
+    "closed_mesh_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
-    "sha256": "8e84d28cc0aea02a34c8d51aa47c100de63ce8ac3f6a67969ff4ea4f1b20e649",
+    "sha256": "b6e884aeebe2e8490a6a613a83f156bb3d9636562266f61e8c44dbe3fa67a9f6",
     "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
     "source_scope": "software self-contact guard; not manufacturer full extraction limit",
     "QA": "qa/motion-self-collision.json"
@@ -106,8 +107,10 @@
     "controller": "models/lg/refrigerators/T876MQQ1H1.CKOR/integration/motion-v4-controller.mjs",
     "source": "models/lg/refrigerators/T876MQQ1H1.CKOR/source/v4/T876MQQ1H1-v4.blend",
     "closed_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true,
+    "graphics_revision": null,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened, clips/runtime matched; browser review pending"
+    "QA": "source reopened, exported clips/runtime matched; actual r160 checked"
   },
   "previous_final_files_preserved": [
     {
@@ -154,6 +157,26 @@
       "path": "web/T876MQQ1H1-upper-open.glb",
       "bytes": 7767292,
       "sha256": "fd3f414870853b292821dfbcd180d9492b6d86d5f10f077ffd2425797cf98023"
+    },
+    {
+      "path": "source/v4/T876MQQ1H1-v4.blend",
+      "bytes": 5048163,
+      "sha256": "439189e6f0246169aca1319173429ababd0d70145346e1bb345597a36760f469"
+    },
+    {
+      "path": "web/T876MQQ1H1-closed-v4.glb",
+      "sha256": "0890bd07db635eaefe19e34ce47a411696aaae4fe97ebe19e49f5c715b4d5413",
+      "bytes": 7767976
+    },
+    {
+      "path": "web/T876MQQ1H1-open-v4.glb",
+      "sha256": "56c5ccfc8b86c314cb82b4b4230c79aca17ccab6c7d1e660a23030b0e8a915d2",
+      "bytes": 7768252
+    },
+    {
+      "path": "web/T876MQQ1H1-inspection-v4.glb",
+      "sha256": "fb7c68fa5f9a7cabbff4e78283c3b4317ceccc88d790fd2b05a638f7f91ad9c1",
+      "bytes": 7782720
     }
   ]
 }

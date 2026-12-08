@@ -1699,7 +1699,7 @@
     },
     "registry": "docs/modeling/installation-20261204/registry.json",
     "handoff": "docs/modeling/installation-20261204/handoff.json",
-    "geometry_preserved": true,
+    "geometry_preserved": false,
     "node_cases": 1521,
     "actual_r160_passed": 47,
     "remaining_implementation_WIP": [],
@@ -1719,7 +1719,9 @@
     },
     "physical_installation": "needs_verification",
     "production_deployed": false,
-    "zip_manifest": "docs/modeling/installation-20261204/aggregate-package.json"
+    "zip_manifest": "docs/modeling/installation-20261204/aggregate-package.json",
+    "closed_nominal_envelopes_preserved": true,
+    "graphics_change_scope": "P606 four side-liner display offsets only"
   },
   "motion_self_collision": {
     "status": "all_configured_preview_travel_reached_physical_unverified",
@@ -1732,7 +1734,7 @@
   },
   "motion_geometry_verification": {
     "revision": "remaining14-photo-guided-20261208-v4",
-    "verification_run_complete": false,
+    "verification_run_complete": true,
     "verification_complete": false,
     "newly_revised_models": [
       "G646GBB341.AKOR",
@@ -1772,10 +1774,15 @@
       "T876MEE1H1.CKOR",
       "T876MQQ1H1.CKOR"
     ],
-    "closed_mesh_geometry_preserved": true,
+    "closed_mesh_geometry_preserved": false,
+    "closed_nominal_envelope_preserved": true,
+    "source_graphics_modified_models": [
+      "P606GBB092.CKOR"
+    ],
+    "graphics_change_scope": "P606 four internal side liners moved1mm inward to separate coplanar Body surfaces; rear panel restored; not a measured dimension; other closed meshes unchanged",
     "canonical_GLBs_modified": true,
     "all_previous_source_and_GLBs_preserved": true,
-    "runtime_checked_models": null,
+    "runtime_checked_models": 47,
     "configured_full_extension_blocked_models": [],
     "physical_kinematics_verified_models": 0,
     "official_angle_limits_preserved": true,
@@ -1916,7 +1923,7 @@
         "P606GBB092.CKOR"
       ],
       "passed": false,
-      "scope": "Additional exploratory external body check, including inherited liner/frame contacts. A failed body sample is retained separately from the drawer/door preview regression and is not installation evidence.",
+      "scope": "One-degree external-body samples, retaining unverified liner/frame/mullion contacts; not continuous rotational certification",
       "physical_installation": "needs_verification"
     },
     "production_deployed": false,
@@ -1966,7 +1973,7 @@
     "csv": "docs/modeling/clearance-audit-20261208/model-clearances.csv"
   },
   "remaining14_motion_revision": {
-    "status": "source_runtime_complete_browser_pending",
+    "status": "source_runtime_browser_complete",
     "models": [
       "G646GBB341.AKOR",
       "H876GBB011.CKOR",
@@ -1985,8 +1992,6 @@
     ],
     "source": "docs/modeling/motion-self-collision-20261208/geometry-v4/handoff.json",
     "physical_installation": "needs_verification",
-    "remaining_implementation_WIP": [
-      "actual r160 review and ZIP"
-    ]
+    "remaining_implementation_WIP": []
   }
 }

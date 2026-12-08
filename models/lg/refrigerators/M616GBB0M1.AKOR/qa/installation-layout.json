@@ -1,12 +1,12 @@
 {
   "sku": "M616GBB0M1.AKOR",
-  "asset_sha256": "63c1614148b8bd5e9fe535604cf4bf93f1a47dbc2b338efc689a42de24222a41",
-  "contract_sha256": "d93e643cea1f75b8e729a6fd7314e00e6b7abc7739240a462ad7b6a408607aa5",
+  "asset_sha256": "89c5d3efd10da5157de571d72e42fb57237905264cdc802a3804a6b863b2b798",
+  "contract_sha256": "af1109b74a2f4c5879ac7e227d4162ce05b0db20f5dbf51c5c429239eb635ef1",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     913.9999747276306,
     1860.0000143051147,
-    698.0000138282776
+    698.0000436306
   ],
   "official_rear_mm": 25,
   "actual_closed_rear_mm": 65,

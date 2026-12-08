@@ -80,11 +80,12 @@
     "ventilation_performance": "needs_verification",
     "source_and_GLB_geometry_unchanged": false,
     "production_deployed": false,
-    "closed_mesh_geometry_preserved": true
+    "closed_mesh_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
-    "sha256": "a6b71fb6e23ca45638820607d7a3d75321dd03fb015a31e4d98ab09e33b19b7f",
+    "sha256": "e85592db9127d8b51414173d2650ea1277d5d5595cf5b43fc9b01326e58b81a8",
     "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
     "source_scope": "software self-contact guard; not manufacturer full extraction limit",
     "QA": "qa/motion-self-collision.json"
@@ -106,8 +107,10 @@
     "controller": "models/lg/refrigerators/M616GBB0M1.AKOR/integration/motion-v4-controller.mjs",
     "source": "models/lg/refrigerators/M616GBB0M1.AKOR/source/v4/M616GBB0M1-v4.blend",
     "closed_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true,
+    "graphics_revision": null,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened, clips/runtime matched; browser review pending"
+    "QA": "source reopened, exported clips/runtime matched; actual r160 checked"
   },
   "previous_final_files_preserved": [
     {
@@ -149,6 +152,26 @@
       "path": "web/M616GBB0M1-upper-open.glb",
       "bytes": 4524432,
       "sha256": "e0a61803147fd86047751eae75f84aa89c5df616f8264466a27ebb5b1169b9ec"
+    },
+    {
+      "path": "source/v4/M616GBB0M1-v4.blend",
+      "bytes": 2042563,
+      "sha256": "99a1e94373be31f664f3d0fec93cd5cc3737c6db6b425de687cf4d3c704231a2"
+    },
+    {
+      "path": "web/M616GBB0M1-closed-v4.glb",
+      "sha256": "316619cb42bf8c316fcb83fa6c18602f96ad11f7c7b07f9e83c5671fafcee430",
+      "bytes": 4525092
+    },
+    {
+      "path": "web/M616GBB0M1-open-v4.glb",
+      "sha256": "16b4dd8c339c48cc6b508853fbc50c2d4425b14f92fdb3f25a359249861d11e6",
+      "bytes": 4525292
+    },
+    {
+      "path": "web/M616GBB0M1-inspection-v4.glb",
+      "sha256": "89c5d3efd10da5157de571d72e42fb57237905264cdc802a3804a6b863b2b798",
+      "bytes": 4538656
     }
   ]
 }

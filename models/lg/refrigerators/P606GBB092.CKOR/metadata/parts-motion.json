@@ -8671,11 +8671,42 @@
   ],
   "opening_width_reference_mm": 1155,
   "opening_width_source": "Exact P606 manual32 / online topic49 I dimension; both upper doors110, reconstructed endpoint calibration. Not factory linkage or site clearance.",
+  "graphics_revision": {
+    "mesh_offsets_x_mm": {
+      "upper_left_wall": 1,
+      "upper_right_wall": -1,
+      "freezer_case_side_420": -1,
+      "freezer_case_side_-426": 1
+    },
+    "official_dimension": false,
+    "rear_metal_panel_position_restored": true,
+    "previous_source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4/P606GBB092-v4.blend",
+    "previous_source_sha256": "199272d4b27e4aeca0b15a2b3dabad7ee6580cc38d6f1ba599a3dd4988ba4f77",
+    "previous_exports": [
+      {
+        "path": "web/P606GBB092-closed-v4.glb",
+        "sha256": "e0bc0120b6e7da4dae6c2b87a2b2697d39b5e23b4b326d8d458d2e38517f2ee2",
+        "bytes": 3436056
+      },
+      {
+        "path": "web/P606GBB092-open-v4.glb",
+        "sha256": "c1bb01f5a77bc3051ce3a782edbce612d160e45123e5d1efc025a6cdbe6782a7",
+        "bytes": 3436156
+      },
+      {
+        "path": "web/P606GBB092-inspection-v4.glb",
+        "sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
+        "bytes": 3447684
+      }
+    ],
+    "superseded_attempt": "P606-render-attempt-v4r1.json",
+    "reason": "Actual r160 layer-isolation showed coincident Body cavity and side liner faces; display separation1mm, no door/drawer geometry or motion change."
+  },
   "motion_usage": {
     "revision": "remaining14-photo-20261208-v4",
     "purpose": "photo-guided display reconstruction; not factory kinematics",
     "installation_eligible": false,
-    "source_geometry_unchanged": true,
+    "source_geometry_unchanged": false,
     "active_path": "hinge.reference_pose; prior formula retained only for preserved original controller"
   }
 }

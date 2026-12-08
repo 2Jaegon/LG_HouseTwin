@@ -6,7 +6,7 @@
   "source_product": "references/inspection-v1/official-product.json",
   "controller_path": "models/lg/refrigerators/D646SLL041.CKOR/integration/motion-v4-controller.mjs",
   "controller_factory": "createFridgeController",
-  "controller_sha256": "68938d02be59293edfa8a0f306ddd5287f428758cfc04fc8bd08f63f517e1ce5",
+  "controller_sha256": "b17f2049f3e775470dbfa773c3da92e4081b4e509859b792ab4e6d18f51519c7",
   "motion_path": "metadata/parts-motion.json",
   "motion_sha256": "f5c0417eae6eff1e535a63f15072f8053a787405e78dc974526eee406fe0f5b2",
   "asset": "web/D646SLL041-inspection-v4.glb",

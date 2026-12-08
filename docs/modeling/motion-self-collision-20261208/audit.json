@@ -22,7 +22,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 4132.242899999999,
+      "first_guarded_all_open_ms": 4277.8982000000005,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -47,7 +47,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 4036.2824999999993,
+      "first_guarded_all_open_ms": 3467.7057000000004,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -65,7 +65,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 0.15430000000014843,
+      "first_guarded_all_open_ms": 0.04140000000006694,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -83,7 +83,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 0.0727999999999156,
+      "first_guarded_all_open_ms": 0.046699999998963904,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -101,7 +101,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 0.10720000000037544,
+      "first_guarded_all_open_ms": 0.15300000000024738,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -127,7 +127,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 811.2806,
+      "first_guarded_all_open_ms": 234.20569999999861,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -153,7 +153,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 643.9786000000004,
+      "first_guarded_all_open_ms": 215.61049999999886,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -179,7 +179,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 615.9701999999997,
+      "first_guarded_all_open_ms": 453.58259999999973,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -210,7 +210,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 1636.5076000000008,
+      "first_guarded_all_open_ms": 1798.7945,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -241,7 +241,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 1610.6002000000008,
+      "first_guarded_all_open_ms": 1680.8814999999995,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -272,7 +272,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 2913.070899999999,
+      "first_guarded_all_open_ms": 1911.6350999999995,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -303,7 +303,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 1424.4760999999999,
+      "first_guarded_all_open_ms": 978.5251000000026,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -332,7 +332,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 4977.070800000001,
+      "first_guarded_all_open_ms": 6072.983500000002,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -362,7 +362,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 4890.8175999999985,
+      "first_guarded_all_open_ms": 6112.2408,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -391,7 +391,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 1356.1611000000048,
+      "first_guarded_all_open_ms": 1905.5371000000014,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -422,7 +422,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 1847.3882999999987,
+      "first_guarded_all_open_ms": 2818.665500000003,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -454,13 +454,13 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 5072.968200000003,
+      "first_guarded_all_open_ms": 6307.614000000001,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
     {
       "sku": "P606GBB092.CKOR",
-      "asset_sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
+      "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
       "raw_full_extension_crossings": [],
       "open_doors_closed_drawers_crossings": [],
       "guarded_crossings": [],
@@ -479,7 +479,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 431.5106999999989,
+      "first_guarded_all_open_ms": 450.7758000000031,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -503,7 +503,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 1247.2232999999978,
+      "first_guarded_all_open_ms": 1728.851499999997,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -527,7 +527,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 1031.9780000000028,
+      "first_guarded_all_open_ms": 1813.9164000000019,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -551,7 +551,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 2082.9647999999943,
+      "first_guarded_all_open_ms": 2284.3464999999997,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -574,7 +574,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 1222.4303,
+      "first_guarded_all_open_ms": 1557.7813000000024,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -597,7 +597,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 2012.9824000000008,
+      "first_guarded_all_open_ms": 2085.349599999994,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -627,7 +627,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 5027.368399999999,
+      "first_guarded_all_open_ms": 6530.6921,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -656,7 +656,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 5913.285400000008,
+      "first_guarded_all_open_ms": 5197.109199999992,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -686,7 +686,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 10572.637800000011,
+      "first_guarded_all_open_ms": 4892.444300000003,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -716,7 +716,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 8530.618499999997,
+      "first_guarded_all_open_ms": 6446.112800000003,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -734,7 +734,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 0.21309999999357387,
+      "first_guarded_all_open_ms": 0.15320000000065193,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -753,7 +753,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 0.13129999999364372,
+      "first_guarded_all_open_ms": 0.06540000000677537,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -772,7 +772,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 0.1235000000015134,
+      "first_guarded_all_open_ms": 0.07249999999476131,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -790,7 +790,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 0.06130000000121072,
+      "first_guarded_all_open_ms": 0.034099999989848584,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -809,7 +809,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 0.09600000000500586,
+      "first_guarded_all_open_ms": 0.07240000000456348,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -829,7 +829,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 435.0552000000025,
+      "first_guarded_all_open_ms": 416.6444000000047,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -849,7 +849,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 411.4174000000057,
+      "first_guarded_all_open_ms": 312.99069999999483,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -869,7 +869,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 776.6517000000022,
+      "first_guarded_all_open_ms": 364.70659999999043,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -889,7 +889,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 492.97510000001057,
+      "first_guarded_all_open_ms": 343.1987999999983,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -909,7 +909,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 418.8948999999993,
+      "first_guarded_all_open_ms": 370.8777000000118,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -929,7 +929,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 573.5399000000034,
+      "first_guarded_all_open_ms": 210.23949999999604,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -949,7 +949,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 475.5326999999961,
+      "first_guarded_all_open_ms": 160.67220000000088,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -969,7 +969,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 440.5673999999999,
+      "first_guarded_all_open_ms": 277.64220000000205,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -989,7 +989,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 328.7982000000047,
+      "first_guarded_all_open_ms": 267.2612999999983,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -1009,7 +1009,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 468.8658999999898,
+      "first_guarded_all_open_ms": 354.22669999999925,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -1030,7 +1030,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 431.4231,
+      "first_guarded_all_open_ms": 459.21229999999923,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -1051,7 +1051,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 733.777900000001,
+      "first_guarded_all_open_ms": 564.5927000000083,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -1072,7 +1072,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 473.1052999999956,
+      "first_guarded_all_open_ms": 457.7695999999996,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -1093,7 +1093,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 613.6106999999902,
+      "first_guarded_all_open_ms": 478.86509999999544,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     },
@@ -1114,7 +1114,7 @@
         "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
         "by_control": {}
       },
-      "first_guarded_all_open_ms": 693.9928999999975,
+      "first_guarded_all_open_ms": 502.4765000000043,
       "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
       "physical_installation": "needs_verification"
     }

@@ -14,7 +14,7 @@
     "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
     "by_control": {}
   },
-  "first_guarded_all_open_ms": 237.94550000000163,
-  "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed doors, preserved geometry and original kinematics. Not real hinge geometry or official drawer travel.",
+  "first_guarded_all_open_ms": 267.2612999999983,
+  "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed open-door pose; current source/runtime motion matches active metadata. Earlier source and GLB versions preserved. Not real hinge geometry or official drawer travel.",
   "physical_installation": "needs_verification"
 }

@@ -1,7 +1,7 @@
 {
   "sku": "H876GBB011.CKOR",
-  "asset_sha256": "ff24799d83a9b4611665df85eeae1b0b3fe7f1317efcbb9b0992f19a8ba6a9d6",
-  "contract_sha256": "6dcbbe3a0d7c9b7c90862841bcc65119aed77df130943873e2dfab98fe1bdbff",
+  "asset_sha256": "d451af97f04eed1f8adc86526fca84cda496422c502217f48fa3ff7179d60595",
+  "contract_sha256": "5a78ec20bd164fdac42ae6056986d3deaad64a1faab24f2af190f177f69c6b63",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     913.9999747276306,

@@ -1,0 +1,16 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "observations": [
+    "Rear-panel-only depth offset v4r1 did not remove stripes",
+    "Keeping rear panel and hiding Body removed the stripes",
+    "Source geometry has Body cavity X planes +/-415 and +/-420mm coincident with upper and freezer side-liner inner faces"
+  ],
+  "final_fix": "Restore original rear panel and separate four decorative side-liner faces1mm inward; display offset, not measured product dimensions",
+  "final_actual_browser_review": {
+    "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
+    "visible_stripes_removed": true,
+    "all_configured_drawers_reached": true,
+    "screenshot": "r160-P606GBB092-open.png"
+  },
+  "physical_installation": "needs_verification"
+}

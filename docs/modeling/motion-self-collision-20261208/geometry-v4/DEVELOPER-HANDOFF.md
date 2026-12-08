@@ -2,7 +2,7 @@
 
 이번14종: G646GBB341, H876GBB011, H876GBB111, M616GBB0M1, M876GBB231, M876GBB582, P606GBB092, S834MEE111, S836MDS002, S836MEE022, T873MEE111, T876MEE012, T876MEE1H1, T876MQQ1H1. 기존6종과 합쳐20종의 새 v4 동작이 활성화돼 있다. 다른27종의 원본 개폐 경로는 변경하지 않았다.
 
-각자의 기존 source/v3 BLEND를 Blender 5.3에서 실제로 열어 문 위치·회전 애니메이션만 보완했다. source/v4 BLEND와 web/*-closed-v4.glb, *-open-v4.glb, *-inspection-v4.glb를 저장하고 다시 열었다. 닫힌 메시 정점·재질·서랍 외곽 크기와 기존 인출량은 보존했다. Fusion을 이번 수정에 사용하지 않았고 닫힌 고정 CAD는 v3를 유지했다. 원본/내보내기 경로·SHA·실행 증거는 모델별 *-blend.json, blend-reopen.json, source-runtime-regressions.json에 있다. 기존 source/v3·이전 GLB·원래 네이티브 제어기는 삭제하지 않았다.
+각자의 기존 source/v3 BLEND를 Blender 5.3에서 실제로 열어 문 위치·회전 애니메이션만 보완했다. source/v4 BLEND와 web/*-closed-v4.glb, *-open-v4.glb, *-inspection-v4.glb를 저장하고 다시 열었다. 닫힌 메시 정점·재질·서랍 외곽 크기와 기존 인출량은 보존했다. P606만 실제 r160에서 본체와 측벽 라이너의 같은 면이 겹쳐 줄무늬가 생겨 상부/냉동칸 측벽4곳을 내측1mm 분리한 v4r2 BLEND/GLB를 추가했다. 초기 뒤판 분리 시도는 해소되지 않아 원복했으며 진단 기록은 P606-render-attempt-v4r1.json에 남겼다. 이는 실측 두께/위치가 아닌 렌더 표시 차이다. 기존v4도 보존하고 제품 외형 규격과 모든 문/서랍 동작은 유지했다. Fusion을 이번 수정에 사용하지 않았고 닫힌 고정 CAD는 v3를 유지했다. 원본/내보내기 경로·SHA·실행 증거는 모델별 *-blend.json, blend-reopen.json, source-runtime-regressions.json에 있다. 기존 source/v3·이전 GLB·원래 네이티브 제어기는 삭제하지 않았다.
 
 ## 공식 근거와 임시값
 

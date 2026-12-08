@@ -1,7 +1,7 @@
 {
   "sku": "S834MEE111.CKOR",
-  "asset_sha256": "4d91130e2946e2ab82aee40c88532fa18c594bc7035d94bd0c93a7370c473dcc",
-  "contract_sha256": "3c3dd125dc26eafb12391660e52d4e16dae805d8dbcab268d6c3c637a72c0dfb",
+  "asset_sha256": "00fbbfefb70a70dee5a01a3e8a1160a1e920f46f796910b65facd5774bda84c7",
+  "contract_sha256": "43389e5bc2e4a0d86dad0dfaffb97919fbcccd5309c98b05d3d900eb408cbfa2",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     912.9999876022339,

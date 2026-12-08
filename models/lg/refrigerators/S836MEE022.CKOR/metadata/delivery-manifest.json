@@ -80,11 +80,12 @@
     "ventilation_performance": "needs_verification",
     "source_and_GLB_geometry_unchanged": false,
     "production_deployed": false,
-    "closed_mesh_geometry_preserved": true
+    "closed_mesh_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
-    "sha256": "85feb7a3c8d1cbb73c346f5e7b74c18cd2c2c1f282dc50d254d4229fb917fd28",
+    "sha256": "61eac9e40a4b5f87d5310eb0dfc458465d8f85242768f3e06e4e83331b92c0d0",
     "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
     "source_scope": "software self-contact guard; not manufacturer full extraction limit",
     "QA": "qa/motion-self-collision.json"
@@ -106,8 +107,10 @@
     "controller": "models/lg/refrigerators/S836MEE022.CKOR/integration/motion-v4-controller.mjs",
     "source": "models/lg/refrigerators/S836MEE022.CKOR/source/v4/S836MEE022-v4.blend",
     "closed_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true,
+    "graphics_revision": null,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened, clips/runtime matched; browser review pending"
+    "QA": "source reopened, exported clips/runtime matched; actual r160 checked"
   },
   "previous_final_files_preserved": [
     {
@@ -149,6 +152,26 @@
       "path": "web/S836MEE022-right-open.glb",
       "bytes": 5722172,
       "sha256": "326aa87df17e1e6a92b3be64716a12d7a4e612e3e156e59f8a45b585f7739220"
+    },
+    {
+      "path": "source/v4/S836MEE022-v4.blend",
+      "bytes": 4360154,
+      "sha256": "04ad11075674282ff09df679fab20fab827eb316a5dcf2b4050ba2e3b96980cb"
+    },
+    {
+      "path": "web/S836MEE022-closed-v4.glb",
+      "sha256": "1da9ebefe3045757b9ae59e783352de8c0b44d1da692a351939a60d657f4f09e",
+      "bytes": 5722948
+    },
+    {
+      "path": "web/S836MEE022-open-v4.glb",
+      "sha256": "1615150a60982d694631657db4af6d41235a911b99c905353cfb989be44ee202",
+      "bytes": 5723056
+    },
+    {
+      "path": "web/S836MEE022-inspection-v4.glb",
+      "sha256": "7ed05833217c979c48f43294d6c5b09aaa70a2bf9a7e65a991d4cc4eae1b3cb7",
+      "bytes": 5729264
     }
   ]
 }

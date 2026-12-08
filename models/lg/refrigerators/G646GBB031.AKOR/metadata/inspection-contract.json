@@ -6,7 +6,7 @@
   "source_product": "references/inspection-v1/official-product.json",
   "controller_path": "models/lg/refrigerators/G646GBB031.AKOR/integration/motion-v4-controller.mjs",
   "controller_factory": "createFridgeController",
-  "controller_sha256": "6dd1d2752662e062932b77a97dd197597acce4536264e166085aa17b8ec9d024",
+  "controller_sha256": "fb8d8f49f0dc9dcb86df6f77be962e2c7a7d40e0fa5c3523bc2665798c8a7479",
   "motion_path": "metadata/parts-motion.json",
   "motion_sha256": "37e109966be2b4b68f7af538e2cc890dff76ece66b95de436186b61719b6e6a9",
   "asset": "web/G646GBB031-inspection-v4.glb",

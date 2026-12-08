@@ -1,7 +1,7 @@
 {
   "sku": "S836MDS002.CKOR",
-  "asset_sha256": "15e47be35efc34d772b698f414efe39336d532bc202ddfc7ef31f399b876955c",
-  "contract_sha256": "ae4131f19933c9c5abe3a7bf9e651fedd2911d9c072c0b71abb4f8a9c2822ecd",
+  "asset_sha256": "a70367d7b675006321e9bba9030123f2c08547e635c2c777b9d3f5c685c15182",
+  "contract_sha256": "a986638201b53f9e028d17945bb4dfaaac38a3552f64444733012a24218c26b2",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     912.9999876022339,

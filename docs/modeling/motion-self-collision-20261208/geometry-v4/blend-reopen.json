@@ -99,9 +99,9 @@
     },
     {
       "sku": "P606GBB092.CKOR",
-      "source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4/P606GBB092-v4.blend",
-      "source_sha256": "199272d4b27e4aeca0b15a2b3dabad7ee6580cc38d6f1ba599a3dd4988ba4f77",
-      "asset_sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
+      "source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4r2/P606GBB092-v4r2.blend",
+      "source_sha256": "bbbfc1b2c93cb952e1cea1bfe4fd798d4a00dd13406303346bc91c38596d95a3",
+      "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
       "actually_reopened_source_and_GLB": true,
       "source_vertex_edit_and_revert_without_saving": true,
       "source_mesh_count": 271,

@@ -1,0 +1,85 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "asset_sha256": "a50a40bff82164066d786bf119d9cc88fa0ff755cf936c9cf352066ff2e377b6",
+  "camera": "same top camera",
+  "scenes": [
+    {
+      "degrees": 0,
+      "values": {
+        "door_upper_left": 0,
+        "door_lower_left": 0,
+        "door_upper_right": 0,
+        "door_lower_right": 0,
+        "door_magic_right": 0,
+        "drawer_freezer_left_1": 0,
+        "drawer_freezer_left_2": 0,
+        "drawer_freezer_left_3": 0,
+        "drawer_freezer_right_1": 0,
+        "drawer_freezer_right_2": 0,
+        "drawer_freezer_right_3": 0,
+        "drawer_veg_left": 0,
+        "drawer_veg_right": 0
+      },
+      "screenshot": "r160-T876MEE1H1-top-0.png"
+    },
+    {
+      "degrees": 45,
+      "values": {
+        "door_upper_left": 0.3333333333333333,
+        "door_lower_left": 0.3333333333333333,
+        "door_upper_right": 0.3333333333333333,
+        "door_lower_right": 0.3333333333333333,
+        "door_magic_right": 0,
+        "drawer_freezer_left_1": 0,
+        "drawer_freezer_left_2": 0,
+        "drawer_freezer_left_3": 0,
+        "drawer_freezer_right_1": 0,
+        "drawer_freezer_right_2": 0,
+        "drawer_freezer_right_3": 0,
+        "drawer_veg_left": 0,
+        "drawer_veg_right": 0
+      },
+      "screenshot": "r160-T876MEE1H1-top-45.png"
+    },
+    {
+      "degrees": 90,
+      "values": {
+        "door_upper_left": 0.6666666666666666,
+        "door_lower_left": 0.6666666666666666,
+        "door_upper_right": 0.6666666666666666,
+        "door_lower_right": 0.6666666666666666,
+        "door_magic_right": 0,
+        "drawer_freezer_left_1": 0,
+        "drawer_freezer_left_2": 0,
+        "drawer_freezer_left_3": 0,
+        "drawer_freezer_right_1": 0,
+        "drawer_freezer_right_2": 0,
+        "drawer_freezer_right_3": 0,
+        "drawer_veg_left": 0,
+        "drawer_veg_right": 0
+      },
+      "screenshot": "r160-T876MEE1H1-top-90.png"
+    },
+    {
+      "degrees": 135,
+      "values": {
+        "door_upper_left": 1,
+        "door_lower_left": 1,
+        "door_upper_right": 1,
+        "door_lower_right": 1,
+        "door_magic_right": 0,
+        "drawer_freezer_left_1": 0,
+        "drawer_freezer_left_2": 0,
+        "drawer_freezer_left_3": 0,
+        "drawer_freezer_right_1": 0,
+        "drawer_freezer_right_2": 0,
+        "drawer_freezer_right_3": 0,
+        "drawer_veg_left": 0,
+        "drawer_veg_right": 0
+      },
+      "screenshot": "r160-T876MEE1H1-top-135.png"
+    }
+  ],
+  "official_limit_scope": "upper refrigerator doors only 135 degrees; freezer135 remains temporary",
+  "physical_installation": "needs_verification"
+}

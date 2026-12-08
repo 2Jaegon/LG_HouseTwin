@@ -80,11 +80,12 @@
     "ventilation_performance": "needs_verification",
     "source_and_GLB_geometry_unchanged": false,
     "production_deployed": false,
-    "closed_mesh_geometry_preserved": true
+    "closed_mesh_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
-    "sha256": "69c42bfdf02fe4c31313b22bd24d27197c31f72bb9088be399ffa5f8cb62886d",
+    "sha256": "f9e03df597af3f07bd020d9b37f7a45c5fbce4fef4e216afd16118bf320d928b",
     "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
     "source_scope": "software self-contact guard; not manufacturer full extraction limit",
     "QA": "qa/motion-self-collision.json"
@@ -106,8 +107,10 @@
     "controller": "models/lg/refrigerators/S836MDS002.CKOR/integration/motion-v4-controller.mjs",
     "source": "models/lg/refrigerators/S836MDS002.CKOR/source/v4/S836MDS002-v4.blend",
     "closed_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true,
+    "graphics_revision": null,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened, clips/runtime matched; browser review pending"
+    "QA": "source reopened, exported clips/runtime matched; actual r160 checked"
   },
   "previous_final_files_preserved": [
     {
@@ -149,6 +152,26 @@
       "path": "web/S836MDS002-right-open.glb",
       "bytes": 4955924,
       "sha256": "9ccc2a0a80747526aef5cc5ecb475ffe524ddcc1386671339ad8b37b67a0b8b9"
+    },
+    {
+      "path": "source/v4/S836MDS002-v4.blend",
+      "bytes": 3766961,
+      "sha256": "ce8e7fae5ce73f73cca02f54209982ebeffa91bae6e7194ae08da0904ff07fda"
+    },
+    {
+      "path": "web/S836MDS002-closed-v4.glb",
+      "sha256": "571d1f942e89aa4a99817ef5e8ca4c7561734fa0f5ed5df531bc2b0b2c3e676a",
+      "bytes": 4956704
+    },
+    {
+      "path": "web/S836MDS002-open-v4.glb",
+      "sha256": "5f1769521cc706358d5149ff16d5900b59299b5b7f7fb8fbeecac185c716156e",
+      "bytes": 4956808
+    },
+    {
+      "path": "web/S836MDS002-inspection-v4.glb",
+      "sha256": "a70367d7b675006321e9bba9030123f2c08547e635c2c777b9d3f5c685c15182",
+      "bytes": 4963016
     }
   ]
 }

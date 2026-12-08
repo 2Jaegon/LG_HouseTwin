@@ -80,11 +80,12 @@
     "ventilation_performance": "needs_verification",
     "source_and_GLB_geometry_unchanged": false,
     "production_deployed": false,
-    "closed_mesh_geometry_preserved": true
+    "closed_mesh_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
-    "sha256": "7884ceb224c1d1d974a3fd30f538b376afd95424a31d9c78c36b356bd82c1567",
+    "sha256": "745ba5d8016e4ee16ae12e8502a577ab281a115df4fd264098e475c54682a9e4",
     "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
     "source_scope": "software self-contact guard; not manufacturer full extraction limit",
     "QA": "qa/motion-self-collision.json"
@@ -106,8 +107,10 @@
     "controller": "models/lg/refrigerators/H876GBB011.CKOR/integration/motion-v4-controller.mjs",
     "source": "models/lg/refrigerators/H876GBB011.CKOR/source/v4/H876GBB011-v4.blend",
     "closed_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true,
+    "graphics_revision": null,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened, clips/runtime matched; browser review pending"
+    "QA": "source reopened, exported clips/runtime matched; actual r160 checked"
   },
   "previous_final_files_preserved": [
     {
@@ -149,6 +152,26 @@
       "path": "web/H876GBB011-upper-open.glb",
       "bytes": 7490880,
       "sha256": "0db268ab3549d78492e3b8fcf83a325b1901f65ef10f2ee0dcaf175a3d75dd4f"
+    },
+    {
+      "path": "source/v4/H876GBB011-v4.blend",
+      "bytes": 4900586,
+      "sha256": "50b9a03f9a39e3f1a131a243c82c9e140c419a35546cf09f2bcb13eead060791"
+    },
+    {
+      "path": "web/H876GBB011-closed-v4.glb",
+      "sha256": "daffa8c34479356f6b3547136cd6a302f618a2d058bd51a0ecba0f7ff8aa56c3",
+      "bytes": 7491572
+    },
+    {
+      "path": "web/H876GBB011-open-v4.glb",
+      "sha256": "949d8957160d7b283fe5a1cab5f5154fb978cb7408f771c0fee50da151e2d435",
+      "bytes": 7491852
+    },
+    {
+      "path": "web/H876GBB011-inspection-v4.glb",
+      "sha256": "d451af97f04eed1f8adc86526fca84cda496422c502217f48fa3ff7179d60595",
+      "bytes": 7505056
     }
   ]
 }

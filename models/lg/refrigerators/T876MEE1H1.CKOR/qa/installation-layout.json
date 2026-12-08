@@ -1,12 +1,12 @@
 {
   "sku": "T876MEE1H1.CKOR",
-  "asset_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
-  "contract_sha256": "0c8d0488bbd254aaee6e2c5fd46a4daf047d9e602cecfb113f2e9eef830107a5",
+  "asset_sha256": "a50a40bff82164066d786bf119d9cc88fa0ff755cf936c9cf352066ff2e377b6",
+  "contract_sha256": "4340fbc83189beade1a5af62898a01cd0bb5c9b5eb3cca3a1d59e4dfece1f079",
   "three_revision": "160",
   "closed_actual_whd_mm": [
-    913.9999747276306,
+    914.000004529953,
     1786.9999408721924,
-    917.9999828338623
+    918.0000126361847
   ],
   "official_rear_mm": 100,
   "actual_closed_rear_mm": 140,

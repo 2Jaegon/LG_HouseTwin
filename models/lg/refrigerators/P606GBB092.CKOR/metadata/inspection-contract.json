@@ -8,15 +8,15 @@
   "controller_factory": "createP606Controller",
   "controller_sha256": "9a4c4fbdf0ecf0e4027ed203b7fcaa00fa5cdb28ca533112eb62330ddced4160",
   "motion_path": "metadata/parts-motion.json",
-  "motion_sha256": "1345c7b927f576c27506a6ab0dea1c5421ff8429d266772dd0c02cb35cbfe7d7",
-  "asset": "web/P606GBB092-inspection-v4.glb",
-  "asset_sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
+  "motion_sha256": "2af1d35392aa2cca762afa2495dc0ac6d9caf0a9d4e8cdf4882efc3d117aa84c",
+  "asset": "web/P606GBB092-inspection-v4r2.glb",
+  "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
   "shapes_path": "metadata/inspection-shapes.json",
   "shapes_sha256": "d0c20ff9890550240f5a50172621715de0465220aebed5a6985e05bfbde3cd8c",
   "policy_path": "metadata/installation-policy.json",
   "policy_sha256": "cc2cd234b9ad5803692773d17d6bce72e24a8c08c2bb90114cdb1a2c959f2e24",
   "controller_code_sha256_LF": "9a4c4fbdf0ecf0e4027ed203b7fcaa00fa5cdb28ca533112eb62330ddced4160",
-  "motion_semantic_sha256": "3b75de58dfb0bd1ba310f24c862a2590bd2ac8e07e2d57ad8bac6c0694e76b4b",
+  "motion_semantic_sha256": "cc8cfbb1ce886eaa74ca9158f7ce6ab00005d0bc406be847f9742dde5f7d3878",
   "shapes_semantic_sha256": "971b7aac7cede2ebead92391897e38c1b6528198ea8c462de9a65ea0ea2bc98f",
   "policy_semantic_sha256": "1fbede0e70d6aa0765aa09f8ff1453a2611b557326a5f9d756c796070a25c5a1",
   "nominal_whd_mm": [
@@ -116,14 +116,46 @@
     "original_interactive_glb": "web/P606GBB092-interactive.glb",
     "original_sha256": "b262a05e49a53759499277534494cd4b4ca89663856269932442718c3e5ad9b1",
     "preserved_node_count": 288,
-    "closed_geometry_and_materials_preserved": true,
+    "closed_geometry_and_materials_preserved": false,
     "door_animation_change": "remaining14-photo-20261208-v4",
-    "previous_source_and_assets_preserved": true
+    "previous_source_and_assets_preserved": true,
+    "closed_nominal_envelope_preserved": true,
+    "graphics_revision": {
+      "mesh_offsets_x_mm": {
+        "upper_left_wall": 1,
+        "upper_right_wall": -1,
+        "freezer_case_side_420": -1,
+        "freezer_case_side_-426": 1
+      },
+      "official_dimension": false,
+      "rear_metal_panel_position_restored": true,
+      "previous_source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4/P606GBB092-v4.blend",
+      "previous_source_sha256": "199272d4b27e4aeca0b15a2b3dabad7ee6580cc38d6f1ba599a3dd4988ba4f77",
+      "previous_exports": [
+        {
+          "path": "web/P606GBB092-closed-v4.glb",
+          "sha256": "e0bc0120b6e7da4dae6c2b87a2b2697d39b5e23b4b326d8d458d2e38517f2ee2",
+          "bytes": 3436056
+        },
+        {
+          "path": "web/P606GBB092-open-v4.glb",
+          "sha256": "c1bb01f5a77bc3051ce3a782edbce612d160e45123e5d1efc025a6cdbe6782a7",
+          "bytes": 3436156
+        },
+        {
+          "path": "web/P606GBB092-inspection-v4.glb",
+          "sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
+          "bytes": 3447684
+        }
+      ],
+      "superseded_attempt": "P606-render-attempt-v4r1.json",
+      "reason": "Actual r160 layer-isolation showed coincident Body cavity and side liner faces; display separation1mm, no door/drawer geometry or motion change."
+    }
   },
   "editable_sources": {
     "CAD": "source/v3/P606GBB092-v3.f3d",
     "STEP": "source/v3/P606GBB092-v3.step",
-    "BLEND": "source/v4/P606GBB092-v4.blend"
+    "BLEND": "source/v4r2/P606GBB092-v4r2.blend"
   },
   "invalidates_on": [
     "asset/motion/shapes/policy/controller hash",
@@ -137,7 +169,7 @@
   "editable_source_sha256": {
     "source/v3/P606GBB092-v3.f3d": "bccbbfa371a6e1ea0b2d171cfcd6e5b5f876745ab60c855d8313275f3b898ab4",
     "source/v3/P606GBB092-v3.step": "7d5166ca5bf787b05293f86b25eda469828e82cf86de96004c04c63eac43638b",
-    "source/v4/P606GBB092-v4.blend": "199272d4b27e4aeca0b15a2b3dabad7ee6580cc38d6f1ba599a3dd4988ba4f77"
+    "source/v4r2/P606GBB092-v4r2.blend": "bbbfc1b2c93cb952e1cea1bfe4fd798d4a00dd13406303346bc91c38596d95a3"
   },
   "inspection_values": "metadata/inspection-values.json",
   "inspection_values_sha256": "ee9ec71091621fa9664008ba0a718c24754ae1ae0013c6572c8f3d611fe9a5f4",

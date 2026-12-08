@@ -3,14 +3,14 @@
   "model_count": 47,
   "confirmed_product": "G646MEE021.AKOR (650L metal)",
   "official_product": "https://www.lge.co.kr/product/refrigerators/g646mee021",
-  "raw_surface_crossing_models": 14,
+  "raw_surface_crossing_models": 0,
   "guarded_surface_crossing_models": 0,
   "module_sha256": {
     "rig-adapter.mjs": "37d2da41b7dd7e27d232df6bfb82537d2587311b05b819a435be55fe720bbc58",
     "self-collision.mjs": "43fdbf426a5a7bfcc90ba518bb3f7f038345286ae3b8cdceb7a270cab13c13b8",
     "viewer.mjs": "8fcb3dee1f7223d5fb4a8def4eadb0a48d851c8fa7480761cf19a2e6358ed701",
     "verify_self_collision.mjs": "0dd20a8028c81882f78b14303d68f8de7633000ff70a5a62ffeba8ba2955d97f",
-    "audit_self_collision.mjs": "07d9daf4f6ff367bf0ab8c6ee089f5dbb0b19dafa72d45d6fd2346ff30ff51b0"
+    "audit_self_collision.mjs": "fa5847326afe9d123714c1f524d8618879c924ef8b6b02cab22ffa7416bc26c6"
   },
   "asset_geometry_preserved": false,
   "original_native_controllers_preserved": true,
@@ -26,6 +26,22 @@
   "configured_full_extension_blocked_models": [],
   "physical_kinematics_verified_models": 0,
   "verification_report": "docs/modeling/motion-self-collision-20261208/geometry-v4/verification.json",
+  "newly_revised_models": [
+    "G646GBB341.AKOR",
+    "H876GBB011.CKOR",
+    "H876GBB111.CKOR",
+    "M616GBB0M1.AKOR",
+    "M876GBB231.AKOR",
+    "M876GBB582.AKOR",
+    "P606GBB092.CKOR",
+    "S834MEE111.CKOR",
+    "S836MDS002.CKOR",
+    "S836MEE022.CKOR",
+    "T873MEE111.CKOR",
+    "T876MEE012.CKOR",
+    "T876MEE1H1.CKOR",
+    "T876MQQ1H1.CKOR"
+  ],
   "source_motion_modified_models": [
     "D646GBB041.CKOR",
     "D646MEE021.CKOR",
@@ -50,7 +66,7 @@
   ],
   "previous_original_CAD_BLEND_GLBs_preserved": true,
   "canonical_GLBS_replaced_by_versioned_v4_assets": 20,
-  "actual_r160_runtime_checked_models": null,
+  "actual_r160_runtime_checked_models": 47,
   "runtime_module_sha256": {
     "viewer.mjs": "8fcb3dee1f7223d5fb4a8def4eadb0a48d851c8fa7480761cf19a2e6358ed701",
     "rig-adapter.mjs": "37d2da41b7dd7e27d232df6bfb82537d2587311b05b819a435be55fe720bbc58",
@@ -59,21 +75,12 @@
     "reconstruct_g646_pose.mjs": "acc7aacc5828ce8ab1844a5646ccb535c3e96f07ca4d221980a246680f798120",
     "reference-pose.mjs": "f3fedc8f6f8130930d1c20298118ee2a5004a1bcc56d648b07aef9b471ee3486"
   },
-  "newly_revised_models": [
+  "closed_mesh_geometry_preserved": false,
+  "closed_nominal_envelope_preserved": true,
+  "P606_graphics_only_liner_offset": true,
+  "additional_body_contact_models": [
     "G646GBB341.AKOR",
-    "H876GBB011.CKOR",
-    "H876GBB111.CKOR",
-    "M616GBB0M1.AKOR",
-    "M876GBB231.AKOR",
     "M876GBB582.AKOR",
-    "P606GBB092.CKOR",
-    "S834MEE111.CKOR",
-    "S836MDS002.CKOR",
-    "S836MEE022.CKOR",
-    "T873MEE111.CKOR",
-    "T876MEE012.CKOR",
-    "T876MEE1H1.CKOR",
-    "T876MQQ1H1.CKOR"
-  ],
-  "closed_mesh_geometry_preserved": true
+    "P606GBB092.CKOR"
+  ]
 }

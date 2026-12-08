@@ -1,6 +1,6 @@
 {
   "revision": "remaining14-photo-guided-20261208-v4",
-  "verification_run_complete": false,
+  "verification_run_complete": true,
   "verification_complete": false,
   "newly_revised_models": [
     "G646GBB341.AKOR",
@@ -40,10 +40,15 @@
     "T876MEE1H1.CKOR",
     "T876MQQ1H1.CKOR"
   ],
-  "closed_mesh_geometry_preserved": true,
+  "closed_mesh_geometry_preserved": false,
+  "closed_nominal_envelope_preserved": true,
+  "source_graphics_modified_models": [
+    "P606GBB092.CKOR"
+  ],
+  "graphics_change_scope": "P606 four internal side liners moved1mm inward to separate coplanar Body surfaces; rear panel restored; not a measured dimension; other closed meshes unchanged",
   "canonical_GLBs_modified": true,
   "all_previous_source_and_GLBs_preserved": true,
-  "runtime_checked_models": null,
+  "runtime_checked_models": 47,
   "configured_full_extension_blocked_models": [],
   "physical_kinematics_verified_models": 0,
   "official_angle_limits_preserved": true,
@@ -184,7 +189,7 @@
       "P606GBB092.CKOR"
     ],
     "passed": false,
-    "scope": "Additional exploratory external body check, including inherited liner/frame contacts. A failed body sample is retained separately from the drawer/door preview regression and is not installation evidence.",
+    "scope": "One-degree external-body samples, retaining unverified liner/frame/mullion contacts; not continuous rotational certification",
     "physical_installation": "needs_verification"
   },
   "production_deployed": false,

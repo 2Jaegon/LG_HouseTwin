@@ -1,0 +1,189 @@
+{
+  "models": [
+    {
+      "sku": "G646GBB341.AKOR",
+      "asset_sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043",
+      "contract_sha256": "0d892c47259bb59f25e3c739b8cbc6872a7f77fc49f97e2db788b3641e01c915",
+      "open_values": {
+        "door_upper_left": 1,
+        "door_upper_right": 1,
+        "door_lower_left": 1,
+        "door_lower_right": 1,
+        "drawer_upper_left_produce": 1,
+        "drawer_upper_left_fresh": 1,
+        "drawer_upper_right_produce": 1,
+        "drawer_upper_right_fresh": 1,
+        "drawer_freezer_left_1": 1,
+        "drawer_freezer_left_2": 1,
+        "drawer_freezer_left_3": 1,
+        "drawer_freezer_right_1": 1,
+        "drawer_freezer_right_2": 1,
+        "drawer_freezer_right_3": 1
+      },
+      "motion_safety": {
+        "version": "drawer-contact-20261208-v1",
+        "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+        "by_control": {}
+      },
+      "temporary_labels": "door_upper_left · 110° 공식 한계 / 경로 추정현재 각도 110°\ndoor_upper_right · 110° 공식 한계 / 경로 추정현재 각도 110°\ndoor_lower_left · 110° 임시 제한현재 각도 110°\ndoor_lower_right · 110° 임시 제한현재 각도 110°\ndrawer_upper_left_produce · 220mm 임시 이동현재 인출 220mm\ndrawer_upper_left_fresh · 220mm 임시 이동현재 인출 220mm\ndrawer_upper_right_produce · 220mm 임시 이동현재 인출 220mm\ndrawer_upper_right_fresh · 220mm 임시 이동현재 인출 220mm\ndrawer_freezer_left_1 · 260mm 임시 이동현재 인출 260mm\ndrawer_freezer_left_2 · 260mm 임시 이동현재 인출 260mm\ndrawer_freezer_left_3 · 260mm 임시 이동현재 인출 260mm\ndrawer_freezer_right_1 · 260mm 임시 이동현재 인출 260mm\ndrawer_freezer_right_2 · 260mm 임시 이동현재 인출 260mm\ndrawer_freezer_right_3 · 260mm 임시 이동현재 인출 260mm",
+      "screenshot": "r160-G646GBB341-open.png",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "asset_sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
+      "contract_sha256": "b37eff2d00de6256d66682f5184d99a6e50fd61cd023ab005bbc3be64a4a5e46",
+      "open_values": {
+        "door_upper_left": 1,
+        "door_lower_left": 1,
+        "door_magic_left": 0,
+        "door_upper_right": 1,
+        "door_lower_right": 1,
+        "door_magic_right": 0,
+        "drawer_upper_left_lower": 1,
+        "drawer_upper_left_upper": 1,
+        "drawer_upper_right_fresh": 1,
+        "drawer_freezer_left_1": 1,
+        "drawer_freezer_left_2": 1,
+        "drawer_freezer_left_3": 1,
+        "drawer_freezer_right_1": 1,
+        "drawer_freezer_right_2": 1,
+        "drawer_freezer_right_3": 1
+      },
+      "motion_safety": {
+        "version": "drawer-contact-20261208-v1",
+        "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+        "by_control": {}
+      },
+      "screenshot": "r160-M876GBB582-open.png",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "mode": "independent_magic_space",
+      "state": {
+        "door_upper_left": 0,
+        "door_lower_left": 0,
+        "door_magic_left": 1,
+        "door_upper_right": 0,
+        "door_lower_right": 0,
+        "door_magic_right": 1,
+        "drawer_upper_left_lower": 0,
+        "drawer_upper_left_upper": 0,
+        "drawer_upper_right_fresh": 0,
+        "drawer_freezer_left_1": 0,
+        "drawer_freezer_left_2": 0,
+        "drawer_freezer_left_3": 0,
+        "drawer_freezer_right_1": 0,
+        "drawer_freezer_right_2": 0,
+        "drawer_freezer_right_3": 0
+      },
+      "screenshot": "r160-M876GBB582-magic.png"
+    },
+    {
+      "sku": "T876MEE1H1.CKOR",
+      "asset_sha256": "a50a40bff82164066d786bf119d9cc88fa0ff755cf936c9cf352066ff2e377b6",
+      "contract_sha256": "4340fbc83189beade1a5af62898a01cd0bb5c9b5eb3cca3a1d59e4dfece1f079",
+      "open_values": {
+        "door_upper_left": 1,
+        "door_lower_left": 1,
+        "door_upper_right": 1,
+        "door_lower_right": 1,
+        "door_magic_right": 0,
+        "drawer_freezer_left_1": 1,
+        "drawer_freezer_left_2": 1,
+        "drawer_freezer_left_3": 1,
+        "drawer_freezer_right_1": 1,
+        "drawer_freezer_right_2": 1,
+        "drawer_freezer_right_3": 1,
+        "drawer_veg_left": 1,
+        "drawer_veg_right": 1
+      },
+      "temporary_labels": "door_upper_left · 135° 공식 한계 / 경로 추정현재 각도 135°\ndoor_lower_left · 135° 임시 제한현재 각도 135°\ndoor_upper_right · 135° 공식 한계 / 경로 추정현재 각도 135°\ndoor_lower_right · 135° 임시 제한현재 각도 135°\ndoor_magic_right · 110° 임시 제한현재 각도 0°\ndrawer_freezer_left_1 · 280mm 임시 이동현재 인출 280mm\ndrawer_freezer_left_2 · 280mm 임시 이동현재 인출 280mm\ndrawer_freezer_left_3 · 280mm 임시 이동현재 인출 280mm\ndrawer_freezer_right_1 · 280mm 임시 이동현재 인출 280mm\ndrawer_freezer_right_2 · 280mm 임시 이동현재 인출 280mm\ndrawer_freezer_right_3 · 280mm 임시 이동현재 인출 280mm\ndrawer_veg_left · 265mm 임시 이동현재 인출 265mm\ndrawer_veg_right · 265mm 임시 이동현재 인출 265mm",
+      "motion_safety": {
+        "version": "drawer-contact-20261208-v1",
+        "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+        "by_control": {}
+      },
+      "screenshot": "r160-T876MEE1H1-open.png",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "S834MEE111.CKOR",
+      "asset_sha256": "00fbbfefb70a70dee5a01a3e8a1160a1e920f46f796910b65facd5774bda84c7",
+      "contract_sha256": "43389e5bc2e4a0d86dad0dfaffb97919fbcccd5309c98b05d3d900eb408cbfa2",
+      "open_values": {
+        "door_left": 1,
+        "door_right": 1,
+        "door_magic_right": 0,
+        "drawer_left_1": 1,
+        "drawer_left_2": 1,
+        "drawer_right_1": 1,
+        "drawer_right_2": 1
+      },
+      "temporary_labels": "door_left · 140° 임시 제한현재 각도 140°\ndoor_right · 140° 임시 제한현재 각도 140°\ndoor_magic_right · 110° 임시 제한현재 각도 0°\ndrawer_left_1 · 260mm 임시 이동현재 인출 260mm\ndrawer_left_2 · 260mm 임시 이동현재 인출 260mm\ndrawer_right_1 · 260mm 임시 이동현재 인출 260mm\ndrawer_right_2 · 260mm 임시 이동현재 인출 260mm",
+      "motion_safety": {
+        "version": "drawer-contact-20261208-v1",
+        "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+        "by_control": {}
+      },
+      "screenshot": "r160-S834MEE111-open.png",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "M616GBB0M1.AKOR",
+      "asset_sha256": "89c5d3efd10da5157de571d72e42fb57237905264cdc802a3804a6b863b2b798",
+      "contract_sha256": "af1109b74a2f4c5879ac7e227d4162ce05b0db20f5dbf51c5c429239eb635ef1",
+      "open_values": {
+        "door_upper_left": 1,
+        "door_lower_left": 1,
+        "door_upper_right": 1,
+        "door_lower_right": 1,
+        "drawer_freezer_left_1": 1,
+        "drawer_freezer_left_2": 1,
+        "drawer_freezer_left_3": 1,
+        "drawer_freezer_right_1": 1,
+        "drawer_freezer_right_2": 1,
+        "drawer_freezer_right_3": 1,
+        "drawer_veg_left": 1,
+        "drawer_veg_right": 1
+      },
+      "temporary_labels": "door_upper_left · 135° 임시 제한현재 각도 135°\ndoor_lower_left · 110° 임시 제한현재 각도 110°\ndoor_upper_right · 135° 임시 제한현재 각도 135°\ndoor_lower_right · 110° 임시 제한현재 각도 110°\ndrawer_freezer_left_1 · 280mm 임시 이동현재 인출 280mm\ndrawer_freezer_left_2 · 280mm 임시 이동현재 인출 280mm\ndrawer_freezer_left_3 · 280mm 임시 이동현재 인출 280mm\ndrawer_freezer_right_1 · 280mm 임시 이동현재 인출 280mm\ndrawer_freezer_right_2 · 280mm 임시 이동현재 인출 280mm\ndrawer_freezer_right_3 · 280mm 임시 이동현재 인출 280mm\ndrawer_veg_left · 265mm 임시 이동현재 인출 265mm\ndrawer_veg_right · 265mm 임시 이동현재 인출 265mm",
+      "motion_safety": {
+        "version": "drawer-contact-20261208-v1",
+        "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+        "by_control": {}
+      },
+      "screenshot": "r160-M616GBB0M1-open.png",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
+      "contract_sha256": "8be27651ccb258769d01f69590d6ac6fa2bb0210b45e5bd6fd2019c1f65ebf36",
+      "open_values": {
+        "door_upper_left": 1,
+        "door_upper_right": 1,
+        "drawer_convertible": 1,
+        "drawer_freezer": 1,
+        "drawer_upper_left_produce": 1,
+        "drawer_upper_left_fresh": 1,
+        "drawer_upper_right_produce": 1,
+        "drawer_upper_right_fresh": 1
+      },
+      "motion_safety": {
+        "version": "drawer-contact-20261208-v1",
+        "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+        "by_control": {}
+      },
+      "temporary_labels": "door_upper_left · 110° 공식 한계 / 경로 추정현재 각도 110°\ndoor_upper_right · 110° 공식 한계 / 경로 추정현재 각도 110°\ndrawer_convertible · 360mm 임시 이동현재 인출 360mm\ndrawer_freezer · 398mm 임시 이동현재 인출 398mm\ndrawer_upper_left_produce · 240mm 임시 이동현재 인출 240mm\ndrawer_upper_left_fresh · 240mm 임시 이동현재 인출 240mm\ndrawer_upper_right_produce · 240mm 임시 이동현재 인출 240mm\ndrawer_upper_right_fresh · 240mm 임시 이동현재 인출 240mm",
+      "screenshot": "r160-P606GBB092-open.png",
+      "side_liner_coplanar_stripes_resolved": true,
+      "physical_installation": "needs_verification"
+    }
+  ],
+  "three_revision": "160",
+  "scope": "manual representative6, double MagicSpace and final P606 v4r2 liner render fix; full47 current assets reviewed separately",
+  "physical_installation": "needs_verification",
+  "production_deployed": false
+}

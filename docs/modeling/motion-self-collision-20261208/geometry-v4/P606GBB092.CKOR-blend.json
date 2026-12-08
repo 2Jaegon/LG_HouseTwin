@@ -1,10 +1,10 @@
 {
   "sku": "P606GBB092.CKOR",
   "actual_tool": "Blender 5.3.0",
-  "source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4/P606GBB092-v4.blend",
-  "source_sha256": "199272d4b27e4aeca0b15a2b3dabad7ee6580cc38d6f1ba599a3dd4988ba4f77",
+  "source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4r2/P606GBB092-v4r2.blend",
+  "source_sha256": "bbbfc1b2c93cb952e1cea1bfe4fd798d4a00dd13406303346bc91c38596d95a3",
   "source_v3_preserved": true,
-  "closed_mesh_bounds_preserved": true,
+  "closed_mesh_bounds_preserved": false,
   "all_mesh_vertices_and_materials_preserved": true,
   "door_location_rotation_actions_rebaked": true,
   "drawer_geometry_and_travel_preserved": true,
@@ -14,21 +14,53 @@
   "original_node_count": 290,
   "exports": [
     {
-      "path": "web/P606GBB092-closed-v4.glb",
-      "sha256": "e0bc0120b6e7da4dae6c2b87a2b2697d39b5e23b4b326d8d458d2e38517f2ee2",
-      "bytes": 3436056
+      "path": "web/P606GBB092-closed-v4r2.glb",
+      "sha256": "aa62a5571945d11ce62052fdca74e7aac43ea1db86bb4fdd79ad32d56f7126c6",
+      "bytes": 3436752
     },
     {
-      "path": "web/P606GBB092-open-v4.glb",
-      "sha256": "c1bb01f5a77bc3051ce3a782edbce612d160e45123e5d1efc025a6cdbe6782a7",
-      "bytes": 3436156
+      "path": "web/P606GBB092-open-v4r2.glb",
+      "sha256": "74dac73c4e3bcb75c829d1d5fc19729e3687b642f5045edfe65b616b4753e8da",
+      "bytes": 3436852
     },
     {
-      "path": "web/P606GBB092-inspection-v4.glb",
-      "sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
-      "bytes": 3447684
+      "path": "web/P606GBB092-inspection-v4r2.glb",
+      "sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
+      "bytes": 3448380
     }
   ],
   "physical_kinematics": "needs_verification",
-  "verification_complete": false
+  "verification_complete": false,
+  "closed_nominal_envelope_preserved": true,
+  "render_fix": {
+    "mesh_offsets_x_mm": {
+      "upper_left_wall": 1,
+      "upper_right_wall": -1,
+      "freezer_case_side_420": -1,
+      "freezer_case_side_-426": 1
+    },
+    "official_dimension": false,
+    "rear_metal_panel_position_restored": true,
+    "previous_source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4/P606GBB092-v4.blend",
+    "previous_source_sha256": "199272d4b27e4aeca0b15a2b3dabad7ee6580cc38d6f1ba599a3dd4988ba4f77",
+    "previous_exports": [
+      {
+        "path": "web/P606GBB092-closed-v4.glb",
+        "sha256": "e0bc0120b6e7da4dae6c2b87a2b2697d39b5e23b4b326d8d458d2e38517f2ee2",
+        "bytes": 3436056
+      },
+      {
+        "path": "web/P606GBB092-open-v4.glb",
+        "sha256": "c1bb01f5a77bc3051ce3a782edbce612d160e45123e5d1efc025a6cdbe6782a7",
+        "bytes": 3436156
+      },
+      {
+        "path": "web/P606GBB092-inspection-v4.glb",
+        "sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
+        "bytes": 3447684
+      }
+    ],
+    "superseded_attempt": "P606-render-attempt-v4r1.json",
+    "reason": "Actual r160 layer-isolation showed coincident Body cavity and side liner faces; display separation1mm, no door/drawer geometry or motion change."
+  }
 }

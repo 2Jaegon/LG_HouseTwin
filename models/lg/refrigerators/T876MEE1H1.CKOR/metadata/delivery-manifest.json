@@ -80,11 +80,12 @@
     "ventilation_performance": "needs_verification",
     "source_and_GLB_geometry_unchanged": false,
     "production_deployed": false,
-    "closed_mesh_geometry_preserved": true
+    "closed_mesh_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
-    "sha256": "e4ffaf4dc37022100502d11343a79efd11bd838c59076e25ced287de74888f3d",
+    "sha256": "f2f9be942b373d1f470705a296010af497febd38042438f71ef6a8feda4369bc",
     "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
     "source_scope": "software self-contact guard; not manufacturer full extraction limit",
     "QA": "qa/motion-self-collision.json"
@@ -106,8 +107,10 @@
     "controller": "models/lg/refrigerators/T876MEE1H1.CKOR/integration/motion-v4-controller.mjs",
     "source": "models/lg/refrigerators/T876MEE1H1.CKOR/source/v4/T876MEE1H1-v4.blend",
     "closed_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true,
+    "graphics_revision": null,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened, clips/runtime matched; browser review pending"
+    "QA": "source reopened, exported clips/runtime matched; actual r160 checked"
   },
   "previous_final_files_preserved": [
     {
@@ -144,6 +147,26 @@
       "path": "web/T876MEE1H1-open.glb",
       "bytes": 8445548,
       "sha256": "07e18db17cc1cda04846f18bb639978ea8f8309a307fde0653d526eea99e0b8f"
+    },
+    {
+      "path": "source/v4/T876MEE1H1-v4.blend",
+      "bytes": 5061346,
+      "sha256": "437d57324e61ea132c6475878fdb33dfdc45fb5e7ce43c8fb310fe06c0a7c511"
+    },
+    {
+      "path": "web/T876MEE1H1-closed-v4.glb",
+      "sha256": "f7451289d1085e8445028407c89613ddbf8a75edc138d2d2235518010b0b88d3",
+      "bytes": 8446132
+    },
+    {
+      "path": "web/T876MEE1H1-open-v4.glb",
+      "sha256": "664d88c9cf4914232c48f111f9f34b1924489a1f102d0132c283f95486f4a324",
+      "bytes": 8446408
+    },
+    {
+      "path": "web/T876MEE1H1-inspection-v4.glb",
+      "sha256": "a50a40bff82164066d786bf119d9cc88fa0ff755cf936c9cf352066ff2e377b6",
+      "bytes": 8460872
     }
   ]
 }

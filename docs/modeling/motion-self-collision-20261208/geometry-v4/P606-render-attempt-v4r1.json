@@ -1,0 +1,61 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "actual_tool": "Blender 5.3.0",
+  "source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4r1/P606GBB092-v4r1.blend",
+  "source_sha256": "1931a95a2710a541a466aff004d03e00e7fe147d845fbf887c5d26867ec821ba",
+  "source_v3_preserved": true,
+  "closed_mesh_bounds_preserved": false,
+  "all_mesh_vertices_and_materials_preserved": true,
+  "door_location_rotation_actions_rebaked": true,
+  "drawer_geometry_and_travel_preserved": true,
+  "official_angle_limits_preserved": true,
+  "temporary_preview_caps_changed": false,
+  "mesh_count": 271,
+  "original_node_count": 290,
+  "exports": [
+    {
+      "path": "web/P606GBB092-closed-v4r1.glb",
+      "sha256": "cc67121d78ebe435b9a80e533082267d22971f911fb2cae505b5d7526a0d41b8",
+      "bytes": 3436260
+    },
+    {
+      "path": "web/P606GBB092-open-v4r1.glb",
+      "sha256": "2f25fd947728f10190c974cf10909b36931918cce53dc3ed07559b68e10d1500",
+      "bytes": 3436364
+    },
+    {
+      "path": "web/P606GBB092-inspection-v4r1.glb",
+      "sha256": "c04b66df69de0389750db50eb913962b0b0adfed57921018f8fef2daeb98d00e",
+      "bytes": 3447888
+    }
+  ],
+  "physical_kinematics": "needs_verification",
+  "verification_complete": false,
+  "closed_nominal_envelope_preserved": true,
+  "render_fix": {
+    "mesh": "upper_back",
+    "display_forward_offset_mm": 1,
+    "official_dimension": false,
+    "previous_source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4/P606GBB092-v4.blend",
+    "previous_source_sha256": "199272d4b27e4aeca0b15a2b3dabad7ee6580cc38d6f1ba599a3dd4988ba4f77",
+    "previous_exports": [
+      {
+        "path": "web/P606GBB092-closed-v4.glb",
+        "sha256": "e0bc0120b6e7da4dae6c2b87a2b2697d39b5e23b4b326d8d458d2e38517f2ee2",
+        "bytes": 3436056
+      },
+      {
+        "path": "web/P606GBB092-open-v4.glb",
+        "sha256": "c1bb01f5a77bc3051ce3a782edbce612d160e45123e5d1efc025a6cdbe6782a7",
+        "bytes": 3436156
+      },
+      {
+        "path": "web/P606GBB092-inspection-v4.glb",
+        "sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
+        "bytes": 3447684
+      }
+    ],
+    "reason": "Coplanar decorative metal face and retained Body interior caused diagonal z-fighting in actual r160 review; no door/drawer dimensions or animation changed."
+  },
+  "status": "superseded; rear-panel-only offset did not resolve side-wall artifact"
+}

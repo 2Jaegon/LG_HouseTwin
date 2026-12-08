@@ -1,12 +1,12 @@
 {
   "sku": "M876GBB582.AKOR",
-  "asset_sha256": "cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2",
-  "contract_sha256": "d57b723ce099b654e8647628ab58ddacdd8ce022b2fc7a729633015fc282d8fb",
+  "asset_sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
+  "contract_sha256": "b37eff2d00de6256d66682f5184d99a6e50fd61cd023ab005bbc3be64a4a5e46",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     914.0000343322754,
-    1860.0001335144043,
-    918.0000722408295
+    1860.000193119049,
+    918.0000424385071
   ],
   "official_rear_mm": 100,
   "actual_closed_rear_mm": 140,

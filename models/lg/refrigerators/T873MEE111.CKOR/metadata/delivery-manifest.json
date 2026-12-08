@@ -80,11 +80,12 @@
     "ventilation_performance": "needs_verification",
     "source_and_GLB_geometry_unchanged": false,
     "production_deployed": false,
-    "closed_mesh_geometry_preserved": true
+    "closed_mesh_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
-    "sha256": "6292c929ed97ffe76fe1d14650842573ab28253f30563bcac1101a2355ce96ff",
+    "sha256": "be9572b132f6448ef36deb4e131c47c90a1e5ba1b729bdf152555c3f651c9598",
     "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
     "source_scope": "software self-contact guard; not manufacturer full extraction limit",
     "QA": "qa/motion-self-collision.json"
@@ -106,8 +107,10 @@
     "controller": "models/lg/refrigerators/T873MEE111.CKOR/integration/motion-v4-controller.mjs",
     "source": "models/lg/refrigerators/T873MEE111.CKOR/source/v4/T873MEE111-v4.blend",
     "closed_geometry_preserved": true,
+    "closed_nominal_envelope_preserved": true,
+    "graphics_revision": null,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened, clips/runtime matched; browser review pending"
+    "QA": "source reopened, exported clips/runtime matched; actual r160 checked"
   },
   "previous_final_files_preserved": [
     {
@@ -154,6 +157,26 @@
       "path": "web/T873MEE111-upper-open.glb",
       "bytes": 7753428,
       "sha256": "61defad2d520faa801d4dd5f6c191668094feb0f78e7e28c8435b066a88ac394"
+    },
+    {
+      "path": "source/v4/T873MEE111-v4.blend",
+      "bytes": 5045227,
+      "sha256": "259e2d3b38f17b6612d2b5ebd3092e127ec89fe69d6a76f387c29c7d1cb2b568"
+    },
+    {
+      "path": "web/T873MEE111-closed-v4.glb",
+      "sha256": "0f31f58a7faeeebebdf0754f590aa4fe52607c138d64b34d0d6672c20899bcb9",
+      "bytes": 7754116
+    },
+    {
+      "path": "web/T873MEE111-open-v4.glb",
+      "sha256": "53bbffd4f5d88a5ec848156719efd7e70343b97a06922ce772d1726a8e907556",
+      "bytes": 7754388
+    },
+    {
+      "path": "web/T873MEE111-inspection-v4.glb",
+      "sha256": "1a74a602c96e6420d546d272b7025bd8c9061fac38b26fe681aae125c0153d81",
+      "bytes": 7767848
     }
   ]
 }

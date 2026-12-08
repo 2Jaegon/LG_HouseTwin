@@ -5289,42 +5289,6 @@
       "scope": "One-degree samples against external body shell only. Not continuous rotational collision certification, liner/door/adjacent-furniture clearance or physical installation approval."
     },
     {
-      "sku": "P606GBB092.CKOR",
-      "asset_sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
-      "samples": 222,
-      "body_shell": "Body",
-      "excluded_flexible_seal_meshes": [
-        "door_upper_left_gasket_bottom",
-        "door_upper_left_gasket_left",
-        "door_upper_left_gasket_right",
-        "door_upper_left_gasket_top",
-        "mullion_seal",
-        "door_upper_right_gasket_bottom",
-        "door_upper_right_gasket_left",
-        "door_upper_right_gasket_right",
-        "door_upper_right_gasket_top"
-      ],
-      "seal_exclusion_reason": "Closed compressed gasket approximations intersect the frame at zero degrees; flexible seal contact is not treated as rigid leaf/body penetration.",
-      "surface_crossings": [
-        {
-          "id": "door_upper_left",
-          "angle_deg": 0,
-          "moving_mesh": "mullion_face",
-          "fixed_mesh": "Body",
-          "moving_triangle": 116,
-          "fixed_triangle": 188,
-          "point_model_m": [
-            -0.009299989527091379,
-            1.8350000576972962,
-            0.27950000762939453
-          ],
-          "method": "noncoplanar triangle edge crosses strict triangle interior",
-          "physical_installation": "needs_verification"
-        }
-      ],
-      "scope": "One-degree samples against external body shell only. Not continuous rotational collision certification, liner/door/adjacent-furniture clearance or physical installation approval."
-    },
-    {
       "sku": "S834MEE111.CKOR",
       "asset_sha256": "00fbbfefb70a70dee5a01a3e8a1160a1e920f46f796910b65facd5774bda84c7",
       "samples": 282,
@@ -5434,14 +5398,44 @@
       "seal_exclusion_reason": "Closed compressed gasket approximations intersect the frame at zero degrees; flexible seal contact is not treated as rigid leaf/body penetration.",
       "surface_crossings": [],
       "scope": "One-degree samples against external body shell only. Not continuous rotational collision certification, liner/door/adjacent-furniture clearance or physical installation approval."
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
+      "samples": 222,
+      "body_shell": "Body",
+      "excluded_flexible_seal_meshes": [
+        "door_upper_left_gasket_bottom",
+        "door_upper_left_gasket_left",
+        "door_upper_left_gasket_right",
+        "door_upper_left_gasket_top",
+        "mullion_seal",
+        "door_upper_right_gasket_bottom",
+        "door_upper_right_gasket_left",
+        "door_upper_right_gasket_right",
+        "door_upper_right_gasket_top"
+      ],
+      "seal_exclusion_reason": "Closed compressed gasket approximations intersect the frame at zero degrees; flexible seal contact is not treated as rigid leaf/body penetration.",
+      "surface_crossings": [
+        {
+          "id": "door_upper_left",
+          "angle_deg": 0,
+          "moving_mesh": "mullion_face",
+          "fixed_mesh": "Body",
+          "moving_triangle": 116,
+          "fixed_triangle": 188,
+          "point_model_m": [
+            -0.009299989527091379,
+            1.8350000576972962,
+            0.27950000762939453
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        }
+      ],
+      "scope": "One-degree samples against external body shell only. Not continuous rotational collision certification, liner/door/adjacent-furniture clearance or physical installation approval."
     }
   ],
   "passed": false,
-  "physical_certification": false,
-  "scope": "Additional exploratory external body check, including inherited liner/frame contacts. A failed body sample is retained separately from the drawer/door preview regression and is not installation evidence.",
-  "models_with_contact": [
-    "G646GBB341.AKOR",
-    "M876GBB582.AKOR",
-    "P606GBB092.CKOR"
-  ]
+  "physical_certification": false
 }
