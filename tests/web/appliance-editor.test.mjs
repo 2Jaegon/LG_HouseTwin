@@ -9,7 +9,11 @@ const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve
 class Mount {
   hidden=false;dataset={};classList={toggle(){}};elements=new Map();scrollTop=0;scrollLeft=0;
   getBoundingClientRect(){return {top:0,bottom:700};}
-  set innerHTML(value){this.html=value;this.elements.clear();this.pfl=value.includes('class="pfl"')?{scrollTop:0,scrollLeft:0,getBoundingClientRect:()=>({top:0,bottom:700}),querySelectorAll:s=>this.tags(s),hasAttribute:()=>false}:null;}
+  set innerHTML(value){
+    this.html=value;this.elements.clear();let top=0;
+    this.pfl=value.includes('class="pfl"')?{get scrollTop(){return top;},set scrollTop(value){top=value;},scrollLeft:0,getBoundingClientRect:()=>({top:0,bottom:700}),querySelectorAll:s=>this.tags(s),hasAttribute:()=>false}:null;
+    if(this.pfl)Object.defineProperty(this.pfl,'scrollTop',{get:()=>this.layoutVisible===false?0:top,set:value=>{top=this.layoutVisible===false?0:value;}});
+  }
   get innerHTML(){return this.html;}
   querySelectorAll(selector){return this.tags(selector);}
   querySelector(selector){return selector==='#elSvg'?null:selector==='.pfl'?this.pfl:this.tags(selector)[0]||null;}
@@ -249,4 +253,14 @@ test('restored candidate status rejects model callbacks from before cancellation
   assert.equal(models.length,2);models[0].resolve('fail');await tick();
   assert.doesNotMatch(x.mount.innerHTML,/st-box/);assert.match(x.mount.innerHTML,/st-loading/);
   models[1].resolve('ok');await tick();assert.match(x.mount.innerHTML,/st-shown/);x.editor.cancel();
+});
+test('cancellation restores scroll after the hidden parent panel becomes visible at the next frame',async()=>{
+  const previous=globalThis.requestAnimationFrame,frames=[];globalThis.requestAnimationFrame=fn=>{frames.push(fn);};
+  const x=setup();
+  try{
+    await location(x);x.mount.querySelector('.pfl').scrollTop=1855;
+    const change=x.editor.changeAppliances();x.mount.layoutVisible=false;x.change.resolve(null);await change;
+    assert.equal(x.mount.querySelector('.pfl').scrollTop,0);x.mount.layoutVisible=true;
+    frames.splice(0).forEach(fn=>fn());assert.equal(x.mount.querySelector('.pfl').scrollTop,1855);
+  }finally{x.editor.cancel();if(previous)globalThis.requestAnimationFrame=previous;else delete globalThis.requestAnimationFrame;}
 });
