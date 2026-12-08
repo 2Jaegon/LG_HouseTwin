@@ -31,6 +31,13 @@ def by_role(plan, role):
     return [m for m in plan["modules"] if m["role"] == role]
 
 
+@pytest.mark.parametrize("ends",[{"l":"open","r":"open"},{"l":"wall","r":"open"}])
+def test_storage_only_span_too_narrow_returns_reason_without_empty_sequence_crash(ends):
+    result=fill_wall(ctx(100,tall=[],base={},ends=ends))
+    assert not result["ok"]
+    assert any(i["level"]=="no" and "수납" in i["label"] for i in result["issues"])
+
+
 def test_rules_are_design_defaults_with_basis():
     assert RULES["schema_version"] == 1
     for k, v in RULES["design_defaults"].items():
