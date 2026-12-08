@@ -147,7 +147,8 @@ def test_double_door_stays_one_opening_hinged_at_both_ends_with_its_full_width()
 
 
 def test_thin_interior_wall_two_pane_gap_becomes_two_leaf_door_not_window():
-    """현관이 있는 집에서 닫힌 안쪽 방 앞 얇은 내벽의 두 짝 선 문은 창턱 0.9m 창문이 아니라 두 짝 문으로 만든다"""
+    """현관이 있는 집에서 닫힌 안쪽 방 앞 얇은 내벽의 두 짝 선 문은 창턱 0.9m 창문이 아니라 문으로 만든다.
+    열리는 호가 없으니 여닫이 두 짝(경첩 양쪽)이 아니라 미닫이다 (지예 2026-12-08)"""
     from PIL import ImageDraw
 
     img = Image.new("RGB", (400, 300), "white")
@@ -176,7 +177,7 @@ def test_thin_interior_wall_two_pane_gap_becomes_two_leaf_door_not_window():
     res = vectorize(img, {"top": [[10000]], "left": [[6250]]})
     assert res is not None
     room = room_from_plan(res.plan)
-    two_leaf = [o for o in room.openings if o.hinge == "both"]
+    two_leaf = [o for o in room.openings if o.operation == "sliding"]
     assert len(two_leaf) == 1
     op = two_leaf[0]
-    assert op.type == "door" and op.sill_m == 0.0 and op.hinge == "both"
+    assert op.type == "door" and op.sill_m == 0.0 and op.hinge is None

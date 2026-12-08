@@ -220,7 +220,7 @@ test("양개문(경첩 양쪽)은 반 폭 문짝 두 장, 양 끝 경첩에서 �
   assert.deepEqual(leaves, [{ hinge: [3, 1], tip: [2.2, 1], width: 0.8 }, { hinge: [3, 2.6], tip: [2.2, 2.6], width: 0.8 }]);
 });
 
-// 2026-12-07 운영: 경첩이 양쪽(hinge both)인데 열리는 쪽(swing)을 모르는 문(스캔 양개문 d2·d3, 도면 fd5·fd14)이
+// 2026-12-07 운영: 경첩이 양쪽(hinge both)인데 열리는 쪽(swing)을 모르는 문(스캔 양개문 d2·d3)이
 // 평면도에는 두 짝, 3D에는 넓은 한 짝으로 보였다. 3D(room3d.js)가 swing이 있어야만 hinge를 읽었다.
 // 문짝 다는 법은 doorHang 하나로 정하고 평면도 규칙·걸어 보기 충돌·3D가 같이 쓴다.
 test("문짝 다는 법: 열리는 쪽을 모르는 양개문도 두 짝, 집 가운데 쪽으로", async () => {
@@ -241,7 +241,7 @@ test("운영 집의 swing 없는 양개문은 걸어 보기에서 반 폭 두 �
   const { doorLeaves } = await import("../../apps/web/js/walk.js");
   const fs = await import("node:fs");
   const load = (n) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${n}.json`, import.meta.url)));
-  for (const [name, ids] of [["house-scan", ["d2", "d3"]], ["house-plan", ["d5", "d14"]], ["house-merged", ["fd5", "fd14"]]]) {
+  for (const [name, ids] of [["house-scan", ["d2", "d3"]]]) {
     const room = load(name), leaves = doorLeaves(room);
     for (const id of ids) {
       const o = room.openings.find((x) => x.opening_id === id), mine = leaves.filter((l) => l.id === id);
@@ -253,6 +253,40 @@ test("운영 집의 swing 없는 양개문은 걸어 보기에서 반 폭 두 �
   const src = fs.readFileSync(new URL("../../apps/web/js/room3d.js", import.meta.url), "utf8");
   assert.ok(/import \{[^}]*\bdoorHang\b[^}]*\} from "\.\/walk\.js"/.test(src), "room3d.js가 doorHang을 쓴다");
   assert.ok(!/userData\.swing \? o\.userData : null/.test(src), "swing이 있어야만 경첩을 읽던 줄");
+});
+
+// 2026-12-08 지예: 도면에 열리는 호 없이 문짝만 그린 문(전실 d5, 드레스룸 d14)은 미닫이다.
+// 문짝이 벽 줄 안에서 옆으로 비켜나니 열린 문짝이 길을 막지 않고, 문 폭 전체로 지나간다.
+test("미닫이문은 열리는 자리 없이 문 폭 그대로 지나간다", async () => {
+  const { doorLeaves, slidePanels } = await import("../../apps/web/js/walk.js");
+  const slide = { ...TWO, openings: [{ ...TWO.openings[0], operation: "sliding" }] };
+  assert.equal(doorLeaves(slide).length, 0, "방으로 열리는 문짝이 없다");
+  const w = buildWorld(slide, [], []);
+  assert.ok(!w.walls.some((x) => x.leaf), "문짝 벽도 없다");
+  for (const side of [-1, 1]) for (const y of [1.3, 1.45, 1.6]) assert.equal(isBlocked([3 + side * 0.5, y], w), false, `문 앞뒤 ${side} ${y}`);
+  assert.equal(isBlocked([3, 1.45], w), false, "문 자리");
+  assert.equal(isBlocked([3, 0.5], w), true, "문 옆 벽은 그대로");
+  // 닫힌 문짝 두 장: 문 양 끝에서 가운데를 조금 넘어 겹치고, 벽 가운데 줄 양쪽으로 한 장씩
+  const [a, b] = slidePanels([3, 1], [3, 1.9]);
+  assert.ok(Math.abs(a[0][1] - 1) < 1e-9 && Math.abs(b[1][1] - 1.9) < 1e-9);
+  assert.ok(a[1][1] > 1.45 && b[0][1] < 1.45);
+  assert.ok((a[0][0] - 3) * (b[0][0] - 3) < 0 && Math.abs(a[0][0] - 3) < 0.05);
+});
+
+test("우리 집 전실(d5)·드레스룸(d14) 입구는 미닫이라 걸어 보기에 열린 문짝이 없다", async () => {
+  const { doorLeaves } = await import("../../apps/web/js/walk.js");
+  const fs = await import("node:fs");
+  const load = (n) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${n}.json`, import.meta.url)));
+  for (const [name, ids] of [["house-plan", ["d5", "d14"]], ["house-merged", ["fd5", "fd14"]]]) {
+    const room = load(name), leaves = doorLeaves(room);
+    for (const id of ids) {
+      const o = room.openings.find((x) => x.opening_id === id);
+      assert.equal(o.operation, "sliding", `${name} ${id}`);
+      assert.equal(leaves.filter((l) => l.id === id).length, 0, `${name} ${id}`);
+    }
+  }
+  const src = fs.readFileSync(new URL("../../apps/web/js/room3d.js", import.meta.url), "utf8");
+  assert.ok(/operation === "sliding"|isSliding\(/.test(src), "3D(room3d.js)도 미닫이를 따로 단다");
 });
 
 // 조작감: 비스듬한 벽 미끄러짐, 러그, 부드러운 가속
