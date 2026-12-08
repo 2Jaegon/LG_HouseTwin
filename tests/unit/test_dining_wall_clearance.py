@@ -55,8 +55,13 @@ def test_short_wall_inside_table_is_detected_even_when_table_corners_are_clear()
 def test_wall_hitting_only_chair_pullout_also_excludes_that_position():
     old = reservations(FLOOR, 4)[0]
     points = old["table_polygon_m"]
-    x = sum(p[0] for p in points)/len(points)
-    room = wall_room([x-.25, 5.8], [x+.25, 5.8], .1)
+    center = [sum(p[i] for p in points)/len(points) for i in (0, 1)]
+    width,depth = old["dimensions_mm"][:2]
+    along = [(points[1][i]-points[0][i])/(width/1000) for i in (0, 1)]
+    across = [(points[3][i]-points[0][i])/(depth/1000) for i in (0, 1)]
+    chair = [center[i]+across[i]*(depth/2000+.45) for i in (0, 1)]
+    room = wall_room([chair[i]-.2*along[i] for i in (0, 1)],
+                     [chair[i]+.2*along[i] for i in (0, 1)], .1)
     physical_wall = wall_footprint(room)
     assert not overlap(old["table_polygon_m"], physical_wall)
     assert overlap(old["clearance_polygons_m"][0], physical_wall)
