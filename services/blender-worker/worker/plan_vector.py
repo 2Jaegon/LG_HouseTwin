@@ -29,6 +29,7 @@ FIT_TOL_PX = 3
 MAX_MISS = 0.34      # 줄의 눈금 중 이만큼 넘게 못 찾으면 그 줄과는 짝이 아니다
 SHARE_PX = 2.5       # 다른 줄의 눈금과 이만큼 안이면 같은 보조선
 SAME_MM = 10
+MISCLOSE = 0.05      # 나눠 적은 합과 전체가 이만큼 안에서 다르면 같은 구간을 잰 것이다 (차이를 칸마다 나눈다)
 END_PX = 1.0         # 벽 끝이 만나는 벽 면에서 이만큼 벗어나 있어도 그 벽에 닿은 것
 ONE_LINE_PX = 1.0    # 위·아래(왼쪽·오른쪽) 눈금이 그림에서 이 안이면 같은 벽을 가리킨다
 TICK_TO_WALL = 0.75  # 벽 두께의 이만큼(최소 3 px) 안에 눈금이 있으면 그 벽의 치수다
@@ -148,7 +149,20 @@ def _axis(rows, warn: list[str]) -> list[Knot]:
         rel = np.concatenate(([0.0], np.cumsum(vals)))
         span = rel[-1]
         offset = None
-        if knots:
+        ends = [min((k for k in knots if k.side == side and abs(k.px - t) <= SHARE_PX), key=lambda k: abs(k.px - t), default=None)
+                for t in (ticks[0], ticks[-1])]
+        whole = ends[1].mm - ends[0].mm if ends[0] is not None and ends[1] is not None else 0.0
+        if len(vals) > 1 and SAME_MM < abs(whole - span) < MISCLOSE * span:
+            # 같은 두 끝을 재는 전체 치수와 나눠 적은 합이 다르다. 어느 칸이 틀렸는지 알 수 없으니 전체는 지키고
+            # 차이를 한 칸에 몰지 않고 칸 길이에 비례해 나눈다 (우리 집 오른쪽 15,200 / 15,290: 칸마다 5 ~ 26 mm)
+            rel = rel * (whole / span)
+            worst = max(abs(v * (whole / span - 1)) for v in vals)
+            warn.append(f"{_side_ko(side)} 치수가 서로 맞지 않아요: 나눠 적은 치수를 더하면 {_mm(span)}인데 전체는 {_mm(whole)}이에요. "
+                        f"전체 치수에 맞추고 차이 {_mm(abs(whole - span))}는 칸 길이에 비례해 나눴어요 (가장 많이 바뀐 칸 {_mm(worst)})")
+            offset = ends[0].mm - rel[0]
+        if offset is not None:
+            pass
+        elif knots:
             shared = [(abs(k.px - t), k.mm - rel[j]) for j, t in enumerate(ticks) for k in knots if abs(k.px - t) <= SHARE_PX]
             if shared:
                 # 겹치는 눈금 여럿이 말하는 자리 중 가장 많이 맞는 것 (70 mm 떨어진 다른 보조선 하나에 끌려가지 않게).

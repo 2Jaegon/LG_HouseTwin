@@ -7,7 +7,7 @@
 import pytest
 
 from worker.plan_pixels import PxWall
-from worker.plan_vector import Knot, _Axis, along_wall, wall_lines
+from worker.plan_vector import Knot, _Axis, _axis, along_wall, wall_lines
 
 BOX = (53.5, 57.5, 538.0, 443.5)  # 집 테두리 px (왼쪽, 위, 오른쪽, 아래)
 
@@ -69,3 +69,17 @@ def test_walls_between_two_dimensioned_walls_keep_their_drawn_share_of_the_gap()
     assert pos[0] == 0 and pos[2] == 5000 and pos[3] == 10970
     assert pos[1] == pytest.approx(5000 * (128.0 - 53.5) / (177.0 - 53.5), abs=1)
     assert ax.free(128.0, near_lo=True) == pytest.approx(pos[1], abs=1)  # 벽 끝·기호도 같은 줄자를 쓴다
+def test_parts_that_do_not_add_up_to_the_total_are_spread_in_proportion():
+    # 오른쪽 줄: 나눠 적은 합 15,200, 전체 15,290. 한 칸(첫 칸 800 → 890)에 몰지 않고 칸 길이에 비례해 나눈다
+    parts = [800, 3530, 2300, 2350, 4420, 1800]
+    ticks = [59.5, 76.5, 168.5, 221.5, 279.0, 387.0, 428.5]
+    warn = []
+    knots = _axis([("right", [59.5, 428.5], [15290.0]), ("right", ticks, [float(v) for v in parts])], warn)
+    got = [k.mm - knots[0].mm for k in knots]
+    k = 15290 / 15200
+    want = [0.0]
+    for v in parts:
+        want.append(want[-1] + v * k)
+    assert got == pytest.approx(want, abs=0.5)
+    assert max(abs((b - a) - v) for a, b, v in zip(got, got[1:], parts)) < 30  # 칸마다 30 mm 안
+    assert len(warn) == 1 and "15,200" in warn[0] and "15,290" in warn[0] and "비례" in warn[0]
