@@ -237,3 +237,25 @@ test("현관 앞이 벽으로 막혔고 보이는 안쪽 문도 없으면 집 �
   const to = [4 - entry.pos[0], 2 - entry.pos[1]], cos = (f[0] * to[0] + f[1] * to[1]) / Math.hypot(...to);
   assert.ok(cos > 0.99, `집 가운데(4, 2) 쪽을 보지 않는다: cos ${cos.toFixed(2)}`);
 });
+
+// 2026-12-08: 우리 집 전실 미닫이(d5) 앞은 현관 중문 열린 문짝이 절반을 가려 0.66 m만 남는다.
+// 몸(지름 0.5 m)은 지나가는데, 몸 중심이 설 수 있는 띠가 0.14 ~ 0.16 m라 0.15 m 칸 가운데가 하나도 그 안에 들지 않으면
+// 길이 없다고 했다 (침실 둘과 전실이 집에서 끊겼다). 문이 놓인 자리가 조금씩 달라도 길이 나와야 한다
+test("몸이 겨우 지나가는 좁은 문도 칸 자리와 상관없이 길을 찾는다", () => {
+  for (let k = 0; k < 6; k++) {
+    const off = 1.2 + k * 0.025;
+    const room = {
+      walls: [
+        { wall_id: "w1", start: [0, 0], end: [6, 0], thickness_m: 0.2 }, { wall_id: "w2", start: [6, 0], end: [6, 3], thickness_m: 0.2 },
+        { wall_id: "w3", start: [6, 3], end: [0, 3], thickness_m: 0.2 }, { wall_id: "w4", start: [0, 3], end: [0, 0], thickness_m: 0.2 },
+        { wall_id: "w5", start: [3, 0], end: [3, 3], thickness_m: 0.2 },
+      ],
+      openings: [{ opening_id: "g1", type: "opening", wall_id: "w5", offset_m: off, width_m: 0.65 }], objects: [],
+    };
+    const world = buildWorld(room, [], []);
+    assert.equal(isBlocked([3, off + 0.325], world), false, "문 한가운데는 설 수 있다");
+    const path = findPath([1.5, 1.5], [4.5, 1.5], world);
+    assert.ok(path, `문 시작 ${off.toFixed(3)} m`);
+    assert.ok(path.some((p) => Math.abs(p[0] - 3) < 0.15 && p[1] > off && p[1] < off + 0.65), "문 자리를 지난다");
+  }
+});

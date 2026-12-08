@@ -99,6 +99,9 @@ export function flipHang(h, what) {
 
 /** 미닫이문: 도면에 열리는 호 없이 문짝만 그린 문 (room.json operation). 문짝이 벽 줄 안에서 옆으로 비켜나 방으로 열리는 자리가 없다 */
 export const isSliding = (o) => o?.operation === "sliding";
+/** 미닫이 문짝 한 장이 비켜나는 길이: 바라는 만큼(want), 그러나 그쪽(side = 벽 "start"·"end")에 남은 벽(glb.py slide_room)까지만.
+ *  옆 벽보다 더 가면 문짝이 벽 끝을 지나 옆 벽 밖으로 나온다. 옆 벽 길이를 모르는 예전 집은 바라는 만큼 */
+export const slideReach = (o, side, want) => Math.min(want, o?.slide_room?.[side === "end" ? 1 : 0] ?? want);
 export const SLIDE_LAP_M = 0.04, SLIDE_TRACK_M = 0.02; // 닫힌 두 장이 가운데에서 겹치는 길이, 벽 가운데 줄에서 레일까지
 
 /** 닫힌 미닫이 문짝 두 장 (평면 좌표 선분 [[시작, 끝], [시작, 끝]]). 문 양 끝에서 가운데를 조금 넘어 서로 겹치고,
@@ -186,10 +189,12 @@ function insidePoly([x, y], poly) {
   return c;
 }
 
-const segDist = ([px, py], [ax, ay], [bx, by]) => {
-  const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy || 1e-9;
-  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L));
-  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+/** 벽(a → b, 두께 t)은 상자다: 옆면은 중심선에서 t/2, 끝은 a·b에서 끝난다 (문틀 면. 끝을 둥글게 치면 두꺼운 벽일수록 문이 좁아진다).
+ *  점에서 벽 상자까지: [끝을 지나친 거리(벽 줄 방향, 부호 있음), 옆면까지 거리(벽 안이면 0), 중심선에서 옆으로(부호 있음), 벽 방향] */
+const wallGap = ([px, py], w) => {
+  const dx = w.b[0] - w.a[0], dy = w.b[1] - w.a[1], L = Math.hypot(dx, dy) || 1e-9, ux = dx / L, uy = dy / L;
+  const u = (px - w.a[0]) * ux + (py - w.a[1]) * uy, v = -(px - w.a[0]) * uy + (py - w.a[1]) * ux;
+  return [u < 0 ? u : Math.max(0, u - L), Math.max(0, Math.abs(v) - w.t / 2), v, [ux, uy]];
 };
 
 /** 상자 가장자리까지 거리 (안이면 0) */
@@ -206,7 +211,7 @@ export function isBlocked(p, world, r = RADIUS, minH = 0) {
   const [x0, y0, x1, y1] = world.bounds;
   if (p[0] < x0 || p[0] > x1 || p[1] < y0 || p[1] > y1) return true;
   if (world.poly && !insidePoly(p, world.poly) && !(world.floors || []).some((r) => insidePoly(p, r))) return true;
-  for (const w of world.walls) if (segDist(p, w.a, w.b) < w.t / 2 + r) return true;
+  for (const w of world.walls) { const [past, side] = wallGap(p, w); if (Math.hypot(past, side) < r) return true; }
   for (const b of world.boxes) if ((b.h ?? Infinity) >= minH && boxDist(p, b) < r) return true;
   return false;
 }
@@ -229,9 +234,13 @@ function pushOut(p, world) {
   for (let k = 0; k < 4; k++) {
     let moved = false;
     for (const w of world.walls) {
-      const dx = w.b[0] - w.a[0], dy = w.b[1] - w.a[1], L = dx * dx + dy * dy || 1e-9;
-      const t = Math.max(0, Math.min(1, ((x - w.a[0]) * dx + (y - w.a[1]) * dy) / L));
-      const nx = x - (w.a[0] + t * dx), ny = y - (w.a[1] + t * dy), dist = Math.hypot(nx, ny), need = w.t / 2 + RADIUS;
+      const [past, side, v, [ux, uy]] = wallGap([x, y], w), sv = Math.sign(v);
+      let nx, ny, dist, need;
+      if (past) { // 벽 끝(문틀) 너머: 끝 면·모서리에서 몸 반지름
+        nx = past * ux - sv * side * uy; ny = past * uy + sv * side * ux; dist = Math.hypot(past, side); need = RADIUS;
+      } else { // 벽 옆: 중심선에서 두께 반 + 몸 반지름
+        nx = -v * uy; ny = v * ux; dist = Math.abs(v); need = w.t / 2 + RADIUS;
+      }
       if (dist >= need) continue;
       if (dist < 1e-6) return null;
       x += (nx / dist) * (need - dist + 1e-4); y += (ny / dist) * (need - dist + 1e-4); moved = true;
