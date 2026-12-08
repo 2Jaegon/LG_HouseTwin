@@ -1633,7 +1633,7 @@
       "geometry_group": "dual",
       "finish": {
         "name": "솔리드 베이지",
-        "hex_approx": "#c8c0ad",
+        "hex_approx": "#e6e3df",
         "colorimetry_verified": false
       },
       "water_motion": {
@@ -1677,7 +1677,7 @@
         "WaterHeadPivot"
       ],
       "appearance_verified": false,
-      "source": "Fusion -> Blender -> GLB"
+      "source": "Existing Fusion F3D amended -> STEP reopened -> named OBJ mm parts -> existing Blender m -> GLB Y-up"
     },
     "WU923ANB": {
       "file": "water-purifiers/WU923ANB.glb",

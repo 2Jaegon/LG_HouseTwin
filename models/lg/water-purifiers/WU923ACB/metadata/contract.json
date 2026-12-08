@@ -8,7 +8,7 @@
   "sales": {
     "channel": "consumer_purchase",
     "status": "purchase_ui_and_delivery_dates_observed",
-    "checked_at": "2026-12-07",
+    "checked_at": "2026-12-08",
     "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
     "order_submitted": false,
     "subscription_separate": true,
@@ -76,7 +76,7 @@
   },
   "finish": {
     "name": "솔리드 베이지",
-    "hex_approx": "#c8c0ad",
+    "hex_approx": "#e6e3df",
     "colorimetry_verified": false
   },
   "external_components": {
@@ -186,7 +186,7 @@
     "front": "+Z",
     "origin": "faucet mounting center",
     "lower_node": "LowerAssembly",
-    "source_pipeline": "Fusion -> Blender -> GLB"
+    "source_pipeline": "Existing Fusion F3D amended -> STEP reopened -> named OBJ mm parts -> existing Blender m -> GLB Y-up"
   },
   "unknowns": [
     "배수 요구와 연결점",
@@ -201,8 +201,8 @@
   ],
   "appearance": {
     "score": null,
-    "status": "unverified",
-    "reason": "사진 다각도 대조 미완료. 90점 초과 미주장"
+    "status": "partially_reviewed",
+    "reason": "세척수 출수부 비례·금속 노즐·상부 조작 인쇄 수정. 하부 외관, 후면 및 전체 방향별 채점 미완료."
   },
   "manual": {
     "id": "MFL71729103",
@@ -340,5 +340,17 @@
   ],
   "family": "dual",
   "default_elevation_mm": 850,
-  "model_detail_status": "preview_only"
+  "model_detail_status": "preview_only",
+  "visual_revision_v9": {
+    "changed_parts": [
+      "WashArm",
+      "WashCollar",
+      "WashNozzle",
+      "HeadNozzle"
+    ],
+    "geometry_detail_status": "photo_estimated",
+    "installation_dimensions_changed": false,
+    "control_texture": "embedded",
+    "score": null
+  }
 }

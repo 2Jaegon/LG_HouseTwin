@@ -1,0 +1,40 @@
+{
+  "sku": "WU923ACB",
+  "score": null,
+  "over_90": false,
+  "threshold": "strictly >90 after all required views",
+  "resolved": [
+    "세척수 암 폭 30→44mm, 두께 18→24mm: 사진 비례 추정",
+    "두 금속 노즐 노출 길이 6→10mm: 사진 비례 추정",
+    "상부 조작부 인쇄와 밝은 솔리드 베이지 재질"
+  ],
+  "unresolved": [
+    "세척수 버튼 인쇄·ThinQ 로고",
+    "하부 본체 세부 형상",
+    "회전 피벗·연결부·필수 외장품의 공식 치수",
+    "공식 정면·측면·사선과 동일 자세 전체 채점"
+  ],
+  "sources": [
+    {
+      "url": "https://static.lge.co.kr/kr/images/water-purifiers/md10017839/gallery/medium01.jpg",
+      "scope": "threequarter",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/water-purifiers/md10017839/gallery/medium02.jpg",
+      "scope": "side",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/water-purifiers/md10017839/gallery/medium05.jpg",
+      "scope": "controls",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/water-purifiers/md10017839/gallery/medium06.jpg",
+      "scope": "front",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "installation_claim": false
+}

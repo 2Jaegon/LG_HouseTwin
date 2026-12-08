@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "build_reference": "editor-build-v8.json",
+  "command": "powershell -File tools/water/start_editor_v8.ps1",
+  "pid_observed": 30512,
+  "bound_address": "127.0.0.1",
+  "bound_port": 4195,
+  "url": "http://127.0.0.1:4195/#/c/local-water-qa",
+  "same_pc_connect_ex": 10013,
+  "os_listen_independently_confirmed": false,
+  "browser_error": "net::ERR_CONNECTION_TIMED_OUT",
+  "first_failed_stage": "server connection",
+  "catalog_stage": "not reached",
+  "control_stage": "not reached",
+  "passed_skus": [],
+  "security_bypass": false
+}

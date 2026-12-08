@@ -1,0 +1,13 @@
+{
+  "base": "810453e0",
+  "family_checkpoint": "e1d81043",
+  "date": "2026-12-08",
+  "completed_source_revision_skus": ["WU923ACB"],
+  "native": ["WU923ACB.f3d", "WU923ACB.step", "WU923ACB.blend"],
+  "web": "WU923ACB.glb",
+  "appearance_score": null,
+  "editor_result": "connection timeout before catalog",
+  "next_start_sku": "WD325AS",
+  "remaining": ["30 SKU appearance scoring", "exact rotation pivots and rear connections", "required external accessory dimensions", "actual editor capture and save/reload evidence"],
+  "remote_push": false
+}
