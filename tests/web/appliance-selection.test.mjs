@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applianceSelection, hasConfirmedAppliances, mergeApplianceSeeds, plannedApplianceProfile, applianceSeeds } from '../../apps/web/js/applianceentry.js';
+import * as entry from '../../apps/web/js/applianceentry.js';
 
 const catalog={F:{sku:'F',category:'refrigerator'},D:{sku:'D',category:'dishwasher'},T:{sku:'T',category:'tv'}};
 
@@ -39,4 +40,34 @@ test('모델 선택 저장은 가구원·공간·리모델링 정보를 유지�
 
 test('알 수 없는 가전이나 빈 선택을 일부만 저장하는 대신 거부한다',()=>{
   for(const skus of [[],['F','missing'],Array(13).fill('F')])assert.throws(()=>plannedApplianceProfile({},skus,s=>catalog[s]));
+});
+
+test('모든 편집 진입은 선택이 끝나기 전까지 현재 편집기를 건드리지 않는다',async()=>{
+  assert.equal(typeof entry.createApplianceEntry,'function');
+  for(const start of [{},{run:{rows:{base:[]}}},{wall_id:'w1',rows:{base:[{app:{sku:'T'}}]}}]){
+    let selection={skus:[],confirmed:false},resolve,entered=0,asked=0;
+    const open=entry.createApplianceEntry({getSelection:()=>selection,choose:()=>{asked++;return new Promise(r=>resolve=r);},enter:()=>{entered++;}});
+    const pending=open(start);assert.equal(asked,1);assert.equal(entered,0);
+    selection={skus:['F','F','T'],confirmed:true};resolve(selection.skus);
+    assert.equal(await pending,true);assert.equal(entered,1);
+  }
+});
+
+test('선택 취소와 저장 실패는 편집 진입 없이 종료하고 중복 클릭은 한 번만 처리한다',async()=>{
+  assert.equal(typeof entry.createApplianceEntry,'function');
+  let selection={skus:[],confirmed:false},resolve,entered=0,asked=0;
+  const open=entry.createApplianceEntry({getSelection:()=>selection,choose:()=>{asked++;return new Promise(r=>resolve=r);},enter:()=>entered++});
+  const a=open(),b=open();assert.equal(asked,1);resolve(null);
+  assert.equal(await a,false);assert.equal(await b,false);assert.equal(entered,0);
+  const failure=entry.createApplianceEntry({getSelection:()=>selection,choose:async()=>['F'],enter:()=>entered++});
+  assert.equal(await failure(),false);assert.equal(entered,0,'저장 후 확정 상태가 아니면 진입하지 않는다');
+});
+
+test('확정한 제품의 기존 세트는 바로 열고 새 제품 상세에서는 추가 모델을 먼저 확인한다',async()=>{
+  assert.equal(typeof entry.createApplianceEntry,'function');
+  let selection={skus:['F','F'],confirmed:true},asked=0,entered=0,seed;
+  const open=entry.createApplianceEntry({getSelection:()=>selection,choose:async initial=>{asked++;seed=initial.skus;selection={skus:seed,confirmed:true};return seed;},enter:()=>entered++});
+  assert.equal(await open({rows:{base:[{app:{sku:'F'}}]}}),true);assert.equal(asked,0);
+  assert.equal(await open({rows:{base:[{app:{sku:'T'}}]}}),true);
+  assert.deepEqual(seed,['F','F','T']);assert.equal(asked,1);assert.equal(entered,2);
 });
