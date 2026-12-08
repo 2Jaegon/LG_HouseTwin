@@ -1,5 +1,8 @@
 """사진 부재는 설계한 영역/벽에 속한다. 활성 보고와 보존 부재를 구분한다."""
 from copy import deepcopy
+import math
+
+import pytest
 
 
 def part(name,wall=None):
@@ -127,3 +130,34 @@ def test_legacy_wall_interval_missing_is_removed_conservatively():
     assembly={"reference_design":design(None,parts=[part("unknown_interval","w1"),part("floor")])}
     replace(assembly,{"scope":"wall","walls":[{"wall_id":"w1"}],"wall_range_mm":[500,1000]})
     assert [p["name"] for p in assembly["reference_design"]["parts"]]==["floor"]
+
+
+@pytest.mark.parametrize("yaw",[0,math.pi/2,.37])
+def test_partial_overlap_clips_box_parts_to_both_remaining_wall_intervals(yaw):
+    old=ranged_part("wide_strip",[0,1000])
+    old.update(center=[2,1.4,3],size=[1,.008,.012],yaw=yaw,color="#fff0ce",material={"emissive":"#ffe8bb"})
+    old["extras"]["proposal"]=True
+    original=deepcopy(old)
+    assembly={"reference_design":design("a",parts=[old])}
+    replace(assembly,{"scope":"wall","walls":[{"wall_id":"w1"}],"wall_range_mm":[200,800]})
+    kept=assembly["reference_design"]["parts"]
+    assert len(kept)==2
+    for actual,span,shift in zip(kept,([0,200],[800,1000]),(-.4,.4)):
+        assert actual["extras"]["wall_range_mm"]==span
+        assert actual["size"]==pytest.approx([.2,.008,.012])
+        assert actual["center"]==pytest.approx([2+math.cos(yaw)*shift,1.4,3+math.sin(yaw)*shift])
+        assert actual["yaw"]==yaw and actual["color"]==original["color"]
+        assert actual["material"]==original["material"] and actual["extras"]["proposal"] is True
+    assert kept[0]["name"]!=kept[1]["name"]
+    assert not assembly["reference_design"]["report"]["furniture"]
+
+
+@pytest.mark.parametrize("selected,wanted,center_x",[([0,400],[400,1000],2.2),([600,1000],[0,600],1.8)])
+def test_partial_overlap_clips_one_remaining_side(selected,wanted,center_x):
+    old=ranged_part("tile",[0,1000]);old.update(center=[2,1,3],size=[1,.2,.006],yaw=0)
+    assembly={"reference_design":design("a",parts=[old])}
+    replace(assembly,{"scope":"wall","walls":[{"wall_id":"w1"}],"wall_range_mm":selected})
+    kept=assembly["reference_design"]["parts"]
+    assert len(kept)==1 and kept[0]["extras"]["wall_range_mm"]==wanted
+    assert kept[0]["center"]==pytest.approx([center_x,1,3])
+    assert kept[0]["size"]==pytest.approx([(wanted[1]-wanted[0])/1000,.2,.006])
