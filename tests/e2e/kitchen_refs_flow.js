@@ -1,5 +1,6 @@
 // 주방 레퍼런스 편집기 점검 (docs/builtin-layout/kitchen-photo-refs-2026-12-08.plan.md 작업 10).
 // 실제 편집기 화면을 누르고, 값은 API로 확인한다. 스크린샷은 두 번째 인자 폴더에.
+// 레퍼런스는 맞춤가구 설계 창의 '사진 스타일 참고'에서 고른다 (2026-12-08 jaegon 병합 뒤. 주방 탭 추천 조합 패널은 빠졌다).
 //   1. 폭 2곳: 중간(3.8 m)·넓은(6.0 m) 집에 K1 미리보기 → 적용. 가전 장 폭은 같고 수납장·틈막이판만 다르다
 //   2. 벽 한 면: 같은 집에서 벽 하나만 다시 적용 → 다른 벽 장 위치 그대로
 //   3. 간섭: 문 앞·창 앞을 막는 장 없음, 창 벽만으로는 안 맞는다는 이유, 섬 배치안(고른 카드만 적용), 수납형 아일랜드의 '서랍을 연 통로'
@@ -76,22 +77,33 @@ const check = (name, ok, info = "") => {
     await page.goto(`${BASE}/#/c/${pid}?t=${tok[pid]}`);
     await page.reload();
     await page.waitForSelector("#libTabs", { state: "attached", timeout: 60000 });
-    await wait(3000);
-    await page.$eval('#libTabs [data-tab="kitchen"]', (b) => b.click());
-    await page.waitForSelector(".hc-refs [data-ref]", { timeout: 60000 }).catch(() => {});
-    await wait(800);
+    await page.locator("[data-run-new]:visible:not([disabled])").first().waitFor({ timeout: 60000 }).catch(() => {});
+    await wait(1500);
   };
-  // 우리 집 추천 조합의 사진 스타일 카드 → 3D 미리보기 → 이 레퍼런스로 적용 (화면 버튼)
+  // 맞춤가구 설계 창: 주방 전체 → 주방 영역 → '사진 스타일 참고'를 펼친다 (주방 탭 추천 조합 패널은 jaegon에서 빠졌다)
+  const openDesign = async () => {
+    await page.locator("[data-run-new]:visible:not([disabled])").first().click();
+    await page.locator('#runEd [data-pf-scope="kitchen"]').click();
+    await page.locator("#runEd [data-pf-zone]").first().click();
+    await page.waitForFunction(() => document.querySelectorAll("#runEd [data-rg-select]").length > 2, null, { timeout: 60000 }).catch(() => {});
+    await page.$eval('#runEd [data-panel-section="reference"]', (d) => { if (d.tagName === "DETAILS") d.open = true; }).catch(() => {});
+  };
+  const resultText = () => page.$eval('#runEd [data-panel-section="results"]', (e) => e.innerText.replace(/\s+/g, " ")).catch(() => "");
+  // 사진 스타일 카드 → 배치안 보기 → 첫 배치안 3D 미리보기 → 이 배치안 적용 (화면 버튼). 레퍼런스 마감 조합도 함께 입힌다
   const applyRef = async (id) => {
-    await page.$eval(`.hc-refs [data-ref="${id}"]`, (b) => b.click());
-    const ready = await Promise.race([
-      page.waitForSelector("[data-ref-apply]", { timeout: 180000 }).then(() => "preview").catch(() => null),
-      until(async () => (await toast()) && !(await page.$(".hc-refs [data-ref-cancel]")) ? "toast" : null, 180000),
-    ]);
-    if (ready !== "preview") return { ok: false, toast: await toast() };
+    await openDesign();
+    await page.$eval(`#runEd [data-rg-select="${id}"]`, (b) => b.click());
+    await wait(1000);
+    await page.$eval("#runEd [data-pf-run]", (b) => b.click());
+    await page.waitForFunction(() => { const b = document.querySelector("#runEd [data-pf-run]"); return b && !/만드는 중/.test(b.textContent); }, null, { timeout: 180000 }).catch(() => {});
+    const card = await page.$("#runEd [data-pf-card]");
+    if (!card) return { ok: false, toast: await resultText() };
+    await card.click();
+    const ap = await page.waitForSelector("#runEd [data-pf-apply]", { timeout: 180000 }).catch(() => null);
+    if (!ap) return { ok: false, toast: await resultText() };
     await shot(`preview_${id}.png`);
-    await page.$eval("[data-ref-apply]", (b) => b.click());
-    await page.waitForFunction(() => !document.querySelector("[data-ref-apply]"), null, { timeout: 180000 }).catch(() => {});
+    await ap.click();
+    await page.waitForSelector("#runEd[hidden]", { state: "attached", timeout: 180000 }).catch(() => {});
     await wait(1500);
     return { ok: true, toast: await toast() };
   };
@@ -105,12 +117,15 @@ const check = (name, ok, info = "") => {
 
   // ---- 1. 폭 2곳 ----
   await open(H.wide);
-  const cards = await page.$$eval(".hc-refs [data-rg-select]", (els) => els.map((e) => e.dataset.rgSelect).filter(Boolean));
-  const badges = await page.$$eval(".hc-refs .rg-badge", (els) => els.length);
+  await openDesign();
+  const cards = await page.$$eval("#runEd [data-rg-select]", (els) => els.map((e) => e.dataset.rgSelect).filter(Boolean));
+  const badges = await page.$$eval("#runEd .rg-badge", (els) => els.length);
   check("갤러리: 주방 레퍼런스 10개, 대표 2개(K1·K7)가 맨 앞", cards.filter((c) => c.startsWith("ref_k")).length === 10 && cards[0] === K1 && cards[1] === K7 && badges === 2, cards.slice(0, 3).join(","));
   const imgs = await page.evaluate(async (ids) => Promise.all(ids.map(async (id) => { const r = await fetch(`/img/kitchen-references/${id}.webp`); return r.ok && (r.headers.get("content-type") || "").includes("webp"); })), cards.filter((c) => c.startsWith("ref_k")));
   check("갤러리 썸네일 10장이 모두 열린다 (우리 렌더 WebP)", imgs.length === 10 && imgs.every(Boolean));
   await shot("01_gallery.png");
+  await page.$eval("#reCancel", (b) => b.click()).catch(() => {});
+  await page.waitForSelector("#runEd[hidden]", { state: "attached", timeout: 60000 }).catch(() => {});
   const rW = await applyRef(K1);
   const aW = await asmOf(H.wide);
   check("넓은 집: K1 미리보기 → 적용, 마감 조합이 K1", rW.ok && aW?.palette_id === P1, rW.toast);
