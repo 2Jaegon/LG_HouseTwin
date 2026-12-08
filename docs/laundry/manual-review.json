@@ -1,0 +1,34 @@
+{
+  "verified_current_exact_support": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER"
+  ],
+  "shared_manual_variant_pending": [],
+  "inspected_pages": {
+    "FX25GAR": [
+      47,
+      51
+    ],
+    "FX25EAR": [
+      47,
+      51
+    ],
+    "RD20ENER": [
+      38,
+      40
+    ]
+  },
+  "manufacturer_tolerance_available": false,
+  "stacked_installed_height_available": false,
+  "exact_motion_available": false,
+  "conflicts": [
+    {
+      "item": "RD20ENER rear clearance",
+      "guide_generic_mm": 50,
+      "exact_manual_mm": 100,
+      "used_mm": 100,
+      "scope": "wall clearance; manual p38 exact support link"
+    }
+  ]
+}

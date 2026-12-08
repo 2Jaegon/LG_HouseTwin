@@ -1,0 +1,127 @@
+{
+  "sku": "WL2522EGZUR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/01.jpg",
+      "sha256": "88a0a7e61466a8b5031d113ff0d752629625da5d3e0db8971f8b07efb9b57c16"
+    },
+    {
+      "file": "models/lg/laundry/WL2522EGZUR/qa/closed-front.png",
+      "sha256": "daffec3f6c96622d31c0f6f655a4f5b2c438357607a3690050393fe9521ecc03"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/03.jpg",
+      "sha256": "9f48ba8099a893f1b587fa2e2b616726eec00b2b217d4e88ec261ca30ca4381a"
+    },
+    {
+      "file": "models/lg/laundry/WL2522EGZUR/qa/closed-threequarter.png",
+      "sha256": "dc03545fefed1f029ade142f26b2654d1dc3321d89edf2cbe3f4b8e62b6e7526"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/09.jpg",
+      "sha256": "05dfc96d3f8f5f6fdd3a56663a8c0ba1ab3e9e0159826089b35bfc3ec4c4cecd"
+    },
+    {
+      "file": "models/lg/laundry/WL2522EGZUR/qa/closed-side.png",
+      "sha256": "324b82797f7ef606061027a9452dd564f2220da6e33876cbda6e6fa96b807611"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/08.jpg",
+      "sha256": "eeeae87409cebe26947260a82eea4dd677ca538a589d54cea29ad1f07bac98e1"
+    },
+    {
+      "file": "models/lg/laundry/WL2522EGZUR/qa/open-front.png",
+      "sha256": "28f6e3f7fdbbf834d7f902a6cdda1600d1717872510d84714a54010f3bb3cc81"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/12.jpg",
+      "sha256": "162daf50de45e0c7c43406a790bfaee7bbae7eacab935f67924c706ddac53a2e"
+    },
+    {
+      "file": "models/lg/laundry/WL2522EGZUR/qa/control-detail.png",
+      "sha256": "5a281538851418ca8e17a37af16687cb9bbe42835aae1f1699c442492da798a6"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/08.jpg",
+      "sha256": "eeeae87409cebe26947260a82eea4dd677ca538a589d54cea29ad1f07bac98e1"
+    },
+    {
+      "file": "models/lg/laundry/WL2522EGZUR/qa/drum-detail.png",
+      "sha256": "484e265a66877537fa5f32fd74b53ef900a8910cc600c99906910ddec3009e52"
+    },
+    {
+      "file": "models/lg/laundry/WL2522EGZUR/qa/washer-drum-detail.png",
+      "sha256": "484e265a66877537fa5f32fd74b53ef900a8910cc600c99906910ddec3009e52"
+    },
+    {
+      "file": "models/lg/laundry/WL2522EGZUR/qa/dryer-drum-detail.png",
+      "sha256": "4d064f089573dd163ddf44a66428f67def32021f42300a732201714acdfc1526"
+    },
+    {
+      "file": "models/lg/laundry/WL2522EGZUR/qa/washer-only-open.png",
+      "sha256": "60e28709ab635a0dd8800b53b6000bdf803b9640eee862a854da715d3db234f6"
+    },
+    {
+      "file": "models/lg/laundry/WL2522EGZUR/qa/dryer-only-open.png",
+      "sha256": "0773f408261789bf6697ea62bcbea21931846e90e44ec1bd6e70c0baa32f6684"
+    },
+    {
+      "file": "models/lg/laundry/WL2522EGZUR/qa/mid-threequarter.png",
+      "sha256": "5d36eec4c0e46136e53d4d2f6b2d7fd60417aeaa437d4e18191bab2e1eaff168"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-11/visual/WL2522EGZUR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "a15e232d5c8798725c72cd26f103c1a04e0c8496ee434882757ca3c8ed5c32a8",
+    "interactive": "c05ee57295a11b2e4f55b8b240931c0098f95630e8115e8343ae981f99731a1b",
+    "open": "0f22db799c68e61c6f92b22a4e4b48dc3814c91fa474ad24f370a0ce55dc221e"
+  },
+  "scored": false,
+  "two_interior_crop_provenance": [
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/08.jpg",
+      "source_sha256": "eeeae87409cebe26947260a82eea4dd677ca538a589d54cea29ad1f07bac98e1",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        0,
+        1000,
+        510
+      ],
+      "content_bbox_within_crop_px": [
+        212,
+        92,
+        650,
+        510
+      ],
+      "door_channel": "dryer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    },
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/08.jpg",
+      "source_sha256": "eeeae87409cebe26947260a82eea4dd677ca538a589d54cea29ad1f07bac98e1",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        490,
+        1000,
+        1000
+      ],
+      "content_bbox_within_crop_px": [
+        195,
+        0,
+        649,
+        424
+      ],
+      "door_channel": "washer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    }
+  ],
+  "two_interiors_comparison": "docs/laundry/expansion-60/batch-11/visual/WL2522EGZUR-two-interiors.jpg"
+}

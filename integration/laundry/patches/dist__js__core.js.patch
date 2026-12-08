@@ -1,0 +1,11 @@
+--- a/dist/js/core.js
++++ b/dist/js/core.js
+@@ -5,7 +5,7 @@
+ export const PURPOSE = { kitchen: "주방", living: "거실", bedroom: "침실", utility: "다용도실", other: "기타" };
+ export const CATEGORY = {
+   refrigerator: "냉장고", kimchi_refrigerator: "김치냉장고", dishwasher: "식기세척기", oven: "오븐",
+-  cooktop: "쿡탑", water_purifier: "정수기", air_conditioner: "에어컨", styler: "의류관리기", washer: "세탁기",
++  cooktop: "쿡탑", water_purifier: "정수기", air_conditioner: "에어컨", styler: "의류관리기", washer: "세탁기", dryer:"건조기", wash_tower:"워시타워",
+ };
+ export const DIM = { width: "폭", height: "높이", depth: "깊이" };
+ export const OBJ = { chair: "의자", table: "테이블", storage: "수납장", sofa: "소파", bed: "침대", refrigerator: "냉장고", stove: "레인지",

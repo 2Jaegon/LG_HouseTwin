@@ -1,0 +1,27 @@
+{
+  "sku": "MZ3217BGS",
+  "revision": 2,
+  "source_sha256": "ea7736ef2e035c5fb4441df09c53061ccdfed89791f795e24f4f3d30729970aa",
+  "glb_sha256": "5e1c5a2c6dcc2d2db8a17fa00b2be313e9648e3a612cd5999c984529ad649e8c",
+  "features": [
+    "rounded pressed cavity",
+    "model-family accessory configuration",
+    "rolled rim and supports",
+    "perforated fan guard",
+    "roof heater grid",
+    "layered inner door/choke/gasket",
+    "latches/pads/fasteners",
+    "registered controls",
+    "corrected photo reflectance",
+    "studio matched comparison"
+  ],
+  "cavity_visual_mm": [
+    452,
+    264,
+    367
+  ],
+  "cavity_detail_position_basis": "photo/manual reconstruction; not installation or mechanism measurements",
+  "official_mechanism_fields_changed": false,
+  "comparison_pose_deg": 48,
+  "comparison_pose_is_official": false
+}

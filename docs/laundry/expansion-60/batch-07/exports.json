@@ -1,0 +1,81 @@
+{
+  "source_blend_sha256": "ec0740ca6fdaa5cf3fe1499058d2920f41a2e73ef2ad57d62aca383725d16204",
+  "source_blend_sha256_by_path": {
+    "models/lg/laundry/groups/LD-RH10-600-660-r6/source/LD-RH10-600-660-r6.blend": "ec0740ca6fdaa5cf3fe1499058d2920f41a2e73ef2ad57d62aca383725d16204"
+  },
+  "source_unchanged": true,
+  "shared_existing_geometry": "LD-RH10-600-660-r6",
+  "used_geometry_groups": [
+    "LD-RH10-600-660-r6"
+  ],
+  "new_unique_shapes": 1,
+  "new_from_scratch_exterior_families": 1,
+  "prior_native_families_reused": 0,
+  "color_cad_clones": 0,
+  "exports": [
+    {
+      "sku": "RH10VTA",
+      "state": "interactive",
+      "file": "models/lg/laundry/RH10VTA/web/RH10VTA-interactive.glb",
+      "sha256": "9b8d37ba54e8791269034151db67ba2464b9ad262f98f3f38ebd25ea4893bf3a",
+      "bytes": 1751276
+    },
+    {
+      "sku": "RH10VTA",
+      "state": "closed",
+      "file": "models/lg/laundry/RH10VTA/web/RH10VTA-closed.glb",
+      "sha256": "2bb203a22dbb02007526067a6d954850d754621252f720bbbb403eac0020ae08",
+      "bytes": 1750200
+    },
+    {
+      "sku": "RH10VTA",
+      "state": "open",
+      "file": "models/lg/laundry/RH10VTA/web/RH10VTA-open.glb",
+      "sha256": "2842ec9bc50a4d122c6876af02a17ed16c936dad0d9a4a66425e450e919dbef0",
+      "bytes": 1750256
+    },
+    {
+      "sku": "RH10WTW",
+      "state": "interactive",
+      "file": "models/lg/laundry/RH10WTW/web/RH10WTW-interactive.glb",
+      "sha256": "c5a5f4add3506032d0df093ba2479942c8d8ae6db0a4cf00aba601fff81c0035",
+      "bytes": 1751288
+    },
+    {
+      "sku": "RH10WTW",
+      "state": "closed",
+      "file": "models/lg/laundry/RH10WTW/web/RH10WTW-closed.glb",
+      "sha256": "90deebe725f3fc735c0ecb3fc595ff1bc9a475e72d3c116a1bb8835bb7c5083b",
+      "bytes": 1750212
+    },
+    {
+      "sku": "RH10WTW",
+      "state": "open",
+      "file": "models/lg/laundry/RH10WTW/web/RH10WTW-open.glb",
+      "sha256": "41cd82064932f821f4a801b156cacb3d6d77302baedee65ecfc0872eb93ed0a7",
+      "bytes": 1750268
+    },
+    {
+      "sku": "RH10WTA",
+      "state": "interactive",
+      "file": "models/lg/laundry/RH10WTA/web/RH10WTA-interactive.glb",
+      "sha256": "32699d6760981eb8c6c2d37303bea02ef539b81591fc69c10b20fe759a3f067d",
+      "bytes": 1751292
+    },
+    {
+      "sku": "RH10WTA",
+      "state": "closed",
+      "file": "models/lg/laundry/RH10WTA/web/RH10WTA-closed.glb",
+      "sha256": "7882bcbf019f9388149e85e954bedc8c2654cbf4d64baf5b4604dc0a92bfe44d",
+      "bytes": 1750216
+    },
+    {
+      "sku": "RH10WTA",
+      "state": "open",
+      "file": "models/lg/laundry/RH10WTA/web/RH10WTA-open.glb",
+      "sha256": "833cec17af6fda5ac6af6a3d3a07f58886d8968d9e21574d16987874b9d9520e",
+      "bytes": 1750272
+    }
+  ],
+  "appearance_approved": false
+}

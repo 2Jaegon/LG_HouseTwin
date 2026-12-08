@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-03",
+  "revision": "r2",
+  "branch": "laundry/phase1-20261203",
+  "status": "appearance_and_isolated_editor_verified_installation_pending",
+  "unit_asset_skus": 3,
+  "unique_visual_geometry_groups": 2,
+  "existing_geometry_revised": 2,
+  "new_geometry_groups_from_scratch": 0,
+  "official_initial_pairs": 5,
+  "official_guide_example_pairs": 1,
+  "actual_editor_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER"
+  ],
+  "appearance_approved_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER"
+  ],
+  "appearance_scores": [
+    {
+      "sku": "FX25GAR",
+      "closed": 90.0,
+      "open": 90.0
+    },
+    {
+      "sku": "FX25EAR",
+      "closed": 90.0,
+      "open": 90.0
+    },
+    {
+      "sku": "RD20ENER",
+      "closed": 90.0,
+      "open": 90.0
+    }
+  ],
+  "appearance_approval_scope": "fixed-rubric qualitative photo comparison only; not manufacturer or installation approval",
+  "last_completed_editor_sku": "RD20ENER.AKOR",
+  "last_completed_stage": "r2 all-three closed/open appearance, embedded normal maps and SKU PBR finish; primary/extended editor regression",
+  "model_checkpoint_commit": "1fc5b46cc6b818721ac5e5f366ad6920a0a9cb70",
+  "file_generation_complete": true,
+  "isolated_development_application_verified": true,
+  "original_app_changed": false,
+  "field_installation_verified": false,
+  "exact_mechanical_motion_verified": false,
+  "exact_kit_assembly_dimensions_verified": false,
+  "hownee_ui_verified": false,
+  "production_deployed": false,
+  "merged": false,
+  "pushed": false,
+  "unverified": [
+    "actual pivot/max angle/handle projection/swept volume",
+    "exact kit transforms and installed height/front alignment",
+    "site delivery/power/water/drain/routes/clearances/floor/support/wall fixation/service access"
+  ],
+  "next": "docs/laundry/NEXT.md",
+  "checks": {
+    "기존 자산·규약 보존": "원래 가전 원본·카탈로그·코드 해시 보존. 대상만 적용·복원하며 무관 카탈로그 22개 키 유지",
+    "공식 판매·호환": "r1 정확 SKU 판매 근거와 초기 5개 조합 유지. 이번 외관 수정에서 신규 판매 재검증은 하지 않음",
+    "Fusion·STEP 검수": "2 고유 형상 재열기, 152/50개 바디. 명목 외곽 치수 및 파라미터 기록 수정·복원 확인. 모든 솔리드를 구동하는 설계는 아님",
+    "BLEND·GLB 검수": "내장 리소스를 가진 편집 BLEND 2개와 GLB 9개. 알베도·노멀맵, 투과 유리, 인터랙티브 DoorOpen 클립. 내보낸 GLB를 재가져와 렌더",
+    "실제 편집기 검수": "3 SKU 닫힘·열림, SKU PBR 색과 노멀맵 확인. 대표 배치·문·그룹·복원, SKU 교체와 키트 변경, 경계값, 별도 규칙 표시 fixture 3종",
+    "현장 설치 검수": "보류. 공식 설치값·판정 함수·호환표 유지. 미확인 값으로 적합 판정하지 않음",
+    "외관 검수": [
+      {
+        "sku": "FX25GAR",
+        "closed": 90.0,
+        "open": 90.0
+      },
+      {
+        "sku": "FX25EAR",
+        "closed": 90.0,
+        "open": 90.0
+      },
+      {
+        "sku": "RD20ENER",
+        "closed": 90.0,
+        "open": 90.0
+      }
+    ]
+  }
+}

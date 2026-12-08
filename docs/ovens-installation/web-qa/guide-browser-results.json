@@ -1,0 +1,462 @@
+{
+  "passed": true,
+  "actual_ui": true,
+  "synthetic_fixture": true,
+  "exact_skus": 22,
+  "installation_profiles": 30,
+  "mobile_profile_selection_fits": true,
+  "records": [
+    {
+      "sku": "MLJ39HW",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39hw",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "c7e4639d8303ffcf66a21fba59e87100c4cdea95643a77a380060504810a62a6"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MLJ39KR",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39kr",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "55a57c2bc5b5c96a92fe57c1035c37afdc9e92bd6c2d0464be51460efeb5cb66"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MLJ39PR",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39pr",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "341d55c72afc231c34c0cf102fb5dbb24666562bd29614ecff70cce388ea7054"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MLJ39ER",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39er",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "925e2551b229433b48a94292447b05cf6d540a06ed262f801ec3789df66ffea3"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ewso",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "0588d6372d5706765c95f8548b5bff1e55a473865ee8fc8df9bb8d6d66e8f9f1"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32pwso",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "c6fc2eb1fa35c95d439070fa245c11f906972efa3711ba0d87faa214d32c297e"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MLJ32HWS",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32hws",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "cb2b0ac029453ed0b15f4b4338ec7ccdc164ca8d750d18527add5de0f04611c1"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MLJ32ERS",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "1e11b6ce8d2ccaffff6dcfd8df501f0e41f2931eb4706bcb658329074176a412"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MLJ32HRS",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32hrs",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "1ee3ec2046c1dd499562d15149ed2d1b925e711c59241adeb5752ca6e05ab123"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MLJ32MRS",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32mrs",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "af4b136eb899a1a6375f575d50865d7499f70eaa4ba47b9689d356d21520555b"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MLJ39EWO",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39ewo",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "5b7452e400d2d6ff159af06171df7ef99d1ce6cab9efff32ef797cea9dfdeb99"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MLJ39WW",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39ww",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "168473f7ad195d5b8ccdb21300ee1ed0c9b82a615c71c5d665bee7f85317eaa4"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MLJ39EW",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39ew",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "9a1cb7e2bcbd84619afedf7a692ca5cb99406a1e2ceb85548667e36d6a9bc762"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "ML39BW",
+      "profile_id": "guide:open",
+      "passed": true,
+      "guide_source": {
+        "url": "https://www.lge.co.kr/product/microwaves-and-ovens/ml39bw",
+        "version": "2026-12-03",
+        "page": null,
+        "raw_sha256": "292f9cd4c0438e7a602d57889d639957eeccb23cf9e7ebb2c19767e154c97c7c"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZL94HBT",
+      "profile_id": "guide:upper:oven",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=On1Z8NqUejpJE1LhOdjtQ",
+        "version": "MFL67233147 / Rev.01_090426",
+        "page": "11-12",
+        "raw_sha256": "5612f29318a4501242a270b0b9a88e75eeb22bb4c9252fc291754a4e016576ae"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZL94HBT",
+      "profile_id": "guide:lower:oven",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=On1Z8NqUejpJE1LhOdjtQ",
+        "version": "MFL67233147 / Rev.01_090426",
+        "page": "12-14",
+        "raw_sha256": "5612f29318a4501242a270b0b9a88e75eeb22bb4c9252fc291754a4e016576ae"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZO38EBT",
+      "profile_id": "guide:upper:oven",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+        "version": "MFL67233153 / Rev.07_122925",
+        "page": "11-12",
+        "raw_sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZO38EBT",
+      "profile_id": "guide:lower:oven",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+        "version": "MFL67233153 / Rev.07_122925",
+        "page": "12-14",
+        "raw_sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "profile_id": "guide:upper:oven",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ntQsx11tsR3J4NFUcjaPJg",
+        "version": "MFL67233154 / Rev.08_090426",
+        "page": "11-12",
+        "raw_sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "profile_id": "guide:lower:oven",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ntQsx11tsR3J4NFUcjaPJg",
+        "version": "MFL67233154 / Rev.08_090426",
+        "page": "12-14",
+        "raw_sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "profile_id": "guide:upper:oven",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "version": "MFL67233153 / Rev.06_090525",
+        "page": "11-12",
+        "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "profile_id": "guide:lower:oven",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "version": "MFL67233153 / Rev.06_090525",
+        "page": "12-14",
+        "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZ385EBT1",
+      "profile_id": "guide:upper:oven",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "version": "MFL67233153 / Rev.06_090525",
+        "page": "11-12",
+        "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZ385EBT1",
+      "profile_id": "guide:lower:oven",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "version": "MFL67233153 / Rev.06_090525",
+        "page": "12-14",
+        "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZ3217BGS",
+      "profile_id": "guide:sks:oven_only",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MFlPzNVBwF2IGgXi5SX6ig",
+        "version": "MFL72013903 / Rev.00_090825",
+        "page": "11-12",
+        "raw_sha256": "1004fa7dcaf53c768c137f7752708dbf1a640f7c808aa8148ecc9bdc60552d8a"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZ3217BGS",
+      "profile_id": "guide:sks:with_LZ8811G",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MFlPzNVBwF2IGgXi5SX6ig",
+        "version": "MFL72013903 / Rev.00_090825",
+        "page": "11-12",
+        "raw_sha256": "1004fa7dcaf53c768c137f7752708dbf1a640f7c808aa8148ecc9bdc60552d8a"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZ385EBTAD",
+      "profile_id": "guide:upper:+warmer",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "version": "MFL67233153 Rev.06_090525",
+        "page": "14-15",
+        "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZ385EBTAD",
+      "profile_id": "guide:lower:+warmer",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "version": "MFL67233153 Rev.06_090525",
+        "page": "16-18",
+        "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZ941CLCATD",
+      "profile_id": "guide:upper:+warmer",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TNvcSSBiTz4UVwyVB39hw",
+        "version": "MFL67233154 Rev.08_090426",
+        "page": "14-15",
+        "raw_sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    },
+    {
+      "sku": "MZ941CLCATD",
+      "profile_id": "guide:lower:+warmer",
+      "passed": true,
+      "guide_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TNvcSSBiTz4UVwyVB39hw",
+        "version": "MFL67233154 Rev.08_090426",
+        "page": "16-18",
+        "raw_sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c"
+      },
+      "guide_reserved_space_checked": true,
+      "apply_retains_profile_and_fingerprint": true,
+      "reload_preserves_profile": true,
+      "hownee_same_result": true
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

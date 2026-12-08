@@ -1,0 +1,15 @@
+{
+  "toolHashes": {
+    "browser_expansion_r6.cjs": "04d25ccb1f807d8eddd707536806fb3f11b617d3f04bceaa5534cb94b22202fe",
+    "laundry-controls.js": "01d5d6c56d322d65f63a1b12bb2cafbf28cdc1de78bc5d195cfa3ac9aceb9917",
+    "laundry-field-survey.js": "a4066f5931fe257c0c80aa650f538ae83312432764c6dbefeafeb0e858f0ccb7",
+    "laundry_service.py": "adf7c14bab1a170fd206779a5c05c1fc03c74e25a5b56b67b03427971b754d67",
+    "field_installation.py": "62c02c98643e23b47288477d77d77690967d2eac66de3ea7e4332a7ab81d6e3c"
+  },
+  "contract": "2b2f8c17c98a596b273f21e4e5e44b709a8d1c3e808d4aa34d97996fb161f953",
+  "assets": {
+    "interactive": "79709336063feac0294f5330cacee88e0c456e7e7f182ad6aa0bd8dd9e178f09",
+    "closed": "758ad1527190d3bbbd31bd126a0aa18106510b2ab17fab9d14e96302bb9c77fe",
+    "open": "72ef45498d211910a625dc45b0dae50002a1763fd82dd9cb6b95bc6bc37bfbbc"
+  }
+}

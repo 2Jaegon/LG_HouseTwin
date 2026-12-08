@@ -1,0 +1,69 @@
+{
+  "sku": "RH10VTA",
+  "source_glb_sha256": "9b8d37ba54e8791269034151db67ba2464b9ad262f98f3f38ebd25ea4893bf3a",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3002900183200836,
+      -0.32999998331069946,
+      0.0
+    ],
+    "max": [
+      0.3002900183200836,
+      0.33000001311302185,
+      0.8500000238418579
+    ],
+    "size": [
+      0.6005800366401672,
+      0.6599999964237213,
+      0.8500000238418579
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "bd158ad03cf50f1cc63522f136bb10e17ac323346bcdd5d4821af47cd523d818",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "5be474ea7d12b676f7a82ea86744e27f967acaf016206b4ed6d4ee5c4a60ee10",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "678769e72b0678d5cdadbb900ca71d77d1d0bb32877bccb4531dc29c4d4f654c",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "dbdeaee4e4f4d887d7d6215a61a7c11ec0f9ca02e48c8b771e0f850f19ae0cf8",
+      "preview_angle_deg": 57.5
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "5eaaf8ba86e1697653e655a68839f7da4d50011bb1b0ac76f3b3559059a74ae1",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "0ef3d7db823d08187197190ef44ce6ed2a136038b5899ded03e09c9c7aab436d",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "2be84cb304b7375c194f7630e8e97a1d4cca45e46f8305d7db1dac32d7de8ff8",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "97782aba99be519b7243586b3c02028c8753b92490f2e2a281b47d359c9b1376",
+      "preview_angle_deg": 115
+    }
+  ],
+  "renderer_material_semantics": null,
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

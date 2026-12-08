@@ -1,0 +1,47 @@
+[
+  {
+    "group": "OV01",
+    "shift_mm": 6.5,
+    "official_values_modified": false
+  },
+  {
+    "group": "OV02",
+    "shift_mm": 6.5,
+    "official_values_modified": false
+  },
+  {
+    "group": "OV03",
+    "shift_mm": 6.5,
+    "official_values_modified": false
+  },
+  {
+    "group": "OV04",
+    "shift_mm": 6.5,
+    "official_values_modified": false
+  },
+  {
+    "group": "OV05",
+    "shift_mm": -21,
+    "official_values_modified": false
+  },
+  {
+    "group": "OV06",
+    "shift_mm": -21,
+    "official_values_modified": false
+  },
+  {
+    "group": "OV07",
+    "shift_mm": -21,
+    "official_values_modified": false
+  },
+  {
+    "group": "OV08",
+    "shift_mm": -21,
+    "official_values_modified": false
+  },
+  {
+    "group": "OV09",
+    "shift_mm": -21,
+    "official_values_modified": false
+  }
+]

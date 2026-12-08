@@ -1,0 +1,73 @@
+{
+  "sku": "FG19VNR",
+  "source_glb_sha256": "52525ca4ce0258d9b1b5ede262209260cceedfe0b0a7513f17920c5b2a5876a0",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.35009998083114624,
+      -0.38499999046325684,
+      0.0
+    ],
+    "max": [
+      0.35009998083114624,
+      0.3850000202655792,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7001999616622925,
+      0.7700000107288361,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "4e935e246b6a8dcd6771cb867f1f91daa2994e4fada9803f4df97607eae613a6",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "4af9973ff9ab88060db9b82a32267505bb4ca78fc5f9083d2fca5e937c94c924",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "e47d57ca7ae5176831bc3c5e3151d049d145cdc2aeb6875e4d185e17cd352470",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "069840944cfcace78e7151bdfce39f3ee36063f9bcaa7b0cb4c6732f082c5739",
+      "preview_angle_deg": 57.5
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "c921c8d1856e170131de954d320d2d52bd7667686a549e366ca9df4c03995bdb",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "9d042e98bd4777e2cde26deb0a33e36db7aa0b6bb4faab88f4f80a6a71803884",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "1c4ebfa80ebe0ceec1641a855337cfd2317749937f378daf87064a6ee1bffdde",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "5e976b6ac79999fa421a571fd76f98d71382a89de27b669e055db3f0ebeb8f3d",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-side.png",
+      "sha256": "23be8f9af1af7e70ab166d0d742befcd803c92bcfb4f38c7e64dbc5f9c294059",
+      "preview_angle_deg": 115
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

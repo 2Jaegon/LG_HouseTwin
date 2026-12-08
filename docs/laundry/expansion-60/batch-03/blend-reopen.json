@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "group": "LW-FX25",
+      "file": "models/lg/laundry/groups/LW-FX25/source/LW-FX25-batch03-variants.blend",
+      "sha256": "440990dbb66cbcc1176f3414f1e71e65b226a0dd135a12cfc45150a979310941",
+      "reopened": true,
+      "door_animation": true,
+      "embedded_images": true,
+      "photo_based_side_tracks": 6,
+      "new_fusion_or_step_color_copies": 0
+    }
+  ],
+  "physical_motion_verified": false,
+  "installation_approved": false
+}

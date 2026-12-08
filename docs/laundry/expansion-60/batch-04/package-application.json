@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "delivered_applier_executed": true,
+  "web_zip_sha256": "18f6d14b44c53115eea453d6925d21c342756d815772f1d21fb6ea75874edee1",
+  "prior_baseline": "independent R5 payload5309db3 plus frozen R6 batches01/02/03 ZIPs",
+  "new_skus": [
+    "FG19VNR",
+    "FG19WNR",
+    "FG21GNR",
+    "FG21KNR",
+    "FG21VNR"
+  ],
+  "new_glb_hashes_matched": 15,
+  "prior_glb_bytes_preserved": 66,
+  "existing_index_keys": 43,
+  "all_existing_catalog_keys_preserved": true,
+  "missing_prerequisites_rejected_without_mutation": true,
+  "rollback_restored": true,
+  "actual_browser_validation_is_separate": "editor/results.json",
+  "original_app_or_projects_changed": false
+}

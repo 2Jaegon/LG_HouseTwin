@@ -1,0 +1,127 @@
+{
+  "passed": true,
+  "actual_editor": true,
+  "records": [
+    {
+      "sku": "MLJ39HW",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MZ3217BGS",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MLJ39KR",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MLJ39PR",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MLJ39ER",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MLJ32HWS",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MLJ32ERS",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MLJ32HRS",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MLJ32MRS",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MLJ39EWO",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MLJ39WW",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MLJ39EW",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "ML39BW",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MZO38EBT",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MZ385EBT1",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    },
+    {
+      "sku": "MZL94HBT",
+      "passed": true,
+      "summary_detail_alignment_hownee_same": true,
+      "confirmed_power_failure_no_fit_then_overall_unknown": true
+    }
+  ],
+  "errors": []
+}

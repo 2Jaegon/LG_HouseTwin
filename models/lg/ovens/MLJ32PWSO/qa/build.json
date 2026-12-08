@@ -1,0 +1,30 @@
+{
+  "sku": "MLJ32PWSO",
+  "group": "OV02",
+  "cad_imported": true,
+  "mm_to_m_conversions": 1,
+  "closed_bounds_m_cad_axes": {
+    "size": [
+      0.5270000100135803,
+      0.48000001907348633,
+      0.39400002360343933
+    ]
+  },
+  "official_outer_mm": [
+    527.0,
+    394.0,
+    480.0
+  ],
+  "handle_extra_is_preview": false,
+  "preview_open_deg": 90,
+  "physical_mechanism_confirmed": false,
+  "meshes": 373,
+  "glb_sha256": "6720a6f1bb7db5b0f88ca0a816e92346df6b7c3ef5edb92ec1dd441b906e575f",
+  "nominal_body_size_m_cad_axes": [
+    0.5270000100135803,
+    0.48000001907348633,
+    0.39400002360343933
+  ],
+  "front_datum_repaired": true,
+  "final_evidence": "qa/finalize.json"
+}

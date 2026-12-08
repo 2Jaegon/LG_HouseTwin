@@ -1,0 +1,60 @@
+{
+  "sku": "RH10WTW",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/gallery/01.jpg",
+      "sha256": "ade8711a5901eea16b0f2b35d2a8df1b47094d636a03df6b9e44b2f43fd79a71"
+    },
+    {
+      "file": "models/lg/laundry/RH10WTW/qa/closed-front.png",
+      "sha256": "732360735421966901fe7b85a93da66655ebb9ab76a87bafcb1bc6061a8db9b5"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/gallery/03.jpg",
+      "sha256": "d94655edd9fa7077ba577736385527fd0fd0ef701bb9a7772d450f8759de4614"
+    },
+    {
+      "file": "models/lg/laundry/RH10WTW/qa/closed-threequarter.png",
+      "sha256": "c355c4c1a7f0d884ccacb6137895f711719ffb8bb4ae5419851e60f982f8768a"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/gallery/06.jpg",
+      "sha256": "e2b03c4253906d904b0e11270268d19e665a0543366c53a67955718948ffc93e"
+    },
+    {
+      "file": "models/lg/laundry/RH10WTW/qa/closed-side.png",
+      "sha256": "d6fbaad3784c946e0e181a8be4f37e8df365e2e884c59fc22e9e9d556d1557a8"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/gallery/05.jpg",
+      "sha256": "d820fda62394d0f362d2b1c7c61614dc61b5a59eb54ff7c971b4fecfb051c600"
+    },
+    {
+      "file": "models/lg/laundry/RH10WTW/qa/open-front.png",
+      "sha256": "e9cc399df4f1944908e9c863a057ee24c00759c83e3bc3d139b637d7bf55fa8d"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/gallery/09.jpg",
+      "sha256": "784450e38e84b5bea4f6dcc028f6dcf4e972e99424e6aee8e3161bc9520bc55f"
+    },
+    {
+      "file": "models/lg/laundry/RH10WTW/qa/control-detail.png",
+      "sha256": "8bb7aa11423a257e02ffdcecc49d8f3b3a229c6f820cebcf8cdda142fdbc9353"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/gallery/05.jpg",
+      "sha256": "d820fda62394d0f362d2b1c7c61614dc61b5a59eb54ff7c971b4fecfb051c600"
+    },
+    {
+      "file": "models/lg/laundry/RH10WTW/qa/drum-detail.png",
+      "sha256": "741f7c40d9f1f71ff2028af76a2a228eede10c27015deca021d74b99dbee7236"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-07/visual/RH10WTW-comparison.jpg",
+  "asset_sha256": {
+    "closed": "90deebe725f3fc735c0ecb3fc595ff1bc9a475e72d3c116a1bb8835bb7c5083b",
+    "interactive": "c5a5f4add3506032d0df093ba2479942c8d8ae6db0a4cf00aba601fff81c0035",
+    "open": "41cd82064932f821f4a801b156cacb3d6d77302baedee65ecfc0872eb93ed0a7"
+  },
+  "scored": false
+}

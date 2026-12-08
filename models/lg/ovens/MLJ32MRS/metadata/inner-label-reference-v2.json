@@ -1,0 +1,21 @@
+{
+  "sku": "MLJ32MRS",
+  "source": {
+    "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200827/gallery/medium06.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200827/gallery/medium06.jpg",
+    "file": "models/lg/ovens/MLJ32MRS/references/gallery/07.jpg",
+    "sha256": "8b75d3cbae868ae79f3c353cdf876a4c265d9a8ffb49037ec42a6779501f210f",
+    "bytes": 55074,
+    "checked_at": "2026-12-03",
+    "alt": ""
+  },
+  "crop_fraction": [
+    0.108,
+    0.229,
+    0.892,
+    0.282
+  ],
+  "derived_file": "models/lg/ovens/MLJ32MRS/source/inner-apron-label.jpg",
+  "sha256": "31a7b890ef63d9e58748cd3cbbb3436338cec24c036833aebf789d7578de3968",
+  "use": "visible exact-SKU inner instruction label; no mechanism measurements inferred"
+}

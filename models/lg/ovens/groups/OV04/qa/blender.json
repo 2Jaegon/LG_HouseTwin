@@ -1,0 +1,35 @@
+{
+  "group": "OV04",
+  "records": [
+    {
+      "sku": "ML39BW",
+      "group": "OV04",
+      "cad_imported": true,
+      "mm_to_m_conversions": 1,
+      "closed_bounds_m_cad_axes": {
+        "size": [
+          0.5400000214576721,
+          0.523000031709671,
+          0.32500001788139343
+        ]
+      },
+      "official_outer_mm": [
+        540.0,
+        325.0,
+        523.0
+      ],
+      "handle_extra_is_preview": false,
+      "preview_open_deg": 90,
+      "physical_mechanism_confirmed": false,
+      "meshes": 369,
+      "glb_sha256": "b645e91bbef367737e6d190f28911c11cf3c22c5e788ad397c0daa27cdffffe5",
+      "nominal_body_size_m_cad_axes": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "front_datum_repaired": true,
+      "final_evidence": "qa/finalize.json"
+    }
+  ]
+}

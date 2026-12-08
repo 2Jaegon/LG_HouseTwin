@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "sku": "RD20WSQR",
+  "full_sales_code": "RD20WSQR.AKOR",
+  "name": "LG 트롬 오브제컬렉션 건조기",
+  "category": "dryer",
+  "outer_dimensions_mm": {
+    "width": 700,
+    "height": 990,
+    "depth": 824
+  },
+  "release_month": "2026-10",
+  "official_rank": 3,
+  "commerce": {
+    "sku": "RD20WSQR",
+    "full_sales_code": "RD20WSQR.AKOR",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
+      "sha256": "003ab2020bf390ad4c71c0721bdefe949f43ff67ff54d8e8dc6d4f6e6a0e37c7",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD20WSQR.html",
+      "bytes": 813405,
+      "collected_at_korea": "2026-12-08T03:47:50.929600+09:00"
+    },
+    "release_month": "2026-10",
+    "official_rank": 3,
+    "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
+    "sale_status": {
+      "code": "ACTIVE",
+      "name": "판매중",
+      "statusMessage": ""
+    },
+    "button_evidence": {
+      "areaVisibility": {
+        "floatingTabBarVisible": true,
+        "actionSheetVisible": true,
+        "statusMessage": "$undefined"
+      },
+      "areaConditions": {
+        "mixProductFlag": "N",
+        "rentalOnlyFlag": "N",
+        "displaySmartHomeBuybtn": "Y",
+        "kioskMode": false
+      },
+      "obsBtnRule": "enable",
+      "buttonDisplayType": "PURCHASE",
+      "restockDispFlag": "Y",
+      "consultReserveFlag": "N",
+      "consultReserveUrl": "$undefined",
+      "subsConsultReserveFlag": "N",
+      "subsConsultReserveUrl": "$undefined",
+      "subsInstantConsultFlag": "N",
+      "subsInstantConsultOpenType": "A",
+      "wishListFlag": "Y",
+      "priceBuyDisplayYn": "Y",
+      "compareDisplayYn": "Y",
+      "cartDisplayYn": "Y",
+      "installType": "A",
+      "deliveryType": "H",
+      "directPurchaseYn": "Y",
+      "storeFinderUrl": "/bestshop/store-finder",
+      "termsAgreementRequiredYn": "N",
+      "storeConsultation": {
+        "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908836",
+        "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908836",
+        "newWindow": false
+      },
+      "storeVisitReserveYn": "Y"
+    },
+    "new_purchase_eligible": true,
+    "model_ready": true,
+    "purchase_catalog_visible": true,
+    "review_only": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
+  },
+  "finish": {
+    "name": "릴리 화이트",
+    "hex_approx": "#efefeb",
+    "cabinet_hex_approx": "#efefeb",
+    "front_metallic_estimate": 0.03,
+    "measured_color": false,
+    "calibration_note": "Exact-SKU official front, three-quarter and open photos; photo-estimated PBR, not measured paint."
+  },
+  "geometry_group": "LD-RD20-Steam-824-r6",
+  "asset": {
+    "file": "lg-laundry/RD20WSQR-interactive.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "floor_center"
+  },
+  "motion": {
+    "door_node": "DoorHinge",
+    "direction": "left_hinge_front_view",
+    "direction_evidence": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/04.jpg",
+    "official_pivot_mm": null,
+    "official_max_angle_deg": null,
+    "official_handle_projection_mm": null,
+    "official_open_depth": {
+      "value": 1380,
+      "unit": "mm",
+      "datum": "공식 규격도 깊이 기준선: 제품 후면 측 기준선부터 열린 문 최전단. 직렬 장착 기준면은 미공개",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/product.html",
+        "sha256": "7ed2df87686c3de9900b6439667260491f5ca9f381ea4709e55e96aa9dbd975c",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "스펙 / 크기 & 무게 / 도어 열림 시 크기",
+      "applies_to": "standalone"
+    },
+    "swept_envelope_official": null,
+    "preview": {
+      "pivot_m": [
+        -0.282,
+        0.55,
+        0.382
+      ],
+      "angle_deg": 120,
+      "angle_source": "Exact-SKU open photo04; approximate visualization pose, not maximum angle.",
+      "physical_collision_eligible": false,
+      "rim_radius_m": 0.3
+    }
+  },
+  "installation": {
+    "manual": {
+      "sku": "RD20WSQR",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+      "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+      "checked_at": "2026-12-07",
+      "exact_support_link_verified": true,
+      "support_source": {
+        "sku": "RD20WSQR",
+        "url": "https://www.lge.co.kr/support/product-RD20WSQR",
+        "resolved_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/support-current.html",
+        "sha256": "399cfd28ebba95b6bf88bf71c166e21ef0a42a79052334dd6ae3141e6f242dd4",
+        "checked_at": "2026-12-07",
+        "download_snippets": [
+          "https://gscs-b2c.lge.com/downloadFile?fileId=80qnMsSzCPYZSdodEDzYA",
+          "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog"
+        ]
+      },
+      "model_specific_conditions_reviewed": true,
+      "model": "RD20WSQR",
+      "page": 42,
+      "unit": "mm",
+      "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+      "exact_support_current_link_verified": true,
+      "pdf_page": 42
+    },
+    "profiles": {
+      "standalone": {
+        "wall_clearance_mm": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": 200
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+          "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+          "checked_at": "2026-12-07",
+          "model": "RD20WSQR",
+          "pdf_page": 42,
+          "printed_page": 42,
+          "page": 42,
+          "locator": "설치하기 / PDF p.42",
+          "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "stacked": {
+        "wall_clearance_mm": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+          "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+          "checked_at": "2026-12-07",
+          "model": "RD20WSQR",
+          "pdf_page": 42,
+          "printed_page": 42,
+          "page": 42,
+          "locator": "설치하기 / PDF p.42",
+          "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      }
+    },
+    "required_unverified": [
+      "model_specific_clearances",
+      "actual_door_path",
+      "delivery_route",
+      "site_power_water_drain",
+      "floor_level",
+      "kit_mounting_geometry",
+      "drain_mode_and_hose_conditions"
+    ],
+    "power": {
+      "voltage": 220,
+      "frequency_hz": 60,
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/product.html",
+        "sha256": "7ed2df87686c3de9900b6439667260491f5ca9f381ea4709e55e96aa9dbd975c",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "고지정보 / 정격전압"
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "grounded": true,
+      "dedicated_outlet": true,
+      "dedicated_circuit_required": null,
+      "circuit_shared_load_approval": null,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+        "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+        "checked_at": "2026-12-07",
+        "model": "RD20WSQR",
+        "pdf_page": 43,
+        "printed_page": 43,
+        "page": 43,
+        "locator": "설치하기 / PDF p.43",
+        "datum": "실제 전용 콘센트·접지 내부 배선",
+        "unit": "V",
+        "support_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+        "mapping": "exact SKU support page current manual link",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      }
+    },
+    "dryer_drain_modes_verified": {
+      "standalone": [
+        "tank",
+        "external_hose"
+      ],
+      "parallel": [
+        "tank",
+        "external_hose"
+      ],
+      "stacked": [
+        "external_hose"
+      ],
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+        "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+        "checked_at": "2026-12-07",
+        "model": "RD20WSQR",
+        "pdf_page": 45,
+        "printed_page": 45,
+        "page": 45,
+        "locator": "설치하기 / PDF p.45",
+        "datum": "실제 배수 접속구에서 설비 연결점까지의 경로",
+        "unit": null,
+        "support_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+        "mapping": "exact SKU support page current manual link",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      }
+    },
+    "steam_supply": {
+      "modes": [
+        "external_hose",
+        "tank"
+      ],
+      "tank_conversion_requires_confirmation": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+        "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+        "checked_at": "2026-12-07",
+        "model": "RD20WSQR",
+        "pdf_page": 45,
+        "printed_page": 45,
+        "page": 45,
+        "locator": "설치하기 / PDF p.45",
+        "datum": "실제 급수통 전환·내부 연결 상태와 상부 급수통 접근",
+        "unit": null,
+        "support_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+        "mapping": "exact SKU support page current manual link",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/product.html",
+      "sha256": "7ed2df87686c3de9900b6439667260491f5ca9f381ea4709e55e96aa9dbd975c",
+      "checked_at": "2026-12-07"
+    },
+    "support": {
+      "sku": "RD20WSQR",
+      "url": "https://www.lge.co.kr/support/product-RD20WSQR",
+      "resolved_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/support-current.html",
+      "sha256": "399cfd28ebba95b6bf88bf71c166e21ef0a42a79052334dd6ae3141e6f242dd4",
+      "checked_at": "2026-12-07",
+      "download_snippets": [
+        "https://gscs-b2c.lge.com/downloadFile?fileId=80qnMsSzCPYZSdodEDzYA",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog"
+      ]
+    }
+  },
+  "qa": {
+    "appearance_closed_score": 90.0,
+    "appearance_open_score": 90.0,
+    "appearance_revision": "r6",
+    "release_gate": "appearance_and_editor_pass_installation_pending",
+    "editor_verified": true,
+    "physical_installation_approved": false,
+    "appearance_review": "docs/laundry/expansion-60/batch-01/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "2c1c8d87bb619a79f7c9d4123f5afb7439e3c9fd0745acc3f21b0c9b02aeed5a",
+      "interactive": "c7bd9a1dce5edb5f5501c2ee54624d1c9d9d19cabd839cba9c2fefa76c044b5e",
+      "open": "58a61769312aeb4615c37da9007ddad0f5776dc1c67cfad900f16cf006ef5a7e"
+    }
+  },
+  "geometry_reuse": {
+    "approved": true,
+    "candidate_source_group": "LD-RD20ENER-824",
+    "scope": "Photo-reviewed display geometry only. No exact kit, plumbing-port or mechanical coordinate equivalence is asserted.",
+    "comparison": "docs/laundry/expansion-60/batch-01/geometry-comparison.json"
+  },
+  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개."
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-07",
+  "source_local_commit": "901530d",
+  "remote_base": "4d9674378238b3c756bd0044b2febe7333e5a659",
+  "scope": "22 ovens only; latest reviewed web + editable delivery union",
+  "delivery_archives": [
+    {
+      "name": "LG-ovens-22-web-conditions-20261204.zip",
+      "sha256": "66a77455f52684f0295b6d617f2cdb8cbdaff6d3bf4f0fd811c0f0ae6cfeef22"
+    },
+    {
+      "name": "LG-ovens-22-editable-conditions-20261204.zip",
+      "sha256": "1c39e49781711a816b79dc22952e5417f59eb727d66cc79a658d98c28e569589"
+    }
+  ],
+  "imported_delivery_files": 874,
+  "model_skus": 22,
+  "model_files": {
+    "glb": 22,
+    "blend": 22,
+    "f3d": 11,
+    "step": 11
+  },
+  "full_downloaded_manuals_or_html_added": false,
+  "other_worktrees_modified": false,
+  "publication_validation": "github-verification/verification.json",
+  "integration_parent": "5b7fae293d4162f8acba653a2336910ddf1fc509",
+  "concurrent_upstream_preserved": {
+    "commit": "5b7fae293d4162f8acba653a2336910ddf1fc509",
+    "scope": "laundry R5 and dishwasher models, code and remote verification"
+  },
+  "published_snapshot_commit": "23ec62ec4fd3948e338964ed5982c47403ab3dce",
+  "remote_model_files_download_verified": 66,
+  "remote_verification": "github-verification/remote-lfs.json"
+}

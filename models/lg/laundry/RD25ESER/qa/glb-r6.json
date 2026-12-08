@@ -1,0 +1,68 @@
+{
+  "sku": "RD25ESER",
+  "source_glb_sha256": "664e650d1f1391f931543a0054abf1e1710f64f4b7a1033b10324954f8fc9861",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "9ac3800a1e63c177ce341beda8f090cc9c7302ba6557f51b059bc5f21fa7a65f",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "798460e615f385c32bd306464b3a1240ad493ffc2670b14c9f0f95f60453ed37",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "97cf4bcdbabf930638bc59289c1252382d199cdbb987ed71660d1d635e1c1f80",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "5c7a4f483bd191ef2ddb2997e3151a21dadbce0b12505096ea17676f1071e186",
+      "preview_angle_deg": 60
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "6dc5bf068feaaa86596ac048718ae3e204ab4c8b36c950955510bb0e4b848868",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "171369c08891e5444db4622542131e7c3ddcc72ebca8853374bf54349718da3e",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "255010b269d36592aef34f203de6524dc96d59aec040b5779b7fdcb643a1275d",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "4d959e1107469bf6ec6e9ab8c0991142a832486442c47aa6e6c21f607f2d8b22",
+      "preview_angle_deg": 120
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

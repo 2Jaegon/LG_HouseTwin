@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "sku": "RG20GN",
+  "full_sales_code": "RG20GN.AKOR",
+  "name": "LG 트롬 오브제컬렉션 건조기",
+  "category": "dryer",
+  "outer_dimensions_mm": {
+    "width": 700,
+    "height": 990,
+    "depth": 820
+  },
+  "release_month": "2024-07",
+  "official_rank": null,
+  "commerce": {
+    "new_purchase_eligible": false,
+    "sale_status": {
+      "code": "ACTIVE",
+      "name": "판매중",
+      "statusMessage": "LGE.COM에서는 제품정보만 제공하고 있습니다."
+    },
+    "state": "information_only",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dryers/rg20gn",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rg20gn",
+      "sha256": "76da7d263598ddb8bb43f86c4da9bf0b190f5a5c88c26b29be97c2dd31481cc4",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RG20GN.html",
+      "bytes": 783609,
+      "collected_at_korea": "2026-12-08T03:47:51.650278+09:00"
+    },
+    "url": "https://www.lge.co.kr/product/dryers/rg20gn",
+    "full_sales_code": "RG20GN.AKOR",
+    "model_ready": true,
+    "purchase_catalog_visible": false,
+    "checked_at": "2026-12-08"
+  },
+  "finish": {
+    "name": "네이처 그린",
+    "hex_approx": "#202e29",
+    "measured_color": false,
+    "calibration_note": "해당 SKU 공식 사진 기반 시각화 색. 실측 RGB 아님",
+    "cabinet_hex_approx": "#15191b"
+  },
+  "geometry_group": "LD-RG20GN-820",
+  "asset": {
+    "file": "lg-laundry/RG20GN-interactive.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "floor_center"
+  },
+  "motion": {
+    "door_node": "DoorHinge",
+    "direction": "left_hinge_front_view",
+    "direction_evidence": "models/lg/laundry/shared/references/commerce-r3/RG20GN/04.jpg",
+    "official_pivot_mm": null,
+    "official_max_angle_deg": null,
+    "official_handle_projection_mm": null,
+    "official_open_depth": {
+      "value": 1380,
+      "unit": "mm",
+      "datum": "해당 단품 공식 규격도의 제품 후면 기준 열린 문 끝. 직렬 장착 좌표의 깊이가 아님",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rg20gn",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rg20gn",
+        "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN.html",
+        "sha256": "3a86713735034f878a34d3c47fcabc3354f1a6c0ee2026b6c2cd5bb3e08b7790",
+        "checked_at": "2026-12-03",
+        "bytes": 783657
+      },
+      "locator": "스펙 / 크기 & 무게 / 도어 열림 시 크기",
+      "applies_to": "standalone"
+    },
+    "swept_envelope_official": null,
+    "preview": {
+      "pivot_m": [
+        -0.282,
+        0.55,
+        0.38
+      ],
+      "angle_deg": 145,
+      "angle_source": "해당 SKU 공식 열린 사진의 펼쳐진 자세 대응용 개별 시각화 추정. 실제 최대각 아님",
+      "physical_collision_eligible": false,
+      "rim_radius_m": 0.3
+    }
+  },
+  "installation": {
+    "profiles": {},
+    "dryer_drain_modes_verified": null,
+    "required_unverified": [
+      "exact_model_manual",
+      "exact_kit_assembly",
+      "actual_motion",
+      "delivery",
+      "power",
+      "dryer_drain_mode",
+      "service_access"
+    ],
+    "model_rules": {
+      "file": "models/lg/laundry/shared/site-installation-rules.json",
+      "key": "RG20GN",
+      "scope": "Existing exact-model R4 official manual rules reused unchanged; unknown field/mechanical values remain pending."
+    }
+  },
+  "sources": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/dryers/rg20gn",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rg20gn",
+      "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN.html",
+      "sha256": "3a86713735034f878a34d3c47fcabc3354f1a6c0ee2026b6c2cd5bb3e08b7790",
+      "checked_at": "2026-12-03",
+      "bytes": 783657
+    },
+    "set_composition": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
+      "file": "models/lg/laundry/shared/references/commerce-r3/KG24E-20G.html",
+      "sha256": "caf9790de98b69612abe4576b4f0f1302d67c6bb6294f7f6d13371a74d8b821c",
+      "checked_at": "2026-12-03",
+      "bytes": 971881
+    }
+  },
+  "qa": {
+    "appearance_closed_score": 90.0,
+    "appearance_open_score": 90.0,
+    "release_gate": "appearance_and_editor_pass_installation_pending",
+    "appearance_revision": "r6-batch12",
+    "editor_verified": true,
+    "physical_installation_approved": false,
+    "appearance_review": "docs/laundry/expansion-60/batch-12/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "f14060b6c8157e2839e87e291e190adc2a737448ecb40180586e2a6b1efbae49",
+      "interactive": "95f049ccbbd150166a8e08e3e7196b40883b25e474741bfd212aed5e29da161d",
+      "open": "2136c0bb9af4fcb0ca798ee9b3a852ff483092e1facb459760d09af016042d1e"
+    }
+  },
+  "geometry_reuse": {
+    "approved": true,
+    "basis": "기존 FG24-N 원본 / 기존 RD20 기반 편집 형상을 파생하고 해당 SKU 조작부·공식 깊이·색·문 사진을 별도 반영. 다른 SKU와 형상 동일성 승인 아님",
+    "appearance_review_pending": false,
+    "scope": "Existing separate FG/RG native families with local photo-display refinements. No new product geometry group, CAD duplicate, physical-motion or kit-coordinate equivalence."
+  },
+  "visualization_scope": "set_component_only_not_single_purchase",
+  "appearance_interface": {
+    "control_profile": "plain_dial_right_led",
+    "source": {
+      "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/10.jpg",
+      "sha256": "b58a98ca52a9f2c3c8ea05c6e82294b551725c15de5213c46f015f5241f8918e"
+    },
+    "control_texture": {
+      "source_file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/10.jpg",
+      "source_sha256": "b58a98ca52a9f2c3c8ea05c6e82294b551725c15de5213c46f015f5241f8918e",
+      "official_url": "https://www.lge.co.kr/product/dryers/rg20gn",
+      "source_checked_at": "2026-12-03",
+      "crop_px": [
+        650,
+        428,
+        880,
+        499
+      ],
+      "source_image_size_px": [
+        1000,
+        1000
+      ],
+      "texture_size_px": [
+        230,
+        71
+      ],
+      "texture_file": "models/lg/laundry/groups/LD-RG20GN-820/source/control-RG20GN.png",
+      "texture_sha256": "11c9440a9cbff6b3e04f885fc896add65669d29be9cc9c0dfe2f8a60cd327e0e",
+      "aspect_preserved": true,
+      "static_reference_display": true,
+      "engineering_dimensions_verified": false
+    },
+    "additional_required_render_views": [
+      "door-inner-detail.png",
+      "latch-detail.png"
+    ]
+  }
+}

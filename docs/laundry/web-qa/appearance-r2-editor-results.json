@@ -1,0 +1,546 @@
+{
+  "passed": true,
+  "checked_at_utc": "2026-12-03T06:41:55.718Z",
+  "asset_sha256": {
+    "FX25GAR": {
+      "closed": "e0e702f9eba3905936ae0da2533c4482750315fd9c2366363049b931ec9e233c",
+      "interactive": "bc45aa1d181baeb7536dee1f0ab3d12fe0f8b2a993f8084ccaf974d4d69edd13",
+      "open": "3a7f4f3bd91fa550d7046d4e04ff78303264823f5cda953036e55a32aed722b9"
+    },
+    "FX25EAR": {
+      "closed": "7e0a7319192a25337bb2c5d234a666d9f11fc07fcdc362f33e32d3b5601d8b27",
+      "interactive": "99a870560a1938b538bc54e74c4bb5838607bd523cb525d459b584f559568d62",
+      "open": "ad4110f5971535c4f2aff18af46a986e82d5076c988f483c044050c114b2f130"
+    },
+    "RD20ENER": {
+      "closed": "9835e8eefa7056f46439db69e5a0ceda561363a84b665b10d88d948146c07790",
+      "interactive": "9c310e9fc262d74d5244a016aed64f5d244d9f7e86393b61bf0b821a91f1d191",
+      "open": "cf89b332cbc9e47c21f2a2a31d764a3c51de7db5ff3c6fb672193b9bcb030638"
+    }
+  },
+  "served_all_nine_glb_hashes_verified": true,
+  "actual_development_editor": true,
+  "synthetic_project": true,
+  "all_three_sku_native_pbr_colors_verified": true,
+  "normal_textures_verified": true,
+  "closed_open_control_verified": true,
+  "unknown_installation_values_preserved": true,
+  "rows": [
+    {
+      "sku": "FX25GAR",
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "FX25GAR",
+          "finish_colors": [
+            "#202e29"
+          ],
+          "preview_only": true,
+          "position_m": [
+            -0.5,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_001"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "FX25GAR",
+          "size_m": [
+            0.7000000476837158,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3500000238418579,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3500000238418579,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 205,
+          "triangles": 100465,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Deep black door shell",
+            "Low glare control glass",
+            "finish",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Recessed warm polymer",
+            "Satin stainless",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_001",
+              "position_m": [
+                -0.5,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7000000476837158,
+                0.9900000691413879,
+                0.8300000131130219
+              ]
+            }
+          ]
+        }
+      },
+      "open": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "FX25GAR",
+          "finish_colors": [
+            "#202e29"
+          ],
+          "preview_only": true,
+          "position_m": [
+            -0.5,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_001"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "FX25GAR",
+          "size_m": [
+            0.7000000476837158,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3500000238418579,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3500000238418579,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 205,
+          "triangles": 100465,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Deep black door shell",
+            "Low glare control glass",
+            "finish",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Recessed warm polymer",
+            "Satin stainless",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_001",
+              "position_m": [
+                -0.5,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9064209504234801,
+                0.9900000691413879,
+                1.3361067299600002
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "no_fit",
+      "actual_motion_values_still_unknown": true
+    },
+    {
+      "sku": "FX25EAR",
+      "closed": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "FX25EAR",
+          "finish_colors": [
+            "#ece8dc"
+          ],
+          "preview_only": true,
+          "position_m": [
+            -0.5,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_001"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "FX25EAR",
+          "size_m": [
+            0.7000000476837158,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3500000238418579,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3500000238418579,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 205,
+          "triangles": 100465,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Deep black door shell",
+            "Low glare control glass",
+            "finish",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Recessed warm polymer",
+            "Satin stainless",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_001",
+              "position_m": [
+                -0.5,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9064209504234801,
+                0.9900000691413879,
+                1.3361067299600002
+              ]
+            }
+          ]
+        }
+      },
+      "open": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "FX25EAR",
+          "finish_colors": [
+            "#ece8dc"
+          ],
+          "preview_only": true,
+          "position_m": [
+            -0.5,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_001"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "FX25EAR",
+          "size_m": [
+            0.7000000476837158,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3500000238418579,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3500000238418579,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 205,
+          "triangles": 100465,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Deep black door shell",
+            "Low glare control glass",
+            "finish",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Recessed warm polymer",
+            "Satin stainless",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_001",
+              "position_m": [
+                -0.5,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9064209504234801,
+                0.9900000691413879,
+                1.3361067299600002
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "no_fit",
+      "actual_motion_values_still_unknown": true
+    },
+    {
+      "sku": "RD20ENER",
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD20ENER",
+          "finish_colors": [
+            "#ece8dc"
+          ],
+          "preview_only": true,
+          "position_m": [
+            -0.5,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_002"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD20ENER",
+          "size_m": [
+            0.7000000476837158,
+            0.9900000691413879,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3500000238418579,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3500000238418579,
+            0.9900000691413879,
+            0.41200000047683716
+          ],
+          "meshes": 137,
+          "triangles": 88119,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_002",
+              "position_m": [
+                -0.5,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7000000476837158,
+                0.9900000691413879,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "open": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD20ENER",
+          "finish_colors": [
+            "#ece8dc"
+          ],
+          "preview_only": true,
+          "position_m": [
+            -0.5,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_002"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD20ENER",
+          "size_m": [
+            0.7000000476837158,
+            0.9900000691413879,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3500000238418579,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3500000238418579,
+            0.9900000691413879,
+            0.41200000047683716
+          ],
+          "meshes": 137,
+          "triangles": 88119,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_002",
+              "position_m": [
+                -0.5,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9489808008160514,
+                0.9900000691413879,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "no_fit",
+      "actual_motion_values_still_unknown": true
+    }
+  ],
+  "errors": []
+}

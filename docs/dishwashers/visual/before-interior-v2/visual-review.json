@@ -1,0 +1,951 @@
+{
+  "reviewed_at": "2026-12-02",
+  "reviewer": "Codex, saved official/reconstruction comparison sheets visually inspected",
+  "target": 90,
+  "score_is_not_dimensional_or_installation_accuracy": true,
+  "closed_max_points": {
+    "silhouette_and_panel_proportions": 40,
+    "fascia_and_recessed_handle": 25,
+    "finish_appearance": 15,
+    "control_layout": 10,
+    "base_feet_and_braces": 10
+  },
+  "open_max_points": {
+    "tub_and_inner_frame": 25,
+    "rack_configuration_and_visible_wire_forms": 30,
+    "door_liner_dispenser_and_steam_features": 20,
+    "interior_material_appearance": 15,
+    "secondary_visible_details": 10
+  },
+  "closed_target_met_skus": 19,
+  "open_target_met_skus": 0,
+  "both_target_met_skus": 0,
+  "visual_release_gate_passed": false,
+  "interactive_web_preview_ready_skus": 21,
+  "records": [
+    {
+      "sku": "DUE4BGL1E",
+      "geometry_group": "DW-01",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-01-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE4BGL1E/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-01/qa/closed-front.png",
+        "models/lg/dishwashers/DUE4BGL1E/references/gallery/03.jpg",
+        "models/lg/dishwashers/groups/DW-01/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE4BGL1E-closed.png",
+        "docs/dishwashers/web-qa/DUE4BGL1E-mid.png",
+        "docs/dishwashers/web-qa/DUE4BGL1E-open-racks.png",
+        "docs/dishwashers/web-qa/DUE4BGL1E-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE1BGL1E",
+      "geometry_group": "DW-02",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-02-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE1BGL1E/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-02/qa/closed-front.png",
+        "models/lg/dishwashers/DUE1BGL1E/references/gallery/03.jpg",
+        "models/lg/dishwashers/groups/DW-02/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE1BGL1E-closed.png",
+        "docs/dishwashers/web-qa/DUE1BGL1E-mid.png",
+        "docs/dishwashers/web-qa/DUE1BGL1E-open-racks.png",
+        "docs/dishwashers/web-qa/DUE1BGL1E-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE6BGE",
+      "geometry_group": "DW-03",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-03-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE6BGE/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-03/qa/closed-front.png",
+        "models/lg/dishwashers/DUE6BGE/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-03/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE6BGE-closed.png",
+        "docs/dishwashers/web-qa/DUE6BGE-mid.png",
+        "docs/dishwashers/web-qa/DUE6BGE-open-racks.png",
+        "docs/dishwashers/web-qa/DUE6BGE-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE6BGL2E",
+      "geometry_group": "DW-04",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-04-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE6BGL2E/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-04/qa/closed-front.png",
+        "models/lg/dishwashers/DUE6BGL2E/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-04/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE6BGL2E-closed.png",
+        "docs/dishwashers/web-qa/DUE6BGL2E-mid.png",
+        "docs/dishwashers/web-qa/DUE6BGL2E-open-racks.png",
+        "docs/dishwashers/web-qa/DUE6BGL2E-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE6EWL2E",
+      "geometry_group": "DW-04",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-04-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE6BGL2E/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-04/qa/closed-front.png",
+        "models/lg/dishwashers/DUE6BGL2E/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-04/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE6EWL2E-closed.png",
+        "docs/dishwashers/web-qa/DUE6EWL2E-mid.png",
+        "docs/dishwashers/web-qa/DUE6EWL2E-open-racks.png",
+        "docs/dishwashers/web-qa/DUE6EWL2E-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DEE6BGE",
+      "geometry_group": "DW-05",
+      "closed_score": 90,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 7
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-05-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DEE6BGE/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-05/qa/closed-front.png",
+        "models/lg/dishwashers/DEE6BGE/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-05/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DEE6BGE-closed.png",
+        "docs/dishwashers/web-qa/DEE6BGE-mid.png",
+        "docs/dishwashers/web-qa/DEE6BGE-open-racks.png",
+        "docs/dishwashers/web-qa/DEE6BGE-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE6BGL1E",
+      "geometry_group": "DW-06",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-06-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE6BGL1E/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-06/qa/closed-front.png",
+        "models/lg/dishwashers/DUE6BGL1E/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-06/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE6BGL1E-closed.png",
+        "docs/dishwashers/web-qa/DUE6BGL1E-mid.png",
+        "docs/dishwashers/web-qa/DUE6BGL1E-open-racks.png",
+        "docs/dishwashers/web-qa/DUE6BGL1E-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE5BGL1E",
+      "geometry_group": "DW-07",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-07-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE5BGL1E/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-07/qa/closed-front.png",
+        "models/lg/dishwashers/DUE5BGL1E/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-07/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE5BGL1E-closed.png",
+        "docs/dishwashers/web-qa/DUE5BGL1E-mid.png",
+        "docs/dishwashers/web-qa/DUE5BGL1E-open-racks.png",
+        "docs/dishwashers/web-qa/DUE5BGL1E-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE6BGL3E",
+      "geometry_group": "DW-08",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-08-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE6BGL3E/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-08/qa/closed-front.png",
+        "models/lg/dishwashers/DUE6BGL3E/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-08/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE6BGL3E-closed.png",
+        "docs/dishwashers/web-qa/DUE6BGL3E-mid.png",
+        "docs/dishwashers/web-qa/DUE6BGL3E-open-racks.png",
+        "docs/dishwashers/web-qa/DUE6BGL3E-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE4BGE",
+      "geometry_group": "DW-01",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-01-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE4BGL1E/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-01/qa/closed-front.png",
+        "models/lg/dishwashers/DUE4BGL1E/references/gallery/03.jpg",
+        "models/lg/dishwashers/groups/DW-01/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE4BGE-closed.png",
+        "docs/dishwashers/web-qa/DUE4BGE-mid.png",
+        "docs/dishwashers/web-qa/DUE4BGE-open-racks.png",
+        "docs/dishwashers/web-qa/DUE4BGE-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE1BGLE",
+      "geometry_group": "DW-02",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-02-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE1BGL1E/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-02/qa/closed-front.png",
+        "models/lg/dishwashers/DUE1BGL1E/references/gallery/03.jpg",
+        "models/lg/dishwashers/groups/DW-02/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE1BGLE-closed.png",
+        "docs/dishwashers/web-qa/DUE1BGLE-mid.png",
+        "docs/dishwashers/web-qa/DUE1BGLE-open-racks.png",
+        "docs/dishwashers/web-qa/DUE1BGLE-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE5BGL2E",
+      "geometry_group": "DW-09",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-09-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE5BGL2E/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-09/qa/closed-front.png",
+        "models/lg/dishwashers/DUE5BGL2E/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-09/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE5BGL2E-closed.png",
+        "docs/dishwashers/web-qa/DUE5BGL2E-mid.png",
+        "docs/dishwashers/web-qa/DUE5BGL2E-open-racks.png",
+        "docs/dishwashers/web-qa/DUE5BGL2E-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DEE6EWE",
+      "geometry_group": "DW-05",
+      "closed_score": 90,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 7
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-05-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DEE6BGE/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-05/qa/closed-front.png",
+        "models/lg/dishwashers/DEE6BGE/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-05/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DEE6EWE-closed.png",
+        "docs/dishwashers/web-qa/DEE6EWE-mid.png",
+        "docs/dishwashers/web-qa/DEE6EWE-open-racks.png",
+        "docs/dishwashers/web-qa/DEE6EWE-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE5MBL2E",
+      "geometry_group": "DW-09",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-09-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE5BGL2E/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-09/qa/closed-front.png",
+        "models/lg/dishwashers/DUE5BGL2E/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-09/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE5MBL2E-closed.png",
+        "docs/dishwashers/web-qa/DUE5MBL2E-mid.png",
+        "docs/dishwashers/web-qa/DUE5MBL2E-open-racks.png",
+        "docs/dishwashers/web-qa/DUE5MBL2E-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUB61TBE",
+      "geometry_group": "DW-10",
+      "closed_score": 88,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 10,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-10-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUB61TBE/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-10/qa/closed-front.png",
+        "models/lg/dishwashers/DUB61TBE/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-10/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUB61TBE-closed.png",
+        "docs/dishwashers/web-qa/DUB61TBE-mid.png",
+        "docs/dishwashers/web-qa/DUB61TBE-open-racks.png",
+        "docs/dishwashers/web-qa/DUB61TBE-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE6GLE",
+      "geometry_group": "DW-03",
+      "closed_score": 90,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 12,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-03-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE6BGE/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-03/qa/closed-front.png",
+        "models/lg/dishwashers/DUE6BGE/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-03/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE6GLE-closed.png",
+        "docs/dishwashers/web-qa/DUE6GLE-mid.png",
+        "docs/dishwashers/web-qa/DUE6GLE-open-racks.png",
+        "docs/dishwashers/web-qa/DUE6GLE-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE5BGHE",
+      "geometry_group": "DW-11",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-11-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE5BGHE/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-11/qa/closed-front.png",
+        "models/lg/dishwashers/DUE5BGHE/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-11/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE5BGHE-closed.png",
+        "docs/dishwashers/web-qa/DUE5BGHE-mid.png",
+        "docs/dishwashers/web-qa/DUE5BGHE-open-racks.png",
+        "docs/dishwashers/web-qa/DUE5BGHE-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE5BGE",
+      "geometry_group": "DW-12",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-12-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE5BGE/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-12/qa/closed-front.png",
+        "models/lg/dishwashers/DUE5BGE/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-12/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE5BGE-closed.png",
+        "docs/dishwashers/web-qa/DUE5BGE-mid.png",
+        "docs/dishwashers/web-qa/DUE5BGE-open-racks.png",
+        "docs/dishwashers/web-qa/DUE5BGE-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE6BGLE",
+      "geometry_group": "DW-13",
+      "closed_score": 91,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 13,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-13-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE6BGLE/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-13/qa/closed-front.png",
+        "models/lg/dishwashers/DUE6BGLE/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-13/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE6BGLE-closed.png",
+        "docs/dishwashers/web-qa/DUE6BGLE-mid.png",
+        "docs/dishwashers/web-qa/DUE6BGLE-open-racks.png",
+        "docs/dishwashers/web-qa/DUE6BGLE-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE6GLHE",
+      "geometry_group": "DW-14",
+      "closed_score": 90,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 12,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-14-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE6GLHE/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-14/qa/closed-front.png",
+        "models/lg/dishwashers/DUE6GLHE/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-14/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE6GLHE-closed.png",
+        "docs/dishwashers/web-qa/DUE6GLHE-mid.png",
+        "docs/dishwashers/web-qa/DUE6GLHE-open-racks.png",
+        "docs/dishwashers/web-qa/DUE6GLHE-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    },
+    {
+      "sku": "DUE6PFL3E",
+      "geometry_group": "DW-08",
+      "closed_score": 89,
+      "open_score": 82,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 39,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 11,
+        "control_layout": 8,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 20,
+        "rack_configuration_and_visible_wire_forms": 25,
+        "door_liner_dispenser_and_steam_features": 17,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "target": 90,
+      "both_views_meet_target": false,
+      "assessment": "사진 대조에 대한 고정 검수표의 정성 배점 합계. 자동 영상 유사도·실물 정확도 백분율·제조사 승인이 아니다.",
+      "comparison_sheet": "docs/dishwashers/visual/DW-08-comparison.jpg",
+      "own_studio_images": [
+        "models/lg/dishwashers/DUE6BGL3E/references/gallery/01.jpg",
+        "models/lg/dishwashers/groups/DW-08/qa/closed-front.png",
+        "models/lg/dishwashers/DUE6BGL3E/references/gallery/02.jpg",
+        "models/lg/dishwashers/groups/DW-08/qa/open-threequarter.png"
+      ],
+      "own_editor_screenshots": [
+        "docs/dishwashers/web-qa/DUE6PFL3E-closed.png",
+        "docs/dishwashers/web-qa/DUE6PFL3E-mid.png",
+        "docs/dishwashers/web-qa/DUE6PFL3E-open-racks.png",
+        "docs/dishwashers/web-qa/DUE6PFL3E-restored.png"
+      ],
+      "deductions": [
+        "힌지·래크의 실제 지지·경로가 확인되지 않아 열린 상태의 랙과 도어 간 관계는 미리보기 수준이다.",
+        "바스켓 개수·수저 선반/수저통·글라이드 레일 구성은 구분했으나 개별 와이어의 굴곡·몰드·치수는 근사했다.",
+        "스테인리스 내통 프레스 형상, 분배기·하부 브래킷 상세를 단순화했다.",
+        "공식 색상명과 사진을 대조했으나 RGB·광택·금속 미세결은 실물 교정하지 않았다.",
+        "공식 열린 정면 사진과 사선 렌더의 카메라가 달라 픽셀 단위 정량 비교로 취급하지 않았다."
+      ],
+      "next_work": "동일 SKU의 랙 지지 높이·힌지 궤적 실측 또는 치수 있는 공식 부품 도면을 확보해 열린 내부 형상을 보완하고 동일 카메라 비교를 다시 수행."
+    }
+  ]
+}

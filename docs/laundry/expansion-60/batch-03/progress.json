@@ -1,0 +1,40 @@
+{
+  "revision": "r6-batch03",
+  "completed_skus": [
+    "FX23GNGR",
+    "FX23WNAR"
+  ],
+  "new_completed_skus": 2,
+  "used_geometry_groups": [
+    "LW-FX25"
+  ],
+  "new_unique_shapes": 0,
+  "reused_existing_shapes": 1,
+  "appearance_approved": true,
+  "appearance_closed_scores": {
+    "FX23GNGR": 90,
+    "FX23WNAR": 90
+  },
+  "appearance_open_scores": {
+    "FX23GNGR": 90,
+    "FX23WNAR": 90
+  },
+  "actual_editor_verified": true,
+  "code_tests_passed": 90,
+  "legacy_editor_regression_checks_passed": 16,
+  "prior_model_binaries_preserved": 81,
+  "official_new_tuple": [
+    "FX23GNGR",
+    "RD20ENER",
+    "WMKITE"
+  ],
+  "numeric_mounting_unverified": true,
+  "stack_height_body_sum_used_for_verdict": false,
+  "physical_installation_approved": false,
+  "packages_verified": true,
+  "pushed_and_independently_downloaded": true,
+  "prior_batch02_export_receipt_text_correction": "Used/new/reused group labels corrected to LD-RD25-Steam-824-r6; prior model binaries unchanged.",
+  "verified_payload_commit": "e1216e608365d04c4fb574186c4745160e0075cb",
+  "remote_payload_files_verified": 105,
+  "remote_unique_lfs_objects_verified": 43
+}

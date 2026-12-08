@@ -1,0 +1,127 @@
+{
+  "sku": "WA2525TTP6R",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/01.jpg",
+      "sha256": "6fa5104784578ece0b599d515f7258c350ecf12a4b488e9809aae499798b7b9c"
+    },
+    {
+      "file": "models/lg/laundry/WA2525TTP6R/qa/closed-front.png",
+      "sha256": "66676b02cc5f52da9ff731a9bd66c3f157d631b67715129b083836f7079a9757"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/08.jpg",
+      "sha256": "300acb0b046ff3e00c1ec4928724f8191a5e04b768c1983f5faf0e537ae1da0b"
+    },
+    {
+      "file": "models/lg/laundry/WA2525TTP6R/qa/closed-threequarter.png",
+      "sha256": "7139800e6a3a4ef0233f55aa0c82376dc0909da28df4a1486dc4fe14e623981e"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/13.jpg",
+      "sha256": "b00bd8aa0c3d1da17b8c4af02bfca1117af8b2c17be89474e27f9701bc1cdc4f"
+    },
+    {
+      "file": "models/lg/laundry/WA2525TTP6R/qa/closed-side.png",
+      "sha256": "343573ad83b8e946bb12c5d83b48afd15ee833575d7844c67e91323317dad3dd"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/06.jpg",
+      "sha256": "f59bd2f37f8b5d7c62dc4b114adee1d1d0753b11ec47291a4b8c2e4f4a20687d"
+    },
+    {
+      "file": "models/lg/laundry/WA2525TTP6R/qa/open-front.png",
+      "sha256": "5b27f5fc27fbd21a8b5c4d2d0b4455e01a6d4169ccdff1a4df098da281a33211"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/04.jpg",
+      "sha256": "b57f710fde394d6716e6e08bfb8e85185414a7611b4eeae26bbe49e6266ebf19"
+    },
+    {
+      "file": "models/lg/laundry/WA2525TTP6R/qa/control-detail.png",
+      "sha256": "e9bbb0604562545025bffdbe4d4863ab6cfa6ae02d1c614a4349842a9e4c05e5"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/06.jpg",
+      "sha256": "f59bd2f37f8b5d7c62dc4b114adee1d1d0753b11ec47291a4b8c2e4f4a20687d"
+    },
+    {
+      "file": "models/lg/laundry/WA2525TTP6R/qa/drum-detail.png",
+      "sha256": "ab7e620f42875a934fda9323f7cc4536b10a0de552db1047fd05da32555feadb"
+    },
+    {
+      "file": "models/lg/laundry/WA2525TTP6R/qa/washer-drum-detail.png",
+      "sha256": "ab7e620f42875a934fda9323f7cc4536b10a0de552db1047fd05da32555feadb"
+    },
+    {
+      "file": "models/lg/laundry/WA2525TTP6R/qa/dryer-drum-detail.png",
+      "sha256": "f339e13181f5d2572830534851f4756badb73d299c40eb00e493530f1ce29621"
+    },
+    {
+      "file": "models/lg/laundry/WA2525TTP6R/qa/washer-only-open.png",
+      "sha256": "e5b784c10a80452f741780ebd39b14d7ec232a071f632f8d62f7c87a81d3091a"
+    },
+    {
+      "file": "models/lg/laundry/WA2525TTP6R/qa/dryer-only-open.png",
+      "sha256": "7ca1b301b85b7b79bd921dd912cbe589b6dca377117ecb0e85557ea5d2c1f36a"
+    },
+    {
+      "file": "models/lg/laundry/WA2525TTP6R/qa/mid-threequarter.png",
+      "sha256": "bfb8452ac0b41fff43a5150b822c039cb5d84aaf0f5819321b698b28781f3cdc"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-11/visual/WA2525TTP6R-comparison.jpg",
+  "asset_sha256": {
+    "closed": "ca3407070afe072788c64c7217f57719cdc1458523e65f2995657f0137ad2b4e",
+    "interactive": "5832dda3d9cb8cc935039b8e37f93b3f7016457e3b22967c40027ba0941bdb8b",
+    "open": "285a79cdd6325598781b7040e922fe325c0ebc20ecb1853ae094d817608dde9b"
+  },
+  "scored": false,
+  "two_interior_crop_provenance": [
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/06.jpg",
+      "source_sha256": "f59bd2f37f8b5d7c62dc4b114adee1d1d0753b11ec47291a4b8c2e4f4a20687d",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        0,
+        1000,
+        510
+      ],
+      "content_bbox_within_crop_px": [
+        210,
+        80,
+        654,
+        510
+      ],
+      "door_channel": "dryer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    },
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/06.jpg",
+      "source_sha256": "f59bd2f37f8b5d7c62dc4b114adee1d1d0753b11ec47291a4b8c2e4f4a20687d",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        490,
+        1000,
+        1000
+      ],
+      "content_bbox_within_crop_px": [
+        208,
+        0,
+        654,
+        430
+      ],
+      "door_channel": "washer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    }
+  ],
+  "two_interiors_comparison": "docs/laundry/expansion-60/batch-11/visual/WA2525TTP6R-two-interiors.jpg"
+}

@@ -1,0 +1,771 @@
+{
+  "schema_version": 1,
+  "sku": "MZ385EBTAD",
+  "full_model_code": {
+    "value": "MZ385EBTAD.CKOR",
+    "unit": null,
+    "evidence": "same_sku_official",
+    "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+    "document_version": "2026-12-04",
+    "page": null,
+    "datum": "exact support-page model suffix; unresolved if absent/ambiguous"
+  },
+  "name": "LG 디오스 빌트인 광파오븐 MZ385EBTAD · 워밍드로어 포함",
+  "sequence": 21,
+  "channel": "LG B2B exact-SKU warming-drawer combination",
+  "current_consumer_purchase_verified": false,
+  "release_month": {
+    "value": null,
+    "unit": null,
+    "evidence": "same_sku_official",
+    "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+    "document_version": "2026-12-04",
+    "page": null,
+    "datum": "Release month not inferred from XML ship date"
+  },
+  "requested_release_month": null,
+  "ranking": {
+    "rank": null,
+    "checked_at": "2026-12-04",
+    "basis": "same Gmarket storefront indexed listing counters; work priority only",
+    "purchase_priority": 1,
+    "observed_listing_purchase_count": 10,
+    "source": "https://m.gmarket.co.kr/n/minishop/taeyoungg/list?isShopCategory=false&lcode=100000008",
+    "independently_verified_live": false,
+    "lg_market_sales_verified": false
+  },
+  "geometry_group": "OV10",
+  "visual_kind": "builtin_warmer385",
+  "outer_mm": {
+    "w": {
+      "value": 595,
+      "unit": "mm",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+      "document_version": "2026-12-04",
+      "page": null,
+      "datum": "published combination overall w; depth handle/reference datum not qualified in PDP"
+    },
+    "h": {
+      "value": 596,
+      "unit": "mm",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+      "document_version": "2026-12-04",
+      "page": null,
+      "datum": "published combination overall h; depth handle/reference datum not qualified in PDP"
+    },
+    "d": {
+      "value": 575,
+      "unit": "mm",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+      "document_version": "2026-12-04",
+      "page": null,
+      "datum": "published combination overall d; depth handle/reference datum not qualified in PDP"
+    }
+  },
+  "weight_kg": {
+    "value": null,
+    "unit": "kg",
+    "evidence": "same_sku_official",
+    "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+    "document_version": "2026-12-04",
+    "page": null,
+    "datum": "exact combination net weight unavailable"
+  },
+  "finish": {
+    "name": "블랙 + 블랙 글라스",
+    "hex_approx": "#252627",
+    "shell_hex_approx": "#a6aaac",
+    "evidence": "official color name; screen-estimated RGB"
+  },
+  "power": {
+    "정격전압": {
+      "value": "220V / 60Hz",
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+      "document_version": "2026-12-04",
+      "page": null,
+      "datum": "정격전압"
+    },
+    "소비전력 (W)": {
+      "value": "3,200",
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+      "document_version": "2026-12-04",
+      "page": null,
+      "datum": "combination published rated consumption"
+    },
+    "warmer_W": {
+      "value": 400,
+      "unit": "W",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+      "document_version": "2026-12-04",
+      "page": null,
+      "datum": "warming drawer rated power"
+    }
+  },
+  "door": {
+    "type": {
+      "value": "Pull-Down",
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+      "document_version": "2026-12-04",
+      "page": null,
+      "datum": "oven door direction; lower warming drawer translates separately"
+    },
+    "official_max_deg": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact-SKU dimensioned mechanism or same-physical-unit measurement",
+      "next_action": "Measure floor/front datum, hinge path, handle and tray sweep on exact unit"
+    },
+    "official_pivot_mm": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact-SKU dimensioned mechanism or same-physical-unit measurement",
+      "next_action": "Measure floor/front datum, hinge path, handle and tray sweep on exact unit"
+    },
+    "official_axis_translation_mm": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact-SKU dimensioned mechanism or same-physical-unit measurement",
+      "next_action": "Measure floor/front datum, hinge path, handle and tray sweep on exact unit"
+    },
+    "official_front_projection_mm": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact-SKU dimensioned mechanism or same-physical-unit measurement",
+      "next_action": "Measure floor/front datum, hinge path, handle and tray sweep on exact unit"
+    },
+    "auto_open_supported": {
+      "value": false,
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTA",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "one-touch automatic initial opening feature"
+    }
+  },
+  "motion": {
+    "preview_only": true,
+    "max_deg": 90,
+    "auto_initial_deg": null,
+    "states": [
+      "closed",
+      "manual",
+      "fully_open"
+    ],
+    "evidence": "photo-based preview; never used for real installation pass",
+    "pivot_web_mm": [
+      0.0,
+      152.99999713897705,
+      254.50000166893005
+    ],
+    "door_boxes_web_mm": [
+      {
+        "name": "Door_Bottom",
+        "min": [
+          -184.45000052452087,
+          136.99999451637268,
+          253.49998474121094
+        ],
+        "max": [
+          184.45000052452087,
+          244.98000741004944,
+          287.4999940395355
+        ]
+      },
+      {
+        "name": "Door_Glass",
+        "min": [
+          -184.45000052452087,
+          244.98000741004944,
+          280.49999475479126
+        ],
+        "max": [
+          184.45000052452087,
+          435.3800117969513,
+          284.50000286102295
+        ]
+      },
+      {
+        "name": "Door_Inner_Left",
+        "min": [
+          -287.5000238418579,
+          136.99999451637268,
+          252.4999976158142
+        ],
+        "max": [
+          -180.45000731945038,
+          509.0000033378601,
+          255.49998879432678
+        ]
+      },
+      {
+        "name": "Door_Inner_Right",
+        "min": [
+          180.45000731945038,
+          136.99999451637268,
+          252.4999976158142
+        ],
+        "max": [
+          287.5000238418579,
+          509.0000033378601,
+          255.49998879432678
+        ]
+      },
+      {
+        "name": "Door_Left",
+        "min": [
+          -295.5000102519989,
+          136.99999451637268,
+          253.49998474121094
+        ],
+        "max": [
+          -184.45000052452087,
+          496.3969886302948,
+          287.4999940395355
+        ]
+      },
+      {
+        "name": "Door_Right",
+        "min": [
+          184.45000052452087,
+          136.99999451637268,
+          253.49998474121094
+        ],
+        "max": [
+          295.5000102519989,
+          496.3969886302948,
+          287.4999940395355
+        ]
+      },
+      {
+        "name": "Door_Top",
+        "min": [
+          -184.45000052452087,
+          435.3800117969513,
+          253.49998474121094
+        ],
+        "max": [
+          184.45000052452087,
+          496.3969886302948,
+          287.4999940395355
+        ]
+      },
+      {
+        "name": "SKU_Door_Finish_and_Markings",
+        "min": [
+          -295.5000102519989,
+          136.99999451637268,
+          287.6499891281128
+        ],
+        "max": [
+          295.5000102519989,
+          496.3969886302948,
+          287.6499891281128
+        ]
+      },
+      {
+        "name": "V2_Door_choke_moulding",
+        "min": [
+          -286.5000069141388,
+          190.99999964237213,
+          251.80000066757202
+        ],
+        "max": [
+          286.5000069141388,
+          487.3969852924347,
+          251.80000066757202
+        ]
+      },
+      {
+        "name": "V2_Door_inner_glazing",
+        "min": [
+          -184.45000052452087,
+          244.98000741004944,
+          252.3999810218811
+        ],
+        "max": [
+          184.45000052452087,
+          435.3800117969513,
+          254.80002164840698
+        ]
+      },
+      {
+        "name": "V2_Door_latch",
+        "min": [
+          -277.99999713897705,
+          224.0000069141388,
+          246.8000054359436
+        ],
+        "max": [
+          -273.00000190734863,
+          238.99999260902405,
+          250.7999837398529
+        ]
+      },
+      {
+        "name": "V2_Door_latch.001",
+        "min": [
+          273.00000190734863,
+          224.0000069141388,
+          246.8000054359436
+        ],
+        "max": [
+          277.99999713897705,
+          238.99999260902405,
+          250.7999837398529
+        ]
+      },
+      {
+        "name": "V2_Door_pad",
+        "min": [
+          -279.00001406669617,
+          202.50000059604645,
+          249.099999666214
+        ],
+        "max": [
+          -271.9999849796295,
+          209.4999998807907,
+          250.49999356269836
+        ]
+      },
+      {
+        "name": "V2_Door_pad.001",
+        "min": [
+          -279.00001406669617,
+          467.896968126297,
+          249.099999666214
+        ],
+        "max": [
+          -271.9999849796295,
+          474.89699721336365,
+          250.49999356269836
+        ]
+      },
+      {
+        "name": "V2_Door_pad.002",
+        "min": [
+          271.9999849796295,
+          202.50000059604645,
+          249.099999666214
+        ],
+        "max": [
+          279.00001406669617,
+          209.4999998807907,
+          250.49999356269836
+        ]
+      },
+      {
+        "name": "V2_Door_pad.003",
+        "min": [
+          271.9999849796295,
+          467.896968126297,
+          249.099999666214
+        ],
+        "max": [
+          279.00001406669617,
+          474.89699721336365,
+          250.49999356269836
+        ]
+      },
+      {
+        "name": "V2_Door_screw",
+        "min": [
+          -271.0000276565552,
+          204.5000046491623,
+          249.49999153614044
+        ],
+        "max": [
+          -268.0000066757202,
+          207.49999582767487,
+          250.09998679161072
+        ]
+      },
+      {
+        "name": "V2_Door_screw.001",
+        "min": [
+          -271.0000276565552,
+          469.89697217941284,
+          249.49999153614044
+        ],
+        "max": [
+          -268.0000066757202,
+          472.8969931602478,
+          250.09998679161072
+        ]
+      },
+      {
+        "name": "V2_Door_screw.002",
+        "min": [
+          280.0000011920929,
+          204.5000046491623,
+          249.49999153614044
+        ],
+        "max": [
+          283.00002217292786,
+          207.49999582767487,
+          250.09998679161072
+        ]
+      },
+      {
+        "name": "V2_Door_screw.003",
+        "min": [
+          280.0000011920929,
+          469.89697217941284,
+          249.49999153614044
+        ],
+        "max": [
+          283.00002217292786,
+          472.8969931602478,
+          250.09998679161072
+        ]
+      },
+      {
+        "name": "V2_Door_seal",
+        "min": [
+          -285.59866547584534,
+          191.9013261795044,
+          249.0999847650528
+        ],
+        "max": [
+          285.59866547584534,
+          486.49564385414124,
+          251.29997730255127
+        ]
+      },
+      {
+        "name": "V2_Door_seal.001",
+        "min": [
+          -280.3989350795746,
+          197.10108637809753,
+          249.29998815059662
+        ],
+        "max": [
+          280.3989350795746,
+          481.2959134578705,
+          251.10000371932983
+        ]
+      },
+      {
+        "name": "V2_Door_seal.002",
+        "min": [
+          -275.0992774963379,
+          202.40071415901184,
+          249.59999322891235
+        ],
+        "max": [
+          275.0992774963379,
+          475.9962558746338,
+          250.7999837398529
+        ]
+      },
+      {
+        "name": "V2_Glazing_edge",
+        "min": [
+          -187.44879961013794,
+          241.98120832443237,
+          249.0999847650528
+        ],
+        "max": [
+          187.44879961013794,
+          438.378781080246,
+          251.10000371932983
+        ]
+      },
+      {
+        "name": "V2_Handle_grip",
+        "min": [
+          -217.17500686645508,
+          449.12418723106384,
+          309.49997901916504
+        ],
+        "max": [
+          217.17500686645508,
+          471.12420201301575,
+          321.49994373321533
+        ]
+      },
+      {
+        "name": "V2_Handle_standoff",
+        "min": [
+          -217.17500686645508,
+          454.12418246269226,
+          286.4999771118164
+        ],
+        "max": [
+          -205.1750123500824,
+          468.1241810321808,
+          312.5
+        ]
+      },
+      {
+        "name": "V2_Handle_standoff.001",
+        "min": [
+          205.1750123500824,
+          454.12418246269226,
+          286.4999771118164
+        ],
+        "max": [
+          217.17500686645508,
+          468.1241810321808,
+          312.5
+        ]
+      }
+    ],
+    "geometry_basis": "Exact D-SKU manual/photo, reused upper oven geometry; preview only",
+    "warmer_preview": true,
+    "warmer_preview_travel_mm": 200,
+    "warmer_travel_is_official": false,
+    "basis": "Exact D-SKU manual/photo, reused upper oven geometry; preview only"
+  },
+  "installation": {
+    "type": "builtin",
+    "configuration": "oven_with_warming_drawer",
+    "placement_datum": "combination support plane and cabinet front",
+    "outer_front_is_not_insertion_width": true,
+    "combination_exact_sku_required": true,
+    "warmer_combination": true,
+    "summary_opening_mm": {
+      "value": [
+        564,
+        597,
+        580
+      ],
+      "unit": "mm",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+      "document_version": "2026-12-04",
+      "page": null,
+      "datum": "PDP installation summary; not merged with manual upper/lower drawing"
+    },
+    "manual_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+    "manual_version": "MFL67233153 Rev.06_090525",
+    "drawing_options": {
+      "warmer-manual:upper:p14": {
+        "locations": [
+          "upper_cabinet",
+          "tall_cabinet_middle"
+        ],
+        "page": 14,
+        "width": {
+          "min": 562,
+          "max": 566
+        },
+        "height": {
+          "min": 589,
+          "max": 593
+        },
+        "depth": {
+          "min": 550,
+          "max": null
+        },
+        "air_path_min_mm": 45,
+        "datum": "manual upper combination clear aperture from support board; no additive margin"
+      },
+      "warmer-manual:lower:p16-18": {
+        "locations": [
+          "base_cabinet"
+        ],
+        "page": "16-18",
+        "width": {
+          "min": 562,
+          "max": 566
+        },
+        "height": null,
+        "depth": {
+          "min": 550,
+          "max": null
+        },
+        "datum": "lower cabinet width/depth only; 597 mm support-to-countertop arrangement, 48 mm blocks, 645 mm cabinet, grille/panel datums require review"
+      }
+    },
+    "physical_depth_conflict": true,
+    "review_required": [
+      "PDP whole combination depth575 versus manual warmer body508+front21: datum unresolved",
+      "PDP installation564x597x580 versus upper manual562(+4)x589(+4)xminimum550 are separate datums/configurations",
+      "Lower cabinet support/angle, vent grille and decoration geometry must be checked independently",
+      "Exact drawer extension and simultaneous oven-door/drawer clearances unverified"
+    ],
+    "required_configuration": "oven_with_warming_drawer",
+    "space_profiles": [
+      {
+        "id": "guide:upper:+warmer",
+        "label": "키큰장·상부장 · 워밍드로어 포함",
+        "location": "tall_cabinet_middle",
+        "locations": [
+          "tall_cabinet_middle",
+          "upper_cabinet"
+        ],
+        "configuration": "oven_with_warming_drawer",
+        "kind": "builtin",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+          "version": "MFL67233153 Rev.06_090525",
+          "page": "14-15",
+          "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+        },
+        "aperture_mm": {
+          "width": {
+            "min": 562,
+            "max": 566
+          },
+          "height": {
+            "min": 589,
+            "max": 593
+          },
+          "depth": {
+            "min": 550,
+            "max": null
+          }
+        },
+        "rear_channel_mm": 45,
+        "rear_channel_datum": "키큰장 후면 공기 통로",
+        "front_projection_mm": 21,
+        "per_side_official_mm": {
+          "left": null,
+          "right": null
+        },
+        "support_height_min_mm": null,
+        "back_hole_alternative_mm": 100,
+        "rear_cutout_alternative_mm": null,
+        "depth_reference_unresolved": true,
+        "uncertainties": [
+          "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+          "하부장 받침·벤트그릴·판넬 기준은 별도 확인",
+          "조합 깊이575와 상세508+21 기준면 미해결"
+        ],
+        "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+        "insertion_body_mm": {
+          "w": 560,
+          "h": null,
+          "d": null
+        }
+      },
+      {
+        "id": "guide:lower:+warmer",
+        "label": "하부장 · 워밍드로어 포함",
+        "location": "base_cabinet",
+        "locations": [
+          "base_cabinet"
+        ],
+        "configuration": "oven_with_warming_drawer",
+        "kind": "builtin",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+          "version": "MFL67233153 Rev.06_090525",
+          "page": "16-18",
+          "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+        },
+        "aperture_mm": {
+          "width": {
+            "min": 562,
+            "max": 566
+          },
+          "height": null,
+          "depth": {
+            "min": 550,
+            "max": null
+          }
+        },
+        "rear_channel_mm": 10,
+        "rear_channel_datum": "오븐장 뒷면부터 벽까지; 제품 뒷면 이격과 다름",
+        "front_projection_mm": 21,
+        "per_side_official_mm": {
+          "left": null,
+          "right": null
+        },
+        "support_height_min_mm": null,
+        "back_hole_alternative_mm": null,
+        "rear_cutout_alternative_mm": {
+          "depth": 20,
+          "width": 540
+        },
+        "depth_reference_unresolved": true,
+        "uncertainties": [
+          "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+          "하부장 받침·벤트그릴·판넬 기준은 별도 확인",
+          "조합 깊이575와 상세508+21 기준면 미해결"
+        ],
+        "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+        "insertion_body_mm": {
+          "w": 560,
+          "h": null,
+          "d": null
+        }
+      }
+    ],
+    "space_profile_revision": 1
+  },
+  "source": {
+    "product": {
+      "url": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+      "resolved_url": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+      "file": "docs/ovens-b2b/references/MZ385EBTAD.html",
+      "sha256": "37f291cc48e23f4ac7aa6c0b82e86cacecae68d868104a84c7c3c08d4f6053f3",
+      "bytes": 407063,
+      "checked_at": "2026-12-04"
+    },
+    "specs_locator": "exact SKU B2B spec-list li",
+    "manual": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+      "version": "MFL67233153 Rev.06_090525",
+      "file": "docs/ovens-b2b/references/MZ385EBTAD-manual-0.pdf",
+      "sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+    }
+  },
+  "asset": {
+    "file": "lg-ovens/MZ385EBTAD.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "bottom center"
+  },
+  "qa": {
+    "appearance_closed_score": 91,
+    "appearance_open_score": 90,
+    "physical_motion_pass": false,
+    "editor_pass": true,
+    "installation_complete_pass": false,
+    "appearance_target_pass": true,
+    "depth_physical_basis_confirmed": false,
+    "native_source_reopen_pass": true,
+    "door_web_pass": true,
+    "installation_rules_connected": true,
+    "appearance_review_type": "agent visual self-review against exact-SKU official photo/manual; not third-party/physical certification"
+  },
+  "official_mall_sale_status": null,
+  "b2b_feed_ship_date": "2021-12-02 00:00:00.0",
+  "warmer": {
+    "present": {
+      "value": true,
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+      "document_version": "2026-12-04",
+      "page": null,
+      "datum": "exact D SKU includes warming drawer"
+    },
+    "official_travel_mm": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact dimensioned drawer travel or same-unit measurement"
+    },
+    "motion_type": {
+      "value": "pull_out",
+      "evidence": "same_sku_official",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+      "page": 15,
+      "document_version": "MFL67233153 Rev.06_090525",
+      "datum": "illustrated drawer direction only"
+    }
+  }
+}

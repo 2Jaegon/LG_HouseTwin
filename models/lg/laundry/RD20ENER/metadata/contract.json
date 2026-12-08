@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "sku": "RD20ENER",
+  "full_sales_code": "RD20ENER.AKOR",
+  "name": "LG 트롬 오브제컬렉션 건조기",
+  "category": "dryer",
+  "outer_dimensions_mm": {
+    "width": 700,
+    "height": 990,
+    "depth": 824
+  },
+  "release_month": "2026-10",
+  "official_rank": 10,
+  "commerce": {
+    "sku": "RD20ENER",
+    "full_sales_code": "RD20ENER.AKOR",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dryers/rd20ener?modelId=MD10908830&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rd20ener?modelId=MD10908830&pdpType=PURCHASE",
+      "sha256": "13fa76b4f99933028b7417e67318e33936d72101ee6a6b7f97204974c1dfcea5",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD20ENER.html",
+      "bytes": 757159,
+      "collected_at_korea": "2026-12-08T03:47:51.188840+09:00"
+    },
+    "release_month": "2026-10",
+    "official_rank": 10,
+    "rank_scope": "오늘의 베스트랭킹 / dryer-ranking / 2026-12-03; 실판매량 아님",
+    "sale_status": {
+      "code": "ACTIVE",
+      "name": "판매중",
+      "statusMessage": ""
+    },
+    "button_evidence": {
+      "areaVisibility": {
+        "floatingTabBarVisible": true,
+        "actionSheetVisible": true,
+        "statusMessage": "$undefined"
+      },
+      "areaConditions": {
+        "mixProductFlag": "N",
+        "rentalOnlyFlag": "N",
+        "displaySmartHomeBuybtn": "Y",
+        "kioskMode": false
+      },
+      "obsBtnRule": "enable",
+      "buttonDisplayType": "PURCHASE",
+      "restockDispFlag": "Y",
+      "consultReserveFlag": "N",
+      "consultReserveUrl": "$undefined",
+      "subsConsultReserveFlag": "N",
+      "subsConsultReserveUrl": "$undefined",
+      "subsInstantConsultFlag": "N",
+      "subsInstantConsultOpenType": "A",
+      "wishListFlag": "Y",
+      "priceBuyDisplayYn": "Y",
+      "compareDisplayYn": "Y",
+      "cartDisplayYn": "Y",
+      "installType": "A",
+      "deliveryType": "H",
+      "directPurchaseYn": "Y",
+      "storeFinderUrl": "/bestshop/store-finder",
+      "termsAgreementRequiredYn": "N",
+      "storeConsultation": "$undefined",
+      "storeVisitReserveYn": "N"
+    },
+    "new_purchase_eligible": true,
+    "model_ready": true,
+    "purchase_catalog_visible": true,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/dryers/rd20ener?modelId=MD10908830&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
+  },
+  "finish": {
+    "name": "네이처 베이지",
+    "hex_approx": "#ece8dc",
+    "measured_color": false,
+    "calibration_note": "공식 해당 SKU 갤러리 01/04 및 조작부 확대 사진과 중립 스튜디오 비교에 맞춘 PBR 추정 색조. 실물 계측 RGB 아님."
+  },
+  "geometry_group": "LD-RD20ENER-824",
+  "asset": {
+    "file": "lg-laundry/RD20ENER-interactive.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "floor_center"
+  },
+  "motion": {
+    "door_node": "DoorHinge",
+    "direction": "left_hinge_front_view",
+    "direction_evidence": "RD20ENER/references/gallery/04.jpg",
+    "official_pivot_mm": null,
+    "official_max_angle_deg": null,
+    "official_handle_projection_mm": null,
+    "official_open_depth": {
+      "value": 1380,
+      "unit": "mm",
+      "datum": "공식 규격도 깊이 기준선: 제품 후면 측 기준선부터 열린 문 최전단. 직렬 장착 기준면은 미공개",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd20ener",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd20ener",
+        "file": "models/lg/laundry/RD20ENER/references/product.html",
+        "sha256": "4fade52c470b3b382d0976cdedeee18580fa5e63d82d1da8438e745b08b55771",
+        "checked_at": "2026-12-03",
+        "bytes": 749818
+      },
+      "locator": "스펙 / 크기 & 무게 / 도어 열림 시 크기",
+      "applies_to": "standalone"
+    },
+    "swept_envelope_official": null,
+    "preview": {
+      "pivot_m": [
+        -0.282,
+        0.55,
+        0.382
+      ],
+      "angle_deg": 120,
+      "angle_source": "해당 모델 공식 열린 사진에 맞춘 시각화 추정; 최대각도 아님",
+      "physical_collision_eligible": false,
+      "rim_radius_m": 0.3
+    }
+  },
+  "installation": {
+    "power": {
+      "voltage": 220,
+      "frequency_hz": 60,
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd20ener",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd20ener",
+        "file": "models/lg/laundry/RD20ENER/references/product.html",
+        "sha256": "4fade52c470b3b382d0976cdedeee18580fa5e63d82d1da8438e745b08b55771",
+        "checked_at": "2026-12-03",
+        "bytes": 749818
+      },
+      "locator": "고지정보 / 정격전압"
+    },
+    "dryer_drain_modes_verified": {
+      "standalone": [
+        "tank",
+        "external_hose"
+      ],
+      "parallel": [
+        "tank",
+        "external_hose"
+      ],
+      "stacked": [
+        "external_hose"
+      ],
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+        "file": "models/lg/laundry/RD20ENER/references/manual-baseline-current.pdf",
+        "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+        "checked_at": "2026-12-03",
+        "page": 40,
+        "model": "RD20ENER",
+        "unit": null,
+        "datum": "건조기 배수 연결; 스팀용 급수통 조건은 이 SKU에 적용하지 않음"
+      }
+    },
+    "required_unverified": [
+      "actual_door_path",
+      "delivery_route",
+      "site_power_water_drain",
+      "floor_level",
+      "kit_mounting_geometry"
+    ],
+    "manual": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+      "file": "models/lg/laundry/RD20ENER/references/manual-baseline-current.pdf",
+      "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+      "checked_at": "2026-12-03",
+      "page": 38,
+      "model": "RD20ENER",
+      "unit": "mm",
+      "datum": "제품 해당 면과 벽/상부 경계 사이의 순수 여유",
+      "exact_support_current_link_verified": true,
+      "common_manual": true
+    },
+    "profiles": {
+      "standalone": {
+        "wall_clearance_mm": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": 200
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/RD20ENER/references/manual-baseline-current.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-03",
+          "page": 38,
+          "model": "RD20ENER",
+          "unit": "mm",
+          "datum": "제품 해당 면과 벽/상부 경계 사이의 순수 여유"
+        },
+        "obstacle_scope": "wall; do not copy to parallel central gap"
+      },
+      "stacked": {
+        "wall_clearance_mm": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/RD20ENER/references/manual-baseline-current.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-03",
+          "page": 38,
+          "model": "RD20ENER",
+          "unit": "mm",
+          "datum": "제품 해당 면과 벽/상부 경계 사이의 순수 여유"
+        },
+        "obstacle_scope": "wall; exact mounting offsets still unknown"
+      }
+    },
+    "water_pressure_kpa": null,
+    "electrical": {
+      "voltage_v": 220,
+      "grounded_required": true,
+      "dedicated_outlet_required": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+        "file": "models/lg/laundry/RD20ENER/references/manual-baseline-current.pdf",
+        "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+        "checked_at": "2026-12-03",
+        "page": 39,
+        "model": "RD20ENER",
+        "unit": "V",
+        "datum": "제품별 실제 연결 콘센트"
+      }
+    }
+  },
+  "sources": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/dryers/rd20ener",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rd20ener",
+      "file": "models/lg/laundry/RD20ENER/references/product.html",
+      "sha256": "4fade52c470b3b382d0976cdedeee18580fa5e63d82d1da8438e745b08b55771",
+      "checked_at": "2026-12-03",
+      "bytes": 749818
+    }
+  },
+  "qa": {
+    "appearance_closed_score": 90.0,
+    "appearance_open_score": 90.0,
+    "release_gate": "appearance_pass_installation_pending",
+    "appearance_revision": "r2",
+    "editor_verified": true,
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "9835e8eefa7056f46439db69e5a0ceda561363a84b665b10d88d948146c07790",
+      "interactive": "9c310e9fc262d74d5244a016aed64f5d244d9f7e86393b61bf0b821a91f1d191",
+      "open": "cf89b332cbc9e47c21f2a2a31d764a3c51de7db5ff3c6fb672193b9bcb030638"
+    },
+    "physical_installation_approved": false
+  },
+  "geometry_reuse": {
+    "approved": false,
+    "basis": "기존 RD20 자산 깊이820에서 현재 공식824로 보정. 다른 RD20 SKU와 공유하지 않음"
+  },
+  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개."
+}

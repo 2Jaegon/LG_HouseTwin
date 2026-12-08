@@ -1,0 +1,100 @@
+{
+  "sku": "FX25EAR",
+  "appearance_revision": "r2",
+  "reimported_export": true,
+  "bounds_m": {
+    "min": [
+      -0.3500000238418579,
+      -0.41595667600631714,
+      0.0
+    ],
+    "max": [
+      0.3500000238418579,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7000000476837158,
+      0.8309566974639893,
+      0.9900000691413879
+    ]
+  },
+  "door_node": true,
+  "texture_embedded": true,
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "preview_angle": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "preview_angle": 0
+    },
+    {
+      "file": "closed-side.png",
+      "preview_angle": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "preview_angle": 55
+    },
+    {
+      "file": "open-front.png",
+      "preview_angle": 115
+    },
+    {
+      "file": "open-threequarter.png",
+      "preview_angle": 115
+    },
+    {
+      "file": "control-detail.png",
+      "preview_angle": 0,
+      "detail": true
+    },
+    {
+      "file": "drum-detail.png",
+      "preview_angle": 115,
+      "detail": true
+    },
+    {
+      "file": "door-inner-detail.png",
+      "preview_angle": 115,
+      "detail": true
+    },
+    {
+      "file": "latch-detail.png",
+      "preview_angle": 115,
+      "detail": true
+    },
+    {
+      "file": "control-panel.png",
+      "preview_angle": 0,
+      "detail": true,
+      "reimported_from_glb": true,
+      "camera_position_m": [
+        0,
+        -3,
+        0.91
+      ],
+      "ortho_scale_m": 0.76
+    }
+  ],
+  "physical_sweep_verified": false,
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "pipeline QA only, not LG manufacturing tolerance",
+  "studio": {
+    "transparent_background": true,
+    "comparison_composited_on_white": true,
+    "world_diffuse": 0.18,
+    "world_glossy": 0.95,
+    "exposure": 0.0
+  },
+  "appearance_profile": {
+    "washer": true,
+    "center_height_m": 0.55,
+    "door_radius_m": 0.303,
+    "drum_rear_m": 0.092,
+    "native_correspondence": "smooth cosmetic surfaces correspond to named CAD parts; photo estimates only",
+    "photographic_decals_used": false
+  }
+}

@@ -1,0 +1,617 @@
+{
+  "RH10VTA": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit official01/03/06/05/09 versus final exported-GLB reimport front/three-quarter/side/closed/mid/open/control/drum review; fixed R1/R2 qualitative rubric, not manufacturer certification or real-world accuracy percent.",
+    "reviewed_asset_sha256": {
+      "closed": "2bb203a22dbb02007526067a6d954850d754621252f720bbbb403eac0020ae08",
+      "interactive": "9b8d37ba54e8791269034151db67ba2464b9ad262f98f3f38ebd25ea4893bf3a",
+      "open": "2842ec9bc50a4d122c6876af02a17ed16c936dad0d9a4a66425e450e919dbef0"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "bd158ad03cf50f1cc63522f136bb10e17ac323346bcdd5d4821af47cd523d818",
+      "closed-threequarter.png": "5be474ea7d12b676f7a82ea86744e27f967acaf016206b4ed6d4ee5c4a60ee10",
+      "closed-side.png": "678769e72b0678d5cdadbb900ca71d77d1d0bb32877bccb4531dc29c4d4f654c",
+      "mid-threequarter.png": "dbdeaee4e4f4d887d7d6215a61a7c11ec0f9ca02e48c8b771e0f850f19ae0cf8",
+      "open-front.png": "5eaaf8ba86e1697653e655a68839f7da4d50011bb1b0ac76f3b3559059a74ae1",
+      "open-threequarter.png": "0ef3d7db823d08187197190ef44ce6ed2a136038b5899ded03e09c9c7aab436d",
+      "control-detail.png": "2be84cb304b7375c194f7630e8e97a1d4cca45e46f8305d7db1dac32d7de8ff8",
+      "drum-detail.png": "97782aba99be519b7243586b3c02028c8753b92490f2e2a281b47d359c9b1376"
+    },
+    "remaining_differences": [
+      "Cabinet corner/side press depth and rear detailing differ; no production CAD claimed.",
+      "Honeycomb stamping, centre hub/bolts, hinge moulding and inner grip remain simplified.",
+      "Printed typography, metallic brushing and glass optical/lighting response differ from official studio photos.",
+      "Actual pivot, mechanical maximum/reversal and swept path remain unverified; preview cannot approve field interference."
+    ],
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 600×850mm 전용 본체의 정면 비율을 정확 사진01과 비교했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 공식 깊이660mm와 CAD/GLB 재가져오기 외곽을 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 큰 원형 문·상부 물통·작은 다이얼·우측 LED·아래 버튼 배치를 사진01/09와 대조했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 네 다리와 하부 캐비닛 외곽을 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10VTA.AKOR: 다섯 측면 프레스는 있지만 실제 성형 깊이·후면 주름/부품과 곡률 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 본체와 독립 DoorHinge를 분리했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 검은 원형 림·얇은 금속 테두리·외부 곡면을 사진01/05에 대응했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 안쪽 곡선 손잡이 홈을 만들고 문과 함께 움직이는 것을 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 상부 응축수 물통의 독립 패널과 실제 오목한 손잡이, 곡선 바닥을 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 내측 유리 볼과 접점이 분리돼 개방 시 보인다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10VTA.AKOR: 힌지 부품·금속색은 있지만 정확 브라켓 형상/실측은 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 기계식 은색 다이얼·우측 LED·다이얼 아래 전원/시작을 표현했다. WTW만 은색 베젤, VTA/WTA는 검은 베젤이다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10VTA.AKOR: 한글 코스·옵션과 표시 예시를 표현했으나 실제 인쇄/세그먼트 획과 대비 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 상부 왼쪽 LG/TROMM 및 오른쪽 ThinQ/10 표기를 배치했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 원형 개구 하부 곡선 필터와 림을 별도 형상으로 표시했다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 정확 SKU의 스테인리스 회색 또는 화이트를 별도 재질로 유지했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 도장/금속·고무·플라스틱의 거칠기를 구분했다. 광학 실측값은 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 검은 문 림과 금속 헤어라인을 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10VTA.AKOR: 유리 착색과 투과를 보완했으나 사진의 밝기·반사·굴절과 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 각 SKU 측판/상판 색상을 전면과 구분되는 재질로 유지했다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 원형 열린 개구를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 개구 고무 접점과 립을 분리했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 깊이가 있는 원통 드럼을 만들었다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 타공 알베도/노멀을 내장했고 GLB 재가져오기에서도 유지했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10VTA.AKOR: RH10의 세 구역·Y 지지대·작은 중앙 허브를 반영했지만 실제 벌집 성형/곡률/볼트 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 세 리프터를 별도 금속 파트로 배치했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 하부 곡선 필터와 통풍 슬롯을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 목·벽·뒤판의 깊이와 곡면을 표시했다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 회색 안쪽 링을 공식 열린 사진05와 비교했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 오목한 내측 유리 볼과 고무 씰을 만들었다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10VTA.AKOR: 안쪽 손잡이는 표현했으나 정확 몰딩/프레스 깊이가 없어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 래치·받침·나사를 구분하고 문과 동반 이동을 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 문과 본체 고무 접점의 분리·관계를 확인했다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 정확 SKU 사진05의 좌힌지 방향을 확인했다. 임의 반전하지 않는다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10VTA.AKOR: 115도는 사진 대응 미리보기이며 실제 최대각·정밀 자세가 미확인이라 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 유리·래치·안쪽 림이 문과 함께 움직인다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 57.5도 GLB 렌더 및 실제 편집기12도 저장·복원으로 중간 자세를 확인했다. 실제 궤적 통과 근거는 아니다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 드럼 금속과 고무/필터/캐비닛 재질을 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10VTA.AKOR: 볼 투과·반사는 있으나 실제 유리 광학과 달라 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10VTA.AKOR: 필터·문 안쪽 플라스틱·래치 금속을 별도 재질로 유지했다."
+        }
+      ]
+    }
+  },
+  "RH10WTW": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit official01/03/06/05/09 versus final exported-GLB reimport front/three-quarter/side/closed/mid/open/control/drum review; fixed R1/R2 qualitative rubric, not manufacturer certification or real-world accuracy percent.",
+    "reviewed_asset_sha256": {
+      "closed": "90deebe725f3fc735c0ecb3fc595ff1bc9a475e72d3c116a1bb8835bb7c5083b",
+      "interactive": "c5a5f4add3506032d0df093ba2479942c8d8ae6db0a4cf00aba601fff81c0035",
+      "open": "41cd82064932f821f4a801b156cacb3d6d77302baedee65ecfc0872eb93ed0a7"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "732360735421966901fe7b85a93da66655ebb9ab76a87bafcb1bc6061a8db9b5",
+      "closed-threequarter.png": "c355c4c1a7f0d884ccacb6137895f711719ffb8bb4ae5419851e60f982f8768a",
+      "closed-side.png": "d6fbaad3784c946e0e181a8be4f37e8df365e2e884c59fc22e9e9d556d1557a8",
+      "mid-threequarter.png": "4962a334cc770a01ec4a63726153f87d2581d0b0cb8e9e9d282f6dfcfb837fe5",
+      "open-front.png": "e9cc399df4f1944908e9c863a057ee24c00759c83e3bc3d139b637d7bf55fa8d",
+      "open-threequarter.png": "f55a1ddf2c67462a3b70c0cc813a52cccdf0c51181106f3198d3877164364263",
+      "control-detail.png": "8bb7aa11423a257e02ffdcecc49d8f3b3a229c6f820cebcf8cdda142fdbc9353",
+      "drum-detail.png": "741f7c40d9f1f71ff2028af76a2a228eede10c27015deca021d74b99dbee7236"
+    },
+    "remaining_differences": [
+      "Cabinet corner/side press depth and rear detailing differ; no production CAD claimed.",
+      "Honeycomb stamping, centre hub/bolts, hinge moulding and inner grip remain simplified.",
+      "Printed typography, metallic brushing and glass optical/lighting response differ from official studio photos.",
+      "Actual pivot, mechanical maximum/reversal and swept path remain unverified; preview cannot approve field interference."
+    ],
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 600×850mm 전용 본체의 정면 비율을 정확 사진01과 비교했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 공식 깊이660mm와 CAD/GLB 재가져오기 외곽을 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 큰 원형 문·상부 물통·작은 다이얼·우측 LED·아래 버튼 배치를 사진01/09와 대조했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 네 다리와 하부 캐비닛 외곽을 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTW.AKOR: 다섯 측면 프레스는 있지만 실제 성형 깊이·후면 주름/부품과 곡률 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 본체와 독립 DoorHinge를 분리했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 검은 원형 림·얇은 금속 테두리·외부 곡면을 사진01/05에 대응했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 안쪽 곡선 손잡이 홈을 만들고 문과 함께 움직이는 것을 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 상부 응축수 물통의 독립 패널과 실제 오목한 손잡이, 곡선 바닥을 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 내측 유리 볼과 접점이 분리돼 개방 시 보인다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTW.AKOR: 힌지 부품·금속색은 있지만 정확 브라켓 형상/실측은 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 기계식 은색 다이얼·우측 LED·다이얼 아래 전원/시작을 표현했다. WTW만 은색 베젤, VTA/WTA는 검은 베젤이다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTW.AKOR: 한글 코스·옵션과 표시 예시를 표현했으나 실제 인쇄/세그먼트 획과 대비 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 상부 왼쪽 LG/TROMM 및 오른쪽 ThinQ/10 표기를 배치했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 원형 개구 하부 곡선 필터와 림을 별도 형상으로 표시했다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 정확 SKU의 스테인리스 회색 또는 화이트를 별도 재질로 유지했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 도장/금속·고무·플라스틱의 거칠기를 구분했다. 광학 실측값은 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 검은 문 림과 금속 헤어라인을 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTW.AKOR: 유리 착색과 투과를 보완했으나 사진의 밝기·반사·굴절과 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 각 SKU 측판/상판 색상을 전면과 구분되는 재질로 유지했다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 원형 열린 개구를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 개구 고무 접점과 립을 분리했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 깊이가 있는 원통 드럼을 만들었다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 타공 알베도/노멀을 내장했고 GLB 재가져오기에서도 유지했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTW.AKOR: RH10의 세 구역·Y 지지대·작은 중앙 허브를 반영했지만 실제 벌집 성형/곡률/볼트 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 세 리프터를 별도 금속 파트로 배치했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 하부 곡선 필터와 통풍 슬롯을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 목·벽·뒤판의 깊이와 곡면을 표시했다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 회색 안쪽 링을 공식 열린 사진05와 비교했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 오목한 내측 유리 볼과 고무 씰을 만들었다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTW.AKOR: 안쪽 손잡이는 표현했으나 정확 몰딩/프레스 깊이가 없어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 래치·받침·나사를 구분하고 문과 동반 이동을 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 문과 본체 고무 접점의 분리·관계를 확인했다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 정확 SKU 사진05의 좌힌지 방향을 확인했다. 임의 반전하지 않는다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTW.AKOR: 115도는 사진 대응 미리보기이며 실제 최대각·정밀 자세가 미확인이라 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 유리·래치·안쪽 림이 문과 함께 움직인다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 57.5도 GLB 렌더 및 실제 편집기12도 저장·복원으로 중간 자세를 확인했다. 실제 궤적 통과 근거는 아니다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 드럼 금속과 고무/필터/캐비닛 재질을 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTW.AKOR: 볼 투과·반사는 있으나 실제 유리 광학과 달라 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTW.AKOR: 필터·문 안쪽 플라스틱·래치 금속을 별도 재질로 유지했다."
+        }
+      ]
+    }
+  },
+  "RH10WTA": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit official01/03/06/05/09 versus final exported-GLB reimport front/three-quarter/side/closed/mid/open/control/drum review; fixed R1/R2 qualitative rubric, not manufacturer certification or real-world accuracy percent.",
+    "reviewed_asset_sha256": {
+      "closed": "7882bcbf019f9388149e85e954bedc8c2654cbf4d64baf5b4604dc0a92bfe44d",
+      "interactive": "32699d6760981eb8c6c2d37303bea02ef539b81591fc69c10b20fe759a3f067d",
+      "open": "833cec17af6fda5ac6af6a3d3a07f58886d8968d9e21574d16987874b9d9520e"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "6ef70c3d5bc8710d75d77d29308440eee7fee259495b8b60e3b6df492de4ec3e",
+      "closed-threequarter.png": "68dbea602143944b551e38d0f14e67cb624b21e006c60c2d794b1cff5b6fd5ba",
+      "closed-side.png": "71ecabf95974ac3107bdab0efeca2c2e98315aac614930afe5dc80e33304dea5",
+      "mid-threequarter.png": "31b6f4502e16f43bc8adb887a3b9b2460107d54f53566053a71082474fa198bf",
+      "open-front.png": "5c7edc274253f2819a3effd86beac0da4470d4e24156a7a59f2adf8263e3ea25",
+      "open-threequarter.png": "1b3b428751437ba67b36ffb39d9d4c8c72890937cb1ce65dc8b106346f0a3a21",
+      "control-detail.png": "e50466c5965e36de7c28f601eff71e865d6c5b07301cc900f204feedc6979808",
+      "drum-detail.png": "9589919cf40e28dbba688430bcad49cdfc59a6f0f21493809d952829b1f97fdd"
+    },
+    "remaining_differences": [
+      "Cabinet corner/side press depth and rear detailing differ; no production CAD claimed.",
+      "Honeycomb stamping, centre hub/bolts, hinge moulding and inner grip remain simplified.",
+      "Printed typography, metallic brushing and glass optical/lighting response differ from official studio photos.",
+      "Actual pivot, mechanical maximum/reversal and swept path remain unverified; preview cannot approve field interference."
+    ],
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 600×850mm 전용 본체의 정면 비율을 정확 사진01과 비교했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 공식 깊이660mm와 CAD/GLB 재가져오기 외곽을 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 큰 원형 문·상부 물통·작은 다이얼·우측 LED·아래 버튼 배치를 사진01/09와 대조했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 네 다리와 하부 캐비닛 외곽을 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTA.AKOR: 다섯 측면 프레스는 있지만 실제 성형 깊이·후면 주름/부품과 곡률 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 본체와 독립 DoorHinge를 분리했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 검은 원형 림·얇은 금속 테두리·외부 곡면을 사진01/05에 대응했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 안쪽 곡선 손잡이 홈을 만들고 문과 함께 움직이는 것을 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 상부 응축수 물통의 독립 패널과 실제 오목한 손잡이, 곡선 바닥을 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 내측 유리 볼과 접점이 분리돼 개방 시 보인다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTA.AKOR: 힌지 부품·금속색은 있지만 정확 브라켓 형상/실측은 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 기계식 은색 다이얼·우측 LED·다이얼 아래 전원/시작을 표현했다. WTW만 은색 베젤, VTA/WTA는 검은 베젤이다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTA.AKOR: 한글 코스·옵션과 표시 예시를 표현했으나 실제 인쇄/세그먼트 획과 대비 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 상부 왼쪽 LG/TROMM 및 오른쪽 ThinQ/10 표기를 배치했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 원형 개구 하부 곡선 필터와 림을 별도 형상으로 표시했다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 정확 SKU의 스테인리스 회색 또는 화이트를 별도 재질로 유지했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 도장/금속·고무·플라스틱의 거칠기를 구분했다. 광학 실측값은 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 검은 문 림과 금속 헤어라인을 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTA.AKOR: 유리 착색과 투과를 보완했으나 사진의 밝기·반사·굴절과 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 각 SKU 측판/상판 색상을 전면과 구분되는 재질로 유지했다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 원형 열린 개구를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 개구 고무 접점과 립을 분리했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 깊이가 있는 원통 드럼을 만들었다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 타공 알베도/노멀을 내장했고 GLB 재가져오기에서도 유지했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTA.AKOR: RH10의 세 구역·Y 지지대·작은 중앙 허브를 반영했지만 실제 벌집 성형/곡률/볼트 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 세 리프터를 별도 금속 파트로 배치했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 하부 곡선 필터와 통풍 슬롯을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 목·벽·뒤판의 깊이와 곡면을 표시했다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 회색 안쪽 링을 공식 열린 사진05와 비교했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 오목한 내측 유리 볼과 고무 씰을 만들었다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTA.AKOR: 안쪽 손잡이는 표현했으나 정확 몰딩/프레스 깊이가 없어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 래치·받침·나사를 구분하고 문과 동반 이동을 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 문과 본체 고무 접점의 분리·관계를 확인했다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 정확 SKU 사진05의 좌힌지 방향을 확인했다. 임의 반전하지 않는다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTA.AKOR: 115도는 사진 대응 미리보기이며 실제 최대각·정밀 자세가 미확인이라 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 유리·래치·안쪽 림이 문과 함께 움직인다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 57.5도 GLB 렌더 및 실제 편집기12도 저장·복원으로 중간 자세를 확인했다. 실제 궤적 통과 근거는 아니다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 드럼 금속과 고무/필터/캐비닛 재질을 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "RH10WTA.AKOR: 볼 투과·반사는 있으나 실제 유리 광학과 달라 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "RH10WTA.AKOR: 필터·문 안쪽 플라스틱·래치 금속을 별도 재질로 유지했다."
+        }
+      ]
+    }
+  }
+}

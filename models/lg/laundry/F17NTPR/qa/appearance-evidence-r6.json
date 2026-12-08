@@ -1,0 +1,60 @@
+{
+  "sku": "F17NTPR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/gallery/01.jpg",
+      "sha256": "dc5737116326ac925484fc2bd65f46e2bb5e0b8979015efff88b08f905ed32e8"
+    },
+    {
+      "file": "models/lg/laundry/F17NTPR/qa/closed-front.png",
+      "sha256": "a341a718c57da62c49230267eb409430d6d28164c7d92d02afce0ca4d143a806"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/gallery/07.jpg",
+      "sha256": "9c51c894eb1e95e3696debccfe7868782a06c8ba63fc6395c7a4754ab7b91d33"
+    },
+    {
+      "file": "models/lg/laundry/F17NTPR/qa/closed-threequarter.png",
+      "sha256": "6560bb41825125912508f4e31aa5d7483181719af3f1552dec7a5ef038ab8d1b"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/gallery/05.jpg",
+      "sha256": "343a5cb0b4e7795de47d6ba42183084616258398b9f734415caae391b5a9934e"
+    },
+    {
+      "file": "models/lg/laundry/F17NTPR/qa/closed-side.png",
+      "sha256": "cd06c6369d360ac69ee1eca9f216f95f4ed6d94b46412f583fedb1dfc7d271c4"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/gallery/04.jpg",
+      "sha256": "74ae6062f17a6d9a9b6c9fa95ff50a91d8a49e78947f369576842acd1065ba68"
+    },
+    {
+      "file": "models/lg/laundry/F17NTPR/qa/open-front.png",
+      "sha256": "903b5e2fbbf3644859a1f5abb8c68404e35021ffbd743bacde786dbf8549191f"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/gallery/11.jpg",
+      "sha256": "f64f16b333dcc26c9b575af13e2e290587c972d7ea8e1ada90fe5dcf5e4bead4"
+    },
+    {
+      "file": "models/lg/laundry/F17NTPR/qa/control-detail.png",
+      "sha256": "792499c9836e2a8922b479972fc4b67d31104852097b1db58c8c9a37c36e5284"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/gallery/04.jpg",
+      "sha256": "74ae6062f17a6d9a9b6c9fa95ff50a91d8a49e78947f369576842acd1065ba68"
+    },
+    {
+      "file": "models/lg/laundry/F17NTPR/qa/drum-detail.png",
+      "sha256": "1bdc225d18e7f710cffbb595eafff580bbdcf30513879c7ad9d804d8041ac5c5"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "4ffe99852e34ff55127babfa59459379ff00298f1685ff25721e8b163b9b4cb5",
+    "interactive": "844e6c9286b4e4c0f1f1d9c766dfc06b0fc8de5c91c5886ac4079c890975beee",
+    "open": "bcaf19f486e7cf823c575ae71a043a6ab9fa90bd2b6d42ef246f24a81ca86ab1"
+  },
+  "scored": false
+}

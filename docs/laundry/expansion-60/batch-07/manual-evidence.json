@@ -1,0 +1,56 @@
+[
+  {
+    "sku": "RH10VTA",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/manual-current.pdf",
+    "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-RH10VTA",
+      "resolved_url": "https://www.lge.co.kr/support/product-RH10VTA",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/support-current.html",
+      "sha256": "4556b2b46b64ac4b668706591f574f46b4aef931c9223e10366cbce7020200ad",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "dryers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "RH10WTW",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/manual-current.pdf",
+    "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-RH10WTW",
+      "resolved_url": "https://www.lge.co.kr/support/product-RH10WTW",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/support-current.html",
+      "sha256": "83576ff71834f57c5627ea28e9ccc2dfdc9adade4caad7194ad5dda1e87c51d4",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "dryers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "RH10WTA",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/manual-current.pdf",
+    "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-RH10WTA",
+      "resolved_url": "https://www.lge.co.kr/support/product-RH10WTA",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/support-current.html",
+      "sha256": "83ce91a98d8ebd0de025270668159ac8e49962ea21d5afe0101b9502cce7cb56",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "dryers",
+    "modeling_approved": false
+  }
+]

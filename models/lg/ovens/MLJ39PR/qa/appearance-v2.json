@@ -1,0 +1,27 @@
+{
+  "sku": "MLJ39PR",
+  "revision": 2,
+  "source_sha256": "bfac4ef57c43e481dc5ae620c01ce27e02a22e71a701d2c9d2e6347166539d38",
+  "glb_sha256": "e241c4bb4467af77e9ab3bebe6334744812fff68c0fb88e520b22f765fcf43d4",
+  "features": [
+    "rounded pressed cavity",
+    "model-family accessory configuration",
+    "rolled rim and supports",
+    "perforated fan guard",
+    "roof heater grid",
+    "layered inner door/choke/gasket",
+    "latches/pads/fasteners",
+    "registered controls",
+    "corrected photo reflectance",
+    "studio matched comparison"
+  ],
+  "cavity_visual_mm": [
+    395,
+    262,
+    378
+  ],
+  "cavity_detail_position_basis": "photo/manual reconstruction; not installation or mechanism measurements",
+  "official_mechanism_fields_changed": false,
+  "comparison_pose_deg": 48,
+  "comparison_pose_is_official": false
+}

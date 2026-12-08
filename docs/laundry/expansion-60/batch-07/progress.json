@@ -1,0 +1,31 @@
+{
+  "revision": "r6-batch07",
+  "completed_skus": [
+    "RH10VTA",
+    "RH10WTW",
+    "RH10WTA"
+  ],
+  "new_completed_skus": 3,
+  "used_geometry_groups": [
+    "LD-RH10-600-660-r6"
+  ],
+  "new_unique_geometry_groups": 1,
+  "new_from_scratch_exterior_families": 1,
+  "earlier_native_families_reused": 0,
+  "color_cad_clones": 0,
+  "appearance_approved": true,
+  "appearance_closed_score": 90,
+  "appearance_open_score": 90,
+  "actual_editor_verified": true,
+  "code_tests_passed": 115,
+  "legacy_editor_regression_checks_passed": 16,
+  "prior_model_binaries_preserved": 141,
+  "new_stacking_pairs": 0,
+  "physical_installation_approved": false,
+  "packages_verified": true,
+  "pushed_and_independently_downloaded": true,
+  "incomplete_new_candidates_remaining": 20,
+  "verified_payload_commit": "f1977ade8f2e8ba74b55cad9cd474b141f3c1cd2",
+  "remote_payload_files_verified": 126,
+  "remote_unique_lfs_objects_verified": 66
+}

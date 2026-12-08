@@ -1,0 +1,25 @@
+{
+  "sku": "MLJ39EW",
+  "blend_reopened": true,
+  "native_parts": 505,
+  "web_meshes_before": 505,
+  "web_meshes_after": 18,
+  "native_source_sha256": "0d12ad7218e5b3d5ea60168eedb042894a8a6acb861be4e269de758a1472e126",
+  "web_glb_sha256": "f535809d29ef2a0a6a5c5307c9ac437f06b53486f598d9d2c34b9a32204db0e6",
+  "animation_in_edit_source": true,
+  "decimated": false,
+  "removed_visual_only_square_tray": true,
+  "front_datum_repaired": true,
+  "nominal_body_size_m_cad": [
+    0.5400000214576721,
+    0.523000031709671,
+    0.32500001788139343
+  ],
+  "actual_closed_size_m_cad": [
+    0.5400000214576721,
+    0.523000031709671,
+    0.32500001788139343
+  ],
+  "nominal_dimension_max_error_mm": 3.170967100007971e-05,
+  "appearance_revision": 2
+}

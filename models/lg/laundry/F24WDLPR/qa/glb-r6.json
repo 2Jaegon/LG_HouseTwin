@@ -1,0 +1,68 @@
+{
+  "sku": "F24WDLPR",
+  "source_glb_sha256": "5577e5d7aa74026a566a333f9bd3611e44668be7104b54e1041635cb7ccef6b5",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3504300117492676,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.3504300117492676,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7008600234985352,
+      0.8300000131130219,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "0e050be08b20a63199a0b985254f45375d161321c2c29c1e8f4a59b6e1002d5f",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "1559ff5b208d3ab7d65f8727d1f0503e8db303462460740bbbd55c079842a526",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "16d71232b5429922f765b0fcb97465177758485fe2fef91eb99236e681e7a835",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "1ed254f3d0309abe5d2be91a487918ae7b332581c1b36f9cfe40537539ce847b",
+      "preview_angle_deg": 57.5
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "4b7beeb5858d20c2b1ae8fbbe7eaf739d660f7532adac1f012bcfbf7dfb14527",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "b8eb9deb38de24f1baa18447798fe53db65c53f00112d0dfa46c34bc78dda123",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "c21c6af69f30ff761b4e7cc55f1ec385eae7fc01bdaa7ea6bff317a55c77814f",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "cf7b6790a41ca0a2dc3ee501a66df4857206e1a7ed9206e28b1f74e133c064b1",
+      "preview_angle_deg": 115
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

@@ -1,0 +1,490 @@
+{
+  "schema_version": 2,
+  "sku": "DUE6BGL3E",
+  "full_model_code": "DUE6BGL3E.AKOR",
+  "name": "LG 디오스 오브제컬렉션 식기세척기 (빌트인/14인용)",
+  "category": "dishwasher",
+  "sequence": 9,
+  "rank": 7,
+  "rank_verified_live": false,
+  "rank_date": "2026-12-02",
+  "rank_is_sales_volume": false,
+  "release_month": {
+    "value": "2025-01",
+    "evidence": "LG 공식",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dishwashers/due6bgl3e",
+      "section": "정확 판매 모델 스펙",
+      "checked_at": "2026-12-02"
+    },
+    "reason": null,
+    "next_check": null
+  },
+  "capacity": {
+    "value": "3~5인가구용 (14인용)",
+    "evidence": "LG 공식",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dishwashers/due6bgl3e",
+      "section": "정확 판매 모델 스펙",
+      "checked_at": "2026-12-02"
+    },
+    "reason": null,
+    "next_check": null
+  },
+  "mass_kg": {
+    "value": 45.0,
+    "evidence": "LG 공식",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dishwashers/due6bgl3e",
+      "section": "정확 판매 모델 스펙",
+      "checked_at": "2026-12-02"
+    },
+    "reason": null,
+    "next_check": null
+  },
+  "finish": {
+    "name": "네이처 베이지",
+    "material": null,
+    "hex_approx": "#d8d1be",
+    "evidence": "공식 색상명 / 공식 사진을 대조한 RGB 시각화 추정; 실물 색상 교정 아님",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dishwashers/due6bgl3e",
+      "section": "정확 판매 모델 스펙",
+      "checked_at": "2026-12-02"
+    },
+    "material_evidence": "미확인"
+  },
+  "outer_dimensions_mm": {
+    "width": 598,
+    "height": 815,
+    "depth": 567
+  },
+  "dimension_evidence": {
+    "value": [
+      598,
+      815,
+      567
+    ],
+    "evidence": "LG 공식",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dishwashers/due6bgl3e",
+      "section": "정확 판매 모델 스펙",
+      "checked_at": "2026-12-02"
+    },
+    "reason": null,
+    "next_check": null
+  },
+  "closed_datum": {
+    "origin": "floor_center",
+    "front_axis": "+Z",
+    "up_axis": "+Y",
+    "front_plane_m": 0.2835,
+    "floor_y_m": 0,
+    "depth_includes_handle": null,
+    "foot_setting_definition": null,
+    "measurement_status": "공식 외형값; 핸들 포함·다리 위치의 시작/끝 정의 미확인"
+  },
+  "toe_kick": {
+    "value": 150,
+    "evidence": "LG 공식",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dishwashers/due6bgl3e",
+      "section": "정확 판매 모델 스펙",
+      "checked_at": "2026-12-02"
+    },
+    "reason": null,
+    "next_check": null
+  },
+  "control_location": {
+    "value": "전면터치버튼",
+    "evidence": "LG 공식",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dishwashers/due6bgl3e",
+      "section": "정확 판매 모델 스펙",
+      "checked_at": "2026-12-02"
+    },
+    "reason": null,
+    "next_check": null
+  },
+  "rack_configuration": {
+    "value": {
+      "바스켓(선반) Grade": "Best",
+      "높낮이 조절": "O (3 Level)",
+      "다용도 선반(3rd Rack)": "O (높이조절)",
+      "내부 조명": "X",
+      "글라이드 레일(상단)": "X",
+      "프라이팬 선반 (사이드랙)": "O",
+      "세척 노즐 - 스테인리스 커버": "O",
+      "에어 필터": "O",
+      "스팀": "O"
+    },
+    "evidence": "LG 공식",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dishwashers/due6bgl3e",
+      "section": "정확 판매 모델 스펙",
+      "checked_at": "2026-12-02"
+    },
+    "reason": null,
+    "next_check": null
+  },
+  "geometry_group": "DW-08",
+  "closed_shell_group": "DW-common-598-815-567",
+  "hardware_equivalence_verified": false,
+  "geometry_reuse_scope": "공식 사진을 대조한 시각화 재구성. 동일 힌지·랙 부품 인증 아님. 그룹 내부 실제 부품 치수·기구는 미확인.",
+  "previous_assets": [],
+  "asset_classification": "신규",
+  "source_method": "기존 자산 대조 후 빈 내부·분리 문·래크가 있는 새 개정 형상 제작. 원본 파일 불변.",
+  "sources": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/dishwashers/due6bgl3e",
+      "section": "정확 판매 모델 스펙",
+      "checked_at": "2026-12-02"
+    },
+    "manual": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+      "page": 58,
+      "version": [
+        "MFL71959117",
+        "Rev.07_030626"
+      ],
+      "checked_at": "2026-12-02",
+      "support_url": "https://www.lge.co.kr/support/product-DUE6BGL3E",
+      "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+      "render_verified": true,
+      "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+      "specification_page": 57,
+      "electrical_page": 4
+    },
+    "guide": {
+      "url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
+      "section": "빌트인 전용 일반 걸레받이용(150mm)",
+      "checked_at": "2026-12-02"
+    }
+  },
+  "installation": {
+    "configuration": "built_in_only",
+    "standard_opening_mm": {
+      "width": {
+        "min": 600,
+        "max": 605
+      },
+      "height": {
+        "min": 815,
+        "max": 880
+      },
+      "depth": {
+        "min": 600,
+        "max": null
+      }
+    },
+    "standard_source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+      "page": 58,
+      "version": [
+        "MFL71959117",
+        "Rev.07_030626"
+      ],
+      "checked_at": "2026-12-02",
+      "support_url": "https://www.lge.co.kr/support/product-DUE6BGL3E",
+      "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+      "render_verified": true,
+      "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+      "specification_page": 57,
+      "electrical_page": 4
+    },
+    "alternative_source": {
+      "url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
+      "section": "빌트인 전용 일반 걸레받이용(150mm)",
+      "checked_at": "2026-12-02"
+    },
+    "alternative_exact_sku_approved": null,
+    "alternative_approval_reason": "계열 가이드의 허용 조건을 보존. 해당 SKU·현장 대체 시공 승인과 고객 동의는 별도 입력 필요.",
+    "fixation": {
+      "left": true,
+      "right": true,
+      "countertop_fixed": true,
+      "source": {
+        "url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
+        "section": "빌트인 전용 일반 걸레받이용(150mm)",
+        "checked_at": "2026-12-02"
+      }
+    },
+    "utilities": {
+      "pressure_mpa": {
+        "min": 0.05,
+        "max": 1.0,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 57,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-02",
+          "support_url": "https://www.lge.co.kr/support/product-DUE6BGL3E",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "section": "제품 규격 / 수압"
+        }
+      },
+      "voltage_v": {
+        "value": 220,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 4,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-02",
+          "support_url": "https://www.lge.co.kr/support/product-DUE6BGL3E",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "section": "안전을 위해 주의하기 / 접지 전원"
+        }
+      },
+      "drain_height_mm": null,
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "extension_policy_scope": "FAQ 현장 시공 안내; 모델별 허용이나 기본호스 가산 아님",
+      "drain_extension_policy_max_mm": 5000,
+      "inlet_extension_policy_max_mm": null
+    },
+    "approved_alternatives": [],
+    "approved_above_induction_combinations": [],
+    "approval_policy": "사용자 입력의 approved 플래그나 LG URL만으로 제조사 허용을 인정하지 않음. 정확 SKU 계약에 문서 해시와 검토 범위가 등록된 승인 ID만 사용."
+  },
+  "motion": {
+    "axis": {
+      "value": null,
+      "evidence": "미확인",
+      "source": null,
+      "reason": "공식 문서·사진은 실제 힌지 좌표와 이동 축을 정의하지 않음",
+      "next_check": "동일 실물 힌지 중심·각도별 문 위치 실측"
+    },
+    "max_angle_deg": {
+      "value": null,
+      "evidence": "미확인",
+      "source": null,
+      "reason": "Full-Down은 최대각 수치가 아님",
+      "next_check": "동일 SKU 실물 완전 개방 각도 실측"
+    },
+    "rack_travel_mm": {
+      "value": null,
+      "evidence": "미확인",
+      "source": null,
+      "reason": "랙 개수와 구성만 공식 확인, 인출 거리 미확인",
+      "next_check": "동일 실물 랙 끝단 경로 실측"
+    },
+    "auto_open": {
+      "value": true,
+      "evidence": "LG 공식",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dishwashers/due6bgl3e",
+        "section": "정확 판매 모델 스펙",
+        "checked_at": "2026-12-02"
+      },
+      "reason": null,
+      "next_check": null
+    },
+    "auto_angle_deg": {
+      "value": null,
+      "evidence": "미확인",
+      "source": null,
+      "reason": "자동 문열림 건조의 개방각 수치 미확인",
+      "next_check": "동일 SKU 건조 상태 간격·각도 실측"
+    },
+    "preview": {
+      "pivot_m": [
+        0,
+        0.18,
+        0.2585
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "max_deg": 90,
+      "rack_unlock_deg": 85,
+      "auto_deg": 10,
+      "rack_travel_m": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "evidence": "시각화 추정",
+      "use_for_installation_pass": false,
+      "rack_envelopes_m": {
+        "lower": {
+          "min": [
+            -0.2625,
+            0.186,
+            -0.22
+          ],
+          "max": [
+            0.2625,
+            0.39,
+            0.254
+          ],
+          "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+        },
+        "upper": {
+          "min": [
+            -0.272,
+            0.472,
+            -0.213
+          ],
+          "max": [
+            0.272,
+            0.67,
+            0.249
+          ],
+          "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+        },
+        "cutlery": {
+          "min": [
+            -0.256,
+            0.703,
+            -0.20500000000000002
+          ],
+          "max": [
+            0.256,
+            0.778,
+            0.246
+          ],
+          "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+        }
+      },
+      "door_bottom_m": 0.12,
+      "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+    }
+  },
+  "asset": {
+    "file": "models/products/lg-dishwashers/DUE6BGL3E-interactive.glb",
+    "closed": "models/products/lg-dishwashers/DUE6BGL3E-closed.glb",
+    "open_preview": "models/products/lg-dishwashers/DUE6BGL3E-open.glb",
+    "units": "m",
+    "up_axis": "+Y",
+    "front_axis": "+Z",
+    "origin": "floor_center",
+    "animated": true,
+    "official_lg_asset": false
+  },
+  "source_units": {
+    "fusion_display_and_parameters": "mm",
+    "fusion_internal_API": "cm",
+    "STEP_declared_length_unit": "cm",
+    "STEP_physical_size_verified_by_native_import": true,
+    "OBJ_declared_unit": "mm",
+    "blender_mesh_unit": "m",
+    "GLB_unit": "m",
+    "conversion": "Fusion OBJ mm multiplied by 0.001 once. STEP units are read from its own declaration, never multiplied by 0.001 as plain numbers."
+  },
+  "uncertainties": [
+    {
+      "field": "closed_datum.depth_includes_handle",
+      "value": null,
+      "reason": "공식 외형 깊이의 핸들 포함 기준면을 명시적으로 확인하지 못함",
+      "next_check": "LG 정확 SKU 규격도·동일 실물의 최전면/후면 기준 측정"
+    },
+    {
+      "field": "closed_datum.foot_setting_definition",
+      "value": null,
+      "reason": "공식 높이의 다리 초기 조절 위치 정의 미확인",
+      "next_check": "LG 설치 문서 또는 동일 실물 기본 다리 상태 확인"
+    },
+    {
+      "field": "finish.material",
+      "value": null,
+      "reason": "색상명만으로 실제 외장 재질을 확정하지 않음",
+      "next_check": "LG 소재 명시 자료 또는 동일 실물 패널 소재 확인"
+    },
+    {
+      "field": "installation.alternative_exact_sku_approved",
+      "value": null,
+      "reason": "계열 가이드의 대체 시공을 이 SKU·현장에 적용할 승인 없음",
+      "next_check": "정확 모델·시공 구성·담당자·LG 근거와 고객 사전 동의 확인"
+    },
+    {
+      "field": "installation.utilities.inlet_hose_mm",
+      "value": null,
+      "reason": "기본 급수 호스의 해당 SKU 허용 길이·연장 정책 미확인",
+      "next_check": "정확 설치 문서·현장 호스 경로와 LG 지정 부품 확인"
+    },
+    {
+      "field": "installation.utilities.drain_hose_mm",
+      "value": null,
+      "reason": "기본 배수 호스 길이와 SKU별 연장 허용 미확인",
+      "next_check": "정확 모델 설치 문서 및 설치 담당자 확인; 5m 자동 가산 금지"
+    },
+    {
+      "field": "installation.utilities.drain_height_mm",
+      "value": null,
+      "reason": "해당 모델 배수 연결 높이 범위 미확인",
+      "next_check": "모델별 설치 문서와 실제 연결구 높이 확인"
+    },
+    {
+      "field": "installation.utilities.inlet_extension_policy_max_mm",
+      "value": null,
+      "reason": "배수 정책을 급수에 복사하지 않음",
+      "next_check": "개별 SKU 급수 문서·현장 시공 정책 확인"
+    },
+    {
+      "field": "motion.axis",
+      "value": null,
+      "reason": "실제 축 좌표·축 이동 경로 미확인",
+      "next_check": "동일 실물 힌지·문 하단·손잡이의 각도별 경로 실측"
+    },
+    {
+      "field": "motion.max_angle_deg",
+      "value": null,
+      "reason": "Full-Down 표기는 최대각 수치가 아님",
+      "next_check": "동일 SKU 실제 수동 완전 개방 각도 실측"
+    },
+    {
+      "field": "motion.rack_travel_mm",
+      "value": null,
+      "reason": "래크 구성과 수납 치수는 실제 인출 거리와 다름",
+      "next_check": "동일 실물 래크 전단의 실제 최대 인출 경로 실측"
+    },
+    {
+      "field": "motion.auto_angle_deg",
+      "value": null,
+      "reason": "자동 문열림 건조 각도 수치 미확인",
+      "next_check": "해당 SKU 자동 건조 상태 문 간격·각도 확인"
+    },
+    {
+      "field": "manufacturer_unique_geometry_count",
+      "value": null,
+      "reason": "사진 대조로 시각화 형상만 공유; 제조사 기구 동일성 미확인",
+      "next_check": "LG 부품표와 실물 힌지·문·랙 대조"
+    },
+    {
+      "field": "guide_door_front_clearance_mm",
+      "value": null,
+      "reason": "590mm는 계열 공통 도면의 문 공간이며 정확 SKU의 실제 기구·손잡이·래크·사람 공간 전체 한계가 아님",
+      "next_check": "동일 SKU의 실제 힌지와 문 최전단 경로를 확인하고 랙·사람 공간은 따로 실측"
+    }
+  ],
+  "guide_door_front_space": {
+    "value_mm": 590,
+    "evidence": "계열 가이드",
+    "source": {
+      "url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
+      "section": "빌트인 전용 일반 걸레받이용(150mm)",
+      "checked_at": "2026-12-02",
+      "image_url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-05.png"
+    },
+    "datum": "공통 측면 도면의 제품 전면 수직선 → 열린 문 최전단 수직 점선",
+    "scope": "도어 오픈 공간 도면 참고. 랙·손잡이·사람 공간에 복사하지 않음.",
+    "exact_sku_motion_verified": false,
+    "used_for_installation_pass": false
+  }
+}

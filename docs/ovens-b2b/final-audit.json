@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "selected_new_skus": 2,
+  "existing_skus_remodeled": 0,
+  "existing_model_files_preserved": 112,
+  "integrated_catalog_skus": 22,
+  "new_f3d": 2,
+  "new_step": 2,
+  "new_blend": 2,
+  "new_glb": 2,
+  "current_editor_ui_cases": 5,
+  "new_drawer_ui_cases": 2,
+  "new_recommendation_ui_cases": 4,
+  "official_mechanism_numeric_confirmed": 0,
+  "depth_conflicts_held": 2,
+  "physical_installation_confirmed": 0,
+  "records": [
+    {
+      "sku": "MZ385EBTAD",
+      "passed": true,
+      "f3d_reopened": true,
+      "step_reopened": true,
+      "blend_reopened": true,
+      "editor_and_drawer_ui_tested": true,
+      "glb_sha256": "53211ba5f863f4c788e8e94bc7e5b63601690427a5c355b2cbd1c65491486106",
+      "source_sha256": "b0313489de1c5b8439d7f78e44fbb0fc5e7f31c7991d737bdc01558e3731575a"
+    },
+    {
+      "sku": "MZ941CLCATD",
+      "passed": true,
+      "f3d_reopened": true,
+      "step_reopened": true,
+      "blend_reopened": true,
+      "editor_and_drawer_ui_tested": true,
+      "glb_sha256": "1b090b908e13387f5e28cb8aea3e62a6b79fa1994c6463d3624bc6bbdf15ff65",
+      "source_sha256": "e1180a93de7b111ed9871df51a1813d31b1793f03c331ef506430448b8a2a7c3"
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "revision": "r6-batch12",
+  "scope": "Completed laundry delta only; native/model/official evidence/actual editor/appearance gates; other appliance paths preserved",
+  "files": {
+    "docs/laundry/NEXT.md": {
+      "sha256": "5d89b07f6c9f1193ef7e66465e656426992ad81028bc83516360b3bfc085d017",
+      "bytes": 1515
+    },
+    "docs/laundry/expansion-60/PLAN-56.json": {
+      "sha256": "5e777351554eb7fd3dc22e1a9149cd2fd0ffa138719e24ae3ec7e14be87c12ff",
+      "bytes": 1647176
+    },
+    "docs/laundry/expansion-60/batch-12/FG24EN-superseded-r3-glb-report.json": {
+      "sha256": "c386835912d648dbf6fcfdda063f1b12b5e6825582a4930b05df070d88e2807b",
+      "bytes": 1649
+    },
+    "docs/laundry/expansion-60/batch-12/README-KO.md": {
+      "sha256": "541966792fb02d915ada4f88880569fcb6834cca3300ef682c335afc433f9287",
+      "bytes": 3590
+    },
+    "docs/laundry/expansion-60/batch-12/RG20GN-superseded-r3-glb-report.json": {
+      "sha256": "ca1de004525545bdf2181eedf76f212f865cd016cf1a3a014bd914a39182af1e",
+      "bytes": 1644
+    },
+    "docs/laundry/expansion-60/batch-12/assessments.json": {
+      "sha256": "87ef74a48516071c4ebb568353c7b7340d600351a187c9e5964a8781e553f79e",
+      "bytes": 22020
+    },
+    "docs/laundry/expansion-60/batch-12/baseline-model-binaries.json": {
+      "sha256": "8db630b5f569c985254ece772d90af62d6cf385efd8169e731004d2ccfe50b6c",
+      "bytes": 30443
+    },
+    "docs/laundry/expansion-60/batch-12/blend-reopen.json": {
+      "sha256": "8afcb798af61eecb13a13950562fe92471feee53f597f369898f26bfb03c1b63",
+      "bytes": 1437
+    },
+    "docs/laundry/expansion-60/batch-12/code-tests.txt": {
+      "sha256": "4ba719f1c885db424d39d2fd3d9580a93a0ca922823a57bcc5f2dcd70f7e2c68",
+      "bytes": 933
+    },
+    "docs/laundry/expansion-60/batch-12/control-texture-evidence.json": {
+      "sha256": "1b22edcaf3619c974b9c0e8adb14fb7f4fb4bbf7515cff049a29393f43224b5d",
+      "bytes": 1824
+    },
+    "docs/laundry/expansion-60/batch-12/delivered-focused-code-tests.txt": {
+      "sha256": "6ba414e4501d0313cc8279ce688a9edeed98dbf838f1d8a3f3dfd50e78bb95ab",
+      "bytes": 109
+    },
+    "docs/laundry/expansion-60/batch-12/editor/FG24EN-closed.png": {
+      "sha256": "f0752b1bd7380240c5377483a710397e1c26c27137e16ca90ea9622d2182aace",
+      "bytes": 734762
+    },
+    "docs/laundry/expansion-60/batch-12/editor/FG24EN-open.png": {
+      "sha256": "f35839d51d174150e9c31c32ad446851f9a2a7526c6f3b0697ef4f9464e7f16f",
+      "bytes": 783907
+    },
+    "docs/laundry/expansion-60/batch-12/editor/RG20GN-closed.png": {
+      "sha256": "e24ed332ff421772452650f417de067e995a315956bd99747da612c371041899",
+      "bytes": 658046
+    },
+    "docs/laundry/expansion-60/batch-12/editor/RG20GN-open.png": {
+      "sha256": "2ceb9601f1a2c14d1f2dc13c2f1fbd609861d609db50c14e3e97d7967c0a1b91",
+      "bytes": 704853
+    },
+    "docs/laundry/expansion-60/batch-12/editor/official-stack-two-doors.png": {
+      "sha256": "ae18fbc7b0f854814b94aedbe77605a4f32ee1ec30199e1074ed982490fe8d05",
+      "bytes": 853632
+    },
+    "docs/laundry/expansion-60/batch-12/editor/parallel-independent.png": {
+      "sha256": "1c12ab498ec4a4ac856736c8ac60b8f46c6b93e5d8fd919783b886ec13a3d38a",
+      "bytes": 603732
+    },
+    "docs/laundry/expansion-60/batch-12/editor/results.json": {
+      "sha256": "1dd4b7ed022137730ab6fe29c2ada9811cd9ad590b7639e42cbc8916560ad6d4",
+      "bytes": 10906
+    },
+    "docs/laundry/expansion-60/batch-12/editor/saved-reloaded-stack.png": {
+      "sha256": "36c8797bfc7dfe1ea309ce4bedd5075265f2b8f13c015fa9218ec6e3dd4599b9",
+      "bytes": 685742
+    },
+    "docs/laundry/expansion-60/batch-12/exports.json": {
+      "sha256": "7dd5f736dde4146dd9c18341d6f7d753b2a4edfa4e79f69f093517353cb7fb28",
+      "bytes": 2120
+    },
+    "docs/laundry/expansion-60/batch-12/geometry-comparison.json": {
+      "sha256": "e81cd7d11488b589a2283c33bf2a67f14a057cdcd271615d9866c53719ec33f9",
+      "bytes": 291
+    },
+    "docs/laundry/expansion-60/batch-12/package-application.json": {
+      "sha256": "4c0c66c9db9b698be6c0bef6c8f87b4bbcf60dc5234a6d3e4e208dd62e88d09a",
+      "bytes": 735
+    },
+    "docs/laundry/expansion-60/batch-12/packages.json": {
+      "sha256": "58555ea7c25f7aaf20362d80b6a2b33327adbbef3607a12cf81dd499690d95e8",
+      "bytes": 1850
+    },
+    "docs/laundry/expansion-60/batch-12/preservation.json": {
+      "sha256": "4f2df3050712e728aa4f3e01ece6ea5f2c258069a5168b48ccd903a68b1f35dc",
+      "bytes": 627
+    },
+    "docs/laundry/expansion-60/batch-12/progress.json": {
+      "sha256": "2abba13740eb902ef87adf16898c3acc4da9b7d5ca5afb45bd2a801edad999ff",
+      "bytes": 714
+    },
+    "docs/laundry/expansion-60/batch-12/shared-native-reference.json": {
+      "sha256": "2e29922265f25f1cb71f4f1bd152d97bec416c7aac7f2f4a1c1dd87e24ccc7af",
+      "bytes": 1226
+    },
+    "docs/laundry/expansion-60/batch-12/visual-review.json": {
+      "sha256": "0a385fe539edff70e7fb67b08faa14652ffcef5e4465ced8c84e8478a0f72125",
+      "bytes": 35976
+    },
+    "docs/laundry/expansion-60/batch-12/visual/FG24EN-all10.jpg": {
+      "sha256": "17cf58d7151f0620eaf4c1ff29dd5f321d36145a0a11e8ad06419ac28ddf1a52",
+      "bytes": 296349
+    },
+    "docs/laundry/expansion-60/batch-12/visual/FG24EN-comparison.jpg": {
+      "sha256": "7b30fe4b74384f0a13a78a3921bd474d0f207e87cb2b3443b810a53a3d48bb91",
+      "bytes": 278021
+    },
+    "docs/laundry/expansion-60/batch-12/visual/FG24EN-details.jpg": {
+      "sha256": "1af7bb1896718912bef90350f9d4852db6bae1453ab34c293b5f9822da91d417",
+      "bytes": 235296
+    },
+    "docs/laundry/expansion-60/batch-12/visual/RG20GN-all10.jpg": {
+      "sha256": "d10d40455ec3684756ed04ef5919ddc5be0d34576e470a28268494335f1fcf84",
+      "bytes": 297506
+    },
+    "docs/laundry/expansion-60/batch-12/visual/RG20GN-comparison.jpg": {
+      "sha256": "3d5d6f4ab622b5b90d2d15e0f3415f9f8eae5f485e5cd7662b41f75b66df9e3b",
+      "bytes": 266022
+    },
+    "docs/laundry/expansion-60/batch-12/visual/RG20GN-details.jpg": {
+      "sha256": "0822d97d5595659f768417b72edfa8969632ba4059dfd87192a29e55af9ef8d6",
+      "bytes": 244682
+    },
+    "docs/laundry/history/r6/NEXT-after-batch11.md": {
+      "sha256": "637a5338adfdfcda8e7b6da3aa43f0b68656dfb45aed144239daba86aebea590",
+      "bytes": 1877
+    },
+    "docs/laundry/history/r6/progress-after-batch11.json": {
+      "sha256": "2ccb1d99df9668941b254fa148a50fd31e0b7ecc133e62fa038d84b9f600177f",
+      "bytes": 4655
+    },
+    "docs/laundry/progress.json": {
+      "sha256": "189719149b171e2beb1667837ae00296cb911c3d4167145de838c8f5878569ee",
+      "bytes": 4189
+    },
+    "docs/laundry/zip-delta-verification.json": {
+      "sha256": "8fe08bb23f9922f77015b7ffcccc45133c18b47d3683cdc451cce9c815a08e33",
+      "bytes": 525
+    },
+    "models/lg/laundry/FG24EN/metadata/contract.json": {
+      "sha256": "f17d82b9248bad929cfded028da68b8b370001407c1398bd19cfe0fc79a56935",
+      "bytes": 6319
+    },
+    "models/lg/laundry/FG24EN/qa/appearance-evidence-r6.json": {
+      "sha256": "298bd9e5809ab7724b452cb7670dc6ec22bbf60691eba653a517acd873f5b404",
+      "bytes": 4024
+    },
+    "models/lg/laundry/FG24EN/qa/closed-front.png": {
+      "sha256": "afbb6a7a01773ffbd400ed17b4092d205fb83b9474d6431e64aadfd9fb039da9",
+      "bytes": 848419
+    },
+    "models/lg/laundry/FG24EN/qa/closed-side.png": {
+      "sha256": "40f14dfd9c54b00751bbb4571ce5d04d121919e886953db5bc2747167249b6e1",
+      "bytes": 758790
+    },
+    "models/lg/laundry/FG24EN/qa/closed-threequarter.png": {
+      "sha256": "efd90a04a4e36cbd1a9f618d94ad44b4f3d2e33239f5863c7d258ea7936ec8b2",
+      "bytes": 941389
+    },
+    "models/lg/laundry/FG24EN/qa/control-detail.png": {
+      "sha256": "4e744589a64fefbc2df8c3c67dfc67062839bc093e09bdbcc04fa4c8bd077c48",
+      "bytes": 668774
+    },
+    "models/lg/laundry/FG24EN/qa/door-inner-detail.png": {
+      "sha256": "2a99ce6fb381957c79dc12348b05cca70d15031441df848d1d8bc1436680073d",
+      "bytes": 815326
+    },
+    "models/lg/laundry/FG24EN/qa/drum-detail.png": {
+      "sha256": "898e5f7cc25bab13b3c0cb3fee4103bd0e12911daff110bae2214f1b63e0aed6",
+      "bytes": 1086962
+    },
+    "models/lg/laundry/FG24EN/qa/glb-r6.json": {
+      "sha256": "a25056b1d87f1f09bb6c37642d22243280387dba2aee2dbdcc8d1d26c3b8d3c6",
+      "bytes": 2429
+    },
+    "models/lg/laundry/FG24EN/qa/glb.json": {
+      "sha256": "71c0f67c2a572bd7bccf7f3aa626cda1ed76098e4cfb3b0c2b985ddf789a6708",
+      "bytes": 155
+    },
+    "models/lg/laundry/FG24EN/qa/latch-detail.png": {
+      "sha256": "0052d8dfc5256b929b6f5d31891924cdae144d4a2f824e1ca8606320d114d298",
+      "bytes": 853570
+    },
+    "models/lg/laundry/FG24EN/qa/mid-threequarter.png": {
+      "sha256": "f948461b757aa581db8f525ee11fe621f438cb1783caf987b7c50e6e7c69f051",
+      "bytes": 750802
+    },
+    "models/lg/laundry/FG24EN/qa/open-front.png": {
+      "sha256": "fec12b61d753f598070f22b83cd8759006dfc1e0a26982d3ba7ea5b0e54a3c35",
+      "bytes": 681877
+    },
+    "models/lg/laundry/FG24EN/qa/open-threequarter.png": {
+      "sha256": "e308072b1e60d66c76c7e46dfbad58db8ee4cd52c1ca2d3eb16e4b706aa99994",
+      "bytes": 683275
+    },
+    "models/lg/laundry/FG24EN/web/FG24EN-closed.glb": {
+      "sha256": "1fe57b93af0c06733d753355d42e1f76de5c43fb56269c1afdc5c0d1ea3224cc",
+      "bytes": 2479728
+    },
+    "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb": {
+      "sha256": "7f2fd83748e1a0ffb09ca6d4286c8b384d2f13b4e9a86273d0e00a07d196b496",
+      "bytes": 2480804
+    },
+    "models/lg/laundry/FG24EN/web/FG24EN-open.glb": {
+      "sha256": "01cc5ac88101986a1276aa243966f27c77c1ce08d8111c2f99feee5f8ea50fca",
+      "bytes": 2479780
+    },
+    "models/lg/laundry/RG20GN/metadata/contract.json": {
+      "sha256": "820b47a720ad58558be83ecb400c99dd076f8bda7197884956749c10d9c3345c",
+      "bytes": 6279
+    },
+    "models/lg/laundry/RG20GN/qa/appearance-evidence-r6.json": {
+      "sha256": "bd52ed5d91cdb7dfc522e0db367f82d22492a9cbefda649f9eaa2f4af74394ec",
+      "bytes": 4024
+    },
+    "models/lg/laundry/RG20GN/qa/closed-front.png": {
+      "sha256": "47005be2d314fe3bdff7f0028e53c0d1c85feaf8d3017140e5e2bbe0d8eb101a",
+      "bytes": 859267
+    },
+    "models/lg/laundry/RG20GN/qa/closed-side.png": {
+      "sha256": "8a19a9b3505d278a9da0fbc24cbb1154d3f4ce55d815789cf541dd83f3190061",
+      "bytes": 746824
+    },
+    "models/lg/laundry/RG20GN/qa/closed-threequarter.png": {
+      "sha256": "32946e6d472b0422226b16b9449785a06d90810283a100a3523f4c0a129c89f8",
+      "bytes": 940857
+    },
+    "models/lg/laundry/RG20GN/qa/control-detail.png": {
+      "sha256": "982fca6a32d12e4b9f78c2a3ad3d33379255430a3394ee27202cfa4b8a10f274",
+      "bytes": 650773
+    },
+    "models/lg/laundry/RG20GN/qa/door-inner-detail.png": {
+      "sha256": "0348edbc072431e5704a99c26149c634babd7eac0960194bd778221b4b0ea2ae",
+      "bytes": 823400
+    },
+    "models/lg/laundry/RG20GN/qa/drum-detail.png": {
+      "sha256": "0fd3e3076b42c0fee776cc9af30d0ce6562f31f9e6706061e85ac960b74c0067",
+      "bytes": 1155680
+    },
+    "models/lg/laundry/RG20GN/qa/glb-r6.json": {
+      "sha256": "49d9c0778fe07dfb76ac00fe76acd8496556f081b2f083adb8248db8fc7c9069",
+      "bytes": 2425
+    },
+    "models/lg/laundry/RG20GN/qa/glb.json": {
+      "sha256": "f0db6a671cd874a992b220ee6ea8efcb9b956d5392d157964ce5985aca1f86eb",
+      "bytes": 155
+    },
+    "models/lg/laundry/RG20GN/qa/latch-detail.png": {
+      "sha256": "1f7a972aea8e058c0aa0bb4b908eba958855768a9aeb872268ed66c2f9c74538",
+      "bytes": 803891
+    },
+    "models/lg/laundry/RG20GN/qa/mid-threequarter.png": {
+      "sha256": "4a9d079cec25415685ed5d8e833ddf5bd7d98d99c9b22b183c171c3e1d10b78d",
+      "bytes": 767789
+    },
+    "models/lg/laundry/RG20GN/qa/open-front.png": {
+      "sha256": "f3c6d5fd00108b780024acc64a6bfe546b188d96d3a095999f103b6ee29cbcf2",
+      "bytes": 702285
+    },
+    "models/lg/laundry/RG20GN/qa/open-threequarter.png": {
+      "sha256": "a0c748a576dddd8a1577d76f9c6c7fb58bdb0a4cb38163c6e14634678e5794b3",
+      "bytes": 690921
+    },
+    "models/lg/laundry/RG20GN/web/RG20GN-closed.glb": {
+      "sha256": "f14060b6c8157e2839e87e291e190adc2a737448ecb40180586e2a6b1efbae49",
+      "bytes": 1788180
+    },
+    "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb": {
+      "sha256": "95f049ccbbd150166a8e08e3e7196b40883b25e474741bfd212aed5e29da161d",
+      "bytes": 1789256
+    },
+    "models/lg/laundry/RG20GN/web/RG20GN-open.glb": {
+      "sha256": "2136c0bb9af4fcb0ca798ee9b3a852ff483092e1facb459760d09af016042d1e",
+      "bytes": 1788248
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820-batch12-variants.blend": {
+      "sha256": "17fe81fb5723fd87f97199b130f5b163ca412e58da373e6173c75eff794d995a",
+      "bytes": 7926215
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/source/control-RG20GN.png": {
+      "sha256": "11c9440a9cbff6b3e04f885fc896add65669d29be9cc9c0dfe2f8a60cd327e0e",
+      "bytes": 17494
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/source/mechanical-dial-brush.png": {
+      "sha256": "702f20cb8eb3db70e8ee9114ab29ceacccfc0b3a4fd7de0b553edd2ec8d4a057",
+      "bytes": 85115
+    },
+    "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN-batch12-variants.blend": {
+      "sha256": "8146c3a854acdc38d9282baeac66c192491fa2c4242f6fd09118c112b48c5aa2",
+      "bytes": 8053996
+    },
+    "models/lg/laundry/groups/LW-FG24EN/source/control-FG24EN.png": {
+      "sha256": "8840560f25ce64954a54e0dfe54aabfe8416016feb8149ebed4c35f821460f67",
+      "bytes": 18093
+    },
+    "models/lg/laundry/groups/LW-FG24EN/source/mechanical-dial-brush.png": {
+      "sha256": "702f20cb8eb3db70e8ee9114ab29ceacccfc0b3a4fd7de0b553edd2ec8d4a057",
+      "bytes": 85115
+    },
+    "tools/laundry/blend_verify_batch12.py": {
+      "sha256": "89e130c5ce85b24c21720bf71f450df4efc7eedad6167c4c3d711f9cad117aab",
+      "bytes": 2195
+    },
+    "tools/laundry/blender_batch12.py": {
+      "sha256": "d23525b24dbf461bc0c336073b9160033eed432fd5a70205e9576ed89ee3e1bf",
+      "bytes": 7638
+    },
+    "tools/laundry/browser_batch12.cjs": {
+      "sha256": "7e37119335463cba69d44af250b182a19dfd4db3b7ecff691aa4fcb824d5b9ec",
+      "bytes": 7260
+    },
+    "tools/laundry/expansion_batch12.py": {
+      "sha256": "8f9720dc3a9f08bb9f749143265d834666adab8cb625f835247292998488f7f6",
+      "bytes": 415
+    },
+    "tools/laundry/package_batch12.py": {
+      "sha256": "824d13de21bc9bb8e7341a6e78deeb2b3c8872f138741366c977470fab576a4e",
+      "bytes": 3556
+    },
+    "tools/laundry/prepare_led_textures_r6.py": {
+      "sha256": "28b8fe35c21ac33dc856d0a92f776f4bf1ac50acd3a9b57957f896a059c62816",
+      "bytes": 2124
+    },
+    "tools/laundry/release_batch12.py": {
+      "sha256": "7654216b5882df670e524f68664c5e557306dcc0ace429db75406d1048e87267",
+      "bytes": 2250
+    },
+    "tools/laundry/test_batch12.py": {
+      "sha256": "8c022f320140b0e63d7f35e47ae28ea485e5cd23f116c744097391b7a60e8727",
+      "bytes": 3383
+    },
+    "tools/laundry/test_commerce_zip.py": {
+      "sha256": "93de18038b3e17609a97a42930c363156107a3ab3b0c27810aabf988213c9159",
+      "bytes": 3004
+    },
+    "tools/laundry/verify_delivery_batch12.py": {
+      "sha256": "f92e075b4c3369334e248b181e154eca7ee3f7bdd021e29206ed5a4192c73428",
+      "bytes": 4446
+    },
+    "tools/laundry/verify_remote_batch12.py": {
+      "sha256": "c80a629e232b10a621085c0a4e21d4652f2393096072056f27ea7e85776fdaac",
+      "bytes": 4361
+    },
+    "tools/laundry/visual_batch12.py": {
+      "sha256": "c402725f5cfd25c35e09563c83d730cafa2133a26608fa5a216c9f1b7ecbeb1b",
+      "bytes": 2467
+    }
+  }
+}

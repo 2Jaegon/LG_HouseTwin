@@ -1,0 +1,749 @@
+{
+  "actual_editor": true,
+  "synthetic": true,
+  "base": "http://127.0.0.1:4192",
+  "records": [
+    {
+      "sku": "MLJ39HW",
+      "passed": true,
+      "closed_glb_size_mm": [
+        540.0001362021671,
+        325.00001788139343,
+        523.0000335496468
+      ],
+      "official_mm": [
+        540,
+        325,
+        523
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "1becb22d80d03cf94776bc140959c29ccb22bbd23d8f212abac1e4767c2dba99",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "passed": true,
+      "closed_glb_size_mm": [
+        595.0000286102295,
+        459.00002121925354,
+        502.9999911785126
+      ],
+      "official_mm": [
+        595,
+        459,
+        469
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "f1d216ba3fd605ed7e4c6884719cc1e87741cdfba0dfdd3a5ca867098148c844",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MZ3217BGS",
+      "passed": true,
+      "closed_glb_size_mm": [
+        594.0000414848328,
+        460.00000834465027,
+        471.1500108242035
+      ],
+      "official_mm": [
+        594,
+        460,
+        471
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "5e1c5a2c6dcc2d2db8a17fa00b2be313e9648e3a612cd5999c984529ad649e8c",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": "tested 10-degree preview"
+    },
+    {
+      "sku": "MLJ39KR",
+      "passed": true,
+      "closed_glb_size_mm": [
+        540.0001362021671,
+        325.00001788139343,
+        523.0000335496468
+      ],
+      "official_mm": [
+        540,
+        325,
+        523
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "81022c0d5e902b763977f52a3b6eb52ceccb026aa75fb19d1ab239424b55b7bf",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MLJ39PR",
+      "passed": true,
+      "closed_glb_size_mm": [
+        540.0001362021671,
+        325.00001788139343,
+        523.0000335496468
+      ],
+      "official_mm": [
+        540,
+        325,
+        523
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "e241c4bb4467af77e9ab3bebe6334744812fff68c0fb88e520b22f765fcf43d4",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MLJ39ER",
+      "passed": true,
+      "closed_glb_size_mm": [
+        540.0001362021671,
+        325.00001788139343,
+        523.0000335496468
+      ],
+      "official_mm": [
+        540,
+        325,
+        523
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "9837379aa8eb7907c140589635657ed302ac8adcc2df2b17c49a6a4e57174537",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "passed": true,
+      "closed_glb_size_mm": [
+        527.0001217484388,
+        394.00002360343933,
+        480.0000244607112
+      ],
+      "official_mm": [
+        527,
+        394,
+        480
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "e908227b5f5d5a270e788b4fa5bb80069e6ffbafa847f4b5817169e2cd2ec6c3",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "passed": true,
+      "closed_glb_size_mm": [
+        527.0001217484388,
+        394.00002360343933,
+        480.0000244607112
+      ],
+      "official_mm": [
+        527,
+        394,
+        480
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "6720a6f1bb7db5b0f88ca0a816e92346df6b7c3ef5edb92ec1dd441b906e575f",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MLJ32HWS",
+      "passed": true,
+      "closed_glb_size_mm": [
+        527.0001217484388,
+        394.00002360343933,
+        480.0000244607112
+      ],
+      "official_mm": [
+        527,
+        394,
+        480
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "66da2f5194e57fde4e9eaedf8ac6f2159364b52090c11a453908c48f6cbec57b",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MLJ32ERS",
+      "passed": true,
+      "closed_glb_size_mm": [
+        527.0001217484388,
+        394.00002360343933,
+        480.0000244607112
+      ],
+      "official_mm": [
+        527,
+        394,
+        480
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "027880ca638060baf9833b9191fa82c26aab54bd2e51a111a5d468f9c01e10a0",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MLJ32HRS",
+      "passed": true,
+      "closed_glb_size_mm": [
+        527.0001217484388,
+        394.00002360343933,
+        480.0000244607112
+      ],
+      "official_mm": [
+        527,
+        394,
+        480
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "c43f15d6237a68626b5272c1d8df7b3f0fbda45cf28243c25c292bdc2124189e",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MLJ32MRS",
+      "passed": true,
+      "closed_glb_size_mm": [
+        527.0001217484388,
+        394.00002360343933,
+        480.0000244607112
+      ],
+      "official_mm": [
+        527,
+        394,
+        480
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "bafb105223fe48e4b25cebff0fdc465147ae41e9e97f6fa53c11359246f27a65",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MLJ39EWO",
+      "passed": true,
+      "closed_glb_size_mm": [
+        540.0001362021671,
+        325.00001788139343,
+        523.000031709671
+      ],
+      "official_mm": [
+        540,
+        325,
+        523
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "19232c56d96fb841a4e494e2655c4c4b7c8e70c8399cc8d9bed400ef2931c59b",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MLJ39WW",
+      "passed": true,
+      "closed_glb_size_mm": [
+        540.0001362021671,
+        325.00001788139343,
+        523.000031709671
+      ],
+      "official_mm": [
+        540,
+        325,
+        523
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "7308431a4707b273e6848943fe26ce0c8cbb49bbe9aa5b56ddee495e3ec58db3",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MLJ39EW",
+      "passed": true,
+      "closed_glb_size_mm": [
+        540.0001362021671,
+        325.00001788139343,
+        523.000031709671
+      ],
+      "official_mm": [
+        540,
+        325,
+        523
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "f535809d29ef2a0a6a5c5307c9ac437f06b53486f598d9d2c34b9a32204db0e6",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "ML39BW",
+      "passed": true,
+      "closed_glb_size_mm": [
+        540.0001362021671,
+        325.00001788139343,
+        523.0000435196931
+      ],
+      "official_mm": [
+        540,
+        325,
+        523
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "b645e91bbef367737e6d190f28911c11cf3c22c5e788ad397c0daa27cdffffe5",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MZO38EBT",
+      "passed": true,
+      "closed_glb_size_mm": [
+        595.0000286102295,
+        459.00002121925354,
+        502.9999911785126
+      ],
+      "official_mm": [
+        595,
+        459,
+        469
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "13c6182fb576862e581d13da1700426e84804cbfac6a1097b3f3cf561303db7b",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MZ385EBTA",
+      "passed": true,
+      "closed_glb_size_mm": [
+        595.0000286102295,
+        459.00002121925354,
+        502.9999762773514
+      ],
+      "official_mm": [
+        595,
+        459,
+        469
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "41887a4f6777ab4404a7730bb397a1ad90499393195b661688dddd02546d5b7b",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MZ385EBT1",
+      "passed": true,
+      "closed_glb_size_mm": [
+        595.0000286102295,
+        459.00002121925354,
+        502.9999762773514
+      ],
+      "official_mm": [
+        595,
+        459,
+        469
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "da15f6ece821dded1a2a066d7921b85a330a5044e8a801d0d1ff46f7fe2882d7",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MZL94HBT",
+      "passed": true,
+      "closed_glb_size_mm": [
+        595.0000286102295,
+        459.00002121925354,
+        502.9999911785126
+      ],
+      "official_mm": [
+        595,
+        459,
+        469
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "7bea277bf753ecbaada4dfb53d2f0ec95647373fd6b22c40983b25d5c42aae65",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

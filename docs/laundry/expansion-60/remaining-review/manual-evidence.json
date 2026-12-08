@@ -1,0 +1,510 @@
+[
+  {
+    "sku": "F24WDLPR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/manual-current.pdf",
+    "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-F24WDLPR",
+      "resolved_url": "https://www.lge.co.kr/support/product-F24WDLPR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/support-current.html",
+      "sha256": "08d34f13d8fe7e120e6cb0a02cb0d18c12805af12b92ca5b2d0b9dc0bff77789",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "F24VDSPR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24VDSPR.AKOR2/manual-current.pdf",
+    "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-F24VDSPR",
+      "resolved_url": "https://www.lge.co.kr/support/product-F24VDSPR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24VDSPR.AKOR2/support-current.html",
+      "sha256": "fce374121551ddfa7b07d1f4bab5b3e9e8f4a195da966e83aa6bbafca7815ddd",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "F21VDSKR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/manual-current.pdf",
+    "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-F21VDSKR",
+      "resolved_url": "https://www.lge.co.kr/support/product-F21VDSKR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/support-current.html",
+      "sha256": "7130555874eb18f708f5bfe8bfb056a8d7151ef29548c4fac73051c6723080c8",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "F17NTPR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=3j0bcVuSe6RF3OsAmoyA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/manual-current.pdf",
+    "sha256": "b3faf362b8fad98c477190f1579126222c768721d8f2956f394af1ca73070a9f",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-F17NTPR",
+      "resolved_url": "https://www.lge.co.kr/support/product-F17NTPR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/support-current.html",
+      "sha256": "67346ce29c07ada503e7b8e82b45fbc7b20d676978c17b108ac519d13ca628aa",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "F19WDWPR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/manual-current.pdf",
+    "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-F19WDWPR",
+      "resolved_url": "https://www.lge.co.kr/support/product-F19WDWPR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/support-current.html",
+      "sha256": "978b9baab7735cc766318159f13f09a8a62da7a5de7acb37fc1a652ab25eb5bd",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "F24WDWPR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDWPR.AKOR2/manual-current.pdf",
+    "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-F24WDWPR",
+      "resolved_url": "https://www.lge.co.kr/support/product-F24WDWPR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDWPR.AKOR2/support-current.html",
+      "sha256": "d9250c1f030912db35444f47f80672eb71dd07c3a0ec7879657f30af9d0c4966",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "FG19VNR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/manual-current.pdf",
+    "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FG19VNR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FG19VNR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/support-current.html",
+      "sha256": "cb9885dff4e4a7acc1b2cb4a85f0ac036973a664444e02531b10fff33c9b45b6",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "FG19WNR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/manual-current.pdf",
+    "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FG19WNR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FG19WNR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/support-current.html",
+      "sha256": "35fbb39ce08783b43a8f6112a8fed1180207abb2078ca14aeeee8ec320dd060c",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "FG21GNR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/manual-current.pdf",
+    "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FG21GNR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FG21GNR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/support-current.html",
+      "sha256": "bb6cf9271384f0d9f53b905389cf03ce61d86bafae1ed6b516d4bb34ef7bfe0b",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "FG21KNR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/manual-current.pdf",
+    "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FG21KNR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FG21KNR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/support-current.html",
+      "sha256": "676b1f43e7db9f87111dcc06dcce010293795568ff9d28595a1abd2f2e7171cc",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "FG21VNR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/manual-current.pdf",
+    "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FG21VNR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FG21VNR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/support-current.html",
+      "sha256": "e2eabcef0afdd07fa061740b5a70236f589de8054e3a08e92e0fcebe711e4a33",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "FX23GNGR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=xNrT8CK3QU2HfEUmwEFuEw",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/manual-current.pdf",
+    "sha256": "df3e184240fa756d2b1217d695f8fb68db6c678148363c7c39c5e726d206fde1",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FX23GNGR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FX23GNGR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/support-current.html",
+      "sha256": "c308a0039828cf296db7683aae5f1ccf1d0165e1217d0c81508ccd9e0c946efc",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "FX23WNAR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=xNrT8CK3QU2HfEUmwEFuEw",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/manual-current.pdf",
+    "sha256": "df3e184240fa756d2b1217d695f8fb68db6c678148363c7c39c5e726d206fde1",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FX23WNAR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FX23WNAR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/support-current.html",
+      "sha256": "a955ce43240ca06161d31ea7d38c127d648b5bca6b1ae19425d3e16077816dbc",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "RH10VTA",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/manual-current.pdf",
+    "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-RH10VTA",
+      "resolved_url": "https://www.lge.co.kr/support/product-RH10VTA",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/support-current.html",
+      "sha256": "4556b2b46b64ac4b668706591f574f46b4aef931c9223e10366cbce7020200ad",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "dryers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "RH10WTW",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/manual-current.pdf",
+    "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-RH10WTW",
+      "resolved_url": "https://www.lge.co.kr/support/product-RH10WTW",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/support-current.html",
+      "sha256": "83576ff71834f57c5627ea28e9ccc2dfdc9adade4caad7194ad5dda1e87c51d4",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "dryers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "RH10WTA",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/manual-current.pdf",
+    "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-RH10WTA",
+      "resolved_url": "https://www.lge.co.kr/support/product-RH10WTA",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/support-current.html",
+      "sha256": "83ce91a98d8ebd0de025270668159ac8e49962ea21d5afe0101b9502cce7cb56",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "dryers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "W2320WANR",
+    "support_url": "https://www.lge.co.kr/support/product-W2320WANR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "WL2521WDUR",
+    "support_url": "https://www.lge.co.kr/support/product-WL2521WDUR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "WL2521EGZUR",
+    "support_url": "https://www.lge.co.kr/support/product-WL2521EGZUR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "WL2522EGZUR",
+    "support_url": "https://www.lge.co.kr/support/product-WL2522EGZUR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "W2520WZNM",
+    "support_url": "https://www.lge.co.kr/support/product-W2520WZNM",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "W2321EEAM",
+    "support_url": "https://www.lge.co.kr/support/product-W2321EEAM",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "W2420WDR",
+    "support_url": "https://www.lge.co.kr/support/product-W2420WDR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "W2421EEAMR",
+    "support_url": "https://www.lge.co.kr/support/product-W2421EEAMR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "W2421EGAMR",
+    "support_url": "https://www.lge.co.kr/support/product-W2421EGAMR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "W2421GEAMR",
+    "support_url": "https://www.lge.co.kr/support/product-W2421GEAMR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "W2421GGAMR",
+    "support_url": "https://www.lge.co.kr/support/product-W2421GGAMR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "W2421WAMR",
+    "support_url": "https://www.lge.co.kr/support/product-W2421WAMR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "WA2323EGZNR",
+    "support_url": "https://www.lge.co.kr/support/product-WA2323EGZNR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "WL2521EGNR",
+    "support_url": "https://www.lge.co.kr/support/product-WL2521EGNR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "WA2525YMP6R",
+    "support_url": "https://www.lge.co.kr/support/product-WA2525YMP6R",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "WA2525TTP6R",
+    "support_url": "https://www.lge.co.kr/support/product-WA2525TTP6R",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "WA2525UUP6R",
+    "support_url": "https://www.lge.co.kr/support/product-WA2525UUP6R",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "W2420EGZR",
+    "support_url": "https://www.lge.co.kr/support/product-W2420EGZR",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "WA2525TAP6R",
+    "support_url": "https://www.lge.co.kr/support/product-WA2525TAP6R",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  },
+  {
+    "sku": "WA2525EGP6R",
+    "support_url": "https://www.lge.co.kr/support/product-WA2525EGP6R",
+    "manual_verified": false,
+    "reason": "No exact-model current manual download link found",
+    "category": "towers",
+    "modeling_approved": false,
+    "resolution": "Use exact PDP declared component support mapping, not a standalone substitute",
+    "resolved_evidence": "tower-manual-evidence.json",
+    "model_rules_reviewed": false
+  }
+]

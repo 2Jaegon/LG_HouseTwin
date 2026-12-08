@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "group": "LW-FG19-21-770-r6",
+      "file": "models/lg/laundry/groups/LW-FG19-21-770-r6/source/LW-FG19-21-770-r6-batch04-variants.blend",
+      "sha256": "3ab3202c3cc598e53463d3513a7dbf0024c6d017af46bff9b227a1f780dfbc27",
+      "reopened": true,
+      "door_animation": true,
+      "embedded_images": true,
+      "photo_based_side_tracks": 6,
+      "new_fusion_or_step_color_copies": 0
+    }
+  ],
+  "physical_motion_verified": false,
+  "installation_approved": false
+}

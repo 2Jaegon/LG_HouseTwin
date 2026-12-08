@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-07",
+  "scope": "candidate identity, nominal dimension availability and downloaded official reference photo integrity only",
+  "counts": {
+    "washers": 16,
+    "dryers": 20,
+    "towers": 20
+  },
+  "unique_skus": 56,
+  "existing_asset_skus": 5,
+  "new_candidates": 51,
+  "new_identity_verified": 51,
+  "official_original_photos": 698,
+  "photo_sha256_verified": true,
+  "new_completed_skus": 0,
+  "new_unique_shapes": null,
+  "new_appearance90_approved": false,
+  "new_editor_approved": false,
+  "physical_installation_approved": false,
+  "source_manifest": "docs/laundry/expansion-60/photo-manifest.json",
+  "list_sha256": "7c93e2aa5807b93b22fc0e853dd122d4984682ca36888be603c931092fcf896f"
+}

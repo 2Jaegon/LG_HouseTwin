@@ -1,0 +1,32 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Reviewed exact oven / partner installation rules, read-only registry",
+  "type":"object","required":["schema_version","pairs"],
+  "properties":{
+    "schema_version":{"const":1},
+    "official_hosts":{"type":"array","items":{"type":"string"}},
+    "pairs":{"type":"array","items":{
+      "type":"object","required":["oven_sku","other_sku","oven_profile_id","kind","reviewed","components"],
+      "properties":{
+        "oven_sku":{"type":"string"},"other_sku":{"type":"string"},"oven_profile_id":{"type":"string"},
+        "kind":{"enum":["under_cooktop","stacked"]},"reviewed":{"const":true},
+        "components":{"type":"array","minItems":2,"maxItems":2,"items":{
+          "type":"object","required":["sku","reference","requirements"],
+          "properties":{
+            "sku":{"type":"string"},
+            "reference":{"type":"object","required":["url","page","version","sha256","evidence"],"properties":{
+              "url":{"type":"string","format":"uri","pattern":"^https://"},"page":{"type":["integer","string"]},
+              "version":{"type":"string","minLength":1},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"evidence":{"const":"exact_sku_official"}
+            }},
+            "requirements":{"type":"object","required":["lower_gap_min_mm","heat_and_partition","ventilation","accessories"],"properties":{
+              "lower_gap_min_mm":{"type":["number","null"],"minimum":0},
+              "heat_and_partition":{"type":["array","null"],"items":{"type":"string"}},
+              "ventilation":{"type":["array","null"],"items":{"type":"string"}},
+              "accessories":{"type":["array","null"],"items":{"type":"string"}}
+            }}
+          }
+        }}
+      }
+    }}
+  }
+}

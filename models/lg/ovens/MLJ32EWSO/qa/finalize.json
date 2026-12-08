@@ -1,0 +1,25 @@
+{
+  "sku": "MLJ32EWSO",
+  "blend_reopened": true,
+  "native_parts": 457,
+  "web_meshes_before": 457,
+  "web_meshes_after": 19,
+  "native_source_sha256": "98d074f876f2605be524de0e920d78093948ba322c00be40e3f8ff083efc3775",
+  "web_glb_sha256": "e908227b5f5d5a270e788b4fa5bb80069e6ffbafa847f4b5817169e2cd2ec6c3",
+  "animation_in_edit_source": true,
+  "decimated": false,
+  "removed_visual_only_square_tray": true,
+  "front_datum_repaired": true,
+  "nominal_body_size_m_cad": [
+    0.5270000100135803,
+    0.48000001907348633,
+    0.39400002360343933
+  ],
+  "actual_closed_size_m_cad": [
+    0.5270000100135803,
+    0.48000001907348633,
+    0.39400002360343933
+  ],
+  "nominal_dimension_max_error_mm": 2.3603439314179298e-05,
+  "appearance_revision": 2
+}

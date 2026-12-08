@@ -1,0 +1,127 @@
+{
+  "sku": "WA2525UUP6R",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/01.jpg",
+      "sha256": "b9bd3b3d353291f558aa73ad1d049f30268aa554593010af6c9b5bb4f549ee03"
+    },
+    {
+      "file": "models/lg/laundry/WA2525UUP6R/qa/closed-front.png",
+      "sha256": "1d4074c838635086d9e30211ce902d8db154d7562082634169ebe2b5746830c2"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/08.jpg",
+      "sha256": "7f09162797083a4ba94b3ecafba845888eca41dbbe67a9e8bb15afaafab7ce90"
+    },
+    {
+      "file": "models/lg/laundry/WA2525UUP6R/qa/closed-threequarter.png",
+      "sha256": "fd50f17f463eac4e052ba105af2372e8b0b1ce489991a8fa5035531943378533"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/12.jpg",
+      "sha256": "fc95affa2e236070f98f0cae59ce8600c925add3657972bc450745fb5c060b15"
+    },
+    {
+      "file": "models/lg/laundry/WA2525UUP6R/qa/closed-side.png",
+      "sha256": "da882e98be1453a3d805f065a0f7ecdb66edbf776293d68e83d3f507113553a8"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/06.jpg",
+      "sha256": "7d197bf6ab170c66d54df707bdfb04712413781d4263703289dc374a1294fec4"
+    },
+    {
+      "file": "models/lg/laundry/WA2525UUP6R/qa/open-front.png",
+      "sha256": "2c84e9396c6791337fb9ab0367eb700897b685fd56052e943377e9c125ee2a36"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/04.jpg",
+      "sha256": "02abe5034d825704aabbf040700661832295eb52bd394254b4aa25311a637027"
+    },
+    {
+      "file": "models/lg/laundry/WA2525UUP6R/qa/control-detail.png",
+      "sha256": "f5eb8a469c01c5a366f1b2193520319f045df081f5af8904e15c7f08668da199"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/06.jpg",
+      "sha256": "7d197bf6ab170c66d54df707bdfb04712413781d4263703289dc374a1294fec4"
+    },
+    {
+      "file": "models/lg/laundry/WA2525UUP6R/qa/drum-detail.png",
+      "sha256": "78d330aaa776957e6e858fe25b77347b8372b979030d80ce6b7a8ed78a682c5c"
+    },
+    {
+      "file": "models/lg/laundry/WA2525UUP6R/qa/washer-drum-detail.png",
+      "sha256": "78d330aaa776957e6e858fe25b77347b8372b979030d80ce6b7a8ed78a682c5c"
+    },
+    {
+      "file": "models/lg/laundry/WA2525UUP6R/qa/dryer-drum-detail.png",
+      "sha256": "98dfc3a4e264abb8033ffbecec5cdb89fdb9fe4d919200bb153eaf952376fb29"
+    },
+    {
+      "file": "models/lg/laundry/WA2525UUP6R/qa/washer-only-open.png",
+      "sha256": "cd31ee5ed59d49147f6ab414e43015caccce551437ca0ff1575953de822ae5a4"
+    },
+    {
+      "file": "models/lg/laundry/WA2525UUP6R/qa/dryer-only-open.png",
+      "sha256": "d4e91e4ebc1c344a6bfa89f80091c888b49fe911a222ffbb69978a4b2b794444"
+    },
+    {
+      "file": "models/lg/laundry/WA2525UUP6R/qa/mid-threequarter.png",
+      "sha256": "c8e6ff799f4cfb9bd427332391bf67972fbcfeca8439eceb0b8e03b742421795"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-11/visual/WA2525UUP6R-comparison.jpg",
+  "asset_sha256": {
+    "closed": "6dfb21db5ca7c2b4b2ac378c3041615ed4faa6b0f5732ce14d572dfe52a82432",
+    "interactive": "68807ca5770c976d95a3a436c33cabcf97dd0d1d0caa26d6acf1bcbcf5c34e26",
+    "open": "2cdd76087be14ba314f283c94c8bd4d35c4c5fad373dffb09cfb08f0f9d29181"
+  },
+  "scored": false,
+  "two_interior_crop_provenance": [
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/06.jpg",
+      "source_sha256": "7d197bf6ab170c66d54df707bdfb04712413781d4263703289dc374a1294fec4",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        0,
+        1000,
+        510
+      ],
+      "content_bbox_within_crop_px": [
+        210,
+        80,
+        654,
+        510
+      ],
+      "door_channel": "dryer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    },
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/06.jpg",
+      "source_sha256": "7d197bf6ab170c66d54df707bdfb04712413781d4263703289dc374a1294fec4",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        490,
+        1000,
+        1000
+      ],
+      "content_bbox_within_crop_px": [
+        208,
+        0,
+        654,
+        430
+      ],
+      "door_channel": "washer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    }
+  ],
+  "two_interiors_comparison": "docs/laundry/expansion-60/batch-11/visual/WA2525UUP6R-two-interiors.jpg"
+}

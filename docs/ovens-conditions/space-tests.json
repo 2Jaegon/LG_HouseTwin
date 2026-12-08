@@ -1,0 +1,149 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "sku": "ML39BW",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ32ERS",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ32HRS",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ32HWS",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ32MRS",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ39ER",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ39EW",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ39EWO",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ39HW",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ39KR",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ39PR",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MLJ39WW",
+      "profiles": 1,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MZ3217BGS",
+      "profiles": 2,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MZ385EBT1",
+      "profiles": 2,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "profiles": 2,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MZ385EBTAD",
+      "profiles": 2,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "profiles": 2,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MZ941CLCATD",
+      "profiles": 2,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MZL94HBT",
+      "profiles": 2,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    },
+    {
+      "sku": "MZO38EBT",
+      "profiles": 2,
+      "all_profile_default_reservations_clear": true,
+      "real_installation_still_unknown": true
+    }
+  ],
+  "profile_cases": 30,
+  "boundary_cases": 18,
+  "empty_body_but_clearance_blocked_tested": true,
+  "left_right_rear_top_tested": true,
+  "rotation_and_height_tested": true,
+  "official_cutout_alternative_tested": true,
+  "moved_measurements_preserved_and_invalidated": true,
+  "stale_airspace_only_apply_rejected": true,
+  "narrow_wall_no_candidate": true,
+  "located_cabinet_opening_and_face_flange_tested": true,
+  "changed_host_cabinet_invalidates_opening": true,
+  "storage": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-ovens-20261203\\tmp\\oven-space-dktlvy06"
+}

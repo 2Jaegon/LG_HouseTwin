@@ -1,0 +1,25 @@
+{
+  "sku": "MZ3217BGS",
+  "blend_reopened": true,
+  "native_parts": 416,
+  "web_meshes_before": 416,
+  "web_meshes_after": 17,
+  "native_source_sha256": "ea7736ef2e035c5fb4441df09c53061ccdfed89791f795e24f4f3d30729970aa",
+  "web_glb_sha256": "5e1c5a2c6dcc2d2db8a17fa00b2be313e9648e3a612cd5999c984529ad649e8c",
+  "animation_in_edit_source": true,
+  "decimated": false,
+  "removed_visual_only_square_tray": true,
+  "front_datum_repaired": true,
+  "nominal_body_size_m_cad": [
+    0.5940000414848328,
+    0.4710000157356262,
+    0.46000000834465027
+  ],
+  "actual_closed_size_m_cad": [
+    0.5940000414848328,
+    0.4711500108242035,
+    0.46000000834465027
+  ],
+  "nominal_dimension_max_error_mm": 4.1484832791205406e-05,
+  "appearance_revision": 2
+}

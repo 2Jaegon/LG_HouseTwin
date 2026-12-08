@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "sku": "MZ385EBTAD",
+      "passed": true,
+      "vertices": 132743,
+      "closed_bounds_m": [
+        0.5950000286102295,
+        0.5960000157356262,
+        0.6089999824762344
+      ],
+      "embedded_textures": true,
+      "independent_drawer_midpoint_100mm": true,
+      "door_midpoint45deg": true,
+      "preview_pivot_matches_contract": true,
+      "official_mechanism_still_unverified": true,
+      "sha256": "53211ba5f863f4c788e8e94bc7e5b63601690427a5c355b2cbd1c65491486106"
+    },
+    {
+      "sku": "MZ941CLCATD",
+      "passed": true,
+      "vertices": 133284,
+      "closed_bounds_m": [
+        0.5950000286102295,
+        0.5960000157356262,
+        0.6089999824762344
+      ],
+      "embedded_textures": true,
+      "independent_drawer_midpoint_100mm": true,
+      "door_midpoint45deg": true,
+      "preview_pivot_matches_contract": true,
+      "official_mechanism_still_unverified": true,
+      "sha256": "1b090b908e13387f5e28cb8aea3e62a6b79fa1994c6463d3624bc6bbdf15ff65"
+    }
+  ]
+}

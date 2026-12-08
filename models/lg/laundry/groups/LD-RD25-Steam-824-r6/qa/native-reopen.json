@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "file": "models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/LD-RD25-Steam-824-r6.f3d",
+      "sha256": "c01bb87940922137075f9fe66b38733a7a9f06b8deff0f7825aa0db9d8642d65",
+      "bodies": 62,
+      "size_mm": [
+        700.0,
+        824.0,
+        990.1
+      ],
+      "reopened": true
+    },
+    {
+      "file": "models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/LD-RD25-Steam-824-r6.step",
+      "sha256": "304d05967bf22c2155d7c064bcfab0f580d6ecdddf188d5be0422d4751072c29",
+      "bodies": 62,
+      "size_mm": [
+        700.0,
+        824.0,
+        990.1
+      ],
+      "reopened": true
+    }
+  ],
+  "criterion_mm": 1,
+  "criterion_scope": "internal CAD/export check; not LG manufacturing tolerance",
+  "appearance_approved": false,
+  "physical_installation_approved": false
+}

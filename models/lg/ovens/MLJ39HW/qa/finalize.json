@@ -1,0 +1,26 @@
+{
+  "sku": "MLJ39HW",
+  "blend_reopened": true,
+  "native_parts": 505,
+  "web_meshes_before": 505,
+  "web_meshes_after": 18,
+  "native_source_sha256": "b6db850643b200bba02b4df50e214e3cd941228e0859328bd58b0ce2f815ee0d",
+  "web_glb_sha256": "1becb22d80d03cf94776bc140959c29ccb22bbd23d8f212abac1e4767c2dba99",
+  "animation_in_edit_source": true,
+  "decimated": false,
+  "removed_visual_only_square_tray": true,
+  "front_datum_repaired": true,
+  "nominal_body_size_m_cad": [
+    0.5400000214576721,
+    0.523000031709671,
+    0.32500001788139343
+  ],
+  "actual_closed_size_m_cad": [
+    0.5400000214576721,
+    0.523000031709671,
+    0.32500001788139343
+  ],
+  "nominal_dimension_max_error_mm": 3.170967100007971e-05,
+  "appearance_revision": 2,
+  "animation_name_canonical": true
+}

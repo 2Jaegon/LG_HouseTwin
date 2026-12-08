@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "pairs": [
+    {
+      "lower": "FX25GAR",
+      "upper": "RD20ENER",
+      "mode": "stacked",
+      "method": "dedicated_kit",
+      "recommended_kit": "WMKITG",
+      "compatibility": "confirmed",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+        "file": "models/lg/laundry/KX25GA20ENR/references/product.html",
+        "sha256": "778f80e2cc572bfc9aa894357e8ef7ef81511049babfdbfd3c792078bf6b7f6b",
+        "checked_at": "2026-12-03",
+        "bytes": 872798
+      },
+      "locator": "제품 구성품",
+      "independently_verified": true,
+      "user_supplied_official_combination": true,
+      "bluetooth": "unverified",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null,
+        "source": null
+      },
+      "preview": {
+        "upper_offset_m": [
+          0,
+          1.005,
+          0
+        ],
+        "kit_thickness_m": 0.015,
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "lower": "FX25EAR",
+      "upper": "RD20ENER",
+      "mode": "stacked",
+      "method": "dedicated_kit",
+      "recommended_kit": "WMKITE",
+      "compatibility": "confirmed",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ea20enr",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ea20enr",
+        "file": "models/lg/laundry/KX25EA20ENR/references/product.html",
+        "sha256": "121f0610bceb7abe2d4a0abb2d691fdef6f4d18b7f589d8aafcae4d6d9f296a0",
+        "checked_at": "2026-12-03",
+        "bytes": 875259
+      },
+      "locator": "제품 구성품",
+      "independently_verified": true,
+      "user_supplied_official_combination": true,
+      "bluetooth": "unverified",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null,
+        "source": null
+      },
+      "preview": {
+        "upper_offset_m": [
+          0,
+          1.005,
+          0
+        ],
+        "kit_thickness_m": 0.015,
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "lower": "FX24KNTR",
+      "upper": "RD20KNT",
+      "mode": "stacked",
+      "method": "dedicated_kit",
+      "recommended_kit": "WMKITK",
+      "compatibility": "confirmed",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx24kn-20kr",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx24kn-20kr",
+        "file": "models/lg/laundry/KX24KN-20KR/references/product.html",
+        "sha256": "32f5e7eb6d1a3ba9675c571d0518d7040dc981bbd997a19034061ebd7ce40aab",
+        "checked_at": "2026-12-03",
+        "bytes": 858737
+      },
+      "locator": "제품 구성품",
+      "independently_verified": true,
+      "user_supplied_official_combination": true,
+      "bluetooth": "unverified",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null,
+        "source": null
+      },
+      "preview": {
+        "upper_offset_m": [
+          0,
+          1.005,
+          0
+        ],
+        "kit_thickness_m": 0.015,
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "lower": "FG24EN",
+      "upper": "RG20GN",
+      "mode": "stacked",
+      "method": "dedicated_kit",
+      "recommended_kit": "WMKITE1",
+      "compatibility": "confirmed",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
+        "file": "models/lg/laundry/KG24E-20G/references/product.html",
+        "sha256": "88624cd12952160523210de350688696c176d2f14b016f0150536048e395c21e",
+        "checked_at": "2026-12-03",
+        "bytes": 973075
+      },
+      "locator": "제품 구성품",
+      "independently_verified": true,
+      "user_supplied_official_combination": true,
+      "bluetooth": "unverified",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null,
+        "source": null
+      },
+      "preview": {
+        "upper_offset_m": [
+          0,
+          1.005,
+          0
+        ],
+        "kit_thickness_m": 0.015,
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "lower": "FG21ENR",
+      "upper": "RG18EN",
+      "mode": "stacked",
+      "method": "dedicated_kit",
+      "recommended_kit": "WMKITE1",
+      "compatibility": "confirmed",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/kfg21enr8en?modelId=MD10805834&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kfg21enr8en?modelId=MD10805834&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/set-kfg21enr8en.html",
+        "sha256": "930c0c9a6709e74d3e946e7586dc88cdd82bca3b526131d915e6fe746182314d",
+        "checked_at": "2026-12-03"
+      },
+      "locator": "제품 구성품",
+      "independently_verified": true,
+      "user_supplied_official_combination": true,
+      "bluetooth": "unverified",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null,
+        "source": null
+      },
+      "preview": {
+        "upper_offset_m": [
+          0,
+          1.005,
+          0
+        ],
+        "kit_thickness_m": 0.015,
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "lower": "FX25ESC",
+      "upper": "RD22ESE",
+      "mode": "stacked",
+      "method": "dedicated_kit",
+      "recommended_kit": null,
+      "compatibility": "confirmed",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+        "checked_at": "2026-12-03",
+        "file": "models/lg/laundry/shared/references/installation-guide.html",
+        "locator": "전용 스태킹 키트 / 조합 2) / FX25ESC + RD22ESE 예시",
+        "unit": null,
+        "datum": null
+      },
+      "bluetooth": "unsupported",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null
+      },
+      "preview": {
+        "upper_offset_m": [
+          0,
+          1.005,
+          0
+        ],
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "lower": "FX23GNGR",
+      "upper": "RD20ENER",
+      "mode": "stacked",
+      "method": "dedicated_kit",
+      "recommended_kit": "WMKITE",
+      "compatibility": "confirmed",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx23gnrener",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx23gnrener",
+        "file": "docs/laundry/expansion-60/remaining-review/KX23GNRENER-product.html",
+        "sha256": "b10f76ae3542b11f1a13905ebd7f6ff3c2430d8744899732ece014a581931350",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "정확 KX23GNRENER.AKOR2 제품 구성품 dd: FX23GNGR / RD20ENER / WMKITE",
+      "independently_verified": true,
+      "user_supplied_official_combination": false,
+      "bluetooth": "unverified",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null,
+        "source": null
+      },
+      "preview": {
+        "upper_offset_m": [
+          0,
+          1.005,
+          0
+        ],
+        "kit_thickness_m": 0.015,
+        "physical_dimensions_verified": false,
+        "derivation": "Existing visualization convention only; exact kit assembly dimensions and installed height remain null."
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "lower_pattern": "F22*",
+      "mode": "stacked",
+      "compatibility": "incompatible",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+        "checked_at": "2026-12-03",
+        "file": "models/lg/laundry/shared/references/installation-guide.html",
+        "locator": "직렬 설치 가능한 세탁기 생산 연도 / F22** 제외",
+        "unit": null,
+        "datum": null
+      }
+    },
+    {
+      "configuration": "washcombo_or_signature_or_miniwash_attached",
+      "compatibility": "incompatible",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+        "checked_at": "2026-12-03",
+        "file": "models/lg/laundry/shared/references/installation-guide.html",
+        "locator": "직렬 설치 불가능 제품 안내",
+        "unit": null,
+        "datum": null
+      }
+    }
+  ],
+  "kit_methods": [
+    {
+      "id": "dedicated_kit",
+      "universal_approval": false,
+      "conditions_verified": false
+    },
+    {
+      "id": "general_kit",
+      "universal_approval": false,
+      "conditions_verified": false
+    },
+    {
+      "id": "universal_angle",
+      "universal_approval": false,
+      "conditions_verified": false
+    },
+    {
+      "id": "wall_bracket",
+      "universal_approval": false,
+      "conditions_verified": false
+    }
+  ],
+  "rule": "washer below dryer only; no width/family inference; other kit selection needs confirmation, not proven impossible"
+}

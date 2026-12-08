@@ -1,0 +1,92 @@
+[
+  {
+    "sku": "F24WDLPR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/manual-current.pdf",
+    "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-F24WDLPR",
+      "resolved_url": "https://www.lge.co.kr/support/product-F24WDLPR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/support-current.html",
+      "sha256": "08d34f13d8fe7e120e6cb0a02cb0d18c12805af12b92ca5b2d0b9dc0bff77789",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "F24VDSPR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24VDSPR.AKOR2/manual-current.pdf",
+    "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-F24VDSPR",
+      "resolved_url": "https://www.lge.co.kr/support/product-F24VDSPR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24VDSPR.AKOR2/support-current.html",
+      "sha256": "fce374121551ddfa7b07d1f4bab5b3e9e8f4a195da966e83aa6bbafca7815ddd",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "F21VDSKR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/manual-current.pdf",
+    "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-F21VDSKR",
+      "resolved_url": "https://www.lge.co.kr/support/product-F21VDSKR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/support-current.html",
+      "sha256": "7130555874eb18f708f5bfe8bfb056a8d7151ef29548c4fac73051c6723080c8",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "F19WDWPR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/manual-current.pdf",
+    "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-F19WDWPR",
+      "resolved_url": "https://www.lge.co.kr/support/product-F19WDWPR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/support-current.html",
+      "sha256": "978b9baab7735cc766318159f13f09a8a62da7a5de7acb37fc1a652ab25eb5bd",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "F24WDWPR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDWPR.AKOR2/manual-current.pdf",
+    "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-F24WDWPR",
+      "resolved_url": "https://www.lge.co.kr/support/product-F24WDWPR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDWPR.AKOR2/support-current.html",
+      "sha256": "d9250c1f030912db35444f47f80672eb71dd07c3a0ec7879657f30af9d0c4966",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  }
+]

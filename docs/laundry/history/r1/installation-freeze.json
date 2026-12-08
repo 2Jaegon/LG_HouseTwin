@@ -1,0 +1,9 @@
+{
+  "tools/laundry/installation.py": "8760db650aa18c908edcca7fe4dfdaa3c1a97b1d1dc7ac83375294fecde1c131",
+  "tools/laundry/laundry_service.py": "f98cafc413b078410fd2844c7d17381f6f4c012aed185b158d7a3a6e9cc64fad",
+  "tools/laundry/laundry-controls.js": "4fc44d8942a8fe2473b49ea1d4d8dbf131cfef1b2c81aaaf90591785e9f7df75",
+  "models/lg/laundry/shared/compatibility.json": "fb7cfb07409c847d7e455a8a3fbb300cb6954bab10e4a9a402d11a016c8fa51c",
+  "models/lg/laundry/FX25EAR/metadata/contract.json": "96c34b31f2591139bf23ef74c17660cdcc45d2a56291443a0749bf2a9c5b8a9a",
+  "models/lg/laundry/FX25GAR/metadata/contract.json": "781d0da930796850c461029e92b1f353e24283a54d3d6ef031ff8eeda485c1c4",
+  "models/lg/laundry/RD20ENER/metadata/contract.json": "fc0b4fcc011f490ecc507a4a8004c7c115816457e548db7b3cff4b7b4e972210"
+}

@@ -1,0 +1,25 @@
+{
+  "sku": "MLJ32PWSO",
+  "blend_reopened": true,
+  "native_parts": 457,
+  "web_meshes_before": 457,
+  "web_meshes_after": 19,
+  "native_source_sha256": "7de04f17e6b3af073eeeb37c4921f1465b1cf78656604dedd0e2b00c579a7f5c",
+  "web_glb_sha256": "6720a6f1bb7db5b0f88ca0a816e92346df6b7c3ef5edb92ec1dd441b906e575f",
+  "animation_in_edit_source": true,
+  "decimated": false,
+  "removed_visual_only_square_tray": true,
+  "front_datum_repaired": true,
+  "nominal_body_size_m_cad": [
+    0.5270000100135803,
+    0.48000001907348633,
+    0.39400002360343933
+  ],
+  "actual_closed_size_m_cad": [
+    0.5270000100135803,
+    0.48000001907348633,
+    0.39400002360343933
+  ],
+  "nominal_dimension_max_error_mm": 2.3603439314179298e-05,
+  "appearance_revision": 2
+}

@@ -1,0 +1,79 @@
+{
+  "sku": "FG24EN",
+  "source_glb_sha256": "7f2fd83748e1a0ffb09ca6d4286c8b384d2f13b4e9a86273d0e00a07d196b496",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.35011953115463257,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.35011953115463257,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7002390623092651,
+      0.8300000131130219,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "afbb6a7a01773ffbd400ed17b4092d205fb83b9474d6431e64aadfd9fb039da9",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "efd90a04a4e36cbd1a9f618d94ad44b4f3d2e33239f5863c7d258ea7936ec8b2",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "40f14dfd9c54b00751bbb4571ce5d04d121919e886953db5bc2747167249b6e1",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "4e744589a64fefbc2df8c3c67dfc67062839bc093e09bdbcc04fa4c8bd077c48",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "898e5f7cc25bab13b3c0cb3fee4103bd0e12911daff110bae2214f1b63e0aed6",
+      "preview_angle_deg": 140
+    },
+    {
+      "file": "door-inner-detail.png",
+      "sha256": "2a99ce6fb381957c79dc12348b05cca70d15031441df848d1d8bc1436680073d",
+      "preview_angle_deg": 140.0
+    },
+    {
+      "file": "latch-detail.png",
+      "sha256": "0052d8dfc5256b929b6f5d31891924cdae144d4a2f824e1ca8606320d114d298",
+      "preview_angle_deg": 140.0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "f948461b757aa581db8f525ee11fe621f438cb1783caf987b7c50e6e7c69f051",
+      "preview_angle_deg": 70.0
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "fec12b61d753f598070f22b83cd8759006dfc1e0a26982d3ba7ea5b0e54a3c35",
+      "preview_angle_deg": 140
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "e308072b1e60d66c76c7e46dfbad58db8ee4cd52c1ca2d3eb16e4b706aa99994",
+      "preview_angle_deg": 140
+    }
+  ],
+  "renderer_material_semantics": "QA-only Cycles backface substitution reproduces exported single-sided GLTF; not exported shader changes.",
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

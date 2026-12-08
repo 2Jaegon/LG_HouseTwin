@@ -1,0 +1,14 @@
+{
+  "final_all56_passed": true,
+  "earlier_assertions_and_fixes": [
+    "Unordered mesh material-color traversal was compared as a set; prior51 successful unchanged-asset receipts retained.",
+    "Official delivery schedule was missing after pretty-printed JSON extraction; parser whitespace handling fixed and real schedule/CTA/UI cases rerun.",
+    "SKU asset availability and asynchronous inspector readiness are awaited separately; RG20GN set display rerun."
+  ],
+  "retained_receipts_require_current_asset_sha256": true,
+  "purchase_cases_rerun_after_delivery_fix": true,
+  "all160_code_tests_passed_after_parser_fix": true,
+  "other_appliance_scope": "Existing two original projects read-only; dishwasher door controls in separate synthetic scene; unchanged G646 fridge in its original separate read-only viewer, not fridge registration in this laundry editor.",
+  "hownee_scope": "Deterministic installation help plus same-result GET adapter inside the actual editor; external main chat integration is not claimed.",
+  "manufacturing_tolerances_or_field_installation_not_approved": true
+}

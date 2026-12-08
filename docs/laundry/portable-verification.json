@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "relocated_apply": true,
+  "target_skus_only": true,
+  "unrelated_catalog_keys_retained": 22,
+  "rollback_restored_code": true,
+  "rollback_restored_index_semantics": true
+}

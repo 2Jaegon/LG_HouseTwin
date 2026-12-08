@@ -1,0 +1,752 @@
+{
+  "sku": "RG19VN",
+  "full_sales_code": "RG19VN.AKOR",
+  "category": "dryers",
+  "official_rank": 21,
+  "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
+  "asset_exists": false,
+  "appearance_approved": false,
+  "geometry_group": null,
+  "modeling_status": "planned_not_built",
+  "physical_installation_approved": false,
+  "source": {
+    "url": "https://www.lge.co.kr/product/dryers/rg19vn?modelId=MD09944839&pdpType=PURCHASE",
+    "resolved_url": "https://www.lge.co.kr/product/dryers/rg19vn?modelId=MD09944839&pdpType=PURCHASE",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RG19VN.AKOR/product.html",
+    "sha256": "83100cb12ae7b6d8648d35d781dc166e571f747c8c0dd975718230d757d07a65",
+    "checked_at": "2026-12-07"
+  },
+  "identity_verified": true,
+  "model_info": {
+    "modelId": "MD09944839",
+    "modelDisplayName": "LG 트롬 오브제컬렉션 건조기",
+    "modelName": "RG19VN",
+    "salesModelCode": "RG19VN",
+    "salesSuffixCode": "AKOR",
+    "pageType": "PURCHASE",
+    "keywords": [
+      "19kg",
+      "3등급"
+    ],
+    "partnerGrps": [
+      "AFC",
+      "AFF",
+      "B2C",
+      "ENT",
+      "LGE"
+    ],
+    "aihomePackageUrl": "$undefined",
+    "url": "/dryers/rg19vn"
+  },
+  "status": {
+    "code": "ACTIVE",
+    "name": "판매중",
+    "statusMessage": ""
+  },
+  "button_evidence": {
+    "areaVisibility": {
+      "floatingTabBarVisible": true,
+      "actionSheetVisible": true,
+      "statusMessage": "$undefined"
+    },
+    "areaConditions": {
+      "mixProductFlag": "N",
+      "rentalOnlyFlag": "N",
+      "displaySmartHomeBuybtn": "Y",
+      "kioskMode": false
+    },
+    "obsBtnRule": "enable",
+    "buttonDisplayType": "PURCHASE",
+    "restockDispFlag": "Y",
+    "consultReserveFlag": "N",
+    "consultReserveUrl": "$undefined",
+    "subsConsultReserveFlag": "N",
+    "subsConsultReserveUrl": "$undefined",
+    "subsInstantConsultFlag": "N",
+    "subsInstantConsultOpenType": "A",
+    "wishListFlag": "Y",
+    "priceBuyDisplayYn": "Y",
+    "compareDisplayYn": "Y",
+    "cartDisplayYn": "Y",
+    "installType": "A",
+    "deliveryType": "H",
+    "directPurchaseYn": "Y",
+    "storeFinderUrl": "/bestshop/store-finder",
+    "termsAgreementRequiredYn": "N",
+    "storeConsultation": "$undefined",
+    "storeVisitReserveYn": "N"
+  },
+  "release_month": "2023-04",
+  "spec_units": [
+    {
+      "key": "MD09944839",
+      "tabLabel": "RG19VN",
+      "tabImageUrl": "/kr/images/dryers/md09944839/md09944839-280x280.jpg",
+      "summaryImageUrl": "/kr/images/spec/rg19vn.akor_2p.jpg",
+      "keyFeatures": [
+        {
+          "name": "건조 용량 (kg)",
+          "value": "19"
+        },
+        {
+          "name": "색상",
+          "value": "스테인리스 실버"
+        }
+      ],
+      "sections": [
+        {
+          "title": "용량",
+          "items": [
+            {
+              "name": "건조 용량 (kg)",
+              "value": "19",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "크기 & 무게",
+          "items": [
+            {
+              "name": "크기 (WxHxD, mm)",
+              "value": "700 x 990 x 820",
+              "glossary": null
+            },
+            {
+              "name": "도어 열림 시 크기 (WxHxD, mm)",
+              "value": "700 x 990 x 1,340",
+              "glossary": null
+            },
+            {
+              "name": "무게 (kg)",
+              "value": "75.0",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "디자인",
+          "items": [
+            {
+              "name": "색상",
+              "value": "스테인리스 실버",
+              "glossary": null
+            },
+            {
+              "name": "도어테두리",
+              "value": "블랙",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "조작부",
+          "items": [
+            {
+              "name": "조작 및 표현 방식",
+              "value": "다이얼 + LED 터치 디스플레이",
+              "glossary": {
+                "type": "TEXT",
+                "title": "조작 및 표현 방식",
+                "textContent": "판넬과 도어의 경계를 허물어 고급스럽고 엣지 있게, 다이얼과 터치 디스플레이로 조작을 간편하게 할 수 있습니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "특장점",
+          "items": [
+            {
+              "name": "건조방식",
+              "value": "듀얼 인버터 히트펌프",
+              "glossary": {
+                "type": "TEXT",
+                "title": "건조방식",
+                "textContent": "듀얼 인버터 히트펌프는 냉매를 압축하는 장치인 컴프레서의 실린더가 두 개로, 냉매가 순환하며 만들어지는 에너지를 활용해 옷감을 건조하는 히트펌프 방식에서 2개의 실린더가 한 번에 더 많은 냉매를 순환시킬 수 있어 효율과 성능이 뛰어납니다."
+              }
+            },
+            {
+              "name": "듀얼 인버터 컴프레서+",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "듀얼 인버터 컴프레서+",
+                "textContent": "냉매를 압축하는 장치인 실린더가 2개로, 기존 인버터 컴프레서에 비해 15% 더 많은 냉매를 압축할 수 있어 효율과 성능이 크게 올라갑니다."
+              }
+            },
+            {
+              "name": "AI DD(무게, 의류 재질 감지)",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "인버터 DD모터",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "인버터 DD모터",
+                "textContent": "벨트와 풀리 없이 세탁통과 모터를 직접 연결해 구동할 수 있는 LG만의 모터입니다. 기존 벨트 모터보다 부품 간 마찰이 적어 에너지 손실이 적고 오래 써도 성능이 떨어지지 않아 주기적인 부품 교체도 필요하지 않습니다. 특허받은 정밀 제어기술로 모터 힘과 회전 방향을 자유자재로 조절해 섬세한 건조 모션 구현이 가능합니다."
+              }
+            },
+            {
+              "name": "6모션",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "콘덴서 자동세척 시스템",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "콘덴서 자동세척 시스템",
+                "textContent": "직접 관리하기 힘든 콘덴서를 알아서 세척하고 필요한 경우 추가적인 세척도 가능해 편리하게 콘덴서 케어가 가능합니다.\n\n* 모든 건조코스에서 콘덴서 자동세척 시스템 동작 , 단 건조 코스가 아닌 침구털기코스, 송풍코스 등은 이후 젖은 옷감으로 건조행정 시 콘덴서 자동세척 진행합니다.\n* 콘덴서의 세척 정도는 사용 환경이나 사용 패턴에 따라 다를 수 있습니다.\n* 세탁물 2kg 이하의 적은 양 건조 시 별도 '콘덴서 케어' 기능 사용을 권장합니다.\n* 반려동물을 키우는 환경에서는 펫케어 코스 및 펫케어 악세서리 키트 사용을 권장하며, 건조 전 반려동물 털을 충분히 털어서 사용하시기 바랍니다."
+              }
+            },
+            {
+              "name": "2중 안심필터",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "2중 안심필터",
+                "textContent": "2중 안심 필터는 고무 패킹을 사용하여 필터와 필터 입구 간격을 줄여 먼지가 제품으로 들어오는 것을 막아줍니다."
+              }
+            },
+            {
+              "name": "UP 가전",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "UP 가전",
+                "textContent": "쓰고 있는 제품을 업데이트할 수 있는 기능입니다. 라이프스타일과 취향에 맞춰 업그레이드된 기능으로 매일 새롭고 더 좋은 경험을 하실 수 있습니다. 게다가 제품 사용 중에 불편이나 문제가 있을 때 새로운 기능을 알려주거나 문제를 해결해 주기도 합니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "제품 코스",
+          "items": [
+            {
+              "name": "표준",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "표준",
+                "textContent": "일반적인 건조물을 건조할 때 사용하는 코스입니다."
+              }
+            },
+            {
+              "name": "AI건조(인공지능건조)",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "이불",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "이불",
+                "textContent": "기계 건조가 가능한 이불 및 담요 등을 건조해주는 코스입니다.\n* 동·식물성 충전재를 사용한 이불은 절대로 건조하지 마세요. 화재의 원인이 됩니다. (충전재:오리털, 거위털, 양모, 목화솜 등)"
+              }
+            },
+            {
+              "name": "패딩리프레쉬",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "패딩리프레쉬",
+                "textContent": "패딩 등 계절 의류의 볼륨감을 살려주는 코스로 건조는 하지 않습니다."
+              }
+            },
+            {
+              "name": "침구털기",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "침구털기",
+                "textContent": "담요 또는 이불 등의 침구류에 있는 먼지를 제거해주는 코스입니다.\n* 침구에 묻어 있는 오염물은 충분히 제거하세요. 침구가 변색될 수 있습니다."
+              }
+            },
+            {
+              "name": "소량급속",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "소량급속",
+                "textContent": "급속 건조가 필요한 합성 섬유 의류 등을 건조해주는 코스입니다."
+              }
+            },
+            {
+              "name": "통살균",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "콘덴서케어",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "다운로드코스",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "다운로드코스",
+                "textContent": "LG ThinQ 앱으로 기본 코스 외에 추가로 새로운 세탁 또는 건조 코스를 다운로드하고 사용할 수 있는 기능입니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "다운로드 코스",
+          "items": [
+            {
+              "name": "기능성의류",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "살균",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "아기옷",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "셔츠",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "아웃도어리프레쉬",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "선반건조",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "장마철건조",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "조용조용",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "강력건조",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "타월",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "울/섬세",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "구김완화",
+              "value": "O",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "부가기능",
+          "items": [
+            {
+              "name": "절약건조",
+              "value": "에너지 / 자동(표준) / 스피드",
+              "glossary": {
+                "type": "TEXT",
+                "title": "절약건조",
+                "textContent": "건조기가 작동하기 시작할 때 컴프레서의 회전 속도를 높여 건조 시간을 줄여줍니다. 단, 건조 중 소리가 더 커질 수 있습니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "ThinQ",
+          "items": [
+            {
+              "name": "스마트 진단",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "스마트 진단",
+                "textContent": "제품의 고장 원인을 진단할 수 있는 기능입니다. 제품에 스마트 진단 로고가 있는 모델에만 적용되며 진단을 진행하는 동안 진단음이 발생하므로 상담원 연결 시에만 사용하시고 평상시에는 작동하지 마시기 바랍니다."
+              }
+            },
+            {
+              "name": "스마트 페어링",
+              "value": "O",
+              "glossary": {
+                "type": "IMAGE",
+                "title": "스마트 페어링",
+                "images": [
+                  {
+                    "url": "/kr/upload/admin/specPoolPdr/SP00339118[20230530_171306].jpg",
+                    "alt": "흰색 세탁기와 회색 건조기가 나란히 배치되어 있으며, 두 제품 위에는 스마트 페어링을 나타내는 아이콘이 연결된 모습입니다. 세탁기와 건조기 사이의 상단 중앙에는 스마트 홈 아이콘이 빨간색으로 표시되어 있습니다."
+                  }
+                ],
+                "textContent": "선택한 세탁 코스에 맞게 건조기 코스를 알아서 설정해 주는 기능입니다. ThinQ 앱의 건조기 페이지에서 연동할 세탁기를 선택해 페어링을 해 놓으면 세탁 완료 후 건조기에 적합한 코스가 알아서 세팅됩니다. ThinQ 기능을 지원하는 모든 자사 세탁기(미니워시/통돌이 포함)에서 가능합니다."
+              }
+            },
+            {
+              "name": "스마트 원격제어",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "스마트 원격제어",
+                "textContent": "제품의 전원을 켜고 원격제어 기능을 설정하면 언제 어디서나 제품을 작동할 수 있습니다."
+              }
+            },
+            {
+              "name": "에너지 모니터링",
+              "value": "O",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "고지정보",
+          "items": [
+            {
+              "name": "KC 인증 필 유무",
+              "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>",
+              "glossary": null
+            },
+            {
+              "name": "KC인증조회",
+              "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>",
+              "glossary": null
+            },
+            {
+              "name": "전기용품 안전인증(확인신고) 번호",
+              "value": "SM07003-22001",
+              "glossary": null
+            },
+            {
+              "name": "전자파 적합성 인증(등록) 번호",
+              "value": "R-R-LGE-D3GN",
+              "glossary": null
+            },
+            {
+              "name": "전자파 적합성 인증(등록) 번호 (무선모듈)",
+              "value": "R-C-LGE-LCWB-001",
+              "glossary": null
+            },
+            {
+              "name": "에너지 소비효율등급",
+              "value": "3등급",
+              "glossary": null
+            },
+            {
+              "name": "정격전압",
+              "value": "220V / 60Hz",
+              "glossary": null
+            },
+            {
+              "name": "소비전력(W)",
+              "value": "950",
+              "glossary": null
+            },
+            {
+              "name": "동일모델의 출시년월",
+              "value": "2023-04",
+              "glossary": null
+            },
+            {
+              "name": "제조자 (수입자)",
+              "value": "LG전자(주)",
+              "glossary": null
+            },
+            {
+              "name": "제조국",
+              "value": "한국",
+              "glossary": null
+            },
+            {
+              "name": "품질보증기준",
+              "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능",
+              "glossary": null
+            },
+            {
+              "name": "A/S 책임자와 전화번호",
+              "value": "LG전자서비스센터 / 1544-7777",
+              "glossary": null
+            }
+          ]
+        }
+      ],
+      "kcMarkYn": true
+    }
+  ],
+  "media": [
+    {
+      "id": "MD09944839-media-0",
+      "type": "IMAGE",
+      "url": "/kr/images/dryers/md09944839/gallery/medium-interior01.jpg",
+      "mobileUrl": "/kr/images/dryers/md09944839/gallery/rg19vn.akor_MO_Interior-Scene-1.jpg",
+      "thumbnailUrl": "/kr/images/dryers/md09944839/gallery/small-interior01.jpg",
+      "alt": "",
+      "isInterior": true,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD09944839-media-1",
+      "type": "IMAGE",
+      "url": "/kr/images/dryers/md09944839/gallery/medium01.jpg",
+      "mobileUrl": "/kr/images/dryers/md09944839/gallery/large-m01.jpg",
+      "thumbnailUrl": "/kr/images/dryers/md09944839/gallery/small01.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD09944839-media-2",
+      "type": "IMAGE",
+      "url": "/kr/images/dryers/md09944839/gallery/medium02.jpg",
+      "mobileUrl": "/kr/images/dryers/md09944839/gallery/large-m02.jpg",
+      "thumbnailUrl": "/kr/images/dryers/md09944839/gallery/small02.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD09944839-media-3",
+      "type": "IMAGE",
+      "url": "/kr/images/dryers/md09944839/gallery/medium03.jpg",
+      "mobileUrl": "/kr/images/dryers/md09944839/gallery/large-m03.jpg",
+      "thumbnailUrl": "/kr/images/dryers/md09944839/gallery/small03.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD09944839-media-4",
+      "type": "IMAGE",
+      "url": "/kr/images/dryers/md09944839/gallery/medium04.jpg",
+      "mobileUrl": "/kr/images/dryers/md09944839/gallery/large-m04.jpg",
+      "thumbnailUrl": "/kr/images/dryers/md09944839/gallery/small04.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD09944839-media-5",
+      "type": "IMAGE",
+      "url": "/kr/images/dryers/md09944839/gallery/medium05.jpg",
+      "mobileUrl": "/kr/images/dryers/md09944839/gallery/large-m05.jpg",
+      "thumbnailUrl": "/kr/images/dryers/md09944839/gallery/small05.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD09944839-media-6",
+      "type": "IMAGE",
+      "url": "/kr/images/dryers/md09944839/gallery/medium06.jpg",
+      "mobileUrl": "/kr/images/dryers/md09944839/gallery/large-m06.jpg",
+      "thumbnailUrl": "/kr/images/dryers/md09944839/gallery/small06.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD09944839-media-7",
+      "type": "IMAGE",
+      "url": "/kr/images/dryers/md09944839/gallery/medium07.jpg",
+      "mobileUrl": "/kr/images/dryers/md09944839/gallery/large-m07.jpg",
+      "thumbnailUrl": "/kr/images/dryers/md09944839/gallery/small07.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD09944839-media-8",
+      "type": "IMAGE",
+      "url": "/kr/images/dryers/md09944839/gallery/medium08.jpg",
+      "mobileUrl": "/kr/images/dryers/md09944839/gallery/large-m08.jpg",
+      "thumbnailUrl": "/kr/images/dryers/md09944839/gallery/small08.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD09944839-media-9",
+      "type": "IMAGE",
+      "url": "/kr/images/dryers/md09944839/gallery/medium09.jpg",
+      "mobileUrl": "/kr/images/dryers/md09944839/gallery/large-m09.jpg",
+      "thumbnailUrl": "/kr/images/dryers/md09944839/gallery/small09.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD09944839-media-10",
+      "type": "IMAGE",
+      "url": "/kr/images/dryers/md09944839/gallery/medium10.jpg",
+      "mobileUrl": "/kr/images/dryers/md09944839/gallery/large-m10.jpg",
+      "thumbnailUrl": "/kr/images/dryers/md09944839/gallery/small10.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD09944839-media-11",
+      "type": "IMAGE",
+      "url": "/kr/images/dryers/md09944839/gallery/medium11.jpg",
+      "mobileUrl": "/kr/images/dryers/md09944839/gallery/large-m11.jpg",
+      "thumbnailUrl": "/kr/images/dryers/md09944839/gallery/small11.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    }
+  ],
+  "option_group": {
+    "optGrpId": "OG0000001631",
+    "dimensions": [
+      {
+        "code": "OI0000000052",
+        "title": "용량",
+        "type": "TEXT",
+        "displayOrder": 1,
+        "inchConvertible": "$undefined",
+        "options": [
+          {
+            "value": "OV0000000140",
+            "label": "19Kg",
+            "colorCode": "",
+            "imageUrl": "$undefined",
+            "valueName": "19Kg",
+            "selected": true,
+            "disabled": false,
+            "preferenceRate": "$undefined"
+          }
+        ]
+      },
+      {
+        "code": "OI0000000031",
+        "title": "색상",
+        "type": "COLOR_CHIP",
+        "displayOrder": 2,
+        "inchConvertible": "$undefined",
+        "options": [
+          {
+            "value": "OV0000000041",
+            "label": "네이처 그린",
+            "colorCode": "nature-green",
+            "imageUrl": "$undefined",
+            "valueName": "네이처 그린",
+            "selected": false,
+            "disabled": false,
+            "preferenceRate": "$undefined"
+          },
+          {
+            "value": "OV0000000042",
+            "label": "네이처 베이지",
+            "colorCode": "nature-beige",
+            "imageUrl": "$undefined",
+            "valueName": "네이처 베이지",
+            "selected": false,
+            "disabled": false,
+            "preferenceRate": "$undefined"
+          },
+          {
+            "value": "OV0000000241",
+            "label": "스테인리스 실버",
+            "colorCode": "washing_stainless_silver",
+            "imageUrl": "$undefined",
+            "valueName": "스테인리스 실버",
+            "selected": true,
+            "disabled": false,
+            "preferenceRate": "$undefined"
+          },
+          {
+            "value": "OV0000000050",
+            "label": "화이트",
+            "colorCode": "white",
+            "imageUrl": "$undefined",
+            "valueName": "화이트",
+            "selected": false,
+            "disabled": false,
+            "preferenceRate": 67
+          }
+        ]
+      }
+    ],
+    "selectionMap": {
+      "OV0000000140,OV0000000041": {
+        "modelId": "MD09944837",
+        "modelName": "RG19GN",
+        "modelUrl": "/product/dryers/rg19gn?modelId=MD09944837&pdpType=PURCHASE",
+        "obsSellingPrice": 1450000,
+        "obsOriginalPrice": 1740000,
+        "modelStatusCode": "SOLD_OUT",
+        "purchasable": false,
+        "imageUrl": "/kr/images/dryers/md09944837/md09944837-280x280.jpg",
+        "modelSalePlannedLabel": "$undefined",
+        "visitPerLabel": "$undefined",
+        "subscriptionMonthlyPrice": 0,
+        "subscriptionPartnerPrice": 0
+      },
+      "OV0000000140,OV0000000042": {
+        "modelId": "MD09944838",
+        "modelName": "RG19EN",
+        "modelUrl": "/product/dryers/rg19en?modelId=MD09944838&pdpType=PURCHASE",
+        "obsSellingPrice": 1400000,
+        "obsOriginalPrice": 1740000,
+        "modelStatusCode": "SOLD_OUT",
+        "purchasable": false,
+        "imageUrl": "/kr/images/dryers/md09944838/md09944838-280x280.jpg",
+        "modelSalePlannedLabel": "$undefined",
+        "visitPerLabel": "$undefined",
+        "subscriptionMonthlyPrice": 0,
+        "subscriptionPartnerPrice": 0
+      },
+      "OV0000000140,OV0000000050": {
+        "modelId": "MD09944840",
+        "modelName": "RG19WN",
+        "modelUrl": "/product/dryers/rg19wn?modelId=MD09944840&pdpType=PURCHASE",
+        "obsSellingPrice": 1310000,
+        "obsOriginalPrice": 1590000,
+        "modelStatusCode": "ACTIVE",
+        "purchasable": true,
+        "imageUrl": "/kr/images/dryers/md09944840/md09944840-280x280.jpg",
+        "modelSalePlannedLabel": "$undefined",
+        "visitPerLabel": "$undefined",
+        "subscriptionMonthlyPrice": 0,
+        "subscriptionPartnerPrice": 0
+      },
+      "OV0000000140,OV0000000241": {
+        "modelId": "MD09944839",
+        "modelName": "RG19VN",
+        "modelUrl": "/product/dryers/rg19vn?modelId=MD09944839&pdpType=PURCHASE",
+        "obsSellingPrice": 1350000,
+        "obsOriginalPrice": 1640000,
+        "modelStatusCode": "ACTIVE",
+        "purchasable": true,
+        "imageUrl": "/kr/images/dryers/md09944839/md09944839-280x280.jpg",
+        "modelSalePlannedLabel": "$undefined",
+        "visitPerLabel": "$undefined",
+        "subscriptionMonthlyPrice": 0,
+        "subscriptionPartnerPrice": 0
+      }
+    },
+    "currentSelection": "OV0000000140,OV0000000241",
+    "buyChkFlag": "N",
+    "buyChkDimensionCode": "$undefined"
+  },
+  "personal_orderable": true
+}

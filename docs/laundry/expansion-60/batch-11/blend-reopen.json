@@ -1,0 +1,448 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "sku": "WL2521WDUR",
+      "group": "LT-WL-LCD-Recessed-830-r6",
+      "blend": "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/LT-WL-LCD-Recessed-830-r6-batch11-variants.blend",
+      "blend_sha256": "e55667e1d63c415cf05002d0bc6c133148686f60de81d66407137011a3684301",
+      "interactive_glb_sha256": "99b8240699157bf6c3f367c5319d4271fe3f03a62c0ce43f096f1472f5d57b17",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 115.00000474530512,
+          "metadata_angle_deg": 115
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "group": "LT-WL-LCD-Recessed-830-r6",
+      "blend": "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/LT-WL-LCD-Recessed-830-r6-batch11-variants.blend",
+      "blend_sha256": "e55667e1d63c415cf05002d0bc6c133148686f60de81d66407137011a3684301",
+      "interactive_glb_sha256": "664431ddf6d40eeec160a0c103950e3702e9b64fd327b5162a23f12bc5a3ef7f",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 115.00000474530512,
+          "metadata_angle_deg": 115
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "WL2522EGZUR",
+      "group": "LT-WL-LCD-Recessed-830-r6",
+      "blend": "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/LT-WL-LCD-Recessed-830-r6-batch11-variants.blend",
+      "blend_sha256": "e55667e1d63c415cf05002d0bc6c133148686f60de81d66407137011a3684301",
+      "interactive_glb_sha256": "c05ee57295a11b2e4f55b8b240931c0098f95630e8115e8343ae981f99731a1b",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 115.00000474530512,
+          "metadata_angle_deg": 115
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "WA2323EGZNR",
+      "group": "LT-WA-LCD-Recessed-830-r6",
+      "blend": "models/lg/laundry/groups/LT-WA-LCD-Recessed-830-r6/source/LT-WA-LCD-Recessed-830-r6-batch11-variants.blend",
+      "blend_sha256": "ca34d1bf79d07e6aafa506dbb02d1e9d9f4e05b3aab7b201f49d6ba84ba93ded",
+      "interactive_glb_sha256": "3fee4eec241ef25aaeb470356a93d62c3aa08d1f27595640fa90b17872b7f004",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "WL2521EGNR",
+      "group": "LT-WL-LCD-Recessed-830-r6",
+      "blend": "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/LT-WL-LCD-Recessed-830-r6-batch11-variants.blend",
+      "blend_sha256": "e55667e1d63c415cf05002d0bc6c133148686f60de81d66407137011a3684301",
+      "interactive_glb_sha256": "a4fadb8adb934585a81c17b1df7bd04b48c20f50bd4cc5c094e05b2c67b81ea0",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 115.00000474530512,
+          "metadata_angle_deg": 115
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "WA2525YMP6R",
+      "group": "LT-WA-LCD-Flush-830-r6",
+      "blend": "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/LT-WA-LCD-Flush-830-r6-batch11-variants.blend",
+      "blend_sha256": "45fe723f6d5c6f710477dcd100ce6e96a80b30d07ecda5133127a86d0b237e8b",
+      "interactive_glb_sha256": "ff23520f1fc55a563032385eb0cde978e06cec4233ca762f9e615b632e07f30f",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "WA2525TTP6R",
+      "group": "LT-WA-LCD-Flush-830-r6",
+      "blend": "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/LT-WA-LCD-Flush-830-r6-batch11-variants.blend",
+      "blend_sha256": "45fe723f6d5c6f710477dcd100ce6e96a80b30d07ecda5133127a86d0b237e8b",
+      "interactive_glb_sha256": "5832dda3d9cb8cc935039b8e37f93b3f7016457e3b22967c40027ba0941bdb8b",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "WA2525UUP6R",
+      "group": "LT-WA-LCD-Flush-830-r6",
+      "blend": "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/LT-WA-LCD-Flush-830-r6-batch11-variants.blend",
+      "blend_sha256": "45fe723f6d5c6f710477dcd100ce6e96a80b30d07ecda5133127a86d0b237e8b",
+      "interactive_glb_sha256": "68807ca5770c976d95a3a436c33cabcf97dd0d1d0caa26d6acf1bcbcf5c34e26",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "WA2525TAP6R",
+      "group": "LT-WA-LCD-Flush-830-r6",
+      "blend": "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/LT-WA-LCD-Flush-830-r6-batch11-variants.blend",
+      "blend_sha256": "45fe723f6d5c6f710477dcd100ce6e96a80b30d07ecda5133127a86d0b237e8b",
+      "interactive_glb_sha256": "31b108ea98984a13b5178cc1b647671feb393877af07929d1c667ae614dff587",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "WA2525EGP6R",
+      "group": "LT-WA-LCD-Flush-830-r6",
+      "blend": "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/LT-WA-LCD-Flush-830-r6-batch11-variants.blend",
+      "blend_sha256": "45fe723f6d5c6f710477dcd100ce6e96a80b30d07ecda5133127a86d0b237e8b",
+      "interactive_glb_sha256": "f18cf8d30e1c73c95f2442e3e735d1d9de495746a70e70000188976b5a017170",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    }
+  ],
+  "appearance_approved": false,
+  "physical_motion_verified": false,
+  "installation_approved": false
+}

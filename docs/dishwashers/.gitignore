@@ -1,0 +1,4 @@
+web-qa/*.html
+web-qa/*-body.txt
+web-qa/editor-*.png
+web-qa/failure-debug.*

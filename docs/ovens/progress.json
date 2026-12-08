@@ -1,0 +1,48 @@
+{
+  "branch": "oven/20-skus-20261203",
+  "stage": "appearance_and_editor_delivery_ready",
+  "last_completed_sku": "MZL94HBT",
+  "next_sku": null,
+  "editor_tested_skus": [
+    "MLJ39HW",
+    "MZ941CLCAT",
+    "MZ3217BGS",
+    "MLJ39KR",
+    "MLJ39PR",
+    "MLJ39ER",
+    "MLJ32EWSO",
+    "MLJ32PWSO",
+    "MLJ32HWS",
+    "MLJ32ERS",
+    "MLJ32HRS",
+    "MLJ32MRS",
+    "MLJ39EWO",
+    "MLJ39WW",
+    "MLJ39EW",
+    "ML39BW",
+    "MZO38EBT",
+    "MZ385EBTA",
+    "MZ385EBT1",
+    "MZL94HBT"
+  ],
+  "unknown_evidence": [
+    "all exact official hinge paths/angles/translations and real tray sweeps",
+    "SKS depth reference conflict",
+    "MZO38EBT/MZL94HBT cabinet drawing applicability",
+    "appearance is agent self-review; some open views rely on exact-SKU official diagrams"
+  ],
+  "remaining_quality_work": null,
+  "resume": [
+    "python -X utf8 tools/ovens/setup_editor.py",
+    "start tools/ovens/serve.py with existing HouseTwin .venv-local",
+    "node tools/ovens/browser_qa.cjs",
+    "python -X utf8 tools/ovens/package_delivery.py",
+    "python -X utf8 tools/ovens/test_portable.py"
+  ],
+  "last_checkpoint": "5e3209c9966722e5920c0e244d27c33ca165e454",
+  "artifacts": "models/lg/ovens; output/lg-ovens-20261203-r2",
+  "last_completed_stage": "appearance_v2_and_live_hownee_recommendation_qa",
+  "next_catalog_sku": null,
+  "next_sku_for_quality": null,
+  "quality_pending_skus": []
+}

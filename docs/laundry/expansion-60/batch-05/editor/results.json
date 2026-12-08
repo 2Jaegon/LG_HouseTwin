@@ -1,0 +1,1053 @@
+{
+  "passed": true,
+  "actual_development_editor": true,
+  "isolated_copy": true,
+  "synthetic_projects": true,
+  "rows": [
+    {
+      "sku": "F24WDLPR",
+      "project_id": "local-laundry-r6-f24wdlpr",
+      "asset_sha256": {
+        "interactive": "5577e5d7aa74026a566a333f9bd3611e44668be7104b54e1041635cb7ccef6b5",
+        "closed": "b029795c8eeca04a2641835f7e19d3fb37648a012197ba0ec53117005937bcd3",
+        "open": "8154fa72396fd04518e13d2b633182089279466f30ecf3ade04671c49d25c597"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "F24WDLPR",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_056"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "F24WDLPR",
+          "size_m": [
+            0.7008600234985352,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3504300117492676,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3504300117492676,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 161,
+          "triangles": 92398,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "finish",
+            "Low glare control glass",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Inner door graphite moulding",
+            "Traditional option magenta",
+            "Traditional LED white",
+            "Traditional neutral button trim",
+            "Traditional option panel glass",
+            "Traditional fascia print",
+            "Traditional dial metal",
+            "Traditional black dial surround",
+            "Traditional bezel metal",
+            "Traditional dim indicator",
+            "Traditional side grip lip",
+            "Traditional side grip recess",
+            "Traditional side press shadow",
+            "Traditional TurboShot blue",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_056",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                0.9900000691413879,
+                0.7008600234985353
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "F24WDLPR",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_056"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "F24WDLPR",
+          "size_m": [
+            0.7008600234985352,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3504300117492676,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3504300117492676,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 161,
+          "triangles": 92398,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "finish",
+            "Low glare control glass",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Inner door graphite moulding",
+            "Traditional option magenta",
+            "Traditional LED white",
+            "Traditional neutral button trim",
+            "Traditional option panel glass",
+            "Traditional fascia print",
+            "Traditional dial metal",
+            "Traditional black dial surround",
+            "Traditional bezel metal",
+            "Traditional dim indicator",
+            "Traditional side grip lip",
+            "Traditional side grip recess",
+            "Traditional side press shadow",
+            "Traditional TurboShot blue",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_056",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                1.3361067299600002,
+                0.9900000691413879,
+                0.90685093833089
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "documented_stacking_preview_verified": false,
+      "documented_kit": null,
+      "compatible_but_height_insufficient_verified": false,
+      "site_status": "unknown",
+      "rear_retainer_ui_save_reload_and_move_recheck": true,
+      "model_specific_power_exception_remains_unverified": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "F24VDSPR",
+      "project_id": "local-laundry-r6-f24vdspr",
+      "asset_sha256": {
+        "interactive": "d9dc02009dc37738e035470e96e13f6f3dcbf0a9f43849aa64e1ab3b36723171",
+        "closed": "1360fc4db3eb45cf5dedb6fb4201dc16cb5dd37141dfb363fb6ab9d1d9a2a4a8",
+        "open": "0d8ae1a700a25b8b1fd19563ca31f8b7b12f8c77baad61a34e2a80749eed7683"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "F24VDSPR",
+          "finish_colors": [
+            "#737775"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_058"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "F24VDSPR",
+          "size_m": [
+            0.7008600234985352,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3504300117492676,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3504300117492676,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 161,
+          "triangles": 92398,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "finish",
+            "Low glare control glass",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Inner door graphite moulding",
+            "Traditional option magenta",
+            "Traditional LED white",
+            "Traditional neutral button trim",
+            "Traditional option panel glass",
+            "Traditional fascia print",
+            "Traditional dial metal",
+            "Traditional black dial surround",
+            "Traditional bezel metal",
+            "Traditional dim indicator",
+            "Traditional side grip lip",
+            "Traditional side grip recess",
+            "Traditional side press shadow",
+            "Traditional TurboShot blue",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_058",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                0.9900000691413879,
+                0.7008600234985353
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "F24VDSPR",
+          "finish_colors": [
+            "#737775"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_058"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "F24VDSPR",
+          "size_m": [
+            0.7008600234985352,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3504300117492676,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3504300117492676,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 161,
+          "triangles": 92398,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "finish",
+            "Low glare control glass",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Inner door graphite moulding",
+            "Traditional option magenta",
+            "Traditional LED white",
+            "Traditional neutral button trim",
+            "Traditional option panel glass",
+            "Traditional fascia print",
+            "Traditional dial metal",
+            "Traditional black dial surround",
+            "Traditional bezel metal",
+            "Traditional dim indicator",
+            "Traditional side grip lip",
+            "Traditional side grip recess",
+            "Traditional side press shadow",
+            "Traditional TurboShot blue",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_058",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                1.3361067299600002,
+                0.9900000691413879,
+                0.90685093833089
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "documented_stacking_preview_verified": false,
+      "documented_kit": null,
+      "compatible_but_height_insufficient_verified": false,
+      "site_status": "unknown",
+      "rear_retainer_ui_save_reload_and_move_recheck": true,
+      "model_specific_power_exception_remains_unverified": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "F24WDWPR",
+      "project_id": "local-laundry-r6-f24wdwpr",
+      "asset_sha256": {
+        "interactive": "33ff3b63c7be59ec74d8562ae0884574f7aa34d3edb2530d687364a5531aa0f9",
+        "closed": "4933c60334b5add4b76a6d5be0a1ced1ed7a4f153e0e16609c923a55cbf224bb",
+        "open": "c236d30cf40978ae1fe9253f1acfa5ffe0e6879ba42a0e9616d0ebdd39432228"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "F24WDWPR",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_060"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "F24WDWPR",
+          "size_m": [
+            0.7008600234985352,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3504300117492676,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3504300117492676,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 161,
+          "triangles": 92398,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "finish",
+            "Low glare control glass",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Inner door graphite moulding",
+            "Traditional option magenta",
+            "Traditional LED white",
+            "Traditional neutral button trim",
+            "Traditional option panel glass",
+            "Traditional fascia print",
+            "Traditional dial metal",
+            "Traditional black dial surround",
+            "Traditional bezel metal",
+            "Traditional dim indicator",
+            "Traditional side grip lip",
+            "Traditional side grip recess",
+            "Traditional side press shadow",
+            "Traditional TurboShot blue",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_060",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                0.9900000691413879,
+                0.7008600234985353
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "F24WDWPR",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_060"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "F24WDWPR",
+          "size_m": [
+            0.7008600234985352,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3504300117492676,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3504300117492676,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 161,
+          "triangles": 92398,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "finish",
+            "Low glare control glass",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Inner door graphite moulding",
+            "Traditional option magenta",
+            "Traditional LED white",
+            "Traditional neutral button trim",
+            "Traditional option panel glass",
+            "Traditional fascia print",
+            "Traditional dial metal",
+            "Traditional black dial surround",
+            "Traditional bezel metal",
+            "Traditional dim indicator",
+            "Traditional side grip lip",
+            "Traditional side grip recess",
+            "Traditional side press shadow",
+            "Traditional TurboShot blue",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_060",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                1.3361067299600002,
+                0.9900000691413879,
+                0.90685093833089
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "documented_stacking_preview_verified": false,
+      "documented_kit": null,
+      "compatible_but_height_insufficient_verified": false,
+      "site_status": "unknown",
+      "rear_retainer_ui_save_reload_and_move_recheck": true,
+      "model_specific_power_exception_remains_unverified": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "F21VDSKR",
+      "project_id": "local-laundry-r6-f21vdskr",
+      "asset_sha256": {
+        "interactive": "a85765d16bb475acb8a8a945cd113c3697ae401279c1284c74aafef87d0ff0e1",
+        "closed": "4cfad8559ad7a3721a34d1c218d9e2a4e9be88aece29cca0e49bf814366b146e",
+        "open": "b4d65569fa4fe0ee4d4ee50da0cfabcf64716ffa2bd6ddf389edc7f3aa4bc10a"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "F21VDSKR",
+          "finish_colors": [
+            "#737775"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_062"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "F21VDSKR",
+          "size_m": [
+            0.7008600234985352,
+            0.9900000691413879,
+            0.7700000107288361
+          ],
+          "min_m": [
+            -0.3504300117492676,
+            0,
+            -0.3850000202655792
+          ],
+          "max_m": [
+            0.3504300117492676,
+            0.9900000691413879,
+            0.38499999046325684
+          ],
+          "meshes": 161,
+          "triangles": 92526,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "finish",
+            "Low glare control glass",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Inner door graphite moulding",
+            "Traditional option magenta",
+            "Traditional LED white",
+            "Traditional neutral button trim",
+            "Traditional option panel glass",
+            "Traditional fascia print",
+            "Traditional dial metal",
+            "Traditional black dial surround",
+            "Traditional bezel metal",
+            "Traditional dim indicator",
+            "Traditional side grip lip",
+            "Traditional side grip recess",
+            "Traditional side press shadow",
+            "Traditional TurboShot blue",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_062",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.7700000107288362,
+                0.9900000691413879,
+                0.7008600234985353
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "F21VDSKR",
+          "finish_colors": [
+            "#737775"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_062"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "F21VDSKR",
+          "size_m": [
+            0.7008600234985352,
+            0.9900000691413879,
+            0.7700000107288361
+          ],
+          "min_m": [
+            -0.3504300117492676,
+            0,
+            -0.3850000202655792
+          ],
+          "max_m": [
+            0.3504300117492676,
+            0.9900000691413879,
+            0.38499999046325684
+          ],
+          "meshes": 161,
+          "triangles": 92526,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "finish",
+            "Low glare control glass",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Inner door graphite moulding",
+            "Traditional option magenta",
+            "Traditional LED white",
+            "Traditional neutral button trim",
+            "Traditional option panel glass",
+            "Traditional fascia print",
+            "Traditional dial metal",
+            "Traditional black dial surround",
+            "Traditional bezel metal",
+            "Traditional dim indicator",
+            "Traditional side grip lip",
+            "Traditional side grip recess",
+            "Traditional side press shadow",
+            "Traditional TurboShot blue",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_062",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                1.2761067275758144,
+                0.9900000691413879,
+                0.9068509383308898
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "documented_stacking_preview_verified": false,
+      "documented_kit": null,
+      "compatible_but_height_insufficient_verified": false,
+      "site_status": "unknown",
+      "rear_retainer_ui_save_reload_and_move_recheck": true,
+      "model_specific_power_exception_remains_unverified": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "F19WDWPR",
+      "project_id": "local-laundry-r6-f19wdwpr",
+      "asset_sha256": {
+        "interactive": "f73f14dd27047b1d32343e1e63878ff33b50e063021c8eb0eeb9c572dafc7c76",
+        "closed": "1d4844dcd0add73e1324460c30e9c3a3532df5ce9590d6ac1f4b8bcaf5427e4a",
+        "open": "619ed4e0555ccd6e92fcc27e26fd59e26f02199abbb3aca3baeb6cbbc344df0f"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "F19WDWPR",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_064"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "F19WDWPR",
+          "size_m": [
+            0.7008600234985352,
+            0.9900000691413879,
+            0.7702000141143799
+          ],
+          "min_m": [
+            -0.3504300117492676,
+            0,
+            -0.3850000202655792
+          ],
+          "max_m": [
+            0.3504300117492676,
+            0.9900000691413879,
+            0.38519999384880066
+          ],
+          "meshes": 159,
+          "triangles": 98440,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "finish",
+            "Low glare control glass",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Inner door graphite moulding",
+            "Traditional option magenta",
+            "Traditional LED white",
+            "Traditional neutral button trim",
+            "Traditional option panel glass",
+            "Traditional fascia print",
+            "Traditional dial metal",
+            "Traditional black dial surround",
+            "Traditional bezel metal",
+            "Traditional dim indicator",
+            "Traditional side grip lip",
+            "Traditional side grip recess",
+            "Traditional side press shadow",
+            "Traditional TurboShot blue",
+            "White door dark pressed centre",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_064",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.77020001411438,
+                0.9900000691413879,
+                0.7008600234985352
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "F19WDWPR",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_064"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "F19WDWPR",
+          "size_m": [
+            0.7008600234985352,
+            0.9900000691413879,
+            0.7702000141143799
+          ],
+          "min_m": [
+            -0.3504300117492676,
+            0,
+            -0.3850000202655792
+          ],
+          "max_m": [
+            0.3504300117492676,
+            0.9900000691413879,
+            0.38519999384880066
+          ],
+          "meshes": 159,
+          "triangles": 98440,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "finish",
+            "Low glare control glass",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Inner door graphite moulding",
+            "Traditional option magenta",
+            "Traditional LED white",
+            "Traditional neutral button trim",
+            "Traditional option panel glass",
+            "Traditional fascia print",
+            "Traditional dial metal",
+            "Traditional black dial surround",
+            "Traditional bezel metal",
+            "Traditional dim indicator",
+            "Traditional side grip lip",
+            "Traditional side grip recess",
+            "Traditional side press shadow",
+            "Traditional TurboShot blue",
+            "White door dark pressed centre",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_064",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                1.2718805363938035,
+                0.9900000691413879,
+                0.9072012531229234
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "documented_stacking_preview_verified": false,
+      "documented_kit": null,
+      "compatible_but_height_insufficient_verified": false,
+      "site_status": "unknown",
+      "rear_retainer_ui_save_reload_and_move_recheck": true,
+      "model_specific_power_exception_remains_unverified": true,
+      "physical_installation_approved": false
+    }
+  ],
+  "errors": [],
+  "appearance_scoring_is_separate": true,
+  "field_installation_approval": false
+}

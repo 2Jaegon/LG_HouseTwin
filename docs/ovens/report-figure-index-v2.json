@@ -1,0 +1,28 @@
+[
+  {
+    "source": "docs/ovens/web-qa/MZ3217BGS-wall-hownee.png",
+    "source_sha256": "e004a4638bc52c9a12915c6fe520c5112633608101576a582cf7da4e2c749d7b",
+    "crop_bbox_pixels": [
+      259,
+      268,
+      1341,
+      832
+    ],
+    "output": "docs/ovens/visual-v2/hownee-ui-detail.jpg",
+    "sha256": "b4c2894572cd82ada8e13c25a96c8110d0b26294e79916a99230be52ace25078",
+    "scope": "QA dialog screenshot crop; no product dimensions inferred"
+  },
+  {
+    "source": "docs/ovens/web-qa/MLJ39HW-wall-recommend.png",
+    "source_sha256": "386f0bb14f6a7a1f4b1393382a4ece77ddf89042feb0cba106a2e6fbb78ae07a",
+    "crop_bbox_pixels": [
+      259,
+      170,
+      1341,
+      930
+    ],
+    "output": "docs/ovens/visual-v2/wall-recommendation-ui-detail.jpg",
+    "sha256": "0289b479326b396413c4bbe50929418f7ef93b27a741e43d990b85f55de18ed5",
+    "scope": "QA dialog screenshot crop; no product dimensions inferred"
+  }
+]

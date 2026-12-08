@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "actual_ui": true,
+  "synthetic_fixtures": true,
+  "records": [
+    {
+      "case": "unchanged_scan_provenance_and_clear_to_unknown",
+      "passed": true
+    },
+    {
+      "case": "general_enclosed_and_consent",
+      "passed": true
+    },
+    {
+      "case": "valid_remedy_pending_keeps_current_reading_and_reloads",
+      "passed": true
+    },
+    {
+      "case": "SKS_under_induction_prohibited_even_same_brand",
+      "passed": true
+    },
+    {
+      "case": "existing_door_drawer_independence_and_reload",
+      "passed": true
+    },
+    {
+      "case": "mobile_permissions_saved",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

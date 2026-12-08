@@ -1,0 +1,35 @@
+{
+  "group": "LW-F17-650-780-r6",
+  "passed": true,
+  "checks": [
+    {
+      "file": "models/lg/laundry/groups/LW-F17-650-780-r6/source/LW-F17-650-780-r6.f3d",
+      "sha256": "64aa74bc61d8e3c73c5ad31a6f134202a3315986d57070710c610bc72432c754",
+      "bodies": 38,
+      "size_mm": [
+        650.0,
+        780.0,
+        950.0
+      ],
+      "nominal_file_error_mm": 0.0,
+      "reopened": true,
+      "named_parts_matched": true
+    },
+    {
+      "file": "models/lg/laundry/groups/LW-F17-650-780-r6/source/LW-F17-650-780-r6.step",
+      "sha256": "00642bdab1b67647d1c96c86bd4e28f9bd471088a1acbd3640a1fd91a6088794",
+      "bodies": 38,
+      "size_mm": [
+        650.0,
+        780.0,
+        950.0
+      ],
+      "nominal_file_error_mm": 0.0,
+      "reopened": true,
+      "named_parts_matched": false
+    }
+  ],
+  "criterion_mm": 1,
+  "criterion_scope": "Internal CAD/export file check, not manufacturer tolerance",
+  "physical_installation_approved": false
+}

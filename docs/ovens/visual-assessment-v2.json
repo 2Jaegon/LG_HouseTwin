@@ -1,0 +1,673 @@
+{
+  "reviewer": "Codex agent visual self-review; no external assessor or same physical unit validation",
+  "method": "Existing rubric weights retained. Inspected both 20-SKU official-front/revised contacts, closed/opened overviews, exact-SKU photo/manual comparisons and family-detail renders. Scores describe visible appearance at product-preview scale; dimensions and installation are separately tested. Five primary opened references are manual diagrams; source limitations remain explicit.",
+  "reviews": [
+    {
+      "sku": "MLJ39HW",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "전면 비율·다이얼 위치 및 반사 정리",
+        "비대칭 조리실·안쪽 메뉴·라벨 보완",
+        "곡면 프레스·접시 림·도어 씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "efc3cfc3afe7842a0d0c08fa9f364f44fcb2a41b4844ce8cb28d219b80bab288",
+      "reviewed_native_source_sha256": "b6db850643b200bba02b4df50e214e3cd941228e0859328bd58b0ce2f815ee0d"
+    },
+    {
+      "sku": "MLJ39KR",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "전면 비율·다이얼 위치 및 반사 정리",
+        "비대칭 조리실·안쪽 메뉴·라벨 보완",
+        "곡면 프레스·접시 림·도어 씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "fe462e20421742aa5003ac8da67b54307919f96529918663c03bb784b9301246",
+      "reviewed_native_source_sha256": "4c273b083835a53227d656d6337dc8572451e2f52ce46160f7ee814de14f286d"
+    },
+    {
+      "sku": "MLJ39PR",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "전면 비율·다이얼 위치 및 반사 정리",
+        "비대칭 조리실·안쪽 메뉴·라벨 보완",
+        "곡면 프레스·접시 림·도어 씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "ec9d89f3e07b0eb0a7645da198d477c88633e7f261541743412b3faa483b23b2",
+      "reviewed_native_source_sha256": "bfac4ef57c43e481dc5ae620c01ce27e02a22e71a701d2c9d2e6347166539d38"
+    },
+    {
+      "sku": "MLJ39ER",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "전면 비율·다이얼 위치 및 반사 정리",
+        "비대칭 조리실·안쪽 메뉴·라벨 보완",
+        "곡면 프레스·접시 림·도어 씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "dd1b082f26863440b00b99bc06543dcd9d091a27572f3958ff78df521d9986f4",
+      "reviewed_native_source_sha256": "f300afc9ac5b4bfffb9bac9260eac7969124a6341c5323dcaffb079572a01f24"
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        24,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "상부 스테인리스·통풍 슬롯·정확 SKU 안내 라벨",
+        "고정 물통 베이스와 움직이는 문 분리",
+        "접시·지지부·중앙 안쪽 유리·검은 다이얼 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "f9f79c253dbbca51ab3645ea8856975ac87e26cb7093802b5897dfab29fc2529",
+      "reviewed_native_source_sha256": "98d074f876f2605be524de0e920d78093948ba322c00be40e3f8ff083efc3775"
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        24,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "상부 스테인리스·통풍 슬롯·정확 SKU 안내 라벨",
+        "고정 물통 베이스와 움직이는 문 분리",
+        "접시·지지부·중앙 안쪽 유리·검은 다이얼 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "7de6d25c81f0f0ae2a88d1889134311537f521e7a8615347bdbe53f4098f64d5",
+      "reviewed_native_source_sha256": "7de04f17e6b3af073eeeb37c4921f1465b1cf78656604dedd0e2b00c579a7f5c"
+    },
+    {
+      "sku": "MLJ32HWS",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        24,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "상부 스테인리스·통풍 슬롯·정확 SKU 안내 라벨",
+        "고정 물통 베이스와 움직이는 문 분리",
+        "접시·지지부·중앙 안쪽 유리·검은 다이얼 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "0a3007e9db10adb7ab4b75d51b2004eb28f2406ca37ffbd956d85d8509bcf952",
+      "reviewed_native_source_sha256": "c680f5b0930f51bd541d999c38dd0abfe3b1e426c10db6fbc0939e0fe45de737"
+    },
+    {
+      "sku": "MLJ32ERS",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        24,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "상부 스테인리스·통풍 슬롯·정확 SKU 안내 라벨",
+        "고정 물통 베이스와 움직이는 문 분리",
+        "접시·지지부·중앙 안쪽 유리·검은 다이얼 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "65d5db2474c9ebd50228cdd62802bb5541214ce1c30fad44c81b59e8972d8b1e",
+      "reviewed_native_source_sha256": "a9e91b659520c0a831ee93b5a54a817734558e43e5eb18cf8d5e4c7fb322301c"
+    },
+    {
+      "sku": "MLJ32HRS",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        24,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "상부 스테인리스·통풍 슬롯·정확 SKU 안내 라벨",
+        "고정 물통 베이스와 움직이는 문 분리",
+        "접시·지지부·중앙 안쪽 유리·검은 다이얼 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "a0f4bf6d3f49a1252e05ec72bbca1be765f917d7e30ad848e2a4028d536a6bb0",
+      "reviewed_native_source_sha256": "5362c8c6ee893632c1740e022d34242a471d93851fabde1b3d93af50f4b7ff62"
+    },
+    {
+      "sku": "MLJ32MRS",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        24,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "상부 스테인리스·통풍 슬롯·정확 SKU 안내 라벨",
+        "고정 물통 베이스와 움직이는 문 분리",
+        "접시·지지부·중앙 안쪽 유리·검은 다이얼 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "8a6a4a912a487988e49b7e9a302f6eb1cebdb13af9df79911fd9df9ee1c4d97a",
+      "reviewed_native_source_sha256": "654d993271e3866c551c4e06e2137ae5439647f1b09fa6770f99828f361b3976"
+    },
+    {
+      "sku": "MLJ39EWO",
+      "visually_reviewed": true,
+      "closed_points": [
+        37,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "사진 표기와 다이얼 위치·색상 정합",
+        "곡면 조리실·유리 접시·림·팬 타공 보완",
+        "도어 안쪽 초크·유리·씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "8205f6cd6004c9ce29070ff7af6eb526b313bb1486d156968ef6055b124dc9b7",
+      "reviewed_native_source_sha256": "3c002f7da765236f38d42cdf8a2e3e372229af767cc9fdf65c6b22122cb45cf6"
+    },
+    {
+      "sku": "MLJ39WW",
+      "visually_reviewed": true,
+      "closed_points": [
+        37,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "사진 표기와 다이얼 위치·색상 정합",
+        "곡면 조리실·유리 접시·림·팬 타공 보완",
+        "도어 안쪽 초크·유리·씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "3da1ed7b5a9b28c5f49cd560c68e674b4cccc246a7f3de4d8b863a5538c28f90",
+      "reviewed_native_source_sha256": "aa2bb95aa9134caf7f42291338796072b797488a325b4f1505a3036591603374"
+    },
+    {
+      "sku": "MLJ39EW",
+      "visually_reviewed": true,
+      "closed_points": [
+        37,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "사진 표기와 다이얼 위치·색상 정합",
+        "곡면 조리실·유리 접시·림·팬 타공 보완",
+        "도어 안쪽 초크·유리·씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "6f1b56a22b5285dc5c19b09cd4f4f493c85461b9cd347f4368d7ee3d733ab0b4",
+      "reviewed_native_source_sha256": "0d12ad7218e5b3d5ea60168eedb042894a8a6acb861be4e269de758a1472e126"
+    },
+    {
+      "sku": "ML39BW",
+      "visually_reviewed": true,
+      "closed_points": [
+        37,
+        22,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        13,
+        9
+      ],
+      "improvements": [
+        "검은 전면·조작부 위치와 재질 정리",
+        "정확 SKU 설명서 열린 도해 대조",
+        "조리실·원형 접시·도어 안쪽 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "전체 열린 사진 대신 정확 SKU 도해를 주근거로 사용해 표면 대조에 한계"
+      ],
+      "reviewed_comparison_sha256": "670e66db797932f61a4082bb78c90b4d7bc4fc7f43a11b9141e25f8a2cc99d5f",
+      "reviewed_native_source_sha256": "926ac5b025d2fbfc9857d74594bcf33220385d0afe2fc4ad3452dcdf25508eb9"
+    },
+    {
+      "sku": "MZO38EBT",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        8
+      ],
+      "open_points": [
+        23,
+        28,
+        18,
+        13,
+        9
+      ],
+      "improvements": [
+        "별도 버튼 배열·그립·고정 패널 경계 정리",
+        "상부 안쪽 스테인리스·측면 타공 보완",
+        "측면/상부 케이스 프레스·통풍구 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "타공·프레스의 세부 깊이와 열린 금속 반사는 사진 기반 근사"
+      ],
+      "reviewed_comparison_sha256": "26b97b08d9d6a49c3d0612daa1b40229d4d9dd3f3a2d1b66b0f92404c710e785",
+      "reviewed_native_source_sha256": "7b41f83d46701cd9765c1b8a9157714659b1f58d931277ee0d64b62ed9533b6b"
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        8
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        13,
+        9
+      ],
+      "improvements": [
+        "두 다이얼·푸시 버튼·손잡이 위치 정리",
+        "고정 상부/하부와 움직이는 문 경계 수정",
+        "설명서의 접시·도어 내부 구조 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "전체 열린 사진 대신 정확 SKU 도해를 주근거로 사용해 표면 대조에 한계"
+      ],
+      "reviewed_comparison_sha256": "9b58d4f70cc1fe4e59a0682feca9652e3e0aca555ac6e5751059f62f9e9b0315",
+      "reviewed_native_source_sha256": "3c69600e9f9d806a766e3ea35cf23987dd0cf7544fe07fdda48d33451bfaad00"
+    },
+    {
+      "sku": "MZ385EBTA",
+      "visually_reviewed": true,
+      "closed_points": [
+        37,
+        23,
+        14,
+        10,
+        8
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        13,
+        9
+      ],
+      "improvements": [
+        "모델별 조작부·검은 그립·문 경계 정리",
+        "고정 하부 테두리와 전면 사진 정합",
+        "설명서의 접시·프레스 조리실·도어 내부 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "전체 열린 사진 대신 정확 SKU 도해를 주근거로 사용해 표면 대조에 한계"
+      ],
+      "reviewed_comparison_sha256": "aab4dd74b1d19b90c7393447c4bee35ed4eab9e766fe1c6dcf8613ba06d64f70",
+      "reviewed_native_source_sha256": "3ff30702ae8a2ad8ef85e08c8d4d454a7f115f3fbd2b24ffc329408f2d62d9a2"
+    },
+    {
+      "sku": "MZ385EBT1",
+      "visually_reviewed": true,
+      "closed_points": [
+        37,
+        23,
+        14,
+        10,
+        8
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        13,
+        9
+      ],
+      "improvements": [
+        "모델별 조작부·검은 그립·문 경계 정리",
+        "고정 하부 테두리와 전면 사진 정합",
+        "설명서의 접시·프레스 조리실·도어 내부 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "전체 열린 사진 대신 정확 SKU 도해를 주근거로 사용해 표면 대조에 한계"
+      ],
+      "reviewed_comparison_sha256": "9bee07146bd7b020ad5d1bc50c216e55d980ef60f7e8dc139ef0b9ab1792b65b",
+      "reviewed_native_source_sha256": "6a717dc2a4af309d7da54475ada8e9d010cf6996b20c87ecb986bb7bef8c31f3"
+    },
+    {
+      "sku": "MZL94HBT",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        8
+      ],
+      "open_points": [
+        23,
+        28,
+        18,
+        13,
+        9
+      ],
+      "improvements": [
+        "터치 조작부·다이얼·금속 그립 정합",
+        "상부 안쪽 스테인리스·측면 타공 보완",
+        "측면/상부 케이스 프레스·통풍구 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "타공·프레스의 세부 깊이와 열린 금속 반사는 사진 기반 근사"
+      ],
+      "reviewed_comparison_sha256": "5c635c8bc0c5d36613571f3b50fad65ee934fcdcab60f188b7d474e9fa3be8e1",
+      "reviewed_native_source_sha256": "74af26e93e152f2130ab0258a8aaabb34f7f100b09e33d46b9be446bb3131977"
+    },
+    {
+      "sku": "MZ3217BGS",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        24,
+        14,
+        10,
+        8
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "디스플레이를 포함한 전체 이동 도어 정리",
+        "사각 법랑 트레이·4단 지지부·물통 표현",
+        "광택 조리실·도어 유리·씰·래치 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "광택 프레스 리브의 정확한 곡률·홈 단면은 근사"
+      ],
+      "reviewed_comparison_sha256": "fde560527d64fee38029c7da2ed1dde89cb03e9d8fa3dc7aeaeafb490470f351",
+      "reviewed_native_source_sha256": "ea7736ef2e035c5fb4441df09c53061ccdfed89791f795e24f4f3d30729970aa"
+    }
+  ]
+}

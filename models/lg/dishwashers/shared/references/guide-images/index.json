@@ -1,0 +1,122 @@
+[
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/detail01.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/detail01.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/detail01.png",
+    "bytes": 4978,
+    "sha256": "b5fab20883ddfac3405488e48c523f6521062182ef1b78afc1729b76f2b04342",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/detail02.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/detail02.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/detail02.png",
+    "bytes": 4748,
+    "sha256": "b13a649937a0244810067a8044bf4bbd669377fbb5379833c565084b602932dc",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/detail03.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/detail03.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/detail03.png",
+    "bytes": 4380,
+    "sha256": "3db87c8b78596b041ffddd5bc521be07f05352eae2ab013d3a41b507deb0568a",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-01-02.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-01-02.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/recommend-list01-01-02.png",
+    "bytes": 904,
+    "sha256": "6c55c72131e843e0fa32f32db52809fc303d66602d8168e9098ba871b80ee2db",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-03_modify.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-03_modify.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/recommend-list01-03_modify.png",
+    "bytes": 50234,
+    "sha256": "85b31a4cb9e4743b97084ea17a065e4cbdd8de97241396abf0ef7fe3e20b775b",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-04_modify.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-04_modify.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/recommend-list01-04_modify.png",
+    "bytes": 20950,
+    "sha256": "498c6f4fbbb89a0611221625750bca3f2ffc22cb881c1b76dc60ad7dd0917e6c",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-05.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-05.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/recommend-list01-05.png",
+    "bytes": 3418,
+    "sha256": "08ed2d76a09df86768e6f7017ce8ee77fb0454abe3003dfd2cf9385db4ac7b88",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-07.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-07.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/recommend-list01-07.png",
+    "bytes": 13434,
+    "sha256": "674bf4c463fedf3a70d18217b0b6f72bf60d387a0e17db0f04c645a09353e719",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-08.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-08.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/recommend-list01-08.png",
+    "bytes": 9656,
+    "sha256": "3c9c549b944902fb0b708b36685a6e69902306fd9c009c1f18d2d8c2dd1e7a69",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-01.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-01.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/recommend-list04-01.png",
+    "bytes": 3190,
+    "sha256": "450f9c88c6e149517f21338c1d377ab4bfb8d47eda93252d446bf5ba31efe6e1",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-03_modify.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-03_modify.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/recommend-list04-03_modify.png",
+    "bytes": 49314,
+    "sha256": "2cc2b9663c6dfbd05007d0f3208683eeee50b8a5e04dbf4821abcf81ec9024a2",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-04_modify.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-04_modify.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/recommend-list04-04_modify.png",
+    "bytes": 20044,
+    "sha256": "6bf62bc0bf621158350f0b2c33e481ddf7f096afcb0af4cb603ec8205c1526c3",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-05.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-05.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/recommend-list04-05.png",
+    "bytes": 12158,
+    "sha256": "49b87c433d9f306a97c5d6198a2d20533479c46fee315ed72555619d8d5af04f",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-08-01.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-08-01.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/recommend-list04-08-01.png",
+    "bytes": 9262,
+    "sha256": "2ccf05164db5911584eb8e714c91c7a2eb999827d2aa3250f3a23a29765eeb21",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-08-02.png",
+    "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-08-02.png",
+    "file": "models/lg/dishwashers/shared/references/guide-images/recommend-list04-08-02.png",
+    "bytes": 12276,
+    "sha256": "34c1d7af37f0eebc8e2ac6d310b45c72954db002891697611842e61399098688",
+    "checked_at": "2026-12-02"
+  }
+]

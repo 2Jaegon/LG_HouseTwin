@@ -1,0 +1,92 @@
+{
+  "revision": "r6-batch02",
+  "date": "2026-12-07",
+  "new_completed_skus": 11,
+  "completed_skus": [
+    "RD25VSR",
+    "RD25ESER",
+    "RD25TSR",
+    "RD20WNR",
+    "RD21GSGR",
+    "RD25GSGR",
+    "RD20GNGR",
+    "RD20KNR",
+    "RD25ASR",
+    "RD25ISR",
+    "RD25IS"
+  ],
+  "appearance_closed_open_scores": {
+    "RD25VSR": [
+      90,
+      90
+    ],
+    "RD25ESER": [
+      90,
+      90
+    ],
+    "RD25TSR": [
+      90,
+      90
+    ],
+    "RD20WNR": [
+      90,
+      90
+    ],
+    "RD21GSGR": [
+      90,
+      90
+    ],
+    "RD25GSGR": [
+      90,
+      90
+    ],
+    "RD20GNGR": [
+      90,
+      90
+    ],
+    "RD20KNR": [
+      90,
+      90
+    ],
+    "RD25ASR": [
+      90,
+      90
+    ],
+    "RD25ISR": [
+      90,
+      90
+    ],
+    "RD25IS": [
+      90,
+      90
+    ]
+  },
+  "used_geometry_groups": 3,
+  "new_unique_shapes": 1,
+  "reused_existing_shapes": 2,
+  "code_tests_passed": 83,
+  "actual_editor_verified": true,
+  "existing_binary_files_preserved": 43,
+  "packages_verified": true,
+  "pushed_and_independently_downloaded": true,
+  "cumulative_asset_skus": 20,
+  "cumulative_geometry_groups": 6,
+  "cumulative_appearance_approved_skus": 18,
+  "remaining_new_candidates": 36,
+  "legacy_appearance_pending": [
+    "FG24EN",
+    "RG20GN"
+  ],
+  "physical_installation_approved": false,
+  "unknowns": [
+    "mechanical_pivots_maximum_angles_handle_projections",
+    "exact_kit_offsets_installed_height",
+    "actual_water_and_drain_paths_model_hose_limits_connection_heights",
+    "floor_support_electrical_hidden_connections",
+    "service_delivery_assembly_actual_clearances"
+  ],
+  "legacy_editor_regression_checks_passed": 16,
+  "delivery_verification": "package-application.json",
+  "verified_payload_commit": "5a986006745315b4a1fee2f59514b9f919bdf444",
+  "remote_verification": "remote-verification.json"
+}

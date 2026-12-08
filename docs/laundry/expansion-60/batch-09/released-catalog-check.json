@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "sku": "W2321EEAM",
+      "default_release_catalog": true,
+      "one_body_one_sku": true,
+      "two_angles_restored": true,
+      "site_status": "unknown",
+      "commerce_date": "2026-12-08",
+      "effective_sale": "needs_confirmation",
+      "unit_purchase_links": 0,
+      "field_installation_approved": false
+    },
+    {
+      "sku": "W2421EGAMR",
+      "default_release_catalog": true,
+      "one_body_one_sku": true,
+      "two_angles_restored": true,
+      "site_status": "unknown",
+      "commerce_date": "2026-12-08",
+      "effective_sale": "needs_confirmation",
+      "unit_purchase_links": 0,
+      "field_installation_approved": false
+    },
+    {
+      "sku": "W2421GEAMR",
+      "default_release_catalog": true,
+      "one_body_one_sku": true,
+      "two_angles_restored": true,
+      "site_status": "unknown",
+      "commerce_date": "2026-12-08",
+      "effective_sale": "needs_confirmation",
+      "unit_purchase_links": 0,
+      "field_installation_approved": false
+    },
+    {
+      "sku": "W2421GGAMR",
+      "default_release_catalog": true,
+      "one_body_one_sku": true,
+      "two_angles_restored": true,
+      "site_status": "unknown",
+      "commerce_date": "2026-12-08",
+      "effective_sale": "needs_confirmation",
+      "unit_purchase_links": 0,
+      "field_installation_approved": false
+    },
+    {
+      "sku": "W2421WAMR",
+      "default_release_catalog": true,
+      "one_body_one_sku": true,
+      "two_angles_restored": true,
+      "site_status": "unknown",
+      "commerce_date": "2026-12-08",
+      "effective_sale": "needs_confirmation",
+      "unit_purchase_links": 0,
+      "field_installation_approved": false
+    }
+  ],
+  "actual_motion_editor_receipt": "editor/results.json",
+  "sales_separate_from_geometry_and_site": true
+}

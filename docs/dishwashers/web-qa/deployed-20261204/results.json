@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-04",
+  "site": "https://housetwin.pages.dev/",
+  "project": "p_049",
+  "actual_visible_browser": true,
+  "passed": false,
+  "scope": "Visible deployed product planner, placed-product inspector and direct wall cabinet editor; separate from local delivery QA.",
+  "models": [
+    {
+      "sku": "DUE4BGL1E",
+      "type": "general",
+      "planner": "공간 배치 가능 · 전원·급배수 확인 필요",
+      "planner_detail": "높이: 다리 높이를 올려야 하고 제품 위 상판을 떼고 넣어요",
+      "placement_summary_before": "설치 가능합니다!",
+      "placement_summary_after_middle_open": "설치 가능합니다!",
+      "motion_notice": "문 간섭 확인 필요 · 공식 개방 치수가 없어요",
+      "screenshot": "general-placement-mid.jpg"
+    },
+    {
+      "sku": "DEE6BGE",
+      "type": "low",
+      "planner": "공간 배치 가능 · 전원·급배수 확인 필요",
+      "planner_detail": "공식 설치 기준이 없어 외형만 견줬어요. 공식 설치 여부는 판정 불가예요",
+      "placement_summary_before": "설치 가능합니다!",
+      "placement_summary_after_fully_open": "설치 가능합니다!",
+      "motion_notice": "문 간섭 확인 필요 · 공식 개방 치수가 없어요",
+      "screenshot": "low-placement-open.jpg"
+    }
+  ],
+  "checks": [
+    {
+      "id": "missing_evidence_keeps_overall_unknown",
+      "status": "failed",
+      "reason": "Overall installation approved while actual motion explicitly needs confirmation."
+    },
+    {
+      "id": "toe_and_wall_moulding_interference",
+      "status": "not_testable",
+      "reason": "The inspected deployed screens do not expose the required separate obstacle measurements and per-item verdicts."
+    },
+    {
+      "id": "leg_raise_before_after",
+      "status": "not_testable",
+      "reason": "No numeric leg raise and countertop/toe recheck controls in the inspected screens."
+    },
+    {
+      "id": "work_permission_alone_never_passes",
+      "status": "not_testable",
+      "reason": "No requested work-scope control in the inspected dishwasher screen; no permission values changed."
+    }
+  ],
+  "temporary_placements_undone": true,
+  "save_clicked": false,
+  "planner_apply_clicked": false,
+  "original_project_restored_visually": true,
+  "cabinet_editor": {
+    "low": {
+      "sku": "DEE6BGE",
+      "fit": "공식 설치 기준이 없어 외형만 견줬어요. 공식 설치 여부는 판정 불가예요 / 확인 필요",
+      "motion": "측판 (3°부터), 측판 (3°부터) / 걸려요",
+      "screenshot": "low-cabinet-details.jpg"
+    },
+    "general": {
+      "sku": "DUE4BGL1E",
+      "fit": "걸레받이 80 mm는 120 mm 이하라 낮은 걸레받이용 모델을 봐야 해요 / 조건부",
+      "motion": "끝까지 열어도 걸리는 것이 없어요 / 열려요",
+      "screenshot": "general-cabinet-details.jpg"
+    },
+    "exposed_inputs": [
+      "벽에서 위치",
+      "가전 모델",
+      "장 폭",
+      "장 높이",
+      "장 깊이"
+    ],
+    "leg_raise_input_exposed": false,
+    "separate_wall_moulding_measurements_exposed": false,
+    "work_scope_input_exposed": false
+  },
+  "unsaved_cabinet_preview_cancelled": true,
+  "unsaved_cabinet_changes_discarded": true,
+  "change_save_clicked": false
+}

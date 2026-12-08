@@ -1,0 +1,73 @@
+{
+  "sku": "F17NTPR",
+  "source_glb_sha256": "844e6c9286b4e4c0f1f1d9c766dfc06b0fc8de5c91c5886ac4079c890975beee",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.32534000277519226,
+      -0.39010000228881836,
+      0.0
+    ],
+    "max": [
+      0.32534000277519226,
+      0.39000001549720764,
+      0.9500000476837158
+    ],
+    "size": [
+      0.6506800055503845,
+      0.780100017786026,
+      0.9500000476837158
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "a341a718c57da62c49230267eb409430d6d28164c7d92d02afce0ca4d143a806",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "6560bb41825125912508f4e31aa5d7483181719af3f1552dec7a5ef038ab8d1b",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "cd06c6369d360ac69ee1eca9f216f95f4ed6d94b46412f583fedb1dfc7d271c4",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "9a5cb94b6d90e1b0c46c2f37026c2b095db6fa65f5441e0e13cedf1530db0668",
+      "preview_angle_deg": 57.5
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "903b5e2fbbf3644859a1f5abb8c68404e35021ffbd743bacde786dbf8549191f",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "40899add0c149e6815af0f5689378d480a82fba1b5f43e9aecca8114c1015022",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "792499c9836e2a8922b479972fc4b67d31104852097b1db58c8c9a37c36e5284",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "1bdc225d18e7f710cffbb595eafff580bbdcf30513879c7ad9d804d8041ac5c5",
+      "preview_angle_deg": 115
+    }
+  ],
+  "renderer_material_semantics": {
+    "single_sided_front_glass_backface_cull": true,
+    "scope": "Cycles reimport renders explicitly honor the delivered GLB material doubleSided=false; no asset geometry/shader bytes changed",
+    "specification": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#double-sided"
+  },
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

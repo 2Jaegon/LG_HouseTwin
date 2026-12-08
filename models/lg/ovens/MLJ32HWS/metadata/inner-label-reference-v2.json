@@ -1,0 +1,21 @@
+{
+  "sku": "MLJ32HWS",
+  "source": {
+    "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10358835/gallery/medium07.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10358835/gallery/medium07.jpg",
+    "file": "models/lg/ovens/MLJ32HWS/references/gallery/07.jpg",
+    "sha256": "ed9d7065fc227f7f872bdf6f4c55594a94b81baaea3b8a71be11d657b4a643de",
+    "bytes": 39518,
+    "checked_at": "2026-12-03",
+    "alt": ""
+  },
+  "crop_fraction": [
+    0.108,
+    0.229,
+    0.892,
+    0.282
+  ],
+  "derived_file": "models/lg/ovens/MLJ32HWS/source/inner-apron-label.jpg",
+  "sha256": "fadbfe0a13e231de35f8868691e5291a364eb094b07320ed2772d616f645cb68",
+  "use": "visible exact-SKU inner instruction label; no mechanism measurements inferred"
+}

@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "sku": "RD21ESER",
+  "full_sales_code": "RD21ESER.AKOR",
+  "name": "LG 트롬 오브제컬렉션 건조기",
+  "category": "dryer",
+  "outer_dimensions_mm": {
+    "width": 700,
+    "height": 990,
+    "depth": 824
+  },
+  "release_month": "2026-10",
+  "official_rank": 2,
+  "commerce": {
+    "sku": "RD21ESER",
+    "full_sales_code": "RD21ESER.AKOR",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
+      "sha256": "12a1f919f6a1b8045649684a04ef152e8111e1ffc791c7cdfec7da17b9994bfc",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD21ESER.html",
+      "bytes": 839460,
+      "collected_at_korea": "2026-12-08T03:47:50.866870+09:00"
+    },
+    "release_month": "2026-10",
+    "official_rank": 2,
+    "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
+    "sale_status": {
+      "code": "ACTIVE",
+      "name": "판매중",
+      "statusMessage": ""
+    },
+    "button_evidence": {
+      "areaVisibility": {
+        "floatingTabBarVisible": true,
+        "actionSheetVisible": true,
+        "statusMessage": "$undefined"
+      },
+      "areaConditions": {
+        "mixProductFlag": "N",
+        "rentalOnlyFlag": "N",
+        "displaySmartHomeBuybtn": "Y",
+        "kioskMode": false
+      },
+      "obsBtnRule": "enable",
+      "buttonDisplayType": "PURCHASE",
+      "restockDispFlag": "Y",
+      "consultReserveFlag": "N",
+      "consultReserveUrl": "$undefined",
+      "subsConsultReserveFlag": "Y",
+      "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10908828&sku=RD21ESER.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+      "subsInstantConsultFlag": "N",
+      "subsInstantConsultOpenType": "A",
+      "wishListFlag": "Y",
+      "priceBuyDisplayYn": "Y",
+      "compareDisplayYn": "Y",
+      "cartDisplayYn": "Y",
+      "installType": "A",
+      "deliveryType": "H",
+      "directPurchaseYn": "Y",
+      "storeFinderUrl": "/bestshop/store-finder",
+      "termsAgreementRequiredYn": "N",
+      "storeConsultation": {
+        "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908828",
+        "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908828",
+        "newWindow": false
+      },
+      "storeVisitReserveYn": "Y"
+    },
+    "new_purchase_eligible": true,
+    "model_ready": true,
+    "purchase_catalog_visible": true,
+    "review_only": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
+  },
+  "finish": {
+    "name": "네이처 베이지",
+    "hex_approx": "#ece8dc",
+    "cabinet_hex_approx": "#131718",
+    "front_metallic_estimate": 0.03,
+    "measured_color": false,
+    "calibration_note": "Exact-SKU official front, three-quarter and open photos; photo-estimated PBR, not measured paint."
+  },
+  "geometry_group": "LD-RD20-Steam-824-r6",
+  "asset": {
+    "file": "lg-laundry/RD21ESER-interactive.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "floor_center"
+  },
+  "motion": {
+    "door_node": "DoorHinge",
+    "direction": "left_hinge_front_view",
+    "direction_evidence": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/gallery/04.jpg",
+    "official_pivot_mm": null,
+    "official_max_angle_deg": null,
+    "official_handle_projection_mm": null,
+    "official_open_depth": {
+      "value": 1380,
+      "unit": "mm",
+      "datum": "공식 규격도 깊이 기준선: 제품 후면 측 기준선부터 열린 문 최전단. 직렬 장착 기준면은 미공개",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/product.html",
+        "sha256": "2f242432916a62b15a40a649270e05fdff9a15863ec8a7bddd2132d78ab0dd1a",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "스펙 / 크기 & 무게 / 도어 열림 시 크기",
+      "applies_to": "standalone"
+    },
+    "swept_envelope_official": null,
+    "preview": {
+      "pivot_m": [
+        -0.282,
+        0.55,
+        0.382
+      ],
+      "angle_deg": 120,
+      "angle_source": "Exact-SKU open photo04; approximate visualization pose, not maximum angle.",
+      "physical_collision_eligible": false,
+      "rim_radius_m": 0.3
+    }
+  },
+  "installation": {
+    "manual": {
+      "sku": "RD21ESER",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+      "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+      "checked_at": "2026-12-07",
+      "exact_support_link_verified": true,
+      "support_source": {
+        "sku": "RD21ESER",
+        "url": "https://www.lge.co.kr/support/product-RD21ESER",
+        "resolved_url": "https://www.lge.co.kr/support/product-RD21ESER",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/support-current.html",
+        "sha256": "37d8a7ec9d1298e40992a85589938c580e4dcd6c1c487a7e6a0a52f2ef99fac6",
+        "checked_at": "2026-12-07",
+        "download_snippets": [
+          "https://gscs-b2c.lge.com/downloadFile?fileId=9mB0xEGxWhUrULIimFPIDg",
+          "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA"
+        ]
+      },
+      "model_specific_conditions_reviewed": true,
+      "model": "RD21ESER",
+      "page": 43,
+      "unit": "mm",
+      "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+      "exact_support_current_link_verified": true,
+      "pdf_page": 43
+    },
+    "profiles": {
+      "standalone": {
+        "wall_clearance_mm": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": 200
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+          "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+          "checked_at": "2026-12-07",
+          "model": "RD21ESER",
+          "pdf_page": 43,
+          "printed_page": 43,
+          "page": 43,
+          "locator": "설치하기 / PDF p.43",
+          "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RD21ESER",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "stacked": {
+        "wall_clearance_mm": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+          "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+          "checked_at": "2026-12-07",
+          "model": "RD21ESER",
+          "pdf_page": 43,
+          "printed_page": 43,
+          "page": 43,
+          "locator": "설치하기 / PDF p.43",
+          "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RD21ESER",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      }
+    },
+    "required_unverified": [
+      "model_specific_clearances",
+      "actual_door_path",
+      "delivery_route",
+      "site_power_water_drain",
+      "floor_level",
+      "kit_mounting_geometry",
+      "drain_mode_and_hose_conditions"
+    ],
+    "power": {
+      "voltage": 220,
+      "frequency_hz": 60,
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/product.html",
+        "sha256": "2f242432916a62b15a40a649270e05fdff9a15863ec8a7bddd2132d78ab0dd1a",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "고지정보 / 정격전압"
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "grounded": true,
+      "dedicated_outlet": true,
+      "dedicated_circuit_required": null,
+      "circuit_shared_load_approval": null,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+        "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+        "checked_at": "2026-12-07",
+        "model": "RD21ESER",
+        "pdf_page": 44,
+        "printed_page": 44,
+        "page": 44,
+        "locator": "설치하기 / PDF p.44",
+        "datum": "실제 전용 콘센트·접지 내부 배선",
+        "unit": "V",
+        "support_url": "https://www.lge.co.kr/support/product-RD21ESER",
+        "mapping": "exact SKU support page current manual link",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      }
+    },
+    "dryer_drain_modes_verified": {
+      "standalone": [
+        "tank",
+        "external_hose"
+      ],
+      "parallel": [
+        "tank",
+        "external_hose"
+      ],
+      "stacked": [
+        "external_hose"
+      ],
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+        "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+        "checked_at": "2026-12-07",
+        "model": "RD21ESER",
+        "pdf_page": 46,
+        "printed_page": 46,
+        "page": 46,
+        "locator": "설치하기 / PDF p.46",
+        "datum": "실제 배수 접속구에서 설비 연결점까지의 경로",
+        "unit": null,
+        "support_url": "https://www.lge.co.kr/support/product-RD21ESER",
+        "mapping": "exact SKU support page current manual link",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      }
+    },
+    "steam_supply": {
+      "modes": [
+        "external_hose",
+        "tank"
+      ],
+      "tank_conversion_requires_confirmation": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+        "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+        "checked_at": "2026-12-07",
+        "model": "RD21ESER",
+        "pdf_page": 46,
+        "printed_page": 46,
+        "page": 46,
+        "locator": "설치하기 / PDF p.46",
+        "datum": "실제 급수통 전환·내부 연결 상태와 상부 급수통 접근",
+        "unit": null,
+        "support_url": "https://www.lge.co.kr/support/product-RD21ESER",
+        "mapping": "exact SKU support page current manual link",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/product.html",
+      "sha256": "2f242432916a62b15a40a649270e05fdff9a15863ec8a7bddd2132d78ab0dd1a",
+      "checked_at": "2026-12-07"
+    },
+    "support": {
+      "sku": "RD21ESER",
+      "url": "https://www.lge.co.kr/support/product-RD21ESER",
+      "resolved_url": "https://www.lge.co.kr/support/product-RD21ESER",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/support-current.html",
+      "sha256": "37d8a7ec9d1298e40992a85589938c580e4dcd6c1c487a7e6a0a52f2ef99fac6",
+      "checked_at": "2026-12-07",
+      "download_snippets": [
+        "https://gscs-b2c.lge.com/downloadFile?fileId=9mB0xEGxWhUrULIimFPIDg",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA"
+      ]
+    }
+  },
+  "qa": {
+    "appearance_closed_score": 90.0,
+    "appearance_open_score": 90.0,
+    "appearance_revision": "r6",
+    "release_gate": "appearance_and_editor_pass_installation_pending",
+    "editor_verified": true,
+    "physical_installation_approved": false,
+    "appearance_review": "docs/laundry/expansion-60/batch-01/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "7aa786fca643dbc974c46c1c72802d3203bad1f76b532c524a898a8e71e94f0c",
+      "interactive": "19a5798dbf007ae09090b56331b1bc9c792c836a5dba676f8213669815114f82",
+      "open": "79a4727780a955e1211d82ad68dc3bb2443cd31ebaa9d2d73975dfd2db9971a2"
+    }
+  },
+  "geometry_reuse": {
+    "approved": true,
+    "candidate_source_group": "LD-RD20ENER-824",
+    "scope": "Photo-reviewed display geometry only. No exact kit, plumbing-port or mechanical coordinate equivalence is asserted.",
+    "comparison": "docs/laundry/expansion-60/batch-01/geometry-comparison.json"
+  },
+  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개."
+}

@@ -1,0 +1,105 @@
+{
+  "passed": true,
+  "scope": "Existing separate G646 fridge QA viewer and controller, read-only. The isolated laundry editor catalog contains dishwashers but no fridge registration.",
+  "actual_existing_fridge_viewer": true,
+  "existing_four_door_controls_preserved": true,
+  "closed": {
+    "three": "160",
+    "kind": "interactive",
+    "asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+    "root_yaw_deg": 0,
+    "camera": [
+      0,
+      0.96,
+      4.8
+    ],
+    "actual_doors": {
+      "door_upper_left": {
+        "yaw_deg": 0,
+        "position_m": [
+          -0.4555,
+          0.86,
+          0.2885
+        ]
+      },
+      "door_upper_right": {
+        "yaw_deg": 0,
+        "position_m": [
+          0.4555,
+          0.86,
+          0.2885
+        ]
+      },
+      "door_lower_left": {
+        "yaw_deg": 0,
+        "position_m": [
+          -0.4555,
+          0.027,
+          0.2885
+        ]
+      },
+      "door_lower_right": {
+        "yaw_deg": 0,
+        "position_m": [
+          0.4555,
+          0.027,
+          0.2885
+        ]
+      }
+    }
+  },
+  "opened": {
+    "three": "160",
+    "kind": "interactive",
+    "asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+    "root_yaw_deg": 0,
+    "camera": [
+      0,
+      0.96,
+      4.8
+    ],
+    "actual_doors": {
+      "door_upper_left": {
+        "yaw_deg": -57.456,
+        "position_m": [
+          -0.399863,
+          0.86,
+          0.314412
+        ]
+      },
+      "door_upper_right": {
+        "yaw_deg": 57.456,
+        "position_m": [
+          0.399863,
+          0.86,
+          0.314412
+        ]
+      },
+      "door_lower_left": {
+        "yaw_deg": -57.456,
+        "position_m": [
+          -0.399863,
+          0.027,
+          0.314412
+        ]
+      },
+      "door_lower_right": {
+        "yaw_deg": 57.456,
+        "position_m": [
+          0.399863,
+          0.027,
+          0.314412
+        ]
+      }
+    }
+  },
+  "unchanged_other_appliance_source_sha256": {
+    "tools/modeling/viewer/index.html": "29d54135e47e6ac84d5ef67d7d0b2b01d73b184503f4e7348e5d03deb4d353a1",
+    "models/lg/refrigerators/G646GBB341.AKOR/integration/g646-controller.mjs": "3500fb62265afa674b43368be845f13a041ff07288a5d9058ceaac022a725f8e",
+    "models/lg/refrigerators/G646GBB341.AKOR/metadata/parts-motion.json": "a280f4bd7b18c834ef7867c7577fd15b0a7ef0553753dcf6710390207d5b133a",
+    "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-interactive.glb": "aa03f05b8ccc485f3a37ed34e4575f7094e5fa74d056a43db9764bae0cdd8fa7"
+  },
+  "source_files_or_original_projects_modified": false,
+  "hydrated_asset_matched_committed_lfs_oid": true,
+  "errors": []
+}

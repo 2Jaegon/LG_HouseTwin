@@ -1,0 +1,86 @@
+[
+  {
+    "sku": "RD20KNTR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/manual-current.pdf",
+    "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "sku": "RD20KNTR",
+      "url": "https://www.lge.co.kr/support/product-RD20KNTR",
+      "resolved_url": "https://www.lge.co.kr/support/product-RD20KNTR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/support-current.html",
+      "sha256": "c19f90f45f6440f6757e6475e0e8a3d2ed03e59602dea965c9eabfeebfc8dc41",
+      "checked_at": "2026-12-07",
+      "download_snippets": [
+        "https://gscs-b2c.lge.com/downloadFile?fileId=sBZMEvn7SqcwqsgDbu94g",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ"
+      ]
+    },
+    "model_specific_conditions_reviewed": false
+  },
+  {
+    "sku": "RD21ESER",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+    "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "sku": "RD21ESER",
+      "url": "https://www.lge.co.kr/support/product-RD21ESER",
+      "resolved_url": "https://www.lge.co.kr/support/product-RD21ESER",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/support-current.html",
+      "sha256": "37d8a7ec9d1298e40992a85589938c580e4dcd6c1c487a7e6a0a52f2ef99fac6",
+      "checked_at": "2026-12-07",
+      "download_snippets": [
+        "https://gscs-b2c.lge.com/downloadFile?fileId=9mB0xEGxWhUrULIimFPIDg",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA"
+      ]
+    },
+    "model_specific_conditions_reviewed": false
+  },
+  {
+    "sku": "RD20WSQR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+    "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "sku": "RD20WSQR",
+      "url": "https://www.lge.co.kr/support/product-RD20WSQR",
+      "resolved_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/support-current.html",
+      "sha256": "399cfd28ebba95b6bf88bf71c166e21ef0a42a79052334dd6ae3141e6f242dd4",
+      "checked_at": "2026-12-07",
+      "download_snippets": [
+        "https://gscs-b2c.lge.com/downloadFile?fileId=80qnMsSzCPYZSdodEDzYA",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog"
+      ]
+    },
+    "model_specific_conditions_reviewed": false
+  },
+  {
+    "sku": "RD20VNR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/manual-current.pdf",
+    "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "sku": "RD20VNR",
+      "url": "https://www.lge.co.kr/support/product-RD20VNR",
+      "resolved_url": "https://www.lge.co.kr/support/product-RD20VNR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/support-current.html",
+      "sha256": "d811263ce16e2520be04e354d6fc6686ba27379afdd2ef265e1bed941169746b",
+      "checked_at": "2026-12-07",
+      "download_snippets": [
+        "https://gscs-b2c.lge.com/downloadFile?fileId=sBZMEvn7SqcwqsgDbu94g",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ"
+      ]
+    },
+    "model_specific_conditions_reviewed": false
+  }
+]

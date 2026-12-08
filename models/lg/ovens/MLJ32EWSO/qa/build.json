@@ -1,0 +1,30 @@
+{
+  "sku": "MLJ32EWSO",
+  "group": "OV02",
+  "cad_imported": true,
+  "mm_to_m_conversions": 1,
+  "closed_bounds_m_cad_axes": {
+    "size": [
+      0.5270000100135803,
+      0.48000001907348633,
+      0.39400002360343933
+    ]
+  },
+  "official_outer_mm": [
+    527.0,
+    394.0,
+    480.0
+  ],
+  "handle_extra_is_preview": false,
+  "preview_open_deg": 90,
+  "physical_mechanism_confirmed": false,
+  "meshes": 373,
+  "glb_sha256": "e908227b5f5d5a270e788b4fa5bb80069e6ffbafa847f4b5817169e2cd2ec6c3",
+  "nominal_body_size_m_cad_axes": [
+    0.5270000100135803,
+    0.48000001907348633,
+    0.39400002360343933
+  ],
+  "front_datum_repaired": true,
+  "final_evidence": "qa/finalize.json"
+}

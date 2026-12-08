@@ -1,0 +1,20 @@
+{
+  "group": "LT-W-Classic-830-r6",
+  "source_batch": "r6-batch08",
+  "files": {
+    "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6.f3d": "f87f7e8895f188797f117c91a6f5b1ecbf8ca61c2b3e6dcd9560ab1156e1a66c",
+    "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6.step": "5d34e06535359e6508738cc776805cae555c771f3bcb79db71437c14c73145df",
+    "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6.blend": "f611cf999f29e61e2ebd599b34a033ecddf16b396bd1e559c84e5a7a193384c0",
+    "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6-batch08-variants.blend": "94761c045366001c33728d8fa56487c92224bb4de08fe6c7a84cd7a708062101"
+  },
+  "previous_native_reopen_report": "docs/laundry/expansion-60/batch-08/native-reopen.json",
+  "source_body_count": 50,
+  "nominal_whd_mm": [
+    700,
+    1890,
+    830
+  ],
+  "new_native_CAD_files": 0,
+  "color_CAD_clones": 0,
+  "physical_hinge_port_equivalence_approved": false
+}

@@ -1,0 +1,489 @@
+{
+  "id": "OV08",
+  "kind": "builtinMZL",
+  "official_mm": [
+    595.0,
+    459.0,
+    469.0
+  ],
+  "parts": [
+    {
+      "name": "Shell_Left",
+      "lo": [
+        -279.5,
+        -204.5,
+        0
+      ],
+      "hi": [
+        -276.5,
+        234.5,
+        459.0
+      ],
+      "material": "shell",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Shell_Right",
+      "lo": [
+        276.5,
+        -204.5,
+        0
+      ],
+      "hi": [
+        279.5,
+        234.5,
+        459.0
+      ],
+      "material": "shell",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Shell_Top",
+      "lo": [
+        -279.5,
+        -204.5,
+        456.0
+      ],
+      "hi": [
+        279.5,
+        234.5,
+        459.0
+      ],
+      "material": "shell",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Shell_Back",
+      "lo": [
+        -279.5,
+        230.5,
+        0
+      ],
+      "hi": [
+        279.5,
+        234.5,
+        459.0
+      ],
+      "material": "shell",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Floor_support",
+      "lo": [
+        -279.5,
+        -204.5,
+        0
+      ],
+      "hi": [
+        279.5,
+        234.5,
+        5
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Cavity_Back",
+      "lo": [
+        -247.5,
+        165.5,
+        24
+      ],
+      "hi": [
+        247.5,
+        168.5,
+        294
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Cavity_Left",
+      "lo": [
+        -250.5,
+        -200.5,
+        24
+      ],
+      "hi": [
+        -247.5,
+        165.5,
+        294
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Cavity_Right",
+      "lo": [
+        247.5,
+        -200.5,
+        24
+      ],
+      "hi": [
+        250.5,
+        165.5,
+        294
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Cavity_Floor",
+      "lo": [
+        -247.5,
+        -200.5,
+        21
+      ],
+      "hi": [
+        247.5,
+        165.5,
+        24
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Cavity_Ceiling",
+      "lo": [
+        -247.5,
+        -200.5,
+        294
+      ],
+      "hi": [
+        247.5,
+        165.5,
+        297
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Mouth_Left",
+      "lo": [
+        -279.5,
+        -200.5,
+        0
+      ],
+      "hi": [
+        -247.5,
+        -196.5,
+        459.0
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Mouth_Right",
+      "lo": [
+        247.5,
+        -200.5,
+        0
+      ],
+      "hi": [
+        279.5,
+        -196.5,
+        459.0
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Mouth_Top",
+      "lo": [
+        -247.5,
+        -200.5,
+        294
+      ],
+      "hi": [
+        247.5,
+        -196.5,
+        459.0
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Mouth_Bottom",
+      "lo": [
+        -247.5,
+        -200.5,
+        0
+      ],
+      "hi": [
+        247.5,
+        -196.5,
+        24
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Fixed_Control",
+      "lo": [
+        -297.5,
+        -234.5,
+        383.0
+      ],
+      "hi": [
+        297.5,
+        -214.5,
+        459.0
+      ],
+      "material": "finish",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Front_Trim_Left",
+      "lo": [
+        -297.5,
+        -234.5,
+        0
+      ],
+      "hi": [
+        -287.5,
+        -214.5,
+        459.0
+      ],
+      "material": "finish",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Front_Trim_Right",
+      "lo": [
+        287.5,
+        -234.5,
+        0
+      ],
+      "hi": [
+        297.5,
+        -214.5,
+        459.0
+      ],
+      "material": "finish",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Front_Trim_Bottom",
+      "lo": [
+        -297.5,
+        -234.5,
+        0
+      ],
+      "hi": [
+        297.5,
+        -214.5,
+        6
+      ],
+      "material": "finish",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Door_Left",
+      "lo": [
+        -295.5,
+        -234.5,
+        7
+      ],
+      "hi": [
+        -184.45,
+        -200.5,
+        381.0
+      ],
+      "material": "finish",
+      "parent": "Door",
+      "bevel_mm": 2
+    },
+    {
+      "name": "Door_Right",
+      "lo": [
+        184.45,
+        -234.5,
+        7
+      ],
+      "hi": [
+        295.5,
+        -200.5,
+        381.0
+      ],
+      "material": "finish",
+      "parent": "Door",
+      "bevel_mm": 2
+    },
+    {
+      "name": "Door_Top",
+      "lo": [
+        -184.45,
+        -234.5,
+        298.38
+      ],
+      "hi": [
+        184.45,
+        -200.5,
+        381.0
+      ],
+      "material": "finish",
+      "parent": "Door",
+      "bevel_mm": 2
+    },
+    {
+      "name": "Door_Bottom",
+      "lo": [
+        -184.45,
+        -234.5,
+        7
+      ],
+      "hi": [
+        184.45,
+        -200.5,
+        107.98
+      ],
+      "material": "finish",
+      "parent": "Door",
+      "bevel_mm": 2
+    },
+    {
+      "name": "Door_Glass",
+      "lo": [
+        -184.45,
+        -231.5,
+        107.98
+      ],
+      "hi": [
+        184.45,
+        -227.5,
+        298.38
+      ],
+      "material": "glass",
+      "parent": "Door",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Door_Inner_Left",
+      "lo": [
+        -287.5,
+        -202.5,
+        16
+      ],
+      "hi": [
+        -180.45,
+        -199.5,
+        372.0
+      ],
+      "material": "charcoal",
+      "parent": "Door",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Door_Inner_Right",
+      "lo": [
+        180.45,
+        -202.5,
+        16
+      ],
+      "hi": [
+        287.5,
+        -199.5,
+        372.0
+      ],
+      "material": "charcoal",
+      "parent": "Door",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Handle_Left",
+      "lo": [
+        -202.3,
+        -262.5,
+        352.0
+      ],
+      "hi": [
+        -184.45,
+        -233.5,
+        370.0
+      ],
+      "material": "handle",
+      "parent": "Door",
+      "bevel_mm": 3
+    },
+    {
+      "name": "Handle_Right",
+      "lo": [
+        184.45,
+        -262.5,
+        352.0
+      ],
+      "hi": [
+        202.3,
+        -233.5,
+        370.0
+      ],
+      "material": "handle",
+      "parent": "Door",
+      "bevel_mm": 3
+    },
+    {
+      "name": "Handle_Grip",
+      "lo": [
+        -202.3,
+        -265.5,
+        354.0
+      ],
+      "hi": [
+        202.3,
+        -254.5,
+        368.0
+      ],
+      "material": "handle",
+      "parent": "Door",
+      "bevel_mm": 5
+    }
+  ],
+  "front_mm": -234.5,
+  "door_bottom_mm": 7,
+  "door_top_mm": 381.0,
+  "pivot_mm": [
+    0,
+    -201.5,
+    9
+  ],
+  "cavity": {
+    "width": 495.0,
+    "bottom": 24,
+    "top": 294,
+    "rear": 165.5,
+    "front": -200.5
+  },
+  "window_mm": [
+    -184.45,
+    184.45,
+    107.98,
+    298.38
+  ],
+  "insertion_visual_mm": [
+    559.0,
+    459.0,
+    448.0
+  ],
+  "geometry_evidence": "official outer dimensions; photo-derived reconstruction details; physical mechanism unverified",
+  "front_datum_repaired": true,
+  "datum_repair_mm": -21,
+  "official_envelope_front_mm": -234.5
+}

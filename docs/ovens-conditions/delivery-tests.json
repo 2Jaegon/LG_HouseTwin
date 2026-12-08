@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "file": "LG-ovens-22-web-conditions-20261204.zip",
+      "passed": true,
+      "sha256": "66a77455f52684f0295b6d617f2cdb8cbdaff6d3bf4f0fd811c0f0ae6cfeef22",
+      "manifest_files_checked": 807,
+      "asset_counts": {
+        "glb": 22,
+        "f3d": 0,
+        "step": 0,
+        "blend": 0
+      },
+      "reviewed_pdf_matches": true
+    },
+    {
+      "file": "LG-ovens-22-editable-conditions-20261204.zip",
+      "passed": true,
+      "sha256": "1c39e49781711a816b79dc22952e5417f59eb727d66cc79a658d98c28e569589",
+      "manifest_files_checked": 487,
+      "asset_counts": {
+        "glb": 0,
+        "f3d": 11,
+        "step": 11,
+        "blend": 22
+      },
+      "reviewed_pdf_matches": true
+    }
+  ],
+  "geometry66_preserved_after_extraction": true,
+  "combined_web_and_editable_extracted": true,
+  "extracted_setup_passed": true,
+  "extracted_evaluator_22_models_passed": true,
+  "source_rules_and_ui_copied": true,
+  "base_files_unchanged": true,
+  "non_target_catalog_preserved": true,
+  "target_oven_catalog_skus": 22,
+  "other_appliance_files_written": false,
+  "real_site_approval": false,
+  "test_directory": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-ovens-20261203\\tmp\\oven-conditions-delivery-4sybw9u1",
+  "setup_stdout": "OVERLAY_PREPARED 22",
+  "runtime_stdout": "EXTRACTED_EVALUATOR22_PASSED"
+}

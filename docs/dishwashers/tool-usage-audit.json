@@ -1,0 +1,139 @@
+{
+  "fusion_version": "2706.1.17",
+  "fusion_native_created_and_reopened_groups": 14,
+  "fusion_final_native_reopens": 28,
+  "blender_version": "5.3.0",
+  "blender_saved_and_reopened_groups": 14,
+  "three_version": "0.160.0",
+  "actual_housetwin_editor_skus": 21,
+  "GLBs_verified": 63,
+  "native_unit_note": "F3D display/parameters mm; internal API and exported STEP cm; actual STEP reimport physical dimensions verified; OBJ mm to Blender 0.001 once.",
+  "installed_or_configuration_changed": false,
+  "cloud_save": false,
+  "push_merge_deploy": false,
+  "live_hownee_chat_tested": false,
+  "shared_hownee_result_adapter_tested": true,
+  "blender_thumbnail_cache_error": "Blender could not write a user thumbnail cache path. Deliverable BLEND save/reopen and GLB checks passed. No application settings were changed.",
+  "proofs": [
+    "docs/dishwashers/native-source-tests.json",
+    "docs/dishwashers/glb-tests.json",
+    "docs/dishwashers/installation-tests.json",
+    "docs/dishwashers/service-tests.json",
+    "docs/dishwashers/web-qa/browser-results.json",
+    "docs/dishwashers/web-qa/site-input-tests.json",
+    "docs/dishwashers/optimization-tests.json",
+    "docs/dishwashers/interior-fact-audit.json",
+    "docs/dishwashers/interior-assessments.json",
+    "docs/dishwashers/web-qa/toe-20261204/results.json",
+    "docs/dishwashers/web-qa/site-20261204/results.json",
+    "docs/dishwashers/site-rules-tests.json",
+    "docs/dishwashers/site-fact-audit.json",
+    "docs/dishwashers/site-release-audit.json",
+    "docs/dishwashers/web-qa/datum-ui-20261204.json"
+  ],
+  "logs": [
+    {
+      "path": "docs/dishwashers/logs/blender-interior-DW01.log",
+      "bytes": 438744,
+      "sha256": "053485829a845edd783369a1e87d53c4617d1bfa0524b4d383f2bc403a8debcb"
+    },
+    {
+      "path": "docs/dishwashers/logs/blender-interior-DW02-05.log",
+      "bytes": 1703451,
+      "sha256": "711720ca89e033320439d1a6f4246ca925c4ac15784ef4bf040bcf8edbdfd25b"
+    },
+    {
+      "path": "docs/dishwashers/logs/blender-interior-DW06-10.log",
+      "bytes": 1522958,
+      "sha256": "a03afa1ac7a7441e731b54ced5caabe27b1be07cca6eb99d7fef19a3878aac53"
+    },
+    {
+      "path": "docs/dishwashers/logs/blender-interior-DW11-14.log",
+      "bytes": 886815,
+      "sha256": "1264630c4e6772e3db088a6504f4a5b20b4b406ca02c176e940df86afb962166"
+    },
+    {
+      "path": "docs/dishwashers/logs/housetwin-21-sku-browser.log",
+      "bytes": 562,
+      "sha256": "4c350c695ebb20af9b8210d2d2ce143fff6c132df0198b20defa4ca0ad696703"
+    },
+    {
+      "path": "docs/dishwashers/logs/housetwin-site-input.log",
+      "bytes": 31,
+      "sha256": "a713e1ab958479b5559df9949036c06b15aa0a0f2f9c6f557c72e3640f294cae"
+    },
+    {
+      "path": "docs/dishwashers/logs/isolated-service-concurrency.log",
+      "bytes": 401,
+      "sha256": "5a849d27097be72be02b89fe6defcaeede29c67b1805cf356a50c7dfb9099351"
+    },
+    {
+      "path": "docs/dishwashers/logs/three-glb-verification.log",
+      "bytes": 508,
+      "sha256": "f98d6ea8b6ec867240f5764983d9d3dfa56a7289f8c7e04d26762781eabb46d1"
+    },
+    {
+      "path": "docs/dishwashers/logs/installation-boundaries-interior.log",
+      "bytes": 838,
+      "sha256": "5828fdb8fb5e1d5e0443e43aeddf800b1247221d2a1740cf34d055bed4ac5b5c"
+    },
+    {
+      "path": "docs/dishwashers/logs/web-rigid-material-batching.log",
+      "bytes": 697,
+      "sha256": "62d4dc08fa3e7eb4202c5fbcb18d61dae2ade70fb721a0a5d9722ebef15329a7"
+    },
+    {
+      "path": "docs/dishwashers/logs/housetwin-21-sku-20261204.log",
+      "bytes": 562,
+      "sha256": "4c350c695ebb20af9b8210d2d2ce143fff6c132df0198b20defa4ca0ad696703"
+    },
+    {
+      "path": "docs/dishwashers/logs/housetwin-site-20261204.log",
+      "bytes": 70,
+      "sha256": "0f0433e930aefe21c24ec0665b4d91cfab59d3fbc0f313b5c7b54b8ede926550"
+    },
+    {
+      "path": "docs/dishwashers/logs/housetwin-toe-20261204.log",
+      "bytes": 93,
+      "sha256": "46d371e91e77d9b0be31775d17321345147e54dd8b86fd6c6843161d58a50095"
+    },
+    {
+      "path": "docs/dishwashers/logs/installation-20261204.log",
+      "bytes": 838,
+      "sha256": "84d3f88e6d7b857754f086e8bc2734496863609038d9bb33ff4056d65601c0d0"
+    },
+    {
+      "path": "docs/dishwashers/logs/toe-20261204.log",
+      "bytes": 809,
+      "sha256": "26aabd05cfb0cb021ff4a729eea482a528b0e3eb6e667a69f1afb8de7d79a1ab"
+    },
+    {
+      "path": "docs/dishwashers/logs/site-rules-20261204.log",
+      "bytes": 523,
+      "sha256": "7afd4acdfb5edd67e627443a06dda3e0ae01d0da2d07c50f49ecb1422a46a322"
+    },
+    {
+      "path": "docs/dishwashers/logs/service-20261204.log",
+      "bytes": 401,
+      "sha256": "da5977043d235532792277430d154bac60a04f4137e97fc332360e00c7372dbf"
+    },
+    {
+      "path": "docs/dishwashers/logs/datum-ui-20261204.log",
+      "bytes": 52,
+      "sha256": "db793a72768d9c34252d8123b49a506e1b98548e4fc2ac20d12d0fc405bcecbc"
+    }
+  ],
+  "web_mesh_batching_engine": "Three.js 0.160.0 GLTFExporter / BufferGeometryUtils",
+  "optimized_glbs": 63,
+  "editable_parts_preserved": true,
+  "web_mesh_range": [
+    20,
+    27
+  ],
+  "geometry_decimated": false,
+  "site_rules_revision_date": "2026-12-04",
+  "toe_web_cases": 24,
+  "site_web_cases": 30,
+  "site_rule_cases": 77,
+  "actual_hinge_verified": false
+}

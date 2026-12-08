@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "sku": "MZ385EBTAD",
+      "passed": true,
+      "cases": 16,
+      "unknown_mechanism_preserved": true,
+      "wrong_oven_only_drawing_not_reused": true,
+      "lower_support_datums_held": true,
+      "back_panel100mm_hole_alternative_tested": true,
+      "upper_alternative_not_copied_to_lower": true
+    },
+    {
+      "sku": "MZ941CLCATD",
+      "passed": true,
+      "cases": 16,
+      "unknown_mechanism_preserved": true,
+      "wrong_oven_only_drawing_not_reused": true,
+      "lower_support_datums_held": true,
+      "back_panel100mm_hole_alternative_tested": true,
+      "upper_alternative_not_copied_to_lower": true
+    }
+  ]
+}

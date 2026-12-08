@@ -1,0 +1,13 @@
+test_all_21_and_foreign_rejection (__main__.ToeTests.test_all_21_and_foreign_rejection) ... ok
+test_height_and_special_material (__main__.ToeTests.test_height_and_special_material) ... ok
+test_lift_is_preview_not_actual_axis (__main__.ToeTests.test_lift_is_preview_not_actual_axis) ... ok
+test_low_and_raised (__main__.ToeTests.test_low_and_raised) ... ok
+test_measurements_and_datums (__main__.ToeTests.test_measurements_and_datums) ... ok
+test_move_rotate_and_cabinet_edit (__main__.ToeTests.test_move_rotate_and_cabinet_edit) ... ok
+test_no_fitted_boundary_or_margin (__main__.ToeTests.test_no_fitted_boundary_or_margin) ... ok
+test_standard_cells (__main__.ToeTests.test_standard_cells) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.432s
+
+OK

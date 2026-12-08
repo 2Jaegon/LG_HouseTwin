@@ -1,0 +1,131 @@
+{
+  "checked_at": "2026-12-04",
+  "support": [
+    {
+      "sku": "FX25GAR",
+      "checked_at": "2026-12-04",
+      "manual_candidates": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25GAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337
+        }
+      ],
+      "support": {
+        "url": "https://www.lge.co.kr/support/product-FX25GAR",
+        "resolved_url": "https://www.lge.co.kr/support/product-FX25GAR",
+        "file": "models/lg/laundry/shared/references/installation-r4/FX25GAR/support.html",
+        "sha256": "3cb0ad3b0a6417959a0d9a579a3a67cd801029aba2c193e73e9c8b44d133f3f4",
+        "checked_at": "2026-12-04",
+        "bytes": 347000
+      }
+    },
+    {
+      "sku": "FX25EAR",
+      "checked_at": "2026-12-04",
+      "manual_candidates": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/shared/references/installation-r4/FX25EAR/manual-0.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-04",
+          "bytes": 8380337
+        }
+      ],
+      "support": {
+        "url": "https://www.lge.co.kr/support/product-FX25EAR",
+        "resolved_url": "https://www.lge.co.kr/support/product-FX25EAR",
+        "file": "models/lg/laundry/shared/references/installation-r4/FX25EAR/support.html",
+        "sha256": "5cf7cd9f478bd9570cb9daca2befc6fb5679e300948bcbb7adb274b48297a0bb",
+        "checked_at": "2026-12-04",
+        "bytes": 346990
+      }
+    },
+    {
+      "sku": "RD20ENER",
+      "checked_at": "2026-12-04",
+      "manual_candidates": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/installation-r4/RD20ENER/manual-0.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-04",
+          "bytes": 5008678
+        },
+        {
+          "url": "https://gscs-b2c.lge.com/downloadFile?fileId=sBZMEvn7SqcwqsgDbu94g",
+          "resolved_url": "https://gscs-b2c.lge.com/downloadFile?fileId=sBZMEvn7SqcwqsgDbu94g",
+          "file": "models/lg/laundry/shared/references/installation-r4/RD20ENER/manual-1.pdf",
+          "sha256": "a684e03c7adf16e9a742ee20820e21918b32b593bb81d2bfbf2170ec8f85beeb",
+          "checked_at": "2026-12-04",
+          "bytes": 6327240
+        }
+      ],
+      "support": {
+        "url": "https://www.lge.co.kr/support/product-RD20ENER",
+        "resolved_url": "https://www.lge.co.kr/support/product-RD20ENER",
+        "file": "models/lg/laundry/shared/references/installation-r4/RD20ENER/support.html",
+        "sha256": "7da8f36ca3a789a5eb3d598eae9c3561882770969b26aee0f578b4999e8480a8",
+        "checked_at": "2026-12-04",
+        "bytes": 330834
+      }
+    },
+    {
+      "sku": "FG24EN",
+      "checked_at": "2026-12-04",
+      "manual_candidates": [],
+      "support": {
+        "url": "https://www.lge.co.kr/support/product-FG24EN",
+        "resolved_url": "https://www.lge.co.kr/support/product-FG24EN",
+        "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/support.html",
+        "sha256": "dbfba69b82e24ee520260c75542fc2b9e712d1d3fa044cfc873b2e2a1612e238",
+        "checked_at": "2026-12-04",
+        "bytes": 338631
+      }
+    },
+    {
+      "sku": "RG20GN",
+      "checked_at": "2026-12-04",
+      "manual_candidates": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+          "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+          "file": "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-0.pdf",
+          "sha256": "865dbaa3524b004b54172a703be346764806e9325aff0117d9296743d72a0c8c",
+          "checked_at": "2026-12-04",
+          "bytes": 4428076
+        },
+        {
+          "url": "https://gscs-b2c.lge.com/downloadFile?fileId=c9Qzaagb9vQoE4Nn4lxA",
+          "resolved_url": "https://gscs-b2c.lge.com/downloadFile?fileId=c9Qzaagb9vQoE4Nn4lxA",
+          "file": "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-1.pdf",
+          "sha256": "3e9f95ba9c882ad1990e5b180d429bf4a07a88ea096fd7e50ff32d7cf569e375",
+          "checked_at": "2026-12-04",
+          "bytes": 2784202
+        }
+      ],
+      "support": {
+        "url": "https://www.lge.co.kr/support/product-RG20GN",
+        "resolved_url": "https://www.lge.co.kr/support/product-RG20GN",
+        "file": "models/lg/laundry/shared/references/installation-r4/RG20GN/support.html",
+        "sha256": "2aea4fb799a99ddd7979a700726653a259d895b6aed53ed340c2ba18998cd4a9",
+        "checked_at": "2026-12-04",
+        "bytes": 348277
+      }
+    }
+  ],
+  "guide": {
+    "id": "official-setup-guide",
+    "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+    "resolved_url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+    "file": "models/lg/laundry/shared/references/installation-r4/setup-guide.html",
+    "sha256": "d3853a6fe41e2f8e81575bb9c42c408a05c937a93f0acc535d2717e73711bef5",
+    "checked_at": "2026-12-04",
+    "bytes": 1135611
+  }
+}

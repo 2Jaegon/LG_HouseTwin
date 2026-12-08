@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "r2_r3_r4_r5_overlay_verified": true,
+  "all_archives_read_only": true,
+  "zip_crc_and_manifest_sha256_verified": true,
+  "actual_delivered_runtime_used": true,
+  "all_15_glbs_preserved": true,
+  "unrelated_catalog_keys_preserved": 22,
+  "apply_and_rollback_verified": true,
+  "r5_archive_sha256": "4e566dd8a3e2eb1a240f4c4e9df24efa2e60587233fb87768b15fa099fd510a8",
+  "field_installation_approved": false
+}

@@ -1,0 +1,60 @@
+{
+  "sku": "F24WDLPR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/gallery/01.jpg",
+      "sha256": "7ec55cc2215cba67def20acb819dbdde714fc57d1cc857426d7f1d3c76009613"
+    },
+    {
+      "file": "models/lg/laundry/F24WDLPR/qa/closed-front.png",
+      "sha256": "0e050be08b20a63199a0b985254f45375d161321c2c29c1e8f4a59b6e1002d5f"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/gallery/03.jpg",
+      "sha256": "95ea81cc523de8bf03672727f8acf3806e3a52671b7a3641e21af16e30666677"
+    },
+    {
+      "file": "models/lg/laundry/F24WDLPR/qa/closed-threequarter.png",
+      "sha256": "1559ff5b208d3ab7d65f8727d1f0503e8db303462460740bbbd55c079842a526"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/gallery/07.jpg",
+      "sha256": "6bc8bceeffc79dc2e1ce6b6bbf5efb0c64ed9c550e0ee55e1accc6d6854aee2f"
+    },
+    {
+      "file": "models/lg/laundry/F24WDLPR/qa/closed-side.png",
+      "sha256": "16d71232b5429922f765b0fcb97465177758485fe2fef91eb99236e681e7a835"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/gallery/04.jpg",
+      "sha256": "83dc977e860984ba8e83d2af05cac11c85b736309c0b21d57dd441554f08130f"
+    },
+    {
+      "file": "models/lg/laundry/F24WDLPR/qa/open-front.png",
+      "sha256": "4b7beeb5858d20c2b1ae8fbbe7eaf739d660f7532adac1f012bcfbf7dfb14527"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/gallery/09.jpg",
+      "sha256": "c63c45dcd7c2caa2cad50152f5174e21e0bcf9ea3ace288fd039f455ca3c12c3"
+    },
+    {
+      "file": "models/lg/laundry/F24WDLPR/qa/control-detail.png",
+      "sha256": "c21c6af69f30ff761b4e7cc55f1ec385eae7fc01bdaa7ea6bff317a55c77814f"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/gallery/04.jpg",
+      "sha256": "83dc977e860984ba8e83d2af05cac11c85b736309c0b21d57dd441554f08130f"
+    },
+    {
+      "file": "models/lg/laundry/F24WDLPR/qa/drum-detail.png",
+      "sha256": "cf7b6790a41ca0a2dc3ee501a66df4857206e1a7ed9206e28b1f74e133c064b1"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-05/visual/F24WDLPR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "b029795c8eeca04a2641835f7e19d3fb37648a012197ba0ec53117005937bcd3",
+    "interactive": "5577e5d7aa74026a566a333f9bd3611e44668be7104b54e1041635cb7ccef6b5",
+    "open": "8154fa72396fd04518e13d2b633182089279466f30ecf3ade04671c49d25c597"
+  },
+  "scored": false
+}

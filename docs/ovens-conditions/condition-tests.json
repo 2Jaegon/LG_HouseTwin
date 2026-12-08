@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "synthetic_fixtures": true,
+  "real_site_approval": false,
+  "appearance_accuracy_revalidated": false,
+  "models": 22,
+  "cases": [
+    {
+      "case": "22_models_all_item_contracts_and_unknowns",
+      "passed": true,
+      "models": 22
+    },
+    {
+      "case": "enclosed_general_oven_not_permitted_by_consent",
+      "passed": true
+    },
+    {
+      "case": "SKS_cooktop_above_prohibited",
+      "passed": true
+    },
+    {
+      "case": "same_brand_prefix_not_exact_pair_and_explicit_exclusion",
+      "passed": true
+    },
+    {
+      "case": "exact_SKS_50kg_90C_boundaries",
+      "passed": true
+    },
+    {
+      "case": "other_model_50kg_not_copied_and_payload_missing",
+      "passed": true
+    },
+    {
+      "case": "scan_cannot_infer_air_path_and_blocked_outlet",
+      "passed": true
+    },
+    {
+      "case": "consent_not_pass_valid_remedy_pending_and_invalid_remedy_rejected",
+      "passed": true
+    },
+    {
+      "case": "socket_not_circuit_review_and_simultaneous_high_load_rejected",
+      "passed": true
+    },
+    {
+      "case": "full_continuous_door_mid_only_collision_and_missing_axis_coverage",
+      "passed": true
+    },
+    {
+      "case": "door_clear_but_tray_blocked_and_service_delivery_boundaries",
+      "passed": true
+    },
+    {
+      "case": "toe_kick_height_projection_recess_elevation_stale",
+      "passed": true
+    },
+    {
+      "case": "pair_two_model_max_gap_boundaries_and_missing_partition_accessories",
+      "passed": true
+    },
+    {
+      "case": "null_or_malformed_optional_records_remain_unknown",
+      "passed": true
+    },
+    {
+      "case": "scan_cannot_certify_load_rating_or_supply_voltage",
+      "passed": true
+    }
+  ],
+  "geometry_files_unchanged": 66
+}

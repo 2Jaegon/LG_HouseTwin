@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "date": "2026-12-07",
+  "base_commit": "c6f841abf1ff2a45c045295e1d870a239e0b2c69",
+  "other_tracked_files_preserved": 5244,
+  "source_git_blobs_preserved": 1029,
+  "changed_files_only_in_dishwasher_scopes": true,
+  "changed_files": 1048,
+  "unmerged_entries": 0,
+  "preserved_preexisting_committed_water_work": true,
+  "production_deployed": false
+}

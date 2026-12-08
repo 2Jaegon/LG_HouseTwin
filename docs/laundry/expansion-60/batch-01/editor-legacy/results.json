@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "actual_development_editor": true,
+  "synthetic_project": true,
+  "checked_at_utc": "2026-12-07T05:53:59.145Z",
+  "new_glbs": 0,
+  "new_physical_installation_approval": false,
+  "new_appearance_accuracy_review": false,
+  "checks": {
+    "catalog_capability_badges": true,
+    "pair_and_required_kit_before_stacking": true,
+    "one_click_dryer_above_washer": true,
+    "same_glbs_and_skus_reused": true,
+    "both_selection_directions": true,
+    "independent_dryer_door_preserved": true,
+    "save_reload_preserves_mode_kit_skus": true,
+    "same_dryer_changes_kit_with_washer": true,
+    "compatible_pair_and_failed_site_separate": true,
+    "parallel_clears_kit_and_elevation": true,
+    "unknown_actual_pair_has_no_stack_action": true,
+    "pair_selection_survives_background_refresh": true,
+    "unknown_stack_rejected_by_api": true,
+    "official_exclusion_fixture_distinct": true,
+    "bluetooth_only_fixture_distinct": true,
+    "kx_no_purchase_cta_preserved": true
+  },
+  "fixture_rendered": [
+    {
+      "status": "incompatible",
+      "label": "위아래 배치 불가",
+      "bluetooth": "블루투스: 확인 필요"
+    },
+    {
+      "status": "confirmed",
+      "label": "조합상 가능",
+      "bluetooth": "블루투스: 미지원 · 직렬 호환과 별도"
+    }
+  ],
+  "final_state": {
+    "skus": [
+      "FX25EAR",
+      "RD20ENER"
+    ],
+    "mode": "stacked",
+    "kit": "WMKITE",
+    "physical": {
+      "lower_sku": "FX25EAR",
+      "upper_sku": "RD20ENER",
+      "status": "confirmed",
+      "label": "조합상 가능",
+      "physical_compatibility": true,
+      "reason": "공식 세트의 문서상 키트. 다른 키트의 물리적 불가를 의미하지 않음",
+      "required_kit": "WMKITE",
+      "kit_status": "selected_documented",
+      "bluetooth": "unverified",
+      "method": "dedicated_kit",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ea20enr",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ea20enr",
+        "file": "models/lg/laundry/KX25EA20ENR/references/product.html",
+        "sha256": "121f0610bceb7abe2d4a0abb2d691fdef6f4d18b7f589d8aafcae4d6d9f296a0",
+        "checked_at": "2026-12-03",
+        "bytes": 875259,
+        "locator": "제품 구성품"
+      },
+      "preview_available": true,
+      "assembly_preview_only": true,
+      "field_installation_approval": false,
+      "kit_procurement_confirmed_by_compatibility": false
+    },
+    "site_status": "no_fit"
+  },
+  "errors": []
+}

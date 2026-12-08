@@ -1,0 +1,54 @@
+--- a/dist/js/viewer.js
++++ b/dist/js/viewer.js
+@@ -11,6 +11,7 @@
+ import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+ import { toast } from "./core.js";
++import { applyDishwasherPose, dishwasherDiagnostics } from "./dishwasher-controls.js";
+ import { dressRoom, furnish, shadowShell } from "./room3d.js";
+ 
+ const VERDICT_HEX = { fit: 0x1e7a4f, conditional: 0xc98a00, no_fit: 0xb3261e, unknown: 0x5b6370 };
+@@ -33,7 +34,7 @@
+   const job = modelIndex.then((idx) => {
+     const entry = idx.models?.[sku];
+     if (!entry) return false; // 모델이 없으면 치수 상자로 둔다
+-    return gltf.loadAsync(MODEL_DIR + entry.file).then((g) => { templates.set(sku, g.scene); return true; }, () => false);
++    return gltf.loadAsync(MODEL_DIR + entry.file).then((g) => { g.scene.userData.dishwasherMotion=entry.dishwasher_motion; templates.set(sku, g.scene); return true; }, () => false);
+   });
+   pending.set(sku, job);
+   return job;
+@@ -287,6 +288,7 @@
+     placeHeld();
+   }
+ 
++  const dishwasherStates = new Map();
+   const productBox = (p, { selected = false, preview = false } = {}) => {
+     const [w, h, d] = p.size_m;
+     const g = new THREE.Group();
+@@ -310,6 +312,7 @@
+           if (preview) Object.assign(o.material, { transparent: true, opacity: 0.5, depthWrite: false });
+         }
+       });
++      applyDishwasherPose(m,dishwasherStates.get(p.placement_id)||p.dishwasher_state||{});
+       g.add(m);
+     } else {
+       if (p.sku) requestModel(p.sku);
+@@ -507,7 +510,18 @@
+       const lines=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),new THREE.LineBasicMaterial({color:0x367488,transparent:true,opacity:.7}));
+       lines.position.set(opening.front_center_xz[0]-Math.cos(a)*d/2,h/2,opening.front_center_xz[1]-Math.sin(a)*d/2);lines.rotation.y=Math.PI/2-a;lines.raycast=()=>{};cabinetGuide.add(lines);
+     },
++    setDishwasherState(id,state) {
++      dishwasherStates.set(id,structuredClone(state));
++      const saved=last.list.find(p=>p.placement_id===id);if(saved)saved.dishwasher_state=structuredClone(state);
++      const root=products.children.find(o=>o.userData.placementId===id);
++      return root?applyDishwasherPose(root,state):false;
++    },
++    dishwasherDiagnostics(id) {
++      const root=products.children.find(o=>o.userData.placementId===id);
++      return root?dishwasherDiagnostics(root):null;
++    },
+     setPlacements(list, selectedId) {
++      for(const p of list)if(p.dishwasher_state)dishwasherStates.set(p.placement_id,structuredClone(p.dishwasher_state));
+       last = { ...last, list, selectedId };
+       if (dragging || (held?.kind === "placement" && !held.dropping)) return;
+       clear(products);

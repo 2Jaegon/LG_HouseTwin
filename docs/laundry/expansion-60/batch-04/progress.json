@@ -1,0 +1,32 @@
+{
+  "revision": "r6-batch04",
+  "completed_skus": [
+    "FG19VNR",
+    "FG19WNR",
+    "FG21GNR",
+    "FG21KNR",
+    "FG21VNR"
+  ],
+  "new_completed_skus": 5,
+  "used_geometry_groups": [
+    "LW-FG19-21-770-r6"
+  ],
+  "new_unique_shapes": 1,
+  "reused_existing_shapes": 0,
+  "editable_foot_bodies_reused": 4,
+  "appearance_approved": true,
+  "appearance_closed_score": 90,
+  "appearance_open_score": 90,
+  "actual_editor_verified": true,
+  "code_tests_passed": 97,
+  "legacy_editor_regression_checks_passed": 16,
+  "prior_model_binaries_preserved": 88,
+  "new_stacking_pairs": 0,
+  "physical_installation_approved": false,
+  "packages_verified": true,
+  "pushed_and_independently_downloaded": true,
+  "incomplete_new_candidates_remaining": 29,
+  "verified_payload_commit": "5b63ac9b790ed90fbe1475231038a774fe8a40e9",
+  "remote_payload_files_verified": 178,
+  "remote_unique_lfs_objects_verified": 104
+}

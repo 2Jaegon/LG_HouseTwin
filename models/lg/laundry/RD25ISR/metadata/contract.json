@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "sku": "RD25ISR",
+  "full_sales_code": "RD25ISR.AKOR",
+  "name": "LG 트롬 AI 오브제컬렉션 건조기",
+  "category": "dryer",
+  "outer_dimensions_mm": {
+    "width": 700,
+    "height": 990,
+    "depth": 824
+  },
+  "release_month": "2026-10",
+  "official_rank": 30,
+  "commerce": {
+    "sku": "RD25ISR",
+    "full_sales_code": "RD25ISR.AKOR",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+      "sha256": "34a9e62c33ce05a804af5e364a3c7af4c8257693ad28d3dbb9eaffc0e48b4820",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD25ISR.html",
+      "bytes": 906264,
+      "collected_at_korea": "2026-12-08T03:47:51.407005+09:00"
+    },
+    "release_month": "2026-10",
+    "official_rank": 30,
+    "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
+    "sale_status": {
+      "code": "ACTIVE",
+      "name": "판매중",
+      "statusMessage": ""
+    },
+    "button_evidence": {
+      "areaVisibility": {
+        "floatingTabBarVisible": true,
+        "actionSheetVisible": true,
+        "statusMessage": "$undefined"
+      },
+      "areaConditions": {
+        "mixProductFlag": "N",
+        "rentalOnlyFlag": "N",
+        "displaySmartHomeBuybtn": "Y",
+        "kioskMode": false
+      },
+      "obsBtnRule": "enable",
+      "buttonDisplayType": "PURCHASE",
+      "restockDispFlag": "Y",
+      "consultReserveFlag": "N",
+      "consultReserveUrl": "$undefined",
+      "subsConsultReserveFlag": "Y",
+      "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10907842&sku=RD25ISR.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+      "subsInstantConsultFlag": "N",
+      "subsInstantConsultOpenType": "A",
+      "wishListFlag": "Y",
+      "priceBuyDisplayYn": "Y",
+      "compareDisplayYn": "Y",
+      "cartDisplayYn": "Y",
+      "installType": "A",
+      "deliveryType": "H",
+      "directPurchaseYn": "Y",
+      "storeFinderUrl": "/bestshop/store-finder",
+      "termsAgreementRequiredYn": "N",
+      "storeConsultation": {
+        "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10907842",
+        "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10907842",
+        "newWindow": false
+      },
+      "storeVisitReserveYn": "Y"
+    },
+    "new_purchase_eligible": true,
+    "model_ready": true,
+    "purchase_catalog_visible": true,
+    "review_only": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
+  },
+  "finish": {
+    "name": "네이처 에센스 화이트",
+    "hex_approx": "#efefeb",
+    "cabinet_hex_approx": "#efefeb",
+    "front_metallic_estimate": 0.03,
+    "measured_color": false,
+    "calibration_note": "Exact-SKU official front, three-quarter and open photos; photo-estimated PBR, not measured paint."
+  },
+  "geometry_group": "LD-RD25-Steam-824-r6",
+  "asset": {
+    "file": "lg-laundry/RD25ISR-interactive.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "floor_center"
+  },
+  "motion": {
+    "door_node": "DoorHinge",
+    "direction": "left_hinge_front_view",
+    "direction_evidence": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/gallery/05.jpg",
+    "official_pivot_mm": null,
+    "official_max_angle_deg": null,
+    "official_handle_projection_mm": null,
+    "official_open_depth": {
+      "value": 1380,
+      "unit": "mm",
+      "datum": "공식 규격도 깊이 기준선: 제품 후면 측 기준선부터 열린 문 최전단. 직렬 장착 기준면은 미공개",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/product.html",
+        "sha256": "bcda3b713bc94f5c8b657fbd5ad74e632d0169951e625f143dc5d70f483e2a7a",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "스펙 / 크기 & 무게 / 도어 열림 시 크기",
+      "applies_to": "standalone"
+    },
+    "swept_envelope_official": null,
+    "preview": {
+      "pivot_m": [
+        -0.282,
+        0.55,
+        0.382
+      ],
+      "angle_deg": 120,
+      "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+      "physical_collision_eligible": false,
+      "rim_radius_m": 0.3
+    }
+  },
+  "installation": {
+    "manual": {
+      "sku": "RD25ISR",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/manual-current.pdf",
+      "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+      "checked_at": "2026-12-07",
+      "exact_support_link_verified": true,
+      "support_source": {
+        "url": "https://www.lge.co.kr/support/product-RD25ISR",
+        "resolved_url": "https://www.lge.co.kr/support/product-RD25ISR",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/support-current.html",
+        "sha256": "f982f445a8c6c9f1f4b43602c5e633158edad0c3d40434c873226c3276c70a87",
+        "checked_at": "2026-12-07"
+      },
+      "model_rules_reviewed": false,
+      "model": "RD25ISR",
+      "page": 44,
+      "unit": "mm",
+      "datum": "각 제품 면에서 벽·상부 경계까지 여유",
+      "exact_support_current_link_verified": true,
+      "pdf_page": 44,
+      "model_specific_conditions_reviewed": true
+    },
+    "profiles": {
+      "standalone": {
+        "wall_clearance_mm": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": 200
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/manual-current.pdf",
+          "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+          "checked_at": "2026-12-07",
+          "model": "RD25ISR",
+          "pdf_page": 44,
+          "printed_page": 44,
+          "page": 44,
+          "locator": "정확 SKU 공식 설명서 / PDF p.44",
+          "datum": "각 본체 면과 벽·상부 경계 사이 순수 여유",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RD25ISR",
+          "mapping": "exact SKU current support manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "stacked": {
+        "wall_clearance_mm": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/manual-current.pdf",
+          "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+          "checked_at": "2026-12-07",
+          "model": "RD25ISR",
+          "pdf_page": 44,
+          "printed_page": 44,
+          "page": 44,
+          "locator": "정확 SKU 공식 설명서 / PDF p.44",
+          "datum": "각 본체 면과 벽·상부 경계 사이 순수 여유",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RD25ISR",
+          "mapping": "exact SKU current support manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      }
+    },
+    "required_unverified": [
+      "model_specific_clearances",
+      "actual_door_path",
+      "delivery_route",
+      "site_power_water_drain",
+      "floor_level",
+      "kit_mounting_geometry",
+      "drain_mode_and_hose_conditions"
+    ],
+    "power": {
+      "voltage": 220,
+      "frequency_hz": 60,
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/product.html",
+        "sha256": "bcda3b713bc94f5c8b657fbd5ad74e632d0169951e625f143dc5d70f483e2a7a",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "고지정보 / 정격전압"
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "grounded": true,
+      "dedicated_outlet": true,
+      "dedicated_circuit_required": null,
+      "circuit_shared_load_approval": null,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/manual-current.pdf",
+        "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+        "checked_at": "2026-12-07",
+        "model": "RD25ISR",
+        "pdf_page": 45,
+        "printed_page": 45,
+        "page": 45,
+        "locator": "정확 SKU 공식 설명서 / PDF p.45",
+        "datum": "실제 220 V 전용 콘센트·접지 내부 배선",
+        "unit": "V",
+        "support_url": "https://www.lge.co.kr/support/product-RD25ISR",
+        "mapping": "exact SKU current support manual link",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      }
+    },
+    "dryer_drain_modes_verified": {
+      "standalone": [
+        "tank",
+        "external_hose"
+      ],
+      "parallel": [
+        "tank",
+        "external_hose"
+      ],
+      "stacked": [
+        "external_hose"
+      ],
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/manual-current.pdf",
+        "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+        "checked_at": "2026-12-07",
+        "model": "RD25ISR",
+        "pdf_page": 47,
+        "printed_page": 47,
+        "page": 47,
+        "locator": "정확 SKU 공식 설명서 / PDF p.47",
+        "datum": "제품 배수 접속구부터 설비 연결 끝까지 실제 경로",
+        "unit": null,
+        "support_url": "https://www.lge.co.kr/support/product-RD25ISR",
+        "mapping": "exact SKU current support manual link",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      }
+    },
+    "access_required": [
+      "door_full_sweep",
+      "drawer",
+      "service_pullout",
+      "filter",
+      "steam_fill_tank",
+      "service_cover"
+    ],
+    "steam_supply": {
+      "modes": [
+        "external_hose",
+        "tank"
+      ],
+      "tank_conversion_requires_confirmation": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/manual-current.pdf",
+        "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+        "checked_at": "2026-12-07",
+        "model": "RD25ISR",
+        "pdf_page": 47,
+        "printed_page": 47,
+        "page": 47,
+        "locator": "정확 SKU 공식 설명서 / PDF p.47",
+        "datum": "실제 급수통 전환·내부 연결과 상부 접근",
+        "unit": null,
+        "support_url": "https://www.lge.co.kr/support/product-RD25ISR",
+        "mapping": "exact SKU current support manual link",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/product.html",
+      "sha256": "bcda3b713bc94f5c8b657fbd5ad74e632d0169951e625f143dc5d70f483e2a7a",
+      "checked_at": "2026-12-07"
+    },
+    "support": {
+      "url": "https://www.lge.co.kr/support/product-RD25ISR",
+      "resolved_url": "https://www.lge.co.kr/support/product-RD25ISR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/support-current.html",
+      "sha256": "f982f445a8c6c9f1f4b43602c5e633158edad0c3d40434c873226c3276c70a87",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "qa": {
+    "appearance_closed_score": 90.0,
+    "appearance_open_score": 90.0,
+    "appearance_revision": "r6-batch02",
+    "release_gate": "appearance_and_editor_pass_installation_pending",
+    "editor_verified": true,
+    "physical_installation_approved": false,
+    "appearance_review": "docs/laundry/expansion-60/batch-02/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "758ad1527190d3bbbd31bd126a0aa18106510b2ab17fab9d14e96302bb9c77fe",
+      "interactive": "79709336063feac0294f5330cacee88e0c456e7e7f182ad6aa0bd8dd9e178f09",
+      "open": "72ef45498d211910a625dc45b0dae50002a1763fd82dd9cb6b95bc6bc37bfbbc"
+    }
+  },
+  "geometry_reuse": {
+    "approved": true,
+    "candidate_source_group": "LD-RD20ENER-824",
+    "derived_group": "LD-RD25-Steam-824-r6",
+    "scope": "Photo-reviewed display geometry only. No exact kit, plumbing-port or mechanical coordinate equivalence is asserted.",
+    "comparison": "docs/laundry/expansion-60/batch-02/geometry-comparison.json"
+  },
+  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개."
+}

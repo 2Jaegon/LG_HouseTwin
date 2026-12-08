@@ -1,0 +1,27 @@
+{
+  "sku": "MZ941CLCAT",
+  "manual": {
+    "file": "docs/ovens/visual-v2/MZ941CLCAT-manual-figure.jpg",
+    "sha256": "ab56be2ae70cbc5fe662dfc049732442041137e717db2d42a04d5bbcb58c0c9a",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ntQsx11tsR3J4NFUcjaPJg",
+    "support_url": "https://www.lge.co.kr/support/product-MZ941CLCAT",
+    "manual_pdf_sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c",
+    "page": 24,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "opened_reference_basis": "공식 사용설명서 열린 구조 도해",
+  "open_reference": {
+    "file": "docs/ovens/visual-v2/MZ941CLCAT-manual-figure.jpg",
+    "sha256": "ab56be2ae70cbc5fe662dfc049732442041137e717db2d42a04d5bbcb58c0c9a",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ntQsx11tsR3J4NFUcjaPJg",
+    "support_url": "https://www.lge.co.kr/support/product-MZ941CLCAT",
+    "manual_pdf_sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c",
+    "page": 24,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "comparison": "docs/ovens/visual-v2/MZ941CLCAT-comparison.jpg",
+  "comparison_sha256": "9b58d4f70cc1fe4e59a0682feca9652e3e0aca555ac6e5751059f62f9e9b0315",
+  "official_hinge_inferred": false
+}

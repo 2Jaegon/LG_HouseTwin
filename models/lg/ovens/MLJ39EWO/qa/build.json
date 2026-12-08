@@ -1,0 +1,30 @@
+{
+  "sku": "MLJ39EWO",
+  "group": "OV03",
+  "cad_imported": true,
+  "mm_to_m_conversions": 1,
+  "closed_bounds_m_cad_axes": {
+    "size": [
+      0.5400000214576721,
+      0.523000031709671,
+      0.32500001788139343
+    ]
+  },
+  "official_outer_mm": [
+    540.0,
+    325.0,
+    523.0
+  ],
+  "handle_extra_is_preview": false,
+  "preview_open_deg": 90,
+  "physical_mechanism_confirmed": false,
+  "meshes": 369,
+  "glb_sha256": "19232c56d96fb841a4e494e2655c4c4b7c8e70c8399cc8d9bed400ef2931c59b",
+  "nominal_body_size_m_cad_axes": [
+    0.5400000214576721,
+    0.523000031709671,
+    0.32500001788139343
+  ],
+  "front_datum_repaired": true,
+  "final_evidence": "qa/finalize.json"
+}

@@ -1,0 +1,306 @@
+{
+  "rows": [
+    {
+      "sku": "W2321EEAM",
+      "declared_components": {
+        "washer": "FX23EJAD",
+        "dryer": "RD21EJAD"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+        "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FX23EJAD",
+          "support_url": "https://www.lge.co.kr/support/product-FX23EJAD",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FX23EJAD",
+          "support_sha256": "687c6da3e9c80a0043961393d2ef7c71c1cb639b731620e4bfcd6ad0dbd5deb0",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Identical complete PDF SHA to batch08; actual pages4,14,50–55,57 visually reviewed. Not whole76-page exhaustive approval."
+        },
+        "dryer": {
+          "component": "RD21EJAD",
+          "support_url": "https://www.lge.co.kr/support/product-RD21EJAD",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RD21EJAD",
+          "support_sha256": "b58a0a45ec43fcd2ae61ca766d8b3b3bf09b2f7958ba9383673713184b1afc1c",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Uv5JLMumesuz0qpfWklzoQ",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RD21EJAD.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Identical complete PDF SHA to batch08; actual pages4,14,50–55,57 visually reviewed. Not whole76-page exhaustive approval."
+        }
+      },
+      "reviewed_content_source": "Identical complete76-page PDF SHA19a904… as batch08, whose actual pages4,14,50–55,57 were visually reviewed. Exact component support links and downloaded bytes checked separately here.",
+      "official_location_page": 50,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421EGAMR",
+      "declared_components": {
+        "washer": "FX24EJADR",
+        "dryer": "RD21GJAD"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+        "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FX24EJADR",
+          "support_url": "https://www.lge.co.kr/support/product-FX24EJADR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FX24EJADR",
+          "support_sha256": "2f7abe53c68d252aa5005f7101404805a8ae9642f34cf40d4d2375cd12ae7a19",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Identical complete PDF SHA to batch08; actual pages4,14,50–55,57 visually reviewed. Not whole76-page exhaustive approval."
+        },
+        "dryer": {
+          "component": "RD21GJAD",
+          "support_url": "https://www.lge.co.kr/support/product-RD21GJAD",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RD21GJAD",
+          "support_sha256": "96c83ead2aaa240cb83b1b3a6fbcd5766b1a3713c8e1d5332752a6596884a61c",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Uv5JLMumesuz0qpfWklzoQ",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RD21GJAD.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Identical complete PDF SHA to batch08; actual pages4,14,50–55,57 visually reviewed. Not whole76-page exhaustive approval."
+        }
+      },
+      "reviewed_content_source": "Identical complete76-page PDF SHA19a904… as batch08, whose actual pages4,14,50–55,57 were visually reviewed. Exact component support links and downloaded bytes checked separately here.",
+      "official_location_page": 50,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421GEAMR",
+      "declared_components": {
+        "washer": "FX24GJADR",
+        "dryer": "RD21EJAD"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+        "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FX24GJADR",
+          "support_url": "https://www.lge.co.kr/support/product-FX24GJADR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FX24GJADR",
+          "support_sha256": "10b68b054f88c945d80cfe62dce60b5cb74fa03f1bcf37c50610793cc8e40767",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Identical complete PDF SHA to batch08; actual pages4,14,50–55,57 visually reviewed. Not whole76-page exhaustive approval."
+        },
+        "dryer": {
+          "component": "RD21EJAD",
+          "support_url": "https://www.lge.co.kr/support/product-RD21EJAD",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RD21EJAD",
+          "support_sha256": "b58a0a45ec43fcd2ae61ca766d8b3b3bf09b2f7958ba9383673713184b1afc1c",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Uv5JLMumesuz0qpfWklzoQ",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RD21EJAD.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Identical complete PDF SHA to batch08; actual pages4,14,50–55,57 visually reviewed. Not whole76-page exhaustive approval."
+        }
+      },
+      "reviewed_content_source": "Identical complete76-page PDF SHA19a904… as batch08, whose actual pages4,14,50–55,57 were visually reviewed. Exact component support links and downloaded bytes checked separately here.",
+      "official_location_page": 50,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421GGAMR",
+      "declared_components": {
+        "washer": "FX24GJADR",
+        "dryer": "RD21GJAD"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+        "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FX24GJADR",
+          "support_url": "https://www.lge.co.kr/support/product-FX24GJADR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FX24GJADR",
+          "support_sha256": "10b68b054f88c945d80cfe62dce60b5cb74fa03f1bcf37c50610793cc8e40767",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Identical complete PDF SHA to batch08; actual pages4,14,50–55,57 visually reviewed. Not whole76-page exhaustive approval."
+        },
+        "dryer": {
+          "component": "RD21GJAD",
+          "support_url": "https://www.lge.co.kr/support/product-RD21GJAD",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RD21GJAD",
+          "support_sha256": "96c83ead2aaa240cb83b1b3a6fbcd5766b1a3713c8e1d5332752a6596884a61c",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Uv5JLMumesuz0qpfWklzoQ",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RD21GJAD.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Identical complete PDF SHA to batch08; actual pages4,14,50–55,57 visually reviewed. Not whole76-page exhaustive approval."
+        }
+      },
+      "reviewed_content_source": "Identical complete76-page PDF SHA19a904… as batch08, whose actual pages4,14,50–55,57 were visually reviewed. Exact component support links and downloaded bytes checked separately here.",
+      "official_location_page": 50,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421WAMR",
+      "declared_components": {
+        "washer": "FX24WJADR",
+        "dryer": "RD21WJAD"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+        "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FX24WJADR",
+          "support_url": "https://www.lge.co.kr/support/product-FX24WJADR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FX24WJADR",
+          "support_sha256": "fec6514b43b40eb9da7ac975fc147923201c36c55e5cf2c738b9e0f7ea254e9e",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Identical complete PDF SHA to batch08; actual pages4,14,50–55,57 visually reviewed. Not whole76-page exhaustive approval."
+        },
+        "dryer": {
+          "component": "RD21WJAD",
+          "support_url": "https://www.lge.co.kr/support/product-RD21WJAD",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RD21WJAD",
+          "support_sha256": "8483c81496842a8aee6fff1ab472587b7b9da47ffaf01af993d19af5a90a55b9",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Uv5JLMumesuz0qpfWklzoQ",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RD21WJAD.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Identical complete PDF SHA to batch08; actual pages4,14,50–55,57 visually reviewed. Not whole76-page exhaustive approval."
+        }
+      },
+      "reviewed_content_source": "Identical complete76-page PDF SHA19a904… as batch08, whose actual pages4,14,50–55,57 were visually reviewed. Exact component support links and downloaded bytes checked separately here.",
+      "official_location_page": 50,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    }
+  ],
+  "source_content_reuse_does_not_imply_physical_port_equivalence": true,
+  "field_installation_approved": false
+}

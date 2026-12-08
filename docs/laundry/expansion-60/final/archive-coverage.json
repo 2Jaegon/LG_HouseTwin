@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "archives": [
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3\ucc28 \ud504\ub85c\uc81d\ud2b8\\output\\LG-Laundry-R6-56-FINAL\\LG-Laundry-R6-56-Web.zip",
+      "unique_entries": 391,
+      "core_inventory_consistent": true,
+      "all_native_sources_covered": false
+    },
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3\ucc28 \ud504\ub85c\uc81d\ud2b8\\output\\LG-Laundry-R6-56-FINAL\\LG-Laundry-R6-56-Sources.zip",
+      "unique_entries": 468,
+      "core_inventory_consistent": true,
+      "all_native_sources_covered": true
+    },
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3\ucc28 \ud504\ub85c\uc81d\ud2b8\\output\\LG-Laundry-R6-56-FINAL\\LG-Laundry-R6-56-QA.zip",
+      "unique_entries": 1047,
+      "core_inventory_consistent": true,
+      "all_native_sources_covered": false
+    }
+  ],
+  "superseded_unreferenced_framing_capture_removed": true
+}

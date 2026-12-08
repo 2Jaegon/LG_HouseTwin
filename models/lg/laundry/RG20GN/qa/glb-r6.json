@@ -1,0 +1,79 @@
+{
+  "sku": "RG20GN",
+  "source_glb_sha256": "95f049ccbbd150166a8e08e3e7196b40883b25e474741bfd212aed5e29da161d",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3500000238418579,
+      -0.4099999964237213,
+      0.0
+    ],
+    "max": [
+      0.3500000238418579,
+      0.4100000262260437,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7000000476837158,
+      0.820000022649765,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "47005be2d314fe3bdff7f0028e53c0d1c85feaf8d3017140e5e2bbe0d8eb101a",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "32946e6d472b0422226b16b9449785a06d90810283a100a3523f4c0a129c89f8",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "8a19a9b3505d278a9da0fbc24cbb1154d3f4ce55d815789cf541dd83f3190061",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "982fca6a32d12e4b9f78c2a3ad3d33379255430a3394ee27202cfa4b8a10f274",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "0fd3e3076b42c0fee776cc9af30d0ce6562f31f9e6706061e85ac960b74c0067",
+      "preview_angle_deg": 145
+    },
+    {
+      "file": "door-inner-detail.png",
+      "sha256": "0348edbc072431e5704a99c26149c634babd7eac0960194bd778221b4b0ea2ae",
+      "preview_angle_deg": 145.0
+    },
+    {
+      "file": "latch-detail.png",
+      "sha256": "1f7a972aea8e058c0aa0bb4b908eba958855768a9aeb872268ed66c2f9c74538",
+      "preview_angle_deg": 145.0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "4a9d079cec25415685ed5d8e833ddf5bd7d98d99c9b22b183c171c3e1d10b78d",
+      "preview_angle_deg": 72.5
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "f3c6d5fd00108b780024acc64a6bfe546b188d96d3a095999f103b6ee29cbcf2",
+      "preview_angle_deg": 145
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "a0c748a576dddd8a1577d76f9c6c7fb58bdb0a4cb38163c6e14634678e5794b3",
+      "preview_angle_deg": 145
+    }
+  ],
+  "renderer_material_semantics": "QA-only Cycles backface substitution reproduces exported single-sided GLTF; not exported shader changes.",
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

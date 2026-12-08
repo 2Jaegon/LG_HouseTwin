@@ -1,0 +1,1552 @@
+{
+  "merge_key": "models",
+  "models": {
+    "DUE4BGL1E": {
+      "file": "lg-dishwashers/DUE4BGL1E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE4BGL1E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-01",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.1,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE1BGL1E": {
+      "file": "lg-dishwashers/DUE1BGL1E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE1BGL1E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-02",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.1,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGE": {
+      "file": "lg-dishwashers/DUE6BGE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-03",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGL2E": {
+      "file": "lg-dishwashers/DUE6BGL2E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGL2E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-04",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6EWL2E": {
+      "file": "lg-dishwashers/DUE6EWL2E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6EWL2E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-04",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DEE6BGE": {
+      "file": "lg-dishwashers/DEE6BGE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DEE6BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-05",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.07,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGL1E": {
+      "file": "lg-dishwashers/DUE6BGL1E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGL1E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-06",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5BGL1E": {
+      "file": "lg-dishwashers/DUE5BGL1E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5BGL1E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-07",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGL3E": {
+      "file": "lg-dishwashers/DUE6BGL3E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGL3E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-08",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE4BGE": {
+      "file": "lg-dishwashers/DUE4BGE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE4BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-01",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.1,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE1BGLE": {
+      "file": "lg-dishwashers/DUE1BGLE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE1BGLE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-02",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.1,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5BGL2E": {
+      "file": "lg-dishwashers/DUE5BGL2E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5BGL2E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-09",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DEE6EWE": {
+      "file": "lg-dishwashers/DEE6EWE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DEE6EWE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-05",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.07,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5MBL2E": {
+      "file": "lg-dishwashers/DUE5MBL2E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5MBL2E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-09",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUB61TBE": {
+      "file": "lg-dishwashers/DUB61TBE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUB61TBE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-10",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6GLE": {
+      "file": "lg-dishwashers/DUE6GLE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6GLE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-03",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5BGHE": {
+      "file": "lg-dishwashers/DUE5BGHE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5BGHE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-11",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5BGE": {
+      "file": "lg-dishwashers/DUE5BGE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-12",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGLE": {
+      "file": "lg-dishwashers/DUE6BGLE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGLE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-13",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6GLHE": {
+      "file": "lg-dishwashers/DUE6GLHE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6GLHE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-14",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6PFL3E": {
+      "file": "lg-dishwashers/DUE6PFL3E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6PFL3E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-08",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    }
+  }
+}

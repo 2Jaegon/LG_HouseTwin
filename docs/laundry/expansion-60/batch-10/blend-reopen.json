@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "sku": "W2320WANR",
+      "group": "LT-W-Classic-D20-830-r6",
+      "blend": "models/lg/laundry/groups/LT-W-Classic-D20-830-r6/source/LT-W-Classic-D20-830-r6-batch10-variants.blend",
+      "blend_sha256": "cfb7529d40732e7686e793158783bc49b2d4ed7bee75eec2cb217d5806d2516c",
+      "interactive_glb_sha256": "4eb10c63206aecad8c4d3c174eee98a0c50ed385b734b852426b04c301bfa483",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "W2520WZNM",
+      "group": "LT-W-Classic-D20-830-r6",
+      "blend": "models/lg/laundry/groups/LT-W-Classic-D20-830-r6/source/LT-W-Classic-D20-830-r6-batch10-variants.blend",
+      "blend_sha256": "cfb7529d40732e7686e793158783bc49b2d4ed7bee75eec2cb217d5806d2516c",
+      "interactive_glb_sha256": "f10ed265503a0e7ca8d6e1f5837b58beedee5ddb700e1831462aa6c906a3e499",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 115.00000474530512,
+          "metadata_angle_deg": 115
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "W2420WDR",
+      "group": "LT-W-Classic-D20-830-r6",
+      "blend": "models/lg/laundry/groups/LT-W-Classic-D20-830-r6/source/LT-W-Classic-D20-830-r6-batch10-variants.blend",
+      "blend_sha256": "cfb7529d40732e7686e793158783bc49b2d4ed7bee75eec2cb217d5806d2516c",
+      "interactive_glb_sha256": "a04599afe0154a2bcded89f69253124871be153df3a7cf4cacd48df1cfbca857",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "W2420EGZR",
+      "group": "LT-W-Classic-D20-830-r6",
+      "blend": "models/lg/laundry/groups/LT-W-Classic-D20-830-r6/source/LT-W-Classic-D20-830-r6-batch10-variants.blend",
+      "blend_sha256": "cfb7529d40732e7686e793158783bc49b2d4ed7bee75eec2cb217d5806d2516c",
+      "interactive_glb_sha256": "a9936ed8c31c5fce7a32aea012c0f086a6f99160604ad0a88d0ca8d6a96a6700",
+      "reopened": true,
+      "animation_endpoints_verified": [
+        {
+          "channel": "dryer",
+          "exported_angle_deg": 120.00000000000001,
+          "metadata_angle_deg": 120
+        },
+        {
+          "channel": "washer",
+          "exported_angle_deg": 115.00000474530512,
+          "metadata_angle_deg": 115
+        }
+      ],
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    }
+  ],
+  "appearance_approved": false,
+  "physical_motion_verified": false,
+  "installation_approved": false
+}

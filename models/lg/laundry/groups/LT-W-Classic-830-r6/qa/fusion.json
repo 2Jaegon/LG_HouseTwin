@@ -1,0 +1,352 @@
+{
+  "group": "LT-W-Classic-830-r6",
+  "one_body": true,
+  "prior_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3\ucc28 \ud504\ub85c\uc81d\ud2b8\\LG-Official-Appliances-20261122\\handoffs\\LG-team-reuse-20261124-r1\\freestanding\\WL21\\cad\\WL21.f3d",
+  "prior_source_sha256": "9a6ea25979ec23b7e64f292e60ee533449fc54a9b759ec9d17d2f8b92e660fa2",
+  "retained_prior_part_bases": [
+    "door_shell",
+    "finish_upper_front",
+    "finish_lower_front"
+  ],
+  "retained_parts": [],
+  "new_parts": [
+    {
+      "name": "CabinetFrame_OneBody",
+      "material": "charcoal",
+      "parent": "Body",
+      "prior_part": "door_shell"
+    },
+    {
+      "name": "LowerFrontPanel",
+      "material": "finish",
+      "parent": "Body",
+      "prior_part": "finish_lower_front"
+    },
+    {
+      "name": "UpperFrontPanel",
+      "material": "upper_finish",
+      "parent": "Body",
+      "prior_part": "finish_upper_front"
+    },
+    {
+      "name": "LevelFoot_-300_-310",
+      "material": "black",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "LevelFoot_-300_350",
+      "material": "black",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "LevelFoot_300_-310",
+      "material": "black",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "LevelFoot_300_350",
+      "material": "black",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "CentralControlPanel",
+      "material": "black",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "DetergentDrawer",
+      "material": "finish",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "DrawerHandleRecess",
+      "material": "grey",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "LowerServiceHatch",
+      "material": "finish",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_PaintedApertureCollar",
+      "material": "finish",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_Gasket",
+      "material": "rubber",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DrumWall",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DrumBack",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DrumCentralHub",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DrumLifter_0",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DrumLifter_1",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DrumLifter_2",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DoorOuterRim",
+      "material": "black",
+      "parent": "DoorHingeWasher",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DoorInnerLiner",
+      "material": "grey",
+      "parent": "DoorHingeWasher",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DoorGlass",
+      "material": "glass",
+      "parent": "DoorHingeWasher",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DoorGlassBowl_0",
+      "material": "glass_clear",
+      "parent": "DoorHingeWasher",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DoorGlassBowl_1",
+      "material": "glass_clear",
+      "parent": "DoorHingeWasher",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DoorGlassBowlEnd",
+      "material": "glass_clear",
+      "parent": "DoorHingeWasher",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DoorHandleGrip",
+      "material": "grey",
+      "parent": "DoorHingeWasher",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DoorLatchHook",
+      "material": "steel",
+      "parent": "DoorHingeWasher",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_DoorLockReceptacle",
+      "material": "black",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_HingeKnuckle_-260",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Washer_HingeKnuckle_-248",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_PaintedApertureCollar",
+      "material": "upper_finish",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_Gasket",
+      "material": "rubber",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DrumWall",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DrumBack",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DrumCentralHub",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DrumLifter_0",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DrumLifter_1",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DrumLifter_2",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DoorOuterRim",
+      "material": "black",
+      "parent": "DoorHingeDryer",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DoorInnerLiner",
+      "material": "grey",
+      "parent": "DoorHingeDryer",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DoorGlass",
+      "material": "glass",
+      "parent": "DoorHingeDryer",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DoorGlassBowl_0",
+      "material": "glass_clear",
+      "parent": "DoorHingeDryer",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DoorGlassBowl_1",
+      "material": "glass_clear",
+      "parent": "DoorHingeDryer",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DoorGlassBowlEnd",
+      "material": "glass_clear",
+      "parent": "DoorHingeDryer",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DoorHandleGrip",
+      "material": "grey",
+      "parent": "DoorHingeDryer",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DoorLatchHook",
+      "material": "steel",
+      "parent": "DoorHingeDryer",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_DoorLockReceptacle",
+      "material": "black",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_HingeKnuckle_-260",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_HingeKnuckle_-248",
+      "material": "steel",
+      "parent": "Body",
+      "prior_part": null
+    },
+    {
+      "name": "Dryer_LintFilterAccess",
+      "material": "grey",
+      "parent": "Body",
+      "prior_part": null
+    }
+  ],
+  "body_count": 50,
+  "bounds_mm": {
+    "min": [
+      -350.0,
+      -415.0,
+      0.0
+    ],
+    "max": [
+      350.0,
+      415.0,
+      1890.0
+    ],
+    "size": [
+      700.0,
+      830.0,
+      1890.0
+    ]
+  },
+  "native_part_names_verified": true,
+  "reopened": false,
+  "all_documents_preserved": true,
+  "source_timeline_retained": false,
+  "appearance_approved": false,
+  "physical_motion_verified": false,
+  "files": {
+    "LT-W-Classic-830-r6-mm.obj": {
+      "bytes": 4416556,
+      "sha256": "e5a3a49138508aec8057fd7aa90aaaa8a9d7d54210090a39c2f10489ff911971"
+    },
+    "LT-W-Classic-830-r6.f3d": {
+      "bytes": 273347,
+      "sha256": "f87f7e8895f188797f117c91a6f5b1ecbf8ca61c2b3e6dcd9560ab1156e1a66c"
+    },
+    "LT-W-Classic-830-r6.step": {
+      "bytes": 286895,
+      "sha256": "5d34e06535359e6508738cc776805cae555c771f3bcb79db71437c14c73145df"
+    }
+  }
+}

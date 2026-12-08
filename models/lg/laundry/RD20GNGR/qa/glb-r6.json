@@ -1,0 +1,68 @@
+{
+  "sku": "RD20GNGR",
+  "source_glb_sha256": "1a48665cb5d2c59b3cb5c607a940630c18435361043bc73fd485e284549470d3",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "df64d7d42556adb08095bec69eea1cf4867876fb9f714cc0524bacbfff073f13",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "04b6a5bd400e8631864c06a37e78946aa28a79fc4869661554bb1c8087a806f9",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "8340a16d14c902139d71b9463927ccfe462d80f96b3b83156141ed7d1d6b774d",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "3b330e37d016d4d553819bb21d62fb16d7e613ce83b3f87a98d57c5715384855",
+      "preview_angle_deg": 60
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "dd63a1b2050d23caa6228da07bc25511398155c58d677eb2ea7bbae77c59ad0d",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "76687e5ed61f06fc8c6f7d787e00b543398f3872d64815c72ce740a267870cc1",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "a6346309d7b1d78d323d03840978c90d0495aba33afd01594d1e14873ea19d29",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "89d3af0654a59b65be01d6e16a8fac1cda4a1d6ddd525e701d8f24825f98f6f8",
+      "preview_angle_deg": 120
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

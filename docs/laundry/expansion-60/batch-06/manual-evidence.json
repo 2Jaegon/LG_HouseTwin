@@ -1,0 +1,20 @@
+[
+  {
+    "sku": "F17NTPR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=3j0bcVuSe6RF3OsAmoyA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/manual-current.pdf",
+    "sha256": "b3faf362b8fad98c477190f1579126222c768721d8f2956f394af1ca73070a9f",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-F17NTPR",
+      "resolved_url": "https://www.lge.co.kr/support/product-F17NTPR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/support-current.html",
+      "sha256": "67346ce29c07ada503e7b8e82b45fbc7b20d676978c17b108ac519d13ca628aa",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  }
+]

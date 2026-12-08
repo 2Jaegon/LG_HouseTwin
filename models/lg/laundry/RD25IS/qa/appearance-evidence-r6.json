@@ -1,0 +1,60 @@
+{
+  "sku": "RD25IS",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/gallery/07.jpg",
+      "sha256": "3fc5ff1134d20c046ba522e94ff2803ec77ba3ed0ca1a8a38966f26fc1005d2e"
+    },
+    {
+      "file": "models/lg/laundry/RD25IS/qa/closed-front.png",
+      "sha256": "6e1d5caa49bdd71c648bf5d2a639a4824aa797ab37da37997ba3c4f9229ea1a4"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/gallery/03.jpg",
+      "sha256": "8d71fdf59862d54c9c767f273df31647d6bf297d8dd66391fc245d3613a3c133"
+    },
+    {
+      "file": "models/lg/laundry/RD25IS/qa/closed-threequarter.png",
+      "sha256": "16b4d8ff7e76b3479da35d84a69f867959c3b62a7db711bda869c304cb4fb72d"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/gallery/08.jpg",
+      "sha256": "1adfcc46a7c0423d78ee44da72a1ebb54705429ff5f2318bbbff64269c59dba2"
+    },
+    {
+      "file": "models/lg/laundry/RD25IS/qa/closed-side.png",
+      "sha256": "47eae517d9abaaa30f4d8891fe56ff0714f7bd6832981aa94ee5870e45a0bcd8"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/gallery/05.jpg",
+      "sha256": "c4e43cd930f95b23ed12a986032c334e2b1dac47bf8c81e42ff0205531dc62c9"
+    },
+    {
+      "file": "models/lg/laundry/RD25IS/qa/open-front.png",
+      "sha256": "215ed687159b69eee000a15b6247a6c53b8cf9ed70b0d6b0f4274ba02ac14045"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/gallery/12.jpg",
+      "sha256": "f57e91ed3f1d9b9f16512f149dc4ca8319f255027d5e17fdf0d3c7de7d3685f6"
+    },
+    {
+      "file": "models/lg/laundry/RD25IS/qa/control-detail.png",
+      "sha256": "5fc55d3b4b7f7936f337385f567ce9a3fe8217746a6937fc153f5f70f872205f"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/gallery/05.jpg",
+      "sha256": "c4e43cd930f95b23ed12a986032c334e2b1dac47bf8c81e42ff0205531dc62c9"
+    },
+    {
+      "file": "models/lg/laundry/RD25IS/qa/drum-detail.png",
+      "sha256": "62abfa04bc6c9eba8c51abff1e98a04c619135f1e98c0386d58072d343c29d1b"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-02/visual/RD25IS-comparison.jpg",
+  "asset_sha256": {
+    "closed": "c819688038b829978830f593a7ba42d937564c833733bdd30cd48bdd718b080c",
+    "interactive": "ef52280e92525c0043012d53dc0b375f226a341d4b51291937e70c897f8e9641",
+    "open": "87d0521383e7b70bb7894b658ffb3c6acc22d6d3fb6ca8e369785f5aa83cdf2b"
+  },
+  "scored": false
+}

@@ -1,0 +1,2044 @@
+{
+  "passed": true,
+  "completed": 11,
+  "total": 11,
+  "rows": [
+    {
+      "sku": "RD25VSR",
+      "project_id": "local-laundry-r6-rd25vsr",
+      "asset_sha256": {
+        "interactive": "12d189af54e898375d2cf5ebdd63646e0a2cc65fc8286c4eb0edc81a28dbe52f",
+        "closed": "1fc9b8c1773fe871a16133c152ecb921a74ac55ad63d10fba757ed745e395eee",
+        "open": "03a0f96eeb3654499ecb4a5d0ebdca2699488895f6dcdf8b8965393290b0bfb9"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD25VSR",
+          "finish_colors": [
+            "#686b65"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_016"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25VSR",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_016",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7005000114440917,
+                0.9901000261306763,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD25VSR",
+          "finish_colors": [
+            "#686b65"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_016"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25VSR",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_016",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9492307826962392,
+                0.9901000261306763,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "steam_supply_specific": true,
+      "site_status": "unknown",
+      "physical_installation_approved": false,
+      "receipt": "docs\\laundry\\expansion-60\\batch-02\\editor\\RD25VSR\\results.json"
+    },
+    {
+      "sku": "RD25ESER",
+      "project_id": "local-laundry-r6-rd25eser",
+      "asset_sha256": {
+        "interactive": "664e650d1f1391f931543a0054abf1e1710f64f4b7a1033b10324954f8fc9861",
+        "closed": "6fd4074ec49731e789bcf00aa4332dbe07fd5a8c42d3388a7e7ceea21ad59056",
+        "open": "6c86eb7ae96fefce59213771557e50cf8f8e62edd45752c35b6654e01a1b1ca3"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD25ESER",
+          "finish_colors": [
+            "#ece8dc"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_018"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25ESER",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_018",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7005000114440917,
+                0.9901000261306763,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD25ESER",
+          "finish_colors": [
+            "#ece8dc"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_018"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25ESER",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_018",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9492307826962392,
+                0.9901000261306763,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "steam_supply_specific": true,
+      "site_status": "unknown",
+      "physical_installation_approved": false,
+      "receipt": "docs\\laundry\\expansion-60\\batch-02\\editor\\RD25ESER\\results.json"
+    },
+    {
+      "sku": "RD25TSR",
+      "project_id": "local-laundry-r6-rd25tsr",
+      "asset_sha256": {
+        "interactive": "5e81d3ee973a577e67c29687441542ec720370f8bbe3f28b16640af73ff76797",
+        "closed": "e2702899fe5bad5102f2db9275b8ae9331e10d9e335b050696cab7729d5e7573",
+        "open": "c46d2777612c60970cbb240d4e343a245ca4035e523b3969009fac7873555436"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD25TSR",
+          "finish_colors": [
+            "#b4a497"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_020"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25TSR",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_020",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7005000114440917,
+                0.9901000261306763,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD25TSR",
+          "finish_colors": [
+            "#b4a497"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_020"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25TSR",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_020",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9492307826962392,
+                0.9901000261306763,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "steam_supply_specific": true,
+      "site_status": "unknown",
+      "physical_installation_approved": false,
+      "receipt": "docs\\laundry\\expansion-60\\batch-02\\editor\\RD25TSR\\results.json"
+    },
+    {
+      "sku": "RD20WNR",
+      "project_id": "local-laundry-r6-rd20wnr",
+      "asset_sha256": {
+        "interactive": "e76f22437cc20fb3632b2d2978df53d0682fe2dc9b24642e1e5cb4a6ae0f8b69",
+        "closed": "fc74c977eae5b20f673332219b8be170fafb10f4d06f7753443d3ba2f7fb88ba",
+        "open": "d179c885f1b5e6b6e2e57b867a85a16d6a627aeedfa991358653a3925505af0a"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD20WNR",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_022"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD20WNR",
+          "size_m": [
+            0.7005000114440918,
+            0.9900000691413879,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9900000691413879,
+            0.41200000047683716
+          ],
+          "meshes": 139,
+          "triangles": 93458,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_022",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7005000114440917,
+                0.9900000691413879,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD20WNR",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_022"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD20WNR",
+          "size_m": [
+            0.7005000114440918,
+            0.9900000691413879,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9900000691413879,
+            0.41200000047683716
+          ],
+          "meshes": 139,
+          "triangles": 93458,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_022",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9492307826962392,
+                0.9900000691413879,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "steam_supply_specific": false,
+      "site_status": "unknown",
+      "physical_installation_approved": false,
+      "receipt": "docs\\laundry\\expansion-60\\batch-02\\editor\\RD20WNR\\results.json"
+    },
+    {
+      "sku": "RD21GSGR",
+      "project_id": "local-laundry-r6-rd21gsgr",
+      "asset_sha256": {
+        "interactive": "14dc4851c693da91c21b6aa717443717f2f3eaf070f7d63d46f58588b2e733c5",
+        "closed": "5f08ca75a962d16603cad673fbc7323da00ed5c6b34b44926020cdae2c08de51",
+        "open": "cd13eb986c3b228cdbac3a6b8e0c859075d441d5487bbc04430b40a6fcf3aa6f"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD21GSGR",
+          "finish_colors": [
+            "#354942"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_024"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD21GSGR",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 144,
+          "triangles": 93647,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_024",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7005000114440917,
+                0.9901000261306763,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD21GSGR",
+          "finish_colors": [
+            "#354942"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_024"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD21GSGR",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 144,
+          "triangles": 93647,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_024",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9492307826962392,
+                0.9901000261306763,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "steam_supply_specific": true,
+      "site_status": "unknown",
+      "physical_installation_approved": false,
+      "receipt": "docs\\laundry\\expansion-60\\batch-02\\editor\\RD21GSGR\\results.json"
+    },
+    {
+      "sku": "RD25GSGR",
+      "project_id": "local-laundry-r6-rd25gsgr",
+      "asset_sha256": {
+        "interactive": "3f5dd49276c211fdbdf65db8d687a880b8a265b898f217357016abe58b7e9643",
+        "closed": "c84127a40f8069d6165586de6b2bebdfce30cba4214887923def3d514057d114",
+        "open": "8e1406a3821c727b3b7a259ad01d76ac3c963d20d83a0887d8fa7d05fb824989"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD25GSGR",
+          "finish_colors": [
+            "#354942"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_026"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25GSGR",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_026",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7005000114440917,
+                0.9901000261306763,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD25GSGR",
+          "finish_colors": [
+            "#354942"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_026"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25GSGR",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_026",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9492307826962392,
+                0.9901000261306763,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "steam_supply_specific": true,
+      "site_status": "unknown",
+      "physical_installation_approved": false,
+      "receipt": "docs\\laundry\\expansion-60\\batch-02\\editor\\RD25GSGR\\results.json"
+    },
+    {
+      "sku": "RD20GNGR",
+      "project_id": "local-laundry-r6-rd20gngr",
+      "asset_sha256": {
+        "interactive": "1a48665cb5d2c59b3cb5c607a940630c18435361043bc73fd485e284549470d3",
+        "closed": "2f51a18937c68d6df61e4db4adc3794ac1e5a6b6304b872ffc8652aa67694867",
+        "open": "4be63030b19ee96ce34b7ee5b979c195264b53255e91c686f639aec2bb46cc7b"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD20GNGR",
+          "finish_colors": [
+            "#354942"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_028"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD20GNGR",
+          "size_m": [
+            0.7005000114440918,
+            0.9900000691413879,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9900000691413879,
+            0.41200000047683716
+          ],
+          "meshes": 137,
+          "triangles": 93231,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_028",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7005000114440917,
+                0.9900000691413879,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD20GNGR",
+          "finish_colors": [
+            "#354942"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_028"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD20GNGR",
+          "size_m": [
+            0.7005000114440918,
+            0.9900000691413879,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9900000691413879,
+            0.41200000047683716
+          ],
+          "meshes": 137,
+          "triangles": 93231,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_028",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9492307826962392,
+                0.9900000691413879,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "steam_supply_specific": false,
+      "site_status": "unknown",
+      "physical_installation_approved": false,
+      "receipt": "docs\\laundry\\expansion-60\\batch-02\\editor\\RD20GNGR\\results.json"
+    },
+    {
+      "sku": "RD20KNR",
+      "project_id": "local-laundry-r6-rd20knr",
+      "asset_sha256": {
+        "interactive": "776b2ffc5f07a1d821964c52cf8466b0d873ffdfba8b70cb90e230f41e61feef",
+        "closed": "57ef86d15060bf6b1af0cdd15b42bb35eaab8a00a0b656766972154a94e5733f",
+        "open": "22a5be4bc3f79570f194283d3355135f75617fc22e9059e259246d4e1fe07b19"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD20KNR",
+          "finish_colors": [
+            "#272b29"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_030"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD20KNR",
+          "size_m": [
+            0.7005000114440918,
+            0.9900000691413879,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9900000691413879,
+            0.41200000047683716
+          ],
+          "meshes": 137,
+          "triangles": 93231,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_030",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7005000114440917,
+                0.9900000691413879,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD20KNR",
+          "finish_colors": [
+            "#272b29"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_030"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD20KNR",
+          "size_m": [
+            0.7005000114440918,
+            0.9900000691413879,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9900000691413879,
+            0.41200000047683716
+          ],
+          "meshes": 137,
+          "triangles": 93231,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_030",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9492307826962392,
+                0.9900000691413879,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "steam_supply_specific": false,
+      "site_status": "unknown",
+      "physical_installation_approved": false,
+      "receipt": "docs\\laundry\\expansion-60\\batch-02\\editor\\RD20KNR\\results.json"
+    },
+    {
+      "sku": "RD25ASR",
+      "project_id": "local-laundry-r6-rd25asr",
+      "asset_sha256": {
+        "interactive": "e1cfd13e5a6b076e682f5746a3e00d2c5a8cf4de4630435a8b74ca247ff538c9",
+        "closed": "12136e6f3866805d24664044473912c3536bc1056524229cfda7f24ea49ae39f",
+        "open": "211f9a146fe46156b66c2ae24002ef346e506146d65ceaa1eb7a4a940413aea1"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD25ASR",
+          "finish_colors": [
+            "#bca398"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_032"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25ASR",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_032",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7005000114440917,
+                0.9901000261306763,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD25ASR",
+          "finish_colors": [
+            "#bca398"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_032"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25ASR",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_032",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9492307826962392,
+                0.9901000261306763,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "steam_supply_specific": true,
+      "site_status": "unknown",
+      "physical_installation_approved": false,
+      "receipt": "docs\\laundry\\expansion-60\\batch-02\\editor\\RD25ASR\\results.json"
+    },
+    {
+      "sku": "RD25ISR",
+      "project_id": "local-laundry-r6-rd25isr",
+      "asset_sha256": {
+        "interactive": "79709336063feac0294f5330cacee88e0c456e7e7f182ad6aa0bd8dd9e178f09",
+        "closed": "758ad1527190d3bbbd31bd126a0aa18106510b2ab17fab9d14e96302bb9c77fe",
+        "open": "72ef45498d211910a625dc45b0dae50002a1763fd82dd9cb6b95bc6bc37bfbbc"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD25ISR",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_034"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25ISR",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_034",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7005000114440917,
+                0.9901000261306763,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD25ISR",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_034"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25ISR",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_034",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9492307826962392,
+                0.9901000261306763,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "steam_supply_specific": true,
+      "site_status": "unknown",
+      "physical_installation_approved": false,
+      "receipt": "docs\\laundry\\expansion-60\\batch-02\\editor\\RD25ISR\\results.json"
+    },
+    {
+      "sku": "RD25IS",
+      "project_id": "local-laundry-r6-rd25is",
+      "asset_sha256": {
+        "interactive": "ef52280e92525c0043012d53dc0b375f226a341d4b51291937e70c897f8e9641",
+        "closed": "c819688038b829978830f593a7ba42d937564c833733bdd30cd48bdd718b080c",
+        "open": "87d0521383e7b70bb7894b658ffb3c6acc22d6d3fb6ca8e369785f5aa83cdf2b"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD25IS",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_036"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25IS",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_036",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7005000114440917,
+                0.9901000261306763,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD25IS",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_036"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD25IS",
+          "size_m": [
+            0.7005000114440918,
+            0.9901000261306763,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9901000261306763,
+            0.41200000047683716
+          ],
+          "meshes": 146,
+          "triangles": 94403,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_036",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9492307826962392,
+                0.9901000261306763,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "steam_supply_specific": true,
+      "site_status": "unknown",
+      "physical_installation_approved": false,
+      "receipt": "docs\\laundry\\expansion-60\\batch-02\\editor\\RD25IS\\results.json"
+    }
+  ],
+  "receipt_checkpoint": true,
+  "release_approval": false
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "code_test_count": 60,
+  "r4_existing_tests": 52,
+  "r5_added_tests": 8,
+  "checks": {
+    "kit_depends_on_both_skus": true,
+    "unconfirmed_is_not_incompatible": true,
+    "official_exclusion_distinct": true,
+    "bluetooth_independent": true,
+    "washer_lower_dryer_upper": true,
+    "wash_tower_one_body_separate": true,
+    "opposite_kind_options_only": true,
+    "new_unknown_stack_rejected_without_mutating_group": true,
+    "parallel_available_without_stack_confirmation": true,
+    "save_restore_and_adapters": true,
+    "rg_component_only_purchase_policy_preserved": true
+  },
+  "actual_field_installation_approved": false,
+  "appearance_accuracy_retested": false
+}

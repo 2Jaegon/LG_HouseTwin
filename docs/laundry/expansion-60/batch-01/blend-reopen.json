@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "group": "LD-RD20ENER-824",
+      "file": "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824-r6-variants.blend",
+      "sha256": "d0cf2fa12540253857eccd858d67ba0f799540a1da5379b7be17db980c19aef2",
+      "reopened": true,
+      "door_animation": true,
+      "embedded_images": true,
+      "steam_detail_parts": 0
+    },
+    {
+      "group": "LD-RD20-Steam-824-r6",
+      "file": "models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/LD-RD20-Steam-824-r6-variants.blend",
+      "sha256": "1a43b614d1e11f25567865c3a89ca169066a1e6a5c84d41a231f582aca161db8",
+      "reopened": true,
+      "door_animation": true,
+      "embedded_images": true,
+      "steam_detail_parts": 7
+    }
+  ],
+  "physical_motion_verified": false,
+  "installation_approved": false
+}

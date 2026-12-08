@@ -1,0 +1,35 @@
+{
+  "group": "LW-F24-Traditional-830-r6",
+  "passed": true,
+  "checks": [
+    {
+      "file": "models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/LW-F24-Traditional-830-r6.f3d",
+      "sha256": "799a7afabffc6b6a4158593d246d9fa16bcf15945631596c728365dc9dd89562",
+      "bodies": 63,
+      "size_mm": [
+        700.239,
+        830.0,
+        990.0
+      ],
+      "nominal_file_error_mm": 0.23900000000003274,
+      "reopened": true,
+      "named_parts_matched": true
+    },
+    {
+      "file": "models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/LW-F24-Traditional-830-r6.step",
+      "sha256": "5ae9cd765fbdbc39654a8878b12422bc9f671732ebf71d6e38fe48673a37ef73",
+      "bodies": 63,
+      "size_mm": [
+        700.239,
+        830.0,
+        990.0
+      ],
+      "nominal_file_error_mm": 0.23900000000003274,
+      "reopened": true,
+      "named_parts_matched": false
+    }
+  ],
+  "criterion_mm": 1,
+  "criterion_scope": "Internal CAD/export file check, not manufacturer tolerance",
+  "physical_installation_approved": false
+}

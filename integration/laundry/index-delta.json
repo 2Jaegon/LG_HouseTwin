@@ -1,0 +1,1937 @@
+{
+  "merge_key": "models",
+  "models": {
+    "FX25GAR": {
+      "file": "lg-laundry/FX25GAR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FX25",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 115,
+        "angle_source": "해당 모델 공식 열린 사진에 맞춘 시각화 추정; 최대각도 아님",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "FX25EAR": {
+      "file": "lg-laundry/FX25EAR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FX25",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 115,
+        "angle_source": "해당 모델 공식 열린 사진에 맞춘 시각화 추정; 최대각도 아님",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "RD20ENER": {
+      "file": "lg-laundry/RD20ENER-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20ENER-824",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "해당 모델 공식 열린 사진에 맞춘 시각화 추정; 최대각도 아님",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "FG24EN": {
+      "file": "lg-laundry/FG24EN-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FG24EN",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 140,
+        "angle_source": "해당 SKU 공식 열린 사진의 펼쳐진 자세 대응용 개별 시각화 추정. 실제 최대각 아님",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "RG20GN": {
+      "file": "lg-laundry/RG20GN-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.82
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RG20GN-820",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.38
+        ],
+        "angle_deg": 145,
+        "angle_source": "해당 SKU 공식 열린 사진의 펼쳐진 자세 대응용 개별 시각화 추정. 실제 최대각 아님",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD20KNTR": {
+      "file": "lg-laundry/RD20KNTR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20ENER-824",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact-SKU open photo04; approximate visualization pose, not maximum angle.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD21ESER": {
+      "file": "lg-laundry/RD21ESER-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact-SKU open photo04; approximate visualization pose, not maximum angle.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD20WSQR": {
+      "file": "lg-laundry/RD20WSQR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact-SKU open photo04; approximate visualization pose, not maximum angle.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD20VNR": {
+      "file": "lg-laundry/RD20VNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20ENER-824",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact-SKU open photo04; approximate visualization pose, not maximum angle.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25VSR": {
+      "file": "lg-laundry/RD25VSR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25ESER": {
+      "file": "lg-laundry/RD25ESER-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25TSR": {
+      "file": "lg-laundry/RD25TSR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD20WNR": {
+      "file": "lg-laundry/RD20WNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20ENER-824",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo04; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD21GSGR": {
+      "file": "lg-laundry/RD21GSGR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo04; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25GSGR": {
+      "file": "lg-laundry/RD25GSGR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD20GNGR": {
+      "file": "lg-laundry/RD20GNGR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20ENER-824",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo04; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD20KNR": {
+      "file": "lg-laundry/RD20KNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20ENER-824",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo04; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25ASR": {
+      "file": "lg-laundry/RD25ASR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25ISR": {
+      "file": "lg-laundry/RD25ISR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25IS": {
+      "file": "lg-laundry/RD25IS-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "FX23GNGR": {
+      "file": "lg-laundry/FX23GNGR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FX25",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official open photo05 and side09; approximate visualization posture, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "FX23WNAR": {
+      "file": "lg-laundry/FX23WNAR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FX25",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official open photo05 and side09; approximate visualization posture, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "FG19VNR": {
+      "file": "lg-laundry/FG19VNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official opened photo09; photo-based visualization posture only, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "FG19WNR": {
+      "file": "lg-laundry/FG19WNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official opened photo05; photo-based visualization posture only, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "FG21GNR": {
+      "file": "lg-laundry/FG21GNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official opened photo05; photo-based visualization posture only, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "FG21KNR": {
+      "file": "lg-laundry/FG21KNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official opened photo05; photo-based visualization posture only, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "FG21VNR": {
+      "file": "lg-laundry/FG21VNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official opened photo05; photo-based visualization posture only, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "F24WDLPR": {
+      "file": "lg-laundry/F24WDLPR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-F24-Traditional-830-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact SKU opened photo04; photo-based display pose, not verified maximum or actual pivot.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "F24VDSPR": {
+      "file": "lg-laundry/F24VDSPR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-F24-Traditional-830-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact SKU opened photo05; photo-based display pose, not verified maximum or actual pivot.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "F24WDWPR": {
+      "file": "lg-laundry/F24WDWPR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-F24-Traditional-830-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact SKU opened photo05; photo-based display pose, not verified maximum or actual pivot.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "F21VDSKR": {
+      "file": "lg-laundry/F21VDSKR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-F21-Traditional-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact SKU opened photo05; photo-based display pose, not verified maximum or actual pivot.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "F19WDWPR": {
+      "file": "lg-laundry/F19WDWPR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-F19-WhiteDoor-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact SKU opened photo05; photo-based display pose, not verified maximum or actual pivot.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "F17NTPR": {
+      "file": "lg-laundry/F17NTPR-interactive.glb",
+      "size_m": [
+        0.65,
+        0.95,
+        0.78
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-F17-650-780-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.268,
+          0.51,
+          0.36
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact F17NTPR opened photo04: display estimate, not a measured hinge or mechanical stop.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.288
+      }
+    },
+    "RH10VTA": {
+      "file": "lg-laundry/RH10VTA-interactive.glb",
+      "size_m": [
+        0.6,
+        0.85,
+        0.66
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RH10-600-660-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.247,
+          0.44,
+          0.292
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact RH10 opened photo05: display estimate, not mechanical stop; reversal not verified.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.265
+      }
+    },
+    "RH10WTW": {
+      "file": "lg-laundry/RH10WTW-interactive.glb",
+      "size_m": [
+        0.6,
+        0.85,
+        0.66
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RH10-600-660-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.247,
+          0.44,
+          0.292
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact RH10 opened photo05: display estimate, not mechanical stop; reversal not verified.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.265
+      }
+    },
+    "RH10WTA": {
+      "file": "lg-laundry/RH10WTA-interactive.glb",
+      "size_m": [
+        0.6,
+        0.85,
+        0.66
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RH10-600-660-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.247,
+          0.44,
+          0.292
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact RH10 opened photo05: display estimate, not mechanical stop; reversal not verified.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.265
+      }
+    },
+    "W2421EEAMR": {
+      "file": "lg-laundry/W2421EEAMR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-W-Classic-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 115,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 115,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EEAMR.AKOR1/gallery/08.jpg",
+            "estimate_scope": "Visual pose matching lower door of exact photo08; not a maximum or measured hinge."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EEAMR.AKOR1/gallery/08.jpg",
+            "estimate_scope": "Visual pose matching upper door of exact photo08; not a maximum or measured hinge."
+          }
+        ]
+      }
+    },
+    "W2321EEAM": {
+      "file": "lg-laundry/W2321EEAM-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-W-Classic-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 115,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 115,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/gallery/05.jpg",
+            "estimate_scope": "Exact-SKU official photo05 visual pose and shared silhouette comparison only; not maximum/measured hinge or collision approval."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/gallery/05.jpg",
+            "estimate_scope": "Exact-SKU official photo05 visual pose and shared silhouette comparison only; not maximum/measured hinge or collision approval."
+          }
+        ]
+      }
+    },
+    "W2421EGAMR": {
+      "file": "lg-laundry/W2421EGAMR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-W-Classic-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 115,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 115,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU official photo08 visual pose and shared silhouette comparison only; not maximum/measured hinge or collision approval."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU official photo08 visual pose and shared silhouette comparison only; not maximum/measured hinge or collision approval."
+          }
+        ]
+      }
+    },
+    "W2421GEAMR": {
+      "file": "lg-laundry/W2421GEAMR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-W-Classic-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 115,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 115,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU official photo08 visual pose and shared silhouette comparison only; not maximum/measured hinge or collision approval."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU official photo08 visual pose and shared silhouette comparison only; not maximum/measured hinge or collision approval."
+          }
+        ]
+      }
+    },
+    "W2421GGAMR": {
+      "file": "lg-laundry/W2421GGAMR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-W-Classic-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 115,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 115,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU official photo08 visual pose and shared silhouette comparison only; not maximum/measured hinge or collision approval."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU official photo08 visual pose and shared silhouette comparison only; not maximum/measured hinge or collision approval."
+          }
+        ]
+      }
+    },
+    "W2421WAMR": {
+      "file": "lg-laundry/W2421WAMR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-W-Classic-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 115,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 115,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU official photo08 visual pose and shared silhouette comparison only; not maximum/measured hinge or collision approval."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU official photo08 visual pose and shared silhouette comparison only; not maximum/measured hinge or collision approval."
+          }
+        ]
+      }
+    },
+    "W2320WANR": {
+      "file": "lg-laundry/W2320WANR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-W-Classic-D20-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 120,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+            "estimate_scope": "Exact-SKU photo07 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+            "estimate_scope": "Exact-SKU photo07 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "W2520WZNM": {
+      "file": "lg-laundry/W2520WZNM-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-W-Classic-D20-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 115,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 115,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/05.jpg",
+            "estimate_scope": "Exact-SKU photo05 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/05.jpg",
+            "estimate_scope": "Exact-SKU photo05 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "W2420WDR": {
+      "file": "lg-laundry/W2420WDR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-W-Classic-D20-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 120,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/07.jpg",
+            "estimate_scope": "Exact-SKU photo07 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/07.jpg",
+            "estimate_scope": "Exact-SKU photo07 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "W2420EGZR": {
+      "file": "lg-laundry/W2420EGZR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-W-Classic-D20-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 115,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 115,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU photo08 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU photo08 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "WL2521WDUR": {
+      "file": "lg-laundry/WL2521WDUR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 115,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 115,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU photo08 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU photo08 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "WL2521EGZUR": {
+      "file": "lg-laundry/WL2521EGZUR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 115,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 115,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU photo08 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU photo08 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "WL2522EGZUR": {
+      "file": "lg-laundry/WL2522EGZUR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 115,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 115,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU photo08 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU photo08 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "WA2323EGZNR": {
+      "file": "lg-laundry/WA2323EGZNR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-WA-LCD-Recessed-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 120,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU photo08 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/08.jpg",
+            "estimate_scope": "Exact-SKU photo08 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "WL2521EGNR": {
+      "file": "lg-laundry/WL2521EGNR-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 115,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 115,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGNR.AKOR/gallery/07.jpg",
+            "estimate_scope": "Exact-SKU photo07 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGNR.AKOR/gallery/07.jpg",
+            "estimate_scope": "Exact-SKU photo07 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "WA2525YMP6R": {
+      "file": "lg-laundry/WA2525YMP6R-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 120,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/06.jpg",
+            "estimate_scope": "Exact-SKU photo06 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/06.jpg",
+            "estimate_scope": "Exact-SKU photo06 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "WA2525TTP6R": {
+      "file": "lg-laundry/WA2525TTP6R-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 120,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/06.jpg",
+            "estimate_scope": "Exact-SKU photo06 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/06.jpg",
+            "estimate_scope": "Exact-SKU photo06 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "WA2525UUP6R": {
+      "file": "lg-laundry/WA2525UUP6R-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 120,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/06.jpg",
+            "estimate_scope": "Exact-SKU photo06 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/06.jpg",
+            "estimate_scope": "Exact-SKU photo06 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "WA2525TAP6R": {
+      "file": "lg-laundry/WA2525TAP6R-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 120,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TAP6R.AKOR/gallery/06.jpg",
+            "estimate_scope": "Exact-SKU photo06 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TAP6R.AKOR/gallery/06.jpg",
+            "estimate_scope": "Exact-SKU photo06 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    },
+    "WA2525EGP6R": {
+      "file": "lg-laundry/WA2525EGP6R-interactive.glb",
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "laundry_motion": {
+        "type": "one_body_two_independent_doors",
+        "angle_deg": 120,
+        "pivot_m": [
+          -0.282,
+          0.52,
+          0.385
+        ],
+        "rim_radius_m": 0.303,
+        "thickness_m": 0.08,
+        "physical_collision_eligible": false,
+        "doors": [
+          {
+            "key": "washer",
+            "label": "세탁부 문",
+            "node": "DoorHingeWasher",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              0.52,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525EGP6R.AKOR/gallery/06.jpg",
+            "estimate_scope": "Exact-SKU photo06 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          },
+          {
+            "key": "dryer",
+            "label": "건조부 문",
+            "node": "DoorHingeDryer",
+            "angle_deg": 120,
+            "pivot_m": [
+              -0.282,
+              1.478,
+              0.385
+            ],
+            "rim_radius_m": 0.303,
+            "thickness_m": 0.08,
+            "physical_collision_eligible": false,
+            "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525EGP6R.AKOR/gallery/06.jpg",
+            "estimate_scope": "Exact-SKU photo06 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+          }
+        ]
+      }
+    }
+  }
+}

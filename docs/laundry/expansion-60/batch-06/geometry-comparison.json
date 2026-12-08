@@ -1,0 +1,43 @@
+{
+  "sku": "F17NTPR",
+  "full_sales_code": "F17NTPR.AKOR1",
+  "source": {
+    "url": "https://www.lge.co.kr/product/washing-machines/f17ntpr?modelId=MD10732863&pdpType=PURCHASE",
+    "resolved_url": "https://www.lge.co.kr/product/washing-machines/f17ntpr?modelId=MD10732863&pdpType=PURCHASE",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/product.html",
+    "sha256": "07090a3b8ae1b24ded5a44be7bb48b5d2005ff3aadcd0d242d3abda6334bb773",
+    "checked_at": "2026-12-07"
+  },
+  "official_dimensions_mm": {
+    "width": 650,
+    "height": 950,
+    "depth": 780
+  },
+  "official_standalone_open_depth_mm": 1280,
+  "prior_native_family": "F17-TPR",
+  "prior_native_families_reused": 1,
+  "retained_editable_feet": 4,
+  "new_openable_derived_groups": 1,
+  "new_from_scratch_exterior_families": 0,
+  "native_brep_count": 38,
+  "front_door_hinge_controls_side_interfaces_compared": true,
+  "photo_indexes": {
+    "front": 1,
+    "threequarter": 7,
+    "open": 4,
+    "side": 5,
+    "control": 11
+  },
+  "distinct_form": [
+    "650x950x780 hollow cabinet",
+    "dark full front glass with single-sided outward surface",
+    "small mechanical dial/right LED",
+    "right service cover",
+    "four side presses and two grips per side",
+    "plain rear cap"
+  ],
+  "numeric_installation_interface_equivalence_verified": false,
+  "physical_motion_verified": false,
+  "internal_file_criterion_mm": 1,
+  "manufacturer_tolerance_mm": null
+}

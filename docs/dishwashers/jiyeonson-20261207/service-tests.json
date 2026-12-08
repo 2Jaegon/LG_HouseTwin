@@ -1,0 +1,133 @@
+{
+  "passed": true,
+  "isolated_storage": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-dishwasher-integration-20261207\\tmp\\dishwasher-state-kie60epu",
+  "concurrent_pairs": 12,
+  "state_restored_after_service_reopen": true,
+  "rack_interlock": true,
+  "independent_site_results": true,
+  "same_result_for_placement_cabinet_hownee_adapter": true,
+  "live_hownee_chat_tested": false,
+  "unsupported_auto_dry_rejected": true,
+  "cases": [
+    {
+      "concurrent_iteration": 1,
+      "pose": [
+        0.25,
+        0.2
+      ],
+      "door_deg": 90,
+      "second_door_deg": 0,
+      "passed": true
+    },
+    {
+      "concurrent_iteration": 2,
+      "pose": [
+        0.26,
+        0.2
+      ],
+      "door_deg": 90,
+      "second_door_deg": 0,
+      "passed": true
+    },
+    {
+      "concurrent_iteration": 3,
+      "pose": [
+        0.27,
+        0.2
+      ],
+      "door_deg": 90,
+      "second_door_deg": 0,
+      "passed": true
+    },
+    {
+      "concurrent_iteration": 4,
+      "pose": [
+        0.28,
+        0.2
+      ],
+      "door_deg": 90,
+      "second_door_deg": 0,
+      "passed": true
+    },
+    {
+      "concurrent_iteration": 5,
+      "pose": [
+        0.29,
+        0.2
+      ],
+      "door_deg": 90,
+      "second_door_deg": 0,
+      "passed": true
+    },
+    {
+      "concurrent_iteration": 6,
+      "pose": [
+        0.3,
+        0.2
+      ],
+      "door_deg": 90,
+      "second_door_deg": 0,
+      "passed": true
+    },
+    {
+      "concurrent_iteration": 7,
+      "pose": [
+        0.31,
+        0.2
+      ],
+      "door_deg": 90,
+      "second_door_deg": 0,
+      "passed": true
+    },
+    {
+      "concurrent_iteration": 8,
+      "pose": [
+        0.32,
+        0.2
+      ],
+      "door_deg": 90,
+      "second_door_deg": 0,
+      "passed": true
+    },
+    {
+      "concurrent_iteration": 9,
+      "pose": [
+        0.33,
+        0.2
+      ],
+      "door_deg": 90,
+      "second_door_deg": 0,
+      "passed": true
+    },
+    {
+      "concurrent_iteration": 10,
+      "pose": [
+        0.33999999999999997,
+        0.2
+      ],
+      "door_deg": 90,
+      "second_door_deg": 0,
+      "passed": true
+    },
+    {
+      "concurrent_iteration": 11,
+      "pose": [
+        0.35,
+        0.2
+      ],
+      "door_deg": 90,
+      "second_door_deg": 0,
+      "passed": true
+    },
+    {
+      "concurrent_iteration": 12,
+      "pose": [
+        0.36,
+        0.2
+      ],
+      "door_deg": 90,
+      "second_door_deg": 0,
+      "passed": true
+    }
+  ]
+}

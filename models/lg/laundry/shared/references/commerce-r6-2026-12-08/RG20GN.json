@@ -1,0 +1,85 @@
+{
+  "sku": "RG20GN",
+  "expected_full_sales_code": "RG20GN.AKOR",
+  "url": "https://www.lge.co.kr/product/dryers/rg20gn",
+  "checked_at": "2026-12-08",
+  "resolved_url": "https://www.lge.co.kr/product/dryers/rg20gn",
+  "identity_verified": true,
+  "model_info": {
+    "modelId": "MD10373833",
+    "modelDisplayName": "LG 트롬 오브제컬렉션 건조기",
+    "modelName": "RG20GN",
+    "salesModelCode": "RG20GN",
+    "salesSuffixCode": "AKOR",
+    "pageType": "PURCHASE",
+    "keywords": [
+      "20kg",
+      "3등급"
+    ],
+    "partnerGrps": [
+      "AFC",
+      "AFF",
+      "ENT",
+      "LGE"
+    ],
+    "aihomePackageUrl": "$undefined",
+    "url": "/dryers/rg20gn"
+  },
+  "modelStatus": {
+    "code": "ACTIVE",
+    "name": "판매중",
+    "statusMessage": "LGE.COM에서는 제품정보만 제공하고 있습니다."
+  },
+  "buttonStatus": {
+    "areaVisibility": {
+      "floatingTabBarVisible": false,
+      "actionSheetVisible": false,
+      "statusMessage": "$undefined"
+    },
+    "areaConditions": {
+      "mixProductFlag": "N",
+      "rentalOnlyFlag": "N",
+      "displaySmartHomeBuybtn": "Y",
+      "kioskMode": false
+    },
+    "obsBtnRule": "enable",
+    "buttonDisplayType": "NONE",
+    "restockDispFlag": "Y",
+    "consultReserveFlag": "N",
+    "consultReserveUrl": "$undefined",
+    "subsConsultReserveFlag": "Y",
+    "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10373833&sku=RG20GN.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+    "subsInstantConsultFlag": "N",
+    "subsInstantConsultOpenType": "A",
+    "wishListFlag": "Y",
+    "priceBuyDisplayYn": "N",
+    "compareDisplayYn": "Y",
+    "cartDisplayYn": "N",
+    "installType": "A",
+    "deliveryType": "H",
+    "directPurchaseYn": "Y",
+    "storeFinderUrl": "/bestshop/store-finder",
+    "termsAgreementRequiredYn": "N",
+    "storeConsultation": {
+      "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10373833",
+      "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10373833",
+      "newWindow": false
+    },
+    "storeVisitReserveYn": "Y"
+  },
+  "priceInfo": null,
+  "salesInfo": null,
+  "source": {
+    "url": "https://www.lge.co.kr/product/dryers/rg20gn",
+    "resolved_url": "https://www.lge.co.kr/product/dryers/rg20gn",
+    "sha256": "76da7d263598ddb8bb43f86c4da9bf0b190f5a5c88c26b29be97c2dd31481cc4",
+    "checked_at": "2026-12-08",
+    "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RG20GN.html",
+    "bytes": 783609,
+    "collected_at_korea": "2026-12-08T03:47:51.650278+09:00"
+  },
+  "display_selling_price_krw": 1790000,
+  "deliverySlot": null,
+  "componentsSlot": null,
+  "personal_orderable": false
+}

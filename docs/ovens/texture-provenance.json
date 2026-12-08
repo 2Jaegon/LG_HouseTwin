@@ -1,0 +1,302 @@
+[
+  {
+    "sku": "MLJ39HW",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736836/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736836/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MLJ39HW/references/gallery/01.jpg",
+      "sha256": "97ff2cba5c86e69c4d7a63e8a9e69a064407ea06bf3cf0553f95f8cde8ccfe02",
+      "bytes": 7482,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ39HW/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "3c6eb2d169f29777fcb9573c73c598030268d127f164275bfae0016df9bb67bd"
+  },
+  {
+    "sku": "MLJ39KR",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736835/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736835/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MLJ39KR/references/gallery/01.jpg",
+      "sha256": "c411d1f318a8d45b1f21d5c27d07efc4b8aec9013930b0868c5538b5fd55dce4",
+      "bytes": 8034,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ39KR/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "a3e92b6ffd7764ccabc6d95bc7f20e72e2fd05f4835e34ed0d556a5383c94731"
+  },
+  {
+    "sku": "MLJ39PR",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736834/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736834/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MLJ39PR/references/gallery/01.jpg",
+      "sha256": "5fd884b9215f2e2adbb659f697a2f979a246d15bc3659a2eefb18b2d6274e627",
+      "bytes": 8006,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ39PR/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "e718527bca2d8f4a18245ac9cea7bab1d1d13a6a7d36a3b8e7d351f1a37fe3e8"
+  },
+  {
+    "sku": "MLJ39ER",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10735827/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10735827/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MLJ39ER/references/gallery/01.jpg",
+      "sha256": "62780142d75d35bb9e6b9e75142da951b6be424f7cfa5283a885fa7ab6859947",
+      "bytes": 7888,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ39ER/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "2f75291ad7518d2663fe664a73ab0df788acc90b2685a92c4645c3123917b1b1"
+  },
+  {
+    "sku": "MLJ32EWSO",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560841/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560841/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MLJ32EWSO/references/gallery/01.jpg",
+      "sha256": "53faf562f3ac687a7737941db1fdfe71f2faa988d993fd06a92d54ffde8d40e8",
+      "bytes": 6278,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ32EWSO/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "36c02228e176c615230723036a41a8799080ec86a48fd9ab5a0b162f0ef05fef"
+  },
+  {
+    "sku": "MLJ32PWSO",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560843/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560843/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MLJ32PWSO/references/gallery/01.jpg",
+      "sha256": "d02f04ea25b9c3f1e67ac37c577aecb297bf2500b8d10a8ff5a0ab7aa177a03b",
+      "bytes": 6486,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ32PWSO/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "7dc0b3d09c57f18e631304f4965e20a4de1538ad5270ca9628ecbf7ce1d979f6"
+  },
+  {
+    "sku": "MLJ32HWS",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10358835/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10358835/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MLJ32HWS/references/gallery/01.jpg",
+      "sha256": "b721d108210adb09706940c233bb86e3d1d2f486117072ba27a976fd4de4fe8b",
+      "bytes": 6250,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ32HWS/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "e74e43f574f423bbb169dacff8bd892bec8e702a197b0264cc04965a26d20165"
+  },
+  {
+    "sku": "MLJ32ERS",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200826/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200826/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MLJ32ERS/references/gallery/01.jpg",
+      "sha256": "2b058585e3d00983b24f8bd7186186469891c42985a77e4424d4129983fb69ae",
+      "bytes": 7098,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ32ERS/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "9ae3aef6fdf4bc961b9e82605b6720296f55e45637a2744e73ed2547cc613dfb"
+  },
+  {
+    "sku": "MLJ32HRS",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10308838/gallery/medium07.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10308838/gallery/medium07.jpg",
+      "file": "models/lg/ovens/MLJ32HRS/references/gallery/01.jpg",
+      "sha256": "752c9be627ed22d6512a3a0a5f3309730ad1a02e5093ecdc93290559039a49ba",
+      "bytes": 8416,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ32HRS/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "2efbea938d8106c20692e08a99ab7c233f612eeb9757788ec578026aafef038d"
+  },
+  {
+    "sku": "MLJ32MRS",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200827/gallery/medium07.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200827/gallery/medium07.jpg",
+      "file": "models/lg/ovens/MLJ32MRS/references/gallery/01.jpg",
+      "sha256": "3da936385971791cbf031ebfe62b5da3656791d3535376c74f6689ef2a315658",
+      "bytes": 10046,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ32MRS/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "b4bc16695a82952809a1091ee594fd68858bfd2051542960d90299ace98e3676"
+  },
+  {
+    "sku": "MLJ39EWO",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10101827/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10101827/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MLJ39EWO/references/gallery/01.jpg",
+      "sha256": "a64bb1e7a4bf80f1d97460a3f1eb9dbd688adb9d67e7a2fc0e31a1669189b318",
+      "bytes": 32810,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ39EWO/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "ec926e2ed6c4aa22a915b0108ecda2d58781ee51eb7c37a5aeda824a69ef8c32"
+  },
+  {
+    "sku": "MLJ39WW",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md09857826/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md09857826/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MLJ39WW/references/gallery/01.jpg",
+      "sha256": "f728d8d03499dbed3e8c00d945e78a8f04f0c97ee4f135137b050598ae32e692",
+      "bytes": 30476,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ39WW/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "0db4b99ed0650feee1ee139ec9a5480ae14fe6938469d3311df5c4a0007e62f6"
+  },
+  {
+    "sku": "MLJ39EW",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md08980867/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md08980867/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MLJ39EW/references/gallery/01.jpg",
+      "sha256": "28ae915936ebed4b54f6857d3061b3082111317a64f1ea4f2891d88178a4655f",
+      "bytes": 39884,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MLJ39EW/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "79c9e3eacb95dde27ab95b8af9d23f14feb8e6843a69fcf328bd2bef0ef75405"
+  },
+  {
+    "sku": "ML39BW",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md08534003/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md08534003/gallery/medium01.jpg",
+      "file": "models/lg/ovens/ML39BW/references/gallery/01.jpg",
+      "sha256": "5c7db431362decb25353c7d8c5a87790011e85d94c609aa78626e21cc66bc604",
+      "bytes": 13334,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/ML39BW/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "c3c95a06bf253e0c03838b152755f9502860a72a458ccc78eb49804775d90704"
+  },
+  {
+    "sku": "MZO38EBT",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10826846/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10826846/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MZO38EBT/references/gallery/00.jpg",
+      "sha256": "3c07749cc79cc562183930cee8fc2861923e89c1a8ef68504f899ea851818513",
+      "bytes": 24058,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MZO38EBT/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "76947e295dac41b13fd1a14058a86bdf96ec0b7a064ba6b10ff09a1fb51a1480"
+  },
+  {
+    "sku": "MZ941CLCAT",
+    "source": {
+      "url": "https://www.lge.co.kr/kr/business/images/builtin/md00064984/gallery/medium01.jpg",
+      "resolved_url": "https://www.lge.co.kr/kr/business/images/builtin/md00064984/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MZ941CLCAT/references/gallery/00.jpg",
+      "sha256": "212d9b1726a0af82ff8f411bb39077623bcbb2fb63e8580a684dd01c088bfb69",
+      "bytes": 145855,
+      "checked_at": "2026-12-03",
+      "alt": "MZ941CLCAT 1번째 이미지"
+    },
+    "derived": "models/lg/ovens/MZ941CLCAT/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "19c5482ddce5d1b7e734d2110f86fcea6f3923db44794b14b7397916eaf8b8b2"
+  },
+  {
+    "sku": "MZ385EBTA",
+    "source": {
+      "url": "https://www.lge.co.kr/kr/business/images/builtin/md00064983/gallery/medium01.jpg",
+      "resolved_url": "https://www.lge.co.kr/kr/business/images/builtin/md00064983/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MZ385EBTA/references/gallery/00.jpg",
+      "sha256": "51ece4d6d5cc1afc712143c70891046dd4401b7d1f9e54a4e5925f940973f169",
+      "bytes": 130677,
+      "checked_at": "2026-12-03",
+      "alt": "MZ385EBTA 1번째 이미지"
+    },
+    "derived": "models/lg/ovens/MZ385EBTA/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "9174789881b0fd7d0d55705ee903c925df58ba19f1d75e7a0516ed6ca17cc275"
+  },
+  {
+    "sku": "MZ385EBT1",
+    "source": {
+      "url": "https://www.lge.co.kr/kr/business/images/builtin/md00065641/gallery/medium01.jpg",
+      "resolved_url": "https://www.lge.co.kr/kr/business/images/builtin/md00065641/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MZ385EBT1/references/gallery/00.jpg",
+      "sha256": "4aeb18f466df17ef6269d827294123eeaa3edf4be33cf7bffd326b2e9a7cfbc2",
+      "bytes": 134491,
+      "checked_at": "2026-12-03",
+      "alt": "MZ385EBT1 1번째 이미지"
+    },
+    "derived": "models/lg/ovens/MZ385EBT1/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "3a67957c9d4afdfc60b6df85051fd4b0c697f036728e21414ae39d4e2177da51"
+  },
+  {
+    "sku": "MZL94HBT",
+    "source": {
+      "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10848889/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10848889/gallery/medium01.jpg",
+      "file": "models/lg/ovens/MZL94HBT/references/gallery/00.jpg",
+      "sha256": "7c58cdf941678062b77030580eb2a0a2e25abc2669255c225e9f285fe269d691",
+      "bytes": 25630,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MZL94HBT/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "1c8418ad34a623633febd9effbe9677eef1d5582df1f5c844a798bffd9e298cf"
+  },
+  {
+    "sku": "MZ3217BGS",
+    "source": {
+      "url": "https://image5.lge.co.kr/uploads/kr/business/sks/images/products/lightwaveOven/product_spec1_pc.png",
+      "resolved_url": "https://image5.lge.co.kr/uploads/kr/business/sks/images/products/lightwaveOven/product_spec1_pc.png",
+      "file": "models/lg/ovens/MZ3217BGS/references/gallery/21.jpg",
+      "sha256": "bbc0e38f4794016682c35089082dee0ea6a797abf6be1b91799d7423e57f6388",
+      "bytes": 81173,
+      "checked_at": "2026-12-03",
+      "alt": ""
+    },
+    "derived": "models/lg/ovens/MZ3217BGS/source/front-photo-texture.jpg",
+    "method": "cropped official front photograph for markings/finish; geometric surfaces and open interior are separate",
+    "sha256": "f50dd080ae154e42905cb20b651043bf6911e6d8a336bb616fcc5818929f2e9d"
+  }
+]

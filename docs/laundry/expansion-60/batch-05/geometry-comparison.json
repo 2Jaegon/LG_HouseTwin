@@ -1,0 +1,162 @@
+{
+  "models": [
+    {
+      "sku": "F24WDLPR",
+      "full_sales_code": "F24WDLPR.AKOR2",
+      "official_dimensions_mm": {
+        "width": 700,
+        "height": 990,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/product.html",
+        "sha256": "8318663efc5e23c018141229c7eaa01abc81c0e1958753ad5e73753ae7c74104",
+        "checked_at": "2026-12-07"
+      },
+      "front_door_control_compared": true,
+      "control_type": "mechanical brushed dial, power/start below, right LED panel, curved fascia",
+      "control_photo": 9,
+      "opened_photo": 4,
+      "side_photo": 7,
+      "white_external_grip_door": false,
+      "same_source_display_geometry_group": "LW-F24-Traditional-830-r6",
+      "native_family_reused": true,
+      "manual_anatomy_page": 13,
+      "manual_installation_page": 34,
+      "numeric_kit_or_hose_interface_equivalence_verified": false,
+      "actual_mechanical_equivalence_approved": false
+    },
+    {
+      "sku": "F24VDSPR",
+      "full_sales_code": "F24VDSPR.AKOR2",
+      "official_dimensions_mm": {
+        "width": 700,
+        "height": 990,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/f24vdspr?modelId=MD10732853&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/f24vdspr?modelId=MD10732853&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24VDSPR.AKOR2/product.html",
+        "sha256": "c830b71ea79a90e9c127625a169dabbf11b276732e3146712c62800ea067de30",
+        "checked_at": "2026-12-07"
+      },
+      "front_door_control_compared": true,
+      "control_type": "mechanical brushed dial, power/start below, right LED panel, curved fascia",
+      "control_photo": 9,
+      "opened_photo": 5,
+      "side_photo": 7,
+      "white_external_grip_door": false,
+      "same_source_display_geometry_group": "LW-F24-Traditional-830-r6",
+      "native_family_reused": true,
+      "manual_anatomy_page": 13,
+      "manual_installation_page": 34,
+      "numeric_kit_or_hose_interface_equivalence_verified": false,
+      "actual_mechanical_equivalence_approved": false
+    },
+    {
+      "sku": "F24WDWPR",
+      "full_sales_code": "F24WDWPR.AKOR2",
+      "official_dimensions_mm": {
+        "width": 700,
+        "height": 990,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/f24wdwpr?modelId=MD10732856&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/f24wdwpr?modelId=MD10732856&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDWPR.AKOR2/product.html",
+        "sha256": "9395c6620f0f149bcd609160c18047a762952f63bb898b1029f0019c9c01df3a",
+        "checked_at": "2026-12-07"
+      },
+      "front_door_control_compared": true,
+      "control_type": "mechanical brushed dial, power/start below, right LED panel, curved fascia",
+      "control_photo": 9,
+      "opened_photo": 5,
+      "side_photo": 7,
+      "white_external_grip_door": false,
+      "same_source_display_geometry_group": "LW-F24-Traditional-830-r6",
+      "native_family_reused": true,
+      "manual_anatomy_page": 13,
+      "manual_installation_page": 34,
+      "numeric_kit_or_hose_interface_equivalence_verified": false,
+      "actual_mechanical_equivalence_approved": false
+    },
+    {
+      "sku": "F21VDSKR",
+      "full_sales_code": "F21VDSKR.AKOR2",
+      "official_dimensions_mm": {
+        "width": 700,
+        "height": 990,
+        "depth": 770
+      },
+      "official_open_depth_mm": 1360,
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/f21vdskr?modelId=MD10732857&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/f21vdskr?modelId=MD10732857&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/product.html",
+        "sha256": "9489da8d199b8a5b319bcc660e9754dc5aae624d945bf2c7d635d788424a75ef",
+        "checked_at": "2026-12-07"
+      },
+      "front_door_control_compared": true,
+      "control_type": "mechanical brushed dial, power/start below, right LED panel, curved fascia",
+      "control_photo": 8,
+      "opened_photo": 5,
+      "side_photo": 7,
+      "white_external_grip_door": false,
+      "same_source_display_geometry_group": "LW-F21-Traditional-770-r6",
+      "native_family_reused": true,
+      "manual_anatomy_page": 13,
+      "manual_installation_page": 34,
+      "numeric_kit_or_hose_interface_equivalence_verified": false,
+      "actual_mechanical_equivalence_approved": false
+    },
+    {
+      "sku": "F19WDWPR",
+      "full_sales_code": "F19WDWPR.AKOR2",
+      "official_dimensions_mm": {
+        "width": 700,
+        "height": 990,
+        "depth": 770
+      },
+      "official_open_depth_mm": 1360,
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/f19wdwpr?modelId=MD10732861&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/f19wdwpr?modelId=MD10732861&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/product.html",
+        "sha256": "9956879b4aea67bc64bce655d4cb896a52676db5bbea328a0804896d37437bb3",
+        "checked_at": "2026-12-07"
+      },
+      "front_door_control_compared": true,
+      "control_type": "mechanical brushed dial, power/start below, right LED panel, curved fascia",
+      "control_photo": 9,
+      "opened_photo": 5,
+      "side_photo": 7,
+      "white_external_grip_door": true,
+      "same_source_display_geometry_group": "LW-F19-WhiteDoor-770-r6",
+      "native_family_reused": true,
+      "manual_anatomy_page": 13,
+      "manual_installation_page": 34,
+      "numeric_kit_or_hose_interface_equivalence_verified": false,
+      "actual_mechanical_equivalence_approved": false
+    }
+  ],
+  "used_geometry_groups": 3,
+  "earlier_native_families_reused": 3,
+  "new_openable_derived_groups": 3,
+  "new_from_scratch_exterior_families": 0,
+  "color_cad_clones": 0,
+  "official_manufacturing_tolerance_mm": null,
+  "internal_native_export_criterion_mm": 1,
+  "retained_side_track_width_mm": 700.239,
+  "nominal_official_width_mm": 700,
+  "display_rear_shell_inset_preview_mm": 20,
+  "display_rear_inset_is_official_installation_datum": false,
+  "cad_basefeature_result_names_verified": true,
+  "step_import_renames_parts": true
+}

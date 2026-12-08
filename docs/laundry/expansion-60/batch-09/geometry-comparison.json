@@ -1,0 +1,276 @@
+{
+  "group": "LT-W-Classic-830-r6",
+  "used_geometry_groups": 1,
+  "new_unique_geometry_groups": 0,
+  "new_native_CAD_files": 0,
+  "new_from_scratch_exterior_families": 0,
+  "color_cad_clones": 0,
+  "rows": [
+    {
+      "sku": "W2321EEAM",
+      "full_sales_code": "W2321EEAM.AKOR1",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "whole_open_depth_mm": 1410,
+      "official_rank": null,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 7,
+        "side": 12,
+        "open": 5,
+        "control": 4
+      },
+      "front": "Dedicated1890mm one-body frame; same central two-row touch outline, lower-left recessed drawer and service cover.",
+      "two_doors": "Same visible large circular fronts, left hinge directions and separate inner liners/glass/latches; exact pivots/maxima/port coordinates remain unknown.",
+      "drums": "Photo-matched lower three-wing perforated washer rear and upper concentric dryer rear/filter; capacity labels do not prove engineering equivalence.",
+      "control": "Same two-row central circular display silhouette; fine printed typography remains simplified and is assessed separately.",
+      "installation_interface": "Each exact main SKU declares its own two components. Their exact support PDFs share the complete19a904… hash; conditional tap/height, branches and independent drains are evidence-mapped per main SKU.",
+      "finish": {
+        "name": "네이처 베이지 / 네이처 베이지",
+        "hex_approx": "#ece8dc",
+        "upper_hex_approx": "#ece8dc",
+        "cabinet_hex_approx": "#15191b",
+        "measured_color": false,
+        "calibration_note": "Exact main-SKU official photo estimates; lower washer / upper dryer colors separate."
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/gallery/01.jpg",
+          "sha256": "e6023fb028825dddb2e0a161191148dffd17163dedaed3bee2c020e2c8167546"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/gallery/07.jpg",
+          "sha256": "e5b09a00a5007bd87b267f87794068d76ba10609e93b56ba0c725c8e8e692063"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/gallery/12.jpg",
+          "sha256": "7e1697fffc51e33ec3c070907851a6279602275d816c7b2e1c42736fbeb47f22"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/gallery/05.jpg",
+          "sha256": "e0220e5dbb61a1212cfed82b63f4a8cd3ea4ea17cd7030f092ced5be9970d25c"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/gallery/04.jpg",
+          "sha256": "0bd3f884e8d95b79f7a6dba18301614d12ee8c19cba1c147995c3b43a793fb81"
+        }
+      ]
+    },
+    {
+      "sku": "W2421EGAMR",
+      "full_sales_code": "W2421EGAMR.AKOR1",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "whole_open_depth_mm": 1410,
+      "official_rank": null,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 3,
+        "side": 9,
+        "open": 8,
+        "control": 12
+      },
+      "front": "Dedicated1890mm one-body frame; same central two-row touch outline, lower-left recessed drawer and service cover.",
+      "two_doors": "Same visible large circular fronts, left hinge directions and separate inner liners/glass/latches; exact pivots/maxima/port coordinates remain unknown.",
+      "drums": "Photo-matched lower three-wing perforated washer rear and upper concentric dryer rear/filter; capacity labels do not prove engineering equivalence.",
+      "control": "Same two-row central circular display silhouette; fine printed typography remains simplified and is assessed separately.",
+      "installation_interface": "Each exact main SKU declares its own two components. Their exact support PDFs share the complete19a904… hash; conditional tap/height, branches and independent drains are evidence-mapped per main SKU.",
+      "finish": {
+        "name": "네이처 베이지 / 네이처 그린",
+        "hex_approx": "#ece8dc",
+        "upper_hex_approx": "#202e29",
+        "cabinet_hex_approx": "#15191b",
+        "measured_color": false,
+        "calibration_note": "Exact main-SKU official photo estimates; lower washer / upper dryer colors separate."
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/gallery/01.jpg",
+          "sha256": "7f517197667443b3299cb921f8c96ac5067f53b0e871154c20aa7a1b3e20182e"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/gallery/03.jpg",
+          "sha256": "baccfdd9738ad73e6fbec90a7b0b2d0460db8bcd5a3c3bf706eb8d976f81179a"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/gallery/09.jpg",
+          "sha256": "0e9471bc669eaeb617ee96f35a0322c8491ea475aad39c2c63f69ac945171018"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/gallery/08.jpg",
+          "sha256": "d7d759c75afb7252b1ae11fd67435ba99f89c07147c57c4fa43ad5de1be57fb4"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/gallery/12.jpg",
+          "sha256": "ae5eabd3773bd3faeeb8f7effff4c75871b290d210cde9027286d31a53c9250b"
+        }
+      ]
+    },
+    {
+      "sku": "W2421GEAMR",
+      "full_sales_code": "W2421GEAMR.AKOR1",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "whole_open_depth_mm": 1410,
+      "official_rank": null,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 3,
+        "side": 9,
+        "open": 8,
+        "control": 12
+      },
+      "front": "Dedicated1890mm one-body frame; same central two-row touch outline, lower-left recessed drawer and service cover.",
+      "two_doors": "Same visible large circular fronts, left hinge directions and separate inner liners/glass/latches; exact pivots/maxima/port coordinates remain unknown.",
+      "drums": "Photo-matched lower three-wing perforated washer rear and upper concentric dryer rear/filter; capacity labels do not prove engineering equivalence.",
+      "control": "Same two-row central circular display silhouette; fine printed typography remains simplified and is assessed separately.",
+      "installation_interface": "Each exact main SKU declares its own two components. Their exact support PDFs share the complete19a904… hash; conditional tap/height, branches and independent drains are evidence-mapped per main SKU.",
+      "finish": {
+        "name": "네이처 그린 / 네이처 베이지",
+        "hex_approx": "#202e29",
+        "upper_hex_approx": "#ece8dc",
+        "cabinet_hex_approx": "#15191b",
+        "measured_color": false,
+        "calibration_note": "Exact main-SKU official photo estimates; lower washer / upper dryer colors separate."
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/gallery/01.jpg",
+          "sha256": "7729fe5c35f1a1b67a31f281c000cc7dd63f4feb56cf13d36e06ee3321e1ce0b"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/gallery/03.jpg",
+          "sha256": "ce14f9766c55038ee1f44d83b6aed7418faaa03d666c2a2c367f8c67563e7a92"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/gallery/09.jpg",
+          "sha256": "d19502c2d58ddedc8b30d66caf0b374e015f19fed2db1c277b2079211a779e98"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/gallery/08.jpg",
+          "sha256": "5688f403a5c91ab246f54fcb38839073d36eb1e6af203b6ed22f82a92c6f8fad"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/gallery/12.jpg",
+          "sha256": "89b7448193c1ca934eba79b786065666063133312b224768ab67501b7a1200b3"
+        }
+      ]
+    },
+    {
+      "sku": "W2421GGAMR",
+      "full_sales_code": "W2421GGAMR.AKOR1",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "whole_open_depth_mm": 1410,
+      "official_rank": null,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 3,
+        "side": 9,
+        "open": 8,
+        "control": 12
+      },
+      "front": "Dedicated1890mm one-body frame; same central two-row touch outline, lower-left recessed drawer and service cover.",
+      "two_doors": "Same visible large circular fronts, left hinge directions and separate inner liners/glass/latches; exact pivots/maxima/port coordinates remain unknown.",
+      "drums": "Photo-matched lower three-wing perforated washer rear and upper concentric dryer rear/filter; capacity labels do not prove engineering equivalence.",
+      "control": "Same two-row central circular display silhouette; fine printed typography remains simplified and is assessed separately.",
+      "installation_interface": "Each exact main SKU declares its own two components. Their exact support PDFs share the complete19a904… hash; conditional tap/height, branches and independent drains are evidence-mapped per main SKU.",
+      "finish": {
+        "name": "네이처 그린 / 네이처 그린",
+        "hex_approx": "#202e29",
+        "upper_hex_approx": "#202e29",
+        "cabinet_hex_approx": "#15191b",
+        "measured_color": false,
+        "calibration_note": "Exact main-SKU official photo estimates; lower washer / upper dryer colors separate."
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/01.jpg",
+          "sha256": "e890415df1a0e1cf0148cf175b6e3481615c6aac5b4c36c9e2dd05a1d29bdc78"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/03.jpg",
+          "sha256": "dde6e48d8fb5b3323f6874bf65a0c06cda4df085d540d29d27a78e403a639ee4"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/09.jpg",
+          "sha256": "40667c242e5707efd1426772949b650633c7188436431b979369561b67af2f5b"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/08.jpg",
+          "sha256": "3d99348f39d2b03c42140cf27f78b750fbe8d7d88089963ea8ff147316c47782"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/12.jpg",
+          "sha256": "0f32eb3464de05a4d06212ade9221f828b19ae7f9dbb83f491166468c4aace90"
+        }
+      ]
+    },
+    {
+      "sku": "W2421WAMR",
+      "full_sales_code": "W2421WAMR.AKOR1",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "whole_open_depth_mm": 1410,
+      "official_rank": null,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 3,
+        "side": 9,
+        "open": 8,
+        "control": 12
+      },
+      "front": "Dedicated1890mm one-body frame; same central two-row touch outline, lower-left recessed drawer and service cover.",
+      "two_doors": "Same visible large circular fronts, left hinge directions and separate inner liners/glass/latches; exact pivots/maxima/port coordinates remain unknown.",
+      "drums": "Photo-matched lower three-wing perforated washer rear and upper concentric dryer rear/filter; capacity labels do not prove engineering equivalence.",
+      "control": "Same two-row central circular display silhouette; fine printed typography remains simplified and is assessed separately.",
+      "installation_interface": "Each exact main SKU declares its own two components. Their exact support PDFs share the complete19a904… hash; conditional tap/height, branches and independent drains are evidence-mapped per main SKU.",
+      "finish": {
+        "name": "릴리 화이트 / 릴리 화이트",
+        "hex_approx": "#efefed",
+        "upper_hex_approx": "#efefed",
+        "cabinet_hex_approx": "#efefed",
+        "measured_color": false,
+        "calibration_note": "Exact main-SKU official photo estimates; lower washer / upper dryer colors separate."
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/gallery/01.jpg",
+          "sha256": "0f7abf17d7dc36481ba92a2816de85802d4cdb54c15eddfc31aead0af7a71f98"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/gallery/03.jpg",
+          "sha256": "c6d5f8c8901ed5893fe15c06aa34232fdd59f55b3688fb5bbf4a0d5428284ac6"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/gallery/09.jpg",
+          "sha256": "4cc47d28d9840a9a42f10c035beb6bbc9321cc6a06db292671a88d118f98efad"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/gallery/08.jpg",
+          "sha256": "2d4275b596b67fdd01d71566429cf9c4c09ab55e9de2c73bb46fd90b24100272"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/gallery/12.jpg",
+          "sha256": "a44eef3fb6a712dc9712dca214f83f75bf24e0ed0350c28aa355a652a8e3328e"
+        }
+      ]
+    }
+  ],
+  "physical_installation_interface_equivalence_approved": false
+}

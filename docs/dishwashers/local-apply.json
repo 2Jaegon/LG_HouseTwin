@@ -1,0 +1,2159 @@
+{
+  "web_root": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign",
+  "files": [
+    {
+      "path": "dist/js/dishwasher-controls.js",
+      "before_sha256": null,
+      "backup": "dist__js__dishwasher-controls.js",
+      "after_sha256": "629cafc8aaebbba89af2576cd4467a821442b7d7b2d4f9f93eb7c3b0ac877887"
+    },
+    {
+      "path": "tools/dishwasher_installation.py",
+      "before_sha256": null,
+      "backup": "tools__dishwasher_installation.py",
+      "after_sha256": "e24d2ae97507e7df825eba8d0b632a18d4f2fef79b5a9841797b9ac9777d397f"
+    },
+    {
+      "path": "tools/dishwasher_service.py",
+      "before_sha256": null,
+      "backup": "tools__dishwasher_service.py",
+      "after_sha256": "8a46d708908712703fec7ead25dca4e0953a659e22ca9df7d61685fc3edc0a94"
+    },
+    {
+      "path": "tools/serve_housetwin.py",
+      "before_sha256": "b43a500c8e8ea1d2f5adb46496516b82b036d748a9c824c5990cfd83f9de4ae9",
+      "backup": "tools__serve_housetwin.py",
+      "after_sha256": "942b73a59e3d9d455a1b470a220392b9a52ba0e05a3fac8c21150e85f13dfec3"
+    },
+    {
+      "path": "dist/js/viewer.js",
+      "before_sha256": "1316c4089122caab0530054c06751eb0f0e65a103515c0ec13be21555459b884",
+      "backup": "dist__js__viewer.js",
+      "after_sha256": "99fd71acd0ac8f704da77b100e7c3bb8f132cad9679f2e9d3143a95e57ae5bc0"
+    },
+    {
+      "path": "dist/js/remodel.js",
+      "before_sha256": "3d18027aad40d346b5aecb085c55c59e95a4829c560e0a411773508e6ad9fa31",
+      "backup": "dist__js__remodel.js",
+      "after_sha256": "d5dd8a5bfa4f6ce918ea0b024804b6ac37b5a15edcc9d027b9b6df9927f5bd2b"
+    },
+    {
+      "path": "dist/js/cabinet-controls.js",
+      "before_sha256": "41d48b5de26fe1cc06a8c1f3b7c27e06037274e1c162dd5a15be86be56bcccb7",
+      "backup": "dist__js__cabinet-controls.js",
+      "after_sha256": "4c7ab5bc41335c37646fb0cad2b939201e6ea67f619bc104e168c771390eca18"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE4BGL1E-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE4BGL1E-closed.glb",
+      "after_sha256": "0bdf314127d7725932ae2ff8ed4aab9565f9a7eb10adca6f2cacfeb5922eb0a5"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE4BGL1E-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE4BGL1E-interactive.glb",
+      "after_sha256": "57695b3d6227f07d8553508e2c449514b285d0e97fdf6b9b4ba6ae4a77524287"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE4BGL1E-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE4BGL1E-open.glb",
+      "after_sha256": "1ece99751c18f6d570185a9c79ce55417e1facf6e77117d277536c3c97482ba5"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE4BGL1E.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE4BGL1E.json",
+      "after_sha256": "3b1208986124856c34b881a4767b9d5ad58112aebac0a5ae54a5467a48b996a9"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE1BGL1E-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE1BGL1E-closed.glb",
+      "after_sha256": "f7ca675d8cee4bf7ef1db3b7431b6536b967e61dcb576628dd0d218ca98a4cf6"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE1BGL1E-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE1BGL1E-interactive.glb",
+      "after_sha256": "6fb350957a5c5ba5250659dc59190ce99167379201fd8743dbfd2458d87a5883"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE1BGL1E-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE1BGL1E-open.glb",
+      "after_sha256": "5de43d4ecef4b8807c7514905ce333fb941d74cf4c97bf2c0636067b60e18eb2"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE1BGL1E.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE1BGL1E.json",
+      "after_sha256": "6052ac86ca97ade1716ffa26b5a5be59f74ef0b7c11ba9456c4833810f4f3711"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGE-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGE-closed.glb",
+      "after_sha256": "fb5cdd096608bd5b61bb4aeb202f6fd48ee5773f260e0d4b5aa64f03c9764465"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGE-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGE-interactive.glb",
+      "after_sha256": "e329e11bfccefd842a1eca2ff9d6724a7470d9182400df1ba30c264a410d9d93"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGE-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGE-open.glb",
+      "after_sha256": "ded874b977e37c512fe36860a50bdcbece064f38a3e736146c7abf68d3b3405b"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE6BGE.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE6BGE.json",
+      "after_sha256": "80424945987b2e3f1b67f50ca072de4812577942cc7f34084d3d1a589764cc5a"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGL2E-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGL2E-closed.glb",
+      "after_sha256": "2acff959adc9d990bdd2fc01e955854c8bfbdf84b0eb6324ddf99baa8ac71076"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGL2E-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGL2E-interactive.glb",
+      "after_sha256": "ba90161d7f1328e505f96ec9a9b4374ddd79de262d3b101ae5e5eb1ea6d514e1"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGL2E-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGL2E-open.glb",
+      "after_sha256": "765821b23a10a48f1d0e0ffd134307215d7ff1771321ec6c223c71029173c21c"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE6BGL2E.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE6BGL2E.json",
+      "after_sha256": "091f6fe43327357e0d8306bbb3a38878ae6a5916967f5e3cf0ed41e9d8380ee3"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6EWL2E-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6EWL2E-closed.glb",
+      "after_sha256": "5d3d33b1823fb8a450ee5e4e6347e0bc6cd9a602dcbb043c0e023d3001a58181"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6EWL2E-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6EWL2E-interactive.glb",
+      "after_sha256": "99510bc55ce27a431927112c81c9699ae1a5d0b348c395a096a2a847c6f32252"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6EWL2E-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6EWL2E-open.glb",
+      "after_sha256": "55ea44ed4a62af2e1b77076b6b71edfd28e12f4ef3a2b2f492cc94d9021fc9b5"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE6EWL2E.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE6EWL2E.json",
+      "after_sha256": "2207783b3b362a2257c73a7d166dc41cc0c3932d5bce2340905b12abfaf98f61"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DEE6BGE-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DEE6BGE-closed.glb",
+      "after_sha256": "ee4f16300f519095ce69203aa3cbcecf602a2b246e4839b06fc58f3e3fc1ad9d"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DEE6BGE-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DEE6BGE-interactive.glb",
+      "after_sha256": "16c69a68e65d835e4101a6a77495fcedc12a90f9e000fa3bf5411378fee5902e"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DEE6BGE-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DEE6BGE-open.glb",
+      "after_sha256": "31c02e1cb2f22b03c49e869e01987a17df1d0c22fd1f3749e5583ab5f0798dcb"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DEE6BGE.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DEE6BGE.json",
+      "after_sha256": "56e75d4692486b8f12300b20c52a76f4ee6296f7e7883113e33606ef0cc2a3cf"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGL1E-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGL1E-closed.glb",
+      "after_sha256": "7ff953acac397d23fed1e703229578688480eb59d6087c4cb5972fcba7c85d6c"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGL1E-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGL1E-interactive.glb",
+      "after_sha256": "12865fd943caa181285a1a2b79452f81c006077d1aef88cee96dc1ccc8cc686a"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGL1E-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGL1E-open.glb",
+      "after_sha256": "bcc9b46dd8818437a687f759e494c3ead739b65cbfd628e179963cf8c6145c22"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE6BGL1E.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE6BGL1E.json",
+      "after_sha256": "8ce60b894d23ef8230707c7d9328a5bd01ff6520ad15e87744b75203ac2359e6"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5BGL1E-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5BGL1E-closed.glb",
+      "after_sha256": "447b1145ef1d766ec9875a7dca98ece85a9d8f863934b268d3b146df0c967e76"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5BGL1E-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5BGL1E-interactive.glb",
+      "after_sha256": "810e7b4b18a76696c9a4578b48ea8de5cc02f26cfff522a20c9cc64fb9bc354e"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5BGL1E-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5BGL1E-open.glb",
+      "after_sha256": "94b627a564c218f3d9cd883aebd85b3cd201d132c8b408037f63c522a71c946b"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE5BGL1E.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE5BGL1E.json",
+      "after_sha256": "805ce4b9acd808ef7f147783dc0a72326660dd7601b74956a3810ca4e86e3e6a"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE6BGL3E.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE6BGL3E.json",
+      "after_sha256": "f7df26f53f6c6a131cc3404692ec2246370bf6b0285b0343bcd06a74a7387529"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE4BGE-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE4BGE-closed.glb",
+      "after_sha256": "1b4c06f71d9cf36a255437a25af38c87522faa57fec4720808837627883513fd"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE4BGE-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE4BGE-interactive.glb",
+      "after_sha256": "7f04f322a25021021ca7a0134faaeeb60100293d444c850227b126d35274538a"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE4BGE-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE4BGE-open.glb",
+      "after_sha256": "677601e4bd3b96727f4200a693dce4a55e49dcb165feebc4e626d779671ce7b0"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE4BGE.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE4BGE.json",
+      "after_sha256": "f5431fc1b0aaae64161b17e9526b7e502962742b5cfc0ce7c5341cbd3a33f65a"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE1BGLE-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE1BGLE-closed.glb",
+      "after_sha256": "47862bd6bfddc354fc3826b5e751c7df851dcd7de040d3cce8922f77b5992eb0"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE1BGLE-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE1BGLE-interactive.glb",
+      "after_sha256": "4385164d97b46cee079a3e34c7589410d44d3c7aeeacf067d8332d6b15dfece1"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE1BGLE-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE1BGLE-open.glb",
+      "after_sha256": "ad049b126913a31be04addb4156c767132946e4dcfebd2d6f6f52fc5c2c6aceb"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE1BGLE.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE1BGLE.json",
+      "after_sha256": "87f3e3abf232ac9c144e792bc271d8a0b2329e1b3681534a35d5d39c173e7799"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE5BGL2E.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE5BGL2E.json",
+      "after_sha256": "5e5b1c46c00c299e850069191db5e2159f87ccd036001f9b1129a5462530d258"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DEE6EWE-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DEE6EWE-closed.glb",
+      "after_sha256": "ef708357087ba0cd02a8795070b6b47ca941f4b16f62f71c583c7f11bcf24f0e"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DEE6EWE-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DEE6EWE-interactive.glb",
+      "after_sha256": "1ed5e4ab5bbb5bd2876047ac2c56c4ee1ea9cd618248de60c7ae085d89f87d8c"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DEE6EWE-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DEE6EWE-open.glb",
+      "after_sha256": "46b9a4b8b67b871e8f08155009e011f622a9ba70a481523e3f550241af17e35b"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DEE6EWE.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DEE6EWE.json",
+      "after_sha256": "56cc546b29a53bb7e5d320971bcaeb603f96598070bd75a43cd9e8c02d2b66cf"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE5MBL2E.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE5MBL2E.json",
+      "after_sha256": "757b08c98f1534ed772d4f6371e79e385c273c452072d1b3d4c8e4d02adca6ff"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUB61TBE.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUB61TBE.json",
+      "after_sha256": "f69ef4f4088ba2fad2e254e43496bd8d06cecde105b0e36c5578f17e1fae03d7"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6GLE-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6GLE-closed.glb",
+      "after_sha256": "b8c1e0c13b440b8868ed1137e76df54ce9e008bf07fe88d92a490e27ce58005e"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6GLE-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6GLE-interactive.glb",
+      "after_sha256": "3ddfb9f6c4792521778870d610331d15a5804690a31cfc12dfa3687266693b58"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6GLE-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6GLE-open.glb",
+      "after_sha256": "ed18dd2e8fd2e0bd4b8e0a39b811c28ca8bc2d032189a02429a7ba3d98dd36a6"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE6GLE.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE6GLE.json",
+      "after_sha256": "158754d540c2d506b1b965315353a790f397f44b3975af4bdc6b76763e929212"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE5BGHE.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE5BGHE.json",
+      "after_sha256": "c1b5a5fce7ef07f1d223397ab268632cd5309069abdb85d9ad1a2b4b3ffeda6f"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE5BGE.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE5BGE.json",
+      "after_sha256": "bb0613948f4a449c3e976c07fd9a23c669251243f1274b670b752fa05682d16a"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE6BGLE.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE6BGLE.json",
+      "after_sha256": "c8f332dcd391bc66073e7fa1ec9b0d39fb30a6b152e635551fd7f034675bba3f"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE6GLHE.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE6GLHE.json",
+      "after_sha256": "28ccf00030b88060734f6db90400887c0e7ac60b64863bcab6e7dfa431d9c556"
+    },
+    {
+      "path": "dist/catalog/lg/dishwashers/DUE6PFL3E.json",
+      "before_sha256": null,
+      "backup": "dist__catalog__lg__dishwashers__DUE6PFL3E.json",
+      "after_sha256": "fd44f9168bde43d6a1abb476b45457bd53125db43ebc226cdca9a68f35355349"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGL3E-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGL3E-closed.glb",
+      "after_sha256": "914d18c97b0308316fdb4a319f436721fc99cb0d7f76e6e59b66bae7662f2081"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGL3E-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGL3E-interactive.glb",
+      "after_sha256": "b0122af643f6f6a7cdd4e54002ee69cbf315d545192b1dc053e33613cb73da13"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGL3E-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGL3E-open.glb",
+      "after_sha256": "a7f8065f6db0cdf6610f7533a94dab423a4dfe62a2d189eaf71f83bab827c3c2"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5BGL2E-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5BGL2E-closed.glb",
+      "after_sha256": "11bebb0231cb229d913edacc2415b75803c6827626de975c9069f329829bde98"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5BGL2E-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5BGL2E-interactive.glb",
+      "after_sha256": "c5a22d06b3b298ec3c67a9126047971ab3d260b31c5b3a626febb066fb53d4b8"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5BGL2E-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5BGL2E-open.glb",
+      "after_sha256": "23207ddc8bd11f0e136db093901c2a79215cb629ddd2126448e19891c33db705"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5MBL2E-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5MBL2E-closed.glb",
+      "after_sha256": "7cd75d9642307a9f1c98102abe63107623a0bbe4538554aa9d49b04944283d3c"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5MBL2E-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5MBL2E-interactive.glb",
+      "after_sha256": "a03855a7b9f29b7fee197db1ca08ab7b6977d1537bb87f7eb546e5d70c0cf176"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5MBL2E-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5MBL2E-open.glb",
+      "after_sha256": "5d0a79cdb7ddb8cc80dbd56b1021e4a4eb7a9ba111a9c01f290984b99e6414bb"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6PFL3E-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6PFL3E-closed.glb",
+      "after_sha256": "3851dcfcfdcf41d005a96ab602f884578317758c9a64646379578e5d189c38af"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6PFL3E-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6PFL3E-interactive.glb",
+      "after_sha256": "dec6e5510f348ebf198651a8aa75b099820e5780a56d741e7a6aab7cd7b1f4f0"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6PFL3E-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6PFL3E-open.glb",
+      "after_sha256": "58706c0283347569ecee17246541b9f8d5062924ede8a7ae6aad412a09c8b8a4"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUB61TBE-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUB61TBE-closed.glb",
+      "after_sha256": "1b3e2579264c51c425c69d77f73fde8e3ba57eda1aa99f83848d006e47edfecc"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUB61TBE-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUB61TBE-interactive.glb",
+      "after_sha256": "bae0af6e4674faa28c521700230ea5c519b02aa3de6dfc69f4fdf42b9871c678"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUB61TBE-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUB61TBE-open.glb",
+      "after_sha256": "a9db321691ff3e34c1851f3f6da71ac1407ab1056401966055536a39516c374c"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5BGHE-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5BGHE-closed.glb",
+      "after_sha256": "5738c7be6f9f107427b44630ef8d97d3ef9aae4d7c4af58c954210d273aa7db9"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5BGHE-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5BGHE-interactive.glb",
+      "after_sha256": "ff6b913ad532a0e112ef10176d50a11483e8269795145eab3f210be88476996e"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5BGHE-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5BGHE-open.glb",
+      "after_sha256": "8f4b70c6efbacff5cd56c6389718ebb5672c9754811b9977ecbe3e77d23e792c"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5BGE-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5BGE-closed.glb",
+      "after_sha256": "042c2942c5b983529f2517794e27880dc013ed18ed39d31887287dcb14bbbb67"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5BGE-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5BGE-interactive.glb",
+      "after_sha256": "2415f96f6b3a72691eac8431da80e2a6584ff0e95dfb5f1a22d5962f5b4cb978"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE5BGE-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE5BGE-open.glb",
+      "after_sha256": "249308802d2daac705fc8d5f45de76ac43d2c605b5236d5e9a5aa80a25236af6"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGLE-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGLE-closed.glb",
+      "after_sha256": "439f1321a5b9264af1c293fb112d7967038d741ea703500a108910c8e0566bbd"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGLE-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGLE-interactive.glb",
+      "after_sha256": "33fd3eb07dd917b0a241f90a72de6f68447e6d3cf87ba5c72a79e43bc0c17c7b"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6BGLE-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6BGLE-open.glb",
+      "after_sha256": "71149dd8fe1d422bce5615bc4352e422d75d8a8b52b0395e841d1657c76fa6ba"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6GLHE-closed.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6GLHE-closed.glb",
+      "after_sha256": "b0b99c1f31af2cd34598ace90767eecc8c264f251b68981cfdb218fc6cd80f6d"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6GLHE-interactive.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6GLHE-interactive.glb",
+      "after_sha256": "6f98fe3f15ac0193604cdbfa1133e23ef006434f5766f02cb753932d5432abcb"
+    },
+    {
+      "path": "dist/models/products/lg-dishwashers/DUE6GLHE-open.glb",
+      "before_sha256": null,
+      "backup": "dist__models__products__lg-dishwashers__DUE6GLHE-open.glb",
+      "after_sha256": "b62a3bd726fe08718de41bce958bfe43c29a7c71041a780444f4dff10a5e7429"
+    },
+    {
+      "path": "tools/dishwasher_toe.py",
+      "before_sha256": null,
+      "backup": "tools__dishwasher_toe.py",
+      "after_sha256": "c1b69230d753c58cd7afdb9cd2219701feac5d07a88d65abaf9a1a2e47e901bd"
+    },
+    {
+      "path": "tools/dishwasher_site_rules.py",
+      "before_sha256": null,
+      "backup": "tools__dishwasher_site_rules.py",
+      "after_sha256": "107d8aac83a3151edb91bb4c5c283ddf68e782b90f4bfcea1a2038223d131182"
+    },
+    {
+      "path": "tools/dishwasher_rules.json",
+      "before_sha256": null,
+      "backup": "tools__dishwasher_rules.json",
+      "after_sha256": "90dae0e9480648ddfd6e38819ce40d06d4f89367134369c053e817ff78f51460"
+    },
+    {
+      "path": "dist/js/dishwasher-site-controls.js",
+      "before_sha256": null,
+      "backup": "dist__js__dishwasher-site-controls.js",
+      "after_sha256": "c88fa072b119ef51a550761d51c9e60fc943581a2e45f15001185490b28cbab8"
+    }
+  ],
+  "index_before": {
+    "DUE4BGL1E": null,
+    "DUE1BGL1E": null,
+    "DUE6BGE": {
+      "file": "DUE6BGE.glb",
+      "catalog": "catalog/lg/DUE6BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z"
+    },
+    "DUE6BGL2E": null,
+    "DUE6EWL2E": null,
+    "DEE6BGE": null,
+    "DUE6BGL1E": null,
+    "DUE5BGL1E": null,
+    "DUE6BGL3E": null,
+    "DUE4BGE": null,
+    "DUE1BGLE": null,
+    "DUE5BGL2E": null,
+    "DEE6EWE": null,
+    "DUE5MBL2E": null,
+    "DUB61TBE": null,
+    "DUE6GLE": null,
+    "DUE5BGHE": null,
+    "DUE5BGE": null,
+    "DUE6BGLE": null,
+    "DUE6GLHE": null,
+    "DUE6PFL3E": null
+  },
+  "index_delta": {
+    "DUE4BGL1E": {
+      "file": "lg-dishwashers/DUE4BGL1E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE4BGL1E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-01",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.1,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE1BGL1E": {
+      "file": "lg-dishwashers/DUE1BGL1E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE1BGL1E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-02",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.1,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGE": {
+      "file": "lg-dishwashers/DUE6BGE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-03",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGL2E": {
+      "file": "lg-dishwashers/DUE6BGL2E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGL2E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-04",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6EWL2E": {
+      "file": "lg-dishwashers/DUE6EWL2E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6EWL2E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-04",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DEE6BGE": {
+      "file": "lg-dishwashers/DEE6BGE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DEE6BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-05",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.07,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGL1E": {
+      "file": "lg-dishwashers/DUE6BGL1E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGL1E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-06",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5BGL1E": {
+      "file": "lg-dishwashers/DUE5BGL1E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5BGL1E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-07",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGL3E": {
+      "file": "lg-dishwashers/DUE6BGL3E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGL3E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-08",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE4BGE": {
+      "file": "lg-dishwashers/DUE4BGE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE4BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-01",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.1,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE1BGLE": {
+      "file": "lg-dishwashers/DUE1BGLE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE1BGLE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-02",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.1,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5BGL2E": {
+      "file": "lg-dishwashers/DUE5BGL2E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5BGL2E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-09",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DEE6EWE": {
+      "file": "lg-dishwashers/DEE6EWE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DEE6EWE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-05",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.07,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5MBL2E": {
+      "file": "lg-dishwashers/DUE5MBL2E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5MBL2E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-09",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUB61TBE": {
+      "file": "lg-dishwashers/DUB61TBE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUB61TBE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-10",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6GLE": {
+      "file": "lg-dishwashers/DUE6GLE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6GLE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-03",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5BGHE": {
+      "file": "lg-dishwashers/DUE5BGHE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5BGHE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-11",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5BGE": {
+      "file": "lg-dishwashers/DUE5BGE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-12",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGLE": {
+      "file": "lg-dishwashers/DUE6BGLE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGLE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-13",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6GLHE": {
+      "file": "lg-dishwashers/DUE6GLHE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6GLHE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-14",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6PFL3E": {
+      "file": "lg-dishwashers/DUE6PFL3E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6PFL3E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-08",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    }
+  },
+  "unrelated_catalog_keys_preserved": true,
+  "upstream_untouched": true
+}

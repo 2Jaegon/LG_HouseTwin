@@ -1,0 +1,18 @@
+{
+  "revision": "installation-r4",
+  "base_commit": "05515f9bc6b10fd7687ad8c9b66821285520cf40",
+  "requires_r2_web_then_r3_web": true,
+  "delta_only": true,
+  "new_editable_source_archive_required": false,
+  "original_r2_r3_archives_overwritten": false,
+  "archives": [
+    {
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-laundry-installation-r4-20261204\\HouseTwin-LG-laundry-installation-web-delta-r4-20261204.zip",
+      "bytes": 1734244,
+      "sha256": "59a9250b694b3d3ad6ff109acb466c1906b62ec1776d9401fe89b1fd4414d0e9",
+      "file_count": 35,
+      "zip_crc_verified": true,
+      "all_manifest_hashes_verified": true
+    }
+  ]
+}

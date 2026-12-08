@@ -1,0 +1,2162 @@
+{
+  "WL2521WDUR": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit review of all final12 GLB-reimport views (11 unique renders plus one documented identical-camera alias), exact-SKU official front/threequarter/side/open/control comparisons and real editor door receipts. Fixed historical R1/R2 qualitative weights/counts; either-door shortfall gets lower grade. Not manufacturer approval or a physical accuracy percentage.",
+    "reviewed_asset_sha256": {
+      "closed": "45c0a58790c4b7bc43f6b39119df687e61fb8ece5cbae0e6147ec76102bd0865",
+      "interactive": "99b8240699157bf6c3f367c5319d4271fe3f03a62c0ce43f096f1472f5d57b17",
+      "open": "9aa9965f160f052d85c6a80ee159453b4d59adc7ebd92bbca5ce2b2258eb8c58"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "df0263d970abc1777249be2dae298d17347ac8247c6db3438ca20d07b92942f1",
+      "closed-threequarter.png": "c097704cd13b299f69031f3abc26c9c033325c9f4bf941b985a6d022e76e61f2",
+      "closed-side.png": "07f7399ddf7337c739af1faee8c112d863bd0c7132df337262f5ac75c370e02e",
+      "mid-threequarter.png": "587837a6c053b2088534a7f2e27f09b5fea29503dffa22bd06159d6dd06ebc0b",
+      "open-front.png": "c174e3ff40f9844fdc6aa3b7ec075efdbbd3e84365bc14040476184cf95d1798",
+      "open-threequarter.png": "1f081f4d6842da413eebbce7393b675217a3f719906484ccc22c1e2cfa2f0f50",
+      "control-detail.png": "fe247a2441bea0ef54a8e806131549d7b0bece6a3a12f62d10235f9c06f9cee0",
+      "drum-detail.png": "d001b3d16d700f4705078915b05ac297b66c75634736c6f54d2d8ffd86eff5ef",
+      "washer-only-open.png": "ddf9ca4b48484239d4cc9fe8e1791fb51338577e88a0af616fd5702647243647",
+      "dryer-only-open.png": "a68815cfad8ccb96214b7d81ab835b4077c05df0ce3a3c582c3db5b7add89a2a",
+      "washer-drum-detail.png": "d001b3d16d700f4705078915b05ac297b66c75634736c6f54d2d8ffd86eff5ef",
+      "dryer-drum-detail.png": "7436e25f86a3286c9f359d67b160348312885cc6d7d0bb9771a9cb18bba52d0a"
+    },
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 사진01/03/09와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 공식700×1890×830mm와 최종GLB 외곽, 재사용한50 BRep F3D/STEP의 불변해시·재개방 근거를 대조했다. LCD·드럼·서랍 국부형상은 편집 가능한 BLEND 파생이며 새 색상CAD는 없다. 내부1mm 검사는 제조사 공차가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 공식 사진의 두 큰606mm 문·중앙단색 LCD와 오목한 세제함 손잡이 위치를 대조했다. 문 지름·패널 높이·국부 좌표는 사진 추정이다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521WDUR.AKOR: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 사진01/08의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 중앙 표시부 바로 아래 왼쪽 세제함의 오목한 그립·내측 면·절개선을 분리했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521WDUR.AKOR: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 정확 사진12의 단색 LCD·상하 독립 전원/시작·옵션을 종횡비 보존한 내장 사진 텍스처로 반영했다. 기존 원형 표시부를 제거했다. 패널 높이95mm는 사진 추정이며 선택 코스 화면은 정적 시각화다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521WDUR.AKOR: 정확 SKU 사진의 글자·아이콘을 사용하고 자르기·패딩·원본/PNG 해시를 기록했으나 근접 사진의 조명·인쇄 해상도와 화면 밝기 차이가 남아 부분점수다. 컬러 화면의 감마 보정은 실측 광도가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 정확 SKU 정면의 왼쪽 LG 표기를 유지하고 해당 사진에 없는 우측 ThinQ/10년 배지는 추가하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 공식 릴리 화이트 / 릴리 화이트의 세탁부·건조부 색을 별도 재질로 적용했다. #efefed/#efefed는 사진 근사이며 실측 색도 인증이 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521WDUR.AKOR: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 화이트 전면·측판·상판의 낮은 프레스 대비를 유지했다. 실제 프레스 단면/후면 차이는 별도 부분점수다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521WDUR.AKOR: 세탁부의 세 방향 프레스와 금속 허브 링·어두운 중앙 소켓를 구분하고 건조부는 동심원 후면·타공 구역으로 유지했다. 실제 프레스 폭·허브·볼트·타공 분포 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 정확 열림 사진08의 양쪽 회색 라이너·실링 경계·스톱을 분리했다. 기존 계열의 어두운 상부 라이너를 무조건 재사용하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521WDUR.AKOR: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 정확 사진08에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521WDUR.AKOR: 하부115/상부120도와 피벗은 정확 SKU 개방 사진에 기초한 시각화 추정이다. GLTF 클립 끝점과 메타데이터 일치는 검사했으나 실제 최대각·전체 이동 범위·물리적 간섭은 미확인이다. 개방 투영 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521WDUR.AKOR: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521WDUR.AKOR: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+        }
+      ]
+    },
+    "remaining_differences": [
+      "측면 프레스 단면·후면 볼록부·힌지 핀/내측 그립 몰딩은 단순화됨.",
+      "WL 링형 허브와 WA 평면 덮개는 구분했으나 드럼 성형 폭·체결부·타공 분포가 근사임.",
+      "유리 착색·반사 대비와 사진 기반 정적 LCD의 조명·미세 인쇄가 공식 촬영과 다름.",
+      "문 피벗·최대각·손잡이 돌출·실제 전체 이동 범위는 미확인. 공식 개방 깊이1410mm로 추론하지 않음."
+    ],
+    "exact_photo_layout": {
+      "front": 1,
+      "threequarter": 3,
+      "open": 8,
+      "side": 9,
+      "control": 12
+    }
+  },
+  "WL2521EGZUR": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit review of all final12 GLB-reimport views (11 unique renders plus one documented identical-camera alias), exact-SKU official front/threequarter/side/open/control comparisons and real editor door receipts. Fixed historical R1/R2 qualitative weights/counts; either-door shortfall gets lower grade. Not manufacturer approval or a physical accuracy percentage.",
+    "reviewed_asset_sha256": {
+      "closed": "1fb2d152ba476be1636ed704a526987d66cfd7d749524cf2d8faf46e5495c739",
+      "interactive": "664431ddf6d40eeec160a0c103950e3702e9b64fd327b5162a23f12bc5a3ef7f",
+      "open": "5b1d6bf1894262bcfcae9f9f3d925be84d43896f814d25b4dc339e41fd91d987"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "6dc80393aae8fb51dcb2a1ca22d65fcc943999c0530d078f600f47457bb6ebb7",
+      "closed-threequarter.png": "1ccb76951226405d1a606af5817acfd27cb95484e26ea5604732e43b391cbac8",
+      "closed-side.png": "4549f5638d51cd6268ebc1cc62f95ba5b1f7340cbdfd2e0af001686c9cc3a237",
+      "mid-threequarter.png": "1ca42cd8c10d209a086ed12578df146aad5431bc6501bcbbd5cce6bb0dbc7a6b",
+      "open-front.png": "7b08a386105c3a282a7c8b829b9412c33e20bd4e6b8a1088a1899a73c6047cd3",
+      "open-threequarter.png": "87e302b4769f9c1578422c5cac3803da438363a2c3904be1fd1738dff900c9dd",
+      "control-detail.png": "90656438a020912e509ec5833ae94d1bbdf174160e4497345499518c62139511",
+      "drum-detail.png": "c04debcaa0d453a55fecf0817267920423d4b253e4c1907f672811460a17cb2a",
+      "washer-only-open.png": "f49e8c0abb1867c847b29798c82274d58fbf043436341abb808272e46f98dbaa",
+      "dryer-only-open.png": "ffb5535010f05111e0d767fc9a1ea74f303606d4841248f3b8a7a9ac00f09314",
+      "washer-drum-detail.png": "c04debcaa0d453a55fecf0817267920423d4b253e4c1907f672811460a17cb2a",
+      "dryer-drum-detail.png": "df05639802f5fa54e0c4a9bd86cd2b20701a9a2b33a16787f3494b3fe7e2ca3e"
+    },
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 사진01/03/09와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 공식700×1890×830mm와 최종GLB 외곽, 재사용한50 BRep F3D/STEP의 불변해시·재개방 근거를 대조했다. LCD·드럼·서랍 국부형상은 편집 가능한 BLEND 파생이며 새 색상CAD는 없다. 내부1mm 검사는 제조사 공차가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 공식 사진의 두 큰606mm 문·중앙단색 LCD와 오목한 세제함 손잡이 위치를 대조했다. 문 지름·패널 높이·국부 좌표는 사진 추정이다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGZUR.AKOR: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 사진01/08의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 중앙 표시부 바로 아래 왼쪽 세제함의 오목한 그립·내측 면·절개선을 분리했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGZUR.AKOR: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 정확 사진12의 단색 LCD·상하 독립 전원/시작·옵션을 종횡비 보존한 내장 사진 텍스처로 반영했다. 기존 원형 표시부를 제거했다. 패널 높이95mm는 사진 추정이며 선택 코스 화면은 정적 시각화다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGZUR.AKOR: 정확 SKU 사진의 글자·아이콘을 사용하고 자르기·패딩·원본/PNG 해시를 기록했으나 근접 사진의 조명·인쇄 해상도와 화면 밝기 차이가 남아 부분점수다. 컬러 화면의 감마 보정은 실측 광도가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 정확 SKU 정면의 왼쪽 LG 표기를 유지하고 해당 사진에 없는 우측 ThinQ/10년 배지는 추가하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 공식 네이처 베이지 / 네이처 그린의 세탁부·건조부 색을 별도 재질로 적용했다. #ece8dc/#202e29는 사진 근사이며 실측 색도 인증이 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGZUR.AKOR: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 전면 상하 도장과 어두운 측판·상판을 독립 재질로 유지했다. 실제 프레스 단면/후면 차이는 별도 부분점수다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGZUR.AKOR: 세탁부의 세 방향 프레스와 금속 허브 링·어두운 중앙 소켓를 구분하고 건조부는 동심원 후면·타공 구역으로 유지했다. 실제 프레스 폭·허브·볼트·타공 분포 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 정확 열림 사진08의 양쪽 회색 라이너·실링 경계·스톱을 분리했다. 기존 계열의 어두운 상부 라이너를 무조건 재사용하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGZUR.AKOR: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 정확 사진08에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGZUR.AKOR: 하부115/상부120도와 피벗은 정확 SKU 개방 사진에 기초한 시각화 추정이다. GLTF 클립 끝점과 메타데이터 일치는 검사했으나 실제 최대각·전체 이동 범위·물리적 간섭은 미확인이다. 개방 투영 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGZUR.AKOR: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGZUR.AKOR: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+        }
+      ]
+    },
+    "remaining_differences": [
+      "측면 프레스 단면·후면 볼록부·힌지 핀/내측 그립 몰딩은 단순화됨.",
+      "WL 링형 허브와 WA 평면 덮개는 구분했으나 드럼 성형 폭·체결부·타공 분포가 근사임.",
+      "유리 착색·반사 대비와 사진 기반 정적 LCD의 조명·미세 인쇄가 공식 촬영과 다름.",
+      "문 피벗·최대각·손잡이 돌출·실제 전체 이동 범위는 미확인. 공식 개방 깊이1410mm로 추론하지 않음."
+    ],
+    "exact_photo_layout": {
+      "front": 1,
+      "threequarter": 3,
+      "open": 8,
+      "side": 9,
+      "control": 12
+    }
+  },
+  "WL2522EGZUR": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit review of all final12 GLB-reimport views (11 unique renders plus one documented identical-camera alias), exact-SKU official front/threequarter/side/open/control comparisons and real editor door receipts. Fixed historical R1/R2 qualitative weights/counts; either-door shortfall gets lower grade. Not manufacturer approval or a physical accuracy percentage.",
+    "reviewed_asset_sha256": {
+      "closed": "a15e232d5c8798725c72cd26f103c1a04e0c8496ee434882757ca3c8ed5c32a8",
+      "interactive": "c05ee57295a11b2e4f55b8b240931c0098f95630e8115e8343ae981f99731a1b",
+      "open": "0f22db799c68e61c6f92b22a4e4b48dc3814c91fa474ad24f370a0ce55dc221e"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "daffec3f6c96622d31c0f6f655a4f5b2c438357607a3690050393fe9521ecc03",
+      "closed-threequarter.png": "dc03545fefed1f029ade142f26b2654d1dc3321d89edf2cbe3f4b8e62b6e7526",
+      "closed-side.png": "324b82797f7ef606061027a9452dd564f2220da6e33876cbda6e6fa96b807611",
+      "mid-threequarter.png": "5d36eec4c0e46136e53d4d2f6b2d7fd60417aeaa437d4e18191bab2e1eaff168",
+      "open-front.png": "28f6e3f7fdbbf834d7f902a6cdda1600d1717872510d84714a54010f3bb3cc81",
+      "open-threequarter.png": "f05219aa1cd852bc98d7a180b938aa86387784f24180d763737aa882f4af3384",
+      "control-detail.png": "5a281538851418ca8e17a37af16687cb9bbe42835aae1f1699c442492da798a6",
+      "drum-detail.png": "484e265a66877537fa5f32fd74b53ef900a8910cc600c99906910ddec3009e52",
+      "washer-only-open.png": "60e28709ab635a0dd8800b53b6000bdf803b9640eee862a854da715d3db234f6",
+      "dryer-only-open.png": "0773f408261789bf6697ea62bcbea21931846e90e44ec1bd6e70c0baa32f6684",
+      "washer-drum-detail.png": "484e265a66877537fa5f32fd74b53ef900a8910cc600c99906910ddec3009e52",
+      "dryer-drum-detail.png": "4d064f089573dd163ddf44a66428f67def32021f42300a732201714acdfc1526"
+    },
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 사진01/03/09와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 공식700×1890×830mm와 최종GLB 외곽, 재사용한50 BRep F3D/STEP의 불변해시·재개방 근거를 대조했다. LCD·드럼·서랍 국부형상은 편집 가능한 BLEND 파생이며 새 색상CAD는 없다. 내부1mm 검사는 제조사 공차가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 공식 사진의 두 큰606mm 문·중앙단색 LCD와 오목한 세제함 손잡이 위치를 대조했다. 문 지름·패널 높이·국부 좌표는 사진 추정이다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2522EGZUR.AKOR: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 사진01/08의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 중앙 표시부 바로 아래 왼쪽 세제함의 오목한 그립·내측 면·절개선을 분리했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2522EGZUR.AKOR: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 정확 사진12의 단색 LCD·상하 독립 전원/시작·옵션을 종횡비 보존한 내장 사진 텍스처로 반영했다. 기존 원형 표시부를 제거했다. 패널 높이95mm는 사진 추정이며 선택 코스 화면은 정적 시각화다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2522EGZUR.AKOR: 정확 SKU 사진의 글자·아이콘을 사용하고 자르기·패딩·원본/PNG 해시를 기록했으나 근접 사진의 조명·인쇄 해상도와 화면 밝기 차이가 남아 부분점수다. 컬러 화면의 감마 보정은 실측 광도가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 정확 SKU 정면의 왼쪽 LG 표기를 유지하고 해당 사진에 없는 우측 ThinQ/10년 배지는 추가하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 공식 네이처 베이지 / 네이처 그린의 세탁부·건조부 색을 별도 재질로 적용했다. #ece8dc/#202e29는 사진 근사이며 실측 색도 인증이 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2522EGZUR.AKOR: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 전면 상하 도장과 어두운 측판·상판을 독립 재질로 유지했다. 실제 프레스 단면/후면 차이는 별도 부분점수다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2522EGZUR.AKOR: 세탁부의 세 방향 프레스와 금속 허브 링·어두운 중앙 소켓를 구분하고 건조부는 동심원 후면·타공 구역으로 유지했다. 실제 프레스 폭·허브·볼트·타공 분포 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 정확 열림 사진08의 양쪽 회색 라이너·실링 경계·스톱을 분리했다. 기존 계열의 어두운 상부 라이너를 무조건 재사용하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2522EGZUR.AKOR: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 정확 사진08에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2522EGZUR.AKOR: 하부115/상부120도와 피벗은 정확 SKU 개방 사진에 기초한 시각화 추정이다. GLTF 클립 끝점과 메타데이터 일치는 검사했으나 실제 최대각·전체 이동 범위·물리적 간섭은 미확인이다. 개방 투영 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2522EGZUR.AKOR: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2522EGZUR.AKOR: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+        }
+      ]
+    },
+    "remaining_differences": [
+      "측면 프레스 단면·후면 볼록부·힌지 핀/내측 그립 몰딩은 단순화됨.",
+      "WL 링형 허브와 WA 평면 덮개는 구분했으나 드럼 성형 폭·체결부·타공 분포가 근사임.",
+      "유리 착색·반사 대비와 사진 기반 정적 LCD의 조명·미세 인쇄가 공식 촬영과 다름.",
+      "문 피벗·최대각·손잡이 돌출·실제 전체 이동 범위는 미확인. 공식 개방 깊이1410mm로 추론하지 않음."
+    ],
+    "exact_photo_layout": {
+      "front": 1,
+      "threequarter": 3,
+      "open": 8,
+      "side": 9,
+      "control": 12
+    }
+  },
+  "WA2323EGZNR": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit review of all final12 GLB-reimport views (11 unique renders plus one documented identical-camera alias), exact-SKU official front/threequarter/side/open/control comparisons and real editor door receipts. Fixed historical R1/R2 qualitative weights/counts; either-door shortfall gets lower grade. Not manufacturer approval or a physical accuracy percentage.",
+    "reviewed_asset_sha256": {
+      "closed": "f0cd216304d3d4faea62fe7aa2639d19b2ed34142805e2e12b691084aaf74aed",
+      "interactive": "3fee4eec241ef25aaeb470356a93d62c3aa08d1f27595640fa90b17872b7f004",
+      "open": "f2be6a1b69c4ceb19e051520e1eef8989e51c28a848d54d3bf4890cef4c2ab6a"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "9cc09743f6906f3405fe7299ee87fc537dd787901cd4b19789dccc9ba6105cf3",
+      "closed-threequarter.png": "c021d9774e8f7e27a475c24f1b8db626aaf8dfcac909f5952f80f17e278dafb1",
+      "closed-side.png": "d6739f176a2d4110e81cba7df5b502022422c9f41c076938225388f82c1bdc58",
+      "mid-threequarter.png": "f5f9b56bdf41cc7f47002d7dbe765ee34776612b5529ffc64d7164c05c2b1e85",
+      "open-front.png": "da30936cee29ab7f103c00a114ee814adaafeaed0f993ad768b7c0b8b1ab861b",
+      "open-threequarter.png": "6b657b699f8ea15009de5c3c2ad589b0a429606ed9db1510d009c39c59c84fb2",
+      "control-detail.png": "f5e14e198a4e6ad9672509e50149ea98c41c97a088915ef410c64c34ba0425bc",
+      "drum-detail.png": "f3379803ad280dc8d3e9ca5d18a8e51fff7ed171e4821bedce7c7de2d8bdcd4b",
+      "washer-only-open.png": "107a3435ee10d34c49852b827b426ab72c4c8787d55180626f80e0ec42fb46b8",
+      "dryer-only-open.png": "99a0918243adcd481fedaebd1379eeadc6e0b2db87ecc6602511ad0641c155c3",
+      "washer-drum-detail.png": "f3379803ad280dc8d3e9ca5d18a8e51fff7ed171e4821bedce7c7de2d8bdcd4b",
+      "dryer-drum-detail.png": "fb7cf96c37dbc07bf124da1d9891ea46bbac9b388b25f25fabc0113b5d671828"
+    },
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 사진01/03/09와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 공식700×1890×830mm와 최종GLB 외곽, 재사용한50 BRep F3D/STEP의 불변해시·재개방 근거를 대조했다. LCD·드럼·서랍 국부형상은 편집 가능한 BLEND 파생이며 새 색상CAD는 없다. 내부1mm 검사는 제조사 공차가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 공식 사진의 두 큰606mm 문·중앙컬러 LCD와 오목한 세제함 손잡이 위치를 대조했다. 문 지름·패널 높이·국부 좌표는 사진 추정이다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2323EGZNR.AKOR: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 사진01/08의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 중앙 표시부 바로 아래 왼쪽 세제함의 오목한 그립·내측 면·절개선을 분리했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2323EGZNR.AKOR: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 정확 사진11의 컬러 LCD·상하 독립 전원/시작·옵션을 종횡비 보존한 내장 사진 텍스처로 반영했다. 기존 원형 표시부를 제거했다. 패널 높이95mm는 사진 추정이며 선택 코스 화면은 정적 시각화다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2323EGZNR.AKOR: 정확 SKU 사진의 글자·아이콘을 사용하고 자르기·패딩·원본/PNG 해시를 기록했으나 근접 사진의 조명·인쇄 해상도와 화면 밝기 차이가 남아 부분점수다. 컬러 화면의 감마 보정은 실측 광도가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 정확 SKU 정면의 왼쪽 LG 표기를 유지하고 해당 사진에 없는 우측 ThinQ/10년 배지는 추가하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 공식 네이처 베이지 / 네이처 그린의 세탁부·건조부 색을 별도 재질로 적용했다. #ece8dc/#202e29는 사진 근사이며 실측 색도 인증이 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2323EGZNR.AKOR: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 전면 상하 도장과 어두운 측판·상판을 독립 재질로 유지했다. 실제 프레스 단면/후면 차이는 별도 부분점수다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2323EGZNR.AKOR: 세탁부의 세 방향 프레스와 더 평평한 회색 중앙 덮개를 구분하고 건조부는 동심원 후면·타공 구역으로 유지했다. 실제 프레스 폭·허브·볼트·타공 분포 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 정확 열림 사진08의 양쪽 회색 라이너·실링 경계·스톱을 분리했다. 기존 계열의 어두운 상부 라이너를 무조건 재사용하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2323EGZNR.AKOR: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 정확 사진08에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2323EGZNR.AKOR: 하부120/상부120도와 피벗은 정확 SKU 개방 사진에 기초한 시각화 추정이다. GLTF 클립 끝점과 메타데이터 일치는 검사했으나 실제 최대각·전체 이동 범위·물리적 간섭은 미확인이다. 개방 투영 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2323EGZNR.AKOR: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2323EGZNR.AKOR: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+        }
+      ]
+    },
+    "remaining_differences": [
+      "측면 프레스 단면·후면 볼록부·힌지 핀/내측 그립 몰딩은 단순화됨.",
+      "WL 링형 허브와 WA 평면 덮개는 구분했으나 드럼 성형 폭·체결부·타공 분포가 근사임.",
+      "유리 착색·반사 대비와 사진 기반 정적 LCD의 조명·미세 인쇄가 공식 촬영과 다름.",
+      "문 피벗·최대각·손잡이 돌출·실제 전체 이동 범위는 미확인. 공식 개방 깊이1410mm로 추론하지 않음."
+    ],
+    "exact_photo_layout": {
+      "front": 1,
+      "threequarter": 3,
+      "open": 8,
+      "side": 9,
+      "control": 11
+    }
+  },
+  "WL2521EGNR": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit review of all final12 GLB-reimport views (11 unique renders plus one documented identical-camera alias), exact-SKU official front/threequarter/side/open/control comparisons and real editor door receipts. Fixed historical R1/R2 qualitative weights/counts; either-door shortfall gets lower grade. Not manufacturer approval or a physical accuracy percentage.",
+    "reviewed_asset_sha256": {
+      "closed": "fa04e8e3071c53eb3b4c4b7ab457f70c828a09bacf3006d44503f6a3531e8ea2",
+      "interactive": "a4fadb8adb934585a81c17b1df7bd04b48c20f50bd4cc5c094e05b2c67b81ea0",
+      "open": "985ab4607f858358b92c266a76b9e852e2f551b20cdfd6235f0b140aebfdee34"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "f08a70d0799b0108ce5e8647fed9471d6377a6a0d4e3fc5587dcda0b7f0d0f9d",
+      "closed-threequarter.png": "5950162670cefdc95d2da8f995b357a0a25ac18f834f50a99cc4a14ab711739b",
+      "closed-side.png": "07f8be6025ac46097a4f1de29fefe8938295a969e0215e3dd7eafd092c4f1eb9",
+      "mid-threequarter.png": "48c217a01980f45c12a14813aea137b1a76fe675fea46471eb50c59850549ea1",
+      "open-front.png": "cfff2f7b57e4409edad9ee0b74ef666a5ab4c449d86cb408d1206e3f66bcf154",
+      "open-threequarter.png": "875e401019613b2ef1be2024a3d2be562125e67f08e9fe221405b6666f05b310",
+      "control-detail.png": "cc829daeb7d2b67d42755c007026ba40a56ebd609108a562e7b181ef70e14c66",
+      "drum-detail.png": "ba8477638d67fde7bd48846644b506a9c05b3ecff4e42aabb1bbf061507c532a",
+      "washer-only-open.png": "e151016b0af186cd9cea1cd4d3ec7ddecdfce23173786b448e3a9a3a3f8f4af9",
+      "dryer-only-open.png": "3a8105b281965ddd698fc07a359fed9be50bf5849ca60fdda3a53c05eef71be4",
+      "washer-drum-detail.png": "ba8477638d67fde7bd48846644b506a9c05b3ecff4e42aabb1bbf061507c532a",
+      "dryer-drum-detail.png": "c647580abbc9b7c3c8efb587378928b4ab94ba894fc213749e0e3bee4f97ca0e"
+    },
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 사진01/02/08와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 공식700×1890×830mm와 최종GLB 외곽, 재사용한50 BRep F3D/STEP의 불변해시·재개방 근거를 대조했다. LCD·드럼·서랍 국부형상은 편집 가능한 BLEND 파생이며 새 색상CAD는 없다. 내부1mm 검사는 제조사 공차가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 공식 사진의 두 큰606mm 문·중앙단색 LCD와 오목한 세제함 손잡이 위치를 대조했다. 문 지름·패널 높이·국부 좌표는 사진 추정이다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGNR.AKOR: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 사진01/07의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 중앙 표시부 바로 아래 왼쪽 세제함의 오목한 그립·내측 면·절개선을 분리했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGNR.AKOR: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 정확 사진12의 단색 LCD·상하 독립 전원/시작·옵션을 종횡비 보존한 내장 사진 텍스처로 반영했다. 기존 원형 표시부를 제거했다. 패널 높이95mm는 사진 추정이며 선택 코스 화면은 정적 시각화다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGNR.AKOR: 정확 SKU 사진의 글자·아이콘을 사용하고 자르기·패딩·원본/PNG 해시를 기록했으나 근접 사진의 조명·인쇄 해상도와 화면 밝기 차이가 남아 부분점수다. 컬러 화면의 감마 보정은 실측 광도가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 정확 SKU 정면의 왼쪽 LG 표기를 유지하고 해당 사진에 없는 우측 ThinQ/10년 배지는 추가하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 공식 네이처 베이지 / 네이처 그린의 세탁부·건조부 색을 별도 재질로 적용했다. #ece8dc/#202e29는 사진 근사이며 실측 색도 인증이 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGNR.AKOR: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 전면 상하 도장과 어두운 측판·상판을 독립 재질로 유지했다. 실제 프레스 단면/후면 차이는 별도 부분점수다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGNR.AKOR: 세탁부의 세 방향 프레스와 금속 허브 링·어두운 중앙 소켓를 구분하고 건조부는 동심원 후면·타공 구역으로 유지했다. 실제 프레스 폭·허브·볼트·타공 분포 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 정확 열림 사진07의 양쪽 회색 라이너·실링 경계·스톱을 분리했다. 기존 계열의 어두운 상부 라이너를 무조건 재사용하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGNR.AKOR: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 정확 사진07에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGNR.AKOR: 하부115/상부120도와 피벗은 정확 SKU 개방 사진에 기초한 시각화 추정이다. GLTF 클립 끝점과 메타데이터 일치는 검사했으나 실제 최대각·전체 이동 범위·물리적 간섭은 미확인이다. 개방 투영 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WL2521EGNR.AKOR: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WL2521EGNR.AKOR: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+        }
+      ]
+    },
+    "remaining_differences": [
+      "측면 프레스 단면·후면 볼록부·힌지 핀/내측 그립 몰딩은 단순화됨.",
+      "WL 링형 허브와 WA 평면 덮개는 구분했으나 드럼 성형 폭·체결부·타공 분포가 근사임.",
+      "유리 착색·반사 대비와 사진 기반 정적 LCD의 조명·미세 인쇄가 공식 촬영과 다름.",
+      "문 피벗·최대각·손잡이 돌출·실제 전체 이동 범위는 미확인. 공식 개방 깊이1410mm로 추론하지 않음."
+    ],
+    "exact_photo_layout": {
+      "front": 1,
+      "threequarter": 2,
+      "open": 7,
+      "side": 8,
+      "control": 12
+    }
+  },
+  "WA2525YMP6R": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit review of all final12 GLB-reimport views (11 unique renders plus one documented identical-camera alias), exact-SKU official front/threequarter/side/open/control comparisons and real editor door receipts. Fixed historical R1/R2 qualitative weights/counts; either-door shortfall gets lower grade. Not manufacturer approval or a physical accuracy percentage.",
+    "reviewed_asset_sha256": {
+      "closed": "f013cb26658dc2ae7c5c760b3aedc70fbbb7b0fdc093de591671d79d70f81035",
+      "interactive": "ff23520f1fc55a563032385eb0cde978e06cec4233ca762f9e615b632e07f30f",
+      "open": "d904662416de2bb7dcb549c82b69eb188149eb990967699074f56fae3872e867"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "630fe1d231052d5a39d486956335fd684334ea247d2c9e469ec1bbac012bcbc1",
+      "closed-threequarter.png": "c7709c1de2c9a7c548c3549f22419192998f06d28ed70d247dbd804115f90838",
+      "closed-side.png": "c7d8a2658283ca70700070fc696efde488065caed2ab9f87f35b5046d1efd453",
+      "mid-threequarter.png": "e0204f65bb44384f59019956bf74f9106966b3fff18307abcad8ae5213ac3df6",
+      "open-front.png": "577e4007bb367f797e88263f6e037d0e8a488f40c44c47462c08aaa5b003a198",
+      "open-threequarter.png": "0a94b49c9c643674e080fb65b4c379bb401096c116061ada9dc689228261859f",
+      "control-detail.png": "95214ee2950aaade8b67d9d6efb4bada3c02ed73d7ec144af67e335cc092c8a4",
+      "drum-detail.png": "5edd2bf87359bbc09c5aac2a0bcc1867ab2cca1103f61269125f76ef2199072b",
+      "washer-only-open.png": "760550c3e98af7e77270f6fc48b22201ba61c876d68088c340fbcf0e3cae99ae",
+      "dryer-only-open.png": "3794c934acabddc0d676a86d8312e3a35463330cb7f3f3dc1231b0e0bd6f4858",
+      "washer-drum-detail.png": "5edd2bf87359bbc09c5aac2a0bcc1867ab2cca1103f61269125f76ef2199072b",
+      "dryer-drum-detail.png": "227466929ae43208e130054f5f4f53ac2419b1c5f6f1b44125bf14ed6b564a9d"
+    },
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 사진01/06/14와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 공식700×1890×830mm와 최종GLB 외곽, 재사용한50 BRep F3D/STEP의 불변해시·재개방 근거를 대조했다. LCD·드럼·서랍 국부형상은 편집 가능한 BLEND 파생이며 새 색상CAD는 없다. 내부1mm 검사는 제조사 공차가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 공식 사진의 두 큰606mm 문·중앙컬러 LCD와 평평한 세제함 위치를 대조했다. 문 지름·패널 높이·국부 좌표는 사진 추정이다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525YMP6R.AKOR: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 사진01/06의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 세제함을195×85mm 사진 추정 평면 도어·둘레 절개선으로 구분하고 기존 오목한 그립을 제거했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525YMP6R.AKOR: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 정확 사진04의 컬러 LCD·상하 독립 전원/시작·옵션을 종횡비 보존한 내장 사진 텍스처로 반영했다. 기존 원형 표시부를 제거했다. 패널 높이120mm는 사진 추정이며 선택 코스 화면은 정적 시각화다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525YMP6R.AKOR: 정확 SKU 사진의 글자·아이콘을 사용하고 자르기·패딩·원본/PNG 해시를 기록했으나 근접 사진의 조명·인쇄 해상도와 화면 밝기 차이가 남아 부분점수다. 컬러 화면의 감마 보정은 실측 광도가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 정확 SKU 정면의 왼쪽 LG 표기를 유지하고 해당 사진에 없는 우측 ThinQ/10년 배지는 추가하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 공식 네이처 네이비 / 네이처 크림 그레이의 세탁부·건조부 색을 별도 재질로 적용했다. #1c2440/#c5c2cc는 사진 근사이며 실측 색도 인증이 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525YMP6R.AKOR: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 전면 상하 도장과 어두운 측판·상판을 독립 재질로 유지했다. 실제 프레스 단면/후면 차이는 별도 부분점수다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525YMP6R.AKOR: 세탁부의 세 방향 프레스와 더 평평한 회색 중앙 덮개를 구분하고 건조부는 동심원 후면·타공 구역으로 유지했다. 실제 프레스 폭·허브·볼트·타공 분포 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 정확 열림 사진06의 양쪽 회색 라이너·실링 경계·스톱을 분리했다. 기존 계열의 어두운 상부 라이너를 무조건 재사용하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525YMP6R.AKOR: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 정확 사진06에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525YMP6R.AKOR: 하부120/상부120도와 피벗은 정확 SKU 개방 사진에 기초한 시각화 추정이다. GLTF 클립 끝점과 메타데이터 일치는 검사했으나 실제 최대각·전체 이동 범위·물리적 간섭은 미확인이다. 개방 투영 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525YMP6R.AKOR: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525YMP6R.AKOR: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+        }
+      ]
+    },
+    "remaining_differences": [
+      "측면 프레스 단면·후면 볼록부·힌지 핀/내측 그립 몰딩은 단순화됨.",
+      "WL 링형 허브와 WA 평면 덮개는 구분했으나 드럼 성형 폭·체결부·타공 분포가 근사임.",
+      "유리 착색·반사 대비와 사진 기반 정적 LCD의 조명·미세 인쇄가 공식 촬영과 다름.",
+      "문 피벗·최대각·손잡이 돌출·실제 전체 이동 범위는 미확인. 공식 개방 깊이1410mm로 추론하지 않음."
+    ],
+    "exact_photo_layout": {
+      "front": 1,
+      "threequarter": 8,
+      "open": 6,
+      "side": 14,
+      "control": 4
+    }
+  },
+  "WA2525TTP6R": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit review of all final12 GLB-reimport views (11 unique renders plus one documented identical-camera alias), exact-SKU official front/threequarter/side/open/control comparisons and real editor door receipts. Fixed historical R1/R2 qualitative weights/counts; either-door shortfall gets lower grade. Not manufacturer approval or a physical accuracy percentage.",
+    "reviewed_asset_sha256": {
+      "closed": "ca3407070afe072788c64c7217f57719cdc1458523e65f2995657f0137ad2b4e",
+      "interactive": "5832dda3d9cb8cc935039b8e37f93b3f7016457e3b22967c40027ba0941bdb8b",
+      "open": "285a79cdd6325598781b7040e922fe325c0ebc20ecb1853ae094d817608dde9b"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "66676b02cc5f52da9ff731a9bd66c3f157d631b67715129b083836f7079a9757",
+      "closed-threequarter.png": "7139800e6a3a4ef0233f55aa0c82376dc0909da28df4a1486dc4fe14e623981e",
+      "closed-side.png": "343573ad83b8e946bb12c5d83b48afd15ee833575d7844c67e91323317dad3dd",
+      "mid-threequarter.png": "bfb8452ac0b41fff43a5150b822c039cb5d84aaf0f5819321b698b28781f3cdc",
+      "open-front.png": "5b27f5fc27fbd21a8b5c4d2d0b4455e01a6d4169ccdff1a4df098da281a33211",
+      "open-threequarter.png": "ff826d976866fd7ac8b9b68d78cb2c7f27344f9ffe5d57e4e669eaa8bbad92be",
+      "control-detail.png": "e9bbb0604562545025bffdbe4d4863ab6cfa6ae02d1c614a4349842a9e4c05e5",
+      "drum-detail.png": "ab7e620f42875a934fda9323f7cc4536b10a0de552db1047fd05da32555feadb",
+      "washer-only-open.png": "e5b784c10a80452f741780ebd39b14d7ec232a071f632f8d62f7c87a81d3091a",
+      "dryer-only-open.png": "7ca1b301b85b7b79bd921dd912cbe589b6dca377117ecb0e85557ea5d2c1f36a",
+      "washer-drum-detail.png": "ab7e620f42875a934fda9323f7cc4536b10a0de552db1047fd05da32555feadb",
+      "dryer-drum-detail.png": "f339e13181f5d2572830534851f4756badb73d299c40eb00e493530f1ce29621"
+    },
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 사진01/06/13와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 공식700×1890×830mm와 최종GLB 외곽, 재사용한50 BRep F3D/STEP의 불변해시·재개방 근거를 대조했다. LCD·드럼·서랍 국부형상은 편집 가능한 BLEND 파생이며 새 색상CAD는 없다. 내부1mm 검사는 제조사 공차가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 공식 사진의 두 큰606mm 문·중앙컬러 LCD와 평평한 세제함 위치를 대조했다. 문 지름·패널 높이·국부 좌표는 사진 추정이다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TTP6R.AKOR: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 사진01/06의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 세제함을195×85mm 사진 추정 평면 도어·둘레 절개선으로 구분하고 기존 오목한 그립을 제거했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TTP6R.AKOR: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 정확 사진04의 컬러 LCD·상하 독립 전원/시작·옵션을 종횡비 보존한 내장 사진 텍스처로 반영했다. 기존 원형 표시부를 제거했다. 패널 높이120mm는 사진 추정이며 선택 코스 화면은 정적 시각화다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TTP6R.AKOR: 정확 SKU 사진의 글자·아이콘을 사용하고 자르기·패딩·원본/PNG 해시를 기록했으나 근접 사진의 조명·인쇄 해상도와 화면 밝기 차이가 남아 부분점수다. 컬러 화면의 감마 보정은 실측 광도가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 정확 SKU 정면의 왼쪽 LG 표기를 유지하고 해당 사진에 없는 우측 ThinQ/10년 배지는 추가하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 공식 토프 / 토프의 세탁부·건조부 색을 별도 재질로 적용했다. #c6b8b0/#c6b8b0는 사진 근사이며 실측 색도 인증이 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TTP6R.AKOR: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 전면 상하 도장과 어두운 측판·상판을 독립 재질로 유지했다. 실제 프레스 단면/후면 차이는 별도 부분점수다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TTP6R.AKOR: 세탁부의 세 방향 프레스와 더 평평한 회색 중앙 덮개를 구분하고 건조부는 동심원 후면·타공 구역으로 유지했다. 실제 프레스 폭·허브·볼트·타공 분포 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 정확 열림 사진06의 양쪽 회색 라이너·실링 경계·스톱을 분리했다. 기존 계열의 어두운 상부 라이너를 무조건 재사용하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TTP6R.AKOR: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 정확 사진06에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TTP6R.AKOR: 하부120/상부120도와 피벗은 정확 SKU 개방 사진에 기초한 시각화 추정이다. GLTF 클립 끝점과 메타데이터 일치는 검사했으나 실제 최대각·전체 이동 범위·물리적 간섭은 미확인이다. 개방 투영 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TTP6R.AKOR: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TTP6R.AKOR: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+        }
+      ]
+    },
+    "remaining_differences": [
+      "측면 프레스 단면·후면 볼록부·힌지 핀/내측 그립 몰딩은 단순화됨.",
+      "WL 링형 허브와 WA 평면 덮개는 구분했으나 드럼 성형 폭·체결부·타공 분포가 근사임.",
+      "유리 착색·반사 대비와 사진 기반 정적 LCD의 조명·미세 인쇄가 공식 촬영과 다름.",
+      "문 피벗·최대각·손잡이 돌출·실제 전체 이동 범위는 미확인. 공식 개방 깊이1410mm로 추론하지 않음."
+    ],
+    "exact_photo_layout": {
+      "front": 1,
+      "threequarter": 8,
+      "open": 6,
+      "side": 13,
+      "control": 4
+    }
+  },
+  "WA2525UUP6R": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit review of all final12 GLB-reimport views (11 unique renders plus one documented identical-camera alias), exact-SKU official front/threequarter/side/open/control comparisons and real editor door receipts. Fixed historical R1/R2 qualitative weights/counts; either-door shortfall gets lower grade. Not manufacturer approval or a physical accuracy percentage.",
+    "reviewed_asset_sha256": {
+      "closed": "6dfb21db5ca7c2b4b2ac378c3041615ed4faa6b0f5732ce14d572dfe52a82432",
+      "interactive": "68807ca5770c976d95a3a436c33cabcf97dd0d1d0caa26d6acf1bcbcf5c34e26",
+      "open": "2cdd76087be14ba314f283c94c8bd4d35c4c5fad373dffb09cfb08f0f9d29181"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "1d4074c838635086d9e30211ce902d8db154d7562082634169ebe2b5746830c2",
+      "closed-threequarter.png": "fd50f17f463eac4e052ba105af2372e8b0b1ce489991a8fa5035531943378533",
+      "closed-side.png": "da882e98be1453a3d805f065a0f7ecdb66edbf776293d68e83d3f507113553a8",
+      "mid-threequarter.png": "c8e6ff799f4cfb9bd427332391bf67972fbcfeca8439eceb0b8e03b742421795",
+      "open-front.png": "2c84e9396c6791337fb9ab0367eb700897b685fd56052e943377e9c125ee2a36",
+      "open-threequarter.png": "a52a1ef5a357666665f25f52db5f67bb54e7e75c3123fc9636edf389100d9eff",
+      "control-detail.png": "f5eb8a469c01c5a366f1b2193520319f045df081f5af8904e15c7f08668da199",
+      "drum-detail.png": "78d330aaa776957e6e858fe25b77347b8372b979030d80ce6b7a8ed78a682c5c",
+      "washer-only-open.png": "cd31ee5ed59d49147f6ab414e43015caccce551437ca0ff1575953de822ae5a4",
+      "dryer-only-open.png": "d4e91e4ebc1c344a6bfa89f80091c888b49fe911a222ffbb69978a4b2b794444",
+      "washer-drum-detail.png": "78d330aaa776957e6e858fe25b77347b8372b979030d80ce6b7a8ed78a682c5c",
+      "dryer-drum-detail.png": "98dfc3a4e264abb8033ffbecec5cdb89fdb9fe4d919200bb153eaf952376fb29"
+    },
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 사진01/06/12와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 공식700×1890×830mm와 최종GLB 외곽, 재사용한50 BRep F3D/STEP의 불변해시·재개방 근거를 대조했다. LCD·드럼·서랍 국부형상은 편집 가능한 BLEND 파생이며 새 색상CAD는 없다. 내부1mm 검사는 제조사 공차가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 공식 사진의 두 큰606mm 문·중앙컬러 LCD와 평평한 세제함 위치를 대조했다. 문 지름·패널 높이·국부 좌표는 사진 추정이다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525UUP6R.AKOR: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 사진01/06의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 세제함을195×85mm 사진 추정 평면 도어·둘레 절개선으로 구분하고 기존 오목한 그립을 제거했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525UUP6R.AKOR: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 정확 사진04의 컬러 LCD·상하 독립 전원/시작·옵션을 종횡비 보존한 내장 사진 텍스처로 반영했다. 기존 원형 표시부를 제거했다. 패널 높이120mm는 사진 추정이며 선택 코스 화면은 정적 시각화다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525UUP6R.AKOR: 정확 SKU 사진의 글자·아이콘을 사용하고 자르기·패딩·원본/PNG 해시를 기록했으나 근접 사진의 조명·인쇄 해상도와 화면 밝기 차이가 남아 부분점수다. 컬러 화면의 감마 보정은 실측 광도가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 정확 SKU 정면의 왼쪽 LG 표기를 유지하고 해당 사진에 없는 우측 ThinQ/10년 배지는 추가하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 공식 럭스 실버 / 럭스 실버의 세탁부·건조부 색을 별도 재질로 적용했다. #adaf9f/#adaf9f는 사진 근사이며 실측 색도 인증이 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525UUP6R.AKOR: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 전면 상하 도장과 어두운 측판·상판을 독립 재질로 유지했다. 실제 프레스 단면/후면 차이는 별도 부분점수다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525UUP6R.AKOR: 세탁부의 세 방향 프레스와 더 평평한 회색 중앙 덮개를 구분하고 건조부는 동심원 후면·타공 구역으로 유지했다. 실제 프레스 폭·허브·볼트·타공 분포 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 정확 열림 사진06의 양쪽 회색 라이너·실링 경계·스톱을 분리했다. 기존 계열의 어두운 상부 라이너를 무조건 재사용하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525UUP6R.AKOR: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 정확 사진06에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525UUP6R.AKOR: 하부120/상부120도와 피벗은 정확 SKU 개방 사진에 기초한 시각화 추정이다. GLTF 클립 끝점과 메타데이터 일치는 검사했으나 실제 최대각·전체 이동 범위·물리적 간섭은 미확인이다. 개방 투영 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525UUP6R.AKOR: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525UUP6R.AKOR: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+        }
+      ]
+    },
+    "remaining_differences": [
+      "측면 프레스 단면·후면 볼록부·힌지 핀/내측 그립 몰딩은 단순화됨.",
+      "WL 링형 허브와 WA 평면 덮개는 구분했으나 드럼 성형 폭·체결부·타공 분포가 근사임.",
+      "유리 착색·반사 대비와 사진 기반 정적 LCD의 조명·미세 인쇄가 공식 촬영과 다름.",
+      "문 피벗·최대각·손잡이 돌출·실제 전체 이동 범위는 미확인. 공식 개방 깊이1410mm로 추론하지 않음."
+    ],
+    "exact_photo_layout": {
+      "front": 1,
+      "threequarter": 8,
+      "open": 6,
+      "side": 12,
+      "control": 4
+    }
+  },
+  "WA2525TAP6R": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit review of all final12 GLB-reimport views (11 unique renders plus one documented identical-camera alias), exact-SKU official front/threequarter/side/open/control comparisons and real editor door receipts. Fixed historical R1/R2 qualitative weights/counts; either-door shortfall gets lower grade. Not manufacturer approval or a physical accuracy percentage.",
+    "reviewed_asset_sha256": {
+      "closed": "c33e270d516e537129f18af98017cb9f9f5bc004aa67734f31c4490400e649de",
+      "interactive": "31b108ea98984a13b5178cc1b647671feb393877af07929d1c667ae614dff587",
+      "open": "76066ded81bfce4e3625e37bfd09fe1e3e6d95301610f2f3d3125a9fe4e47f69"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "0a84fbf9d3f1c803b20c2526b22c5cae4adb78a2566c64515a4a01c89490d8a7",
+      "closed-threequarter.png": "65807dc68581394c49de2a656c1303c7d75d2e2e2ed7675585304f96ab73c715",
+      "closed-side.png": "080ec39eabfcd1a87104711340b90987bcb0ca8a2c9380ac68541dbf1005e64a",
+      "mid-threequarter.png": "09e13b9d3b22278cf9569d45326da2299f6c480ef906c97c81249a589b987c17",
+      "open-front.png": "367361b75cef618d0dccb6291667a9bf557ab903f202567160aeee860243eb1a",
+      "open-threequarter.png": "0fc10f4e9a18039cc9a2b067beb23a01d375546832c21487e37ebd837ba99f50",
+      "control-detail.png": "72303eda59be84aa6b7cb1a4580ab42dcf341f87714e877f971e920f9cb1ee7f",
+      "drum-detail.png": "ce87298d4a78b8173b15692e7f80d11a4d15279334486f16510d9f8ea646d4d9",
+      "washer-only-open.png": "24e430aa486ead3475bce3aaf98ace08784e128636d43e5a4abd5345c7f1eccd",
+      "dryer-only-open.png": "c18bebebf216d761008fd8c9bdf278a892cbe475419caf922de1aaf359867ea1",
+      "washer-drum-detail.png": "ce87298d4a78b8173b15692e7f80d11a4d15279334486f16510d9f8ea646d4d9",
+      "dryer-drum-detail.png": "c8e65ddad25f80c407926bc4687f9e7dd67bac57e1166af1d99a6fa4d63d04af"
+    },
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 사진01/06/13와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 공식700×1890×830mm와 최종GLB 외곽, 재사용한50 BRep F3D/STEP의 불변해시·재개방 근거를 대조했다. LCD·드럼·서랍 국부형상은 편집 가능한 BLEND 파생이며 새 색상CAD는 없다. 내부1mm 검사는 제조사 공차가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 공식 사진의 두 큰606mm 문·중앙컬러 LCD와 평평한 세제함 위치를 대조했다. 문 지름·패널 높이·국부 좌표는 사진 추정이다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TAP6R.AKOR: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 사진01/06의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 세제함을195×85mm 사진 추정 평면 도어·둘레 절개선으로 구분하고 기존 오목한 그립을 제거했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TAP6R.AKOR: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 정확 사진04의 컬러 LCD·상하 독립 전원/시작·옵션을 종횡비 보존한 내장 사진 텍스처로 반영했다. 기존 원형 표시부를 제거했다. 패널 높이120mm는 사진 추정이며 선택 코스 화면은 정적 시각화다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TAP6R.AKOR: 정확 SKU 사진의 글자·아이콘을 사용하고 자르기·패딩·원본/PNG 해시를 기록했으나 근접 사진의 조명·인쇄 해상도와 화면 밝기 차이가 남아 부분점수다. 컬러 화면의 감마 보정은 실측 광도가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 정확 SKU 정면의 왼쪽 LG 표기를 유지하고 해당 사진에 없는 우측 ThinQ/10년 배지는 추가하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 공식 토프 / 아몬드의 세탁부·건조부 색을 별도 재질로 적용했다. #c6b8b0/#b89688는 사진 근사이며 실측 색도 인증이 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TAP6R.AKOR: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 전면 상하 도장과 어두운 측판·상판을 독립 재질로 유지했다. 실제 프레스 단면/후면 차이는 별도 부분점수다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TAP6R.AKOR: 세탁부의 세 방향 프레스와 더 평평한 회색 중앙 덮개를 구분하고 건조부는 동심원 후면·타공 구역으로 유지했다. 실제 프레스 폭·허브·볼트·타공 분포 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 정확 열림 사진06의 양쪽 회색 라이너·실링 경계·스톱을 분리했다. 기존 계열의 어두운 상부 라이너를 무조건 재사용하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TAP6R.AKOR: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 정확 사진06에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TAP6R.AKOR: 하부120/상부120도와 피벗은 정확 SKU 개방 사진에 기초한 시각화 추정이다. GLTF 클립 끝점과 메타데이터 일치는 검사했으나 실제 최대각·전체 이동 범위·물리적 간섭은 미확인이다. 개방 투영 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525TAP6R.AKOR: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525TAP6R.AKOR: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+        }
+      ]
+    },
+    "remaining_differences": [
+      "측면 프레스 단면·후면 볼록부·힌지 핀/내측 그립 몰딩은 단순화됨.",
+      "WL 링형 허브와 WA 평면 덮개는 구분했으나 드럼 성형 폭·체결부·타공 분포가 근사임.",
+      "유리 착색·반사 대비와 사진 기반 정적 LCD의 조명·미세 인쇄가 공식 촬영과 다름.",
+      "문 피벗·최대각·손잡이 돌출·실제 전체 이동 범위는 미확인. 공식 개방 깊이1410mm로 추론하지 않음."
+    ],
+    "exact_photo_layout": {
+      "front": 1,
+      "threequarter": 8,
+      "open": 6,
+      "side": 13,
+      "control": 4
+    }
+  },
+  "WA2525EGP6R": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit review of all final12 GLB-reimport views (11 unique renders plus one documented identical-camera alias), exact-SKU official front/threequarter/side/open/control comparisons and real editor door receipts. Fixed historical R1/R2 qualitative weights/counts; either-door shortfall gets lower grade. Not manufacturer approval or a physical accuracy percentage.",
+    "reviewed_asset_sha256": {
+      "closed": "be338a535f119c2b79dba9c1106122818d5933b25771a5540938cf016069a611",
+      "interactive": "f18cf8d30e1c73c95f2442e3e735d1d9de495746a70e70000188976b5a017170",
+      "open": "191f447ccc518a91ed306279da72a41f56e439fd7fa4a268dce377f277f5d660"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "22d55bad9fa37d61cd7be3ecda824acf60a58a01231cd559c6c76b2622a53d2b",
+      "closed-threequarter.png": "73ef53eb5848f959ec5e3fd87d416404d7011c0ad8503b5bc1a860c569489c80",
+      "closed-side.png": "cd3221eff206e5a1001c38facd5d511f26a1385c79eb3a514284c06890b3a0f7",
+      "mid-threequarter.png": "4f6f855101e87000bf6ad19bf77141f2141c857f02a325d8a554237d28ab0416",
+      "open-front.png": "39f6abf41f3c08cf7a9ce4d6756baac68227b2d0d7a4286779913fb7fab273a7",
+      "open-threequarter.png": "711f302db901951c90d7fa8b844fbc42398d47aafce5196fcfb3f1f3aad0435d",
+      "control-detail.png": "58c986cedb52d9801610f64909677e0adcd6196832443a9ae3911be169957420",
+      "drum-detail.png": "6bc5f0f0435d57538173fb3f0f6e1783c3808cfc1fb421341413d4a19703c788",
+      "washer-only-open.png": "81489ee86507636383163d2b4f88dbceed869a01bf51fd0dd68e4d4d01baf13a",
+      "dryer-only-open.png": "7e0f73f0d61dabb49206842fcf1c862909272602e2e7999765a4f6edb469466f",
+      "washer-drum-detail.png": "6bc5f0f0435d57538173fb3f0f6e1783c3808cfc1fb421341413d4a19703c788",
+      "dryer-drum-detail.png": "76ea90d973f426669e8818090e161a5fc88d8697c328d47d7cfd3f60f8e29c8c"
+    },
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 사진01/06/13와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 공식700×1890×830mm와 최종GLB 외곽, 재사용한50 BRep F3D/STEP의 불변해시·재개방 근거를 대조했다. LCD·드럼·서랍 국부형상은 편집 가능한 BLEND 파생이며 새 색상CAD는 없다. 내부1mm 검사는 제조사 공차가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 공식 사진의 두 큰606mm 문·중앙컬러 LCD와 평평한 세제함 위치를 대조했다. 문 지름·패널 높이·국부 좌표는 사진 추정이다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525EGP6R.AKOR: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 사진01/06의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 세제함을195×85mm 사진 추정 평면 도어·둘레 절개선으로 구분하고 기존 오목한 그립을 제거했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525EGP6R.AKOR: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 정확 사진04의 컬러 LCD·상하 독립 전원/시작·옵션을 종횡비 보존한 내장 사진 텍스처로 반영했다. 기존 원형 표시부를 제거했다. 패널 높이120mm는 사진 추정이며 선택 코스 화면은 정적 시각화다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525EGP6R.AKOR: 정확 SKU 사진의 글자·아이콘을 사용하고 자르기·패딩·원본/PNG 해시를 기록했으나 근접 사진의 조명·인쇄 해상도와 화면 밝기 차이가 남아 부분점수다. 컬러 화면의 감마 보정은 실측 광도가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 정확 SKU 정면의 왼쪽 LG 표기를 유지하고 해당 사진에 없는 우측 ThinQ/10년 배지는 추가하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 공식 네이처 베이지 / 네이처 그린의 세탁부·건조부 색을 별도 재질로 적용했다. #ece8dc/#202e29는 사진 근사이며 실측 색도 인증이 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525EGP6R.AKOR: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 전면 상하 도장과 어두운 측판·상판을 독립 재질로 유지했다. 실제 프레스 단면/후면 차이는 별도 부분점수다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525EGP6R.AKOR: 세탁부의 세 방향 프레스와 더 평평한 회색 중앙 덮개를 구분하고 건조부는 동심원 후면·타공 구역으로 유지했다. 실제 프레스 폭·허브·볼트·타공 분포 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 정확 열림 사진06의 양쪽 회색 라이너·실링 경계·스톱을 분리했다. 기존 계열의 어두운 상부 라이너를 무조건 재사용하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525EGP6R.AKOR: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 정확 사진06에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525EGP6R.AKOR: 하부120/상부120도와 피벗은 정확 SKU 개방 사진에 기초한 시각화 추정이다. GLTF 클립 끝점과 메타데이터 일치는 검사했으나 실제 최대각·전체 이동 범위·물리적 간섭은 미확인이다. 개방 투영 차이로 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "WA2525EGP6R.AKOR: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "WA2525EGP6R.AKOR: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+        }
+      ]
+    },
+    "remaining_differences": [
+      "측면 프레스 단면·후면 볼록부·힌지 핀/내측 그립 몰딩은 단순화됨.",
+      "WL 링형 허브와 WA 평면 덮개는 구분했으나 드럼 성형 폭·체결부·타공 분포가 근사임.",
+      "유리 착색·반사 대비와 사진 기반 정적 LCD의 조명·미세 인쇄가 공식 촬영과 다름.",
+      "문 피벗·최대각·손잡이 돌출·실제 전체 이동 범위는 미확인. 공식 개방 깊이1410mm로 추론하지 않음."
+    ],
+    "exact_photo_layout": {
+      "front": 1,
+      "threequarter": 8,
+      "open": 6,
+      "side": 13,
+      "control": 4
+    }
+  }
+}

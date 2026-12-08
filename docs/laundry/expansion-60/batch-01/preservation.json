@@ -1,0 +1,170 @@
+{
+  "r5_original_model_files_unchanged": true,
+  "checked_files": {
+    "models/lg/laundry/FG24EN/web/FG24EN-closed.glb": {
+      "sha256": "2850a662e689b0eac330cd8f888777109fe131c3590d8692696dae40be98774e",
+      "bytes": 2480264,
+      "source_git_blob": "7831648d1de38afe40138ed5e9fe372c2939cb03",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb": {
+      "sha256": "0e08339daeb284fb8e4eb0778d892c1d6f9e388229e8c13826234d3cace80b6d",
+      "bytes": 2481340,
+      "source_git_blob": "b818ad81f46d017aaf04b8a9971a466c59dbeff5",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FG24EN/web/FG24EN-open.glb": {
+      "sha256": "c8db49d41dd40eda5e46a2c64a9f7f8829b70fd83e069853f9f0b45851d75167",
+      "bytes": 2480316,
+      "source_git_blob": "5cf0d961ea34db82f8ebcb77d8b1c3d01e7d3ec7",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/web/FX25EAR-closed.glb": {
+      "sha256": "7e0a7319192a25337bb2c5d234a666d9f11fc07fcdc362f33e32d3b5601d8b27",
+      "bytes": 2569208,
+      "source_git_blob": "66a8d9e92505a914a9de38bbb9847bee93c7beb1",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb": {
+      "sha256": "99a870560a1938b538bc54e74c4bb5838607bd523cb525d459b584f559568d62",
+      "bytes": 2570284,
+      "source_git_blob": "c67a430f232c423426da5065aa245584bc18b5db",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/web/FX25EAR-open.glb": {
+      "sha256": "ad4110f5971535c4f2aff18af46a986e82d5076c988f483c044050c114b2f130",
+      "bytes": 2569264,
+      "source_git_blob": "8041db3cf23f2d846ac58431e549f693adad2269",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/web/FX25GAR-closed.glb": {
+      "sha256": "e0e702f9eba3905936ae0da2533c4482750315fd9c2366363049b931ec9e233c",
+      "bytes": 2569220,
+      "source_git_blob": "6e5b84be9634652cb21bcd2513ce3a1c679b901a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb": {
+      "sha256": "bc45aa1d181baeb7536dee1f0ab3d12fe0f8b2a993f8084ccaf974d4d69edd13",
+      "bytes": 2570296,
+      "source_git_blob": "f82201994e3eb792d61ec68d5854bb9af0bf69c3",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/web/FX25GAR-open.glb": {
+      "sha256": "3a7f4f3bd91fa550d7046d4e04ff78303264823f5cda953036e55a32aed722b9",
+      "bytes": 2569272,
+      "source_git_blob": "42fa7e6c2fbb2cf9eb5642a46ac72a2085ab3801",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/web/RD20ENER-closed.glb": {
+      "sha256": "9835e8eefa7056f46439db69e5a0ceda561363a84b665b10d88d948146c07790",
+      "bytes": 2000720,
+      "source_git_blob": "1a9161fd0eb75765e1da46e25c0fc435992164f4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb": {
+      "sha256": "9c310e9fc262d74d5244a016aed64f5d244d9f7e86393b61bf0b821a91f1d191",
+      "bytes": 2001796,
+      "source_git_blob": "b66a1454f0653146c6b9cd8a56e3d9239607985e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/web/RD20ENER-open.glb": {
+      "sha256": "cf89b332cbc9e47c21f2a2a31d764a3c51de7db5ff3c6fb672193b9bcb030638",
+      "bytes": 2000780,
+      "source_git_blob": "693847b78bc3dc2e7789d1c95bdeeff938b6aea4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG20GN/web/RG20GN-closed.glb": {
+      "sha256": "7f53367c248c3a237b39e1d5d6832a77ee9269015aa083fba421074554426f27",
+      "bytes": 1900012,
+      "source_git_blob": "581d107449a678048f3d8110f1fc093605b3e4b0",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb": {
+      "sha256": "7453a8565535335108b34ca10005fb9ec5100db883f34b393c1daf145a9a74fa",
+      "bytes": 1901088,
+      "source_git_blob": "8e2fde62064772b1082e9559a421aaa99b512d81",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG20GN/web/RG20GN-open.glb": {
+      "sha256": "2e950f0b21737783e2dd4f4ac82ba0551a95c2d3b094f0e119dd84841e93384e",
+      "bytes": 1900080,
+      "source_git_blob": "dcdde761caf70247c631606e19dc6178f8b0f3e4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824.blend": {
+      "sha256": "7a320709b3528b8ca5142069dfd37aa65198081f48b25d8813bd3449b509490f",
+      "bytes": 7882109,
+      "source_git_blob": "083f82e20ba430a575b8cf7bcef23774862583f0",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824.f3d": {
+      "sha256": "e578895b8139bb424fdb18f323efd5ec2b8ad614fbe0b569a58017425e82025f",
+      "bytes": 336339,
+      "source_git_blob": "52091467afdc24fd4bbb6c2395692008065cc0ab",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824.step": {
+      "sha256": "109947af948e994ae247ffa60f7b3bf7c38ec72060bb4d046890e7319ec94739",
+      "bytes": 251205,
+      "source_git_blob": "3414d6f8c7d977ebd303e6b839783eaec1664bd2",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.blend": {
+      "sha256": "9678bcbb13ae3773946ed9dec1daeec7796bdf08f19425163f44cdfb2ca6ac3a",
+      "bytes": 7871811,
+      "source_git_blob": "2daf006b5932d95fd86273c93af16427e86d4f70",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.f3d": {
+      "sha256": "67bbc5002df17b197ec680e320e44223aa57653d57cdf2c4551b7140e9e412c3",
+      "bytes": 299778,
+      "source_git_blob": "ddd1d8c7b77a80fd038c6fcf5bb7c218b2ddb539",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.step": {
+      "sha256": "ebbfadfb8777b4b5d6f8bfe378f01710350e0eec2d267e4da9609c066a4e6e61",
+      "bytes": 251175,
+      "source_git_blob": "d7994e5f4520eba9e3ea5c43bfb0a0dab8a40c50",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.blend": {
+      "sha256": "3a4a620d4ac8e52bdd84d797b940311462e60205790d36e60c664e769ee8de22",
+      "bytes": 7901266,
+      "source_git_blob": "6fb259c9729dd70a08a6bb25c2e748fbf70f7691",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.f3d": {
+      "sha256": "59825a0c56b97f3b5a21ce16425798ca1a28da9dcacea6b2ec425209d5c69fca",
+      "bytes": 1129015,
+      "source_git_blob": "cd02277adf49a12f700002af4db802d4b1538b9f",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.step": {
+      "sha256": "ab9d767d8c5c2dc0ed19571950f9958df741162c1331c830e8d4fd931cc999a9",
+      "bytes": 494236,
+      "source_git_blob": "c61f7beecde55f057a788b7c8e5249a5bf4bd106",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FX25/source/LW-FX25.blend": {
+      "sha256": "6356567202c0fabce717bb6e35be736fbdb2d4071395ce03768ece9d6aea95b5",
+      "bytes": 7922355,
+      "source_git_blob": "8033dc3b117ecb67e458e8c815ce65fcc54ac0a7",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FX25/source/LW-FX25.f3d": {
+      "sha256": "a2fe89832674f32fb4246a7f4fb0f3ad7eea4a4f1f75553b3797b13b0852e272",
+      "bytes": 611200,
+      "source_git_blob": "43e3d6ac31a298d100e5c2d0368e27ff96ed6346",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FX25/source/LW-FX25.step": {
+      "sha256": "d0264d0841508a33ea51277452cc5b6ef74364a92afff13004525aea6d90ef5a",
+      "bytes": 994763,
+      "source_git_blob": "4538e87b9e1e1ddd8d0714ca227c240905815aee",
+      "r5_payload_preserved": true
+    }
+  },
+  "file_count": 27,
+  "unrelated_appliance_paths_modified": 0,
+  "original_app_or_project_store_modified": false
+}

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "released_default_catalog": true,
+  "sku": "W2421EEAMR",
+  "one_body": true,
+  "appearance_scores": [
+    90,
+    90
+  ],
+  "current_site_status": "unknown",
+  "commerce_date": "2026-12-08",
+  "unit_sale_state": "needs_confirmation",
+  "unit_link_count": 0,
+  "stale_sales_evidence_not_purchase_approved": true,
+  "field_installation_approved": false,
+  "actual_motion_editor_receipt": "editor/results.json"
+}

@@ -1,0 +1,1434 @@
+{
+  "actual_housetwin_editor": true,
+  "base_url": "http://127.0.0.1:4192",
+  "synthetic_project": "local-dishwasher-qa",
+  "browser": "installed Microsoft Edge / Playwright",
+  "completed_skus": 21,
+  "records": [
+    {
+      "sku": "DUE4BGL1E",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "57695b3d6227f07d8553508e2c449514b285d0e97fdf6b9b4ba6ae4a77524287",
+      "instance_ids": [
+        "pl_154",
+        "pl_155"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_154",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE4BGL1E-closed.png",
+        "DUE4BGL1E-mid.png",
+        "DUE4BGL1E-open-racks.png",
+        "DUE4BGL1E-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE1BGL1E",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "6fb350957a5c5ba5250659dc59190ce99167379201fd8743dbfd2458d87a5883",
+      "instance_ids": [
+        "pl_156",
+        "pl_157"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_156",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE1BGL1E-closed.png",
+        "DUE1BGL1E-mid.png",
+        "DUE1BGL1E-open-racks.png",
+        "DUE1BGL1E-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE6BGE",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "e329e11bfccefd842a1eca2ff9d6724a7470d9182400df1ba30c264a410d9d93",
+      "instance_ids": [
+        "pl_159",
+        "pl_160"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_159",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE6BGE-closed.png",
+        "DUE6BGE-mid.png",
+        "DUE6BGE-open-racks.png",
+        "DUE6BGE-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE6BGL2E",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "ba90161d7f1328e505f96ec9a9b4374ddd79de262d3b101ae5e5eb1ea6d514e1",
+      "instance_ids": [
+        "pl_161",
+        "pl_162"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_161",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE6BGL2E-closed.png",
+        "DUE6BGL2E-mid.png",
+        "DUE6BGL2E-open-racks.png",
+        "DUE6BGL2E-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE6EWL2E",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "99510bc55ce27a431927112c81c9699ae1a5d0b348c395a096a2a847c6f32252",
+      "instance_ids": [
+        "pl_163",
+        "pl_164"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#ecebe5"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_163",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE6EWL2E-closed.png",
+        "DUE6EWL2E-mid.png",
+        "DUE6EWL2E-open-racks.png",
+        "DUE6EWL2E-restored.png"
+      ]
+    },
+    {
+      "sku": "DEE6BGE",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "16c69a68e65d835e4101a6a77495fcedc12a90f9e000fa3bf5411378fee5902e",
+      "instance_ids": [
+        "pl_165",
+        "pl_166"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_165",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DEE6BGE-closed.png",
+        "DEE6BGE-mid.png",
+        "DEE6BGE-open-racks.png",
+        "DEE6BGE-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE6BGL1E",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "12865fd943caa181285a1a2b79452f81c006077d1aef88cee96dc1ccc8cc686a",
+      "instance_ids": [
+        "pl_167",
+        "pl_168"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_167",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE6BGL1E-closed.png",
+        "DUE6BGL1E-mid.png",
+        "DUE6BGL1E-open-racks.png",
+        "DUE6BGL1E-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE5BGL1E",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "810e7b4b18a76696c9a4578b48ea8de5cc02f26cfff522a20c9cc64fb9bc354e",
+      "instance_ids": [
+        "pl_169",
+        "pl_170"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_169",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE5BGL1E-closed.png",
+        "DUE5BGL1E-mid.png",
+        "DUE5BGL1E-open-racks.png",
+        "DUE5BGL1E-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE6BGL3E",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "b0122af643f6f6a7cdd4e54002ee69cbf315d545192b1dc053e33613cb73da13",
+      "instance_ids": [
+        "pl_171",
+        "pl_172"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_171",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE6BGL3E-closed.png",
+        "DUE6BGL3E-mid.png",
+        "DUE6BGL3E-open-racks.png",
+        "DUE6BGL3E-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE4BGE",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "7f04f322a25021021ca7a0134faaeeb60100293d444c850227b126d35274538a",
+      "instance_ids": [
+        "pl_176",
+        "pl_177"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_176",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE4BGE-closed.png",
+        "DUE4BGE-mid.png",
+        "DUE4BGE-open-racks.png",
+        "DUE4BGE-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE1BGLE",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "4385164d97b46cee079a3e34c7589410d44d3c7aeeacf067d8332d6b15dfece1",
+      "instance_ids": [
+        "pl_178",
+        "pl_179"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_178",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE1BGLE-closed.png",
+        "DUE1BGLE-mid.png",
+        "DUE1BGLE-open-racks.png",
+        "DUE1BGLE-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE5BGL2E",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "c5a22d06b3b298ec3c67a9126047971ab3d260b31c5b3a626febb066fb53d4b8",
+      "instance_ids": [
+        "pl_183",
+        "pl_184"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_183",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE5BGL2E-closed.png",
+        "DUE5BGL2E-mid.png",
+        "DUE5BGL2E-open-racks.png",
+        "DUE5BGL2E-restored.png"
+      ]
+    },
+    {
+      "sku": "DEE6EWE",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "1ed5e4ab5bbb5bd2876047ac2c56c4ee1ea9cd618248de60c7ae085d89f87d8c",
+      "instance_ids": [
+        "pl_185",
+        "pl_186"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#ecebe5"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_185",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DEE6EWE-closed.png",
+        "DEE6EWE-mid.png",
+        "DEE6EWE-open-racks.png",
+        "DEE6EWE-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE5MBL2E",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "a03855a7b9f29b7fee197db1ca08ab7b6977d1537bb87f7eb546e5d70c0cf176",
+      "instance_ids": [
+        "pl_188",
+        "pl_190"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#343a3d"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_188",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE5MBL2E-closed.png",
+        "DUE5MBL2E-mid.png",
+        "DUE5MBL2E-open-racks.png",
+        "DUE5MBL2E-restored.png"
+      ]
+    },
+    {
+      "sku": "DUB61TBE",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "bae0af6e4674faa28c521700230ea5c519b02aa3de6dfc69f4fdf42b9871c678",
+      "instance_ids": [
+        "pl_191",
+        "pl_192"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#9b9e9e"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_191",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "correctly absent",
+      "screenshots": [
+        "DUB61TBE-closed.png",
+        "DUB61TBE-mid.png",
+        "DUB61TBE-open-racks.png",
+        "DUB61TBE-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE6GLE",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "3ddfb9f6c4792521778870d610331d15a5804690a31cfc12dfa3687266693b58",
+      "instance_ids": [
+        "pl_193",
+        "pl_194"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#143a2c"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_193",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE6GLE-closed.png",
+        "DUE6GLE-mid.png",
+        "DUE6GLE-open-racks.png",
+        "DUE6GLE-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE5BGHE",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "ff6b913ad532a0e112ef10176d50a11483e8269795145eab3f210be88476996e",
+      "instance_ids": [
+        "pl_195",
+        "pl_196"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_195",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE5BGHE-closed.png",
+        "DUE5BGHE-mid.png",
+        "DUE5BGHE-open-racks.png",
+        "DUE5BGHE-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE5BGE",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "2415f96f6b3a72691eac8431da80e2a6584ff0e95dfb5f1a22d5962f5b4cb978",
+      "instance_ids": [
+        "pl_197",
+        "pl_198"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_197",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE5BGE-closed.png",
+        "DUE5BGE-mid.png",
+        "DUE5BGE-open-racks.png",
+        "DUE5BGE-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE6BGLE",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "33fd3eb07dd917b0a241f90a72de6f68447e6d3cf87ba5c72a79e43bc0c17c7b",
+      "instance_ids": [
+        "pl_199",
+        "pl_200"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#d8d1be"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_199",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE6BGLE-closed.png",
+        "DUE6BGLE-mid.png",
+        "DUE6BGLE-open-racks.png",
+        "DUE6BGLE-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE6GLHE",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "6f98fe3f15ac0193604cdbfa1133e23ef006434f5766f02cb753932d5432abcb",
+      "instance_ids": [
+        "pl_201",
+        "pl_202"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#143a2c"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_201",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE6GLHE-closed.png",
+        "DUE6GLHE-mid.png",
+        "DUE6GLHE-open-racks.png",
+        "DUE6GLHE-restored.png"
+      ]
+    },
+    {
+      "sku": "DUE6PFL3E",
+      "passed": true,
+      "final_served_interactive_glb_sha256": "dec6e5510f348ebf198651a8aa75b099820e5780a56d741e7a6aab7cd7b1f4f0",
+      "instance_ids": [
+        "pl_203",
+        "pl_204"
+      ],
+      "closed_dimensions_mm": [
+        598.0000495910645,
+        815.000057220459,
+        567.0000314712524
+      ],
+      "material_hex": [
+        "#b0b1ae"
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "racks": {
+        "lower": 0.49,
+        "upper": 0.43,
+        "cutlery": 0.4
+      },
+      "independent_two_instances": true,
+      "move_rotate_reload_restore": true,
+      "saved_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "world": {
+        "placement_id": "pl_203",
+        "position_m": [
+          0.25,
+          0,
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "front": [
+          0.7986355100472928,
+          0,
+          0.6018150231520483
+        ],
+        "world_size_m": [
+          1.2936871723642582,
+          0.815000057220459,
+          1.1809090306515948
+        ]
+      },
+      "official_rules_result": "unknown",
+      "motion_result": "unknown",
+      "automatic_drying": "tested separate 10-degree preview",
+      "screenshots": [
+        "DUE6PFL3E-closed.png",
+        "DUE6PFL3E-mid.png",
+        "DUE6PFL3E-open-racks.png",
+        "DUE6PFL3E-restored.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "failed_requests": []
+}

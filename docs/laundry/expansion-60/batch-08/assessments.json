@@ -1,0 +1,211 @@
+{
+  "W2421EEAMR": {
+    "reviewed_final_images": true,
+    "review_method": "Explicit review of final12 exported-GLB reimport views, exact official01/03/08/09/12, source-provenanced two-interior crops and final real-editor independent-door captures. Same fixed R1/R2 qualitative weights/counts; both assemblies assessed, lower grade on either shortfall. Not a manufacturer-certified accuracy percentage.",
+    "reviewed_asset_sha256": {
+      "closed": "89c8a6e3698a2e09dd02deb7625a22917d3e22ac0d736cbb1a5cd1c30726f6f9",
+      "interactive": "39c3868107c3769bc5ff2b0db0aa57f6ba311dbcabf4470f5d067afc0d08b976",
+      "open": "9d144d3037c47570c2fc200031a8857956850b6f03689ca4c760dfe9e7906c22"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "0d8ba3ffa6d852543527865b133b8c5e082eb5b797db09055163f532245aa587",
+      "closed-threequarter.png": "ff4641f27242c27dc9c76f243c24cc06d92f669d1d036934cf44d5262f45c137",
+      "closed-side.png": "8064751d38f10ab6ed89ee505c8c762978faa0fd7da87f8803bacc5c57615786",
+      "mid-threequarter.png": "3139380f4c3d682f5a06746ccd8b4877885a5f8f7f14a3a0c7ae6802be96a70f",
+      "open-front.png": "75052aff4e4d8a9af4ab2769ae1021a0dd5cacc90cfeb209fca3bf0403ab843c",
+      "open-threequarter.png": "c0d1470aefdf8ceda9b42ad7e70adb05d6b3ebf0ad3b6fed9772ae11d401512c",
+      "control-detail.png": "7239e1f25b4c584158fe88ddf2aa8f90798559ecb50acccf75dbafcad639fb44",
+      "drum-detail.png": "948cd939abeedf55f3829daa73cc5728029a821f2f405d1b313616e8ab9be2b6",
+      "washer-only-open.png": "218c2ef650ec199d133533a652f606d7bab355a1e3ae26157e5cb0120999b000",
+      "dryer-only-open.png": "fcafd9d0accdb2fd1ecce0ed198b28095e7c37881b372a8e26c9b5b3031535d1",
+      "washer-drum-detail.png": "515f202e32f7bdf39ed44e82b0f92e2b9c8b11b316f776130bd642f5700e9937",
+      "dryer-drum-detail.png": "ea1ff82c1aa9e46d4d4384af704dcc31e9602f16fe2825d2b671656dd32045cb"
+    },
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 사진01/03/09와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 공식 깊이830mm와 F3D/STEP50 BRep 및 최종 GLB 재가져오기 외곽을 확인했다. 내부1mm 검사 기준은 제조 공차가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 사진 비율에 맞춰 두 문 지름606mm로 국부 보완하고 중앙 두 행 조작부·하부 세제함 위치를 대조했다. 이 국부 치수는 사진 추정이다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "W2421EEAMR.AKOR1: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 사진01/08의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 중앙 조작부 바로 아래 왼쪽 세제함의 실제 오목한 손잡이와 외곽 절개선을 만들었다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "W2421EEAMR.AKOR1: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 정확 사진12의 중앙 원형 표시와 건조 상행/세탁 하행을 각각의 전원·시작 및 코스/옵션으로 보완했다. 다이얼이나 두 단품 상단 패널로 만들지 않았다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "W2421EEAMR.AKOR1: 상의·AI·이불·다운로드 아이콘과 한글 범례·점열은 있으나 인쇄 글꼴/미세 아이콘·점등색·표시 밀도의 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 사진01/12의 상단 왼쪽 LG 및 오른쪽 표기 위치를 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 정확 SKU의 상하 네이처 베이지와 어두운 캐비닛 조합을 별도 재질로 대응했다. 조명 보정이나 실측 색도 인증은 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "W2421EEAMR.AKOR1: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 사진03/09처럼 어두운 측판·상판을 베이지 전면과 독립 재질로 유지했다."
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "W2421EEAMR.AKOR1: 세탁부 세 날개 프레스와 건조부 동심원 후면을 구분했으나 실제 성형 폭·볼트·허브와 굴곡 차이가 남아 두 문 모두 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 사진08과 같이 세탁부 밝은 라이너·건조부 어두운 라이너와 각 실링 경계/스톱을 분리했다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "W2421EEAMR.AKOR1: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 정확 사진08에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "W2421EEAMR.AKOR1: 공식 사진과 같은 두 문 개방 구성을 표현했으나 상하115/120도와 피벗은 시각화 추정이다. 투영·자세 차이가 남아 부분점수며 실제 최대각/간섭 근거가 아니다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+        },
+        {
+          "grade": 0.5,
+          "reason": "W2421EEAMR.AKOR1: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+        },
+        {
+          "grade": 1,
+          "reason": "W2421EEAMR.AKOR1: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+        }
+      ]
+    },
+    "remaining_differences": [
+      "Local cabinet bevels, pressed side section/rear bulges and hardware differ from production detail.",
+      "Washer three-wing stamping, dryer concentric hub/bolts, inner grip and hinge mouldings remain simplified.",
+      "Control typography/micro-icons/indicator color/density and glass/lighting optical response differ from official studio photos.",
+      "Both door pivots, maximum angles, handle projections and actual swept volumes remain unknown. Official1410mm whole-product open depth does not resolve them."
+    ]
+  }
+}

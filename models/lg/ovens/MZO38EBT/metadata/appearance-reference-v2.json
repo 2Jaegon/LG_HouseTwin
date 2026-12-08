@@ -1,0 +1,26 @@
+{
+  "sku": "MZO38EBT",
+  "manual": {
+    "file": "docs/ovens/visual-v2/MZO38EBT-manual-figure.jpg",
+    "sha256": "3ac4a92c1fa95163df347708df4b9400986939e3ef7d7b063fbc9aba12b0dae9",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+    "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+    "manual_pdf_sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+    "page": 22,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "opened_reference_basis": "공식 열린/부분 열림 사진",
+  "open_reference": {
+    "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10826846/gallery/medium03.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10826846/gallery/medium03.jpg",
+    "file": "models/lg/ovens/MZO38EBT/references/gallery/03.jpg",
+    "sha256": "acf1c5cf1f93db71d60760c4f8ece7746e2dd596f4f7b025345a6aa795a294fd",
+    "bytes": 45736,
+    "checked_at": "2026-12-03",
+    "alt": ""
+  },
+  "comparison": "docs/ovens/visual-v2/MZO38EBT-comparison.jpg",
+  "comparison_sha256": "26b97b08d9d6a49c3d0612daa1b40229d4d9dd3f3a2d1b66b0f92404c710e785",
+  "official_hinge_inferred": false
+}

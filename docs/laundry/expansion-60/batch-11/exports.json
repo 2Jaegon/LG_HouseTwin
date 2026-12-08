@@ -1,0 +1,219 @@
+{
+  "one_body": true,
+  "single_product_purchase": true,
+  "separate_door_channels": true,
+  "source_unchanged": true,
+  "exports": [
+    {
+      "sku": "WL2521WDUR",
+      "state": "interactive",
+      "file": "models/lg/laundry/WL2521WDUR/web/WL2521WDUR-interactive.glb",
+      "sha256": "99b8240699157bf6c3f367c5319d4271fe3f03a62c0ce43f096f1472f5d57b17",
+      "bytes": 2636296
+    },
+    {
+      "sku": "WL2521WDUR",
+      "state": "closed",
+      "file": "models/lg/laundry/WL2521WDUR/web/WL2521WDUR-closed.glb",
+      "sha256": "45c0a58790c4b7bc43f6b39119df687e61fb8ece5cbae0e6147ec76102bd0865",
+      "bytes": 2634444
+    },
+    {
+      "sku": "WL2521WDUR",
+      "state": "open",
+      "file": "models/lg/laundry/WL2521WDUR/web/WL2521WDUR-open.glb",
+      "sha256": "9aa9965f160f052d85c6a80ee159453b4d59adc7ebd92bbca5ce2b2258eb8c58",
+      "bytes": 2634536
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "state": "interactive",
+      "file": "models/lg/laundry/WL2521EGZUR/web/WL2521EGZUR-interactive.glb",
+      "sha256": "664431ddf6d40eeec160a0c103950e3702e9b64fd327b5162a23f12bc5a3ef7f",
+      "bytes": 2636984
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "state": "closed",
+      "file": "models/lg/laundry/WL2521EGZUR/web/WL2521EGZUR-closed.glb",
+      "sha256": "1fb2d152ba476be1636ed704a526987d66cfd7d749524cf2d8faf46e5495c739",
+      "bytes": 2635132
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "state": "open",
+      "file": "models/lg/laundry/WL2521EGZUR/web/WL2521EGZUR-open.glb",
+      "sha256": "5b1d6bf1894262bcfcae9f9f3d925be84d43896f814d25b4dc339e41fd91d987",
+      "bytes": 2635228
+    },
+    {
+      "sku": "WL2522EGZUR",
+      "state": "interactive",
+      "file": "models/lg/laundry/WL2522EGZUR/web/WL2522EGZUR-interactive.glb",
+      "sha256": "c05ee57295a11b2e4f55b8b240931c0098f95630e8115e8343ae981f99731a1b",
+      "bytes": 2636124
+    },
+    {
+      "sku": "WL2522EGZUR",
+      "state": "closed",
+      "file": "models/lg/laundry/WL2522EGZUR/web/WL2522EGZUR-closed.glb",
+      "sha256": "a15e232d5c8798725c72cd26f103c1a04e0c8496ee434882757ca3c8ed5c32a8",
+      "bytes": 2634272
+    },
+    {
+      "sku": "WL2522EGZUR",
+      "state": "open",
+      "file": "models/lg/laundry/WL2522EGZUR/web/WL2522EGZUR-open.glb",
+      "sha256": "0f22db799c68e61c6f92b22a4e4b48dc3814c91fa474ad24f370a0ce55dc221e",
+      "bytes": 2634368
+    },
+    {
+      "sku": "WA2323EGZNR",
+      "state": "interactive",
+      "file": "models/lg/laundry/WA2323EGZNR/web/WA2323EGZNR-interactive.glb",
+      "sha256": "3fee4eec241ef25aaeb470356a93d62c3aa08d1f27595640fa90b17872b7f004",
+      "bytes": 2647300
+    },
+    {
+      "sku": "WA2323EGZNR",
+      "state": "closed",
+      "file": "models/lg/laundry/WA2323EGZNR/web/WA2323EGZNR-closed.glb",
+      "sha256": "f0cd216304d3d4faea62fe7aa2639d19b2ed34142805e2e12b691084aaf74aed",
+      "bytes": 2646060
+    },
+    {
+      "sku": "WA2323EGZNR",
+      "state": "open",
+      "file": "models/lg/laundry/WA2323EGZNR/web/WA2323EGZNR-open.glb",
+      "sha256": "f2be6a1b69c4ceb19e051520e1eef8989e51c28a848d54d3bf4890cef4c2ab6a",
+      "bytes": 2646140
+    },
+    {
+      "sku": "WL2521EGNR",
+      "state": "interactive",
+      "file": "models/lg/laundry/WL2521EGNR/web/WL2521EGNR-interactive.glb",
+      "sha256": "a4fadb8adb934585a81c17b1df7bd04b48c20f50bd4cc5c094e05b2c67b81ea0",
+      "bytes": 2637172
+    },
+    {
+      "sku": "WL2521EGNR",
+      "state": "closed",
+      "file": "models/lg/laundry/WL2521EGNR/web/WL2521EGNR-closed.glb",
+      "sha256": "fa04e8e3071c53eb3b4c4b7ab457f70c828a09bacf3006d44503f6a3531e8ea2",
+      "bytes": 2635320
+    },
+    {
+      "sku": "WL2521EGNR",
+      "state": "open",
+      "file": "models/lg/laundry/WL2521EGNR/web/WL2521EGNR-open.glb",
+      "sha256": "985ab4607f858358b92c266a76b9e852e2f551b20cdfd6235f0b140aebfdee34",
+      "bytes": 2635412
+    },
+    {
+      "sku": "WA2525YMP6R",
+      "state": "interactive",
+      "file": "models/lg/laundry/WA2525YMP6R/web/WA2525YMP6R-interactive.glb",
+      "sha256": "ff23520f1fc55a563032385eb0cde978e06cec4233ca762f9e615b632e07f30f",
+      "bytes": 2624256
+    },
+    {
+      "sku": "WA2525YMP6R",
+      "state": "closed",
+      "file": "models/lg/laundry/WA2525YMP6R/web/WA2525YMP6R-closed.glb",
+      "sha256": "f013cb26658dc2ae7c5c760b3aedc70fbbb7b0fdc093de591671d79d70f81035",
+      "bytes": 2623016
+    },
+    {
+      "sku": "WA2525YMP6R",
+      "state": "open",
+      "file": "models/lg/laundry/WA2525YMP6R/web/WA2525YMP6R-open.glb",
+      "sha256": "d904662416de2bb7dcb549c82b69eb188149eb990967699074f56fae3872e867",
+      "bytes": 2623096
+    },
+    {
+      "sku": "WA2525TTP6R",
+      "state": "interactive",
+      "file": "models/lg/laundry/WA2525TTP6R/web/WA2525TTP6R-interactive.glb",
+      "sha256": "5832dda3d9cb8cc935039b8e37f93b3f7016457e3b22967c40027ba0941bdb8b",
+      "bytes": 2622900
+    },
+    {
+      "sku": "WA2525TTP6R",
+      "state": "closed",
+      "file": "models/lg/laundry/WA2525TTP6R/web/WA2525TTP6R-closed.glb",
+      "sha256": "ca3407070afe072788c64c7217f57719cdc1458523e65f2995657f0137ad2b4e",
+      "bytes": 2621660
+    },
+    {
+      "sku": "WA2525TTP6R",
+      "state": "open",
+      "file": "models/lg/laundry/WA2525TTP6R/web/WA2525TTP6R-open.glb",
+      "sha256": "285a79cdd6325598781b7040e922fe325c0ebc20ecb1853ae094d817608dde9b",
+      "bytes": 2621744
+    },
+    {
+      "sku": "WA2525UUP6R",
+      "state": "interactive",
+      "file": "models/lg/laundry/WA2525UUP6R/web/WA2525UUP6R-interactive.glb",
+      "sha256": "68807ca5770c976d95a3a436c33cabcf97dd0d1d0caa26d6acf1bcbcf5c34e26",
+      "bytes": 2623712
+    },
+    {
+      "sku": "WA2525UUP6R",
+      "state": "closed",
+      "file": "models/lg/laundry/WA2525UUP6R/web/WA2525UUP6R-closed.glb",
+      "sha256": "6dfb21db5ca7c2b4b2ac378c3041615ed4faa6b0f5732ce14d572dfe52a82432",
+      "bytes": 2622472
+    },
+    {
+      "sku": "WA2525UUP6R",
+      "state": "open",
+      "file": "models/lg/laundry/WA2525UUP6R/web/WA2525UUP6R-open.glb",
+      "sha256": "2cdd76087be14ba314f283c94c8bd4d35c4c5fad373dffb09cfb08f0f9d29181",
+      "bytes": 2622556
+    },
+    {
+      "sku": "WA2525TAP6R",
+      "state": "interactive",
+      "file": "models/lg/laundry/WA2525TAP6R/web/WA2525TAP6R-interactive.glb",
+      "sha256": "31b108ea98984a13b5178cc1b647671feb393877af07929d1c667ae614dff587",
+      "bytes": 2623184
+    },
+    {
+      "sku": "WA2525TAP6R",
+      "state": "closed",
+      "file": "models/lg/laundry/WA2525TAP6R/web/WA2525TAP6R-closed.glb",
+      "sha256": "c33e270d516e537129f18af98017cb9f9f5bc004aa67734f31c4490400e649de",
+      "bytes": 2621944
+    },
+    {
+      "sku": "WA2525TAP6R",
+      "state": "open",
+      "file": "models/lg/laundry/WA2525TAP6R/web/WA2525TAP6R-open.glb",
+      "sha256": "76066ded81bfce4e3625e37bfd09fe1e3e6d95301610f2f3d3125a9fe4e47f69",
+      "bytes": 2622028
+    },
+    {
+      "sku": "WA2525EGP6R",
+      "state": "interactive",
+      "file": "models/lg/laundry/WA2525EGP6R/web/WA2525EGP6R-interactive.glb",
+      "sha256": "f18cf8d30e1c73c95f2442e3e735d1d9de495746a70e70000188976b5a017170",
+      "bytes": 2623704
+    },
+    {
+      "sku": "WA2525EGP6R",
+      "state": "closed",
+      "file": "models/lg/laundry/WA2525EGP6R/web/WA2525EGP6R-closed.glb",
+      "sha256": "be338a535f119c2b79dba9c1106122818d5933b25771a5540938cf016069a611",
+      "bytes": 2622464
+    },
+    {
+      "sku": "WA2525EGP6R",
+      "state": "open",
+      "file": "models/lg/laundry/WA2525EGP6R/web/WA2525EGP6R-open.glb",
+      "sha256": "191f447ccc518a91ed306279da72a41f56e439fd7fa4a268dce377f277f5d660",
+      "bytes": 2622548
+    }
+  ],
+  "appearance_approved": false
+}

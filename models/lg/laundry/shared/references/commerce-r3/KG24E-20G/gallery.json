@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10466834/gallery/medium01.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10466834/gallery/medium01.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/KG24E-20G/00.jpg",
+    "sha256": "5c742203f1088a7e3eeb91335ff4d588f85015256b0378666de47bfc9852ec8b",
+    "checked_at": "2026-12-03",
+    "bytes": 24198,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/washing-machines/md10466834/gallery/medium02.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/washing-machines/md10466834/gallery/medium02.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/KG24E-20G/01.jpg",
+    "sha256": "5f68b49c8211879f6ba44d70e60c3f21e2747337d0d277a682a14cabe697a8b2",
+    "checked_at": "2026-12-03",
+    "bytes": 26224,
+    "alt": ""
+  }
+]

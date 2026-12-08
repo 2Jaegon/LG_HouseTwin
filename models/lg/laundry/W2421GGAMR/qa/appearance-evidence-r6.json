@@ -1,0 +1,127 @@
+{
+  "sku": "W2421GGAMR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/01.jpg",
+      "sha256": "e890415df1a0e1cf0148cf175b6e3481615c6aac5b4c36c9e2dd05a1d29bdc78"
+    },
+    {
+      "file": "models/lg/laundry/W2421GGAMR/qa/closed-front.png",
+      "sha256": "ade40380f27e8af0dd46945a832c9b88ae90b55445239a34d12e30a817f33ed8"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/03.jpg",
+      "sha256": "dde6e48d8fb5b3323f6874bf65a0c06cda4df085d540d29d27a78e403a639ee4"
+    },
+    {
+      "file": "models/lg/laundry/W2421GGAMR/qa/closed-threequarter.png",
+      "sha256": "ac3c405211f32bc4d2a9ab8b93c379ca56fecd2cb4704693553918990736dbdd"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/09.jpg",
+      "sha256": "40667c242e5707efd1426772949b650633c7188436431b979369561b67af2f5b"
+    },
+    {
+      "file": "models/lg/laundry/W2421GGAMR/qa/closed-side.png",
+      "sha256": "7c999da69b459130cb59beb19d7f2ee23240722fbba2b18307e58a3c7c00139e"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/08.jpg",
+      "sha256": "3d99348f39d2b03c42140cf27f78b750fbe8d7d88089963ea8ff147316c47782"
+    },
+    {
+      "file": "models/lg/laundry/W2421GGAMR/qa/open-front.png",
+      "sha256": "acb2e409110c6cfac24e29eb422eb3013f84409fe369baf753aa83e68e5df2a4"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/12.jpg",
+      "sha256": "0f32eb3464de05a4d06212ade9221f828b19ae7f9dbb83f491166468c4aace90"
+    },
+    {
+      "file": "models/lg/laundry/W2421GGAMR/qa/control-detail.png",
+      "sha256": "9b22b29bdb56e5b4890ef92d9d6a6d38c1d7ffdab67ea99543d3c0e8695a963a"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/08.jpg",
+      "sha256": "3d99348f39d2b03c42140cf27f78b750fbe8d7d88089963ea8ff147316c47782"
+    },
+    {
+      "file": "models/lg/laundry/W2421GGAMR/qa/drum-detail.png",
+      "sha256": "e8e49f3b86d9ec71b69c39339699c7b0ebdf51f81f10017e715bd1488f4fd28e"
+    },
+    {
+      "file": "models/lg/laundry/W2421GGAMR/qa/washer-drum-detail.png",
+      "sha256": "989e2774b515523202a012bc4babe812f628641e984455fe0dac2930ac489409"
+    },
+    {
+      "file": "models/lg/laundry/W2421GGAMR/qa/dryer-drum-detail.png",
+      "sha256": "cfb492547038a05b5447168348f52b23b12a5a1cf90e33c6779493948b56963d"
+    },
+    {
+      "file": "models/lg/laundry/W2421GGAMR/qa/washer-only-open.png",
+      "sha256": "6cec191d5e27e0e3301a6f47c80d0890568d43e60e352b8c367e9e482e402c3e"
+    },
+    {
+      "file": "models/lg/laundry/W2421GGAMR/qa/dryer-only-open.png",
+      "sha256": "27613c434046a5270dc45d7e40480db8939941d44596fae62dc5d3676e17e5fb"
+    },
+    {
+      "file": "models/lg/laundry/W2421GGAMR/qa/mid-threequarter.png",
+      "sha256": "90cde236080cdff8b2dca337627b28783ea00069cee4c58e7c153d972a84e989"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-09/visual/W2421GGAMR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "1a6f43c2991cd3fdecbcd45b9fcaf9a216821397d513813b3bc10bbbeb75ab68",
+    "interactive": "70d481276aa62a7dd1d0bed9425e59ba8044c1cbc4f4fb7eb3189fbb51f99cb0",
+    "open": "8b3d9db4177da76498d7cf7831d90bbab667d0de10cdbf35f9a1e7e05f4a1670"
+  },
+  "scored": false,
+  "two_interior_crop_provenance": [
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/08.jpg",
+      "source_sha256": "3d99348f39d2b03c42140cf27f78b750fbe8d7d88089963ea8ff147316c47782",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        0,
+        1000,
+        510
+      ],
+      "content_bbox_within_crop_px": [
+        205,
+        91,
+        648,
+        510
+      ],
+      "door_channel": "dryer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    },
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/gallery/08.jpg",
+      "source_sha256": "3d99348f39d2b03c42140cf27f78b750fbe8d7d88089963ea8ff147316c47782",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        490,
+        1000,
+        1000
+      ],
+      "content_bbox_within_crop_px": [
+        207,
+        0,
+        648,
+        425
+      ],
+      "door_channel": "washer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    }
+  ],
+  "two_interiors_comparison": "docs/laundry/expansion-60/batch-09/visual/W2421GGAMR-two-interiors.jpg"
+}

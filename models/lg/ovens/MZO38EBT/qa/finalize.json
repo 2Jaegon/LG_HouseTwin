@@ -1,0 +1,25 @@
+{
+  "sku": "MZO38EBT",
+  "blend_reopened": true,
+  "native_parts": 780,
+  "web_meshes_before": 780,
+  "web_meshes_after": 18,
+  "native_source_sha256": "7b41f83d46701cd9765c1b8a9157714659b1f58d931277ee0d64b62ed9533b6b",
+  "web_glb_sha256": "13c6182fb576862e581d13da1700426e84804cbfac6a1097b3f3cf561303db7b",
+  "animation_in_edit_source": true,
+  "decimated": false,
+  "removed_visual_only_square_tray": true,
+  "front_datum_repaired": true,
+  "nominal_body_size_m_cad": [
+    0.5950000286102295,
+    0.4690000116825104,
+    0.45900002121925354
+  ],
+  "actual_closed_size_m_cad": [
+    0.5950000286102295,
+    0.5029999762773514,
+    0.45900002121925354
+  ],
+  "nominal_dimension_max_error_mm": 2.8610229518832853e-05,
+  "appearance_revision": 2
+}

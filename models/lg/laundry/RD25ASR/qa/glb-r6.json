@@ -1,0 +1,68 @@
+{
+  "sku": "RD25ASR",
+  "source_glb_sha256": "e1cfd13e5a6b076e682f5746a3e00d2c5a8cf4de4630435a8b74ca247ff538c9",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "9517d4bc22e1888ceb581f7566bbf06f48dadff5320b47cce77a8e1d801d92ef",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "49575bfaf4bf9fe836afe43c0af3f5b989ea015438f01d27ec881e0c1c23a7ed",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "7cf2df0252a5bb5e82a37268a8f178122978cd4cd7b50e6cc2aaf53d4880f237",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "cefbda70203a833de77a06656c1206f1820feafe211c2bf6cd7a1d659f6f1545",
+      "preview_angle_deg": 60
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "698b1b3b8482a1263b38fc1498ab475a38cbaecd5afa12c9f7ab0a7b770b636e",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "050bc5ac3d862feeef8789aed4ddbe00950d4753bd6e92ce3d0df46866ceb919",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "1ecb2f68cde13666f1152e334a6326c69e3a8cf918cb20188151f9cfc3f5a564",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "5f7f980a7f1036eadabba0488964ec3b83301a6638dcda1b18a9bdf2a7d8eb2a",
+      "preview_angle_deg": 120
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

@@ -1,0 +1,60 @@
+{
+  "sku": "RD20WSQR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/01.jpg",
+      "sha256": "6cf76e687503340aae64fe72a7c564767562579b474a6b97f9ea892618ad5c5c"
+    },
+    {
+      "file": "models/lg/laundry/RD20WSQR/qa/closed-front.png",
+      "sha256": "764098eba758625a4c97a68cc12a19a551b75998df6f81e068a971425016db46"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/02.jpg",
+      "sha256": "65390465730b26742318cfea757dd59a2dbc1306dead72ed46d136ea075fa5a2"
+    },
+    {
+      "file": "models/lg/laundry/RD20WSQR/qa/closed-threequarter.png",
+      "sha256": "b0b6badaba1028a7b4e424d1331281f156afb9a68767bdb58ac03a6a85243645"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/07.jpg",
+      "sha256": "423bfb3bcb5321412aec51dbc0b483e2671f16ffccab1a0620a3f6c4fc17f03d"
+    },
+    {
+      "file": "models/lg/laundry/RD20WSQR/qa/closed-side.png",
+      "sha256": "d05b816dfd8af489d4573857ccfa425c8f93e12a9884ef129d02c6c4c0d2cbf2"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/04.jpg",
+      "sha256": "daa9f233e000d50f3171b9170cc9d983455db01d1a890eebb455c0fcdfae302b"
+    },
+    {
+      "file": "models/lg/laundry/RD20WSQR/qa/open-front.png",
+      "sha256": "5b66ef5a4022184f763ee68cfffcf27a63355115a9ffaf4a3d635b18e05792fd"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/11.jpg",
+      "sha256": "1d010fbdb07df0a7310bc80ad7b3e05077153c82d3e677fabd381f7907f8d576"
+    },
+    {
+      "file": "models/lg/laundry/RD20WSQR/qa/control-detail.png",
+      "sha256": "cf11760ea36338f2c1b58177f4b910c5700a54d55649eeca040f697b139c6655"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/04.jpg",
+      "sha256": "daa9f233e000d50f3171b9170cc9d983455db01d1a890eebb455c0fcdfae302b"
+    },
+    {
+      "file": "models/lg/laundry/RD20WSQR/qa/drum-detail.png",
+      "sha256": "455596e0d07fd1314f4db2a2cf0bb7eb992d35a2cabd6f163bcee436704cb828"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "2c1c8d87bb619a79f7c9d4123f5afb7439e3c9fd0745acc3f21b0c9b02aeed5a",
+    "interactive": "c7bd9a1dce5edb5f5501c2ee54624d1c9d9d19cabd839cba9c2fefa76c044b5e",
+    "open": "58a61769312aeb4615c37da9007ddad0f5776dc1c67cfad900f16cf006ef5a7e"
+  },
+  "scored": false
+}

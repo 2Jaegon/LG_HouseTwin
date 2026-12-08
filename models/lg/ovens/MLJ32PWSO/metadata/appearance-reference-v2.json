@@ -1,0 +1,26 @@
+{
+  "sku": "MLJ32PWSO",
+  "manual": {
+    "file": "docs/ovens/visual-v2/MLJ32PWSO-manual-figure.jpg",
+    "sha256": "b13b5346b22f90bd38e56c8d02f3ea2a419b50856cea92be8ed62b5f2081b432",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iBWQQ07aR0B9xkdo7RCg",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32PWSO",
+    "manual_pdf_sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+    "page": 21,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "opened_reference_basis": "공식 열린/부분 열림 사진",
+  "open_reference": {
+    "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560843/gallery/medium07.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560843/gallery/medium07.jpg",
+    "file": "models/lg/ovens/MLJ32PWSO/references/gallery/07.jpg",
+    "sha256": "3293ce0a9d7567c3d712f17e3e268684251bbb6673636a59cf9a2c326b084ad6",
+    "bytes": 43862,
+    "checked_at": "2026-12-03",
+    "alt": ""
+  },
+  "comparison": "docs/ovens/visual-v2/MLJ32PWSO-comparison.jpg",
+  "comparison_sha256": "7de6d25c81f0f0ae2a88d1889134311537f521e7a8615347bdbe53f4098f64d5",
+  "official_hinge_inferred": false
+}

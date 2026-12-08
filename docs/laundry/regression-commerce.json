@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": {
+    "commerce_unit_tests": 9,
+    "installation_unit_tests": 11,
+    "service_roundtrip_tests": 1,
+    "commerce_service_roundtrip_tests": 1,
+    "relocated_apply_rollback": true,
+    "unrelated_catalog_keys_preserved": 22,
+    "actual_editor_primary": true,
+    "actual_editor_extended": true,
+    "actual_editor_r2_appearance": true,
+    "actual_editor_commerce": true,
+    "native_component_f3d_step_reopened": 4,
+    "component_blend_glb_verified": 8,
+    "original_sources_preserved": true
+  },
+  "test_sources": "tools/laundry/test_*.py and browser_*.cjs; focused checks, no checkout click"
+}

@@ -1,0 +1,4815 @@
+[
+  {
+    "family": "F24-D-glass",
+    "source_blend": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b64\\freestanding\\F24-D-glass\\blender\\F24-D-glass.blend",
+    "source_blend_sha256": "29ececdafb534ea5b7854e7abd07841606d09a189b16da3463c241f5b12be7a8",
+    "source_f3d": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b64\\freestanding\\F24-D-glass\\cad\\F24-D-glass.f3d",
+    "source_f3d_sha256": "1bb968579fabc25eb0936541cc994c68ec526d26041435c4fb6dfcf9235f997b",
+    "source_step": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b64\\freestanding\\F24-D-glass\\cad\\F24-D-glass.step",
+    "source_step_sha256": "19057293389790c169ac7de4ed094051efd9d4a7e5fbd1e611a680e65f9a9045",
+    "source_unchanged": true,
+    "door_hinge_node_present": false,
+    "animation_count": 0,
+    "objects": [
+      {
+        "name": "B63_CarryGrip-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.08192206919193268,
+          0.024999916553497314
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGrip-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.08192205429077148,
+          0.024999916553497314
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGrip1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.08192206919193268,
+          0.024999916553497314
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGrip1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.08192205429077148,
+          0.024999916553497314
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          3.0100345611572266e-06,
+          0.06575322151184082,
+          0.013999968767166138
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          3.0100345611572266e-06,
+          0.06575325131416321,
+          0.013999968767166138
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          3.0100345611572266e-06,
+          0.06575322151184082,
+          0.013999968767166138
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          3.0100345611572266e-06,
+          0.06575325131416321,
+          0.013999968767166138
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_ControlBandSeam",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6897644996643066,
+          7.545948028564453e-05,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamB",
+        "type": "MESH",
+        "dimensions_m": [
+          0.19493383169174194,
+          7.545948028564453e-05,
+          0.0006999969482421875
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamL",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997585296630859,
+          7.545948028564453e-05,
+          0.10499972105026245
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamR",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997585296630859,
+          7.545948028564453e-05,
+          0.10499972105026245
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamT",
+        "type": "MESH",
+        "dimensions_m": [
+          0.19493383169174194,
+          7.545948028564453e-05,
+          0.0006999373435974121
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010779500007629395,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010779500007629395,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010779500007629395,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010779500007629395,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010779500007629395,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_5",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010779500007629395,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010779500007629395,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010779500007629395,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010779500007629395,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010779500007629395,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010779500007629395,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_5",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010779500007629395,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998289048671722,
+          8.621811866760254e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          8.621811866760254e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          8.621811866760254e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049982815980911255,
+          8.621811866760254e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          8.621811866760254e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998289048671722,
+          8.621811866760254e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          8.621811866760254e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          8.621811866760254e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049982815980911255,
+          8.621811866760254e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          8.621811866760254e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998289048671722,
+          8.621811866760254e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          8.621811866760254e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          8.621811866760254e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049982815980911255,
+          8.621811866760254e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          8.621811866760254e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DoorPullShadow",
+        "type": "MESH",
+        "dimensions_m": [
+          0.019993171095848083,
+          0.010779201984405518,
+          0.09599977731704712
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DoorRim",
+        "type": "MESH",
+        "dimensions_m": [
+          0.619788408279419,
+          0.0021558403968811035,
+          0.6199972629547119
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DoorSurround",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6157897710800171,
+          0.05820778012275696,
+          0.6159983277320862
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumBack",
+        "type": "MESH",
+        "dimensions_m": [
+          0.41385871171951294,
+          0.002155810594558716,
+          0.4139978885650635
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumBowlWall",
+        "type": "MESH",
+        "dimensions_m": [
+          0.43565070629119873,
+          0.03923633694648743,
+          0.43565091490745544
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398840082809329,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398839384317398,
+          0.00021561980247497559,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole10",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole11",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988505601882935,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole12",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole13",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole14",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole15",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole16",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole17",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00021561980247497559,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole18",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988282084465027,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole19",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398839384317398,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988282084465027,
+          0.00021561980247497559,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole20",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398840082809329,
+          0.00021561980247497559,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole21",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398839384317398,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole22",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988282084465027,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole23",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00021561980247497559,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole24",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole25",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole26",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole27",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole28",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole29",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988505601882935,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00021561980247497559,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole30",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole31",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988505601882935,
+          0.00021561980247497559,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole32",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole33",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole34",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole35",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole36",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole37",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00021561980247497559,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole38",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988282084465027,
+          0.00021561980247497559,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole39",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398839384317398,
+          0.00021561980247497559,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole5",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole6",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole7",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole8",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00021561980247497559,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole9",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988505601882935,
+          0.00021561980247497559,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHub",
+        "type": "MESH",
+        "dimensions_m": [
+          0.06997610628604889,
+          0.0032337605953216553,
+          0.0699998140335083
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumLip",
+        "type": "MESH",
+        "dimensions_m": [
+          0.43585070967674255,
+          0.005389571189880371,
+          0.4359985589981079
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumRib0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.09593433886766434,
+          0.0064675211906433105,
+          0.13999998569488525
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumRib1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.13801226019859314,
+          0.0064675211906433105,
+          0.10789033770561218
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumRib2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.13801226019859314,
+          0.0064675211906433105,
+          0.10789033770561218
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_FrontGlass",
+        "type": "MESH",
+        "dimensions_m": [
+          0.42785394191741943,
+          0.07329869270324707,
+          0.4279978275299072
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_InnerGlassSeal",
+        "type": "MESH",
+        "dimensions_m": [
+          0.4378500282764435,
+          0.005389600992202759,
+          0.43799853324890137
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_RoundButton-65",
+        "type": "MESH",
+        "dimensions_m": [
+          0.013994723558425903,
+          0.0002155900001525879,
+          0.013999700546264648
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_RoundButton65",
+        "type": "MESH",
+        "dimensions_m": [
+          0.013994727283716202,
+          0.0002155900001525879,
+          0.013999700546264648
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamB",
+        "type": "MESH",
+        "dimensions_m": [
+          0.15494750440120697,
+          7.542967796325684e-05,
+          0.0006999988108873367
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamL",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997287273406982,
+          7.542967796325684e-05,
+          0.11199980229139328
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamR",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997436285018921,
+          7.542967796325684e-05,
+          0.11199980229139328
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamT",
+        "type": "MESH",
+        "dimensions_m": [
+          0.15494750440120697,
+          7.542967796325684e-05,
+          0.0006999969482421875
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_ServiceLatch",
+        "type": "MESH",
+        "dimensions_m": [
+          0.015994533896446228,
+          0.00016167759895324707,
+          0.004999995231628418
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.13581818342208862,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.13581815361976624,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.13581815361976624,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.13581818342208862,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.13581815361976624,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.13581815361976624,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_TopCapSeam",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6857659220695496,
+          7.545948028564453e-05,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "control_dial",
+        "type": "MESH",
+        "dimensions_m": [
+          0.07997201383113861,
+          0.009701311588287354,
+          0.07999932765960693
+        ],
+        "parent": null
+      },
+      {
+        "name": "detergent_drawer",
+        "type": "MESH",
+        "dimensions_m": [
+          0.19493383169174194,
+          0.0010779201984405518,
+          0.10499972105026245
+        ],
+        "parent": null
+      },
+      {
+        "name": "display_control",
+        "type": "MESH",
+        "dimensions_m": [
+          0.20992830395698547,
+          0.0010779201984405518,
+          0.09399974346160889
+        ],
+        "parent": null
+      },
+      {
+        "name": "door_shell",
+        "type": "MESH",
+        "dimensions_m": [
+          0.699761152267456,
+          0.7674807906150818,
+          0.9780000448226929
+        ],
+        "parent": null
+      },
+      {
+        "name": "drawer_handle",
+        "type": "MESH",
+        "dimensions_m": [
+          0.14425128698349,
+          0.0002155900001525879,
+          0.023999929428100586
+        ],
+        "parent": null
+      },
+      {
+        "name": "finish_front_panel",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6917639374732971,
+          0.0004311501979827881,
+          0.9709965586662292
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_-305_-310",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999315619468689,
+          0.021558433771133423,
+          0.01799994893372059
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_-305_350",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999315619468689,
+          0.021558433771133423,
+          0.01799994893372059
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_305_-310",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999315619468689,
+          0.021558433771133423,
+          0.01799994893372059
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_305_350",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999315619468689,
+          0.021558433771133423,
+          0.01799994893372059
+        ],
+        "parent": null
+      },
+      {
+        "name": "service_hatch",
+        "type": "MESH",
+        "dimensions_m": [
+          0.15494750440120697,
+          0.0005389750003814697,
+          0.11199980229139328
+        ],
+        "parent": null
+      }
+    ],
+    "materials": [
+      "case_line",
+      "case_metal",
+      "chrome",
+      "control_dark",
+      "control_mark",
+      "dial_finish",
+      "door_surround",
+      "drum_dark",
+      "drum_metal",
+      "F24VDLPR.AKOR2__case_line",
+      "F24VDLPR.AKOR2__case_metal",
+      "F24VDLPR.AKOR2__chrome",
+      "F24VDLPR.AKOR2__control_dark",
+      "F24VDLPR.AKOR2__control_mark",
+      "F24VDLPR.AKOR2__dial_finish",
+      "F24VDLPR.AKOR2__door_surround",
+      "F24VDLPR.AKOR2__drum_dark",
+      "F24VDLPR.AKOR2__drum_metal",
+      "F24VDLPR.AKOR2__finish",
+      "F24VDLPR.AKOR2__front_glass",
+      "F24VDLPR.AKOR2__gasket",
+      "F24VDLPR.AKOR2__handle_shadow",
+      "F24VDLPR.AKOR2__panel_seam",
+      "F24VDLPR.AKOR2__trim",
+      "F24VDSPR.AKOR2__case_line",
+      "F24VDSPR.AKOR2__case_metal",
+      "F24VDSPR.AKOR2__chrome",
+      "F24VDSPR.AKOR2__control_dark",
+      "F24VDSPR.AKOR2__control_mark",
+      "F24VDSPR.AKOR2__dial_finish",
+      "F24VDSPR.AKOR2__door_surround",
+      "F24VDSPR.AKOR2__drum_dark",
+      "F24VDSPR.AKOR2__drum_metal",
+      "F24VDSPR.AKOR2__finish",
+      "F24VDSPR.AKOR2__front_glass",
+      "F24VDSPR.AKOR2__gasket",
+      "F24VDSPR.AKOR2__handle_shadow",
+      "F24VDSPR.AKOR2__panel_seam",
+      "F24VDSPR.AKOR2__trim",
+      "F24WDLPR.AKOR2__case_line",
+      "F24WDLPR.AKOR2__case_metal",
+      "F24WDLPR.AKOR2__chrome",
+      "F24WDLPR.AKOR2__control_dark",
+      "F24WDLPR.AKOR2__control_mark",
+      "F24WDLPR.AKOR2__dial_finish",
+      "F24WDLPR.AKOR2__door_surround",
+      "F24WDLPR.AKOR2__drum_dark",
+      "F24WDLPR.AKOR2__drum_metal",
+      "F24WDLPR.AKOR2__finish",
+      "F24WDLPR.AKOR2__front_glass",
+      "F24WDLPR.AKOR2__gasket",
+      "F24WDLPR.AKOR2__handle_shadow",
+      "F24WDLPR.AKOR2__panel_seam",
+      "F24WDLPR.AKOR2__trim",
+      "F24WDWPR.AKOR2__case_line",
+      "F24WDWPR.AKOR2__case_metal",
+      "F24WDWPR.AKOR2__chrome",
+      "F24WDWPR.AKOR2__control_dark",
+      "F24WDWPR.AKOR2__control_mark",
+      "F24WDWPR.AKOR2__dial_finish",
+      "F24WDWPR.AKOR2__door_surround",
+      "F24WDWPR.AKOR2__drum_dark",
+      "F24WDWPR.AKOR2__drum_metal",
+      "F24WDWPR.AKOR2__finish",
+      "F24WDWPR.AKOR2__front_glass",
+      "F24WDWPR.AKOR2__gasket",
+      "F24WDWPR.AKOR2__handle_shadow",
+      "F24WDWPR.AKOR2__panel_seam",
+      "F24WDWPR.AKOR2__trim",
+      "finish",
+      "front_glass",
+      "gasket",
+      "handle_shadow",
+      "panel_seam",
+      "trim"
+    ],
+    "reuse_decision": "Reuse edited native exterior family as baseline. Separate moving door, hollow body/drum, latch and photo-specific materials need new review; original closed assets are not release-ready."
+  },
+  {
+    "family": "F19-21-D-glass",
+    "source_blend": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b63\\freestanding\\F19-21-D-glass\\blender\\F19-21-D-glass.blend",
+    "source_blend_sha256": "0b20308139e1a79569123ec6fc0c856691fbecfe1c66c9dd1a020278cb2e5416",
+    "source_f3d": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b63\\freestanding\\F19-21-D-glass\\cad\\F19-21-D-glass.f3d",
+    "source_f3d_sha256": "864a043e0b1d8faf0f18c207e08a075e87414c640ad6e1fe6fe8d84972af19e6",
+    "source_step": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b63\\freestanding\\F19-21-D-glass\\cad\\F19-21-D-glass.step",
+    "source_step_sha256": "f664435732f2dc953c44b116b2b85784b9b20a26bee03a20a4a77baabb4a0e8d",
+    "source_unchanged": true,
+    "door_hinge_node_present": false,
+    "animation_count": 0,
+    "objects": [
+      {
+        "name": "B63_CarryGrip-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.07599999010562897,
+          0.024999916553497314
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGrip-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.07599997520446777,
+          0.024999916553497314
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGrip1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.07599999010562897,
+          0.024999916553497314
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGrip1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.07599997520446777,
+          0.024999916553497314
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          3.0100345611572266e-06,
+          0.06099998950958252,
+          0.013999968767166138
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          3.0100345611572266e-06,
+          0.06099998950958252,
+          0.013999968767166138
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          3.0100345611572266e-06,
+          0.06099998950958252,
+          0.013999968767166138
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          3.0100345611572266e-06,
+          0.06099998950958252,
+          0.013999968767166138
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_ControlBandSeam",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6897644996643066,
+          7.000565528869629e-05,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamB",
+        "type": "MESH",
+        "dimensions_m": [
+          0.19493383169174194,
+          6.99758529663086e-05,
+          0.0006999969482421875
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamL",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997585296630859,
+          6.99758529663086e-05,
+          0.10499972105026245
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamR",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997585296630859,
+          6.99758529663086e-05,
+          0.10499972105026245
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamT",
+        "type": "MESH",
+        "dimensions_m": [
+          0.19493383169174194,
+          6.99758529663086e-05,
+          0.0006999373435974121
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_5",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_5",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998289048671722,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049982815980911255,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998289048671722,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049982815980911255,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998289048671722,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049982815980911255,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DoorPullShadow",
+        "type": "MESH",
+        "dimensions_m": [
+          0.019993171095848083,
+          0.010000020265579224,
+          0.09599977731704712
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DoorRim",
+        "type": "MESH",
+        "dimensions_m": [
+          0.619788408279419,
+          0.001999974250793457,
+          0.6199972629547119
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DoorSurround",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6157897710800171,
+          0.05399999022483826,
+          0.6159983277320862
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumBack",
+        "type": "MESH",
+        "dimensions_m": [
+          0.41385871171951294,
+          0.0020000040531158447,
+          0.4139978885650635
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumBowlWall",
+        "type": "MESH",
+        "dimensions_m": [
+          0.43565070629119873,
+          0.03639999032020569,
+          0.43565091490745544
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398840082809329,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398839384317398,
+          0.00020000338554382324,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole10",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole11",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988505601882935,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole12",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole13",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole14",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole15",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole16",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole17",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole18",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988282084465027,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole19",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398839384317398,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988282084465027,
+          0.00020000338554382324,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole20",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398840082809329,
+          0.00020000338554382324,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole21",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398839384317398,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole22",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988282084465027,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole23",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole24",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole25",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole26",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole27",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole28",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole29",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988505601882935,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole30",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole31",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988505601882935,
+          0.00020000338554382324,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole32",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole33",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole34",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole35",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole36",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole37",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole38",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988282084465027,
+          0.00020000338554382324,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole39",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398839384317398,
+          0.00020000338554382324,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole5",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole6",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole7",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole8",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole9",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988505601882935,
+          0.00020000338554382324,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHub",
+        "type": "MESH",
+        "dimensions_m": [
+          0.06997610628604889,
+          0.0029999911785125732,
+          0.0699998140335083
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumLip",
+        "type": "MESH",
+        "dimensions_m": [
+          0.43585070967674255,
+          0.004999995231628418,
+          0.4359985589981079
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumRib0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.09593433886766434,
+          0.006000012159347534,
+          0.13999998569488525
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumRib1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.13801226019859314,
+          0.006000012159347534,
+          0.10789033770561218
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumRib2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.13801226019859314,
+          0.006000012159347534,
+          0.10789033770561218
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_FrontGlass",
+        "type": "MESH",
+        "dimensions_m": [
+          0.42785394191741943,
+          0.06800001859664917,
+          0.4279978275299072
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_InnerGlassSeal",
+        "type": "MESH",
+        "dimensions_m": [
+          0.4378500282764435,
+          0.005000025033950806,
+          0.43799853324890137
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_RoundButton-65",
+        "type": "MESH",
+        "dimensions_m": [
+          0.013994723558425903,
+          0.00020000338554382324,
+          0.013999700546264648
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_RoundButton65",
+        "type": "MESH",
+        "dimensions_m": [
+          0.013994727283716202,
+          0.00020000338554382324,
+          0.013999700546264648
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamB",
+        "type": "MESH",
+        "dimensions_m": [
+          0.15494750440120697,
+          7.000565528869629e-05,
+          0.0006999988108873367
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamL",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997287273406982,
+          7.000565528869629e-05,
+          0.11199980229139328
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamR",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997436285018921,
+          7.000565528869629e-05,
+          0.11199980229139328
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamT",
+        "type": "MESH",
+        "dimensions_m": [
+          0.15494750440120697,
+          7.000565528869629e-05,
+          0.0006999969482421875
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_ServiceLatch",
+        "type": "MESH",
+        "dimensions_m": [
+          0.015994533896446228,
+          0.0001499950885772705,
+          0.004999995231628418
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.12599997222423553,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.12599997222423553,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.12599998712539673,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.12599997222423553,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.12599997222423553,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.12599998712539673,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_TopCapSeam",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6857659220695496,
+          7.000565528869629e-05,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "control_dial",
+        "type": "MESH",
+        "dimensions_m": [
+          0.07997201383113861,
+          0.009000003337860107,
+          0.07999932765960693
+        ],
+        "parent": null
+      },
+      {
+        "name": "detergent_drawer",
+        "type": "MESH",
+        "dimensions_m": [
+          0.19493383169174194,
+          0.0009999871253967285,
+          0.10499972105026245
+        ],
+        "parent": null
+      },
+      {
+        "name": "display_control",
+        "type": "MESH",
+        "dimensions_m": [
+          0.20992830395698547,
+          0.0010000169277191162,
+          0.09399974346160889
+        ],
+        "parent": null
+      },
+      {
+        "name": "door_shell",
+        "type": "MESH",
+        "dimensions_m": [
+          0.699761152267456,
+          0.7120002508163452,
+          0.9780000448226929
+        ],
+        "parent": null
+      },
+      {
+        "name": "drawer_handle",
+        "type": "MESH",
+        "dimensions_m": [
+          0.14425128698349,
+          0.00020003318786621094,
+          0.023999929428100586
+        ],
+        "parent": null
+      },
+      {
+        "name": "finish_front_panel",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6917639374732971,
+          0.0003999769687652588,
+          0.9709965586662292
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_-305_-310",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999315619468689,
+          0.02000001072883606,
+          0.01799994893372059
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_-305_350",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999315619468689,
+          0.02000001072883606,
+          0.01799994893372059
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_305_-310",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999315619468689,
+          0.02000001072883606,
+          0.01799994893372059
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_305_350",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999315619468689,
+          0.02000001072883606,
+          0.01799994893372059
+        ],
+        "parent": null
+      },
+      {
+        "name": "service_hatch",
+        "type": "MESH",
+        "dimensions_m": [
+          0.15494750440120697,
+          0.0004999935626983643,
+          0.11199980229139328
+        ],
+        "parent": null
+      }
+    ],
+    "materials": [
+      "case_line",
+      "case_metal",
+      "chrome",
+      "control_dark",
+      "control_mark",
+      "dial_finish",
+      "door_surround",
+      "drum_dark",
+      "drum_metal",
+      "F19WDLPR.AKOR2__case_line",
+      "F19WDLPR.AKOR2__case_metal",
+      "F19WDLPR.AKOR2__chrome",
+      "F19WDLPR.AKOR2__control_dark",
+      "F19WDLPR.AKOR2__control_mark",
+      "F19WDLPR.AKOR2__dial_finish",
+      "F19WDLPR.AKOR2__door_surround",
+      "F19WDLPR.AKOR2__drum_dark",
+      "F19WDLPR.AKOR2__drum_metal",
+      "F19WDLPR.AKOR2__finish",
+      "F19WDLPR.AKOR2__front_glass",
+      "F19WDLPR.AKOR2__gasket",
+      "F19WDLPR.AKOR2__handle_shadow",
+      "F19WDLPR.AKOR2__panel_seam",
+      "F19WDLPR.AKOR2__trim",
+      "F21VDSKR.AKOR2__case_line",
+      "F21VDSKR.AKOR2__case_metal",
+      "F21VDSKR.AKOR2__chrome",
+      "F21VDSKR.AKOR2__control_dark",
+      "F21VDSKR.AKOR2__control_mark",
+      "F21VDSKR.AKOR2__dial_finish",
+      "F21VDSKR.AKOR2__door_surround",
+      "F21VDSKR.AKOR2__drum_dark",
+      "F21VDSKR.AKOR2__drum_metal",
+      "F21VDSKR.AKOR2__finish",
+      "F21VDSKR.AKOR2__front_glass",
+      "F21VDSKR.AKOR2__gasket",
+      "F21VDSKR.AKOR2__handle_shadow",
+      "F21VDSKR.AKOR2__panel_seam",
+      "F21VDSKR.AKOR2__trim",
+      "F21WDLPR.AKOR2__case_line",
+      "F21WDLPR.AKOR2__case_metal",
+      "F21WDLPR.AKOR2__chrome",
+      "F21WDLPR.AKOR2__control_dark",
+      "F21WDLPR.AKOR2__control_mark",
+      "F21WDLPR.AKOR2__dial_finish",
+      "F21WDLPR.AKOR2__door_surround",
+      "F21WDLPR.AKOR2__drum_dark",
+      "F21WDLPR.AKOR2__drum_metal",
+      "F21WDLPR.AKOR2__finish",
+      "F21WDLPR.AKOR2__front_glass",
+      "F21WDLPR.AKOR2__gasket",
+      "F21WDLPR.AKOR2__handle_shadow",
+      "F21WDLPR.AKOR2__panel_seam",
+      "F21WDLPR.AKOR2__trim",
+      "finish",
+      "front_glass",
+      "gasket",
+      "handle_shadow",
+      "panel_seam",
+      "trim"
+    ],
+    "reuse_decision": "Reuse edited native exterior family as baseline. Separate moving door, hollow body/drum, latch and photo-specific materials need new review; original closed assets are not release-ready."
+  },
+  {
+    "family": "F19-WDW-round",
+    "source_blend": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b63\\freestanding\\F19-WDW-round\\blender\\F19-WDW-round.blend",
+    "source_blend_sha256": "bd47eb034c3b0c9dc4f9b18c037d579f354405e7294d9eb3d4000408317bf232",
+    "source_f3d": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b63\\freestanding\\F19-WDW-round\\cad\\F19-WDW-round.f3d",
+    "source_f3d_sha256": "8c4eae3300229f4f8580190ed6640fb9040ce98c88096e0bb357ef6fd333f7cc",
+    "source_step": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b63\\freestanding\\F19-WDW-round\\cad\\F19-WDW-round.step",
+    "source_step_sha256": "588aea6103a83ebefed35f870aa7637ea715e10e0811e41367c4a45dabac3d0e",
+    "source_unchanged": true,
+    "door_hinge_node_present": false,
+    "animation_count": 0,
+    "objects": [
+      {
+        "name": "B63_CarryGrip-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.07599999010562897,
+          0.024999916553497314
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGrip1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.07599999010562897,
+          0.024999916553497314
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          3.0100345611572266e-06,
+          0.06099998950958252,
+          0.013999968767166138
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          3.0100345611572266e-06,
+          0.06099998950958252,
+          0.013999968767166138
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_ControlBandSeam",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6897644996643066,
+          7.000565528869629e-05,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamB",
+        "type": "MESH",
+        "dimensions_m": [
+          0.19493383169174194,
+          6.99758529663086e-05,
+          0.0006999969482421875
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamL",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997585296630859,
+          6.99758529663086e-05,
+          0.10499972105026245
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamR",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997585296630859,
+          6.99758529663086e-05,
+          0.10499972105026245
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamT",
+        "type": "MESH",
+        "dimensions_m": [
+          0.19493383169174194,
+          6.99758529663086e-05,
+          0.0006999373435974121
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend-1_5",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DialLegend1_5",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999317854642868,
+          0.00010001659393310547,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998289048671722,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049982815980911255,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998289048671722,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049982815980911255,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998289048671722,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049982815980911255,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998296499252319,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DoorPullShadow",
+        "type": "MESH",
+        "dimensions_m": [
+          0.019993171095848083,
+          0.010000020265579224,
+          0.09599977731704712
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DoorRim",
+        "type": "MESH",
+        "dimensions_m": [
+          0.619788408279419,
+          0.001999974250793457,
+          0.6199972629547119
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DoorSurround",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6157897710800171,
+          0.05399999022483826,
+          0.6159983277320862
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumBack",
+        "type": "MESH",
+        "dimensions_m": [
+          0.4378500282764435,
+          0.0020000040531158447,
+          0.43799853324890137
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumBowlWall",
+        "type": "MESH",
+        "dimensions_m": [
+          0.45964252948760986,
+          0.03639999032020569,
+          0.4596427381038666
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398840082809329,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole10",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole11",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole12",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole13",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988505601882935,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole14",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole15",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990442752838135
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole16",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole17",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole18",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole19",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole20",
+        "type": "MESH",
+        "dimensions_m": [
+          0.003398840082809329,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole21",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole22",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole23",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole24",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole25",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990442752838135
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole26",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole27",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988505601882935,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole28",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole29",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole30",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole31",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole32",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole33",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988505601882935,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole34",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole35",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole36",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole37",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole38",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole39",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988431096076965,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole5",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole6",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole7",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988505601882935,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole8",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole9",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033988356590270996,
+          0.00020000338554382324,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHub",
+        "type": "MESH",
+        "dimensions_m": [
+          0.06997610628604889,
+          0.0029999911785125732,
+          0.0699998140335083
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumLip",
+        "type": "MESH",
+        "dimensions_m": [
+          0.4598425030708313,
+          0.004999995231628418,
+          0.4599984884262085
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumRib0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.09593433886766434,
+          0.006000012159347534,
+          0.13999998569488525
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumRib1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.13801226019859314,
+          0.006000012159347534,
+          0.10789033770561218
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumRib2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.13801226019859314,
+          0.006000012159347534,
+          0.10789033770561218
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_FrontGlass",
+        "type": "MESH",
+        "dimensions_m": [
+          0.44984591007232666,
+          0.06800001859664917,
+          0.44999849796295166
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_InnerGlassSeal",
+        "type": "MESH",
+        "dimensions_m": [
+          0.4598425030708313,
+          0.005000025033950806,
+          0.4599984884262085
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_RoundButton-65",
+        "type": "MESH",
+        "dimensions_m": [
+          0.013994723558425903,
+          0.00020000338554382324,
+          0.013999700546264648
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_RoundButton65",
+        "type": "MESH",
+        "dimensions_m": [
+          0.013994727283716202,
+          0.00020000338554382324,
+          0.013999700546264648
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamB",
+        "type": "MESH",
+        "dimensions_m": [
+          0.15494750440120697,
+          7.000565528869629e-05,
+          0.0006999988108873367
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamL",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997287273406982,
+          7.000565528869629e-05,
+          0.11199980229139328
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamR",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997436285018921,
+          7.000565528869629e-05,
+          0.11199980229139328
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamT",
+        "type": "MESH",
+        "dimensions_m": [
+          0.15494750440120697,
+          7.000565528869629e-05,
+          0.0006999969482421875
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_ServiceLatch",
+        "type": "MESH",
+        "dimensions_m": [
+          0.015994533896446228,
+          0.0001499950885772705,
+          0.004999995231628418
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.12599997222423553,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.12599997222423553,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.12599998712539673,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.12599997222423553,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.12599997222423553,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          5.9992074966430664e-05,
+          0.12599998712539673,
+          0.8349976539611816
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_TopCapSeam",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6857659220695496,
+          7.000565528869629e-05,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "control_dial",
+        "type": "MESH",
+        "dimensions_m": [
+          0.07997201383113861,
+          0.009000003337860107,
+          0.07999932765960693
+        ],
+        "parent": null
+      },
+      {
+        "name": "detergent_drawer",
+        "type": "MESH",
+        "dimensions_m": [
+          0.19493383169174194,
+          0.0009999871253967285,
+          0.10499972105026245
+        ],
+        "parent": null
+      },
+      {
+        "name": "display_control",
+        "type": "MESH",
+        "dimensions_m": [
+          0.20992830395698547,
+          0.0010000169277191162,
+          0.09399974346160889
+        ],
+        "parent": null
+      },
+      {
+        "name": "door_shell",
+        "type": "MESH",
+        "dimensions_m": [
+          0.699761152267456,
+          0.7120002508163452,
+          0.9780000448226929
+        ],
+        "parent": null
+      },
+      {
+        "name": "drawer_handle",
+        "type": "MESH",
+        "dimensions_m": [
+          0.14425128698349,
+          0.00020003318786621094,
+          0.023999929428100586
+        ],
+        "parent": null
+      },
+      {
+        "name": "finish_front_panel",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6917639374732971,
+          0.0003999769687652588,
+          0.9709965586662292
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_-305_-310",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999315619468689,
+          0.02000001072883606,
+          0.01799994893372059
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_-305_350",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999315619468689,
+          0.02000001072883606,
+          0.01799994893372059
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_305_-310",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999315619468689,
+          0.02000001072883606,
+          0.01799994893372059
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_305_350",
+        "type": "MESH",
+        "dimensions_m": [
+          0.01999315619468689,
+          0.02000001072883606,
+          0.01799994893372059
+        ],
+        "parent": null
+      },
+      {
+        "name": "service_hatch",
+        "type": "MESH",
+        "dimensions_m": [
+          0.15494750440120697,
+          0.0004999935626983643,
+          0.11199980229139328
+        ],
+        "parent": null
+      }
+    ],
+    "materials": [
+      "case_line",
+      "case_metal",
+      "chrome",
+      "control_dark",
+      "control_mark",
+      "dial_finish",
+      "door_surround",
+      "drum_dark",
+      "drum_metal",
+      "F19WDWPR.AKOR2__case_line",
+      "F19WDWPR.AKOR2__case_metal",
+      "F19WDWPR.AKOR2__chrome",
+      "F19WDWPR.AKOR2__control_dark",
+      "F19WDWPR.AKOR2__control_mark",
+      "F19WDWPR.AKOR2__dial_finish",
+      "F19WDWPR.AKOR2__door_surround",
+      "F19WDWPR.AKOR2__drum_dark",
+      "F19WDWPR.AKOR2__drum_metal",
+      "F19WDWPR.AKOR2__finish",
+      "F19WDWPR.AKOR2__front_glass",
+      "F19WDWPR.AKOR2__gasket",
+      "F19WDWPR.AKOR2__handle_shadow",
+      "F19WDWPR.AKOR2__panel_seam",
+      "F19WDWPR.AKOR2__trim",
+      "finish",
+      "front_glass",
+      "gasket",
+      "handle_shadow",
+      "panel_seam",
+      "trim"
+    ],
+    "reuse_decision": "Reuse edited native exterior family as baseline. Separate moving door, hollow body/drum, latch and photo-specific materials need new review; original closed assets are not release-ready."
+  },
+  {
+    "family": "F17-TPR",
+    "source_blend": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b63\\freestanding\\F17-TPR\\blender\\F17-TPR.blend",
+    "source_blend_sha256": "4cded4ffd15ed85a62ddfc5b112b6152deacf4f810e55cffb27e0cdd07e248de",
+    "source_f3d": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b63\\freestanding\\F17-TPR\\cad\\F17-TPR.f3d",
+    "source_f3d_sha256": "b968cb9b801051e5d19d92d640cbb87b30bf6b124bf53e5d3f834df1e2bcc7d1",
+    "source_step": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b63\\freestanding\\F17-TPR\\cad\\F17-TPR.step",
+    "source_step_sha256": "e4bf8f04d1f6f67b536d5bcbae65373996f0751a27680def3204ce9f60bbcdb5",
+    "source_unchanged": true,
+    "door_hinge_node_present": false,
+    "animation_count": 0,
+    "objects": [
+      {
+        "name": "B63_CarryGrip-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.07600003480911255,
+          0.025000005960464478
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGrip-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.07600000500679016,
+          0.025000005960464478
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGrip1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.07600003480911255,
+          0.025000005960464478
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGrip1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          6.99758529663086e-05,
+          0.07600000500679016,
+          0.025000005960464478
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          2.9802322387695312e-06,
+          0.06100000441074371,
+          0.014000028371810913
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          2.9802322387695312e-06,
+          0.06100001931190491,
+          0.014000028371810913
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          2.9802322387695312e-06,
+          0.06100000441074371,
+          0.014000028371810913
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_CarryGripShadow1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          2.9802322387695312e-06,
+          0.06100001931190491,
+          0.014000028371810913
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamB",
+        "type": "MESH",
+        "dimensions_m": [
+          0.19992631673812866,
+          7.000565528869629e-05,
+          0.0006999969482421875
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamL",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997287273406982,
+          7.000565528869629e-05,
+          0.10500013828277588
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamR",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997436285018921,
+          7.000565528869629e-05,
+          0.10500013828277588
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_detergent_drawerSeamT",
+        "type": "MESH",
+        "dimensions_m": [
+          0.19992631673812866,
+          7.000565528869629e-05,
+          0.0006999969482421875
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998162388801575,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049981772899627686,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998162388801575,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049981772899627686,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint0_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998162388801575,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998162388801575,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049981772899627686,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998162388801575,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049981772899627686,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint1_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998162388801575,
+          7.998943328857422e-05,
+          0.001999974250793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998162388801575,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049981772899627686,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998162388801575,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0049981772899627686,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DisplayHint2_4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.004998162388801575,
+          7.998943328857422e-05,
+          0.0020000338554382324
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DoorBacking",
+        "type": "MESH",
+        "dimensions_m": [
+          0.5797868371009827,
+          0.02799999713897705,
+          0.5800002217292786
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DoorRim",
+        "type": "MESH",
+        "dimensions_m": [
+          0.5817856192588806,
+          0.0020000040531158447,
+          0.5820000171661377
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumBack",
+        "type": "MESH",
+        "dimensions_m": [
+          0.4138478636741638,
+          0.001999974250793457,
+          0.41399919986724854
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumBowlWall",
+        "type": "MESH",
+        "dimensions_m": [
+          0.43563926219940186,
+          0.036400020122528076,
+          0.43563956022262573
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987502101808786,
+          0.00020003318786621094,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987481147050858,
+          0.00020003318786621094,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole10",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole11",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987611532211304,
+          0.00020003318786621094,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole12",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole13",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole14",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987611532211304,
+          0.00020003318786621094,
+          0.0033990442752838135
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole15",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987611532211304,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole16",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole17",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987537026405334,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole18",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole19",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987481147050858,
+          0.00020003318786621094,
+          0.0033990442752838135
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole20",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987502101808786,
+          0.00020003318786621094,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole21",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987481147050858,
+          0.00020003318786621094,
+          0.0033990442752838135
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole22",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole23",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987537026405334,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole24",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole25",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987611532211304,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole26",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987611532211304,
+          0.00020003318786621094,
+          0.0033990442752838135
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole27",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole28",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole29",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987611532211304,
+          0.00020003318786621094,
+          0.003398984670639038
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole3",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987537026405334,
+          0.00020003318786621094,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole30",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole31",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987611532211304,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole32",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole33",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole34",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987611532211304,
+          0.00020003318786621094,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole35",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987611532211304,
+          0.00020003318786621094,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole36",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole37",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987537026405334,
+          0.00020003318786621094,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole38",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole39",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987481147050858,
+          0.00020003318786621094,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole4",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole5",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987611532211304,
+          0.00020003318786621094,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole6",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987611532211304,
+          0.00020003318786621094,
+          0.0033989548683166504
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole7",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole8",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987462520599365,
+          0.00020003318786621094,
+          0.003399074077606201
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHole9",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0033987611532211304,
+          0.00020003318786621094,
+          0.0033990144729614258
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumHub",
+        "type": "MESH",
+        "dimensions_m": [
+          0.06997427344322205,
+          0.003000020980834961,
+          0.0700000524520874
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumLip",
+        "type": "MESH",
+        "dimensions_m": [
+          0.4358392655849457,
+          0.004999995231628418,
+          0.43599995970726013
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumRib0",
+        "type": "MESH",
+        "dimensions_m": [
+          0.09593433886766434,
+          0.006000012159347534,
+          0.13999998569488525
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumRib1",
+        "type": "MESH",
+        "dimensions_m": [
+          0.13801226019859314,
+          0.006000012159347534,
+          0.10789036750793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_DrumRib2",
+        "type": "MESH",
+        "dimensions_m": [
+          0.13801226019859314,
+          0.006000012159347534,
+          0.10789036750793457
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_FrontGlass",
+        "type": "MESH",
+        "dimensions_m": [
+          0.5777870416641235,
+          0.0015000104904174805,
+          0.5779999494552612
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_RoundButton-65",
+        "type": "MESH",
+        "dimensions_m": [
+          0.013994354754686356,
+          0.00020000338554382324,
+          0.013999760150909424
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_RoundButton65",
+        "type": "MESH",
+        "dimensions_m": [
+          0.013994358479976654,
+          0.00020000338554382324,
+          0.013999760150909424
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamB",
+        "type": "MESH",
+        "dimensions_m": [
+          0.14994481205940247,
+          7.003545761108398e-05,
+          0.000700000673532486
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamL",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997436285018921,
+          7.003545761108398e-05,
+          0.09999999403953552
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamR",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0006997287273406982,
+          7.003545761108398e-05,
+          0.09999999403953552
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_service_hatchSeamT",
+        "type": "MESH",
+        "dimensions_m": [
+          0.14994481205940247,
+          7.003545761108398e-05,
+          0.0006999969482421875
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          5.996227264404297e-05,
+          0.10500001907348633,
+          0.7950003743171692
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          5.996227264404297e-05,
+          0.10500002652406693,
+          0.7950003743171692
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          5.996227264404297e-05,
+          0.10500004142522812,
+          0.7950003743171692
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel-1_3",
+        "type": "MESH",
+        "dimensions_m": [
+          5.996227264404297e-05,
+          0.10499998927116394,
+          0.7950003743171692
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_0",
+        "type": "MESH",
+        "dimensions_m": [
+          5.996227264404297e-05,
+          0.10500001907348633,
+          0.7950003743171692
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_1",
+        "type": "MESH",
+        "dimensions_m": [
+          5.996227264404297e-05,
+          0.10500002652406693,
+          0.7950003743171692
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_2",
+        "type": "MESH",
+        "dimensions_m": [
+          5.996227264404297e-05,
+          0.10500004142522812,
+          0.7950003743171692
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_SideChannel1_3",
+        "type": "MESH",
+        "dimensions_m": [
+          5.996227264404297e-05,
+          0.10499998927116394,
+          0.7950003743171692
+        ],
+        "parent": null
+      },
+      {
+        "name": "B63_TopCapSeam",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6357662677764893,
+          7.000565528869629e-05,
+          0.0009999871253967285
+        ],
+        "parent": null
+      },
+      {
+        "name": "control_dial",
+        "type": "MESH",
+        "dimensions_m": [
+          0.059977419674396515,
+          0.009000003337860107,
+          0.05999976396560669
+        ],
+        "parent": null
+      },
+      {
+        "name": "detergent_drawer",
+        "type": "MESH",
+        "dimensions_m": [
+          0.19992631673812866,
+          0.0010000169277191162,
+          0.10500013828277588
+        ],
+        "parent": null
+      },
+      {
+        "name": "display_control",
+        "type": "MESH",
+        "dimensions_m": [
+          0.18493147194385529,
+          0.0009999871253967285,
+          0.07999998331069946
+        ],
+        "parent": null
+      },
+      {
+        "name": "door_shell",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6497608423233032,
+          0.747999906539917,
+          0.9380000233650208
+        ],
+        "parent": null
+      },
+      {
+        "name": "drawer_handle",
+        "type": "MESH",
+        "dimensions_m": [
+          0.1479453593492508,
+          0.00020000338554382324,
+          0.02399998903274536
+        ],
+        "parent": null
+      },
+      {
+        "name": "finish_front_panel",
+        "type": "MESH",
+        "dimensions_m": [
+          0.6417641639709473,
+          0.0004000365734100342,
+          0.9310007691383362
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_-305_-310",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0199926495552063,
+          0.019999980926513672,
+          0.018000008538365364
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_-305_350",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0199926495552063,
+          0.019999980926513672,
+          0.018000008538365364
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_305_-310",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0199926495552063,
+          0.019999980926513672,
+          0.018000008538365364
+        ],
+        "parent": null
+      },
+      {
+        "name": "LevelFoot_305_350",
+        "type": "MESH",
+        "dimensions_m": [
+          0.0199926495552063,
+          0.019999980926513672,
+          0.018000008538365364
+        ],
+        "parent": null
+      },
+      {
+        "name": "service_hatch",
+        "type": "MESH",
+        "dimensions_m": [
+          0.14994481205940247,
+          0.000500023365020752,
+          0.09999999403953552
+        ],
+        "parent": null
+      }
+    ],
+    "materials": [
+      "case_line",
+      "case_metal",
+      "chrome",
+      "control_dark",
+      "control_mark",
+      "dial_finish",
+      "door_surround",
+      "drum_dark",
+      "drum_metal",
+      "F17CTPR.AKOR1__case_line",
+      "F17CTPR.AKOR1__case_metal",
+      "F17CTPR.AKOR1__chrome",
+      "F17CTPR.AKOR1__control_dark",
+      "F17CTPR.AKOR1__control_mark",
+      "F17CTPR.AKOR1__dial_finish",
+      "F17CTPR.AKOR1__door_surround",
+      "F17CTPR.AKOR1__drum_dark",
+      "F17CTPR.AKOR1__drum_metal",
+      "F17CTPR.AKOR1__finish",
+      "F17CTPR.AKOR1__front_glass",
+      "F17CTPR.AKOR1__gasket",
+      "F17CTPR.AKOR1__handle_shadow",
+      "F17CTPR.AKOR1__panel_seam",
+      "F17CTPR.AKOR1__side_grip_rim",
+      "F17CTPR.AKOR1__trim",
+      "F17HTPR.AKOR1__case_line",
+      "F17HTPR.AKOR1__case_metal",
+      "F17HTPR.AKOR1__chrome",
+      "F17HTPR.AKOR1__control_dark",
+      "F17HTPR.AKOR1__control_mark",
+      "F17HTPR.AKOR1__dial_finish",
+      "F17HTPR.AKOR1__door_surround",
+      "F17HTPR.AKOR1__drum_dark",
+      "F17HTPR.AKOR1__drum_metal",
+      "F17HTPR.AKOR1__finish",
+      "F17HTPR.AKOR1__front_glass",
+      "F17HTPR.AKOR1__gasket",
+      "F17HTPR.AKOR1__handle_shadow",
+      "F17HTPR.AKOR1__panel_seam",
+      "F17HTPR.AKOR1__side_grip_rim",
+      "F17HTPR.AKOR1__trim",
+      "F17ITPR.AKOR1__case_line",
+      "F17ITPR.AKOR1__case_metal",
+      "F17ITPR.AKOR1__chrome",
+      "F17ITPR.AKOR1__control_dark",
+      "F17ITPR.AKOR1__control_mark",
+      "F17ITPR.AKOR1__dial_finish",
+      "F17ITPR.AKOR1__door_surround",
+      "F17ITPR.AKOR1__drum_dark",
+      "F17ITPR.AKOR1__drum_metal",
+      "F17ITPR.AKOR1__finish",
+      "F17ITPR.AKOR1__front_glass",
+      "F17ITPR.AKOR1__gasket",
+      "F17ITPR.AKOR1__handle_shadow",
+      "F17ITPR.AKOR1__panel_seam",
+      "F17ITPR.AKOR1__side_grip_rim",
+      "F17ITPR.AKOR1__trim",
+      "F17NTPR.AKOR1__case_line",
+      "F17NTPR.AKOR1__case_metal",
+      "F17NTPR.AKOR1__chrome",
+      "F17NTPR.AKOR1__control_dark",
+      "F17NTPR.AKOR1__control_mark",
+      "F17NTPR.AKOR1__dial_finish",
+      "F17NTPR.AKOR1__door_surround",
+      "F17NTPR.AKOR1__drum_dark",
+      "F17NTPR.AKOR1__drum_metal",
+      "F17NTPR.AKOR1__finish",
+      "F17NTPR.AKOR1__front_glass",
+      "F17NTPR.AKOR1__gasket",
+      "F17NTPR.AKOR1__handle_shadow",
+      "F17NTPR.AKOR1__panel_seam",
+      "F17NTPR.AKOR1__side_grip_rim",
+      "F17NTPR.AKOR1__trim",
+      "finish",
+      "front_glass",
+      "gasket",
+      "handle_shadow",
+      "panel_seam",
+      "side_grip_rim",
+      "trim"
+    ],
+    "reuse_decision": "Reuse edited native exterior family as baseline. Separate moving door, hollow body/drum, latch and photo-specific materials need new review; original closed assets are not release-ready."
+  }
+]

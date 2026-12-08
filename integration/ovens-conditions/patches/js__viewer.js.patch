@@ -1,0 +1,59 @@
+--- a/dist/js/viewer.js
++++ b/dist/js/viewer.js
+@@ -12,6 +12,7 @@
+ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+ import { toast } from "./core.js";
+ import { applyDishwasherPose, dishwasherDiagnostics } from "./dishwasher-controls.js";
++import { applyOvenPose, ovenDiagnostics } from "./oven-controls.js";
+ import { dressRoom, furnish, shadowShell } from "./room3d.js";
+ 
+ const VERDICT_HEX = { fit: 0x1e7a4f, conditional: 0xc98a00, no_fit: 0xb3261e, unknown: 0x5b6370 };
+@@ -289,6 +290,7 @@
+   }
+ 
+   const dishwasherStates = new Map();
++  const ovenStates = new Map();
+   const productBox = (p, { selected = false, preview = false } = {}) => {
+     const [w, h, d] = p.size_m;
+     const g = new THREE.Group();
+@@ -313,6 +315,7 @@
+         }
+       });
+       applyDishwasherPose(m,dishwasherStates.get(p.placement_id)||p.dishwasher_state||{});
++      applyOvenPose(m,ovenStates.get(p.placement_id)||p.oven_state||{});
+       g.add(m);
+     } else {
+       if (p.sku) requestModel(p.sku);
+@@ -343,7 +346,7 @@
+     plate.position.y = 0.006;
+     plate.userData.verdictPlate = true;
+     g.add(plate);
+-    g.position.set(p.center_xz[0], 0, p.center_xz[1]);
++    g.position.set(p.center_xz[0], (p.oven_state?.elevation_mm||0)/1000, p.center_xz[1]);
+     g.rotation.y = -((p.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
+     g.userData = { placementId: p.placement_id };
+     return g;
+@@ -510,6 +513,15 @@
+       const lines=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),new THREE.LineBasicMaterial({color:0x367488,transparent:true,opacity:.7}));
+       lines.position.set(opening.front_center_xz[0]-Math.cos(a)*d/2,h/2,opening.front_center_xz[1]-Math.sin(a)*d/2);lines.rotation.y=Math.PI/2-a;lines.raycast=()=>{};cabinetGuide.add(lines);
+     },
++    setOvenState(id,state) {
++      ovenStates.set(id,structuredClone(state));
++      const saved=last.list.find(p=>p.placement_id===id);if(saved)saved.oven_state=structuredClone(state);
++      const root=products.children.find(o=>o.userData.placementId===id);
++      if(root)root.position.y=(state.elevation_mm||0)/1000;return root?applyOvenPose(root,state):false;
++    },
++    ovenDiagnostics(id) {
++      const root=products.children.find(o=>o.userData.placementId===id);return root?ovenDiagnostics(root):null;
++    },
+     setDishwasherState(id,state) {
+       dishwasherStates.set(id,structuredClone(state));
+       const saved=last.list.find(p=>p.placement_id===id);if(saved)saved.dishwasher_state=structuredClone(state);
+@@ -521,6 +533,7 @@
+       return root?dishwasherDiagnostics(root):null;
+     },
+     setPlacements(list, selectedId) {
++      for(const p of list)if(p.oven_state)ovenStates.set(p.placement_id,structuredClone(p.oven_state));
+       for(const p of list)if(p.dishwasher_state)dishwasherStates.set(p.placement_id,structuredClone(p.dishwasher_state));
+       last = { ...last, list, selectedId };
+       if (dragging || (held?.kind === "placement" && !held.dropping)) return;

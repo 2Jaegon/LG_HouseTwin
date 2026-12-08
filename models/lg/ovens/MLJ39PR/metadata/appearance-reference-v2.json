@@ -1,0 +1,26 @@
+{
+  "sku": "MLJ39PR",
+  "manual": {
+    "file": "docs/ovens/visual-v2/MLJ39PR-manual-figure.jpg",
+    "sha256": "4e777dbca335466d4f51ab3a75aa611ea2eb7ac26235218cc0485f67a7ccbb26",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=bZufgD93vpcLP3FfvTKQ",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39PR",
+    "manual_pdf_sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+    "page": 17,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "opened_reference_basis": "공식 열린/부분 열림 사진",
+  "open_reference": {
+    "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736834/gallery/medium07.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736834/gallery/medium07.jpg",
+    "file": "models/lg/ovens/MLJ39PR/references/gallery/07.jpg",
+    "sha256": "bbd72bfc58d9381e82791af15eaa81723d8d81e06c4eda0dd467a7c9e558b65a",
+    "bytes": 23218,
+    "checked_at": "2026-12-03",
+    "alt": ""
+  },
+  "comparison": "docs/ovens/visual-v2/MLJ39PR-comparison.jpg",
+  "comparison_sha256": "ec9d89f3e07b0eb0a7645da198d477c88633e7f261541743412b3faa483b23b2",
+  "official_hinge_inferred": false
+}

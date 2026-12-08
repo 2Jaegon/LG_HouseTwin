@@ -1,0 +1,1158 @@
+{
+  "exact_skus": 22,
+  "models": {
+    "ML39BW": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=KrLfBI7Xu7lKpup6drutg",
+        "version": "MFL69641704 / Rev.25_090826",
+        "sha256": "307610c8421b5f032783a19f1917b2dc61b0a63bb71066c4dc09b9a878c249ff",
+        "sku": "ML39BW",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-ML39BW",
+        "cover_scope": "ML39BW"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=KrLfBI7Xu7lKpup6drutg",
+          "version": "MFL69641704 / Rev.25_090826",
+          "sha256": "307610c8421b5f032783a19f1917b2dc61b0a63bb71066c4dc09b9a878c249ff",
+          "sku": "ML39BW",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-ML39BW",
+          "cover_scope": "ML39BW",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ32ERS": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=i8ZnON4VT4kyoYpK9OBtQ",
+        "version": "MFL68822527 / Rev.02_090426",
+        "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+        "sku": "MLJ32ERS",
+        "evidence": "explicit_series_on_exact_sku_support",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ32ERS",
+        "cover_scope": "MLJ32 series"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=i8ZnON4VT4kyoYpK9OBtQ",
+          "version": "MFL68822527 / Rev.02_090426",
+          "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+          "sku": "MLJ32ERS",
+          "evidence": "explicit_series_on_exact_sku_support",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ32ERS",
+          "cover_scope": "MLJ32 series",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ32EWSO": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iBWQQ07aR0B9xkdo7RCg",
+        "version": "MFL68822532 / Rev.02_090326",
+        "sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+        "sku": "MLJ32EWSO",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ32EWSO",
+        "cover_scope": "MLJ32EWSO"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iBWQQ07aR0B9xkdo7RCg",
+          "version": "MFL68822532 / Rev.02_090326",
+          "sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+          "sku": "MLJ32EWSO",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ32EWSO",
+          "cover_scope": "MLJ32EWSO",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ32HRS": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=l9bxNkkKzF1SVFycA22GBA",
+        "version": "MFL68822527 / Rev.02_090426",
+        "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+        "sku": "MLJ32HRS",
+        "evidence": "explicit_series_on_exact_sku_support",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ32HRS",
+        "cover_scope": "MLJ32 series"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=l9bxNkkKzF1SVFycA22GBA",
+          "version": "MFL68822527 / Rev.02_090426",
+          "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+          "sku": "MLJ32HRS",
+          "evidence": "explicit_series_on_exact_sku_support",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ32HRS",
+          "cover_scope": "MLJ32 series",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ32HWS": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=i8ZnON4VT4kyoYpK9OBtQ",
+        "version": "MFL68822527 / Rev.02_090426",
+        "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+        "sku": "MLJ32HWS",
+        "evidence": "explicit_series_on_exact_sku_support",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ32HWS",
+        "cover_scope": "MLJ32 series"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=i8ZnON4VT4kyoYpK9OBtQ",
+          "version": "MFL68822527 / Rev.02_090426",
+          "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+          "sku": "MLJ32HWS",
+          "evidence": "explicit_series_on_exact_sku_support",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ32HWS",
+          "cover_scope": "MLJ32 series",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ32MRS": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=i8ZnON4VT4kyoYpK9OBtQ",
+        "version": "MFL68822527 / Rev.02_090426",
+        "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+        "sku": "MLJ32MRS",
+        "evidence": "explicit_series_on_exact_sku_support",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ32MRS",
+        "cover_scope": "MLJ32 series"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=i8ZnON4VT4kyoYpK9OBtQ",
+          "version": "MFL68822527 / Rev.02_090426",
+          "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+          "sku": "MLJ32MRS",
+          "evidence": "explicit_series_on_exact_sku_support",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ32MRS",
+          "cover_scope": "MLJ32 series",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ32PWSO": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iBWQQ07aR0B9xkdo7RCg",
+        "version": "MFL68822532 / Rev.02_090326",
+        "sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+        "sku": "MLJ32PWSO",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ32PWSO",
+        "cover_scope": "MLJ32PWSO"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iBWQQ07aR0B9xkdo7RCg",
+          "version": "MFL68822532 / Rev.02_090326",
+          "sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+          "sku": "MLJ32PWSO",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ32PWSO",
+          "cover_scope": "MLJ32PWSO",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ39ER": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NlyPn7HFJzWNOttOok5A",
+        "version": "MFL69641709 / Rev.01_090426",
+        "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+        "sku": "MLJ39ER",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39ER",
+        "cover_scope": "MLJ39ER"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NlyPn7HFJzWNOttOok5A",
+          "version": "MFL69641709 / Rev.01_090426",
+          "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+          "sku": "MLJ39ER",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ39ER",
+          "cover_scope": "MLJ39ER",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ39EW": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=h0RmmDe91TJX6J8jBEfUw",
+        "version": "MFL69641706 / Rev.11_090826",
+        "sha256": "495e04fe88d50f1b679f22036e08947c79f97d09eb56f1a6e9577793a7268aa1",
+        "sku": "MLJ39EW",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39EW",
+        "cover_scope": "MLJ39EW"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=h0RmmDe91TJX6J8jBEfUw",
+          "version": "MFL69641706 / Rev.11_090826",
+          "sha256": "495e04fe88d50f1b679f22036e08947c79f97d09eb56f1a6e9577793a7268aa1",
+          "sku": "MLJ39EW",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ39EW",
+          "cover_scope": "MLJ39EW",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ39EWO": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WINHemfnV8DRTosWcEQlBw",
+        "version": "MFL69641707 / Rev.06_090726",
+        "sha256": "49f5bde746f9920c883a01935894cb7d78768855195f4abca27eac757a473d90",
+        "sku": "MLJ39EWO",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39EWO",
+        "cover_scope": "MLJ39EWO"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WINHemfnV8DRTosWcEQlBw",
+          "version": "MFL69641707 / Rev.06_090726",
+          "sha256": "49f5bde746f9920c883a01935894cb7d78768855195f4abca27eac757a473d90",
+          "sku": "MLJ39EWO",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ39EWO",
+          "cover_scope": "MLJ39EWO",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ39HW": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NlyPn7HFJzWNOttOok5A",
+        "version": "MFL69641709 / Rev.01_090426",
+        "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+        "sku": "MLJ39HW",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39HW",
+        "cover_scope": "MLJ39HW"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NlyPn7HFJzWNOttOok5A",
+          "version": "MFL69641709 / Rev.01_090426",
+          "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+          "sku": "MLJ39HW",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ39HW",
+          "cover_scope": "MLJ39HW",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ39KR": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NlyPn7HFJzWNOttOok5A",
+        "version": "MFL69641709 / Rev.01_090426",
+        "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+        "sku": "MLJ39KR",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39KR",
+        "cover_scope": "MLJ39KR"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NlyPn7HFJzWNOttOok5A",
+          "version": "MFL69641709 / Rev.01_090426",
+          "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+          "sku": "MLJ39KR",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ39KR",
+          "cover_scope": "MLJ39KR",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ39PR": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=bZufgD93vpcLP3FfvTKQ",
+        "version": "MFL69641709 / Rev.01_090426",
+        "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+        "sku": "MLJ39PR",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39PR",
+        "cover_scope": "MLJ39PR"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=bZufgD93vpcLP3FfvTKQ",
+          "version": "MFL69641709 / Rev.01_090426",
+          "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+          "sku": "MLJ39PR",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ39PR",
+          "cover_scope": "MLJ39PR",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MLJ39WW": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=h0RmmDe91TJX6J8jBEfUw",
+        "version": "MFL69641706 / Rev.11_090826",
+        "sha256": "495e04fe88d50f1b679f22036e08947c79f97d09eb56f1a6e9577793a7268aa1",
+        "sku": "MLJ39WW",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39WW",
+        "cover_scope": "MLJ39WW"
+      },
+      "installation_policy": {
+        "builtin": "prohibited_in_enclosed_storage",
+        "open_counter": "documented",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=h0RmmDe91TJX6J8jBEfUw",
+          "version": "MFL69641706 / Rev.11_090826",
+          "sha256": "495e04fe88d50f1b679f22036e08947c79f97d09eb56f1a6e9577793a7268aa1",
+          "sku": "MLJ39WW",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MLJ39WW",
+          "cover_scope": "MLJ39WW",
+          "page": 4
+        }
+      },
+      "heat_min_c": null,
+      "heat_pages": [],
+      "support_load_min_kg": null,
+      "support_load_page": null,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "not_established",
+      "cooktop_page": null,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MZ3217BGS": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MFlPzNVBwF2IGgXi5SX6ig",
+        "version": "MFL72013903 / Rev.00_090825",
+        "sha256": "1004fa7dcaf53c768c137f7752708dbf1a640f7c808aa8148ecc9bdc60552d8a",
+        "sku": "MZ3217BGS",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MZ3217BGS",
+        "cover_scope": "MZ3217BGS"
+      },
+      "installation_policy": {
+        "builtin": "documented_configurations_only",
+        "open_counter": "prohibited",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MFlPzNVBwF2IGgXi5SX6ig",
+          "version": "MFL72013903 / Rev.00_090825",
+          "sha256": "1004fa7dcaf53c768c137f7752708dbf1a640f7c808aa8148ecc9bdc60552d8a",
+          "sku": "MZ3217BGS",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZ3217BGS",
+          "cover_scope": "MZ3217BGS",
+          "page": 11
+        }
+      },
+      "heat_min_c": 90,
+      "heat_pages": [
+        9
+      ],
+      "support_load_min_kg": 50,
+      "support_load_page": 11,
+      "socket_voltage_v": 220,
+      "extension_min_a": 20,
+      "power_pages": [
+        5,
+        12
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "prohibited",
+      "cooktop_page": 11,
+      "cooktop_family_candidates_only": [],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MZ385EBT1": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "version": "MFL67233153 / Rev.06_090525",
+        "sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+        "sku": "MZ385EBT1",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MZ385EBT1",
+        "cover_scope": "MZ385EBT1"
+      },
+      "installation_policy": {
+        "builtin": "documented_configurations_only",
+        "open_counter": "not_established",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+          "version": "MFL67233153 / Rev.06_090525",
+          "sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+          "sku": "MZ385EBT1",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZ385EBT1",
+          "cover_scope": "MZ385EBT1",
+          "page": 11
+        }
+      },
+      "heat_min_c": 90,
+      "heat_pages": [
+        9
+      ],
+      "support_load_min_kg": null,
+      "support_load_page": 11,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "needs_exact_pair",
+      "cooktop_page": 14,
+      "cooktop_family_candidates_only": [
+        "HK6",
+        "BG",
+        "BH",
+        "BHH",
+        "BEI3",
+        "BEH3",
+        "BEF3",
+        "BER3G",
+        "BEY3"
+      ],
+      "cooktop_exclusions": [
+        "BEY3GWT"
+      ],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MZ385EBTA": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "version": "MFL67233153 / Rev.06_090525",
+        "sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+        "sku": "MZ385EBTA",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MZ385EBTA",
+        "cover_scope": "MZ385EBTA"
+      },
+      "installation_policy": {
+        "builtin": "documented_configurations_only",
+        "open_counter": "not_established",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+          "version": "MFL67233153 / Rev.06_090525",
+          "sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+          "sku": "MZ385EBTA",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZ385EBTA",
+          "cover_scope": "MZ385EBTA",
+          "page": 11
+        }
+      },
+      "heat_min_c": 90,
+      "heat_pages": [
+        9
+      ],
+      "support_load_min_kg": null,
+      "support_load_page": 11,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "needs_exact_pair",
+      "cooktop_page": 14,
+      "cooktop_family_candidates_only": [
+        "HK6",
+        "BG",
+        "BH",
+        "BHH",
+        "BEI3",
+        "BEH3",
+        "BEF3",
+        "BER3G",
+        "BEY3"
+      ],
+      "cooktop_exclusions": [
+        "BEY3GWT"
+      ],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MZ385EBTAD": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "version": "MFL67233153 / Rev.06_090525",
+        "sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+        "sku": "MZ385EBTAD",
+        "evidence": "exact_sku_official",
+        "support_url": null,
+        "cover_scope": "MZ385EBTAD"
+      },
+      "installation_policy": {
+        "builtin": "documented_configurations_only",
+        "open_counter": "not_established",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+          "version": "MFL67233153 / Rev.06_090525",
+          "sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+          "sku": "MZ385EBTAD",
+          "evidence": "exact_sku_official",
+          "support_url": null,
+          "cover_scope": "MZ385EBTAD",
+          "page": 11
+        }
+      },
+      "heat_min_c": 90,
+      "heat_pages": [
+        9
+      ],
+      "support_load_min_kg": null,
+      "support_load_page": 11,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "needs_exact_pair",
+      "cooktop_page": 18,
+      "cooktop_family_candidates_only": [
+        "HK6",
+        "BG",
+        "BH",
+        "BHH",
+        "BEI3",
+        "BEH3",
+        "BEF3",
+        "BER3G",
+        "BEY3"
+      ],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MZ941CLCAT": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ntQsx11tsR3J4NFUcjaPJg",
+        "version": "MFL67233154 / Rev.08_090426",
+        "sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c",
+        "sku": "MZ941CLCAT",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MZ941CLCAT",
+        "cover_scope": "MZ941CLCAT"
+      },
+      "installation_policy": {
+        "builtin": "documented_configurations_only",
+        "open_counter": "not_established",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ntQsx11tsR3J4NFUcjaPJg",
+          "version": "MFL67233154 / Rev.08_090426",
+          "sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c",
+          "sku": "MZ941CLCAT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZ941CLCAT",
+          "cover_scope": "MZ941CLCAT",
+          "page": 11
+        }
+      },
+      "heat_min_c": 90,
+      "heat_pages": [
+        9
+      ],
+      "support_load_min_kg": null,
+      "support_load_page": 11,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "needs_exact_pair",
+      "cooktop_page": 14,
+      "cooktop_family_candidates_only": [
+        "HK6",
+        "BG",
+        "BH",
+        "BHH",
+        "BEI3",
+        "BEH3",
+        "BEF3",
+        "BER3G",
+        "BEY3"
+      ],
+      "cooktop_exclusions": [
+        "BEY3GWT"
+      ],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MZ941CLCATD": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TNvcSSBiTz4UVwyVB39hw",
+        "version": "MFL67233154 / Rev.08_090426",
+        "sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c",
+        "sku": "MZ941CLCATD",
+        "evidence": "exact_sku_official",
+        "support_url": null,
+        "cover_scope": "MZ941CLCATD"
+      },
+      "installation_policy": {
+        "builtin": "documented_configurations_only",
+        "open_counter": "not_established",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TNvcSSBiTz4UVwyVB39hw",
+          "version": "MFL67233154 / Rev.08_090426",
+          "sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c",
+          "sku": "MZ941CLCATD",
+          "evidence": "exact_sku_official",
+          "support_url": null,
+          "cover_scope": "MZ941CLCATD",
+          "page": 11
+        }
+      },
+      "heat_min_c": 90,
+      "heat_pages": [
+        9
+      ],
+      "support_load_min_kg": null,
+      "support_load_page": 11,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "needs_exact_pair",
+      "cooktop_page": 18,
+      "cooktop_family_candidates_only": [
+        "HK6",
+        "BG",
+        "BH",
+        "BHH",
+        "BEI3",
+        "BEH3",
+        "BEF3",
+        "BER3G",
+        "BEY3"
+      ],
+      "cooktop_exclusions": [],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MZL94HBT": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=On1Z8NqUejpJE1LhOdjtQ",
+        "version": "MFL67233147 / Rev.01_090426",
+        "sha256": "5612f29318a4501242a270b0b9a88e75eeb22bb4c9252fc291754a4e016576ae",
+        "sku": "MZL94HBT",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MZL94HBT",
+        "cover_scope": "MZL94HBT"
+      },
+      "installation_policy": {
+        "builtin": "documented_configurations_only",
+        "open_counter": "not_established",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=On1Z8NqUejpJE1LhOdjtQ",
+          "version": "MFL67233147 / Rev.01_090426",
+          "sha256": "5612f29318a4501242a270b0b9a88e75eeb22bb4c9252fc291754a4e016576ae",
+          "sku": "MZL94HBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZL94HBT",
+          "cover_scope": "MZL94HBT",
+          "page": 11
+        }
+      },
+      "heat_min_c": 90,
+      "heat_pages": [
+        9
+      ],
+      "support_load_min_kg": null,
+      "support_load_page": 11,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "needs_exact_pair",
+      "cooktop_page": 14,
+      "cooktop_family_candidates_only": [
+        "HK6",
+        "BG",
+        "BH",
+        "BHH",
+        "BEI3",
+        "BEH3",
+        "BEF3",
+        "BER3G",
+        "BEY3"
+      ],
+      "cooktop_exclusions": [
+        "BEY3GWT"
+      ],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    },
+    "MZO38EBT": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+        "version": "MFL67233153 / Rev.07_122925",
+        "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+        "sku": "MZO38EBT",
+        "evidence": "exact_sku_official",
+        "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+        "cover_scope": "MZO38EBT"
+      },
+      "installation_policy": {
+        "builtin": "documented_configurations_only",
+        "open_counter": "not_established",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11
+        }
+      },
+      "heat_min_c": 90,
+      "heat_pages": [
+        9
+      ],
+      "support_load_min_kg": null,
+      "support_load_page": 11,
+      "socket_voltage_v": 220,
+      "extension_min_a": 16,
+      "power_pages": [
+        5,
+        11
+      ],
+      "simultaneous_high_load_prohibited": true,
+      "simultaneous_page": 11,
+      "under_cooktop": "needs_exact_pair",
+      "cooktop_page": 14,
+      "cooktop_family_candidates_only": [
+        "HK6",
+        "BG",
+        "BH",
+        "BHH",
+        "BEI3",
+        "BEH3",
+        "BEF3",
+        "BER3G",
+        "BEY3"
+      ],
+      "cooktop_exclusions": [
+        "BEY3GWT"
+      ],
+      "unknowns": [
+        "official_door_axis_and_swept_path",
+        "tray_full_travel",
+        "service_extraction_envelope",
+        "circuit_breaker_and_concurrent_load",
+        "molding_and_toe_kick_geometry"
+      ]
+    }
+  },
+  "raw_manuals_in_delivery": false
+}

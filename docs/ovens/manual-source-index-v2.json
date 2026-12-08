@@ -1,0 +1,552 @@
+[
+  {
+    "sku": "MLJ39HW",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NlyPn7HFJzWNOttOok5A",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39HW",
+    "file": "models/lg/ovens/shared/references/manuals-v2/NlyPn7HFJzWNOttOok5A.pdf",
+    "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+    "bytes": 6397970,
+    "pages": 56,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL69641709",
+      "Rev.01_090426"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39HW",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=CBmmbxEVk8NFPfia6bEPGw",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39HW",
+    "file": "models/lg/ovens/shared/references/manuals-v2/CBmmbxEVk8NFPfia6bEPGw.pdf",
+    "sha256": "0e0c032d00f555583202abd0034fa481dd789dfc14c5d6284712c3db40947169",
+    "bytes": 24884904,
+    "pages": 69,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39KR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NlyPn7HFJzWNOttOok5A",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39KR",
+    "file": "models/lg/ovens/shared/references/manuals-v2/NlyPn7HFJzWNOttOok5A.pdf",
+    "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+    "bytes": 6397970,
+    "pages": 56,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL69641709",
+      "Rev.01_090426"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39KR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=CBmmbxEVk8NFPfia6bEPGw",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39KR",
+    "file": "models/lg/ovens/shared/references/manuals-v2/CBmmbxEVk8NFPfia6bEPGw.pdf",
+    "sha256": "0e0c032d00f555583202abd0034fa481dd789dfc14c5d6284712c3db40947169",
+    "bytes": 24884904,
+    "pages": 69,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39PR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=YM729IH0TFsGDWzAreATwQ",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39PR",
+    "file": "models/lg/ovens/shared/references/manuals-v2/YM729IH0TFsGDWzAreATwQ.pdf",
+    "sha256": "0e0c032d00f555583202abd0034fa481dd789dfc14c5d6284712c3db40947169",
+    "bytes": 24884904,
+    "pages": 69,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39PR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=bZufgD93vpcLP3FfvTKQ",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39PR",
+    "file": "models/lg/ovens/shared/references/manuals-v2/bZufgD93vpcLP3FfvTKQ.pdf",
+    "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+    "bytes": 6397970,
+    "pages": 56,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL69641709",
+      "Rev.01_090426"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39ER",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NlyPn7HFJzWNOttOok5A",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39ER",
+    "file": "models/lg/ovens/shared/references/manuals-v2/NlyPn7HFJzWNOttOok5A.pdf",
+    "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+    "bytes": 6397970,
+    "pages": 56,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL69641709",
+      "Rev.01_090426"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39ER",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=CBmmbxEVk8NFPfia6bEPGw",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39ER",
+    "file": "models/lg/ovens/shared/references/manuals-v2/CBmmbxEVk8NFPfia6bEPGw.pdf",
+    "sha256": "0e0c032d00f555583202abd0034fa481dd789dfc14c5d6284712c3db40947169",
+    "bytes": 24884904,
+    "pages": 69,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ32EWSO",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iBWQQ07aR0B9xkdo7RCg",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32EWSO",
+    "file": "models/lg/ovens/shared/references/manuals-v2/iBWQQ07aR0B9xkdo7RCg.pdf",
+    "sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+    "bytes": 5716240,
+    "pages": 60,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL68822532",
+      "Rev.02_090326"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ32EWSO",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=QoGzLOt8dClxQFW0x1YqQ",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32EWSO",
+    "file": "models/lg/ovens/shared/references/manuals-v2/QoGzLOt8dClxQFW0x1YqQ.pdf",
+    "sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+    "bytes": 5716240,
+    "pages": 60,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL68822532",
+      "Rev.02_090326"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ32PWSO",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iBWQQ07aR0B9xkdo7RCg",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32PWSO",
+    "file": "models/lg/ovens/shared/references/manuals-v2/iBWQQ07aR0B9xkdo7RCg.pdf",
+    "sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+    "bytes": 5716240,
+    "pages": 60,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL68822532",
+      "Rev.02_090326"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ32PWSO",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=agSp5svn4kaJAGGUsZMD2w",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32PWSO",
+    "file": "models/lg/ovens/shared/references/manuals-v2/agSp5svn4kaJAGGUsZMD2w.pdf",
+    "sha256": "1ee48d528a1988c897b361eb8140c5ff55d6fc151ae5b1c7c975ffb7a467c17e",
+    "bytes": 112572219,
+    "pages": 78,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ32HWS",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=tiXEQ1AcJYU6jx2fF1Iphg",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32HWS",
+    "file": "models/lg/ovens/shared/references/manuals-v2/tiXEQ1AcJYU6jx2fF1Iphg.pdf",
+    "sha256": "83953af0ba9f3f6ef3a0dcba3f516c9fe5a024f2ae4ccc6658bfc6b868e87dc5",
+    "bytes": 108997937,
+    "pages": 78,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ32HWS",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=i8ZnON4VT4kyoYpK9OBtQ",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32HWS",
+    "file": "models/lg/ovens/shared/references/manuals-v2/i8ZnON4VT4kyoYpK9OBtQ.pdf",
+    "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+    "bytes": 5838757,
+    "pages": 64,
+    "exact_sku_on_cover": false,
+    "document_codes": [
+      "MFL68822527",
+      "Rev.02_090426"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ32ERS",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=tiXEQ1AcJYU6jx2fF1Iphg",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32ERS",
+    "file": "models/lg/ovens/shared/references/manuals-v2/tiXEQ1AcJYU6jx2fF1Iphg.pdf",
+    "sha256": "83953af0ba9f3f6ef3a0dcba3f516c9fe5a024f2ae4ccc6658bfc6b868e87dc5",
+    "bytes": 108997937,
+    "pages": 78,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ32ERS",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=i8ZnON4VT4kyoYpK9OBtQ",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32ERS",
+    "file": "models/lg/ovens/shared/references/manuals-v2/i8ZnON4VT4kyoYpK9OBtQ.pdf",
+    "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+    "bytes": 5838757,
+    "pages": 64,
+    "exact_sku_on_cover": false,
+    "document_codes": [
+      "MFL68822527",
+      "Rev.02_090426"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ32HRS",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=tiXEQ1AcJYU6jx2fF1Iphg",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32HRS",
+    "file": "models/lg/ovens/shared/references/manuals-v2/tiXEQ1AcJYU6jx2fF1Iphg.pdf",
+    "sha256": "83953af0ba9f3f6ef3a0dcba3f516c9fe5a024f2ae4ccc6658bfc6b868e87dc5",
+    "bytes": 108997937,
+    "pages": 78,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ32HRS",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=l9bxNkkKzF1SVFycA22GBA",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32HRS",
+    "file": "models/lg/ovens/shared/references/manuals-v2/l9bxNkkKzF1SVFycA22GBA.pdf",
+    "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+    "bytes": 5838757,
+    "pages": 64,
+    "exact_sku_on_cover": false,
+    "document_codes": [
+      "MFL68822527",
+      "Rev.02_090426"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ32MRS",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=tiXEQ1AcJYU6jx2fF1Iphg",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32MRS",
+    "file": "models/lg/ovens/shared/references/manuals-v2/tiXEQ1AcJYU6jx2fF1Iphg.pdf",
+    "sha256": "83953af0ba9f3f6ef3a0dcba3f516c9fe5a024f2ae4ccc6658bfc6b868e87dc5",
+    "bytes": 108997937,
+    "pages": 78,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ32MRS",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=i8ZnON4VT4kyoYpK9OBtQ",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32MRS",
+    "file": "models/lg/ovens/shared/references/manuals-v2/i8ZnON4VT4kyoYpK9OBtQ.pdf",
+    "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+    "bytes": 5838757,
+    "pages": 64,
+    "exact_sku_on_cover": false,
+    "document_codes": [
+      "MFL68822527",
+      "Rev.02_090426"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39EWO",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=vKJZaENL5qTGDFzH1pHjA",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39EWO",
+    "file": "models/lg/ovens/shared/references/manuals-v2/vKJZaENL5qTGDFzH1pHjA.pdf",
+    "sha256": "a94be53ba3b1a8a99a55e9347fb7f95a94d50752e377c90e35a05a8a10856a01",
+    "bytes": 115227254,
+    "pages": 64,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39EWO",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WINHemfnV8DRTosWcEQlBw",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39EWO",
+    "file": "models/lg/ovens/shared/references/manuals-v2/WINHemfnV8DRTosWcEQlBw.pdf",
+    "sha256": "49f5bde746f9920c883a01935894cb7d78768855195f4abca27eac757a473d90",
+    "bytes": 5401743,
+    "pages": 52,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL69641707",
+      "Rev.06_090726"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39WW",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=h0RmmDe91TJX6J8jBEfUw",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39WW",
+    "file": "models/lg/ovens/shared/references/manuals-v2/h0RmmDe91TJX6J8jBEfUw.pdf",
+    "sha256": "495e04fe88d50f1b679f22036e08947c79f97d09eb56f1a6e9577793a7268aa1",
+    "bytes": 7354310,
+    "pages": 56,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL69641706",
+      "Rev.11_090826"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39WW",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b5Ky6Iq8YuH3xoMBDSQiQ",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39WW",
+    "file": "models/lg/ovens/shared/references/manuals-v2/b5Ky6Iq8YuH3xoMBDSQiQ.pdf",
+    "sha256": "eb062101fe548309463bf9e5adb99f00e14f833209f606cfb66730b12b418608",
+    "bytes": 109823596,
+    "pages": 69,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39EW",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=h0RmmDe91TJX6J8jBEfUw",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39EW",
+    "file": "models/lg/ovens/shared/references/manuals-v2/h0RmmDe91TJX6J8jBEfUw.pdf",
+    "sha256": "495e04fe88d50f1b679f22036e08947c79f97d09eb56f1a6e9577793a7268aa1",
+    "bytes": 7354310,
+    "pages": 56,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL69641706",
+      "Rev.11_090826"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MLJ39EW",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=p1wVzZ85uu1tAebH8Neyw",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39EW",
+    "file": "models/lg/ovens/shared/references/manuals-v2/p1wVzZ85uu1tAebH8Neyw.pdf",
+    "sha256": "495e04fe88d50f1b679f22036e08947c79f97d09eb56f1a6e9577793a7268aa1",
+    "bytes": 7354310,
+    "pages": 56,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL69641706",
+      "Rev.11_090826"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "ML39BW",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=KrLfBI7Xu7lKpup6drutg",
+    "support_url": "https://www.lge.co.kr/support/product-ML39BW",
+    "file": "models/lg/ovens/shared/references/manuals-v2/KrLfBI7Xu7lKpup6drutg.pdf",
+    "sha256": "307610c8421b5f032783a19f1917b2dc61b0a63bb71066c4dc09b9a878c249ff",
+    "bytes": 5995514,
+    "pages": 52,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL69641704",
+      "Rev.25_090826"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "ML39BW",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=uQS76zvG9Z8JozohPZxu9w",
+    "support_url": "https://www.lge.co.kr/support/product-ML39BW",
+    "file": "models/lg/ovens/shared/references/manuals-v2/uQS76zvG9Z8JozohPZxu9w.pdf",
+    "sha256": "307610c8421b5f032783a19f1917b2dc61b0a63bb71066c4dc09b9a878c249ff",
+    "bytes": 5995514,
+    "pages": 52,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL69641704",
+      "Rev.25_090826"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MZO38EBT",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+    "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+    "file": "models/lg/ovens/shared/references/manuals-v2/Ow6uauR87sf1UDGxoSIzw.pdf",
+    "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+    "bytes": 5987483,
+    "pages": 68,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL67233153",
+      "Rev.07_122925"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MZ941CLCAT",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=tE1yNfsIVZ8OscwdGqkOXg",
+    "support_url": "https://www.lge.co.kr/support/product-MZ941CLCAT",
+    "file": "models/lg/ovens/shared/references/manuals-v2/tE1yNfsIVZ8OscwdGqkOXg.pdf",
+    "sha256": "39a7fb9b88e13805bea7e6550b7b566472c356081e59d679afad6377a105fa2c",
+    "bytes": 116685664,
+    "pages": 56,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MZ941CLCAT",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ntQsx11tsR3J4NFUcjaPJg",
+    "support_url": "https://www.lge.co.kr/support/product-MZ941CLCAT",
+    "file": "models/lg/ovens/shared/references/manuals-v2/ntQsx11tsR3J4NFUcjaPJg.pdf",
+    "sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c",
+    "bytes": 6910741,
+    "pages": 60,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL67233154",
+      "Rev.08_090426"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MZ385EBTA",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+    "support_url": "https://www.lge.co.kr/support/product-MZ385EBTA",
+    "file": "models/lg/ovens/shared/references/manuals-v2/u3rCWN8x19EEjk8MqvyRQ.pdf",
+    "sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+    "bytes": 6027254,
+    "pages": 68,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL67233153",
+      "Rev.06_090525"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MZ385EBT1",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+    "support_url": "https://www.lge.co.kr/support/product-MZ385EBT1",
+    "file": "models/lg/ovens/shared/references/manuals-v2/u3rCWN8x19EEjk8MqvyRQ.pdf",
+    "sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+    "bytes": 6027254,
+    "pages": 68,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL67233153",
+      "Rev.06_090525"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MZL94HBT",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=On1Z8NqUejpJE1LhOdjtQ",
+    "support_url": "https://www.lge.co.kr/support/product-MZL94HBT",
+    "file": "models/lg/ovens/shared/references/manuals-v2/On1Z8NqUejpJE1LhOdjtQ.pdf",
+    "sha256": "5612f29318a4501242a270b0b9a88e75eeb22bb4c9252fc291754a4e016576ae",
+    "bytes": 4859989,
+    "pages": 64,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL67233147",
+      "Rev.01_090426"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MZL94HBT",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OL350FAl2VCWJniT9opcA",
+    "support_url": "https://www.lge.co.kr/support/product-MZL94HBT",
+    "file": "models/lg/ovens/shared/references/manuals-v2/OL350FAl2VCWJniT9opcA.pdf",
+    "sha256": "0e775a59eb650cfc2f406c58447349901fd93f185864e60ffb9f040244cbf737",
+    "bytes": 22289253,
+    "pages": 56,
+    "exact_sku_on_cover": false,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MZ3217BGS",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MFlPzNVBwF2IGgXi5SX6ig",
+    "support_url": "https://www.lge.co.kr/support/product-MZ3217BGS",
+    "file": "models/lg/ovens/shared/references/manuals-v2/MFlPzNVBwF2IGgXi5SX6ig.pdf",
+    "sha256": "1004fa7dcaf53c768c137f7752708dbf1a640f7c808aa8148ecc9bdc60552d8a",
+    "bytes": 7791138,
+    "pages": 60,
+    "exact_sku_on_cover": true,
+    "document_codes": [
+      "MFL72013903",
+      "Rev.00_090825"
+    ],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "sku": "MZ3217BGS",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b6QrV67CbKq46ELr9bNmgA",
+    "support_url": "https://www.lge.co.kr/support/product-MZ3217BGS",
+    "file": "models/lg/ovens/shared/references/manuals-v2/b6QrV67CbKq46ELr9bNmgA.pdf",
+    "sha256": "0d07abdac8e3f4678e127fe1e155f3ced962995f46b0c0156d9b004f6782fdcc",
+    "bytes": 17839200,
+    "pages": 41,
+    "exact_sku_on_cover": true,
+    "document_codes": [],
+    "checked_at": "2026-12-03",
+    "included_as_complete_work_in_zip": false
+  }
+]

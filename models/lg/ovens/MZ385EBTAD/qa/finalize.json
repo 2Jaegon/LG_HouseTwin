@@ -1,0 +1,26 @@
+{
+  "sku": "MZ385EBTAD",
+  "blend_reopened": true,
+  "base_upper_model_reused": "MZ385EBTA",
+  "base_source_sha256": "3ff30702ae8a2ad8ef85e08c8d4d454a7f115f3fbd2b24ffc329408f2d62d9a2",
+  "native_source_sha256": "b0313489de1c5b8439d7f78e44fbb0fc5e7f31c7991d737bdc01558e3731575a",
+  "web_glb_sha256": "53211ba5f863f4c788e8e94bc7e5b63601690427a5c355b2cbd1c65491486106",
+  "native_parts": 506,
+  "actual_closed_size_m_cad": [
+    0.5950000286102295,
+    0.6089999675750732,
+    0.5960000157356262
+  ],
+  "packed_images": [
+    "upper-front.jpg",
+    "warmer-front.jpg"
+  ],
+  "new_fusion_parts_imported": 12,
+  "unit": "old BLEND m unchanged; new Fusion OBJ mm converted0.001 once",
+  "official_mechanism_fields_changed": false,
+  "independent_motion_clips": [
+    "OvenDoorOpen",
+    "WarmingDrawerOpen"
+  ],
+  "physical_depth_conflict_retained": true
+}

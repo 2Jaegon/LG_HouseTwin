@@ -1,0 +1,2351 @@
+{
+  "group": "LW-FX25",
+  "sku": "FX25GAR",
+  "baseline": "C:\\Users\\aicam\\Documents\\ChatGPT\\3\ucc28 \ud504\ub85c\uc81d\ud2b8\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b27\\freestanding\\FX25\\cad\\FX25.f3d",
+  "retained_parts": [
+    "LevelFoot_-305_-310",
+    "LevelFoot_-305_350",
+    "LevelFoot_305_-310",
+    "LevelFoot_305_350",
+    "SideChannelLineEstimate_-1_0_-1",
+    "SideChannelLineEstimate_-1_0_1",
+    "SideChannelArcEstimate_-1_0_145_0",
+    "SideChannelArcEstimate_-1_0_145_1",
+    "SideChannelArcEstimate_-1_0_145_2",
+    "SideChannelArcEstimate_-1_0_145_3",
+    "SideChannelArcEstimate_-1_0_145_4",
+    "SideChannelArcEstimate_-1_0_145_5",
+    "SideChannelArcEstimate_-1_0_145_6",
+    "SideChannelArcEstimate_-1_0_145_7",
+    "SideChannelArcEstimate_-1_0_145_8",
+    "SideChannelArcEstimate_-1_0_145_9",
+    "SideChannelArcEstimate_-1_0_145_10",
+    "SideChannelArcEstimate_-1_0_145_11",
+    "SideChannelArcEstimate_-1_0_850_0",
+    "SideChannelArcEstimate_-1_0_850_1",
+    "SideChannelArcEstimate_-1_0_850_2",
+    "SideChannelArcEstimate_-1_0_850_3",
+    "SideChannelArcEstimate_-1_0_850_4",
+    "SideChannelArcEstimate_-1_0_850_5",
+    "SideChannelArcEstimate_-1_0_850_6",
+    "SideChannelArcEstimate_-1_0_850_7",
+    "SideChannelArcEstimate_-1_0_850_8",
+    "SideChannelArcEstimate_-1_0_850_9",
+    "SideChannelArcEstimate_-1_0_850_10",
+    "SideChannelArcEstimate_-1_0_850_11",
+    "SideChannelLineEstimate_-1_1_-1",
+    "SideChannelLineEstimate_-1_1_1",
+    "SideChannelArcEstimate_-1_1_145_0",
+    "SideChannelArcEstimate_-1_1_145_1",
+    "SideChannelArcEstimate_-1_1_145_2",
+    "SideChannelArcEstimate_-1_1_145_3",
+    "SideChannelArcEstimate_-1_1_145_4",
+    "SideChannelArcEstimate_-1_1_145_5",
+    "SideChannelArcEstimate_-1_1_145_6",
+    "SideChannelArcEstimate_-1_1_145_7",
+    "SideChannelArcEstimate_-1_1_145_8",
+    "SideChannelArcEstimate_-1_1_145_9",
+    "SideChannelArcEstimate_-1_1_145_10",
+    "SideChannelArcEstimate_-1_1_145_11",
+    "SideChannelArcEstimate_-1_1_850_0",
+    "SideChannelArcEstimate_-1_1_850_1",
+    "SideChannelArcEstimate_-1_1_850_2",
+    "SideChannelArcEstimate_-1_1_850_3",
+    "SideChannelArcEstimate_-1_1_850_4",
+    "SideChannelArcEstimate_-1_1_850_5",
+    "SideChannelArcEstimate_-1_1_850_6",
+    "SideChannelArcEstimate_-1_1_850_7",
+    "SideChannelArcEstimate_-1_1_850_8",
+    "SideChannelArcEstimate_-1_1_850_9",
+    "SideChannelArcEstimate_-1_1_850_10",
+    "SideChannelArcEstimate_-1_1_850_11",
+    "SideChannelLineEstimate_1_0_-1",
+    "SideChannelLineEstimate_1_0_1",
+    "SideChannelArcEstimate_1_0_145_0",
+    "SideChannelArcEstimate_1_0_145_1",
+    "SideChannelArcEstimate_1_0_145_2",
+    "SideChannelArcEstimate_1_0_145_3",
+    "SideChannelArcEstimate_1_0_145_4",
+    "SideChannelArcEstimate_1_0_145_5",
+    "SideChannelArcEstimate_1_0_145_6",
+    "SideChannelArcEstimate_1_0_145_7",
+    "SideChannelArcEstimate_1_0_145_8",
+    "SideChannelArcEstimate_1_0_145_9",
+    "SideChannelArcEstimate_1_0_145_10",
+    "SideChannelArcEstimate_1_0_145_11",
+    "SideChannelArcEstimate_1_0_850_0",
+    "SideChannelArcEstimate_1_0_850_1",
+    "SideChannelArcEstimate_1_0_850_2",
+    "SideChannelArcEstimate_1_0_850_3",
+    "SideChannelArcEstimate_1_0_850_4",
+    "SideChannelArcEstimate_1_0_850_5",
+    "SideChannelArcEstimate_1_0_850_6",
+    "SideChannelArcEstimate_1_0_850_7",
+    "SideChannelArcEstimate_1_0_850_8",
+    "SideChannelArcEstimate_1_0_850_9",
+    "SideChannelArcEstimate_1_0_850_10",
+    "SideChannelArcEstimate_1_0_850_11",
+    "SideChannelLineEstimate_1_1_-1",
+    "SideChannelLineEstimate_1_1_1",
+    "SideChannelArcEstimate_1_1_145_0",
+    "SideChannelArcEstimate_1_1_145_1",
+    "SideChannelArcEstimate_1_1_145_2",
+    "SideChannelArcEstimate_1_1_145_3",
+    "SideChannelArcEstimate_1_1_145_4",
+    "SideChannelArcEstimate_1_1_145_5",
+    "SideChannelArcEstimate_1_1_145_6",
+    "SideChannelArcEstimate_1_1_145_7",
+    "SideChannelArcEstimate_1_1_145_8",
+    "SideChannelArcEstimate_1_1_145_9",
+    "SideChannelArcEstimate_1_1_145_10",
+    "SideChannelArcEstimate_1_1_145_11",
+    "SideChannelArcEstimate_1_1_850_0",
+    "SideChannelArcEstimate_1_1_850_1",
+    "SideChannelArcEstimate_1_1_850_2",
+    "SideChannelArcEstimate_1_1_850_3",
+    "SideChannelArcEstimate_1_1_850_4",
+    "SideChannelArcEstimate_1_1_850_5",
+    "SideChannelArcEstimate_1_1_850_6",
+    "SideChannelArcEstimate_1_1_850_7",
+    "SideChannelArcEstimate_1_1_850_8",
+    "SideChannelArcEstimate_1_1_850_9",
+    "SideChannelArcEstimate_1_1_850_10",
+    "SideChannelArcEstimate_1_1_850_11"
+  ],
+  "new_parts": [
+    {
+      "name": "CabinetSide_-1",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetSide_1",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetTop",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetBack",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "RearMotorCover",
+      "material": "grey",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetBottom",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "FrontPanelWithAperture",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "PaintedApertureCollar",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "Gasket",
+      "material": "rubber",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumWall",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumBack",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearEmboss_52",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearEmboss_112",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearEmboss_174",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearEmboss_211",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumCentralHub",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumLifter_0",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearSpoke_0",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumLifter_1",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearSpoke_1",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumLifter_2",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearSpoke_2",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DoorOuterRim",
+      "material": "black",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorInnerLiner",
+      "material": "black",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlass",
+      "material": "glass",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlassBowl_0",
+      "material": "glass_clear",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlassBowl_1",
+      "material": "glass_clear",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlassBowl_2",
+      "material": "glass_clear",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlassBowlEnd",
+      "material": "glass_clear",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorHandleGrip",
+      "material": "charcoal",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorLatchHook",
+      "material": "steel",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorLockReceptacle",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "DoorLockScrew_523",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DoorLockScrew_577",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DetergentDrawer",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "DrawerHandleRecess",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "ControlDial",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "ControlDisplay",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "TouchButton_-80",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "TouchButton_80",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "LowerServiceHatch",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "ServiceHatchPull",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "HingeKnuckle_-275",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "HingeKnuckle_-263",
+      "material": "steel",
+      "parent": "Body"
+    }
+  ],
+  "parts_bounds_mm": [
+    {
+      "name": "LevelFoot_-305_-310",
+      "lo": [
+        -317.0,
+        -322.0,
+        0.0
+      ],
+      "hi": [
+        -293.0,
+        -298.0,
+        20.0
+      ]
+    },
+    {
+      "name": "LevelFoot_-305_350",
+      "lo": [
+        -317.0,
+        338.0,
+        0.0
+      ],
+      "hi": [
+        -293.0,
+        362.0,
+        20.0
+      ]
+    },
+    {
+      "name": "LevelFoot_305_-310",
+      "lo": [
+        293.0,
+        -322.0,
+        0.0
+      ],
+      "hi": [
+        317.0,
+        -298.0,
+        20.0
+      ]
+    },
+    {
+      "name": "LevelFoot_305_350",
+      "lo": [
+        293.0,
+        338.0,
+        0.0
+      ],
+      "hi": [
+        317.0,
+        362.0,
+        20.0
+      ]
+    },
+    {
+      "name": "SideChannelLineEstimate_-1_0_-1",
+      "lo": [
+        -350.0,
+        -95.65,
+        145.0
+      ],
+      "hi": [
+        -349.94,
+        -94.35,
+        850.0
+      ]
+    },
+    {
+      "name": "SideChannelLineEstimate_-1_0_1",
+      "lo": [
+        -350.0,
+        14.350000000000001,
+        145.0
+      ],
+      "hi": [
+        -349.94,
+        15.649999999999999,
+        850.0
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_145_0",
+      "lo": [
+        -350.0,
+        -96.12674773865893,
+        130.49866991492533
+      ],
+      "hi": [
+        -349.94,
+        -92.93218701246022,
+        145.14344894086904
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_145_1",
+      "lo": [
+        -350.0,
+        -94.20748504051826,
+        116.95934640155036
+      ],
+      "hi": [
+        -349.94,
+        -87.41926353572327,
+        130.94547603828977
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_145_2",
+      "lo": [
+        -350.0,
+        -88.5940718189709,
+        105.33094709153869
+      ],
+      "hi": [
+        -349.94,
+        -78.67479561306497,
+        117.70529571750205
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_145_3",
+      "lo": [
+        -350.0,
+        -79.66905290846134,
+        96.4059281810291
+      ],
+      "hi": [
+        -349.94,
+        -67.29470428249797,
+        106.32520438693504
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_145_4",
+      "lo": [
+        -350.0,
+        -68.04065359844968,
+        90.79251495948176
+      ],
+      "hi": [
+        -349.94,
+        -54.054523961710274,
+        97.58073646427674
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_145_5",
+      "lo": [
+        -350.0,
+        -54.501330085074684,
+        88.87325226134108
+      ],
+      "hi": [
+        -349.94,
+        -39.85655105913099,
+        92.0678129875398
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_145_6",
+      "lo": [
+        -350.0,
+        -40.143448940869035,
+        88.87325226134107
+      ],
+      "hi": [
+        -349.94,
+        -25.49866991492533,
+        92.06781298753978
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_145_7",
+      "lo": [
+        -350.0,
+        -25.945476038289797,
+        90.79251495948172
+      ],
+      "hi": [
+        -349.94,
+        -11.959346401550391,
+        97.5807364642767
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_145_8",
+      "lo": [
+        -350.0,
+        -12.705295717502052,
+        96.4059281810291
+      ],
+      "hi": [
+        -349.94,
+        -0.3309470915386781,
+        106.32520438693504
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_145_9",
+      "lo": [
+        -350.0,
+        -1.3252043869350412,
+        105.33094709153865
+      ],
+      "hi": [
+        -349.94,
+        8.594071818970887,
+        117.70529571750203
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_145_10",
+      "lo": [
+        -350.0,
+        7.4192635357232595,
+        116.95934640155032
+      ],
+      "hi": [
+        -349.94,
+        14.207485040518254,
+        130.94547603828974
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_145_11",
+      "lo": [
+        -350.0,
+        12.9321870124602,
+        130.49866991492524
+      ],
+      "hi": [
+        -349.94,
+        16.12674773865892,
+        145.14344894086895
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_850_0",
+      "lo": [
+        -350.0,
+        12.932187012460217,
+        849.856551059131
+      ],
+      "hi": [
+        -349.94,
+        16.126747738658924,
+        864.5013300850748
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_850_1",
+      "lo": [
+        -350.0,
+        7.419263535723277,
+        864.0545239617103
+      ],
+      "hi": [
+        -349.94,
+        14.20748504051826,
+        878.0406535984497
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_850_2",
+      "lo": [
+        -350.0,
+        -1.3252043869350327,
+        877.294704282498
+      ],
+      "hi": [
+        -349.94,
+        8.594071818970894,
+        889.6690529084613
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_850_3",
+      "lo": [
+        -350.0,
+        -12.705295717502052,
+        888.6747956130649
+      ],
+      "hi": [
+        -349.94,
+        -0.3309470915386781,
+        898.5940718189709
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_850_4",
+      "lo": [
+        -350.0,
+        -25.945476038289762,
+        897.4192635357233
+      ],
+      "hi": [
+        -349.94,
+        -11.959346401550356,
+        904.2074850405183
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_850_5",
+      "lo": [
+        -350.0,
+        -40.143448940869,
+        902.9321870124602
+      ],
+      "hi": [
+        -349.94,
+        -25.498669914925305,
+        906.1267477386588
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_850_6",
+      "lo": [
+        -350.0,
+        -54.501330085074684,
+        902.9321870124602
+      ],
+      "hi": [
+        -349.94,
+        -39.85655105913099,
+        906.1267477386588
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_850_7",
+      "lo": [
+        -350.0,
+        -68.04065359844962,
+        897.4192635357233
+      ],
+      "hi": [
+        -349.94,
+        -54.05452396171022,
+        904.2074850405183
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_850_8",
+      "lo": [
+        -350.0,
+        -79.66905290846131,
+        888.6747956130649
+      ],
+      "hi": [
+        -349.94,
+        -67.29470428249795,
+        898.5940718189709
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_850_9",
+      "lo": [
+        -350.0,
+        -88.5940718189709,
+        877.294704282498
+      ],
+      "hi": [
+        -349.94,
+        -78.67479561306497,
+        889.6690529084613
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_850_10",
+      "lo": [
+        -350.0,
+        -94.20748504051826,
+        864.0545239617103
+      ],
+      "hi": [
+        -349.94,
+        -87.41926353572327,
+        878.0406535984497
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_0_850_11",
+      "lo": [
+        -350.0,
+        -96.12674773865892,
+        849.856551059131
+      ],
+      "hi": [
+        -349.94,
+        -92.9321870124602,
+        864.5013300850748
+      ]
+    },
+    {
+      "name": "SideChannelLineEstimate_-1_1_-1",
+      "lo": [
+        -350.0,
+        159.35,
+        145.0
+      ],
+      "hi": [
+        -349.94,
+        160.65,
+        850.0
+      ]
+    },
+    {
+      "name": "SideChannelLineEstimate_-1_1_1",
+      "lo": [
+        -350.0,
+        269.35,
+        145.0
+      ],
+      "hi": [
+        -349.94,
+        270.65,
+        850.0
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_145_0",
+      "lo": [
+        -350.0,
+        158.87325226134107,
+        130.49866991492533
+      ],
+      "hi": [
+        -349.94,
+        162.06781298753978,
+        145.14344894086904
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_145_1",
+      "lo": [
+        -350.0,
+        160.79251495948174,
+        116.95934640155036
+      ],
+      "hi": [
+        -349.94,
+        167.58073646427673,
+        130.94547603828977
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_145_2",
+      "lo": [
+        -350.0,
+        166.40592818102908,
+        105.33094709153869
+      ],
+      "hi": [
+        -349.94,
+        176.32520438693504,
+        117.70529571750205
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_145_3",
+      "lo": [
+        -350.0,
+        175.33094709153863,
+        96.4059281810291
+      ],
+      "hi": [
+        -349.94,
+        187.70529571750203,
+        106.32520438693504
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_145_4",
+      "lo": [
+        -350.0,
+        186.95934640155033,
+        90.79251495948176
+      ],
+      "hi": [
+        -349.94,
+        200.94547603828974,
+        97.58073646427674
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_145_5",
+      "lo": [
+        -350.0,
+        200.49866991492533,
+        88.87325226134108
+      ],
+      "hi": [
+        -349.94,
+        215.143448940869,
+        92.0678129875398
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_145_6",
+      "lo": [
+        -350.0,
+        214.85655105913096,
+        88.87325226134107
+      ],
+      "hi": [
+        -349.94,
+        229.50133008507464,
+        92.06781298753978
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_145_7",
+      "lo": [
+        -350.0,
+        229.05452396171023,
+        90.79251495948172
+      ],
+      "hi": [
+        -349.94,
+        243.04065359844964,
+        97.5807364642767
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_145_8",
+      "lo": [
+        -350.0,
+        242.29470428249795,
+        96.4059281810291
+      ],
+      "hi": [
+        -349.94,
+        254.6690529084613,
+        106.32520438693504
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_145_9",
+      "lo": [
+        -350.0,
+        253.674795613065,
+        105.33094709153865
+      ],
+      "hi": [
+        -349.94,
+        263.5940718189709,
+        117.70529571750203
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_145_10",
+      "lo": [
+        -350.0,
+        262.4192635357233,
+        116.95934640155032
+      ],
+      "hi": [
+        -349.94,
+        269.20748504051824,
+        130.94547603828974
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_145_11",
+      "lo": [
+        -350.0,
+        267.9321870124602,
+        130.49866991492524
+      ],
+      "hi": [
+        -349.94,
+        271.1267477386589,
+        145.14344894086895
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_850_0",
+      "lo": [
+        -350.0,
+        267.93218701246025,
+        849.856551059131
+      ],
+      "hi": [
+        -349.94,
+        271.12674773865893,
+        864.5013300850748
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_850_1",
+      "lo": [
+        -350.0,
+        262.4192635357233,
+        864.0545239617103
+      ],
+      "hi": [
+        -349.94,
+        269.20748504051824,
+        878.0406535984497
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_850_2",
+      "lo": [
+        -350.0,
+        253.674795613065,
+        877.294704282498
+      ],
+      "hi": [
+        -349.94,
+        263.5940718189709,
+        889.6690529084613
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_850_3",
+      "lo": [
+        -350.0,
+        242.29470428249795,
+        888.6747956130649
+      ],
+      "hi": [
+        -349.94,
+        254.6690529084613,
+        898.5940718189709
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_850_4",
+      "lo": [
+        -350.0,
+        229.05452396171023,
+        897.4192635357233
+      ],
+      "hi": [
+        -349.94,
+        243.04065359844964,
+        904.2074850405183
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_850_5",
+      "lo": [
+        -350.0,
+        214.856551059131,
+        902.9321870124602
+      ],
+      "hi": [
+        -349.94,
+        229.50133008507467,
+        906.1267477386588
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_850_6",
+      "lo": [
+        -350.0,
+        200.49866991492533,
+        902.9321870124602
+      ],
+      "hi": [
+        -349.94,
+        215.143448940869,
+        906.1267477386588
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_850_7",
+      "lo": [
+        -350.0,
+        186.95934640155036,
+        897.4192635357233
+      ],
+      "hi": [
+        -349.94,
+        200.94547603828977,
+        904.2074850405183
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_850_8",
+      "lo": [
+        -350.0,
+        175.3309470915387,
+        888.6747956130649
+      ],
+      "hi": [
+        -349.94,
+        187.70529571750205,
+        898.5940718189709
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_850_9",
+      "lo": [
+        -350.0,
+        166.40592818102908,
+        877.294704282498
+      ],
+      "hi": [
+        -349.94,
+        176.32520438693504,
+        889.6690529084613
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_850_10",
+      "lo": [
+        -350.0,
+        160.79251495948174,
+        864.0545239617103
+      ],
+      "hi": [
+        -349.94,
+        167.58073646427673,
+        878.0406535984497
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_-1_1_850_11",
+      "lo": [
+        -350.0,
+        158.8732522613411,
+        849.856551059131
+      ],
+      "hi": [
+        -349.94,
+        162.0678129875398,
+        864.5013300850748
+      ]
+    },
+    {
+      "name": "SideChannelLineEstimate_1_0_-1",
+      "lo": [
+        349.94,
+        -95.65,
+        145.0
+      ],
+      "hi": [
+        350.0,
+        -94.35,
+        850.0
+      ]
+    },
+    {
+      "name": "SideChannelLineEstimate_1_0_1",
+      "lo": [
+        349.94,
+        14.350000000000001,
+        145.0
+      ],
+      "hi": [
+        350.0,
+        15.649999999999999,
+        850.0
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_145_0",
+      "lo": [
+        349.94,
+        -96.12674773865893,
+        130.49866991492533
+      ],
+      "hi": [
+        350.0,
+        -92.93218701246022,
+        145.14344894086904
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_145_1",
+      "lo": [
+        349.94,
+        -94.20748504051826,
+        116.95934640155036
+      ],
+      "hi": [
+        350.0,
+        -87.41926353572327,
+        130.94547603828977
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_145_2",
+      "lo": [
+        349.94,
+        -88.5940718189709,
+        105.33094709153869
+      ],
+      "hi": [
+        350.0,
+        -78.67479561306497,
+        117.70529571750205
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_145_3",
+      "lo": [
+        349.94,
+        -79.66905290846134,
+        96.4059281810291
+      ],
+      "hi": [
+        350.0,
+        -67.29470428249797,
+        106.32520438693504
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_145_4",
+      "lo": [
+        349.94,
+        -68.04065359844968,
+        90.79251495948176
+      ],
+      "hi": [
+        350.0,
+        -54.054523961710274,
+        97.58073646427674
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_145_5",
+      "lo": [
+        349.94,
+        -54.501330085074684,
+        88.87325226134108
+      ],
+      "hi": [
+        350.0,
+        -39.85655105913099,
+        92.0678129875398
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_145_6",
+      "lo": [
+        349.94,
+        -40.143448940869035,
+        88.87325226134107
+      ],
+      "hi": [
+        350.0,
+        -25.49866991492533,
+        92.06781298753978
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_145_7",
+      "lo": [
+        349.94,
+        -25.945476038289797,
+        90.79251495948172
+      ],
+      "hi": [
+        350.0,
+        -11.959346401550391,
+        97.5807364642767
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_145_8",
+      "lo": [
+        349.94,
+        -12.705295717502052,
+        96.4059281810291
+      ],
+      "hi": [
+        350.0,
+        -0.3309470915386781,
+        106.32520438693504
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_145_9",
+      "lo": [
+        349.94,
+        -1.3252043869350412,
+        105.33094709153865
+      ],
+      "hi": [
+        350.0,
+        8.594071818970887,
+        117.70529571750203
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_145_10",
+      "lo": [
+        349.94,
+        7.4192635357232595,
+        116.95934640155032
+      ],
+      "hi": [
+        350.0,
+        14.207485040518254,
+        130.94547603828974
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_145_11",
+      "lo": [
+        349.94,
+        12.9321870124602,
+        130.49866991492524
+      ],
+      "hi": [
+        350.0,
+        16.12674773865892,
+        145.14344894086895
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_850_0",
+      "lo": [
+        349.94,
+        12.932187012460217,
+        849.856551059131
+      ],
+      "hi": [
+        350.0,
+        16.126747738658924,
+        864.5013300850748
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_850_1",
+      "lo": [
+        349.94,
+        7.419263535723277,
+        864.0545239617103
+      ],
+      "hi": [
+        350.0,
+        14.20748504051826,
+        878.0406535984497
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_850_2",
+      "lo": [
+        349.94,
+        -1.3252043869350327,
+        877.294704282498
+      ],
+      "hi": [
+        350.0,
+        8.594071818970894,
+        889.6690529084613
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_850_3",
+      "lo": [
+        349.94,
+        -12.705295717502052,
+        888.6747956130649
+      ],
+      "hi": [
+        350.0,
+        -0.3309470915386781,
+        898.5940718189709
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_850_4",
+      "lo": [
+        349.94,
+        -25.945476038289762,
+        897.4192635357233
+      ],
+      "hi": [
+        350.0,
+        -11.959346401550356,
+        904.2074850405183
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_850_5",
+      "lo": [
+        349.94,
+        -40.143448940869,
+        902.9321870124602
+      ],
+      "hi": [
+        350.0,
+        -25.498669914925305,
+        906.1267477386588
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_850_6",
+      "lo": [
+        349.94,
+        -54.501330085074684,
+        902.9321870124602
+      ],
+      "hi": [
+        350.0,
+        -39.85655105913099,
+        906.1267477386588
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_850_7",
+      "lo": [
+        349.94,
+        -68.04065359844962,
+        897.4192635357233
+      ],
+      "hi": [
+        350.0,
+        -54.05452396171022,
+        904.2074850405183
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_850_8",
+      "lo": [
+        349.94,
+        -79.66905290846131,
+        888.6747956130649
+      ],
+      "hi": [
+        350.0,
+        -67.29470428249795,
+        898.5940718189709
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_850_9",
+      "lo": [
+        349.94,
+        -88.5940718189709,
+        877.294704282498
+      ],
+      "hi": [
+        350.0,
+        -78.67479561306497,
+        889.6690529084613
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_850_10",
+      "lo": [
+        349.94,
+        -94.20748504051826,
+        864.0545239617103
+      ],
+      "hi": [
+        350.0,
+        -87.41926353572327,
+        878.0406535984497
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_0_850_11",
+      "lo": [
+        349.94,
+        -96.12674773865892,
+        849.856551059131
+      ],
+      "hi": [
+        350.0,
+        -92.9321870124602,
+        864.5013300850748
+      ]
+    },
+    {
+      "name": "SideChannelLineEstimate_1_1_-1",
+      "lo": [
+        349.94,
+        159.35,
+        145.0
+      ],
+      "hi": [
+        350.0,
+        160.65,
+        850.0
+      ]
+    },
+    {
+      "name": "SideChannelLineEstimate_1_1_1",
+      "lo": [
+        349.94,
+        269.35,
+        145.0
+      ],
+      "hi": [
+        350.0,
+        270.65,
+        850.0
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_145_0",
+      "lo": [
+        349.94,
+        158.87325226134107,
+        130.49866991492533
+      ],
+      "hi": [
+        350.0,
+        162.06781298753978,
+        145.14344894086904
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_145_1",
+      "lo": [
+        349.94,
+        160.79251495948174,
+        116.95934640155036
+      ],
+      "hi": [
+        350.0,
+        167.58073646427673,
+        130.94547603828977
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_145_2",
+      "lo": [
+        349.94,
+        166.40592818102908,
+        105.33094709153869
+      ],
+      "hi": [
+        350.0,
+        176.32520438693504,
+        117.70529571750205
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_145_3",
+      "lo": [
+        349.94,
+        175.33094709153863,
+        96.4059281810291
+      ],
+      "hi": [
+        350.0,
+        187.70529571750203,
+        106.32520438693504
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_145_4",
+      "lo": [
+        349.94,
+        186.95934640155033,
+        90.79251495948176
+      ],
+      "hi": [
+        350.0,
+        200.94547603828974,
+        97.58073646427674
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_145_5",
+      "lo": [
+        349.94,
+        200.49866991492533,
+        88.87325226134108
+      ],
+      "hi": [
+        350.0,
+        215.143448940869,
+        92.0678129875398
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_145_6",
+      "lo": [
+        349.94,
+        214.85655105913096,
+        88.87325226134107
+      ],
+      "hi": [
+        350.0,
+        229.50133008507464,
+        92.06781298753978
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_145_7",
+      "lo": [
+        349.94,
+        229.05452396171023,
+        90.79251495948172
+      ],
+      "hi": [
+        350.0,
+        243.04065359844964,
+        97.5807364642767
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_145_8",
+      "lo": [
+        349.94,
+        242.29470428249795,
+        96.4059281810291
+      ],
+      "hi": [
+        350.0,
+        254.6690529084613,
+        106.32520438693504
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_145_9",
+      "lo": [
+        349.94,
+        253.674795613065,
+        105.33094709153865
+      ],
+      "hi": [
+        350.0,
+        263.5940718189709,
+        117.70529571750203
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_145_10",
+      "lo": [
+        349.94,
+        262.4192635357233,
+        116.95934640155032
+      ],
+      "hi": [
+        350.0,
+        269.20748504051824,
+        130.94547603828974
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_145_11",
+      "lo": [
+        349.94,
+        267.9321870124602,
+        130.49866991492524
+      ],
+      "hi": [
+        350.0,
+        271.1267477386589,
+        145.14344894086895
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_850_0",
+      "lo": [
+        349.94,
+        267.93218701246025,
+        849.856551059131
+      ],
+      "hi": [
+        350.0,
+        271.12674773865893,
+        864.5013300850748
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_850_1",
+      "lo": [
+        349.94,
+        262.4192635357233,
+        864.0545239617103
+      ],
+      "hi": [
+        350.0,
+        269.20748504051824,
+        878.0406535984497
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_850_2",
+      "lo": [
+        349.94,
+        253.674795613065,
+        877.294704282498
+      ],
+      "hi": [
+        350.0,
+        263.5940718189709,
+        889.6690529084613
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_850_3",
+      "lo": [
+        349.94,
+        242.29470428249795,
+        888.6747956130649
+      ],
+      "hi": [
+        350.0,
+        254.6690529084613,
+        898.5940718189709
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_850_4",
+      "lo": [
+        349.94,
+        229.05452396171023,
+        897.4192635357233
+      ],
+      "hi": [
+        350.0,
+        243.04065359844964,
+        904.2074850405183
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_850_5",
+      "lo": [
+        349.94,
+        214.856551059131,
+        902.9321870124602
+      ],
+      "hi": [
+        350.0,
+        229.50133008507467,
+        906.1267477386588
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_850_6",
+      "lo": [
+        349.94,
+        200.49866991492533,
+        902.9321870124602
+      ],
+      "hi": [
+        350.0,
+        215.143448940869,
+        906.1267477386588
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_850_7",
+      "lo": [
+        349.94,
+        186.95934640155036,
+        897.4192635357233
+      ],
+      "hi": [
+        350.0,
+        200.94547603828977,
+        904.2074850405183
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_850_8",
+      "lo": [
+        349.94,
+        175.3309470915387,
+        888.6747956130649
+      ],
+      "hi": [
+        350.0,
+        187.70529571750205,
+        898.5940718189709
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_850_9",
+      "lo": [
+        349.94,
+        166.40592818102908,
+        877.294704282498
+      ],
+      "hi": [
+        350.0,
+        176.32520438693504,
+        889.6690529084613
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_850_10",
+      "lo": [
+        349.94,
+        160.79251495948174,
+        864.0545239617103
+      ],
+      "hi": [
+        350.0,
+        167.58073646427673,
+        878.0406535984497
+      ]
+    },
+    {
+      "name": "SideChannelArcEstimate_1_1_850_11",
+      "lo": [
+        349.94,
+        158.8732522613411,
+        849.856551059131
+      ],
+      "hi": [
+        350.0,
+        162.0678129875398,
+        864.5013300850748
+      ]
+    },
+    {
+      "name": "CabinetSide_-1",
+      "lo": [
+        -350.0,
+        -357.0,
+        20.0
+      ],
+      "hi": [
+        -335.99999999999994,
+        350.0,
+        990.0
+      ]
+    },
+    {
+      "name": "CabinetSide_1",
+      "lo": [
+        335.99999999999994,
+        -357.0,
+        20.0
+      ],
+      "hi": [
+        350.0,
+        350.0,
+        990.0
+      ]
+    },
+    {
+      "name": "CabinetTop",
+      "lo": [
+        -336.0,
+        -357.0,
+        974.0
+      ],
+      "hi": [
+        336.0,
+        350.0,
+        990.0
+      ]
+    },
+    {
+      "name": "CabinetBack",
+      "lo": [
+        -336.0,
+        338.0,
+        20.0
+      ],
+      "hi": [
+        336.0,
+        350.0,
+        974.0
+      ]
+    },
+    {
+      "name": "RearMotorCover",
+      "lo": [
+        -253.0,
+        350.0,
+        287.0
+      ],
+      "hi": [
+        253.0,
+        415.0,
+        793.0
+      ]
+    },
+    {
+      "name": "CabinetBottom",
+      "lo": [
+        -336.0,
+        -357.0,
+        20.0
+      ],
+      "hi": [
+        336.0,
+        338.0,
+        32.0
+      ]
+    },
+    {
+      "name": "FrontPanelWithAperture",
+      "lo": [
+        -348.0,
+        -365.0,
+        20.0
+      ],
+      "hi": [
+        348.0,
+        -353.0,
+        974.0
+      ]
+    },
+    {
+      "name": "PaintedApertureCollar",
+      "lo": [
+        -292.0,
+        -377.0,
+        258.0
+      ],
+      "hi": [
+        292.0,
+        -363.0,
+        842.0
+      ]
+    },
+    {
+      "name": "Gasket",
+      "lo": [
+        -242.0,
+        -379.0,
+        308.0
+      ],
+      "hi": [
+        242.0,
+        -351.0,
+        792.0
+      ]
+    },
+    {
+      "name": "DrumWall",
+      "lo": [
+        -230.0,
+        -349.0,
+        320.0
+      ],
+      "hi": [
+        230.0,
+        80.0,
+        780.0
+      ]
+    },
+    {
+      "name": "DrumBack",
+      "lo": [
+        -226.0,
+        80.0,
+        324.0
+      ],
+      "hi": [
+        226.0,
+        86.00000000000001,
+        776.0
+      ]
+    },
+    {
+      "name": "DrumRearEmboss_52",
+      "lo": [
+        -52.0,
+        65.0,
+        498.0
+      ],
+      "hi": [
+        52.0,
+        80.0,
+        602.0
+      ]
+    },
+    {
+      "name": "DrumRearEmboss_112",
+      "lo": [
+        -112.0,
+        65.0,
+        438.0
+      ],
+      "hi": [
+        112.0,
+        80.0,
+        662.0
+      ]
+    },
+    {
+      "name": "DrumRearEmboss_174",
+      "lo": [
+        -174.0,
+        65.0,
+        376.0
+      ],
+      "hi": [
+        174.0,
+        80.0,
+        724.0
+      ]
+    },
+    {
+      "name": "DrumRearEmboss_211",
+      "lo": [
+        -211.0,
+        65.0,
+        339.0
+      ],
+      "hi": [
+        211.0,
+        80.0,
+        761.0
+      ]
+    },
+    {
+      "name": "DrumCentralHub",
+      "lo": [
+        -38.0,
+        35.0,
+        512.0
+      ],
+      "hi": [
+        38.0,
+        80.0,
+        588.0
+      ]
+    },
+    {
+      "name": "DrumLifter_0",
+      "lo": [
+        -23.0,
+        -315.0,
+        326.0
+      ],
+      "hi": [
+        23.0,
+        50.0,
+        346.0
+      ]
+    },
+    {
+      "name": "DrumRearSpoke_0",
+      "lo": [
+        -34.0,
+        45.0,
+        576.0
+      ],
+      "hi": [
+        34.0,
+        65.0,
+        750.0
+      ]
+    },
+    {
+      "name": "DrumLifter_1",
+      "lo": [
+        -205.48969044771428,
+        -315.0,
+        632.0814157129578
+      ],
+      "hi": [
+        -165.16918237202555,
+        50.0,
+        681.918584287042
+      ]
+    },
+    {
+      "name": "DrumRearSpoke_1",
+      "lo": [
+        5.516660498395396,
+        45.0,
+        420.5551362713291
+      ],
+      "hi": [
+        190.2050807568878,
+        65.0,
+        566.444863728671
+      ]
+    },
+    {
+      "name": "DrumLifter_2",
+      "lo": [
+        165.16918237202532,
+        -315.0,
+        632.081415712958
+      ],
+      "hi": [
+        205.48969044771414,
+        50.0,
+        681.9185842870421
+      ]
+    },
+    {
+      "name": "DrumRearSpoke_2",
+      "lo": [
+        -190.2050807568878,
+        45.0,
+        420.55513627132893
+      ],
+      "hi": [
+        -5.516660498395396,
+        65.0,
+        566.444863728671
+      ]
+    },
+    {
+      "name": "DoorOuterRim",
+      "lo": [
+        -303.0,
+        -415.0,
+        247.0
+      ],
+      "hi": [
+        303.0,
+        -380.99999999999994,
+        853.0
+      ]
+    },
+    {
+      "name": "DoorInnerLiner",
+      "lo": [
+        -294.0,
+        -380.99999999999994,
+        256.0
+      ],
+      "hi": [
+        294.0,
+        -375.0,
+        844.0
+      ]
+    },
+    {
+      "name": "DoorGlass",
+      "lo": [
+        -221.0,
+        -411.0000000000001,
+        329.0
+      ],
+      "hi": [
+        221.0,
+        -408.0,
+        771.0
+      ]
+    },
+    {
+      "name": "DoorGlassBowl_0",
+      "lo": [
+        -220.0,
+        -379.0,
+        330.0
+      ],
+      "hi": [
+        220.0,
+        -359.0,
+        770.0
+      ]
+    },
+    {
+      "name": "DoorGlassBowl_1",
+      "lo": [
+        -207.0,
+        -359.0,
+        343.0
+      ],
+      "hi": [
+        207.0,
+        -339.0,
+        757.0
+      ]
+    },
+    {
+      "name": "DoorGlassBowl_2",
+      "lo": [
+        -192.0,
+        -339.0,
+        358.0
+      ],
+      "hi": [
+        192.0,
+        -319.0,
+        742.0
+      ]
+    },
+    {
+      "name": "DoorGlassBowlEnd",
+      "lo": [
+        -184.0,
+        -321.0,
+        366.0
+      ],
+      "hi": [
+        184.0,
+        -316.99999999999994,
+        734.0
+      ]
+    },
+    {
+      "name": "DoorHandleGrip",
+      "lo": [
+        255.0,
+        -389.00000000000006,
+        485.0
+      ],
+      "hi": [
+        280.0,
+        -380.0,
+        615.0
+      ]
+    },
+    {
+      "name": "DoorLatchHook",
+      "lo": [
+        263.0,
+        -376.0,
+        541.0
+      ],
+      "hi": [
+        278.0,
+        -354.0,
+        559.0
+      ]
+    },
+    {
+      "name": "DoorLockReceptacle",
+      "lo": [
+        276.0,
+        -369.0,
+        536.0
+      ],
+      "hi": [
+        293.0,
+        -353.00000000000006,
+        564.0
+      ]
+    },
+    {
+      "name": "DoorLockScrew_523",
+      "lo": [
+        282.0,
+        -370.0,
+        520.0
+      ],
+      "hi": [
+        288.0,
+        -368.0,
+        526.0
+      ]
+    },
+    {
+      "name": "DoorLockScrew_577",
+      "lo": [
+        282.0,
+        -370.0,
+        574.0
+      ],
+      "hi": [
+        288.0,
+        -368.0,
+        580.0
+      ]
+    },
+    {
+      "name": "DetergentDrawer",
+      "lo": [
+        -333.0,
+        -366.0,
+        840.0
+      ],
+      "hi": [
+        -130.0,
+        -361.0,
+        954.0
+      ]
+    },
+    {
+      "name": "DrawerHandleRecess",
+      "lo": [
+        -305.0,
+        -349.0,
+        858.0
+      ],
+      "hi": [
+        -160.0,
+        -336.99999999999994,
+        888.0
+      ]
+    },
+    {
+      "name": "ControlDial",
+      "lo": [
+        -40.0,
+        -377.0,
+        870.0
+      ],
+      "hi": [
+        40.0,
+        -367.0,
+        950.0
+      ]
+    },
+    {
+      "name": "ControlDisplay",
+      "lo": [
+        130.0,
+        -366.99999999999994,
+        888.0
+      ],
+      "hi": [
+        301.0,
+        -366.0,
+        932.0
+      ]
+    },
+    {
+      "name": "TouchButton_-80",
+      "lo": [
+        -92.0,
+        -366.4999999999999,
+        898.0
+      ],
+      "hi": [
+        -68.0,
+        -365.5,
+        922.0
+      ]
+    },
+    {
+      "name": "TouchButton_80",
+      "lo": [
+        68.0,
+        -366.4999999999999,
+        898.0
+      ],
+      "hi": [
+        92.0,
+        -365.5,
+        922.0
+      ]
+    },
+    {
+      "name": "LowerServiceHatch",
+      "lo": [
+        -291.0,
+        -365.99999999999994,
+        33.99999999999999
+      ],
+      "hi": [
+        -122.99999999999997,
+        -365.0,
+        145.0
+      ]
+    },
+    {
+      "name": "ServiceHatchPull",
+      "lo": [
+        -220.0,
+        -366.99999999999994,
+        139.0
+      ],
+      "hi": [
+        -204.0,
+        -366.0,
+        144.0
+      ]
+    },
+    {
+      "name": "HingeKnuckle_-275",
+      "lo": [
+        -275.0,
+        -383.0,
+        455.0
+      ],
+      "hi": [
+        -267.0,
+        -362.0,
+        645.0
+      ]
+    },
+    {
+      "name": "HingeKnuckle_-263",
+      "lo": [
+        -263.0,
+        -383.0,
+        455.0
+      ],
+      "hi": [
+        -255.0,
+        -362.0,
+        645.0
+      ]
+    }
+  ],
+  "bounds_mm": {
+    "min": [
+      -350.0,
+      -415.0,
+      0.0
+    ],
+    "max": [
+      350.0,
+      415.0,
+      990.0
+    ],
+    "size": [
+      700.0,
+      830.0,
+      990.0
+    ]
+  },
+  "fusion_version": "2706.1.17",
+  "cad_units": "cm internally / mm display / OBJ mm",
+  "datum": "floor center; -Y front Z up",
+  "reopened": true,
+  "physical_motion_verified": false,
+  "files": {
+    "LW-FX25-mm.obj": {
+      "bytes": 4197763,
+      "sha256": "d7b033dea5dfa1c80c0d7aa593fff0331eeb852b0c3f09c9473b8d8107fc3c55"
+    },
+    "LW-FX25.f3d": {
+      "bytes": 611200,
+      "sha256": "a2fe89832674f32fb4246a7f4fb0f3ad7eea4a4f1f75553b3797b13b0852e272"
+    },
+    "LW-FX25.step": {
+      "bytes": 994763,
+      "sha256": "d0264d0841508a33ea51277452cc5b6ef74364a92afff13004525aea6d90ef5a"
+    }
+  }
+}

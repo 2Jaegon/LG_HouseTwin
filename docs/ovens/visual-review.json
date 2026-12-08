@@ -1,0 +1,1680 @@
+{
+  "date": "2026-12-03",
+  "revision": 2,
+  "target": 90,
+  "reviewer": "Codex agent visual self-review; no external assessor or same physical unit validation",
+  "method": "Existing rubric weights retained. Inspected both 20-SKU official-front/revised contacts, closed/opened overviews, exact-SKU photo/manual comparisons and family-detail renders. Scores describe visible appearance at product-preview scale; dimensions and installation are separately tested. Five primary opened references are manual diagrams; source limitations remain explicit.",
+  "rubric_source": "Existing dishwasher field names and 40/25/15/10/10; 25/30/20/15/10 weights retained; appliance-specific visible features interpreted below",
+  "open_slot_interpretation": {
+    "rack_configuration_and_visible_wire_forms": "oven tray, turntable, supports, heater forms",
+    "door_liner_dispenser_and_steam_features": "inner door, glass edge, choke, visible steam features"
+  },
+  "closed_max_points": {
+    "silhouette_and_panel_proportions": 40,
+    "fascia_and_recessed_handle": 25,
+    "finish_appearance": 15,
+    "control_layout": 10,
+    "base_feet_and_braces": 10
+  },
+  "open_max_points": {
+    "tub_and_inner_frame": 25,
+    "rack_configuration_and_visible_wire_forms": 30,
+    "door_liner_dispenser_and_steam_features": 20,
+    "interior_material_appearance": 15,
+    "secondary_visible_details": 10
+  },
+  "closed_target_met": 20,
+  "open_target_met": 20,
+  "opened_views_scored": 20,
+  "opened_views_insufficient_reference": 0,
+  "held": 0,
+  "score_is_not_dimensional_or_installation_accuracy": true,
+  "no_third_party_or_same_physical_unit_validation_claimed": true,
+  "records": [
+    {
+      "sku": "MLJ39HW",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "전면 비율·다이얼 위치 및 반사 정리",
+        "비대칭 조리실·안쪽 메뉴·라벨 보완",
+        "곡면 프레스·접시 림·도어 씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "efc3cfc3afe7842a0d0c08fa9f364f44fcb2a41b4844ce8cb28d219b80bab288",
+      "reviewed_native_source_sha256": "b6db850643b200bba02b4df50e214e3cd941228e0859328bd58b0ce2f815ee0d",
+      "group": "OV01",
+      "closed_score": 94,
+      "open_score": 91,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 3.170967100007971e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "b6db850643b200bba02b4df50e214e3cd941228e0859328bd58b0ce2f815ee0d",
+      "web_glb_sha256": "1becb22d80d03cf94776bc140959c29ccb22bbd23d8f212abac1e4767c2dba99",
+      "comparison": "docs/ovens/visual-v2/MLJ39HW-comparison.jpg",
+      "comparison_sha256": "efc3cfc3afe7842a0d0c08fa9f364f44fcb2a41b4844ce8cb28d219b80bab288",
+      "closed_render_sha256": "bd3ad3a2f97d0f2b82edc771df02814b0ae9ecff9c601d66d1724d043479be6c",
+      "open_render_sha256": "b6b7d7798b7b92804d0e4f34a1f9dbdbef716d0f4c4db0187d1c710b4fc97c82",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736836/gallery/medium07.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736836/gallery/medium07.jpg",
+        "file": "models/lg/ovens/MLJ39HW/references/gallery/07.jpg",
+        "sha256": "366e33678667aac6342ec2de018f4d9e97cf965d35daa3d0fb3701805140b5c2",
+        "bytes": 21628,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MLJ39HW-manual-figure.jpg",
+        "sha256": "4e777dbca335466d4f51ab3a75aa611ea2eb7ac26235218cc0485f67a7ccbb26",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NlyPn7HFJzWNOttOok5A",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39HW",
+        "manual_pdf_sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+        "page": 17,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MLJ39KR",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "전면 비율·다이얼 위치 및 반사 정리",
+        "비대칭 조리실·안쪽 메뉴·라벨 보완",
+        "곡면 프레스·접시 림·도어 씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "fe462e20421742aa5003ac8da67b54307919f96529918663c03bb784b9301246",
+      "reviewed_native_source_sha256": "4c273b083835a53227d656d6337dc8572451e2f52ce46160f7ee814de14f286d",
+      "group": "OV01",
+      "closed_score": 94,
+      "open_score": 91,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 3.170967100007971e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "4c273b083835a53227d656d6337dc8572451e2f52ce46160f7ee814de14f286d",
+      "web_glb_sha256": "81022c0d5e902b763977f52a3b6eb52ceccb026aa75fb19d1ab239424b55b7bf",
+      "comparison": "docs/ovens/visual-v2/MLJ39KR-comparison.jpg",
+      "comparison_sha256": "fe462e20421742aa5003ac8da67b54307919f96529918663c03bb784b9301246",
+      "closed_render_sha256": "b9a2caf7514836d3065490d58366197c45e37611ccbfb5f66936b6931e484855",
+      "open_render_sha256": "c39a7ec548f804c5f0dd158d05d4c5ec755ab78ecc1efe92d16cda86542eea96",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736835/gallery/medium07.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736835/gallery/medium07.jpg",
+        "file": "models/lg/ovens/MLJ39KR/references/gallery/07.jpg",
+        "sha256": "d53990aef777526b664f8b5b553202251eab8cfd26a0f09afaa4c05bb2c7441f",
+        "bytes": 22808,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MLJ39KR-manual-figure.jpg",
+        "sha256": "4e777dbca335466d4f51ab3a75aa611ea2eb7ac26235218cc0485f67a7ccbb26",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NlyPn7HFJzWNOttOok5A",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39KR",
+        "manual_pdf_sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+        "page": 17,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MLJ39PR",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "전면 비율·다이얼 위치 및 반사 정리",
+        "비대칭 조리실·안쪽 메뉴·라벨 보완",
+        "곡면 프레스·접시 림·도어 씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "ec9d89f3e07b0eb0a7645da198d477c88633e7f261541743412b3faa483b23b2",
+      "reviewed_native_source_sha256": "bfac4ef57c43e481dc5ae620c01ce27e02a22e71a701d2c9d2e6347166539d38",
+      "group": "OV01",
+      "closed_score": 94,
+      "open_score": 91,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 3.170967100007971e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "bfac4ef57c43e481dc5ae620c01ce27e02a22e71a701d2c9d2e6347166539d38",
+      "web_glb_sha256": "e241c4bb4467af77e9ab3bebe6334744812fff68c0fb88e520b22f765fcf43d4",
+      "comparison": "docs/ovens/visual-v2/MLJ39PR-comparison.jpg",
+      "comparison_sha256": "ec9d89f3e07b0eb0a7645da198d477c88633e7f261541743412b3faa483b23b2",
+      "closed_render_sha256": "71c2e769466e55b3126988a2807bef3b8d21aea375256e429149af68af68cb0b",
+      "open_render_sha256": "b19502e1a2b165058d4f5428913bb3ba98ff019dc1ca4ff564cf0632373d7983",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736834/gallery/medium07.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10736834/gallery/medium07.jpg",
+        "file": "models/lg/ovens/MLJ39PR/references/gallery/07.jpg",
+        "sha256": "bbd72bfc58d9381e82791af15eaa81723d8d81e06c4eda0dd467a7c9e558b65a",
+        "bytes": 23218,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MLJ39PR-manual-figure.jpg",
+        "sha256": "4e777dbca335466d4f51ab3a75aa611ea2eb7ac26235218cc0485f67a7ccbb26",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=bZufgD93vpcLP3FfvTKQ",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39PR",
+        "manual_pdf_sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+        "page": 17,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MLJ39ER",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "전면 비율·다이얼 위치 및 반사 정리",
+        "비대칭 조리실·안쪽 메뉴·라벨 보완",
+        "곡면 프레스·접시 림·도어 씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "dd1b082f26863440b00b99bc06543dcd9d091a27572f3958ff78df521d9986f4",
+      "reviewed_native_source_sha256": "f300afc9ac5b4bfffb9bac9260eac7969124a6341c5323dcaffb079572a01f24",
+      "group": "OV01",
+      "closed_score": 94,
+      "open_score": 91,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 3.170967100007971e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "f300afc9ac5b4bfffb9bac9260eac7969124a6341c5323dcaffb079572a01f24",
+      "web_glb_sha256": "9837379aa8eb7907c140589635657ed302ac8adcc2df2b17c49a6a4e57174537",
+      "comparison": "docs/ovens/visual-v2/MLJ39ER-comparison.jpg",
+      "comparison_sha256": "dd1b082f26863440b00b99bc06543dcd9d091a27572f3958ff78df521d9986f4",
+      "closed_render_sha256": "fdcfbe69ef8c8ae42a51ba977996c3cab589c704afd70a926476018d16de00a5",
+      "open_render_sha256": "13ba70b7afab01b27383a80b9abb4c6ec37b339cbb3f6663eb4f605dbac4a302",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10735827/gallery/medium07.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10735827/gallery/medium07.jpg",
+        "file": "models/lg/ovens/MLJ39ER/references/gallery/07.jpg",
+        "sha256": "4a905a347cf4297251ded05f99b6fefbb5cd7f7e043ab38e52a85e174945376e",
+        "bytes": 23068,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MLJ39ER-manual-figure.jpg",
+        "sha256": "4e777dbca335466d4f51ab3a75aa611ea2eb7ac26235218cc0485f67a7ccbb26",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NlyPn7HFJzWNOttOok5A",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39ER",
+        "manual_pdf_sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+        "page": 17,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        24,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "상부 스테인리스·통풍 슬롯·정확 SKU 안내 라벨",
+        "고정 물통 베이스와 움직이는 문 분리",
+        "접시·지지부·중앙 안쪽 유리·검은 다이얼 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "f9f79c253dbbca51ab3645ea8856975ac87e26cb7093802b5897dfab29fc2529",
+      "reviewed_native_source_sha256": "98d074f876f2605be524de0e920d78093948ba322c00be40e3f8ff083efc3775",
+      "group": "OV02",
+      "closed_score": 94,
+      "open_score": 92,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 24,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 2.3603439314179298e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "98d074f876f2605be524de0e920d78093948ba322c00be40e3f8ff083efc3775",
+      "web_glb_sha256": "e908227b5f5d5a270e788b4fa5bb80069e6ffbafa847f4b5817169e2cd2ec6c3",
+      "comparison": "docs/ovens/visual-v2/MLJ32EWSO-comparison.jpg",
+      "comparison_sha256": "f9f79c253dbbca51ab3645ea8856975ac87e26cb7093802b5897dfab29fc2529",
+      "closed_render_sha256": "0bf65840707d82424586b7aa58d79e155a09520c1dbe29cf4df3156ffc9e98ed",
+      "open_render_sha256": "fd7e1de67d92a66eace21f2317505783fc8506b8ebf4964c958b952912f51cf9",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560841/gallery/medium07.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560841/gallery/medium07.jpg",
+        "file": "models/lg/ovens/MLJ32EWSO/references/gallery/07.jpg",
+        "sha256": "7ea2e503b1439fd6230bf2c7747e5d562f670f543264cf0a69cb6531dfb12ca6",
+        "bytes": 43950,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MLJ32EWSO-manual-figure.jpg",
+        "sha256": "b13b5346b22f90bd38e56c8d02f3ea2a419b50856cea92be8ed62b5f2081b432",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iBWQQ07aR0B9xkdo7RCg",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ32EWSO",
+        "manual_pdf_sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+        "page": 21,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        24,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "상부 스테인리스·통풍 슬롯·정확 SKU 안내 라벨",
+        "고정 물통 베이스와 움직이는 문 분리",
+        "접시·지지부·중앙 안쪽 유리·검은 다이얼 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "7de6d25c81f0f0ae2a88d1889134311537f521e7a8615347bdbe53f4098f64d5",
+      "reviewed_native_source_sha256": "7de04f17e6b3af073eeeb37c4921f1465b1cf78656604dedd0e2b00c579a7f5c",
+      "group": "OV02",
+      "closed_score": 94,
+      "open_score": 92,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 24,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 2.3603439314179298e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "7de04f17e6b3af073eeeb37c4921f1465b1cf78656604dedd0e2b00c579a7f5c",
+      "web_glb_sha256": "6720a6f1bb7db5b0f88ca0a816e92346df6b7c3ef5edb92ec1dd441b906e575f",
+      "comparison": "docs/ovens/visual-v2/MLJ32PWSO-comparison.jpg",
+      "comparison_sha256": "7de6d25c81f0f0ae2a88d1889134311537f521e7a8615347bdbe53f4098f64d5",
+      "closed_render_sha256": "6c86f9e311987a24fa9a9d31ce24ed084da5c4db058c3655e35bb43557b18737",
+      "open_render_sha256": "1b3aab55b12e6bc9a29e12172cd7216ecdfcd0fc69b71ecc19392fe4fc8992f1",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560843/gallery/medium07.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560843/gallery/medium07.jpg",
+        "file": "models/lg/ovens/MLJ32PWSO/references/gallery/07.jpg",
+        "sha256": "3293ce0a9d7567c3d712f17e3e268684251bbb6673636a59cf9a2c326b084ad6",
+        "bytes": 43862,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MLJ32PWSO-manual-figure.jpg",
+        "sha256": "b13b5346b22f90bd38e56c8d02f3ea2a419b50856cea92be8ed62b5f2081b432",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iBWQQ07aR0B9xkdo7RCg",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ32PWSO",
+        "manual_pdf_sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+        "page": 21,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MLJ32HWS",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        24,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "상부 스테인리스·통풍 슬롯·정확 SKU 안내 라벨",
+        "고정 물통 베이스와 움직이는 문 분리",
+        "접시·지지부·중앙 안쪽 유리·검은 다이얼 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "0a3007e9db10adb7ab4b75d51b2004eb28f2406ca37ffbd956d85d8509bcf952",
+      "reviewed_native_source_sha256": "c680f5b0930f51bd541d999c38dd0abfe3b1e426c10db6fbc0939e0fe45de737",
+      "group": "OV02",
+      "closed_score": 94,
+      "open_score": 92,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 24,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 2.3603439314179298e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "c680f5b0930f51bd541d999c38dd0abfe3b1e426c10db6fbc0939e0fe45de737",
+      "web_glb_sha256": "66da2f5194e57fde4e9eaedf8ac6f2159364b52090c11a453908c48f6cbec57b",
+      "comparison": "docs/ovens/visual-v2/MLJ32HWS-comparison.jpg",
+      "comparison_sha256": "0a3007e9db10adb7ab4b75d51b2004eb28f2406ca37ffbd956d85d8509bcf952",
+      "closed_render_sha256": "9db6cde21668883b2180043061da92883ab601ca116763b5671f15e36a3f6d69",
+      "open_render_sha256": "63b85ec89ea542072c323961a681ca1cda2d5a9fb8426716958c09e73841d65c",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10358835/gallery/medium07.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10358835/gallery/medium07.jpg",
+        "file": "models/lg/ovens/MLJ32HWS/references/gallery/07.jpg",
+        "sha256": "ed9d7065fc227f7f872bdf6f4c55594a94b81baaea3b8a71be11d657b4a643de",
+        "bytes": 39518,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": null,
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MLJ32ERS",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        24,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "상부 스테인리스·통풍 슬롯·정확 SKU 안내 라벨",
+        "고정 물통 베이스와 움직이는 문 분리",
+        "접시·지지부·중앙 안쪽 유리·검은 다이얼 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "65d5db2474c9ebd50228cdd62802bb5541214ce1c30fad44c81b59e8972d8b1e",
+      "reviewed_native_source_sha256": "a9e91b659520c0a831ee93b5a54a817734558e43e5eb18cf8d5e4c7fb322301c",
+      "group": "OV02",
+      "closed_score": 94,
+      "open_score": 92,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 24,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 2.3603439314179298e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "a9e91b659520c0a831ee93b5a54a817734558e43e5eb18cf8d5e4c7fb322301c",
+      "web_glb_sha256": "027880ca638060baf9833b9191fa82c26aab54bd2e51a111a5d468f9c01e10a0",
+      "comparison": "docs/ovens/visual-v2/MLJ32ERS-comparison.jpg",
+      "comparison_sha256": "65d5db2474c9ebd50228cdd62802bb5541214ce1c30fad44c81b59e8972d8b1e",
+      "closed_render_sha256": "b01e13a39ceb13c8e53f6ac5ce0e780eeb69a6430727d33c87c48d3088592c9e",
+      "open_render_sha256": "0e6b74ce41d6f89e594fc6641c569b4e8a793bb6629e45a7eb14960a5c79b565",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200826/gallery/medium07.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200826/gallery/medium07.jpg",
+        "file": "models/lg/ovens/MLJ32ERS/references/gallery/07.jpg",
+        "sha256": "e6b7306447ace3f4f1a4131da71c3894492fe33328d3cc7fbb24ef6b348bb822",
+        "bytes": 45962,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": null,
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MLJ32HRS",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        24,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "상부 스테인리스·통풍 슬롯·정확 SKU 안내 라벨",
+        "고정 물통 베이스와 움직이는 문 분리",
+        "접시·지지부·중앙 안쪽 유리·검은 다이얼 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "a0f4bf6d3f49a1252e05ec72bbca1be765f917d7e30ad848e2a4028d536a6bb0",
+      "reviewed_native_source_sha256": "5362c8c6ee893632c1740e022d34242a471d93851fabde1b3d93af50f4b7ff62",
+      "group": "OV02",
+      "closed_score": 94,
+      "open_score": 92,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 24,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 2.3603439314179298e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "5362c8c6ee893632c1740e022d34242a471d93851fabde1b3d93af50f4b7ff62",
+      "web_glb_sha256": "c43f15d6237a68626b5272c1d8df7b3f0fbda45cf28243c25c292bdc2124189e",
+      "comparison": "docs/ovens/visual-v2/MLJ32HRS-comparison.jpg",
+      "comparison_sha256": "a0f4bf6d3f49a1252e05ec72bbca1be765f917d7e30ad848e2a4028d536a6bb0",
+      "closed_render_sha256": "28e23f761ecf21e8e72c484141e9192d3e70c38db04a18c03803617b8f9a0aa9",
+      "open_render_sha256": "60e35e30b9948ab4c3981f0c8d2c5150be71ea27da91d43affe85b603240cdfa",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10308838/gallery/medium06.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10308838/gallery/medium06.jpg",
+        "file": "models/lg/ovens/MLJ32HRS/references/gallery/07.jpg",
+        "sha256": "ee20d944923e5eb59bdbbc7794440c729790c6fe162e2f7c3b73499bb405c8fd",
+        "bytes": 56002,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": null,
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MLJ32MRS",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        24,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "상부 스테인리스·통풍 슬롯·정확 SKU 안내 라벨",
+        "고정 물통 베이스와 움직이는 문 분리",
+        "접시·지지부·중앙 안쪽 유리·검은 다이얼 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "8a6a4a912a487988e49b7e9a302f6eb1cebdb13af9df79911fd9df9ee1c4d97a",
+      "reviewed_native_source_sha256": "654d993271e3866c551c4e06e2137ae5439647f1b09fa6770f99828f361b3976",
+      "group": "OV02",
+      "closed_score": 94,
+      "open_score": 92,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 24,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 2.3603439314179298e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "654d993271e3866c551c4e06e2137ae5439647f1b09fa6770f99828f361b3976",
+      "web_glb_sha256": "bafb105223fe48e4b25cebff0fdc465147ae41e9e97f6fa53c11359246f27a65",
+      "comparison": "docs/ovens/visual-v2/MLJ32MRS-comparison.jpg",
+      "comparison_sha256": "8a6a4a912a487988e49b7e9a302f6eb1cebdb13af9df79911fd9df9ee1c4d97a",
+      "closed_render_sha256": "23048724ad339d987865b00e1a9c4d732f6009473245040d7d80e11149b81964",
+      "open_render_sha256": "731c4d18fcbb943e08fb4ec813ed3255d362fb69674103ddf8830dcae17f3386",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200827/gallery/medium06.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200827/gallery/medium06.jpg",
+        "file": "models/lg/ovens/MLJ32MRS/references/gallery/07.jpg",
+        "sha256": "8b75d3cbae868ae79f3c353cdf876a4c265d9a8ffb49037ec42a6779501f210f",
+        "bytes": 55074,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": null,
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MLJ39EWO",
+      "visually_reviewed": true,
+      "closed_points": [
+        37,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "사진 표기와 다이얼 위치·색상 정합",
+        "곡면 조리실·유리 접시·림·팬 타공 보완",
+        "도어 안쪽 초크·유리·씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "8205f6cd6004c9ce29070ff7af6eb526b313bb1486d156968ef6055b124dc9b7",
+      "reviewed_native_source_sha256": "3c002f7da765236f38d42cdf8a2e3e372229af767cc9fdf65c6b22122cb45cf6",
+      "group": "OV03",
+      "closed_score": 93,
+      "open_score": 91,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 37,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 3.170967100007971e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "3c002f7da765236f38d42cdf8a2e3e372229af767cc9fdf65c6b22122cb45cf6",
+      "web_glb_sha256": "19232c56d96fb841a4e494e2655c4c4b7c8e70c8399cc8d9bed400ef2931c59b",
+      "comparison": "docs/ovens/visual-v2/MLJ39EWO-comparison.jpg",
+      "comparison_sha256": "8205f6cd6004c9ce29070ff7af6eb526b313bb1486d156968ef6055b124dc9b7",
+      "closed_render_sha256": "1132e0a3b9e7bee7d7f99286297de6f684319e9bf00fa6ca23899ca5736cc50f",
+      "open_render_sha256": "14e3f3feb84f8f13eabbf703d8c1a504fe9960fb5eef25c0ec7c255609f547e2",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10101827/gallery/medium05.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10101827/gallery/medium05.jpg",
+        "file": "models/lg/ovens/MLJ39EWO/references/gallery/05.jpg",
+        "sha256": "cc3155ac500e690706b2bb1eea41da743627141f5e2bddb2165d0b6059d20c48",
+        "bytes": 19600,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MLJ39EWO-manual-figure.jpg",
+        "sha256": "5ea5f6f64820e58a3e9d475c4147d3c3d71575f6f34af8fad82ef5c3ed545853",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WINHemfnV8DRTosWcEQlBw",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39EWO",
+        "manual_pdf_sha256": "49f5bde746f9920c883a01935894cb7d78768855195f4abca27eac757a473d90",
+        "page": 17,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MLJ39WW",
+      "visually_reviewed": true,
+      "closed_points": [
+        37,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "사진 표기와 다이얼 위치·색상 정합",
+        "곡면 조리실·유리 접시·림·팬 타공 보완",
+        "도어 안쪽 초크·유리·씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "3da1ed7b5a9b28c5f49cd560c68e674b4cccc246a7f3de4d8b863a5538c28f90",
+      "reviewed_native_source_sha256": "aa2bb95aa9134caf7f42291338796072b797488a325b4f1505a3036591603374",
+      "group": "OV03",
+      "closed_score": 93,
+      "open_score": 91,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 37,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 3.170967100007971e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "aa2bb95aa9134caf7f42291338796072b797488a325b4f1505a3036591603374",
+      "web_glb_sha256": "7308431a4707b273e6848943fe26ce0c8cbb49bbe9aa5b56ddee495e3ec58db3",
+      "comparison": "docs/ovens/visual-v2/MLJ39WW-comparison.jpg",
+      "comparison_sha256": "3da1ed7b5a9b28c5f49cd560c68e674b4cccc246a7f3de4d8b863a5538c28f90",
+      "closed_render_sha256": "e8455e64f5eebb898def777577c89ee9786e5a25cf34d610222362ce03e5234c",
+      "open_render_sha256": "b5438920145edc16919277a3ee6ef16916f0d13ef1dfec57637f7f77f3daeac7",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md09857826/gallery/medium05.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md09857826/gallery/medium05.jpg",
+        "file": "models/lg/ovens/MLJ39WW/references/gallery/05.jpg",
+        "sha256": "5b2ff0457f2584ee4a02b46c84e7a68ce8f8d1227bace8a53a4758c261cba152",
+        "bytes": 23082,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MLJ39WW-manual-figure.jpg",
+        "sha256": "b1debe9736960ebc4f8a30c70d7fa2d93644b11dacb542ba7f3bc5b00da69c3a",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=h0RmmDe91TJX6J8jBEfUw",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39WW",
+        "manual_pdf_sha256": "495e04fe88d50f1b679f22036e08947c79f97d09eb56f1a6e9577793a7268aa1",
+        "page": 17,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MLJ39EW",
+      "visually_reviewed": true,
+      "closed_points": [
+        37,
+        23,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "사진 표기와 다이얼 위치·색상 정합",
+        "곡면 조리실·유리 접시·림·팬 타공 보완",
+        "도어 안쪽 초크·유리·씰·래치 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이"
+      ],
+      "reviewed_comparison_sha256": "6f1b56a22b5285dc5c19b09cd4f4f493c85461b9cd347f4368d7ee3d733ab0b4",
+      "reviewed_native_source_sha256": "0d12ad7218e5b3d5ea60168eedb042894a8a6acb861be4e269de758a1472e126",
+      "group": "OV03",
+      "closed_score": 93,
+      "open_score": 91,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 37,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 3.170967100007971e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "0d12ad7218e5b3d5ea60168eedb042894a8a6acb861be4e269de758a1472e126",
+      "web_glb_sha256": "f535809d29ef2a0a6a5c5307c9ac437f06b53486f598d9d2c34b9a32204db0e6",
+      "comparison": "docs/ovens/visual-v2/MLJ39EW-comparison.jpg",
+      "comparison_sha256": "6f1b56a22b5285dc5c19b09cd4f4f493c85461b9cd347f4368d7ee3d733ab0b4",
+      "closed_render_sha256": "c9cfd78099e6403cc8248b311f93e399b97f66b8bf92caedd0e579ab8bd4f229",
+      "open_render_sha256": "b16e0661d42ed8c53ac36d3a4e0fe77cc97812f8c83af26f88fedf521f41eca1",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md08980867/gallery/medium05.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md08980867/gallery/medium05.jpg",
+        "file": "models/lg/ovens/MLJ39EW/references/gallery/05.jpg",
+        "sha256": "68821c7cba30f92ee003ef7914de497fff4799a122c585d1ef1bd894048bccd9",
+        "bytes": 23780,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MLJ39EW-manual-figure.jpg",
+        "sha256": "b1debe9736960ebc4f8a30c70d7fa2d93644b11dacb542ba7f3bc5b00da69c3a",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=h0RmmDe91TJX6J8jBEfUw",
+        "support_url": "https://www.lge.co.kr/support/product-MLJ39EW",
+        "manual_pdf_sha256": "495e04fe88d50f1b679f22036e08947c79f97d09eb56f1a6e9577793a7268aa1",
+        "page": 17,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "ML39BW",
+      "visually_reviewed": true,
+      "closed_points": [
+        37,
+        22,
+        14,
+        10,
+        9
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        13,
+        9
+      ],
+      "improvements": [
+        "검은 전면·조작부 위치와 재질 정리",
+        "정확 SKU 설명서 열린 도해 대조",
+        "조리실·원형 접시·도어 안쪽 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "전체 열린 사진 대신 정확 SKU 도해를 주근거로 사용해 표면 대조에 한계"
+      ],
+      "reviewed_comparison_sha256": "670e66db797932f61a4082bb78c90b4d7bc4fc7f43a11b9141e25f8a2cc99d5f",
+      "reviewed_native_source_sha256": "926ac5b025d2fbfc9857d74594bcf33220385d0afe2fc4ad3452dcdf25508eb9",
+      "group": "OV04",
+      "closed_score": 92,
+      "open_score": 90,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 37,
+        "fascia_and_recessed_handle": 22,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 9
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 13,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 3.170967100007971e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "926ac5b025d2fbfc9857d74594bcf33220385d0afe2fc4ad3452dcdf25508eb9",
+      "web_glb_sha256": "b645e91bbef367737e6d190f28911c11cf3c22c5e788ad397c0daa27cdffffe5",
+      "comparison": "docs/ovens/visual-v2/ML39BW-comparison.jpg",
+      "comparison_sha256": "670e66db797932f61a4082bb78c90b4d7bc4fc7f43a11b9141e25f8a2cc99d5f",
+      "closed_render_sha256": "b43ae123ab29779ceb6845a3140a6fdaf1c0cdd149b4181e3502a0433eb43a59",
+      "open_render_sha256": "651a4c244b7c6981c88be2fe636e075b3f67d6aaf2cec8f113cd7c4813e2e50d",
+      "opened_reference_basis": "공식 사용설명서 열린 구조 도해",
+      "open_reference": {
+        "file": "docs/ovens/visual-v2/ML39BW-manual-figure.jpg",
+        "sha256": "32722d8f0f4872cf3505c6fe41e69a0ecb7eeb8648bf9e7ffb16b1cfd37d349d",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=KrLfBI7Xu7lKpup6drutg",
+        "support_url": "https://www.lge.co.kr/support/product-ML39BW",
+        "manual_pdf_sha256": "307610c8421b5f032783a19f1917b2dc61b0a63bb71066c4dc09b9a878c249ff",
+        "page": 17,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/ML39BW-manual-figure.jpg",
+        "sha256": "32722d8f0f4872cf3505c6fe41e69a0ecb7eeb8648bf9e7ffb16b1cfd37d349d",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=KrLfBI7Xu7lKpup6drutg",
+        "support_url": "https://www.lge.co.kr/support/product-ML39BW",
+        "manual_pdf_sha256": "307610c8421b5f032783a19f1917b2dc61b0a63bb71066c4dc09b9a878c249ff",
+        "page": 17,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MZO38EBT",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        8
+      ],
+      "open_points": [
+        23,
+        28,
+        18,
+        13,
+        9
+      ],
+      "improvements": [
+        "별도 버튼 배열·그립·고정 패널 경계 정리",
+        "상부 안쪽 스테인리스·측면 타공 보완",
+        "측면/상부 케이스 프레스·통풍구 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "타공·프레스의 세부 깊이와 열린 금속 반사는 사진 기반 근사"
+      ],
+      "reviewed_comparison_sha256": "26b97b08d9d6a49c3d0612daa1b40229d4d9dd3f3a2d1b66b0f92404c710e785",
+      "reviewed_native_source_sha256": "7b41f83d46701cd9765c1b8a9157714659b1f58d931277ee0d64b62ed9533b6b",
+      "group": "OV07",
+      "closed_score": 93,
+      "open_score": 91,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 28,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 13,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 2.8610229518832853e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "7b41f83d46701cd9765c1b8a9157714659b1f58d931277ee0d64b62ed9533b6b",
+      "web_glb_sha256": "13c6182fb576862e581d13da1700426e84804cbfac6a1097b3f3cf561303db7b",
+      "comparison": "docs/ovens/visual-v2/MZO38EBT-comparison.jpg",
+      "comparison_sha256": "26b97b08d9d6a49c3d0612daa1b40229d4d9dd3f3a2d1b66b0f92404c710e785",
+      "closed_render_sha256": "4205e1675d541ef9cb5a7b51cbeafb5cade0b9cadb50d1262fb3fd95de30c580",
+      "open_render_sha256": "6246e44329349fe703256ad169ebdec30331860709f8dd9af5e5cb13f663724d",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10826846/gallery/medium03.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10826846/gallery/medium03.jpg",
+        "file": "models/lg/ovens/MZO38EBT/references/gallery/03.jpg",
+        "sha256": "acf1c5cf1f93db71d60760c4f8ece7746e2dd596f4f7b025345a6aa795a294fd",
+        "bytes": 45736,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MZO38EBT-manual-figure.jpg",
+        "sha256": "3ac4a92c1fa95163df347708df4b9400986939e3ef7d7b063fbc9aba12b0dae9",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+        "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+        "manual_pdf_sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+        "page": 22,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        8
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        13,
+        9
+      ],
+      "improvements": [
+        "두 다이얼·푸시 버튼·손잡이 위치 정리",
+        "고정 상부/하부와 움직이는 문 경계 수정",
+        "설명서의 접시·도어 내부 구조 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "전체 열린 사진 대신 정확 SKU 도해를 주근거로 사용해 표면 대조에 한계"
+      ],
+      "reviewed_comparison_sha256": "9b58d4f70cc1fe4e59a0682feca9652e3e0aca555ac6e5751059f62f9e9b0315",
+      "reviewed_native_source_sha256": "3c69600e9f9d806a766e3ea35cf23987dd0cf7544fe07fdda48d33451bfaad00",
+      "group": "OV05",
+      "closed_score": 93,
+      "open_score": 90,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 13,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 2.8610229518832853e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "3c69600e9f9d806a766e3ea35cf23987dd0cf7544fe07fdda48d33451bfaad00",
+      "web_glb_sha256": "f1d216ba3fd605ed7e4c6884719cc1e87741cdfba0dfdd3a5ca867098148c844",
+      "comparison": "docs/ovens/visual-v2/MZ941CLCAT-comparison.jpg",
+      "comparison_sha256": "9b58d4f70cc1fe4e59a0682feca9652e3e0aca555ac6e5751059f62f9e9b0315",
+      "closed_render_sha256": "de949ae4725a97e78338608e834863ab3e1b3dd7eb12221b81f713c4be0bbcf1",
+      "open_render_sha256": "214aca99bb1d60bde50f75b02483bfa277f049b98c24385c3f2a71c2c7e6c98a",
+      "opened_reference_basis": "공식 사용설명서 열린 구조 도해",
+      "open_reference": {
+        "file": "docs/ovens/visual-v2/MZ941CLCAT-manual-figure.jpg",
+        "sha256": "ab56be2ae70cbc5fe662dfc049732442041137e717db2d42a04d5bbcb58c0c9a",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ntQsx11tsR3J4NFUcjaPJg",
+        "support_url": "https://www.lge.co.kr/support/product-MZ941CLCAT",
+        "manual_pdf_sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c",
+        "page": 24,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MZ941CLCAT-manual-figure.jpg",
+        "sha256": "ab56be2ae70cbc5fe662dfc049732442041137e717db2d42a04d5bbcb58c0c9a",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ntQsx11tsR3J4NFUcjaPJg",
+        "support_url": "https://www.lge.co.kr/support/product-MZ941CLCAT",
+        "manual_pdf_sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c",
+        "page": 24,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "visually_reviewed": true,
+      "closed_points": [
+        37,
+        23,
+        14,
+        10,
+        8
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        13,
+        9
+      ],
+      "improvements": [
+        "모델별 조작부·검은 그립·문 경계 정리",
+        "고정 하부 테두리와 전면 사진 정합",
+        "설명서의 접시·프레스 조리실·도어 내부 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "전체 열린 사진 대신 정확 SKU 도해를 주근거로 사용해 표면 대조에 한계"
+      ],
+      "reviewed_comparison_sha256": "aab4dd74b1d19b90c7393447c4bee35ed4eab9e766fe1c6dcf8613ba06d64f70",
+      "reviewed_native_source_sha256": "3ff30702ae8a2ad8ef85e08c8d4d454a7f115f3fbd2b24ffc329408f2d62d9a2",
+      "group": "OV06",
+      "closed_score": 92,
+      "open_score": 90,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 37,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 13,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 2.8610229518832853e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "3ff30702ae8a2ad8ef85e08c8d4d454a7f115f3fbd2b24ffc329408f2d62d9a2",
+      "web_glb_sha256": "41887a4f6777ab4404a7730bb397a1ad90499393195b661688dddd02546d5b7b",
+      "comparison": "docs/ovens/visual-v2/MZ385EBTA-comparison.jpg",
+      "comparison_sha256": "aab4dd74b1d19b90c7393447c4bee35ed4eab9e766fe1c6dcf8613ba06d64f70",
+      "closed_render_sha256": "2860fd713981d9aa85d658ffdaa90ea1fe4946ff0200071b4bb2be0e6fa4b0cb",
+      "open_render_sha256": "42a74e02f1ded5eb4adc58774faebd760aa2afd2b2b72978e80952982ec91a49",
+      "opened_reference_basis": "공식 사용설명서 열린 구조 도해",
+      "open_reference": {
+        "file": "docs/ovens/visual-v2/MZ385EBTA-manual-figure.jpg",
+        "sha256": "0d574b361eb50f7d0afba27bfcac7dc5ca4ae60e46dc507ff9baef2d0fc778ff",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "support_url": "https://www.lge.co.kr/support/product-MZ385EBTA",
+        "manual_pdf_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+        "page": 22,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MZ385EBTA-manual-figure.jpg",
+        "sha256": "0d574b361eb50f7d0afba27bfcac7dc5ca4ae60e46dc507ff9baef2d0fc778ff",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "support_url": "https://www.lge.co.kr/support/product-MZ385EBTA",
+        "manual_pdf_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+        "page": 22,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MZ385EBT1",
+      "visually_reviewed": true,
+      "closed_points": [
+        37,
+        23,
+        14,
+        10,
+        8
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        13,
+        9
+      ],
+      "improvements": [
+        "모델별 조작부·검은 그립·문 경계 정리",
+        "고정 하부 테두리와 전면 사진 정합",
+        "설명서의 접시·프레스 조리실·도어 내부 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "전체 열린 사진 대신 정확 SKU 도해를 주근거로 사용해 표면 대조에 한계"
+      ],
+      "reviewed_comparison_sha256": "9bee07146bd7b020ad5d1bc50c216e55d980ef60f7e8dc139ef0b9ab1792b65b",
+      "reviewed_native_source_sha256": "6a717dc2a4af309d7da54475ada8e9d010cf6996b20c87ecb986bb7bef8c31f3",
+      "group": "OV06",
+      "closed_score": 92,
+      "open_score": 90,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 37,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 13,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 2.8610229518832853e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "6a717dc2a4af309d7da54475ada8e9d010cf6996b20c87ecb986bb7bef8c31f3",
+      "web_glb_sha256": "da15f6ece821dded1a2a066d7921b85a330a5044e8a801d0d1ff46f7fe2882d7",
+      "comparison": "docs/ovens/visual-v2/MZ385EBT1-comparison.jpg",
+      "comparison_sha256": "9bee07146bd7b020ad5d1bc50c216e55d980ef60f7e8dc139ef0b9ab1792b65b",
+      "closed_render_sha256": "914f8f80a91ea9da0568cbb45f1098161e57c862248b745eb0ad6f889faee1ab",
+      "open_render_sha256": "85b2c01b26b6e4ec112ff9c3f5268a17fccc1a62bd1328f08039a1462724dbf2",
+      "opened_reference_basis": "공식 사용설명서 열린 구조 도해",
+      "open_reference": {
+        "file": "docs/ovens/visual-v2/MZ385EBT1-manual-figure.jpg",
+        "sha256": "0d574b361eb50f7d0afba27bfcac7dc5ca4ae60e46dc507ff9baef2d0fc778ff",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "support_url": "https://www.lge.co.kr/support/product-MZ385EBT1",
+        "manual_pdf_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+        "page": 22,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MZ385EBT1-manual-figure.jpg",
+        "sha256": "0d574b361eb50f7d0afba27bfcac7dc5ca4ae60e46dc507ff9baef2d0fc778ff",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+        "support_url": "https://www.lge.co.kr/support/product-MZ385EBT1",
+        "manual_pdf_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+        "page": 22,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MZL94HBT",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        23,
+        14,
+        10,
+        8
+      ],
+      "open_points": [
+        23,
+        28,
+        18,
+        13,
+        9
+      ],
+      "improvements": [
+        "터치 조작부·다이얼·금속 그립 정합",
+        "상부 안쪽 스테인리스·측면 타공 보완",
+        "측면/상부 케이스 프레스·통풍구 추가"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "타공·프레스의 세부 깊이와 열린 금속 반사는 사진 기반 근사"
+      ],
+      "reviewed_comparison_sha256": "5c635c8bc0c5d36613571f3b50fad65ee934fcdcab60f188b7d474e9fa3be8e1",
+      "reviewed_native_source_sha256": "74af26e93e152f2130ab0258a8aaabb34f7f100b09e33d46b9be446bb3131977",
+      "group": "OV08",
+      "closed_score": 93,
+      "open_score": 91,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 23,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 28,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 13,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 2.8610229518832853e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "74af26e93e152f2130ab0258a8aaabb34f7f100b09e33d46b9be446bb3131977",
+      "web_glb_sha256": "7bea277bf753ecbaada4dfb53d2f0ec95647373fd6b22c40983b25d5c42aae65",
+      "comparison": "docs/ovens/visual-v2/MZL94HBT-comparison.jpg",
+      "comparison_sha256": "5c635c8bc0c5d36613571f3b50fad65ee934fcdcab60f188b7d474e9fa3be8e1",
+      "closed_render_sha256": "9bddaa9e2eaae2875efb9ec5a3aabd13c713a5423fd878b33a390b4c9ef74204",
+      "open_render_sha256": "2fa09b0f39c8d019ab11ec15b087d1f6fcdb8807338ac3fec85c3ee7ee8cb301",
+      "opened_reference_basis": "공식 열린/부분 열림 사진",
+      "open_reference": {
+        "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10848889/gallery/medium03.jpg",
+        "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10848889/gallery/medium03.jpg",
+        "file": "models/lg/ovens/MZL94HBT/references/gallery/03.jpg",
+        "sha256": "ec978f4fa9520b8826115cbdd671281c34a90907bdde998327604e4aace67131",
+        "bytes": 35300,
+        "checked_at": "2026-12-03",
+        "alt": ""
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MZL94HBT-manual-figure.jpg",
+        "sha256": "c4306181565e16f3755fb047d0d65a64cb035d8d3811bdda4c82caccb7b2b876",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=On1Z8NqUejpJE1LhOdjtQ",
+        "support_url": "https://www.lge.co.kr/support/product-MZL94HBT",
+        "manual_pdf_sha256": "5612f29318a4501242a270b0b9a88e75eeb22bb4c9252fc291754a4e016576ae",
+        "page": 20,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    },
+    {
+      "sku": "MZ3217BGS",
+      "visually_reviewed": true,
+      "closed_points": [
+        38,
+        24,
+        14,
+        10,
+        8
+      ],
+      "open_points": [
+        23,
+        27,
+        18,
+        14,
+        9
+      ],
+      "improvements": [
+        "디스플레이를 포함한 전체 이동 도어 정리",
+        "사각 법랑 트레이·4단 지지부·물통 표현",
+        "광택 조리실·도어 유리·씰·래치 보완"
+      ],
+      "deductions_closed": [
+        "미세 모서리·케이스 이음과 받침 비율은 사진 기반 근사",
+        "그립/다이얼의 미세 단면·반사와 체결부 일부 차이"
+      ],
+      "deductions_open": [
+        "프레스 모서리·지지부/롤러의 미세 단면은 단순화",
+        "도어 유리 적층·씰 표면과 작은 체결/표기 일부 차이",
+        "광택 프레스 리브의 정확한 곡률·홈 단면은 근사"
+      ],
+      "reviewed_comparison_sha256": "fde560527d64fee38029c7da2ed1dde89cb03e9d8fa3dc7aeaeafb490470f351",
+      "reviewed_native_source_sha256": "ea7736ef2e035c5fb4441df09c53061ccdfed89791f795e24f4f3d30729970aa",
+      "group": "OV09",
+      "closed_score": 94,
+      "open_score": 91,
+      "closed_rubric": {
+        "silhouette_and_panel_proportions": 38,
+        "fascia_and_recessed_handle": 24,
+        "finish_appearance": 14,
+        "control_layout": 10,
+        "base_feet_and_braces": 8
+      },
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 18,
+        "interior_material_appearance": 14,
+        "secondary_visible_details": 9
+      },
+      "closed_target_pass": true,
+      "open_target_pass": true,
+      "appearance_release": "visual_self_review_target_met",
+      "dimension_nominal_body_error_mm": 4.1484832791205406e-05,
+      "physical_motion_pass": false,
+      "physical_installation_pass": false,
+      "native_source_sha256": "ea7736ef2e035c5fb4441df09c53061ccdfed89791f795e24f4f3d30729970aa",
+      "web_glb_sha256": "5e1c5a2c6dcc2d2db8a17fa00b2be313e9648e3a612cd5999c984529ad649e8c",
+      "comparison": "docs/ovens/visual-v2/MZ3217BGS-comparison.jpg",
+      "comparison_sha256": "fde560527d64fee38029c7da2ed1dde89cb03e9d8fa3dc7aeaeafb490470f351",
+      "closed_render_sha256": "34e6591a852c48ab2f590a42803841d2e35b30171b301aaa936c8545bb741a8c",
+      "open_render_sha256": "211b34b573620d87ec4d72b964227930e142f61cb9bde368ccb910ce5526d0f3",
+      "opened_reference_basis": "공식 사용설명서 열린 구조 도해",
+      "open_reference": {
+        "file": "docs/ovens/visual-v2/MZ3217BGS-manual-figure.jpg",
+        "sha256": "c59d29fcc268e435c3c6ce06ac634de6650a65b767e57ebeedca0cd4b52801e5",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MFlPzNVBwF2IGgXi5SX6ig",
+        "support_url": "https://www.lge.co.kr/support/product-MZ3217BGS",
+        "manual_pdf_sha256": "1004fa7dcaf53c768c137f7752708dbf1a640f7c808aa8148ecc9bdc60552d8a",
+        "page": 19,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "manual": {
+        "file": "docs/ovens/visual-v2/MZ3217BGS-manual-figure.jpg",
+        "sha256": "c59d29fcc268e435c3c6ce06ac634de6650a65b767e57ebeedca0cd4b52801e5",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MFlPzNVBwF2IGgXi5SX6ig",
+        "support_url": "https://www.lge.co.kr/support/product-MZ3217BGS",
+        "manual_pdf_sha256": "1004fa7dcaf53c768c137f7752708dbf1a640f7c808aa8148ecc9bdc60552d8a",
+        "page": 19,
+        "cover_exact_sku_verified": true,
+        "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+      },
+      "preview_pose_does_not_establish_official_angle": true
+    }
+  ],
+  "manual_diagram_primary_skus": [
+    "ML39BW",
+    "MZ941CLCAT",
+    "MZ385EBTA",
+    "MZ385EBT1",
+    "MZ3217BGS"
+  ],
+  "opened_views_without_complete_official_photo": 5,
+  "source_limitation": "Manual-backed visible-structure self-review for these 5; full opened product photographs were not newly verified. SKS official interior photograph also inspected."
+}

@@ -1,0 +1,10 @@
+{
+  "native_f3d_reimported": true,
+  "body_count": 62,
+  "body_lightbulbs_on": 62,
+  "body_is_visible_flags": 62,
+  "captured_viewport_showed_only_added_parts": true,
+  "capture_used_for_appearance_approval": false,
+  "native_visual_capture_approved": false,
+  "note": "MCP viewport capture did not show all reimported geometry despite all62 visible body flags. It is excluded from delivery evidence. CAD/STEP numerical reopening and GLB reimported appearance comparisons are separate checks."
+}

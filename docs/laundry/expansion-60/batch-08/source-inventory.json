@@ -1,0 +1,141 @@
+{
+  "prior_family": "WL21",
+  "category": "wash_tower",
+  "whd_mm": [
+    700,
+    1890,
+    830
+  ],
+  "parts": {
+    "door_shell": {
+      "lo": [
+        -350.0,
+        -365.0,
+        0.0
+      ],
+      "hi": [
+        350.0,
+        415.0,
+        1890.0
+      ]
+    },
+    "trim_door_ring_upper": {
+      "lo": [
+        -279.9994,
+        -413.0,
+        1197.999732
+      ],
+      "hi": [
+        279.9999,
+        -365.0,
+        1757.999282
+      ]
+    },
+    "display_door_glass_upper": {
+      "lo": [
+        -220.0,
+        -415.0,
+        1258.0005
+      ],
+      "hi": [
+        220.0,
+        -413.0,
+        1697.9995
+      ]
+    },
+    "trim_door_ring_lower": {
+      "lo": [
+        -279.9994,
+        -413.0,
+        240.000052
+      ],
+      "hi": [
+        279.9999,
+        -365.0,
+        799.999602
+      ]
+    },
+    "display_door_glass_lower": {
+      "lo": [
+        -220.0,
+        -415.0,
+        300.0005
+      ],
+      "hi": [
+        220.0,
+        -413.0,
+        739.9995
+      ]
+    },
+    "display_control": {
+      "lo": [
+        -340.0,
+        -367.0,
+        972.0
+      ],
+      "hi": [
+        340.0,
+        -365.0,
+        1067.0
+      ]
+    },
+    "finish_upper_front": {
+      "lo": [
+        -348.0,
+        -365.3,
+        1068.0
+      ],
+      "hi": [
+        348.0,
+        -365.0,
+        1888.0
+      ]
+    },
+    "finish_lower_front": {
+      "lo": [
+        -348.0,
+        -365.3,
+        2.0
+      ],
+      "hi": [
+        348.0,
+        -365.0,
+        970.0
+      ]
+    },
+    "service_hatch": {
+      "lo": [
+        -290.0,
+        -366.0,
+        35.0
+      ],
+      "hi": [
+        -150.0,
+        -365.4,
+        150.0
+      ]
+    },
+    "detergent_drawer": {
+      "lo": [
+        -290.0,
+        -366.0,
+        850.0
+      ],
+      "hi": [
+        -140.0,
+        -365.4,
+        920.0
+      ]
+    }
+  },
+  "original_files": {
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-team-reuse-20261124-r1\\freestanding\\WL21\\blender\\WL21.blend": "919d0116219246a88d8b9d54508bdbc712bc44fd566455fd5042b6081ee9eda3",
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-team-reuse-20261124-r1\\freestanding\\WL21\\cad\\WL21.f3d": "9a6ea25979ec23b7e64f292e60ee533449fc54a9b759ec9d17d2f8b92e660fa2",
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-team-reuse-20261124-r1\\freestanding\\WL21\\cad\\WL21.step": "2af86b757d7639eb4d3b6b7089f635068c7daed60782e936c483ece273a1f2fb"
+  },
+  "source_not_modified": true,
+  "native_source_class": "One-body WashTower, not two standalone products",
+  "reuse_decision": "Retain the immutable dedicated one-body frame and upper/lower front bases. Hollow and enlarge photo-derived local apertures/door radii; add two separate drum, latch, liner and door hierarchies. Never assemble two standalone990mm products.",
+  "documents_closed": false,
+  "whole_product_scaled": false
+}

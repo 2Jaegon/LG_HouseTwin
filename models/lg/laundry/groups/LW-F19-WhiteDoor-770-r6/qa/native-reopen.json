@@ -1,0 +1,35 @@
+{
+  "group": "LW-F19-WhiteDoor-770-r6",
+  "passed": true,
+  "checks": [
+    {
+      "file": "models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/LW-F19-WhiteDoor-770-r6.f3d",
+      "sha256": "cce953e94228b899a0da1cfc4ed02e32671e98ac2d34e9385f0e7c29b1f627d7",
+      "bodies": 60,
+      "size_mm": [
+        700.239,
+        770.0,
+        990.0
+      ],
+      "nominal_file_error_mm": 0.23900000000003274,
+      "reopened": true,
+      "named_parts_matched": true
+    },
+    {
+      "file": "models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/LW-F19-WhiteDoor-770-r6.step",
+      "sha256": "9b00a5c010f6e59d4cf0832b8d89f7d5436e4d84aa92e08a783f2c50483df127",
+      "bodies": 60,
+      "size_mm": [
+        700.239,
+        770.0,
+        990.0
+      ],
+      "nominal_file_error_mm": 0.23900000000003274,
+      "reopened": true,
+      "named_parts_matched": false
+    }
+  ],
+  "criterion_mm": 1,
+  "criterion_scope": "Internal CAD/export file check, not manufacturer tolerance",
+  "physical_installation_approved": false
+}

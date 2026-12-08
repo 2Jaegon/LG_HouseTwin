@@ -1,0 +1,127 @@
+{
+  "sku": "W2320WANR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/01.jpg",
+      "sha256": "cecc758e75876df8b6e91812c9a80aee5f414fcec4d98cb9f4faf4b00765636d"
+    },
+    {
+      "file": "models/lg/laundry/W2320WANR/qa/closed-front.png",
+      "sha256": "217d1bfb42350e188a29fd167774d4416800dd323ba10b026598d41305a93927"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/03.jpg",
+      "sha256": "bc1fd310940dde8f081cff38129a4717f4e5828758a460c80b888641a5ae2dad"
+    },
+    {
+      "file": "models/lg/laundry/W2320WANR/qa/closed-threequarter.png",
+      "sha256": "a2ea76cf703f979a6592cffdbf2e77efc86aca24b0aba0b4243618d5b732efb9"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/08.jpg",
+      "sha256": "86f7d46faf65e34514e3f43a3104a84019a125d4db7ae49377672f557e6da6f3"
+    },
+    {
+      "file": "models/lg/laundry/W2320WANR/qa/closed-side.png",
+      "sha256": "b633b8d65ff291e1369e085bf5889afae130573c8e43f0f279fc44e13f1738e6"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+      "sha256": "b1736bc19d2e57e06e04fc1566fa8bad5d796d7ec656aadf0c979cf7e496d5bb"
+    },
+    {
+      "file": "models/lg/laundry/W2320WANR/qa/open-front.png",
+      "sha256": "513ad6555995e69f122b894167d6dd1cfb592633d4592d012feb24698c62bd9d"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/11.jpg",
+      "sha256": "2895356663425c60db1b9d7597915cfcdb8d2eff944c6e03810dc2f36f376e87"
+    },
+    {
+      "file": "models/lg/laundry/W2320WANR/qa/control-detail.png",
+      "sha256": "911b630352ab843c38e254616382a0bfc708f2caf4cd203025bb3cbceda54cc7"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+      "sha256": "b1736bc19d2e57e06e04fc1566fa8bad5d796d7ec656aadf0c979cf7e496d5bb"
+    },
+    {
+      "file": "models/lg/laundry/W2320WANR/qa/drum-detail.png",
+      "sha256": "0fb64a2d4eaaf9e389a5cdf160b24599830d450e777476ab431f6fbb4218d273"
+    },
+    {
+      "file": "models/lg/laundry/W2320WANR/qa/washer-drum-detail.png",
+      "sha256": "e7df4eee9eba750fd17b61da19447f0b281b18af26e11a479f4c77541c9f88c9"
+    },
+    {
+      "file": "models/lg/laundry/W2320WANR/qa/dryer-drum-detail.png",
+      "sha256": "656a92397075f6f3650377ebbc0120ad95759fc2b1c25840b9ef7ce68a2bb0ac"
+    },
+    {
+      "file": "models/lg/laundry/W2320WANR/qa/washer-only-open.png",
+      "sha256": "b394b1f02b87d15ffc53d1d3a585ea177b4910fc701cb31d9afef4798c710105"
+    },
+    {
+      "file": "models/lg/laundry/W2320WANR/qa/dryer-only-open.png",
+      "sha256": "08ca358a486fa5b3ce125acabfb32249437e23aafb78674d1d1c017054ccbc5d"
+    },
+    {
+      "file": "models/lg/laundry/W2320WANR/qa/mid-threequarter.png",
+      "sha256": "8e0603cc2e801614472bd1f3c6fbb326ceeb80d6c426ec80c360d4649da77891"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-10/visual/W2320WANR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "0aad2f6ff1c7e760740722c7e8fb8b7448677f07d901b3701328bd0cafbf5163",
+    "interactive": "4eb10c63206aecad8c4d3c174eee98a0c50ed385b734b852426b04c301bfa483",
+    "open": "f10c585b1c7eb7a80854637d95f7169e0c9a805cbe8bf773f231f19bf2f74f91"
+  },
+  "scored": false,
+  "two_interior_crop_provenance": [
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+      "source_sha256": "b1736bc19d2e57e06e04fc1566fa8bad5d796d7ec656aadf0c979cf7e496d5bb",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        0,
+        1000,
+        510
+      ],
+      "content_bbox_within_crop_px": [
+        196,
+        90,
+        648,
+        510
+      ],
+      "door_channel": "dryer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    },
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+      "source_sha256": "b1736bc19d2e57e06e04fc1566fa8bad5d796d7ec656aadf0c979cf7e496d5bb",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        490,
+        1000,
+        1000
+      ],
+      "content_bbox_within_crop_px": [
+        199,
+        0,
+        648,
+        424
+      ],
+      "door_channel": "washer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    }
+  ],
+  "two_interiors_comparison": "docs/laundry/expansion-60/batch-10/visual/W2320WANR-two-interiors.jpg"
+}

@@ -1,0 +1,100 @@
+{
+  "sku": "FG24EN",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/01.jpg",
+      "sha256": "82360dd4a22324a12bfaa38dae19a4c08649ad77afa2a66cdc89a9f7f2ab457c"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/closed-front.png",
+      "sha256": "afbb6a7a01773ffbd400ed17b4092d205fb83b9474d6431e64aadfd9fb039da9"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/02.jpg",
+      "sha256": "4d77265794bfe2d2540f05723da5513955b581777ba6dbdc9ac1ca1a5ef57896"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/closed-threequarter.png",
+      "sha256": "efd90a04a4e36cbd1a9f618d94ad44b4f3d2e33239f5863c7d258ea7936ec8b2"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/06.jpg",
+      "sha256": "dcc47f4d7216ac1aa4128818350e0928751c52785108a33f1b76c6c091f7ab32"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/closed-side.png",
+      "sha256": "40f14dfd9c54b00751bbb4571ce5d04d121919e886953db5bc2747167249b6e1"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/04.jpg",
+      "sha256": "42b788a6fbc80abf146c52310faf1e85f1ad08856d440041df016c3599e92c31"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/open-front.png",
+      "sha256": "fec12b61d753f598070f22b83cd8759006dfc1e0a26982d3ba7ea5b0e54a3c35"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/10.jpg",
+      "sha256": "2243bdd34601de796aba956f6d3d3f06a682e15d2727bffb41d2817b59be6319"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/control-detail.png",
+      "sha256": "4e744589a64fefbc2df8c3c67dfc67062839bc093e09bdbcc04fa4c8bd077c48"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/04.jpg",
+      "sha256": "42b788a6fbc80abf146c52310faf1e85f1ad08856d440041df016c3599e92c31"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/drum-detail.png",
+      "sha256": "898e5f7cc25bab13b3c0cb3fee4103bd0e12911daff110bae2214f1b63e0aed6"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/closed-front.png",
+      "sha256": "afbb6a7a01773ffbd400ed17b4092d205fb83b9474d6431e64aadfd9fb039da9"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/closed-threequarter.png",
+      "sha256": "efd90a04a4e36cbd1a9f618d94ad44b4f3d2e33239f5863c7d258ea7936ec8b2"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/closed-side.png",
+      "sha256": "40f14dfd9c54b00751bbb4571ce5d04d121919e886953db5bc2747167249b6e1"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/control-detail.png",
+      "sha256": "4e744589a64fefbc2df8c3c67dfc67062839bc093e09bdbcc04fa4c8bd077c48"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/drum-detail.png",
+      "sha256": "898e5f7cc25bab13b3c0cb3fee4103bd0e12911daff110bae2214f1b63e0aed6"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/door-inner-detail.png",
+      "sha256": "2a99ce6fb381957c79dc12348b05cca70d15031441df848d1d8bc1436680073d"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/latch-detail.png",
+      "sha256": "0052d8dfc5256b929b6f5d31891924cdae144d4a2f824e1ca8606320d114d298"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/mid-threequarter.png",
+      "sha256": "f948461b757aa581db8f525ee11fe621f438cb1783caf987b7c50e6e7c69f051"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/open-front.png",
+      "sha256": "fec12b61d753f598070f22b83cd8759006dfc1e0a26982d3ba7ea5b0e54a3c35"
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/qa/open-threequarter.png",
+      "sha256": "e308072b1e60d66c76c7e46dfbad58db8ee4cd52c1ca2d3eb16e4b706aa99994"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-12/visual/FG24EN-comparison.jpg",
+  "asset_sha256": {
+    "closed": "1fe57b93af0c06733d753355d42e1f76de5c43fb56269c1afdc5c0d1ea3224cc",
+    "interactive": "7f2fd83748e1a0ffb09ca6d4286c8b384d2f13b4e9a86273d0e00a07d196b496",
+    "open": "01cc5ac88101986a1276aa243966f27c77c1ce08d8111c2f99feee5f8ea50fca"
+  },
+  "scored": false
+}

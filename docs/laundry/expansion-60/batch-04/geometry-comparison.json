@@ -1,0 +1,189 @@
+{
+  "models": [
+    {
+      "sku": "FG19VNR",
+      "full_sales_code": "FG19VNR.AKOR2",
+      "official_dimensions_mm": [
+        700,
+        990,
+        770
+      ],
+      "official_open_depth_mm": 1360,
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fg19vnr?modelId=MD10732850&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg19vnr?modelId=MD10732850&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/product.html",
+        "sha256": "766e2e82f2fbad887b5f2a7bcb64a66408a4c5dab102c8e7f8b07da9afc025b5",
+        "checked_at": "2026-12-07"
+      },
+      "front_door_control_compared": true,
+      "control_type": "plain mechanical dial plus right LED panel",
+      "opened_view": {
+        "photo": 9,
+        "front_open_photo_available": false,
+        "drum_reference": "01 through transparent closed glass"
+      },
+      "side_photo": 8,
+      "control_photo": 12,
+      "manual_interface_review": {
+        "anatomy_page": 13,
+        "installation_page": 33,
+        "same_manual_exact_support_links_verified": true,
+        "cold_hot_drain_connection_types_reviewed": true,
+        "numeric_port_or_kit_datum_equivalence_verified": false
+      },
+      "shared_display_group": "LW-FG19-21-770-r6",
+      "actual_mechanical_equivalence_approved": false
+    },
+    {
+      "sku": "FG19WNR",
+      "full_sales_code": "FG19WNR.AKOR2",
+      "official_dimensions_mm": [
+        700,
+        990,
+        770
+      ],
+      "official_open_depth_mm": 1360,
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fg19wnr?modelId=MD10732851&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg19wnr?modelId=MD10732851&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/product.html",
+        "sha256": "23a5184d8ed3e2413d607206b92bc8675602b3c25c339cbc57b7941eb286c7a4",
+        "checked_at": "2026-12-07"
+      },
+      "front_door_control_compared": true,
+      "control_type": "plain mechanical dial plus right LED panel",
+      "opened_view": {
+        "photo": 5,
+        "front_open_photo_available": true,
+        "drum_reference": "05 opened front"
+      },
+      "side_photo": 8,
+      "control_photo": 12,
+      "manual_interface_review": {
+        "anatomy_page": 13,
+        "installation_page": 33,
+        "same_manual_exact_support_links_verified": true,
+        "cold_hot_drain_connection_types_reviewed": true,
+        "numeric_port_or_kit_datum_equivalence_verified": false
+      },
+      "shared_display_group": "LW-FG19-21-770-r6",
+      "actual_mechanical_equivalence_approved": false
+    },
+    {
+      "sku": "FG21GNR",
+      "full_sales_code": "FG21GNR.AKOR2",
+      "official_dimensions_mm": [
+        700,
+        990,
+        770
+      ],
+      "official_open_depth_mm": 1360,
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fg21gnr?modelId=MD10732844&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg21gnr?modelId=MD10732844&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/product.html",
+        "sha256": "a3b386cde449299efc5c329416235131136f0a2a517291385cc121f57b9d7d33",
+        "checked_at": "2026-12-07"
+      },
+      "front_door_control_compared": true,
+      "control_type": "plain mechanical dial plus right LED panel",
+      "opened_view": {
+        "photo": 5,
+        "front_open_photo_available": true,
+        "drum_reference": "05 opened front"
+      },
+      "side_photo": 8,
+      "control_photo": 12,
+      "manual_interface_review": {
+        "anatomy_page": 13,
+        "installation_page": 33,
+        "same_manual_exact_support_links_verified": true,
+        "cold_hot_drain_connection_types_reviewed": true,
+        "numeric_port_or_kit_datum_equivalence_verified": false
+      },
+      "shared_display_group": "LW-FG19-21-770-r6",
+      "actual_mechanical_equivalence_approved": false
+    },
+    {
+      "sku": "FG21KNR",
+      "full_sales_code": "FG21KNR.AKOR2",
+      "official_dimensions_mm": [
+        700,
+        990,
+        770
+      ],
+      "official_open_depth_mm": 1360,
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fg21knr?modelId=MD10732845&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg21knr?modelId=MD10732845&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/product.html",
+        "sha256": "62621ba7b3153310820c6bbe451392a64656fc82bed0bf9471bef286ecaa3d1f",
+        "checked_at": "2026-12-07"
+      },
+      "front_door_control_compared": true,
+      "control_type": "plain mechanical dial plus right LED panel",
+      "opened_view": {
+        "photo": 5,
+        "front_open_photo_available": true,
+        "drum_reference": "05 opened front"
+      },
+      "side_photo": 7,
+      "control_photo": 10,
+      "manual_interface_review": {
+        "anatomy_page": 13,
+        "installation_page": 33,
+        "same_manual_exact_support_links_verified": true,
+        "cold_hot_drain_connection_types_reviewed": true,
+        "numeric_port_or_kit_datum_equivalence_verified": false
+      },
+      "shared_display_group": "LW-FG19-21-770-r6",
+      "actual_mechanical_equivalence_approved": false
+    },
+    {
+      "sku": "FG21VNR",
+      "full_sales_code": "FG21VNR.AKOR2",
+      "official_dimensions_mm": [
+        700,
+        990,
+        770
+      ],
+      "official_open_depth_mm": 1360,
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fg21vnr?modelId=MD10732846&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg21vnr?modelId=MD10732846&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/product.html",
+        "sha256": "ef0296688e4c0af1a35b2fcf2e85f0f6774761fd475f9964bb1afb2521e67294",
+        "checked_at": "2026-12-07"
+      },
+      "front_door_control_compared": true,
+      "control_type": "plain mechanical dial plus right LED panel",
+      "opened_view": {
+        "photo": 5,
+        "front_open_photo_available": true,
+        "drum_reference": "05 opened front"
+      },
+      "side_photo": 8,
+      "control_photo": 12,
+      "manual_interface_review": {
+        "anatomy_page": 13,
+        "installation_page": 33,
+        "same_manual_exact_support_links_verified": true,
+        "cold_hot_drain_connection_types_reviewed": true,
+        "numeric_port_or_kit_datum_equivalence_verified": false
+      },
+      "shared_display_group": "LW-FG19-21-770-r6",
+      "actual_mechanical_equivalence_approved": false
+    }
+  ],
+  "used_geometry_groups": 1,
+  "new_unique_geometry_groups": 1,
+  "whole_existing_geometry_groups_reused": 0,
+  "editable_foot_bodies_reused": 4,
+  "source_group": "LW-FG24EN",
+  "source_depth_mm": 830,
+  "new_depth_mm": 770,
+  "uniform_scale_used": false,
+  "color_cad_clones": false,
+  "physical_installation_approved": false
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-03",
+  "branch": "laundry/phase1-20261203",
+  "status": "checkpoint_not_final_approved",
+  "unit_asset_skus": 3,
+  "unique_visual_geometry_groups": 2,
+  "existing_geometry_revised": 2,
+  "new_geometry_groups_from_scratch": 0,
+  "official_initial_pairs": 5,
+  "official_guide_example_pairs": 1,
+  "actual_editor_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER"
+  ],
+  "appearance_approved_skus": [],
+  "last_completed_editor_sku": "FX25EAR.AKOR2",
+  "last_completed_stage": "SKU/kit swap, independent doors, focus, persistence, official width boundaries and mode reset",
+  "file_generation_complete": true,
+  "isolated_development_application_verified": true,
+  "original_app_changed": false,
+  "field_installation_verified": false,
+  "exact_mechanical_motion_verified": false,
+  "exact_kit_assembly_dimensions_verified": false,
+  "hownee_ui_verified": false,
+  "production_deployed": false,
+  "merged": false,
+  "pushed": false,
+  "unverified": [
+    "appearance target >=90",
+    "actual pivot/max angle/handle projection/swept volume",
+    "exact kit transforms and installed height/front alignment",
+    "site delivery/power/water/drain/routes/clearances/floor/support/wall fixation/service access"
+  ],
+  "next": "docs/laundry/NEXT.md"
+}

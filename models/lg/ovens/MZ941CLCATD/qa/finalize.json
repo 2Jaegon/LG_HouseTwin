@@ -1,0 +1,26 @@
+{
+  "sku": "MZ941CLCATD",
+  "blend_reopened": true,
+  "base_upper_model_reused": "MZ941CLCAT",
+  "base_source_sha256": "3c69600e9f9d806a766e3ea35cf23987dd0cf7544fe07fdda48d33451bfaad00",
+  "native_source_sha256": "e1180a93de7b111ed9871df51a1813d31b1793f03c331ef506430448b8a2a7c3",
+  "web_glb_sha256": "1b090b908e13387f5e28cb8aea3e62a6b79fa1994c6463d3624bc6bbdf15ff65",
+  "native_parts": 502,
+  "actual_closed_size_m_cad": [
+    0.5950000286102295,
+    0.6089999675750732,
+    0.5960000157356262
+  ],
+  "packed_images": [
+    "upper-front.jpg",
+    "warmer-front.jpg"
+  ],
+  "new_fusion_parts_imported": 12,
+  "unit": "old BLEND m unchanged; new Fusion OBJ mm converted0.001 once",
+  "official_mechanism_fields_changed": false,
+  "independent_motion_clips": [
+    "OvenDoorOpen",
+    "WarmingDrawerOpen"
+  ],
+  "physical_depth_conflict_retained": true
+}

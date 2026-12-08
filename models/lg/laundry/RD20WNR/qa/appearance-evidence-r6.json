@@ -1,0 +1,60 @@
+{
+  "sku": "RD20WNR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/gallery/01.jpg",
+      "sha256": "60a143974b6ae2d2b984e6a6ebade43cea403981d32ed20f408a4effa0ca24a2"
+    },
+    {
+      "file": "models/lg/laundry/RD20WNR/qa/closed-front.png",
+      "sha256": "39ac33efc7ebe5732e13346ae5ddfff57483d3815fc9e7432619b282916ca63f"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/gallery/02.jpg",
+      "sha256": "7034229708b158af207e67719a49449613996033f94e6f6e7e952a4a807d172e"
+    },
+    {
+      "file": "models/lg/laundry/RD20WNR/qa/closed-threequarter.png",
+      "sha256": "2ed5e8dd3b814d9bc167b9d90fb8090d86a6d6ae06fb4540d39c9353363e7230"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/gallery/07.jpg",
+      "sha256": "c8ca08ea9f3d372131d65fcec30f5d813d6b1236e71fd4babb56efcfef86802d"
+    },
+    {
+      "file": "models/lg/laundry/RD20WNR/qa/closed-side.png",
+      "sha256": "4c601250fb08970f4d405d0c02c69a38a26b7958a0a9c2180dd22a6e420fd685"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/gallery/04.jpg",
+      "sha256": "ccc767502595b12cec457306368eb1432916556dd703f73eee2bb7d97c2da80b"
+    },
+    {
+      "file": "models/lg/laundry/RD20WNR/qa/open-front.png",
+      "sha256": "08677b23121f22104fed7ae641ceb5c17097f21d2c13116d7ff0cbedae7272b0"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/gallery/11.jpg",
+      "sha256": "dfc87d6804ad64483ad57341b2298b0ce5738504340ab067bd99f31a76771213"
+    },
+    {
+      "file": "models/lg/laundry/RD20WNR/qa/control-detail.png",
+      "sha256": "041b6b05a3e928e2d61e88a2fb3446bd09e7ea27fc0fc151a99801aaa2eec12c"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/gallery/04.jpg",
+      "sha256": "ccc767502595b12cec457306368eb1432916556dd703f73eee2bb7d97c2da80b"
+    },
+    {
+      "file": "models/lg/laundry/RD20WNR/qa/drum-detail.png",
+      "sha256": "e6d3078c23697a2e0d5aa8aaafc5cd54d86062fe7580ca0aea97fe82ed42bd31"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-02/visual/RD20WNR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "fc74c977eae5b20f673332219b8be170fafb10f4d06f7753443d3ba2f7fb88ba",
+    "interactive": "e76f22437cc20fb3632b2d2978df53d0682fe2dc9b24642e1e5cb4a6ae0f8b69",
+    "open": "d179c885f1b5e6b6e2e57b867a85a16d6a627aeedfa991358653a3925505af0a"
+  },
+  "scored": false
+}

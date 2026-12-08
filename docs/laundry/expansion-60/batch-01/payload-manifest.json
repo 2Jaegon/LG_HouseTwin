@@ -1,0 +1,568 @@
+{
+  "revision": "r6-batch01",
+  "base_commit": "ff5453e50a374d5a053485b31798792016490bc9",
+  "files": {
+    "docs/laundry/NEXT.md": {
+      "sha256": "bee37709ae31d2bdf3510843aa15b6a6d43eead1c0bcdfcdc78ba23a15cda016",
+      "bytes": 5553
+    },
+    "docs/laundry/README-KO.md": {
+      "sha256": "75f930ba1c13769d8e9e8f2e8014530f5be4eb544326d2115fd660ced9195ea4",
+      "bytes": 10398
+    },
+    "docs/laundry/expansion-60/PLAN-56.json": {
+      "sha256": "15258a1cb116d0d1a89b1a547c037ffc8960cec87ca87dc2f874a9551ee25576",
+      "bytes": 1643260
+    },
+    "docs/laundry/expansion-60/batch-01/.gitignore": {
+      "sha256": "c2bc3c6eab3ffd75333b323ea0036fb77cf9ae210acb5b8e4cb6b5af30b6ce2c",
+      "bytes": 45
+    },
+    "docs/laundry/expansion-60/batch-01/README-KO.md": {
+      "sha256": "2042f406dd9f5b7a7c86ead8e3b0ab0bbe03798cef3c872e9a7ef0a0a787933b",
+      "bytes": 6586
+    },
+    "docs/laundry/expansion-60/batch-01/assessments.json": {
+      "sha256": "28c81257022bdb10a4ef691a7e1816e74c47a962b238d20b233ccfe2254d507d",
+      "bytes": 73782
+    },
+    "docs/laundry/expansion-60/batch-01/blend-reopen.json": {
+      "sha256": "24864ab29b1363fa1bb559295eb7b98382039f6c2fe83c70e99400c3ead39659",
+      "bytes": 812
+    },
+    "docs/laundry/expansion-60/batch-01/code-tests.txt": {
+      "sha256": "b25d053c39cc54230a1fa148ba3de2f355d68874e6c96355c0407049d043be1d",
+      "bytes": 9945
+    },
+    "docs/laundry/expansion-60/batch-01/editor-legacy/compatible-pair-insufficient-site-height.png": {
+      "sha256": "e44cd634b2e52106295899fca3c019fb7ca6469c758337495caba5c02e0e5fc8",
+      "bytes": 880453
+    },
+    "docs/laundry/expansion-60/batch-01/editor-legacy/confirmed-stack-and-site-pending.png": {
+      "sha256": "6eeb0a0216aa93b1a41510493d65457c5c52d473b285362c671198544d97647d",
+      "bytes": 841593
+    },
+    "docs/laundry/expansion-60/batch-01/editor-legacy/results.json": {
+      "sha256": "d86facd126c5925e6e59641435abac1cea8a1411aa04f6b9703a746e352c4856",
+      "bytes": 2545
+    },
+    "docs/laundry/expansion-60/batch-01/editor-legacy/same-dryer-other-washer-kit.png": {
+      "sha256": "807f8aa2feee0c1c5de2ccfb0ffb33911e0c06697ed5c1d77b148b3a4ef6e760",
+      "bytes": 878939
+    },
+    "docs/laundry/expansion-60/batch-01/editor-legacy/unknown-pair-blocked.png": {
+      "sha256": "04f865d8341d2c9f0b9d2dfeaa71901777c63ccd170156cdfd6c205a9f57bcd7",
+      "bytes": 844055
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD20KNTR-closed-editor.png": {
+      "sha256": "0addac3c1d7f87887400669c21653e7833413c00098712301b7ec62e805d21a8",
+      "bytes": 741455
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD20KNTR-open-editor.png": {
+      "sha256": "4b9ee81fd865a3ef97659cfb6e66f7b310f749a46217e3e198d71a5acbb21cca",
+      "bytes": 801172
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD20KNTR-parallel-independent-doors.png": {
+      "sha256": "e6ca12303d27e5f72b4784193e8adc4bfc6e8c8804515b12210e9e3c8231bd66",
+      "bytes": 807974
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD20KNTR-restored-editor.png": {
+      "sha256": "a25609809fe6aca09fc62a05d7e60bda95450f30406ba83f3f70be99be34f8c2",
+      "bytes": 796288
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD20VNR-closed-editor.png": {
+      "sha256": "cbfd7790afe1346ae25b718876652cc14f5455e6b6e6494b017162f45ca84cff",
+      "bytes": 746667
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD20VNR-open-editor.png": {
+      "sha256": "a17d92460ee7a83bc9bb4ebfa658b86fbfe0cf37d3b33a903e0046dbe98c6781",
+      "bytes": 806340
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD20VNR-parallel-independent-doors.png": {
+      "sha256": "52a8bb629bb2625626515a672e87c642bbec8b5f480131ae32dfc15bfb6c4292",
+      "bytes": 811540
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD20VNR-restored-editor.png": {
+      "sha256": "a119fa331ce46e36b7263b91df6fc9489da723c486786ca232addc73effe0071",
+      "bytes": 798959
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD20WSQR-closed-editor.png": {
+      "sha256": "08ad7227371c26ecbd13982396c8a053a95d92323bc267e1bee539cfec37e855",
+      "bytes": 754473
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD20WSQR-open-editor.png": {
+      "sha256": "782cf58df5603e5ab7a1717e640c89ea4db2e8b9acfbf927b31a9046ebd54079",
+      "bytes": 806449
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD20WSQR-parallel-independent-doors.png": {
+      "sha256": "8c5f90fea759b76cbd8b35170768784de1aa6a55193b4dd1e1139861c7a16b35",
+      "bytes": 804309
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD20WSQR-restored-editor.png": {
+      "sha256": "daf61f2fe629d035769a953c180ceaf70703a499336323f716ea4eb0005cd18d",
+      "bytes": 804850
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD21ESER-closed-editor.png": {
+      "sha256": "1dbe3a750e132bfc3b5b36e0d73d77e0d55e2f3b187ab187409ae2221c6cbc2c",
+      "bytes": 741647
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD21ESER-open-editor.png": {
+      "sha256": "60f04af382192594166d6d5685b2a923bcd3ae35a47f770090427d47c541b107",
+      "bytes": 801486
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD21ESER-parallel-independent-doors.png": {
+      "sha256": "bbe088fc5a94331b55ed39b7366dec6f4dc01d7155c731f319746dba57503166",
+      "bytes": 794911
+    },
+    "docs/laundry/expansion-60/batch-01/editor/RD21ESER-restored-editor.png": {
+      "sha256": "e430311b56acf9cbee2d8e8e1df5ce8759fb62131e3ab86cb16446d8bd49528e",
+      "bytes": 795643
+    },
+    "docs/laundry/expansion-60/batch-01/editor/results.json": {
+      "sha256": "2d9c3f9659a7581b2633513570d172c6571b86fb9d5e5d368f8bb4264c700876",
+      "bytes": 19834
+    },
+    "docs/laundry/expansion-60/batch-01/exports.json": {
+      "sha256": "bc2d56b57207b50de228d1af8065129b661cfc10f382db498a3447ededeeec78",
+      "bytes": 3173
+    },
+    "docs/laundry/expansion-60/batch-01/geometry-comparison.json": {
+      "sha256": "b67a213a8c045fd2b1dfd0e6e56987649afc7d43674f02d08c93704e98c218ac",
+      "bytes": 8766
+    },
+    "docs/laundry/expansion-60/batch-01/interface-contact.jpg": {
+      "sha256": "e6eb4139af9e60e7bedaaed77ff84be62b6b11a3813fa0fcdc3cb113f11d1227",
+      "bytes": 343393
+    },
+    "docs/laundry/expansion-60/batch-01/manual-evidence.json": {
+      "sha256": "a307fe491ad1bcd3808ff32f6140d13d90e6928ca7eb3ac4a37e8ca165ecad0f",
+      "bytes": 4330
+    },
+    "docs/laundry/expansion-60/batch-01/manual-review.json": {
+      "sha256": "aa385d80fc1f16449bb45bd9b18339abb6535217619334e6f9fe1bc1446d5515",
+      "bytes": 1947
+    },
+    "docs/laundry/expansion-60/batch-01/package-application.json": {
+      "sha256": "1e5a7e46116c823c9c83bd1b5fb11aaf0572630f6d2efed2111b0fc956ac6708",
+      "bytes": 577
+    },
+    "docs/laundry/expansion-60/batch-01/packages.json": {
+      "sha256": "44c7e43f6c411a55cd932f519e76cd645e6349eb3bca9ff3538fe2822d9ba71b",
+      "bytes": 944
+    },
+    "docs/laundry/expansion-60/batch-01/preservation.json": {
+      "sha256": "2be3c4536e75e89e91782481e6b535fe31d5947c93673e841e2ecb896592e03c",
+      "bytes": 7812
+    },
+    "docs/laundry/expansion-60/batch-01/progress.json": {
+      "sha256": "b100a1739725aa8b8fb7948d7c6f522d2832448f63621fa667e982edebd5b7d0",
+      "bytes": 1408
+    },
+    "docs/laundry/expansion-60/batch-01/support-evidence.json": {
+      "sha256": "8428058417c739cae1dcf3465f73348d5278f782441a52ebc838770bc0821121",
+      "bytes": 2383
+    },
+    "docs/laundry/expansion-60/batch-01/visual-review.json": {
+      "sha256": "99d3ba39814b2542991fce159fa65a4b6da0f0a9f599db3a95ee52f655cf7f68",
+      "bytes": 102460
+    },
+    "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg": {
+      "sha256": "dde2570a065f07316d05267cb196296da070c0f4e483845781346fde5243eba9",
+      "bytes": 273946
+    },
+    "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg": {
+      "sha256": "3339754dd985981c98c74e689d2a631fb16606c6c23ff47d0c27dfd9db65ee9a",
+      "bytes": 308869
+    },
+    "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg": {
+      "sha256": "4b22ecfaee4d69dfa01b7383574089e28f90fcfd2545523bd922acae9a084c60",
+      "bytes": 278612
+    },
+    "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg": {
+      "sha256": "ce690842a81378efca41685935004e3f0ff002bb6853e727dcf5dde900a43a45",
+      "bytes": 321198
+    },
+    "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg": {
+      "sha256": "781a154aff061ced6ad7360278548c11a76c9085734f84ff6ae9e252b3d5c398",
+      "bytes": 257817
+    },
+    "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg": {
+      "sha256": "e58515ef6c4dc0c0ede49181513f8d3749fa9f30ad2f044e58c1d946a99f1ebd",
+      "bytes": 286403
+    },
+    "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg": {
+      "sha256": "9d5b5b9386f3a57ac7b0a1029e29d5858d254d2e689484b5702b7034b2fed5a8",
+      "bytes": 280031
+    },
+    "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg": {
+      "sha256": "aecbf5b1015655020b676ba56cc1217fc8893ed7721903eda20a4d774aa3ecfb",
+      "bytes": 299529
+    },
+    "docs/laundry/history/r5/progress-before-r6.json": {
+      "sha256": "8f74ceb8d9927a775a0886b782c6d98c4329f98c86a499820a447141053fda9b",
+      "bytes": 4967
+    },
+    "docs/laundry/progress.json": {
+      "sha256": "00b47193b83f70cd219464202cc87dfe3bade2196403835bbae8c7c4b99e38ba",
+      "bytes": 5483
+    },
+    "integration/laundry/index-delta.json": {
+      "sha256": "2691f841e60dffd8a779743f987a3bbf36369875c7f17a9162cd15f1d04fe4e0",
+      "bytes": 5358
+    },
+    "models/lg/laundry/RD20KNTR/metadata/contract.json": {
+      "sha256": "1d4a36124c06ef601de959200614a2444f75126609d8070f78efc02e5eeff8e5",
+      "bytes": 12817
+    },
+    "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json": {
+      "sha256": "a421b27155d00ca00b65790f5053ee5647dd428c8ade5ae486f6409c2c1753a6",
+      "bytes": 2645
+    },
+    "models/lg/laundry/RD20KNTR/qa/closed-front.png": {
+      "sha256": "4e2470a3c61e9a308f0efaa5cfcf8966464715d3ec4f8e104ba0dfa439820b7e",
+      "bytes": 895561
+    },
+    "models/lg/laundry/RD20KNTR/qa/closed-side.png": {
+      "sha256": "7654e42af0d95334de9af4a164655d670d3d3a627eba7f5e55dd8c985dfcbbeb",
+      "bytes": 719977
+    },
+    "models/lg/laundry/RD20KNTR/qa/closed-threequarter.png": {
+      "sha256": "2d95c4d1b4688c21fd6f5d76d4159d16b2d1eb569e833237868f4f618f1b0d26",
+      "bytes": 993380
+    },
+    "models/lg/laundry/RD20KNTR/qa/control-detail.png": {
+      "sha256": "66210ab5dcbffaa7c1ed3fa9be550584941aec737bf1df37b4fff922f64931d9",
+      "bytes": 683005
+    },
+    "models/lg/laundry/RD20KNTR/qa/drum-detail.png": {
+      "sha256": "9175a651fd44ac02bf6f1a2af512d78d162011b4fd88b156a6b674a012b031c3",
+      "bytes": 1185913
+    },
+    "models/lg/laundry/RD20KNTR/qa/glb-r6.json": {
+      "sha256": "749feb32994c3b238b13b238a6ab956fe00f116003e3fd5581469709c5a28b75",
+      "bytes": 1954
+    },
+    "models/lg/laundry/RD20KNTR/qa/mid-threequarter.png": {
+      "sha256": "2d0d0cd7671710a69c8506c541adbd96b9a74a54babf489cacd1b62ddfe7bd54",
+      "bytes": 862676
+    },
+    "models/lg/laundry/RD20KNTR/qa/open-front.png": {
+      "sha256": "702f72637065bd7b42757ef4414d7567bbae00e5b13a2c48b3a3dfa8d0506bee",
+      "bytes": 843962
+    },
+    "models/lg/laundry/RD20KNTR/qa/open-threequarter.png": {
+      "sha256": "ae8a3cc6a974eaa0e3637be10c16685efd5e00973f36a5c9e0256456c603793b",
+      "bytes": 888950
+    },
+    "models/lg/laundry/RD20KNTR/web/RD20KNTR-closed.glb": {
+      "sha256": "fa4e070aac90e35f42ef197550e8998b8a0c552a6af6ab1b955586341d823141",
+      "bytes": 2001280
+    },
+    "models/lg/laundry/RD20KNTR/web/RD20KNTR-interactive.glb": {
+      "sha256": "fa925f6c23a1b5a572994a1c5096c5aba9bba13fc3f07b6e1141f7f1978d1959",
+      "bytes": 2002356
+    },
+    "models/lg/laundry/RD20KNTR/web/RD20KNTR-open.glb": {
+      "sha256": "8f8af6e76a998b5c04f374c035d18b8b54c9f2a5497e9c17e628f6c5b8dbc548",
+      "bytes": 2001336
+    },
+    "models/lg/laundry/RD20VNR/metadata/contract.json": {
+      "sha256": "c7a053036bfd185005cecd5f0eef45879a326c9f806cf571fce5436d074b5555",
+      "bytes": 12779
+    },
+    "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json": {
+      "sha256": "bb8fea4345baff7366b6c25bcd0a1b46dde30ab94046e634fbe34f3ed54f5d49",
+      "bytes": 2631
+    },
+    "models/lg/laundry/RD20VNR/qa/closed-front.png": {
+      "sha256": "65d7a3ea15a07747631e235d86e209a2f59656062619ff0d51c0116a6954d8b0",
+      "bytes": 914728
+    },
+    "models/lg/laundry/RD20VNR/qa/closed-side.png": {
+      "sha256": "175cd75d9da0fdbddf1d476d98cd22e73496078b223be27c33cd842af57aaadc",
+      "bytes": 720267
+    },
+    "models/lg/laundry/RD20VNR/qa/closed-threequarter.png": {
+      "sha256": "0df66f9c0c90cc75449d399b805b9d093c898b65bea8eea00336b653c3bf112c",
+      "bytes": 1004221
+    },
+    "models/lg/laundry/RD20VNR/qa/control-detail.png": {
+      "sha256": "66cf26abc4c0a8941cb31aa546f51dcf36fda376fb40c9e10e74e164c1a8cf97",
+      "bytes": 680477
+    },
+    "models/lg/laundry/RD20VNR/qa/drum-detail.png": {
+      "sha256": "a6a6610e51d5d21feab441ef382ee7b6492728e1bd4ade4bb98cc112afc15add",
+      "bytes": 1214202
+    },
+    "models/lg/laundry/RD20VNR/qa/glb-r6.json": {
+      "sha256": "9be90dfa24bb106c440c4b031817745ce6775f8c348df0827bfd9e959665d162",
+      "bytes": 1953
+    },
+    "models/lg/laundry/RD20VNR/qa/mid-threequarter.png": {
+      "sha256": "3c87607efdb07c9b4a1b18e2ffbff4395a72f286c0ed120b84fa20dda0f68624",
+      "bytes": 873496
+    },
+    "models/lg/laundry/RD20VNR/qa/open-front.png": {
+      "sha256": "df84bbb2ce33e0a5a7400a32646c225556bcbed8e18901695e9cbacd601f92a4",
+      "bytes": 861093
+    },
+    "models/lg/laundry/RD20VNR/qa/open-threequarter.png": {
+      "sha256": "d26a9051d266a8aaf79c289575ff59bfbbe48f3bd1a2a59075c8e82cbc007cef",
+      "bytes": 899651
+    },
+    "models/lg/laundry/RD20VNR/web/RD20VNR-closed.glb": {
+      "sha256": "57bfb627efe49b244b3dbed1bd52021cd9d05d7c73c3fb7cd475c9a3acd0acaf",
+      "bytes": 2001276
+    },
+    "models/lg/laundry/RD20VNR/web/RD20VNR-interactive.glb": {
+      "sha256": "90e040009f4bc559432234f05e054940bc3cc9fe5476a7a51698db80f162545f",
+      "bytes": 2002352
+    },
+    "models/lg/laundry/RD20VNR/web/RD20VNR-open.glb": {
+      "sha256": "6cc7c34294e2f2aecf2c553622ffd2bf4746b718821404d397554779a2d8ff80",
+      "bytes": 2001332
+    },
+    "models/lg/laundry/RD20WSQR/metadata/contract.json": {
+      "sha256": "a9823bbe1c7d170cc58ccec7e340787317855e705f2c31529925b4efe0c6d855",
+      "bytes": 13840
+    },
+    "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json": {
+      "sha256": "c005e6ad029e6efe2cc7dbd557f314a6c6aae615ce38a51b50ce964997591569",
+      "bytes": 2645
+    },
+    "models/lg/laundry/RD20WSQR/qa/closed-front.png": {
+      "sha256": "764098eba758625a4c97a68cc12a19a551b75998df6f81e068a971425016db46",
+      "bytes": 828861
+    },
+    "models/lg/laundry/RD20WSQR/qa/closed-side.png": {
+      "sha256": "d05b816dfd8af489d4573857ccfa425c8f93e12a9884ef129d02c6c4c0d2cbf2",
+      "bytes": 754403
+    },
+    "models/lg/laundry/RD20WSQR/qa/closed-threequarter.png": {
+      "sha256": "b0b6badaba1028a7b4e424d1331281f156afb9a68767bdb58ac03a6a85243645",
+      "bytes": 930260
+    },
+    "models/lg/laundry/RD20WSQR/qa/control-detail.png": {
+      "sha256": "cf11760ea36338f2c1b58177f4b910c5700a54d55649eeca040f697b139c6655",
+      "bytes": 626699
+    },
+    "models/lg/laundry/RD20WSQR/qa/drum-detail.png": {
+      "sha256": "455596e0d07fd1314f4db2a2cf0bb7eb992d35a2cabd6f163bcee436704cb828",
+      "bytes": 1121340
+    },
+    "models/lg/laundry/RD20WSQR/qa/glb-r6.json": {
+      "sha256": "1e0664d77a3c7b6d5c34f9b2ac40651f1bad8387e7676fbf492d8854a7e983f4",
+      "bytes": 1954
+    },
+    "models/lg/laundry/RD20WSQR/qa/mid-threequarter.png": {
+      "sha256": "9ebe46198047f2c5a18744684a2292db05876ce5ba44f188a1a90933d0959563",
+      "bytes": 829901
+    },
+    "models/lg/laundry/RD20WSQR/qa/open-front.png": {
+      "sha256": "5b66ef5a4022184f763ee68cfffcf27a63355115a9ffaf4a3d635b18e05792fd",
+      "bytes": 801314
+    },
+    "models/lg/laundry/RD20WSQR/qa/open-threequarter.png": {
+      "sha256": "019eb5d4b94617a4ccc6dae3eb97ce92e45d9b4ae57004f6074964dea0407299",
+      "bytes": 844937
+    },
+    "models/lg/laundry/RD20WSQR/web/RD20WSQR-closed.glb": {
+      "sha256": "2c1c8d87bb619a79f7c9d4123f5afb7439e3c9fd0745acc3f21b0c9b02aeed5a",
+      "bytes": 2025604
+    },
+    "models/lg/laundry/RD20WSQR/web/RD20WSQR-interactive.glb": {
+      "sha256": "c7bd9a1dce5edb5f5501c2ee54624d1c9d9d19cabd839cba9c2fefa76c044b5e",
+      "bytes": 2026680
+    },
+    "models/lg/laundry/RD20WSQR/web/RD20WSQR-open.glb": {
+      "sha256": "58a61769312aeb4615c37da9007ddad0f5776dc1c67cfad900f16cf006ef5a7e",
+      "bytes": 2025660
+    },
+    "models/lg/laundry/RD21ESER/metadata/contract.json": {
+      "sha256": "282170b21c4ffaf8d0340943aaf361cd5531cec001ff9d4eeb470e8d57be930c",
+      "bytes": 13944
+    },
+    "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json": {
+      "sha256": "f38e411cb3b31664762ba967c8d849abd6bca01da37a2f4f609f8e72f3bb7410",
+      "bytes": 2645
+    },
+    "models/lg/laundry/RD21ESER/qa/closed-front.png": {
+      "sha256": "347efaef5e8d5ebc585a415f83a43991145ba98a58b17893ee3a604acf5b06db",
+      "bytes": 894745
+    },
+    "models/lg/laundry/RD21ESER/qa/closed-side.png": {
+      "sha256": "abec3229d979c32fdf15b0378e3a51b7cd5e4c57a2db2929b9a40a4d002b6d9c",
+      "bytes": 722787
+    },
+    "models/lg/laundry/RD21ESER/qa/closed-threequarter.png": {
+      "sha256": "b8862d8f974c332f4662a235402fdd17df758f17e94af57a9ac7a80037ebcc36",
+      "bytes": 988995
+    },
+    "models/lg/laundry/RD21ESER/qa/control-detail.png": {
+      "sha256": "839546c89864f5840cf2d39b9a567c2f6ec526a352cc6776b4c263745e51e985",
+      "bytes": 673606
+    },
+    "models/lg/laundry/RD21ESER/qa/drum-detail.png": {
+      "sha256": "bed8543c39114a92cc16273e32457e049bf09beafee36db19be07176b979de7c",
+      "bytes": 1155406
+    },
+    "models/lg/laundry/RD21ESER/qa/glb-r6.json": {
+      "sha256": "5b78c39a2858f27ecf915b738bd5449d1d1da1239793fd0fd2f590ab1f3c5079",
+      "bytes": 1954
+    },
+    "models/lg/laundry/RD21ESER/qa/mid-threequarter.png": {
+      "sha256": "a130a88155d41ae9f91b2fa526d5d0d98c49b51fe3d806b8ff839179415c6482",
+      "bytes": 857124
+    },
+    "models/lg/laundry/RD21ESER/qa/open-front.png": {
+      "sha256": "578d15a735adb1ed89c8908a20ef2e3ed4a3c5e07e3de1d0d9a12229c21ce655",
+      "bytes": 849146
+    },
+    "models/lg/laundry/RD21ESER/qa/open-threequarter.png": {
+      "sha256": "9ba8a70dc39d6626c91e41d2d24a1fad77ef6c79e32825874408ff05d433e7aa",
+      "bytes": 888249
+    },
+    "models/lg/laundry/RD21ESER/web/RD21ESER-closed.glb": {
+      "sha256": "7aa786fca643dbc974c46c1c72802d3203bad1f76b532c524a898a8e71e94f0c",
+      "bytes": 2025604
+    },
+    "models/lg/laundry/RD21ESER/web/RD21ESER-interactive.glb": {
+      "sha256": "19a5798dbf007ae09090b56331b1bc9c792c836a5dba676f8213669815114f82",
+      "bytes": 2026680
+    },
+    "models/lg/laundry/RD21ESER/web/RD21ESER-open.glb": {
+      "sha256": "79a4727780a955e1211d82ad68dc3bb2443cd31ebaa9d2d73975dfd2db9971a2",
+      "bytes": 2025660
+    },
+    "models/lg/laundry/groups/LD-RD20-Steam-824-r6/qa/fusion.json": {
+      "sha256": "750d154e0e821bd4492038e071fe17bffdbe91536bccde63a9a1c195ab689336",
+      "bytes": 18821
+    },
+    "models/lg/laundry/groups/LD-RD20-Steam-824-r6/qa/native-reopen.json": {
+      "sha256": "1be1ca3bfaa65fe31da554752203e2d921906118aa238f6e11123017018f09ef",
+      "bytes": 760
+    },
+    "models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/LD-RD20-Steam-824-r6-mm.mtl": {
+      "sha256": "cd574ef87b9c12f795a5f1330c6676b45c2488c1f96c1586980ce20f4a7c86e8",
+      "bytes": 111
+    },
+    "models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/LD-RD20-Steam-824-r6-mm.obj": {
+      "sha256": "f7dabf694c807228f8743ca30b6785318c26634a1d67797a2890aa63a83de2fe",
+      "bytes": 3930107
+    },
+    "models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/LD-RD20-Steam-824-r6-variants.blend": {
+      "sha256": "1a43b614d1e11f25567865c3a89ca169066a1e6a5c84d41a231f582aca161db8",
+      "bytes": 7887928
+    },
+    "models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/LD-RD20-Steam-824-r6.f3d": {
+      "sha256": "91e83b3e7f2e33e75fa3499d229fb50db45f5bb3e6f6e8f7fc7c55525cb38dd6",
+      "bytes": 215961
+    },
+    "models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/LD-RD20-Steam-824-r6.step": {
+      "sha256": "08a67659f9b5db665984795cbad0ee4333acf23471b7c2307210ad5ffd1ce1ef",
+      "bytes": 285710
+    },
+    "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824-r6-variants.blend": {
+      "sha256": "d0cf2fa12540253857eccd858d67ba0f799540a1da5379b7be17db980c19aef2",
+      "bytes": 7881446
+    },
+    "models/lg/laundry/shared/asset-registry-r6.json": {
+      "sha256": "8e84a5d168824b0ef6200799879f9f8e5fdfbd1f9faea4fbb77ce86540345183",
+      "bytes": 353
+    },
+    "models/lg/laundry/shared/commerce.json": {
+      "sha256": "78b9c47fe8c5e129b8d4eb1911260fc9e96d62dacf0357e9f4f7258429d62e72",
+      "bytes": 36906
+    },
+    "models/lg/laundry/shared/references/expansion-60-20261207/.gitignore": {
+      "sha256": "2186eb638e8c1b0ea36872229802c375c56537dd6eb4ae6c6c127515a41c3315",
+      "bytes": 62
+    },
+    "models/lg/laundry/shared/site-installation-rules.json": {
+      "sha256": "5c8fff14503b9780a265976a8ee21eae834d5b1d2cbd33d19f98600b896717ba",
+      "bytes": 68298
+    },
+    "tools/laundry/apply_local.py": {
+      "sha256": "55b820fab0c6e99bac2d41f61435387769ff907cbe2cb07716288e39f64296e5",
+      "bytes": 15252
+    },
+    "tools/laundry/blender_variants_r6.py": {
+      "sha256": "3a29db4d28df3efc95572e6e79400439be2dcbe83c2b476ff533b1ffdd25b835",
+      "bytes": 9272
+    },
+    "tools/laundry/blender_verify_r6.py": {
+      "sha256": "46a0c66fc41cd132c026cc15402ffeac9bf9a8c70a555c27049b4816902df48d",
+      "bytes": 1105
+    },
+    "tools/laundry/browser_expansion_r6.cjs": {
+      "sha256": "6bf67c80258d2af591a3ec47f1fffab987857aa09f559c1e1dbe95b7dc99a8be",
+      "bytes": 6734
+    },
+    "tools/laundry/browser_legacy_r6.cjs": {
+      "sha256": "3f32ff44e76bee700883df4f5857c3eb2d539c59df1b7720d9d9b74a091348da",
+      "bytes": 533
+    },
+    "tools/laundry/collect_manual_r6.py": {
+      "sha256": "3e40790a6d0457c197aa380488bdb739fdb0cb5ce38233bf5569fc4bb9c22003",
+      "bytes": 1059
+    },
+    "tools/laundry/expansion_r6.py": {
+      "sha256": "edcc1da7d0e5b598561a2280f8d11225f97bba77f7b16d56b0440215321c73f5",
+      "bytes": 5400
+    },
+    "tools/laundry/field_installation.py": {
+      "sha256": "2624c20f94fc0727575e532a18908e839dfac3088e12c2b0e4d3ea7967789ded",
+      "bytes": 29940
+    },
+    "tools/laundry/fusion_steam_r6.py": {
+      "sha256": "ff2610b182dbba6ae8342c0497c4926374b20863c0758499d2a7d0928c5f38c0",
+      "bytes": 4410
+    },
+    "tools/laundry/laundry-field-survey.js": {
+      "sha256": "d728b991039d46b5ff2be1870650c451c4e7778e2955b912285b650fbe838f92",
+      "bytes": 19859
+    },
+    "tools/laundry/manual_profiles_r6.py": {
+      "sha256": "271e018872af2979cda9ec35d108ac29b65523c189b5beadc5ccab7bd2eacc61",
+      "bytes": 4016
+    },
+    "tools/laundry/package_expansion_r6.py": {
+      "sha256": "a023b4852cf3066cfdf8552ee4f4072abeaf5c3008fa7beabfcee52f2e07ce47",
+      "bytes": 4025
+    },
+    "tools/laundry/release_expansion_r6.py": {
+      "sha256": "5c902ed283fcb85b33756d0ad0044852fb8b6b7863627659df1978fa553ab5d5",
+      "bytes": 5898
+    },
+    "tools/laundry/setup_expansion_r6.py": {
+      "sha256": "57fbdacf4c9fb58d0b4b95e35a5cf52fa9918aaa39491c609419e79fc7b85895",
+      "bytes": 1264
+    },
+    "tools/laundry/test_expansion_r6.py": {
+      "sha256": "f700527e8f857ec2ef6c9444c92b3cff7355cec9fde11e82cdaa9e8b2bfa13f6",
+      "bytes": 4463
+    },
+    "tools/laundry/verify_delivery_r6.py": {
+      "sha256": "927436563baa118939f811e181f435fa35287674bf1891d0ebf103af1bc24d90",
+      "bytes": 3231
+    },
+    "tools/laundry/visual_expansion_r6.py": {
+      "sha256": "48dab84b6a6f136b8e710b9cee9e29a62dad1a96c54a517fc36a9e1dee7b2542",
+      "bytes": 3026
+    }
+  },
+  "file_count": 137,
+  "new_glbs": 12,
+  "new_skus": [
+    "RD20KNTR",
+    "RD21ESER",
+    "RD20WSQR",
+    "RD20VNR"
+  ],
+  "other_appliance_paths_modified": 0,
+  "local_manual_caches_included": false,
+  "mutable_status_paths": [
+    "docs/laundry/progress.json",
+    "docs/laundry/expansion-60/batch-01/progress.json"
+  ]
+}

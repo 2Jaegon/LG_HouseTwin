@@ -1,0 +1,30 @@
+{
+  "sku": "MLJ32MRS",
+  "group": "OV02",
+  "cad_imported": true,
+  "mm_to_m_conversions": 1,
+  "closed_bounds_m_cad_axes": {
+    "size": [
+      0.5270000100135803,
+      0.48000001907348633,
+      0.39400002360343933
+    ]
+  },
+  "official_outer_mm": [
+    527.0,
+    394.0,
+    480.0
+  ],
+  "handle_extra_is_preview": false,
+  "preview_open_deg": 90,
+  "physical_mechanism_confirmed": false,
+  "meshes": 373,
+  "glb_sha256": "bafb105223fe48e4b25cebff0fdc465147ae41e9e97f6fa53c11359246f27a65",
+  "nominal_body_size_m_cad_axes": [
+    0.5270000100135803,
+    0.48000001907348633,
+    0.39400002360343933
+  ],
+  "front_datum_repaired": true,
+  "final_evidence": "qa/finalize.json"
+}

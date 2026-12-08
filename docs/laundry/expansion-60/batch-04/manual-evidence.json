@@ -1,0 +1,97 @@
+[
+  {
+    "sku": "FG19VNR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/manual-current.pdf",
+    "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FG19VNR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FG19VNR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/support-current.html",
+      "sha256": "cb9885dff4e4a7acc1b2cb4a85f0ac036973a664444e02531b10fff33c9b45b6",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": true,
+    "category": "washers",
+    "modeling_approved": false,
+    "review_record": "docs/laundry/expansion-60/batch-04/manual-review.json"
+  },
+  {
+    "sku": "FG19WNR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/manual-current.pdf",
+    "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FG19WNR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FG19WNR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/support-current.html",
+      "sha256": "35fbb39ce08783b43a8f6112a8fed1180207abb2078ca14aeeee8ec320dd060c",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": true,
+    "category": "washers",
+    "modeling_approved": false,
+    "review_record": "docs/laundry/expansion-60/batch-04/manual-review.json"
+  },
+  {
+    "sku": "FG21GNR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/manual-current.pdf",
+    "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FG21GNR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FG21GNR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/support-current.html",
+      "sha256": "bb6cf9271384f0d9f53b905389cf03ce61d86bafae1ed6b516d4bb34ef7bfe0b",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": true,
+    "category": "washers",
+    "modeling_approved": false,
+    "review_record": "docs/laundry/expansion-60/batch-04/manual-review.json"
+  },
+  {
+    "sku": "FG21KNR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/manual-current.pdf",
+    "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FG21KNR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FG21KNR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/support-current.html",
+      "sha256": "676b1f43e7db9f87111dcc06dcce010293795568ff9d28595a1abd2f2e7171cc",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": true,
+    "category": "washers",
+    "modeling_approved": false,
+    "review_record": "docs/laundry/expansion-60/batch-04/manual-review.json"
+  },
+  {
+    "sku": "FG21VNR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/manual-current.pdf",
+    "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FG21VNR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FG21VNR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/support-current.html",
+      "sha256": "e2eabcef0afdd07fa061740b5a70236f589de8054e3a08e92e0fcebe711e4a33",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": true,
+    "category": "washers",
+    "modeling_approved": false,
+    "review_record": "docs/laundry/expansion-60/batch-04/manual-review.json"
+  }
+]

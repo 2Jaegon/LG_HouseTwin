@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-07",
+  "revision": "stacking-r5",
+  "branch": "laundry/phase1-20261203",
+  "status": "r5_uploaded_verified_expansion56_in_progress",
+  "unit_visualization_skus": 5,
+  "unique_geometry_groups": 4,
+  "r2_appearance_approved_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER"
+  ],
+  "r2_appearance_scores": [
+    {
+      "sku": "FX25GAR",
+      "closed": 90.0,
+      "open": 90.0
+    },
+    {
+      "sku": "FX25EAR",
+      "closed": 90.0,
+      "open": 90.0
+    },
+    {
+      "sku": "RD20ENER",
+      "closed": 90.0,
+      "open": 90.0
+    }
+  ],
+  "new_component_skus": [
+    "FG24EN",
+    "RG20GN"
+  ],
+  "new_derived_geometry_groups": 2,
+  "new_geometry_from_scratch": 0,
+  "new_component_appearance_approved": false,
+  "official_initial_pairs": 5,
+  "official_guide_example_pairs": 1,
+  "actual_editor_verified_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER",
+    "FG24EN",
+    "RG20GN"
+  ],
+  "last_completed_editor_sku": "RD20ENER.AKOR",
+  "last_completed_stage": "R5 catalog badges; pair-specific allowed/blocked/unknown card; one-click known kit and dryer upper placement; site/sales separation; persistence and cross-pair blocking",
+  "file_generation_complete": true,
+  "isolated_development_application_verified": true,
+  "field_installation_verified": false,
+  "exact_mechanical_motion_verified": false,
+  "exact_kit_assembly_dimensions_verified": false,
+  "hownee_ui_verified": false,
+  "model_and_code_checkpoint_commit": "a3f82e03975e5d69d9202599957fe76172beb319",
+  "base_r2_commit": "1839311",
+  "production_deployed": false,
+  "merged": false,
+  "pushed": true,
+  "actual_purchase_performed": false,
+  "original_app_changed": false,
+  "unverified": [
+    "manufacturer total hose extension limits",
+    "exact kit transform/installed height/front alignment",
+    "actual mechanical pivots/full swept envelope",
+    "real site electrical/floor support/hidden pipes/wall fixing/access/assembly workspace",
+    "exact WashTower SKU profile and actual editor model",
+    "FG24EN/RG20GN >=90 appearance review",
+    "actual Hownee conversation UI",
+    "fresh official shop status before purchase demonstration"
+  ],
+  "next": "docs/laundry/NEXT.md",
+  "r2_packages": "docs/laundry/packages.json",
+  "r3_delta_packages": "docs/laundry/packages-commerce.json",
+  "new_unit_skus": 0,
+  "new_geometry_groups": 0,
+  "new_glbs": 0,
+  "manual_profiles_verified": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER",
+    "FG24EN",
+    "RG20GN"
+  ],
+  "actual_editor_current_revision_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER",
+    "RG20GN"
+  ],
+  "code_test_count": 60,
+  "new_appearance_accuracy_reviewed": false,
+  "wash_tower_exact_sku_registered": false,
+  "wash_tower_scope": "one-body type logic and unknown SKU tests only",
+  "hownee_adapter_result_verified": true,
+  "sales_researched_in_r4": false,
+  "sales_registry_last_checked": "2026-12-03",
+  "commerce_ctas_expire_on_other_korea_date": true,
+  "r4_delta_package_receipt": "docs/laundry/installation-r4/packages.json",
+  "actual_editor_rg20gn_scope": "existing component used only for unknown cross-pair selection and rejection; no new solo purchase or appearance approval",
+  "r5_delta_package_receipt": "docs/laundry/stacking-r5/packages.json",
+  "unconfirmed_new_stacking_blocked": true,
+  "remote_branch": "jiyeonson",
+  "remote_payload_commit": "5309db3dfa2f1a01bf9d56b7a3505508b0914ced",
+  "remote_download_verified": true,
+  "remote_upload_receipt": "docs/laundry/remote-upload/verification.json",
+  "expansion_target_max": {
+    "washer": 20,
+    "dryer": 20,
+    "wash_tower": 20
+  },
+  "expansion_current_plan": {
+    "washer": 16,
+    "dryer": 20,
+    "wash_tower": 20
+  },
+  "expansion_new_skus_built": 0,
+  "expansion_plan": "docs/laundry/expansion-60/PLAN-56.json",
+  "automatic_verified_checkpoint_push": true,
+  "expansion_reference_checkpoint": {
+    "date": "2026-12-07",
+    "scope": "candidate identity, nominal dimension availability and downloaded official reference photo integrity only",
+    "counts": {
+      "washers": 16,
+      "dryers": 20,
+      "towers": 20
+    },
+    "unique_skus": 56,
+    "existing_asset_skus": 5,
+    "new_candidates": 51,
+    "new_identity_verified": 51,
+    "official_original_photos": 698,
+    "photo_sha256_verified": true,
+    "new_completed_skus": 0,
+    "new_unique_shapes": null,
+    "new_appearance90_approved": false,
+    "new_editor_approved": false,
+    "physical_installation_approved": false,
+    "source_manifest": "docs/laundry/expansion-60/photo-manifest.json",
+    "list_sha256": "7c93e2aa5807b93b22fc0e853dd122d4984682ca36888be603c931092fcf896f"
+  },
+  "next_expansion_stage": "CAD family comparisons and native/GLB/editor QA; no newly finished SKU yet",
+  "expansion_remote_payload_commit": "540fa7bf86fa743fc73d59c1918684f2b33c3eb4",
+  "expansion_references_remote_download_verified": true,
+  "expansion_remote_verification": "docs/laundry/expansion-60/candidate-remote-verification.json"
+}

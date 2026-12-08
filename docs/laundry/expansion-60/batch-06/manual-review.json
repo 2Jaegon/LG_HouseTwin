@@ -1,0 +1,18 @@
+{
+  "sku": "F17NTPR",
+  "manual": "https://gscs-b2c.lge.com/open/downloadFile?fileId=3j0bcVuSe6RF3OsAmoyA",
+  "sha256": "b3faf362b8fad98c477190f1579126222c768721d8f2956f394af1ca73070a9f",
+  "anatomy_page": 13,
+  "standalone_installation_page": 32,
+  "power_exception_page": 5,
+  "professional_grounding_review_page": 33,
+  "accessory_nominal_lengths_page": 34,
+  "drain_retainer_page": 35,
+  "water_pressure_cold_only_page": 36,
+  "floor_page": 38,
+  "standalone_rear_clearance_mm": 20,
+  "hose_total_limit_mm": null,
+  "bracket_listing_scope": "Conditional accessories table pp34–35, not a verified stacking pair or universal wall-mount requirement",
+  "physical_compatibility_added": false,
+  "actual_site_verified": false
+}

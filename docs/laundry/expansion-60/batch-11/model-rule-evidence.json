@@ -1,0 +1,1535 @@
+{
+  "rows": [
+    {
+      "sku": "WL2521WDUR",
+      "declared_components": {
+        "washer": "FL25WJUQ",
+        "dryer": "RL21WJUR"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/product.html",
+        "sha256": "b8e465f3ff24a4b0db043d4a032c796355ffaf346a10e2ac9dfaba3a1a173d11",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FL25WJUQ",
+          "support_url": "https://www.lge.co.kr/support/product-FL25WJUQ",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FL25WJUQ",
+          "support_sha256": "b9479c015fd106b80e7b9468d71aa7112de6ab1f224ada5e7e90606a6dc93266",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qoXD0Xs9APop2BGWjUjWvQ",
+          "sha256": "13b1193514d40a7a23771d9b1829f174326c78826a09974eb99de82c4fee398a",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FL25WJUQ.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 71,
+            "electrical_option": 4,
+            "anatomy": 14,
+            "parts": 73,
+            "hose": 75,
+            "water_pressure": 76,
+            "floor": 78
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RL21WJUR",
+          "support_url": "https://www.lge.co.kr/support/product-RL21WJUR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RL21WJUR",
+          "support_sha256": "e6ba2753a018d41565e6f9fc3f8966b525069121f3859682253036f3469e1e41",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=kmiRhzyt2Mgjyr0bKGTxwQ",
+          "sha256": "7bcb09f75d52505de191093b714ee03b7980f2d8adcbeb525d820a257a19b2be",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RL21WJUR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 71,
+            "electrical_option": 4,
+            "anatomy": 14,
+            "parts": 73,
+            "hose": 75,
+            "water_pressure": 76,
+            "floor": 78
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "review_method": "Exact PDF bytes and actual font-aware page indices; visually reviewed anatomy, locations, parts, hose and floor diagrams. Counterpart6-page rendered PNGs byte-identical within each role pair; full PDFs still have separate SHA/URLs.",
+      "primary_page_map": {
+        "location": 71,
+        "electrical": 72,
+        "parts": 73,
+        "hose": 75,
+        "water": 76,
+        "pressure": 76,
+        "floor": 78,
+        "anatomy": 14
+      },
+      "reviewed_page_hashes_by_role": {
+        "washer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 14,
+            "png_sha256": "9f207cfe85903ba3abf6318a12a6f03edb81ebedd4563e277424d908affce38f"
+          },
+          {
+            "pdf_page": 71,
+            "png_sha256": "045240e5d2f270c1901244ea6412570529a0d9a7bb29379d44dd97e500d1214b"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "5c51db834023cb668a70ef5f14b8f4af49d03f4510a4c477592961b8b7848478"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "335abe7ff4ff9ed950aebfb134a69626e09023f2c3f057a9e908c4a33224e2c9"
+          },
+          {
+            "pdf_page": 78,
+            "png_sha256": "70b12d0338b9b14bd0c9b5ab5540a861dfe74cd171a320a7b23987d4b771570d"
+          }
+        ],
+        "dryer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 14,
+            "png_sha256": "9f207cfe85903ba3abf6318a12a6f03edb81ebedd4563e277424d908affce38f"
+          },
+          {
+            "pdf_page": 71,
+            "png_sha256": "045240e5d2f270c1901244ea6412570529a0d9a7bb29379d44dd97e500d1214b"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "5c51db834023cb668a70ef5f14b8f4af49d03f4510a4c477592961b8b7848478"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "335abe7ff4ff9ed950aebfb134a69626e09023f2c3f057a9e908c4a33224e2c9"
+          },
+          {
+            "pdf_page": 78,
+            "png_sha256": "70b12d0338b9b14bd0c9b5ab5540a861dfe74cd171a320a7b23987d4b771570d"
+          }
+        ]
+      },
+      "dryer_external_water_required": true,
+      "required_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "nominal_washer_cold_replacement_part_mm": 500,
+      "nominal_parts_are_not_hose_total_limits": true,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "official_whole_open_depth_mm": 1410,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "declared_components": {
+        "washer": "FL25EJUEQ",
+        "dryer": "RL21GJUGR"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/product.html",
+        "sha256": "168eb2ec96d7f3db0c16651a7ca4f458220ecfbd04117635b301037b89e99990",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FL25EJUEQ",
+          "support_url": "https://www.lge.co.kr/support/product-FL25EJUEQ",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FL25EJUEQ",
+          "support_sha256": "d0e6e2c43f2a82f1bc40525f8e74ac03004d7ae2046bdb0d12428f021193238e",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qoXD0Xs9APop2BGWjUjWvQ",
+          "sha256": "13b1193514d40a7a23771d9b1829f174326c78826a09974eb99de82c4fee398a",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FL25EJUEQ.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 71,
+            "electrical_option": 4,
+            "anatomy": 14,
+            "parts": 73,
+            "hose": 75,
+            "water_pressure": 76,
+            "floor": 78
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RL21GJUGR",
+          "support_url": "https://www.lge.co.kr/support/product-RL21GJUGR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RL21GJUGR",
+          "support_sha256": "a32568e51b5031d752113912bf2c846612d9962329be9e0d443132165b8f3dea",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=kmiRhzyt2Mgjyr0bKGTxwQ",
+          "sha256": "7bcb09f75d52505de191093b714ee03b7980f2d8adcbeb525d820a257a19b2be",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RL21GJUGR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 71,
+            "electrical_option": 4,
+            "anatomy": 14,
+            "parts": 73,
+            "hose": 75,
+            "water_pressure": 76,
+            "floor": 78
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "review_method": "Exact PDF bytes and actual font-aware page indices; visually reviewed anatomy, locations, parts, hose and floor diagrams. Counterpart6-page rendered PNGs byte-identical within each role pair; full PDFs still have separate SHA/URLs.",
+      "primary_page_map": {
+        "location": 71,
+        "electrical": 72,
+        "parts": 73,
+        "hose": 75,
+        "water": 76,
+        "pressure": 76,
+        "floor": 78,
+        "anatomy": 14
+      },
+      "reviewed_page_hashes_by_role": {
+        "washer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 14,
+            "png_sha256": "9f207cfe85903ba3abf6318a12a6f03edb81ebedd4563e277424d908affce38f"
+          },
+          {
+            "pdf_page": 71,
+            "png_sha256": "045240e5d2f270c1901244ea6412570529a0d9a7bb29379d44dd97e500d1214b"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "5c51db834023cb668a70ef5f14b8f4af49d03f4510a4c477592961b8b7848478"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "335abe7ff4ff9ed950aebfb134a69626e09023f2c3f057a9e908c4a33224e2c9"
+          },
+          {
+            "pdf_page": 78,
+            "png_sha256": "70b12d0338b9b14bd0c9b5ab5540a861dfe74cd171a320a7b23987d4b771570d"
+          }
+        ],
+        "dryer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 14,
+            "png_sha256": "9f207cfe85903ba3abf6318a12a6f03edb81ebedd4563e277424d908affce38f"
+          },
+          {
+            "pdf_page": 71,
+            "png_sha256": "045240e5d2f270c1901244ea6412570529a0d9a7bb29379d44dd97e500d1214b"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "5c51db834023cb668a70ef5f14b8f4af49d03f4510a4c477592961b8b7848478"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "335abe7ff4ff9ed950aebfb134a69626e09023f2c3f057a9e908c4a33224e2c9"
+          },
+          {
+            "pdf_page": 78,
+            "png_sha256": "70b12d0338b9b14bd0c9b5ab5540a861dfe74cd171a320a7b23987d4b771570d"
+          }
+        ]
+      },
+      "dryer_external_water_required": true,
+      "required_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "nominal_washer_cold_replacement_part_mm": 500,
+      "nominal_parts_are_not_hose_total_limits": true,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "official_whole_open_depth_mm": 1410,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WL2522EGZUR",
+      "declared_components": {
+        "washer": "FL25EJUERR",
+        "dryer": "RL22GJUGR"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/product.html",
+        "sha256": "d58f135d2dae3772ecc393fdd7dfe43a163cef101a498aa12bd7d7a3683b9872",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FL25EJUERR",
+          "support_url": "https://www.lge.co.kr/support/product-FL25EJUERR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FL25EJUERR",
+          "support_sha256": "3db57e9caa00cde247006774e11afd140e4f2d8f425722ed9744a72ba26da085",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U2mwu7Ti86xW5p4FLx6Ebw",
+          "sha256": "b479dd29019467ee23b4199c808cbfd4fd13bc62442d9d3219f34831832d36a2",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FL25EJUERR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 71,
+            "electrical_option": 4,
+            "anatomy": 14,
+            "parts": 73,
+            "hose": 75,
+            "water_pressure": 76,
+            "floor": 78
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RL22GJUGR",
+          "support_url": "https://www.lge.co.kr/support/product-RL22GJUGR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RL22GJUGR",
+          "support_sha256": "8cdb06916990b427833b90aa7c8bd873100a044dd2a8fc7606614005b2a5af0b",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ANE93EtqEuZlweT7Y6Gkw",
+          "sha256": "b479dd29019467ee23b4199c808cbfd4fd13bc62442d9d3219f34831832d36a2",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RL22GJUGR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 71,
+            "electrical_option": 4,
+            "anatomy": 14,
+            "parts": 73,
+            "hose": 75,
+            "water_pressure": 76,
+            "floor": 78
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "review_method": "Exact PDF bytes and actual font-aware page indices; visually reviewed anatomy, locations, parts, hose and floor diagrams. Counterpart6-page rendered PNGs byte-identical within each role pair; full PDFs still have separate SHA/URLs.",
+      "primary_page_map": {
+        "location": 71,
+        "electrical": 72,
+        "parts": 73,
+        "hose": 75,
+        "water": 76,
+        "pressure": 76,
+        "floor": 78,
+        "anatomy": 14
+      },
+      "reviewed_page_hashes_by_role": {
+        "washer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 14,
+            "png_sha256": "9f207cfe85903ba3abf6318a12a6f03edb81ebedd4563e277424d908affce38f"
+          },
+          {
+            "pdf_page": 71,
+            "png_sha256": "045240e5d2f270c1901244ea6412570529a0d9a7bb29379d44dd97e500d1214b"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "5c51db834023cb668a70ef5f14b8f4af49d03f4510a4c477592961b8b7848478"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "335abe7ff4ff9ed950aebfb134a69626e09023f2c3f057a9e908c4a33224e2c9"
+          },
+          {
+            "pdf_page": 78,
+            "png_sha256": "70b12d0338b9b14bd0c9b5ab5540a861dfe74cd171a320a7b23987d4b771570d"
+          }
+        ],
+        "dryer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 14,
+            "png_sha256": "9f207cfe85903ba3abf6318a12a6f03edb81ebedd4563e277424d908affce38f"
+          },
+          {
+            "pdf_page": 71,
+            "png_sha256": "045240e5d2f270c1901244ea6412570529a0d9a7bb29379d44dd97e500d1214b"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "5c51db834023cb668a70ef5f14b8f4af49d03f4510a4c477592961b8b7848478"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "335abe7ff4ff9ed950aebfb134a69626e09023f2c3f057a9e908c4a33224e2c9"
+          },
+          {
+            "pdf_page": 78,
+            "png_sha256": "70b12d0338b9b14bd0c9b5ab5540a861dfe74cd171a320a7b23987d4b771570d"
+          }
+        ]
+      },
+      "dryer_external_water_required": true,
+      "required_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "nominal_washer_cold_replacement_part_mm": 500,
+      "nominal_parts_are_not_hose_total_limits": true,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "official_whole_open_depth_mm": 1410,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2323EGZNR",
+      "declared_components": {
+        "washer": "FA23EJNBR",
+        "dryer": "RA23GJNBR"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/product.html",
+        "sha256": "68e8380415db16aa8a8ddb6d800f590c95de89ea6f83a331bb41db0eea92022e",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FA23EJNBR",
+          "support_url": "https://www.lge.co.kr/support/product-FA23EJNBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FA23EJNBR",
+          "support_sha256": "c8859876332b52b3bc050c424e309a3de79f2670c98e739a9756d366e74e0c62",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=4zKhH2Si3HKodIDwrtxaw",
+          "sha256": "596cd6c380f73739f87482a1530c4c3610ff8ac839172ff49ab78d3c577356e1",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FA23EJNBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 65,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 67,
+            "hose": 69,
+            "water_pressure": 70,
+            "floor": 72
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RA23GJNBR",
+          "support_url": "https://www.lge.co.kr/support/product-RA23GJNBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RA23GJNBR",
+          "support_sha256": "30b95b4bd22f3970523c4d94709c9240375408f525bde41723fcf5fd332a2d34",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=rLjZUS8bJa3HkLwB6IinQ",
+          "sha256": "b99b2acb830b12cca90727dc41700ce814ced824794a0feb25b74f2bca88f70d",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RA23GJNBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 65,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 67,
+            "hose": 69,
+            "water_pressure": 70,
+            "floor": 72
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "review_method": "Exact PDF bytes and actual font-aware page indices; visually reviewed anatomy, locations, parts, hose and floor diagrams. Counterpart6-page rendered PNGs byte-identical within each role pair; full PDFs still have separate SHA/URLs.",
+      "primary_page_map": {
+        "location": 65,
+        "electrical": 66,
+        "parts": 67,
+        "hose": 69,
+        "water": 70,
+        "pressure": 70,
+        "floor": 72,
+        "anatomy": 13
+      },
+      "reviewed_page_hashes_by_role": {
+        "washer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "988f5fd254a4af0ed22bb568e9429fec9a6befc1fbce48bdc78c30648c67dd22"
+          },
+          {
+            "pdf_page": 13,
+            "png_sha256": "c384c4171b1769dd95ba9ce9e5f6e9e094352da2662f3fa9fb42ffd7381fd3b6"
+          },
+          {
+            "pdf_page": 65,
+            "png_sha256": "0475d3b6031c2453af0a3a22a1c233c1fa276151aa1d6bfadb163b6a547aabaf"
+          },
+          {
+            "pdf_page": 67,
+            "png_sha256": "e6e07d2151a27e14cf890e06d504e52289aee61b4dddf992a07a74ab8f622649"
+          },
+          {
+            "pdf_page": 69,
+            "png_sha256": "cc687681f91e77d4dc46eec7eda9fd1e8a3490d56a9cc8acfc35824b1eb84292"
+          },
+          {
+            "pdf_page": 72,
+            "png_sha256": "25ec346bd8664f635d4c5f8948db6d4a7fd05fa3e4e96e875d5f472309e91091"
+          }
+        ],
+        "dryer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "988f5fd254a4af0ed22bb568e9429fec9a6befc1fbce48bdc78c30648c67dd22"
+          },
+          {
+            "pdf_page": 13,
+            "png_sha256": "c384c4171b1769dd95ba9ce9e5f6e9e094352da2662f3fa9fb42ffd7381fd3b6"
+          },
+          {
+            "pdf_page": 65,
+            "png_sha256": "0475d3b6031c2453af0a3a22a1c233c1fa276151aa1d6bfadb163b6a547aabaf"
+          },
+          {
+            "pdf_page": 67,
+            "png_sha256": "e6e07d2151a27e14cf890e06d504e52289aee61b4dddf992a07a74ab8f622649"
+          },
+          {
+            "pdf_page": 69,
+            "png_sha256": "cc687681f91e77d4dc46eec7eda9fd1e8a3490d56a9cc8acfc35824b1eb84292"
+          },
+          {
+            "pdf_page": 72,
+            "png_sha256": "25ec346bd8664f635d4c5f8948db6d4a7fd05fa3e4e96e875d5f472309e91091"
+          }
+        ]
+      },
+      "dryer_external_water_required": true,
+      "required_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "nominal_washer_cold_replacement_part_mm": 500,
+      "nominal_parts_are_not_hose_total_limits": true,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "official_whole_open_depth_mm": 1410,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WL2521EGNR",
+      "declared_components": {
+        "washer": "FL25EJNRR",
+        "dryer": "RL21GJNR"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGNR.AKOR/product.html",
+        "sha256": "0c22789b3eef1a579a27e8dd6b0e2a71fdeee6a8a8f13ce255b40c12227dbad7",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FL25EJNRR",
+          "support_url": "https://www.lge.co.kr/support/product-FL25EJNRR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FL25EJNRR",
+          "support_sha256": "4b148f8640fcb2aea9b464ba1a39500056607b3d86a184372e4ae62fe2cab613",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yo0M1ybkGiwKvk2SMvNQ",
+          "sha256": "43e53532406b1d7c0d8e13bd4fce209f4d60e0a8fd1765c542f50bbfb809a7dc",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FL25EJNRR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 67,
+            "electrical_option": 4,
+            "anatomy": 14,
+            "parts": 69,
+            "hose": 70,
+            "water_pressure": 71,
+            "floor": 72
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RL21GJNR",
+          "support_url": "https://www.lge.co.kr/support/product-RL21GJNR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RL21GJNR",
+          "support_sha256": "457edf0a1458ddf131fed665a60a5a0332809b4311b50fa9d4ddc374a61eb025",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=7x8cfgh21v0Gn4XT7V7iLQ",
+          "sha256": "1a8236261e8130596632f6bb2b3c7f8f76f0351845184a7f1a07e29d15217aaf",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RL21GJNR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 67,
+            "electrical_option": 4,
+            "anatomy": 14,
+            "parts": 69,
+            "hose": 70,
+            "water_pressure": 71,
+            "floor": 72
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "review_method": "Exact PDF bytes and actual font-aware page indices; visually reviewed anatomy, locations, parts, hose and floor diagrams. Counterpart6-page rendered PNGs byte-identical within each role pair; full PDFs still have separate SHA/URLs.",
+      "primary_page_map": {
+        "location": 67,
+        "electrical": 68,
+        "parts": 69,
+        "hose": 70,
+        "water": 70,
+        "pressure": 71,
+        "floor": 72,
+        "anatomy": 14
+      },
+      "reviewed_page_hashes_by_role": {
+        "washer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 14,
+            "png_sha256": "242e60b9f0e6c96620541a7626a6a6d7bf934f288bbb29328a0a5fd905614f7e"
+          },
+          {
+            "pdf_page": 67,
+            "png_sha256": "bd90c2e9eda565d35ac4ab03620ade296d1162b0104f2f638f836fb2b36c6de6"
+          },
+          {
+            "pdf_page": 69,
+            "png_sha256": "d71f61d8a5dc6fd9b134b5eb6e47847278ad1dfe9e8ecac8d5823e64c8a9fd2e"
+          },
+          {
+            "pdf_page": 70,
+            "png_sha256": "47a15a529116714820152ef5ce8a652734de5aac03837ec25efd2a3512be7c1f"
+          },
+          {
+            "pdf_page": 72,
+            "png_sha256": "7db24d7c61af0ff4f7c78bbabff41967c53e5128a1a8e4a1bdf2dbda92f93967"
+          }
+        ],
+        "dryer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 14,
+            "png_sha256": "242e60b9f0e6c96620541a7626a6a6d7bf934f288bbb29328a0a5fd905614f7e"
+          },
+          {
+            "pdf_page": 67,
+            "png_sha256": "bd90c2e9eda565d35ac4ab03620ade296d1162b0104f2f638f836fb2b36c6de6"
+          },
+          {
+            "pdf_page": 69,
+            "png_sha256": "d71f61d8a5dc6fd9b134b5eb6e47847278ad1dfe9e8ecac8d5823e64c8a9fd2e"
+          },
+          {
+            "pdf_page": 70,
+            "png_sha256": "47a15a529116714820152ef5ce8a652734de5aac03837ec25efd2a3512be7c1f"
+          },
+          {
+            "pdf_page": 72,
+            "png_sha256": "7db24d7c61af0ff4f7c78bbabff41967c53e5128a1a8e4a1bdf2dbda92f93967"
+          }
+        ]
+      },
+      "dryer_external_water_required": false,
+      "required_channels": [
+        "water",
+        "drain",
+        "dryer_drain"
+      ],
+      "nominal_washer_cold_replacement_part_mm": 1250,
+      "nominal_parts_are_not_hose_total_limits": true,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "official_whole_open_depth_mm": 1410,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525YMP6R",
+      "declared_components": {
+        "washer": "FA25YJPBR",
+        "dryer": "RA25MJFBR"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+        "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FA25YJPBR",
+          "support_url": "https://www.lge.co.kr/support/product-FA25YJPBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FA25YJPBR",
+          "support_sha256": "7c99b921e6b1de26a87aa88882dd18043e9a3ea7dd9cad86622b3cc67e9ffeeb",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+          "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FA25YJPBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RA25MJFBR",
+          "support_url": "https://www.lge.co.kr/support/product-RA25MJFBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RA25MJFBR",
+          "support_sha256": "2d7b5a45b53e7d28846908e466902aac0a9e0acfff799d9d38692952d7ecec57",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BrIMlZl9ueQb9jNt8xpShQ",
+          "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RA25MJFBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "review_method": "Exact PDF bytes and actual font-aware page indices; visually reviewed anatomy, locations, parts, hose and floor diagrams. Counterpart6-page rendered PNGs byte-identical within each role pair; full PDFs still have separate SHA/URLs.",
+      "primary_page_map": {
+        "location": 73,
+        "electrical": 74,
+        "parts": 75,
+        "hose": 77,
+        "water": 78,
+        "pressure": 78,
+        "floor": 80,
+        "anatomy": 13
+      },
+      "reviewed_page_hashes_by_role": {
+        "washer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 13,
+            "png_sha256": "1134c05ee32be8be0dae1900e54636d897ccabe3faba1d66d87f74958cf20ee4"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "b5643192a4d0d992f2d50f7522b6ce66cf69fa22786e68c2f6a5558ea228d5ca"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "c2c68e4d93bf7fee28b160bc97370ec5e46ab23632943e1b72da114aa939c1f0"
+          },
+          {
+            "pdf_page": 77,
+            "png_sha256": "f694bfe9599c1cd82e34eb7ed638014c0446177fbf2db8a87a35d49dfc73ba9e"
+          },
+          {
+            "pdf_page": 80,
+            "png_sha256": "6f87e6c8df602a364a5f8a260c3fb79bdac815ac10248a630a01b516b162ffd6"
+          }
+        ],
+        "dryer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 13,
+            "png_sha256": "1134c05ee32be8be0dae1900e54636d897ccabe3faba1d66d87f74958cf20ee4"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "b5643192a4d0d992f2d50f7522b6ce66cf69fa22786e68c2f6a5558ea228d5ca"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "c2c68e4d93bf7fee28b160bc97370ec5e46ab23632943e1b72da114aa939c1f0"
+          },
+          {
+            "pdf_page": 77,
+            "png_sha256": "f694bfe9599c1cd82e34eb7ed638014c0446177fbf2db8a87a35d49dfc73ba9e"
+          },
+          {
+            "pdf_page": 80,
+            "png_sha256": "6f87e6c8df602a364a5f8a260c3fb79bdac815ac10248a630a01b516b162ffd6"
+          }
+        ]
+      },
+      "dryer_external_water_required": true,
+      "required_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "nominal_washer_cold_replacement_part_mm": 500,
+      "nominal_parts_are_not_hose_total_limits": true,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "official_whole_open_depth_mm": 1410,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525TTP6R",
+      "declared_components": {
+        "washer": "FA25TJPBR",
+        "dryer": "RA25TJFBR"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/product.html",
+        "sha256": "3a0416308fce41854c41d7ad409565792250cdccbf2a0ca0e95b8af20fbdbd3e",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FA25TJPBR",
+          "support_url": "https://www.lge.co.kr/support/product-FA25TJPBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FA25TJPBR",
+          "support_sha256": "056bdf75431a640c2b27052eaacb70a7d717b443d00b6082ab753cdc20ea43af",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+          "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FA25TJPBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RA25TJFBR",
+          "support_url": "https://www.lge.co.kr/support/product-RA25TJFBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RA25TJFBR",
+          "support_sha256": "0672b7cf96ab6b8968f5a707082d75092dbc48cc96d37ba5c98747250c161b09",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BrIMlZl9ueQb9jNt8xpShQ",
+          "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RA25TJFBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "review_method": "Exact PDF bytes and actual font-aware page indices; visually reviewed anatomy, locations, parts, hose and floor diagrams. Counterpart6-page rendered PNGs byte-identical within each role pair; full PDFs still have separate SHA/URLs.",
+      "primary_page_map": {
+        "location": 73,
+        "electrical": 74,
+        "parts": 75,
+        "hose": 77,
+        "water": 78,
+        "pressure": 78,
+        "floor": 80,
+        "anatomy": 13
+      },
+      "reviewed_page_hashes_by_role": {
+        "washer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 13,
+            "png_sha256": "1134c05ee32be8be0dae1900e54636d897ccabe3faba1d66d87f74958cf20ee4"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "b5643192a4d0d992f2d50f7522b6ce66cf69fa22786e68c2f6a5558ea228d5ca"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "c2c68e4d93bf7fee28b160bc97370ec5e46ab23632943e1b72da114aa939c1f0"
+          },
+          {
+            "pdf_page": 77,
+            "png_sha256": "f694bfe9599c1cd82e34eb7ed638014c0446177fbf2db8a87a35d49dfc73ba9e"
+          },
+          {
+            "pdf_page": 80,
+            "png_sha256": "6f87e6c8df602a364a5f8a260c3fb79bdac815ac10248a630a01b516b162ffd6"
+          }
+        ],
+        "dryer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 13,
+            "png_sha256": "1134c05ee32be8be0dae1900e54636d897ccabe3faba1d66d87f74958cf20ee4"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "b5643192a4d0d992f2d50f7522b6ce66cf69fa22786e68c2f6a5558ea228d5ca"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "c2c68e4d93bf7fee28b160bc97370ec5e46ab23632943e1b72da114aa939c1f0"
+          },
+          {
+            "pdf_page": 77,
+            "png_sha256": "f694bfe9599c1cd82e34eb7ed638014c0446177fbf2db8a87a35d49dfc73ba9e"
+          },
+          {
+            "pdf_page": 80,
+            "png_sha256": "6f87e6c8df602a364a5f8a260c3fb79bdac815ac10248a630a01b516b162ffd6"
+          }
+        ]
+      },
+      "dryer_external_water_required": true,
+      "required_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "nominal_washer_cold_replacement_part_mm": 500,
+      "nominal_parts_are_not_hose_total_limits": true,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "official_whole_open_depth_mm": 1410,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525UUP6R",
+      "declared_components": {
+        "washer": "FA25UJPHR",
+        "dryer": "RA25UJFHR"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/product.html",
+        "sha256": "8e00e968854dd91565ba3ac870c3bd9319828b06037342ec25e16fc1ca0fe681",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FA25UJPHR",
+          "support_url": "https://www.lge.co.kr/support/product-FA25UJPHR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FA25UJPHR",
+          "support_sha256": "3cef733e2e70fc75b4b1e401b8bc5ecc4f8f168dd089a17a310f544707d36ad9",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+          "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FA25UJPHR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RA25UJFHR",
+          "support_url": "https://www.lge.co.kr/support/product-RA25UJFHR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RA25UJFHR",
+          "support_sha256": "e6918d30bb6e2b189915237255ee36bb2811357d9cd4b86db9b3786bd7e407fb",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BrIMlZl9ueQb9jNt8xpShQ",
+          "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RA25UJFHR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "review_method": "Exact PDF bytes and actual font-aware page indices; visually reviewed anatomy, locations, parts, hose and floor diagrams. Counterpart6-page rendered PNGs byte-identical within each role pair; full PDFs still have separate SHA/URLs.",
+      "primary_page_map": {
+        "location": 73,
+        "electrical": 74,
+        "parts": 75,
+        "hose": 77,
+        "water": 78,
+        "pressure": 78,
+        "floor": 80,
+        "anatomy": 13
+      },
+      "reviewed_page_hashes_by_role": {
+        "washer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 13,
+            "png_sha256": "1134c05ee32be8be0dae1900e54636d897ccabe3faba1d66d87f74958cf20ee4"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "b5643192a4d0d992f2d50f7522b6ce66cf69fa22786e68c2f6a5558ea228d5ca"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "c2c68e4d93bf7fee28b160bc97370ec5e46ab23632943e1b72da114aa939c1f0"
+          },
+          {
+            "pdf_page": 77,
+            "png_sha256": "f694bfe9599c1cd82e34eb7ed638014c0446177fbf2db8a87a35d49dfc73ba9e"
+          },
+          {
+            "pdf_page": 80,
+            "png_sha256": "6f87e6c8df602a364a5f8a260c3fb79bdac815ac10248a630a01b516b162ffd6"
+          }
+        ],
+        "dryer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 13,
+            "png_sha256": "1134c05ee32be8be0dae1900e54636d897ccabe3faba1d66d87f74958cf20ee4"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "b5643192a4d0d992f2d50f7522b6ce66cf69fa22786e68c2f6a5558ea228d5ca"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "c2c68e4d93bf7fee28b160bc97370ec5e46ab23632943e1b72da114aa939c1f0"
+          },
+          {
+            "pdf_page": 77,
+            "png_sha256": "f694bfe9599c1cd82e34eb7ed638014c0446177fbf2db8a87a35d49dfc73ba9e"
+          },
+          {
+            "pdf_page": 80,
+            "png_sha256": "6f87e6c8df602a364a5f8a260c3fb79bdac815ac10248a630a01b516b162ffd6"
+          }
+        ]
+      },
+      "dryer_external_water_required": true,
+      "required_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "nominal_washer_cold_replacement_part_mm": 500,
+      "nominal_parts_are_not_hose_total_limits": true,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "official_whole_open_depth_mm": 1410,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525TAP6R",
+      "declared_components": {
+        "washer": "FA25TJPBR",
+        "dryer": "RA25AJFBR"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TAP6R.AKOR/product.html",
+        "sha256": "b1b8e737438b7f346e71d8b29545df0e0f5ab373a0560950cab3936556c6cfeb",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FA25TJPBR",
+          "support_url": "https://www.lge.co.kr/support/product-FA25TJPBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FA25TJPBR",
+          "support_sha256": "056bdf75431a640c2b27052eaacb70a7d717b443d00b6082ab753cdc20ea43af",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+          "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FA25TJPBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RA25AJFBR",
+          "support_url": "https://www.lge.co.kr/support/product-RA25AJFBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RA25AJFBR",
+          "support_sha256": "834634503cad7a5ce67d1690ce2b0756a0afbc905c55264fd9eddc4187de5919",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BrIMlZl9ueQb9jNt8xpShQ",
+          "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RA25AJFBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "review_method": "Exact PDF bytes and actual font-aware page indices; visually reviewed anatomy, locations, parts, hose and floor diagrams. Counterpart6-page rendered PNGs byte-identical within each role pair; full PDFs still have separate SHA/URLs.",
+      "primary_page_map": {
+        "location": 73,
+        "electrical": 74,
+        "parts": 75,
+        "hose": 77,
+        "water": 78,
+        "pressure": 78,
+        "floor": 80,
+        "anatomy": 13
+      },
+      "reviewed_page_hashes_by_role": {
+        "washer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 13,
+            "png_sha256": "1134c05ee32be8be0dae1900e54636d897ccabe3faba1d66d87f74958cf20ee4"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "b5643192a4d0d992f2d50f7522b6ce66cf69fa22786e68c2f6a5558ea228d5ca"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "c2c68e4d93bf7fee28b160bc97370ec5e46ab23632943e1b72da114aa939c1f0"
+          },
+          {
+            "pdf_page": 77,
+            "png_sha256": "f694bfe9599c1cd82e34eb7ed638014c0446177fbf2db8a87a35d49dfc73ba9e"
+          },
+          {
+            "pdf_page": 80,
+            "png_sha256": "6f87e6c8df602a364a5f8a260c3fb79bdac815ac10248a630a01b516b162ffd6"
+          }
+        ],
+        "dryer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 13,
+            "png_sha256": "1134c05ee32be8be0dae1900e54636d897ccabe3faba1d66d87f74958cf20ee4"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "b5643192a4d0d992f2d50f7522b6ce66cf69fa22786e68c2f6a5558ea228d5ca"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "c2c68e4d93bf7fee28b160bc97370ec5e46ab23632943e1b72da114aa939c1f0"
+          },
+          {
+            "pdf_page": 77,
+            "png_sha256": "f694bfe9599c1cd82e34eb7ed638014c0446177fbf2db8a87a35d49dfc73ba9e"
+          },
+          {
+            "pdf_page": 80,
+            "png_sha256": "6f87e6c8df602a364a5f8a260c3fb79bdac815ac10248a630a01b516b162ffd6"
+          }
+        ]
+      },
+      "dryer_external_water_required": true,
+      "required_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "nominal_washer_cold_replacement_part_mm": 500,
+      "nominal_parts_are_not_hose_total_limits": true,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "official_whole_open_depth_mm": 1410,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525EGP6R",
+      "declared_components": {
+        "washer": "FA25EJPBR",
+        "dryer": "RA25GJFBR"
+      },
+      "exact_main_sku_pdp": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525EGP6R.AKOR/product.html",
+        "sha256": "2dbc7420078aacd4faa59bbd75b79c7f61647e3ee5a792a32bc6a38411e8aad5",
+        "checked_at": "2026-12-07"
+      },
+      "manuals": {
+        "washer": {
+          "component": "FA25EJPBR",
+          "support_url": "https://www.lge.co.kr/support/product-FA25EJPBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FA25EJPBR",
+          "support_sha256": "15c1d487dc6cde5523d056113a69de45de6865a4a34abbdc6238124d79137215",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+          "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FA25EJPBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RA25GJFBR",
+          "support_url": "https://www.lge.co.kr/support/product-RA25GJFBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RA25GJFBR",
+          "support_sha256": "370b8f9342bcae7c45884b286c12e1eadeb69c7d97b7d79af0c618fe716617d0",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BrIMlZl9ueQb9jNt8xpShQ",
+          "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RA25GJFBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "review_method": "Exact PDF bytes and actual font-aware page indices; visually reviewed anatomy, locations, parts, hose and floor diagrams. Counterpart6-page rendered PNGs byte-identical within each role pair; full PDFs still have separate SHA/URLs.",
+      "primary_page_map": {
+        "location": 73,
+        "electrical": 74,
+        "parts": 75,
+        "hose": 77,
+        "water": 78,
+        "pressure": 78,
+        "floor": 80,
+        "anatomy": 13
+      },
+      "reviewed_page_hashes_by_role": {
+        "washer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 13,
+            "png_sha256": "1134c05ee32be8be0dae1900e54636d897ccabe3faba1d66d87f74958cf20ee4"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "b5643192a4d0d992f2d50f7522b6ce66cf69fa22786e68c2f6a5558ea228d5ca"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "c2c68e4d93bf7fee28b160bc97370ec5e46ab23632943e1b72da114aa939c1f0"
+          },
+          {
+            "pdf_page": 77,
+            "png_sha256": "f694bfe9599c1cd82e34eb7ed638014c0446177fbf2db8a87a35d49dfc73ba9e"
+          },
+          {
+            "pdf_page": 80,
+            "png_sha256": "6f87e6c8df602a364a5f8a260c3fb79bdac815ac10248a630a01b516b162ffd6"
+          }
+        ],
+        "dryer": [
+          {
+            "pdf_page": 4,
+            "png_sha256": "2ede0ba4a932d2fb0b599324cfdabb6c564a4e867be9545b922f765fd8631c0a"
+          },
+          {
+            "pdf_page": 13,
+            "png_sha256": "1134c05ee32be8be0dae1900e54636d897ccabe3faba1d66d87f74958cf20ee4"
+          },
+          {
+            "pdf_page": 73,
+            "png_sha256": "b5643192a4d0d992f2d50f7522b6ce66cf69fa22786e68c2f6a5558ea228d5ca"
+          },
+          {
+            "pdf_page": 75,
+            "png_sha256": "c2c68e4d93bf7fee28b160bc97370ec5e46ab23632943e1b72da114aa939c1f0"
+          },
+          {
+            "pdf_page": 77,
+            "png_sha256": "f694bfe9599c1cd82e34eb7ed638014c0446177fbf2db8a87a35d49dfc73ba9e"
+          },
+          {
+            "pdf_page": 80,
+            "png_sha256": "6f87e6c8df602a364a5f8a260c3fb79bdac815ac10248a630a01b516b162ffd6"
+          }
+        ]
+      },
+      "dryer_external_water_required": true,
+      "required_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "nominal_washer_cold_replacement_part_mm": 500,
+      "nominal_parts_are_not_hose_total_limits": true,
+      "rear_tap_clearance_mm": {
+        "rear": 200,
+        "left": 300,
+        "right": 50
+      },
+      "illustrated_left_tap_clearance_mm": {
+        "rear": 100,
+        "left": 150,
+        "right": 50
+      },
+      "right_tap_mirroring": null,
+      "installation_space_height_mm": 2000,
+      "official_whole_open_depth_mm": 1410,
+      "hose_total_limit_mm": null,
+      "official_power_connection_count": null,
+      "actual_hinge_and_sweep": null,
+      "physical_installation_approved": false
+    }
+  ],
+  "source_content_reuse_does_not_imply_physical_port_equivalence": true,
+  "field_installation_approved": false
+}

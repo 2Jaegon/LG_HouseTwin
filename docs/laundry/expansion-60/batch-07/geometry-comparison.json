@@ -1,0 +1,128 @@
+{
+  "group": "LD-RH10-600-660-r6",
+  "used_geometry_groups": 1,
+  "new_unique_geometry_groups": 1,
+  "new_from_scratch_exterior_families": 1,
+  "prior_native_families_reused": 0,
+  "color_cad_clones": 0,
+  "rows": [
+    {
+      "sku": "RH10VTA",
+      "full_sales_code": "RH10VTA.AKOR",
+      "dimensions_mm": {
+        "width": 600,
+        "height": 850,
+        "depth": 660
+      },
+      "official_standalone_open_depth_mm": 1115,
+      "control": "Mechanical flat dial / right LED, below-axis power/start; WTW silver bezel, VTA/WTA black bezel",
+      "front_door": "Circular black front/metal hairline; left hinge exact open05; actual pivot/reversal/max unverified",
+      "drum": "Three Y-braced perforated sectors, small blue-centre hub, curved lower lint filter",
+      "tank": "Upper left condensate tank; not steam supply",
+      "side": "Five pressed tracks each side; no F17 carry-grip inference",
+      "interface_evidence": "Exact manual33–36 reviewed separately per SKU; no exact lower washer/kit sales SKU confirmed",
+      "shared_geometry_scope": "Cosmetic compact group only, not mechanical/port equivalence",
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/gallery/01.jpg",
+          "sha256": "5eed7f2fe844a8b5afb129ca2ebf19a5ac4aebb45091093d4ff7d18f84dd79ee"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/gallery/03.jpg",
+          "sha256": "f0fcd43d42aeaf7e9b6754bfc43667d454c56a4d3f669a275d991e9d62e42ada"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/gallery/05.jpg",
+          "sha256": "d338cec8bb4ddf72fc9974573c7d80a06f28a01774a0acf176b724535d995dca"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/gallery/06.jpg",
+          "sha256": "8a7bde427cd3c2b780b00b72bd8661a4372d27ba6a20eb9ec863b9fb35e0b86f"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/gallery/09.jpg",
+          "sha256": "e988de3fe2b57141b8d819f7a7a202df160ed8e3e66e204d07258e267e203dd5"
+        }
+      ]
+    },
+    {
+      "sku": "RH10WTW",
+      "full_sales_code": "RH10WTW.AKOR",
+      "dimensions_mm": {
+        "width": 600,
+        "height": 850,
+        "depth": 660
+      },
+      "official_standalone_open_depth_mm": 1115,
+      "control": "Mechanical flat dial / right LED, below-axis power/start; WTW silver bezel, VTA/WTA black bezel",
+      "front_door": "Circular black front/metal hairline; left hinge exact open05; actual pivot/reversal/max unverified",
+      "drum": "Three Y-braced perforated sectors, small blue-centre hub, curved lower lint filter",
+      "tank": "Upper left condensate tank; not steam supply",
+      "side": "Five pressed tracks each side; no F17 carry-grip inference",
+      "interface_evidence": "Exact manual33–36 reviewed separately per SKU; no exact lower washer/kit sales SKU confirmed",
+      "shared_geometry_scope": "Cosmetic compact group only, not mechanical/port equivalence",
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/gallery/01.jpg",
+          "sha256": "ade8711a5901eea16b0f2b35d2a8df1b47094d636a03df6b9e44b2f43fd79a71"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/gallery/03.jpg",
+          "sha256": "d94655edd9fa7077ba577736385527fd0fd0ef701bb9a7772d450f8759de4614"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/gallery/05.jpg",
+          "sha256": "d820fda62394d0f362d2b1c7c61614dc61b5a59eb54ff7c971b4fecfb051c600"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/gallery/06.jpg",
+          "sha256": "e2b03c4253906d904b0e11270268d19e665a0543366c53a67955718948ffc93e"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/gallery/09.jpg",
+          "sha256": "784450e38e84b5bea4f6dcc028f6dcf4e972e99424e6aee8e3161bc9520bc55f"
+        }
+      ]
+    },
+    {
+      "sku": "RH10WTA",
+      "full_sales_code": "RH10WTA.AKOR",
+      "dimensions_mm": {
+        "width": 600,
+        "height": 850,
+        "depth": 660
+      },
+      "official_standalone_open_depth_mm": 1115,
+      "control": "Mechanical flat dial / right LED, below-axis power/start; WTW silver bezel, VTA/WTA black bezel",
+      "front_door": "Circular black front/metal hairline; left hinge exact open05; actual pivot/reversal/max unverified",
+      "drum": "Three Y-braced perforated sectors, small blue-centre hub, curved lower lint filter",
+      "tank": "Upper left condensate tank; not steam supply",
+      "side": "Five pressed tracks each side; no F17 carry-grip inference",
+      "interface_evidence": "Exact manual33–36 reviewed separately per SKU; no exact lower washer/kit sales SKU confirmed",
+      "shared_geometry_scope": "Cosmetic compact group only, not mechanical/port equivalence",
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/gallery/01.jpg",
+          "sha256": "1fe475382904a087436d166099c3be7429bceb087d32519e27b5aa4c5785e0a2"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/gallery/03.jpg",
+          "sha256": "cfe32769f219a8fa3d250783ad0457eb7bf04b3f0d2d6e07c80326766ad3b060"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/gallery/05.jpg",
+          "sha256": "affe887862e85cc1539bc79319ac1dd103fe63f9837db4592beae8ba9f195d38"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/gallery/06.jpg",
+          "sha256": "4e58096113cb1dd4f163359db63caebcc6f8988da14c37a1bc2128f6373f4dc4"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/gallery/09.jpg",
+          "sha256": "b1e6885a046a82f31be71a471102e668030b1244888e907996cd15f610b961ab"
+        }
+      ]
+    }
+  ],
+  "physical_installation_interface_equivalence_approved": false
+}

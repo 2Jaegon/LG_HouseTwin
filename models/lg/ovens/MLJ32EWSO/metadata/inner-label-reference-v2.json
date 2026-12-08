@@ -1,0 +1,21 @@
+{
+  "sku": "MLJ32EWSO",
+  "source": {
+    "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560841/gallery/medium07.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560841/gallery/medium07.jpg",
+    "file": "models/lg/ovens/MLJ32EWSO/references/gallery/07.jpg",
+    "sha256": "7ea2e503b1439fd6230bf2c7747e5d562f670f543264cf0a69cb6531dfb12ca6",
+    "bytes": 43950,
+    "checked_at": "2026-12-03",
+    "alt": ""
+  },
+  "crop_fraction": [
+    0.108,
+    0.229,
+    0.892,
+    0.282
+  ],
+  "derived_file": "models/lg/ovens/MLJ32EWSO/source/inner-apron-label.jpg",
+  "sha256": "fe3bd73fc7cd3bc5147add9b62bb2f6931a5318c5458321db677464a820e9975",
+  "use": "visible exact-SKU inner instruction label; no mechanism measurements inferred"
+}

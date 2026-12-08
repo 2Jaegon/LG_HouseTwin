@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "delivered_applier_executed": true,
+  "web_zip_sha256": "490ae795a94c9759843c62490a90cad9d67d930bc8910fcfd02e2840a9d09097",
+  "prior_baseline": "independent R5 payload5309db3 plus frozen R6 batches01/02/03/04/05/06/07 ZIPs",
+  "new_skus": [
+    "W2421EEAMR"
+  ],
+  "new_glb_hashes_matched": 3,
+  "actual_delivered_boundary_unknown_tests_passed": 14,
+  "prior_glb_bytes_preserved": 108,
+  "existing_index_keys": 57,
+  "all_existing_catalog_keys_preserved": true,
+  "missing_prerequisites_rejected_without_mutation": true,
+  "rollback_restored": true,
+  "actual_browser_validation_is_separate": "editor/results.json",
+  "original_app_or_projects_changed": false
+}

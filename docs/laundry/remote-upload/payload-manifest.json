@@ -1,0 +1,2897 @@
+{
+  "source_commit": "019303a3937839e534215ce7c4ac4facb59af26b",
+  "target": "https://github.com/2Jaegon/LG_HouseTwin",
+  "target_branch": "jiyeonson",
+  "base_remote_commit": "4d9674378238b3c756bd0044b2febe7333e5a659",
+  "copied_files": {
+    "docs/laundry/NEXT.md": {
+      "sha256": "7f908623b6d11b9d7c99f81972e43f2f71ccc6d9dbafde40f4d921579f0ff76a",
+      "bytes": 3780,
+      "source_git_blob": "21000aa43034ddfaf09b9038d3f5976de000c562",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/README-KO.md": {
+      "sha256": "8411f6a2a63d57ecc3bc8207317c151d80829ea582bfb5c4bc7da826a1c25655",
+      "bytes": 9957,
+      "source_git_blob": "9553912b2d1395d4ae40b9b8047dc9e52cbfab4e",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/README-commerce-R3.md": {
+      "sha256": "d28857193a2ea99fc77070a77da92cc1397f3302e13d2c6f7175d427d357950c",
+      "bytes": 7793,
+      "source_git_blob": "30eda217a60abc0b31a4e7b351a2a8debbf45269",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/appearance-r2-assessments.json": {
+      "sha256": "727f30d8caad7e199355d670808907d8fb63fb30512764941a55f974bcc5c3b3",
+      "bytes": 50102,
+      "source_git_blob": "15ce50393a7cda273f6978c0b2ae91a0376707dd",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/appearance-r2-installation-freeze.json": {
+      "sha256": "c219d0b7ed1424efc4f7f013e88f652187105832beb12ff6017ce1d487ae5f07",
+      "bytes": 888,
+      "source_git_blob": "b2a9ac10ce10e7aa78d669086302b7c0894fe3da",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/appearance-r2-report.md": {
+      "sha256": "3d67d678a5b6e349d7341e3e264488ff77c6d57455f54eeddcd668858d6b32e6",
+      "bytes": 7458,
+      "source_git_blob": "e79ed0373efa9f72cb27b1874ba0532159bde0f8",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/baseline-inspection.json": {
+      "sha256": "4bd58cfd1d71c3e058aabf58d7627fbb400a5bfd48a7dca127083028dae6c2d5",
+      "bytes": 65107,
+      "source_git_blob": "c2371bcd5f5213e25d2fb4177f3332d0fa4ce5ac",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/blend-glb-verification.json": {
+      "sha256": "4c97d72873c41f072a3e3732d2255b8fa3a8975187c956d1e80b03ae62661dd0",
+      "bytes": 1785,
+      "source_git_blob": "6257bc63ebd2858aad9c51f78d4e745ab888e2f4",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/blend-packing.json": {
+      "sha256": "814803f9e9be543b7dde1c055d3255524d705ef5f5130d81c408508d6507491a",
+      "bytes": 993,
+      "source_git_blob": "431c1a36acd8298054a28235cedfacffa94b4ef0",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/candidates.json": {
+      "sha256": "6985e532c9f17243fad5c5a719e0640404474f0b996d1ab876b35e2ef3661c84",
+      "bytes": 43668,
+      "source_git_blob": "a9f8450c3bc54f5ae1908d0bc36341b0389a9d3f",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/commerce-asset-verification.json": {
+      "sha256": "5fccfa2759b8946d41292bedc5292f161f9a97cdb1bc48da12aaf9a52b3ad25c",
+      "bytes": 3193,
+      "source_git_blob": "f1b20e2b163e0b03685000e08cc48ad51624bd6d",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/commerce-lineage.json": {
+      "sha256": "2fec05c1d20d0e4165b64b5d09a0dcc42d50f50860ca6dfa4e5c0764edf8f2f6",
+      "bytes": 1417,
+      "source_git_blob": "094aad51110bedf86e784ca1432271ee959e190b",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/commerce-progress.json": {
+      "sha256": "ae019994455260f9544c18e41daef65612f6256286842ffae37a4c24cfd69cfb",
+      "bytes": 2202,
+      "source_git_blob": "25bb38f6d65a03f7a588d23a5751ab4dd601aa67",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/commerce-sales-verification.json": {
+      "sha256": "b022213dfd0b5acc91428553d74eecf92511e5e9a7c9958ab935cf8fcf8909fb",
+      "bytes": 25584,
+      "source_git_blob": "31aab01debb5a87e1ac2b39222c07f8e72a0d931",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/delivery-summary.json": {
+      "sha256": "fb84aa8555f078482b339797de9b530e1c67ebe2b121ca5ff1978cd0316927b4",
+      "bytes": 3687,
+      "source_git_blob": "3d9dc67f4986cd80b7cef78c936c627e8d76df2f",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/FX25EAR-comparison.jpg": {
+      "sha256": "f8df8095a8fe91bd45f088bf05dee59eb96c1a0f1ba251e28f6be3ab34e50bf1",
+      "bytes": 191033,
+      "source_git_blob": "1483fe9f29cc9fc1ffe225985c8081b14a41f68a",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/FX25GAR-comparison.jpg": {
+      "sha256": "d3f706d648040ddf8932cc41ecaf8851b3401407269c5ea54f5489796c1e2ec6",
+      "bytes": 189787,
+      "source_git_blob": "aa7b106a9fb3d17e43fe0d8b583bfaeaa9679de5",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/NEXT.md": {
+      "sha256": "7a5efdca8c855aae96274a7aadf04c2de17e6afb511c1a43384fdb43ee8c7c02",
+      "bytes": 1967,
+      "source_git_blob": "c0e255df36e3cac3d9b3114b169f406cb3ae45f5",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/RD20ENER-comparison.jpg": {
+      "sha256": "6c4cd969fc518e59ea7bbb53dcfc546260fd8729ac00ea9dba36bd71d1f3065b",
+      "bytes": 201578,
+      "source_git_blob": "97aa03f30a26e477bebc47af4f9cb422c6f72982",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/README-KO.md": {
+      "sha256": "046b4083f3bd2bf884ec5360a849e7918875a4127f136dade0b519ad38ceae16",
+      "bytes": 7481,
+      "source_git_blob": "81b4c69cb30b6c94fe6df759fa30ad6add3fa3f9",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/blend-glb-verification.json": {
+      "sha256": "90a42a958349c3289300562b20fe9eb2accaf5ed6d7933074dfabd1f83a5045e",
+      "bytes": 1785,
+      "source_git_blob": "975f0ad1a4afd8ade4159bc54525c60c7c864898",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/delivery-summary.json": {
+      "sha256": "9815eae34526be1c41cef48d8d225d65a93b96c690e1cf55c14da0742e7ab053",
+      "bytes": 2185,
+      "source_git_blob": "0e8d9a282c8647fe09ea40d20cf7994d30af8d05",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/installation-freeze.json": {
+      "sha256": "e1b06fdd13c7659612d9059020388999a2782886016606bbd0c8e60b8fa6559f",
+      "bytes": 810,
+      "source_git_blob": "9c2f59474caadb3d3650c2fc89abf1265917f088",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/installation-functions.json": {
+      "sha256": "90e8438ad942e997d9ca65504d24c01028672ce5cfa6a7cb29511a7ef95bd124",
+      "bytes": 262,
+      "source_git_blob": "c5eb422d745b069fc76923cfe46c7d96e54d1866",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/native-verification.json": {
+      "sha256": "23b7ff508a0e894687d5900d84cc2541d8876e9c6ccf523171440cae209f0ff2",
+      "bytes": 1009,
+      "source_git_blob": "ef7ead6bc80720c1f0c0cf1b24325732b30fe3e6",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/official-fields-freeze.json": {
+      "sha256": "663b6e6bca8fba7b9c503f301d1032071aa9a4fd8face8699d5cc94b106ca02a",
+      "bytes": 373,
+      "source_git_blob": "2196b081a5641b3a5ef90a4c439c8ee29a888300",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/packages.json": {
+      "sha256": "5a77f6326e145747dc54188b669a059fda59957a9cf3e7f7f0dcbb3f48eb2ebd",
+      "bytes": 738,
+      "source_git_blob": "6df69e452a552953911012580c56301a72ce854d",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/progress.json": {
+      "sha256": "2abf0fd385aa347c14480f1ff5c5307fc4649f56d82cdbf090373874b0f04776",
+      "bytes": 1304,
+      "source_git_blob": "ee78043061eb67bfb396ccf070044e324003649f",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/visual-review.json": {
+      "sha256": "18a46308dd5154f1deda187aa9c0262f559217dbcf9f56eba09bf03c3679540a",
+      "bytes": 44958,
+      "source_git_blob": "724fe60a489e0c2c285f03c0ff5f95a564a19933",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/web-qa/extended-results.json": {
+      "sha256": "cd0d63fb3dcf7462e2af50b62a894b308519e6ef1acec8c7bf6dcab0739faddc",
+      "bytes": 1314,
+      "source_git_blob": "98f5c82a78dd96e51a7f98c84baf9c78a8874dd9",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/web-qa/primary-height-failure.png": {
+      "sha256": "34d34e3ed952d7d5536ad9fb8919cdf42a371a3891951a417bdde9f91243becb",
+      "bytes": 774220,
+      "source_git_blob": "bf82b67bfbd838ac52ea5d91930ff049b8478977",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/web-qa/primary-parallel.png": {
+      "sha256": "5f7295f18166e41f6a2aa23703d3921af4350f6125cc637aa473d35595f3544e",
+      "bytes": 663779,
+      "source_git_blob": "b2c61598abbc8ae6c0176f7c97afd3b44eba616f",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/web-qa/primary-restored.png": {
+      "sha256": "214d6914a8b02ecbaef24758bbb621ef45259535747acf7ce48d99ecb04aa3f5",
+      "bytes": 773454,
+      "source_git_blob": "08a30c55bcdf2c571c91eb943d5e6ef553b84f0b",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/web-qa/primary-results.json": {
+      "sha256": "3fc2fc3835d330961cd67c68edc05c4ff80741bd543b486864edca204b216a05",
+      "bytes": 53109,
+      "source_git_blob": "78495fb82d9dad2741ae98bdb70f789267b119c2",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/web-qa/primary-stacked-closed.png": {
+      "sha256": "a01eadc5e60c05c0377f5c5ee00348c30be67bbeb852332855caa9452820076a",
+      "bytes": 701374,
+      "source_git_blob": "9fb486434d50a84c24a82a27f43a83cd21b1b63b",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/web-qa/primary-stacked-independent.png": {
+      "sha256": "1d9807c23524cd9216b1d629eaf42815ea2b42ca076d5a13da339df3ce5f3692",
+      "bytes": 778615,
+      "source_git_blob": "738f15daeb4c8e382491b2bc2daeb4b76bb0c1d6",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/web-qa/primary-stacked-mid.png": {
+      "sha256": "e82f4c315dc57fd0590d25f36cc310e6552416b4b4770a4a5015eb34b74cc38c",
+      "bytes": 746830,
+      "source_git_blob": "12e7872f059c71a3931b0898e3e94c1282a5a872",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/web-qa/primary-standalone.png": {
+      "sha256": "dde87eb2289c039ce35c8ce210c870e070f90d07c0b082c07dd500a6fdad9d66",
+      "bytes": 692062,
+      "source_git_blob": "dae2cce806f05fb87f6f6e21d78705ec9c6f246d",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r1/web-qa/variant-WMKITE.png": {
+      "sha256": "90b5c77fd6f92cd22396c9f076686a7f1ee8c692e515743db93e182ac3e13b94",
+      "bytes": 738772,
+      "source_git_blob": "c9157e474f4a63c584b4359e022e83a70cc5e4b6",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r2/NEXT.md": {
+      "sha256": "6b23fab2d44fb1768565e581a7a6bbb7852238371e18b6d5dd00d02c4f37bfca",
+      "bytes": 2195,
+      "source_git_blob": "8b14328e348c339e8c025dcb0b9020086d6fde5d",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r2/README-KO.md": {
+      "sha256": "f24c7878160c9d2093eca4ea4b6aa1646141c9741aa5ce280b7e415379fa3489",
+      "bytes": 9738,
+      "source_git_blob": "e835d06289b6834d8fa701beb71c67863acc0c56",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r2/delivery-summary.json": {
+      "sha256": "05a058ecf95ff4f175c0e086c1aef7118d6a34c6a8238de7adb71a1f2e15d28b",
+      "bytes": 3174,
+      "source_git_blob": "3e9cd888180e1866212f227b2123a6d22f4861e1",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r2/packages.json": {
+      "sha256": "d83fb60ebef84ab3439e663a55d40a5e46a6221ee39a1a37bd3cf3a5d86e0837",
+      "bytes": 732,
+      "source_git_blob": "2c4673cb4a3533dca33e10f6ca7e059d1b46627b",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r2/progress.json": {
+      "sha256": "3531714621f71059ac3b0c93f16b7fea31f481622d13748813fed18a2209f1b7",
+      "bytes": 1817,
+      "source_git_blob": "8bfebe073b7d8d2ac38885695ac6cd142f5b83e3",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r3/NEXT.md": {
+      "sha256": "5065e97c06a4f10f53c31438d5194a92cc80f1f6182bdf4cdda32df0ac6a5c7a",
+      "bytes": 2759,
+      "source_git_blob": "c4c33e15601b60af33b5c0f79453c94085a28e28",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r3/delivery-summary.json": {
+      "sha256": "3e812737dcf067069ca3edd8b7bd0b98f79135fb6dbce99f30116593b953ee7d",
+      "bytes": 4642,
+      "source_git_blob": "c3167b9661a1fdd7ef19a23aaa7104dd757ce86f",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r3/progress.json": {
+      "sha256": "111f01780ece0104e7f7d6bd89225479121206d6241449a32a8bf96d0c6ad214",
+      "bytes": 2131,
+      "source_git_blob": "25bb38f6d65a03f7a588d23a5751ab4dd601aa67",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r4/NEXT.md": {
+      "sha256": "445d4a4752ad329bb6b7eeb8d4ae2c1e8cc97fd258e6d6d45407157d57690b4b",
+      "bytes": 2866,
+      "source_git_blob": "6e282b59120a11d072fd8034cf375aa06eeb642f",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r4/delivery-summary.json": {
+      "sha256": "1bb1dac6d60a3e11cc2d07aeb2324ceec7da6675b7e8673b66fc4900b864c64b",
+      "bytes": 3409,
+      "source_git_blob": "cad40421fef2fccf53c83022e9f92660ec5016b0",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/history/r4/progress.json": {
+      "sha256": "cd21e8658f6acef1b6760068b394d27c5a177d28ba158aaf795a45228ee96eaf",
+      "bytes": 3016,
+      "source_git_blob": "333001a5643799d8833d25019dfae72084bdfc15",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/installation-r4/README-KO.md": {
+      "sha256": "0eb3584ccbd80caa8fbfe67217d0bcc3636483dbb21194d3eb2b504a7ad12ed6",
+      "bytes": 10424,
+      "source_git_blob": "7668017956add09e6020b3db27c4058f9ffd2a14",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/installation-r4/code-tests.txt": {
+      "sha256": "69aec24bf33ba454317c01f248208bb2477de33926adb1925d78346f591dca0e",
+      "bytes": 7633,
+      "source_git_blob": "5394fce0f4f1d975f01cba8867e874ad96d0bf42",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/installation-r4/packages.json": {
+      "sha256": "2816e63b097772bf75401c4efd975e435f2e8c87dcc9615056bce2259fd1b595",
+      "bytes": 692,
+      "source_git_blob": "d84917ce5f2444a189cb0a18a9d0ea1cae626b83",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/installation-r4/preservation-baseline.json": {
+      "sha256": "194d172ac02d100dde388968d17f786f3dbda5ac06910c9ce077ad33c0fda34d",
+      "bytes": 2922,
+      "source_git_blob": "cea9cd57010a5bf6a9608a7cd3a180ce0a3ba53b",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/installation-r4/preservation-verification.json": {
+      "sha256": "d37126f0abcaa88eb34df890f213918874a6db7babd932fb7575aa8193f19aa8",
+      "bytes": 2568,
+      "source_git_blob": "0e7a188601b590d69cb03b3dae1428b1e1739677",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/installation-r4/progress.json": {
+      "sha256": "7c953367a953643c33ace728b83068ca6c2127d627f10dcbd30e6575f3b0fe13",
+      "bytes": 3113,
+      "source_git_blob": "333001a5643799d8833d25019dfae72084bdfc15",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/installation-r4/regression.json": {
+      "sha256": "53cb500bf883ac1104fada40c1a5eb2e2ad6dbfedb38b8e4af0a2dec0a8999db",
+      "bytes": 1290,
+      "source_git_blob": "195b98579a61535be7c2022cf90d7a0c2e040860",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/installation-r4/source-review.json": {
+      "sha256": "c96bd20ab6566a37964f93603fd732d8b2eef13ae306b6203c94bac995274e02",
+      "bytes": 27793,
+      "source_git_blob": "71ce1e86648983111047cd636ca8727b20a2faf2",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/installation-r4/web-qa/four-statuses-and-evidence.png": {
+      "sha256": "7d074298a09e5e9746c03ee95b7382da8fa107ea806a775fea1eab7c7952a7aa",
+      "bytes": 826988,
+      "source_git_blob": "97045fa7c90c3608000fa05134c6eb26bbd6c801",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/installation-r4/web-qa/move-invalidates-survey.png": {
+      "sha256": "32ef6267dbd7bc4cd8f5c71ea5ce1a07ca297ce484515a60e59253deecf49d68",
+      "bytes": 804234,
+      "source_git_blob": "0365e8bd87c1d065d916b76b2591f5667fc4a6f9",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/installation-r4/web-qa/results.json": {
+      "sha256": "a10758eb14ea71972917267dd1f35c8d470f3837e02a6187fbdd8fe67956521e",
+      "bytes": 272007,
+      "source_git_blob": "75282bd94a5a5c689fe85bd1a6c87cc74eedd333",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/installation-r4/zip-verification.json": {
+      "sha256": "67c1b36b8a68b8688f5c50899a2def175d54c219fc91ffb350556a10b1d89386",
+      "bytes": 417,
+      "source_git_blob": "43e916643d5c899dabd17f83a1cda396be86e6f8",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/lineage.json": {
+      "sha256": "2ba51875ba3a5e984fc27fbf04387e6eff7322c0f0525b3826c81c73c1877524",
+      "bytes": 2015,
+      "source_git_blob": "9e5fd700b95489654c4e15952eded9129813c0f6",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/manual-review.json": {
+      "sha256": "485015e173b3573f9e29ec7faf21f38c3adad786fa1ab7281bc0c42b92873951",
+      "bytes": 668,
+      "source_git_blob": "42091c8efc490d99bd1e60a9bda6d29ad545ffc9",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/native-verification-commerce.json": {
+      "sha256": "5a23ca61528e2abebd61096247222e013385f99c5720754c7a1d14e355f46108",
+      "bytes": 1202,
+      "source_git_blob": "56e4e37d0a553d6769b7cbc23f1773fddf742544",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/native-verification.json": {
+      "sha256": "42bf462278293f4f84cf2953259bc3c10ec1e28dbba22edbb71f8d8be1db26d5",
+      "bytes": 1009,
+      "source_git_blob": "09989c4b15ec5141056bc1565c1f52d18d03cc40",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/packages-commerce.json": {
+      "sha256": "043ef2f7ceb47aaa1fd3377653a371c61c2e83491ab275a4b3292d1d9694b47d",
+      "bytes": 916,
+      "source_git_blob": "b40140c7a5dd5342fba5cce779f4252f6da03075",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/packages.json": {
+      "sha256": "33114d0ceb9273adf933ab0bdd1ac92baa0ac9f6039c8adc76657d993fbe7cc8",
+      "bytes": 750,
+      "source_git_blob": "2c4673cb4a3533dca33e10f6ca7e059d1b46627b",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/portable-verification.json": {
+      "sha256": "7750372cec98b29e44eb6afc6e1c9fde766109bace446614d739da3131150edd",
+      "bytes": 202,
+      "source_git_blob": "c44350049dd9123cebbbb8f4112e495031e7d6ea",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/preservation-after.json": {
+      "sha256": "e7512f43fd160d5cacb66c29ee4a9fd7b866c1e340088169008ea2c14a07c6d5",
+      "bytes": 3203,
+      "source_git_blob": "9529e7e73244a8456b600d84fc3d83f15da8478c",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/preservation-before.json": {
+      "sha256": "637e3253ae18f883ee2651629cb24b738949f6bf38485b9ea433eaf337c39eae",
+      "bytes": 1057,
+      "source_git_blob": "1ac86979d425048f622b57d8fa7ff1478d6bc3ff",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/progress.json": {
+      "sha256": "4d60c4f599422b62facbac22a1618751d275d3b22a9e74a55f8bf273e2f78481",
+      "bytes": 3415,
+      "source_git_blob": "595a11891aea00baeee84b6383f2ad68e8e29d11",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/ranking-observations.json": {
+      "sha256": "7c5425bcf613a458696aff125f6d20a415f0a52acf04b0ce8994a7983a6ae2c9",
+      "bytes": 45132,
+      "source_git_blob": "06a34d022e708c745dd7fec38e1258b72ad347eb",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/regression-commerce.json": {
+      "sha256": "adc77b578d40b72e0a6230f443df5a48df2bfd972c515c0c277c20f4e68d3da9",
+      "bytes": 652,
+      "source_git_blob": "ab5d4dce01766f0c9db6793139a92ffcc54e2004",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/rule-display-fixtures.json": {
+      "sha256": "53d4586b4a7178f8cb6c55666df9f9f0680397e06f7b32aae632acf4e4b7e21c",
+      "bytes": 3213,
+      "source_git_blob": "50d4992c05c4ef6206aabe8cc3d9344086471022",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/README-KO.md": {
+      "sha256": "b52f0d1b67a8150b121eaee4dfc87047e3588074d951559861f4479d834ba7bb",
+      "bytes": 6021,
+      "source_git_blob": "bf22c3c994a20b7dda08f11a942eff9fc98537b1",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/card-fixtures.json": {
+      "sha256": "e8cbdc3093a158cfc07ac546202f12debfc6320d453a6236dcd4477030239096",
+      "bytes": 1783,
+      "source_git_blob": "e2f73f091e15e4f65f16d0558dcefe4edc9aa7ec",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/code-tests.txt": {
+      "sha256": "037b13cd65a8735c7f50a54fbe74689e8e90ba3d3122b5137ce809bd5537933d",
+      "bytes": 8887,
+      "source_git_blob": "3d64c813a26700be141bf3af1a058dcb50066718",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/packages.json": {
+      "sha256": "457f357beb938a9946e73b4b360fd48992534b0462a0d7955eee1249ffa7a832",
+      "bytes": 596,
+      "source_git_blob": "b1289d604f24bc959385871f21090d819f9076d6",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/preservation.json": {
+      "sha256": "69f016de1826d2d350d58c460877dc78ae6fc55e425bf6c81293ac2cb4a65f1e",
+      "bytes": 2258,
+      "source_git_blob": "ae9aa47e4317b7ba419b7f2d9fe3f65de9525302",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/progress.json": {
+      "sha256": "4d60c4f599422b62facbac22a1618751d275d3b22a9e74a55f8bf273e2f78481",
+      "bytes": 3415,
+      "source_git_blob": "595a11891aea00baeee84b6383f2ad68e8e29d11",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/regression.json": {
+      "sha256": "e2bbd254553d7999fa4172fd2d3a253178ff2b4a6eea595eeb6bcb4701e86ce6",
+      "bytes": 720,
+      "source_git_blob": "9e2d78efdb8eed0dc20a67330b4d1a8c4ae2314c",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/web-qa/compatible-pair-insufficient-site-height.png": {
+      "sha256": "83291f54b3e14e3479360f4ea4cdedd9bd6d3ef305b8882528f9dfa9b82c1de6",
+      "bytes": 883729,
+      "source_git_blob": "38b153c613f6fde60609a0077b41bfb98f4667ec",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/web-qa/confirmed-stack-and-site-pending.png": {
+      "sha256": "11ef97b66e5f36a69245ea25a97ff5f328ceb036eb41654372ab4ecb2e6f6117",
+      "bytes": 840152,
+      "source_git_blob": "aa28d0dc372bafd85ba309c79244c333d6026895",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/web-qa/results.json": {
+      "sha256": "514194ffad025c4a8f1ba72c7c100292c1fb6f11896ada9ac91f799972321c4c",
+      "bytes": 2545,
+      "source_git_blob": "a8ce42653906f2e287deee9cf43e931e5f12cf96",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/web-qa/same-dryer-other-washer-kit.png": {
+      "sha256": "c94d8d47ccaecf8eef82d99003319515d2506736c99d628668438cad715b085f",
+      "bytes": 875583,
+      "source_git_blob": "537b348e39fa567a2a85b77e4aa4371dcd850800",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/web-qa/unknown-pair-blocked.png": {
+      "sha256": "1e3876613a57d17f8c1e9ac871da1e428ba7741e2ae44970c8b6dc1ea2cea8e9",
+      "bytes": 844492,
+      "source_git_blob": "ecabd7046ab360add098b8d811cf40b21a5fe26b",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/stacking-r5/zip-verification.json": {
+      "sha256": "5e30fd9cb0cbe972c17535346c3fac092f72af750cdc382e49ec617e150510ec",
+      "bytes": 441,
+      "source_git_blob": "136fec66694184b71c656c470dd6078facbcfc03",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/visual-review.json": {
+      "sha256": "ea10b76dc794a13469d4a35f9309f9bfbca9bed0868e968b79506cb0533f984c",
+      "bytes": 82864,
+      "source_git_blob": "42c1092a9d5ad4722e9ca3daccc9c7f04635f766",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/visual/FX25EAR-comparison.jpg": {
+      "sha256": "3f8d75a531ad766d52b9be39980094bf3ea146533dc3147f5a8fe9505659a562",
+      "bytes": 241374,
+      "source_git_blob": "2b057bf85d9055f290313225621e3f5ed90d8238",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/visual/FX25EAR-details.jpg": {
+      "sha256": "1751429dba9f91060921e782185094297a76d58990cb1b658a9935604f1ae829",
+      "bytes": 194418,
+      "source_git_blob": "2202f57fd9d77ecc73bbb7ea084dcf61e4d9567c",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/visual/FX25GAR-comparison.jpg": {
+      "sha256": "43c1efc4b7a87818da40ad4ea9153934f56ffa5fbab89a113f88d550ae100f60",
+      "bytes": 240810,
+      "source_git_blob": "5b9482908e3caa7af595bc073c0981a6e8edfb7b",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/visual/FX25GAR-details.jpg": {
+      "sha256": "78e9573c606f1d8966f12a0e98adb7b3d3d5fe079f7dd4cc85ab7e674f5ff672",
+      "bytes": 199847,
+      "source_git_blob": "a4bcda9b29b35ce602cb8df4e1dbeef2493f7f5d",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/visual/RD20ENER-comparison.jpg": {
+      "sha256": "e513cf9da5a70f216d826b0e9ad7ec9b8a7f11d3b99da6a984111e62a31be4d8",
+      "bytes": 245165,
+      "source_git_blob": "350e1ee2bf07a18d1484c6f4ce6cb877c43205f8",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/visual/RD20ENER-details.jpg": {
+      "sha256": "c79399aa2281fd3990dc7b7c7deec17d2db3b5680b2ba8952c24959b62639d1d",
+      "bytes": 199740,
+      "source_git_blob": "e9f264a8d1648d753dab3ecdda3d00880668251a",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/FX25EAR-r2-closed-editor.png": {
+      "sha256": "ad0df5d3e039bb8b095502c60d49d7dbcab0aece5c29b3f4fd6139543380b20d",
+      "bytes": 680719,
+      "source_git_blob": "ddc488828f1d992cea89c71482e782e85bf7df39",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/FX25EAR-r2-open-editor.png": {
+      "sha256": "1ba51f8bd3bfacc2015556406251748b5b295d613abee4cbe80862357bb47302",
+      "bytes": 669431,
+      "source_git_blob": "7c6a03ddee6a5d05b00525869f74b260e51b161e",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/FX25GAR-r2-closed-editor.png": {
+      "sha256": "ca6488f4f9d22e6bf65dc20bc25f862816e934af5b0e7f2ca691e187b50014a6",
+      "bytes": 623124,
+      "source_git_blob": "1e13b67cf3683837491c78740d392f001b80afb7",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/FX25GAR-r2-open-editor.png": {
+      "sha256": "5ff58983be29f75bd1f6d0c05c070ab39e15ebd02f8ce2f2912e101a94bd81cc",
+      "bytes": 668481,
+      "source_git_blob": "fe6c2af9ae544869840e8e010810d0986f63ea84",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/RD20ENER-r2-closed-editor.png": {
+      "sha256": "b619a40ed86c54b303e2571d77440b5bfdef80e19e5c4eb9330418c5bb7b6bd3",
+      "bytes": 671086,
+      "source_git_blob": "543c88780a207f1ed576918d47fe5c1bf61393b2",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/RD20ENER-r2-open-editor.png": {
+      "sha256": "cfc49a93f0555f3cce395cdda70671296236f26afb8ea1bb94cb82946f1f7a26",
+      "bytes": 674826,
+      "source_git_blob": "4f2778716a0f410b93617470453db8615be6b69c",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/appearance-r2-editor-results.json": {
+      "sha256": "20b489e275dd2b3479db6a0968accb1de468fb2354e60f7e3a61619c95532d99",
+      "bytes": 14243,
+      "source_git_blob": "5ee0572a51bb615c58bfc54079188b88e0cb86e0",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/commerce-KG-restored.png": {
+      "sha256": "e6884361e61a7782c2a5c03d99f8a28c8bcfbe2ccd0360c9530565f499169438",
+      "bytes": 879148,
+      "source_git_blob": "14929d84ba16ef155330c7b5f04833523e3ad4e0",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/commerce-KG-set-only-installation-pending.png": {
+      "sha256": "d6e3e1f91f4fe49abc7b48fbab44d13afa00d4ce1454097b32413ceb346c29ae",
+      "bytes": 824384,
+      "source_git_blob": "e4d839bbbb65f80080dfa24471492d6341d0b829",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/commerce-KX-validation-no-set-buy.png": {
+      "sha256": "1f0bd2dd03179cd77cabd30e33e1972dc8c86729bc5f33f7ac13010dd6c617d9",
+      "bytes": 815930,
+      "source_git_blob": "3bd8c1e17da925023ed7523dafa7f2c671945c07",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/commerce-RG-component-only-open.png": {
+      "sha256": "503fab73bb9942a0afea960334c8ff30c5a54aa67e396e1944863d2a864aac86",
+      "bytes": 881050,
+      "source_git_blob": "87651f3d14290edaf77c29ee01b294e889f60034",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/commerce-results.json": {
+      "sha256": "9f74de18a8ec4679a382342c89aad78ccce7a20a30280aa9407ac03ba1b78f63",
+      "bytes": 29045,
+      "source_git_blob": "9c3588971f435210d7cbe546dbab70b294fd7a3c",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/extended-results.json": {
+      "sha256": "cd0d63fb3dcf7462e2af50b62a894b308519e6ef1acec8c7bf6dcab0739faddc",
+      "bytes": 1314,
+      "source_git_blob": "98f5c82a78dd96e51a7f98c84baf9c78a8874dd9",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/primary-height-failure.png": {
+      "sha256": "1bef8ad83b898d43df997f7913aba6f2870528e79796cb96e782c7d03f99cd3c",
+      "bytes": 781379,
+      "source_git_blob": "10e36ad8edc1c41d7ce0013bc81dabd9272b37c7",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/primary-parallel.png": {
+      "sha256": "efa0fc391d724cc29b28dfaf36ccbd4c4649ce1f10f817d166d238faef0458de",
+      "bytes": 679991,
+      "source_git_blob": "6877e260d51e8a1704c42f39d699a10d07685e34",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/primary-restored.png": {
+      "sha256": "679a9e1124bb53ac006299bdd6d552da2cd7f41108c8788ac944f2ea6fc56529",
+      "bytes": 784061,
+      "source_git_blob": "785b781831755fffe22f5616ad8ce334d30d25e0",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/primary-results.json": {
+      "sha256": "716de7e6a2ee88da14f6c4bb5f6ff4d6fd5ae6791242cae7163596917d4bec7d",
+      "bytes": 107809,
+      "source_git_blob": "7c7885b00fa39557e7cadba11816b1352845ca60",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/primary-stacked-closed.png": {
+      "sha256": "9e406e65560928e8060ba32001b7d9116c89348e9ea36becf43d8b44ee8f4296",
+      "bytes": 714101,
+      "source_git_blob": "2f43a7dae1728122011e75bc435087ea9e1a0b38",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/primary-stacked-independent.png": {
+      "sha256": "f703889d645716fe95b94dee9a817b385c3b9f6a9147d657a096cde253618fc6",
+      "bytes": 788585,
+      "source_git_blob": "b96d282cc79ab52933281ea354c64d465e2a4ba5",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/primary-stacked-mid.png": {
+      "sha256": "e8f0272017c358b704a69a42d03b342d581f8fe2c29da666fefb2049ff95db61",
+      "bytes": 758404,
+      "source_git_blob": "7751e4dc9e42025a51ca50896a573537888c0d9d",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/primary-standalone.png": {
+      "sha256": "202d8163c7c6990a3a2d127a64fa54c6798e68025bd0f28df7be1b714ec241a9",
+      "bytes": 702280,
+      "source_git_blob": "6c5a09db6467f5793551256cd1e568405605a0af",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/web-qa/variant-WMKITE.png": {
+      "sha256": "c78edaa7aedae6623c6947d48703d89564b4701b7c5fcb6d47d392c9e15dd321",
+      "bytes": 753933,
+      "source_git_blob": "5dbeca2ed0a684d809ae012be449a3f364c9fe16",
+      "r5_payload_preserved": true
+    },
+    "docs/laundry/zip-delta-verification.json": {
+      "sha256": "bb5a478ead8cacbef281728b10c4190c9b741b936733cef6d9543f2e1c7cc7e0",
+      "bytes": 454,
+      "source_git_blob": "41cf7cea4e33f91b2fc4fdcfacbc4a7486d44251",
+      "r5_payload_preserved": true
+    },
+    "integration/laundry/index-delta.json": {
+      "sha256": "c721f1f70efe7ff1f2eb42a2d8c52aaf18b91c967acd7f6894f092216b0f4340",
+      "bytes": 3022,
+      "source_git_blob": "5b9770648ba0699fcd8da83e7cdd3e6b8a15a570",
+      "r5_payload_preserved": true
+    },
+    "integration/laundry/patches/dist__js__core.js.patch": {
+      "sha256": "4bc9716756218e03bf9831f37008521d9f33c15b9c1d673aad81a767b61d8eff",
+      "bytes": 854,
+      "source_git_blob": "bd4ee18b87de09240192a8a3af7f51f6796e7440",
+      "r5_payload_preserved": true
+    },
+    "integration/laundry/patches/dist__js__remodel.js.patch": {
+      "sha256": "34a12a5da09c36a8da11391987770b6ad9e507b26b9326963c5506a8107a768b",
+      "bytes": 7609,
+      "source_git_blob": "56bd27f245b11107dd50570db56444fe411f17dc",
+      "r5_payload_preserved": true
+    },
+    "integration/laundry/patches/dist__js__viewer.js.patch": {
+      "sha256": "2e9691bfc31f174306e7d2b42e1a5cbda34e68ac5bb7a3c3cb5cad0ab1695714",
+      "bytes": 7531,
+      "source_git_blob": "7491565a5cccb3a3ab71a94382de35a7a4d25297",
+      "r5_payload_preserved": true
+    },
+    "integration/laundry/patches/tools__serve_housetwin.py.patch": {
+      "sha256": "c9faf294c7e7e74521e0ad6936c609b031adae345cf07decd0c4bf76e717eeda",
+      "bytes": 1362,
+      "source_git_blob": "181b9fd394e6625e9ae4fa649f9dbe77701d7dc1",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FG21ENR/references/evidence.json": {
+      "sha256": "67ff4c13471635a783d027814f43687b1ae4de10dedb94196805785a941253b6",
+      "bytes": 27797,
+      "source_git_blob": "f4085b7dc0593cc2b5e3c2fdd8c20d5980dcd405",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FG21ENR/references/product.html": {
+      "sha256": "d1d54bbe62a6acc8ba1a2a20aafc869436a7195b12768847e084f189f9bbb45a",
+      "bytes": 866243,
+      "source_git_blob": "df8882b0734b08ed652b81e8ca37b7f7c63ff093",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FG24EN/metadata/contract.json": {
+      "sha256": "cff39544fe75b6bcb003f3df456253865ac5c9c3e724b014354564ae11c7dd5e",
+      "bytes": 4611,
+      "source_git_blob": "9a2d442e1ceec9a182196be0307b08910faa34c6",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FG24EN/qa/closed-front.png": {
+      "sha256": "98cce12dc1b290bf86bee3c7204a2317709cf67fb8a34faca8d3ca7d86badc36",
+      "bytes": 863785,
+      "source_git_blob": "f08705f182a8145c6484143bd44fe5d0c3885d52",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FG24EN/qa/glb.json": {
+      "sha256": "5ac1d297ca7837de33e89364fde5acb2efdfe0c8b79e73f4bdcab6a6a9492600",
+      "bytes": 1407,
+      "source_git_blob": "3d30b62c8a24d51ace64bcdde70c0b9ca2d1eb14",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FG24EN/qa/open-front.png": {
+      "sha256": "576c516071beb9af835ff03bfeb34cbc62afefceeb08c3d93668f1ffdeba9272",
+      "bytes": 710794,
+      "source_git_blob": "040d35c28f1f2b5b3dff06130090dd1e6a6f79c7",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FG24EN/references/evidence.json": {
+      "sha256": "f6dc98b8c3ffe49157e893b9c3cbc7adecddb1025ce83a4ffcb0e68850b056dd",
+      "bytes": 229,
+      "source_git_blob": "a303c5ae4000417c6d937cbcc1a1678c800a5008",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FG24EN/web/FG24EN-closed.glb": {
+      "sha256": "2850a662e689b0eac330cd8f888777109fe131c3590d8692696dae40be98774e",
+      "bytes": 2480264,
+      "source_git_blob": "7831648d1de38afe40138ed5e9fe372c2939cb03",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb": {
+      "sha256": "0e08339daeb284fb8e4eb0778d892c1d6f9e388229e8c13826234d3cace80b6d",
+      "bytes": 2481340,
+      "source_git_blob": "b818ad81f46d017aaf04b8a9971a466c59dbeff5",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FG24EN/web/FG24EN-open.glb": {
+      "sha256": "c8db49d41dd40eda5e46a2c64a9f7f8829b70fd83e069853f9f0b45851d75167",
+      "bytes": 2480316,
+      "source_git_blob": "5cf0d961ea34db82f8ebcb77d8b1c3d01e7d3ec7",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX24KNTR/references/evidence.json": {
+      "sha256": "110205a16861f22e5bff3d21c13719a8b6f8de7f4ab34e5962badba239cda1d2",
+      "bytes": 29196,
+      "source_git_blob": "9111d9acb250a3b35934e5655d7bef901e80783e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX24KNTR/references/product.html": {
+      "sha256": "2b4710662bf14a0afa96e75bd6aa838e5c639a73469547f4b91782ca6fba3c2b",
+      "bytes": 858100,
+      "source_git_blob": "bc1ce76700bbf05cfbfdaf942cf6f648a03b9616",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/metadata/contract.json": {
+      "sha256": "8c47bb5a93e87ae27335a19059b29730201b052f9d7c99f8c269ed3587b0a7a7",
+      "bytes": 8800,
+      "source_git_blob": "ec3f8bf3e1cd260c882c9cc4cad8ee77796587f1",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/qa/closed-front.png": {
+      "sha256": "9ff894f14d2cd698a44df1b0e939d0a445a8c472e835e892c9a26ad81862d655",
+      "bytes": 863659,
+      "source_git_blob": "2d643bee630554dde9bc1e387e642f3dc9da85b5",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/qa/closed-side.png": {
+      "sha256": "7563745099e71091b4f6792316d50978e19e8d8381ca5600a45737381917e77a",
+      "bytes": 754263,
+      "source_git_blob": "07bec2bc7ebd9ab5aadaf474ecd30c268c4f2194",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/qa/closed-threequarter.png": {
+      "sha256": "4b4363e6da85cfdfe0b8479c6db728b242330173d7c7a92ba6308c3bf0d72dba",
+      "bytes": 985405,
+      "source_git_blob": "67604735bfafc95e2318a1c6a8f95d13fa199a3b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/qa/control-detail.png": {
+      "sha256": "16105f402174c3224fc5c3331d471487b341a8c28777fc4f8f205fa4c2a780bd",
+      "bytes": 765015,
+      "source_git_blob": "0c9400d535174e93e193b141695e0dfe4a11de70",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/qa/control-panel.png": {
+      "sha256": "1ad1d3bc7e66c23bff971936b55d8004b13b2d453713fff603b43f64c8fd7d21",
+      "bytes": 446384,
+      "source_git_blob": "27b0641c95a19a4ceada593997b453cecf15aceb",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/qa/door-inner-detail.png": {
+      "sha256": "88066fb50947d8a00adc424b318e6320dfaae3e34ea13d8cf6cb4f62398a7676",
+      "bytes": 887981,
+      "source_git_blob": "6312e32ce60a5b77fabc41a36cc3e0eb2f63f56c",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/qa/drum-detail.png": {
+      "sha256": "a7f2810937072bfdafe578cc4c7b6770b399561c53689c60678f907b1b924b6c",
+      "bytes": 1206209,
+      "source_git_blob": "ce52ba2b136d673f5053d73fe763c3941442aed0",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/qa/glb.json": {
+      "sha256": "464d2aa15a5f3f37528cd033d05faab8ddbaccaa370a77b28c76f439caf77742",
+      "bytes": 2219,
+      "source_git_blob": "84c9dac6ce974763950d84f988fbb01cdb4ae8a6",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/qa/latch-detail.png": {
+      "sha256": "a153e03c53de47f3ec3b06c1ef2e156866e3e7a2a7c7cb328b14867827789147",
+      "bytes": 861544,
+      "source_git_blob": "5d2cc6cc28ab4e266fa314b4c0ca04b5179aca8e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/qa/mid-threequarter.png": {
+      "sha256": "ede822df2ca7959c78582bec78639eb34f9cbee308570d94fa065d19d2dc9bde",
+      "bytes": 844596,
+      "source_git_blob": "9b761557941306bc8bc2211b2b7d95cb8d98934c",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/qa/open-front.png": {
+      "sha256": "202ec0f4e6fcb41941a929066fadf58c2c9e8fc264614f5adc30c35d78bf5ef3",
+      "bytes": 822285,
+      "source_git_blob": "eaa59c01fab5775167ed6c153877590ac4789012",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/qa/open-threequarter.png": {
+      "sha256": "392dbd7581d2c47b4cf148c51ac9d0c81481140867f349c7ee9c2668023690ed",
+      "bytes": 889831,
+      "source_git_blob": "b358de2ec2557f271c328726e9d589b2f6b8f013",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/alternate-akor2.json": {
+      "sha256": "8020c0129998774c34d2280607dd232aebbcf39c167eabc0dd778f817060b2a9",
+      "bytes": 32555,
+      "source_git_blob": "f89dea6feca41a84a52fb7ada123840f0609848f",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/dimensions-0.jpg": {
+      "sha256": "d1fc0ef1c94401442048f672f9a70302c77639e7908c27abedafbc127ea38466",
+      "bytes": 20050,
+      "source_git_blob": "c17f61ad5c72fcaff37759595da1ee5b4cc5af76",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/dimensions-akor2-0.jpg": {
+      "sha256": "d1fc0ef1c94401442048f672f9a70302c77639e7908c27abedafbc127ea38466",
+      "bytes": 20050,
+      "source_git_blob": "c17f61ad5c72fcaff37759595da1ee5b4cc5af76",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/evidence.json": {
+      "sha256": "66771b8b9f99e8a12ea0f592bfa5f23775e2c178e283270bfc713acd93baf4c9",
+      "bytes": 34627,
+      "source_git_blob": "c29a8e9b48b8b0195f589916005a8820d6aa461d",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery-akor2/00.jpg": {
+      "sha256": "49fb72490f2738a69d40da705756deed31b4ab8c1e1de25d543344845db8ba6a",
+      "bytes": 69366,
+      "source_git_blob": "92c1fd96abacb69803912269fadc14a67d1fded8",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery-akor2/01.jpg": {
+      "sha256": "0a0e406086ef63c8983b86bf30924a627c1391e23d8763e0658c2a5c4493b7cc",
+      "bytes": 28930,
+      "source_git_blob": "ebca39a26c275792234edc00e0548640bb574df0",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery-akor2/02.jpg": {
+      "sha256": "81fe1b29d652a1f47f2b271078a4e3bdecb62958c6251b6901a7086c5ceb827e",
+      "bytes": 32430,
+      "source_git_blob": "5f14c93a4d13800b4e30aab4f80348995d97bde3",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery-akor2/03.jpg": {
+      "sha256": "fee6d532ff042ac80564219150b90a54fbd885b467b3b82bb215123b9effa64a",
+      "bytes": 34340,
+      "source_git_blob": "c6f7c5da4871f994e5135359b60eef1053d0eb50",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg": {
+      "sha256": "1871669def010e1fa6d6f5bbef031b8e688e5c3f9ec993a83ea19095f60a45ad",
+      "bytes": 41122,
+      "source_git_blob": "1c6b0988a6459187a0be315a0da03e1914149c19",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery-akor2/05.jpg": {
+      "sha256": "80e4ce2ba61193ebff5b26aa0524d4d788e39b4384bc0d886b875201f6d54157",
+      "bytes": 12796,
+      "source_git_blob": "df177d8db9e553d14fdb302c6595a31583bcab13",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery-akor2/06.jpg": {
+      "sha256": "9cff134080000f4503cba5ff7b72e1f7d925bc76758e029b1de5df08e0ca8b8f",
+      "bytes": 11866,
+      "source_git_blob": "10c2aa04c9a2b7d8cd9f815aa5d17560191d0e78",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery-akor2/07.jpg": {
+      "sha256": "33c1c87042ab49f3c79cec207f2e5cd4887e6c1b88645e7d6991d1081a01e02a",
+      "bytes": 22554,
+      "source_git_blob": "24c4f06609ad0b52fc095b041949ac1383198caa",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery-akor2/08.jpg": {
+      "sha256": "a0c771b19952c6dc85dafb8f1fe405f3aedc053538e1213e5673bc74d4057f1f",
+      "bytes": 25192,
+      "source_git_blob": "5a56f28e1b53bf0c3f2ec75724d705d259b1bf0b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery-akor2/09.jpg": {
+      "sha256": "e9ae58743dda97b1a7fbe0abcaf5be13cd54d6763ab7e15b2db0c0669be4bc95",
+      "bytes": 17606,
+      "source_git_blob": "d0ebc1b0a3ce845cca8873ca6e92d69f6755144c",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery-akor2/10.jpg": {
+      "sha256": "5d837a79fb34dd67e9fac87e93d07900256f0a1d5dcf6aa47a1450aa46728c53",
+      "bytes": 13598,
+      "source_git_blob": "2c8bce7540aecb5385fcf95a26b13beff87cd3bf",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery/00.jpg": {
+      "sha256": "49fb72490f2738a69d40da705756deed31b4ab8c1e1de25d543344845db8ba6a",
+      "bytes": 69366,
+      "source_git_blob": "92c1fd96abacb69803912269fadc14a67d1fded8",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery/01.jpg": {
+      "sha256": "0a0e406086ef63c8983b86bf30924a627c1391e23d8763e0658c2a5c4493b7cc",
+      "bytes": 28930,
+      "source_git_blob": "ebca39a26c275792234edc00e0548640bb574df0",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery/02.jpg": {
+      "sha256": "81fe1b29d652a1f47f2b271078a4e3bdecb62958c6251b6901a7086c5ceb827e",
+      "bytes": 32430,
+      "source_git_blob": "5f14c93a4d13800b4e30aab4f80348995d97bde3",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery/03.jpg": {
+      "sha256": "fee6d532ff042ac80564219150b90a54fbd885b467b3b82bb215123b9effa64a",
+      "bytes": 34340,
+      "source_git_blob": "c6f7c5da4871f994e5135359b60eef1053d0eb50",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery/04.jpg": {
+      "sha256": "1871669def010e1fa6d6f5bbef031b8e688e5c3f9ec993a83ea19095f60a45ad",
+      "bytes": 41122,
+      "source_git_blob": "1c6b0988a6459187a0be315a0da03e1914149c19",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery/05.jpg": {
+      "sha256": "80e4ce2ba61193ebff5b26aa0524d4d788e39b4384bc0d886b875201f6d54157",
+      "bytes": 12796,
+      "source_git_blob": "df177d8db9e553d14fdb302c6595a31583bcab13",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery/06.jpg": {
+      "sha256": "9cff134080000f4503cba5ff7b72e1f7d925bc76758e029b1de5df08e0ca8b8f",
+      "bytes": 11866,
+      "source_git_blob": "10c2aa04c9a2b7d8cd9f815aa5d17560191d0e78",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery/07.jpg": {
+      "sha256": "33c1c87042ab49f3c79cec207f2e5cd4887e6c1b88645e7d6991d1081a01e02a",
+      "bytes": 22554,
+      "source_git_blob": "24c4f06609ad0b52fc095b041949ac1383198caa",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery/08.jpg": {
+      "sha256": "a0c771b19952c6dc85dafb8f1fe405f3aedc053538e1213e5673bc74d4057f1f",
+      "bytes": 25192,
+      "source_git_blob": "5a56f28e1b53bf0c3f2ec75724d705d259b1bf0b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery/09.jpg": {
+      "sha256": "e9ae58743dda97b1a7fbe0abcaf5be13cd54d6763ab7e15b2db0c0669be4bc95",
+      "bytes": 17606,
+      "source_git_blob": "d0ebc1b0a3ce845cca8873ca6e92d69f6755144c",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/gallery/10.jpg": {
+      "sha256": "5d837a79fb34dd67e9fac87e93d07900256f0a1d5dcf6aa47a1450aa46728c53",
+      "bytes": 13598,
+      "source_git_blob": "2c8bce7540aecb5385fcf95a26b13beff87cd3bf",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/product-akor2.html": {
+      "sha256": "5c4094cef03f2a6984f33850d8981f7645e97b34f07aa38eaed3bc30610f1407",
+      "bytes": 873823,
+      "source_git_blob": "74dfa1f747d177d61aefde2e8fe478fa10b87a9f",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/product.html": {
+      "sha256": "a5fb3df80f1d9631e74e92d44aebc71684647791932c3ac312ed75acbf72479f",
+      "bytes": 614984,
+      "source_git_blob": "13628ae68eff6159d10776c079ab7abbd36d9df4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/references/support-current.html": {
+      "sha256": "c01a967a09e41c33ab19cbf42cfb9ca0f613f06e9c5c67e604920e45b8f658d0",
+      "bytes": 345183,
+      "source_git_blob": "194924ecd4bafc17c61c83e019af12868147b5c6",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/web/FX25EAR-closed.glb": {
+      "sha256": "7e0a7319192a25337bb2c5d234a666d9f11fc07fcdc362f33e32d3b5601d8b27",
+      "bytes": 2569208,
+      "source_git_blob": "66a8d9e92505a914a9de38bbb9847bee93c7beb1",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb": {
+      "sha256": "99a870560a1938b538bc54e74c4bb5838607bd523cb525d459b584f559568d62",
+      "bytes": 2570284,
+      "source_git_blob": "c67a430f232c423426da5065aa245584bc18b5db",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25EAR/web/FX25EAR-open.glb": {
+      "sha256": "ad4110f5971535c4f2aff18af46a986e82d5076c988f483c044050c114b2f130",
+      "bytes": 2569264,
+      "source_git_blob": "8041db3cf23f2d846ac58431e549f693adad2269",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25ESC/references/evidence.json": {
+      "sha256": "793e0a60dd08f4d2b989dedfcfe39c2ebac110bfd7a88a76893d6e8e3a71bc8e",
+      "bytes": 230,
+      "source_git_blob": "2031731fe8e6439ba12932d2a83de696a12d5097",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/metadata/contract.json": {
+      "sha256": "0b8f433fe20f32f60d75f4875e86df09e8c951a344090d989630f3799541b345",
+      "bytes": 8797,
+      "source_git_blob": "16fcf8064fd32434810901b25cb42321d81ae8de",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/closed-front.png": {
+      "sha256": "ad64774c3bd842a08ac351fb46574010aa4ab0f3581ee7c6eb4149c59fc97327",
+      "bytes": 869000,
+      "source_git_blob": "3b7fe28c62b2eb237c3539f3f5edf19360e92c6f",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/closed-side.png": {
+      "sha256": "926940c39816b0d834c02ce425d7b9fd91ebc74d38d8c49cb50c3d3f4d744298",
+      "bytes": 751696,
+      "source_git_blob": "8c613e619330151685806a1525b4de914637590c",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/closed-threequarter.png": {
+      "sha256": "bb56a509b65ccac50a008eef3b34c845bb8a2117872e30620ed6c7d3054895de",
+      "bytes": 991255,
+      "source_git_blob": "8cc4cfaf182c5c264a84f72e58138c928449b8cb",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/control-detail.png": {
+      "sha256": "87af32f91d242f9c180acb732b9e7691aa126312a06d7032f0c6435cb284eb80",
+      "bytes": 772381,
+      "source_git_blob": "f476c82e5c128027068e793bd6fca75a5697b180",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/control-panel.png": {
+      "sha256": "32c21c39802eeb11aa8bc3095bd059e4dd90cb91cec47c0c1dcbcb09f88ec340",
+      "bytes": 452548,
+      "source_git_blob": "48601aef25c90faa2daa9b27cc4acb39c83dfa96",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/door-inner-detail.png": {
+      "sha256": "3bb755efaa905a348d8feed666c8a7c2da42504e8914530436b4b8517f303850",
+      "bytes": 885710,
+      "source_git_blob": "3dfc481791d1f1392a3cd43fdeeb97c352217386",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/drum-detail.png": {
+      "sha256": "5722cffb6c58fff29651cc3ceef4e8b800749426a3202a969983800b9f83682f",
+      "bytes": 1237459,
+      "source_git_blob": "54200ccc840b407f1f41b89d7173be40c48685ab",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/glb.json": {
+      "sha256": "737fa1534ced9f952eb564e36e8c367bc1a3b54f3391d155dcbed91bca5e4962",
+      "bytes": 2219,
+      "source_git_blob": "84df7de993567d4df6032b47842f1cce8baf892e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/latch-detail.png": {
+      "sha256": "00bb3b9d9536b742ff043c6eb38a79dfc774c6c0af227fa20f988fbc2fb17e37",
+      "bytes": 857529,
+      "source_git_blob": "eb5882e0bdc0558783e2128aa33e71138095396a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/manual-p47.png": {
+      "sha256": "e530a855547cdea21b3b4a6eb59e970bca77c9552811ddae38cd7ed03531e644",
+      "bytes": 220345,
+      "source_git_blob": "a67c77992ca848686b592d89374026b1548d79b3",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/manual-p51.png": {
+      "sha256": "a7b84b655cfbd2b38c37f8fbea7e873da2d00f490ee558e8516488e1ea8235fc",
+      "bytes": 279151,
+      "source_git_blob": "285e6f790209136eaf4ba8ee230c242d8c2232cd",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/mid-threequarter.png": {
+      "sha256": "1cbd50cbb15874494fea9a64a9ecbd67d663e7d94d25a0abc76b3517839c924a",
+      "bytes": 853643,
+      "source_git_blob": "9fde7b14e1c443b51621c42116eea980d82ed7f8",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/open-front.png": {
+      "sha256": "53391a990e0ace8b2ea74d2116bde6e77455935c6e81f09962ae3e7af5747abc",
+      "bytes": 819242,
+      "source_git_blob": "3ac83fed84489c7142de48586d699deec333ee2c",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/qa/open-threequarter.png": {
+      "sha256": "9c252262e1e1b59e181527339d12dca51250d54f86dc76f2057ec6788220c3d6",
+      "bytes": 891344,
+      "source_git_blob": "6f6549f85c237f356084189729d039cef34d5a17",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/alternate-akor2.json": {
+      "sha256": "4967a659ac43c0047154824bd6d7e32ea1bb09041b5ca970f5d20ae8daba3e50",
+      "bytes": 31525,
+      "source_git_blob": "0c85bfafb48b71558242d4b9c957ef1de0a47bdd",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/dimensions-0.jpg": {
+      "sha256": "fdd294f983024aef89afece3ff194403eecdf44fea48718a7b1970c1444954c0",
+      "bytes": 18718,
+      "source_git_blob": "8fd4320c4e5e96a7e71acc2dc3d76dd1ffa4f7de",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/dimensions-akor2-0.jpg": {
+      "sha256": "fdd294f983024aef89afece3ff194403eecdf44fea48718a7b1970c1444954c0",
+      "bytes": 18718,
+      "source_git_blob": "8fd4320c4e5e96a7e71acc2dc3d76dd1ffa4f7de",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/evidence.json": {
+      "sha256": "23a73d9c31bad48578a1903229dea48a01116599d8eec888acdd73ffe138311f",
+      "bytes": 34681,
+      "source_git_blob": "b9303441b39002b0f1fd2fa3ad2190d2d9832c85",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery-akor2/00.jpg": {
+      "sha256": "aecbfe7f0bf0862fba23045a2c9b3a7023bfa6ca211bef2f573f2a1f4c81e933",
+      "bytes": 78660,
+      "source_git_blob": "28067847e2e1251c83c53adad686367b6d41340b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery-akor2/01.jpg": {
+      "sha256": "c1cdbc8ab72d01313e170e66b4a705edbdcb7261dd2f8efc68875885e6ac32c7",
+      "bytes": 28468,
+      "source_git_blob": "a617cee64610a4cc016eb16c477685077a640c3e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery-akor2/02.jpg": {
+      "sha256": "954737385def33f3a123d8cf0f6df99ec6653179c2cf11b738de9acfe3027605",
+      "bytes": 32664,
+      "source_git_blob": "6b32e070569bb35017438ac79ff036ebf9312b3a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery-akor2/03.jpg": {
+      "sha256": "363d7bce60238451bb6d828db034f0c925b0559785f75d5e25ea98236704e43f",
+      "bytes": 32660,
+      "source_git_blob": "56b15073baec3aa724ba771efc5f6b99c481d7d4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg": {
+      "sha256": "c215cb07efe7d6f11e020f5b6072136cd1374e6219ef31d31444063360ceabff",
+      "bytes": 44924,
+      "source_git_blob": "7d7be3453a1efebd760e7f4ac214ab4ce62de6ee",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery-akor2/05.jpg": {
+      "sha256": "4571cee8671a01c742166c056525bfd13fc857ad6bd214957e749b5173bf4162",
+      "bytes": 12624,
+      "source_git_blob": "c0c01e5f1462394aa32b3c92c92cb0f1fff829a6",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery-akor2/06.jpg": {
+      "sha256": "627d98b983de5b84822a907447e23ec59e2f74795e9585819ae2d2c343694eca",
+      "bytes": 12204,
+      "source_git_blob": "9e684fd4a5ea7d54a28550977ed5f80e9848aadb",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery-akor2/07.jpg": {
+      "sha256": "c53db48a9109ec03992c373972e349636386c6fa4dff7c199c435969013eda8e",
+      "bytes": 23604,
+      "source_git_blob": "84fe1e514670d164b2420af8b20a5e7da2e6d19d",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery-akor2/08.jpg": {
+      "sha256": "396f3922f0ff329b8e9fa16ef8f5095e044b3c7cfafcef79c939d4b51151f9fc",
+      "bytes": 27622,
+      "source_git_blob": "e4969cef9c6a28d726f1793bf61ae674a91ca4c7",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery-akor2/09.jpg": {
+      "sha256": "8bdeef4e9dd7be577e2845c7a6af43437e437b814bcd1952c8b33ac75bb8d945",
+      "bytes": 20584,
+      "source_git_blob": "315cda1c3426616c22e186be48cd9631155a11e3",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery-akor2/10.jpg": {
+      "sha256": "7f5bbd0699b05fd2578b6e86c96eba3fb3537f6a20a77dea805b513583759064",
+      "bytes": 15344,
+      "source_git_blob": "25142b6219ce9471379e8c6f27f7d1945aeb5dbd",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery/00.jpg": {
+      "sha256": "aecbfe7f0bf0862fba23045a2c9b3a7023bfa6ca211bef2f573f2a1f4c81e933",
+      "bytes": 78660,
+      "source_git_blob": "28067847e2e1251c83c53adad686367b6d41340b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery/01.jpg": {
+      "sha256": "c1cdbc8ab72d01313e170e66b4a705edbdcb7261dd2f8efc68875885e6ac32c7",
+      "bytes": 28468,
+      "source_git_blob": "a617cee64610a4cc016eb16c477685077a640c3e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery/02.jpg": {
+      "sha256": "954737385def33f3a123d8cf0f6df99ec6653179c2cf11b738de9acfe3027605",
+      "bytes": 32664,
+      "source_git_blob": "6b32e070569bb35017438ac79ff036ebf9312b3a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery/03.jpg": {
+      "sha256": "363d7bce60238451bb6d828db034f0c925b0559785f75d5e25ea98236704e43f",
+      "bytes": 32660,
+      "source_git_blob": "56b15073baec3aa724ba771efc5f6b99c481d7d4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery/04.jpg": {
+      "sha256": "c215cb07efe7d6f11e020f5b6072136cd1374e6219ef31d31444063360ceabff",
+      "bytes": 44924,
+      "source_git_blob": "7d7be3453a1efebd760e7f4ac214ab4ce62de6ee",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery/05.jpg": {
+      "sha256": "4571cee8671a01c742166c056525bfd13fc857ad6bd214957e749b5173bf4162",
+      "bytes": 12624,
+      "source_git_blob": "c0c01e5f1462394aa32b3c92c92cb0f1fff829a6",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery/06.jpg": {
+      "sha256": "627d98b983de5b84822a907447e23ec59e2f74795e9585819ae2d2c343694eca",
+      "bytes": 12204,
+      "source_git_blob": "9e684fd4a5ea7d54a28550977ed5f80e9848aadb",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery/07.jpg": {
+      "sha256": "c53db48a9109ec03992c373972e349636386c6fa4dff7c199c435969013eda8e",
+      "bytes": 23604,
+      "source_git_blob": "84fe1e514670d164b2420af8b20a5e7da2e6d19d",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery/08.jpg": {
+      "sha256": "396f3922f0ff329b8e9fa16ef8f5095e044b3c7cfafcef79c939d4b51151f9fc",
+      "bytes": 27622,
+      "source_git_blob": "e4969cef9c6a28d726f1793bf61ae674a91ca4c7",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery/09.jpg": {
+      "sha256": "8bdeef4e9dd7be577e2845c7a6af43437e437b814bcd1952c8b33ac75bb8d945",
+      "bytes": 20584,
+      "source_git_blob": "315cda1c3426616c22e186be48cd9631155a11e3",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/gallery/10.jpg": {
+      "sha256": "7f5bbd0699b05fd2578b6e86c96eba3fb3537f6a20a77dea805b513583759064",
+      "bytes": 15344,
+      "source_git_blob": "25142b6219ce9471379e8c6f27f7d1945aeb5dbd",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/installation-excerpts.json": {
+      "sha256": "3ccf697da58727ca02a92a36d3d73c56629d71f690922a86f4cf51edea47c674",
+      "bytes": 15652,
+      "source_git_blob": "65123f71ec13f515f3178b3758e102f514e0566e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/manual-baseline-current.pdf": {
+      "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+      "bytes": 8380337,
+      "source_git_blob": "86e128891243a5e76fcaa0588e1051cba229767b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/manual-pages.txt": {
+      "sha256": "ce8ce76ab2ceeb568b98bf884ce4ea29342022c1a2efa74e8ac9751b4f4fa9fa",
+      "bytes": 142141,
+      "source_git_blob": "66ca09abc3235e55dab9e194226806b98978a372",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/product-akor2.html": {
+      "sha256": "7daa667dce5c187e75eb8ea1b07b79b1d819b170c66a67b82bdd324b848492a9",
+      "bytes": 882043,
+      "source_git_blob": "7db54bda6bdf3cf836bb4ed8a4e31980e28dd6d6",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/product.html": {
+      "sha256": "aabb47a6218e5f4bfcca0036c0c8a2e895e994f8abcb45a43f3a97c6be28ccae",
+      "bytes": 595110,
+      "source_git_blob": "135704637a3710e68e30dad1745c8e07bf711673",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/references/support-current.html": {
+      "sha256": "974281502bddb9be7f56257ebc696adc67ec581a712e56febc52f9d8065ad1bd",
+      "bytes": 345189,
+      "source_git_blob": "2cb3aba9cc343f810734336382575dad13e5234e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/web/FX25GAR-closed.glb": {
+      "sha256": "e0e702f9eba3905936ae0da2533c4482750315fd9c2366363049b931ec9e233c",
+      "bytes": 2569220,
+      "source_git_blob": "6e5b84be9634652cb21bcd2513ce3a1c679b901a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb": {
+      "sha256": "bc45aa1d181baeb7536dee1f0ab3d12fe0f8b2a993f8084ccaf974d4d69edd13",
+      "bytes": 2570296,
+      "source_git_blob": "f82201994e3eb792d61ec68d5854bb9af0bf69c3",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/FX25GAR/web/FX25GAR-open.glb": {
+      "sha256": "3a7f4f3bd91fa550d7046d4e04ff78303264823f5cda953036e55a32aed722b9",
+      "bytes": 2569272,
+      "source_git_blob": "42fa7e6c2fbb2cf9eb5642a46ac72a2085ab3801",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/KFG21ENR8EN/references/evidence.json": {
+      "sha256": "4110d3998d7f3492b1eedb6f7fe4b62bd7ca23db58eaf1b65ace4b710783e08b",
+      "bytes": 234,
+      "source_git_blob": "a0800c71e9dcb6a040c9d6810efc93e3ff8a2443",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/KG24E-20G/references/evidence.json": {
+      "sha256": "adaf10ce1015b45e06ae7c3c9324da40ac2409e17092cf010771ab8ee44264a1",
+      "bytes": 39990,
+      "source_git_blob": "87c36a8842f9a4b76cb5daffd041d62ad3b2b74d",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/KG24E-20G/references/product.html": {
+      "sha256": "88624cd12952160523210de350688696c176d2f14b016f0150536048e395c21e",
+      "bytes": 973075,
+      "source_git_blob": "94f214bc03f5529a9fc733e3adb44cae71b4c4be",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/KX24KN-20KR/references/evidence.json": {
+      "sha256": "26cfdba50a87c57fa2d9d07d4342c1cd6fd6c5e6e66e31312f99998f23130f06",
+      "bytes": 43187,
+      "source_git_blob": "ee0ad8af2dd5e2b208bdcc49619a6f367c815d33",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/KX24KN-20KR/references/product.html": {
+      "sha256": "32f5e7eb6d1a3ba9675c571d0518d7040dc981bbd997a19034061ebd7ce40aab",
+      "bytes": 858737,
+      "source_git_blob": "c20209fa4fb9feeba46c1776d959704a93961ccf",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/KX25EA20ENR/references/evidence.json": {
+      "sha256": "747e1abf76b7f7631500e7da0a1968cee379a77b5b47b7ff4593feac38cbf280",
+      "bytes": 42825,
+      "source_git_blob": "6704f11b6d8898b919090b6c446c30516369bc58",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/KX25EA20ENR/references/product.html": {
+      "sha256": "121f0610bceb7abe2d4a0abb2d691fdef6f4d18b7f589d8aafcae4d6d9f296a0",
+      "bytes": 875259,
+      "source_git_blob": "232be6e246e1318f46c8c8aa547512c1d1107f0f",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/KX25GA20ENR/references/evidence.json": {
+      "sha256": "ef5d999dc31c8050fdae9520ff248ca5831d24a8b5561d90fadf8c3ca171fe2b",
+      "bytes": 42819,
+      "source_git_blob": "026f24260d9f707e2bb6f7bca6c83479d6d1a010",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/KX25GA20ENR/references/product.html": {
+      "sha256": "778f80e2cc572bfc9aa894357e8ef7ef81511049babfdbfd3c792078bf6b7f6b",
+      "bytes": 872798,
+      "source_git_blob": "54df5fb03e975a8ac8caf6d48c2554e09de2b4eb",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/metadata/contract.json": {
+      "sha256": "800d311df63cc89cd08672529a006c1c1e836460c02eaa567998df520e967d55",
+      "bytes": 9086,
+      "source_git_blob": "90f88123d53d3c6224ce7c0e55a43a0d08844f2a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/closed-front.png": {
+      "sha256": "ef31cfdbd24ccdcabe982c89323399cf40d740bb73ad37a9faf1a234afef8aa8",
+      "bytes": 876865,
+      "source_git_blob": "9b56caf5283b19bfe4c34d4a9bc7b38b6b0df8e6",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/closed-side.png": {
+      "sha256": "2ba3b88ec1b060d948b7ead8b77de8843b49ce3f0c0fe2bf8322a8fb74dac481",
+      "bytes": 748093,
+      "source_git_blob": "c6bf5437c867b1f2d70ccc0dd9d11efc99af6a79",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/closed-threequarter.png": {
+      "sha256": "fac0ee9fac17060acdea8c56d4d27edf1d1c5980d898230ca1d0129bdfb2cf8e",
+      "bytes": 997047,
+      "source_git_blob": "bb27befc18a9fe43438f9d6503184569d65300fd",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/control-detail.png": {
+      "sha256": "91a862ecfb14ee731c443bebee2c23ee839a97c8e6de379a6a7100e504a57963",
+      "bytes": 761582,
+      "source_git_blob": "1027bccefad8964e2d1c2e6159bf497dfd6d7dc1",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/control-panel.png": {
+      "sha256": "7a532930451b5f4cfe4ee67acf04a25fec0fa69f8e0ca7a5c78c5cc91eacd4b5",
+      "bytes": 444612,
+      "source_git_blob": "f14b869dbc34bd0b2c511e593db6d95c944c683b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/door-inner-detail.png": {
+      "sha256": "0e86624946f12a73d8780269033530caeeea31f6592ed8aa2df0cfed0ce8dfc8",
+      "bytes": 897060,
+      "source_git_blob": "bf37a5bc0d91c4d5ad52a39b3338117822e0fbfd",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/drum-detail.png": {
+      "sha256": "595e1faa6e4cb327795277c11dd0f0ce1e34e0fe3c7ae744efe234a8c0a8f00d",
+      "bytes": 1281733,
+      "source_git_blob": "9fb2eebb1d4c7c87bab8cd7f36d994a62fe19d25",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/glb.json": {
+      "sha256": "004a244cf084aff68ee76258012ef74e9a8b3cfd2d75c3c160fa4f3b5e5000f6",
+      "bytes": 2219,
+      "source_git_blob": "264c8620277f9ac30a4e66e6e2ea55bba02e94d8",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/latch-detail.png": {
+      "sha256": "e0c554274aafa1949a4b14e9cb907e0213a768a708442dc6969715570c359e11",
+      "bytes": 820042,
+      "source_git_blob": "1407959d34c84ff2a7788d57afc2a1c935e447d8",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/manual-p38.png": {
+      "sha256": "a1ff063cbdf957e7dd126a236904f747f9a369a0dde14465af607426837d1183",
+      "bytes": 290432,
+      "source_git_blob": "50bcbc7b02fa9f192f63cb45a964c1c386d47928",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/manual-p40.png": {
+      "sha256": "1404e3dea25d6a3ac4e64139c0a868382ef48994519b773810aac51653bbe5ee",
+      "bytes": 298477,
+      "source_git_blob": "024de87e2050599109d70e2a8896922dbb9e616e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/mid-threequarter.png": {
+      "sha256": "87520a7efa3866aabb9de6b8a02e16507134c24f994186a273433ef52b5006ba",
+      "bytes": 858246,
+      "source_git_blob": "e3b0811d8bc00d557891bf432832c20c3fd73edf",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/open-front.png": {
+      "sha256": "46df210b86e3d42c21b7958496b83a43089176072a3a965f912ae8d014455b1c",
+      "bytes": 856909,
+      "source_git_blob": "f2eeef8946833a02aeea504f277e773b88fe4bb1",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/qa/open-threequarter.png": {
+      "sha256": "36d1ec8d44b952b45ddd8bb59e0d164723e7e9986758e74da7c7301b9a398b3f",
+      "bytes": 896375,
+      "source_git_blob": "a3a1cdf73adaad76ef47b63f24ecf3a231c80652",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/dimensions-0.jpg": {
+      "sha256": "f290bcbbdbb351343e3c3e57ba7634d510732439e7538b4e4b887f4e305dd0cc",
+      "bytes": 20950,
+      "source_git_blob": "2bb68427bc0d33b6222d90db918ab3e9265a8dbd",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/evidence.json": {
+      "sha256": "464313af60f87445cf9da00531e604b69e91ac635fbf34602237469c564099d8",
+      "bytes": 30630,
+      "source_git_blob": "bce0a3a2ddabb590b383eaa9651d80dab9339dc2",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/gallery/00.jpg": {
+      "sha256": "d3f70ab065dedbff08760df194b7159f6a0f4d1b3303bb7fefc588f671e4d7e1",
+      "bytes": 50626,
+      "source_git_blob": "62fe429f64c5c84bcb4a354576db2b9143365f24",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/gallery/01.jpg": {
+      "sha256": "afb8ddad237863e584d6770885e9fb25dcce6cb94b3fc6a52377b96881d4373e",
+      "bytes": 25880,
+      "source_git_blob": "7f238250b738df66ef3305b1d6946bd7f270c343",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/gallery/02.jpg": {
+      "sha256": "e96899d966992ca519b561ce612c054547a685e5e4d7aeb5049f21b5d7fb945d",
+      "bytes": 36946,
+      "source_git_blob": "35fed3be23bf73ef3681eadcbc36e557ada6b757",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/gallery/03.jpg": {
+      "sha256": "ec31e03ad129da301996a378940513c57a226bc794ea0473899775e2b1b32e7c",
+      "bytes": 36358,
+      "source_git_blob": "437e63837a9bc860279d0413768cdb3bea4ebbac",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/gallery/04.jpg": {
+      "sha256": "442955415b41cc241bcac456aeb728f0d799619325ea7dd3389917186a6faa97",
+      "bytes": 47520,
+      "source_git_blob": "5769fd72bb10c9fbc66ebd3b3303389e5855675b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/gallery/05.jpg": {
+      "sha256": "ef0371468bf49262c642c3b12fba80a4a76e46286cd7f9641bbec53b370fc95e",
+      "bytes": 13118,
+      "source_git_blob": "6881e3c4df31baaa77a7b2a22e654c7fe3246dd1",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/gallery/06.jpg": {
+      "sha256": "ed196c71281e39c15afc2d1184a82e4a3944a64fa7742a495a38d3ecf85356dd",
+      "bytes": 27976,
+      "source_git_blob": "70e566451b80695d0adf57b062ec7bf20c7c4017",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/gallery/07.jpg": {
+      "sha256": "1f3fee4005ecd785c415a82414ba0104f7ddab26948c3fcd57795b40cfaf2b8b",
+      "bytes": 8526,
+      "source_git_blob": "ba70e27bdc3b6fed84853f845e9dee24d85da54a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/gallery/08.jpg": {
+      "sha256": "8397f07e8c46ef362a01cac482fceb1903702323b589f46be369b60e158fc309",
+      "bytes": 17452,
+      "source_git_blob": "298bd712cd4ee365bb3607fa8fa6a45ff8647fe4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/gallery/09.jpg": {
+      "sha256": "c9531d73037667d0591da1c2281bb7fdb24e4c98e6ed298fbb916792dffb7f3f",
+      "bytes": 26658,
+      "source_git_blob": "0459b5de9b5dada10801c3c4ccf212d098c15e32",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/gallery/10.jpg": {
+      "sha256": "60f9dbc96e26bb263e3f57b5977cf6ad0e49f364e6519e1c35f1eeab9ebd5e61",
+      "bytes": 19936,
+      "source_git_blob": "1c294f0985647939be61c5856e361ef842fb56af",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/gallery/11.jpg": {
+      "sha256": "9de4ea5ff3a119efe04c34700f026e74024b0d65ab4c805370ea62120b953663",
+      "bytes": 14794,
+      "source_git_blob": "50c0b36440fa03087f7d256d67bce9ee839b4146",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/installation-excerpts.json": {
+      "sha256": "7135e60da8288ab7923aa3b819eb5549f5abc27cabd2c46005bae97f36f75acd",
+      "bytes": 16586,
+      "source_git_blob": "0d54cf142aac8a83fa8999c16acf537b3cf18d9b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/manual-baseline-current.pdf": {
+      "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+      "bytes": 5008678,
+      "source_git_blob": "e57d2be794f495b8afff05eaa6dd0c6b14ef57ab",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/manual-pages.txt": {
+      "sha256": "d0bdaafc8c806e276860e6d28e5c1be1d2cc6c30b25c7202dcfe0008585686a1",
+      "bytes": 113883,
+      "source_git_blob": "758f4e9105a67ff30588d0232a29572f36ad6839",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/product.html": {
+      "sha256": "4fade52c470b3b382d0976cdedeee18580fa5e63d82d1da8438e745b08b55771",
+      "bytes": 749818,
+      "source_git_blob": "c0bf689186b02ce06abe81106d091059eb3e339a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/references/support-current.html": {
+      "sha256": "c5c7eb7a2cb834a45d43c7d922900772faf91b2beca475a4c4b04f29198d662c",
+      "bytes": 328974,
+      "source_git_blob": "1ee0cd8360a23600b3b9596658152e9a45bf00f4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/web/RD20ENER-closed.glb": {
+      "sha256": "9835e8eefa7056f46439db69e5a0ceda561363a84b665b10d88d948146c07790",
+      "bytes": 2000720,
+      "source_git_blob": "1a9161fd0eb75765e1da46e25c0fc435992164f4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb": {
+      "sha256": "9c310e9fc262d74d5244a016aed64f5d244d9f7e86393b61bf0b821a91f1d191",
+      "bytes": 2001796,
+      "source_git_blob": "b66a1454f0653146c6b9cd8a56e3d9239607985e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20ENER/web/RD20ENER-open.glb": {
+      "sha256": "cf89b332cbc9e47c21f2a2a31d764a3c51de7db5ff3c6fb672193b9bcb030638",
+      "bytes": 2000780,
+      "source_git_blob": "693847b78bc3dc2e7789d1c95bdeeff938b6aea4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20KNT/references/evidence.json": {
+      "sha256": "b496d701ca63fdbd88162e8a7475e8c26b0476628103407fbbf5b2f33d74c8e4",
+      "bytes": 25665,
+      "source_git_blob": "7f216feb0fe6a0de8e06b6dc9095cdf93901f2d0",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD20KNT/references/product.html": {
+      "sha256": "ee7d80b8d38d3a67b23a20b1ca93de9233228a3def7525b6744078f44f18c63d",
+      "bytes": 736606,
+      "source_git_blob": "d9e831bfdd2ec1d8e32eda9cd903a154d30901d2",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD22ESE/references/evidence.json": {
+      "sha256": "3576cdf759ad88087bb68220c35778b51a7b84e2d626aba505e386a48a0d8efd",
+      "bytes": 27131,
+      "source_git_blob": "c072d4d4f776c8883b795b6df4bec92a4ef30e85",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RD22ESE/references/product.html": {
+      "sha256": "05ffc2e1f954c4511bdcf2c69655dfa27dd76a0f129cc3706eb79ddd60b54d63",
+      "bytes": 532207,
+      "source_git_blob": "9e4a985fa1e9bde6acda3a2b33b18f8e1447932b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG18EN/references/evidence.json": {
+      "sha256": "5645fce4de27f0cb2bc455b995326cc38654064b5f80b47a47b03406567db69f",
+      "bytes": 28915,
+      "source_git_blob": "0489c9ebb680127341d1d74b399e1bb61c87cf82",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG18EN/references/product.html": {
+      "sha256": "c5835b09bc91f7ce6064a2e3d740a98d81887520e70484c06b338931185ee19d",
+      "bytes": 787608,
+      "source_git_blob": "34932a7d580563a7b17b169ba90c23534cf7a993",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG20GN/metadata/contract.json": {
+      "sha256": "d2b903b08d9b569dc342504e287f97360c736d1b754c2bd6949b6ffafcebe3d9",
+      "bytes": 4583,
+      "source_git_blob": "9845cd779ce9523ef5e3f50548def9dc08637474",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG20GN/qa/closed-front.png": {
+      "sha256": "b6bd143b8e8b637dabec9e5af7f47dbc43c186417dcd43ab7b8b05605ca3ddc5",
+      "bytes": 883036,
+      "source_git_blob": "af7ebb51cea551555c6adc18bf492e8a42cb7949",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG20GN/qa/glb.json": {
+      "sha256": "5d01082c8705a966d0a47c3eee8126cc6b8f4ea9703881c26a627bdca8686379",
+      "bytes": 1402,
+      "source_git_blob": "a1ce01a4d0dae6a5f30d254a6e3bb4fb53fff3e7",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG20GN/qa/open-front.png": {
+      "sha256": "2642ead6b23a29c414cedd82b3c40c3bf39d719c546b52a05eae775a6c288905",
+      "bytes": 731621,
+      "source_git_blob": "c2d752f17f5ce9229686df0ba6b4b112ea0959b7",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG20GN/references/evidence.json": {
+      "sha256": "90cbba6fb0c9bd3ab011e08cfa495060da368cc25111bd544eea59c21565b32d",
+      "bytes": 22560,
+      "source_git_blob": "b23fe9e38fc70fcf64928ea0aef52edf6facd7a8",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG20GN/references/product.html": {
+      "sha256": "5175cbcef19c7e0693edb3074965ea86938f77a17dc311679cc9c35272ef5c1b",
+      "bytes": 783700,
+      "source_git_blob": "16b7ae654dee55750ff4a45f9d538dd6e6d2ba1d",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG20GN/web/RG20GN-closed.glb": {
+      "sha256": "7f53367c248c3a237b39e1d5d6832a77ee9269015aa083fba421074554426f27",
+      "bytes": 1900012,
+      "source_git_blob": "581d107449a678048f3d8110f1fc093605b3e4b0",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb": {
+      "sha256": "7453a8565535335108b34ca10005fb9ec5100db883f34b393c1daf145a9a74fa",
+      "bytes": 1901088,
+      "source_git_blob": "8e2fde62064772b1082e9559a421aaa99b512d81",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/RG20GN/web/RG20GN-open.glb": {
+      "sha256": "2e950f0b21737783e2dd4f4ac82ba0551a95c2d3b094f0e119dd84841e93384e",
+      "bytes": 1900080,
+      "source_git_blob": "dcdde761caf70247c631606e19dc6178f8b0f3e4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RD20ENER-824/qa/appearance-r2-profile.json": {
+      "sha256": "a6e1d1b0b9335256c0abf2d9b41dfeb7bac412a835922b40bffdcef7f69fa122",
+      "bytes": 249,
+      "source_git_blob": "73e8146e6c950be19d17af9eca2355007999c159",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RD20ENER-824/qa/fusion.json": {
+      "sha256": "e4374255ba5aac55d43339a30a9e292fa3692218e106dbeceae7702c0fbd04f2",
+      "bytes": 15685,
+      "source_git_blob": "b343545ea62e4f4e0a6cfc8fcbb728f9fc876e04",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RD20ENER-824/qa/fusion.png": {
+      "sha256": "b64a2892d5e0a784052303ad0c8d12a6934b652d230586ddd0b078fd1cd4fa33",
+      "bytes": 182304,
+      "source_git_blob": "85468af6577ace4497abd95e5f9ce1375ea43807",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824-mm.mtl": {
+      "sha256": "cd574ef87b9c12f795a5f1330c6676b45c2488c1f96c1586980ce20f4a7c86e8",
+      "bytes": 111,
+      "source_git_blob": "cf9786222e7772cd67d910cabd34e1c4cf85a135",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824-mm.obj": {
+      "sha256": "e09ff55b9e7ee2c22d76feb7bd4e826f77b844320c9f571c6bb41c2c0fb999aa",
+      "bytes": 3866907,
+      "source_git_blob": "39bcd44613d9c1a845a2fb460381a28b23a8a820",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824.blend": {
+      "sha256": "7a320709b3528b8ca5142069dfd37aa65198081f48b25d8813bd3449b509490f",
+      "bytes": 7882109,
+      "source_git_blob": "083f82e20ba430a575b8cf7bcef23774862583f0",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824.f3d": {
+      "sha256": "e578895b8139bb424fdb18f323efd5ec2b8ad614fbe0b569a58017425e82025f",
+      "bytes": 336339,
+      "source_git_blob": "52091467afdc24fd4bbb6c2395692008065cc0ab",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824.step": {
+      "sha256": "109947af948e994ae247ffa60f7b3bf7c38ec72060bb4d046890e7319ec94739",
+      "bytes": 251205,
+      "source_git_blob": "3414d6f8c7d977ebd303e6b839783eaec1664bd2",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/qa/appearance-r2-profile.json": {
+      "sha256": "8698ecd3276436856b44c78f6e9ad105d0e7bb0a8660e27ae13670978afe2072",
+      "bytes": 320,
+      "source_git_blob": "20816fa10c54e8a0e603ddb268b52719fa8a22b4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/qa/fusion.json": {
+      "sha256": "47bac16a365a4b16340322cb7ca8ea1070322c07ad4e5724a7cf145fd42ab6c3",
+      "bytes": 15620,
+      "source_git_blob": "61bc969758e6c35a6f611822c4bfb1ac3abea31c",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/qa/fusion.png": {
+      "sha256": "255429876040ee1f560486ace715cfec686dd407d5afbcf549190aada8d69ca3",
+      "bytes": 173688,
+      "source_git_blob": "6a821253f849a9c8945917949e5344de51d180b6",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820-mm.mtl": {
+      "sha256": "cd574ef87b9c12f795a5f1330c6676b45c2488c1f96c1586980ce20f4a7c86e8",
+      "bytes": 111,
+      "source_git_blob": "cf9786222e7772cd67d910cabd34e1c4cf85a135",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820-mm.obj": {
+      "sha256": "902bf1543fecc3a0327cf22dea7e57e5c63715ab0fa7d9f0f238b22b0d2d6517",
+      "bytes": 3873503,
+      "source_git_blob": "0cc9e8af6a7ec782412ae72489281f3d92d8ca35",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.blend": {
+      "sha256": "9678bcbb13ae3773946ed9dec1daeec7796bdf08f19425163f44cdfb2ca6ac3a",
+      "bytes": 7871811,
+      "source_git_blob": "2daf006b5932d95fd86273c93af16427e86d4f70",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.f3d": {
+      "sha256": "67bbc5002df17b197ec680e320e44223aa57653d57cdf2c4551b7140e9e412c3",
+      "bytes": 299778,
+      "source_git_blob": "ddd1d8c7b77a80fd038c6fcf5bb7c218b2ddb539",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.step": {
+      "sha256": "ebbfadfb8777b4b5d6f8bfe378f01710350e0eec2d267e4da9609c066a4e6e61",
+      "bytes": 251175,
+      "source_git_blob": "d7994e5f4520eba9e3ea5c43bfb0a0dab8a40c50",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FG24EN/qa/appearance-r2-profile.json": {
+      "sha256": "36e6ad40fc209a5fee7aa3e0c55d8b005181ef7e82bcc6616fe099c4806b4b89",
+      "bytes": 321,
+      "source_git_blob": "832af2b0ab1aeaa7e1906e0a2b474b2574798b38",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FG24EN/qa/fusion.json": {
+      "sha256": "c8b8d559c766e7e8f3aca7ef63199ce57031e50c5510bfed3fe353e3a5f66c22",
+      "bytes": 19374,
+      "source_git_blob": "f9507c4294d4bc723f6f7b6e7703c60f2cee5432",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FG24EN/qa/fusion.png": {
+      "sha256": "1fce88b3a01cf0778fa81e6c9b9912cf6efbf748702f908d40b3ba3a068f95d9",
+      "bytes": 190413,
+      "source_git_blob": "8436a92af6646ae33aaaffed12313ec7752053b3",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN-mm.mtl": {
+      "sha256": "cd574ef87b9c12f795a5f1330c6676b45c2488c1f96c1586980ce20f4a7c86e8",
+      "bytes": 111,
+      "source_git_blob": "cf9786222e7772cd67d910cabd34e1c4cf85a135",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN-mm.obj": {
+      "sha256": "bbb84f088deaa6ae2872e39d8f906f80e10f08c9ef12d6a0f8369fb91d24d49d",
+      "bytes": 4747202,
+      "source_git_blob": "2ca0ff00647c216162d0e85333216aa8594c96f4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.blend": {
+      "sha256": "3a4a620d4ac8e52bdd84d797b940311462e60205790d36e60c664e769ee8de22",
+      "bytes": 7901266,
+      "source_git_blob": "6fb259c9729dd70a08a6bb25c2e748fbf70f7691",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.f3d": {
+      "sha256": "59825a0c56b97f3b5a21ce16425798ca1a28da9dcacea6b2ec425209d5c69fca",
+      "bytes": 1129015,
+      "source_git_blob": "cd02277adf49a12f700002af4db802d4b1538b9f",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.step": {
+      "sha256": "ab9d767d8c5c2dc0ed19571950f9958df741162c1331c830e8d4fd931cc999a9",
+      "bytes": 494236,
+      "source_git_blob": "c61f7beecde55f057a788b7c8e5249a5bf4bd106",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FX25/qa/appearance-r2-profile.json": {
+      "sha256": "0ef26bfa80650a3dda0ffe0a3d5ffb371a312aab0914a4eea8fa5ca802512e15",
+      "bytes": 250,
+      "source_git_blob": "b9b5f823675c23db8ea7975d9e22b1134e34580f",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FX25/qa/fusion.json": {
+      "sha256": "7cee6629b6a6309ed9a1ac83b87a320a629fc34c42d7b159c61a64d86cb0410a",
+      "bytes": 46611,
+      "source_git_blob": "20ff1069abfa2aa6690e91a58c120cc9c7d3b6bf",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FX25/qa/fusion.png": {
+      "sha256": "80ad9de13570fc7bcba1d523932260ea25f3a76bfd2a9639d78891daa2a98da6",
+      "bytes": 188155,
+      "source_git_blob": "4fabe5c934556deda0ce0fe8a559a3195c5c959c",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FX25/source/LW-FX25-mm.mtl": {
+      "sha256": "cd574ef87b9c12f795a5f1330c6676b45c2488c1f96c1586980ce20f4a7c86e8",
+      "bytes": 111,
+      "source_git_blob": "cf9786222e7772cd67d910cabd34e1c4cf85a135",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FX25/source/LW-FX25-mm.obj": {
+      "sha256": "d7b033dea5dfa1c80c0d7aa593fff0331eeb852b0c3f09c9473b8d8107fc3c55",
+      "bytes": 4197763,
+      "source_git_blob": "d7b69410c17d36f367874a173513d9cd68a99059",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FX25/source/LW-FX25.blend": {
+      "sha256": "6356567202c0fabce717bb6e35be736fbdb2d4071395ce03768ece9d6aea95b5",
+      "bytes": 7922355,
+      "source_git_blob": "8033dc3b117ecb67e458e8c815ce65fcc54ac0a7",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FX25/source/LW-FX25.f3d": {
+      "sha256": "a2fe89832674f32fb4246a7f4fb0f3ad7eea4a4f1f75553b3797b13b0852e272",
+      "bytes": 611200,
+      "source_git_blob": "43e3d6ac31a298d100e5c2d0368e27ff96ed6346",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/groups/LW-FX25/source/LW-FX25.step": {
+      "sha256": "d0264d0841508a33ea51277452cc5b6ef74364a92afff13004525aea6d90ef5a",
+      "bytes": 994763,
+      "source_git_blob": "4538e87b9e1e1ddd8d0714ca227c240905815aee",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/commerce.json": {
+      "sha256": "16deaced31fd48d21b921fae39a7da40573843aedbe23272e2f2da43d15a1fe5",
+      "bytes": 34228,
+      "source_git_blob": "72ecaa6a30b3575250ce7afcfefa46a2048a947d",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/compatibility.json": {
+      "sha256": "fb7cfb07409c847d7e455a8a3fbb300cb6954bab10e4a9a402d11a016c8fa51c",
+      "bytes": 8223,
+      "source_git_blob": "b68f84eb95420d21af22d2f105398a4778037851",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/candidates/FG21WNR.AKOR2.html": {
+      "sha256": "57a005df94206ccce95e0db2766a87b8604e210c974b40f00e22bb77628e7db8",
+      "bytes": 854882,
+      "source_git_blob": "609cfd4d1bb135df935f508bb4f419d544b1d55e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/candidates/FX24ENER.AKOR2.html": {
+      "sha256": "1a56d27068f272ed445e37b8d7739c4d2ed4c27d284293c74cedfb4b22e9ba91",
+      "bytes": 839924,
+      "source_git_blob": "d7d29d53d943a17d53893779ec5fc0fd6124ff4e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/candidates/FX25EFE.AKOR.html": {
+      "sha256": "3a288bfe2835e5fe77a4533d422d770cce64896cdbb04389712778c62b3d2d9d",
+      "bytes": 957646,
+      "source_git_blob": "5636e684bda93259b22f413e43ca342e4adadb9c",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/candidates/FX25WSQR.AKOR2.html": {
+      "sha256": "020085013972950b2b5c905950da6b15d3fa73d5684e88eb827916e2c3f42987",
+      "bytes": 863503,
+      "source_git_blob": "e48aad0893d42bef4dc0aad4cab872785d19032d",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/candidates/RD20KNTR.AKOR.html": {
+      "sha256": "4ff65d8805874a8a112110757df1abde32a6e3549ad3868a5065f8f98c02a50e",
+      "bytes": 742235,
+      "source_git_blob": "cda9255226c8692fb14262b470ba3cb02a4a3f73",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/candidates/RD20VNR.AKOR.html": {
+      "sha256": "5f345596ab1d78500221d8ecc65752485ecbac5d28b194d80568499da099bfec",
+      "bytes": 769550,
+      "source_git_blob": "6bcc780dd2ee12959ab74edcf37d447b95ca7eea",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/candidates/RD20WSQR.AKOR.html": {
+      "sha256": "f0a9101dec2b97e9bdfa4ffba3c96e9229f7581f707021617b1c8eec20409adf",
+      "bytes": 812497,
+      "source_git_blob": "60218cb35751c6a93eaaa1727cde4795a18a1b3a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/candidates/RD21ESER.AKOR.html": {
+      "sha256": "12adbe2df0b63c5e56c2db36ee3cf47015935869769cabc6cd85b6a68fe50d7a",
+      "bytes": 839993,
+      "source_git_blob": "fa7bb9eed3ea8257da081639bf22921e19f29b97",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN.html": {
+      "sha256": "067473016c71ccaf51c3ce5f02cd26368d87769dfda05bb08fe138800e240f0f",
+      "bytes": 872495,
+      "source_git_blob": "a7e08caada049c271af73d83177fcefb138896f5",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN.json": {
+      "sha256": "720b5d213bd36e00c9982bc991e69ef10a56c4d8cb08b7795583926ee51f1163",
+      "bytes": 28180,
+      "source_git_blob": "8ff0d46684dcd654c175423efdbd346c81dbd1d7",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN/00.jpg": {
+      "sha256": "0c1de3f8259e54faa34e7c0277090e4341578408dd7f9e02c430972f66dd9677",
+      "bytes": 82172,
+      "source_git_blob": "c9187a60defa75d7142a8a34660668b16d4d0a82",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN/01.jpg": {
+      "sha256": "82360dd4a22324a12bfaa38dae19a4c08649ad77afa2a66cdc89a9f7f2ab457c",
+      "bytes": 37612,
+      "source_git_blob": "8c639122395008d828a552937c348a1cd86a7be3",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN/02.jpg": {
+      "sha256": "4d77265794bfe2d2540f05723da5513955b581777ba6dbdc9ac1ca1a5ef57896",
+      "bytes": 35580,
+      "source_git_blob": "e79cc336861403793df5b34bd5c52d433eafd6de",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN/03.jpg": {
+      "sha256": "f2c4c5fabd3cbbf142fb6e953654b8f93cd265e225b5d57e06cf946fe1d9c588",
+      "bytes": 38328,
+      "source_git_blob": "ccd0c23bb9cb6851a89dbdf86ddb844226ac2797",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN/04.jpg": {
+      "sha256": "42b788a6fbc80abf146c52310faf1e85f1ad08856d440041df016c3599e92c31",
+      "bytes": 45988,
+      "source_git_blob": "050f4b5864cfe84713491df1e59349a09d70f8f4",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN/05.jpg": {
+      "sha256": "cfe98bc21b725e261a9894fb2f4f799d4de3a1fce5cbe285d39c3fa0c8a47f76",
+      "bytes": 13156,
+      "source_git_blob": "6a0248d7ad87e2c7afe668c9b12799046413d73a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN/06.jpg": {
+      "sha256": "dcc47f4d7216ac1aa4128818350e0928751c52785108a33f1b76c6c091f7ab32",
+      "bytes": 12326,
+      "source_git_blob": "cfedceecbbe7444e697d438b15839213696d8c73",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN/07.jpg": {
+      "sha256": "5feaa52ffd5d3b2ff99a08f4c8f3cd4948f060394ea5a0832f52bb9401984973",
+      "bytes": 22886,
+      "source_git_blob": "0603a1c1009d42a57dd745a31091241294a8388e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN/08.jpg": {
+      "sha256": "a3199be381891ea4a92a2f5a000f353762ad0b5eabd5638617f404769b890ff3",
+      "bytes": 28948,
+      "source_git_blob": "854b51d199b30b966ad9f9a3480d690449d89ae9",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN/09.jpg": {
+      "sha256": "0f6e9a73f6e880896ce09ad85613d62a62bbdbfa0811cb89690d111a3d58903d",
+      "bytes": 16966,
+      "source_git_blob": "136b9c01a02534f9d4de5ac2dd6398f3651d6dd9",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN/10.jpg": {
+      "sha256": "2243bdd34601de796aba956f6d3d3f06a682e15d2727bffb41d2817b59be6319",
+      "bytes": 13148,
+      "source_git_blob": "c64acb9df0fd330fd54bbe24502bfc7cbea58a80",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FG24EN/gallery.json": {
+      "sha256": "4781df66f51a79a8ebd70d4414a1bb8c409b54c74f9f18fe6de32730f4a69056",
+      "bytes": 4951,
+      "source_git_blob": "99e46bbb9cf20f90cae173d2e26e7c8a404a7bce",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FX25EAR.html": {
+      "sha256": "5be830e66f3ff1e4ff03e20fb722d7ec14ed3b89d95c705eeaeda9462b667a10",
+      "bytes": 871301,
+      "source_git_blob": "6dbc73fd0adcef1f0d86e319638759b0be78eb3a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FX25EAR.json": {
+      "sha256": "ebbbdea51dd88e45b63ba4176947fc052c7f3852e5591e3f2b244d7e5558cc61",
+      "bytes": 29924,
+      "source_git_blob": "f7fca6f954e05cc696ba894cc767797c3a300e9c",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FX25GAR.html": {
+      "sha256": "f710d06e47d611a0b99f59d9f4e7a72f9595ce1edbbedb83ca298787b8f937be",
+      "bytes": 880448,
+      "source_git_blob": "fad0403738ed6a50f4dfffd40e93ec4d10a70cf8",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/FX25GAR.json": {
+      "sha256": "978838efba3e6fb1326bd4caca61800a075b08b5331d60e96c64deaf739a0c03",
+      "bytes": 29918,
+      "source_git_blob": "952f1a32769a1708e07584db19e96530d7e8648b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/KG24E-20G.html": {
+      "sha256": "caf9790de98b69612abe4576b4f0f1302d67c6bb6294f7f6d13371a74d8b821c",
+      "bytes": 971881,
+      "source_git_blob": "2b85db465a201519a68960840013a7b3c34ce779",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/KG24E-20G.json": {
+      "sha256": "f73e348d3b194c0f6b8792bd1336c2f23510e025ad8947c5cf088813b9a5f081",
+      "bytes": 41619,
+      "source_git_blob": "9df7471c023a26fad087504b3b146e0743b8221e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/KG24E-20G/00.jpg": {
+      "sha256": "5c742203f1088a7e3eeb91335ff4d588f85015256b0378666de47bfc9852ec8b",
+      "bytes": 24198,
+      "source_git_blob": "6fbda3e2d3f21d4cbd9ee40609406ee4c4520e54",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/KG24E-20G/01.jpg": {
+      "sha256": "5f68b49c8211879f6ba44d70e60c3f21e2747337d0d277a682a14cabe697a8b2",
+      "bytes": 26224,
+      "source_git_blob": "8a2816936f60e8a79f3fed6404c5925eea273b0f",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/KG24E-20G/gallery.json": {
+      "sha256": "34cefd51f3de2931673884cf143a110c221597f8bf6e0c920b7fd93f71f65f63",
+      "bytes": 907,
+      "source_git_blob": "923b4ade8d4d2997628a81dae67522a0089eb602",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/KX25GA20ENR.html": {
+      "sha256": "d59fd154cb211d06f97d90fa50320f7be53284d4fef60923c8e9ec7b893290ab",
+      "bytes": 872750,
+      "source_git_blob": "c0d7371e92fecf496f6132a5aa6893042880d072",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/KX25GA20ENR.json": {
+      "sha256": "648dd49ae2ab104918f67b1e46b0c45e8a752174b97ad5470b196df5a065ad95",
+      "bytes": 45247,
+      "source_git_blob": "370a27d03478666e40a1920d9d3b8dc2282e0cc0",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RD20ENER.html": {
+      "sha256": "66d6bd8a5a89dd75adee01193bc89b2ac53b4f8e4f3bbbfead76aaae410a661b",
+      "bytes": 748530,
+      "source_git_blob": "cc92c70c28d2663d4e0ce9d7c1cddaa45c8111e0",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RD20ENER.json": {
+      "sha256": "0c3d1d556e93d38bf1a66eebea83b4791c81a934e03681954f555b4e236c8851",
+      "bytes": 25427,
+      "source_git_blob": "15bf6bf5b7514bba883d9d2fc170ddd8707e63e3",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN.html": {
+      "sha256": "3a86713735034f878a34d3c47fcabc3354f1a6c0ee2026b6c2cd5bb3e08b7790",
+      "bytes": 783657,
+      "source_git_blob": "4bf3fc1b160f6b50401c7ae64d96146cac7c055b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN.json": {
+      "sha256": "cdbefd134e345457caf1fc225ad4cdea9722b7be565ddf17d55c3808fd746b81",
+      "bytes": 23938,
+      "source_git_blob": "b429a3b72412f17d5d0660f512e198350252b9f8",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN/00.jpg": {
+      "sha256": "42f7eda3ccaa4831aca04eb038750e104353205074eb8086ee8f865eeae547dc",
+      "bytes": 49086,
+      "source_git_blob": "7c61ecdc21874a37150d20b0da053d2d3229ac47",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN/01.jpg": {
+      "sha256": "a297fcfe5d4213c3a7157e9c640eca6717d952e0857853f24023b679ae861c29",
+      "bytes": 25378,
+      "source_git_blob": "cc957c717c0566dd2a28667291a44e9f9b3ee04b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN/02.jpg": {
+      "sha256": "d068dd4c0dfb1894970a47f50e9e37a1cd01e72ec9d1c5a1e7d8c4b18996de20",
+      "bytes": 33010,
+      "source_git_blob": "992ec2ad4f6e9eb61178e1754ea58130e11c380f",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN/03.jpg": {
+      "sha256": "b2388cdf38eea97d9f0a0a024f3035d0a6cc59bd4370e16d25acad53e15d1f97",
+      "bytes": 31926,
+      "source_git_blob": "9ec5aaf470d60ce7e13c163382249bcbc71eeca3",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN/04.jpg": {
+      "sha256": "564afbb89d85401630f082ea3b756820749ea707cc10eee465741d3f0003e2f7",
+      "bytes": 46966,
+      "source_git_blob": "152297ab2fa56f6e8685bee819e5169e2a83d58c",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN/05.jpg": {
+      "sha256": "2f072bf83c688329367e769d2315c79e6b8f56cbd043dce15d7e8829cbcaf2b6",
+      "bytes": 11842,
+      "source_git_blob": "c004bf080eeb76c94db84167f0df08b03429ae0e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN/06.jpg": {
+      "sha256": "43b5b706d266d38f679e4ed5b5428b248961c71be97a2281346439ef3f470c2b",
+      "bytes": 7952,
+      "source_git_blob": "e2200cb64aa924e9d3a468872997896fd7150979",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN/07.jpg": {
+      "sha256": "09135804c74431dc72c2ea48bc3a50a96acde8de9336fc914fef57af0a9600b8",
+      "bytes": 15014,
+      "source_git_blob": "49e9d603e17cdec62a9b099e850179e06f61cdd1",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN/08.jpg": {
+      "sha256": "de260b602ba5632ad90506408927ba968222008a0864e8dcfd275cb6253363b8",
+      "bytes": 28932,
+      "source_git_blob": "a58ec24d0fbfea91b4074ee3d7f9e5cc8b2099e9",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN/09.jpg": {
+      "sha256": "0d16e4f72bd6aef307bd3a270289d0c85df1a19c5366ff0726de6ef41967758e",
+      "bytes": 19920,
+      "source_git_blob": "f8b42d86bda4907f451e73b92f1512c6d336ea15",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN/10.jpg": {
+      "sha256": "b58a98ca52a9f2c3c8ea05c6e82294b551725c15de5213c46f015f5241f8918e",
+      "bytes": 18312,
+      "source_git_blob": "aed8fac1e3d798ef9f86bfb92537f46fcedb6f73",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/RG20GN/gallery.json": {
+      "sha256": "ee97981e6d13e1c87522454148643885dc84b615865d866f45872d20293719eb",
+      "bytes": 4730,
+      "source_git_blob": "631bb460fa056f7146a6f2f590df7ed74258ba6a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/WMKITE.html": {
+      "sha256": "425d44e52843635c79b5b8af8e79fc3df8d059b3d9056666f35146d46ba68b9d",
+      "bytes": 454432,
+      "source_git_blob": "69b96eb94ec8a1da4ea81d8edfa805f953b543e8",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/WMKITE.json": {
+      "sha256": "f4bd76c5d5a2194622fe4f6fe158e71d6e19849988c1288f8be1773ec3ba13af",
+      "bytes": 3405,
+      "source_git_blob": "97798923d35cd8fffbad899ffae27a92428a2e1d",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/WMKITE1.html": {
+      "sha256": "7032f8b4fec693a00b56891141bbf47b81b719ecc7aa6e88eb6f5e1529aecec3",
+      "bytes": 448116,
+      "source_git_blob": "92bad0848abc8c6d05796ab3acc4c5c6013ec4f1",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/WMKITE1.json": {
+      "sha256": "3c58ebf3d26785bd50daddacb5aebace2df59a8ef33688e338c1d6846d459bc3",
+      "bytes": 3432,
+      "source_git_blob": "2b0122454592d01bdec5cd8d72eaaf3a182809c6",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/WMKITG.html": {
+      "sha256": "dd423ee0c75706a5397400e19aace2a15391e4d44a7adc4bbf15503685615c72",
+      "bytes": 455721,
+      "source_git_blob": "69316802006b68b7ebff702f71fc3e034f411bc8",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/commerce-r3/WMKITG.json": {
+      "sha256": "73f24337c17d1080973a2b8ab77dc553fc84cfe9fe7498dedd43bb13f7f44f7b",
+      "bytes": 3405,
+      "source_git_blob": "c5579369591a3c11ddf961c009c0d3dff2428fd6",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/dryer-ranking.html": {
+      "sha256": "6bb4ee17a40bac62299831751ecb8bca4bcb80eae36a8f6a432325ce288cb1a8",
+      "bytes": 395964,
+      "source_git_blob": "3a60633afb873fde26b87588e2a7eabe7c4b2fd6",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/fg24en-akor2.html": {
+      "sha256": "455b30ee32101d17b27dfd7443589061ca9b00be68706173509bebfc455cc449",
+      "bytes": 872554,
+      "source_git_blob": "8bb46f3c7a2e08276ae18efefbf66b81dacdad65",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-guide.html": {
+      "sha256": "0e5786aa01df42e70fce920a186ece9adaae6dc8ab2f40b3d42455863d77e90d",
+      "bytes": 1134365,
+      "source_git_blob": "a1ebf5615ebaffa871786ddf526a9c0f35a34c14",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/FG24EN/manual-0.pdf": {
+      "sha256": "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab",
+      "bytes": 5953331,
+      "source_git_blob": "61711fab0b7728e336852b70bbaac17f91ccc189",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/FG24EN/mapped-support.html": {
+      "sha256": "80d7733540c1b67b9f4e71c76c52f4cab2e3a3db9c988ff4409cc073707af097",
+      "bytes": 338380,
+      "source_git_blob": "ca232fba7df3c497981fedfd9b554e029054bb03",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/FG24EN/mapping.json": {
+      "sha256": "044f8ae97d23475304d1bb1e5f4c65f8d2cca012a864a5d1dbb874b165b89c4d",
+      "bytes": 1384,
+      "source_git_blob": "8a0e24354a5a0edc08c8947faf3051086642c632",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/FG24EN/product.html": {
+      "sha256": "a18124abab61198c2c3c1da4e284b13ad6e0739f4b4d7ec638ce6cc00eadab2d",
+      "bytes": 874195,
+      "source_git_blob": "fb9fdde27d9dc1451177939055d0bb69ed0d7c6d",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/FG24EN/support.html": {
+      "sha256": "dbfba69b82e24ee520260c75542fc2b9e712d1d3fa044cfc873b2e2a1612e238",
+      "bytes": 338631,
+      "source_git_blob": "93e8aa48fa37a7bb19fa994d9fa6bf5c55700aab",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/FX25EAR/manual-0.pdf": {
+      "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+      "bytes": 8380337,
+      "source_git_blob": "86e128891243a5e76fcaa0588e1051cba229767b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/FX25EAR/support.html": {
+      "sha256": "5cf7cd9f478bd9570cb9daca2befc6fb5679e300948bcbb7adb274b48297a0bb",
+      "bytes": 346990,
+      "source_git_blob": "e0579344f7ca380480dfb5fda9a87b160c2dd72e",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/FX25GAR/manual-0.pdf": {
+      "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+      "bytes": 8380337,
+      "source_git_blob": "86e128891243a5e76fcaa0588e1051cba229767b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/FX25GAR/support.html": {
+      "sha256": "3cb0ad3b0a6417959a0d9a579a3a67cd801029aba2c193e73e9c8b44d133f3f4",
+      "bytes": 347000,
+      "source_git_blob": "b7f20f7d02bb459bb49b25c1290732574d3ad72c",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/RD20ENER/manual-0.pdf": {
+      "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+      "bytes": 5008678,
+      "source_git_blob": "e57d2be794f495b8afff05eaa6dd0c6b14ef57ab",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/RD20ENER/manual-1.pdf": {
+      "sha256": "a684e03c7adf16e9a742ee20820e21918b32b593bb81d2bfbf2170ec8f85beeb",
+      "bytes": 6327240,
+      "source_git_blob": "83a71b593a4f200c2a70601cce3d01f98dcf67b5",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/RD20ENER/support.html": {
+      "sha256": "7da8f36ca3a789a5eb3d598eae9c3561882770969b26aee0f578b4999e8480a8",
+      "bytes": 330834,
+      "source_git_blob": "1d667f2a8707159465fc6dc6b3d4b5e290ce7c46",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-0.pdf": {
+      "sha256": "865dbaa3524b004b54172a703be346764806e9325aff0117d9296743d72a0c8c",
+      "bytes": 4428076,
+      "source_git_blob": "2ca8a6b8ff40c2a1598f87c8a81d791ca734fc60",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-1.pdf": {
+      "sha256": "3e9f95ba9c882ad1990e5b180d429bf4a07a88ea096fd7e50ff32d7cf569e375",
+      "bytes": 2784202,
+      "source_git_blob": "167e57d0e65982d0ab1860988de120d71767e954",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/RG20GN/support.html": {
+      "sha256": "2aea4fb799a99ddd7979a700726653a259d895b6aed53ed340c2ba18998cd4a9",
+      "bytes": 348277,
+      "source_git_blob": "8d39a5d8c13bba280c900305093114a7368df530",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/evidence.json": {
+      "sha256": "e56c6c06fda3d27b58c09fcf52705da9408da0d07037e7e0a52b37b7ac5847c7",
+      "bytes": 5913,
+      "source_git_blob": "9aa4bfa693c85bb68e200802e4b1520fe9cba92f",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/installation-r4/setup-guide.html": {
+      "sha256": "d3853a6fe41e2f8e81575bb9c42c408a05c937a93f0acc535d2717e73711bef5",
+      "bytes": 1135611,
+      "source_git_blob": "a3ff29005d74515a997ed7b299fb1e61a2e4bf57",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/set-kfg21enr8en.html": {
+      "sha256": "930c0c9a6709e74d3e946e7586dc88cdd82bca3b526131d915e6fe746182314d",
+      "bytes": 807345,
+      "source_git_blob": "453f245af6e345daa6670202abb0bdc9052e1294",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/stacking-r5/KG24E-20G.html": {
+      "sha256": "9fa494ac76e8a3cbbcd767309a0479126f5bd21f8fd831258342d6b757cf2cb3",
+      "bytes": 971908,
+      "source_git_blob": "0d8392c539fe1b91db9c0df43789e59edfd4fbc6",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/stacking-r5/KX25EA20ENR.html": {
+      "sha256": "1d72356683586c9211e0db04383a83cdec8acc762e8c2f5ef0eb033b8de5f498",
+      "bytes": 875347,
+      "source_git_blob": "1550299cfa40968b4889442f3fffdf89b41b0eda",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/stacking-r5/KX25GA20ENR.html": {
+      "sha256": "4cfdefdd8bc25c4ae420fc47e4bd76825743e72bd612f9bcb5b5fd6c35001abf",
+      "bytes": 877420,
+      "source_git_blob": "c1b7960515c0b73a35c7431535c53dad3830bac5",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/stacking-r5/evidence.json": {
+      "sha256": "c562d7f687b416dfe7bdfe1fe26b93161cc6920134725ede06dbf322892e3634",
+      "bytes": 2749,
+      "source_git_blob": "3c45da573588f66e82d5f2e5776f8b6523852d8a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/stacking-r5/guide.html": {
+      "sha256": "f2535e95671bd514f64e34a7bba2bd7253e6464fa9943e3c934340800a70d8a0",
+      "bytes": 1136212,
+      "source_git_blob": "0effa325a6143119f2c4ee296e9340f254cddb93",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/supplement.json": {
+      "sha256": "3578ee609761de389926bfb901b1e45281aa79818d40a12633e6a306ac371865",
+      "bytes": 89455,
+      "source_git_blob": "660065541ae8cd4f6ca6794d51bc57f78f58ab0a",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/references/washer-ranking.html": {
+      "sha256": "a788ff6bf24716c77ff583ce8e483bc18dd75de4ab491aa5af270a3ad475b118",
+      "bytes": 395290,
+      "source_git_blob": "00e24fdb099f0231361d8d96474bb8ea98d6517b",
+      "r5_payload_preserved": true
+    },
+    "models/lg/laundry/shared/site-installation-rules.json": {
+      "sha256": "2e7d742c2a0e1badd441320afd438fe9c8ace7936a07c96c42fb01c917d557a4",
+      "bytes": 42131,
+      "source_git_blob": "99271a66ed5ef3c27bd42501bb08d742370c87c2",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/appearance_parts.py": {
+      "sha256": "366aa755e2bd6e17476ec6bc1e4f0d19b7f5303742991239b9e2fdba5c96ad4f",
+      "bytes": 16349,
+      "source_git_blob": "ef2b0f0284f2da55d86e73a956346bf0b01fe244",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/apply_local.py": {
+      "sha256": "0798509d9ce50fa3101cdb2730ea169c47c120261ea512e69576f29caf3a3b12",
+      "bytes": 13638,
+      "source_git_blob": "490a897d990f060fcc14c3433a74e3e5ff2ef7c6",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/blend_verify.py": {
+      "sha256": "7d5bf5fe9c7ca8d40952e33d7fd5065a1a2b86eb44078e62c930af2cd970e49e",
+      "bytes": 1516,
+      "source_git_blob": "4361085ac258b24ea2c83fd709380a6aaf199f8e",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/blender_build.py": {
+      "sha256": "c88e6893734539e08edb1dcc3f9cf0abd5e4211a0ccf217ff5ab2b1c150be11a",
+      "bytes": 13663,
+      "source_git_blob": "aebcf277e5a2f6c85605a270ea6aaba6a2ecbc0c",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/browser_appearance.cjs": {
+      "sha256": "df4f3f6f5abc31e1a59831173fc86b4a8451955b9e279b0bfb315aa86011b266",
+      "bytes": 4810,
+      "source_git_blob": "60b78d817f96de9b8b8195e2ba270faaed2cdeac",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/browser_commerce.cjs": {
+      "sha256": "3db6b314197c879b940fc7e34e42243cb6ef7b007da7060839771e2e8ec45312",
+      "bytes": 6702,
+      "source_git_blob": "36ac5eeedae6bb2b5e219a37cef6680bfb8f5ad7",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/browser_extended.cjs": {
+      "sha256": "e819f3d4eb1b1b0e2341d43893f22ae56cb9b250a00f0749319c088e35620a14",
+      "bytes": 5535,
+      "source_git_blob": "b28514741ef445397b87bf63be9d4450563cd268",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/browser_installation_r4.cjs": {
+      "sha256": "8c303a1a47c45ccae97d29f4aa62e3e517d506d3ea02f6a8bd282e63dd27796e",
+      "bytes": 12044,
+      "source_git_blob": "110080a5bd2095202d43b3fe791dd56bb46e3bbc",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/browser_qa.cjs": {
+      "sha256": "9d002c2103237cbcfd2803e6b412c58e95c0735b67464ae0cf5d4ce78071e071",
+      "bytes": 7151,
+      "source_git_blob": "d41c61f83ea2250c3396addc8238b7e33fe36e30",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/browser_stacking_r5.cjs": {
+      "sha256": "b6271f4b3f6a80428935c31fb82f0e49dc9d94a8dec5a7cd57c29258f290a119",
+      "bytes": 9256,
+      "source_git_blob": "9ded0344e9333b591093b16eab227bb080568e2d",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/commerce.py": {
+      "sha256": "b4c538e6843102653a966f92b1de484586b8632eb7043afd75ce4cb7d5c471d8",
+      "bytes": 5075,
+      "source_git_blob": "39fa40c238f143c0b61350938331b1cf0f64d42c",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/commerce_appearance.py": {
+      "sha256": "488bbc10ab5f3d9ccbf0d26dd80f7212f1cf2fa491ee82ae42f215e7af6d237b",
+      "bytes": 1670,
+      "source_git_blob": "0f24ce6678807a439230121b5812906759d49810",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/commerce_blender_build.py": {
+      "sha256": "c3b9996ae07995dd03089fab7e7afde249543e84b59f364d6d1048266e1f0692",
+      "bytes": 188,
+      "source_git_blob": "411d10323649d13eb993bafa9663de60df467e19",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/commerce_research.py": {
+      "sha256": "73d057da322e462d47dd358d93a5fa26c171e66148537002d975fd09e47669db",
+      "bytes": 2175,
+      "source_git_blob": "88ef0b59912e3cbeffc97e526135386b17f75d6a",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/display_fixtures.py": {
+      "sha256": "26de36e6af4da24d2732f91182b669d04f1e2e4c527a00c5818a6efce1ec86f8",
+      "bytes": 852,
+      "source_git_blob": "f0699e4e0605b6d115b973cc3ff21e796af36d43",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/enrich.py": {
+      "sha256": "2fba539c89ef74b399d3d4cded602f4ec16d8942014e8d6109b4d566a6bdef9c",
+      "bytes": 4467,
+      "source_git_blob": "75af78ff587a8fb4533c93274a1a91c31b8ba60e",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/fetch_alternates.py": {
+      "sha256": "c2775bac13e5f6bbe0dc8f667713d47b4eb1c94974cd95f4e1c59c43b257185f",
+      "bytes": 1131,
+      "source_git_blob": "60a5c1c5e97b0ef5a6ac7789a767beb651e42309",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/field_installation.py": {
+      "sha256": "922893f40842b9ba1cb6d8770eaaec1bd16328692bd4456643991afbf2c4e7d0",
+      "bytes": 28805,
+      "source_git_blob": "237df40f2b9b8be375f6a613c4c492c8f2925850",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/fusion_build.py": {
+      "sha256": "e28daaeea0b662420f309675c767717d5b554aa2d9d29208a1f926472b5d9251",
+      "bytes": 10133,
+      "source_git_blob": "06754fa7651c4df4220581bea9c4ce04b5c9ada5",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/inspect_baseline.py": {
+      "sha256": "5cfa66e8e5ab0aac4508f344226bd5c60648f82849912033b332500dfeacefa3",
+      "bytes": 894,
+      "source_git_blob": "d4f8bb9ee8e62a59b1b946dcf37b8e1418dfe9d3",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/inspect_commerce_assets.py": {
+      "sha256": "6bc267224daca5edae6a00afaff5f5d9300c25182b667a02c05e147e8d013e08",
+      "bytes": 1661,
+      "source_git_blob": "5b8d461106a8260e6fe469fafc9c3849c0d481fc",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/inspect_evidence.py": {
+      "sha256": "2eb9d8ddf1467b2833c33a6c3772b7cd7bdaa922ded8e949dcdd06420ca5797a",
+      "bytes": 556,
+      "source_git_blob": "eb0be26ab77415f74a66acacce9cdc622054db33",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/inspect_ranking.py": {
+      "sha256": "37c43f601bc14f5a8b1c70e2ebc0920c42b685026b3e0ad4f381c518c7adec1a",
+      "bytes": 490,
+      "source_git_blob": "9d1ac1c7980c98b4fa027d753c9eb4ad7c9a691b",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/installation.py": {
+      "sha256": "667106236fa3ef74e1296b7fa872a9c3295e9830c2cf1b03f58633ef0815b4eb",
+      "bytes": 14996,
+      "source_git_blob": "5b52de8d990357b6c7fee7d445eec2b3441be51c",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/laundry-commerce.js": {
+      "sha256": "855e7942bb97dbba4acc28da91b30d43a434b4e0fc89cf153460eafb45337b9e",
+      "bytes": 2335,
+      "source_git_blob": "0a4050e184cd687a5864529becc20bcc2da12890",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/laundry-controls.js": {
+      "sha256": "01d5d6c56d322d65f63a1b12bb2cafbf28cdc1de78bc5d195cfa3ac9aceb9917",
+      "bytes": 10354,
+      "source_git_blob": "f69237c8b26dc910c29a77a1cd36e26b58fd291f",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/laundry-field-survey.js": {
+      "sha256": "5f5ddbb64c241733cef876611981667871f4926c832cdcb664c66739de83d528",
+      "bytes": 19323,
+      "source_git_blob": "972f0af74658fec1bf0d4f8bc509a81deeb812ad",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/laundry-stacking.js": {
+      "sha256": "1e5c4de08ce0a612c64a1e8eac9564ace7d6441d92258b9d97f7a067d4fc9fe9",
+      "bytes": 3820,
+      "source_git_blob": "69ff38deea2618a476044f4242e42f20b0d5da75",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/laundry_service.py": {
+      "sha256": "adf7c14bab1a170fd206779a5c05c1fc03c74e25a5b56b67b03427971b754d67",
+      "bytes": 18392,
+      "source_git_blob": "7df5adbb2c264edc67306a44caa5dbc3109bb980",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/native_verify.py": {
+      "sha256": "bf2e23c08244630ef156cf1d874e389362c2eceaef6f06e36766a595afb717d2",
+      "bytes": 2231,
+      "source_git_blob": "1b7c4776a667d5465573d191a6b9eaf1a4f5707d",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/pack_blend.py": {
+      "sha256": "65067e5fbb4f09e01f2beb9ecbd6bf89621c2e2504bb7713f7b7fed357d22572",
+      "bytes": 658,
+      "source_git_blob": "903c8b4c048997966adb03654bb8399910024814",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/package_commerce.py": {
+      "sha256": "7cb08d2db970afa871d0fe2dd6ee4916d4279df1315361872d78aa680ba86056",
+      "bytes": 7208,
+      "source_git_blob": "3a884cbce96327c302c60b9c9af3f75d369c9266",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/package_delivery.py": {
+      "sha256": "497179938e47b16c34333ed6c3f1082053b97996599e748c35d1a3234780ac2e",
+      "bytes": 9203,
+      "source_git_blob": "e14f4f73eade0571bdd4e7e40e3dabb3bd893bff",
+      "r5_payload_preserved": false
+    },
+    "tools/laundry/package_installation_r4.py": {
+      "sha256": "04587afa5d7c038bc41067eabe83f2c6cbf8bc421a215c755e082a45b62b8306",
+      "bytes": 4801,
+      "source_git_blob": "17bdb1e3601a8a4d1728d42f36debee1ea568b06",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/package_stacking_r5.py": {
+      "sha256": "54a11ded027a9858d6344e82caa16e4c71fa1c50451d7ab39434bf21c17ba3a8",
+      "bytes": 3691,
+      "source_git_blob": "4ee473bac9d83b2e7ada960cc6397bd331990c81",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/prepare.py": {
+      "sha256": "3504b942539fd9db2cc013ad26e36bc91d1da46669bdc758451820a0e5f6c19b",
+      "bytes": 7893,
+      "source_git_blob": "4f61ec12f48ff4ae85aa11e683b80f4c40571d01",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/prepare_commerce.py": {
+      "sha256": "1019334b7637748188061209035200fc6747c21ea9f2116876c610d88ea004c8",
+      "bytes": 7682,
+      "source_git_blob": "78a2c3df0a47201d8fe79d7e7569016269dacf74",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/prepare_dev.py": {
+      "sha256": "9e52b90bd903e70c65848a1e806eeb0688651948b59d296fdc82f6a796dfee26",
+      "bytes": 1708,
+      "source_git_blob": "de5f40f362c881e937b10686ff2ea8468a58ceee",
+      "r5_payload_preserved": false
+    },
+    "tools/laundry/prepare_installation_r4.py": {
+      "sha256": "e1305de40ebea0404774c0c321d5ebedf3456ae6ce1e35e73f31df6cf4f64bca",
+      "bytes": 6806,
+      "source_git_blob": "357e46e1f18ff86a6a46c62a3d57d364bcf18e3e",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/ranking_queue.py": {
+      "sha256": "e542d7fa5bec1ca961e8d85e7e5d745c36d032ee3dd645b213579a19c683b904",
+      "bytes": 1598,
+      "source_git_blob": "c095b911a34a4d6e88f40251e5189b82d08dce2b",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/read_manuals.py": {
+      "sha256": "538dfce67d40e0fe353551559b1bf2b2dc106f205e4074d3bb838364837b8a80",
+      "bytes": 730,
+      "source_git_blob": "4ef1385084b1d7bfa4d1b860ff2012b9896f04d0",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/refresh_queue.py": {
+      "sha256": "2ffe6ce69be88bc2be0ad74247f1dcfbb1f3bcf07c3df2fc790be2d0055d26f8",
+      "bytes": 3493,
+      "source_git_blob": "581e2c892e384c0447a859f0b90b8f67d2d6abd9",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/render_control_panel.py": {
+      "sha256": "598c95ceee465574adc60304fa97795692b4a8d12c71e6fa2560fc3f9854394a",
+      "bytes": 2101,
+      "source_git_blob": "92f03a651e0cdc85b0ea22cb97e7426340409c08",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/research.py": {
+      "sha256": "67da8d5bd5cfe79ed731b099fa25e6da52c4d1ac81e81d07958b9d6691e5a13e",
+      "bytes": 4257,
+      "source_git_blob": "698019864565fa646f3c7dc6ae716421b4a26e02",
+      "r5_payload_preserved": false
+    },
+    "tools/laundry/research_installation_r4.py": {
+      "sha256": "dd510cb8fe6197df16e501ec4701fd8b6fbca8fc5a177c76dc7fc36c24d32402",
+      "bytes": 3206,
+      "source_git_blob": "0c474c637f57256449e06db1acfc4d127ae2b222",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/research_stacking_r5.py": {
+      "sha256": "c9f3bdd74e40198d6c26445fb5701080e3cb877bd789efe555892854d62e6c1c",
+      "bytes": 1881,
+      "source_git_blob": "cc80bfba5c9bce101b240647e2be27e344bf0981",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/setup_qa.py": {
+      "sha256": "72d78adbdf10d73b879eb71dc1688eba13ad2fdb3a89bbd41d9c42f14828c4ad",
+      "bytes": 973,
+      "source_git_blob": "10da7b22198d5733e7d3f719530a10b16224300b",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/stacking.py": {
+      "sha256": "51a72fbc6a1bbb70ff9d8af44ea0912954402564a33f497942f64173ab345c0b",
+      "bytes": 3800,
+      "source_git_blob": "a0c480374392672eb79525935b881dc7ace65665",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/supplement.py": {
+      "sha256": "9fc3a3bf67031e3584b66e13e9d4691acc4008d5f4913bfa0dd12d8a90114a44",
+      "bytes": 2446,
+      "source_git_blob": "4681091d069cbc117ab17bd8846d816690acbef2",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/test_commerce.py": {
+      "sha256": "3a3242795992d3385bc768f7bf72824f5587dd914e1fe0dd30edc4f157c107ef",
+      "bytes": 3775,
+      "source_git_blob": "ab2ea22fb0d1eadcf9aa515169eb5f1b459f389b",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/test_commerce_service.py": {
+      "sha256": "0f9021bf48610711e30bcfaa849792cb79b5d8218d1298e8084a198e2c72647a",
+      "bytes": 2874,
+      "source_git_blob": "7085b592c24abff500dfa080b046ec872ef75367",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/test_commerce_zip.py": {
+      "sha256": "eef08c9332cd6acca236e863f0c8bd81818e202a7b7cd70712a6b1b0cfe24587",
+      "bytes": 2661,
+      "source_git_blob": "cd26427d6f7c5d78881b3753cf058500f502b966",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/test_field_installation.py": {
+      "sha256": "13e802839db9a358fb8b5d7c567c65814c620509071d8672eae0858a4e49f3cd",
+      "bytes": 12966,
+      "source_git_blob": "e2c70e4ed7e2ed5c8bce0e882950bdf8b9990d6d",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/test_field_service.py": {
+      "sha256": "744bb126df6b8fbc949eef39a956d4f13be35348fafbe48cd30062dad18cbec0",
+      "bytes": 3734,
+      "source_git_blob": "7475c3f479a4f875da79b8fa86202a40b1b00c28",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/test_installation.py": {
+      "sha256": "c24b6e75bc5443ea93161ff495413305ce808db51fcdbeba1d1d6c250aaaab03",
+      "bytes": 4132,
+      "source_git_blob": "4b29ac62f2589724b0995db47688b53f1f3c087c",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/test_portable.py": {
+      "sha256": "9514bea9bb0283d825649c87a006f539b3a1ce9c6a5a51687f0c98f343417793",
+      "bytes": 2007,
+      "source_git_blob": "829ae0955d1969a348adb138ee477191549abefe",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/test_service.py": {
+      "sha256": "3f9ffb739ac3855ad010aae65263bbf7334d2575204462ef3806bb8d81ed0168",
+      "bytes": 3069,
+      "source_git_blob": "c16fa9f5474507278d0854e649e9dac1d7b80f18",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/test_stacking.py": {
+      "sha256": "3aa6e9bc45d9fee627c55a286639dbfd7288c8957f4850389aa893c4ec7f31c0",
+      "bytes": 2793,
+      "source_git_blob": "757c9764418c6bfd7cff502fcfd7a7cd47ac3f2b",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/test_stacking_service.py": {
+      "sha256": "c71d5afadde10d9113a9bfa5b6d82251189ccf5df53a6a731f2c5a1f02143473",
+      "bytes": 2855,
+      "source_git_blob": "c01016271055a77f54b80bec54fb522c38303abe",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/variant_support.py": {
+      "sha256": "6e01da3942124af52deed5260032e1697a83cd48c1179e9df47c1b34a15d0f86",
+      "bytes": 641,
+      "source_git_blob": "8dc134a6817690a21f5329a4aeb7a4ddac68812f",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/verify_appearance_freeze.py": {
+      "sha256": "8123a1018fad6da48be5be3be5abe037202171f706260609eb1ce92f7019a137",
+      "bytes": 2387,
+      "source_git_blob": "031032b6794951dacb9c880871f57d1c4b7c4fd2",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/verify_commerce_assets.py": {
+      "sha256": "2e1a3dcec2dacca46692beb99d996251f748ce97fbe75d3727d446e9561c848c",
+      "bytes": 2925,
+      "source_git_blob": "9e224da7fb375d774c2cd579c7b96a58c820fb22",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/verify_installation_r4.py": {
+      "sha256": "53f0c7fe72f8ce8ed71181c819fc5549738c81489e8f304717bdfdc8a88c8da5",
+      "bytes": 2581,
+      "source_git_blob": "4f93a45029730940d832942f7c71503a3c8b325e",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/verify_installation_zip_r4.py": {
+      "sha256": "9b2f3f58ccb88b94f39dda860777a43d02450351e45093d35e5a5792c58e430f",
+      "bytes": 3811,
+      "source_git_blob": "dd304b1e845e703bfb762b067384da5d86d10cd0",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/verify_stacking_r5.py": {
+      "sha256": "65418952fab70783e88f62326c7d9d0ad97de8aa68342583d3c88c43d2766801",
+      "bytes": 2087,
+      "source_git_blob": "18c054fcaefddff5d2b01378c0592767b37086be",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/verify_stacking_zip_r5.py": {
+      "sha256": "eb7430e4b1fe272a90877515cc5b1b46b66ce4e1e7aa263578ed91a6a77afb1f",
+      "bytes": 3564,
+      "source_git_blob": "69299b64e69805cb6ee19dff07abe00491c049e0",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/visual_review.py": {
+      "sha256": "91d1e85760630e1057ccc5a0021c6ba90158cdb6c56f41d0c130c1d7b52e9d57",
+      "bytes": 8609,
+      "source_git_blob": "52e75e9c390cb858ae5e1f4b3c4fb670c009b4ff",
+      "r5_payload_preserved": true
+    },
+    "tools/laundry/write_appearance_report.py": {
+      "sha256": "c5c2880357c5ec6429cf6c5a70d006ac482c6db664a81fa2e8573181eda2cc2a",
+      "bytes": 6551,
+      "source_git_blob": "1422abf1e6f07cefc76e6e57387e5a3a5550371a",
+      "r5_payload_preserved": true
+    }
+  },
+  "intended_portability_changes": [
+    "tools/laundry/research.py",
+    "tools/laundry/package_delivery.py",
+    "tools/laundry/prepare_dev.py",
+    "tools/laundry/lg_parser.py is an owned copy of the existing standalone parser",
+    "scoped .gitattributes use Git LFS and preserve exact evidence bytes"
+  ],
+  "excluded": [
+    "machine-specific applications receipts",
+    "temporary apps and user data",
+    "other appliance files",
+    "sealed ZIP archives"
+  ],
+  "existing_unit_skus": 5,
+  "unique_geometry_groups": 4,
+  "glb_count": 15,
+  "field_installation_approved": false,
+  "mutable_upload_status_paths": [
+    "docs/laundry/progress.json",
+    "docs/laundry/delivery-summary.json"
+  ]
+}

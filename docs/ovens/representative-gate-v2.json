@@ -1,0 +1,34 @@
+{
+  "reviewer": "Codex visual self-review of saved exact-SKU photo/manual comparisons",
+  "date": "2026-12-03",
+  "threshold": 90,
+  "scope": "visible appearance; no physical mechanism or installation certification",
+  "representatives_reviewed_before_expansion": true,
+  "records": [
+    {
+      "sku": "MLJ39HW",
+      "closed": 94,
+      "open": 91,
+      "basis": "exact-SKU front/open photos and usage manual page 17",
+      "remaining_deductions": "minor radii/feet proportions; label detail and pressed surface microgeometry"
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "closed": 92,
+      "open": 90,
+      "basis": "exact-SKU front photograph and usage manual page 24",
+      "remaining_deductions": "handle edge/reflectance; rear pressing and accessory surface detail"
+    },
+    {
+      "sku": "MZ3217BGS",
+      "closed": 94,
+      "open": 91,
+      "basis": "exact-SKU front/interior photo and usage manual page 19",
+      "remaining_deductions": "case support detail; exact pressed rib profiles and door liner texture"
+    }
+  ],
+  "official_mechanism_numbers_verified": 0,
+  "next": "Expand appearance revision 2 to remaining 17 SKUs; apply small lower-fascia and fourth-rail touch-ups to two built-in representatives",
+  "historical_gate_before_expansion": true,
+  "current_review": "docs/ovens/visual-review.json"
+}

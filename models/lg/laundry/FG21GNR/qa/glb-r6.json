@@ -1,0 +1,68 @@
+{
+  "sku": "FG21GNR",
+  "source_glb_sha256": "35b2d8d4ea02b3cf028f1043ba6271f96f96af4e4b68256d88c503ff54613f47",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.35009998083114624,
+      -0.38499999046325684,
+      0.0
+    ],
+    "max": [
+      0.35009998083114624,
+      0.3850000202655792,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7001999616622925,
+      0.7700000107288361,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "4df3588f3fd6f6dce78bf86ffcf7ad7bfdf040bcf470feb982542038692e8efa",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "5183c73ec72aa80910f606171f2014dcf4dd2b59fee1cc6c6e7fabdc1edc33bf",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "a0cd0a960996df39c8a44f50cda96d5fec4c1f77974122a3e803a5748ca63b80",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "7e630a0300c62592ef7f9bf880a2c7953405be4ed1befd13cda1eb16d567a9dc",
+      "preview_angle_deg": 57.5
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "305d8ab6fca43ab111ceecca22d11ad526a2a35440a1e34b92a202343da9b3d1",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "a6ab657f5fa7b2867b0bc9ce8ef58c0ab3cfb2a424062cb7072ca28650b81121",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "14aa12e60c11295fc3cdca3f4f0eb65f2f805009744506c6ed3e3711710dedc4",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "424fc9af1e280bcc064a4ebc2671be31d473ebe133816820e8deffa34f01c569",
+      "preview_angle_deg": 115
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

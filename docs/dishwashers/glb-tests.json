@@ -1,0 +1,1348 @@
+{
+  "passed": true,
+  "sku_count": 21,
+  "glb_count": 63,
+  "unique_geometry_count": 14,
+  "fingerprint_method": "closed assembly vertex positions in world coordinates at 1 micrometer precision; ignores material, node names and metadata",
+  "engine": "actual Three.js 0.160.0 GLTFLoader",
+  "records": [
+    {
+      "sku": "DUE4BGL1E",
+      "group": "DW-01",
+      "assets": {
+        "closed": {
+          "bytes": 2383016,
+          "sha256": "0bdf314127d7725932ae2ff8ed4aab9565f9a7eb10adca6f2cacfeb5922eb0a5",
+          "meshes": 21,
+          "triangles": 63587,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 25,
+          "geometry_fingerprint": "18be266c6467cdd684d0f4b8ca2094db4b6c05afd2b68b1eb4d53421a8560836"
+        },
+        "interactive": {
+          "bytes": 2387096,
+          "sha256": "57695b3d6227f07d8553508e2c449514b285d0e97fdf6b9b4ba6ae4a77524287",
+          "meshes": 21,
+          "triangles": 63587,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 25,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2383148,
+          "sha256": "1ece99751c18f6d570185a9c79ce55417e1facf6e77117d277536c3c97482ba5",
+          "meshes": 21,
+          "triangles": 63587,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1700001309361703
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 25,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE4BGE",
+      "group": "DW-01",
+      "assets": {
+        "closed": {
+          "bytes": 2383012,
+          "sha256": "1b4c06f71d9cf36a255437a25af38c87522faa57fec4720808837627883513fd",
+          "meshes": 21,
+          "triangles": 63587,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 25,
+          "geometry_fingerprint": "18be266c6467cdd684d0f4b8ca2094db4b6c05afd2b68b1eb4d53421a8560836"
+        },
+        "interactive": {
+          "bytes": 2387096,
+          "sha256": "7f04f322a25021021ca7a0134faaeeb60100293d444c850227b126d35274538a",
+          "meshes": 21,
+          "triangles": 63587,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 25,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2383148,
+          "sha256": "677601e4bd3b96727f4200a693dce4a55e49dcb165feebc4e626d779671ce7b0",
+          "meshes": 21,
+          "triangles": 63587,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1700001309361703
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 25,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE1BGL1E",
+      "group": "DW-02",
+      "assets": {
+        "closed": {
+          "bytes": 2055836,
+          "sha256": "f7ca675d8cee4bf7ef1db3b7431b6536b967e61dcb576628dd0d218ca98a4cf6",
+          "meshes": 20,
+          "triangles": 54945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 24,
+          "geometry_fingerprint": "e54a0e185036f7e958843ac18c50aa6cb7c9dc43bc7b67f87ddf2e272ce8913f"
+        },
+        "interactive": {
+          "bytes": 2059920,
+          "sha256": "6fb350957a5c5ba5250659dc59190ce99167379201fd8743dbfd2458d87a5883",
+          "meshes": 20,
+          "triangles": 54945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 24,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2055972,
+          "sha256": "5de43d4ecef4b8807c7514905ce333fb941d74cf4c97bf2c0636067b60e18eb2",
+          "meshes": 20,
+          "triangles": 54945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1700001309361703
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 24,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE1BGLE",
+      "group": "DW-02",
+      "assets": {
+        "closed": {
+          "bytes": 2055836,
+          "sha256": "47862bd6bfddc354fc3826b5e751c7df851dcd7de040d3cce8922f77b5992eb0",
+          "meshes": 20,
+          "triangles": 54945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 24,
+          "geometry_fingerprint": "e54a0e185036f7e958843ac18c50aa6cb7c9dc43bc7b67f87ddf2e272ce8913f"
+        },
+        "interactive": {
+          "bytes": 2059920,
+          "sha256": "4385164d97b46cee079a3e34c7589410d44d3c7aeeacf067d8332d6b15dfece1",
+          "meshes": 20,
+          "triangles": 54945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 24,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2055972,
+          "sha256": "ad049b126913a31be04addb4156c767132946e4dcfebd2d6f6f52fc5c2c6aceb",
+          "meshes": 20,
+          "triangles": 54945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1700001309361703
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 24,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE6BGE",
+      "group": "DW-03",
+      "assets": {
+        "closed": {
+          "bytes": 2625144,
+          "sha256": "fb5cdd096608bd5b61bb4aeb202f6fd48ee5773f260e0d4b5aa64f03c9764465",
+          "meshes": 27,
+          "triangles": 69945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 32,
+          "geometry_fingerprint": "048bb393513bef9a01cdc9d82602f95c9816f91843fecfef3d38ef8917f02b4c"
+        },
+        "interactive": {
+          "bytes": 2630192,
+          "sha256": "e329e11bfccefd842a1eca2ff9d6724a7470d9182400df1ba30c264a410d9d93",
+          "meshes": 27,
+          "triangles": 69945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 32,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2625312,
+          "sha256": "ded874b977e37c512fe36860a50bdcbece064f38a3e736146c7abf68d3b3405b",
+          "meshes": 27,
+          "triangles": 69945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1701000923727278
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 32,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE6GLE",
+      "group": "DW-03",
+      "assets": {
+        "closed": {
+          "bytes": 2625148,
+          "sha256": "b8c1e0c13b440b8868ed1137e76df54ce9e008bf07fe88d92a490e27ce58005e",
+          "meshes": 27,
+          "triangles": 69945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#143a2c"
+          ],
+          "node_count": 32,
+          "geometry_fingerprint": "048bb393513bef9a01cdc9d82602f95c9816f91843fecfef3d38ef8917f02b4c"
+        },
+        "interactive": {
+          "bytes": 2630200,
+          "sha256": "3ddfb9f6c4792521778870d610331d15a5804690a31cfc12dfa3687266693b58",
+          "meshes": 27,
+          "triangles": 69945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#143a2c"
+          ],
+          "node_count": 32,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2625320,
+          "sha256": "ed18dd2e8fd2e0bd4b8e0a39b811c28ca8bc2d032189a02429a7ba3d98dd36a6",
+          "meshes": 27,
+          "triangles": 69945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1701000923727278
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#143a2c"
+          ],
+          "node_count": 32,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE6BGL2E",
+      "group": "DW-04",
+      "assets": {
+        "closed": {
+          "bytes": 2558672,
+          "sha256": "2acff959adc9d990bdd2fc01e955854c8bfbdf84b0eb6324ddf99baa8ac71076",
+          "meshes": 25,
+          "triangles": 67845,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": "43aaab4246be1fef85a8bce8960244aecba37e6af203952c1317f53dce2955e8"
+        },
+        "interactive": {
+          "bytes": 2563720,
+          "sha256": "ba90161d7f1328e505f96ec9a9b4374ddd79de262d3b101ae5e5eb1ea6d514e1",
+          "meshes": 25,
+          "triangles": 67845,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2558844,
+          "sha256": "765821b23a10a48f1d0e0ffd134307215d7ff1771321ec6c223c71029173c21c",
+          "meshes": 25,
+          "triangles": 67845,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1701000923727278
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE6EWL2E",
+      "group": "DW-04",
+      "assets": {
+        "closed": {
+          "bytes": 2558676,
+          "sha256": "5d3d33b1823fb8a450ee5e4e6347e0bc6cd9a602dcbb043c0e023d3001a58181",
+          "meshes": 25,
+          "triangles": 67845,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#ecebe5"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": "43aaab4246be1fef85a8bce8960244aecba37e6af203952c1317f53dce2955e8"
+        },
+        "interactive": {
+          "bytes": 2563720,
+          "sha256": "99510bc55ce27a431927112c81c9699ae1a5d0b348c395a096a2a847c6f32252",
+          "meshes": 25,
+          "triangles": 67845,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#ecebe5"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2558844,
+          "sha256": "55ea44ed4a62af2e1b77076b6b71edfd28e12f4ef3a2b2f492cc94d9021fc9b5",
+          "meshes": 25,
+          "triangles": 67845,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1701000923727278
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#ecebe5"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DEE6BGE",
+      "group": "DW-05",
+      "assets": {
+        "closed": {
+          "bytes": 2624696,
+          "sha256": "ee4f16300f519095ce69203aa3cbcecf602a2b246e4839b06fc58f3e3fc1ad9d",
+          "meshes": 27,
+          "triangles": 69945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 32,
+          "geometry_fingerprint": "72222d1bb1ca35e265bdd84ff9fe4d26b8e582a30d00c467773d8739dcb05339"
+        },
+        "interactive": {
+          "bytes": 2629748,
+          "sha256": "16c69a68e65d835e4101a6a77495fcedc12a90f9e000fa3bf5411378fee5902e",
+          "meshes": 27,
+          "triangles": 69945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 32,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2624868,
+          "sha256": "31c02e1cb2f22b03c49e869e01987a17df1d0c22fd1f3749e5583ab5f0798dcb",
+          "meshes": 27,
+          "triangles": 69945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1701000923727278
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 32,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DEE6EWE",
+      "group": "DW-05",
+      "assets": {
+        "closed": {
+          "bytes": 2624696,
+          "sha256": "ef708357087ba0cd02a8795070b6b47ca941f4b16f62f71c583c7f11bcf24f0e",
+          "meshes": 27,
+          "triangles": 69945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#ecebe5"
+          ],
+          "node_count": 32,
+          "geometry_fingerprint": "72222d1bb1ca35e265bdd84ff9fe4d26b8e582a30d00c467773d8739dcb05339"
+        },
+        "interactive": {
+          "bytes": 2629748,
+          "sha256": "1ed5e4ab5bbb5bd2876047ac2c56c4ee1ea9cd618248de60c7ae085d89f87d8c",
+          "meshes": 27,
+          "triangles": 69945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#ecebe5"
+          ],
+          "node_count": 32,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2624868,
+          "sha256": "46b9a4b8b67b871e8f08155009e011f622a9ba70a481523e3f550241af17e35b",
+          "meshes": 27,
+          "triangles": 69945,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1701000923727278
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#ecebe5"
+          ],
+          "node_count": 32,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE6BGL1E",
+      "group": "DW-06",
+      "assets": {
+        "closed": {
+          "bytes": 2568088,
+          "sha256": "7ff953acac397d23fed1e703229578688480eb59d6087c4cb5972fcba7c85d6c",
+          "meshes": 25,
+          "triangles": 68145,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": "cfd5bc9be87ec0867c124ef8ab7a7488949498df08177413235c4e2667600680"
+        },
+        "interactive": {
+          "bytes": 2573132,
+          "sha256": "12865fd943caa181285a1a2b79452f81c006077d1aef88cee96dc1ccc8cc686a",
+          "meshes": 25,
+          "triangles": 68145,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2568256,
+          "sha256": "bcc9b46dd8818437a687f759e494c3ead739b65cbfd628e179963cf8c6145c22",
+          "meshes": 25,
+          "triangles": 68145,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1701000923727278
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE5BGL1E",
+      "group": "DW-07",
+      "assets": {
+        "closed": {
+          "bytes": 2562260,
+          "sha256": "447b1145ef1d766ec9875a7dca98ece85a9d8f863934b268d3b146df0c967e76",
+          "meshes": 25,
+          "triangles": 67859,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": "089f7a52592bd60478aedc360573b844d1fd479987668eece81f5af23e9a7d46"
+        },
+        "interactive": {
+          "bytes": 2567308,
+          "sha256": "810e7b4b18a76696c9a4578b48ea8de5cc02f26cfff522a20c9cc64fb9bc354e",
+          "meshes": 25,
+          "triangles": 67859,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2562432,
+          "sha256": "94b627a564c218f3d9cd883aebd85b3cd201d132c8b408037f63c522a71c946b",
+          "meshes": 25,
+          "triangles": 67859,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1700001309361703
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE6BGL3E",
+      "group": "DW-08",
+      "assets": {
+        "closed": {
+          "bytes": 2580792,
+          "sha256": "914d18c97b0308316fdb4a319f436721fc99cb0d7f76e6e59b66bae7662f2081",
+          "meshes": 25,
+          "triangles": 68459,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": "e5081fc11346d18a89c58c39b6ff71892907a5c0a5958b5d1e783feec60407d7"
+        },
+        "interactive": {
+          "bytes": 2585840,
+          "sha256": "b0122af643f6f6a7cdd4e54002ee69cbf315d545192b1dc053e33613cb73da13",
+          "meshes": 25,
+          "triangles": 68459,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2580964,
+          "sha256": "a7f8065f6db0cdf6610f7533a94dab423a4dfe62a2d189eaf71f83bab827c3c2",
+          "meshes": 25,
+          "triangles": 68459,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1700001309361703
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE6PFL3E",
+      "group": "DW-08",
+      "assets": {
+        "closed": {
+          "bytes": 2580796,
+          "sha256": "3851dcfcfdcf41d005a96ab602f884578317758c9a64646379578e5d189c38af",
+          "meshes": 25,
+          "triangles": 68459,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#b0b1ae"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": "e5081fc11346d18a89c58c39b6ff71892907a5c0a5958b5d1e783feec60407d7"
+        },
+        "interactive": {
+          "bytes": 2585844,
+          "sha256": "dec6e5510f348ebf198651a8aa75b099820e5780a56d741e7a6aab7cd7b1f4f0",
+          "meshes": 25,
+          "triangles": 68459,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#b0b1ae"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2580968,
+          "sha256": "58706c0283347569ecee17246541b9f8d5062924ede8a7ae6aad412a09c8b8a4",
+          "meshes": 25,
+          "triangles": 68459,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1700001309361703
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#b0b1ae"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE5BGL2E",
+      "group": "DW-09",
+      "assets": {
+        "closed": {
+          "bytes": 2395848,
+          "sha256": "11bebb0231cb229d913edacc2415b75803c6827626de975c9069f329829bde98",
+          "meshes": 24,
+          "triangles": 63931,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 29,
+          "geometry_fingerprint": "34e9508bc0a91ef7be8488566885b208c71129ce699e6c5a4e53c485fad66e16"
+        },
+        "interactive": {
+          "bytes": 2400884,
+          "sha256": "c5a22d06b3b298ec3c67a9126047971ab3d260b31c5b3a626febb066fb53d4b8",
+          "meshes": 24,
+          "triangles": 63931,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 29,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2396020,
+          "sha256": "23207ddc8bd11f0e136db093901c2a79215cb629ddd2126448e19891c33db705",
+          "meshes": 24,
+          "triangles": 63931,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1700001309361703
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 29,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE5MBL2E",
+      "group": "DW-09",
+      "assets": {
+        "closed": {
+          "bytes": 2395852,
+          "sha256": "7cd75d9642307a9f1c98102abe63107623a0bbe4538554aa9d49b04944283d3c",
+          "meshes": 24,
+          "triangles": 63931,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#343a3d"
+          ],
+          "node_count": 29,
+          "geometry_fingerprint": "34e9508bc0a91ef7be8488566885b208c71129ce699e6c5a4e53c485fad66e16"
+        },
+        "interactive": {
+          "bytes": 2400892,
+          "sha256": "a03855a7b9f29b7fee197db1ca08ab7b6977d1537bb87f7eb546e5d70c0cf176",
+          "meshes": 24,
+          "triangles": 63931,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#343a3d"
+          ],
+          "node_count": 29,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2396024,
+          "sha256": "5d0a79cdb7ddb8cc80dbd56b1021e4a4eb7a9ba111a9c01f290984b99e6414bb",
+          "meshes": 24,
+          "triangles": 63931,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1700001309361703
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#343a3d"
+          ],
+          "node_count": 29,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUB61TBE",
+      "group": "DW-10",
+      "assets": {
+        "closed": {
+          "bytes": 2095928,
+          "sha256": "1b3e2579264c51c425c69d77f73fde8e3ba57eda1aa99f83848d006e47edfecc",
+          "meshes": 20,
+          "triangles": 55833,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#9b9e9e"
+          ],
+          "node_count": 24,
+          "geometry_fingerprint": "0aee25315e23d9195ebcabbb7c49c470d8ddf2e5003012dc76d028a28cc0f5b4"
+        },
+        "interactive": {
+          "bytes": 2098924,
+          "sha256": "bae0af6e4674faa28c521700230ea5c519b02aa3de6dfc69f4fdf42b9871c678",
+          "meshes": 20,
+          "triangles": 55833,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#9b9e9e"
+          ],
+          "node_count": 24,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2096064,
+          "sha256": "a9db321691ff3e34c1851f3f6da71ac1407ab1056401966055536a39516c374c",
+          "meshes": 20,
+          "triangles": 55833,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1700001309361703
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#9b9e9e"
+          ],
+          "node_count": 24,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE5BGHE",
+      "group": "DW-11",
+      "assets": {
+        "closed": {
+          "bytes": 2587300,
+          "sha256": "5738c7be6f9f107427b44630ef8d97d3ef9aae4d7c4af58c954210d273aa7db9",
+          "meshes": 26,
+          "triangles": 68745,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 31,
+          "geometry_fingerprint": "a5a1bc888000b4a07d597bcd851a83a870a4aa84ff6d90b89688920e8753bdcc"
+        },
+        "interactive": {
+          "bytes": 2592348,
+          "sha256": "ff6b913ad532a0e112ef10176d50a11483e8269795145eab3f210be88476996e",
+          "meshes": 26,
+          "triangles": 68745,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 31,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2587468,
+          "sha256": "8f4b70c6efbacff5cd56c6389718ebb5672c9754811b9977ecbe3e77d23e792c",
+          "meshes": 26,
+          "triangles": 68745,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1701000923727278
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 31,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE5BGE",
+      "group": "DW-12",
+      "assets": {
+        "closed": {
+          "bytes": 2549556,
+          "sha256": "042c2942c5b983529f2517794e27880dc013ed18ed39d31887287dcb14bbbb67",
+          "meshes": 25,
+          "triangles": 67545,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": "b561a490c6627e8b3d01126e66139b9692ce43cf7776e48da66d737ca1c3cfc2"
+        },
+        "interactive": {
+          "bytes": 2554600,
+          "sha256": "2415f96f6b3a72691eac8431da80e2a6584ff0e95dfb5f1a22d5962f5b4cb978",
+          "meshes": 25,
+          "triangles": 67545,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2549724,
+          "sha256": "249308802d2daac705fc8d5f45de76ac43d2c605b5236d5e9a5aa80a25236af6",
+          "meshes": 25,
+          "triangles": 67545,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1701000923727278
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE6BGLE",
+      "group": "DW-13",
+      "assets": {
+        "closed": {
+          "bytes": 2571376,
+          "sha256": "439f1321a5b9264af1c293fb112d7967038d741ea703500a108910c8e0566bbd",
+          "meshes": 25,
+          "triangles": 68159,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": "a033cd5909bca73106db8527cfeffb6f964b669c42bf46b9a16694b5ba796296"
+        },
+        "interactive": {
+          "bytes": 2576424,
+          "sha256": "33fd3eb07dd917b0a241f90a72de6f68447e6d3cf87ba5c72a79e43bc0c17c7b",
+          "meshes": 25,
+          "triangles": 68159,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2571548,
+          "sha256": "71149dd8fe1d422bce5615bc4352e422d75d8a8b52b0395e841d1657c76fa6ba",
+          "meshes": 25,
+          "triangles": 68159,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1700001309361703
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 30,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "sku": "DUE6GLHE",
+      "group": "DW-14",
+      "assets": {
+        "closed": {
+          "bytes": 2587404,
+          "sha256": "b0b99c1f31af2cd34598ace90767eecc8c264f251b68981cfdb218fc6cd80f6d",
+          "meshes": 26,
+          "triangles": 68745,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#143a2c"
+          ],
+          "node_count": 31,
+          "geometry_fingerprint": "00e77600c358d64ce9b2c9235c577e3d2a265eb079ad116a47a7fd424ea370bf"
+        },
+        "interactive": {
+          "bytes": 2592456,
+          "sha256": "6f98fe3f15ac0193604cdbfa1133e23ef006434f5766f02cb753932d5432abcb",
+          "meshes": 26,
+          "triangles": 68745,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_cutlery",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#143a2c"
+          ],
+          "node_count": 31,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2587576,
+          "sha256": "b62a3bd726fe08718de41bce958bfe43c29a7c71041a780444f4dff10a5e7429",
+          "meshes": 26,
+          "triangles": 68745,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1701000923727278
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#143a2c"
+          ],
+          "node_count": 31,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    }
+  ]
+}

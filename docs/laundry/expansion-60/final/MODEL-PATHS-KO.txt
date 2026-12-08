@@ -1,0 +1,226 @@
+[세탁기 16 SKU]
+F24WDLPR.AKOR2
+models/lg/laundry/F24WDLPR/web/F24WDLPR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/
+
+F24VDSPR.AKOR2
+models/lg/laundry/F24VDSPR/web/F24VDSPR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/
+
+F21VDSKR.AKOR2
+models/lg/laundry/F21VDSKR/web/F21VDSKR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-F21-Traditional-770-r6/source/
+
+F17NTPR.AKOR1
+models/lg/laundry/F17NTPR/web/F17NTPR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-F17-650-780-r6/source/
+
+F19WDWPR.AKOR2
+models/lg/laundry/F19WDWPR/web/F19WDWPR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/
+
+F24WDWPR.AKOR2
+models/lg/laundry/F24WDWPR/web/F24WDWPR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/
+
+FG19VNR.AKOR2
+models/lg/laundry/FG19VNR/web/FG19VNR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-FG19-21-770-r6/source/
+
+FG19WNR.AKOR2
+models/lg/laundry/FG19WNR/web/FG19WNR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-FG19-21-770-r6/source/
+
+FG21GNR.AKOR2
+models/lg/laundry/FG21GNR/web/FG21GNR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-FG19-21-770-r6/source/
+
+FG21KNR.AKOR2
+models/lg/laundry/FG21KNR/web/FG21KNR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-FG19-21-770-r6/source/
+
+FG21VNR.AKOR2
+models/lg/laundry/FG21VNR/web/FG21VNR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-FG19-21-770-r6/source/
+
+FX23GNGR.AKOR2
+models/lg/laundry/FX23GNGR/web/FX23GNGR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-FX25/source/
+
+FX23WNAR.AKOR2
+models/lg/laundry/FX23WNAR/web/FX23WNAR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-FX25/source/
+
+FX25EAR.AKOR2
+models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-FX25/source/
+
+FX25GAR.AKOR2
+models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-FX25/source/
+
+FG24EN.AKOR2
+models/lg/laundry/FG24EN/web/FG24EN-interactive.glb
+편집 원본: models/lg/laundry/groups/LW-FG24EN/source/
+
+[건조기 20 SKU]
+RD20KNTR.AKOR
+models/lg/laundry/RD20KNTR/web/RD20KNTR-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD20ENER-824/source/
+
+RD21ESER.AKOR
+models/lg/laundry/RD21ESER/web/RD21ESER-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/
+
+RD20WSQR.AKOR
+models/lg/laundry/RD20WSQR/web/RD20WSQR-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/
+
+RD20VNR.AKOR
+models/lg/laundry/RD20VNR/web/RD20VNR-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD20ENER-824/source/
+
+RD25VSR.AKOR
+models/lg/laundry/RD25VSR/web/RD25VSR-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/
+
+RD25ESER.AKOR
+models/lg/laundry/RD25ESER/web/RD25ESER-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/
+
+RD25TSR.AKOR
+models/lg/laundry/RD25TSR/web/RD25TSR-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/
+
+RD20ENER.AKOR
+models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD20ENER-824/source/
+
+RD20WNR.AKOR
+models/lg/laundry/RD20WNR/web/RD20WNR-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD20ENER-824/source/
+
+RD21GSGR.AKOR
+models/lg/laundry/RD21GSGR/web/RD21GSGR-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/
+
+RD25GSGR.AKOR
+models/lg/laundry/RD25GSGR/web/RD25GSGR-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/
+
+RD20GNGR.AKOR
+models/lg/laundry/RD20GNGR/web/RD20GNGR-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD20ENER-824/source/
+
+RD20KNR.AKOR
+models/lg/laundry/RD20KNR/web/RD20KNR-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD20ENER-824/source/
+
+RD25ASR.AKOR
+models/lg/laundry/RD25ASR/web/RD25ASR-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/
+
+RD25ISR.AKOR
+models/lg/laundry/RD25ISR/web/RD25ISR-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/
+
+RH10VTA.AKOR
+models/lg/laundry/RH10VTA/web/RH10VTA-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RH10-600-660-r6/source/
+
+RH10WTW.AKOR
+models/lg/laundry/RH10WTW/web/RH10WTW-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RH10-600-660-r6/source/
+
+RH10WTA.AKOR
+models/lg/laundry/RH10WTA/web/RH10WTA-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RH10-600-660-r6/source/
+
+RD25IS.AKOR
+models/lg/laundry/RD25IS/web/RD25IS-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/
+
+RG20GN.AKOR
+models/lg/laundry/RG20GN/web/RG20GN-interactive.glb
+편집 원본: models/lg/laundry/groups/LD-RG20GN-820/source/
+
+[워시타워 원바디 20 SKU]
+W2320WANR.AKOR1
+models/lg/laundry/W2320WANR/web/W2320WANR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-W-Classic-D20-830-r6/source/
+
+WL2521WDUR.AKOR
+models/lg/laundry/WL2521WDUR/web/WL2521WDUR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/
+
+WL2521EGZUR.AKOR
+models/lg/laundry/WL2521EGZUR/web/WL2521EGZUR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/
+
+WL2522EGZUR.AKOR
+models/lg/laundry/WL2522EGZUR/web/WL2522EGZUR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/
+
+W2520WZNM.AKOR3
+models/lg/laundry/W2520WZNM/web/W2520WZNM-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-W-Classic-D20-830-r6/source/
+
+W2321EEAM.AKOR1
+models/lg/laundry/W2321EEAM/web/W2321EEAM-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-W-Classic-830-r6/source/
+
+W2420WDR.AKOR1
+models/lg/laundry/W2420WDR/web/W2420WDR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-W-Classic-D20-830-r6/source/
+
+W2421EEAMR.AKOR1
+models/lg/laundry/W2421EEAMR/web/W2421EEAMR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-W-Classic-830-r6/source/
+
+W2421EGAMR.AKOR1
+models/lg/laundry/W2421EGAMR/web/W2421EGAMR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-W-Classic-830-r6/source/
+
+W2421GEAMR.AKOR1
+models/lg/laundry/W2421GEAMR/web/W2421GEAMR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-W-Classic-830-r6/source/
+
+W2421GGAMR.AKOR1
+models/lg/laundry/W2421GGAMR/web/W2421GGAMR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-W-Classic-830-r6/source/
+
+W2421WAMR.AKOR1
+models/lg/laundry/W2421WAMR/web/W2421WAMR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-W-Classic-830-r6/source/
+
+WA2323EGZNR.AKOR
+models/lg/laundry/WA2323EGZNR/web/WA2323EGZNR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-WA-LCD-Recessed-830-r6/source/
+
+WL2521EGNR.AKOR
+models/lg/laundry/WL2521EGNR/web/WL2521EGNR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/
+
+WA2525YMP6R.AKOR
+models/lg/laundry/WA2525YMP6R/web/WA2525YMP6R-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/
+
+WA2525TTP6R.AKOR
+models/lg/laundry/WA2525TTP6R/web/WA2525TTP6R-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/
+
+WA2525UUP6R.AKOR
+models/lg/laundry/WA2525UUP6R/web/WA2525UUP6R-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/
+
+W2420EGZR.AKOR1
+models/lg/laundry/W2420EGZR/web/W2420EGZR-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-W-Classic-D20-830-r6/source/
+
+WA2525TAP6R.AKOR
+models/lg/laundry/WA2525TAP6R/web/WA2525TAP6R-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/
+
+WA2525EGP6R.AKOR
+models/lg/laundry/WA2525EGP6R/web/WA2525EGP6R-interactive.glb
+편집 원본: models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/

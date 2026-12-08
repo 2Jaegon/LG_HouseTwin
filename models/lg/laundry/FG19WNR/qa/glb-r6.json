@@ -1,0 +1,68 @@
+{
+  "sku": "FG19WNR",
+  "source_glb_sha256": "38d5b70ad9cd02dbbcfc84b28d49d961f192dcff2a9fbbbff9a688f9f07d9bd2",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.35009998083114624,
+      -0.38499999046325684,
+      0.0
+    ],
+    "max": [
+      0.35009998083114624,
+      0.3850000202655792,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7001999616622925,
+      0.7700000107288361,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "729178fb5b59379d7f3dec564d976d54f198073e72ef17d6da947db42db9edb4",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "f1f9cfdb8c62ce9fa875925d5c91dd3129c06bd857f0393654fd532a06a8ad75",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "4d62c028c42cabc6c7d7c68eaefb3e0f1657bf2c4b9f5ebaea213a088cb1a0b4",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "580fc4d17517c249d1602cfec0c29e5c760d0f531101803f976927870d97f6ff",
+      "preview_angle_deg": 57.5
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "eff7665482d34bdea11226d173d7f9d582bb13abe868b94e3fcfe22a4f50bda1",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "12c3480b7fd0b32aa4846e663362f86374ceae9543587116db7f4d7dce04491b",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "6b594d38d419da79057ec76ed5a0eab1b74c6e359cb0fe0e14890826b9eb7b6a",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "70a73cdc7e24e18b33599504b7cc95148c7299a810893f6c120addbbf5d72508",
+      "preview_angle_deg": 115
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

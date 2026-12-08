@@ -1,0 +1,60 @@
+{
+  "sku": "FG21GNR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/gallery/01.jpg",
+      "sha256": "7461fed0d5e93b38d63a5bdd2151b85f825c7ad5dfe62168c111d6770bfe7fea"
+    },
+    {
+      "file": "models/lg/laundry/FG21GNR/qa/closed-front.png",
+      "sha256": "4df3588f3fd6f6dce78bf86ffcf7ad7bfdf040bcf470feb982542038692e8efa"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/gallery/03.jpg",
+      "sha256": "ec1b0c33b4eed3735461ca25d2021439bac8ce33c8595871ea6ad638a5309585"
+    },
+    {
+      "file": "models/lg/laundry/FG21GNR/qa/closed-threequarter.png",
+      "sha256": "5183c73ec72aa80910f606171f2014dcf4dd2b59fee1cc6c6e7fabdc1edc33bf"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/gallery/08.jpg",
+      "sha256": "99e1947d25339835737bba9caf61abd6e6cab453aaf3bdaab07091461c8e4e35"
+    },
+    {
+      "file": "models/lg/laundry/FG21GNR/qa/closed-side.png",
+      "sha256": "a0cd0a960996df39c8a44f50cda96d5fec4c1f77974122a3e803a5748ca63b80"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/gallery/05.jpg",
+      "sha256": "09bf6859eda055d0735227fcf9f9b98fc0fa317e689e8605951ca82c31b81e13"
+    },
+    {
+      "file": "models/lg/laundry/FG21GNR/qa/open-front.png",
+      "sha256": "305d8ab6fca43ab111ceecca22d11ad526a2a35440a1e34b92a202343da9b3d1"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/gallery/12.jpg",
+      "sha256": "7161a222b51ec7e71537bfd51dbb63f724c6ad9356155dd17d229362e0f58115"
+    },
+    {
+      "file": "models/lg/laundry/FG21GNR/qa/control-detail.png",
+      "sha256": "14aa12e60c11295fc3cdca3f4f0eb65f2f805009744506c6ed3e3711710dedc4"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/gallery/05.jpg",
+      "sha256": "09bf6859eda055d0735227fcf9f9b98fc0fa317e689e8605951ca82c31b81e13"
+    },
+    {
+      "file": "models/lg/laundry/FG21GNR/qa/drum-detail.png",
+      "sha256": "424fc9af1e280bcc064a4ebc2671be31d473ebe133816820e8deffa34f01c569"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "8f17a8d8fc5824f71c9f7453f73118d9a929801b8b180088fe0f6ddfbd275e5a",
+    "interactive": "35b2d8d4ea02b3cf028f1043ba6271f96f96af4e4b68256d88c503ff54613f47",
+    "open": "29d6d7b6c1933de2ea7aef2f54f6b1374404576a0fed7b2a3a28958d8fb8effe"
+  },
+  "scored": false
+}

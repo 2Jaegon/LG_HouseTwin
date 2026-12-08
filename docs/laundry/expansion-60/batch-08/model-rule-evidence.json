@@ -1,0 +1,81 @@
+{
+  "model": "W2421EEAMR",
+  "mapping": {
+    "sku": "W2421EEAMR",
+    "full_sales_code": "W2421EEAMR.AKOR1",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421eeamr-akor1?modelId=MD10888837&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421eeamr-akor1?modelId=MD10888837&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EEAMR.AKOR1/product.html",
+      "sha256": "124aa75945b0c4018514ecd502a1fdda769d3de10938f52bc81605e9168c2769",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FX24EJADR",
+      "dryer": "RD21EJAD"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FX24EJADR",
+        "support_url": "https://www.lge.co.kr/support/product-FX24EJADR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FX24EJADR",
+        "support_sha256": "2f7abe53c68d252aa5005f7101404805a8ae9642f34cf40d4d2375cd12ae7a19",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21EJAD",
+        "support_url": "https://www.lge.co.kr/support/product-RD21EJAD",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RD21EJAD",
+        "support_sha256": "b58a0a45ec43fcd2ae61ca766d8b3b3bf09b2f7958ba9383673713184b1afc1c",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Uv5JLMumesuz0qpfWklzoQ",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RD21EJAD.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  "actual_pdf_pages": 76,
+  "visually_reviewed_pdf_pages": [
+    4,
+    14,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    57
+  ],
+  "conditional_tap_cases": {
+    "rear": {
+      "rear": 200,
+      "left": 300,
+      "right": 50,
+      "top": null
+    },
+    "left_side_as_illustrated": {
+      "rear": 100,
+      "left": 150,
+      "right": 50,
+      "top": null
+    }
+  },
+  "minimum_site_height_by_case_mm": {
+    "rear": 2000,
+    "left_side_as_illustrated": 2000
+  },
+  "official_power_connection_count": null,
+  "manufacturer_total_hose_limits": null,
+  "physical_installation_approved": false
+}

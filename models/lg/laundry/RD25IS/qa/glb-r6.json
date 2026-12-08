@@ -1,0 +1,68 @@
+{
+  "sku": "RD25IS",
+  "source_glb_sha256": "ef52280e92525c0043012d53dc0b375f226a341d4b51291937e70c897f8e9641",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "6e1d5caa49bdd71c648bf5d2a639a4824aa797ab37da37997ba3c4f9229ea1a4",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "16b4d8ff7e76b3479da35d84a69f867959c3b62a7db711bda869c304cb4fb72d",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "47eae517d9abaaa30f4d8891fe56ff0714f7bd6832981aa94ee5870e45a0bcd8",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "09724fc8634c959d3db1402466c55373341fa43b3f9ef8936a3161ffda198f5a",
+      "preview_angle_deg": 60
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "215ed687159b69eee000a15b6247a6c53b8cf9ed70b0d6b0f4274ba02ac14045",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "b48c6bb189ab0e5c701f791bc655635192116296d373f27ad9186a258172ab57",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "5fc55d3b4b7f7936f337385f567ce9a3fe8217746a6937fc153f5f70f872205f",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "62abfa04bc6c9eba8c51abff1e98a04c619135f1e98c0386d58072d343c29d1b",
+      "preview_angle_deg": 120
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

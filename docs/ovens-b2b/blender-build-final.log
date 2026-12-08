@@ -1,0 +1,155 @@
+00:01.828  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ385EBTA\source\MZ385EBTA.blend"
+C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\tools\ovens_b2b\blender_build.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  assert photo and photo.use_nodes
+C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\tools\ovens_b2b\blender_build.py:84: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  ma=bpy.data.materials.new('Warmer_exact_SKU_photo');ma.use_nodes=True;nodes=ma.node_tree.nodes;nodes.clear();out=nodes.new('ShaderNodeOutputMaterial');em=nodes.new('ShaderNodeEmission');tx=nodes.new('ShaderNodeTexImage');tx.image=bpy.data.images.load(str(folder/'source/warmer-front.jpg'));tx.image.pack();ma.node_tree.links.new(tx.outputs['Color'],em.inputs['Color']);ma.node_tree.links.new(em.outputs[0],out.inputs[0])
+00:05.437  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ385EBTAD\source\MZ385EBTAD.blend"
+C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\tools\ovens_b2b\blender_build.py:115: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.render.engine='CYCLES';sc.cycles.samples=16;sc.cycles.use_denoising=True;sc.render.resolution_x=1000;sc.render.resolution_y=900;sc.render.resolution_percentage=100;sc.render.threads_mode='FIXED';sc.render.threads=8;sc.render.film_transparent=True;sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='Standard';sc.view_settings.look='None';sc.view_settings.exposure=-.2;sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value=.3
+00:11.047  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ385EBTAD\qa\front.png'
+00:16.797  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ385EBTAD\qa\oblique.png'
+00:22.937  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ385EBTAD\qa\mid.png'
+00:30.078  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ385EBTAD\qa\open.png'
+00:35.562  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ385EBTAD\qa\drawer.png'
+00:42.734  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ385EBTAD\qa\both-open.png'
+00:49.156  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ385EBTAD\qa\side.png'
+Info: Saved as "MZ385EBTAD.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+10:19:07 | INFO: Starting glTF 2.0 export
+10:19:07 | INFO: Extracting primitive: Fixed_Control
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: SKU_Fixed_Control_Markings
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Shell_Back
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Floor_support
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Cylinder.160
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Cube.234
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Cylinder.151
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Cavity_rolled_mouth
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Pressed_cavity
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Door_Inner_Left
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Door_Bottom
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Door_Glass
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Door_choke_moulding
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Cylinder.489
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Cube.235
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Cylinder.490
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Plate_rolled_rim
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Warmer_front
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Cube.045
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Cube.004
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Cube.046
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Warmer_front_markings
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Cube.006
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Warmer_runner_-1
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Cube.007
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Extracting primitive: Warmer_case_bottom
+10:19:07 | INFO: Primitives created: 1
+10:19:07 | INFO: Finished glTF 2.0 export in 0.2192065715789795 s
+
+B2B_NATIVE_REOPENED_RENDERED_EXPORTED MZ385EBTAD
+00:50.765  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ941CLCAT\source\MZ941CLCAT.blend"
+C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\tools\ovens_b2b\blender_build.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  assert photo and photo.use_nodes
+C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\tools\ovens_b2b\blender_build.py:84: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  ma=bpy.data.materials.new('Warmer_exact_SKU_photo');ma.use_nodes=True;nodes=ma.node_tree.nodes;nodes.clear();out=nodes.new('ShaderNodeOutputMaterial');em=nodes.new('ShaderNodeEmission');tx=nodes.new('ShaderNodeTexImage');tx.image=bpy.data.images.load(str(folder/'source/warmer-front.jpg'));tx.image.pack();ma.node_tree.links.new(tx.outputs['Color'],em.inputs['Color']);ma.node_tree.links.new(em.outputs[0],out.inputs[0])
+00:52.922  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ941CLCATD\source\MZ941CLCATD.blend"
+C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\tools\ovens_b2b\blender_build.py:115: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.render.engine='CYCLES';sc.cycles.samples=16;sc.cycles.use_denoising=True;sc.render.resolution_x=1000;sc.render.resolution_y=900;sc.render.resolution_percentage=100;sc.render.threads_mode='FIXED';sc.render.threads=8;sc.render.film_transparent=True;sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='Standard';sc.view_settings.look='None';sc.view_settings.exposure=-.2;sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value=.3
+00:57.781  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ941CLCATD\qa\front.png'
+01:03.312  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ941CLCATD\qa\oblique.png'
+01:09.953  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ941CLCATD\qa\mid.png'
+01:17.750  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ941CLCATD\qa\open.png'
+01:23.375  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ941CLCATD\qa\drawer.png'
+01:30.625  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ941CLCATD\qa\both-open.png'
+01:37.031  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZ941CLCATD\qa\side.png'
+Info: Saved as "MZ941CLCATD.blend"
+10:19:54 | INFO: Starting glTF 2.0 export
+10:19:54 | INFO: Extracting primitive: Fixed_Control
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: SKU_Fixed_Control_Markings
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Shell_Back
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Floor_support
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Cylinder.009
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Cube
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Cylinder
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Cylinder.699
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Door_Inner_Left
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Door_Bottom
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Door_Glass
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Door_choke_moulding.001
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Cylinder.691
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Cube.001
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Cylinder.692
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Cube.006
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Plate_rolled_rim.003
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Warmer_front
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Bowed_warmer_handle
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Cylinder.151
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Warmer_front_markings
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Cube.013
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Warmer_runner_-1
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Cube.014
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Extracting primitive: Warmer_case_bottom
+10:19:54 | INFO: Primitives created: 1
+10:19:54 | INFO: Finished glTF 2.0 export in 0.19408345222473145 s
+
+B2B_NATIVE_REOPENED_RENDERED_EXPORTED MZ941CLCATD
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+OBJ import of 'OV10-mm.obj' took 5.77 ms
+OBJ import of 'OV11-mm.obj' took 4.90 ms
+
+Blender quit

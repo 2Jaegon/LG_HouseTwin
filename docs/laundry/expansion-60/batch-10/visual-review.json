@@ -1,0 +1,1642 @@
+[
+  {
+    "sku": "W2320WANR",
+    "revision": "r6-batch10",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 사진01/03/08와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 공식830mm 깊이와 기존50 BRep F3D/STEP 프레임의 불변해시·기존재개방보고서, 이번최종GLB700×830×1890mm를대조했다. D20건조후면은새BLEND국부형상이며색상CAD복제는없다.1mm는내부파일검사기준이다."
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 사진 비율에 맞춰 두 문 지름606mm로 국부 보완하고 중앙 두 행 조작부·하부 세제함 위치를 대조했다. 이 국부 치수는 사진 추정이다."
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "W2320WANR.AKOR1: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 사진01/07의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 중앙 조작부 바로 아래 왼쪽 세제함의 실제 오목한 손잡이와 외곽 절개선을 만들었다."
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "W2320WANR.AKOR1: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "해당 원바디 중앙 조작부·상하 독립 표시",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 정확조작부사진11의중앙원형·건조상행/세탁하행,3개왼쪽옵션과오른쪽2×2기능을구분했다. 구김방지/패딩리프레쉬를모델별로표현했다. 미세인쇄는별도부분점수다."
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 0.5,
+              "reason": "W2320WANR.AKOR1: 상의·AI·이불·다운로드 아이콘과 한글 범례·점열은 있으나 인쇄 글꼴/미세 아이콘·점등색·표시 밀도의 차이가 남아 부분점수다."
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 정확사진의LG왼쪽로고,우측 TROMM ThinQ와10표시 있음을반영했다."
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "해당 SKU 세탁부·건조부 도장 색조",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 공식 릴리 화이트 / 릴리 화이트 상하도장과화이트캐비닛을따로대응했다. 실측색도·조명인증은아니다."
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "W2320WANR.AKOR1: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+            },
+            {
+              "name": "해당 SKU 측판·상판 색·재질",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 공식사선/측면에서보이는화이트측판·상판과낮은프레스대비를독립재질로유지했다. 프레스단면차이는실루엣항목부분점수다."
+            }
+          ],
+          "points": 22.5
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "W2320WANR.AKOR1: 세탁부3방향프레스와D20건조부의넓은회색평면중앙덮개·금속림·작은체결부·주변타공을구분했다. 중앙덮개초안의오목한음영은평면법선/저금속재질로수정했다. 실제성형폭·타공영역·체결부세부차이가남아부분점수다."
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 정확열림사진07의밝은세탁부라이너와회색건조부라이너·각실링경계/스톱을분리했다."
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "W2320WANR.AKOR1: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 정확 사진07에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "W2320WANR.AKOR1: 두문개방방향과투영구성을비교했으나세탁부120/건조부120도·피벗은사진추정이다. 개방자세차이가남아부분점수이며실제최대각/간섭통과근거가아니다. GLTF클립끝점과메타데이터각도일치도별도확인했다."
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "W2320WANR.AKOR1: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "W2320WANR.AKOR1: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "W2320WANR",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/01.jpg",
+          "sha256": "cecc758e75876df8b6e91812c9a80aee5f414fcec4d98cb9f4faf4b00765636d"
+        },
+        {
+          "file": "models/lg/laundry/W2320WANR/qa/closed-front.png",
+          "sha256": "217d1bfb42350e188a29fd167774d4416800dd323ba10b026598d41305a93927"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/03.jpg",
+          "sha256": "bc1fd310940dde8f081cff38129a4717f4e5828758a460c80b888641a5ae2dad"
+        },
+        {
+          "file": "models/lg/laundry/W2320WANR/qa/closed-threequarter.png",
+          "sha256": "a2ea76cf703f979a6592cffdbf2e77efc86aca24b0aba0b4243618d5b732efb9"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/08.jpg",
+          "sha256": "86f7d46faf65e34514e3f43a3104a84019a125d4db7ae49377672f557e6da6f3"
+        },
+        {
+          "file": "models/lg/laundry/W2320WANR/qa/closed-side.png",
+          "sha256": "b633b8d65ff291e1369e085bf5889afae130573c8e43f0f279fc44e13f1738e6"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+          "sha256": "b1736bc19d2e57e06e04fc1566fa8bad5d796d7ec656aadf0c979cf7e496d5bb"
+        },
+        {
+          "file": "models/lg/laundry/W2320WANR/qa/open-front.png",
+          "sha256": "513ad6555995e69f122b894167d6dd1cfb592633d4592d012feb24698c62bd9d"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/11.jpg",
+          "sha256": "2895356663425c60db1b9d7597915cfcdb8d2eff944c6e03810dc2f36f376e87"
+        },
+        {
+          "file": "models/lg/laundry/W2320WANR/qa/control-detail.png",
+          "sha256": "911b630352ab843c38e254616382a0bfc708f2caf4cd203025bb3cbceda54cc7"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+          "sha256": "b1736bc19d2e57e06e04fc1566fa8bad5d796d7ec656aadf0c979cf7e496d5bb"
+        },
+        {
+          "file": "models/lg/laundry/W2320WANR/qa/drum-detail.png",
+          "sha256": "0fb64a2d4eaaf9e389a5cdf160b24599830d450e777476ab431f6fbb4218d273"
+        },
+        {
+          "file": "models/lg/laundry/W2320WANR/qa/washer-drum-detail.png",
+          "sha256": "e7df4eee9eba750fd17b61da19447f0b281b18af26e11a479f4c77541c9f88c9"
+        },
+        {
+          "file": "models/lg/laundry/W2320WANR/qa/dryer-drum-detail.png",
+          "sha256": "656a92397075f6f3650377ebbc0120ad95759fc2b1c25840b9ef7ce68a2bb0ac"
+        },
+        {
+          "file": "models/lg/laundry/W2320WANR/qa/washer-only-open.png",
+          "sha256": "b394b1f02b87d15ffc53d1d3a585ea177b4910fc701cb31d9afef4798c710105"
+        },
+        {
+          "file": "models/lg/laundry/W2320WANR/qa/dryer-only-open.png",
+          "sha256": "08ca358a486fa5b3ce125acabfb32249437e23aafb78674d1d1c017054ccbc5d"
+        },
+        {
+          "file": "models/lg/laundry/W2320WANR/qa/mid-threequarter.png",
+          "sha256": "8e0603cc2e801614472bd1f3c6fbb326ceeb80d6c426ec80c360d4649da77891"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-10/visual/W2320WANR-comparison.jpg",
+      "asset_sha256": {
+        "closed": "0aad2f6ff1c7e760740722c7e8fb8b7448677f07d901b3701328bd0cafbf5163",
+        "interactive": "4eb10c63206aecad8c4d3c174eee98a0c50ed385b734b852426b04c301bfa483",
+        "open": "f10c585b1c7eb7a80854637d95f7169e0c9a805cbe8bf773f231f19bf2f74f91"
+      },
+      "scored": false,
+      "two_interior_crop_provenance": [
+        {
+          "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+          "source_sha256": "b1736bc19d2e57e06e04fc1566fa8bad5d796d7ec656aadf0c979cf7e496d5bb",
+          "source_size_px": [
+            1000,
+            1000
+          ],
+          "crop_box_px": [
+            0,
+            0,
+            1000,
+            510
+          ],
+          "content_bbox_within_crop_px": [
+            196,
+            90,
+            648,
+            510
+          ],
+          "door_channel": "dryer",
+          "purpose": "Visual comparison only; not dimensional measurement"
+        },
+        {
+          "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+          "source_sha256": "b1736bc19d2e57e06e04fc1566fa8bad5d796d7ec656aadf0c979cf7e496d5bb",
+          "source_size_px": [
+            1000,
+            1000
+          ],
+          "crop_box_px": [
+            0,
+            490,
+            1000,
+            1000
+          ],
+          "content_bbox_within_crop_px": [
+            199,
+            0,
+            648,
+            424
+          ],
+          "door_channel": "washer",
+          "purpose": "Visual comparison only; not dimensional measurement"
+        }
+      ],
+      "two_interiors_comparison": "docs/laundry/expansion-60/batch-10/visual/W2320WANR-two-interiors.jpg"
+    },
+    "remaining_differences": [
+      "사진추정힌지·그립·브라켓세부/개방투영",
+      "실제프레스폭·드럼타공/허브·래치체결세부",
+      "유리착색/반사·인쇄글꼴/미세아이콘·후면/측면단면"
+    ],
+    "rubric_control_profile": "one_body_classic_central_touch",
+    "rubric_adaptation_scope": "Same domain weights, criterion counts and 0/0.5/1 scale. Control-type criterion follows the exact official photo. For one-body products every door/interior criterion evaluates both assemblies; a shortfall in either receives the lower grade.",
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  },
+  {
+    "sku": "W2520WZNM",
+    "revision": "r6-batch10",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 사진01/07/12와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 공식830mm 깊이와 기존50 BRep F3D/STEP 프레임의 불변해시·기존재개방보고서, 이번최종GLB700×830×1890mm를대조했다. D20건조후면은새BLEND국부형상이며색상CAD복제는없다.1mm는내부파일검사기준이다."
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 사진 비율에 맞춰 두 문 지름606mm로 국부 보완하고 중앙 두 행 조작부·하부 세제함 위치를 대조했다. 이 국부 치수는 사진 추정이다."
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "W2520WZNM.AKOR3: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 사진01/05의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 중앙 조작부 바로 아래 왼쪽 세제함의 실제 오목한 손잡이와 외곽 절개선을 만들었다."
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "W2520WZNM.AKOR3: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "해당 원바디 중앙 조작부·상하 독립 표시",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 정확조작부사진04의중앙원형·건조상행/세탁하행,3개왼쪽옵션과오른쪽2×2기능을구분했다. 구김방지/패딩리프레쉬를모델별로표현했다. 미세인쇄는별도부분점수다."
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 0.5,
+              "reason": "W2520WZNM.AKOR3: 상의·AI·이불·다운로드 아이콘과 한글 범례·점열은 있으나 인쇄 글꼴/미세 아이콘·점등색·표시 밀도의 차이가 남아 부분점수다."
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 정확사진의LG왼쪽로고,우측 표기없음와10표시 없음을반영했다."
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "해당 SKU 세탁부·건조부 도장 색조",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 공식 릴리 화이트 / 릴리 화이트 상하도장과화이트캐비닛을따로대응했다. 실측색도·조명인증은아니다."
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "W2520WZNM.AKOR3: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+            },
+            {
+              "name": "해당 SKU 측판·상판 색·재질",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 공식사선/측면에서보이는화이트측판·상판과낮은프레스대비를독립재질로유지했다. 프레스단면차이는실루엣항목부분점수다."
+            }
+          ],
+          "points": 22.5
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "W2520WZNM.AKOR3: 세탁부3방향프레스와D20건조부의넓은회색평면중앙덮개·금속림·작은체결부·주변타공을구분했다. 중앙덮개초안의오목한음영은평면법선/저금속재질로수정했다. 실제성형폭·타공영역·체결부세부차이가남아부분점수다."
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 정확열림사진05의밝은세탁부라이너와어두운건조부라이너·각실링경계/스톱을분리했다."
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "W2520WZNM.AKOR3: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 정확 사진05에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "W2520WZNM.AKOR3: 두문개방방향과투영구성을비교했으나세탁부115/건조부120도·피벗은사진추정이다. 개방자세차이가남아부분점수이며실제최대각/간섭통과근거가아니다. GLTF클립끝점과메타데이터각도일치도별도확인했다."
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "W2520WZNM.AKOR3: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "W2520WZNM.AKOR3: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "W2520WZNM",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/01.jpg",
+          "sha256": "83299b71894e7eca468756cc60af4a2fb7315d82f52fa12a238a608b73d914ed"
+        },
+        {
+          "file": "models/lg/laundry/W2520WZNM/qa/closed-front.png",
+          "sha256": "714adca8aae5e0b5cca1b891b6283744bc4e6c2d68a829be8f2ec7e0d61eddae"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/07.jpg",
+          "sha256": "eb9413996c62e270a71de8f91453875b9d8aaaf7bbb159c52c86e37165e5cecf"
+        },
+        {
+          "file": "models/lg/laundry/W2520WZNM/qa/closed-threequarter.png",
+          "sha256": "80fa1ffe9b90bd3b37c1b3c70019b23ed1491218e743a81a6fdc956285c441fa"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/12.jpg",
+          "sha256": "abd408ed74b3cc3faf946983c0415aa67a110f646009b8242b00c836da3657cc"
+        },
+        {
+          "file": "models/lg/laundry/W2520WZNM/qa/closed-side.png",
+          "sha256": "d43ec7e007af96a64e1a2cbef4bc54247b5b7230b82bd3f2fde19c3d1b4c8e97"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/05.jpg",
+          "sha256": "df5ffd508e35528e5b36352b8f9c1b8906963624b3cb1aa500307a97a62b7bd1"
+        },
+        {
+          "file": "models/lg/laundry/W2520WZNM/qa/open-front.png",
+          "sha256": "ec3473cdfd0e145cbc7825a010f20d959b1c5bdea00cd6b7af78d8481394c44e"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/04.jpg",
+          "sha256": "5f7263bfd1bd811aa5d67032ed2d0e56509772134be0fe9a343ae7d3051a2b49"
+        },
+        {
+          "file": "models/lg/laundry/W2520WZNM/qa/control-detail.png",
+          "sha256": "dacd7a84b5d584d775bd229480f5feb3a506a6f8e2f2efa55ffaa4bf94371fd5"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/05.jpg",
+          "sha256": "df5ffd508e35528e5b36352b8f9c1b8906963624b3cb1aa500307a97a62b7bd1"
+        },
+        {
+          "file": "models/lg/laundry/W2520WZNM/qa/drum-detail.png",
+          "sha256": "c502a338914dd70f0245219c64d46e5c1d3326a0e355701debe088bdd6b8b8d1"
+        },
+        {
+          "file": "models/lg/laundry/W2520WZNM/qa/washer-drum-detail.png",
+          "sha256": "96f871786b252ad55f4e857671f5dbeaf477eacf453cafefb88b0178c949acc3"
+        },
+        {
+          "file": "models/lg/laundry/W2520WZNM/qa/dryer-drum-detail.png",
+          "sha256": "73df7482838183099816c47ffad91cab5a0b8fd06d2bc6eff96280c5d178e318"
+        },
+        {
+          "file": "models/lg/laundry/W2520WZNM/qa/washer-only-open.png",
+          "sha256": "17ce8f2f90b07bf1b06970e2a8354b983535e55d9e27f33bc1c4d46e0cbab1f0"
+        },
+        {
+          "file": "models/lg/laundry/W2520WZNM/qa/dryer-only-open.png",
+          "sha256": "0f5535cbf81f1b3d56e749d9aa2b55345d810a2accb4b11add91e887efb8a3c5"
+        },
+        {
+          "file": "models/lg/laundry/W2520WZNM/qa/mid-threequarter.png",
+          "sha256": "885176b36d7c43debc84a4a8fa7dc14a32e54f7e92dd10d6b0349ea92c069938"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-10/visual/W2520WZNM-comparison.jpg",
+      "asset_sha256": {
+        "closed": "40a463869756375908b76b40d2edaf6602496f8fb705a913639cf969d57ecfca",
+        "interactive": "f10ed265503a0e7ca8d6e1f5837b58beedee5ddb700e1831462aa6c906a3e499",
+        "open": "acc299369e951648010b3aed19e840fe1498a36b3178d715083d5d1b18d81440"
+      },
+      "scored": false,
+      "two_interior_crop_provenance": [
+        {
+          "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/05.jpg",
+          "source_sha256": "df5ffd508e35528e5b36352b8f9c1b8906963624b3cb1aa500307a97a62b7bd1",
+          "source_size_px": [
+            1000,
+            1000
+          ],
+          "crop_box_px": [
+            0,
+            0,
+            1000,
+            510
+          ],
+          "content_bbox_within_crop_px": [
+            209,
+            91,
+            650,
+            510
+          ],
+          "door_channel": "dryer",
+          "purpose": "Visual comparison only; not dimensional measurement"
+        },
+        {
+          "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/05.jpg",
+          "source_sha256": "df5ffd508e35528e5b36352b8f9c1b8906963624b3cb1aa500307a97a62b7bd1",
+          "source_size_px": [
+            1000,
+            1000
+          ],
+          "crop_box_px": [
+            0,
+            490,
+            1000,
+            1000
+          ],
+          "content_bbox_within_crop_px": [
+            202,
+            0,
+            650,
+            419
+          ],
+          "door_channel": "washer",
+          "purpose": "Visual comparison only; not dimensional measurement"
+        }
+      ],
+      "two_interiors_comparison": "docs/laundry/expansion-60/batch-10/visual/W2520WZNM-two-interiors.jpg"
+    },
+    "remaining_differences": [
+      "사진추정힌지·그립·브라켓세부/개방투영",
+      "실제프레스폭·드럼타공/허브·래치체결세부",
+      "유리착색/반사·인쇄글꼴/미세아이콘·후면/측면단면"
+    ],
+    "rubric_control_profile": "one_body_classic_central_touch",
+    "rubric_adaptation_scope": "Same domain weights, criterion counts and 0/0.5/1 scale. Control-type criterion follows the exact official photo. For one-body products every door/interior criterion evaluates both assemblies; a shortfall in either receives the lower grade.",
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  },
+  {
+    "sku": "W2420WDR",
+    "revision": "r6-batch10",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 사진01/03/08와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 공식830mm 깊이와 기존50 BRep F3D/STEP 프레임의 불변해시·기존재개방보고서, 이번최종GLB700×830×1890mm를대조했다. D20건조후면은새BLEND국부형상이며색상CAD복제는없다.1mm는내부파일검사기준이다."
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 사진 비율에 맞춰 두 문 지름606mm로 국부 보완하고 중앙 두 행 조작부·하부 세제함 위치를 대조했다. 이 국부 치수는 사진 추정이다."
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "W2420WDR.AKOR1: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 사진01/07의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 중앙 조작부 바로 아래 왼쪽 세제함의 실제 오목한 손잡이와 외곽 절개선을 만들었다."
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "W2420WDR.AKOR1: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "해당 원바디 중앙 조작부·상하 독립 표시",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 정확조작부사진11의중앙원형·건조상행/세탁하행,3개왼쪽옵션과오른쪽2×2기능을구분했다. 스팀/스팀리프레쉬를모델별로표현했다. 미세인쇄는별도부분점수다."
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 0.5,
+              "reason": "W2420WDR.AKOR1: 상의·AI·이불·다운로드 아이콘과 한글 범례·점열은 있으나 인쇄 글꼴/미세 아이콘·점등색·표시 밀도의 차이가 남아 부분점수다."
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 정확사진의LG왼쪽로고,우측 TROMM ThinQ와10표시 있음을반영했다."
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "해당 SKU 세탁부·건조부 도장 색조",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 공식 릴리 화이트 / 릴리 화이트 상하도장과화이트캐비닛을따로대응했다. 실측색도·조명인증은아니다."
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "W2420WDR.AKOR1: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+            },
+            {
+              "name": "해당 SKU 측판·상판 색·재질",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 공식사선/측면에서보이는화이트측판·상판과낮은프레스대비를독립재질로유지했다. 프레스단면차이는실루엣항목부분점수다."
+            }
+          ],
+          "points": 22.5
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "W2420WDR.AKOR1: 세탁부3방향프레스와D20건조부의넓은회색평면중앙덮개·금속림·작은체결부·주변타공을구분했다. 중앙덮개초안의오목한음영은평면법선/저금속재질로수정했다. 실제성형폭·타공영역·체결부세부차이가남아부분점수다."
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 정확열림사진07의밝은세탁부라이너와회색건조부라이너·각실링경계/스톱을분리했다."
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "W2420WDR.AKOR1: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 정확 사진07에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "W2420WDR.AKOR1: 두문개방방향과투영구성을비교했으나세탁부120/건조부120도·피벗은사진추정이다. 개방자세차이가남아부분점수이며실제최대각/간섭통과근거가아니다. GLTF클립끝점과메타데이터각도일치도별도확인했다."
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "W2420WDR.AKOR1: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "W2420WDR.AKOR1: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "W2420WDR",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/01.jpg",
+          "sha256": "67ae88a3871a51317833a949681e460c64e4c42e7a51887d7d383ed4eabe22d9"
+        },
+        {
+          "file": "models/lg/laundry/W2420WDR/qa/closed-front.png",
+          "sha256": "ab86bfcdef39fe503514887a4c7025a593d099b0be8d308d1fe8fc0c7ffaae21"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/03.jpg",
+          "sha256": "4da357f6b91841480eccc8a5ad4922ddee0e1a67c0f2b25820ee3ee83a6681fa"
+        },
+        {
+          "file": "models/lg/laundry/W2420WDR/qa/closed-threequarter.png",
+          "sha256": "5c1fdc6f36e5a50e6f6d104e8db066ad1e7aca5be0b2cc9c1526f0002a0f1f35"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/08.jpg",
+          "sha256": "9e54c7de35d59297210a0546caef50036402c2a6af729cc5ef8a01a88af6b52b"
+        },
+        {
+          "file": "models/lg/laundry/W2420WDR/qa/closed-side.png",
+          "sha256": "5408bd3015c29890209d209147c75ad34afea92d93719eb4e1f4eadf01cda965"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/07.jpg",
+          "sha256": "2d86f7ed03f47a8804b1e60a8b6c1bb941640c549ffbbe5a28b26ecbbdc82aea"
+        },
+        {
+          "file": "models/lg/laundry/W2420WDR/qa/open-front.png",
+          "sha256": "c55b2b14b5a73f1748f341172af3e27a2781cde1d5f9cc555c71c8a25b323778"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/11.jpg",
+          "sha256": "7fa426dde6bf5b2147ef0225cd8b6831ae305e8cc95faf8d05543cf969b52e34"
+        },
+        {
+          "file": "models/lg/laundry/W2420WDR/qa/control-detail.png",
+          "sha256": "85660ccfcc989f367ca94d0dcc2611228078bae8ae414fa5ef312c96bc5bf22a"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/07.jpg",
+          "sha256": "2d86f7ed03f47a8804b1e60a8b6c1bb941640c549ffbbe5a28b26ecbbdc82aea"
+        },
+        {
+          "file": "models/lg/laundry/W2420WDR/qa/drum-detail.png",
+          "sha256": "c7237da31ba319eb304863650d3d0e230ec9f6ad27bda86df0aff9a1c256659d"
+        },
+        {
+          "file": "models/lg/laundry/W2420WDR/qa/washer-drum-detail.png",
+          "sha256": "03f4cfb849578043c008f0d922aebe210b103b80500690b4679f7c4b54cf26fc"
+        },
+        {
+          "file": "models/lg/laundry/W2420WDR/qa/dryer-drum-detail.png",
+          "sha256": "cfbb6e798153a4fa6dd9eb899f480594d61f19ca5b6153507082b015bfdf6c98"
+        },
+        {
+          "file": "models/lg/laundry/W2420WDR/qa/washer-only-open.png",
+          "sha256": "9f5813ddf7e01f6cc115e2ad94e5d8077c1c5a379961c44010eed6ed3e5416a7"
+        },
+        {
+          "file": "models/lg/laundry/W2420WDR/qa/dryer-only-open.png",
+          "sha256": "3fa05c0935494d88ec7572b75722f376477c50a6f95c5b20ab96bb476153b863"
+        },
+        {
+          "file": "models/lg/laundry/W2420WDR/qa/mid-threequarter.png",
+          "sha256": "aa46d81cd3d8355d94777628c2b2fb8e5df938c05a7b8abd86ec0da630b593cc"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-10/visual/W2420WDR-comparison.jpg",
+      "asset_sha256": {
+        "closed": "873ef65b09e9d68629b905bfacd1b634a768d3b7863607c13f59d3b74ffa756c",
+        "interactive": "a04599afe0154a2bcded89f69253124871be153df3a7cf4cacd48df1cfbca857",
+        "open": "a6830f1dc82058bb0d819cae09d791a55f65fe56ba60effd0019fd7d030f4aa3"
+      },
+      "scored": false,
+      "two_interior_crop_provenance": [
+        {
+          "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/07.jpg",
+          "source_sha256": "2d86f7ed03f47a8804b1e60a8b6c1bb941640c549ffbbe5a28b26ecbbdc82aea",
+          "source_size_px": [
+            1000,
+            1000
+          ],
+          "crop_box_px": [
+            0,
+            0,
+            1000,
+            510
+          ],
+          "content_bbox_within_crop_px": [
+            195,
+            92,
+            648,
+            510
+          ],
+          "door_channel": "dryer",
+          "purpose": "Visual comparison only; not dimensional measurement"
+        },
+        {
+          "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/07.jpg",
+          "source_sha256": "2d86f7ed03f47a8804b1e60a8b6c1bb941640c549ffbbe5a28b26ecbbdc82aea",
+          "source_size_px": [
+            1000,
+            1000
+          ],
+          "crop_box_px": [
+            0,
+            490,
+            1000,
+            1000
+          ],
+          "content_bbox_within_crop_px": [
+            199,
+            0,
+            648,
+            425
+          ],
+          "door_channel": "washer",
+          "purpose": "Visual comparison only; not dimensional measurement"
+        }
+      ],
+      "two_interiors_comparison": "docs/laundry/expansion-60/batch-10/visual/W2420WDR-two-interiors.jpg"
+    },
+    "remaining_differences": [
+      "사진추정힌지·그립·브라켓세부/개방투영",
+      "실제프레스폭·드럼타공/허브·래치체결세부",
+      "유리착색/반사·인쇄글꼴/미세아이콘·후면/측면단면"
+    ],
+    "rubric_control_profile": "one_body_classic_central_touch",
+    "rubric_adaptation_scope": "Same domain weights, criterion counts and 0/0.5/1 scale. Control-type criterion follows the exact official photo. For one-body products every door/interior criterion evaluates both assemblies; a shortfall in either receives the lower grade.",
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  },
+  {
+    "sku": "W2420EGZR",
+    "revision": "r6-batch10",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 사진01/03/09와700×1890mm 원바디 전면 비율을 비교했다. 단품990mm 두 대를 쌓지 않았다."
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 공식830mm 깊이와 기존50 BRep F3D/STEP 프레임의 불변해시·기존재개방보고서, 이번최종GLB700×830×1890mm를대조했다. D20건조후면은새BLEND국부형상이며색상CAD복제는없다.1mm는내부파일검사기준이다."
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 사진 비율에 맞춰 두 문 지름606mm로 국부 보완하고 중앙 두 행 조작부·하부 세제함 위치를 대조했다. 이 국부 치수는 사진 추정이다."
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 하부 왼쪽 서비스 커버·탭·경계와 네 다리를 본체에서 분리했다."
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "W2420EGZR.AKOR1: 두 구역의 측면 세 프레스 윤곽은 보이나 실제 눌림 단면·후면 볼록부와 손잡이/배관 세부 차이가 남아 부분점수다."
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: Body와 상하 DoorHingeWasher/Dryer 두 채널을 분리했고 문·유리·그립·래치가 각 문에 종속된다."
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 사진01/08의 큰 검정 원형 전면에 맞춰 평평한 링 면·얇은 가장자리·안쪽 경사를 보완했다."
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 양쪽 문의 내측 곡선 그립 홈과 립이 문과 함께 이동한다. 정밀 몰딩 차이는 열림 손잡이 항목에서 부분점수다."
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 중앙 조작부 바로 아래 왼쪽 세제함의 실제 오목한 손잡이와 외곽 절개선을 만들었다."
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 두 문 모두 외측 유리·안쪽 굴곡 볼·실링 비드를 분리해 닫힘/열림에서 대응한다."
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "W2420EGZR.AKOR1: 좌측 힌지 부품은 있지만 정확한 브라켓·핀 단면과 실측 좌표는 미확인으로 부분점수다."
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "해당 원바디 중앙 조작부·상하 독립 표시",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 정확조작부사진12의중앙원형·건조상행/세탁하행,3개왼쪽옵션과오른쪽2×2기능을구분했다. 스팀/스팀리프레쉬를모델별로표현했다. 미세인쇄는별도부분점수다."
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 0.5,
+              "reason": "W2420EGZR.AKOR1: 상의·AI·이불·다운로드 아이콘과 한글 범례·점열은 있으나 인쇄 글꼴/미세 아이콘·점등색·표시 밀도의 차이가 남아 부분점수다."
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 정확사진의LG왼쪽로고,우측 Objet와10표시 없음을반영했다."
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 하부 서비스 해치 탭과 건조 개구 하부 곡선 필터/통기 홈이 각각 해당 위치에 있다."
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "해당 SKU 세탁부·건조부 도장 색조",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 공식 네이처 베이지 / 네이처 그린 상하도장과어두운캐비닛을따로대응했다. 실측색도·조명인증은아니다."
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 도장 전면·스테인리스 드럼·무광 고무/플라스틱의 거칠기와 금속성을 구분했다."
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 검정 전면 링을 평평한 면과 얇은 반사 가장자리로 보완해 도장·고무와 구별된다."
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "W2420EGZR.AKOR1: 겹친 유리의 굴절을 보정하고 단면 유리 재질을 냈지만 공식 사진의 어둠·착색·반사 대비와 차이가 남아 부분점수다."
+            },
+            {
+              "name": "해당 SKU 측판·상판 색·재질",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 공식사선/측면에서보이는그린/베이지전면과어두운측판·상판를독립재질로유지했다. 프레스단면차이는실루엣항목부분점수다."
+            }
+          ],
+          "points": 22.5
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 두 전면 모두 실제 원형 구멍과 안쪽 목이 있으며 막힌 원판으로 내부를 대체하지 않았다."
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 세탁부 회색 패킹과 건조부 입구 경계를 각각의 립·둥근 단면으로 구분했다."
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 두 드럼의 원통 벽·말린 금속 목과 후면 사이 깊이를 별도 곡면으로 표현했다."
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 세탁부3구역 후면 및 두 드럼 벽·건조 후면 구역에 내장 타공 알베도/노멀을 적용했다."
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "W2420EGZR.AKOR1: 세탁부3방향프레스와D20건조부의넓은회색평면중앙덮개·금속림·작은체결부·주변타공을구분했다. 중앙덮개초안의오목한음영은평면법선/저금속재질로수정했다. 실제성형폭·타공영역·체결부세부차이가남아부분점수다."
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 각 드럼 벽에 붙은 세 리프터를 분리해 방향과 깊이 관계를 확인했다."
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 건조부 하부 곡선 필터와 세탁부 펌프 서비스 커버가 서로 다른 높이·부품으로 구분된다."
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 드럼 벽·후면·리프터·문 유리 볼이 다른 깊이에 있어 정면/사선 열림에서 내부 곡면이 이어진다."
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 정확열림사진08의밝은세탁부라이너와어두운건조부라이너·각실링경계/스톱을분리했다."
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 두 유리 볼의 굴곡과 가장자리 물림은 실제 곡면이다. 광학 차이는 별도 부분점수다."
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "W2420EGZR.AKOR1: 두 문의 내측 곡선 그립과 립은 있으나 실제 사출물의 오목한 단면과 접점 세부는 근사여서 부분점수다."
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 두 문에 래치 캐리어·금속 훅·슬롯·나사가 종속되고 각 본체의 잠금 수용부가 따로 남는다."
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 본체 패킹과 문 실링 비드를 분리했다. 실제 접촉력·밀폐 성능을 승인한 것은 아니다."
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 정확 사진08에서 상하 모두 정면 기준 왼쪽 힌지 방향을 확인했다."
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "W2420EGZR.AKOR1: 두문개방방향과투영구성을비교했으나세탁부115/건조부120도·피벗은사진추정이다. 개방자세차이가남아부분점수이며실제최대각/간섭통과근거가아니다. GLTF클립끝점과메타데이터각도일치도별도확인했다."
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 각 문 링·유리·그립·래치가 해당 채널과 함께 움직인다. 다른 문은 독립 상태를 유지한다."
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 최종 GLB 중간/단독 개방 렌더와 실제 편집기에서 두 문의 닫힘→중간→열림 및12/120도 저장·복원을 확인했다."
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 매끄러운 프레스와 타공 스테인리스의 반사·거칠기·노멀 차이를 두 드럼에서 구분했다."
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "W2420EGZR.AKOR1: 두 유리에 투과와 볼 굴곡을 적용했지만 공식 착색·하이라이트·투과 대비 차이가 있어 부분점수다."
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "W2420EGZR.AKOR1: 금속 래치/나사와 무광 패킹·라이너·필터·도장 접점이 각각 다른 재질이다."
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "W2420EGZR",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/01.jpg",
+          "sha256": "fd79ad4c882e4b979461d285c4f71cae03ba3401b7256d8a1dbc591cb1671820"
+        },
+        {
+          "file": "models/lg/laundry/W2420EGZR/qa/closed-front.png",
+          "sha256": "6d06b0586893fb5ac7a46c38393cee0b0b321c81f2746e656064da98ad6590a5"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/03.jpg",
+          "sha256": "3cce518c78636be14b1d451e10dd2c20e9bacde15541b829b07f7f2ee9452b2a"
+        },
+        {
+          "file": "models/lg/laundry/W2420EGZR/qa/closed-threequarter.png",
+          "sha256": "2a47287d49e11b0d7792114dc86f1300c21395479e22b8add92e150b8b58e734"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/09.jpg",
+          "sha256": "77ce9044c0c560110f95ac5ed615ed41d8f6d8a253ad642f3bcc945deeb71cee"
+        },
+        {
+          "file": "models/lg/laundry/W2420EGZR/qa/closed-side.png",
+          "sha256": "58b5d3f60485c3bcd89b2003067acf531bb4360fff5fa5869758154dad4ec8a4"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/08.jpg",
+          "sha256": "1917db264b954943928861891a67c619ba43989f35643a2dcc3ed43efac2f22e"
+        },
+        {
+          "file": "models/lg/laundry/W2420EGZR/qa/open-front.png",
+          "sha256": "fecf16bfc7854b33af140c63ec1d4644b9d7b9b720ab7ab72feb9f89e41bc509"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/12.jpg",
+          "sha256": "2271792c0cb7bcd07b63edca4934a62cd4f7b6a44f2e9222d677dc55ee7d91c0"
+        },
+        {
+          "file": "models/lg/laundry/W2420EGZR/qa/control-detail.png",
+          "sha256": "f47abecd98e247559908a85f36ef8ac7231292086523176656320177171d7048"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/08.jpg",
+          "sha256": "1917db264b954943928861891a67c619ba43989f35643a2dcc3ed43efac2f22e"
+        },
+        {
+          "file": "models/lg/laundry/W2420EGZR/qa/drum-detail.png",
+          "sha256": "4b508bf4124ed04e0445b6da755a74b9c52862e5bc82ceaa0a327f375a5f080b"
+        },
+        {
+          "file": "models/lg/laundry/W2420EGZR/qa/washer-drum-detail.png",
+          "sha256": "14dcf04618b1f4a821d1f5a9e14020fe23e8cc2ed86d004252800541910afd9f"
+        },
+        {
+          "file": "models/lg/laundry/W2420EGZR/qa/dryer-drum-detail.png",
+          "sha256": "a7121767f574a822750ee6d834836f94a22141a8d2ec8670e4487f50d28308b3"
+        },
+        {
+          "file": "models/lg/laundry/W2420EGZR/qa/washer-only-open.png",
+          "sha256": "59606e0dea2d7c30c4e0886a5349e60fcfe9705c48d12bae5cb84e19d73905b4"
+        },
+        {
+          "file": "models/lg/laundry/W2420EGZR/qa/dryer-only-open.png",
+          "sha256": "164384729c6cb30484553b8facf571ba417d65cdc67ab1ec9016529087beea9c"
+        },
+        {
+          "file": "models/lg/laundry/W2420EGZR/qa/mid-threequarter.png",
+          "sha256": "102c021dcbd36ce88543c4eb33485669fb6fe6f8258bd400189da79079ffe428"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-10/visual/W2420EGZR-comparison.jpg",
+      "asset_sha256": {
+        "closed": "4c6db4c098b93fc661ee92e63fb5ea7008996694478c21fd12b66b4749b8ffd5",
+        "interactive": "a9936ed8c31c5fce7a32aea012c0f086a6f99160604ad0a88d0ca8d6a96a6700",
+        "open": "72258da63ef76a9b56b82c0ae7891c3d8edceff639da44acd8354b9e6e179bbb"
+      },
+      "scored": false,
+      "two_interior_crop_provenance": [
+        {
+          "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/08.jpg",
+          "source_sha256": "1917db264b954943928861891a67c619ba43989f35643a2dcc3ed43efac2f22e",
+          "source_size_px": [
+            1000,
+            1000
+          ],
+          "crop_box_px": [
+            0,
+            0,
+            1000,
+            510
+          ],
+          "content_bbox_within_crop_px": [
+            205,
+            90,
+            649,
+            510
+          ],
+          "door_channel": "dryer",
+          "purpose": "Visual comparison only; not dimensional measurement"
+        },
+        {
+          "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/08.jpg",
+          "source_sha256": "1917db264b954943928861891a67c619ba43989f35643a2dcc3ed43efac2f22e",
+          "source_size_px": [
+            1000,
+            1000
+          ],
+          "crop_box_px": [
+            0,
+            490,
+            1000,
+            1000
+          ],
+          "content_bbox_within_crop_px": [
+            198,
+            0,
+            648,
+            425
+          ],
+          "door_channel": "washer",
+          "purpose": "Visual comparison only; not dimensional measurement"
+        }
+      ],
+      "two_interiors_comparison": "docs/laundry/expansion-60/batch-10/visual/W2420EGZR-two-interiors.jpg"
+    },
+    "remaining_differences": [
+      "사진추정힌지·그립·브라켓세부/개방투영",
+      "실제프레스폭·드럼타공/허브·래치체결세부",
+      "유리착색/반사·인쇄글꼴/미세아이콘·후면/측면단면"
+    ],
+    "rubric_control_profile": "one_body_classic_central_touch",
+    "rubric_adaptation_scope": "Same domain weights, criterion counts and 0/0.5/1 scale. Control-type criterion follows the exact official photo. For one-body products every door/interior criterion evaluates both assemblies; a shortfall in either receives the lower grade.",
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  }
+]

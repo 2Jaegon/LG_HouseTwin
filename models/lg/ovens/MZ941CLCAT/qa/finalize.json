@@ -1,0 +1,25 @@
+{
+  "sku": "MZ941CLCAT",
+  "blend_reopened": true,
+  "native_parts": 412,
+  "web_meshes_before": 412,
+  "web_meshes_after": 19,
+  "native_source_sha256": "3c69600e9f9d806a766e3ea35cf23987dd0cf7544fe07fdda48d33451bfaad00",
+  "web_glb_sha256": "f1d216ba3fd605ed7e4c6884719cc1e87741cdfba0dfdd3a5ca867098148c844",
+  "animation_in_edit_source": true,
+  "decimated": false,
+  "removed_visual_only_square_tray": true,
+  "front_datum_repaired": true,
+  "nominal_body_size_m_cad": [
+    0.5950000286102295,
+    0.4690000116825104,
+    0.45900002121925354
+  ],
+  "actual_closed_size_m_cad": [
+    0.5950000286102295,
+    0.5029999762773514,
+    0.45900002121925354
+  ],
+  "nominal_dimension_max_error_mm": 2.8610229518832853e-05,
+  "appearance_revision": 2
+}

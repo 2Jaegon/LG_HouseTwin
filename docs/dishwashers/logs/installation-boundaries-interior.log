@@ -1,0 +1,14 @@
+test_boundaries (__main__.InstallationTests.test_boundaries) ... ok
+test_delivery_and_racks (__main__.InstallationTests.test_delivery_and_racks) ... ok
+test_fixation (__main__.InstallationTests.test_fixation) ... ok
+test_induction_and_sites (__main__.InstallationTests.test_induction_and_sites) ... ok
+test_low_example (__main__.InstallationTests.test_low_example) ... ok
+test_lower_edge_below_preview_pivot (__main__.InstallationTests.test_lower_edge_below_preview_pivot) ... ok
+test_missing_and_conflicts (__main__.InstallationTests.test_missing_and_conflicts) ... ok
+test_motion (__main__.InstallationTests.test_motion) ... ok
+test_never_fabricate_approval (__main__.InstallationTests.test_never_fabricate_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.343s
+
+OK

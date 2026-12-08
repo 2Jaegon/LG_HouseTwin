@@ -1,0 +1,30 @@
+[
+  {
+    "sku": "FX23GNGR",
+    "manual": "https://gscs-b2c.lge.com/open/downloadFile?fileId=xNrT8CK3QU2HfEUmwEFuEw",
+    "sha256": "df3e184240fa756d2b1217d695f8fb68db6c678148363c7c39c5e726d206fde1",
+    "anatomy_page": 13,
+    "standalone_installation_page": 46,
+    "electrical_page": 47,
+    "drain_page": 49,
+    "water_pressure_and_cold_only_page": 50,
+    "floor_page": 52,
+    "unsupported_miniwash_diagram_not_applied": true,
+    "numeric_kit_offsets_verified": false,
+    "actual_site_verified": false
+  },
+  {
+    "sku": "FX23WNAR",
+    "manual": "https://gscs-b2c.lge.com/open/downloadFile?fileId=xNrT8CK3QU2HfEUmwEFuEw",
+    "sha256": "df3e184240fa756d2b1217d695f8fb68db6c678148363c7c39c5e726d206fde1",
+    "anatomy_page": 13,
+    "standalone_installation_page": 46,
+    "electrical_page": 47,
+    "drain_page": 49,
+    "water_pressure_and_cold_only_page": 50,
+    "floor_page": 52,
+    "unsupported_miniwash_diagram_not_applied": true,
+    "numeric_kit_offsets_verified": false,
+    "actual_site_verified": false
+  }
+]

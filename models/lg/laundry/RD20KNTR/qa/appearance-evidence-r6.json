@@ -1,0 +1,60 @@
+{
+  "sku": "RD20KNTR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/01.jpg",
+      "sha256": "d62162d59f7ba4b3c4b8c30d5dccf1e44b9f335f029b06a31887d079aab14179"
+    },
+    {
+      "file": "models/lg/laundry/RD20KNTR/qa/closed-front.png",
+      "sha256": "4e2470a3c61e9a308f0efaa5cfcf8966464715d3ec4f8e104ba0dfa439820b7e"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/02.jpg",
+      "sha256": "cc794836e7156e4254253c91cb0f48dc466cdd925b2f5aba9c5448d5f3495c5e"
+    },
+    {
+      "file": "models/lg/laundry/RD20KNTR/qa/closed-threequarter.png",
+      "sha256": "2d95c4d1b4688c21fd6f5d76d4159d16b2d1eb569e833237868f4f618f1b0d26"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/07.jpg",
+      "sha256": "2e4dcb376f0de4fe7b443d1e28d45f9db20bcc4a1afcab0413776a9fcac1cc87"
+    },
+    {
+      "file": "models/lg/laundry/RD20KNTR/qa/closed-side.png",
+      "sha256": "7654e42af0d95334de9af4a164655d670d3d3a627eba7f5e55dd8c985dfcbbeb"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/04.jpg",
+      "sha256": "9c5241390cbbc7b80ec139b79840940f7383092931242ad7f52251d46374750b"
+    },
+    {
+      "file": "models/lg/laundry/RD20KNTR/qa/open-front.png",
+      "sha256": "702f72637065bd7b42757ef4414d7567bbae00e5b13a2c48b3a3dfa8d0506bee"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/11.jpg",
+      "sha256": "067fd61a1e8612f1cebab1fb70d4896fe2e35848d70c7cc623a50cb058705845"
+    },
+    {
+      "file": "models/lg/laundry/RD20KNTR/qa/control-detail.png",
+      "sha256": "66210ab5dcbffaa7c1ed3fa9be550584941aec737bf1df37b4fff922f64931d9"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/04.jpg",
+      "sha256": "9c5241390cbbc7b80ec139b79840940f7383092931242ad7f52251d46374750b"
+    },
+    {
+      "file": "models/lg/laundry/RD20KNTR/qa/drum-detail.png",
+      "sha256": "9175a651fd44ac02bf6f1a2af512d78d162011b4fd88b156a6b674a012b031c3"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "fa4e070aac90e35f42ef197550e8998b8a0c552a6af6ab1b955586341d823141",
+    "interactive": "fa925f6c23a1b5a572994a1c5096c5aba9bba13fc3f07b6e1141f7f1978d1959",
+    "open": "8f8af6e76a998b5c04f374c035d18b8b54c9f2a5497e9c17e628f6c5b8dbc548"
+  },
+  "scored": false
+}

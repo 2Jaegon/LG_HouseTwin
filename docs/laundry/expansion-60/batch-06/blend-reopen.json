@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "group": "LW-F17-650-780-r6",
+      "file": "models/lg/laundry/groups/LW-F17-650-780-r6/source/LW-F17-650-780-r6-batch06-variants.blend",
+      "sha256": "ca4d9a4ba432ad114ab5f3ae4fc800230e30599b32711c7e1f922189063d1643",
+      "reopened": true,
+      "door_animation": true,
+      "packed_images": true,
+      "side_press_count": 8,
+      "right_service_cover": true,
+      "dark_glass_moves_with_door": true,
+      "delivered_glb_front_glass_single_sided": true
+    }
+  ],
+  "physical_motion_verified": false,
+  "installation_approved": false
+}

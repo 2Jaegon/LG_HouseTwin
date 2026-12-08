@@ -1,0 +1,17 @@
+{
+  "sku": "MLJ32ERS",
+  "manual": null,
+  "opened_reference_basis": "공식 열린/부분 열림 사진",
+  "open_reference": {
+    "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200826/gallery/medium07.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200826/gallery/medium07.jpg",
+    "file": "models/lg/ovens/MLJ32ERS/references/gallery/07.jpg",
+    "sha256": "e6b7306447ace3f4f1a4131da71c3894492fe33328d3cc7fbb24ef6b348bb822",
+    "bytes": 45962,
+    "checked_at": "2026-12-03",
+    "alt": ""
+  },
+  "comparison": "docs/ovens/visual-v2/MLJ32ERS-comparison.jpg",
+  "comparison_sha256": "65d5db2474c9ebd50228cdd62802bb5541214ce1c30fad44c81b59e8972d8b1e",
+  "official_hinge_inferred": false
+}

@@ -1,0 +1,2623 @@
+{
+  "schema_version": 2,
+  "sku": "MZO38EBT",
+  "checks": [
+    {
+      "id": "support.level",
+      "name": "지지면 수평",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "지지면 수평",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "지지면 수평"
+      ],
+      "references": [
+        {
+          "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+          "page": null,
+          "locator": "제품 상세 스펙·설치환경",
+          "version": "2026-12-03",
+          "sku": "MZO38EBT"
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "support.heat_resistant",
+      "name": "지지판 내열성",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "지지판 내열성",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "지지판 내열성"
+      ],
+      "references": [
+        {
+          "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+          "page": null,
+          "locator": "제품 상세 스펙·설치환경",
+          "version": "2026-12-03",
+          "sku": "MZO38EBT"
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "power.grounded",
+      "name": "접지 전원",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "접지 전원",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "접지 전원"
+      ],
+      "references": [
+        {
+          "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+          "page": null,
+          "locator": "제품 상세 스펙·설치환경",
+          "version": "2026-12-03",
+          "sku": "MZO38EBT"
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "power.plug_access",
+      "name": "플러그 접근성",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "플러그 접근성",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "플러그 접근성"
+      ],
+      "references": [
+        {
+          "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+          "page": null,
+          "locator": "제품 상세 스펙·설치환경",
+          "version": "2026-12-03",
+          "sku": "MZO38EBT"
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "power.cord_clear",
+      "name": "코드·플러그 간섭",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "코드·플러그 돌출 간섭 없음",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "코드·플러그 돌출 간섭 없음"
+      ],
+      "references": [
+        {
+          "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+          "page": null,
+          "locator": "제품 상세 스펙·설치환경",
+          "version": "2026-12-03",
+          "sku": "MZO38EBT"
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "vent.unblocked",
+      "name": "흡·배기구 가림",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "흡·배기구 가림 없음",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "흡·배기구 가림 없음"
+      ],
+      "references": [
+        {
+          "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+          "page": null,
+          "locator": "제품 상세 스펙·설치환경",
+          "version": "2026-12-03",
+          "sku": "MZO38EBT"
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "configuration",
+      "name": "오븐·드로어 구성",
+      "sku": "MZO38EBT",
+      "status": "fit",
+      "label": "공간 충족",
+      "actual": "oven_only",
+      "required": "oven_only",
+      "unit": null,
+      "datum": "선택한 정확 SKU 설치가이드 구성",
+      "evidence": "same_sku_official",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": null,
+      "next_action": "정확한 SKU 기준의 자료와 현장값을 확인하세요.",
+      "reason": "정확한 SKU 기준의 자료와 현장값을 확인하세요.",
+      "measurement_points": [
+        "선택한 정확 SKU 설치가이드 구성"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": "oven_only",
+        "required": "oven_only",
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "fit",
+      "decision": "space_satisfied",
+      "decision_label": "공간 충족",
+      "real_site_approval": false
+    },
+    {
+      "id": "drawing.applicability",
+      "name": "설치도 적용 범위",
+      "sku": "MZO38EBT",
+      "status": "fit",
+      "label": "공간 충족",
+      "actual": "guide:upper:oven",
+      "required": "guide:upper:oven",
+      "unit": null,
+      "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리 / 11-12쪽",
+      "evidence": "same_sku_official",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": null,
+      "next_action": "설치 환경·장 위치·오븐/서랍 조합을 가이드와 일치시켜 확인하세요.",
+      "reason": "설치 환경·장 위치·오븐/서랍 조합을 가이드와 일치시켜 확인하세요.",
+      "measurement_points": [
+        "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리 / 11-12쪽"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": "guide:upper:oven",
+        "required": "guide:upper:oven",
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "fit",
+      "decision": "space_satisfied",
+      "decision_label": "공간 충족",
+      "real_site_approval": false
+    },
+    {
+      "id": "opening.width",
+      "name": "유효 개구 폭",
+      "sku": "MZO38EBT",
+      "status": "conditional",
+      "label": "추가 작업 필요",
+      "actual": 561,
+      "required": {
+        "min": 562,
+        "max": 566
+      },
+      "unit": "mm",
+      "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+      "evidence": "same_sku_official",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": [
+        {
+          "value": 561,
+          "source": "synthetic_fixture",
+          "datum": "합성 장 개구 전 구간"
+        }
+      ],
+      "next_action": "유효 개구 전 구간의 최소값과 최대 허용값을 확인하세요. 하부장 높이는 받침·그릴·판넬 기준을 별도 대조하세요.",
+      "reason": "현재 조건은 불충족. 공식 기준을 만족하는 수정 계획·공사 허용·현장 시공 가능성을 확인했으나 작업과 재검사가 남아 있습니다.",
+      "measurement_points": [
+        "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": 561,
+        "required": {
+          "min": 562,
+          "max": 566
+        },
+        "unit": "mm"
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": [
+        {
+          "value": 561,
+          "source": "synthetic_fixture",
+          "datum": "합성 장 개구 전 구간"
+        }
+      ],
+      "input_evidence_kind": "recorded_site_observation",
+      "prerequisite_work": [
+        {
+          "check_id": "opening.width",
+          "scope": "cabinet_modification",
+          "permission": {
+            "allowed": true,
+            "input_source": "user_consent"
+          },
+          "plan": {
+            "proposed_value": 562,
+            "source": "synthetic_fixture",
+            "datum": "합성 현장 시공 가능성",
+            "description": "개구 확장 후 재측정",
+            "feasibility_confirmed": true
+          },
+          "required_before_pass": [
+            "실제 작업 완료",
+            "작업 후 현재 위치에서 다시 측정·확인"
+          ],
+          "official_references": [
+            {
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+              "version": "MFL67233153 / Rev.07_122925",
+              "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+              "sku": "MZO38EBT",
+              "evidence": "exact_sku_official",
+              "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+              "cover_scope": "MZO38EBT",
+              "page": 11,
+              "scope": "모델 공식 요구. 현장 관측과 별도."
+            }
+          ],
+          "feasibility_confirmed": true,
+          "work_completed": false
+        }
+      ],
+      "current_condition_status": "no_fit",
+      "decision": "work_required",
+      "decision_label": "추가 작업 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "opening.height",
+      "name": "유효 개구 높이",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": {
+        "min": 452,
+        "max": 454
+      },
+      "unit": "mm",
+      "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+      "evidence": "same_sku_official",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": [],
+      "next_action": "유효 개구 전 구간의 최소값과 최대 허용값을 확인하세요. 하부장 높이는 받침·그릴·판넬 기준을 별도 대조하세요.",
+      "reason": "유효 개구 전 구간의 최소값과 최대 허용값을 확인하세요. 하부장 높이는 받침·그릴·판넬 기준을 별도 대조하세요.",
+      "measurement_points": [
+        "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": {
+          "min": 452,
+          "max": 454
+        },
+        "unit": "mm"
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": [],
+      "input_evidence_kind": "recorded_site_observation",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "opening.depth",
+      "name": "유효 개구 깊이",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": {
+        "min": 550,
+        "max": null
+      },
+      "unit": "mm",
+      "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+      "evidence": "same_sku_official",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": [],
+      "next_action": "유효 개구 전 구간의 최소값과 최대 허용값을 확인하세요. 하부장 높이는 받침·그릴·판넬 기준을 별도 대조하세요.",
+      "reason": "유효 개구 전 구간의 최소값과 최대 허용값을 확인하세요. 하부장 높이는 받침·그릴·판넬 기준을 별도 대조하세요.",
+      "measurement_points": [
+        "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": {
+          "min": 550,
+          "max": null
+        },
+        "unit": "mm"
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": [],
+      "input_evidence_kind": "recorded_site_observation",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "clearance.left",
+      "name": "좌측 여유",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": {
+        "individual_manufacturer_minimum_mm": null,
+        "guide_opening_width": {
+          "min": 562,
+          "max": 566
+        }
+      },
+      "unit": "mm",
+      "datum": "측면 개별 최소값은 제시되지 않음; 전면 플랜지595 mm와 삽입 본체/개구를 구분",
+      "evidence": "same_sku_official",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": null,
+      "next_action": "좌우를 각각0 mm 또는100 mm로 단정하지 마세요. 가이드 유효 개구와 삽입 본체·고정 나사·통풍 경로를 확인하세요.",
+      "reason": "좌우를 각각0 mm 또는100 mm로 단정하지 마세요. 가이드 유효 개구와 삽입 본체·고정 나사·통풍 경로를 확인하세요.",
+      "measurement_points": [
+        "측면 개별 최소값은 제시되지 않음; 전면 플랜지595 mm와 삽입 본체/개구를 구분"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": {
+          "individual_manufacturer_minimum_mm": null,
+          "guide_opening_width": {
+            "min": 562,
+            "max": 566
+          }
+        },
+        "unit": "mm"
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "clearance.right",
+      "name": "우측 여유",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": {
+        "individual_manufacturer_minimum_mm": null,
+        "guide_opening_width": {
+          "min": 562,
+          "max": 566
+        }
+      },
+      "unit": "mm",
+      "datum": "측면 개별 최소값은 제시되지 않음; 전면 플랜지595 mm와 삽입 본체/개구를 구분",
+      "evidence": "same_sku_official",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": null,
+      "next_action": "좌우를 각각0 mm 또는100 mm로 단정하지 마세요. 가이드 유효 개구와 삽입 본체·고정 나사·통풍 경로를 확인하세요.",
+      "reason": "좌우를 각각0 mm 또는100 mm로 단정하지 마세요. 가이드 유효 개구와 삽입 본체·고정 나사·통풍 경로를 확인하세요.",
+      "measurement_points": [
+        "측면 개별 최소값은 제시되지 않음; 전면 플랜지595 mm와 삽입 본체/개구를 구분"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": {
+          "individual_manufacturer_minimum_mm": null,
+          "guide_opening_width": {
+            "min": 562,
+            "max": 566
+          }
+        },
+        "unit": "mm"
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "cabinet.rear_gap",
+      "name": "가구장 후면 공기 통로",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": {
+        "min": 45,
+        "official_cutout_alternative_mm": null
+      },
+      "unit": "mm",
+      "datum": "키큰장 후면 공기 통로",
+      "evidence": "same_sku_official",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": null,
+      "next_action": "공기 순환 통로가 외부까지 연결되고 막히지 않았는지 확인하세요. 하부장 절개 대안은 실제20×540 mm와 통로 확보를 따로 기록하세요.",
+      "reason": "공기 순환 통로가 외부까지 연결되고 막히지 않았는지 확인하세요. 하부장 절개 대안은 실제20×540 mm와 통로 확보를 따로 기록하세요.",
+      "measurement_points": [
+        "키큰장 후면 공기 통로"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": {
+          "min": 45,
+          "official_cutout_alternative_mm": null
+        },
+        "unit": "mm"
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "support.height",
+      "name": "빌트인 설치 높이",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": {
+        "min": 850,
+        "max": null
+      },
+      "unit": "mm",
+      "datum": "바닥부터 지지면",
+      "evidence": "same_sku_official",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": null,
+      "next_action": "정확한 SKU 기준의 자료와 현장값을 확인하세요.",
+      "reason": "정확한 SKU 기준의 자료와 현장값을 확인하세요.",
+      "measurement_points": [
+        "바닥부터 지지면"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": {
+          "min": 850,
+          "max": null
+        },
+        "unit": "mm"
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "cabinet.back_removed",
+      "name": "뒤판 제거 조건",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": {
+        "removed": null,
+        "hole_mm": null
+      },
+      "required": {
+        "removed": true,
+        "drawing_specific_hole_alternative_mm": 100
+      },
+      "unit": null,
+      "datum": "선택한 설치 구성에 한정한 뒤판 조건",
+      "evidence": "same_sku_official",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": null,
+      "next_action": "상부장 구멍 대안을 하부장에 복사하지 말고 선택한 도면의 뒤판·통풍 경로를 확인하세요.",
+      "reason": "상부장 구멍 대안을 하부장에 복사하지 말고 선택한 도면의 뒤판·통풍 경로를 확인하세요.",
+      "measurement_points": [
+        "선택한 설치 구성에 한정한 뒤판 조건"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": {
+          "removed": null,
+          "hole_mm": null
+        },
+        "required": {
+          "removed": true,
+          "drawing_specific_hole_alternative_mm": 100
+        },
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "cabinet.air_path",
+      "name": "공기 순환 통로",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "도면의 공기통로",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "도면의 공기통로"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "cabinet.fixing",
+      "name": "고정부",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "고정부",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "고정부"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "support.load",
+      "name": "받침 지지 하중",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "받침 지지하중",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "받침 지지하중"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "cabinet.vent_grille",
+      "name": "벤트그릴·가구 판넬",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "구성별 벤트그릴·패널",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "구성별 벤트그릴·패널"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "exact_appliance_combination",
+      "name": "다른 가전과 조합",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": {
+        "kind": "under_cooktop",
+        "other": {
+          "sku": "UNVERIFIED_INDUCTION",
+          "brand": "미확인"
+        }
+      },
+      "required": "정확한 두 SKU와 설치 구성의 검토된 공식 규칙",
+      "unit": null,
+      "datum": "exact pair + composition drawing",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "measurement": null,
+      "next_action": "인덕션 아래·가전 적층은 두 SKU와 조합 도면 확인",
+      "reason": "브랜드나 모델 접두어만으로 자동 호환하지 않음. 상대 모델 규칙과 양쪽 공식 근거가 필요함.",
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 14
+        }
+      ],
+      "measurement_points": [
+        "exact pair + composition drawing"
+      ],
+      "comparison": {
+        "actual": {
+          "kind": "under_cooktop",
+          "other": {
+            "sku": "UNVERIFIED_INDUCTION",
+            "brand": "미확인"
+          }
+        },
+        "required": "정확한 두 SKU와 설치 구성의 검토된 공식 규칙",
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "use.tray",
+      "name": "트레이 인출 공간",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "트레이 인출 공간",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "트레이 인출 공간"
+      ],
+      "references": [
+        {
+          "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+          "page": null,
+          "locator": "제품 상세 스펙·설치환경",
+          "version": "2026-12-03",
+          "sku": "MZO38EBT"
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "use.person",
+      "name": "사람 작업 공간",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "사람 작업 공간",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "사람 작업 공간"
+      ],
+      "references": [
+        {
+          "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+          "page": null,
+          "locator": "제품 상세 스펙·설치환경",
+          "version": "2026-12-03",
+          "sku": "MZO38EBT"
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "delivery.route",
+      "name": "반입 경로",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "반입 경로",
+      "evidence": "user_requested_site_check; same-unit/site observation when measured; not a new manufacturer numeric limit",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "measurement": null,
+      "next_action": "현장 상태를 확인하고 기록하세요.",
+      "reason": "현장 상태를 확인하고 기록하세요.",
+      "measurement_points": [
+        "반입 경로"
+      ],
+      "references": [
+        {
+          "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+          "page": null,
+          "locator": "제품 상세 스펙·설치환경",
+          "version": "2026-12-03",
+          "sku": "MZO38EBT"
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "user_requested_site_check_no_invented_manufacturer_minimum",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "door.physical_sweep",
+      "name": "실물 문 전체 궤적",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": {
+        "pivot": null,
+        "max_angle": null
+      },
+      "unit": null,
+      "datum": "exact product front + support datum",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "measurement": null,
+      "next_action": "실측한 축·최대각·이동축·핸들 외곽으로 연속 충돌 검수",
+      "reason": "실측한 축·최대각·이동축·핸들 외곽으로 연속 충돌 검수",
+      "measurement_points": [
+        "exact product front + support datum"
+      ],
+      "references": [
+        {
+          "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+          "page": null,
+          "locator": "제품 상세 스펙·설치환경",
+          "version": "2026-12-03",
+          "sku": "MZO38EBT"
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": {
+          "pivot": null,
+          "max_angle": null
+        },
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "installation.allowed",
+      "name": "모델별 일반·빌트인 설치 허용",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": {
+        "requested": null,
+        "enclosed": null
+      },
+      "required": {
+        "builtin": "documented_configurations_only",
+        "open_counter": "not_established",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11
+        }
+      },
+      "unit": null,
+      "datum": "제품을 둘러싼 장의 개방·폐쇄 상태 / 설치 위치와 제품 구성",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "일반형은 밀폐 공간·수납장 설치 금지. 빌트인은 해당 SKU의 확인된 구성에 한정하며 개방 지지대 사용을 자동 허용하지 않습니다.",
+      "reason": "일반형은 밀폐 공간·수납장 설치 금지. 빌트인은 해당 SKU의 확인된 구성에 한정하며 개방 지지대 사용을 자동 허용하지 않습니다.",
+      "measurement_points": [
+        "제품을 둘러싼 장의 개방·폐쇄 상태",
+        "설치 위치와 제품 구성"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": {
+          "requested": null,
+          "enclosed": null
+        },
+        "required": {
+          "builtin": "documented_configurations_only",
+          "open_counter": "not_established",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+            "version": "MFL67233153 / Rev.07_122925",
+            "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+            "sku": "MZO38EBT",
+            "evidence": "exact_sku_official",
+            "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+            "cover_scope": "MZO38EBT",
+            "page": 11
+          }
+        },
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "vent.route",
+      "name": "흡입·배기와 외부 연결 경로",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": {},
+      "required": {
+        "inlet_clear": true,
+        "outlet_clear": true,
+        "connected_to_room": true
+      },
+      "unit": null,
+      "datum": "흡기구 전 구간 / 배기구에서 실내까지 연결 통로 / 뒤판·그릴·선반·전선 막힘",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": {},
+      "next_action": "이격 치수와 실제 흡배기 경로를 따로 확인합니다. 막힌 뒤판·그릴·선반·배선도 검사하세요.",
+      "reason": "이격 치수와 실제 흡배기 경로를 따로 확인합니다. 막힌 뒤판·그릴·선반·배선도 검사하세요.",
+      "measurement_points": [
+        "흡기구 전 구간",
+        "배기구에서 실내까지 연결 통로",
+        "뒤판·그릴·선반·전선 막힘"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": {},
+        "required": {
+          "inlet_clear": true,
+          "outlet_clear": true,
+          "connected_to_room": true
+        },
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": {},
+      "input_evidence_kind": "recorded_site_observation",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "support.capacity",
+      "name": "선반·받침 지지하중",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": {
+        "min": null,
+        "max": null
+      },
+      "unit": "kg",
+      "datum": "선반 지지점·브래킷·고정 나사 / 제품·용기·최대 적재를 포함한 허용 하중",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "현재 관측값과 해당 모델·구성의 기준을 비교. 미확인 기준을0으로 채우지 않습니다.",
+      "reason": "공식 본체 무게와 현장 추가 적재를 구분. 다른 모델의50 kg 기준을 복사하지 않음.",
+      "measurement_points": [
+        "선반 지지점·브래킷·고정 나사",
+        "제품·용기·최대 적재를 포함한 허용 하중"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": {
+          "min": null,
+          "max": null
+        },
+        "unit": "kg"
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "support.heat_rating",
+      "name": "선반·주변 가구 내열 온도",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": {
+        "min": 90,
+        "max": null
+      },
+      "unit": "°C",
+      "datum": "선반·가구문·접착제의 내열 사양 / 열기·증기 접촉 부위",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "현재 관측값과 해당 모델·구성의 기준을 비교. 미확인 기준을0으로 채우지 않습니다.",
+      "reason": "현재 관측값과 해당 모델·구성의 기준을 비교. 미확인 기준을0으로 채우지 않습니다.",
+      "measurement_points": [
+        "선반·가구문·접착제의 내열 사양",
+        "열기·증기 접촉 부위"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 9,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": {
+          "min": 90,
+          "max": null
+        },
+        "unit": "°C"
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "support.heat_verification",
+      "name": "현장 재료·고정부 내열 확인",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "재료 사양서와 현장 확인자·확인일",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "누락·스캔 형상만으로 설비 상태를 확정하지 않습니다.",
+      "reason": "누락·스캔 형상만으로 설비 상태를 확정하지 않습니다.",
+      "measurement_points": [
+        "재료 사양서와 현장 확인자·확인일"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 9,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "features.geometry",
+      "name": "벽 몰딩·걸레받이 높이·돌출·후퇴",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": {
+        "features": [],
+        "inventory": {},
+        "invalid": []
+      },
+      "required": "두 부위의 존재 여부와 형상·설치 높이 기준면 확인",
+      "unit": "mm",
+      "datum": "바닥→몰딩/걸레받이 하단·상단 / 제품 전면 기준선→장 기준면 / 돌출량·후퇴량·폭",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": [],
+      "next_action": "몰딩과 걸레받이의 높이·돌출·후퇴를 제품 지지면 높이로 변환합니다. 조사하지 않은 부위를 없음으로 처리하지 않습니다.",
+      "reason": "몰딩과 걸레받이의 높이·돌출·후퇴를 제품 지지면 높이로 변환합니다. 조사하지 않은 부위를 없음으로 처리하지 않습니다.",
+      "measurement_points": [
+        "바닥→몰딩/걸레받이 하단·상단",
+        "제품 전면 기준선→장 기준면",
+        "돌출량·후퇴량·폭"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": {
+          "features": [],
+          "inventory": {},
+          "invalid": []
+        },
+        "required": "두 부위의 존재 여부와 형상·설치 높이 기준면 확인",
+        "unit": "mm"
+      },
+      "requirement_origin": "user_requested_site_check_no_invented_manufacturer_minimum",
+      "input_evidence": [],
+      "input_evidence_kind": "recorded_site_observation",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "features.closed_clearance",
+      "name": "몰딩·걸레받이와 닫힌 본체",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": [],
+      "required": {
+        "body_collision": false
+      },
+      "unit": "mm",
+      "datum": "제품 지지면 높이 / 몰딩·걸레받이의 높이·돌출·후퇴",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": [],
+      "next_action": "공식 표 본체와 입력된 몰딩·걸레받이 형상의 도면 간섭입니다. 문 전체 경로는 별도입니다.",
+      "reason": "공식 표 본체와 입력된 몰딩·걸레받이 형상의 도면 간섭입니다. 문 전체 경로는 별도입니다.",
+      "measurement_points": [
+        "제품 지지면 높이",
+        "몰딩·걸레받이의 높이·돌출·후퇴"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": [],
+        "required": {
+          "body_collision": false
+        },
+        "unit": "mm"
+      },
+      "requirement_origin": "user_requested_site_check_no_invented_manufacturer_minimum",
+      "input_evidence": [],
+      "input_evidence_kind": "recorded_site_observation",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "door.measured_path",
+      "name": "실측 기반 문 전체 개폐 경로",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": {
+        "status": "unknown",
+        "reason": "동일 실물의 고정 축·전체 문/손잡이 외곽·최대각 확인 필요. 이동축은 검증된 궤적 제공 전 판정 보류.",
+        "continuous": false
+      },
+      "required": {
+        "full_path": true,
+        "official_mechanism_confirmed": false
+      },
+      "unit": "mm / °",
+      "datum": "제품 전면선·지지면 / 하단 축·이동축 여부 / 문·손잡이 전체 외곽 / 중간 각도와 몰딩·걸레받이·인접 문",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "동일 실물의 고정 축·전체 문/손잡이 외곽·최대각 확인 필요. 이동축은 검증된 궤적 제공 전 판정 보류.",
+      "reason": "동일 실물의 고정 축·전체 문/손잡이 외곽·최대각 확인 필요. 이동축은 검증된 궤적 제공 전 판정 보류.",
+      "measurement_points": [
+        "제품 전면선·지지면",
+        "하단 축·이동축 여부",
+        "문·손잡이 전체 외곽",
+        "중간 각도와 몰딩·걸레받이·인접 문"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": {
+          "status": "unknown",
+          "reason": "동일 실물의 고정 축·전체 문/손잡이 외곽·최대각 확인 필요. 이동축은 검증된 궤적 제공 전 판정 보류.",
+          "continuous": false
+        },
+        "required": {
+          "full_path": true,
+          "official_mechanism_confirmed": false
+        },
+        "unit": "mm / °"
+      },
+      "requirement_origin": "user_requested_site_check_no_invented_manufacturer_minimum",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "tray.measured_path",
+      "name": "트레이 전체 인출 경로",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": {
+        "status": "unknown",
+        "reason": "트레이 전체 외곽·직선 인출량·장애물 조사 확인 필요"
+      },
+      "required": {
+        "full_travel_clear": true
+      },
+      "unit": "mm",
+      "datum": "트레이 끝단·손잡이·용기 외곽 / 문을 연 상태의 전체 인출 끝점",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "트레이 전체 외곽·직선 인출량·장애물 조사 확인 필요",
+      "reason": "트레이 전체 외곽·직선 인출량·장애물 조사 확인 필요",
+      "measurement_points": [
+        "트레이 끝단·손잡이·용기 외곽",
+        "문을 연 상태의 전체 인출 끝점"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": {
+          "status": "unknown",
+          "reason": "트레이 전체 외곽·직선 인출량·장애물 조사 확인 필요"
+        },
+        "required": {
+          "full_travel_clear": true
+        },
+        "unit": "mm"
+      },
+      "requirement_origin": "user_requested_site_check_no_invented_manufacturer_minimum",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "use.person_verified",
+      "name": "사람의 사용·작업 공간",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "사용/인출 끝점→맞은편 장애물 / 현재 장과 부속·플러그·배선 경로",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "누락·스캔 형상만으로 설비 상태를 확정하지 않습니다.",
+      "reason": "누락·스캔 형상만으로 설비 상태를 확정하지 않습니다.",
+      "measurement_points": [
+        "사용/인출 끝점→맞은편 장애물",
+        "현재 장과 부속·플러그·배선 경로"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "user_requested_site_check_no_invented_manufacturer_minimum",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "service.extraction_clear",
+      "name": "정비용 제품 인출 공간",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "사용/인출 끝점→맞은편 장애물 / 현재 장과 부속·플러그·배선 경로",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "누락·스캔 형상만으로 설비 상태를 확정하지 않습니다.",
+      "reason": "누락·스캔 형상만으로 설비 상태를 확정하지 않습니다.",
+      "measurement_points": [
+        "사용/인출 끝점→맞은편 장애물",
+        "현재 장과 부속·플러그·배선 경로"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "user_requested_site_check_no_invented_manufacturer_minimum",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "delivery.turns_clear",
+      "name": "반입 경로·문폭·회전 구간",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "사용/인출 끝점→맞은편 장애물 / 현관·복도·출입문·회전 구간",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "누락·스캔 형상만으로 설비 상태를 확정하지 않습니다.",
+      "reason": "누락·스캔 형상만으로 설비 상태를 확정하지 않습니다.",
+      "measurement_points": [
+        "사용/인출 끝점→맞은편 장애물",
+        "현관·복도·출입문·회전 구간"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "user_requested_site_check_no_invented_manufacturer_minimum",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "cabinet.modification_review",
+      "name": "필요 가구 수정·고정 작업 확인",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "사용/인출 끝점→맞은편 장애물 / 현재 장과 부속·플러그·배선 경로",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "누락·스캔 형상만으로 설비 상태를 확정하지 않습니다.",
+      "reason": "누락·스캔 형상만으로 설비 상태를 확정하지 않습니다.",
+      "measurement_points": [
+        "사용/인출 끝점→맞은편 장애물",
+        "현재 장과 부속·플러그·배선 경로"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "user_requested_site_check_no_invented_manufacturer_minimum",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "service.extraction_distance",
+      "name": "정비 인출에 필요한 전면 거리",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": {
+        "min": null,
+        "max": null
+      },
+      "unit": "mm",
+      "datum": "제품을 완전히 인출한 끝점과 정비 도구·배선 여유 / 제품 전면에서 맞은편 장애물까지",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": {
+        "available": null,
+        "required": null
+      },
+      "next_action": "현재 관측값과 해당 모델·구성의 기준을 비교. 미확인 기준을0으로 채우지 않습니다.",
+      "reason": "현재 관측값과 해당 모델·구성의 기준을 비교. 미확인 기준을0으로 채우지 않습니다.",
+      "measurement_points": [
+        "제품을 완전히 인출한 끝점과 정비 도구·배선 여유",
+        "제품 전면에서 맞은편 장애물까지"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": {
+          "min": null,
+          "max": null
+        },
+        "unit": "mm"
+      },
+      "requirement_origin": "user_requested_site_check_no_invented_manufacturer_minimum",
+      "input_evidence": {
+        "available": null,
+        "required": null
+      },
+      "input_evidence_kind": "recorded_site_observation",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "delivery.aperture",
+      "name": "반입 직선 구간 병목과 운반 외곽",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": [
+        null,
+        null
+      ],
+      "required": {
+        "transport_envelope_mm": [
+          null,
+          null,
+          null
+        ]
+      },
+      "unit": "mm",
+      "datum": "운반 방향의 최소 문폭·유효 높이 / 포장/손잡이/운반구 포함 실제 폭·높이·깊이",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": {},
+      "next_action": "운반 방향을 확인한 직선 구간의 최소 개구 비교입니다. 포장·손잡이·운반구 포함 외곽을 실측하고 회전·계단은 별도로 확인하세요.",
+      "reason": "운반 방향을 확인한 직선 구간의 최소 개구 비교입니다. 포장·손잡이·운반구 포함 외곽을 실측하고 회전·계단은 별도로 확인하세요.",
+      "measurement_points": [
+        "운반 방향의 최소 문폭·유효 높이",
+        "포장/손잡이/운반구 포함 실제 폭·높이·깊이"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": [
+          null,
+          null
+        ],
+        "required": {
+          "transport_envelope_mm": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unit": "mm"
+      },
+      "requirement_origin": "user_requested_site_check_no_invented_manufacturer_minimum",
+      "input_evidence": {},
+      "input_evidence_kind": "recorded_site_observation",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "power.voltage",
+      "name": "공급 전압",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": {
+        "min": 220,
+        "max": 220
+      },
+      "unit": "V",
+      "datum": "분전반 표기와 콘센트 공급 전압",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "현재 관측값과 해당 모델·구성의 기준을 비교. 미확인 기준을0으로 채우지 않습니다.",
+      "reason": "현재 관측값과 해당 모델·구성의 기준을 비교. 미확인 기준을0으로 채우지 않습니다.",
+      "measurement_points": [
+        "분전반 표기와 콘센트 공급 전압"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 5,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": {
+          "min": 220,
+          "max": 220
+        },
+        "unit": "V"
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "power.socket_exclusive",
+      "name": "오븐 전용 콘센트 사용",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": true,
+      "unit": null,
+      "datum": "현재 콘센트 연결 제품·분기 멀티탭",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "누락·스캔 형상만으로 설비 상태를 확정하지 않습니다.",
+      "reason": "누락·스캔 형상만으로 설비 상태를 확정하지 않습니다.",
+      "measurement_points": [
+        "현재 콘센트 연결 제품·분기 멀티탭"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 5,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": true,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "power.connection",
+      "name": "벽면·연장 콘센트 연결 방식",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": "벽면 전용 연결 우선, 연장 사용은 해당 모델 별도 조건",
+      "unit": null,
+      "datum": "벽면 콘센트부터 제품 플러그까지 전체 연결",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "연장 사용 여부·접지·정격 전류를 분리해 확인합니다. 연결 방식만으로 회로 적합을 확정하지 않습니다.",
+      "reason": "연장 사용 여부·접지·정격 전류를 분리해 확인합니다. 연결 방식만으로 회로 적합을 확정하지 않습니다.",
+      "measurement_points": [
+        "벽면 콘센트부터 제품 플러그까지 전체 연결"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 5,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": "벽면 전용 연결 우선, 연장 사용은 해당 모델 별도 조건",
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "power.extension_rating",
+      "name": "연장 콘센트 정격 전류",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": {
+        "min_if_extension": 16
+      },
+      "unit": "A",
+      "datum": "벽면부터 제품까지 연결 및 정격 표시",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": null,
+      "next_action": "벽면 직결인지 연장 사용인지 먼저 확인하세요.",
+      "reason": "벽면 직결인지 연장 사용인지 먼저 확인하세요.",
+      "measurement_points": [
+        "벽면부터 제품까지 연결 및 정격 표시"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 5,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": {
+          "min_if_extension": 16
+        },
+        "unit": "A"
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": null,
+      "input_evidence_kind": "missing",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "power.outlet_position",
+      "name": "콘센트·플러그 위치",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": {},
+      "required": {
+        "coordinate_mm": "제품 전면/지지면 기준 X,Y,Z"
+      },
+      "unit": "mm",
+      "datum": "플러그 포함 가장 돌출한 점 / 제품 전면과 지지면 기준 콘센트 중심",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": {},
+      "next_action": "위치 기록은 플러그 접근·코드 간섭 및 전원 용량 충족과 별도입니다.",
+      "reason": "위치 기록은 플러그 접근·코드 간섭 및 전원 용량 충족과 별도입니다.",
+      "measurement_points": [
+        "플러그 포함 가장 돌출한 점",
+        "제품 전면과 지지면 기준 콘센트 중심"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 5,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": {},
+        "required": {
+          "coordinate_mm": "제품 전면/지지면 기준 X,Y,Z"
+        },
+        "unit": "mm"
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": {},
+      "input_evidence_kind": "recorded_site_observation",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "power.circuit",
+      "name": "전용·공유 회로와 현장 전기 검토",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": {
+        "mode": null,
+        "review": {}
+      },
+      "required": "실제 회로·차단기·배선·전체 연결 부하의 전문 확인",
+      "unit": null,
+      "datum": "분전반 차단기·배선 굵기·회로 식별 / 인덕션·식기세척기를 포함한 연결 제품",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": {},
+      "next_action": "전용 콘센트가 전용 회로를 뜻하지 않습니다. 회로 변경 허용만으로 통과시키지 않습니다.",
+      "reason": "전용 콘센트가 전용 회로를 뜻하지 않습니다. 회로 변경 허용만으로 통과시키지 않습니다.",
+      "measurement_points": [
+        "분전반 차단기·배선 굵기·회로 식별",
+        "인덕션·식기세척기를 포함한 연결 제품"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 5,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": {
+          "mode": null,
+          "review": {}
+        },
+        "required": "실제 회로·차단기·배선·전체 연결 부하의 전문 확인",
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": {},
+      "input_evidence_kind": "recorded_site_observation",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "power.simultaneous",
+      "name": "인덕션·식세기 등 고부하 동시 사용",
+      "sku": "MZO38EBT",
+      "status": "unknown",
+      "label": "확인 필요",
+      "actual": null,
+      "required": false,
+      "unit": null,
+      "datum": "사용 계획과 같은 콘센트/회로에 연결된 모든 가전",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "evidence": "official_requirement_and_separate_site_observation",
+      "measurement": {},
+      "next_action": "정확 모델 설명서의 고부하 동시 사용 주의. 브랜드·큰 차단기·공사 허용으로 자동 해제하지 않습니다.",
+      "reason": "정확 모델 설명서의 고부하 동시 사용 주의. 브랜드·큰 차단기·공사 허용으로 자동 해제하지 않습니다.",
+      "measurement_points": [
+        "사용 계획과 같은 콘센트/회로에 연결된 모든 가전"
+      ],
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 11,
+          "scope": "모델 공식 요구. 현장 관측과 별도."
+        }
+      ],
+      "comparison": {
+        "actual": null,
+        "required": false,
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": {},
+      "input_evidence_kind": "recorded_site_observation",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    },
+    {
+      "id": "pair.scope",
+      "name": "두 모델 조합 적용",
+      "status": "unknown",
+      "actual": {
+        "kind": "under_cooktop",
+        "other": {
+          "sku": "UNVERIFIED_INDUCTION",
+          "brand": "미확인"
+        }
+      },
+      "required": "정확한 두 SKU와 설치 구성의 검토된 공식 규칙",
+      "reason": "브랜드나 모델 접두어만으로 자동 호환하지 않음. 상대 모델 규칙과 양쪽 공식 근거가 필요함.",
+      "references": [
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+          "sku": "MZO38EBT",
+          "evidence": "exact_sku_official",
+          "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+          "cover_scope": "MZO38EBT",
+          "page": 14
+        }
+      ],
+      "measurement_points": [
+        "인덕션 최하단과 오븐 최상단 사이",
+        "두 제품의 흡·배기구와 격벽·부속 설치 위치"
+      ],
+      "measurement": {
+        "kind": "under_cooktop",
+        "other": {
+          "sku": "UNVERIFIED_INDUCTION",
+          "brand": "미확인"
+        },
+        "lower_gap_mm": {
+          "value": 30,
+          "source": "synthetic_fixture",
+          "datum": "인덕션 최하단부터 오븐 최상단; 합성 예제"
+        }
+      },
+      "sku": "MZO38EBT",
+      "label": "확인 필요",
+      "unit": null,
+      "datum": "인덕션 최하단과 오븐 최상단 사이 / 두 제품의 흡·배기구와 격벽·부속 설치 위치",
+      "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+      "next_action": "브랜드나 모델 접두어만으로 자동 호환하지 않음. 상대 모델 규칙과 양쪽 공식 근거가 필요함.",
+      "evidence": "pair_registry_and_site_observation",
+      "comparison": {
+        "actual": {
+          "kind": "under_cooktop",
+          "other": {
+            "sku": "UNVERIFIED_INDUCTION",
+            "brand": "미확인"
+          }
+        },
+        "required": "정확한 두 SKU와 설치 구성의 검토된 공식 규칙",
+        "unit": null
+      },
+      "requirement_origin": "official_rule_or_documented_design_constraint",
+      "input_evidence": {
+        "kind": "under_cooktop",
+        "other": {
+          "sku": "UNVERIFIED_INDUCTION",
+          "brand": "미확인"
+        },
+        "lower_gap_mm": {
+          "value": 30,
+          "source": "synthetic_fixture",
+          "datum": "인덕션 최하단부터 오븐 최상단; 합성 예제"
+        }
+      },
+      "input_evidence_kind": "recorded_site_observation",
+      "prerequisite_work": [],
+      "current_condition_status": "unknown",
+      "decision": "needs_verification",
+      "decision_label": "확인 필요",
+      "real_site_approval": false
+    }
+  ],
+  "state": {
+    "elevation_mm": 850
+  },
+  "original_site_values": {
+    "installation_profile": "guide:upper:oven",
+    "installation_drawing": "guide:upper:oven",
+    "location": "tall_cabinet_middle",
+    "configuration": "oven_only",
+    "combination": {
+      "kind": "under_cooktop",
+      "other": {
+        "sku": "UNVERIFIED_INDUCTION",
+        "brand": "미확인"
+      },
+      "lower_gap_mm": {
+        "value": 30,
+        "source": "synthetic_fixture",
+        "datum": "인덕션 최하단부터 오븐 최상단; 합성 예제"
+      }
+    },
+    "construction": {
+      "permissions": {
+        "cabinet_modification": {
+          "allowed": true,
+          "input_source": "user_consent"
+        }
+      },
+      "plans": {
+        "opening.width": {
+          "proposed_value": 562,
+          "source": "synthetic_fixture",
+          "datum": "합성 현장 시공 가능성",
+          "description": "개구 확장 후 재측정",
+          "feasibility_confirmed": true
+        }
+      }
+    },
+    "opening.width": {
+      "samples": [
+        {
+          "value": 561,
+          "source": "synthetic_fixture",
+          "datum": "합성 장 개구 전 구간"
+        }
+      ],
+      "coverage_complete": true
+    },
+    "obstacles_mm": []
+  },
+  "physical_installation_guaranteed": false,
+  "placement_space": null,
+  "site_measurements_stale": false,
+  "assessment": {
+    "schema_version": 2,
+    "groups": {
+      "space_satisfied": [
+        "configuration",
+        "drawing.applicability"
+      ],
+      "work_required": [
+        "opening.width"
+      ],
+      "not_possible": [],
+      "needs_verification": [
+        "support.level",
+        "support.heat_resistant",
+        "power.grounded",
+        "power.plug_access",
+        "power.cord_clear",
+        "vent.unblocked",
+        "opening.height",
+        "opening.depth",
+        "clearance.left",
+        "clearance.right",
+        "cabinet.rear_gap",
+        "support.height",
+        "cabinet.back_removed",
+        "cabinet.air_path",
+        "cabinet.fixing",
+        "support.load",
+        "cabinet.vent_grille",
+        "exact_appliance_combination",
+        "use.tray",
+        "use.person",
+        "delivery.route",
+        "door.physical_sweep",
+        "installation.allowed",
+        "vent.route",
+        "support.capacity",
+        "support.heat_rating",
+        "support.heat_verification",
+        "features.geometry",
+        "features.closed_clearance",
+        "door.measured_path",
+        "tray.measured_path",
+        "use.person_verified",
+        "service.extraction_clear",
+        "delivery.turns_clear",
+        "cabinet.modification_review",
+        "service.extraction_distance",
+        "delivery.aperture",
+        "power.voltage",
+        "power.socket_exclusive",
+        "power.connection",
+        "power.extension_rating",
+        "power.outlet_position",
+        "power.circuit",
+        "power.simultaneous",
+        "pair.scope"
+      ]
+    },
+    "labels": {
+      "space_satisfied": "공간 충족",
+      "work_required": "추가 작업 필요",
+      "not_possible": "현재 조건 불가",
+      "needs_verification": "확인 필요"
+    },
+    "work_permissions": {
+      "cabinet_modification": {
+        "allowed": true,
+        "input_source": "user_consent"
+      }
+    },
+    "work_items": [
+      {
+        "check_id": "opening.width",
+        "scope": "cabinet_modification",
+        "permission": {
+          "allowed": true,
+          "input_source": "user_consent"
+        },
+        "plan": {
+          "proposed_value": 562,
+          "source": "synthetic_fixture",
+          "datum": "합성 현장 시공 가능성",
+          "description": "개구 확장 후 재측정",
+          "feasibility_confirmed": true
+        },
+        "required_before_pass": [
+          "실제 작업 완료",
+          "작업 후 현재 위치에서 다시 측정·확인"
+        ],
+        "official_references": [
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+            "version": "MFL67233153 / Rev.07_122925",
+            "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+            "sku": "MZO38EBT",
+            "evidence": "exact_sku_official",
+            "support_url": "https://www.lge.co.kr/support/product-MZO38EBT",
+            "cover_scope": "MZO38EBT",
+            "page": 11,
+            "scope": "모델 공식 요구. 현장 관측과 별도."
+          }
+        ],
+        "feasibility_confirmed": true,
+        "work_completed": false
+      }
+    ],
+    "rule_revision": 2,
+    "physical_site_approval": false,
+    "appearance_validation_performed": false,
+    "code_tests_are_site_approval": false
+  },
+  "construction_permissions_only_never_pass": true,
+  "verdict": "unknown",
+  "label": "확인 필요",
+  "motion_preview": {
+    "status": "no_collision_sampled",
+    "step_deg": 1,
+    "continuous_path_certified": false,
+    "physical": false,
+    "hits": [],
+    "reason": "photo-derived rigid-axis preview only; exact swept path unresolved"
+  }
+}

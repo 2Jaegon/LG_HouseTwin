@@ -96,3 +96,43 @@ models/lg/kimchi-refrigerators/**/metadata/motion-safety.json -text
 docs/modeling/motion-self-collision-20261208/**/*.json -text
 models/lg/refrigerators/**/references/installation-20261204/*.json -text
 models/lg/kimchi-refrigerators/**/references/installation-20261204/*.json -text
+
+# Reviewed LG oven delivery: scoped assets and byte-stable rule evidence
+models/lg/ovens/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/ovens/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/ovens_b2b/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/ovens_installation/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/ovens_conditions/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/ovens/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/ovens-b2b/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/ovens-installation/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/ovens-conditions/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+integration/ovens/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+integration/ovens-b2b/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+integration/ovens-installation/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+integration/ovens-conditions/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+examples/ovens-conditions/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+models/lg/ovens/**/*.f3d filter=lfs diff=lfs merge=lfs -text
+models/lg/ovens/**/*.step filter=lfs diff=lfs merge=lfs -text
+models/lg/ovens/**/*.blend filter=lfs diff=lfs merge=lfs -text
+models/lg/ovens/**/*.glb filter=lfs diff=lfs merge=lfs -text
+models/lg/ovens/**/*.png filter=lfs diff=lfs merge=lfs -text
+models/lg/ovens/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+models/lg/ovens/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+models/lg/ovens/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+docs/ovens/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/ovens/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/ovens/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+docs/ovens/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+docs/ovens-b2b/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/ovens-b2b/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/ovens-b2b/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+docs/ovens-b2b/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+docs/ovens-installation/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/ovens-installation/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/ovens-installation/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+docs/ovens-installation/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+docs/ovens-conditions/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/ovens-conditions/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/ovens-conditions/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+docs/ovens-conditions/**/*.pdf filter=lfs diff=lfs merge=lfs -text

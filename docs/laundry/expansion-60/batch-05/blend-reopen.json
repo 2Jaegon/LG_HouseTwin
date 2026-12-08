@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "group": "LW-F19-WhiteDoor-770-r6",
+      "file": "models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/LW-F19-WhiteDoor-770-r6-batch05-variants.blend",
+      "sha256": "5fbb574b58331dcf02b37553130f153e404c48d45c1f70f82b1ff985a879012a",
+      "reopened": true,
+      "door_animation": true,
+      "embedded_images": true,
+      "latch_moves_with_door": true,
+      "white_external_grip_moves_with_door": true,
+      "color_cad_clones": 0
+    },
+    {
+      "group": "LW-F21-Traditional-770-r6",
+      "file": "models/lg/laundry/groups/LW-F21-Traditional-770-r6/source/LW-F21-Traditional-770-r6-batch05-variants.blend",
+      "sha256": "ed528bbfe44bf4e6496ba1fed7f99bb0c36a24cbb1b69bc86db3877c0975c7c7",
+      "reopened": true,
+      "door_animation": true,
+      "embedded_images": true,
+      "latch_moves_with_door": true,
+      "white_external_grip_moves_with_door": false,
+      "color_cad_clones": 0
+    },
+    {
+      "group": "LW-F24-Traditional-830-r6",
+      "file": "models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/LW-F24-Traditional-830-r6-batch05-variants.blend",
+      "sha256": "00ab4bfe20e9ba98c882751774628c2e28115c7ef45d94659e72ffb385d52022",
+      "reopened": true,
+      "door_animation": true,
+      "embedded_images": true,
+      "latch_moves_with_door": true,
+      "white_external_grip_moves_with_door": false,
+      "color_cad_clones": 0
+    }
+  ],
+  "physical_motion_verified": false,
+  "installation_approved": false
+}

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "group": "OV10",
+      "step_reopened": true,
+      "components": 4,
+      "bodies": 40
+    },
+    {
+      "group": "OV11",
+      "step_reopened": true,
+      "components": 4,
+      "bodies": 40
+    }
+  ],
+  "all_documents_left_open": true,
+  "no_documents_closed_or_saved": true
+}

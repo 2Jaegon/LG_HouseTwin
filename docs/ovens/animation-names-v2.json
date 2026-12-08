@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "sku": "MLJ39ER",
+      "from": "OvenDoorOpen.001",
+      "to": "OvenDoorOpen",
+      "bin_chunk_unchanged": true,
+      "source_reopened": true
+    },
+    {
+      "sku": "MLJ39HW",
+      "from": "OvenDoorOpen.001",
+      "to": "OvenDoorOpen",
+      "bin_chunk_unchanged": true,
+      "source_reopened": true
+    },
+    {
+      "sku": "MLJ39KR",
+      "from": "OvenDoorOpen.001",
+      "to": "OvenDoorOpen",
+      "bin_chunk_unchanged": true,
+      "source_reopened": true
+    },
+    {
+      "sku": "MLJ39PR",
+      "from": "OvenDoorOpen.001",
+      "to": "OvenDoorOpen",
+      "bin_chunk_unchanged": true,
+      "source_reopened": true
+    },
+    {
+      "sku": "MZ385EBT1",
+      "from": "OvenDoorOpen.001",
+      "to": "OvenDoorOpen",
+      "bin_chunk_unchanged": true,
+      "source_reopened": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "from": "OvenDoorOpen.001",
+      "to": "OvenDoorOpen",
+      "bin_chunk_unchanged": true,
+      "source_reopened": true
+    }
+  ]
+}

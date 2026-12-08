@@ -1,0 +1,824 @@
+{
+  "passed": true,
+  "native_reopens": 28,
+  "f3d_count": 14,
+  "step_count": 14,
+  "source_unchanged": true,
+  "existing_documents_count_before_after": 21,
+  "step_units": "Fusion STEP exporter declares centimeters; native reimport retains 598 x 567 x 815 mm. No manual STEP text rescaling.",
+  "web_route": "Actual Fusion OBJ export declares mm; Blender uses 0.001 once; GLB m.",
+  "records": [
+    {
+      "group": "DW-01",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-01/source/DW-01.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "1323d197f03710ade8c24123dcafd3583d48862641ebe4ff064f245d09037a80",
+      "actual_native_reopen": true,
+      "body_count": 72,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-01",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-01/source/DW-01.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "9ed5f3a2f00a60b821b0a2a323c7ab2d1922c4039893b28c81b8b9a694327957",
+      "actual_native_reopen": true,
+      "body_count": 72,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-02",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-02/source/DW-02.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "aefe39a54b1ed045be2e48b549f4c610842f7e5ffd5c2bf6421fbb33ebfb689d",
+      "actual_native_reopen": true,
+      "body_count": 70,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-02",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-02/source/DW-02.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "6be8875523fe0d6a40f09961ed811abe99893e5f1e77ead41fdec1ceb7926470",
+      "actual_native_reopen": true,
+      "body_count": 70,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-03",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-03/source/DW-03.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "2a84aefc9984c3d7faa4e1a8f415dab00fc392507b92cab1e5517c7915095276",
+      "actual_native_reopen": true,
+      "body_count": 97,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-03",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-03/source/DW-03.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "d2e5b52912695ef98bb954304173955d6dcb7ee41103ed499baa112d8b461b67",
+      "actual_native_reopen": true,
+      "body_count": 97,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-04",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-04/source/DW-04.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "716527cf8ba3193b21b18722953bd4fba78050e5df8bceedeb57f0e91b5d808f",
+      "actual_native_reopen": true,
+      "body_count": 90,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-04",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-04/source/DW-04.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "44b5bb3540aa4806fd363d2ad519102c4d2b2149f9905907121c42578ce67f8c",
+      "actual_native_reopen": true,
+      "body_count": 90,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-05",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-05/source/DW-05.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "58d18f937e0db9ae2a75c3183eb0301cae274b246fa00341176e8ce2b5d1e896",
+      "actual_native_reopen": true,
+      "body_count": 97,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-05",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-05/source/DW-05.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "54b11247f6a7f0e9ff5081596aae7f19555a9995134ce62956f52b1a886fbf18",
+      "actual_native_reopen": true,
+      "body_count": 97,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-06",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-06/source/DW-06.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "d0ac26a5fca44289c746e760c04a0802992a56aa8b4e38a7ca8ddd9e5c471b1a",
+      "actual_native_reopen": true,
+      "body_count": 91,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-06",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-06/source/DW-06.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "bd9c20b658ce75ecbdb2fec9b4d53f1fc88213777515b78ba2b57fcbdd74088d",
+      "actual_native_reopen": true,
+      "body_count": 91,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-07",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-07/source/DW-07.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "f44ea04db660b06a9cfd4ca2f3e738debc48ebcb1501aa47a7e9df67d710cb07",
+      "actual_native_reopen": true,
+      "body_count": 89,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-07",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-07/source/DW-07.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "b270af2bcfde23883fa4868dea8d9b252f01f374d7a2538dc70a9363c90a93c2",
+      "actual_native_reopen": true,
+      "body_count": 89,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-08",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-08/source/DW-08.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "53dcc62d3a16ed0799a59d109038b45c060298044c11c9e0f6a50effdb4dcc5a",
+      "actual_native_reopen": true,
+      "body_count": 91,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-08",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-08/source/DW-08.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "05d8996826e7481cd2256d0c5f190c5b47746f1386ed36e1e0aa2a01b9c2d104",
+      "actual_native_reopen": true,
+      "body_count": 91,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-09",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-09/source/DW-09.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "0ea9d31c44c6e78bd46b685f652da0e05e0821cf29673580630ead6a0e1b276e",
+      "actual_native_reopen": true,
+      "body_count": 85,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-09",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-09/source/DW-09.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "103e22441eedc3e9a92ea7d8d2e0dac0b48d9da5a625ca211dbb15dc1b182c62",
+      "actual_native_reopen": true,
+      "body_count": 85,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-10",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-10/source/DW-10.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "c4ae8267c10bae8bd38400a7473dffded8a7ff1f9603abe468ff6ea877173769",
+      "actual_native_reopen": true,
+      "body_count": 72,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-10",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-10/source/DW-10.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "bbcda82477b91bb7ab73aa28802cb487e59c730cc947964a3b6ae8a0d8b002b7",
+      "actual_native_reopen": true,
+      "body_count": 72,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-11",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-11/source/DW-11.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "a203a3b970dc5a6b269777ec7351912c00db8f72d262c878da74d2963640b2bd",
+      "actual_native_reopen": true,
+      "body_count": 93,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-11",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-11/source/DW-11.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "858003384d62f1a8a1da2cb1f963e88b0f74a0ec74390095c63b2d0e36be9d3a",
+      "actual_native_reopen": true,
+      "body_count": 93,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-12",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-12/source/DW-12.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "93a5eff7b725a24dec703a75bf47e3d2f2d90f8907444774b25c8a995462195d",
+      "actual_native_reopen": true,
+      "body_count": 89,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-12",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-12/source/DW-12.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "ceb57065f2cec4ac235b134cdf933a81672df2d6b30e3114de2da52d6d15885e",
+      "actual_native_reopen": true,
+      "body_count": 89,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-13",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-13/source/DW-13.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "052d78098c5e932293d3e5d46663beb0aae37018d02a7eacbc7a190ab1a36d5e",
+      "actual_native_reopen": true,
+      "body_count": 90,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-13",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-13/source/DW-13.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "8c505ad2ff39647c7bd6ec74f65422e91edb4e3e9806877f56dafad2089f4d3b",
+      "actual_native_reopen": true,
+      "body_count": 90,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    },
+    {
+      "group": "DW-14",
+      "format": "f3d",
+      "file": "models/lg/dishwashers/groups/DW-14/source/DW-14.f3d",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.5,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "cea9a78bdcb0c6c8e23700a8780d456be8c7ccd4e422d3157c098b6725d87db6",
+      "actual_native_reopen": true,
+      "body_count": 93,
+      "official_parameters": {
+        "official_width": "598 mm",
+        "official_height": "815 mm",
+        "official_depth": "567 mm"
+      },
+      "display_units_mm": true
+    },
+    {
+      "group": "DW-14",
+      "format": "step",
+      "file": "models/lg/dishwashers/groups/DW-14/source/DW-14.step",
+      "physical_bounds_mm_cad": {
+        "min": [
+          -299.0,
+          -283.5,
+          0.0
+        ],
+        "max": [
+          299.0,
+          283.50000000000006,
+          815.0
+        ],
+        "size": [
+          598.0,
+          567.0,
+          815.0
+        ]
+      },
+      "sha256": "5074c56fa878e11a425940af2f3e8472b992250b66ae8d4c3f16c0a2fb984f62",
+      "actual_native_reopen": true,
+      "body_count": 93,
+      "step_declared_length_unit": "cm",
+      "physical_scale_preserved_after_native_STEP_import": true
+    }
+  ]
+}

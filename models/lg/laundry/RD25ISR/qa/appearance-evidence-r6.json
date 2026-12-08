@@ -1,0 +1,60 @@
+{
+  "sku": "RD25ISR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/gallery/01.jpg",
+      "sha256": "fe97e0c925e51e56e281c2429178acb3ae5fe2e3e2240a63a06bcfc1c489edd7"
+    },
+    {
+      "file": "models/lg/laundry/RD25ISR/qa/closed-front.png",
+      "sha256": "358c9973d7cff8f1f8ff1403e9ce43629857c5d039ffe9129d3e78db2b531db5"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/gallery/03.jpg",
+      "sha256": "8d71fdf59862d54c9c767f273df31647d6bf297d8dd66391fc245d3613a3c133"
+    },
+    {
+      "file": "models/lg/laundry/RD25ISR/qa/closed-threequarter.png",
+      "sha256": "526f0a0c4f1e08310d6949cc131a692856c4ca9268da79253fcf47e0a6baa552"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/gallery/08.jpg",
+      "sha256": "1adfcc46a7c0423d78ee44da72a1ebb54705429ff5f2318bbbff64269c59dba2"
+    },
+    {
+      "file": "models/lg/laundry/RD25ISR/qa/closed-side.png",
+      "sha256": "6e1a5290c4dcddd52630ad833e6b80c10603217bc60b33d68e355f5bb9078c91"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/gallery/05.jpg",
+      "sha256": "c4e43cd930f95b23ed12a986032c334e2b1dac47bf8c81e42ff0205531dc62c9"
+    },
+    {
+      "file": "models/lg/laundry/RD25ISR/qa/open-front.png",
+      "sha256": "2737a8e216106f1015dd4cff113317cdec8a46af9638cc04049d8f9e145dcac7"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/gallery/12.jpg",
+      "sha256": "f57e91ed3f1d9b9f16512f149dc4ca8319f255027d5e17fdf0d3c7de7d3685f6"
+    },
+    {
+      "file": "models/lg/laundry/RD25ISR/qa/control-detail.png",
+      "sha256": "dc01640f6005de1a160403326621269c7e02efa0045ef239488310c6e45046be"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/gallery/05.jpg",
+      "sha256": "c4e43cd930f95b23ed12a986032c334e2b1dac47bf8c81e42ff0205531dc62c9"
+    },
+    {
+      "file": "models/lg/laundry/RD25ISR/qa/drum-detail.png",
+      "sha256": "914d7ad3dd630b60b9b12cb3d556ad0223fd81e360de499a7f52bbd32f2e036f"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-02/visual/RD25ISR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "758ad1527190d3bbbd31bd126a0aa18106510b2ab17fab9d14e96302bb9c77fe",
+    "interactive": "79709336063feac0294f5330cacee88e0c456e7e7f182ad6aa0bd8dd9e178f09",
+    "open": "72ef45498d211910a625dc45b0dae50002a1763fd82dd9cb6b95bc6bc37bfbbc"
+  },
+  "scored": false
+}

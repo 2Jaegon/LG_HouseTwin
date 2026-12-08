@@ -1,0 +1,25 @@
+{
+  "sku": "MZL94HBT",
+  "blend_reopened": true,
+  "native_parts": 770,
+  "web_meshes_before": 770,
+  "web_meshes_after": 19,
+  "native_source_sha256": "74af26e93e152f2130ab0258a8aaabb34f7f100b09e33d46b9be446bb3131977",
+  "web_glb_sha256": "7bea277bf753ecbaada4dfb53d2f0ec95647373fd6b22c40983b25d5c42aae65",
+  "animation_in_edit_source": true,
+  "decimated": false,
+  "removed_visual_only_square_tray": true,
+  "front_datum_repaired": true,
+  "nominal_body_size_m_cad": [
+    0.5950000286102295,
+    0.4690000116825104,
+    0.45900002121925354
+  ],
+  "actual_closed_size_m_cad": [
+    0.5950000286102295,
+    0.5029999762773514,
+    0.45900002121925354
+  ],
+  "nominal_dimension_max_error_mm": 2.8610229518832853e-05,
+  "appearance_revision": 2
+}

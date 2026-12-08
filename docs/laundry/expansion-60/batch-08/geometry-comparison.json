@@ -1,0 +1,47 @@
+{
+  "group": "LT-W-Classic-830-r6",
+  "new_unique_geometry_groups": 1,
+  "new_from_scratch_exterior_families": 0,
+  "prior_native_families_reused": 1,
+  "color_cad_clones": 0,
+  "rows": [
+    {
+      "sku": "W2421EEAMR",
+      "full_sales_code": "W2421EEAMR.AKOR1",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "whole_one_body_open_depth_mm": 1410,
+      "per_door_official_open_depth": null,
+      "front_and_control": "Dedicated1890mm frame, central two-row touch surface, small lower detergent drawer, lower-left service cover. No two standalone control panels.",
+      "door_and_hinge": "Two left hinge directions from exact photo08; radius303mm and pivots are photo display estimates. Actual maxima and swept paths remain unknown.",
+      "drum": "Lower three-wing stamped/perforated washer rear and light liner; upper concentric dryer rear, dark liner and lower lint filter.",
+      "installation_interface": "Exact main-SKU declared FX24EJADR/RD21EJAD support links resolve to the same whole-one-body manual. Separate washer cold/hot, dryer water and two drains; no standalone kit or physical-port-coordinate equivalence.",
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EEAMR.AKOR1/gallery/01.jpg",
+          "sha256": "e6023fb028825dddb2e0a161191148dffd17163dedaed3bee2c020e2c8167546"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EEAMR.AKOR1/gallery/03.jpg",
+          "sha256": "e5b09a00a5007bd87b267f87794068d76ba10609e93b56ba0c725c8e8e692063"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EEAMR.AKOR1/gallery/08.jpg",
+          "sha256": "e0220e5dbb61a1212cfed82b63f4a8cd3ea4ea17cd7030f092ced5be9970d25c"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EEAMR.AKOR1/gallery/09.jpg",
+          "sha256": "7e1697fffc51e33ec3c070907851a6279602275d816c7b2e1c42736fbeb47f22"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EEAMR.AKOR1/gallery/12.jpg",
+          "sha256": "0bd3f884e8d95b79f7a6dba18301614d12ee8c19cba1c147995c3b43a793fb81"
+        }
+      ]
+    }
+  ],
+  "physical_installation_interface_equivalence_approved": false
+}

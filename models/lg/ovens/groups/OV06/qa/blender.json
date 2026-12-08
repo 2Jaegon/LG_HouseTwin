@@ -1,0 +1,65 @@
+{
+  "group": "OV06",
+  "records": [
+    {
+      "sku": "MZ385EBTA",
+      "group": "OV06",
+      "cad_imported": true,
+      "mm_to_m_conversions": 1,
+      "closed_bounds_m_cad_axes": {
+        "size": [
+          0.5950000286102295,
+          0.5029999762773514,
+          0.45900002121925354
+        ]
+      },
+      "official_outer_mm": [
+        595.0,
+        459.0,
+        469.0
+      ],
+      "handle_extra_is_preview": true,
+      "preview_open_deg": 90,
+      "physical_mechanism_confirmed": false,
+      "meshes": 416,
+      "glb_sha256": "41887a4f6777ab4404a7730bb397a1ad90499393195b661688dddd02546d5b7b",
+      "nominal_body_size_m_cad_axes": [
+        0.5950000286102295,
+        0.4690000116825104,
+        0.45900002121925354
+      ],
+      "front_datum_repaired": true,
+      "final_evidence": "qa/finalize.json"
+    },
+    {
+      "sku": "MZ385EBT1",
+      "group": "OV06",
+      "cad_imported": true,
+      "mm_to_m_conversions": 1,
+      "closed_bounds_m_cad_axes": {
+        "size": [
+          0.5950000286102295,
+          0.5029999762773514,
+          0.45900002121925354
+        ]
+      },
+      "official_outer_mm": [
+        595.0,
+        459.0,
+        469.0
+      ],
+      "handle_extra_is_preview": true,
+      "preview_open_deg": 90,
+      "physical_mechanism_confirmed": false,
+      "meshes": 416,
+      "glb_sha256": "da15f6ece821dded1a2a066d7921b85a330a5044e8a801d0d1ff46f7fe2882d7",
+      "nominal_body_size_m_cad_axes": [
+        0.5950000286102295,
+        0.4690000116825104,
+        0.45900002121925354
+      ],
+      "front_datum_repaired": true,
+      "final_evidence": "qa/finalize.json"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "sku": "RD21GSGR",
+  "source_glb_sha256": "14dc4851c693da91c21b6aa717443717f2f3eaf070f7d63d46f58588b2e733c5",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "ff57c614c8a3c836a158e66e7fa4a1025b852d024fa6e896edfc58938ad99227",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "62a6ffccd1b8a79607db2a5c2518d66a96ce355653340b17faa18711e45ab342",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "1147a4a35992ff03921f87cc155027446a9aee21df61ab7da48a351e7ff3a399",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "99a8e4299cda5bd19d1420439b666970c7175fb49bc9711ed74b160160e86299",
+      "preview_angle_deg": 60
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "5468163829c9ae076a95c90a499a2fc58edc11adf6cf6c99ea4d49015eb242b7",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "25fbf0dc3ad79314ab8fefc00c17d58609ffb9e63eaee37c2799b8df10fcd57f",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "975436f3782d0bbeb2432483e7b109483fc9873a73e33e7404d9be10c7653a65",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "9330dce8c500772ffb120fbcce26090a363e665d5f86c51ddf8d01109eff87f3",
+      "preview_angle_deg": 120
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}
