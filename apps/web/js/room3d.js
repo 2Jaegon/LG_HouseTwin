@@ -157,13 +157,14 @@ export function tintFurniture(group, look, hex, partColors = null, topHex = null
 /** 스캔 가구 상자를 모델로 바꾼다. 상자는 안 보이게 두고 고르기(raycast)에만 쓴다. */
 export function furnish(model, isCurrent, categoryOf = () => null, colorOf = () => null, partColorsOf = () => null) {
   const boxes = [];
-  model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object") boxes.push(o); });
+  let ceiling = 0; // 천장 높이 = 가장 높은 벽
+  model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object") boxes.push(o); else if (o.isMesh && o.userData?.kind === "wall") ceiling = Math.max(ceiling, o.scale.y); });
   for (const box of boxes) {
     // 예전에 만든 집의 3D 파일에는 종류가 없다 → room.json의 종류로 채운다
     const cat = box.userData.category || categoryOf(box.name);
     if (!cat) continue;
-    // 허리 높이 수납장은 주방 하부장이다: 상판 있는 하부장 모델로 그린다
-    const look = lookOf(cat, box.scale.y);
+    // 허리 높이 수납장은 주방 하부장(상판 있는 모델), 천장까지 닿거나 벽에 걸린 장은 민문 장 (furncolors.lookOf)
+    const look = lookOf(cat, box.scale.y, { base: box.position.y - box.scale.y / 2, ceiling, width: box.scale.x });
     // 스캔 레인지가 몇 cm 두께면 상판에 얹힌 쿡탑이다: 서 있는 레인지 모델을 눌러 담지 않고 검은 유리판으로
     const flat = cat === "stove" && box.scale.y < COOKTOP_MAX_M;
     (flat ? Promise.resolve({ cooktop: true }) : furnitureTemplate(look)).then((t) => {
