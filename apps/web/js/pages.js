@@ -11,6 +11,8 @@ import { openPlanFit, resultSentence } from "./planfit.js";
 import { openLogin } from "./account.js";
 import { makeHome } from "./makeflow.js";
 import { startPlan } from "./prefs.js";
+import { fmtMm } from "./measure.js";
+import { wallNames } from "./wallnames.js";
 
 // 도면 파일: 확장자만 적어 두면 폰(안드로이드 파일 앱·아이폰 사진)이나 확장자가 다른 사진(.jfif, 이름만 있는 사진)이
 // 골라지지 않거나 걸러진다. 그래서 그림 전체(image/*)를 받고, 올리기 전에 서버가 받는 확장자로 맞춘다.
@@ -628,21 +630,27 @@ export function installRequestBox(el, pid, project, onDone) {
 // ---------- 공용: 벽 실측 표 · 도면 ----------
 export const BY = { technician: "기사", customer: "고객", floorplan: "도면" };
 
+// 표는 mm (도면·줄자와 같은 단위). 서버에는 m로 보낸다
+const toMm = (m) => (m == null ? "" : Math.round(m * 1000));
+
 export function wallTable(tbody, pid, room, { by, sel, onChange }) {
+  const names = wallNames(room);
+  const nameOf = (w) => names[w.wall_id]?.name || w.wall_id;
   tbody.innerHTML = room.walls.map((w) => `
     <tr data-row="${w.wall_id}" ${sel === w.wall_id ? 'style="background:var(--lg-soft)"' : ""}>
-      <td><b>${w.wall_id}</b>${w.measured?.by ? ` <span class="badge src">${w.measured.by === "floorplan" ? "도면 치수" : w.measured.by === "reference" ? "잰 벽 기준" : `${BY[w.measured.by] || esc(w.measured.by)} 실측`}</span>` : ""}</td>
-      <td class="mono">${w.scanned.length_m.toFixed(3)}</td><td class="mono">${w.scanned.height_m.toFixed(3)}</td>
-      <td><input class="mono" name="length_m" type="number" step="0.001" min="0.05" max="30" ${w.measured?.by === "reference" ? `placeholder="${w.measured.length_m}"` : `value="${w.measured?.length_m ?? ""}"`}></td>
-      <td><input class="mono" name="height_m" type="number" step="0.001" min="0.05" max="30" value="${w.measured?.height_m ?? ""}"></td>
-      <td><input class="mono" name="depth_m" type="number" step="0.001" min="0.05" max="30" value="${w.measured?.depth_m ?? ""}"></td>
+      <td><b>${esc(nameOf(w))}</b> <span class="muted mono">${esc(w.wall_id)}</span>${w.measured?.by ? ` <span class="badge src">${w.measured.by === "floorplan" ? "도면 치수" : w.measured.by === "reference" ? "잰 벽 기준" : `${BY[w.measured.by] || esc(w.measured.by)} 실측`}</span>` : ""}</td>
+      <td class="mono">${fmtMm(w.scanned.length_m)}</td><td class="mono">${fmtMm(w.scanned.height_m)}</td>
+      <td><input class="mono" name="length_m" type="number" step="1" min="50" max="30000" ${w.measured?.by === "reference" ? `placeholder="${toMm(w.measured.length_m)}"` : `value="${toMm(w.measured?.length_m)}"`}></td>
+      <td><input class="mono" name="height_m" type="number" step="1" min="50" max="30000" value="${toMm(w.measured?.height_m)}"></td>
+      <td><input class="mono" name="depth_m" type="number" step="1" min="50" max="30000" value="${toMm(w.measured?.depth_m)}"></td>
       <td class="row"><button class="small" data-save="${w.wall_id}">저장</button>${w.measured && w.measured.by !== "reference" ? `<button class="small ghost" data-clear="${w.wall_id}">초기화</button>` : ""}</td></tr>`).join("");
   tbody.querySelectorAll("[data-save]").forEach((b) => (b.onclick = guard(async () => {
     const body = { by };
-    b.closest("tr").querySelectorAll("input").forEach((i) => { if (i.value !== "") body[i.name] = parseFloat(i.value); });
+    b.closest("tr").querySelectorAll("input").forEach((i) => { if (i.value !== "") body[i.name] = parseFloat(i.value) / 1000; });
     if (Object.keys(body).length === 1) { toast("값을 하나 이상 넣어 주세요", true); return; }
     await put(`/api/projects/${pid}/walls/${b.dataset.save}/measured`, body);
-    toast(`${b.dataset.save} 실측값 저장`);
+    const w = room.walls.find((q) => q.wall_id === b.dataset.save);
+    toast(`${w ? nameOf(w) : b.dataset.save} 실측값 저장`);
     onChange();
   })));
   tbody.querySelectorAll("[data-clear]").forEach((b) => (b.onclick = guard(async () => {
@@ -651,7 +659,7 @@ export function wallTable(tbody, pid, room, { by, sel, onChange }) {
   })));
 }
 
-export const WALL_HEAD = `<thead><tr><th>벽</th><th>스캔 길이</th><th>스캔 높이</th><th>실측 길이 (m)</th><th>실측 높이 (m)</th><th>벽 앞 깊이 (m)</th><th></th></tr></thead>`;
+export const WALL_HEAD = `<thead><tr><th>벽</th><th>스캔 길이 (mm)</th><th>스캔 높이 (mm)</th><th>실측 길이 (mm)</th><th>실측 높이 (mm)</th><th>벽 앞 깊이 (mm)</th><th></th></tr></thead>`;
 
 /** token: 방금 만든 집처럼 아직 주소에 링크가 없을 때 그 집 링크 토큰 (집을 바꾸는 요청은 링크를 가진 사람만) */
 export async function uploadFloorplan(pid, f, token) {

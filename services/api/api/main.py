@@ -2011,14 +2011,27 @@ def get_floorplan_compare(pid: str, s: Service = S):
     return s.floorplan_compare(pid)
 
 
+class NewOpeningIn(_Strict):
+    type: Literal["door", "window"]
+    offset_m: float = Field(ge=0, le=100)  # 벽 start에서
+    width_m: float = Field(ge=0.4, le=6)
+
+
+class WallOpeningIn(NewOpeningIn):
+    wall_id: str = Field(min_length=1, max_length=40)
+
+
 class NewWallIn(_Strict):
     start: XZ
     end: XZ
+    openings: list[NewOpeningIn] = Field(default_factory=list, max_length=10)
 
 
 class WallsIn(_Strict):
     remove: list[Annotated[str, Field(min_length=1, max_length=40)]] = Field(default_factory=list, max_length=300)
     add: list[NewWallIn] = Field(default_factory=list, max_length=100)
+    openings: list[WallOpeningIn] = Field(default_factory=list, max_length=100)  # 남은 벽에 넣을 문·창
+    remove_openings: list[Annotated[str, Field(min_length=1, max_length=40)]] = Field(default_factory=list, max_length=300)
 
 
 @app.get("/api/projects/{pid}/walls/check")
@@ -2029,8 +2042,10 @@ def get_wall_check(pid: str, s: Service = S):
 
 @app.put("/api/projects/{pid}/walls")
 async def put_walls(pid: str, body: WallsIn, s: Service = S):
-    """벽 확인 결과를 한 번에 저장: 지울 벽과 새로 그린 벽 (m). 3D를 다시 만든다"""
-    return await run_in_threadpool(s.edit_walls, pid, body.remove, [(w.start, w.end) for w in body.add])
+    """벽 확인 결과를 한 번에 저장: 지울 벽, 새로 그린 벽 (m), 넣고 뺄 문·창. 3D를 다시 만든다"""
+    put = [(i, o.type, o.offset_m, o.width_m) for i, w in enumerate(body.add) for o in w.openings]
+    put += [(o.wall_id, o.type, o.offset_m, o.width_m) for o in body.openings]
+    return await run_in_threadpool(s.edit_walls, pid, body.remove, [(w.start, w.end) for w in body.add], put, body.remove_openings)
 
 
 @app.get("/api/projects/{pid}/floorplan/place")

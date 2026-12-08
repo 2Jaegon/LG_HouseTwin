@@ -109,13 +109,16 @@
 | 메서드 | 경로 | 설명 |
 |---|---|---|
 | GET | `/api/projects/{pid}/walls/check` | `needed`(벽이 도면에서 온 집: 도면만 올린 집, 도면 구조를 맞춘 스캔 집), `walls[]`(`id, start, end, thickness_m, height_m`), `openings[]`, `labels[]`, `turn_deg`(도면 방향으로 돌려 보일 각도), `image`(`{w, h, matrix}`: 도면 그림 px → 집 m, PDF면 null). 스캔만 올린 집은 `needed: false` |
-| PUT | `/api/projects/{pid}/walls` | `{remove: [wall_id], add: [{start: [x, z], end: [x, z]}]}` 한 번에 저장하고 3D를 다시 만든다 → `{removed, added, version}`. 바뀐 게 없으면 아무것도 안 한다 |
+| PUT | `/api/projects/{pid}/walls` | `{remove: [wall_id], add: [{start: [x, z], end: [x, z], openings?: [{type, offset_m, width_m}]}], openings?: [{wall_id, type, offset_m, width_m}], remove_openings?: [opening_id]}` 한 번에 저장하고 3D를 다시 만든다 → `{removed, added, openings_added, version}`. 바뀐 게 없으면 아무것도 안 한다 |
+
+- 집을 만든 뒤에도 편집기 '벽 고치기'로 같은 화면을 다시 연다 (도면으로 만든 벽이 있는 집만 버튼이 보인다).
+- 문·창 넣기: `type`은 `door`·`window`, 폭 0.4 ~ 6 m. 문은 높이 2.1 m(천장보다 5 cm 낮게까지), 창은 바닥에서 0.9 m 위 1.2 m. 벽 끝을 넘으면 안으로 들이고, 닿는 벽·옆 문을 비켜 조금 옮긴다. 자리가 없거나 같은 저장에서 지우는 벽이면 422. `openings[].id`로 읽힌 문·창을 뺀다.
 
 - 지운 벽의 문·창도 지우고, 그 벽을 가리키던 숨긴 벽·벽 색·벽 재질·영역·놓은 제품의 `wall_id`를 정리한다.
 - 새 벽의 두께·높이는 옆 벽을 따른다: 이어 그린 벽은 그 벽 그대로, 아니면 닿는 벽 가운데 가장 얇은 두께와 가장 높은 높이.
 - 새 벽은 20 cm 이상, 집 테두리에서 3 m 안. 남는 벽이 3장보다 적으면 422. 스캔이 잰 벽만 있는 집은 422.
 - 고객 링크 문지기(`X-Share-Token`)를 지킨다.
-- 스캔 + 도면 집은 고친 것을 도면 좌표로 `floorplan.wall_edits`에 적어 두고, 도면을 다시 맞춰도(`floorplan/place`) 다시 적용한다. 도면을 빼거나 새로 올리면 없어진다.
+- 스캔 + 도면 집은 고친 것을 도면 좌표로 `floorplan.wall_edits`에 적어 두고(넣은 문·창은 `doors`, 뺀 것은 `no_doors`), 도면을 다시 맞춰도(`floorplan/place`) 다시 적용한다. 도면을 빼거나 새로 올리면 없어진다.
 
 ## 살아 보기 (참고용 근사, `services/sim`)
 | 메서드 | 경로 | 설명 |
