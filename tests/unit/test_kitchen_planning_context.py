@@ -99,3 +99,23 @@ def test_display_frames_and_internal_lights_share_export_materials():
     cab = {"parts": {"display": True, "internal_light": True}, "finish": {"handle": "steel"}}
     assert _cabinet_material(cab, "frame")["color"] == "#1F1F1F"
     assert _cabinet_material(cab, "light")["material"]["emissive"] == "#FFD6A0"
+
+
+def test_distinct_island_geometry_survives_dedup_and_function_representatives():
+    from core.service_plans import PlanMixin
+    from recommender.layout_score import signature
+    candidates=[]
+    walls=[{"wall_id":"w1","roles":["tall","sink","cooktop"]}]
+    for f,function in enumerate(("storage","sink","cooktop","mixed")):
+        for shape in ("rectangle","waterfall","l_return"):
+            for i,variant in enumerate(("compact","standard","generous")):
+                candidates.append({"id":f"{function}-{shape}-{variant}","layout":"island","walls":walls,
+                    "spec":{"island_function":function,"island_shape":shape,"island_variant":variant},
+                    "island":{"shape":shape,"actual_size_mm":[1500+i*900,1000]},
+                    "assessment":{"rank_key":[1,0,0,0,f*10+i,0],"installation":{"status":"check"}}})
+    assert len({signature(c) for c in candidates})==36
+    chosen=PlanMixin._plan_pick(candidates)
+    assert len(chosen)<=24
+    assert {(c["spec"]["island_shape"],c["spec"]["island_function"]) for c in chosen} == {
+        (s,f) for s in ("rectangle","waterfall","l_return") for f in ("storage","sink","cooktop","mixed")}
+    assert any(c["spec"]["island_variant"]=="generous" for c in chosen)
