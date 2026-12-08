@@ -13,6 +13,7 @@ from dataclasses import dataclass
 NEAR_M = 0.4    # 벽 끝에서 이 안에 다른 벽이 있는데 닿지 않으면 빈틈이다 (문은 0.55 m부터)
 TOUCH_M = 0.001
 SQUARE = 0.5    # 두 벽이 이만큼은 꺾여 만나야 모서리다 (sin)
+MEET_M = 0.005  # 두 벽 가운데 줄 끝이 이 안에서 만나야 메울 모서리다
 
 
 @dataclass(frozen=True)
@@ -114,9 +115,14 @@ def corner_notches(slabs: list[Slab], tol: float = 0.005) -> list[dict]:
 
 def corner_fill(slabs: list[Slab]) -> dict[str, tuple[float, float]]:
     """빈 귀퉁이마다 한쪽 벽을 상대 벽 바깥 면까지 늘인다: {벽 id: (start 쪽으로 늘일 m, end 쪽으로 늘일 m)}.
-    높은 벽, 그다음 두꺼운 벽을 늘인다 (귀퉁이가 천장까지 찬다)"""
+    높은 벽, 그다음 두꺼운 벽을 늘인다 (귀퉁이가 천장까지 찬다).
+    두 벽 가운데 줄 끝이 한 점에서 만나는 모서리만 메운다 (도면 벽). 늘이는 길이는 상대 벽 두께의 반이다.
+    스캔 벽은 끝이 상대 벽 면에 닿게 잰 것이라 가운데 줄 끝이 만나지 않는다: 잰 길이 그대로 둔다.
+    벽 끝 옆을 스치는 짧은 조각처럼 끝이 서로 만나지 않는 벽 쪽으로는 늘이지 않는다"""
     grow: dict[str, list[float]] = {}
     for a, i, b, j, _c, x, ta, tb, k in _corners(slabs):
+        if abs(ta) > MEET_M or abs(tb) > MEET_M:
+            continue
         if min(o.dist(x) for o in slabs) <= TOUCH_M:
             continue
         first = (a.height, a.half) >= (b.height, b.half)
