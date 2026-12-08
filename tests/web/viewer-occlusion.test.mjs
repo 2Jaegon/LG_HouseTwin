@@ -79,3 +79,24 @@ test('a late furnish job applies current hidden IDs before the next animation fr
   assert.equal(current(),true);const fitted=new THREE.Group();fitted.userData.objectId='scan';root.add(fitted);
   await Promise.resolve();assert.equal(fitted.visible,false);
 });
+function lightsEnv(){
+  let info=[];const env={alive:true,lightSetGeneration:0,lightGeometrySig:'[]',invalidations:0};
+  env.lightingLayer={info:()=>info,set:lights=>{info=lights.map(l=>({light_id:l.light_id,visible:true,bounds_m:{min:[0,0,0],max:[1,l.height || 1,1]},lamps:[{cord_mm:l.cord || 500}]}));return Promise.resolve();},select(){}};
+  env.invalidateOcclusion=()=>env.invalidations++;
+  env.updateLightOcclusion=source.includes('  const updateLightOcclusion =')?constant('updateLightOcclusion',env):()=>{};
+  return {env,set:method('setCeilingLights',env),setInfo:value=>{info=value;}};
+}
+test('light deletion invalidates shadow/GTAO immediately while identical sets and highlight do not',async()=>{
+  const x=lightsEnv(),light={light_id:'l',model:'dome'};await x.set([light],[]);assert.equal(x.env.invalidations,1);
+  await x.set([light],[]);method('selectCeilingLight',x.env)('l');assert.equal(x.env.invalidations,1);
+  const removed=x.set([],[]);assert.equal(x.env.invalidations,2);await removed;assert.equal(x.env.invalidations,2);
+});
+test('actual light length and model changes invalidate occlusion even when the light ID is unchanged',async()=>{
+  const x=lightsEnv();await x.set([{light_id:'l',model:'dome',cord:500}],[]);
+  await x.set([{light_id:'l',model:'dome',cord:900}],[]);assert.equal(x.env.invalidations,2);
+  await x.set([{light_id:'l',model:'other',cord:900}],[]);assert.equal(x.env.invalidations,3);
+});
+test('async light model load invalidates once after actual geometry arrives',async()=>{
+  const x=lightsEnv();let finish;x.env.lightingLayer.set=()=>new Promise(resolve=>{finish=()=>{x.setInfo([{light_id:'l',visible:true,bounds_m:{min:[0,0,0],max:[1,1,1]},lamps:[]}]);resolve();};});
+  const pending=x.set([{light_id:'l',model:'dome'}],[]);assert.equal(x.env.invalidations,0);finish();await pending;assert.equal(x.env.invalidations,1);
+});
