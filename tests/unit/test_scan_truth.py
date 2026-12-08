@@ -64,6 +64,8 @@ def test_walls_match_scan(pair):
     truth, room = pair
     walls = [t for t in truth if t["kind"] == "wall"]
     assert len(walls) == len(room.walls)
+    # 높이만은 잰 값 그대로가 아니다: 천장까지 선 벽(최대 높이에서 0.3 m 안)은 스캔 최대 높이로 (지예 2026-12-08, worker/ceiling.py)
+    top = max(t["ymax"] for t in walls) - _floor(truth)
     for t, w in zip(walls, room.walls):
         c, a, L = t["center"][[0, 2]], t["ax"], t["size"][0]
         ends = {tuple(c - a * L / 2), tuple(c + a * L / 2)}
@@ -71,7 +73,8 @@ def test_walls_match_scan(pair):
         err = min(max(np.linalg.norm(got[0] - s), np.linalg.norm(got[1] - e)) for s, e in (ends, reversed(list(ends))))
         assert err < TOL_M, (t["name"], err)
         assert abs(w.thickness_m - t["size"][2]) < TOL_M
-        assert abs(w.scanned.height_m - (t["ymax"] - _floor(truth))) < TOL_M
+        h = t["ymax"] - _floor(truth)
+        assert abs(w.scanned.height_m - (top if h >= top - 0.3 else h)) < TOL_M
 
 
 def test_openings_stay_where_scanned(pair):

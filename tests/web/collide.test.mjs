@@ -86,3 +86,21 @@ test("바깥벽에 문이 있어도 그 너머는 집 밖이라 벽을 넘어가
   const front = { opening_id: "d9", type: "door", wall_id: "w", offset_m: 0.1, width_m: 1.0, height_m: 2.1, sill_m: 0 };
   near(drag([-2, 0], [-4.5, 0], { openings: [front] }).xz[0], -2.65);
 });
+
+test("벽에 걸쳐 생긴 가전도 어느 쪽으로든 빼낼 수 있다", () => {
+  near(drag([-0.1, 0], [1.5, 0]).xz[0], 1.5);   // 건너편으로
+  near(drag([-0.1, 0], [-1.5, 0]).xz[0], -1.5); // 있던 방으로
+  near(drag([0.1, 0], [-1.5, 0]).xz[0], -1.5);
+});
+
+// 벽에 건 것(TV·에어컨): 가리키는 벽 면이 곧 목표라, 그 자리가 비었을 때만 넘어간다 (벽에서 뜬 자리를 찾지 않는다)
+const tv = (x) => ({ id: "tv", xz: [x, 0], yaw: 0, w: 1.2, d: 0.1, y0: 1.0, y1: 1.7 }); // yaw 0 = 깊이 축 x
+const hang = (to, objects = []) => {
+  const r = moveThrough([tv(-0.1)], [to + 0.1, 0], [to + 0.1, 0], [...bodiesFrom([], HOUSE, [], []), ...objects], wallLines(HOUSE), { search: false });
+  return -0.1 + r.delta[0];
+};
+
+test("벽에 건 것은 가리키는 건너편 벽 자리로만 넘어간다", () => {
+  near(hang(2.9), 2.9);
+  near(hang(2.9, [{ ...tv(2.9), id: "ac" }]), -0.1);
+});

@@ -845,7 +845,8 @@ export async function customer(pid) {
       slot_hosts: slotIn ? Object.keys(DOOR_BACK_M) : [], scan_hosts: (ss.scan_hosts || []).map((c) => c.placement_id),
       openings: room.openings.filter((o) => !(ss.hidden_openings || []).includes(o.opening_id)) });
     const off = (p) => [p[0] - from[0], p[1] - from[1]];
-    const r = moveThrough(movers, off(to), off(want), obs, wallLines(room.walls, ss.hidden_walls || [], ss.placements.filter((q) => !ids.includes(q.placement_id))));
+    const lines = wallLines(room.walls, ss.hidden_walls || [], ss.placements.filter((q) => !ids.includes(q.placement_id)));
+    const r = moveThrough(movers, off(to), off(want), obs, lines, { search: baseY === undefined }); // 벽에 건 것은 가리키는 벽 자리로만
     return { xz: [from[0] + r.delta[0], from[1] + r.delta[1]], hit: r.hit, normal: r.normal };
   };
   // 닿은 것을 한 줄로: '오른쪽 서랍장과 닿았어요'. 같은 것에 닿아 있는 동안은 되풀이하지 않는다

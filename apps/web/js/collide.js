@@ -186,8 +186,9 @@ const indoors = (p, lines) => Array.from({ length: 8 }, (_, i) => [Math.cos((i *
 
 /** sweep처럼 옮기되, 벽에 막혀 선 자리와 포인터(want)가 PASS_WALL_M 넘게 벌어지고 그 사이에 벽이 있으면 벽 너머로 넘긴다.
  *  넘어갈 자리는 목표(delta), 아니면 포인터 쪽의 첫 빈 자리: 집 안이고, 아무것도 안 겹치고, 지금 선 자리보다 포인터에 가깝다.
- *  그런 자리가 없으면(벽 너머가 집 밖) 벽에 붙은 채로 둔다. delta·want는 movers 자리에서 잰 이동, movers[0]이 끄는 것 */
-export function moveThrough(movers, delta, want, obstacles, lines) {
+ *  그런 자리가 없으면(벽 너머가 집 밖) 벽에 붙은 채로 둔다. delta·want는 movers 자리에서 잰 이동, movers[0]이 끄는 것.
+ *  search: false(벽에 건 것)면 목표 자리만 본다. 벽에서 뜬 자리로는 보내지 않는다 */
+export function moveThrough(movers, delta, want, obstacles, lines, { search = true } = {}) {
   const r = sweep(movers, delta, obstacles), stop = r.delta, lead = movers[0].xz;
   const gap = (d) => Math.hypot(want[0] - d[0], want[1] - d[1]), far = gap(stop);
   const from = [lead[0] + stop[0], lead[1] + stop[1]];
@@ -199,7 +200,7 @@ export function moveThrough(movers, delta, want, obstacles, lines) {
   });
   let spot = free(delta) ? delta : null;
   const reach = far + Math.max(...movers.map((m) => Math.hypot(m.w, m.d))) + PASS_WALL_T_M;
-  for (let s = PASS_STEP_M; !spot && s <= reach; s += PASS_STEP_M) {
+  for (let s = PASS_STEP_M; search && !spot && s <= reach; s += PASS_STEP_M) {
     const d = [stop[0] + ((want[0] - stop[0]) * s) / far, stop[1] + ((want[1] - stop[1]) * s) / far];
     if (free(d)) spot = d;
   }
