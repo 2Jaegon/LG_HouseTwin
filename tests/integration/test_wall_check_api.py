@@ -329,3 +329,17 @@ def test_a_door_from_the_drawing_stays_turned_after_fitting_again(client):
     hits = [o for o in after["openings"] if o["type"] == "door" and o.get("hinge")
             and _hung(after, o)[0] == pytest.approx(h0, abs=0.05)]
     assert hits and _hung(after, hits[0])[1] == pytest.approx(n0, abs=0.01)
+
+
+@pytest.mark.parametrize("image, want", [
+    # 축마다 따로 맞춘 자리 (core/plan_underlay.refit): 그림 px → 집 m 은 가로 1/40, 세로 1/60
+    ({"w": 600, "h": 900, "px_per_m": 50.0, "ox": 0.0, "oy": 0.0, "x": [40.0, 10.0], "y": [60.0, 20.0]},
+     [1 / 40, 0, 0, 1 / 60, -10 / 40, -20 / 60]),
+    # 예전에 맞춰 둔 집: 한 배율만 있다
+    ({"w": 600, "h": 900, "px_per_m": 50.0, "ox": 10.0, "oy": 20.0}, [1 / 50, 0, 0, 1 / 50, -10 / 50, -20 / 50]),
+])
+def test_underlay_uses_the_scale_of_each_axis(client, image, want):
+    svc = main.app.dependency_overrides[main.get_service]()
+    got = svc._underlay({"floorplan": {"image": image}, "scan": {"source": "ugscan_roomplan_usdz"}}, None, lambda q: (q[0], q[1]))
+    assert (got["w"], got["h"]) == (600, 900)
+    assert got["matrix"] == pytest.approx(want)

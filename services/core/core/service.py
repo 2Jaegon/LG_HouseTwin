@@ -824,25 +824,32 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         from worker.plan_room import EXTERIOR_M
 
         from .plan_tiles import house_box
+        from .plan_underlay import drawn_walls, refit
 
         try:
             with Image.open(self.root / fp["file"]) as im:
                 im.load()
                 size = im.size
                 box = house_box(im)
+            drawn = drawn_walls(self.root / fp["file"])
         except Exception:  # 그림을 못 열면 겹쳐 보기만 그림 없이 한다
             return None
         xs = [v for w in plan.walls for v in (w.start[0], w.end[0])]
         ys = [v for w in plan.walls for v in (w.start[1], w.end[1])]
-        h = EXTERIOR_M / 2  # 읽은 좌표는 바깥벽 중심선, 그림 테두리는 바깥벽 바깥 면
+        h = max((w.thickness_m or EXTERIOR_M) for w in plan.walls) / 2  # 좌표는 바깥벽 중심선, 그림 테두리는 바깥 면
         x0, y0, sx, sy = min(xs) - h, min(ys) - h, max(xs) - min(xs) + 2 * h, max(ys) - min(ys) + 2 * h
         if box is None:
             k = 0.8 * min(size[0] / sx, size[1] / sy)
             box = ((size[0] - sx * k) / 2, (size[1] - sy * k) / 2, (size[0] + sx * k) / 2, (size[1] + sy * k) / 2)
         k = ((box[2] - box[0]) / sx + (box[3] - box[1]) / sy) / 2
-        cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+        mx, my = x0 + sx / 2, y0 + sy / 2
+        ox, oy = (box[0] + box[2]) / 2 - mx * k, (box[1] + box[3]) / 2 - my * k
+        # 테두리 상자는 처음 잡는 자리일 뿐이다. 그림 속 벽 줄에 만든 벽 줄을 가로·세로 따로 다시 맞춘다
+        (kx, ox), (ky, oy) = refit(drawn, plan.walls, k, ox, oy) or ((k, ox), (k, oy))
+        k = (kx + ky) / 2  # 한 배율만 쓰는 화면에는 두 배율의 가운데 값으로, 집 가운데가 제자리에 오게
         return {"w": size[0], "h": size[1], "px_per_m": round(k, 4),
-                "ox": round(cx - (x0 + sx / 2) * k, 2), "oy": round(cy - (y0 + sy / 2) * k, 2)}
+                "ox": round(ox + (kx - k) * mx, 2), "oy": round(oy + (ky - k) * my, 2),
+                "x": [round(kx, 4), round(ox, 2)], "y": [round(ky, 4), round(oy, 2)]}
 
     def _scan_base(self, pid: str) -> Room:
         """도면에 맞추기 전 스캔 그대로의 집 (벽 자리·문·창). 맞출 때마다 여기서 다시 시작한다."""

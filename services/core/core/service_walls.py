@@ -59,8 +59,10 @@ class WallMixin:
         img = fp.get("image") or (self._plan_image(fp, room) if p["scan"].get("source") == "floorplan_image" else None)
         if not img:
             return None
-        k = img["px_per_m"]
-        at = lambda px, py: frame(((px - img["ox"]) / k, (py - img["oy"]) / k))  # noqa: E731
+        # 축마다 따로 맞춘 자리(x·y: [px/m, 원점 px], core/plan_underlay.refit)가 있으면 그것을, 예전 집은 한 배율을 쓴다
+        (kx, ox), (ky, oy) = (img["x"], img["y"]) if img.get("x") and img.get("y") else \
+            ((img["px_per_m"], img["ox"]), (img["px_per_m"], img["oy"]))
+        at = lambda px, py: frame(((px - ox) / kx, (py - oy) / ky))  # noqa: E731
         o, x, y = at(0, 0), at(1, 0), at(0, 1)
         return {"w": img["w"], "h": img["h"], "matrix": [x[0] - o[0], x[1] - o[1], y[0] - o[0], y[1] - o[1], o[0], o[1]]}
 
