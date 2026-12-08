@@ -48,6 +48,29 @@ def _hits(part,walls,span):
     return span is None or own is None or max(span[0],own[0])<min(span[1],own[1])-1e-7
 
 
+def _remaining(part,span):
+    """선택 범위 밖 벽 마감 조각만 보존한다. interval은 실제 box 폭의 mm 좌표다."""
+    own=_interval((part.get("extras") or {}).get("wall_range_mm") or part.get("wall_range_mm"))
+    if span is None or own is None or not part.get("size") or not part.get("center") or "yaw" not in part:
+        return []
+    ranges=[(own[0],min(own[1],span[0])),(max(own[0],span[1]),own[1])]
+    out=[]
+    for start,end in ranges:
+        if end-start<=1e-7:
+            continue
+        kept=deepcopy(part)
+        shift=((start+end)-(own[0]+own[1]))/2000
+        kept["size"][0]=(end-start)/1000
+        kept["center"][0]+=math.cos(part["yaw"])*shift
+        kept["center"][2]+=math.sin(part["yaw"])*shift
+        kept.setdefault("extras",{})["wall_range_mm"]=[start,end]
+        if "wall_range_mm" in kept:
+            kept["wall_range_mm"]=[start,end]
+        kept["name"]=(part.get("name") or "reference_part")+f":keep:{start:g}:{end:g}"
+        out.append(kept)
+    return out
+
+
 def replace_reference_state(assembly:dict,spec:dict,new_design:dict|None=None,reference:dict|None=None)->dict:
     """assembly를 제자리 갱신하고 반환한다. caller의 recipe/부재와는 mutable 참조를 공유하지 않는다.
 
@@ -66,8 +89,15 @@ def replace_reference_state(assembly:dict,spec:dict,new_design:dict|None=None,re
         walls,span=_walls(spec),_interval(spec.get("wall_range_mm"))
         for key,design in list(designs.items()):
             old=design.get("parts") or []
-            kept=[p for p in old if not _hits(p,walls,span)]
-            if len(kept)==len(old):
+            kept=[]
+            changed=False
+            for part in old:
+                if _hits(part,walls,span):
+                    kept.extend(_remaining(part,span))
+                    changed=True
+                else:
+                    kept.append(part)
+            if not changed:
                 continue
             if not kept:
                 del designs[key]
