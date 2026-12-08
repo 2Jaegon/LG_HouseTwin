@@ -7,6 +7,14 @@ const output=path.resolve(repo,process.env.SHADOW_VIEWER_SOURCE?'work-shadow-pro
 const port=Number(process.env.SHADOW_TEST_PORT || 8016);assert([0,8016].includes(port),'격리 fixture 포트만 사용');
 const alternate=process.env.SHADOW_VIEWER_SOURCE&&path.resolve(repo,process.env.SHADOW_VIEWER_SOURCE);
 assert(!alternate||alternate.startsWith(repo+path.sep),'baseline 소스는 본인 작업트리 안에 있어야 함');
+const fixtures=new Map();
+function glbFixture(geometry,name,withObject){
+  const position=Buffer.from(geometry.attributes.position.array.buffer),normal=Buffer.from(geometry.attributes.normal.array.buffer),index=Buffer.from(geometry.index.array.buffer);
+  const binary=Buffer.concat([position,normal,index]),nodes=[{name:'floor',mesh:0,scale:[12,.02,12],translation:[0,-.01,0],extras:{kind:'floor'}},{name:'wall-delete',mesh:0,scale:[8,2.6,.1],translation:[0,1.3,-4],extras:{kind:'wall'}}];
+  if(withObject)nodes.push({name:'scan',mesh:0,scale:[1.2,1.8,1.2],translation:[0,.9,0],extras:{kind:'object',category:'table'}});
+  const doc={asset:{version:'2.0'},scene:0,scenes:[{name,nodes:nodes.map((_,i)=>i)}],nodes,meshes:[{primitives:[{attributes:{POSITION:0,NORMAL:1},indices:2,material:0}]}],materials:[{pbrMetallicRoughness:{baseColorFactor:[.8,.8,.8,1],metallicFactor:0,roughnessFactor:.8}}],buffers:[{byteLength:binary.length}],bufferViews:[{buffer:0,byteOffset:0,byteLength:position.length},{buffer:0,byteOffset:position.length,byteLength:normal.length},{buffer:0,byteOffset:position.length+normal.length,byteLength:index.length}],accessors:[{bufferView:0,componentType:5126,count:geometry.attributes.position.count,type:'VEC3',min:[-.5,-.5,-.5],max:[.5,.5,.5]},{bufferView:1,componentType:5126,count:geometry.attributes.normal.count,type:'VEC3'},{bufferView:2,componentType:5123,count:geometry.index.count,type:'SCALAR'}]};
+  let json=Buffer.from(JSON.stringify(doc));json=Buffer.concat([json,Buffer.alloc((4-json.length%4)%4,32)]);const bin=Buffer.concat([binary,Buffer.alloc((4-binary.length%4)%4)]),header=Buffer.alloc(20),chunk=Buffer.alloc(8);header.writeUInt32LE(0x46546c67,0);header.writeUInt32LE(2,4);header.writeUInt32LE(28+json.length+bin.length,8);header.writeUInt32LE(json.length,12);header.writeUInt32LE(0x4e4f534a,16);chunk.writeUInt32LE(bin.length,0);chunk.writeUInt32LE(0x004e4942,4);return Buffer.concat([header,json,chunk,bin]);
+}
 const html=`<!doctype html><style>body{margin:0}#view{width:640px;height:480px}</style><div id="app"></div><div id="view"></div>
 <script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script><script type="module">
 import * as THREE from 'three';import {makeViewer} from '/js/viewer.js';
@@ -16,12 +24,15 @@ const server=http.createServer((req,res)=>{
   const pathname=new URL(req.url,'http://127.0.0.1').pathname;
   if(req.method!=='GET'){res.writeHead(405);res.end();return;}
   if(pathname==='/'){res.setHeader('content-type','text/html');res.end(html);return;}
+  if(fixtures.has(pathname)){res.setHeader('content-type','model/gltf-binary');const send=()=>res.end(fixtures.get(pathname));if(pathname.includes('old'))setTimeout(send,200);else send();return;}
   if(['/models/products/index.json','/models/products/companions.json'].includes(pathname)){res.setHeader('content-type','application/json');res.end('{"models":{}}');return;}
   const file=path.resolve(web,'.'+decodeURIComponent(pathname));
   if(!file.startsWith(web+path.sep)){res.writeHead(403);res.end();return;}
   try{res.setHeader('content-type',/\.m?js$/.test(file)?'text/javascript':file.endsWith('.glb')?'model/gltf-binary':'application/octet-stream');res.end(fs.readFileSync(alternate&&pathname==='/js/viewer.js'?alternate:file));}catch{res.writeHead(404);res.end();}
 });
 (async()=>{
+  const THREE=await import(require('node:url').pathToFileURL(path.join(web,'vendor/three/three.module.min.js')).href),cube=new THREE.BoxGeometry();
+  fixtures.set('/fixture/room.glb',glbFixture(cube,'roomFixture',true));fixtures.set('/fixture/old.glb',glbFixture(cube,'oldFixture',true));fixtures.set('/fixture/new.glb',glbFixture(cube,'newFixture',false));cube.dispose();
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve);});let browser;
   try{
     browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||'chrome',headless:true,args:['--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});
@@ -44,7 +55,21 @@ const server=http.createServer((req,res)=>{
       v.setLite(false);await frame();const clean=capture();
       const diff=(a,b)=>{let pixels=0,max=0,sum=0;for(let i=0;i<a.length;i+=4){const delta=Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]));if(delta>4)pixels++;max=Math.max(max,delta);sum+=delta;}return {pixels,max,mean:sum/(a.length/4)};};
       const answer={width:canvas.width,height:canvas.height,occlusionBefore:before,occlusionAfter:after,immediateVsClean:diff(immediate.pixels,clean.pixels),casterVsEmpty:diff(caster.pixels,empty.pixels),beforePng:caster.png,afterPng:immediate.png,referencePng:clean.png,products:v.stats().products};
-      v.dispose();return answer;
+      if(typeof v.setSceneVisibility==='function'){
+        v.setObjects([{object_id:'scan',category:'table'}]);v.load('/fixture/room.glb');
+        for(let i=0;i<120&&!v.scene.getObjectByName('scan');i++)await frame();
+        const scan=v.scene.getObjectByName('scan');if(!scan)throw Error('scan fixture missing');
+        v.setSceneVisibility({hidden_objects:['scan'],hidden_walls:['wall-delete']});await frame();
+        if(scan.visible)throw Error('scan object stayed visible');
+        await new Promise(resolve=>setTimeout(resolve,300));
+        let hidden=true;v.scene.traverse(o=>{if(o.userData.objectId==='scan'&&o.visible)hidden=false;});
+        if(!hidden)throw Error('late fitted furniture resurrected hidden object');answer.hiddenBeforeGlb=true;
+        v.setSceneVisibility({});v.load('/fixture/old.glb');v.load('/fixture/new.glb');
+        for(let i=0;i<120&&!v.scene.getObjectByName('newFixture');i++)await frame();
+        await new Promise(resolve=>setTimeout(resolve,300));
+        if(v.scene.getObjectByName('oldFixture'))throw Error('stale old scene resurrected furniture');answer.staleGlbIgnored=true;
+      }
+      v.load('/fixture/old.glb');v.dispose();await new Promise(resolve=>setTimeout(resolve,250));return answer;
     });
     fs.mkdirSync(output,{recursive:true});
     for(const [key,file] of [['beforePng','before.png'],['afterPng','next-frame.png'],['referencePng','clean-reference.png']]){fs.writeFileSync(path.join(output,file),Buffer.from(result[key].split(',')[1],'base64'));delete result[key];}
