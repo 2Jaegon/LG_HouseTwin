@@ -1,0 +1,20 @@
+{
+  "sku": "Z386SLL281.AKOR",
+  "asset_sha256": "dbbb5e51ceb71b828161a56e5479d0933294c6acc157d2715390e74e8df2d22f",
+  "raw_full_extension_crossings": [],
+  "open_doors_closed_drawers_crossings": [],
+  "guarded_crossings": [],
+  "accepted_fractions": {
+    "drawer_middle": 1,
+    "drawer_lower": 1,
+    "door_right": 1
+  },
+  "motion_safety": {
+    "version": "drawer-contact-20261208-v1",
+    "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+    "by_control": {}
+  },
+  "first_guarded_all_open_ms": 257.73549999999886,
+  "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed doors, preserved geometry and original kinematics. Not real hinge geometry or official drawer travel.",
+  "physical_installation": "needs_verification"
+}

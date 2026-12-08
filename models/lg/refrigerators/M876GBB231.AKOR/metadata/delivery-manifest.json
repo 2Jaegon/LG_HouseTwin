@@ -95,5 +95,12 @@
     "ventilation_performance": "needs_verification",
     "source_and_GLB_geometry_unchanged": true,
     "production_deployed": false
+  },
+  "motion_safety": {
+    "path": "metadata/motion-safety.json",
+    "sha256": "862f13b2c6ed6d0398e73e3c7c8c9d82e129ff021d084ca3ef7084143a147059",
+    "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
+    "source_scope": "software self-contact guard; not manufacturer full extraction limit",
+    "QA": "qa/motion-self-collision.json"
   }
 }

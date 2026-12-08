@@ -91,5 +91,8 @@ models/lg/refrigerators/**/metadata/installation-layout.json -text
 models/lg/kimchi-refrigerators/**/metadata/installation-layout.json -text
 models/lg/refrigerators/**/metadata/site-requirements.json -text
 models/lg/kimchi-refrigerators/**/metadata/site-requirements.json -text
+models/lg/refrigerators/**/metadata/motion-safety.json -text
+models/lg/kimchi-refrigerators/**/metadata/motion-safety.json -text
+docs/modeling/motion-self-collision-20261208/**/*.json -text
 models/lg/refrigerators/**/references/installation-20261204/*.json -text
 models/lg/kimchi-refrigerators/**/references/installation-20261204/*.json -text

@@ -1,0 +1,31 @@
+{
+  "sku": "H876GBB011.CKOR",
+  "revision": "drawer-contact-20261208-v1",
+  "asset_sha256": "ff24799d83a9b4611665df85eeae1b0b3fe7f1317efcbb9b0992f19a8ba6a9d6",
+  "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
+  "guard_module": "tools/modeling/installation/self-collision.mjs",
+  "unguarded_clip_playback_is_not_the_supported_drawer_interaction": true,
+  "default_open_doors_accepted_fractions": {
+    "door_upper_left": 1,
+    "door_lower_left": 1,
+    "door_upper_right": 1,
+    "door_lower_right": 1,
+    "drawer_freezer_left_1": 0.8408881896106707,
+    "drawer_freezer_left_2": 0.8408881896106707,
+    "drawer_freezer_left_3": 0.8408881896106707,
+    "drawer_freezer_right_1": 0.8408881896106707,
+    "drawer_freezer_right_2": 0.8408881896106707,
+    "drawer_freezer_right_3": 0.8408881896106707,
+    "drawer_veg_left": 0.9648936158773023,
+    "drawer_veg_right": 0.9648935034157085
+  },
+  "dynamic_guard_required_at_other_angles": true,
+  "software_visual_margin_mm": 0.5,
+  "margin_is_not_manufacturer_clearance": true,
+  "official_drawer_travel_mm": null,
+  "raw_full_extension_surface_crossings": 8,
+  "guarded_surface_crossings": 0,
+  "physical_installation": "needs_verification",
+  "geometry_and_original_native_controllers_preserved": true,
+  "model_physical_kinematics": "unverified; the runtime stop does not correct an undocumented real mechanism"
+}

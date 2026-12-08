@@ -1,0 +1,18 @@
+{
+  "sku": "B103S14.AKOR",
+  "asset_sha256": "5c7692b3ceef121e7fbec19088fc0f0d86a28cc3c60b5f99b1f4154082a4ef54",
+  "raw_full_extension_crossings": [],
+  "open_doors_closed_drawers_crossings": [],
+  "guarded_crossings": [],
+  "accepted_fractions": {
+    "door_main": 1
+  },
+  "motion_safety": {
+    "version": "drawer-contact-20261208-v1",
+    "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+    "by_control": {}
+  },
+  "first_guarded_all_open_ms": 0.03540000000066357,
+  "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed doors, preserved geometry and original kinematics. Not real hinge geometry or official drawer travel.",
+  "physical_installation": "needs_verification"
+}

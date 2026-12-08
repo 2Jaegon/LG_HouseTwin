@@ -1,0 +1,19 @@
+{
+  "sku": "Z225MEE151.AKOR",
+  "asset_sha256": "d45559003e3964314948b410f18b104b39aeac70dba7003b4ba4e25c433642d0",
+  "raw_full_extension_crossings": [],
+  "open_doors_closed_drawers_crossings": [],
+  "guarded_crossings": [],
+  "accepted_fractions": {
+    "lid_1": 1,
+    "lid_2": 1
+  },
+  "motion_safety": {
+    "version": "drawer-contact-20261208-v1",
+    "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+    "by_control": {}
+  },
+  "first_guarded_all_open_ms": 0.14629999999669963,
+  "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed doors, preserved geometry and original kinematics. Not real hinge geometry or official drawer travel.",
+  "physical_installation": "needs_verification"
+}

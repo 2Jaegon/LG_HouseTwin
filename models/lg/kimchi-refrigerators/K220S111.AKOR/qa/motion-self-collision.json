@@ -1,0 +1,19 @@
+{
+  "sku": "K220S111.AKOR",
+  "asset_sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4",
+  "raw_full_extension_crossings": [],
+  "open_doors_closed_drawers_crossings": [],
+  "guarded_crossings": [],
+  "accepted_fractions": {
+    "lid_1": 1,
+    "lid_2": 1
+  },
+  "motion_safety": {
+    "version": "drawer-contact-20261208-v1",
+    "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+    "by_control": {}
+  },
+  "first_guarded_all_open_ms": 0.11820000000079744,
+  "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed doors, preserved geometry and original kinematics. Not real hinge geometry or official drawer travel.",
+  "physical_installation": "needs_verification"
+}

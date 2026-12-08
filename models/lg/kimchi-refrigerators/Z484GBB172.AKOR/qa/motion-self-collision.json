@@ -1,0 +1,21 @@
+{
+  "sku": "Z484GBB172.AKOR",
+  "asset_sha256": "e088754b2cc3228287183b059210d2b07ec6340015210d7523736ffc992d4bee",
+  "raw_full_extension_crossings": [],
+  "open_doors_closed_drawers_crossings": [],
+  "guarded_crossings": [],
+  "accepted_fractions": {
+    "drawer_middle": 1,
+    "drawer_lower": 1,
+    "door_left": 1,
+    "door_right": 1
+  },
+  "motion_safety": {
+    "version": "drawer-contact-20261208-v1",
+    "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+    "by_control": {}
+  },
+  "first_guarded_all_open_ms": 323.4837000000007,
+  "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed doors, preserved geometry and original kinematics. Not real hinge geometry or official drawer travel.",
+  "physical_installation": "needs_verification"
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-08",
+  "model_count": 47,
+  "confirmed_product": "G646MEE021.AKOR (650L metal)",
+  "official_product": "https://www.lge.co.kr/product/refrigerators/g646mee021",
+  "raw_surface_crossing_models": 20,
+  "guarded_surface_crossing_models": 0,
+  "module_sha256": {
+    "rig-adapter.mjs": "37d2da41b7dd7e27d232df6bfb82537d2587311b05b819a435be55fe720bbc58",
+    "self-collision.mjs": "43fdbf426a5a7bfcc90ba518bb3f7f038345286ae3b8cdceb7a270cab13c13b8",
+    "viewer.mjs": "4d10ffbf70efb4c7f1a783b5795e7c67fa5bb03ddd5fdbcf4e3b09f8219e3d2d",
+    "verify_self_collision.mjs": "0dd20a8028c81882f78b14303d68f8de7633000ff70a5a62ffeba8ba2955d97f",
+    "audit_self_collision.mjs": "07d9daf4f6ff367bf0ab8c6ee089f5dbb0b19dafa72d45d6fd2346ff30ff51b0"
+  },
+  "asset_geometry_preserved": true,
+  "original_native_controllers_preserved": true,
+  "GLB_clips_unmodified": true,
+  "actual_r160_models_passed": null,
+  "scope": "Linear drawer movement versus currently fixed rendered door surfaces. Door angle change first retracts all drawers. No claim about actual physical hinge motion, actual full drawer travel, door/body or all door/door combinations.",
+  "status": "WIP runtime guard and Node audit complete; live r160 and ZIP pending",
+  "physical_installation": "needs_verification",
+  "appearance_accuracy_rescored": false,
+  "production_deployed": false
+}

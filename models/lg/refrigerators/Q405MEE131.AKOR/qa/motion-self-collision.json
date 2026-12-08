@@ -1,0 +1,24 @@
+{
+  "sku": "Q405MEE131.AKOR",
+  "asset_sha256": "565ae2469831e11b0e0d23f74de2a939b9adfc9298b00e2516bff37fa4b82aea",
+  "raw_full_extension_crossings": [],
+  "open_doors_closed_drawers_crossings": [],
+  "guarded_crossings": [],
+  "accepted_fractions": {
+    "door_upper_right": 1,
+    "door_lower_right": 1,
+    "drawer_veg": 1,
+    "drawer_storage": 1,
+    "drawer_freezer_1": 1,
+    "drawer_freezer_2": 1,
+    "drawer_freezer_3": 1
+  },
+  "motion_safety": {
+    "version": "drawer-contact-20261208-v1",
+    "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+    "by_control": {}
+  },
+  "first_guarded_all_open_ms": 1108.1072999999997,
+  "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed doors, preserved geometry and original kinematics. Not real hinge geometry or official drawer travel.",
+  "physical_installation": "needs_verification"
+}

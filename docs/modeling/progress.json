@@ -1720,5 +1720,14 @@
     "physical_installation": "needs_verification",
     "production_deployed": false,
     "zip_manifest": "docs/modeling/installation-20261204/aggregate-package.json"
+  },
+  "motion_self_collision": {
+    "status": "WIP runtime guard and Node audit complete; live r160 and ZIP pending",
+    "model_count": 47,
+    "raw_affected_models": 20,
+    "guarded_affected_models": 0,
+    "report": "docs/modeling/motion-self-collision-20261208/handoff.json",
+    "physical_installation": "needs_verification",
+    "production_deployed": false
   }
 }

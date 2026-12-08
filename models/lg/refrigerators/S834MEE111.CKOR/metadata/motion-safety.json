@@ -1,0 +1,26 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "revision": "drawer-contact-20261208-v1",
+  "asset_sha256": "4d91130e2946e2ab82aee40c88532fa18c594bc7035d94bd0c93a7370c473dcc",
+  "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
+  "guard_module": "tools/modeling/installation/self-collision.mjs",
+  "unguarded_clip_playback_is_not_the_supported_drawer_interaction": true,
+  "default_open_doors_accepted_fractions": {
+    "door_left": 1,
+    "door_right": 1,
+    "door_magic_right": 0,
+    "drawer_left_1": 0.9460948436586362,
+    "drawer_left_2": 1,
+    "drawer_right_1": 0.9460958043174912,
+    "drawer_right_2": 1
+  },
+  "dynamic_guard_required_at_other_angles": true,
+  "software_visual_margin_mm": 0.5,
+  "margin_is_not_manufacturer_clearance": true,
+  "official_drawer_travel_mm": null,
+  "raw_full_extension_surface_crossings": 2,
+  "guarded_surface_crossings": 0,
+  "physical_installation": "needs_verification",
+  "geometry_and_original_native_controllers_preserved": true,
+  "model_physical_kinematics": "unverified; the runtime stop does not correct an undocumented real mechanism"
+}

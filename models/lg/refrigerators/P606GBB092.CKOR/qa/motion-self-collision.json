@@ -1,0 +1,172 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "asset_sha256": "ef1f7e60f9e9a72d650da7f2144c29d9957483426936ba5ab9ac92faed566b79",
+  "raw_full_extension_crossings": [
+    {
+      "drawer": "drawer_upper_left_produce",
+      "door": "door_upper_left",
+      "moving_mesh": "drawer_upper_left_produce_floor",
+      "fixed_mesh": "door_upper_left_gasket_left",
+      "moving_triangle": 177,
+      "fixed_triangle": 187,
+      "point_model_m": [
+        -0.362888042297772,
+        1.0450000762939453,
+        0.3341138658401948
+      ],
+      "method": "noncoplanar triangle edge crosses strict triangle interior",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "drawer": "drawer_upper_left_fresh",
+      "door": "door_upper_left",
+      "moving_mesh": "drawer_upper_left_fresh_floor",
+      "fixed_mesh": "door_upper_left_gasket_left",
+      "moving_triangle": 177,
+      "fixed_triangle": 187,
+      "point_model_m": [
+        -0.36240355926637546,
+        0.898000031709671,
+        0.3342902032426302
+      ],
+      "method": "noncoplanar triangle edge crosses strict triangle interior",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "drawer": "drawer_upper_right_produce",
+      "door": "door_upper_right",
+      "moving_mesh": "drawer_upper_right_produce_floor",
+      "fixed_mesh": "basket_right_1_floor",
+      "moving_triangle": 164,
+      "fixed_triangle": 147,
+      "point_model_m": [
+        0.3150932306985089,
+        1.0450421656476703,
+        0.38475733163723036
+      ],
+      "method": "noncoplanar triangle edge crosses strict triangle interior",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "drawer": "drawer_upper_right_fresh",
+      "door": "door_upper_right",
+      "moving_mesh": "drawer_upper_right_fresh_floor",
+      "fixed_mesh": "door_upper_right_gasket_right",
+      "moving_triangle": 176,
+      "fixed_triangle": 187,
+      "point_model_m": [
+        0.3606934779926541,
+        0.898000031709671,
+        0.3295917064214873
+      ],
+      "method": "noncoplanar triangle edge crosses strict triangle interior",
+      "physical_installation": "needs_verification"
+    }
+  ],
+  "open_doors_closed_drawers_crossings": [],
+  "guarded_crossings": [],
+  "accepted_fractions": {
+    "door_upper_left": 1,
+    "door_upper_right": 1,
+    "drawer_convertible": 0.024152266741869682,
+    "drawer_freezer": 1,
+    "drawer_upper_left_produce": 0.6537792563053116,
+    "drawer_upper_left_fresh": 0.6537792563053116,
+    "drawer_upper_right_produce": 0.6537792563053116,
+    "drawer_upper_right_fresh": 0.6537792563053116
+  },
+  "motion_safety": {
+    "version": "drawer-contact-20261208-v1",
+    "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+    "by_control": {
+      "drawer_convertible": {
+        "fraction": 0.024152266741869682,
+        "limited": true,
+        "requested_fraction": 1,
+        "contact": {
+          "contact_fraction": 0.02554115563075857,
+          "moving_mesh": "CenterGrip",
+          "fixed_mesh": "UpperDoor_1",
+          "moving_triangle": 158,
+          "fixed_triangle": 157,
+          "method": "continuous translating-triangle SAT with BVH broad phase",
+          "scope": "rendered_mesh_contact_only_not_manufacturer_travel"
+        },
+        "visual_margin_mm": 0.5,
+        "margin_status": "software_visual_separation_not_physical_installation_clearance",
+        "physical_installation": "needs_verification"
+      },
+      "drawer_upper_left_produce": {
+        "fraction": 0.6537792563053116,
+        "limited": true,
+        "requested_fraction": 1,
+        "contact": {
+          "contact_fraction": 0.655862589638645,
+          "moving_mesh": "drawer_upper_left_produce_grip",
+          "fixed_mesh": "UpperDoor_-1",
+          "moving_triangle": 57,
+          "fixed_triangle": 182,
+          "method": "continuous translating-triangle SAT with BVH broad phase",
+          "scope": "rendered_mesh_contact_only_not_manufacturer_travel"
+        },
+        "visual_margin_mm": 0.5,
+        "margin_status": "software_visual_separation_not_physical_installation_clearance",
+        "physical_installation": "needs_verification"
+      },
+      "drawer_upper_left_fresh": {
+        "fraction": 0.6537792563053116,
+        "limited": true,
+        "requested_fraction": 1,
+        "contact": {
+          "contact_fraction": 0.655862589638645,
+          "moving_mesh": "drawer_upper_left_fresh_grip",
+          "fixed_mesh": "UpperDoor_-1",
+          "moving_triangle": 57,
+          "fixed_triangle": 182,
+          "method": "continuous translating-triangle SAT with BVH broad phase",
+          "scope": "rendered_mesh_contact_only_not_manufacturer_travel"
+        },
+        "visual_margin_mm": 0.5,
+        "margin_status": "software_visual_separation_not_physical_installation_clearance",
+        "physical_installation": "needs_verification"
+      },
+      "drawer_upper_right_produce": {
+        "fraction": 0.6537792563053116,
+        "limited": true,
+        "requested_fraction": 1,
+        "contact": {
+          "contact_fraction": 0.655862589638645,
+          "moving_mesh": "drawer_upper_right_produce_grip",
+          "fixed_mesh": "UpperDoor_1",
+          "moving_triangle": 0,
+          "fixed_triangle": 179,
+          "method": "continuous translating-triangle SAT with BVH broad phase",
+          "scope": "rendered_mesh_contact_only_not_manufacturer_travel"
+        },
+        "visual_margin_mm": 0.5,
+        "margin_status": "software_visual_separation_not_physical_installation_clearance",
+        "physical_installation": "needs_verification"
+      },
+      "drawer_upper_right_fresh": {
+        "fraction": 0.6537792563053116,
+        "limited": true,
+        "requested_fraction": 1,
+        "contact": {
+          "contact_fraction": 0.655862589638645,
+          "moving_mesh": "drawer_upper_right_fresh_grip",
+          "fixed_mesh": "UpperDoor_1",
+          "moving_triangle": 0,
+          "fixed_triangle": 179,
+          "method": "continuous translating-triangle SAT with BVH broad phase",
+          "scope": "rendered_mesh_contact_only_not_manufacturer_travel"
+        },
+        "visual_margin_mm": 0.5,
+        "margin_status": "software_visual_separation_not_physical_installation_clearance",
+        "physical_installation": "needs_verification"
+      }
+    }
+  },
+  "first_guarded_all_open_ms": 194.3293999999987,
+  "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed doors, preserved geometry and original kinematics. Not real hinge geometry or official drawer travel.",
+  "physical_installation": "needs_verification"
+}

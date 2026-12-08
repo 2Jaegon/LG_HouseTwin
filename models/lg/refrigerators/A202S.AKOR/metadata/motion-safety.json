@@ -1,0 +1,27 @@
+{
+  "sku": "A202S.AKOR",
+  "revision": "drawer-contact-20261208-v1",
+  "asset_sha256": "4eb5a4f498f1cfc0e32299ef929a834b506dfaaea889b0db2a2b7822330dcaf3",
+  "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
+  "guard_module": "tools/modeling/installation/self-collision.mjs",
+  "unguarded_clip_playback_is_not_the_supported_drawer_interaction": true,
+  "default_open_doors_accepted_fractions": {
+    "door_main": 1,
+    "drawer_ice": 1,
+    "drawer_freezer_1": 1,
+    "drawer_freezer_2": 1,
+    "drawer_freezer_3": 1,
+    "drawer_freezer_4": 1,
+    "drawer_freezer_5": 1,
+    "drawer_freezer_6": 1
+  },
+  "dynamic_guard_required_at_other_angles": true,
+  "software_visual_margin_mm": 0.5,
+  "margin_is_not_manufacturer_clearance": true,
+  "official_drawer_travel_mm": null,
+  "raw_full_extension_surface_crossings": 0,
+  "guarded_surface_crossings": 0,
+  "physical_installation": "needs_verification",
+  "geometry_and_original_native_controllers_preserved": true,
+  "model_physical_kinematics": "unverified; the runtime stop does not correct an undocumented real mechanism"
+}

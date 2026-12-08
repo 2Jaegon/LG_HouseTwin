@@ -1,0 +1,25 @@
+{
+  "sku": "A202W.AKOR",
+  "asset_sha256": "515bccb1abed03a102a5e99fce200abec6d46c90da1bb93af05d0dd681856129",
+  "raw_full_extension_crossings": [],
+  "open_doors_closed_drawers_crossings": [],
+  "guarded_crossings": [],
+  "accepted_fractions": {
+    "door_main": 1,
+    "drawer_ice": 1,
+    "drawer_freezer_1": 1,
+    "drawer_freezer_2": 1,
+    "drawer_freezer_3": 1,
+    "drawer_freezer_4": 1,
+    "drawer_freezer_5": 1,
+    "drawer_freezer_6": 1
+  },
+  "motion_safety": {
+    "version": "drawer-contact-20261208-v1",
+    "scope": "rendered drawer/door geometry only; not real hinge/travel or installation approval",
+    "by_control": {}
+  },
+  "first_guarded_all_open_ms": 1698.2274000000002,
+  "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed doors, preserved geometry and original kinematics. Not real hinge geometry or official drawer travel.",
+  "physical_installation": "needs_verification"
+}
