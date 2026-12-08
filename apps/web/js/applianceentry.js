@@ -37,3 +37,29 @@ export function plannedApplianceProfile(profile={},skus,productOf) {
   return {people:profile.people||'unknown',remodel:profile.remodel||'unknown',spaces:structuredClone(profile.spaces||{}),planned,
     ...(Object.hasOwn(profile,'area_m2')?{area_m2:profile.area_m2}:{})};
 }
+
+/** 모든 맞춤가구 진입의 공통 문. 선택 취소/실패 동안 기존 편집기를 유지한다. */
+export function createApplianceEntry({getSelection,choose,enter,onError=()=>{}}) {
+  let pending=null;
+  return (start={})=>{
+    if(pending)return pending;
+    let finish;
+    const task=new Promise(resolve=>{finish=resolve;});pending=task;
+    (async()=>{
+      const current=getSelection(),seeded=mergeApplianceSeeds(current.skus,applianceSeeds(start));
+      if(!hasConfirmedAppliances(current)||JSON.stringify(seeded)!==JSON.stringify(current.skus)){
+        const selected=await choose({...current,skus:seeded});
+        if(!selected)return false;
+        const latest=getSelection();
+        if(!hasConfirmedAppliances(latest)||JSON.stringify(latest.skus)!==JSON.stringify(selected))return false;
+        const required=applianceSeeds(start);
+        if(JSON.stringify(mergeApplianceSeeds(selected,required))!==JSON.stringify(selected)){
+          onError(new Error('이 제품으로 장을 만들려면 해당 제품을 선택 목록에 유지해 주세요'));
+          return false;
+        }
+      }
+      await enter(start);return true;
+    })().then(result=>{pending=null;finish(result);},error=>{pending=null;onError(error);finish(false);});
+    return task;
+  };
+}
