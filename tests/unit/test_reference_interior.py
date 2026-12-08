@@ -77,6 +77,31 @@ def test_missing_region_does_not_repaint_the_whole_home_and_open_edge_is_not_a_w
     assert not any(p['kind']=='reference_backsplash' for p in result['parts'])
 
 
+def test_wall_scope_can_style_actual_selected_wall_without_repainting_floor():
+    args=list(setup());args[2].update(scope='wall',zone_id=None,area=[])
+    result=build(*args)
+    assert any(p['kind']=='reference_backsplash' for p in result['parts'])
+    assert not any(p['kind']=='reference_floor' for p in result['parts'])
+
+
+def test_fallback_render_uses_concave_floor_triangles_not_the_bounding_box(tmp_path,monkeypatch):
+    from worker import plan_render as render
+    from recommender.ceiling_finish import _triangulate
+    polygon=[[0,0],[4,0],[4,1],[1,1],[1,3],[0,3]]
+    surface={'polygon_m':polygon,'height_m':.004,'triangles':_triangulate(polygon)}
+    part={'name':'reference:floor','kind':'reference_floor','center':[2,.004,1.5],'size':[4,.001,3],
+          'yaw':0,'color':'#ff0011','extras':{'reference_surface':surface}}
+    monkeypatch.setattr(render,'boxes_for_room',lambda *_:[part])
+    original=render.ImageDraw.Draw;calls=[]
+    class Recorder:
+        def __init__(self,*args):self.draw=original(*args)
+        def polygon(self,points,**kw):calls.append(points);return self.draw.polygon(points,**kw)
+    monkeypatch.setattr(render.ImageDraw,'Draw',Recorder)
+    render.render_png(setup()[0],tmp_path/'floor.png',size=(400,300))
+    assert len(calls)==len(surface['triangles'])
+    assert all(len(points)==3 for points in calls)
+
+
 def test_refreshed_region_removes_old_parts_and_unknown_preferences_create_nothing():
     args=list(setup());args[1]['kitchen_assembly']['reference_design']={'reference_id':'old','parts':[{'name':'old'}]}
     args[3]={'referenceId':'manual_ref'}
