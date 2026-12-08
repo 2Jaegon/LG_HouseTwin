@@ -39,6 +39,17 @@ export function plannedApplianceProfile(profile={},skus,productOf) {
     ...(Object.hasOwn(profile,'area_m2')?{area_m2:profile.area_m2}:{})};
 }
 
+export function confirmedApplianceSelection(home,skus) {
+  const saved=applianceSelection(home?.profile);
+  if(!validList(skus)||!hasConfirmedAppliances(saved)||!sameModels(saved.skus,skus))throw new Error('저장된 가전 모델과 수량이 달라요. 선택을 다시 확인해 주세요');
+  return {...saved,skus:[...skus],confirmed:true,source:'confirmed'};
+}
+
+export function planningEntryStart(start={}) {
+  if(!start.run&&start.rows&&Object.values(start.rows).flat().length>1)return {...(start.room?{room:start.room}:{}),note:'선택한 가전 전체를 배치안에서 먼저 확인해 주세요'};
+  return start;
+}
+
 /** 모든 맞춤가구 진입의 공통 문. 선택 취소/실패 동안 기존 편집기를 유지한다. */
 export function createApplianceEntry({getSelection,choose,enter,onError=()=>{}}) {
   let pending=null;
