@@ -193,11 +193,29 @@ def test_plan_structure_keeps_low_plan_walls_low_and_gives_the_rest_the_scanned_
 
     def wall(wid, a, b, h):
         return Wall(wall_id=wid, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=math.dist(a, b), height_m=h))
-    scan = [wall("w1", (0, 0), (4, 0), 2.3), wall("w2", (4, 0), (4, 3), 2.3), wall("w3", (4, 3), (0, 3), 2.3), wall("w4", (0, 3), (0, 0), 2.3)]
+    scan = [wall("w1", (0, 0), (4, 0), 2.3), wall("w2", (4, 0), (4, 3), 2.3), wall("w3", (4, 3), (0, 3), 1.2), wall("w4", (0, 3), (0, 0), 2.3)]
     plan = [wall("1", (0, 0), (4, 0), 2.4), wall("2", (4, 0), (4, 3), 2.4), wall("3", (4, 3), (0, 3), 1.2), wall("4", (0, 3), (0, 0), 2.4),
-            wall("5", (2, 0), (2, 1.5), 0.9)]
+            wall("5", (2, 0), (2, 1.5), 0.9)]   # 난간 자리는 스캔도 낮게 쟀고, 허리벽 자리는 스캔에 벽이 없다
     walls, *_ = plan_structure(scan, [], plan, [], (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.3)
     assert {w.wall_id: w.scanned.height_m for w in walls} == {"f1": 2.3, "f2": 2.3, "f3": 1.2, "f4": 2.3, "f5": 0.9}
+
+
+def test_low_plan_wall_where_the_scan_measured_a_full_wall_stands_to_the_ceiling():
+    """도면이 낮게 본 벽이라도 스캔이 그 자리에서 천장까지 선 벽을 쟀으면 천장까지 세운다 (지예 2026-12-08, 거실·주방 사이 벽).
+    스캔이 못 본 자리의 난간, 스캔 벽이 살짝 걸치기만 한 낮은 벽은 그대로"""
+    from core.models import ScannedDims, Wall
+    from recommender.planfit import plan_structure
+
+    def wall(wid, a, b, h):
+        return Wall(wall_id=wid, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=math.dist(a, b), height_m=h))
+    scan = [wall("w1", (0, 0), (4, 0), 2.3), wall("w2", (4, 0), (4, 3), 2.3), wall("w3", (4, 3), (0, 3), 2.3), wall("w4", (0, 3), (0, 0), 2.3),
+            wall("w5", (2.1, 0), (2.1, 2.0), 2.3)]
+    plan = [wall("1", (0, 0), (4, 0), 2.4), wall("2", (4, 0), (4, 3), 2.4), wall("3", (4, 3), (0, 3), 2.4), wall("4", (0, 3), (0, 0), 2.4),
+            wall("5", (2, 0), (2, 1.5), 0.9), wall("6", (0, 5), (4, 5), 1.2), wall("7", (2, 1.8), (2, 3), 0.9)]
+    walls, *_ = plan_structure(scan, [], plan, [], (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.3)
+    assert {w.wall_id: w.scanned.height_m for w in walls}["f5"] == 2.3
+    assert {w.wall_id: w.scanned.height_m for w in walls}["f6"] == 1.2
+    assert {w.wall_id: w.scanned.height_m for w in walls}["f7"] == 0.9   # 1.2 m 가운데 0.2 m만 스캔 벽과 겹친다
 
 
 def test_plan_structure_brings_plan_fixtures_with_their_backs_still_on_the_wall():

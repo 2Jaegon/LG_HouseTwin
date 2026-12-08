@@ -15,6 +15,7 @@ from core.models import Room
 from core.store import atomic_write_bytes
 
 from .outline import floor_outline
+from .wall_gaps import corner_fill, slabs_of_walls
 
 DEFAULT_COLORS = {
     "wall": "#EDEBE7", "floor": "#C9B8A0", "door": "#8A6A4F", "window": "#9EC9E6",
@@ -79,12 +80,16 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
         boxes[0]["outline"] = [[round(x, 3), round(z, 3)] for x, z in rings[0]]
         if len(rings) > 1:
             boxes[0]["outlines"] = [[[round(x, 3), round(z, 3)] for x, z in r] for r in rings]
+    grow = corner_fill(slabs_of_walls(room.walls))  # ㄱ자 모서리 바깥 귀퉁이를 메운다 (room.json 벽 길이는 그대로)
     for w in room.walls:
         dx, dz = w.end[0] - w.start[0], w.end[1] - w.start[1]
         L = math.hypot(dx, dz)
         h = (w.measured.height_m if w.measured and w.measured.height_m else None) or w.scanned.height_m
-        boxes.append({"name": w.wall_id, "kind": "wall", "center": [(w.start[0] + w.end[0]) / 2, h / 2, (w.start[1] + w.end[1]) / 2],
-                      "size": [L, h, w.thickness_m or 0.1], "yaw": math.atan2(dz, dx),
+        g0, g1 = grow.get(w.wall_id, (0.0, 0.0))
+        ux, uz = (dx / L, dz / L) if L else (0.0, 0.0)
+        mx, mz = (w.start[0] + w.end[0]) / 2 + ux * (g1 - g0) / 2, (w.start[1] + w.end[1]) / 2 + uz * (g1 - g0) / 2
+        boxes.append({"name": w.wall_id, "kind": "wall", "center": [mx, h / 2, mz],
+                      "size": [L + g0 + g1, h, w.thickness_m or 0.1], "yaw": math.atan2(dz, dx),
                       "color": (state.get("wall_colors") or {}).get(w.wall_id, colors["wall"])})
     walls = {w.wall_id: w for w in room.walls}
     for o in room.openings:

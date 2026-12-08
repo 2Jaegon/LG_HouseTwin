@@ -15,7 +15,7 @@ const VIEW_GAPS = [2.2, 1.6, 1.2, 0.9, 0.6]; // 가구·가전을 볼 때 떨어
 const APART = 0.8;                // 들를 곳끼리 이보다 가까우면 하나만 남긴다
 const NEAR_STOP = 1.0;            // 이 안에 서 있으면 그 곳에 있는 것으로 본다
 const VISIT = ["sofa", "bed", "table"]; // 스캔 가구 가운데 들르는 종류 (종류마다 가장 큰 것 하나)
-const CELL = 0.15, PATH_BODY = RADIUS + 0.05, MAX_CELLS = 40000;
+const CELL = 0.15, PATH_BODY = RADIUS + 0.05, MAX_CELLS = 40000, TIGHT_COST = 4; // 좁은 칸은 네 배 먼 길로 친다
 
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
@@ -183,7 +183,9 @@ export function nearestStop(stops, p) {
   return bi;
 }
 
-/** a에서 b까지 벽·가구·제품을 피해 걷는 길 (부드럽게 편 점들). 갈 수 없으면 null */
+/** a에서 b까지 벽·가구·제품을 피해 걷는 길 (부드럽게 편 점들). 갈 수 없으면 null.
+ *  벽에서 여유(PATH_BODY)를 둔 칸으로 가되, 몸 폭(RADIUS)만 겨우 들어가는 칸도 비싼 값으로 지난다:
+ *  열린 문짝 사이처럼 0.8 m가 안 되는 길목은 여유를 둔 칸만으로는 칸 사이로 빠져 길이 끊긴다 */
 export function findPath(a, b, world) {
   const [x0, y0, x1, y1] = world.bounds;
   const nx = Math.ceil((x1 - x0) / CELL) + 1, ny = Math.ceil((y1 - y0) / CELL) + 1;
@@ -193,8 +195,8 @@ export function findPath(a, b, world) {
   const ok = (i, j) => {
     if (i < 0 || j < 0 || i >= nx || j >= ny) return false;
     const k = j * nx + i;
-    if (free[k] < 0) free[k] = isBlocked(at(i, j), world, PATH_BODY) ? 0 : 1;
-    return free[k] === 1;
+    if (free[k] < 0) free[k] = !isBlocked(at(i, j), world, PATH_BODY) ? 1 : isBlocked(at(i, j), world, RADIUS) ? 0 : 2; // 2 = 좁은 칸
+    return free[k] > 0;
   };
   const cellNear = (p) => {
     const ci = Math.round((p[0] - x0) / CELL), cj = Math.round((p[1] - y0) / CELL);
@@ -224,7 +226,7 @@ export function findPath(a, b, world) {
       const nk = (j + dj) * nx + i + di;
       if (!ok(i + di, j + dj) || done[nk]) continue;
       if (di && dj && (!ok(i + di, j) || !ok(i, j + dj))) continue; // 모서리를 비스듬히 뚫지 않는다
-      const c = cost[k] + Math.hypot(di, dj);
+      const c = cost[k] + Math.hypot(di, dj) * (free[nk] === 2 ? TIGHT_COST : 1);
       if (c < cost[nk]) { cost[nk] = c; from[nk] = k; open.push(c + h(nk), nk); }
     }
   }
