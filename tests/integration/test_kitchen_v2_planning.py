@@ -180,3 +180,31 @@ def test_wall_redesign_cannot_silently_build_through_existing_dining_space(kitch
     assert result.status_code==200,result.text
     assert not result.json()["candidates"]
     assert "식탁" in result.json()["note"]
+
+
+def test_explicit_storage_wall_never_repeats_appliances_from_another_wall(kitchen):
+    c,svc,pid,zid=kitchen
+    apps,_=svc._plan_apps(["G646MEE021","DUB61TBE"])
+    ctx,_=svc._asm_ctx(svc.get_room(pid),svc.get_project(pid),"w1",apps,None,set(),spec={"roles":[]})
+    assert ctx["tall"]==[] and ctx["base"]=={}
+    legacy,_=svc._asm_ctx(svc.get_room(pid),svc.get_project(pid),"w1",apps,None,set())
+    assert legacy["tall"] and legacy["base"]
+
+
+def test_l_u_galley_storage_walls_work_without_selecting_a_cooktop(kitchen):
+    from collections import Counter
+    c,svc,pid,zid=kitchen
+    raw=svc.get_room(pid).model_dump()
+    points=[([8,0],[8,7]),([8,7],[0,7]),([0,7],[0,0])]
+    raw["walls"] += [{"wall_id":f"w{i+2}","start":a,"end":b,"thickness_m":.1,
+        "scanned":{"length_m":8,"height_m":2.4}} for i,(a,b) in enumerate(points)]
+    svc._save_room(pid,Room.model_validate(raw))
+    r=c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"kitchen","zone_id":zid,
+        "skus":["G646MEE021","DUB61TBE"],"island_shapes":[],"dining_mode":"none"})
+    assert r.status_code==200,r.text
+    assert {x["layout"] for x in r.json()["candidates"]}>={"straight","l","u","galley"}
+    candidate=next(x for x in r.json()["candidates"] if x["layout"]=="u")
+    preview=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]})
+    assert preview.status_code==200 and preview.json()["ok"],preview.text
+    actual=Counter(p["sku"] for p in preview.json()["scene_state"]["placements"] if not p.get("cab"))
+    assert actual==Counter({"G646MEE021":1,"DUB61TBE":1})
