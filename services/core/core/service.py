@@ -55,6 +55,7 @@ from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
 from .service_groups import GroupMixin
 from .service_home import HomeMixin, new_home
+from .service_lights import LightMixin
 from .service_kitchen import KitchenMixin
 from .service_life import LifeMixin
 from .service_laundry import LaundryMixin
@@ -174,7 +175,7 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
+class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
@@ -513,6 +514,7 @@ class Service(LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, C
         p["technician_url"] = f"{config.public_base_url()}/#/t/{pid}"
         self._fix_cooktop_height(p)
         self._model_review_placements(p)
+        self._sync_lights(p)
         return p
 
     @staticmethod

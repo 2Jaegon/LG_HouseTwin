@@ -35,6 +35,8 @@ def test_light_catalog_contains_all_uploaded_mount_types(home):
 
 def test_unknown_ceiling_cannot_save_a_pendant(home):
     client, s, pid = home
+    cleared = client.put(f'/api/projects/{pid}/ceiling', json={'base_mm': None})
+    assert cleared.status_code == 200, cleared.text
     before = copy.deepcopy(s.get_project(pid)['scene_state'])
     response = client.post(f'/api/projects/{pid}/ceiling-lights', json={'model': 'dome1', 'center_xz': [3, 3], 'dry_run': False})
     assert response.status_code == 200, response.text

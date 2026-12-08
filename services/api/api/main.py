@@ -2206,6 +2206,7 @@ class LightPoseIn(BaseModel):
     gap_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
     bottom_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
     height_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    ceiling_void_mm: Optional[FiniteFloat] = Field(None, ge=0, le=2000)
     length_mm: Optional[FiniteFloat] = Field(None, gt=0, le=20000)
     spacing_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
     row_rad: Optional[FiniteFloat] = None
