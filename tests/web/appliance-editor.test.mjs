@@ -242,3 +242,11 @@ test('edited pending manual geometry stays unsavable until a new generation reva
   await previewTick();assert.equal(pending.length,2);pending[1].resolve(report(pending[1].body));await tick();
   assert.equal(x.mount.querySelector('#rePlace').disabled,false);assert.equal(x.scene.placements.find(p=>p.cab).cab.outer_mm.w,950);x.editor.cancel();
 });
+test('restored candidate status rejects model callbacks from before cancellation',async()=>{
+  const x=setup(),models=[];x.ctx.modelShown=()=>{const m=deferred();models.push(m);return m.promise;};
+  await location(x);await x.mount.fire('[data-pf-run]');await x.mount.fire('[data-pf-card="good"]');
+  const change=x.editor.changeAppliances();x.change.resolve(null);await change;
+  assert.equal(models.length,2);models[0].resolve('fail');await tick();
+  assert.doesNotMatch(x.mount.innerHTML,/st-box/);assert.match(x.mount.innerHTML,/st-loading/);
+  models[1].resolve('ok');await tick();assert.match(x.mount.innerHTML,/st-shown/);x.editor.cancel();
+});
