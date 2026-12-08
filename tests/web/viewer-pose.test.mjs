@@ -28,3 +28,13 @@ test('rotateHeld still rotates when there is no pose hook and respects wall and 
   let moved=0;const held={kind:'placement',id:'p',xz:[2,2],yaw:1};const rotate=method('rotateHeld',{held,handlers:{onHoldMove:()=>moved++}});
   rotate(.3);assert.equal(held.yaw,1.3);assert.equal(moved,1);held.surface='wall';rotate(.3);assert.equal(held.yaw,1.3);held.surface=null;held.group='g';rotate(.3);assert.equal(held.yaw,1.3);
 });
+test('E plus mouse rotation rejects an invalid yaw before changing spin, yaw or notifications',()=>{
+  const held={kind:'placement',id:'p',xz:[2,2],yaw:1,turned:false,freeYaw:.5};let seen,moved=0;
+  constant('onMove',{walk:null,wallHoverMode:false,stretchDrag:null,ringDrag:null,grabbing:null,held,rotKey:true,SPIN_RAD_PER_PX:.012,SNAP_RAD:Math.PI/4,handlers:{canPose:it=>{seen=it;return false;},onHoldMove:()=>moved++}})({movementX:10});
+  assert.ok(seen,'E rotation must check the proposed pose');assert.equal(seen.yaw,1.12);assert.equal(held.yaw,1);assert.equal(held.spin,undefined);assert.equal(held.turned,false);assert.equal(held.freeYaw,.5);assert.equal(moved,0);
+});
+test('E plus mouse still accepts Shift snapping when a pose hook permits it',()=>{
+  const held={kind:'placement',id:'p',xz:[2,2],yaw:1};let moved=0;
+  constant('onMove',{walk:null,wallHoverMode:false,stretchDrag:null,ringDrag:null,grabbing:null,held,rotKey:true,SPIN_RAD_PER_PX:.012,SNAP_RAD:Math.PI/4,handlers:{canPose:()=>true,onHoldMove:()=>moved++}})({movementX:10,shiftKey:true});
+  assert.equal(held.spin,1.12);assert.equal(held.yaw,Math.PI/4);assert.equal(held.turned,true);assert.equal(moved,1);
+});
