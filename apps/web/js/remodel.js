@@ -678,6 +678,9 @@ export async function customer(pid) {
   const svg = document.getElementById("plan");
   let mode = "move", draft = [], dragging = null, version = -1, zoneSel = null, project, room, zones, pv;
   let homeInfo = null, onbShown = false, tourLater = null; // 우리 집 정보 (온보딩·보유 가전·설비 핀)
+  let finishDesignReady;
+  const designReady=new Promise(resolve=>{finishDesignReady=resolve;});
+  cleanup.push(()=>finishDesignReady(false));
   // 만드는 중 화면(.mk) 밑에서 먼저 그려 두는 동안에도 안내창은 열지 않는다
   const popupOpen = () => !!document.querySelector(".mk, .pf, .onb");
   // 도면을 붙였는데 아직 맞추기 창을 안 보여 준 집 (그 창이 먼저다)
@@ -1045,7 +1048,7 @@ export async function customer(pid) {
     }, start);
     syncUndo();
   };
-  const guardedRun=createApplianceEntry({prepare:async()=>{if(!project||!room||!homeInfo)await refresh();},getSelection:currentAppliances,choose:chooseDesignAppliances,enter:openSelectedRun,onError:e=>toast(e.message,true)});
+  const guardedRun=createApplianceEntry({prepare:async()=>await designReady&&studio.isConnected,getSelection:currentAppliances,choose:chooseDesignAppliances,enter:openSelectedRun,onError:e=>toast(e.message,true)});
   const openRun=(start={})=>{
     // 기존 제품을 감싸는 진입에서도 같은 모델의 선택 여부를 확인한다.
     if(start.anchor_app){const app=(realState||project.scene_state).placements.find(p=>p.placement_id===start.anchor_app);if(app?.sku)start={...start,rows:{...start.rows,base:(start.rows?.base||[]).map(m=>m.app?.id===start.anchor_app?{...m,app:{...m.app,sku:app.sku}}:m)}};}
@@ -4177,8 +4180,9 @@ export async function customer(pid) {
   };
   setHint();
   setLibTab(libTab);
-  try { await refresh(true); }
+  try { await refresh(true);finishDesignReady(!!project&&!!room&&studio.isConnected); }
   catch (e) {
+    finishDesignReady(false);
     // 지워졌거나 잘못된 주소: 기억해 둔 집도 지우고 새로 올리게 한다
     if (e.status === 404) {
       forgetHome(pid);

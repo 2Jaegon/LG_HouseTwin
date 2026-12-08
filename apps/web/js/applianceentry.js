@@ -58,7 +58,7 @@ export function createApplianceEntry({getSelection,choose,enter,prepare=null,onE
     let finish;
     const task=new Promise(resolve=>{finish=resolve;});pending=task;
     (async()=>{
-      if(prepare)await prepare();
+      if(prepare&&await prepare()===false)return false;
       const current=getSelection(),seeded=mergeApplianceSeeds(current.skus,applianceSeeds(start));
       if(!hasConfirmedAppliances(current)||JSON.stringify(seeded)!==JSON.stringify(current.skus)){
         const selected=await choose({...current,skus:seeded});
