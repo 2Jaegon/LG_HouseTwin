@@ -20,6 +20,11 @@ const safe=e=>String(e).replaceAll(token||'\0','[redacted]');
     const page=await context.newPage();
     const errors=[];page.on('pageerror',e=>errors.push(safe(e.message)));
     const get=async()=>{const r=await context.request.get(`${url.origin}/api/projects/p_001`,{headers:{'X-Share-Token':token}});assert(r.ok());return r.json();};
+    const fixtureRequest=async(suffix,method,data)=>{const r=await context.request.fetch(`${url.origin}/api/projects/p_001${suffix}`,{method,data,headers:{'X-Share-Token':token}});assert(r.ok(),`${method} ${suffix}`);return r.json();};
+    // 이 스크립트 전용 집만 초기화한다. 동일 테스트 반복 시 사용자 집은 접근할 수 없다.
+    for(const light of (await get()).scene_state.ceiling_lights||[])await fixtureRequest(`/ceiling-lights/${encodeURIComponent(light.light_id)}`,'DELETE');
+    await fixtureRequest('/ceiling','PUT',{base_mm:null});
+    await fixtureRequest(`/placements/${fixture.ids.table}`,'PATCH',{center_xz:[5,4],yaw_rad:Math.PI/2,snap:false,slot:false,check:'off'});
     const response=async(action,suffix,method='POST')=>{const pending=page.waitForResponse(r=>r.url().split('?')[0].endsWith(suffix)&&r.request().method()===method);await action();const r=await pending;assert(r.ok(),`${method} ${suffix}: ${await r.text()}`);return r.json();};
     const field=async(key,value)=>{const el=page.locator(`[data-light-field="${key}"]`);await el.fill(String(value));await el.dispatchEvent('change');};
     const clickFloor=async(xz)=>{const p=await page.evaluate(xz=>window.__lgbToScreen(xz),xz);assert(p&&p.every(Number.isFinite));await page.mouse.click(p[0],p[1]);};
@@ -54,6 +59,13 @@ const safe=e=>String(e).replaceAll(token||'\0','[redacted]');
     await page.waitForFunction(id=>Object.values(window.__lgbDoors(id).state).every(v=>v===0),fixture.ids.fridge);
     console.log('PASS 문·서랍 전체 열기/닫기 실제 컨트롤러');
     await page.locator('#dpDone').click();
+    const tableBefore=(await get()).scene_state.placements.find(p=>p.placement_id===fixture.ids.table);
+    const edge=await fixtureRequest(`/placements/${fixture.ids.table}`,'PATCH',{center_xz:[30,30],snap:false,slot:false,check:'off'});
+    assert.equal(edge.blocked.kind,'boundary');
+    const table=edge.placement,[w,,d]=table.size_m,[cx,cz]=table.center_xz,a=table.yaw_rad;
+    for(const x of [-w/2,w/2])for(const z of [-d/2,d/2]){const px=cx+x*Math.sin(a)+z*Math.cos(a),pz=cz-x*Math.cos(a)+z*Math.sin(a);assert(px>=-1e-5&&px<=8+1e-5&&pz>=-1e-5&&pz<=7+1e-5);}
+    await fixtureRequest(`/placements/${fixture.ids.table}`,'PATCH',{center_xz:tableBefore.center_xz,yaw_rad:tableBefore.yaw_rad,snap:false,slot:false,check:'off'});
+    console.log('PASS 검사 끔 요청도 가구 전체 외곽을 집 바닥 안으로 제한');
     await page.locator('#libTabs [data-tab="decor"]').click();
     await page.locator('[data-light-model="floor1"]').evaluate(el=>{el.closest('details').open=true;});
     await page.locator('[data-light-model="floor1"]').click();
