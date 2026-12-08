@@ -26,7 +26,7 @@ def package():
   m=R/c['model_path']
   for name in ['metadata/installation-layout.json','metadata/site-requirements.json','metadata/motion-safety.json','metadata/motion-verification.json','metadata/clearance-coverage.json','metadata/delivery-manifest.json','qa/installation-layout.json','qa/motion-self-collision.json','README.md']:add(m/name)
   for p in (m/'integration').glob('*.mjs'):add(p)
-  for item in read(m/'metadata/delivery-manifest.json')['final_files']:
+  for item in read(m/'metadata/delivery-manifest.json').get('final_files',[]):
    if '/v4/' in item['path'] or item['path'].endswith('-v4.glb'):add(m/item['path'])
   for name in ['metadata/motion-v4.json','metadata/parts-motion.json','metadata/inspection-contract.json','metadata/inspection-shapes.json','metadata/inspection-values.json','metadata/installation-policy.json']:
    if (m/name).is_file():add(m/name)
