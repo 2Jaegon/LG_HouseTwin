@@ -119,3 +119,21 @@ def test_distinct_island_geometry_survives_dedup_and_function_representatives():
     assert {(c["spec"]["island_shape"],c["spec"]["island_function"]) for c in chosen} == {
         (s,f) for s in ("rectangle","waterfall","l_return") for f in ("storage","sink","cooktop","mixed")}
     assert any(c["spec"]["island_variant"]=="generous" for c in chosen)
+
+
+def test_plan_budget_checks_every_shape_function_and_size_before_extra_walls():
+    from core.service_plans import PlanMixin, MAX_PLAN_ATTEMPTS
+    from core.island_shapes import variant_options
+    planner=PlanMixin()
+    polygon=[[0,0],[8,0],[8,7],[0,7]]
+    shapes=["rectangle","waterfall","l_return","peninsula"]
+    functions=["storage","sink","cooktop","mixed"]
+    base=[{"layout":"straight","walls":[{"wall_id":"w1","roles":["sink"]}]}]
+    got=planner._functional_specs(None,{},base,["w1","w2","w3","w4"],
+        {"fridges":[{"sku":"FRIDGE"}],"dishwasher":{"sku":"DW"},"cooktop":{"sku":"COOK"}},functions,0,
+        polygon=polygon,shapes=shapes,context={"kitchen":{"area_m2":56}},dining_mode="separate")
+    expected={(o["island_shape"],f,o["island_variant"]) for o in variant_options(polygon,shapes=shapes)
+              for f in (["storage"] if o["island_shape"]=="peninsula" else functions)}
+    actual={(s["island_shape"],s["island_function"],s["island_variant"]) for s in got if s.get("island_shape")}
+    assert actual==expected
+    assert len(got)<=MAX_PLAN_ATTEMPTS
