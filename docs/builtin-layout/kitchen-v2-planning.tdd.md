@@ -46,6 +46,10 @@ ECC `tdd-workflow`, `verification-loop`, `codebase-onboarding`, `git-workflow`�
 - 실제 8×7m/4벽/냉장고G646GBB031+식세기DUB61TBE HTTP는 **71.07초/128회/24후보**, rectangle/waterfall/l_return/peninsula와1500~4260mm 실제 외경을 반환했다. 선택 모델 누락은0이다. 128회 한도에 닿았으므로 추가 검토 가능성은 `search_limited`로 유지한다. 142.61초의 이전 측정은 전체pytest6워커 동시 부하라 개선율로 비교하지 않는다.
 - 문 스윙 left/right는 벽 start→end 기준 그대로, 모르면 양쪽의 보수적 여유 상자를 예약한다. 열린 출입구도 통행 여유를 예약한다. 프리스탠딩 공식 문 열림과 exact 식세기 공식 전면 요구를 반영하고 정보가 없으면 기존 프로젝트 기본 여유를 사용하며 적합을 확정하지 않는다.
 - 별도 식탁 예약이 있는 상태의 벽 한 면 재설계는 기존 예약을 보존하고, 새 가구/가전 사용 공간과 겹치면 명시적으로 거부한다. 식사 겸용을 골랐으면서 섬이 없는 안은 벽장 생성 전에 제외한다. joint-search는 동일한 `(식탁 예약 순서, 아일랜드 위치 순서)`를 보존하며 공통 설정·기하 검사를 재사용한다.
+- 리뷰 수정 후 주방·아일랜드·천장·세트·레이아웃·사진·가구·홈 정보·동선 관련 **54파일 /745 통과,2 기존 skip /301.02초**를 추가 실행했다. 최종 소스의 관련 경로가 통과했으며 전체4451개 실행과 중복해서 합산하지 않는다.
+- 실제 브라우저의 영역 우선→3인/84㎡/선택56㎡ 문맥→G646GBB031/DUB61TBE 각1대→24개 비교안→4260×1200mm 워터폴 싱크형 미리보기→적용을 확인했다. 식사 방식 선택 전후 스크롤1026px 유지, 후보 상세/아래쪽 비교 위치 유지, 설치 확인 필요와 공사 검토 표시, 식탁의 선/라벨만 있는2D·3D 표시, 저장 완료와 콘솔 오류0을 확인했다. 원본p002 화면은 변경하지 않은 격리된8012 프로젝트다.
+- 같은 후보를 서버로 다시 미리보기한 결과와 UI로 적용한 장면의 **23개 배치 전체 SKU·위치·yaw·크기·실제 가구 설정/마감 부재** 및 식사 예약이 동일하다(ID만 재번호화). 검증 기하 해시 `89a3c0b3bd2135376de07b650218e47618555146175015c7a524a1fe4b05ee47`. 실제 가전은각1대이며 별도 식탁·의자 배치는0개다.
+- 해당 적용 장면을 실제 Blender5.3/GPU로 PNG·GLB·blend로 생성했다. 저장blend에서 공통 가구/천장/상판/후면 부재 **365개**의 위치·yaw·local 외경, 워터폴 석재 끝2개, 프레임 진열장 LED/선반, 실제 천장 수납 선반을 수치 검증했다. 식탁 윤곽은 렌더에 포함하지 않는다. 별도의118부재 fixture는 숨김/노출 후드 형상도 확인했다. 이 렌더는 현장 시공/가전 설치 완료를 의미하지 않는다.
 
 ```powershell
 ..\LG_HouseTwin\.venv\Scripts\python.exe ..\run_kitchen_tests.py --repo . tests/unit/test_kitchen_planning_context.py tests/integration/test_kitchen_v2_planning.py tests/unit/test_kitchen_island_shapes.py tests/unit/test_kitchen_v2_cabinet_details.py -q -n0 --cov=core.kitchen_context --cov=core.kitchen_dining --cov-report=term-missing
