@@ -116,7 +116,10 @@ def test_our_home_has_no_gap_where_walls_meet(name):
     assert gaps == [], gaps
     slabs = slabs_of_boxes(boxes_for_room(home))
     assert [g for g in end_gaps(slabs) if g["gap_m"] > GAP_M] == []
-    assert corner_notches(slabs, GAP_M) == []
+    # 스캔 집 벽은 잰 그대로 둔다: w2가 w9 바깥 면에 19 mm 못 미치게 찍힌 모서리 한 곳은 스캔 그대로다
+    notches = corner_notches(slabs, GAP_M)
+    assert [n for n in notches if n["size_m"] > (0.02 if name == "house-scan" else 0)] == []
+    assert len(notches) <= (1 if name == "house-scan" else 0)
 
 
 def _home(name):
@@ -151,3 +154,32 @@ def test_merging_the_scan_keeps_every_plan_wall_length():
     merged = {w.wall_id[1:]: math.dist(w.start, w.end) for w in _home("house-merged").walls if w.wall_id.startswith("f")}
     assert set(merged) == set(plan)
     assert {i: round(abs(plan[i] - merged[i]), 4) for i in plan if abs(plan[i] - merged[i]) > 0.010} == {}
+
+
+def test_scanned_walls_that_butt_at_a_face_keep_their_measured_length():
+    # 우리 집 스캔 w2·w9·w10: 스캔은 벽 끝이 상대 벽 면에 닿게 잰다 (가운데 줄 끝이 만나지 않는다). w10은 2 cm 조각.
+    # 모서리 메우기가 w9를 양쪽으로 0.159 m씩 늘여 6.800 m 벽이 3D에서 7.118 m가 됐다
+    r = room(W("w2", (-5.6003, -1.172), (-5.5972, -6.7424), 0.16, 2.3133),
+             W("w9", (-5.5183, -6.6722), (1.2814, -6.7457), 0.1795, 2.3133),
+             W("w10", (1.3605, -6.6559), (1.3605, -6.6755), 0.16, 2.21))
+    boxes = {b["name"]: b for b in boxes_for_room(r) if b["kind"] == "wall"}
+    for w in r.walls:
+        assert boxes[w.wall_id]["size"][0] == pytest.approx(math.dist(w.start, w.end), abs=1e-6), w.wall_id
+
+
+def test_wall_is_not_stretched_past_a_short_wall_that_does_not_span_the_corner():
+    # 긴 벽 끝 옆에 2 cm 조각이 있다고 긴 벽을 그 조각 '바깥 면'까지 늘이지 않는다
+    r = room(W("w1", (0, 0), (4, 0)), W("w2", (4.08, 0.01), (4.08, -0.01), 0.16))
+    boxes = {b["name"]: b for b in boxes_for_room(r) if b["kind"] == "wall"}
+    assert boxes["w1"]["size"][0] == 4
+
+
+@pytest.mark.parametrize("name", ["house-plan", "house-merged", "house-scan"])
+def test_our_home_3d_walls_grow_only_by_the_corner_square(name):
+    # 3D 벽 상자는 room.json 벽보다 모서리마다 상대 벽 두께의 반까지만 길다. 스캔 집은 잰 길이 그대로
+    home = _home(name)
+    half = max((w.thickness_m or 0.1) for w in home.walls) / 2
+    boxes = {b["name"]: b["size"][0] for b in boxes_for_room(home) if b["kind"] == "wall"}
+    more = {w.wall_id: round(boxes[w.wall_id] - math.dist(w.start, w.end), 4) for w in home.walls}
+    limit = 0.0 if name == "house-scan" else 2 * half
+    assert {i: d for i, d in more.items() if d > limit + 0.006} == {}
