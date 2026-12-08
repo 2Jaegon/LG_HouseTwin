@@ -59,6 +59,7 @@ from .service_kitchen import KitchenMixin
 from .service_life import LifeMixin
 from .service_photoreal import PhotorealMixin
 from .service_runs import RunMixin
+from .service_walls import WallMixin
 from .store import Store
 
 KST = timezone(timedelta(hours=9))
@@ -173,7 +174,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 
 class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
-              AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin):
+              AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -848,12 +849,13 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         자리를 못 찾았거나 어림한 도면이면 3D는 스캔 그대로 두고, 못 찾았을 때만 길이가 비슷한 벽끼리 맞춘다.
         """
         from recommender.plandiff import reconcile
-        from recommender.planfit import calibrate_scan_objects, plan_structure, scan_beams
+        from recommender.planfit import calibrate_scan_objects, plan_structure, plan_transform, scan_beams
         from worker.orient import clear_side_walls, fix_wall_facing_fixtures
         from worker.outline import floor_outline
         from worker.plan_place import scan_faces
         from worker.plan_spaces import outside_walls
         from worker.tidy import tidy_openings
+        from worker.wall_edit import replay
 
         pid = p["project_id"]
         self._keep_base(pid)
@@ -892,7 +894,12 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             beams = scan_beams(scan.walls, scan.openings, fixed_up.walls, ceiling_m=heights[len(heights) // 2])
             room = room.model_copy(update={"walls": fixed_up.walls, "openings": fixed_up.openings, "beams": beams or None})
             diffs = fixed_up.diffs
+            gone = []
+            if fp.get("wall_edits"):  # 고객이 벽 확인에서 지우고 그린 벽은 다시 맞춰도 남는다
+                room, gone, _ = replay(room, fp["wall_edits"], plan_transform(faces.walls, place, dims)[0])
             self._remap_walls(p, wall_map)
+            if gone:
+                self._forget_walls(p, set(gone), room)
             fp = {**fp, "wall_map": {**(fp.get("wall_map") or {}), **wall_map}}  # 도면을 빼면 거꾸로 돌려놓는다
             by = "plan"
         else:  # 못 찾으면 3D는 스캔 그대로. 스캔한 곳의 길이는 스캔을 믿는다 (지예, 2026-12-03)
