@@ -1,0 +1,394 @@
+[
+  {
+    "sku": "F17NTPR",
+    "category": "washer",
+    "group": "LW-F17-650-780-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "F19WDWPR",
+    "category": "washer",
+    "group": "LW-F19-WhiteDoor-770-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "F21VDSKR",
+    "category": "washer",
+    "group": "LW-F21-Traditional-770-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "F24VDSPR",
+    "category": "washer",
+    "group": "LW-F24-Traditional-830-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "F24WDLPR",
+    "category": "washer",
+    "group": "LW-F24-Traditional-830-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "F24WDWPR",
+    "category": "washer",
+    "group": "LW-F24-Traditional-830-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "FG19VNR",
+    "category": "washer",
+    "group": "LW-FG19-21-770-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "FG19WNR",
+    "category": "washer",
+    "group": "LW-FG19-21-770-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "FG21GNR",
+    "category": "washer",
+    "group": "LW-FG19-21-770-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "FG21KNR",
+    "category": "washer",
+    "group": "LW-FG19-21-770-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "FG21VNR",
+    "category": "washer",
+    "group": "LW-FG19-21-770-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "FG24EN",
+    "category": "washer",
+    "group": "LW-FG24EN",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "FX23GNGR",
+    "category": "washer",
+    "group": "LW-FX25",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "FX23WNAR",
+    "category": "washer",
+    "group": "LW-FX25",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "FX25EAR",
+    "category": "washer",
+    "group": "LW-FX25",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "FX25GAR",
+    "category": "washer",
+    "group": "LW-FX25",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD20ENER",
+    "category": "dryer",
+    "group": "LD-RD20ENER-824",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD20GNGR",
+    "category": "dryer",
+    "group": "LD-RD20ENER-824",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD20KNR",
+    "category": "dryer",
+    "group": "LD-RD20ENER-824",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD20KNTR",
+    "category": "dryer",
+    "group": "LD-RD20ENER-824",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD20VNR",
+    "category": "dryer",
+    "group": "LD-RD20ENER-824",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD20WNR",
+    "category": "dryer",
+    "group": "LD-RD20ENER-824",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD20WSQR",
+    "category": "dryer",
+    "group": "LD-RD20-Steam-824-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD21ESER",
+    "category": "dryer",
+    "group": "LD-RD20-Steam-824-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD21GSGR",
+    "category": "dryer",
+    "group": "LD-RD20-Steam-824-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD25ASR",
+    "category": "dryer",
+    "group": "LD-RD25-Steam-824-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD25ESER",
+    "category": "dryer",
+    "group": "LD-RD25-Steam-824-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD25GSGR",
+    "category": "dryer",
+    "group": "LD-RD25-Steam-824-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD25IS",
+    "category": "dryer",
+    "group": "LD-RD25-Steam-824-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD25ISR",
+    "category": "dryer",
+    "group": "LD-RD25-Steam-824-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD25TSR",
+    "category": "dryer",
+    "group": "LD-RD25-Steam-824-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RD25VSR",
+    "category": "dryer",
+    "group": "LD-RD25-Steam-824-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RG20GN",
+    "category": "dryer",
+    "group": "LD-RG20GN-820",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RH10VTA",
+    "category": "dryer",
+    "group": "LD-RH10-600-660-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RH10WTA",
+    "category": "dryer",
+    "group": "LD-RH10-600-660-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "RH10WTW",
+    "category": "dryer",
+    "group": "LD-RH10-600-660-r6",
+    "rear_disk": true,
+    "sources": {}
+  },
+  {
+    "sku": "W2320WANR",
+    "category": "wash_tower",
+    "group": "LT-W-Classic-D20-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "W2321EEAM",
+    "category": "wash_tower",
+    "group": "LT-W-Classic-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "W2420EGZR",
+    "category": "wash_tower",
+    "group": "LT-W-Classic-D20-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "W2420WDR",
+    "category": "wash_tower",
+    "group": "LT-W-Classic-D20-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "W2421EEAMR",
+    "category": "wash_tower",
+    "group": "LT-W-Classic-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "W2421EGAMR",
+    "category": "wash_tower",
+    "group": "LT-W-Classic-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "W2421GEAMR",
+    "category": "wash_tower",
+    "group": "LT-W-Classic-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "W2421GGAMR",
+    "category": "wash_tower",
+    "group": "LT-W-Classic-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "W2421WAMR",
+    "category": "wash_tower",
+    "group": "LT-W-Classic-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "W2520WZNM",
+    "category": "wash_tower",
+    "group": "LT-W-Classic-D20-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "WA2323EGZNR",
+    "category": "wash_tower",
+    "group": "LT-WA-LCD-Recessed-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "WA2525EGP6R",
+    "category": "wash_tower",
+    "group": "LT-WA-LCD-Flush-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "WA2525TAP6R",
+    "category": "wash_tower",
+    "group": "LT-WA-LCD-Flush-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "WA2525TTP6R",
+    "category": "wash_tower",
+    "group": "LT-WA-LCD-Flush-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "WA2525UUP6R",
+    "category": "wash_tower",
+    "group": "LT-WA-LCD-Flush-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "WA2525YMP6R",
+    "category": "wash_tower",
+    "group": "LT-WA-LCD-Flush-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "WL2521EGNR",
+    "category": "wash_tower",
+    "group": "LT-WL-LCD-Recessed-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "WL2521EGZUR",
+    "category": "wash_tower",
+    "group": "LT-WL-LCD-Recessed-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "WL2521WDUR",
+    "category": "wash_tower",
+    "group": "LT-WL-LCD-Recessed-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  },
+  {
+    "sku": "WL2522EGZUR",
+    "category": "wash_tower",
+    "group": "LT-WL-LCD-Recessed-830-r6",
+    "rear_disk": false,
+    "sources": {}
+  }
+]
