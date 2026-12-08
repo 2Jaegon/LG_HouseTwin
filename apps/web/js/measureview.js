@@ -7,7 +7,7 @@ import { viewTurnDeg } from "./planmath.js";
 import { wallLength, wallNames, wallTitle } from "./wallnames.js";
 
 const SIDE_KO = { top: "위", bottom: "아래", left: "왼쪽", right: "오른쪽" };
-const START_KO = { x: "왼쪽 바깥선에서", y: "맨 위 치수선 시작에서" };
+const START_KO = { x: "도면 왼쪽 끝", y: "도면 맨 위" }; // 시작 벽을 모를 때
 const mm = (v) => Math.round(v).toLocaleString("ko-KR");
 const signed = (v) => (v > 0 ? `+${mm(v)}` : v < 0 ? `−${mm(-v)}` : "0");
 const nameOf = (names, id) => names[id]?.name ?? "벽 없음";
@@ -27,7 +27,11 @@ export const endText = (s, names) => (s.kind === "free" || !names[s.wall_id] ? "
 /** '도면과 비교' 칸의 내용. 구간 줄(data-row)과 서로 다른 숫자(data-conflict)를 누르면 평면도에 그 구간을 긋는다 */
 export function compareHtml(out, names, house = null) {
   if (!out.available) return `<p class="mv-empty">${esc(out.reason)}</p>`;
-  const conflicts = out.conflicts.map((c, i) => `<button type="button" class="mv-note warn" data-conflict="${i}">${START_KO[c.axis]} ${esc(lineName(names, c, house))}까지: ${SIDE_KO[c.a.side]} 치수줄 ${mm(c.a.mm)}, ${SIDE_KO[c.b.side]} 치수줄 ${mm(c.b.mm)}. 도면 숫자가 서로 달라서 집은 ${mm(c.built_mm)}에 맞췄어요 (벽 길이가 아니라 그 벽이 선 자리예요)</button>`).join("");
+  const from = (id, axis) => names[id]?.name ?? START_KO[axis];
+  const conflicts = out.conflicts.map((c, i) => { const f = esc(from(c.from_wall, c.axis));
+    return `<button type="button" class="mv-note warn" data-conflict="${i}">${esc(lineName(names, c, house))} 자리: ${f}에서 ${SIDE_KO[c.a.side]} 치수줄로는 ${mm(c.a.mm)}, ${SIDE_KO[c.b.side]} 치수줄로는 ${mm(c.b.mm)}이에요. 벽 길이가 아니라 ${f}에서 그 줄까지 거리예요. 두 숫자가 달라서 집은 ${mm(c.built_mm)}에 맞췄어요</button>`; }).join("");
+  const firstWall = {}; // 치수줄마다 처음 벽: 누적 거리를 어디부터 더했는지 적는다
+  for (const r of out.rows) if (r.index === 0) firstWall[`${r.side}:${r.row}`] = r.from_wall;
   const gone = out.rows.some((r) => r.status === "no_wall") ? ["'벽 없음'은 만든 집에 그 자리 벽이 없는 곳이에요. 계단·엘리베이터처럼 집에 넣지 않은 자리일 수 있어요"] : [];
   const notes = [...out.notes, ...gone].map((n) => `<p class="mv-note">${esc(n)}</p>`).join("");
   const groups = ["top", "bottom", "left", "right"].map((side) => {
@@ -37,7 +41,7 @@ export function compareHtml(out, names, house = null) {
       const bad = r.status !== "ok", state = r.status === "ok" ? "OK" : r.status === "no_wall" ? "벽 없음 · 확인 필요" : "확인 필요";
       return `<tr data-row="${i}"${bad ? ' class="bad"' : ""}>
         <td><button type="button" class="mv-span">${r.total ? "<b>전체</b> " : ""}${esc(nameOf(names, r.from_wall))} → ${esc(nameOf(names, r.to_wall))}</button>
-          ${r.total || !r.index ? "" : `<small>${START_KO[side === "top" || side === "bottom" ? "x" : "y"]} ${mm(r.sum_mm)}</small>`}</td>
+          ${r.total || !r.index ? "" : `<small>${esc(from(firstWall[`${side}:${r.row}`], side === "top" || side === "bottom" ? "x" : "y"))}부터 더하면 ${mm(r.sum_mm)}</small>`}</td>
         <td class="n">${mm(r.drawing_mm)}</td><td class="n">${r.built_mm == null ? "—" : mm(r.built_mm)}</td>
         <td class="n">${r.diff_mm == null ? "—" : signed(r.diff_mm)}<small class="mv-state">${state}</small></td></tr>`;
     }).join("")}</tbody>`;
