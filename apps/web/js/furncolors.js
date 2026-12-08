@@ -105,10 +105,10 @@ export const COUNTER_MAX_M = 1.0;
 const TOUCH_GAP_M = 0.08;
 // 한 줄로 짜 넣는 수납만 같이 칠한다. 의자·탁자·소파는 붙어 있어도 하나씩 쓰는 가구라 고른 것만 바꾼다
 const RUN_LOOKS = new Set(["basecab", "storage", "tallcab", "wardrobe", "sink"]);
-export function runOf(objects, id) {
+export function runOf(objects, id, ceilingM = 0) {
   const first = objects.find((o) => o.object_id === id);
   if (!first) return [];
-  const look = (o) => lookOf(o.category, o.bbox_m.h);
+  const look = (o) => lookOfObject(o, ceilingM);
   if (!RUN_LOOKS.has(look(first))) return [first.object_id];
   const touch = (a, b) => Math.hypot(a.position[0] - b.position[0], a.position[2] - b.position[2])
     <= (Math.max(a.bbox_m.w, a.bbox_m.d) + Math.max(b.bbox_m.w, b.bbox_m.d)) / 2 + TOUCH_GAP_M;
@@ -119,4 +119,17 @@ export function runOf(objects, id) {
   return run.map((o) => o.object_id);
 }
 
-export const lookOf = (category, heightM) => (category === "storage" && heightM <= COUNTER_MAX_M ? "basecab" : category);
+/** at = { base: 바닥에서 밑면(m), ceiling: 천장 높이(m, 모르면 0), width: 폭(m) }.
+ *  벽에 걸린 장(밑면이 허리 높이 위)과 천장까지 닿는 장은 가운데 칸이 없는 민문 장이다: 좁으면 한 칸(tallcab), 넓으면 문 두 짝(wardrobe) */
+const FULL_GAP_M = 0.1, ONE_DOOR_MAX_M = 0.8;
+export function lookOf(category, heightM, at = {}) {
+  if (category !== "storage") return category;
+  const base = at.base || 0, flat = (at.width || 0) > ONE_DOOR_MAX_M ? "wardrobe" : "tallcab";
+  if (base >= COUNTER_MAX_M) return flat;
+  if (heightM <= COUNTER_MAX_M) return "basecab";
+  return at.ceiling && base + heightM >= at.ceiling - FULL_GAP_M ? flat : "storage";
+}
+/** 스캔 가구 하나가 그려지는 모델 이름. ceilingM = 천장 높이 (ceilingOf) */
+export const lookOfObject = (o, ceilingM = 0) => lookOf(o.category, o.bbox_m.h, { base: o.position[1] - o.bbox_m.h / 2, ceiling: ceilingM, width: o.bbox_m.w });
+/** 천장 높이: 가장 높은 벽 (스캔 집은 천장까지 선 벽이 모두 이 높이다) */
+export const ceilingOf = (room) => Math.max(0, ...(room?.walls || []).map((w) => w.measured?.height_m || w.scanned?.height_m || 0));

@@ -16,7 +16,7 @@ import { APP_CATS } from "./planflow.js";
 import { gapNotes } from "./gapnote.js";
 import { energyBadge } from "./energy.js";
 import { materialLabel } from "./surface.js";
-import { buildWorld } from "./walk.js";
+import { buildWorld, flipHang, hangOf } from "./walk.js";
 import { tourStops, findPath, lookYaw, nearestStop, nearFree } from "./stops.js";
 import { planView, placedSvg } from "./plan.js";
 import { diningHintSvg } from "./dininghint3d.js";
@@ -29,6 +29,7 @@ import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySide
 import { MADE } from "./sceneready.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { openMeasureView } from "./measureview.js";
+import { openWallCheck } from "./wallcheck.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
@@ -42,7 +43,7 @@ import { bodiesFrom, body as colBody, moveThrough, wallLines } from "./collide.j
 import { slotPose, DOOR_BACK_M } from "./slot.js";
 import { stretchTo, handlesFor } from "./stretch.js";
 import { hangAtRay, hangNear, defaultBase, clampBase } from "./wallmount.js";
-import { partsOf, partOfMaterial, partColours, lookOf, runOf } from "./furncolors.js";
+import { partsOf, partOfMaterial, partColours, lookOfObject, ceilingOf, runOf } from "./furncolors.js";
 import { straighten, snapStart } from "./wallsnap.js";
 import { comboPopHtml, comboCardsHtml, bindComboCards, mountComboPop } from "./combos.js";
 import { fetchProjectBenefits, benefitsBarHtml, compactBenefitHtml, orderBenefitsHtml } from "./benefits.js";
@@ -143,6 +144,7 @@ export async function customer(pid) {
           <button class="furn-btn live-btn" id="liveBtn" aria-pressed="false" title="실제로 살아 보듯 둘러보고, 볕·와이파이·동선을 봐요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>살아 보기</button>
           <button class="furn-btn" id="extraBtn" aria-expanded="false" aria-controls="extraPop" title="도면을 올리거나 줄자로 잰 벽 길이를 넣어요">도면·실측</button>
           <button class="furn-btn" id="rulerBtn" title="평면도에서 두 점·벽 길이를 재고 도면 치수와 비교해요">치수 재기</button>
+          <button class="furn-btn" id="wallFixBtn" title="도면 위에서 벽을 지우거나 그리고, 문·창을 넣고 빼요" hidden>벽 고치기</button>
           <button class="furn-btn" id="pinBtn" title="도면에 콘센트·급수·배수와 지금 쓰는 가전 자리를 표시해요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>설비·기존 가전</button>
           <button class="furn-btn" id="homeBtn" title="가구 인원·가진 가전·공간별 공사 계획을 다시 고쳐요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-5h6v5"/></svg>우리 집 정보</button>
           <span class="spacer"></span>
@@ -1741,6 +1743,11 @@ export async function customer(pid) {
       await put(`/api/projects/${pid}/openings/${step.id}/size`, step.body);
       return op && { kind: "opSize", id: step.id, body: { width_m: op.width_m, height_m: op.height_m } };
     }
+    if (step.kind === "opHang") {
+      const op = room.openings.find((q) => q.opening_id === step.id), had = op && hangOf(room, op);
+      await put(`/api/projects/${pid}/openings/${step.id}/hang`, step.body);
+      return had && { kind: "opHang", id: step.id, body: had };
+    }
     if (step.kind === "furnClear") { // 모두 치우기 되돌리기: 치운 그대로(번호·색·그룹) 다시 놓는다
       const ok = await post(`/api/projects/${pid}/furniture/restore`, { token: step.token }).then(() => true, () => false);
       return ok ? { kind: "furnReclear" } : null;
@@ -2377,6 +2384,11 @@ export async function customer(pid) {
   document.getElementById("measureGo").onclick = () => setMeasuring(true);
   measureBtn.onclick = () => setMeasuring(!measuring);
   document.getElementById("rulerBtn").onclick = guard(() => openMeasureView(pid, () => refresh(true)));
+  document.getElementById("wallFixBtn").onclick = guard(async () => {
+    const got = await openWallCheck({ pid, again: true });
+    if (got === "skip") toast("도면으로 만든 벽만 여기서 고칠 수 있어요. 스캔한 벽은 3D에서 숨길 수 있어요", true);
+    if (got === "saved") { await refresh(true); toast("고친 벽·문·창으로 3D를 다시 그렸어요"); }
+  });
   document.getElementById("planFitBtn").onclick = guard(() => openPlanFit(pid, () => refresh(true)));
   document.getElementById("measureClear").onclick = guard(async () => {
     const wid = measuring?.wall;
@@ -2590,11 +2602,21 @@ export async function customer(pid) {
     remember({ kind: "opSize", id: op.opening_id, body: before });
     await refresh(true);
   });
+  // 여닫이문 여는 쪽 뒤집기: 지금 그려진 모양(정하지 않았으면 집 가운데 쪽으로 열린 모양)에서 안팎이나 경첩 끝만 바꾼다
+  const turnDoor = guard(async (op, what) => {
+    const before = hangOf(room, op);
+    if (!before) return;
+    await put(`/api/projects/${pid}/openings/${op.opening_id}/hang`, flipHang(before, what));
+    remember({ kind: "opHang", id: op.opening_id, body: before });
+    await refresh(true);
+  });
   const opBar = (op) => {
     const cur = { w: Math.round(op.width_m * 1000), h: Math.round(op.height_m * 1000) }, names = { w: "폭", h: "높이" };
+    const swings = op.type === "door" && op.operation !== "sliding";
     actBar.classList.add("sizing");
     actBar.innerHTML = `<div class="sz-row"><span class="act-tag">${op.type === "window" ? "창" : "문"}</span>${["w", "h"].map((k) => `<label class="sz-f">${names[k]}<input type="number" inputmode="numeric" data-dim="${k}" min="${OP_MIN[k]}" max="${OP_MAX[k]}" step="10" value="${cur[k]}" aria-label="${names[k]} (mm)"></label>`).join("")}
-        <span class="sz-unit">mm</span><button class="primary small" id="szDone">완료</button></div>`;
+        <span class="sz-unit">mm</span><button class="primary small" id="szDone">완료</button></div>${swings ? `<div class="sz-presets"><button class="chip" data-flip="swing">안팎 바꾸기</button>${op.hinge === "both" ? "" : `<button class="chip" data-flip="hinge">경첩 바꾸기</button>`}</div>` : ""}`;
+    actBar.querySelectorAll("[data-flip]").forEach((b) => (b.onclick = () => turnDoor(op, b.dataset.flip)));
     actBar.querySelectorAll("[data-dim]").forEach((inp) => {
       inp.onchange = () => {
         const k = inp.dataset.dim, n = Math.round(+inp.value);
@@ -2610,7 +2632,7 @@ export async function customer(pid) {
   // 색 고르기: 3D 메뉴가 색 점 줄로 바뀐다. 누르면 바로 입혀진다 (놓은 가구도, 스캔한 가구도)
   let colouring = null;
   let dooring = null; // 문 열어 보기 막대를 띄운 배치 id (3D 위 메뉴의 '문 열기')
-  const paintOf = (x, o) => (x ? x.sku.slice(x.sku.indexOf(":") + 1) : o ? lookOf(o.category, o.bbox_m.h) : null);
+  const paintOf = (x, o) => (x ? x.sku.slice(x.sku.indexOf(":") + 1) : o ? lookOfObject(o, ceilingOf(room)) : null);
   // 설치한 LG 가전의 색: 그 모델에 실제로 있는 색만 (같은 사양에서 색만 다른 모델로 바꾼다)
   const lgColours = (x) => {
     const f = x && !isDecor(x.sku) && familyOf(x.sku);
@@ -2649,7 +2671,7 @@ export async function customer(pid) {
         const vs = familyOf(x.sku).variants, was = vs.find((v) => v.sku === x.sku)?.price_krw, now = vs.find((v) => v.sku === to.sku)?.price_krw;
         if (typeof now === "number" && now !== was) toast(`${to.name}은 ${now.toLocaleString("ko-KR")}원이에요`); // 색에 따라 값이 다르면 알려 준다
       } else if (x) await api(`/api/projects/${pid}/placements/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(part.field ? { [part.field]: hex || "" } : { hex: hex || "", ...which }) });
-      else for (const oid of runOf(room.objects, o.object_id)) await put(`/api/projects/${pid}/objects/${oid}/color`, { hex: hex || null, ...which }); // 붙어 있는 한 줄은 같이
+      else for (const oid of runOf(room.objects, o.object_id, ceilingOf(room))) await put(`/api/projects/${pid}/objects/${oid}/color`, { hex: hex || null, ...which }); // 붙어 있는 한 줄은 같이
       await refresh(true);
     });
     actBar.querySelectorAll("[data-part]").forEach((b) => (b.onclick = () => { colourPart = b.dataset.part; renderAct(); }));
@@ -4136,6 +4158,9 @@ export async function customer(pid) {
     checkAddons();
     floorplanBox(document.getElementById("fpBox"), pid, project, () => refresh(true));
     document.getElementById("planFitBtn").hidden = !project.floorplan?.place;
+    // 벽이 도면에서 온 집만 (서버 wall_check의 needed와 같은 조건)
+    document.getElementById("wallFixBtn").hidden = !(project.scan?.source === "floorplan_image"
+      || (project.floorplan?.applied?.by === "plan" && project.floorplan?.place?.found));
     // 도면을 처음 붙인 집: 스캔 평면을 도면 위에 놓는 화면을 한 번 바로 연다 (찾은 자리 확인, 못 찾았으면 직접 놓기)
     if (needFit && !popupOpen()) { // 우리 집 질문이 떠 있으면 그 창이 닫힌 뒤 다시 읽을 때 연다
       saveUiState(pid, { planFitAsked: fpAt });

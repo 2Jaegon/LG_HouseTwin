@@ -198,6 +198,7 @@
 /* 3D 위 도구 줄 */
 .stage .toolbar { gap: 6px; padding: 10px 12px; }
 .stage .toolbar .furn-btn { margin-left: 0; }
+.stage .toolbar .furn-btn[hidden] { display: none; } /* 벽 고치기: 도면으로 만든 벽이 있는 집에만 */
 .icon-row { display: flex; gap: 4px; }
 .icon-btn { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); }
 .icon-btn:hover:not(:disabled) { border-color: var(--ink); }

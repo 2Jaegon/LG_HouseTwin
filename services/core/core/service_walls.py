@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import math
 
-from worker.wall_edit import edit_walls, log_edit
+from worker.tidy import NoRoom
+from worker.wall_edit import edit_openings, edit_walls, log_edit, log_hang, opening_span
 
 MIN_NEW_WALL_M = 0.2
 OUTSIDE_M = 3.0  # 새 벽 끝은 지금 집 테두리에서 이만큼 안
@@ -44,7 +45,7 @@ class WallMixin:
             "turn_deg": (p["floorplan"]["place"]["rot_deg"] % 360) if scanned else 0,
             "walls": [{"id": w.wall_id, "start": list(w.start), "end": list(w.end), "thickness_m": w.thickness_m or 0.1,
                        "height_m": w.scanned.height_m} for w in room.walls],
-            "openings": [{"type": o.type, "wall_id": o.wall_id, "offset_m": o.offset_m, "width_m": o.width_m}
+            "openings": [{"id": o.opening_id, "type": o.type, "wall_id": o.wall_id, "offset_m": o.offset_m, "width_m": o.width_m}
                          for o in room.openings],
             "labels": [{"text": x.text, "at": list(x.at)} for x in room.labels],
             "image": self._underlay(p, room, frame),
@@ -63,8 +64,9 @@ class WallMixin:
         o, x, y = at(0, 0), at(1, 0), at(0, 1)
         return {"w": img["w"], "h": img["h"], "matrix": [x[0] - o[0], x[1] - o[1], y[0] - o[0], y[1] - o[1], o[0], o[1]]}
 
-    def edit_walls(self, pid: str, remove: list[str], add: list[tuple]) -> dict:
-        """벽 확인 결과를 한 번에 저장한다. add: [(시작, 끝)] 집 좌표 m. 두께·높이는 옆 벽을 따른다."""
+    def edit_walls(self, pid: str, remove: list[str], add: list[tuple], put: list[tuple] = (), take: list[str] = ()) -> dict:
+        """벽 확인 결과를 한 번에 저장한다. add: [(시작, 끝)] 집 좌표 m. 두께·높이는 옆 벽을 따른다.
+        put: 넣을 문·창 [(벽 id 또는 add 안의 번호, "door" | "window", 벽 start에서 m, 폭 m)]. take: 뺄 문·창 id."""
         from .service import Invalid, NotFound
 
         room = self._load_room(pid)
@@ -88,21 +90,65 @@ class WallMixin:
                 raise Invalid(f"새 벽은 {MIN_NEW_WALL_M * 100:.0f} cm보다 길어야 해요")
         if len(have) - len(remove) + len(add) < MIN_WALLS:
             raise Invalid("벽을 이만큼 지우면 집이 남지 않아요")
-        if not remove and not add:
-            return {"project_id": pid, "removed": [], "added": [], "version": p["version"]}
+        take = list(dict.fromkeys(take))
+        ops = {o.opening_id for o in room.openings}
+        missing = [o for o in take if o not in ops]
+        if missing:
+            raise NotFound(f"문·창 없음: {', '.join(missing)}")
+        for ref, *_ in put:
+            if isinstance(ref, int) and not 0 <= ref < len(add) or isinstance(ref, str) and (ref not in have or ref in remove):
+                raise Invalid("문·창은 남아 있는 벽에 넣어 주세요")
+        if not remove and not add and not put and not take:
+            return {"project_id": pid, "removed": [], "added": [], "openings_added": [], "version": p["version"]}
 
+        before = {o.opening_id: o for o in room.openings}
+        take = [o for o in take if before[o].wall_id not in remove]  # 지운 벽의 문·창은 벽과 같이 없어진다
         fixed, added = edit_walls(room, set(remove), add, unseen=p["scan"].get("source") != "floorplan_image")
+        try:
+            fixed, put_ids = edit_openings(fixed, [(added[r] if isinstance(r, int) else r, kind, off, wid) for r, kind, off, wid in put],
+                                           set(take))
+        except NoRoom:
+            raise Invalid("그 벽에는 문·창이 들어갈 자리가 모자라요. 더 긴 벽이나 빈 곳에 넣어 주세요")
         if p.get("floorplan"):
             back = self._inverse(frame)
             seg = lambda w: (back(w.start), back(w.end))  # noqa: E731
-            p["floorplan"]["wall_edits"] = log_edit(p["floorplan"].get("wall_edits"),
-                                                    [seg(room.wall(w)) for w in remove], [seg(fixed.wall(w)) for w in added])
+            span = lambda r, o: tuple(back(q) for q in opening_span(r, o))  # noqa: E731
+            after = {o.opening_id: o for o in fixed.openings}
+            p["floorplan"]["wall_edits"] = log_edit(
+                p["floorplan"].get("wall_edits"), [seg(room.wall(w)) for w in remove], [seg(fixed.wall(w)) for w in added],
+                put=[(*span(fixed, after[o]), after[o].type) for o in put_ids],
+                take=[span(room, before[o]) for o in take])
         self._forget_walls(p, set(remove), fixed)
         self._save_room(pid, fixed)
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
         self._rebuild(pid)
-        return {"project_id": pid, "removed": remove, "added": added, "version": self.get_project(pid)["version"]}
+        return {"project_id": pid, "removed": remove, "added": added, "openings_added": put_ids,
+                "version": self.get_project(pid)["version"]}
+
+    def set_opening_hang(self, pid: str, opening_id: str, hinge: str, swing: str) -> dict:
+        """문 여는 쪽을 정한다: 경첩(벽 start 쪽·end 쪽·양쪽)과 열리는 쪽(벽 start→end 방향의 왼쪽·오른쪽).
+        스캔 + 도면 집은 도면 좌표로 적어 두었다가 도면을 다시 맞출 때 다시 단다."""
+        from .service import Invalid, NotFound
+
+        room = self._load_room(pid)
+        p = self.get_project(pid)
+        op = next((o for o in room.openings if o.opening_id == opening_id), None)
+        if op is None:
+            raise NotFound(f"문·창 없음: {opening_id}")
+        if op.type != "door" or op.operation != "swing":
+            raise Invalid("여닫이문만 여는 쪽을 바꿀 수 있어요")
+        fixed = room.model_copy(update={"openings": [o.model_copy(update={"hinge": hinge, "swing": swing}) if o is op else o
+                                                    for o in room.openings]})
+        frame = self._drawing_frame(pid, p)
+        if p.get("floorplan") and frame is not None:
+            back = self._inverse(frame)
+            span = tuple(back(q) for q in opening_span(fixed, op))
+            p["floorplan"]["wall_edits"] = log_hang(p["floorplan"].get("wall_edits"), span, hinge, swing)
+        self._save_room(pid, fixed)
+        self._rejudge_all(self.get_room(pid), p)
+        self._save_project(p)
+        return self._rebuild(pid)
 
     @staticmethod
     def _inverse(frame):
