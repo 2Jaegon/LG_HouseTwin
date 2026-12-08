@@ -1283,10 +1283,12 @@ export function makeViewer(el, handlers = {}) {
     const g = ringDrag, now = pointerAngle(g.item.xz, p);
     // 커서가 뒤쪽(±180°)을 넘어가도 이어지게 잡은 각도를 따라 옮긴다
     const a = snapTurn(turnTo({ rot: g.rot, grab: g.grab }, g.grab + wrap(now - g.grab)), { fine: e.shiftKey, free: e.altKey });
+    const yaw = wrap(g.item.kind === "placement" ? Math.PI / 2 - a : -a);
+    if (handlers.canPose?.({ ...g.item, yaw }) === false) return;
     if (Math.abs(wrap(now - g.grab)) > Math.PI * 0.9) { g.rot = g.a; g.grab = now; } // 반 바퀴 넘게 돌리면 기준을 다시 잡는다
     g.a = a;
     g.moved = g.moved || Math.abs(wrap(a - rotY(g.item.kind, g.item.yaw))) > 1e-4;
-    g.yaw = wrap(g.item.kind === "placement" ? Math.PI / 2 - a : -a);
+    g.yaw = yaw;
     for (const n of g.nodes) n.rotation.y = a;
     rotRing.getObjectByName("arm").rotation.y = a;
     const r = el.getBoundingClientRect();
@@ -2131,7 +2133,14 @@ export function makeViewer(el, handlers = {}) {
     /** E를 누르고 있는지 (잡은 물건을 마우스로 돌리는 중) */
     spinKey(on) { rotKey = !!on && !!held; },
     moveHeld(dx, dz) { if (held && held.surface !== "wall") { held.xz = blockHeld([held.xz[0] + dx, held.xz[1] + dz]); handlers.onHoldMove?.(held, held.xz); } },
-    rotateHeld(dyaw) { if (held && held.surface !== "wall" && !held.group) { held.yaw += dyaw; held.turned = true; held.freeYaw = undefined; handlers.onHoldMove?.(held, held.xz); } }, // 직접 돌렸으면 벽이 다시 돌려놓지 않는다
+    rotateHeld(dyaw) {
+      if (held && held.surface !== "wall" && !held.group) {
+        const yaw = held.yaw + dyaw;
+        if (handlers.canPose?.({ ...held, yaw }) === false) return;
+        held.yaw = yaw; held.turned = true; held.freeYaw = undefined;
+        handlers.onHoldMove?.(held, held.xz);
+      }
+    }, // 직접 돌렸으면 벽이 다시 돌려놓지 않는다
     /** 내려놓기: 마지막 자리를 돌려준다 (저장은 부르는 쪽이) */
     dropHold() {
       if (!held) return null;
