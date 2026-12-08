@@ -25,6 +25,12 @@ let uidSeq = 0;
 const uid = () => `m${++uidSeq}`;
 
 /** 정면도 왼쪽 끝 기준 s(mm) ↔ 세계 좌표. 서버 runs.wall_axes와 같은 규칙 */
+// 고른 장 지우기: asmMod가 st.sel로 지울 장을 찾으므로 보낸 다음에 선택을 푼다
+export function deleteSelectedCab(st, asmMod, mode) {
+  asmMod("delete", { mode });
+  st.sel = null;
+}
+
 export function wallAxes(w, center) {
   const dx = w.end[0] - w.start[0], dz = w.end[1] - w.start[1], L = Math.hypot(dx, dz) || 1e-9;
   const u = [dx / L, dz / L];
@@ -1000,7 +1006,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelectorAll("[data-swap]").forEach((s) => s.addEventListener("change", (e) => { if (e.target.value) swapPreview(s.dataset.swap, e.target.value); }));
     $("#reAsmWOk")?.addEventListener("click", () => { const v = Number($("#reAsmW").value); if (v) asmMod("resize", { w: v }); });
     $("#reAsmKind")?.addEventListener("change", (e) => { if (e.target.value) asmMod("replace", { preset: e.target.value }); });
-    mount.querySelectorAll("[data-asm-del]").forEach((b) => b.addEventListener("click", () => { st.sel = null; asmMod("delete", { mode: b.dataset.asmDel }); }));
+    mount.querySelectorAll("[data-asm-del]").forEach((b) => b.addEventListener("click", () => deleteSelectedCab(st, asmMod, b.dataset.asmDel)));
     $("#reAsmLock")?.addEventListener("click", () => { const ar = asmRun(), q = st.sel?.type === "mod" && find(st.sel.uid); const c = ar && q && ar.cabinets.find((x) => x.placement_id === q.m._pid); if (c) asmMod(c.locked ? "unlock" : "lock"); });
     mount.querySelectorAll("[data-asm-fin]").forEach((b) => b.addEventListener("click", () => asmPost("finish", { [b.dataset.asmFin]: b.dataset.fin }, "설계안 전체 색을 바꿨어요")));
     wirePalettePicker(mount, { apply: (id) => asmPost("palette", { palette_id: id }, "마감 조합을 바꿨어요") });

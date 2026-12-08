@@ -9,7 +9,7 @@ import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
 import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { mountHomeCombos } from "./homecombos.js";
-import { storedReferenceSelection } from "./referencegallery.js";
+import { homeReferenceContext } from "./referencegallery.js";
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
@@ -1073,9 +1073,7 @@ export async function customer(pid) {
   const homeCtx = {
     api, pid, toast, nameOf: (sku) => nameOf(sku), priceOf: (sku) => prodOf(sku)?.price_krw ?? null,
     referenceContext: () => {
-      const active=runEd?.planningRequest?.();
-      if (active) return active;
-      return storedReferenceSelection(project.scene_state.kitchen_assembly,{skus:plannedForFlow().skus});
+      return homeReferenceContext({active: runEd?.planningRequest?.(), scene: project.scene_state, homeReal, plannedSkus: plannedForFlow().skus});
     },
     skus: () => chosenSkus ?? plannedForFlow().skus,
     benefitOf: (sku) => prodOf(sku)?.benefit ?? null, get benefitMeta() { return benefitMeta; },

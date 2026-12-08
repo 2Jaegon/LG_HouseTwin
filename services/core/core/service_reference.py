@@ -19,8 +19,8 @@ OVEN_CATS = ("oven",)
 
 class ReferenceMixin:
     def references(self) -> dict:
-        """기본 제공 레퍼런스 목록. 대표(featured)가 맨 앞, 나머지는 id 순."""
-        refs = sorted(style_ref.builtin(), key=lambda r: (r.featured is None, r.featured or 0, r.referenceId))
+        """기본 제공 레퍼런스 목록. 대표(featured)가 맨 앞, 그다음 이미지 있는 것, 없는 것 (각각 id 순). 웹 갤러리는 이 순서 그대로."""
+        refs = sorted(style_ref.builtin(), key=lambda r: (r.featured is None, r.featured or 0, not r.analyzed_by.get("image"), r.referenceId))
         return {"references": [{**style_ref.describe(r), "layout": r.layoutPreferences.primary,
                                 "layout_ko": style_ref.LAYOUT_KO.get(r.layoutPreferences.primary, "모름"),
                                 "colors": r.colorPalette, "source": r.analyzed_by.get("source"),

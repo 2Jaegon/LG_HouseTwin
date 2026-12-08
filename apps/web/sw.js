@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v201"; // 주방 레퍼런스 대표 표시·마감 조합 고르기
+const VERSION = "lgb-shell-v203"; // 맞춤장 지우기 버튼이 아무것도 안 지우던 문제
 const SHELL = [
   "./js/visit.js",
   "./js/panelstate.js", "./js/kitchenrecommendations.js", "./js/dininghint3d.js",

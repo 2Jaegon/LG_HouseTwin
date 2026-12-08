@@ -95,3 +95,14 @@ def test_preset_report_counts_appliances_by_category():
 def test_preset_report_is_empty_without_rules():
     r = style_ref.validate({"referenceId": "x", "title": "t"})
     assert style_ref.preset_report(r, [], category_of=lambda s: None) is None
+
+
+def test_reference_list_order_featured_then_with_image_then_without(tmp_path):
+    """갤러리는 서버 순서를 그대로 쓴다: 대표 → 이미지 있는 것 → 이미지 없는 것 (사진 준비 중 카드가 대표 바로 뒤에 오지 않게)."""
+    from core.service import Service
+    refs = Service(storage=tmp_path / "st").references()["references"]
+    featured = [r for r in refs if r["featured"]]
+    assert [r["id"] for r in refs[:len(featured)]] == [r["id"] for r in sorted(featured, key=lambda r: r["featured"])]
+    rest = refs[len(featured):]
+    has = [bool(r["image"]) for r in rest]
+    assert has == sorted(has, reverse=True), [r["id"] for r in rest]

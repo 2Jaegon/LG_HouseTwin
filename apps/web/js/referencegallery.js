@@ -58,6 +58,14 @@ export function referenceSelection(context) {
   return out;
 }
 
+/** 우리 집 추천 조합의 사진 스타일 선택 조건. 편집 중인 설계 흐름이 있으면 그것, 없으면 저장한 설계안 조건.
+ * 3D 미리보기 중(homeReal 있음)에는 미리보기 전 장면으로 계산한다. 미리보기 장면으로 계산하면
+ * 미리보기만으로 조건이 바뀐 것처럼 보여 '이 레퍼런스로 적용'이 늘 막힌다. */
+export function homeReferenceContext({active=null, scene=null, homeReal=null, plannedSkus=[]}={}) {
+  if (active) return active;
+  return storedReferenceSelection((homeReal || scene)?.kitchen_assembly || null, {skus: plannedSkus});
+}
+
 /** 저장한 설계와 다음 사진 비교에 동일한 선택 조건을 쓴다. 실제 후보 형태는 단일 값이다. */
 export function storedReferenceSelection(assembly,fallback={}) {
   if(!assembly)return referenceSelection(fallback);
