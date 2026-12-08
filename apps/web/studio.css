@@ -1418,6 +1418,24 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 /* 편집하는 동안 제품 목록은 접어 두고 3D를 넓게 (닫으면 원래대로) */
 .studio.run-on { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto minmax(0, 1fr) !important; grid-template-areas: "head" "stage" !important; }
 .studio.run-on .lib, .studio.run-on .lib-fold { display: none !important; }
+/* 가전 선택은 맞춤가구 편집 밖의 이전 라이브러리 화면에서 진행한다. */
+.lib.appliance-picking .lib-side > :not(#designAppliances), .lib.appliance-picking > #lib { display: none !important; }
+.lib.appliance-picking .lib-side { flex: 1 1 auto; min-height: 0; overflow-y: auto; border: 0; }
+#designAppliances[hidden] { display: none; }
+.design-entry { padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.design-entry h3 { margin: 0 0 6px; font-size: 14px; }
+.design-entry p { font-size: 12px; overflow-wrap: anywhere; }
+.design-entry > button { margin: 4px 4px 0 0; }
+.appliance-picker header h2 { margin: 0 0 8px; font-size: 20px; }
+.appliance-picker header p, .appliance-picker .hint-sm { font-size: 12px; color: var(--muted); }
+.appliance-picker .pfl-list { max-height: 360px; overflow-y: auto; overscroll-behavior: contain; }
+.appliance-picker .pfl-list li { gap: 8px; }
+.appliance-picker [data-ap-add] { flex-shrink: 0; white-space: nowrap; }
+.appliance-picker .pfl-picked li { flex-wrap: wrap; }
+.appliance-picker .pfl-picked li > span { flex-basis: 100%; }
+@media (min-width: 901px) { .studio:not(.app).appliance-picking { grid-template-columns: 390px minmax(0, 1fr); } }
+.appliance-picker .pfl-picked input { width: 62px; }
+.appliance-picker > .re-acts { position: sticky; bottom: 0; padding: 12px 0 2px; background: var(--sheet); border-top: 1px solid var(--line); }
 /* 3D 오른쪽에 붙인 패널 (3D를 덮지 않고 3D 폭만 줄인다): 고른 벽이 왼쪽 3D 가운데에 온다. 접으면 얇은 띠만 남는다 */
 .studio.run-on .stage { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); }
 .studio.run-on .stage > .toolbar { grid-column: 1 / -1; grid-row: 1; }
