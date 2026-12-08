@@ -122,6 +122,7 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
         boxes.extend(worktop_extension_boxes(pl))
         boxes.extend(rear_finish_boxes(pl))
     boxes.extend(assembly_finish_boxes(state))
+    boxes.extend((state.get("kitchen_assembly") or {}).get("reference_design",{}).get("parts") or [])
     surface = surface_for_state(state)
     if surface:
         xs, zs = zip(*surface["polygon_m"])
@@ -289,7 +290,8 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
         color, mat = b["color"].upper(), b.get("material") or {}
         alpha = mat.get("opacity", .55 if b["kind"]=="window" else 1)
         rough, metal = mat.get("roughness",.8), mat.get("metallic",0)
-        key = (color,alpha,rough,metal)
+        emissive=mat.get("emissive")
+        key = (color,alpha,rough,metal,emissive)
         if key not in mat_index:
             mat_index[key] = len(materials)
             m = {"name": color, "pbrMetallicRoughness": {"baseColorFactor": hex_rgba(color,alpha), "metallicFactor": metal,
@@ -298,12 +300,15 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
                 m["alphaMode"] = "BLEND"
             if mat.get("glass"):
                 m["doubleSided"] = True
+            if emissive:
+                m["emissiveFactor"]=hex_rgba(emissive)[:3]
             materials.append(m)
-        sf = b.get("extras", {}).get("ceiling_surface")
+        is_floor_surface=bool(b.get("extras",{}).get("reference_surface"))
+        sf = b.get("extras", {}).get("ceiling_surface") or b.get("extras",{}).get("reference_surface")
         if sf:
             vertices = [[x,sf["height_m"],z] for x,z in sf["polygon_m"]]
-            attrs = {"POSITION": add_accessor(vertices, True), "NORMAL": add_accessor([[0,-1,0]]*len(vertices), True)}
-            indices = add_accessor([i for tri in sf["triangles"] for i in tri])
+            attrs = {"POSITION": add_accessor(vertices, True), "NORMAL": add_accessor([[0,1 if is_floor_surface else -1,0]]*len(vertices), True)}
+            indices = add_accessor([i for tri in sf["triangles"] for i in (list(reversed(tri)) if is_floor_surface else tri)])
             materials[mat_index[key]]["doubleSided"] = True
         else:
             attrs, indices = {"POSITION": 0, "NORMAL": 1}, 2

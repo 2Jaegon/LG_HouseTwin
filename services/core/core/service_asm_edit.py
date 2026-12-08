@@ -332,14 +332,16 @@ class AsmEditMixin:
         n = self._asm_set_finish(p, finish)
         return self._asm_commit(pid, room, p0, p, self._asm(p), True, [f"장 {n}개 마감을 바꿨어요"])
 
-    def _asm_set_finish(self, p: dict, finish: dict) -> int:
+    def _asm_set_finish(self, p: dict, finish: dict, placement_ids=None) -> int:
         """설계안 장 전부(아일랜드 포함)에 마감을 입힌다. 돌려줌: 바꾼 장 수."""
         asm = self._asm(p)
         if not asm:
             raise self._invalid("빌트인 설계안이 없어요")
         ids = {c["placement_id"] for r in asm["runs"] for c in r["cabinets"] if c.get("placement_id")}
         if asm.get("island"):
-            ids.add(asm["island"]["placement_id"])
+            ids.update(asm["island"].get("placement_ids") or [asm["island"]["placement_id"]])
+        if placement_ids is not None:
+            ids.intersection_update(placement_ids)
         n = 0
         for x in p["scene_state"]["placements"]:
             if x["placement_id"] in ids and x.get("cab"):
@@ -353,5 +355,6 @@ class AsmEditMixin:
                         cfg[k] = x["cab"][k]
                 x["cab"] = cfg
                 n += 1
-        asm["style"] = {**(asm.get("style") or {}), **finish}
+        if placement_ids is None:
+            asm["style"] = {**(asm.get("style") or {}), **finish}
         return n

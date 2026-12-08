@@ -170,6 +170,12 @@ class LayoutMixin:
     def _try_spec(self, room, p0: dict, spec: dict, apps: dict) -> tuple[dict, dict | None]:
         """후보 하나를 사본에 채워 본다. 돌려줌: (결과, 사본 프로젝트 | 실패면 None). spec의 tall_side는 실제 고른 쪽으로 채운다.
         spec.scope(범위 → 벽 → 가전 흐름)가 있으면 이전 설계안을 통째로 빼지 않는다: 쓰는 벽의 세트만 새로 채우고 나머지 벽은 그대로."""
+        ref = None
+        if spec.get("reference_id"):
+            from recommender import style_ref
+            ref = self._ref(spec["reference_id"],spec.get("reference"))
+            if spec.get("reference_revision") and spec["reference_revision"] != style_ref.fingerprint(ref):
+                return {"ok":False,"issues":[{"code":"reference_stale","level":"no","label":"사진 분석·가구 구성이 바뀌었어요. 미리보기를 다시 생성해 주세요"}]},None
         q = copy.deepcopy(p0)
         # 새 후보가 기존 아일랜드를 이어 쓰거나 중복 생성하지 않게 소유 부재만 교체한다.
         if spec.get("scope")=="kitchen" and spec.get("zone_id"):
@@ -247,11 +253,52 @@ class LayoutMixin:
                     ar["planning_zone_id"]=spec["zone_id"]
         if island:
             asm["island"] = island
+        reference_design = None
+        if ref is not None:
+            from .reference_interior import build_interior
+            from recommender.cabinet import palette
+            owned=self._candidate_placements(q,spec)
+            owned_ids={x["placement_id"] for x in owned if x.get("cab")}
+            pal=palette()
+            fin={key:value["id"] for key,value in style_ref.finishes_for(ref,pal).items()}
+            if fin:self._asm_set_finish(q,fin,placement_ids=owned_ids)
+            # 상부·하부·키큰장의 관찰 색이 다르면 해당 장 그룹에만 반영한다.
+            for field,kinds in (("upper",{"wall","glass_wall","hood_cab"}),("tall",{"tall","glass_tall","fridge","oven_tall","pantry"})):
+                color=getattr(ref.materialPreferences,field)
+                chosen=style_ref.nearest_finish(color,pal.get("panel",[]),getattr(ref.materialPreferences,field+"_kind"))
+                ids={x["placement_id"] for x in owned if (x.get("cab") or {}).get("kind") in kinds}
+                if chosen and ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=ids)
+            walls={w["wall_id"]:self._wall_info(room,w["wall_id"],q) for w in spec["walls"]}
+            reference_design=build_interior(room,q["scene_state"],spec,ref,walls)
+            report=reference_design["report"]
+            if owned_ids and fin:report["applied"].append("선택 영역 가구의 색·재질 마감")
+            if owned_ids and fin.get("handle")=="push":report["applied"].append("무손잡이 플랫 도어 (푸시 마감)")
+            for _,plan in plans:
+                composition=plan.get("composition") or {}
+                report["applied"].extend(a["reason"] for a in composition.get("applied") or [] if a.get("reason"))
+                report["excluded"].extend(a["reason"] for a in composition.get("skipped") or [] if a.get("reason"))
+            lp=ref.layoutPreferences.primary
+            if lp==spec["layout"]:report["applied"].append("레이아웃: "+style_ref.LAYOUT_KO[lp])
+            elif lp!="unknown":report["changed"].append("레이아웃: "+style_ref.LAYOUT_KO[lp]+" → "+style_ref.LAYOUT_KO[spec["layout"]]+" (설치·동선 조건을 먼저 비교했어요)")
+            report["unknown"].extend(ref.unknownFields)
+            for key in ("applied","changed","excluded","unknown"):report[key]=list(dict.fromkeys(report[key]))
+            report["furniture"]=[{"placement_id":x["placement_id"],"kind":x["cab"]["kind"],"preset":x["cab"].get("preset"),
+                                  "outer_mm":copy.deepcopy(x["cab"]["outer_mm"]),"parts":copy.deepcopy(x["cab"]["parts"]),
+                                  "finish":copy.deepcopy(x["cab"]["finish"])} for x in owned if x.get("cab")]
+            asm["reference_design"]=reference_design
+            asm["reference"]={"id":ref.referenceId,"title":ref.title,"report":report,"source":ref.analyzed_by.get("source"),
+                              "photo_checked":bool(ref.analyzed_by.get("photo_checked"))}
         reps = [self._run_report(room, q, next(r for r in self._runs(q) if r["run_id"] == rep["run"]["run_id"]),
                                  self._wall_info(room, wid, q), []) for (wid, _), rep in zip(plans, reps)]  # 다른 벽까지 다 놓은 뒤 다시 판정
+        for (_,plan),rep in zip(plans,reps):
+            known={(i["code"],i["label"]) for i in rep["issues"]}
+            rep["issues"].extend(copy.deepcopy(i) for i in plan.get("issues") or [] if i.get("level")=="check" and (i["code"],i["label"]) not in known)
+        if reference_design and reps:
+            reps[0]["issues"].extend({"code":c["code"],"label":c["label"],"level":"check"} for c in reference_design["checks"])
         bad = [i["label"] for r in reps for i in r["issues"] if i["level"] == "no"]
         bad += [f"{f['label']}: {f['summary']}" for r in reps for f in r["fit"] if f["verdict"] == "no_fit"]
         res={"ok": True, "plans": plans, "reports": reps, "blocking": sorted(set(bad)), "island": island}
+        if reference_design:res["reference_result"]=reference_design["report"]
         if spec.get("scope") or spec.get("zone_id") or spec.get("island_function"):
             res["assessment"]=self._candidate_assessment(room,q,spec,res)
             res["blocking"]+=res["assessment"]["installation"]["blocked_reasons"]

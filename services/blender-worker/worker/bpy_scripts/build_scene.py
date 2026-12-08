@@ -442,6 +442,26 @@ def build(job):
                 mat.surface_render_method = "DITHERED"
         bevel(obj,0.0005 if glass else 0.003)
 
+    # 사진 마감은 웹/GLB와 같은 서버 부재 좌표를 쓴다. 조명은 설치 미확인 시안이다.
+    for part in (b for b in boxes if b.get("extras",{}).get("reference_part")):
+        props=part.get("material") or {}
+        material=principled(part["name"]+"_material",lin(part["color"]),rough=props.get("roughness",.7))
+        if props.get("emissive"):
+            shader=material.node_tree.nodes.get("Principled BSDF")
+            shader.inputs["Emission Color"].default_value=lin(props["emissive"])
+            shader.inputs["Emission Strength"].default_value=.65
+        surface=part.get("extras",{}).get("reference_surface")
+        if surface:
+            mesh=bpy.data.meshes.new(part["name"])
+            vertices=[(x,-z,surface["height_m"]) for x,z in surface["polygon_m"]]
+            mesh.from_pydata(vertices,[],[list(reversed(t)) for t in surface["triangles"]])
+            mesh.update()
+            obj=bpy.data.objects.new(part["name"],mesh)
+            coll.objects.link(obj)
+            obj.data.materials.append(material)
+        else:
+            box(part["name"],gl_to_bl(part["center"]),part["size"],part["yaw"],material,coll)
+
     # 천장: 카메라에는 안 보이고 그림자만 낸다. 해는 창으로만 들어온다
     if floor:
         w, _, d = floor["size"]
