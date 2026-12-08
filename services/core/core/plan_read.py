@@ -294,6 +294,9 @@ def _fits(img, values, walls):
     return res
 
 
+NEAR_BEST = 0.9  # 벽에서 가장 먼 점의 이 비율까지는 같은 만큼 먼 것으로 본다
+
+
 def _inner_point(poly: list) -> tuple[float, float]:
     """칸 안에서 벽과 가장 먼 점 (ㄱ자 칸은 무게중심이 칸 밖일 수 있다)"""
     from worker.rooms import _inside
@@ -312,8 +315,13 @@ def _inner_point(poly: list) -> tuple[float, float]:
     n = 24
     pts = [(min(xs) + (max(xs) - min(xs)) * (i + 0.5) / n, min(ys) + (max(ys) - min(ys)) * (j + 0.5) / n)
            for i in range(n) for j in range(n)]
-    pts = [p for p in pts if _inside(p, poly)]
-    return max(pts, key=lambda p: clear(*p)) if pts else (sum(xs) / len(xs), sum(ys) / len(ys))
+    mid = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+    far = {p: clear(*p) for p in pts if _inside(p, poly)}
+    if not far:
+        return mid
+    # 긴 칸은 벽에서 똑같이 먼 점이 한 줄로 늘어선다. 그중 칸 가운데와 가장 가까운 점 (첫 점을 고르면 한쪽 끝으로 쏠린다)
+    top = max(far.values()) * NEAR_BEST
+    return min((p for p, c in far.items() if c >= top), key=lambda p: (p[0] - mid[0]) ** 2 + (p[1] - mid[1]) ** 2)
 
 
 def _to_px(knots, mm: float) -> float:
