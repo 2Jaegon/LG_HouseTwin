@@ -262,3 +262,11 @@ def test_hole_high_up_in_a_scanned_wall_is_not_a_passage(tmp_path):
     assert op.type == "window"
     assert op.sill_m == pytest.approx(2.07, abs=0.005) and op.height_m == pytest.approx(0.33, abs=0.005)
     assert op.width_m == pytest.approx(0.8, abs=0.005)
+
+
+def test_scanned_object_poking_through_the_ceiling_is_cut_at_the_ceiling(tmp_path):
+    """우리 집 상부장: 스캔 상자 윗면이 천장(벽 높이 2.313 m)보다 6 cm 높다. 밑면은 잰 그대로 두고 윗면만 천장에 맞춘다"""
+    r = _scan(tmp_path, chair=(2.0, 2.2, 2.0, 0))   # 높이 0.8 m 상자가 바닥에서 1.8 ~ 2.6 m (천장 2.4 m)
+    o, = r.objects
+    assert o.position[1] - o.bbox_m.h / 2 == pytest.approx(1.8, abs=0.002)
+    assert o.position[1] + o.bbox_m.h / 2 == pytest.approx(2.4, abs=0.002)
