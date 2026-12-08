@@ -55,8 +55,10 @@
     "source_pipeline": "Existing Fusion amendment -> STEP verification -> Blender -> GLB; OBJ mm transfer bridge",
     "native_cad_verified": true,
     "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
-    "glb_sha256": "40962b077f7581c34c64ad9048ddc42993ab7391860224d2a13631b30de16542",
-    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
+    "glb_sha256": "179a9f42a6fec055ffa4ebd48d3d1ce54bb2adac272d7b4c9874bfa6844ea569",
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending",
+    "evaluated_modifiers_exported": true,
+    "roundtrip_evidence": "docs/water/evaluated-30/WS511SH/result.json"
   },
   "unknowns": [
     "정확 SKU 설치 설명서 대조 미완료",

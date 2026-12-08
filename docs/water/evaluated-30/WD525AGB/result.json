@@ -1,0 +1,45 @@
+{
+  "sku": "WD525AGB",
+  "glb_changed": true,
+  "source_blend_sha256": "82261d94da6347832b6dd8364aacc71f1f970ad14293176760f5b339a5fe5b29",
+  "before_glb_sha256": "4d922dc64f0f776fd39b5d06a29edf9f14b26e3b2f5ad52f70e4e2b2ca42afc0",
+  "glb_sha256": "082f3a3ce425c46e5c81d2968f3d6b70938f447827fa489422a09b4416c15ce7",
+  "modifiers": {
+    "ControlDisplay": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DripTray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Nozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "OutletArm": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RoundedBody": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TopPanel": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGrid": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 84,
+  "evaluated_source_triangles": 2996,
+  "final_triangles": 2996,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

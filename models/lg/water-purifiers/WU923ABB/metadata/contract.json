@@ -78,8 +78,10 @@
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
     "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
-    "glb_sha256": "87a163fe804f7f8744d623dc9f4611546ac8de0b66a4e0e6f01fddc19f379cf3",
-    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
+    "glb_sha256": "a3d7287b9725a92472f6ef2f4c88be8a2c492a90f4bd683e0218a3658e0e5c99",
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending",
+    "evaluated_modifiers_exported": true,
+    "roundtrip_evidence": "docs/water/evaluated-30/WU923ABB/result.json"
   },
   "unknowns": [
     "정확 SKU 설치 설명서 대조 미완료",

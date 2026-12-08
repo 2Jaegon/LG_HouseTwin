@@ -1,0 +1,12 @@
+{
+  "sku": "WS511SH",
+  "material_only": true,
+  "cad_unchanged": true,
+  "official_reference": "docs/water/references-v8/WS511SH-front-official.jpg",
+  "normal_map_photo_approximation": true,
+  "physical_dimensions_verified": false,
+  "blend_reopened": true,
+  "glb_texture_reimported": true,
+  "blend_sha256": "3cc32822f8dae600bb35fb9e00a17be875abde33c902d0f2d13a5410af528f23",
+  "glb_sha256": "179a9f42a6fec055ffa4ebd48d3d1ce54bb2adac272d7b4c9874bfa6844ea569"
+}

@@ -1,0 +1,209 @@
+{
+  "sku": "WS511SH",
+  "glb_changed": false,
+  "source_blend_sha256": "3cc32822f8dae600bb35fb9e00a17be875abde33c902d0f2d13a5410af528f23",
+  "before_glb_sha256": "179a9f42a6fec055ffa4ebd48d3d1ce54bb2adac272d7b4c9874bfa6844ea569",
+  "glb_sha256": "179a9f42a6fec055ffa4ebd48d3d1ce54bb2adac272d7b4c9874bfa6844ea569",
+  "modifiers": {
+    "DispenseLever0": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DispenseLever1": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DispensingRecess": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "FloorCabinet": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Outlet": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Outlet:1": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RearRiser": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute00": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute01": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute02": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute03": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute04": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute05": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute06": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute07": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute08": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute09": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute10": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute11": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute12": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute13": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute14": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute15": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute16": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute17": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute18": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute19": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute20": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute21": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute22": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute23": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute24": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute25": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute26": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute27": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute28": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute29": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute30": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute31": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute32": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute33": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute34": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute35": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute36": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute37": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RecessFlute38": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Tray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "UpperControls": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 20544,
+  "evaluated_source_triangles": 20544,
+  "final_triangles": 20544,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

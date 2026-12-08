@@ -1,0 +1,41 @@
+{
+  "sku": "WD520MC",
+  "glb_changed": true,
+  "source_blend_sha256": "608678412b110e655a42ff6ce53fe968c81932765b8a72f16c4608efe646fab6",
+  "before_glb_sha256": "fc096e8161144be0230660aab9d9252e9d9d5fabdca42a6b34ffa25c1829b878",
+  "glb_sha256": "e4e2227ea13491527fe63af4ac3bfcf0165d7d3102301e44aa0962c0094f9b53",
+  "modifiers": {
+    "Body": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "CompactOutletHead": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DripTray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TopLCD": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGrid": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WaterNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 72,
+  "evaluated_source_triangles": 2568,
+  "final_triangles": 2568,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

@@ -116,8 +116,10 @@
     "origin": "countertop base center",
     "lower_node": "LowerAssembly",
     "source_pipeline": "Existing Fusion amendment -> STEP verification -> Blender -> GLB; OBJ mm transfer bridge",
-    "glb_sha256": "ebed62dc8b5ee34bf8c27f5f49b08fef2dfd2bdb156ca96acc291a26bc2262ac",
-    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
+    "glb_sha256": "c11b795bcb62b56fecf172d2b9b1fe89113a776fd165e6fd5e810b36ff5d20f7",
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending",
+    "evaluated_modifiers_exported": true,
+    "roundtrip_evidence": "docs/water/evaluated-30/WD522MC/result.json"
   },
   "unknowns": [
     "배수 요구와 연결점",

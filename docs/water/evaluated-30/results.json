@@ -1,0 +1,2072 @@
+[
+  {
+    "sku": "WD323ACB",
+    "glb_changed": true,
+    "source_blend_sha256": "3e5ef999e361ecd87ccbb12a24caeb47ba7bbce1aa959d8d5e544e906343d770",
+    "before_glb_sha256": "a7743c8acd56eec686fd039ad7656866a987dae0afc0364188127017e1ee36a3",
+    "glb_sha256": "f519275ebe5f1cd6940ae6bc93cc1ccb8c26fdf22afde2d532e8e7875f26f5ed",
+    "modifiers": {
+      "Body": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlHead": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Recess": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WaterNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 84,
+    "evaluated_source_triangles": 2996,
+    "final_triangles": 2996,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD323AWB",
+    "glb_changed": true,
+    "source_blend_sha256": "46d24d224ecc3c1357944448e67e838727972a1c583e95d2dd4b8f2bda62c88f",
+    "before_glb_sha256": "6b132c4d97e8a0423f72ffb54cd37a1114a8af0e7159d4416cba14990843335a",
+    "glb_sha256": "bf38c3aa2f6fb4c62c7c44f71a476727283ef0474e3da2f1e0a2e64f52c9deab",
+    "modifiers": {
+      "Body": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlHead": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Recess": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WaterNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 84,
+    "evaluated_source_triangles": 2996,
+    "final_triangles": 2996,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD325AHB",
+    "glb_changed": true,
+    "source_blend_sha256": "3f741852822b609f09473e0853edbe1d607dd242bb56259e22b15ff4e57745a2",
+    "before_glb_sha256": "fd065752bca2821cfdd7236c1070fb128080afde989156744a0a8bc2ae37d2fd",
+    "glb_sha256": "e322c618f25ce08ed3eabed24ae927c40a7f1d7ae29f6af267479d053f683a92",
+    "modifiers": {
+      "ControlDisplay": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Nozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "OutletArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RoundedBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TopPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 84,
+    "evaluated_source_triangles": 2996,
+    "final_triangles": 2996,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD325AS",
+    "glb_changed": true,
+    "source_blend_sha256": "7dfa9e1f50ebee262105e4026cd74deeeae5e2b90ac8c722a8be8e7cd0cd5f56",
+    "before_glb_sha256": "29083d9fc932909efc943166e916f884d1e440fba13bc977fd0c12e3e5766b1a",
+    "glb_sha256": "7b1ccf606a30b762841fec7687e88e94b1e1ba1a4a709efb6175e79eceda32a4",
+    "modifiers": {
+      "BottomRim": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "OutletBlackRim": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "OutletCollar": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RoundedBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "SlenderOutlet": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TiltedControls": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TopPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGroove0": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGroove1": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGroove10": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGroove11": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGroove2": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGroove3": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGroove4": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGroove5": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGroove6": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGroove7": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGroove8": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGroove9": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WaterNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 2840,
+    "evaluated_source_triangles": 19648,
+    "final_triangles": 19648,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD520ACB",
+    "glb_changed": true,
+    "source_blend_sha256": "b4c83d439f5e9f65833682b726df23959bbe2ab73710247ee465a6c477588d17",
+    "before_glb_sha256": "7b32150db09b04ffc91503a26cfd4b24614be21c67fbd355aab1a9166478a61f",
+    "glb_sha256": "f3ea40e2d74755fbc9dc285911ff0525ffaa806d7c38f7d9783395c352527565",
+    "modifiers": {
+      "Body": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlHead": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Recess": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WaterNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 84,
+    "evaluated_source_triangles": 2996,
+    "final_triangles": 2996,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD520AWB",
+    "glb_changed": true,
+    "source_blend_sha256": "6f666013b72f7822ac87f5a608796cde716302cb3d195c83e45c0b62bdad4905",
+    "before_glb_sha256": "c072557b6abdddcbf34e6b7878aa647199504f4605820e9b90b0f32c54e20d98",
+    "glb_sha256": "8d4d1ba5d93221fe813117a7380ba80991d648c7a4323060f00c38f0e16c9065",
+    "modifiers": {
+      "Body": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlHead": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Recess": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WaterNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 84,
+    "evaluated_source_triangles": 2996,
+    "final_triangles": 2996,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD520MC",
+    "glb_changed": true,
+    "source_blend_sha256": "608678412b110e655a42ff6ce53fe968c81932765b8a72f16c4608efe646fab6",
+    "before_glb_sha256": "fc096e8161144be0230660aab9d9252e9d9d5fabdca42a6b34ffa25c1829b878",
+    "glb_sha256": "e4e2227ea13491527fe63af4ac3bfcf0165d7d3102301e44aa0962c0094f9b53",
+    "modifiers": {
+      "Body": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "CompactOutletHead": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TopLCD": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WaterNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 72,
+    "evaluated_source_triangles": 2568,
+    "final_triangles": 2568,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD520MH",
+    "glb_changed": true,
+    "source_blend_sha256": "3884d64704b70a57f8098f5419cd23a30cf962f04a333603d2f13067d61229a2",
+    "before_glb_sha256": "ce456b8fb35fcb51c859d4c584daf72a95854875f7520aa82737b922b18ccd39",
+    "glb_sha256": "b195b072f691861fc4384d69210e4d390ddc9f463644fe38e7ff93556ca7c663",
+    "modifiers": {
+      "Body": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "CompactOutletHead": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TopLCD": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WaterNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 72,
+    "evaluated_source_triangles": 2568,
+    "final_triangles": 2568,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD520VCT",
+    "glb_changed": true,
+    "source_blend_sha256": "15bb31c61ff6d43b4adfd24351248c2eaaa5e802f41b78be782c47cbef446ede",
+    "before_glb_sha256": "50b9effa36aa5329ba670c751ef264e67f9e2c78b313e003a99bd067ba91efdf",
+    "glb_sha256": "12fb9c0514b1d895a6bab096159734d52bc227e888b29289e8e54cc3b21cbcad",
+    "modifiers": {
+      "Body": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlHead": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Recess": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WaterNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 84,
+    "evaluated_source_triangles": 2996,
+    "final_triangles": 2996,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD520VHT",
+    "glb_changed": true,
+    "source_blend_sha256": "5f5283c4cda3a814b4fdf9796e0610bde26a92473603efa681f9fa3fe0a5d003",
+    "before_glb_sha256": "65dec4ca7d18d45ac27209d9a62ad5a98779ff7b0f64691230173e9030fb9993",
+    "glb_sha256": "f7e26cd0f093149a4a8c0b1fb84e51bb55604801c2b68abf0ac12c1beb9a3631",
+    "modifiers": {
+      "Body": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlHead": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Recess": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WaterNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 84,
+    "evaluated_source_triangles": 2996,
+    "final_triangles": 2996,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD522MC",
+    "glb_changed": true,
+    "source_blend_sha256": "db23adbdc60ef76f58e2c60f7f3668e3b916fec4ab667aeb922dc2f31a63bbf1",
+    "before_glb_sha256": "ebed62dc8b5ee34bf8c27f5f49b08fef2dfd2bdb156ca96acc291a26bc2262ac",
+    "glb_sha256": "c11b795bcb62b56fecf172d2b9b1fe89113a776fd165e6fd5e810b36ff5d20f7",
+    "modifiers": {
+      "DeskBlackPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskCanopy": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_0": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_1": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_10": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_11": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_12": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_13": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_14": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_15": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_16": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_17": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_18": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_19": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_2": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_20": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_21": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_22": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_23": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_24": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_25": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_26": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_3": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_4": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_5": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_6": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_7": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_8": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_9": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTrayInset": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskNozzleHousing": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 636,
+    "evaluated_source_triangles": 11116,
+    "final_triangles": 11116,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD522MH",
+    "glb_changed": true,
+    "source_blend_sha256": "8c3f28ddb729fd2e337e212dd4b3da46075913384c7ac90b552823d609de33a8",
+    "before_glb_sha256": "9251cd95240fb10add4ea934859d1f3704a15378d98def046ea607fe6b948fc1",
+    "glb_sha256": "3b5612e765193e9069a084793fcccd49872e00f0d0973e16edf3112cc80c1964",
+    "modifiers": {
+      "DeskBlackPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskCanopy": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_0": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_1": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_10": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_11": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_12": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_13": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_14": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_15": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_16": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_17": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_18": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_19": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_2": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_20": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_21": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_22": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_23": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_24": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_25": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_26": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_3": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_4": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_5": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_6": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_7": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_8": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_9": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTrayInset": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskNozzleHousing": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 636,
+    "evaluated_source_triangles": 11116,
+    "final_triangles": 11116,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD522MN",
+    "glb_changed": true,
+    "source_blend_sha256": "df501a3eb5f45526e4ab9f9bc5e5fb122d0dc63d4965d94300fc538d473d96ea",
+    "before_glb_sha256": "ccdedba785af51d100a7b357c76a1db0d5e59b4a7948d2d217f270fbbe77e992",
+    "glb_sha256": "31181632035bb0255d1d534d7fdc4f4f836bae2cf8ee2fe845bd49ab5b0dd6b9",
+    "modifiers": {
+      "DeskBlackPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskCanopy": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_0": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_1": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_10": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_11": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_12": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_13": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_14": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_15": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_16": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_17": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_18": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_19": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_2": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_20": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_21": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_22": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_23": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_24": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_25": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_26": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_3": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_4": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_5": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_6": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_7": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_8": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskFlute_9": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTrayInset": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DeskNozzleHousing": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 636,
+    "evaluated_source_triangles": 11116,
+    "final_triangles": 11116,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD523VCT",
+    "glb_changed": false,
+    "source_blend_sha256": "7dc67c1ee93a190bac009c611a986485ca99520ecf4d6014e8485dc1ecf2c67c",
+    "before_glb_sha256": "7f295e902b95cd8f01ca6bb4e5ff3989e71d49ab696795f96423fc5eaa8a26f2",
+    "glb_sha256": "7f295e902b95cd8f01ca6bb4e5ff3989e71d49ab696795f96423fc5eaa8a26f2",
+    "modifiers": {
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WaterNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "NozzleCollar": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlHead": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FootFrontLeft": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FootFrontRight": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FootRearLeft": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FootRearRight": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Body": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "SideCoverLeft": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "SideCoverRight": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FrontLowerCover": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 4652,
+    "evaluated_source_triangles": 4652,
+    "final_triangles": 4652,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD523VHT",
+    "glb_changed": true,
+    "source_blend_sha256": "8ba71e4c560177c454e92602dab95993a1be21b7dc7f3277d4dc3cad480b4558",
+    "before_glb_sha256": "8b723bd0aa3e04623ab28dbcf815033b1d20314a33cb04ae31ed28bd85ff87fc",
+    "glb_sha256": "84b8cdd073ded4988aebd2226963b7bf4026b2cdc42fdf0a0137c2fe68c64314",
+    "modifiers": {
+      "Body": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlHead": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WaterNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 72,
+    "evaluated_source_triangles": 2568,
+    "final_triangles": 2568,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD525ACB",
+    "glb_changed": true,
+    "source_blend_sha256": "da2be10f637f01e0204a312c357ff1de1a91cf43d8541b911902ea20dfb46dd3",
+    "before_glb_sha256": "bb75fa994cb82dc323027b5c765d5f4205c4ee7c0d5b62847624981a632755cc",
+    "glb_sha256": "6fc3146b9e7abde87ed90e9af01bf26e1c02c7c09ce3f2b05de087bf85614875",
+    "modifiers": {
+      "ControlDisplay": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Nozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "OutletArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RoundedBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TopPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 84,
+    "evaluated_source_triangles": 2996,
+    "final_triangles": 2996,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD525AGB",
+    "glb_changed": true,
+    "source_blend_sha256": "82261d94da6347832b6dd8364aacc71f1f970ad14293176760f5b339a5fe5b29",
+    "before_glb_sha256": "4d922dc64f0f776fd39b5d06a29edf9f14b26e3b2f5ad52f70e4e2b2ca42afc0",
+    "glb_sha256": "082f3a3ce425c46e5c81d2968f3d6b70938f447827fa489422a09b4416c15ce7",
+    "modifiers": {
+      "ControlDisplay": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Nozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "OutletArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RoundedBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TopPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 84,
+    "evaluated_source_triangles": 2996,
+    "final_triangles": 2996,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD525AHB",
+    "glb_changed": true,
+    "source_blend_sha256": "ae9672ad63262d204ed407ff58b24ed4bf3f6c05e589cb0cb077dac3cea19706",
+    "before_glb_sha256": "d8bb57cba35eed70218c2725441e546f4d0b0000f283526aee7cbc532ccd2461",
+    "glb_sha256": "f8af9dade47e87f0a9786d4c95bc832fb4a9713e88f57467ad3e0c7e246d6724",
+    "modifiers": {
+      "ControlDisplay": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Nozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "OutletArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RoundedBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TopPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 84,
+    "evaluated_source_triangles": 2996,
+    "final_triangles": 2996,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD525AS",
+    "glb_changed": true,
+    "source_blend_sha256": "64b40b10c68f8ccfb5531c97b086b8e686a0cde265eb9052e0c211eaf43d46c7",
+    "before_glb_sha256": "8f82981f4df9c0a9aa05227dfa7df1a40e29825e2992ccb046df94ee64821c0d",
+    "glb_sha256": "3660327d8acc6ef0e443bd34dfe31fd073982310098fc5c6e7e84c07c1e1d2fc",
+    "modifiers": {
+      "ControlDisplay": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Nozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "OutletArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RoundedBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TopPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 84,
+    "evaluated_source_triangles": 2996,
+    "final_triangles": 2996,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WD723RH",
+    "glb_changed": true,
+    "source_blend_sha256": "9bc81fc8490b23abfca71b06e30f402b898b41f886787bb5828479f3874902a1",
+    "before_glb_sha256": "b99a22268d5e6163c8d284d4c04ea38462bf00f8062fff326ab5c51040d5ac33",
+    "glb_sha256": "55983c6932327c6dfcb8b34254b3863df40561267b55a001d07bbd87562c87fa",
+    "modifiers": {
+      "Body": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlHead": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "ControlPanel": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DripTray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "IceOutlet": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Recess": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TrayGrid": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WaterNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 96,
+    "evaluated_source_triangles": 3424,
+    "final_triangles": 3424,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WS511SH",
+    "glb_changed": false,
+    "source_blend_sha256": "3cc32822f8dae600bb35fb9e00a17be875abde33c902d0f2d13a5410af528f23",
+    "before_glb_sha256": "179a9f42a6fec055ffa4ebd48d3d1ce54bb2adac272d7b4c9874bfa6844ea569",
+    "glb_sha256": "179a9f42a6fec055ffa4ebd48d3d1ce54bb2adac272d7b4c9874bfa6844ea569",
+    "modifiers": {
+      "DispenseLever0": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DispenseLever1": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DispensingRecess": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FloorCabinet": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Outlet": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Outlet:1": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RearRiser": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute00": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute01": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute02": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute03": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute04": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute05": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute06": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute07": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute08": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute09": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute10": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute11": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute12": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute13": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute14": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute15": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute16": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute17": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute18": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute19": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute20": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute21": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute22": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute23": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute24": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute25": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute26": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute27": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute28": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute29": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute30": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute31": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute32": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute33": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute34": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute35": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute36": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute37": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RecessFlute38": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Tray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "UpperControls": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 20544,
+    "evaluated_source_triangles": 20544,
+    "final_triangles": 20544,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WS513SH",
+    "glb_changed": true,
+    "source_blend_sha256": "830641a83c75205f00926d63d747063b09e0cc3f93ef15de6f1ad079e09af520",
+    "before_glb_sha256": "51732d3890dc0210d4c1d70d6db1cf6c8cafa72fbba645f0c44963f7efe20042",
+    "glb_sha256": "928127ecf72e89ab08cc418465ca699e0a8ce64519050fa773759e58e25f219e",
+    "modifiers": {
+      "DispensingRecess": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FloorCabinet": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Outlet": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Outlet:1": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "RearRiser": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "StatusIndicator": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "StatusIndicator:1": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "StatusIndicator:2": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "Tray": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "UpperControls": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DispenseLever0": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "DispenseLever1": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot0": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot1": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot2": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot3": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot4": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot5": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot6": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot7": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot8": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot9": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot10": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot11": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot12": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot13": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot14": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot15": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot16": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot17": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot18": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot19": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot20": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot21": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot22": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot23": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot24": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot25": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot26": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot27": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot28": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot29": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot30": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "TraySlot31": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 528,
+    "evaluated_source_triangles": 14480,
+    "final_triangles": 14480,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WU523ACB",
+    "glb_changed": true,
+    "source_blend_sha256": "98c1f67abbbdfbe5ca4a87804596ad6f0d8a1f6d678605ebdd2aaf184ffd7288",
+    "before_glb_sha256": "70f1ab472d0fa288f97375de1e4e23b029fb88b61ca7cb883788760d28979332",
+    "glb_sha256": "9672978223d27624300aded4ab21b0ac177ea774a6ce98167378fd287d807fb8",
+    "modifiers": {
+      "FixedBase": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FixedColumn": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "LowerBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 2808,
+    "evaluated_source_triangles": 8856,
+    "final_triangles": 8856,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WU523AWB",
+    "glb_changed": true,
+    "source_blend_sha256": "2f2e6f16a6387411920a88f627c83b638d3f9f032f0ce602118642225f9fa654",
+    "before_glb_sha256": "8d229f5a61076bf40e194ff40d8d570205655db3ce08f5b7434175eba3b865ff",
+    "glb_sha256": "8a3aaaf77336fa87fb90990f2ba6f517f679cf14c1fd61d04028578117aa4d3e",
+    "modifiers": {
+      "FixedBase": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FixedColumn": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "LowerBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 898,
+    "evaluated_source_triangles": 4534,
+    "final_triangles": 4534,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WU823AS",
+    "glb_changed": true,
+    "source_blend_sha256": "fb06d0d032944c39d9606a7b234149d70fe741a361194364ee5c8b02828598e5",
+    "before_glb_sha256": "52a6ae170aaa1b3f0152db253278ebfe21a1b005c5de71febd390b7d9eb1e415",
+    "glb_sha256": "db83e05a5a167b1ba2178bce11b3e966daaf0b282575e5e893acfa9e1ae1329e",
+    "modifiers": {
+      "FixedBase": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FixedColumn": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "LowerBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashCollar": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 1310,
+    "evaluated_source_triangles": 7066,
+    "final_triangles": 7066,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WU923ABB",
+    "glb_changed": true,
+    "source_blend_sha256": "90713f7e6a72469bbd3e12ff9042c1a1d6674645de1323c0384bdd4dc21a6554",
+    "before_glb_sha256": "87a163fe804f7f8744d623dc9f4611546ac8de0b66a4e0e6f01fddc19f379cf3",
+    "glb_sha256": "a3d7287b9725a92472f6ef2f4c88be8a2c492a90f4bd683e0218a3658e0e5c99",
+    "modifiers": {
+      "FixedBase": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FixedColumn": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "LowerBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashCollar": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 1310,
+    "evaluated_source_triangles": 7066,
+    "final_triangles": 7066,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WU923ACB",
+    "glb_changed": true,
+    "source_blend_sha256": "299d5e28305fac9085ebb7b80c408ad5d6d592e23d760f9a6e82cb11e1786e89",
+    "before_glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
+    "glb_sha256": "35df227894f5e8239bc91b346803da7e254bf92950466557b3508d5370db7125",
+    "modifiers": {
+      "FixedBase": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FixedColumn": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "LowerBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashCollar": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 6588,
+    "evaluated_source_triangles": 19564,
+    "final_triangles": 19564,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WU923ANB",
+    "glb_changed": true,
+    "source_blend_sha256": "c08e73493b975e8ac0ed4200d861c09c9bf109170296bed19b0d956f9c2221a3",
+    "before_glb_sha256": "033c5b31c69f8d708061103c6b720b90cc7b5966ec6985707bb3f3fa589b582f",
+    "glb_sha256": "16d5d9ce56e255721115e715fd9f5026373a393bf9bf297a7a4257dc2072b2e9",
+    "modifiers": {
+      "FixedBase": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FixedColumn": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "LowerBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashCollar": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 1310,
+    "evaluated_source_triangles": 7066,
+    "final_triangles": 7066,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WU923AS",
+    "glb_changed": true,
+    "source_blend_sha256": "5d946ab663853f51e323f0db14d615aa75b80149c659c977b8aade403ec7f8a6",
+    "before_glb_sha256": "8589a7956634d3c33b61fdd9dd56c221675861bb48e6b46699ad8ea33187d4c6",
+    "glb_sha256": "1477fc00c1efbfc06b80e6753ab8be8f9a0193c2801c5cbfd64e8372dd8838e6",
+    "modifiers": {
+      "FixedBase": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FixedColumn": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "LowerBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashCollar": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 1310,
+    "evaluated_source_triangles": 7066,
+    "final_triangles": 7066,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  },
+  {
+    "sku": "WU923AWB",
+    "glb_changed": true,
+    "source_blend_sha256": "6fe6bfb97e7bbe98ed40ca4f72a85d43221ea7d7317f80ccdc935b2df3409358",
+    "before_glb_sha256": "09362c68edfb12bb83afb94d6d942ec4f6918a7cd35493e760656f04ea4697bc",
+    "glb_sha256": "b6667a43ca9f9e86bf313552d912612107a78d6b3b99e06c69e332a45e9265a7",
+    "modifiers": {
+      "FixedBase": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "FixedColumn": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "HeadNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "LowerBody": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashArm": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashCollar": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "WashNozzle": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    "before_triangles": 1310,
+    "evaluated_source_triangles": 7066,
+    "final_triangles": 7066,
+    "max_bounds_error_mm": 0.0,
+    "pivots_preserved": true,
+    "glb_reimported": true,
+    "appearance_pass": false,
+    "physical_installation_verified": false
+  }
+]

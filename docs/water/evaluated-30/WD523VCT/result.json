@@ -1,0 +1,73 @@
+{
+  "sku": "WD523VCT",
+  "glb_changed": false,
+  "source_blend_sha256": "7dc67c1ee93a190bac009c611a986485ca99520ecf4d6014e8485dc1ecf2c67c",
+  "before_glb_sha256": "7f295e902b95cd8f01ca6bb4e5ff3989e71d49ab696795f96423fc5eaa8a26f2",
+  "glb_sha256": "7f295e902b95cd8f01ca6bb4e5ff3989e71d49ab696795f96423fc5eaa8a26f2",
+  "modifiers": {
+    "DripTray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGrid": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "ControlPanel": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WaterNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "NozzleCollar": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "ControlHead": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "FootFrontLeft": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "FootFrontRight": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "FootRearLeft": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "FootRearRight": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Body": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "SideCoverLeft": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "SideCoverRight": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "FrontLowerCover": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 4652,
+  "evaluated_source_triangles": 4652,
+  "final_triangles": 4652,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

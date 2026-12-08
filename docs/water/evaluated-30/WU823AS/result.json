@@ -1,0 +1,49 @@
+{
+  "sku": "WU823AS",
+  "glb_changed": true,
+  "source_blend_sha256": "fb06d0d032944c39d9606a7b234149d70fe741a361194364ee5c8b02828598e5",
+  "before_glb_sha256": "52a6ae170aaa1b3f0152db253278ebfe21a1b005c5de71febd390b7d9eb1e415",
+  "glb_sha256": "db83e05a5a167b1ba2178bce11b3e966daaf0b282575e5e893acfa9e1ae1329e",
+  "modifiers": {
+    "FixedBase": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "FixedColumn": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "HeadArm": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "HeadNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "LowerBody": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WashArm": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WashCollar": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WashNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 1310,
+  "evaluated_source_triangles": 7066,
+  "final_triangles": 7066,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

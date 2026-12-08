@@ -1,0 +1,45 @@
+{
+  "sku": "WD520AWB",
+  "glb_changed": true,
+  "source_blend_sha256": "6f666013b72f7822ac87f5a608796cde716302cb3d195c83e45c0b62bdad4905",
+  "before_glb_sha256": "c072557b6abdddcbf34e6b7878aa647199504f4605820e9b90b0f32c54e20d98",
+  "glb_sha256": "8d4d1ba5d93221fe813117a7380ba80991d648c7a4323060f00c38f0e16c9065",
+  "modifiers": {
+    "Body": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "ControlHead": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "ControlPanel": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DripTray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Recess": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGrid": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WaterNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 84,
+  "evaluated_source_triangles": 2996,
+  "final_triangles": 2996,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

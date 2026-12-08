@@ -1,0 +1,41 @@
+{
+  "sku": "WD523VHT",
+  "glb_changed": true,
+  "source_blend_sha256": "8ba71e4c560177c454e92602dab95993a1be21b7dc7f3277d4dc3cad480b4558",
+  "before_glb_sha256": "8b723bd0aa3e04623ab28dbcf815033b1d20314a33cb04ae31ed28bd85ff87fc",
+  "glb_sha256": "84b8cdd073ded4988aebd2226963b7bf4026b2cdc42fdf0a0137c2fe68c64314",
+  "modifiers": {
+    "Body": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "ControlHead": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "ControlPanel": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DripTray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGrid": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WaterNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 72,
+  "evaluated_source_triangles": 2568,
+  "final_triangles": 2568,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

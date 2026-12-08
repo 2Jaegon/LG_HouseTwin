@@ -1,0 +1,18 @@
+{
+  "sku": "WD523VCT",
+  "modified_parts": [
+    "Body",
+    "SideCoverLeft",
+    "SideCoverRight",
+    "FrontLowerCover",
+    "FootFrontLeft",
+    "FootFrontRight",
+    "FootRearLeft",
+    "FootRearRight"
+  ],
+  "blend_reopened": true,
+  "glb_reimported": true,
+  "glb_sha256": "7f295e902b95cd8f01ca6bb4e5ff3989e71d49ab696795f96423fc5eaa8a26f2",
+  "photo_approximation": true,
+  "physical_installation_verified": false
+}

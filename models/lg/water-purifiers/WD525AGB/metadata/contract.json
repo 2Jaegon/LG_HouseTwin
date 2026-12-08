@@ -55,8 +55,10 @@
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
     "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
-    "glb_sha256": "4d922dc64f0f776fd39b5d06a29edf9f14b26e3b2f5ad52f70e4e2b2ca42afc0",
-    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
+    "glb_sha256": "082f3a3ce425c46e5c81d2968f3d6b70938f447827fa489422a09b4416c15ce7",
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending",
+    "evaluated_modifiers_exported": true,
+    "roundtrip_evidence": "docs/water/evaluated-30/WD525AGB/result.json"
   },
   "unknowns": [
     "정확 SKU 설치 설명서 대조 미완료",

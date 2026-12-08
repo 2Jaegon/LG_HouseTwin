@@ -7,23 +7,6 @@
   "reuse_candidate_sku": null,
   "parts": [
     {
-      "name": "Body",
-      "size_xyz_mm": [
-        168,
-        400,
-        398
-      ],
-      "center_xyz_mm": [
-        0,
-        42.5,
-        199
-      ],
-      "assembly": "FixedAssembly",
-      "material_role": "sku_finish",
-      "edge_radius_preview_mm": 10,
-      "detail_verified": false
-    },
-    {
       "name": "DripTray",
       "size_xyz_mm": [
         168,
@@ -128,6 +111,150 @@
       "edge_radius_preview_mm": 1.5,
       "detail_verified": false,
       "dimension_basis": "official gallery photo proportions, not official dimension"
+    },
+    {
+      "name": "Body",
+      "size_xyz_mm": [
+        166,
+        399,
+        393
+      ],
+      "center_xyz_mm": [
+        0,
+        43,
+        201.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 1,
+      "detail_verified": false,
+      "dimension_basis": "official gallery visual approximation; not installation geometry"
+    },
+    {
+      "name": "SideCoverLeft",
+      "size_xyz_mm": [
+        1,
+        389,
+        383
+      ],
+      "center_xyz_mm": [
+        -83.5,
+        43,
+        201.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 0.3,
+      "detail_verified": false,
+      "dimension_basis": "official gallery visual approximation; not installation geometry"
+    },
+    {
+      "name": "SideCoverRight",
+      "size_xyz_mm": [
+        1,
+        389,
+        383
+      ],
+      "center_xyz_mm": [
+        83.5,
+        43,
+        201.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 0.3,
+      "detail_verified": false,
+      "dimension_basis": "official gallery visual approximation; not installation geometry"
+    },
+    {
+      "name": "FrontLowerCover",
+      "size_xyz_mm": [
+        166,
+        0.8,
+        220
+      ],
+      "center_xyz_mm": [
+        0,
+        -157.1,
+        115
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 0.3,
+      "detail_verified": false,
+      "dimension_basis": "official gallery visual approximation; not installation geometry"
+    },
+    {
+      "name": "FootFrontLeft",
+      "size_xyz_mm": [
+        18,
+        22,
+        5
+      ],
+      "center_xyz_mm": [
+        -60,
+        -131,
+        2.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 1,
+      "detail_verified": false,
+      "dimension_basis": "official gallery visual approximation; not installation geometry"
+    },
+    {
+      "name": "FootFrontRight",
+      "size_xyz_mm": [
+        18,
+        22,
+        5
+      ],
+      "center_xyz_mm": [
+        60,
+        -131,
+        2.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 1,
+      "detail_verified": false,
+      "dimension_basis": "official gallery visual approximation; not installation geometry"
+    },
+    {
+      "name": "FootRearLeft",
+      "size_xyz_mm": [
+        18,
+        22,
+        5
+      ],
+      "center_xyz_mm": [
+        -60,
+        215,
+        2.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 1,
+      "detail_verified": false,
+      "dimension_basis": "official gallery visual approximation; not installation geometry"
+    },
+    {
+      "name": "FootRearRight",
+      "size_xyz_mm": [
+        18,
+        22,
+        5
+      ],
+      "center_xyz_mm": [
+        60,
+        215,
+        2.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 1,
+      "detail_verified": false,
+      "dimension_basis": "official gallery visual approximation; not installation geometry"
     }
   ],
   "appearance_verified": false,

@@ -1,0 +1,45 @@
+{
+  "sku": "WD323AWB",
+  "glb_changed": true,
+  "source_blend_sha256": "46d24d224ecc3c1357944448e67e838727972a1c583e95d2dd4b8f2bda62c88f",
+  "before_glb_sha256": "6b132c4d97e8a0423f72ffb54cd37a1114a8af0e7159d4416cba14990843335a",
+  "glb_sha256": "bf38c3aa2f6fb4c62c7c44f71a476727283ef0474e3da2f1e0a2e64f52c9deab",
+  "modifiers": {
+    "Body": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "ControlHead": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "ControlPanel": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DripTray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Recess": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGrid": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WaterNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 84,
+  "evaluated_source_triangles": 2996,
+  "final_triangles": 2996,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

@@ -1,0 +1,153 @@
+{
+  "sku": "WD522MH",
+  "glb_changed": true,
+  "source_blend_sha256": "8c3f28ddb729fd2e337e212dd4b3da46075913384c7ac90b552823d609de33a8",
+  "before_glb_sha256": "9251cd95240fb10add4ea934859d1f3704a15378d98def046ea607fe6b948fc1",
+  "glb_sha256": "3b5612e765193e9069a084793fcccd49872e00f0d0973e16edf3112cc80c1964",
+  "modifiers": {
+    "DeskBlackPanel": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskBody": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskCanopy": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_0": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_1": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_10": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_11": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_12": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_13": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_14": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_15": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_16": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_17": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_18": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_19": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_2": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_20": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_21": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_22": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_23": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_24": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_25": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_26": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_3": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_4": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_5": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_6": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_7": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_8": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskFlute_9": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DripTray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DripTrayInset": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DeskNozzleHousing": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 636,
+  "evaluated_source_triangles": 11116,
+  "final_triangles": 11116,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

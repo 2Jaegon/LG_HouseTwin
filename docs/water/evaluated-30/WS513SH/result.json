@@ -1,0 +1,193 @@
+{
+  "sku": "WS513SH",
+  "glb_changed": true,
+  "source_blend_sha256": "830641a83c75205f00926d63d747063b09e0cc3f93ef15de6f1ad079e09af520",
+  "before_glb_sha256": "51732d3890dc0210d4c1d70d6db1cf6c8cafa72fbba645f0c44963f7efe20042",
+  "glb_sha256": "928127ecf72e89ab08cc418465ca699e0a8ce64519050fa773759e58e25f219e",
+  "modifiers": {
+    "DispensingRecess": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "FloorCabinet": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Outlet": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Outlet:1": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RearRiser": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "StatusIndicator": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "StatusIndicator:1": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "StatusIndicator:2": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Tray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "UpperControls": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DispenseLever0": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DispenseLever1": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot0": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot1": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot2": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot3": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot4": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot5": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot6": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot7": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot8": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot9": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot10": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot11": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot12": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot13": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot14": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot15": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot16": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot17": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot18": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot19": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot20": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot21": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot22": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot23": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot24": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot25": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot26": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot27": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot28": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot29": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot30": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TraySlot31": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 528,
+  "evaluated_source_triangles": 14480,
+  "final_triangles": 14480,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

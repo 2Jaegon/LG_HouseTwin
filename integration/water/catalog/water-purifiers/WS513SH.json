@@ -55,8 +55,10 @@
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
     "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
-    "glb_sha256": "51732d3890dc0210d4c1d70d6db1cf6c8cafa72fbba645f0c44963f7efe20042",
-    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
+    "glb_sha256": "928127ecf72e89ab08cc418465ca699e0a8ce64519050fa773759e58e25f219e",
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending",
+    "evaluated_modifiers_exported": true,
+    "roundtrip_evidence": "docs/water/evaluated-30/WS513SH/result.json"
   },
   "unknowns": [
     "정확 SKU 설치 설명서 대조 미완료",

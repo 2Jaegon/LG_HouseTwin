@@ -1,0 +1,45 @@
+{
+  "sku": "WD325AHB",
+  "glb_changed": true,
+  "source_blend_sha256": "3f741852822b609f09473e0853edbe1d607dd242bb56259e22b15ff4e57745a2",
+  "before_glb_sha256": "fd065752bca2821cfdd7236c1070fb128080afde989156744a0a8bc2ae37d2fd",
+  "glb_sha256": "e322c618f25ce08ed3eabed24ae927c40a7f1d7ae29f6af267479d053f683a92",
+  "modifiers": {
+    "ControlDisplay": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DripTray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Nozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "OutletArm": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RoundedBody": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TopPanel": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGrid": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 84,
+  "evaluated_source_triangles": 2996,
+  "final_triangles": 2996,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

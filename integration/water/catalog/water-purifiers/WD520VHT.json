@@ -62,8 +62,10 @@
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
     "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
-    "glb_sha256": "65dec4ca7d18d45ac27209d9a62ad5a98779ff7b0f64691230173e9030fb9993",
-    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
+    "glb_sha256": "f7e26cd0f093149a4a8c0b1fb84e51bb55604801c2b68abf0ac12c1beb9a3631",
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending",
+    "evaluated_modifiers_exported": true,
+    "roundtrip_evidence": "docs/water/evaluated-30/WD520VHT/result.json"
   },
   "unknowns": [
     "연결점 좌표·확인된 실제 호스 경로·구간별 허용 길이",

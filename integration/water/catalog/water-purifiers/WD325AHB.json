@@ -55,8 +55,10 @@
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
     "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
-    "glb_sha256": "fd065752bca2821cfdd7236c1070fb128080afde989156744a0a8bc2ae37d2fd",
-    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
+    "glb_sha256": "e322c618f25ce08ed3eabed24ae927c40a7f1d7ae29f6af267479d053f683a92",
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending",
+    "evaluated_modifiers_exported": true,
+    "roundtrip_evidence": "docs/water/evaluated-30/WD325AHB/result.json"
   },
   "unknowns": [
     "정확 SKU 설치 설명서 대조 미완료",

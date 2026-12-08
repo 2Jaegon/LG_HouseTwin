@@ -1,0 +1,45 @@
+{
+  "sku": "WD520VCT",
+  "glb_changed": true,
+  "source_blend_sha256": "15bb31c61ff6d43b4adfd24351248c2eaaa5e802f41b78be782c47cbef446ede",
+  "before_glb_sha256": "50b9effa36aa5329ba670c751ef264e67f9e2c78b313e003a99bd067ba91efdf",
+  "glb_sha256": "12fb9c0514b1d895a6bab096159734d52bc227e888b29289e8e54cc3b21cbcad",
+  "modifiers": {
+    "Body": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "ControlHead": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "ControlPanel": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DripTray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Recess": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGrid": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WaterNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 84,
+  "evaluated_source_triangles": 2996,
+  "final_triangles": 2996,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

@@ -55,8 +55,10 @@
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
     "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
-    "glb_sha256": "7b32150db09b04ffc91503a26cfd4b24614be21c67fbd355aab1a9166478a61f",
-    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending"
+    "glb_sha256": "f3ea40e2d74755fbc9dc285911ff0525ffaa806d7c38f7d9783395c352527565",
+    "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending",
+    "evaluated_modifiers_exported": true,
+    "roundtrip_evidence": "docs/water/evaluated-30/WD520ACB/result.json"
   },
   "unknowns": [
     "정확 SKU 설치 설명서 대조 미완료",

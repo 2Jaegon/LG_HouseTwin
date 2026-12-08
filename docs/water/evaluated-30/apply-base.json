@@ -1,0 +1,862 @@
+[
+  {
+    "path": "models/lg/water-purifiers/WU923AWB/metadata/contract.json",
+    "before_sha256": "4a74f80cc233618ed2a6a7c999bbcd26bc036764868e2440ff96c9329ad1ec3b",
+    "after_sha256": "dbd35d616ca530aa3ae80cd7c601f8e7656f734fe533d63a34aaeb93679ba058"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923AWB/metadata/parts-motion.json",
+    "before_sha256": "f28971aacaa481a86beb3942f11d049a006a1857d2d3b779108899e8ce88b75c",
+    "after_sha256": "8bbd89e57b449be756624c2d59936b680bb5221100f40bd30ec593e600187cdd"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923AWB/web/WU923AWB.glb",
+    "before_sha256": "09362c68edfb12bb83afb94d6d942ec4f6918a7cd35493e760656f04ea4697bc",
+    "after_sha256": "b6667a43ca9f9e86bf313552d912612107a78d6b3b99e06c69e332a45e9265a7"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923AS/metadata/contract.json",
+    "before_sha256": "a1a2fd13053bc00b6e0028b102d6c3097bfebbe57f9a052619f872d6b3166172",
+    "after_sha256": "2a913accf83c3bd59b1e1f815fa05b8abbf583c234d839917c9fb1e502964db1"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923AS/metadata/parts-motion.json",
+    "before_sha256": "465499f65f1941c5d9aa3970fa94d5ba5179f9a46ec883ba499c9a172666a25e",
+    "after_sha256": "268a3529492edaa3ea7a05e00d68b38772e3463d1cc49e64d14d6cef62839df4"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923AS/web/WU923AS.glb",
+    "before_sha256": "8589a7956634d3c33b61fdd9dd56c221675861bb48e6b46699ad8ea33187d4c6",
+    "after_sha256": "1477fc00c1efbfc06b80e6753ab8be8f9a0193c2801c5cbfd64e8372dd8838e6"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923ANB/metadata/contract.json",
+    "before_sha256": "cd8b09493bad1c888912b33abb960c575c6b3b42ffe74663e77921ca3293a3d0",
+    "after_sha256": "8d1fcc84f78b23f831c255774d4a8202170af75ca6ef4ade8787acdc1fd48d00"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923ANB/metadata/parts-motion.json",
+    "before_sha256": "75ee02ba63f66fb79132cc87b3bbc5eee5e62b75e60125b2c3fd80f697b626c5",
+    "after_sha256": "4e223712383e8563c0b7a61b1eba213d82b1def6838300555f43fd4571de516b"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923ANB/web/WU923ANB.glb",
+    "before_sha256": "033c5b31c69f8d708061103c6b720b90cc7b5966ec6985707bb3f3fa589b582f",
+    "after_sha256": "16d5d9ce56e255721115e715fd9f5026373a393bf9bf297a7a4257dc2072b2e9"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923ACB/metadata/contract.json",
+    "before_sha256": "bb36c7424c01729202bf659c9219ba707bc7ba233d3030233c54b2c1689321b6",
+    "after_sha256": "cd16df4b6e17406ee85ba332ebb32252e0fff4a3b8bcc9b1a0d126412e9fd2cd"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923ACB/metadata/parts-motion.json",
+    "before_sha256": "b0b4be3fb406d5a3c450ea7eb6df5294b80a9ae1e8c4afa738d3d53d77b02823",
+    "after_sha256": "e4bf75cfb33db10cbd98ce314ef61c912725e3f7511e03dc506c782fab88f9dc"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923ACB/web/WU923ACB.glb",
+    "before_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
+    "after_sha256": "35df227894f5e8239bc91b346803da7e254bf92950466557b3508d5370db7125"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923ABB/metadata/contract.json",
+    "before_sha256": "cbb2d3a81ad647e6d049c04fdaa0c1506c352deb138253726f8f85b9abbbe194",
+    "after_sha256": "0b1d131aca2fd8fd8f22fc839af33eafcd53a8b2a11d38358e05a4aeade75931"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923ABB/metadata/parts-motion.json",
+    "before_sha256": "88504931e5b574151f8f566f2ee25e5bc9ec2ffcad8ae9dfc63e2a6a706b3152",
+    "after_sha256": "67b348dad3ecc96b1bdaef55729e610207a92547c00e16dc37b9656269ee254c"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU923ABB/web/WU923ABB.glb",
+    "before_sha256": "87a163fe804f7f8744d623dc9f4611546ac8de0b66a4e0e6f01fddc19f379cf3",
+    "after_sha256": "a3d7287b9725a92472f6ef2f4c88be8a2c492a90f4bd683e0218a3658e0e5c99"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU823AS/metadata/contract.json",
+    "before_sha256": "389d8020497d8a87b70ec8253ad60cf430e2272423be4579d8a205edcc806277",
+    "after_sha256": "6f2235969ca94ddc371ffaf406b55a9d057207523b24b21565c2fa52fae79020"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU823AS/metadata/parts-motion.json",
+    "before_sha256": "4aaf2cc8cb83ea34f5dfb875667a69416942cc80d6dbacd827055b7da1ba325f",
+    "after_sha256": "045188bdfda813183dfacf72c9605de6137a7ba2f5ef467e1235db8856fa6839"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU823AS/web/WU823AS.glb",
+    "before_sha256": "52a6ae170aaa1b3f0152db253278ebfe21a1b005c5de71febd390b7d9eb1e415",
+    "after_sha256": "db83e05a5a167b1ba2178bce11b3e966daaf0b282575e5e893acfa9e1ae1329e"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU523AWB/metadata/contract.json",
+    "before_sha256": "517f2cbe487512de1f04278022f4c183c022abfbf687b7273a4d2330ed91dda8",
+    "after_sha256": "96bcfcaba4fe0fda21929a74bec8999e0f903d34a2659743cd8f6e4a61d057df"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU523AWB/metadata/parts-motion.json",
+    "before_sha256": "31394320e3ba9af83b9b4995f4fbd8fa3932934f4f7a6a6ba85370f793d080ac",
+    "after_sha256": "a7dfa4ef39c5b02fd2f908912eddd7808894408c6617689881a4f7d796ad87ec"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU523AWB/web/WU523AWB.glb",
+    "before_sha256": "8d229f5a61076bf40e194ff40d8d570205655db3ce08f5b7434175eba3b865ff",
+    "after_sha256": "8a3aaaf77336fa87fb90990f2ba6f517f679cf14c1fd61d04028578117aa4d3e"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU523ACB/metadata/contract.json",
+    "before_sha256": "8b1f0ad3f8823b5a5a777e536a24d60cb7e8076736fbcdad788fad4cf74286ad",
+    "after_sha256": "aecc295aa5fa97f299d053b7727a70baef04fd0a21d3b70f16e8ef04a156e9f6"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU523ACB/metadata/parts-motion.json",
+    "before_sha256": "1b8221f9ce79e256870e1b2e8398403f6a0682eff958b8eec30872e21c1c40e0",
+    "after_sha256": "4d1893ae59444f6f8cce83b8de9124b8639f5e0056641e89eb5f327fc6bf565f"
+  },
+  {
+    "path": "models/lg/water-purifiers/WU523ACB/web/WU523ACB.glb",
+    "before_sha256": "70f1ab472d0fa288f97375de1e4e23b029fb88b61ca7cb883788760d28979332",
+    "after_sha256": "9672978223d27624300aded4ab21b0ac177ea774a6ce98167378fd287d807fb8"
+  },
+  {
+    "path": "models/lg/water-purifiers/WS513SH/metadata/contract.json",
+    "before_sha256": "7604dfdb42e0ccbe7313d64ef3717fbeb394a095cd0df73621e00be349cc403b",
+    "after_sha256": "9cec03b1b8f1a834c7e0b0ec73238784120e9219630450b3700b1dca3172d7b9"
+  },
+  {
+    "path": "models/lg/water-purifiers/WS513SH/metadata/parts-motion.json",
+    "before_sha256": "d9506588255c016fcd185ae9f89dd310c5a3ebdc12ba4efaca52a5511eab3371",
+    "after_sha256": "d76811fe7ffbba48c7302f2feaf0a6790b31b9a8fdb77d56cbf625468f585b0b"
+  },
+  {
+    "path": "models/lg/water-purifiers/WS513SH/web/WS513SH.glb",
+    "before_sha256": "51732d3890dc0210d4c1d70d6db1cf6c8cafa72fbba645f0c44963f7efe20042",
+    "after_sha256": "928127ecf72e89ab08cc418465ca699e0a8ce64519050fa773759e58e25f219e"
+  },
+  {
+    "path": "models/lg/water-purifiers/WS511SH/metadata/contract.json",
+    "before_sha256": "734931a0ca6d500c03a5467d5c7a1f38082052c2820a13fafb7124004b310cca",
+    "after_sha256": "8a24dd52a294210ad58b77c7fe7d61960f6ff7eb73817b995498d1e1da89c55a"
+  },
+  {
+    "path": "models/lg/water-purifiers/WS511SH/metadata/parts-motion.json",
+    "before_sha256": "0c9f2ab011a70b557e275d1da05fea0ee40491de5561a5c388b4cda3646d629b",
+    "after_sha256": "4bb46d9b5279ea292056c0e22f137f285dba346cd04131630da7e996f6fbae13"
+  },
+  {
+    "path": "models/lg/water-purifiers/WS511SH/qa/surface-revision.json",
+    "before_sha256": null,
+    "after_sha256": "1a912d5c21ea4502e58b2c71b6f03381cc45aafc7ac7097c53a744eb98f9cb76"
+  },
+  {
+    "path": "models/lg/water-purifiers/WS511SH/source/WS511SH-rib-normal.png",
+    "before_sha256": null,
+    "after_sha256": "1d24fa9e64a1d0564ea6c1746fa786d1eac6f0167155f4313cb38088990cd1b2"
+  },
+  {
+    "path": "models/lg/water-purifiers/WS511SH/source/WS511SH.blend",
+    "before_sha256": "082159390043dc3912e6540643dae33fa07e61d2574d610d02e68bbff84e2188",
+    "after_sha256": "3cc32822f8dae600bb35fb9e00a17be875abde33c902d0f2d13a5410af528f23"
+  },
+  {
+    "path": "models/lg/water-purifiers/WS511SH/web/WS511SH.glb",
+    "before_sha256": "40962b077f7581c34c64ad9048ddc42993ab7391860224d2a13631b30de16542",
+    "after_sha256": "179a9f42a6fec055ffa4ebd48d3d1ce54bb2adac272d7b4c9874bfa6844ea569"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD723RH/metadata/contract.json",
+    "before_sha256": "aacff6f4104a9118083d7785cb57ecffd91c6af675d7cfc2d994bd12a4ea356f",
+    "after_sha256": "a4e7ab8f9759edbc5d29a3661d345be5699bb1ac50ffd3b10653ff2c8dbf5e19"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD723RH/metadata/parts-motion.json",
+    "before_sha256": "0079a7bcc17cf76f7f424188d3cf7cf5a9bb747b21f4d62c2b1b6b000210714c",
+    "after_sha256": "0e789327cdbc0f8bc3a8aef2f829e7cbc8d15de713354ae8f11fa12841c5efb7"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD723RH/web/WD723RH.glb",
+    "before_sha256": "b99a22268d5e6163c8d284d4c04ea38462bf00f8062fff326ab5c51040d5ac33",
+    "after_sha256": "55983c6932327c6dfcb8b34254b3863df40561267b55a001d07bbd87562c87fa"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD525AS/metadata/contract.json",
+    "before_sha256": "3d65fd20608aa670fe020a5a583f440825534685ba3a5fbe6b6e999477c438b8",
+    "after_sha256": "dc6a43e9194efbe0fd7018b6513e3004bef681eafc689b5544d3984ea82ef699"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD525AS/metadata/parts-motion.json",
+    "before_sha256": "ca68a20318ef07b403010596e645ae4eef7d8f8cd60937e4ebae01f841a9ee19",
+    "after_sha256": "90596aa158ce3421cc6d27c16b057b6df72c5dd3e53d1a7de00d127d20b75adc"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD525AS/web/WD525AS.glb",
+    "before_sha256": "8f82981f4df9c0a9aa05227dfa7df1a40e29825e2992ccb046df94ee64821c0d",
+    "after_sha256": "3660327d8acc6ef0e443bd34dfe31fd073982310098fc5c6e7e84c07c1e1d2fc"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD525AHB/metadata/contract.json",
+    "before_sha256": "2c4fc0eba5045deacf783fe85e521f0d71dde9499238ab06413e4ae724f0cdee",
+    "after_sha256": "de815a31ff6b9e40d45ce43ad41137a5a734ece8ac1679725f680de2c14eeb7a"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD525AHB/metadata/parts-motion.json",
+    "before_sha256": "bd9fb6c2d8c500a3a3a73105a4d28736b48908993ae08741a15665331d88f2ca",
+    "after_sha256": "39bed2d5169f73659c940090a033b48dda2d60707497cf0ba80989ab88524591"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD525AHB/web/WD525AHB.glb",
+    "before_sha256": "d8bb57cba35eed70218c2725441e546f4d0b0000f283526aee7cbc532ccd2461",
+    "after_sha256": "f8af9dade47e87f0a9786d4c95bc832fb4a9713e88f57467ad3e0c7e246d6724"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD525AGB/metadata/contract.json",
+    "before_sha256": "e2f9e858f3ed0a5bb65f7f323273ea1ee23e7bc31122fd0206a1697a649b81db",
+    "after_sha256": "b01c0509cf5a4a1fced1c6340c5669a8de5f0d8c266fb146ae5baba09eb54d97"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD525AGB/metadata/parts-motion.json",
+    "before_sha256": "b263564f831895ca50ee963e687048690c8bf874b87e4953a628930890efcd50",
+    "after_sha256": "44b3fa7c14f6fafb6a96ebb0b5c4a8b79bc3248f182ead9b1b117df4a41d4d23"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD525AGB/web/WD525AGB.glb",
+    "before_sha256": "4d922dc64f0f776fd39b5d06a29edf9f14b26e3b2f5ad52f70e4e2b2ca42afc0",
+    "after_sha256": "082f3a3ce425c46e5c81d2968f3d6b70938f447827fa489422a09b4416c15ce7"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD525ACB/metadata/contract.json",
+    "before_sha256": "5a2198e9787f5fed34a2a6e5d6a4917d30b6d74d3a1627e752a97ada57136ed2",
+    "after_sha256": "efef0ad8d2ca4a7a796106663137e655fe7de37166618d5d774bad49bf03f6ce"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD525ACB/metadata/parts-motion.json",
+    "before_sha256": "a79839c596bc903dc203d4ca5cd83ca37dc5fa09d88dde885c22bcd00e96d527",
+    "after_sha256": "55b997c068036b63b3b08384f1d67f732ab066c3597c25198f08a1864c3d2a53"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD525ACB/web/WD525ACB.glb",
+    "before_sha256": "bb75fa994cb82dc323027b5c765d5f4205c4ee7c0d5b62847624981a632755cc",
+    "after_sha256": "6fc3146b9e7abde87ed90e9af01bf26e1c02c7c09ce3f2b05de087bf85614875"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VHT/metadata/contract.json",
+    "before_sha256": "5a86c9fbfaa95e513b53f14962cf3bb9ed908cc44d09490206ce313a1a3ad5ae",
+    "after_sha256": "465c37607acc33ee419bbf48d218e56a57d8a7c92a5e6a2f369e50932224ae6b"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VHT/metadata/parts-motion.json",
+    "before_sha256": "86e3830e7836a28e6f0e46b698114910a61a0b12ac4e6fcfa57ed4baa446bd48",
+    "after_sha256": "36a2419a413a10ffe3e0bb89e6e526d4c94861ad855eab7299324cb4500b4f73"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VHT/web/WD523VHT.glb",
+    "before_sha256": "8b723bd0aa3e04623ab28dbcf815033b1d20314a33cb04ae31ed28bd85ff87fc",
+    "after_sha256": "84b8cdd073ded4988aebd2226963b7bf4026b2cdc42fdf0a0137c2fe68c64314"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VCT/metadata/contract.json",
+    "before_sha256": "d7755a9a92845ee9519f70e4d211e052b02782df7301bf9d34c08fcf109896cc",
+    "after_sha256": "76a6501a2a896bb6d5297a103f7b188c75fa757318fd038d93d0601615b40f7c"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VCT/metadata/parts-motion.json",
+    "before_sha256": "4dbb85a92a6b092c0d7481d6499ed0f34fd5b70839aa5637b54c33ad65be6e61",
+    "after_sha256": "72eec1657d74b6a939b157243746ba09364a4dc4a43ad5769e48014007c46fb3"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VCT/qa/native-case-reopen.json",
+    "before_sha256": null,
+    "after_sha256": "4ac3283cd259f8d60d3dc299d1437e410a51a5ac49268942ae14d2cbe6bb9b75"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VCT/source/cad-recipe.json",
+    "before_sha256": "1db8dbf9fc2b33641d4d674ee4e308a38c67c8ef81f0766d6167e045e5c01e2e",
+    "after_sha256": "2474cc476cdb070695cb81480dadee9b7e738c2762510048e81ee0edc375ac0f"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VCT/source/WD523VCT-case-mm.mtl",
+    "before_sha256": null,
+    "after_sha256": "270e5c9f4baa82034d6e9748db7098e07fce2e60f3f744f3e63377e0c73f5d29"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VCT/source/WD523VCT-case-mm.obj",
+    "before_sha256": null,
+    "after_sha256": "b82d459390a01e0fb26f498ae0cc70f0ed6a690703b7733e2b59e6494d5255d3"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VCT/source/WD523VCT.blend",
+    "before_sha256": "6b65b7b23bd288cf2aaed02ae993c143befbb9aa86cacc3d5f24a40d48c34db9",
+    "after_sha256": "7dc67c1ee93a190bac009c611a986485ca99520ecf4d6014e8485dc1ecf2c67c"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VCT/source/WD523VCT.f3d",
+    "before_sha256": "4d7617501127b979ef4095fbda6262caf61e7604f35aa6db9d077a9f50358f3e",
+    "after_sha256": "8c056bc9ceb40f51aaa8b78de3c327a016a0c8aba9ab75d2edd1475fe38a6fbd"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VCT/source/WD523VCT.step",
+    "before_sha256": "334f9c1608462e0e3b58f4c78a0ba98c2ca897621ebf41cf982a8b26704fb03a",
+    "after_sha256": "14be4693102a8131d28313464110fa5713b6d7ed9dde40c50862bf9f71547618"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD523VCT/web/WD523VCT.glb",
+    "before_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545",
+    "after_sha256": "7f295e902b95cd8f01ca6bb4e5ff3989e71d49ab696795f96423fc5eaa8a26f2"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD522MN/metadata/contract.json",
+    "before_sha256": "28708296eae660b3b36822d29434edbe935e429b9dabd7fada9609c42bd17f24",
+    "after_sha256": "4ad34a17260d3d6deaae8ebb22c16e5ed64d050f69e81e756e4f96731fb88894"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD522MN/metadata/parts-motion.json",
+    "before_sha256": "db0a72d3bfaf6291b97ffe8303baf98d358306a1a9c245d449cb82a8e00c521a",
+    "after_sha256": "c83ebd281fad28ea3c056480c773e8c2adf76ce2d788482846d4162c7a193bb4"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD522MN/web/WD522MN.glb",
+    "before_sha256": "ccdedba785af51d100a7b357c76a1db0d5e59b4a7948d2d217f270fbbe77e992",
+    "after_sha256": "31181632035bb0255d1d534d7fdc4f4f836bae2cf8ee2fe845bd49ab5b0dd6b9"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD522MH/metadata/contract.json",
+    "before_sha256": "7d83fc2ea27509d9943fccc277c185cd501d8ca62d3c843a4a0ec6eb28707f9f",
+    "after_sha256": "115709ee11b6b26c843792de1e8738ada1bea98b08fefe03b60f02478869b284"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD522MH/metadata/parts-motion.json",
+    "before_sha256": "e81240654fc951f0096322c9b1c63d11182e981b4727dfd5fda7352295886e08",
+    "after_sha256": "e45cc340e87b1f883ab70fc4ae1680f838e0407d8a1070bc7922845ca283daf7"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD522MH/web/WD522MH.glb",
+    "before_sha256": "9251cd95240fb10add4ea934859d1f3704a15378d98def046ea607fe6b948fc1",
+    "after_sha256": "3b5612e765193e9069a084793fcccd49872e00f0d0973e16edf3112cc80c1964"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD522MC/metadata/contract.json",
+    "before_sha256": "629506bb95a2ea1fe2830afbe3772a8af2e39f5280384681730837c43878c02f",
+    "after_sha256": "d6852826ef609f9b79f1cd0a706592b0dbc31ab1b6662d5b3ef4d00ffb1b5ff7"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD522MC/metadata/parts-motion.json",
+    "before_sha256": "efc84a12be55af1c2a393f80196ccfd1d8bfbb01091fd05a115accdfc616fead",
+    "after_sha256": "cddf02d0e4e0ee9f7450dcb03e035957a0bf167d3ab447fb368f1a3f44180dad"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD522MC/web/WD522MC.glb",
+    "before_sha256": "ebed62dc8b5ee34bf8c27f5f49b08fef2dfd2bdb156ca96acc291a26bc2262ac",
+    "after_sha256": "c11b795bcb62b56fecf172d2b9b1fe89113a776fd165e6fd5e810b36ff5d20f7"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520VHT/metadata/contract.json",
+    "before_sha256": "00a9fd798bc55b86d9bff532fb51bce331d46e911212ca06933077ecb4fc62a1",
+    "after_sha256": "04101214bb32127ee7163dc0e1b3868ef3bb76c0be7eef003eff2750ba83c54a"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520VHT/metadata/parts-motion.json",
+    "before_sha256": "3a4d59065f39a34a7c13c3e811735d50e2012541db72286d74890925cea77cd5",
+    "after_sha256": "f0faf25ff50326179987ee1e2bfd1967aa1bc7600e84f2f6550c435d434c40ae"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520VHT/web/WD520VHT.glb",
+    "before_sha256": "65dec4ca7d18d45ac27209d9a62ad5a98779ff7b0f64691230173e9030fb9993",
+    "after_sha256": "f7e26cd0f093149a4a8c0b1fb84e51bb55604801c2b68abf0ac12c1beb9a3631"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520VCT/metadata/contract.json",
+    "before_sha256": "c8810d4c06ee5a1c1bc97627afb091042f97c09bc29de219adb8cd93012f05c8",
+    "after_sha256": "1d9d43250c8f09d01136a412acf52b8bd344384c638749f47b094a42b2f71521"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520VCT/metadata/parts-motion.json",
+    "before_sha256": "959b44d15f734f7a223a3e1c55282ee93eac098ec43888f65d3bfce8851dfa3e",
+    "after_sha256": "8527568cc0bf5e960701fb53bd379acb93491e8773aee29debe181c9eaa4eba4"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520VCT/web/WD520VCT.glb",
+    "before_sha256": "50b9effa36aa5329ba670c751ef264e67f9e2c78b313e003a99bd067ba91efdf",
+    "after_sha256": "12fb9c0514b1d895a6bab096159734d52bc227e888b29289e8e54cc3b21cbcad"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520MH/metadata/contract.json",
+    "before_sha256": "2fb97edda329b5dd8144d50998cef9ee4781a144573967ce8443d5b345a8af50",
+    "after_sha256": "e7ca9040251dfa913826ebc7a50665419f2d937daec33483f802009bd01f0a90"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520MH/metadata/parts-motion.json",
+    "before_sha256": "20b807861456db4213cb6140b415fac2161da2da2c5aba72973738769eae5e87",
+    "after_sha256": "cfebd1b530e3723a8fe516d0876f734fa040c90cc223e930da42106388184fee"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520MH/web/WD520MH.glb",
+    "before_sha256": "ce456b8fb35fcb51c859d4c584daf72a95854875f7520aa82737b922b18ccd39",
+    "after_sha256": "b195b072f691861fc4384d69210e4d390ddc9f463644fe38e7ff93556ca7c663"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520MC/metadata/contract.json",
+    "before_sha256": "bc2b5dbb2f4e6d9e5ef6734790af661eb19520e865118f5661e3147ff8b58632",
+    "after_sha256": "3d50ecbc5b4d7b1c09ceb2669c61062785e9c732762927e8d05d4b7abaa155f1"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520MC/metadata/parts-motion.json",
+    "before_sha256": "fbcaab20bc64ab9d9b3812860b95878163f1442cac6c11e607b1ba7c33d9305e",
+    "after_sha256": "2ca74f68ac8fbc5b441359e0bcd4519758767abcf22f31b6f1675efd622ae185"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520MC/web/WD520MC.glb",
+    "before_sha256": "fc096e8161144be0230660aab9d9252e9d9d5fabdca42a6b34ffa25c1829b878",
+    "after_sha256": "e4e2227ea13491527fe63af4ac3bfcf0165d7d3102301e44aa0962c0094f9b53"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520AWB/metadata/contract.json",
+    "before_sha256": "854071f851c3fe80b8846bb77b9a7495e53faee161858663a7d0e97092eea423",
+    "after_sha256": "658983548cd66ebcd83d2761a1d09b0a3308a65ff5c46d919dc7272ff46a0357"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520AWB/metadata/parts-motion.json",
+    "before_sha256": "7af12fd7e665b08011c7cf0f97233c1aa78f5c426f36d37e01c08e1bcc46dc39",
+    "after_sha256": "c10399faa7d1ff8ae7d3722b1df3362d6ee6631b624b85c1c906d07275accc29"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520AWB/web/WD520AWB.glb",
+    "before_sha256": "c072557b6abdddcbf34e6b7878aa647199504f4605820e9b90b0f32c54e20d98",
+    "after_sha256": "8d4d1ba5d93221fe813117a7380ba80991d648c7a4323060f00c38f0e16c9065"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520ACB/metadata/contract.json",
+    "before_sha256": "d1fe027be53cfb72bb28911e2dc45be42c6f2c6bcc6b0b641c1b38ee37a0b44d",
+    "after_sha256": "cc9ccaf93e640ae2a8f8dea5c4c2855542ba15d3dad9237ddf0f611e86b521d0"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520ACB/metadata/parts-motion.json",
+    "before_sha256": "89b1c9ef2bae7fa368e0584598499d2354ac2c042c465012de022322a1b74f23",
+    "after_sha256": "203f2757e31017da4386a38cc5bb739d4b0caa436ecafa7b4de743463c427197"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD520ACB/web/WD520ACB.glb",
+    "before_sha256": "7b32150db09b04ffc91503a26cfd4b24614be21c67fbd355aab1a9166478a61f",
+    "after_sha256": "f3ea40e2d74755fbc9dc285911ff0525ffaa806d7c38f7d9783395c352527565"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD325AS/metadata/contract.json",
+    "before_sha256": "5dfffe11a9993db3fb133648eb438f2eb4826f57b7628543dfa4b118047fdfd9",
+    "after_sha256": "d9b269a4513d5a041b2a702be0445879828bccd3b34aa8fb676257eb65f6cd79"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD325AS/metadata/parts-motion.json",
+    "before_sha256": "69b2464a43a46f43ca7f6d59b217e32d10b5b36bf5fe4a3d15f40a6278c76214",
+    "after_sha256": "4c3b5aa7398b747faaf2478f1b3705c2ad4f63e60bf41e1789d4ac14c8fb373a"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD325AS/web/WD325AS.glb",
+    "before_sha256": "29083d9fc932909efc943166e916f884d1e440fba13bc977fd0c12e3e5766b1a",
+    "after_sha256": "7b1ccf606a30b762841fec7687e88e94b1e1ba1a4a709efb6175e79eceda32a4"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD325AHB/metadata/contract.json",
+    "before_sha256": "591a85958e8aa73e128e8a1f9ce3dde4a5f4090ef246726a9d6f79a7578e15f3",
+    "after_sha256": "8243973fa5cf49c96be11bc80e2fd9426a9609300f1cb0356e26cea77df46776"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD325AHB/metadata/parts-motion.json",
+    "before_sha256": "4dc1ced441ac533344a1e7c3a6aff0910383b1001ad3c75ab42c07b32457af6e",
+    "after_sha256": "7075a6807570b5f3c254ef1a91b42d34793dde2d71097db87efa71a357ad2777"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD325AHB/web/WD325AHB.glb",
+    "before_sha256": "fd065752bca2821cfdd7236c1070fb128080afde989156744a0a8bc2ae37d2fd",
+    "after_sha256": "e322c618f25ce08ed3eabed24ae927c40a7f1d7ae29f6af267479d053f683a92"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD323AWB/metadata/contract.json",
+    "before_sha256": "f2bd5520f2a3d20225f3c70fb2824ffd92b6b66dc21bc87cade20fe2d78759ce",
+    "after_sha256": "d5ceba23e51c706bd290a067e5c95c4e2503ab01dd02eeb8370542bc0a5d767d"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD323AWB/metadata/parts-motion.json",
+    "before_sha256": "c9f54a2632a0063aa3d1379e92bb51596cf7af7863221639730ffc78c6dce5f7",
+    "after_sha256": "e79bd3a5f84bdf6167e6831b2a228cf0d97db461b30e0457cedac4c258ca096b"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD323AWB/web/WD323AWB.glb",
+    "before_sha256": "6b132c4d97e8a0423f72ffb54cd37a1114a8af0e7159d4416cba14990843335a",
+    "after_sha256": "bf38c3aa2f6fb4c62c7c44f71a476727283ef0474e3da2f1e0a2e64f52c9deab"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD323ACB/metadata/contract.json",
+    "before_sha256": "056fdec74fc32d6c030eb7f54636aa914868fe0cfb8d6e7dd739246171fa7f28",
+    "after_sha256": "689b2fcfd225dfa087ba88d5e2f90ba46ecee9592aad7de2ea3e1526fc668ea7"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD323ACB/metadata/parts-motion.json",
+    "before_sha256": "a3972490e3380ed2ddaef49b0ec20489ef40d2358e519af13b172541cce08cfd",
+    "after_sha256": "9281914318ce90f0f31e441ccdd30dd93a40168301e4525134e557da1f5d6ddb"
+  },
+  {
+    "path": "models/lg/water-purifiers/WD323ACB/web/WD323ACB.glb",
+    "before_sha256": "a7743c8acd56eec686fd039ad7656866a987dae0afc0364188127017e1ee36a3",
+    "after_sha256": "f519275ebe5f1cd6940ae6bc93cc1ccb8c26fdf22afde2d532e8e7875f26f5ed"
+  },
+  {
+    "path": "tools/water/audit_wd523_bounds.py",
+    "before_sha256": "8de63cb8299d954df333c2106972fc4831981bf8e2ada32ab18228cb16c9d9d4",
+    "after_sha256": "0da83b3b11edeeecf762ad729bf6aaffa1cfa16be967c981bcf62c4bf9243f77"
+  },
+  {
+    "path": "tools/water/audit_ws511_surface.py",
+    "before_sha256": null,
+    "after_sha256": "32330c3a3b709ecb231f132f02e4e1717ae9f242093c6332e3b10b8ffb58a2f4"
+  },
+  {
+    "path": "tools/water/blender_wd523_case_detail.py",
+    "before_sha256": null,
+    "after_sha256": "bc3677f51d5104e3a52c2aa5f375584704e6d82f753bd9086c40a600f43574de"
+  },
+  {
+    "path": "tools/water/blender_ws511_surface.py",
+    "before_sha256": null,
+    "after_sha256": "41098b19fe1112fbfc9549c02c2ada4ad2e448519bdfeb63e45a6524e3780215"
+  },
+  {
+    "path": "tools/water/export_evaluated_30.py",
+    "before_sha256": null,
+    "after_sha256": "01736d05da2db7ff74c4517e8d3dbd10b479466ad1aba63b757ae3b44c73db1d"
+  },
+  {
+    "path": "tools/water/finalize_evaluated_30.py",
+    "before_sha256": null,
+    "after_sha256": "545d60a4e199060242ad76f16eddc940f3be564418e4b71ac11f439e6cfaadfa"
+  },
+  {
+    "path": "tools/water/fusion_wd523_case_detail.py",
+    "before_sha256": null,
+    "after_sha256": "597b583df0f93a0a1bab658a53f75d97e3047038c13effc99c2bf97adf8b1072"
+  },
+  {
+    "path": "tools/water/package_evaluated_30.py",
+    "before_sha256": null,
+    "after_sha256": "b2b539452379c1eecddc32098e0fca1bf0d295489564b6152842afff75d0bb92"
+  },
+  {
+    "path": "tools/water/water-site-controls.js",
+    "before_sha256": "8547eae0a14500ac668ac92ff460ce25e8db399402efa6ab02c3508f72c13f77",
+    "after_sha256": "9460bda433930aae98c9a2481d6684b667e4550544f8ec73d1526ae3ce61b31f"
+  },
+  {
+    "path": "integration/water/catalog-delta.json",
+    "before_sha256": "09348904a18fa43c2dd2aa0fc1623809731ae5b4364e7e0f41b217964f24d39b",
+    "after_sha256": "015b2bd9971c70822244e12e6c2eb8c9d1902826fe6f6b19ed6b45377b451069"
+  },
+  {
+    "path": "integration/water/index-delta.json",
+    "before_sha256": "641c0e75709ceaa1c79e63ed66fdf1f08e6b5df942904e1f3431057418a9cd43",
+    "after_sha256": "24f5c2043f47324260e9e2aaea164a6179afa96bbceee67923cd68db66536ff0"
+  },
+  {
+    "path": "integration/water/overlay/dist/js/water-site-controls.js",
+    "before_sha256": "8547eae0a14500ac668ac92ff460ce25e8db399402efa6ab02c3508f72c13f77",
+    "after_sha256": "9460bda433930aae98c9a2481d6684b667e4550544f8ec73d1526ae3ce61b31f"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD323ACB.glb",
+    "before_sha256": "a7743c8acd56eec686fd039ad7656866a987dae0afc0364188127017e1ee36a3",
+    "after_sha256": "f519275ebe5f1cd6940ae6bc93cc1ccb8c26fdf22afde2d532e8e7875f26f5ed"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD323AWB.glb",
+    "before_sha256": "6b132c4d97e8a0423f72ffb54cd37a1114a8af0e7159d4416cba14990843335a",
+    "after_sha256": "bf38c3aa2f6fb4c62c7c44f71a476727283ef0474e3da2f1e0a2e64f52c9deab"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD325AHB.glb",
+    "before_sha256": "fd065752bca2821cfdd7236c1070fb128080afde989156744a0a8bc2ae37d2fd",
+    "after_sha256": "e322c618f25ce08ed3eabed24ae927c40a7f1d7ae29f6af267479d053f683a92"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD325AS.glb",
+    "before_sha256": "29083d9fc932909efc943166e916f884d1e440fba13bc977fd0c12e3e5766b1a",
+    "after_sha256": "7b1ccf606a30b762841fec7687e88e94b1e1ba1a4a709efb6175e79eceda32a4"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD520ACB.glb",
+    "before_sha256": "7b32150db09b04ffc91503a26cfd4b24614be21c67fbd355aab1a9166478a61f",
+    "after_sha256": "f3ea40e2d74755fbc9dc285911ff0525ffaa806d7c38f7d9783395c352527565"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD520AWB.glb",
+    "before_sha256": "c072557b6abdddcbf34e6b7878aa647199504f4605820e9b90b0f32c54e20d98",
+    "after_sha256": "8d4d1ba5d93221fe813117a7380ba80991d648c7a4323060f00c38f0e16c9065"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD520MC.glb",
+    "before_sha256": "fc096e8161144be0230660aab9d9252e9d9d5fabdca42a6b34ffa25c1829b878",
+    "after_sha256": "e4e2227ea13491527fe63af4ac3bfcf0165d7d3102301e44aa0962c0094f9b53"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD520MH.glb",
+    "before_sha256": "ce456b8fb35fcb51c859d4c584daf72a95854875f7520aa82737b922b18ccd39",
+    "after_sha256": "b195b072f691861fc4384d69210e4d390ddc9f463644fe38e7ff93556ca7c663"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD520VCT.glb",
+    "before_sha256": "50b9effa36aa5329ba670c751ef264e67f9e2c78b313e003a99bd067ba91efdf",
+    "after_sha256": "12fb9c0514b1d895a6bab096159734d52bc227e888b29289e8e54cc3b21cbcad"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD520VHT.glb",
+    "before_sha256": "65dec4ca7d18d45ac27209d9a62ad5a98779ff7b0f64691230173e9030fb9993",
+    "after_sha256": "f7e26cd0f093149a4a8c0b1fb84e51bb55604801c2b68abf0ac12c1beb9a3631"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD522MC.glb",
+    "before_sha256": "ebed62dc8b5ee34bf8c27f5f49b08fef2dfd2bdb156ca96acc291a26bc2262ac",
+    "after_sha256": "c11b795bcb62b56fecf172d2b9b1fe89113a776fd165e6fd5e810b36ff5d20f7"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD522MH.glb",
+    "before_sha256": "9251cd95240fb10add4ea934859d1f3704a15378d98def046ea607fe6b948fc1",
+    "after_sha256": "3b5612e765193e9069a084793fcccd49872e00f0d0973e16edf3112cc80c1964"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD522MN.glb",
+    "before_sha256": "ccdedba785af51d100a7b357c76a1db0d5e59b4a7948d2d217f270fbbe77e992",
+    "after_sha256": "31181632035bb0255d1d534d7fdc4f4f836bae2cf8ee2fe845bd49ab5b0dd6b9"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD523VCT.glb",
+    "before_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545",
+    "after_sha256": "7f295e902b95cd8f01ca6bb4e5ff3989e71d49ab696795f96423fc5eaa8a26f2"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD523VHT.glb",
+    "before_sha256": "8b723bd0aa3e04623ab28dbcf815033b1d20314a33cb04ae31ed28bd85ff87fc",
+    "after_sha256": "84b8cdd073ded4988aebd2226963b7bf4026b2cdc42fdf0a0137c2fe68c64314"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD525ACB.glb",
+    "before_sha256": "bb75fa994cb82dc323027b5c765d5f4205c4ee7c0d5b62847624981a632755cc",
+    "after_sha256": "6fc3146b9e7abde87ed90e9af01bf26e1c02c7c09ce3f2b05de087bf85614875"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD525AGB.glb",
+    "before_sha256": "4d922dc64f0f776fd39b5d06a29edf9f14b26e3b2f5ad52f70e4e2b2ca42afc0",
+    "after_sha256": "082f3a3ce425c46e5c81d2968f3d6b70938f447827fa489422a09b4416c15ce7"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD525AHB.glb",
+    "before_sha256": "d8bb57cba35eed70218c2725441e546f4d0b0000f283526aee7cbc532ccd2461",
+    "after_sha256": "f8af9dade47e87f0a9786d4c95bc832fb4a9713e88f57467ad3e0c7e246d6724"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD525AS.glb",
+    "before_sha256": "8f82981f4df9c0a9aa05227dfa7df1a40e29825e2992ccb046df94ee64821c0d",
+    "after_sha256": "3660327d8acc6ef0e443bd34dfe31fd073982310098fc5c6e7e84c07c1e1d2fc"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WD723RH.glb",
+    "before_sha256": "b99a22268d5e6163c8d284d4c04ea38462bf00f8062fff326ab5c51040d5ac33",
+    "after_sha256": "55983c6932327c6dfcb8b34254b3863df40561267b55a001d07bbd87562c87fa"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WS511SH.glb",
+    "before_sha256": "40962b077f7581c34c64ad9048ddc42993ab7391860224d2a13631b30de16542",
+    "after_sha256": "179a9f42a6fec055ffa4ebd48d3d1ce54bb2adac272d7b4c9874bfa6844ea569"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WS513SH.glb",
+    "before_sha256": "51732d3890dc0210d4c1d70d6db1cf6c8cafa72fbba645f0c44963f7efe20042",
+    "after_sha256": "928127ecf72e89ab08cc418465ca699e0a8ce64519050fa773759e58e25f219e"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WU523ACB.glb",
+    "before_sha256": "70f1ab472d0fa288f97375de1e4e23b029fb88b61ca7cb883788760d28979332",
+    "after_sha256": "9672978223d27624300aded4ab21b0ac177ea774a6ce98167378fd287d807fb8"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WU523AWB.glb",
+    "before_sha256": "8d229f5a61076bf40e194ff40d8d570205655db3ce08f5b7434175eba3b865ff",
+    "after_sha256": "8a3aaaf77336fa87fb90990f2ba6f517f679cf14c1fd61d04028578117aa4d3e"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WU823AS.glb",
+    "before_sha256": "52a6ae170aaa1b3f0152db253278ebfe21a1b005c5de71febd390b7d9eb1e415",
+    "after_sha256": "db83e05a5a167b1ba2178bce11b3e966daaf0b282575e5e893acfa9e1ae1329e"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WU923ABB.glb",
+    "before_sha256": "87a163fe804f7f8744d623dc9f4611546ac8de0b66a4e0e6f01fddc19f379cf3",
+    "after_sha256": "a3d7287b9725a92472f6ef2f4c88be8a2c492a90f4bd683e0218a3658e0e5c99"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WU923ACB.glb",
+    "before_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
+    "after_sha256": "35df227894f5e8239bc91b346803da7e254bf92950466557b3508d5370db7125"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WU923ANB.glb",
+    "before_sha256": "033c5b31c69f8d708061103c6b720b90cc7b5966ec6985707bb3f3fa589b582f",
+    "after_sha256": "16d5d9ce56e255721115e715fd9f5026373a393bf9bf297a7a4257dc2072b2e9"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WU923AS.glb",
+    "before_sha256": "8589a7956634d3c33b61fdd9dd56c221675861bb48e6b46699ad8ea33187d4c6",
+    "after_sha256": "1477fc00c1efbfc06b80e6753ab8be8f9a0193c2801c5cbfd64e8372dd8838e6"
+  },
+  {
+    "path": "integration/water/overlay/dist/models/products/water-purifiers/WU923AWB.glb",
+    "before_sha256": "09362c68edfb12bb83afb94d6d942ec4f6918a7cd35493e760656f04ea4697bc",
+    "after_sha256": "b6667a43ca9f9e86bf313552d912612107a78d6b3b99e06c69e332a45e9265a7"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD323ACB.json",
+    "before_sha256": "056fdec74fc32d6c030eb7f54636aa914868fe0cfb8d6e7dd739246171fa7f28",
+    "after_sha256": "689b2fcfd225dfa087ba88d5e2f90ba46ecee9592aad7de2ea3e1526fc668ea7"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD323AWB.json",
+    "before_sha256": "f2bd5520f2a3d20225f3c70fb2824ffd92b6b66dc21bc87cade20fe2d78759ce",
+    "after_sha256": "d5ceba23e51c706bd290a067e5c95c4e2503ab01dd02eeb8370542bc0a5d767d"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD325AHB.json",
+    "before_sha256": "591a85958e8aa73e128e8a1f9ce3dde4a5f4090ef246726a9d6f79a7578e15f3",
+    "after_sha256": "8243973fa5cf49c96be11bc80e2fd9426a9609300f1cb0356e26cea77df46776"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD325AS.json",
+    "before_sha256": "5dfffe11a9993db3fb133648eb438f2eb4826f57b7628543dfa4b118047fdfd9",
+    "after_sha256": "d9b269a4513d5a041b2a702be0445879828bccd3b34aa8fb676257eb65f6cd79"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD520ACB.json",
+    "before_sha256": "d1fe027be53cfb72bb28911e2dc45be42c6f2c6bcc6b0b641c1b38ee37a0b44d",
+    "after_sha256": "cc9ccaf93e640ae2a8f8dea5c4c2855542ba15d3dad9237ddf0f611e86b521d0"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD520AWB.json",
+    "before_sha256": "854071f851c3fe80b8846bb77b9a7495e53faee161858663a7d0e97092eea423",
+    "after_sha256": "658983548cd66ebcd83d2761a1d09b0a3308a65ff5c46d919dc7272ff46a0357"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD520MC.json",
+    "before_sha256": "bc2b5dbb2f4e6d9e5ef6734790af661eb19520e865118f5661e3147ff8b58632",
+    "after_sha256": "3d50ecbc5b4d7b1c09ceb2669c61062785e9c732762927e8d05d4b7abaa155f1"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD520MH.json",
+    "before_sha256": "2fb97edda329b5dd8144d50998cef9ee4781a144573967ce8443d5b345a8af50",
+    "after_sha256": "e7ca9040251dfa913826ebc7a50665419f2d937daec33483f802009bd01f0a90"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD520VCT.json",
+    "before_sha256": "c8810d4c06ee5a1c1bc97627afb091042f97c09bc29de219adb8cd93012f05c8",
+    "after_sha256": "1d9d43250c8f09d01136a412acf52b8bd344384c638749f47b094a42b2f71521"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD520VHT.json",
+    "before_sha256": "00a9fd798bc55b86d9bff532fb51bce331d46e911212ca06933077ecb4fc62a1",
+    "after_sha256": "04101214bb32127ee7163dc0e1b3868ef3bb76c0be7eef003eff2750ba83c54a"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD522MC.json",
+    "before_sha256": "629506bb95a2ea1fe2830afbe3772a8af2e39f5280384681730837c43878c02f",
+    "after_sha256": "d6852826ef609f9b79f1cd0a706592b0dbc31ab1b6662d5b3ef4d00ffb1b5ff7"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD522MH.json",
+    "before_sha256": "7d83fc2ea27509d9943fccc277c185cd501d8ca62d3c843a4a0ec6eb28707f9f",
+    "after_sha256": "115709ee11b6b26c843792de1e8738ada1bea98b08fefe03b60f02478869b284"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD522MN.json",
+    "before_sha256": "28708296eae660b3b36822d29434edbe935e429b9dabd7fada9609c42bd17f24",
+    "after_sha256": "4ad34a17260d3d6deaae8ebb22c16e5ed64d050f69e81e756e4f96731fb88894"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD523VCT.json",
+    "before_sha256": "d7755a9a92845ee9519f70e4d211e052b02782df7301bf9d34c08fcf109896cc",
+    "after_sha256": "76a6501a2a896bb6d5297a103f7b188c75fa757318fd038d93d0601615b40f7c"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD523VHT.json",
+    "before_sha256": "5a86c9fbfaa95e513b53f14962cf3bb9ed908cc44d09490206ce313a1a3ad5ae",
+    "after_sha256": "465c37607acc33ee419bbf48d218e56a57d8a7c92a5e6a2f369e50932224ae6b"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD525ACB.json",
+    "before_sha256": "5a2198e9787f5fed34a2a6e5d6a4917d30b6d74d3a1627e752a97ada57136ed2",
+    "after_sha256": "efef0ad8d2ca4a7a796106663137e655fe7de37166618d5d774bad49bf03f6ce"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD525AGB.json",
+    "before_sha256": "e2f9e858f3ed0a5bb65f7f323273ea1ee23e7bc31122fd0206a1697a649b81db",
+    "after_sha256": "b01c0509cf5a4a1fced1c6340c5669a8de5f0d8c266fb146ae5baba09eb54d97"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD525AHB.json",
+    "before_sha256": "2c4fc0eba5045deacf783fe85e521f0d71dde9499238ab06413e4ae724f0cdee",
+    "after_sha256": "de815a31ff6b9e40d45ce43ad41137a5a734ece8ac1679725f680de2c14eeb7a"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD525AS.json",
+    "before_sha256": "3d65fd20608aa670fe020a5a583f440825534685ba3a5fbe6b6e999477c438b8",
+    "after_sha256": "dc6a43e9194efbe0fd7018b6513e3004bef681eafc689b5544d3984ea82ef699"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WD723RH.json",
+    "before_sha256": "aacff6f4104a9118083d7785cb57ecffd91c6af675d7cfc2d994bd12a4ea356f",
+    "after_sha256": "a4e7ab8f9759edbc5d29a3661d345be5699bb1ac50ffd3b10653ff2c8dbf5e19"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WS511SH.json",
+    "before_sha256": "734931a0ca6d500c03a5467d5c7a1f38082052c2820a13fafb7124004b310cca",
+    "after_sha256": "8a24dd52a294210ad58b77c7fe7d61960f6ff7eb73817b995498d1e1da89c55a"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WS513SH.json",
+    "before_sha256": "7604dfdb42e0ccbe7313d64ef3717fbeb394a095cd0df73621e00be349cc403b",
+    "after_sha256": "9cec03b1b8f1a834c7e0b0ec73238784120e9219630450b3700b1dca3172d7b9"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WU523ACB.json",
+    "before_sha256": "8b1f0ad3f8823b5a5a777e536a24d60cb7e8076736fbcdad788fad4cf74286ad",
+    "after_sha256": "aecc295aa5fa97f299d053b7727a70baef04fd0a21d3b70f16e8ef04a156e9f6"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WU523AWB.json",
+    "before_sha256": "517f2cbe487512de1f04278022f4c183c022abfbf687b7273a4d2330ed91dda8",
+    "after_sha256": "96bcfcaba4fe0fda21929a74bec8999e0f903d34a2659743cd8f6e4a61d057df"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WU823AS.json",
+    "before_sha256": "389d8020497d8a87b70ec8253ad60cf430e2272423be4579d8a205edcc806277",
+    "after_sha256": "6f2235969ca94ddc371ffaf406b55a9d057207523b24b21565c2fa52fae79020"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WU923ABB.json",
+    "before_sha256": "cbb2d3a81ad647e6d049c04fdaa0c1506c352deb138253726f8f85b9abbbe194",
+    "after_sha256": "0b1d131aca2fd8fd8f22fc839af33eafcd53a8b2a11d38358e05a4aeade75931"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WU923ACB.json",
+    "before_sha256": "bb36c7424c01729202bf659c9219ba707bc7ba233d3030233c54b2c1689321b6",
+    "after_sha256": "cd16df4b6e17406ee85ba332ebb32252e0fff4a3b8bcc9b1a0d126412e9fd2cd"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WU923ANB.json",
+    "before_sha256": "cd8b09493bad1c888912b33abb960c575c6b3b42ffe74663e77921ca3293a3d0",
+    "after_sha256": "8d1fcc84f78b23f831c255774d4a8202170af75ca6ef4ade8787acdc1fd48d00"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WU923AS.json",
+    "before_sha256": "a1a2fd13053bc00b6e0028b102d6c3097bfebbe57f9a052619f872d6b3166172",
+    "after_sha256": "2a913accf83c3bd59b1e1f815fa05b8abbf583c234d839917c9fb1e502964db1"
+  },
+  {
+    "path": "integration/water/catalog/water-purifiers/WU923AWB.json",
+    "before_sha256": "4a74f80cc233618ed2a6a7c999bbcd26bc036764868e2440ff96c9329ad1ec3b",
+    "after_sha256": "dbd35d616ca530aa3ae80cd7c601f8e7656f734fe533d63a34aaeb93679ba058"
+  }
+]

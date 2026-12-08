@@ -48,7 +48,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "a7743c8acd56eec686fd039ad7656866a987dae0afc0364188127017e1ee36a3"
+      "glb_sha256": "f519275ebe5f1cd6940ae6bc93cc1ccb8c26fdf22afde2d532e8e7875f26f5ed"
     },
     "WD323AWB": {
       "file": "water-purifiers/WD323AWB.glb",
@@ -97,7 +97,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "6b132c4d97e8a0423f72ffb54cd37a1114a8af0e7159d4416cba14990843335a"
+      "glb_sha256": "bf38c3aa2f6fb4c62c7c44f71a476727283ef0474e3da2f1e0a2e64f52c9deab"
     },
     "WD325AHB": {
       "file": "water-purifiers/WD325AHB.glb",
@@ -146,7 +146,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "fd065752bca2821cfdd7236c1070fb128080afde989156744a0a8bc2ae37d2fd"
+      "glb_sha256": "e322c618f25ce08ed3eabed24ae927c40a7f1d7ae29f6af267479d053f683a92"
     },
     "WD325AS": {
       "file": "water-purifiers/WD325AS.glb",
@@ -209,7 +209,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "29083d9fc932909efc943166e916f884d1e440fba13bc977fd0c12e3e5766b1a"
+      "glb_sha256": "7b1ccf606a30b762841fec7687e88e94b1e1ba1a4a709efb6175e79eceda32a4"
     },
     "WD520ACB": {
       "file": "water-purifiers/WD520ACB.glb",
@@ -258,7 +258,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "7b32150db09b04ffc91503a26cfd4b24614be21c67fbd355aab1a9166478a61f"
+      "glb_sha256": "f3ea40e2d74755fbc9dc285911ff0525ffaa806d7c38f7d9783395c352527565"
     },
     "WD520AWB": {
       "file": "water-purifiers/WD520AWB.glb",
@@ -307,7 +307,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "c072557b6abdddcbf34e6b7878aa647199504f4605820e9b90b0f32c54e20d98"
+      "glb_sha256": "8d4d1ba5d93221fe813117a7380ba80991d648c7a4323060f00c38f0e16c9065"
     },
     "WD520MC": {
       "file": "water-purifiers/WD520MC.glb",
@@ -361,7 +361,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "fc096e8161144be0230660aab9d9252e9d9d5fabdca42a6b34ffa25c1829b878"
+      "glb_sha256": "e4e2227ea13491527fe63af4ac3bfcf0165d7d3102301e44aa0962c0094f9b53"
     },
     "WD520MH": {
       "file": "water-purifiers/WD520MH.glb",
@@ -415,7 +415,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "ce456b8fb35fcb51c859d4c584daf72a95854875f7520aa82737b922b18ccd39"
+      "glb_sha256": "b195b072f691861fc4384d69210e4d390ddc9f463644fe38e7ff93556ca7c663"
     },
     "WD520VCT": {
       "file": "water-purifiers/WD520VCT.glb",
@@ -470,7 +470,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "50b9effa36aa5329ba670c751ef264e67f9e2c78b313e003a99bd067ba91efdf"
+      "glb_sha256": "12fb9c0514b1d895a6bab096159734d52bc227e888b29289e8e54cc3b21cbcad"
     },
     "WD520VHT": {
       "file": "water-purifiers/WD520VHT.glb",
@@ -525,7 +525,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "65dec4ca7d18d45ac27209d9a62ad5a98779ff7b0f64691230173e9030fb9993"
+      "glb_sha256": "f7e26cd0f093149a4a8c0b1fb84e51bb55604801c2b68abf0ac12c1beb9a3631"
     },
     "WD522MC": {
       "file": "water-purifiers/WD522MC.glb",
@@ -615,7 +615,7 @@
       ],
       "appearance_verified": false,
       "source": "Existing Fusion amendment -> STEP verification -> Blender -> GLB; OBJ mm transfer bridge",
-      "glb_sha256": "ebed62dc8b5ee34bf8c27f5f49b08fef2dfd2bdb156ca96acc291a26bc2262ac"
+      "glb_sha256": "c11b795bcb62b56fecf172d2b9b1fe89113a776fd165e6fd5e810b36ff5d20f7"
     },
     "WD522MH": {
       "file": "water-purifiers/WD522MH.glb",
@@ -652,19 +652,11 @@
       },
       "parts": [
         "DeskNozzle",
-        "DeskNozzleStem",
+        "DeskNozzleHousing",
         "DesktopOutletPivot",
         "DeskBlackPanel",
         "DeskBody",
         "DeskCanopy",
-        "DeskControlIcon_0",
-        "DeskControlIcon_1",
-        "DeskControlIcon_2",
-        "DeskControlIcon_3",
-        "DeskControlIcon_4",
-        "DeskControlSeam",
-        "DeskDispenseIcon",
-        "DeskDisplay",
         "DeskFlute_0",
         "DeskFlute_1",
         "DeskFlute_2",
@@ -695,11 +687,12 @@
         "DripTray",
         "DripTrayInset",
         "FixedAssembly",
+        "LowerAssembly",
         "WaterHeadPivot"
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "9251cd95240fb10add4ea934859d1f3704a15378d98def046ea607fe6b948fc1"
+      "glb_sha256": "3b5612e765193e9069a084793fcccd49872e00f0d0973e16edf3112cc80c1964"
     },
     "WD522MN": {
       "file": "water-purifiers/WD522MN.glb",
@@ -736,19 +729,11 @@
       },
       "parts": [
         "DeskNozzle",
-        "DeskNozzleStem",
+        "DeskNozzleHousing",
         "DesktopOutletPivot",
         "DeskBlackPanel",
         "DeskBody",
         "DeskCanopy",
-        "DeskControlIcon_0",
-        "DeskControlIcon_1",
-        "DeskControlIcon_2",
-        "DeskControlIcon_3",
-        "DeskControlIcon_4",
-        "DeskControlSeam",
-        "DeskDispenseIcon",
-        "DeskDisplay",
         "DeskFlute_0",
         "DeskFlute_1",
         "DeskFlute_2",
@@ -779,11 +764,12 @@
         "DripTray",
         "DripTrayInset",
         "FixedAssembly",
+        "LowerAssembly",
         "WaterHeadPivot"
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "ccdedba785af51d100a7b357c76a1db0d5e59b4a7948d2d217f270fbbe77e992"
+      "glb_sha256": "31181632035bb0255d1d534d7fdc4f4f836bae2cf8ee2fe845bd49ab5b0dd6b9"
     },
     "WD523VCT": {
       "file": "water-purifiers/WD523VCT.glb",
@@ -846,13 +832,20 @@
         "DesktopOutletPivot",
         "Body",
         "DripTray",
+        "FootFrontLeft",
+        "FootFrontRight",
+        "FootRearLeft",
+        "FootRearRight",
+        "FrontLowerCover",
+        "SideCoverLeft",
+        "SideCoverRight",
         "TrayGrid",
         "FixedAssembly",
         "WaterHeadPivot"
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545"
+      "glb_sha256": "7f295e902b95cd8f01ca6bb4e5ff3989e71d49ab696795f96423fc5eaa8a26f2"
     },
     "WD523VHT": {
       "file": "water-purifiers/WD523VHT.glb",
@@ -910,7 +903,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "8b723bd0aa3e04623ab28dbcf815033b1d20314a33cb04ae31ed28bd85ff87fc"
+      "glb_sha256": "84b8cdd073ded4988aebd2226963b7bf4026b2cdc42fdf0a0137c2fe68c64314"
     },
     "WD525ACB": {
       "file": "water-purifiers/WD525ACB.glb",
@@ -959,7 +952,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "bb75fa994cb82dc323027b5c765d5f4205c4ee7c0d5b62847624981a632755cc"
+      "glb_sha256": "6fc3146b9e7abde87ed90e9af01bf26e1c02c7c09ce3f2b05de087bf85614875"
     },
     "WD525AGB": {
       "file": "water-purifiers/WD525AGB.glb",
@@ -1008,7 +1001,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "4d922dc64f0f776fd39b5d06a29edf9f14b26e3b2f5ad52f70e4e2b2ca42afc0"
+      "glb_sha256": "082f3a3ce425c46e5c81d2968f3d6b70938f447827fa489422a09b4416c15ce7"
     },
     "WD525AHB": {
       "file": "water-purifiers/WD525AHB.glb",
@@ -1066,7 +1059,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "d8bb57cba35eed70218c2725441e546f4d0b0000f283526aee7cbc532ccd2461"
+      "glb_sha256": "f8af9dade47e87f0a9786d4c95bc832fb4a9713e88f57467ad3e0c7e246d6724"
     },
     "WD525AS": {
       "file": "water-purifiers/WD525AS.glb",
@@ -1115,7 +1108,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "8f82981f4df9c0a9aa05227dfa7df1a40e29825e2992ccb046df94ee64821c0d"
+      "glb_sha256": "3660327d8acc6ef0e443bd34dfe31fd073982310098fc5c6e7e84c07c1e1d2fc"
     },
     "WD723RH": {
       "file": "water-purifiers/WD723RH.glb",
@@ -1165,7 +1158,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "b99a22268d5e6163c8d284d4c04ea38462bf00f8062fff326ab5c51040d5ac33"
+      "glb_sha256": "55983c6932327c6dfcb8b34254b3863df40561267b55a001d07bbd87562c87fa"
     },
     "WS511SH": {
       "file": "water-purifiers/WS511SH.glb",
@@ -1255,7 +1248,7 @@
       ],
       "appearance_verified": false,
       "source": "Existing Fusion amendment -> STEP verification -> Blender -> GLB; OBJ mm transfer bridge",
-      "glb_sha256": "40962b077f7581c34c64ad9048ddc42993ab7391860224d2a13631b30de16542"
+      "glb_sha256": "179a9f42a6fec055ffa4ebd48d3d1ce54bb2adac272d7b4c9874bfa6844ea569"
     },
     "WS513SH": {
       "file": "water-purifiers/WS513SH.glb",
@@ -1292,10 +1285,10 @@
       },
       "parts": [
         "DesktopOutletPivot",
+        "DispenseLever0",
+        "DispenseLever1",
         "DispensingRecess",
         "FloorCabinet",
-        "Lever",
-        "Lever:1",
         "Outlet",
         "Outlet:1",
         "RearRiser",
@@ -1303,13 +1296,45 @@
         "StatusIndicator:1",
         "StatusIndicator:2",
         "Tray",
+        "TraySlot0",
+        "TraySlot1",
+        "TraySlot2",
+        "TraySlot3",
+        "TraySlot4",
+        "TraySlot5",
+        "TraySlot6",
+        "TraySlot7",
+        "TraySlot8",
+        "TraySlot9",
+        "TraySlot10",
+        "TraySlot11",
+        "TraySlot12",
+        "TraySlot13",
+        "TraySlot14",
+        "TraySlot15",
+        "TraySlot16",
+        "TraySlot17",
+        "TraySlot18",
+        "TraySlot19",
+        "TraySlot20",
+        "TraySlot21",
+        "TraySlot22",
+        "TraySlot23",
+        "TraySlot24",
+        "TraySlot25",
+        "TraySlot26",
+        "TraySlot27",
+        "TraySlot28",
+        "TraySlot29",
+        "TraySlot30",
+        "TraySlot31",
         "UpperControls",
         "FixedAssembly",
         "WaterHeadPivot"
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "51732d3890dc0210d4c1d70d6db1cf6c8cafa72fbba645f0c44963f7efe20042"
+      "glb_sha256": "928127ecf72e89ab08cc418465ca699e0a8ce64519050fa773759e58e25f219e"
     },
     "WU523ACB": {
       "file": "water-purifiers/WU523ACB.glb",
@@ -1359,7 +1384,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion -> Blender -> GLB",
-      "glb_sha256": "70f1ab472d0fa288f97375de1e4e23b029fb88b61ca7cb883788760d28979332"
+      "glb_sha256": "9672978223d27624300aded4ab21b0ac177ea774a6ce98167378fd287d807fb8"
     },
     "WU523AWB": {
       "file": "water-purifiers/WU523AWB.glb",
@@ -1410,7 +1435,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "8d229f5a61076bf40e194ff40d8d570205655db3ce08f5b7434175eba3b865ff"
+      "glb_sha256": "8a3aaaf77336fa87fb90990f2ba6f517f679cf14c1fd61d04028578117aa4d3e"
     },
     "WU823AS": {
       "file": "water-purifiers/WU823AS.glb",
@@ -1465,7 +1490,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "52a6ae170aaa1b3f0152db253278ebfe21a1b005c5de71febd390b7d9eb1e415"
+      "glb_sha256": "db83e05a5a167b1ba2178bce11b3e966daaf0b282575e5e893acfa9e1ae1329e"
     },
     "WU923ABB": {
       "file": "water-purifiers/WU923ABB.glb",
@@ -1520,7 +1545,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "87a163fe804f7f8744d623dc9f4611546ac8de0b66a4e0e6f01fddc19f379cf3"
+      "glb_sha256": "a3d7287b9725a92472f6ef2f4c88be8a2c492a90f4bd683e0218a3658e0e5c99"
     },
     "WU923ACB": {
       "file": "water-purifiers/WU923ACB.glb",
@@ -1574,7 +1599,7 @@
       ],
       "appearance_verified": false,
       "source": "Existing Fusion F3D amended -> STEP reopened -> named OBJ mm parts -> existing Blender m -> GLB Y-up",
-      "glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b"
+      "glb_sha256": "35df227894f5e8239bc91b346803da7e254bf92950466557b3508d5370db7125"
     },
     "WU923ANB": {
       "file": "water-purifiers/WU923ANB.glb",
@@ -1629,7 +1654,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "033c5b31c69f8d708061103c6b720b90cc7b5966ec6985707bb3f3fa589b582f"
+      "glb_sha256": "16d5d9ce56e255721115e715fd9f5026373a393bf9bf297a7a4257dc2072b2e9"
     },
     "WU923AS": {
       "file": "water-purifiers/WU923AS.glb",
@@ -1684,7 +1709,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "8589a7956634d3c33b61fdd9dd56c221675861bb48e6b46699ad8ea33187d4c6"
+      "glb_sha256": "1477fc00c1efbfc06b80e6753ab8be8f9a0193c2801c5cbfd64e8372dd8838e6"
     },
     "WU923AWB": {
       "file": "water-purifiers/WU923AWB.glb",
@@ -1739,7 +1764,7 @@
       ],
       "appearance_verified": false,
       "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
-      "glb_sha256": "09362c68edfb12bb83afb94d6d942ec4f6918a7cd35493e760656f04ea4697bc"
+      "glb_sha256": "b6667a43ca9f9e86bf313552d912612107a78d6b3b99e06c69e332a45e9265a7"
     }
   }
 }

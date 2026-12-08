@@ -1,0 +1,37 @@
+{
+  "sku": "WU523AWB",
+  "glb_changed": true,
+  "source_blend_sha256": "2f2e6f16a6387411920a88f627c83b638d3f9f032f0ce602118642225f9fa654",
+  "before_glb_sha256": "8d229f5a61076bf40e194ff40d8d570205655db3ce08f5b7434175eba3b865ff",
+  "glb_sha256": "8a3aaaf77336fa87fb90990f2ba6f517f679cf14c1fd61d04028578117aa4d3e",
+  "modifiers": {
+    "FixedBase": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "FixedColumn": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "HeadArm": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "HeadNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "LowerBody": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 898,
+  "evaluated_source_triangles": 4534,
+  "final_triangles": 4534,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

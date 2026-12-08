@@ -1,0 +1,49 @@
+{
+  "sku": "WU923ABB",
+  "glb_changed": true,
+  "source_blend_sha256": "90713f7e6a72469bbd3e12ff9042c1a1d6674645de1323c0384bdd4dc21a6554",
+  "before_glb_sha256": "87a163fe804f7f8744d623dc9f4611546ac8de0b66a4e0e6f01fddc19f379cf3",
+  "glb_sha256": "a3d7287b9725a92472f6ef2f4c88be8a2c492a90f4bd683e0218a3658e0e5c99",
+  "modifiers": {
+    "FixedBase": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "FixedColumn": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "HeadArm": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "HeadNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "LowerBody": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WashArm": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WashCollar": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WashNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 1310,
+  "evaluated_source_triangles": 7066,
+  "final_triangles": 7066,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

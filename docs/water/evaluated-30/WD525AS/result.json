@@ -1,0 +1,45 @@
+{
+  "sku": "WD525AS",
+  "glb_changed": true,
+  "source_blend_sha256": "64b40b10c68f8ccfb5531c97b086b8e686a0cde265eb9052e0c211eaf43d46c7",
+  "before_glb_sha256": "8f82981f4df9c0a9aa05227dfa7df1a40e29825e2992ccb046df94ee64821c0d",
+  "glb_sha256": "3660327d8acc6ef0e443bd34dfe31fd073982310098fc5c6e7e84c07c1e1d2fc",
+  "modifiers": {
+    "ControlDisplay": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DripTray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "Nozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "OutletArm": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RoundedBody": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TopPanel": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGrid": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 84,
+  "evaluated_source_triangles": 2996,
+  "final_triangles": 2996,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

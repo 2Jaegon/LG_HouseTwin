@@ -1,0 +1,201 @@
+{
+  "sku": "WD523VCT",
+  "date": "2026-12-08",
+  "score": 62.5,
+  "denominator": 100,
+  "unreviewed_points": 5,
+  "status": "below_threshold_incomplete_evidence",
+  "passed": false,
+  "items": [
+    {
+      "domain": "silhouette_proportion",
+      "item": "front",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Front proportions improved; lower cover seam missing"
+    },
+    {
+      "domain": "silhouette_proportion",
+      "item": "side",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Side outline retained; side cover and feet absent"
+    },
+    {
+      "domain": "silhouette_proportion",
+      "item": "threequarter",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Same general direction; camera elevation differs, seam and feet absent"
+    },
+    {
+      "domain": "silhouette_proportion",
+      "item": "head_body_ratio",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Head width reduced using official photo ratio"
+    },
+    {
+      "domain": "silhouette_proportion",
+      "item": "tray_configuration",
+      "max_points": 5,
+      "grade": null,
+      "points": null,
+      "reason": "Tray omitted in official comparison gallery; not verified"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "moving_head",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Head and control plate separated; approximate depth"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "panel_outline",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Cream rectangular face matches photo outline"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "chrome_collar",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Chrome collar added; reflection and thickness still approximate"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "nozzle",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Cylinder replaces box; nozzle exposure appears short in oblique view"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "base_details",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Added native cover boundaries and feet from official photographs. Size, shape and manufacturing joints remain approximate; not full agreement."
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "seams",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Added native cover boundaries and feet from official photographs. Size, shape and manufacturing joints remain approximate; not full agreement."
+    },
+    {
+      "domain": "controls_detail",
+      "item": "logo",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Official gallery logo texture embedded"
+    },
+    {
+      "domain": "controls_detail",
+      "item": "temperature_volume_labels",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Official temperature and volume markings embedded"
+    },
+    {
+      "domain": "controls_detail",
+      "item": "dispense_icon",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Official dispense icon texture embedded"
+    },
+    {
+      "domain": "controls_detail",
+      "item": "label_position",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Perspective crop and label placement approximate"
+    },
+    {
+      "domain": "color_material",
+      "item": "body_color",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Closer to official cream; lighting and white balance not calibrated"
+    },
+    {
+      "domain": "color_material",
+      "item": "roughness",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Roughness inferred from photographs"
+    },
+    {
+      "domain": "color_material",
+      "item": "chrome",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Metallic response approximate; not measured"
+    },
+    {
+      "domain": "color_material",
+      "item": "print_contrast",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Texture photograph includes lighting; contrast not independently calibrated"
+    },
+    {
+      "domain": "color_material",
+      "item": "side_material",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Side appearance broadly similar, cover boundary missing"
+    }
+  ],
+  "glb_sha256": "7f295e902b95cd8f01ca6bb4e5ff3989e71d49ab696795f96423fc5eaa8a26f2",
+  "rubric_sha256": "6fc74c9722d9a0ba08c8794bee6bbc92e491055ab8d73ab45354bcb010a3fe02",
+  "before_image": "../WD523VCT-review/threequarter-after.png",
+  "before_after_camera_identical": true,
+  "comparison_views": [
+    {
+      "view": "front",
+      "official": "../WD523VCT-review/front-official.png",
+      "render": "front.png",
+      "official_sha256": "49558fc3598524f3198b47ba74f59a4f589f1f9e5053c1dfb5b89f24c0a5aa02",
+      "render_sha256": "a1d3e08dd3a71d4770c4ed140339df6c8fbd8f422fbb04f239d0694eaad5ecd8"
+    },
+    {
+      "view": "side",
+      "official": "../WD523VCT-review/side-official.png",
+      "render": "side.png",
+      "official_sha256": "57130b32b71a8bc0faed28a4f6c1c72c4f5873b0b05c64ebf7e1d3706db25529",
+      "render_sha256": "341c1f9133c5859a027c2f0636f89d95357c818e7128e88e10d3a9fc6363d627"
+    },
+    {
+      "view": "threequarter",
+      "official": "../WD523VCT-review/threequarter-official.png",
+      "render": "threequarter.png",
+      "official_sha256": "1d6323206dc497fc659eb9f0f7c6c6eaea0f0756e8c6064f0d792efb4e7f9cc8",
+      "render_sha256": "f0797270257896cf7de35fb9a6a2a97f7a77e0ce47cef844262d5b67b0aad816"
+    }
+  ],
+  "physical_installation_verified": false,
+  "previous_score": 57.5,
+  "previous_evidence": "../WD523VCT-review/appearance-review.json"
+}

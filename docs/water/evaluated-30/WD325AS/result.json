@@ -1,0 +1,101 @@
+{
+  "sku": "WD325AS",
+  "glb_changed": true,
+  "source_blend_sha256": "7dfa9e1f50ebee262105e4026cd74deeeae5e2b90ac8c722a8be8e7cd0cd5f56",
+  "before_glb_sha256": "29083d9fc932909efc943166e916f884d1e440fba13bc977fd0c12e3e5766b1a",
+  "glb_sha256": "7b1ccf606a30b762841fec7687e88e94b1e1ba1a4a709efb6175e79eceda32a4",
+  "modifiers": {
+    "BottomRim": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "DripTray": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "OutletBlackRim": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "OutletCollar": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "RoundedBody": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "SlenderOutlet": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TiltedControls": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TopPanel": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGroove0": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGroove1": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGroove10": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGroove11": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGroove2": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGroove3": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGroove4": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGroove5": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGroove6": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGroove7": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGroove8": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "TrayGroove9": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ],
+    "WaterNozzle": [
+      "BEVEL",
+      "WEIGHTED_NORMAL"
+    ]
+  },
+  "before_triangles": 2840,
+  "evaluated_source_triangles": 19648,
+  "final_triangles": 19648,
+  "max_bounds_error_mm": 0.0,
+  "pivots_preserved": true,
+  "glb_reimported": true,
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

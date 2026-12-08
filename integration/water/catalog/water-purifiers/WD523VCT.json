@@ -76,8 +76,10 @@
     "source_pipeline": "Fusion edited -> reopened STEP -> Blender -> GLB reimport",
     "native_cad_verified": true,
     "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
-    "glb_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545",
-    "review_status": "scored_below_threshold"
+    "glb_sha256": "7f295e902b95cd8f01ca6bb4e5ff3989e71d49ab696795f96423fc5eaa8a26f2",
+    "review_status": "scored_below_threshold",
+    "evaluated_modifiers_exported": true,
+    "roundtrip_evidence": "docs/water/evaluated-30/WD523VCT/result.json"
   },
   "unknowns": [
     "연결점 좌표·확인된 실제 호스 경로·구간별 허용 길이",
@@ -86,10 +88,10 @@
     "연결부·필수 외장품 전체 목록 및 상세 치수"
   ],
   "appearance": {
-    "score": 57.5,
+    "score": 62.5,
     "denominator": 100,
     "status": "below_threshold_incomplete_evidence",
-    "evidence": "docs/water/WD523VCT-review/appearance-review.json",
+    "evidence": "docs/water/WD523VCT-case-review/appearance-review.json",
     "unreviewed_points": 5
   },
   "sales": {
@@ -266,6 +268,16 @@
       "page": 24,
       "unit": "V",
       "datum": "연결 콘센트 정격 전압"
+    }
+  ],
+  "appearance_history": [
+    {
+      "score": 57.5,
+      "denominator": 100,
+      "status": "below_threshold_incomplete_evidence",
+      "evidence": "docs/water/WD523VCT-review/appearance-review.json",
+      "unreviewed_points": 5,
+      "glb_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545"
     }
   ]
 }
