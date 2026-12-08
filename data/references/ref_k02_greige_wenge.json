@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_k02_greige_wenge",
+  "title": "K2 그레이지 벽장 + 웬지 아일랜드",
+  "analyzed_by": {
+    "source": "사용자 제공 사진 직접 관찰 (주방 묶음 사진 3)",
+    "photo_checked": true,
+    "prompt_version": "manual-2026-12-08",
+    "model": null,
+    "image": null,
+    "photo_ids": [
+      3
+    ],
+    "evidence": [
+      "뒤 벽(기둥 오른쪽): 상부장 2짝과 석재 뒷판 니치 → 오븐 키큰장 → 냉장고 3도어 + 냉장고 위 장",
+      "아일랜드는 뒤 벽과 평행, 인덕션(왼쪽)과 싱크(오른쪽)",
+      "아일랜드 서랍 2줄 × 4칸, 웬지 계열 가로 결, 줄 사이 검은 홈",
+      "상판은 흰 바탕에 보라·검정 결이 굵은 대리석, 앞 두께가 두꺼움",
+      "뒤 벽은 그레이지·토프 무광"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "island",
+    "alternatives": [
+      "straight"
+    ],
+    "confidence": 0.75
+  },
+  "wallFill": {
+    "to_ceiling": null,
+    "continuous_front": true,
+    "appliances_integrated": true
+  },
+  "tallUnitPreferences": {
+    "block": true,
+    "contents": [
+      "oven",
+      "fridge"
+    ],
+    "position": "run_end"
+  },
+  "cabinetRules": {
+    "upper": "standard",
+    "lower": "drawers",
+    "door_style": "flat",
+    "handle": "groove"
+  },
+  "appliancePreferences": [
+    "oven",
+    "fridge",
+    "cooktop",
+    "sink"
+  ],
+  "functionalZonePreferences": {
+    "sink_at_window": false,
+    "cooktop_own_wall": false,
+    "island_role": "sink"
+  },
+  "counter": {
+    "continuous": true,
+    "corner_joined": null
+  },
+  "materialPreferences": {
+    "upper": "#cfc6b8",
+    "lower": "#cfc6b8",
+    "tall": "#cfc6b8",
+    "counter": "#dcd6d0",
+    "backsplash": "#2b261e",
+    "floor": null,
+    "upper_kind": "matte",
+    "lower_kind": "matte",
+    "tall_kind": "matte",
+    "counter_kind": "stone",
+    "island": "#3b3027",
+    "island_kind": "wood"
+  },
+  "colorPalette": [
+    "#cfc6b8",
+    "#3b3027",
+    "#dcd6d0"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "indirect_light": null,
+    "notes": [
+      "색은 사진 미리보기 근삿값이며 조명·그림자를 뺀 원색이 아니다",
+      "고른 가전과 설치 판정이 사진 선호보다 우선한다"
+    ]
+  },
+  "detailPreferences": {
+    "upper_niche": true,
+    "appliance_niche": true,
+    "backsplash_pattern": "unknown",
+    "floor_kind": "tile",
+    "end_panel": "panel",
+    "accent_band": false
+  },
+  "adaptationRules": [
+    "고른 가전 모델과 공식 이격을 먼저 지키고 남은 길이를 수납장·틈막이판으로 채운다"
+  ],
+  "confidence": 0.6,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "ceiling_height",
+    "hood_installation",
+    "left_wall"
+  ],
+  "paletteId": "pal_k02_greige_wenge",
+  "presetRules": {
+    "wallSequences": [
+      {
+        "wall": "뒤 벽",
+        "photo_ids": [
+          3
+        ],
+        "visible": "기둥 오른쪽 면만, 왼쪽은 어두워 판별 불가",
+        "modules": [
+          "wall_door",
+          "wall_niche",
+          "bay_oven",
+          "wall_door",
+          "bay_fridge",
+          "over_fridge"
+        ]
+      },
+      {
+        "wall": "아일랜드",
+        "photo_ids": [
+          3
+        ],
+        "visible": "앞면 전체",
+        "modules": [
+          "island",
+          "bay_cooktop",
+          "base_drawer2",
+          "sink_800"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "text": "아일랜드는 뒤 벽과 평행하다",
+        "kind": "observed"
+      },
+      {
+        "text": "인덕션과 싱크가 아일랜드 양 끝에 있다",
+        "kind": "observed"
+      },
+      {
+        "text": "오븐과 냉장고가 뒤 벽 오른쪽에 모여 있다",
+        "kind": "observed"
+      },
+      {
+        "text": "싱크 옆에 식기세척기를 둔다 (사진에서 보이지 않음)",
+        "kind": "recommended"
+      },
+      {
+        "text": "고른 냉장고·조리기기의 공식 치수와 이격을 먼저 지킨다",
+        "kind": "required"
+      },
+      {
+        "text": "문·창을 막는 장은 넣지 않고 이유를 적는다",
+        "kind": "required"
+      },
+      {
+        "text": "아일랜드 둘레 통로를 확보하지 못하면 아일랜드를 넣지 않는다",
+        "kind": "required"
+      }
+    ],
+    "requiredModules": [
+      "sink_600|sink_800",
+      "bay_cooktop|appliance:cooktop",
+      "bay_fridge|appliance:refrigerator"
+    ],
+    "optionalModules": [
+      "island",
+      "bay_oven",
+      "wall_niche",
+      "over_fridge",
+      "base_drawer2",
+      "bay_dishwasher"
+    ],
+    "checks": [
+      "아일랜드 싱크·인덕션 배관·전기는 현장 확인 필요",
+      "인덕션 위 후드 방식은 사진에서 확인 불가",
+      "상판 앞 두께(약 60)는 사진 비례 추정, 상판 높이는 기존 값 유지",
+      "기둥 왼쪽 벽은 어두워 추측하지 않음"
+    ]
+  }
+}

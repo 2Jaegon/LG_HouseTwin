@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_k10_plaster_lightgreige",
+  "title": "K10 미장 라이트그레이지 + 석재 니치",
+  "analyzed_by": {
+    "source": "사용자 제공 사진 직접 관찰 (주방 묶음 사진 12)",
+    "photo_checked": true,
+    "prompt_version": "manual-2026-12-08",
+    "model": null,
+    "image": null,
+    "photo_ids": [
+      12
+    ],
+    "evidence": [
+      "키큰장 → 니치 칸(위 플랩장 + 석재 뒷판 니치, 니치 안 상판·인덕션) → 키큰장 4짝",
+      "아일랜드: 큰 싱크 + 보조 싱크 + 정수기 수전",
+      "키큰장·아일랜드 미장 질감 라이트 그레이지 무광, 손잡이 안 보임",
+      "상판 그레이지 석재, 니치 뒷판 석재"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "island",
+    "alternatives": [
+      "straight"
+    ],
+    "confidence": 0.75
+  },
+  "wallFill": {
+    "to_ceiling": true,
+    "continuous_front": true,
+    "appliances_integrated": true
+  },
+  "tallUnitPreferences": {
+    "block": true,
+    "contents": [
+      "pantry",
+      "storage"
+    ],
+    "position": "run_end"
+  },
+  "cabinetRules": {
+    "upper": "to_ceiling",
+    "lower": "unknown",
+    "door_style": "flat",
+    "handle": "handleless"
+  },
+  "appliancePreferences": [
+    "cooktop",
+    "sink"
+  ],
+  "functionalZonePreferences": {
+    "sink_at_window": false,
+    "cooktop_own_wall": true,
+    "island_role": "sink"
+  },
+  "counter": {
+    "continuous": true,
+    "corner_joined": null
+  },
+  "materialPreferences": {
+    "upper": "#ddd8cf",
+    "lower": "#ddd8cf",
+    "tall": "#ddd8cf",
+    "counter": "#d5cfc5",
+    "backsplash": "#d4d1ca",
+    "floor": null,
+    "upper_kind": "matte",
+    "lower_kind": "matte",
+    "tall_kind": "matte",
+    "counter_kind": "stone",
+    "island": "#ddd8cf",
+    "island_kind": "matte"
+  },
+  "colorPalette": [
+    "#ddd8cf",
+    "#d5cfc5"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "indirect_light": null,
+    "notes": [
+      "색은 사진 미리보기 근삿값이며 조명·그림자를 뺀 원색이 아니다",
+      "고른 가전과 설치 판정이 사진 선호보다 우선한다"
+    ]
+  },
+  "detailPreferences": {
+    "upper_niche": true,
+    "appliance_niche": true,
+    "backsplash_pattern": "solid",
+    "floor_kind": "unknown",
+    "end_panel": "panel",
+    "accent_band": false
+  },
+  "adaptationRules": [
+    "고른 가전 모델과 공식 이격을 먼저 지키고 남은 길이를 수납장·틈막이판으로 채운다"
+  ],
+  "confidence": 0.6,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "ceiling_height",
+    "hood_installation",
+    "floor"
+  ],
+  "paletteId": "pal_k10_plaster_lightgreige",
+  "presetRules": {
+    "wallSequences": [
+      {
+        "wall": "키큰장 벽",
+        "photo_ids": [
+          12
+        ],
+        "visible": "벽 전체",
+        "modules": [
+          "tall_pantry",
+          "wall_flap",
+          "wall_niche",
+          "bay_cooktop",
+          "tall_pantry"
+        ]
+      },
+      {
+        "wall": "아일랜드",
+        "photo_ids": [
+          12
+        ],
+        "visible": "앞면과 상판",
+        "modules": [
+          "island",
+          "sink_800",
+          "appliance:water_purifier"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "text": "인덕션은 키큰장 사이 니치 안, 싱크는 아일랜드에 있다",
+        "kind": "observed"
+      },
+      {
+        "text": "키큰장이 니치 양쪽을 감싼다",
+        "kind": "observed"
+      },
+      {
+        "text": "니치 안 인덕션 위 환기 방식을 정한다",
+        "kind": "recommended"
+      },
+      {
+        "text": "고른 냉장고·조리기기의 공식 치수와 이격을 먼저 지킨다",
+        "kind": "required"
+      },
+      {
+        "text": "문·창을 막는 장은 넣지 않고 이유를 적는다",
+        "kind": "required"
+      },
+      {
+        "text": "아일랜드 둘레 통로를 확보하지 못하면 아일랜드를 넣지 않는다",
+        "kind": "required"
+      }
+    ],
+    "requiredModules": [
+      "sink_600|sink_800",
+      "bay_cooktop|appliance:cooktop",
+      "bay_fridge|appliance:refrigerator"
+    ],
+    "optionalModules": [
+      "island",
+      "tall_pantry",
+      "wall_flap",
+      "wall_niche"
+    ],
+    "checks": [
+      "니치 안 인덕션 환기(후드) 방식 확인 필요",
+      "보조 싱크·팝업 콘센트는 모델링하지 않음",
+      "아일랜드 싱크 배관 현장 확인 필요"
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_k08_white_alu",
+  "title": "K8 화이트 + 금속 홈 긴 아일랜드",
+  "analyzed_by": {
+    "source": "사용자 제공 사진 직접 관찰 (주방 묶음 사진 10)",
+    "photo_checked": true,
+    "prompt_version": "manual-2026-12-08",
+    "model": null,
+    "image": null,
+    "photo_ids": [
+      10
+    ],
+    "evidence": [
+      "뒤 벽: 키큰장 → 후드장 → 상부장 4짝(아래 LED) + 하부장",
+      "앞: 긴 아일랜드 서랍 2줄, 줄 사이 금속 홈",
+      "전부 화이트 무광, 상판 그레이지 석재",
+      "기둥 석재는 건축 마감"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "island",
+    "alternatives": [
+      "straight"
+    ],
+    "confidence": 0.7
+  },
+  "wallFill": {
+    "to_ceiling": false,
+    "continuous_front": true,
+    "appliances_integrated": true
+  },
+  "tallUnitPreferences": {
+    "block": false,
+    "contents": [
+      "pantry"
+    ],
+    "position": "run_end"
+  },
+  "cabinetRules": {
+    "upper": "standard",
+    "lower": "drawers",
+    "door_style": "flat",
+    "handle": "groove"
+  },
+  "appliancePreferences": [
+    "hood"
+  ],
+  "functionalZonePreferences": {
+    "sink_at_window": null,
+    "cooktop_own_wall": true,
+    "island_role": "prep"
+  },
+  "counter": {
+    "continuous": true,
+    "corner_joined": null
+  },
+  "materialPreferences": {
+    "upper": "#f3efe7",
+    "lower": "#f3efe7",
+    "tall": "#f3efe7",
+    "counter": "#d5cfc5",
+    "backsplash": null,
+    "floor": null,
+    "upper_kind": "matte",
+    "lower_kind": "matte",
+    "tall_kind": "matte",
+    "counter_kind": "stone",
+    "island": "#f3efe7",
+    "island_kind": "matte"
+  },
+  "colorPalette": [
+    "#f3efe7",
+    "#d5cfc5"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "indirect_light": null,
+    "notes": [
+      "색은 사진 미리보기 근삿값이며 조명·그림자를 뺀 원색이 아니다",
+      "고른 가전과 설치 판정이 사진 선호보다 우선한다"
+    ]
+  },
+  "detailPreferences": {
+    "upper_niche": false,
+    "appliance_niche": false,
+    "backsplash_pattern": "solid",
+    "floor_kind": "wood",
+    "end_panel": "panel",
+    "accent_band": false
+  },
+  "adaptationRules": [
+    "고른 가전 모델과 공식 이격을 먼저 지키고 남은 길이를 수납장·틈막이판으로 채운다"
+  ],
+  "confidence": 0.6,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "ceiling_height",
+    "sink_position",
+    "cooktop_position"
+  ],
+  "paletteId": "pal_k08_white_alu",
+  "presetRules": {
+    "wallSequences": [
+      {
+        "wall": "뒤 벽",
+        "photo_ids": [
+          10
+        ],
+        "visible": "멀리 벽 전체",
+        "modules": [
+          "tall_pantry",
+          "bay_hood",
+          "wall_door",
+          "base_door"
+        ]
+      },
+      {
+        "wall": "아일랜드",
+        "photo_ids": [
+          10
+        ],
+        "visible": "긴 앞면",
+        "modules": [
+          "island",
+          "base_drawer2"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "text": "긴 아일랜드가 뒤 벽과 평행하다",
+        "kind": "observed"
+      },
+      {
+        "text": "후드장이 상부장 줄 안에 숨어 있다",
+        "kind": "observed"
+      },
+      {
+        "text": "싱크·조리기기 위치는 사진에서 확인 불가, 엔진 기본 배치를 따른다",
+        "kind": "recommended"
+      },
+      {
+        "text": "고른 냉장고·조리기기의 공식 치수와 이격을 먼저 지킨다",
+        "kind": "required"
+      },
+      {
+        "text": "문·창을 막는 장은 넣지 않고 이유를 적는다",
+        "kind": "required"
+      },
+      {
+        "text": "아일랜드 둘레 통로를 확보하지 못하면 아일랜드를 넣지 않는다",
+        "kind": "required"
+      }
+    ],
+    "requiredModules": [
+      "sink_600|sink_800",
+      "bay_cooktop|appliance:cooktop",
+      "bay_fridge|appliance:refrigerator"
+    ],
+    "optionalModules": [
+      "island",
+      "tall_pantry",
+      "bay_hood",
+      "wall_door",
+      "base_drawer2"
+    ],
+    "checks": [
+      "싱크·인덕션 위치는 사진에서 확인 불가",
+      "석재 기둥은 건축 마감이라 장이 아님",
+      "후드 모델 확인 필요"
+    ]
+  }
+}

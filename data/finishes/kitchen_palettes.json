@@ -31,6 +31,270 @@
         {"text": "나무색은 손잡이 홈과 걸레받이 같은 가는 띠로만 나와 흰 면을 끊어 준다", "status": "interpretation"}
       ],
       "user_editable": ["upper", "lower", "tall", "island", "counter", "island_counter", "accent", "handle"]
+    },
+    {
+      "palette_id": "pal_k02_greige_wenge",
+      "label": "그레이지 벽장 + 웬지 아일랜드 + 짙은 결 대리석",
+      "photo_ids": [3],
+      "groups": {
+        "upper": {"front": "greige_matte", "body": "greige_matte", "handle": "push"},
+        "lower": {"front": "greige_matte", "body": "greige_matte", "handle": "push"},
+        "tall": {"front": "greige_matte", "body": "greige_matte", "handle": "push"},
+        "island": {"front": "wenge_dark", "body": "wenge_dark", "handle": "groove_black"},
+        "counter": {"top": "marble_darkvein"},
+        "island_counter": {"top": "marble_darkvein"}
+      },
+      "observed": [
+        {"part": "upper", "hex": "#675F55", "value": 37, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "그레이지·토프 무광. 어두운 실내라 실제보다 어둡게 찍힘. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "lower", "hex": null, "value": null, "kind": "matte", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "벽 쪽 하부장은 아일랜드에 가려 안 보임. 벽장과 같은 그레이지로 추정"},
+        {"part": "tall", "hex": "#665E53", "value": 36, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "오븐 키큰장, 상부장과 같은 면재로 보임. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "island", "hex": "#181009", "value": 6, "kind": "wood", "gloss": "matte", "grain": {"dir": "h", "scale_mm": null}, "roughness": 0.6, "transparency": 0, "status": "photo", "note": "스모크·웬지 계열 가로 결 서랍. 그늘 속이라 매우 어둡게 찍힘. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "counter", "hex": null, "value": null, "kind": "stone_veined", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "벽 쪽 상판은 안 보임. 아일랜드와 같은 석재로 추정"},
+        {"part": "island_counter", "hex": "#6E675C", "value": 40, "kind": "stone_veined", "gloss": "gloss", "grain": {"dir": "diagonal", "scale_mm": null}, "roughness": 0.25, "transparency": 0, "status": "photo", "note": "흰 바탕에 보라·검정 결이 굵다. 결 때문에 중앙값이 어둡다. 앞 두께 약 60으로 보임(상판 높이는 그대로). 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "backsplash", "hex": "#2B261E", "value": 15, "kind": "stone_veined", "gloss": "gloss", "grain": {"dir": "diagonal", "scale_mm": null}, "roughness": null, "transparency": 0, "status": "photo", "note": "니치 뒷판 대리석, 상판과 같은 석재로 보임. 장 마감이 아니라 관찰만 기록"},
+        {"part": "glass", "hex": null, "value": null, "kind": "glass", "gloss": "unknown", "grain": null, "roughness": null, "transparency": null, "status": "unknown", "note": "사진에 유리장 없음"},
+        {"part": "handle", "hex": "#020100", "value": 0, "kind": "matte", "gloss": "matte", "grain": null, "roughness": null, "transparency": 0, "status": "photo", "note": "서랍 줄 사이 검은 홈. 홈 속 그림자와 섞여 색은 근삿값"},
+        {"part": "floor", "hex": "#897A66", "value": 47, "kind": "tile", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "베이지 큰 타일로 보임. 바닥은 장 마감이 아니라 관찰만 기록"}
+      ],
+      "principles": [
+        {"text": "벽 쪽은 중간 밝기 그레이지 한 가지로 묶고, 가장 짙은 나무와 가장 강한 결의 석재를 아일랜드에 겹쳤다", "status": "interpretation"},
+        {"text": "검은 홈과 짙은 결이 아일랜드의 가로선을 강조한다", "status": "interpretation"}
+      ],
+      "user_editable": ["upper", "lower", "tall", "island", "counter", "island_counter", "handle"]
+    },
+    {
+      "palette_id": "pal_k03_charcoal_wood",
+      "label": "차콜 우드 키큰장 + 라이트그레이 상부 + 차콜 아일랜드",
+      "photo_ids": [4],
+      "groups": {
+        "upper": {"front": "grey_matte", "body": "grey_matte", "handle": "push"},
+        "lower": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
+        "tall": {"front": "charcoal_oak", "body": "charcoal_oak", "handle": "push"},
+        "island": {"front": "charcoal_matte", "body": "charcoal_matte", "handle": "push"},
+        "counter": {"top": "ceramic_dark"},
+        "island_counter": {"top": "ceramic_dark"}
+      },
+      "observed": [
+        {"part": "upper", "hex": "#A3A19C", "value": 63, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "라이트그레이 무광 상부장. 생성 렌더로 보여 참고용. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "lower", "hex": "#B1B2B4", "value": 70, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "아일랜드 뒤 흰 하부장 일부. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "tall", "hex": "#252523", "value": 14, "kind": "wood", "gloss": "matte", "grain": {"dir": "v", "scale_mm": null}, "roughness": 0.6, "transparency": 0, "status": "photo", "note": "세로 결 차콜 우드 키큰장. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "island", "hex": "#2F2F30", "value": 19, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "차콜 무광, 같은 색 측판이 바닥까지. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "counter", "hex": "#837B73", "value": 48, "kind": "stone", "gloss": "satin", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "얇은 상판 앞면이라 픽셀이 적고 조명 반사가 섞임. 차콜 석재로 추정"},
+        {"part": "island_counter", "hex": null, "value": null, "kind": "stone", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "아일랜드 상판도 차콜로 보임"},
+        {"part": "backsplash", "hex": "#BEB0A4", "value": 69, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "photo", "note": "상부장 아래 LED에 밝게 비친 벽. 재질 판별 불가"},
+        {"part": "glass", "hex": null, "value": null, "kind": "glass", "gloss": "unknown", "grain": null, "roughness": null, "transparency": null, "status": "unknown", "note": "사진에 유리장 없음"},
+        {"part": "handle", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "손잡이가 안 보임(푸시로 추정)"},
+        {"part": "floor", "hex": "#BDBEC1", "value": 75, "kind": "tile", "gloss": "matte", "grain": null, "roughness": null, "transparency": 0, "status": "photo", "note": "회색 큰 타일. 관찰만 기록"}
+      ],
+      "principles": [
+        {"text": "가장 짙은 나무를 키큰장 한 덩어리에 모으고 상부는 밝은 회색으로 띄웠다 (생성 렌더로 보여 참고용)", "status": "interpretation"},
+        {"text": "아일랜드와 상판을 같은 차콜로 맞춰 덩어리 하나로 보이게 했다", "status": "interpretation"}
+      ],
+      "user_editable": ["upper", "lower", "tall", "island", "counter", "island_counter", "handle"]
+    },
+    {
+      "palette_id": "pal_k04_plaster_greige",
+      "label": "미장 그레이지 키큰장 + 짙은 금속 막대 손잡이",
+      "photo_ids": [5, 6],
+      "groups": {
+        "upper": {"front": "plaster_greige", "body": "plaster_greige", "handle": "black"},
+        "lower": {"front": "plaster_greige", "body": "plaster_greige", "handle": "black"},
+        "tall": {"front": "plaster_greige", "body": "plaster_greige", "handle": "black"},
+        "counter": {"top": "stone_warmbeige"}
+      },
+      "observed": [
+        {"part": "upper", "hex": "#A19784", "value": 58, "kind": "plaster", "gloss": "matte", "grain": null, "roughness": 0.9, "transparency": 0, "status": "photo", "note": "냉장고 위 장, 키큰장과 같은 미장 질감. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "lower", "hex": null, "value": null, "kind": "plaster", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "하부장은 곡선 끝 우드장 일부만 보여 보류. 키큰장과 같은 면재로 추정"},
+        {"part": "tall", "hex": "#A19784", "value": 58, "kind": "plaster", "gloss": "matte", "grain": null, "roughness": 0.9, "transparency": 0, "status": "photo", "note": "미장·콘크리트 질감 라이트 그레이지. 냉장고 패널은 매끈한 그레이에 검은 테두리. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "island", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "unknown", "note": "아일랜드가 사진에 없음(사진 5 아래 흰 상판은 식탁으로 보임)"},
+        {"part": "counter", "hex": null, "value": null, "kind": "stone", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "상판이 안 보임. 따뜻한 베이지 석재를 시안으로 둠"},
+        {"part": "backsplash", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "unknown", "note": "보이지 않음"},
+        {"part": "glass", "hex": null, "value": null, "kind": "glass", "gloss": "unknown", "grain": null, "roughness": null, "transparency": null, "status": "unknown", "note": "사진에 유리장 없음"},
+        {"part": "handle", "hex": null, "value": null, "kind": "metal", "gloss": "satin", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "짙은 금속 막대(세로·가로). 가늘어 픽셀 색을 못 잼, 미리보기는 black"},
+        {"part": "floor", "hex": "#756C5C", "value": 41, "kind": "tile", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "그레이지 타일로 보임. 관찰만 기록"}
+      ],
+      "principles": [
+        {"text": "벽 한 면 전체를 같은 미장 질감으로 덮어 키큰장·냉장고장이 벽처럼 읽히게 했다", "status": "interpretation"},
+        {"text": "손잡이와 냉장고 테두리만 짙은 금속으로 선을 그었다", "status": "interpretation"}
+      ],
+      "user_editable": ["upper", "lower", "tall", "counter", "handle"]
+    },
+    {
+      "palette_id": "pal_k05_smoked_oak_travertine",
+      "label": "스모크 오크 키큰장 + 트래버틴 상판·측판",
+      "photo_ids": [7],
+      "groups": {
+        "upper": {"front": "smoked_oak", "body": "smoked_oak", "handle": "black"},
+        "lower": {"front": "smoked_oak", "body": "smoked_oak", "handle": "push"},
+        "tall": {"front": "smoked_oak", "body": "smoked_oak", "handle": "black"},
+        "island": {"front": "smoked_oak", "body": "smoked_oak", "handle": "push"},
+        "counter": {"top": "travertine_beige"},
+        "island_counter": {"top": "travertine_beige"}
+      },
+      "observed": [
+        {"part": "upper", "hex": "#615B55", "value": 36, "kind": "wood", "gloss": "matte", "grain": {"dir": "v", "scale_mm": null}, "roughness": 0.6, "transparency": 0, "status": "photo", "note": "냉장고 위 장, 키큰장과 같은 스모크 오크. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "lower", "hex": null, "value": null, "kind": "wood", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "벽 쪽 하부장은 창가 쪽 일부만 보여 보류. 같은 나무로 추정"},
+        {"part": "tall", "hex": "#615B55", "value": 36, "kind": "wood", "gloss": "matte", "grain": {"dir": "v", "scale_mm": null}, "roughness": 0.6, "transparency": 0, "status": "photo", "note": "세로 결 스모크 오크 키큰장. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "island", "hex": "#7C6E61", "value": 43, "kind": "wood", "gloss": "matte", "grain": {"dir": "v", "scale_mm": null}, "roughness": 0.6, "transparency": 0, "status": "photo", "note": "반도형(또는 아일랜드) 긴 옆면 우드. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "counter", "hex": "#ABA79A", "value": 64, "kind": "travertine", "gloss": "matte", "grain": {"dir": "h", "scale_mm": null}, "roughness": 0.55, "transparency": 0, "status": "photo", "note": "가로 띠 결 트래버틴 상판·끝 판(바닥까지). 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "island_counter", "hex": "#ABA79A", "value": 64, "kind": "travertine", "gloss": "matte", "grain": {"dir": "h", "scale_mm": null}, "roughness": 0.55, "transparency": 0, "status": "photo", "note": "상판과 같은 트래버틴"},
+        {"part": "backsplash", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "unknown", "note": "창가 쪽 벽은 멀어 판별 불가"},
+        {"part": "glass", "hex": "#E8E8E4", "value": 90, "kind": "glass", "gloss": "gloss", "grain": null, "roughness": null, "transparency": 0, "status": "photo", "note": "냉장고 흰 유리문. 가전 문이라 장 마감이 아니라 관찰만 기록"},
+        {"part": "handle", "hex": null, "value": null, "kind": "metal", "gloss": "satin", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "짧은 세로 막대, 가늘어 색을 못 잼. 미리보기는 black"},
+        {"part": "floor", "hex": "#BBB8AF", "value": 71, "kind": "tile", "gloss": "matte", "grain": null, "roughness": null, "transparency": 0, "status": "photo", "note": "밝은 큰 타일. 관찰만 기록"}
+      ],
+      "principles": [
+        {"text": "짙은 나무 키큰장 벽과 밝은 트래버틴 덩어리를 마주 놓아 명암을 나눴다", "status": "interpretation"},
+        {"text": "상판 재질이 끝 판으로 이어져 반도형 끝을 한 덩어리로 보이게 했다", "status": "interpretation"}
+      ],
+      "user_editable": ["upper", "lower", "tall", "island", "counter", "island_counter", "handle"]
+    },
+    {
+      "palette_id": "pal_k06_white_smoked_oak",
+      "label": "화이트 키큰장 + 스모크 오크 아일랜드 + 흰 석재",
+      "photo_ids": [8],
+      "groups": {
+        "upper": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
+        "lower": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
+        "tall": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "groove_alu"},
+        "island": {"front": "smoked_oak", "body": "smoked_oak", "handle": "groove_black"},
+        "counter": {"top": "stone_white"},
+        "island_counter": {"top": "stone_white"}
+      },
+      "observed": [
+        {"part": "upper", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "unknown", "note": "상부장이 없는 키큰장 벽"},
+        {"part": "lower", "hex": null, "value": null, "kind": "matte", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "벽 쪽 하부장 없음. 키큰장과 같은 흰색으로 둠"},
+        {"part": "tall", "hex": "#D9D7CC", "value": 83, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "흰 무광 키큰장, 문 사이 가로 홈. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "island", "hex": "#160D04", "value": 5, "kind": "wood", "gloss": "matte", "grain": {"dir": "v", "scale_mm": null}, "roughness": 0.6, "transparency": 0, "status": "photo", "note": "세로 결 스모크 오크. 역광으로 매우 어둡게 찍힘. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "counter", "hex": null, "value": null, "kind": "stone", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "벽 쪽 상판 없음"},
+        {"part": "island_counter", "hex": "#ECEAE6", "value": 92, "kind": "stone", "gloss": "satin", "grain": null, "roughness": 0.3, "transparency": 0, "status": "photo", "note": "얇은 흰 석재 상판. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "backsplash", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "unknown", "note": "보이지 않음"},
+        {"part": "glass", "hex": "#413D34", "value": 23, "kind": "glass", "gloss": "gloss", "grain": null, "roughness": null, "transparency": null, "status": "photo", "note": "검은 유리 키큰 칸(가전으로 보여 보류). 반사가 섞임"},
+        {"part": "handle", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "키큰장·아일랜드 가로 홈. 홈 속 그림자라 색을 못 잼"},
+        {"part": "floor", "hex": "#897C67", "value": 48, "kind": "tile", "gloss": "matte", "grain": null, "roughness": null, "transparency": 0, "status": "photo", "note": "베이지 타일. 관찰만 기록"}
+      ],
+      "principles": [
+        {"text": "긴 흰 벽과 짙은 나무 아일랜드를 평행하게 두어 통로 양쪽 명암을 나눴다", "status": "interpretation"},
+        {"text": "손잡이를 모두 가로 홈으로 맞춰 면이 끊기지 않게 했다", "status": "interpretation"}
+      ],
+      "user_editable": ["upper", "lower", "tall", "island", "counter", "island_counter", "handle"]
+    },
+    {
+      "palette_id": "pal_k07_warmwhite_greige",
+      "label": "웜화이트 무손잡이 + 라이트그레이지 석재 (ㄱ자)",
+      "photo_ids": [9],
+      "groups": {
+        "upper": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
+        "lower": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
+        "tall": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
+        "counter": {"top": "stone_lightgreige"}
+      },
+      "observed": [
+        {"part": "upper", "hex": "#8D8571", "value": 51, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "상부장 아래 LED, 그늘 쪽이라 어둡게 찍힘. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "lower", "hex": "#A0947E", "value": 57, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "손잡이 없는 서랍·여닫이. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "tall", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "unknown", "note": "키큰장이 사진에 없음"},
+        {"part": "island", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "unknown", "note": "아일랜드 없음(ㄱ자)"},
+        {"part": "counter", "hex": "#8E8571", "value": 51, "kind": "stone", "gloss": "satin", "grain": null, "roughness": 0.3, "transparency": 0, "status": "photo", "note": "밝은 그레이지 석재, 앞 모서리 그늘. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "backsplash", "hex": "#A09A86", "value": 59, "kind": "tile", "gloss": "matte", "grain": null, "roughness": null, "transparency": 0, "status": "photo", "note": "큰 판 타일 라이트그레이. 관찰만 기록"},
+        {"part": "glass", "hex": null, "value": null, "kind": "glass", "gloss": "unknown", "grain": null, "roughness": null, "transparency": null, "status": "unknown", "note": "사진에 유리장 없음"},
+        {"part": "handle", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "손잡이 없음, 서랍 사이 그림자 홈(푸시로 둠)"},
+        {"part": "floor", "hex": "#B6A28F", "value": 64, "kind": "wood", "gloss": "matte", "grain": {"dir": "v", "scale_mm": null}, "roughness": null, "transparency": 0, "status": "photo", "note": "나무 바닥, 판이 앞뒤 방향. 관찰만 기록"}
+      ],
+      "principles": [
+        {"text": "상·하부장과 벽 타일·상판을 비슷한 밝기로 맞춰 면 하나처럼 보이게 했다", "status": "interpretation"},
+        {"text": "따뜻한 나무 바닥이 흰 주방에 온기를 더한다", "status": "interpretation"}
+      ],
+      "user_editable": ["upper", "lower", "tall", "counter", "handle"]
+    },
+    {
+      "palette_id": "pal_k08_white_alu",
+      "label": "화이트 무광 + 금속 홈 긴 아일랜드",
+      "photo_ids": [10],
+      "groups": {
+        "upper": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
+        "lower": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
+        "tall": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
+        "island": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "groove_alu"},
+        "counter": {"top": "stone_lightgreige"},
+        "island_counter": {"top": "stone_lightgreige"}
+      },
+      "observed": [
+        {"part": "upper", "hex": "#877F6A", "value": 48, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "역광 그늘이라 어둡게 찍힘. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "lower", "hex": "#7D735F", "value": 44, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "아일랜드 뒤 하부장 일부. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "tall", "hex": "#938D78", "value": 53, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "뒤 벽 왼쪽 키큰장. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "island", "hex": "#9B8C79", "value": 54, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "긴 아일랜드 서랍 2줄. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "counter", "hex": null, "value": null, "kind": "stone", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "뒤 벽 상판 일부, 아일랜드와 같은 석재로 추정"},
+        {"part": "island_counter", "hex": "#E7E5DE", "value": 89, "kind": "stone", "gloss": "satin", "grain": null, "roughness": 0.3, "transparency": 0, "status": "photo", "note": "그레이지 석재 상판, 위에서 빛을 받음. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "backsplash", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "unknown", "note": "상부장 아래 밝은 벽, LED로 재질 판별 불가"},
+        {"part": "glass", "hex": null, "value": null, "kind": "glass", "gloss": "unknown", "grain": null, "roughness": null, "transparency": null, "status": "unknown", "note": "사진에 유리장 없음"},
+        {"part": "handle", "hex": null, "value": null, "kind": "metal", "gloss": "satin", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "서랍 줄 사이 금속색 홈, 가늘어 색을 못 잼"},
+        {"part": "floor", "hex": "#745838", "value": 34, "kind": "wood", "gloss": "matte", "grain": {"dir": "h", "scale_mm": null}, "roughness": null, "transparency": 0, "status": "photo", "note": "나무 바닥. 관찰만 기록"}
+      ],
+      "principles": [
+        {"text": "전부 흰 무광으로 비우고 금속 홈 가로선만 남겼다", "status": "interpretation"},
+        {"text": "기둥 석재와 나무 바닥이 흰 덩어리 둘레에 질감을 준다 (기둥은 건축 마감)", "status": "interpretation"}
+      ],
+      "user_editable": ["upper", "lower", "tall", "island", "counter", "island_counter", "handle"]
+    },
+    {
+      "palette_id": "pal_k09_cream_brass",
+      "label": "크림 무광 + 골드 홈 + 결 석재 측판",
+      "photo_ids": [11],
+      "groups": {
+        "upper": {"front": "cream_matte", "body": "cream_matte", "handle": "push"},
+        "lower": {"front": "cream_matte", "body": "cream_matte", "handle": "push"},
+        "tall": {"front": "cream_matte", "body": "cream_matte", "handle": "push"},
+        "island": {"front": "cream_matte", "body": "cream_matte", "handle": "groove_brass"},
+        "counter": {"top": "marble_white"},
+        "island_counter": {"top": "marble_white"}
+      },
+      "observed": [
+        {"part": "upper", "hex": "#BFB5A4", "value": 70, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "뒤 벽 상부장 일부, 아래 LED. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "lower", "hex": null, "value": null, "kind": "matte", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "뒤 벽 하부장은 일부만 보임. 같은 크림으로 추정"},
+        {"part": "tall", "hex": "#DABF96", "value": 73, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "천장까지 판(숨은 문). 벽등 노란빛이 섞임. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "island", "hex": "#AD906C", "value": 56, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "크림 도어, 노란 조명이 섞여 실제보다 짙게 찍힘. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "counter", "hex": null, "value": null, "kind": "stone_veined", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "뒤 벽 상판은 아일랜드와 같은 석재로 추정"},
+        {"part": "island_counter", "hex": "#B1A69A", "value": 65, "kind": "stone_veined", "gloss": "satin", "grain": {"dir": "diagonal", "scale_mm": null}, "roughness": 0.3, "transparency": 0, "status": "photo", "note": "옅은 결 석재, 끝 판이 바닥까지. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "backsplash", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "unknown", "note": "창 둘레 벽, 재질 판별 불가"},
+        {"part": "glass", "hex": null, "value": null, "kind": "glass", "gloss": "unknown", "grain": null, "roughness": null, "transparency": null, "status": "unknown", "note": "사진에 유리장 없음"},
+        {"part": "handle", "hex": null, "value": null, "kind": "metal", "gloss": "satin", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "얇은 골드 홈. 금속 반사로만 보여 색을 못 잼"},
+        {"part": "floor", "hex": "#8F8475", "value": 51, "kind": "tile", "gloss": "matte", "grain": null, "roughness": null, "transparency": 0, "status": "photo", "note": "밝은 타일. 관찰만 기록"}
+      ],
+      "principles": [
+        {"text": "크림 도어와 따뜻한 결 석재를 같은 온도로 맞추고 골드 홈으로 가는 선을 더했다", "status": "interpretation"},
+        {"text": "석재 끝 판이 아일랜드 끝을 덮어 덩어리감을 준다", "status": "interpretation"}
+      ],
+      "user_editable": ["upper", "lower", "tall", "island", "counter", "island_counter", "handle"]
+    },
+    {
+      "palette_id": "pal_k10_plaster_lightgreige",
+      "label": "미장 라이트그레이지 키큰장·아일랜드 + 석재 니치",
+      "photo_ids": [12],
+      "groups": {
+        "upper": {"front": "plaster_lightgreige", "body": "plaster_lightgreige", "handle": "push"},
+        "lower": {"front": "plaster_lightgreige", "body": "plaster_lightgreige", "handle": "push"},
+        "tall": {"front": "plaster_lightgreige", "body": "plaster_lightgreige", "handle": "push"},
+        "island": {"front": "plaster_lightgreige", "body": "plaster_lightgreige", "handle": "push"},
+        "counter": {"top": "stone_lightgreige"},
+        "island_counter": {"top": "stone_lightgreige"}
+      },
+      "observed": [
+        {"part": "upper", "hex": null, "value": null, "kind": "plaster", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "니치 위 플랩장, 키큰장과 같은 면재로 보임"},
+        {"part": "lower", "hex": null, "value": null, "kind": "plaster", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "니치 안 하부는 거의 안 보임. 같은 면재로 추정"},
+        {"part": "tall", "hex": "#DEDBD4", "value": 85, "kind": "plaster", "gloss": "matte", "grain": null, "roughness": 0.9, "transparency": 0, "status": "photo", "note": "손잡이 없는 미장 질감 키큰장. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "island", "hex": "#CFCBC4", "value": 79, "kind": "plaster", "gloss": "matte", "grain": null, "roughness": 0.9, "transparency": 0, "status": "photo", "note": "아일랜드 앞면, 키큰장과 같은 미장. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "counter", "hex": null, "value": null, "kind": "stone", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "니치 안 상판, 아일랜드와 같은 석재로 추정"},
+        {"part": "island_counter", "hex": "#AEA69B", "value": 65, "kind": "stone", "gloss": "satin", "grain": null, "roughness": 0.3, "transparency": 0, "status": "photo", "note": "그레이지 석재 상판. 사진 픽셀 중앙값(조명·그림자 포함, 원색 아님)"},
+        {"part": "backsplash", "hex": "#D4D1CA", "value": 81, "kind": "stone", "gloss": "satin", "grain": null, "roughness": null, "transparency": 0, "status": "photo", "note": "니치 뒷판 석재. 관찰만 기록"},
+        {"part": "glass", "hex": null, "value": null, "kind": "glass", "gloss": "unknown", "grain": null, "roughness": null, "transparency": null, "status": "unknown", "note": "사진에 유리장 없음"},
+        {"part": "handle", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "손잡이가 안 보임(푸시로 추정)"},
+        {"part": "floor", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "unknown", "note": "바닥이 거의 안 보임"}
+      ],
+      "principles": [
+        {"text": "키큰장과 아일랜드를 같은 미장 질감 하나로 덮어 벽과 가구의 경계를 흐렸다", "status": "interpretation"},
+        {"text": "석재 니치 하나만 다른 재질로 남겨 시선을 모은다", "status": "interpretation"}
+      ],
+      "user_editable": ["upper", "lower", "tall", "island", "counter", "island_counter", "handle"]
     }
   ]
 }

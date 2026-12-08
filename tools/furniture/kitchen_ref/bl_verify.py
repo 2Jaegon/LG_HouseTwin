@@ -101,13 +101,16 @@ def check(glb: Path, fins: dict) -> dict:
     # 정면 +Z (= 다시 연 Blender −Y): 문짝이 몸통(측판·걸레받이·선반)보다 앞. 상판은 문 앞으로 내미는 게 맞아 뺀다
     fronts = [o for o in core if role_of[o.name] == "front"]
     carcass = [o for o in core if role_of[o.name] in ("body", "kick", "shelf", "frame")]
-    if not fronts or not carcass:
+    notes = []
+    if not fronts and carcass and rec.get("cavity_mm"):
+        notes.append("문 없음: 정면은 가전 문 자리 (cavity_mm), 정면 검사 생략")  # 식세기 칸처럼 측판·상판만 있는 가전 칸
+    elif not fronts or not carcass:
         issues.append("front 또는 몸통 메시 없음")
     elif _bbox(fronts)[0].y - _bbox(carcass)[0].y > TOL_MM / 1000:
         issues.append("front 메시가 몸통보다 앞이 아님 (정면 +Z 어긋남)")
     elif _bbox(fronts)[0].y > (lo.y + hi.y) / 2:
         issues.append("front 메시가 뒤쪽 절반에 있음 (정면 +Z 어긋남)")
-    return {"module_id": rec["module_id"], "glb": glb.name, "ok": not issues, "issues": issues,
+    return {"module_id": rec["module_id"], "glb": glb.name, "ok": not issues, "issues": issues, "notes": notes,
             "body_mm": {k: round(v, 1) for k, v in got.items()}, "full_mm": {k: round(v, 1) for k, v in full.items()},
             "meshes": len(meshes), "materials": sorted({m.name for m in bpy.data.materials if m.users})}
 
