@@ -61,3 +61,13 @@ def test_stack_route_requires_exactly_one_explicit_upper_and_never_adds_defaults
         response = client.post(f'/api/projects/{pid}/laundry-stacks', json=payload)
         assert response.status_code == 422, response.text
     assert s.get_project(pid)['scene_state'] == before
+
+
+def test_known_unavailable_power_blocks_light_plan_through_rest(home):
+    client, s, pid = home
+    before = copy.deepcopy(s.get_project(pid)['scene_state'])
+    response = client.post(f'/api/projects/{pid}/ceiling-lights', json={'model': 'floor1', 'center_xz': [3, 3], 'site_checks': {'power': False}, 'dry_run': False})
+    assert response.status_code == 200, response.text
+    assert response.json()['applied'] is False
+    assert any(issue['code'] == 'power_unavailable' for issue in response.json()['check']['issues'])
+    assert s.get_project(pid)['scene_state'] == before
