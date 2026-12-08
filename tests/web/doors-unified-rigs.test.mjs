@@ -69,10 +69,11 @@ for(const [sku,make] of Object.entries(RIG_MAKERS))test(`실제 ${sku}: 모두 �
   };
   try{
     driver.setAll(true);
-    for(let i=0;i<200;i++){driver.update(.05);checkSequence();}
+    // viewer.setDoorsOpen은 1.8초 동안 애니메이션을 깨운다. 그 예산 안에 실제 부재가 도착해야 한다.
+    for(let i=0;i<36;i++){driver.update(.05);checkSequence();}
     const opened=controller.snapshot();for(const p of parts){near(observed(opened,p,source),p.max,`${sku}/${p.id} 실제 열림`);assert.equal(driver.state()[p.id],p.max);}
     driver.setAll(false);
-    for(let i=0;i<200;i++){driver.update(.05);checkSequence();}
+    for(let i=0;i<36;i++){driver.update(.05);checkSequence();}
     const closed=controller.snapshot();for(const p of parts)near(observed(closed,p,source),0,`${sku}/${p.id} 실제 닫힘`);
     assert.equal(driver.anyOpen(),false);
     assert.deepEqual([loaded.root.position.toArray(),loaded.root.quaternion.toArray(),loaded.root.scale.toArray()],pose,'실제 배치 변환은 유지');
