@@ -20,6 +20,7 @@ def update_catalog(catalog, registry):
             'required_space_mm':{'w':None,'h':None,'d':None},'clearance_mm':{'side':None,'top':None,'back':None},
             'door_swing_mm':door,'cutout_mm':{'w':None,'h':None,'d':None},
             'spec_notes':['LG 공식 제품 본체 치수. 적층 키트 실장 높이·현장 설치 승인이 아니다.',
+                '전달받은 모델 묶음 R6로 표현한다. 제조사 설치 도면을 대신하지 않는다.',
                 '도어 열림 깊이는 전체 제품의 공식 열린 깊이에서 닫힌 깊이를 뺀 값이며, 개별 문 각도·스윕·적층 위치를 뜻하지 않는다.'],
             'options':{'purchase_eligible':'true' if row['purchase_eligible'] else 'false',
                 **({'wash_kg':25,'dry_kg':21} if tower else {'dry_kg':20})},

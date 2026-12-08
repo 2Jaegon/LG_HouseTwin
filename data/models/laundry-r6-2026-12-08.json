@@ -304,5 +304,3493 @@
     "archived_bytes": 2812148,
     "active_bytes": 259670932,
     "maximum_new_laundry_bytes": 55000000
+  },
+  "previous_metadata": {
+    "index": {
+      "F17NTPR": {
+        "file": "F17-TPR-b63-24edb8.glb",
+        "variant": "F17NTPR.AKOR1",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 650,
+          "h": 950,
+          "d": 780
+        }
+      },
+      "F19WDWPR": {
+        "file": "F19-WDW-round-b63-4edeae.glb",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 770
+        }
+      },
+      "F21VDSKR": {
+        "file": "F19-21-D-glass-b63-e81863.glb",
+        "variant": "F21VDSKR.AKOR2",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 770
+        }
+      },
+      "F24VDSPR": {
+        "file": "F24-D-glass-b64-9e8fab.glb",
+        "variant": "F24VDSPR.AKOR2",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        }
+      },
+      "F24WDLPR": {
+        "file": "F24-D-glass-b64-9e8fab.glb",
+        "variant": "F24WDLPR.AKOR2",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        }
+      },
+      "F24WDWPR": {
+        "file": "F24-D-glass-b64-9e8fab.glb",
+        "variant": "F24WDWPR.AKOR2",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        }
+      },
+      "FG19VNR": null,
+      "FG19WNR": null,
+      "FG21GNR": null,
+      "FG21KNR": null,
+      "FG21VNR": null,
+      "FG24EN": {
+        "file": "FG24EN-interactive-e84374.glb",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        },
+        "rig": "rigs/FG24EN.json"
+      },
+      "FX23GNGR": {
+        "file": "FX23-b26-c19c6d.glb",
+        "variant": "FX23GNGR.AKOR2",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        }
+      },
+      "FX23WNAR": {
+        "file": "FX23-b26-c19c6d.glb",
+        "variant": "FX23WNAR.AKOR2",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        }
+      },
+      "FX25EAR": {
+        "file": "FX25EAR-interactive-4db2a8.glb",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        },
+        "rig": "rigs/FX25EAR.json"
+      },
+      "FX25GAR": {
+        "file": "FX25GAR-interactive-b85c3f.glb",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        },
+        "rig": "rigs/FX25GAR.json"
+      },
+      "RD20ENER": {
+        "file": "RD20ENER-interactive-51873f.glb",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "rig": "rigs/RD20ENER.json"
+      },
+      "RD20GNGR": {
+        "file": "RD20-b26-fc524b.glb",
+        "variant": "RD20GNGR.AKOR",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        }
+      },
+      "RD20KNR": null,
+      "RD20KNTR": {
+        "file": "RD20KNTR-reuse-r1-f1994f.glb",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        }
+      },
+      "RD20VNR": null,
+      "RD20WNR": {
+        "file": "RD20-b26-fc524b.glb",
+        "variant": "RD20WNR.AKOR",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        }
+      },
+      "RD20WSQR": null,
+      "RD21ESER": {
+        "file": "RD21ESER-reuse-r1-5abe7e.glb",
+        "variant": "RD21ESER.AKOR",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        }
+      },
+      "RD21GSGR": {
+        "file": "RD21ESER-reuse-r1-5abe7e.glb",
+        "variant": "RD21GSGR.AKOR",
+        "layout": "handoff",
+        "bbox_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        }
+      },
+      "RD25ASR": null,
+      "RD25ESER": null,
+      "RD25GSGR": null,
+      "RD25IS": null,
+      "RD25ISR": null,
+      "RD25TSR": null,
+      "RD25VSR": null,
+      "RG20GN": null,
+      "RH10VTA": null,
+      "RH10WTA": null,
+      "RH10WTW": null,
+      "W2320WANR": null,
+      "W2321EEAM": null,
+      "W2420EGZR": null,
+      "W2420WDR": null,
+      "W2421EEAMR": null,
+      "W2421EGAMR": null,
+      "W2421GEAMR": null,
+      "W2421GGAMR": null,
+      "W2421WAMR": null,
+      "W2520WZNM": null,
+      "WA2323EGZNR": null,
+      "WA2525EGP6R": null,
+      "WA2525TAP6R": null,
+      "WA2525TTP6R": null,
+      "WA2525UUP6R": null,
+      "WA2525YMP6R": null,
+      "WL2521EGNR": null,
+      "WL2521EGZUR": null,
+      "WL2521WDUR": null,
+      "WL2522EGZUR": null
+    },
+    "lineup": {
+      "F17NTPR": {
+        "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F17-TPR-b63",
+        "handoff_sku": "F17NTPR.AKOR1",
+        "note": null
+      },
+      "F19WDWPR": {
+        "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F19-WDW-round-b63",
+        "handoff_sku": "F19WDWPR.AKOR2",
+        "note": null
+      },
+      "F21VDSKR": {
+        "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F19-21-D-glass-b63",
+        "handoff_sku": "F21VDSKR.AKOR2",
+        "note": null
+      },
+      "F24VDSPR": {
+        "family_id": "handoffs/LG-CONTINUATION-20261125-b64:F24-D-glass-b64",
+        "handoff_sku": "F24VDSPR.AKOR2",
+        "note": null
+      },
+      "F24WDLPR": {
+        "family_id": "handoffs/LG-CONTINUATION-20261125-b64:F24-D-glass-b64",
+        "handoff_sku": "F24WDLPR.AKOR2",
+        "note": null
+      },
+      "F24WDWPR": {
+        "family_id": "handoffs/LG-CONTINUATION-20261125-b64:F24-D-glass-b64",
+        "handoff_sku": "F24WDWPR.AKOR2",
+        "note": null
+      },
+      "FG19VNR": null,
+      "FG19WNR": null,
+      "FG21GNR": null,
+      "FG21KNR": null,
+      "FG21VNR": null,
+      "FG24EN": {
+        "note": null,
+        "family_id": "HouseTwin-LG-laundry-web-20261203:LW-FG24EN",
+        "handoff_sku": "FG24EN.AKOR2"
+      },
+      "FX23GNGR": {
+        "family_id": "handoffs/LG-CONTINUATION-20261124-b26-r1:FX23-b26",
+        "handoff_sku": "FX23GNGR.AKOR2",
+        "note": null
+      },
+      "FX23WNAR": {
+        "family_id": "handoffs/LG-CONTINUATION-20261124-b26-r1:FX23-b26",
+        "handoff_sku": "FX23WNAR.AKOR2",
+        "note": null
+      },
+      "FX25EAR": {
+        "family_id": "HouseTwin-LG-laundry-web-20261203:LW-FX25",
+        "handoff_sku": "FX25EAR.AKOR2",
+        "note": null
+      },
+      "FX25GAR": {
+        "family_id": "HouseTwin-LG-laundry-web-20261203:LW-FX25",
+        "handoff_sku": "FX25GAR.AKOR2",
+        "note": null
+      },
+      "RD20ENER": {
+        "family_id": "HouseTwin-LG-laundry-web-20261203:LD-RD20ENER-824",
+        "handoff_sku": "RD20ENER.AKOR",
+        "note": null
+      },
+      "RD20GNGR": {
+        "family_id": "handoffs/LG-CONTINUATION-20261124-b26-r1:RD20-b26",
+        "handoff_sku": "RD20GNGR.AKOR",
+        "note": null
+      },
+      "RD20KNR": null,
+      "RD20KNTR": {
+        "family_id": "handoffs/LG-team-reuse-20261124-r1:RD20KNTR-reuse-r1",
+        "handoff_sku": "RD20KNTR.AKOR",
+        "note": null
+      },
+      "RD20VNR": null,
+      "RD20WNR": {
+        "family_id": "handoffs/LG-CONTINUATION-20261124-b26-r1:RD20-b26",
+        "handoff_sku": "RD20WNR.AKOR",
+        "note": null
+      },
+      "RD20WSQR": null,
+      "RD21ESER": {
+        "family_id": "handoffs/LG-CONTINUATION-20261124-b23:RD21ESER-reuse-r1",
+        "handoff_sku": "RD21ESER.AKOR",
+        "note": null
+      },
+      "RD21GSGR": {
+        "family_id": "handoffs/LG-CONTINUATION-20261124-b23:RD21ESER-reuse-r1",
+        "handoff_sku": "RD21GSGR.AKOR",
+        "note": null
+      },
+      "RD25ASR": null,
+      "RD25ESER": null,
+      "RD25GSGR": null,
+      "RD25IS": null,
+      "RD25ISR": null,
+      "RD25TSR": null,
+      "RD25VSR": null,
+      "RG20GN": null,
+      "RH10VTA": null,
+      "RH10WTA": null,
+      "RH10WTW": null,
+      "W2320WANR": null,
+      "W2321EEAM": null,
+      "W2420EGZR": null,
+      "W2420WDR": null,
+      "W2421EEAMR": null,
+      "W2421EGAMR": null,
+      "W2421GEAMR": null,
+      "W2421GGAMR": null,
+      "W2421WAMR": null,
+      "W2520WZNM": null,
+      "WA2323EGZNR": null,
+      "WA2525EGP6R": null,
+      "WA2525TAP6R": null,
+      "WA2525TTP6R": null,
+      "WA2525UUP6R": null,
+      "WA2525YMP6R": null,
+      "WL2521EGNR": null,
+      "WL2521EGZUR": null,
+      "WL2521WDUR": null,
+      "WL2522EGZUR": null
+    },
+    "catalog": {
+      "F17NTPR": {
+        "sku": "F17NTPR",
+        "name": "LG 트롬 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 650,
+          "h": 950,
+          "d": 780
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 500.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 650 x 950 x 780: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 500: 스펙 표 '도어 열림 시 크기' 650x950x1,280 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 17
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 에센스 블랙",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#2E2F31"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/f17ntpr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1000000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "F19WDWPR": {
+        "sku": "F19WDWPR",
+        "name": "LG 트롬 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 770
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 590.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 19
+        },
+        "cmf_options": [
+          {
+            "color": "화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F4F4F2"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/f19wdwpr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1050000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "F21VDSKR": {
+        "sku": "F21VDSKR",
+        "name": "LG 트롬 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 770
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 590.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "스테인리스 실버",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#BFC1C2"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/f21vdskr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1250000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "F24VDSPR": {
+        "sku": "F24VDSPR",
+        "name": "LG 트롬 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 24
+        },
+        "cmf_options": [
+          {
+            "color": "스테인리스 실버",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#BFC1C2"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/f24vdspr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1220000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "F24WDLPR": {
+        "sku": "F24WDLPR",
+        "name": "LG 트롬 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 24
+        },
+        "cmf_options": [
+          {
+            "color": "화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F4F4F2"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1380000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "F24WDWPR": {
+        "sku": "F24WDWPR",
+        "name": "LG 트롬 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 24
+        },
+        "cmf_options": [
+          {
+            "color": "화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F4F4F2"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/f24wdwpr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1210000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "FG19VNR": {
+        "sku": "FG19VNR",
+        "name": "LG 트롬 오브제컬렉션 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 770
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 590.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 19
+        },
+        "cmf_options": [
+          {
+            "color": "모던 스테인리스",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#B9BBBC"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/fg19vnr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 1550000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "FG19WNR": {
+        "sku": "FG19WNR",
+        "name": "LG 트롬 오브제컬렉션 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 770
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 590.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 19
+        },
+        "cmf_options": [
+          {
+            "color": "릴리 화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F2F1EE"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/fg19wnr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 1140000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "FG21GNR": {
+        "sku": "FG21GNR",
+        "name": "LG 트롬 오브제컬렉션 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 770
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 590.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#8E9B88"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/fg21gnr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 1360000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "FG21KNR": {
+        "sku": "FG21KNR",
+        "name": "LG 트롬 오브제컬렉션 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 770
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 590.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "스페이스 블랙",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#2E3036"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/fg21knr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 1700000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "FG21VNR": {
+        "sku": "FG21VNR",
+        "name": "LG 트롬 오브제컬렉션 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 770
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 590.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "모던 스테인리스",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#B9BBBC"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/fg21vnr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 1370000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "FG24EN": {
+        "sku": "FG24EN",
+        "name": "LG 트롬 오브제컬렉션 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700x990x1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 24
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+        "source_checked_at": "2026-12-03",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-12-03",
+        "price_krw": 1900000,
+        "price_checked_at": "2026-12-03",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "FX23GNGR": {
+        "sku": "FX23GNGR",
+        "name": "LG 트롬 오브제컬렉션 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 23
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#8E9B88"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/fx23gngr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1480000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "FX23WNAR": {
+        "sku": "FX23WNAR",
+        "name": "LG 트롬 오브제컬렉션 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 23
+        },
+        "cmf_options": [
+          {
+            "color": "화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F4F4F2"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/fx23wnar",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1360000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "FX25EAR": {
+        "sku": "FX25EAR",
+        "name": "LG 트롬 오브제컬렉션 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 2100000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "FX25GAR": {
+        "sku": "FX25GAR",
+        "name": "LG 트롬 오브제컬렉션 세탁기",
+        "category": "washer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
+          "구분: 드럼세탁기",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "드럼세탁기",
+          "wash_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#8E9B88"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/washing-machines/fx25gar-akor2",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 2100000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD20ENER": {
+        "sku": "RD20ENER",
+        "name": "LG 트롬 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 20
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd20ener",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1550000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD20GNGR": {
+        "sku": "RD20GNGR",
+        "name": "LG 트롬 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 20
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#8E9B88"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd20gngr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1660000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD20KNR": {
+        "sku": "RD20KNR",
+        "name": "LG 트롬 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 20
+        },
+        "cmf_options": [
+          {
+            "color": "스페이스 블랙",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#2E3036"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd20knr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 1450000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD20KNTR": {
+        "sku": "RD20KNTR",
+        "name": "LG 트롬 오브제컬렉션 건조기 (20kg)",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "도어 열림 시 깊이 1,380",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 20
+        },
+        "cmf_options": [
+          {
+            "color": "스페이스 블랙",
+            "material": "글라스",
+            "finish": null,
+            "hex_approx": "#2E3036"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd20kntr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1370000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD20VNR": {
+        "sku": "RD20VNR",
+        "name": "LG 트롬 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 20
+        },
+        "cmf_options": [
+          {
+            "color": "모던 스테인리스",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#B9BBBC"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd20vnr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 1370000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD20WNR": {
+        "sku": "RD20WNR",
+        "name": "LG 트롬 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 20
+        },
+        "cmf_options": [
+          {
+            "color": "릴리 화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F2F1EE"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd20wnr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1380000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD20WSQR": {
+        "sku": "RD20WSQR",
+        "name": "LG 트롬 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 20
+        },
+        "cmf_options": [
+          {
+            "color": "릴리 화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F2F1EE"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd20wsqr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 1520000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD21ESER": {
+        "sku": "RD21ESER",
+        "name": "LG 트롬 오브제컬렉션 건조기 (21kg, 네이처 베이지)",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "도어 열림 시 깊이 1,380",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지",
+            "material": "글라스",
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd21eser",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 1690000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD21GSGR": {
+        "sku": "RD21GSGR",
+        "name": "LG 트롬 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#8E9B88"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd21gsgr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-25",
+        "price_krw": 2140000,
+        "price_checked_at": "2026-11-25",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD25ASR": {
+        "sku": "RD25ASR",
+        "name": "LG 트롬 AI 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "아몬드",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#D8CDBE"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd25asr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 2360000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD25ESER": {
+        "sku": "RD25ESER",
+        "name": "LG 트롬 AI 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd25eser",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 2360000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD25GSGR": {
+        "sku": "RD25GSGR",
+        "name": "LG 트롬 AI 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#8E9B88"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd25gsgr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 2360000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD25IS": {
+        "sku": "RD25IS",
+        "name": "LG 트롬 AI 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 에센스 화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#EFEFEC"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd25is",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 2440000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD25ISR": {
+        "sku": "RD25ISR",
+        "name": "LG 트롬 AI 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 에센스 화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#EFEFEC"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd25isr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 2440000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD25TSR": {
+        "sku": "RD25TSR",
+        "name": "LG 트롬 AI 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "토프",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#9B8F84"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd25tsr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 2360000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RD25VSR": {
+        "sku": "RD25VSR",
+        "name": "LG 트롬 AI 오브제컬렉션 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 990,
+          "d": 824
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 556.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "모던 스테인리스",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#B9BBBC"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rd25vsr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 2440000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 1,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RG20GN": null,
+      "RH10VTA": {
+        "sku": "RH10VTA",
+        "name": "LG 트롬 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 600,
+          "h": 850,
+          "d": 660
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 455.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 600 x 850 x 660: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 455: 스펙 표 '도어 열림 시 크기' 600 x 850 x 1,115 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 10
+        },
+        "cmf_options": [
+          {
+            "color": "모던 스테인리스",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#B9BBBC"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rh10vta-akor",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 1116000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 3,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RH10WTA": {
+        "sku": "RH10WTA",
+        "name": "LG 트롬 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 600,
+          "h": 850,
+          "d": 660
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 455.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 600 x 850 x 660: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 455: 스펙 표 '도어 열림 시 크기' 600 x 850 x 1,115 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 10
+        },
+        "cmf_options": [
+          {
+            "color": "화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F4F4F2"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rh10wta-akor",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 1190000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 3,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "RH10WTW": {
+        "sku": "RH10WTW",
+        "name": "LG 트롬 건조기",
+        "category": "dryer",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 600,
+          "h": 850,
+          "d": 660
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 455.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 600 x 850 x 660: 제품 페이지 스펙 표",
+          "구분: 건조기",
+          "문 열림 깊이 455: 스펙 표 '도어 열림 시 크기' 600 x 850 x 1,115 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "건조기",
+          "dry_kg": 10
+        },
+        "cmf_options": [
+          {
+            "color": "화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F4F4F2"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/dryers/rh10wtw-akor",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 1090000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": 3,
+        "energy_parts": {},
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "W2320WANR": {
+        "sku": "W2320WANR",
+        "name": "LG 트롬 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 576.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 576: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,406 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 23,
+          "dry_kg": 20
+        },
+        "cmf_options": [
+          {
+            "color": "릴리 화이트 / 릴리 화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F2F1EE"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 2500000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 3
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "W2321EEAM": {
+        "sku": "W2321EEAM",
+        "name": "LG 트롬 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 23,
+          "dry_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지 / 네이처 베이지",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 3130000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 3
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "W2420EGZR": {
+        "sku": "W2420EGZR",
+        "name": "LG 트롬 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 576.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 576: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,406 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 24,
+          "dry_kg": 20
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지 / 네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 3000000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 3
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "W2420WDR": {
+        "sku": "W2420WDR",
+        "name": "LG 트롬 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 24,
+          "dry_kg": 20
+        },
+        "cmf_options": [
+          {
+            "color": "릴리 화이트 / 릴리 화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F2F1EE"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420wdr-akor1",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 3550000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 3
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "W2421EEAMR": {
+        "sku": "W2421EEAMR",
+        "name": "LG 트롬 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 24,
+          "dry_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지 / 네이처 베이지",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421eeamr-akor1",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 3470000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 3
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "W2421EGAMR": {
+        "sku": "W2421EGAMR",
+        "name": "LG 트롬 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 24,
+          "dry_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지 / 네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 3470000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 3
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "W2421GEAMR": {
+        "sku": "W2421GEAMR",
+        "name": "LG 트롬 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 24,
+          "dry_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 그린 / 네이처 베이지",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#8E9B88"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 3470000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 3
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "W2421GGAMR": {
+        "sku": "W2421GGAMR",
+        "name": "LG 트롬 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 24,
+          "dry_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 그린 / 네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#8E9B88"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 3470000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 3
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "W2421WAMR": {
+        "sku": "W2421WAMR",
+        "name": "LG 트롬 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 24,
+          "dry_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "릴리 화이트 / 릴리 화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F2F1EE"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 3390000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 3
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "W2520WZNM": {
+        "sku": "W2520WZNM",
+        "name": "LG 트롬 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 25,
+          "dry_kg": 20
+        },
+        "cmf_options": [
+          {
+            "color": "릴리 화이트 / 릴리 화이트",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#F2F1EE"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2520wznm-akor3",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 2950000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 2,
+          "건조": 3
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "WA2323EGZNR": {
+        "sku": "WA2323EGZNR",
+        "name": "LG 트롬 AI 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 23,
+          "dry_kg": 23
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지 / 네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 4540000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 1
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "WA2525EGP6R": {
+        "sku": "WA2525EGP6R",
+        "name": "LG 트롬 AI 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 25,
+          "dry_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지 / 네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 5090000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 1
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "WA2525TAP6R": {
+        "sku": "WA2525TAP6R",
+        "name": "LG 트롬 AI 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 25,
+          "dry_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "토프 / 아몬드",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#9B8F84"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 5090000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 1
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "WA2525TTP6R": {
+        "sku": "WA2525TTP6R",
+        "name": "LG 트롬 AI 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 25,
+          "dry_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "토프 / 토프",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#9B8F84"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 5090000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 1
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "WA2525UUP6R": {
+        "sku": "WA2525UUP6R",
+        "name": "LG 트롬 AI 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 25,
+          "dry_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "럭스 실버 / 럭스 실버",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#DFDAD3"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 5190000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 1
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "WA2525YMP6R": {
+        "sku": "WA2525YMP6R",
+        "name": "LG 트롬 AI 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 25,
+          "dry_kg": 25
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 네이비 / 네이처 크림 그레이",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#2F3A4F"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 5090000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 1
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "WL2521EGNR": {
+        "sku": "WL2521EGNR",
+        "name": "LG 트롬 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 25,
+          "dry_kg": 21
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지 / 네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 3000000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 1
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      },
+      "WL2521EGZUR": null,
+      "WL2521WDUR": null,
+      "WL2522EGZUR": {
+        "sku": "WL2522EGZUR",
+        "name": "LG 트롬 오브제컬렉션 워시타워",
+        "category": "wash_tower",
+        "zone_fit": [
+          "utility"
+        ],
+        "install_type": "freestanding",
+        "product_dims_mm": {
+          "w": 700,
+          "h": 1890,
+          "d": 830
+        },
+        "required_space_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "clearance_mm": {
+          "side": null,
+          "top": null,
+          "back": null
+        },
+        "door_swing_mm": 580.0,
+        "cutout_mm": {
+          "w": null,
+          "h": null,
+          "d": null
+        },
+        "spec_notes": [
+          "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
+          "구분: 워시타워",
+          "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        ],
+        "options": {
+          "kind": "워시타워",
+          "wash_kg": 25,
+          "dry_kg": 22
+        },
+        "cmf_options": [
+          {
+            "color": "네이처 베이지 / 네이처 그린",
+            "material": null,
+            "finish": null,
+            "hex_approx": "#E3DFD7"
+          }
+        ],
+        "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur",
+        "source_checked_at": "2026-11-20",
+        "sale_status": "ACTIVE",
+        "sale_checked_at": "2026-11-20",
+        "price_krw": 4310000,
+        "price_checked_at": "2026-11-20",
+        "energy_grade": null,
+        "energy_parts": {
+          "세탁": 1,
+          "건조": 1
+        },
+        "energy_checked_at": "2026-11-25",
+        "model_3d": null,
+        "demo_only": false
+      }
+    }
   }
 }

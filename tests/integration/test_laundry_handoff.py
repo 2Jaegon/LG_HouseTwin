@@ -93,4 +93,9 @@ def test_old_laundry_glbs_kept_for_other_colors(index):
         assert re.fullmatch(rf"{sku}-interactive-[0-9a-f]{{6}}\.glb",index[sku]["file"])
         spec=json.loads((MODELS/index[sku]["rig"]).read_text(encoding="utf8"))
         assert spec["sku"].split(".")[0]==sku
-    assert (MODELS / "FX25-b27-43ecbf.glb").exists() and (MODELS / "RD20-b26-fc524b.glb").exists()
+    assert (MODELS / "FX25-b27-43ecbf.glb").exists()
+    manifest=json.loads((ROOT/'data/models/laundry-r6-2026-12-08.json').read_text(encoding='utf-8'))
+    archived=next(x for x in manifest['archived_files'] if x['file']=='RD20-b26-fc524b.glb')
+    previous=ROOT/manifest['archive']/archived['file']
+    import hashlib
+    assert hashlib.sha256(previous.read_bytes()).hexdigest()==archived['sha256']
