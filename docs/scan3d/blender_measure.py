@@ -13,6 +13,7 @@ import bpy
 from mathutils import Vector
 
 TOL, TOL_DEG = 0.01, 1.0
+BUILT_IN = {"storage", "refrigerator", "oven", "dishwasher", "washer_dryer"}  # worker/orient.py BUILT_IN과 같다
 argv = sys.argv[sys.argv.index("--") + 1:]
 glb, truth_p = argv[0], argv[1]
 truth = json.load(open(truth_p, encoding="utf-8"))["items"]
@@ -72,12 +73,17 @@ for t in (t for t in truth if t["kind"] in ("door", "window", "opening")):
 objs = {k: v for k, v in nodes.items() if k.startswith("o") and k[1:].isdigit()}
 for t in (t for t in truth if t["kind"] == "object"):
     k, n = min(objs.items(), key=lambda kv: (plan(kv[1]["c"]) - plan(t["center"])).length)
-    d = (plan(n["c"]) - plan(t["center"])).length
+    off = plan(n["c"]) - plan(t["center"])
+    d = off.length
     W, H, D = n["size"]
     front = math.degrees(math.acos(max(-1.0, min(1.0, plan(n["z"]).normalized().dot(plan(t["z_axis"]).normalized())))))
-    check(f"{t['cat']} {t['name']}→{k}", d < TOL and abs(n["c"].y - t["center"][1]) < TOL and abs(W - t["size"][0]) < TOL
+    # 붙박이 장·가전은 스캔이 못 본 벽에 등을 대고(뒤로 0.8 m 안), 옆 벽에 묻힌 줄은 옆으로 빼낸다(0.1 m 안): worker/orient.py
+    back, side = -off.dot(plan(t["z_axis"]).normalized()), abs(off.dot(plan(t["x_axis"]).normalized()))
+    seated = t["cat"] in BUILT_IN and -TOL < back < 0.8 and side < 0.1
+    note = f" (벽으로 {back * 1000:.0f}mm, 옆으로 {side * 1000:.0f}mm 옮김)" if seated and d >= TOL else ""
+    check(f"{t['cat']} {t['name']}→{k}", (d < TOL or seated) and abs(n["c"].y - t["center"][1]) < TOL and abs(W - t["size"][0]) < TOL
           and abs(D - t["size"][2]) < TOL and abs(H - t["size"][1]) < TOL and front < TOL_DEG,
-          f"가운데 {d * 1000:.1f}mm 폭 {W:.3f}/{t['size'][0]:.3f} 깊이 {D:.3f}/{t['size'][2]:.3f} 높이 {H:.3f}/{t['size'][1]:.3f} 앞쪽 {front:.1f}°")
+          f"가운데 {d * 1000:.1f}mm{note} 폭 {W:.3f}/{t['size'][0]:.3f} 깊이 {D:.3f}/{t['size'][2]:.3f} 높이 {H:.3f}/{t['size'][1]:.3f} 앞쪽 {front:.1f}°")
 
 print("\n".join(rows))
 print(f"\n{len(rows) - fails}/{len(rows)} 통과")

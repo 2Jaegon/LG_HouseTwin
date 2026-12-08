@@ -846,7 +846,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         """
         from recommender.plandiff import reconcile
         from recommender.planfit import calibrate_scan_objects, plan_structure
-        from worker.orient import fix_wall_facing_fixtures
+        from worker.orient import clear_side_walls, fix_wall_facing_fixtures
         from worker.outline import floor_outline
         from worker.plan_place import scan_faces
         from worker.plan_spaces import outside_walls
@@ -871,7 +871,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2],
                 plan_labels=plan.labels, plan_objects=plan.objects, scan_floors=floors, outside_walls=outside_walls(plan),
                 scan_objects=room.objects)
-            scan_objs = fix_wall_facing_fixtures(calibrate_scan_objects(room.objects, faces.walls, walls), walls)
+            scan_objs = fix_wall_facing_fixtures(clear_side_walls(calibrate_scan_objects(room.objects, faces.walls, walls), walls), walls)
             calibrated = {n.object_id: [list(n.position), n.yaw_rad]
                           for old, n in zip(room.objects, scan_objs) if (n.position, n.yaw_rad) != (old.position, old.yaw_rad)}
             # 방 이름·전체 바닥: 집 전체를 아는 도면 이름을 쓰고(없으면 스캔 구역 이름 그대로), 집 전체 벽 테두리가 바닥이 되도록 부분 스캔 바닥은 비운다

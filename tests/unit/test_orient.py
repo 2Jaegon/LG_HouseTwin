@@ -84,3 +84,57 @@ def test_reversed_known_toilet_facing_straight_into_wall_flips_into_room():
     toilet = obj(1, "toilet", 3.0, 0.4, 0.42, 0.7, yaw=math.pi, h=0.78)  # 위쪽 벽(z=0)을 정면(0,-1)으로 보고 있음
     out, = fix_wall_facing_fixtures([toilet], WALLS)
     assert front_of(out.yaw_rad) == pytest.approx((0.0, 1.0), abs=1e-3)
+
+
+# ---------- 옆 벽에 파묻힌 장 줄 (우리 집 주방: 도면 벽이 스캔보다 8 cm 안쪽이라 끝 장이 34 mm 묻혔다) ----------
+def _row():
+    """위쪽 벽(안쪽 면 z=0.05)에 등을 댄 키큰장 줄. 오른쪽 벽 안쪽 면은 x=5.95, 끝 장이 34 mm 묻혀 있다"""
+    cab = lambda i, x0, w: obj(i, "storage", x0 + w / 2, 0.35, w, 0.6, h=2.3)  # noqa: E731
+    return [cab(1, 3.200, 0.726), cab(2, 4.019, 0.632), cab(3, 4.651, 0.787), cab(4, 5.438, 0.546)]  # o1은 93 mm 떨어져 있다
+
+
+def _x_span(o):
+    return o.position[0] - o.bbox_m.w / 2, o.position[0] + o.bbox_m.w / 2
+
+
+def test_cabinet_buried_in_a_side_wall_slides_out_and_takes_its_row_along():
+    from worker.orient import clear_side_walls
+
+    far, a, b, end = clear_side_walls(_row(), WALLS)
+    assert _x_span(end)[1] == pytest.approx(5.95, abs=0.001)          # 벽 면에 닿고 묻히지 않는다
+    assert _x_span(b)[1] <= _x_span(end)[0] + 0.001 and _x_span(a)[1] <= _x_span(b)[0] + 0.001  # 줄 안에서 서로 겹치지 않는다
+    assert end.bbox_m.w == 0.546 and end.position[2] == 0.35          # 크기·앞뒤 자리는 그대로
+    assert far.position[0] == pytest.approx(3.563, abs=0.001)         # 93 mm 떨어진 장은 밀리지 않는다
+
+
+def test_oven_inside_a_cabinet_that_slides_goes_with_it():
+    from worker.orient import clear_side_walls
+
+    oven = obj(9, "oven", 5.438 + 0.273, 0.35, 0.546, 0.6, h=0.55)
+    *_, end, got = clear_side_walls(_row() + [oven], WALLS)
+    assert got.position[0] == pytest.approx(end.position[0], abs=0.001)
+
+
+def test_cabinet_clear_of_the_side_wall_is_left_alone():
+    from worker.orient import clear_side_walls
+
+    row = _row()[:3]
+    assert clear_side_walls(row, WALLS) == row
+
+
+def test_low_wall_under_a_wall_cabinet_does_not_push_it():
+    """벽에 건 상부장(바닥에서 1.5 m) 밑을 지나는 낮은 턱은 상부장을 밀지 않는다"""
+    from worker.orient import clear_side_walls
+
+    low = Wall(wall_id="w9", start=(5.0, 0), end=(5.0, 2), thickness_m=0.1, scanned=ScannedDims(length_m=2.0, height_m=0.3))
+    up = RoomObject(object_id="o1", category="storage", bbox_m=BBox(w=1.0, h=0.8, d=0.35), position=(4.5, 1.9, 0.225), yaw_rad=0.0)
+    assert clear_side_walls([up], [*WALLS, low]) == [up]
+
+
+def test_cabinet_already_on_its_wall_is_not_sent_to_a_wall_further_behind():
+    """등이 벽 면에 닿은 장(반올림으로 0.1 mm 묻힘)은 그 벽 뒤 0.5 m에 있는 다른 벽으로 넘어가지 않는다"""
+    from worker.orient import seat_on_wall
+
+    behind = wall(9, (0, -0.5), (6, -0.5))
+    cab = obj(1, "storage", 3.0, 0.3499, 1.0, 0.6, h=2.3)   # 위쪽 벽 안쪽 면 z = 0.05
+    assert seat_on_wall([cab], [*WALLS, behind]) == [cab]

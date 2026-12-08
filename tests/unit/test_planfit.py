@@ -442,3 +442,20 @@ def test_plan_structure_carries_the_sliding_door_over_from_the_plan():
     assert (by["fd14"].operation, by["fd14"].hinge) == ("sliding", None)  # 도면에만 있는 미닫이
     assert (by["fd1"].operation, by["fd1"].hinge, by["fd1"].swing) == ("swing", "end", "left")
 
+
+
+def test_cabinet_flush_on_the_scanned_wall_ends_flush_on_the_plan_wall():
+    """우리 집 주방 키큰장(1.543 × 2.312 × 0.6): 스캔 벽 면(y=0.484)에 등을 댄 장은, 도면 벽 안쪽 면이 239 mm 더 안쪽(y=0.723)이어도
+    벽에 묻히지 않고 그 면에 닿는다. 크기는 그대로"""
+    from core.models import BBox, RoomObject, ScannedDims, Wall
+    from recommender.planfit import calibrate_scan_objects
+
+    def wall(wid, a, b, t):
+        return Wall(wall_id=wid, start=a, end=b, thickness_m=t, scanned=ScannedDims(length_m=math.dist(a, b), height_m=2.3133))
+
+    scan_walls = [wall("w3", (0.0, 0.484), (4.712, 0.484), 0.16)]   # scan_faces가 준 잰 면
+    plan_walls = [wall("f1", (0.0, 0.623), (4.712, 0.623), 0.2)]    # 안쪽 면 y = 0.723
+    cab = RoomObject(object_id="o8", category="storage", bbox_m=BBox(w=1.543, h=2.312, d=0.6), position=(1.74, 1.156, 0.784), yaw_rad=0.0)
+    [out] = calibrate_scan_objects([cab], scan_walls, plan_walls)
+    assert out.position[2] - 0.3 == pytest.approx(0.723, abs=0.001)
+    assert out.position[0] == pytest.approx(1.74, abs=0.001) and out.bbox_m == cab.bbox_m
