@@ -236,7 +236,7 @@ export function openHomePanel({ pid, room, placements, onChange }) {
         <div class="seg2" role="group" aria-label="배치안을 만들 때"><button type="button" class="${o.keep ? "on" : ""}" data-keep="1" aria-pressed="${o.keep}">현재 위치 유지</button><button type="button" class="${o.keep ? "" : "on"}" data-keep="0" aria-pressed="${!o.keep}">이동 가능</button></div>
         <p class="hint-sm">${o.keep ? "자동 배치가 이 가전을 옮기거나 지우지 않아요. 문 여닫이·겹침 판정은 그대로 해요." : "배치안이 이 자리를 쓰면 '옮겨야 해요'로 알려 드려요."}</p>
         ${o.place ? `<label class="hp-chk"><input type="checkbox" id="hpApprox"${o.place.precision === "approx" ? " checked" : ""}> 대략 위치예요</label>
-          <input id="hpApproxLabel" maxlength="40" placeholder="예: 냉장고장 왼쪽 칸" value="${esc(o.place.approx_label || "")}"${o.place.precision === "approx" ? "" : " hidden"}>
+          <input id="hpApproxLabel" maxlength="40" aria-label="대략 위치 설명" placeholder="예: 냉장고장 왼쪽 칸" value="${esc(o.place.approx_label || "")}"${o.place.precision === "approx" ? "" : " hidden"}>
           <div class="row"><button type="button" class="small ghost" id="hpRot">90° 돌리기</button><button type="button" class="small ghost" id="hpUnplace">위치 지우기</button></div>` : ""}`;
     }
     const p = home.pins.find((q) => q.pin_id === sel.id);
