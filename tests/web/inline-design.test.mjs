@@ -35,7 +35,7 @@ test('미선택 설계 진입은 별도 picker나 자동 SKU 추가를 실행하
   assert.equal(await open({rows:{base:[{app:{sku:'F'}}]}}),false);assert.equal(chosen,0);assert.equal(entered,0);
 });
 
-const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
+const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8').replace(/\r\n/g,'\n');
 function actualLoad(scope){const begin=source.indexOf('const load = async (force) => {'),end=source.indexOf('\n  };\n  setHint();',begin);assert.ok(begin>=0&&end>begin);return vm.runInNewContext('('+source.slice(begin+'const load = '.length,end+4).trim().replace(/;$/,'')+')',scope);}
 for(const key of ['drag','drag3d','runEd','lightRealState','laundryRealState'])test(`조회 대기 중 ${key} 시작 뒤 도착한 실제 load 응답이 미리보기를 덮지 않는다`,async()=>{
   const pending=wait(),old={scene_state:{marker:'preview'}},scope={drag:null,drag3d:null,runEd:null,lightRealState:null,laundryRealState:null,editSeq:0,version:0,studio:{isConnected:true},pid:'p',project:old,room:{},zones:[],ROOMS:{},homeInfo:{},lighting:{refreshContext(){throw Error('이미 대입됨');}},api:path=>path.endsWith('/version')?Promise.resolve({version:1}):pending.promise};
@@ -44,7 +44,7 @@ for(const key of ['drag','drag3d','runEd','lightRealState','laundryRealState'])t
 
 for(const hit of [null,{type:'placement',id:'table'},{type:'object',id:'scanned-table'}])test(`평면 조명 arm은 ${hit?.type||'바닥'} hit를 서버 preview 경로에 먼저 전달하고 drag를 시작하지 않는다`,()=>{
   const begin=source.indexOf('svg.onpointerdown = (e) => {'),end=source.indexOf('\n  svg.onpointermove',begin),calls=[];
-  const scope={pv:{toWorld:()=>[1,2]},lightArm:(p,h)=>calls.push([p,h]),mode:'move',floorAction:()=>false,project:{scene_state:{placements:[{placement_id:'table',sku:'decor:table',center_xz:[1,2]}]}},multi:new Set(),selPl:null,selObj:null,drag:null,armed:null,moveSet:()=>[],setTab(){},renderInspector(){},draw(){},svg:{setPointerCapture(){}}};
+  const scope={pv:{toWorld:()=>[1,2]},lightArm:(p,h)=>calls.push([p,h]),mode:'move',floorAction:()=>false,project:{scene_state:{placements:[{placement_id:'table',sku:'decor:table',center_xz:[1,2]}]}},multi:new Set(),selPl:null,selObj:null,drag:null,armed:null,groupOf:()=>null,moveSet:()=>[],setTab(){},renderInspector(){},draw(){},svg:{setPointerCapture(){}}};
   const fn=vm.runInNewContext('('+source.slice(begin+'svg.onpointerdown = '.length,end).trim().replace(/;$/,'')+')',scope);
   fn({target:{closest:s=>hit?.type==='placement'&&s==='[data-pl]'?{dataset:{pl:hit.id}}:hit?.type==='object'&&s==='[data-obj]'?{dataset:{obj:hit.id}}:null}});
   assert.equal(calls.length,1);assert.deepEqual(JSON.parse(JSON.stringify(calls[0])),[[1,2],hit||{}]);assert.equal(scope.drag,null);
