@@ -148,6 +148,51 @@ def test_table_hint_is_server_recomputed_and_forged_hint_cannot_apply(kitchen):
     assert svc.get_project(pid)["scene_state"]==before
 
 
+def test_plans_preview_and_apply_never_recommend_a_table_through_real_walls(kitchen):
+    from core.kitchen_dining import overlap
+    c,svc,pid,zid=kitchen
+    raw=svc.get_room(pid).model_dump()
+    raw["walls"].append({"wall_id":"partition","start":[.65,1.5],"end":[.65,7],"thickness_m":.4,
+                          "scanned":{"length_m":5.5,"height_m":2.4}})
+    svc._save_room(pid,Room.model_validate(raw))
+    wall=[[.45,1.5],[.85,1.5],[.85,7],[.45,7]]
+    result=c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"kitchen","zone_id":zid,
+        "skus":["G646MEE021"],"island_shapes":[],"dining_mode":"separate","dining_seats":4})
+    assert result.status_code==200 and result.json()["candidates"],result.text
+    for candidate in result.json()["candidates"]:
+        hint=candidate["dining_reservation"]
+        assert all(not overlap(poly,wall) for poly in [hint["table_polygon_m"],*hint["clearance_polygons_m"]])
+    candidate=result.json()["candidates"][0]
+    payload={"spec":candidate["spec"],"apps":candidate["apps"]}
+    preview=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json=payload).json()
+    assert preview["ok"],preview
+    expected=preview["scene_state"]["kitchen_assembly"]["dining_reservation"]
+    applied=c.post(f"/api/projects/{pid}/assembly/candidates/apply",json=payload)
+    assert applied.status_code==200 and applied.json()["assembly_result"]["ok"],applied.text
+    assert svc.get_project(pid)["scene_state"]["kitchen_assembly"]["dining_reservation"]==expected
+
+
+def test_old_table_hint_is_rechecked_against_current_walls_before_preview_or_apply(kitchen):
+    c,svc,pid,zid=kitchen
+    result=c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"kitchen","zone_id":zid,
+        "skus":["G646MEE021"],"island_shapes":[],"dining_mode":"separate","dining_seats":4}).json()
+    candidate=result["candidates"][0]
+    raw=svc.get_room(pid).model_dump()
+    table=candidate["dining_reservation"]["table_polygon_m"]
+    x,z=[sum(p[i] for p in table)/len(table) for i in (0,1)]
+    raw["walls"].append({"wall_id":"new-pier","start":[x-.1,z],"end":[x+.1,z],"thickness_m":.1,
+        "scanned":{"length_m":.2,"height_m":2.4}})
+    svc._save_room(pid,Room.model_validate(raw))
+    # Even a legacy request without a revision must recheck the hint's geometry.
+    spec={k:v for k,v in candidate["spec"].items() if k!="conditions_revision"}
+    before=copy.deepcopy(svc.get_project(pid)["scene_state"])
+    for action in ("preview","apply"):
+        out=c.post(f"/api/projects/{pid}/assembly/candidates/{action}",json={"spec":spec,"apps":candidate["apps"]})
+        assert out.status_code==200 and not out.json()["ok"],out.text
+        assert any(issue["code"]=="dining_space" for issue in out.json()["issues"])
+        assert svc.get_project(pid)["scene_state"]==before
+
+
 def test_wall_redesign_preserves_existing_dining_reservation_in_preview_and_apply(kitchen):
     c,svc,pid,zid=kitchen
     url=f"/api/projects/{pid}/assembly"

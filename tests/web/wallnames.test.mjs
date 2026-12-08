@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { wallNames, wallTitle, roomNames, isMainWall } from "../../apps/web/js/wallnames.js";
+import { wallNames, wallTitle, wallSpan, roomNames, isMainWall } from "../../apps/web/js/wallnames.js";
 
 const wall = (id, s, e, t = 0.1) => ({ wall_id: id, start: s, end: e, thickness_m: t, scanned: { length_m: Math.hypot(e[0] - s[0], e[1] - s[1]) } });
 // 왼쪽 거실(0~4), 오른쪽 침실(4~7). 화면 y는 아래로
@@ -78,4 +78,10 @@ test("지예 집: 벽마다 서로 다른 이름이 있고 w1 같은 번호표�
 test("발코니 창 밖 턱처럼 바깥 선이 한 겹 더 있으면 그 안쪽 방 이름을 쓴다", () => {
   const ledged = { ...home, walls: [...home.walls, wall("ledge", [0, 3.35], [4, 3.35], 0.1), wall("capL", [0, 3], [0, 3.35]), wall("capR", [4, 3], [4, 3.35])] };
   assert.equal(wallNames(ledged).ledge.name, "거실 아래쪽 바깥벽");
+});
+
+test("어디부터 어디까지: 양 끝에서 만나는 벽 이름, 없으면 열린 끝", () => {
+  const n = wallNames(home);
+  assert.equal(wallSpan(n.top1), "거실 왼쪽 바깥벽부터 거실·침실 사이 벽까지");
+  assert.equal(wallSpan({ ends: [null, "거실 위쪽 바깥벽"] }), "열린 끝부터 거실 위쪽 바깥벽까지");
 });
