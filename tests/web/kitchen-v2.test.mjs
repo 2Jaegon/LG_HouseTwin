@@ -46,10 +46,16 @@ test('추천 순서·면적 근거를 표시하되 인원 미상일 때 인원�
   fs.planning_context=context(3,true);assert.match(flow.flowHtml(fs,helpers),/인원수 기반 추천/);assert.deepEqual(fs.skus,['KEEP']);
 });
 
-test('실제 후보의 아일랜드 형태·변형·치수를 서버값 그대로 보여 준다',()=>{
+test('실제 후보의 아일랜드 치수가 없으면 설계 목표라고 명시한다',()=>{
   const fs=flow.newFlow({skus:['KEEP']});flow.setScope(fs,'wall');flow.setWall(fs,'w1');flow.setWallRange(fs,[0,6000]);
   fs.plans={scope:'wall',candidates:[{id:'shape',layout_ko:'아일랜드',walls:[],apps:{fridges:[{sku:'KEEP'}]},notes:[],checks:[],replaces:[],unplaced:[],spec:{island_shape:'waterfall',island_variant:'compact',island_size_mm:[2800,1000]}}],partial:[],excluded:[],not_placed:[]};
-  const html=flow.flowHtml(fs,helpers);assert.match(html,/워터폴/);assert.match(html,/컴팩트/);assert.match(html,/2,800 × 1,000 mm/);
+  const html=flow.flowHtml(fs,helpers);assert.match(html,/워터폴/);assert.match(html,/컴팩트/);assert.match(html,/설계 목표 2,800 × 1,000 mm/);
+});
+
+test('후보 카드는 설계 목표보다 실제 생성한 아일랜드 형상과 치수를 우선 표시한다',()=>{
+  const fs=flow.newFlow({skus:['KEEP']});flow.setScope(fs,'wall');flow.setWall(fs,'w1');flow.setWallRange(fs,[0,6000]);
+  fs.plans={scope:'wall',candidates:[{id:'shape',layout_ko:'아일랜드',apps:{fridges:[{sku:'KEEP'}]},island:{shape:'waterfall',actual_size_mm:[2700,950]},spec:{island_shape:'rectangle',island_variant:'compact',island_size_mm:[2800,1000]}}],partial:[],excluded:[],not_placed:[]};
+  const html=flow.flowHtml(fs,helpers);assert.match(html,/워터폴/);assert.match(html,/컴팩트/);assert.match(html,/생성 치수 2,700 × 950 mm/);assert.doesNotMatch(html,/2,800 × 1,000 mm/);
 });
 
 test('집 면적 입력은 변경하지 않았으면 전송하지 않고 빈 값은 명시적인 삭제로 구분한다',async()=>{
