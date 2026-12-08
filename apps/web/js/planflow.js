@@ -22,7 +22,7 @@ const seatDefaults = people => people === '4인 이상' ? {dining_seats:4,dining
 /** 새 흐름 상태. 가전 목록(skus)은 범위·벽을 바꿔도 남는다 */
 export function newFlow(pre = {}) { // pre: 온보딩에서 고른 구매 예정 가전 {skus, cat}
   // walls: 주방 전체에서 직접 고른 벽 (null = 자동), clear: 치우고 계산할 스캔 가구, area: 다시 계산하는 동안에도 보여 줄 마지막 벽·가구 목록
-  return { scope: null, wall_id: null, skus: [...(pre.skus || [])], cat: pre.cat || "refrigerator", q: "", plans: null, busy: false, error: null, previewId: null, requestSeq: 0,
+  return { scope: null, wall_id: null, skus: [...(pre.skus || [])], externalAppliances:pre.externalAppliances===true, cat: pre.cat || "refrigerator", q: "", plans: null, busy: false, error: null, previewId: null, requestSeq: 0,
     walls: null, clear: [], area: null, zones: undefined, zone: undefined, ka: null, status: null,
     wall_range_mm: null, wallOptions: [], site: undefined, siteDirty: false, siteSaving: false,
     island_functions: ["storage", "sink", "cooktop", "mixed"], island_seating: 0,
@@ -32,6 +32,12 @@ export function newFlow(pre = {}) { // pre: 온보딩에서 고른 구매 예정
 
 export const invalidateFlow = (fs) => { fs.plans = null; fs.previewId = null; fs.error = null; fs.busy = false; fs.status = null; fs.requestSeq = (fs.requestSeq || 0) + 1; };
 const reset = invalidateFlow;
+/** 이전 화면에서 확정한 모델/수량만 교체한다. 설계 영역·조건과 취향은 보존한다. */
+export function replaceAppliances(fs, skus) {
+  if(!Array.isArray(skus)||!skus.length||skus.length>12||skus.some(s=>typeof s!=='string'||!s.trim()||s.length>40))return false;
+  if(JSON.stringify(fs.skus)===JSON.stringify(skus))return false;
+  fs.skus=[...skus];reset(fs);return true;
+}
 /** 범위·벽을 바꾸면 배치안만 지운다 (고른 가전은 그대로) */
 export function setScope(fs, scope) {
   if (fs.scope === scope) return false;
@@ -235,18 +241,20 @@ function cardHtml(c, fs, h, partial) {
 
 /** 흐름 전체 HTML. h: {nameOf(sku), wallNo(wall_id), products(cat) → [{sku,name,color}], product(sku)} */
 export function flowHtml(fs, h) {
+  const applianceSummary=fs.externalAppliances?`<section class="pfl-step" data-panel-section="appliances"><h4>선택한 가전 ${fs.skus.length}개</h4>${fs.skus.length?`<ul class="pfl-picked">${[...new Set(fs.skus)].map(s=>`<li><span>${esc(h.product(s)?.name||h.nameOf(s))}<small>${esc(s)} · ${fs.skus.filter(x=>x===s).length}대</small></span></li>`).join('')}</ul><p class="hint-sm">이 모델과 수량으로 배치와 맞춤가구를 설계해요.</p>`:'<p class="hint-sm">이전 화면에서 가전을 먼저 골라 주세요.</p>'}<button class="ghost small" data-pf-change-appliances>${fs.skus.length?'가전 변경':'가전 먼저 선택'}</button></section>`:'';
+  if(fs.externalAppliances&&!fs.skus.length)return `<div class="pfl">${applianceSummary}</div>`;
   const scope = `<section class="pfl-step" data-panel-section="scope"><h4>1. 어디까지 설계할까요?</h4><div class="pfl-scopes">${SCOPES.map(([v,t,d]) => `<button class="pfl-scope${fs.scope === v ? " on" : ""}" data-pf-scope="${v}" aria-pressed="${fs.scope === v}"><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
   const manual = `<p class="pfl-manual"><button class="link" data-pf-manual>배치안 없이 벽 하나를 직접 고칠래요</button></p>`;
-  if (!fs.scope) return `<div class="pfl">${scope}${manual}</div>`;
+  if (!fs.scope) return `<div class="pfl">${applianceSummary}${scope}${manual}</div>`;
   const room = h.room?.();
   const selection = fs.scope === "kitchen" ? `<section class="pfl-step" data-panel-section="location"><h4>2. 주방 영역 선택·편집</h4>${fs.zoneError ? `<p class="pfl-err" role="alert">주방 영역을 읽지 못했어요: ${esc(fs.zoneError)}</p><button class="ghost small" data-ka-retry>다시 읽기</button>` : fs.zones === undefined ? '<p class="hint-sm">주방 영역을 읽는 중…</p>' : zonePickerHtml(fs.zones, fs.zone, fs.busy)}${fs.ka && room ? editorHtml(fs.ka, room) : fs.zones !== undefined && !fs.zoneError ? zoneSummaryHtml(fs.zone, fs.busy, room) : ""}</section>`
     : `<section class="pfl-step" data-panel-section="location"><h4>2. 벽과 사용할 구간 선택</h4>${fs.wall_id ? `<p>벽 ${h.wallNo(fs.wall_id)} · ${fs.wallRangeLoading ? "사용할 수 있는 구간을 확인하는 중…" : "정면도 왼쪽 끝을 기준으로 구간을 정해 주세요"}</p>${fs.wallRangeError ? `<p class="pfl-err">${esc(fs.wallRangeError)}</p><button class="ghost small" data-pf-range-retry>다시 확인</button>` : ""}${fs.wallOptions.filter(w=>w.wall_id===fs.wall_id).map(w=>`<p class="hint-sm">벽 전체 ${Math.round(w.length_mm).toLocaleString("ko-KR")} mm${w.ranges_mm?.length ? ` · 사용 가능한 구간 ${w.ranges_mm.map(r=>r.map(n=>Math.round(n).toLocaleString("ko-KR")).join("–")).join(", ")} mm` : ""}</p>`).join("")}<div class="ka-dims">${[[0,"시작"],[1,"끝"]].map(([i,t])=>`<label><span>${t}</span><input type="number" min="0" step="10" data-pf-range="${i}" value="${fs.wall_range_mm?.[i] ?? ""}" aria-label="벽 구간 ${t}"><small>mm</small></label>`).join("")}</div><p class="hint-sm">선택한 모든 가전을 이 구간에 넣어요. 부족하면 필요한 공간과 이유를 알려 드려요.</p>` : '<p>3D에서 꾸밀 벽을 눌러 주세요. 벽을 고르는 동안 장은 바뀌지 않아요.</p>'}</section>`;
-  if (!locationReady(fs) || fs.ka) return `<div class="pfl">${scope}${selection}${manual}</div>`;
+  if (!locationReady(fs) || fs.ka) return `<div class="pfl">${applianceSummary}${scope}${selection}${manual}</div>`;
   const list = rankedProducts(h.products(fs.cat),fs).filter(p=>!fs.q || `${p.name} ${p.sku}`.toLowerCase().includes(fs.q.toLowerCase()));
   const placed = h.placed?.() || [];
   const existing = placed.length && fs.scope === "wall" ? `<details class="pfl-catalog"><summary>이미 놓은 냉장고로 장 만들기</summary><ul class="pfl-list" data-panel-scroll="existing-appliances">${placed.map(p=>`<li><span><b>${esc(p.name)}</b><small>${esc(p.sku)} · 벽 ${p.wallNo} · 벽 기준 중심 ${Math.round(p.s).toLocaleString("ko-KR")} mm</small></span><button class="ghost small" data-pf-existing="${esc(p.id)}">이 제품으로 설계</button></li>`).join("")}</ul></details>` : "";
   const selected = [...new Set(fs.skus)];
-  const apps = `<section class="pfl-step" data-panel-section="appliances"><h4>4. 놓을 가전과 수량 선택</h4><p class="hint-sm">선택한 모델과 수량을 유지해 배치해요. 제품 크기는 줄이지 않아요.</p>${recommendationsHtml(fs)}<div class="re-chips" role="tablist">${APP_CATS.map(([c,t])=>`<button class="re-chip${fs.cat === c ? " on" : ""}" data-pf-cat="${c}" role="tab" aria-selected="${fs.cat === c}">${t}</button>`).join("")}</div>
+  const apps = fs.externalAppliances?'':`<section class="pfl-step" data-panel-section="appliances"><h4>4. 놓을 가전과 수량 선택</h4><p class="hint-sm">선택한 모델과 수량을 유지해 배치해요. 제품 크기는 줄이지 않아요.</p>${recommendationsHtml(fs)}<div class="re-chips" role="tablist">${APP_CATS.map(([c,t])=>`<button class="re-chip${fs.cat === c ? " on" : ""}" data-pf-cat="${c}" role="tab" aria-selected="${fs.cat === c}">${t}</button>`).join("")}</div>
     <input type="search" class="pfl-q" id="pfQ" placeholder="모델명·모델 번호 검색" value="${esc(fs.q)}" aria-label="가전 모델 검색">
     <ul class="pfl-list" data-panel-scroll="model-picker">${list.slice(0,30).map(p=>`<li><span>${esc(p.name)}${(fs.recommendations || []).some(r=>r.sku===p.sku)?`<span class="kit-tag check">${esc(recommendationBadge(fs))}</span>`:""}<small>${esc(p.sku)}${p.color ? ` · ${esc(p.color)}` : ""}</small>${(fs.recommendations || []).find(r=>r.sku===p.sku)?.reasons?.length?`<small>${esc(fs.recommendations.find(r=>r.sku===p.sku).reasons.map(r=>typeof r==="string"?r:r.label||r.reason||"").join(" · "))}</small>`:""}</span><button class="primary small" data-pf-add="${esc(p.sku)}"${fs.skus.length >= 12 ? " disabled" : ""}>+ 1대 넣기</button></li>`).join("") || '<li class="pfl-empty">맞는 모델이 없어요</li>'}</ul>
     <div class="pfl-picked"><b>선택한 가전 ${fs.skus.length}개</b>${selected.length ? `<ul>${selected.map(s=>`<li><span>${esc(h.product(s)?.name || s)}<small>${esc(s)} · ${fs.skus.filter(x=>x===s).length}대</small></span><button class="ghost small" data-pf-drop="${esc(s)}" aria-label="${esc(s)} 한 대 빼기">− 1대</button><button class="ghost small" data-pf-add="${esc(s)}"${fs.skus.length >= 12 ? " disabled" : ""}>+ 1대</button></li>`).join("")}</ul>` : '<p class="hint-sm">설계에 넣을 가전을 골라 주세요.</p>'}</div>${existing}</section>`;
@@ -259,7 +267,7 @@ export function flowHtml(fs, h) {
   const furniture=`<details class="pfl-site"><summary>유리 키큰장·후드 외형</summary><label class="pfl-island"><input type="checkbox" data-pf-display-tall${fs.display_tall==='prefer'?' checked':''}>여유가 있으면 프레임 유리 키큰장 검토</label><label class="pfl-site-question"><span>벽면 후드 외형</span><select data-pf-hood-style><option value="hidden"${fs.hood_style==='hidden'?' selected':''}>가구에 숨긴 후드</option><option value="chimney"${fs.hood_style==='chimney'?' selected':''}>노출 침니 후드</option></select></label><p class="hint-sm">외형 선호와 설치 확인은 별개예요. 호환 후드·전원·배기·장착 조건은 그대로 검사하고, 자리가 없는 가구는 생략 이유를 알려 드려요.</p></details>`;
   const context = `<section class="pfl-step" data-panel-section="site"><h4>3. 기존 가구·설비 확인</h4><p class="hint-sm">기존 가구는 유지해요. 아래에서 치우기로 고른 가구만 배치안 적용 시 숨겨요.</p>${fs.contextError ? `<p class="pfl-err">${esc(fs.contextError)}</p><button class="ghost small" data-pf-context-retry>기존 가구 다시 읽기</button>` : fs.contextLoading ? '<p class="hint-sm">영역의 벽과 기존 가구를 확인하는 중…</p>' : ""}${fs.scope === "kitchen" ? areaHtml(fs,h) : ""}${siteHtml(fs)}${furniture}${island}</section>`;
   const run = `<section class="pfl-step" data-panel-section="results"><h4>5. 배치안 비교 → 미리보기 → 적용</h4><button class="primary" data-pf-run${!planReady(fs) || fs.busy ? " disabled" : ""}>${fs.busy ? "만드는 중…" : runLabel(fs.scope)}</button>${!fs.skus.length ? '<p class="hint-sm">가전을 선택하면 배치안을 만들 수 있어요.</p>' : ""}${fs.status ? statusHtml(fs.status,h) : ""}${plansHtml(fs,h)}</section>`;
-  return `<div class="pfl">${scope}${selection}${context}${apps}<div data-panel-section="reference">${referenceGalleryHtml(fs)}</div>${run}${manual}</div>`;
+  return `<div class="pfl">${applianceSummary}${scope}${selection}${context}${apps}<div data-panel-section="reference">${referenceGalleryHtml(fs)}</div>${run}${manual}</div>`;
 }
 
 /** 주방 전체: 쓸 벽 칩 + 벽 앞 스캔 가구 유지/치우기. 배치안을 한 번 계산한 뒤부터 보인다 */
