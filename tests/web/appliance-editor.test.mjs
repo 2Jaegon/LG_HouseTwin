@@ -194,3 +194,8 @@ test('automatic host assignment consumes only the confirmed duplicate quantity',
   await x.mount.fire('#rePlace');await previewTick();await x.mount.fire('#reAddBtn');await x.mount.fire('[data-add="bay_fridge"]');await previewTick();
   assert.equal(x.requests.filter(r=>r.path.endsWith('/runs/preview')).at(-1).body.rows.base.at(-1).app,undefined);x.editor.cancel();
 });
+test('wall picking is suspended while the external selector owns the interaction',async()=>{
+  const x=setup();await location(x);const before=x.editor.planningRequest();
+  const token=x.editor.beginApplianceChange();x.editor.pickWall('w2');
+  x.editor.finishApplianceChange(token);assert.deepEqual(x.editor.planningRequest(),before);x.editor.cancel();
+});
