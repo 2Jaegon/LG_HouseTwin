@@ -80,6 +80,18 @@ def test_height_change_replaces_storage_modules_and_does_not_change_appliance_bo
     assert cab == initial
 
 
+def test_narrow_finish_is_not_faked_as_a_tall_scribe_and_chimney_stays_hollow():
+    narrow = normalize({"kind":"wall","outer_mm":{"w":180,"h":700,"d":350}})
+    out = plan_finish(narrow,CEILING)
+    assert out["mode"] == "unavailable" and out["parts"] == []
+    assert any(c["code"]=="ceiling_storage_clearance" for c in out["checks"])
+    cab = normalize(preset_cfg("hood_chimney"))
+    out = plan_finish(cab,CEILING)
+    assert out["mode"] == "chimney" and not out["modules"]
+    assert out["parts"] and all(p["role"]=="handle" for p in out["parts"])
+    assert all(not overlap(p["box"],v) for p in out["parts"] for v in out["design_voids_mm"])
+
+
 def test_optional_display_and_hood_fields_do_not_change_legacy_profiles():
     for profile in COMPOSITION_PROFILES.values():
         assert normalize_composition(profile) == profile
@@ -151,3 +163,15 @@ def test_new_details_match_web_real_parts_and_export_geometry(tmp_path, preset):
     if preset == "display_tall":
         assert all(b["color"] == "#1F1F1F" for b in boxes if b["part"] == "frame")
         assert all(b["material"].get("emissive") for b in boxes if b["part"] == "light")
+
+
+@pytest.mark.parametrize("preset", ["bay_hood", "hood_chimney"])
+def test_official_hood_void_is_not_closed_by_filter_or_cover(preset):
+    cab = normalize(preset_cfg(preset))
+    d,h = (cab["outer_mm"][a] for a in "dh")
+    cab["installation_voids_mm"] = [[-110,0,-d/2,110,h,-d/2+220]]
+    parts = cabinet_layout(cab)["parts"]
+    assert all(not overlap(p["box"],v) for p in parts for v in cab["installation_voids_mm"])
+    script = 'import {layout} from '+json.dumps((ROOT/"apps/web/js/cabinet.js").as_uri())+';console.log(JSON.stringify(layout(JSON.parse(process.argv[1]))))'
+    web = json.loads(subprocess.run(["node", "--input-type=module", "-e", script, json.dumps(cab)],capture_output=True,text=True,check=True).stdout)
+    assert cabinet_layout(cab) == web
