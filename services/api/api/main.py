@@ -2218,6 +2218,7 @@ class LightPoseIn(BaseModel):
     spacing_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
     row_rad: Optional[FiniteFloat] = None
     follow: Optional[bool] = Field(None, strict=True)
+    on: Optional[bool] = Field(None, strict=True)
     site_checks: Optional[LightSiteChecksIn] = None
     dry_run: bool = Field(True, strict=True)
 
@@ -2227,7 +2228,6 @@ class LightPlaceIn(LightPoseIn):
 
 
 class LightPatchIn(LightPoseIn):
-    on: Optional[bool] = Field(None, strict=True)
     snap_table: Optional[bool] = Field(None, strict=True)
 
 

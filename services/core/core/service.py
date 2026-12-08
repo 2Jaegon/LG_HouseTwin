@@ -124,6 +124,9 @@ class Catalog:
                 p.listed = p.demo_only or m is not None
                 if m:
                     p.lineup_family, p.lineup_note = m.get("family_id"), m.get("note")
+        for p in self.products:
+            if not p.purchase_eligible:
+                p.listed = False
 
     def get(self, sku: str) -> Product:
         for p in self.products:
@@ -514,7 +517,6 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         p["technician_url"] = f"{config.public_base_url()}/#/t/{pid}"
         self._fix_cooktop_height(p)
         self._model_review_placements(p)
-        self._sync_lights(p)
         return p
 
     @staticmethod
@@ -530,6 +532,7 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
     def _save_project(self, p: dict) -> dict:
         p = {k: v for k, v in p.items() if k not in ("customer_url", "technician_url")}
         self._model_review_placements(p)
+        self._sync_lights(p)
         rt = (p.get("scene_state") or {}).get("router")
         if rt and p.get("scan"):  # 책상을 치우거나 옮기면 그 위 공유기도 같이 내려온다
             rt["height_m"] = self._surface_top(p, tuple(rt["center_xz"]))
