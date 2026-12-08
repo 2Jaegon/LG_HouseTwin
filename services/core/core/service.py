@@ -57,6 +57,7 @@ from .service_groups import GroupMixin
 from .service_home import HomeMixin, new_home
 from .service_kitchen import KitchenMixin
 from .service_life import LifeMixin
+from .service_laundry import LaundryMixin
 from .service_photoreal import PhotorealMixin
 from .service_runs import RunMixin
 from .service_walls import WallMixin
@@ -173,7 +174,7 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
+class Service(LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
@@ -1649,11 +1650,12 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         elif prod.sku in self.CABINETS:
             others = [x for x in others if not self._inset(x.get("sku"))]
         host = surface_under(pose.center_xz, self._tops(room, p, prod, exclude)) if can_sit(prod) else None
+        host = self._laundry_host(p,exclude) or host
         visual, shift = model_review_product(prod)
         checked_pose = Pose((pose.center_xz[0]+math.cos(pose.yaw_rad)*shift, pose.center_xz[1]+math.sin(pose.yaw_rad)*shift), pose.yaw_rad, pose.wall_id) if shift else pose
         result = check_pose(room, visual, checked_pose, self.fit_cfg, others=others, hidden=self._blocked_off(p), host=host, base_m=base_m,
                             window_walls=window_walls)
-        return self._model_pose_result(prod, result, shift)
+        return self._laundry_cap(p,exclude,self._model_pose_result(prod, result, shift))
 
     @staticmethod
     def _model_note(review: dict) -> str:
@@ -1849,10 +1851,11 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         self._runs_sync(room, p)  # 벽면 세트: 고치거나 지운 장이 있으면 남은 장을 다시 늘어놓는다
         self._cabinets_sync(p, room)  # 맞춤장 안 가전은 장 자리로 먼저 옮긴다
         self._slot_covers(room, p)
+        self._laundry_sync(p)
         # 먼저 높이부터: 받치던 가구가 빠졌으면 바닥으로 내려온 것으로 보고 서로 판정한다
         # 바닥에 있다가 방금 책상 위로 올라간 것도 여기서 높이를 적어야, 받친 책상이 "겹침"으로 잘못 나오지 않는다
         for x in p["scene_state"]["placements"]:
-            if x.get("zone_id") or x.get("hung") or x.get("float"):
+            if x.get("zone_id") or x.get("hung") or x.get("float") or x.get("stack_on"):
                 continue
             if x.get("on"):
                 host = surface_under(tuple(x["center_xz"]), self._surfaces(room, p, x["placement_id"], counters=self._inset(x["sku"])))
@@ -2022,6 +2025,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         """복사: 같은 것(크기·색 그대로)을 옆 빈자리에 하나 더 놓는다."""
         room, p = self.get_room(pid), self.get_project(pid)
         x = self._find_placement(p, placement_id)
+        if x.get("stack_on") or self._laundry_linked(p,placement_id):
+            raise Invalid("적층 제품은 단품 복사로 연결을 중복할 수 없어요")
         size = x.get("size_m") if is_decor(x["sku"]) else None
         prod = self._item(x["sku"], size)
         cx, cz = x["center_xz"]
@@ -2201,6 +2206,14 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         carry: 빌트인 정수기와 그 하부장은 한쪽을 옮기면 다른 쪽도 같이 간다. 둘 다 같이 옮기는 그룹 이동은 False."""
         room, p = self.get_room(pid), self.get_project(pid)
         x = self._find_placement(p, placement_id)
+        if x.get("stack_on") or self._laundry_linked(p,placement_id):
+            if ((sku is not None and sku!=x["sku"]) or (size_m is not None and list(size_m)!=x.get("size_m"))
+                    or (base_m is not None and abs(base_m-(x.get("base_m") or 0))>1e-6)):
+                raise Invalid("적층 모델·치수·높이는 단품 변경할 수 없어요. 위 건조기를 먼저 빼 주세요")
+            if x.get("stack_on") and (center_xz is not None or yaw_rad is not None):
+                placement_id=x["stack_on"]
+                x=self._find_placement(p,placement_id)
+                base_m,size_m=None,None
         changes, blocked = None, None
         if center_xz is not None and x.get("in_cab"):
             x.pop("in_cab")  # 장에 넣은 가전을 따로 끌어 옮기면 장에서 빼낸다
@@ -2321,6 +2334,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     def delete_placement(self, pid: str, placement_id: str) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
         self._find_placement(p, placement_id)
+        if self._laundry_linked(p,placement_id):
+            raise Invalid("적층 건조기를 먼저 분리하거나 빼 주세요")
         # 빌트인 정수기와 같이 놓은 하부장, 맞춤장과 같이 만든 가전도 같이 뺀다. 원래 놓여 있던 가전을 장에 연결만 했으면 남긴다
         for y in p["scene_state"]["placements"]:
             if y.get("in_cab") == placement_id and not y.get("cab_made", True):
