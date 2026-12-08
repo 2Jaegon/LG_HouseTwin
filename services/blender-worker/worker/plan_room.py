@@ -15,6 +15,7 @@ from pydantic.json_schema import SkipJsonSchema
 
 from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims, Wall
 
+from worker.clear_walls import clip_box
 from worker.plan_dims import DimChain, fit_axis, plan_knots
 from worker.joints import rejoin, split_at_joints
 from worker.plan_fixtures import bath_fixtures, yaw_with_back
@@ -38,7 +39,7 @@ SLIDING = {"height_m": 2.1, "sill_m": 0.0}  # 베란다로 나가는 큰 유리�
 BALCONY = {"height_m": 2.1, "sill_m": 0.1}  # 발코니 바깥 통창: 바닥 0.1 m 위부터 2.2 m까지 (지예 결정 2026-12-04)
 CLOSET_FRONT = {"height_m": 2.2, "sill_m": 0.0}  # 붙박이장 문 자리: 트인 자리(창틀 없음)
 CLOSET_H_M = 2.2
-COUNTER_H_M = 0.9          # 상판에 이어진 아일랜드 막대는 허리 높이 (지예, 2026-12-04)
+COUNTER_H_M = 0.9          # 주방 상판 높이 (하부장 줄)
 CLOSET_NAME = "붙박이장"
 # 스캔 벽을 도면 치수로 맞출 때: 아이폰 LiDAR 오차(1~3 cm)보다 넉넉하되 다른 벽과 헷갈리지 않을 만큼만
 MATCH_M, MATCH_RATIO = 0.08, 0.02
@@ -55,7 +56,7 @@ class PlanWall(BaseModel):
     x2: float
     y2: float
     exterior: bool = True
-    counter: SkipJsonSchema[bool] = False  # 주방 상판에 이어진 아일랜드 막대 (그림에서 코드가 찾는다). 허리 높이로 세운다
+    counter: SkipJsonSchema[bool] = False  # 쓰지 않는다. 전에 읽어 둔 도면에 남아 있는 값 (상판에 이어진 막대를 0.9 m로 세우던 표시)
 
 
 class PlanOpening(BaseModel):
@@ -225,7 +226,7 @@ def room_from_plan(plan: PlanRead) -> Room:
         ids[i] = f"w{n}"
         out.append(Wall(wall_id=f"w{n}", start=start, end=end, thickness_m=EXTERIOR_M if w.exterior else INTERIOR_M,
                         scanned=ScannedDims(length_m=round(math.dist(start, end), 3),
-                                            height_m=COUNTER_H_M if w.counter else WALL_HEIGHT_M)))
+                                            height_m=WALL_HEIGHT_M)))  # 벽으로 그린 것은 모두 천장까지 (난간·턱은 balcony_edges)
 
     openings, count = [], {"door": 0, "window": 0}
     leaves: dict[str, int] = {}  # 붙박이장 문 자리 → 짝 수
@@ -284,7 +285,8 @@ def room_from_plan(plan: PlanRead) -> Room:
     # 붙박이장 수납장은 문 두 짝마다 한 칸 (수납장 모델이 문 두 짝이라 한 덩이면 3.4 m에 문 두 짝이 된다)
     room = _closet_units(room, leaves)
     # 주방: 도면에 그린 상판은 하부장 줄로, 그 안 가스레인지·개수대는 쿡탑·싱크대로
-    room = room.model_copy(update={"objects": room.objects + _kitchen(boxes["counter"], boxes["stove"], boxes["sink"], room.walls)})
+    counters = [clip_box(b, room.walls) for b in boxes["counter"]]  # 하부장 줄은 벽 면에서 벽 면까지 (그림 띠에는 벽 두께가 섞여 있다)
+    room = room.model_copy(update={"objects": room.objects + _kitchen(counters, boxes["stove"], boxes["sink"], room.walls)})
     # 욕실 설비: 도면 기호가 있으면 그 자리에, 없으면 기본 설비 (변기·세면대, 넉넉하면 욕조)
     return bath_fixtures(room, [(k, *b) for k in ("bathtub", "bowl") for b in boxes[k]])
 

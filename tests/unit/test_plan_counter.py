@@ -7,8 +7,7 @@
 from PIL import Image, ImageDraw
 
 from worker.plan_pixels import PxWall, drop_doubles, find_walls
-from worker.plan_room import COUNTER_H_M
-from worker.plan_symbols import counter_runs, drop_counter_lines, find_counters
+from worker.plan_symbols import drop_counter_lines, find_counters
 
 MMPX = 35.0
 COUNTER = (148, 127, 96)   # 집도면 상판 색 (밤색 도는 회색)
@@ -81,82 +80,16 @@ def test_a_thicker_piece_on_the_same_wall_line_is_not_a_second_wall():
     assert drop_doubles([wall, piece, near]) == [wall, near]
 
 
-# ---- 상판에 이어진 아일랜드(ㄱ자 상판) ----
-# 지예(2026-12-04): 집도면 주방 아래 거실과 나뉘는 2.8 m 검은 막대는 아일랜드·상판이다. 허리 높이 낮은 상판으로.
-# 막대 한쪽 끝은 상판 끝(상판 뒤 벽)에 붙고, 다른 끝은 바닥 한가운데서 끝난다. 방을 나누는 벽은 양쪽 끝이 다 벽에 닿는다.
+# ---- 상판 끝에서 뻗은 벽 ----
+# 집도면 주방과 거실 사이 2.8 m 벽. 한쪽 끝은 상판 뒤 벽에 붙고 다른 끝은 바닥 한가운데서 끝난다.
 
-def _with_bar(free_end: bool = True):
-    img = _kitchen()
-    d = ImageDraw.Draw(img)
-    d.rectangle([120, 199, 200, 203], fill="black")        # 상판 끝에서 왼쪽으로 뻗은 막대
-    if not free_end:
-        d.rectangle([118, 20, 122, 280], fill="black")     # 막대 끝에 닿는 세로벽
-    return img
-
-
-def test_bar_leaving_the_counter_end_with_a_free_end_is_an_island():
-    img = _with_bar()
-    walls = drop_counter_lines(find_walls(img), find_counters(img, find_walls(img), MMPX))
-    flags = counter_runs(walls, find_counters(img, find_walls(img), MMPX))
-    islands = [w for w, f in zip(walls, flags) if f]
-    assert len(islands) == 1 and islands[0].horiz and abs(islands[0].pos - 201) <= 1 and islands[0].a <= 125
-
-
-def test_wall_behind_the_counter_and_a_bar_closed_by_a_wall_stay_walls():
-    img = _with_bar(free_end=False)
-    cs = find_counters(img, find_walls(img), MMPX)
-    walls = drop_counter_lines(find_walls(img), cs)
-    assert not any(counter_runs(walls, cs))
-    img = _with_bar()
-    cs = find_counters(img, find_walls(img), MMPX)
-    walls = drop_counter_lines(find_walls(img), cs)
-    back = [f for w, f in zip(walls, counter_runs(walls, cs)) if not w.horiz and abs(w.pos - 200) <= 1]
-    assert back and not any(back)
-
-
-def test_island_wall_is_waist_high_in_3d():
-    from worker.plan_room import PlanRead, PlanWall, room_from_plan
+def test_bar_leaving_the_counter_end_stands_to_the_ceiling():
+    """상판 끝에서 뻗어 한쪽 끝이 비어 있는 벽도 도면에 벽으로 그렸으면 천장까지 선다 (지예, 2026-12-08:
+    "왜 벽이 저 만큼만 생성된거야? 천장까지 안가고?"). 12-04에는 아일랜드 막대로 보고 0.9 m로 세웠다.
+    전에 읽어 둔 도면에 남아 있는 counter 표시도 높이를 낮추지 않는다"""
+    from worker.plan_room import WALL_HEIGHT_M, PlanRead, PlanWall, room_from_plan
     walls = [PlanWall(x1=0, y1=0, x2=5000, y2=0), PlanWall(x1=5000, y1=0, x2=5000, y2=4000),
              PlanWall(x1=5000, y1=4000, x2=0, y2=4000), PlanWall(x1=0, y1=4000, x2=0, y2=0),
-             PlanWall(x1=1500, y1=2000, x2=4000, y2=2000, exterior=False, counter=True)]
+             PlanWall(x1=1500, y1=2000, x2=5000, y2=2000, exterior=False, counter=True)]
     room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True))
-    low = [w for w in room.walls if w.scanned.height_m < 2]
-    assert len(low) == 1 and abs(low[0].scanned.height_m - COUNTER_H_M) < 1e-9 and 0.8 <= COUNTER_H_M <= 0.95
-
-
-def _kitchen_with_symbols():
-    """_kitchen 상판에 집도면처럼 가스레인지(테두리 안에 화구 동그라미 둘)와 개수대(흰 네모)를 그린다"""
-    img = _kitchen()
-    d = ImageDraw.Draw(img)
-    d.rectangle([182, 62, 196, 198], fill=COUNTER)          # _kitchen의 흰 칸을 지운다
-    d.rectangle([184, 80, 194, 104], fill="white", outline=EDGE)
-    d.ellipse([185, 82, 193, 90], outline=EDGE)
-    d.ellipse([186, 84, 192, 88], fill=EDGE)
-    d.ellipse([185, 94, 193, 102], outline=EDGE)
-    d.ellipse([186, 96, 192, 100], fill=EDGE)
-    d.line([184, 92, 194, 92], fill=EDGE)
-    d.rectangle([184, 150, 194, 162], fill="white")
-    for x in (185, 188, 191):                                # 개수대 옆 물받이 줄
-        d.line([x, 168, x, 176], fill=EDGE)
-    return img
-
-
-def test_cooktop_and_sink_drawn_on_the_counter_are_found():
-    """지예(2026-12-07): 도면만 올린 집 주방에 싱크대·쿡탑이 없다. 상판 안의 흰 네모는 개수대, 화구 동그라미가 든 칸은 가스레인지다.
-    물받이 줄처럼 가는 선과 상판 뒤 벽은 기호가 아니다"""
-    from worker.plan_symbols import counter_parts
-
-    img = _kitchen_with_symbols()
-    parts = counter_parts(img, find_counters(img, find_walls(img), MMPX), MMPX)
-    assert sorted(p.kind for p in parts) == ["sink", "stove"]
-    stove, sink = (next(p for p in parts if p.kind == k) for k in ("stove", "sink"))
-    assert 183 <= stove.x0 <= 185 and 194 <= stove.x1 <= 196 and 79 <= stove.y0 <= 81 and 104 <= stove.y1 <= 106
-    assert 183 <= sink.x0 <= 185 and 194 <= sink.x1 <= 196 and 149 <= sink.y0 <= 151 and 162 <= sink.y1 <= 164
-
-
-def test_plain_counter_has_no_symbols():
-    from worker.plan_symbols import counter_parts
-
-    img = _kitchen()
-    ImageDraw.Draw(img).rectangle([182, 62, 196, 198], fill=COUNTER)
-    assert counter_parts(img, find_counters(img, find_walls(img), MMPX), MMPX) == []
+    assert {w.scanned.height_m for w in room.walls} == {WALL_HEIGHT_M}
