@@ -15,7 +15,7 @@ export function mountAppliancePicker(mount,ctx,start={}) {
   const categories=ctx.categories?.length?ctx.categories:APP_CATS;
   const st={skus:[...(start.skus||[])],cat:categories.some(([id])=>id===start.cat)?start.cat:categories[0][0],q:'',busy:false,error:null,
     recommendations:[],planning_context:null,recommendationsLoading:false,recommendationError:null};
-  const memory={};let disposed=false,revision=0,listeners=[];
+  const memory={},quantityDrafts=new Map();let disposed=false,revision=0,listeners=[];
   const count=sku=>st.skus.filter(s=>s===sku).length;
   const catalog=()=>{const rows=ctx.products();return Array.isArray(rows)?[...new Map(rows.filter(p=>p?.sku).map(p=>[p.sku,p])).values()]:[];};
   const getSelection=()=>({skus:[...st.skus],cat:st.cat});
@@ -39,11 +39,19 @@ export function mountAppliancePicker(mount,ctx,start={}) {
     if(next>old&&invalid(product)){st.error=invalid(product);return false;}
     if(next>old)st.skus.push(...Array(next-old).fill(sku));
     else {let remove=old-next;for(let i=st.skus.length-1;i>=0&&remove>0;i--)if(st.skus[i]===sku){st.skus.splice(i,1);remove--;}}
-    st.error=null;return true;
+    quantityDrafts.delete(sku);st.error=null;return true;
+  };
+  const canConfirm=()=>{
+    const bySku=new Map(catalog().map(p=>[p.sku,p]));
+    return !st.busy&&st.skus.length>0&&st.skus.length<=12&&!quantityDrafts.size&&!st.skus.some(s=>invalid(bySku.get(s)));
+  };
+  const typedQuantity=el=>{
+    const raw=el.value;quantityDrafts.set(el.dataset.apQty,raw);
+    changeQuantity(el.dataset.apQty,raw.trim()===''?NaN:Number(raw));
+    const button=mount.querySelector('[data-ap-confirm]');if(button)button.disabled=!canConfirm();
   };
   const confirm=async()=>{
-    const bySku=new Map(catalog().map(p=>[p.sku,p]));
-    if(!st.skus.length||st.skus.length>12||st.skus.some(s=>invalid(bySku.get(s))))return;
+    if(!canConfirm())return;
     st.busy=true;st.error=null;render();
     try {
       const result=await ctx.onConfirm([...st.skus]);
@@ -73,13 +81,15 @@ export function mountAppliancePicker(mount,ctx,start={}) {
         const problem=invalid(p),rec=st.recommendations.find(r=>r.sku===p.sku),dims=dimensions(p);
         return `<li><span><b>${esc(p.name||p.sku)}</b><small>${esc(p.sku)} · ${installLabel[p.install_type]||'설치 방식 확인 필요'}${p.sale_status==='SOLD_OUT'?' · 일시품절':''}</small>${hasDimensions(p)?`<small>폭 ${number(dims.w)} × 높이 ${number(dims.h)} × 깊이 ${number(dims.d)} mm</small>`:''}${rec?`<span class="kit-tag check">${esc(recommendationBadge(st))}</span>${rec.reasons?.length?`<small>${esc(rec.reasons.map(r=>typeof r==='string'?r:r?.label||r?.reason||'').join(' · '))}</small>`:''}`:''}${problem?`<small class="pfl-err">${esc(problem)}</small>`:''}</span><button type="button" class="primary small" data-ap-add="${esc(p.sku)}"${st.busy||!!problem||st.skus.length>=12?' disabled':''}>+ 1대 넣기</button></li>`;
       }).join('')||'<li>맞는 모델이 없어요</li>'}</ul>
-      <div class="pfl-picked" data-panel-section="picker-selected"><h3>선택한 가전 ${st.skus.length}대 / 최대 12대</h3>${selected.length?`<ul>${selected.map(sku=>{const p=bySku.get(sku),problem=invalid(p);return `<li><span><b>${esc(p?.name||ctx.nameOf?.(sku)||sku)}</b><small>${esc(sku)}${problem?` · ${esc(problem)}`:''}</small></span><button type="button" class="ghost small" data-ap-minus="${esc(sku)}" aria-label="${esc(sku)} 한 대 빼기"${st.busy?' disabled':''}>− 1대</button><label><span>수량</span><input type="number" min="0" max="12" step="1" data-ap-qty="${esc(sku)}" aria-label="${esc(sku)} 수량" value="${count(sku)}"${st.busy?' disabled':''}></label><button type="button" class="ghost small" data-ap-add="${esc(sku)}" aria-label="${esc(sku)} 한 대 더하기"${st.busy||!!problem||st.skus.length>=12?' disabled':''}>+ 1대</button></li>`;}).join('')}</ul>`:'<p>모델을 1대 이상 골라 주세요.</p>'}${invalidSelection?'<p class="pfl-err">확인할 모델이 남아 있어요. 해당 모델을 변경하거나 수량을 0으로 바꿔 주세요.</p>':''}</div>
-      ${st.error?`<p class="pfl-err" role="alert">${esc(st.error)}</p>`:''}<div class="re-acts"><button type="button" class="ghost" data-ap-cancel${st.busy?' disabled':''}>취소</button><button type="button" class="primary" data-ap-confirm${st.busy||!st.skus.length||st.skus.length>12||invalidSelection?' disabled':''}>${st.busy?'선택 확인 중…':'선택한 가전으로 맞춤가구 설계'}</button></div></section>`;
+      <div class="pfl-picked" data-panel-section="picker-selected"><h3>선택한 가전 ${st.skus.length}대 / 최대 12대</h3>${selected.length?`<ul>${selected.map(sku=>{const p=bySku.get(sku),problem=invalid(p);return `<li><span><b>${esc(p?.name||ctx.nameOf?.(sku)||sku)}</b><small>${esc(sku)}${problem?` · ${esc(problem)}`:''}</small></span><button type="button" class="ghost small" data-ap-minus="${esc(sku)}" aria-label="${esc(sku)} 한 대 빼기"${st.busy?' disabled':''}>− 1대</button><label><span>수량</span><input type="number" min="0" max="12" step="1" data-ap-qty="${esc(sku)}" aria-label="${esc(sku)} 수량" value="${esc(quantityDrafts.get(sku)??count(sku))}"${st.busy?' disabled':''}></label><button type="button" class="ghost small" data-ap-add="${esc(sku)}" aria-label="${esc(sku)} 한 대 더하기"${st.busy||!!problem||st.skus.length>=12?' disabled':''}>+ 1대</button></li>`;}).join('')}</ul>`:'<p>모델을 1대 이상 골라 주세요.</p>'}${invalidSelection?'<p class="pfl-err">확인할 모델이 남아 있어요. 해당 모델을 변경하거나 수량을 0으로 바꿔 주세요.</p>':''}</div>
+      ${st.error?`<p class="pfl-err" role="alert">${esc(st.error)}</p>`:''}<div class="re-acts"><button type="button" class="ghost" data-ap-cancel${st.busy?' disabled':''}>취소</button><button type="button" class="primary" data-ap-confirm${st.busy||!st.skus.length||st.skus.length>12||invalidSelection||quantityDrafts.size?' disabled':''}>${st.busy?'선택 확인 중…':'선택한 가전으로 맞춤가구 설계'}</button></div></section>`;
     wire('[data-ap-cat]','click',(_,el)=>{st.cat=el.dataset.apCat;render();});
     wire('[data-ap-q]','input',(_,el)=>{st.q=el.value;render();});
     wire('[data-ap-add]','click',(_,el)=>{changeQuantity(el.dataset.apAdd,count(el.dataset.apAdd)+1);render();});
     wire('[data-ap-minus]','click',(_,el)=>{changeQuantity(el.dataset.apMinus,count(el.dataset.apMinus)-1);render();});
-    wire('[data-ap-qty]','change',(_,el)=>{changeQuantity(el.dataset.apQty,el.value.trim()===''?NaN:Number(el.value));el.value=String(count(el.dataset.apQty));render();});
+    // input 때 유효 수량을 반영한다. 재렌더된 number input은 blur에서 change가 나지 않을 수 있다.
+    wire('[data-ap-qty]','input',(_,el)=>typedQuantity(el));
+    wire('[data-ap-qty]','change',(_,el)=>{typedQuantity(el);render();});
     wire('[data-ap-confirm]','click',confirm);wire('[data-ap-cancel]','click',cancel);wire('[data-ap-retry]','click',loadRecommendations);
     restorePanelState(mount,saved);
   }
