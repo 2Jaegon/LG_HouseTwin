@@ -26,7 +26,7 @@ class Mount {
       }return this.elements.get(m.index);
     }).filter(Boolean);
   }
-  fire(selector,type='click',value){const el=this.querySelector(selector);assert.ok(el,selector);assert.equal(el.disabled,false,selector+' enabled');return el.handlers[type]?.({target:value===undefined?el:{value},preventDefault(){}});}
+  fire(selector,type='click',value){const el=this.querySelector(selector);assert.ok(el,selector);assert.equal(el.disabled,false,selector+' enabled');if(value!==undefined)el.value=value;return el.handlers[type]?.({target:el,preventDefault(){}});}
 }
 const kinds={fridge:{label:'냉장고장',host:['refrigerator','kimchi_refrigerator'],band:'tall'},dishwasher:{host:['dishwasher'],band:'base'},sink:{band:'base'}};
 const presets={presets:[{id:'bay_fridge',kind:'fridge',label:'냉장고장',room:'kitchen',options:{}},{id:'bay_dishwasher',kind:'dishwasher',label:'식세기장',room:'kitchen',options:{}}],sources:{}};
@@ -39,7 +39,7 @@ function report(body){
   for(const tier of ['base','wall'])for(const [idx,m] of (body.rows?.[tier]||[]).entries()){
     const id=m.id||`${tier}${idx}`,kind=m.preset==='bay_dishwasher'?'dishwasher':'fridge';
     const cab={kind,preset:m.preset||'bay_fridge',outer_mm:{w:1000,h:2200,d:700,...m.outer_mm},parts:{},finish:{}};
-    const sku=m.app?.sku||(m.app?.id?'F':null);
+    const sku=m.app?.sku||(m.app?.id||m.id?'F':null);
     const app=sku?{id:id+'_app',sku,cab_made:true}:null;
     placements.push({placement_id:id,cab,sku:'decor:cab_'+kind});if(app)placements.push({placement_id:app.id,sku,in_cab:id});
     modules.push({id,tier,idx,label:'장',s0:m.s_mm||50,s1:(m.s_mm||50)+cab.outer_mm.w,y0:0,fill_state:'none',app});
@@ -49,7 +49,7 @@ function report(body){
     run:{run_id:body.run_id||'r',wall_id:'w1',rows},modules,scene_state:{placements},fridges:[],openings:[],fit:[],utilities:[],issues:[],notes:[],required:{items:[],missing:[]},
     usage:{base:{free:[[0,6000]],used_mm:modules.length*1000},wall:{free:[[0,6000]],used_mm:0}}};
 }
-function setup({selected=['F'],start={},previewPending=false,autoPending=false,legacy=false}={}){
+function setup({selected=['F'],start={},previewPending=false,autoPending=false,applyPending=false,refitPending=false,legacy=false,assembly=false}={}){
   globalThis.document={getElementById:()=>null,dispatchEvent(){}};globalThis.window={};
   const mount=new Mount(),requests=[],previews=[],toasts=[],picked=[],change=deferred(),ready={},saved=[];
   let selectedNow=[...selected],changes=0,runs=[];
@@ -57,7 +57,7 @@ function setup({selected=['F'],start={},previewPending=false,autoPending=false,l
   const ctx={pid:'p',room,presets,kinds,finishes:{panel:[],top:[],handle:[],glass:[]},placed:()=>[],runs:()=>runs,doors:()=>[],
     planned:()=>({skus:['OLD'],people:'3인'}),category,nameOf:s=>s,wallPick(){},markKitchenArea(){},restore(){},toast:(...x)=>toasts.push(x),
     picked:skus=>picked.push([...skus]),preview:ss=>previews.push(ss),candidates:()=>[{sku:'UNSELECTED',name:'내부 카탈로그 모델',rule:true}],
-    planProducts:()=>['F','D','C','OLD'].map(s=>({sku:s,name:s,category:category(s)})),assembly:()=>null,
+    planProducts:()=>['F','D','C','OLD'].map(s=>({sku:s,name:s,category:category(s)})),assembly:()=>assembly?{runs:[{run_id:'r',wall_id:'w1',slots:[{slot_id:'s',sku:'F',appliance:'fridge'}],cabinets:[]}]}:null,
     saved:r=>{saved.push(r);if(r.run?.run)runs=[r.run.run];},confirmed(){},
     api:async(path,opts)=>{
       const body=opts?.body?JSON.parse(opts.body):undefined;requests.push({path,body});
@@ -69,7 +69,9 @@ function setup({selected=['F'],start={},previewPending=false,autoPending=false,l
         const apps={fridges:body.skus.filter(s=>category(s)==='refrigerator').map(sku=>({sku})),dishwasher:body.skus.includes('D')?{sku:'D'}:null,cooktop:body.skus.includes('C')?{sku:'C'}:null};
         return {scope:body.scope,candidates:body.skus.length?[{id:'good',layout_ko:'일자형',spec:{...body},apps,unplaced:[],notes:[],checks:[],replaces:[],walls:[]}]:[],partial:[],excluded:[],not_placed:[],walls_allowed:['w1'],items:[]};
       }
-      if(path.endsWith('/candidates/preview'))return previewPending?(ready.preview=deferred()).promise:{ok:true,scene_state:{placements:[]}};
+      if(path.endsWith('/candidates/preview'))return previewPending?(ready.preview=deferred()).promise:{ok:true,scene_state:{placements:[{sku:'F'}]}};
+      if(path.endsWith('/candidates/apply'))return applyPending?(ready.apply=deferred()).promise:{ok:true,scene_state:{placements:[{sku:'F'}]}};
+      if(path.endsWith('/refit/preview'))return refitPending?(ready.refit=deferred()).promise:{ok:true,scene_state:{placements:[]}};
       if(path.endsWith('/autofill/preview'))return autoPending?(ready.auto=deferred()).promise:{ok:false,plan:{issues:[{label:'테스트 미리보기'}]}};
       if(path.endsWith('/runs/preview'))return report(body);
       if(path.endsWith('/runs'))return {run:{run:report(body).run,modules:report(body).modules},scene_state:report(body).scene_state};
@@ -137,4 +139,23 @@ test('public tokens cannot be reused and confirmed changes do not save an old ma
 test('legacy test contexts retain existing model selection controls',async()=>{
   const x=setup({legacy:true,start:{wall_id:'w1',rows:{base:[{preset:'bay_fridge',app:{sku:'F'}}],wall:[]}}});await previewTick();
   assert.match(x.mount.innerHTML,/id="reApp"/);x.editor.cancel();
+});
+test('an in-flight apply cannot be cancelled by opening the external selector',async()=>{
+  const x=setup({applyPending:true});await location(x);await x.mount.fire('[data-pf-run]');await x.mount.fire('[data-pf-card="good"]');
+  const applying=x.mount.fire('[data-pf-apply="good"]');await tick();
+  const change=x.editor.changeAppliances();if(x.changes)x.change.resolve(null);
+  const changed=await change;x.ready.apply.resolve({ok:true,scene_state:{placements:[{sku:'F'}]}});await applying;
+  assert.equal(changed,false);assert.equal(x.changes,0);assert.equal(x.mount.hidden,false);
+  x.editor.cancel();
+});
+test('assembly model swap controls also go to the external selector',async()=>{
+  const x=setup({assembly:true,start:{run:{run_id:'r',wall_id:'w1',rows:{base:[{id:'old',s_mm:50,fill:true}],wall:[]}}}});await previewTick();
+  assert.doesNotMatch(x.mount.innerHTML,/data-swap|UNSELECTED/);assert.match(x.mount.innerHTML,/data-pf-change-appliances/);x.editor.cancel();
+});
+test('an old refit response cannot restore the previous selection',async()=>{
+  const x=setup({assembly:true,refitPending:true,start:{run:{run_id:'r',wall_id:'w1',rows:{base:[{id:'old',s_mm:50,fill:true}],wall:[]}}}});await previewTick();
+  const before=x.previews.length,old=x.mount.fire('#reRefit');await tick();
+  const changing=x.editor.changeAppliances();x.change.resolve(['D']);await changing;
+  x.ready.refit.resolve({ok:true,scene_state:{placements:[{sku:'OLD'}]}});await old;
+  assert.equal(x.previews.length,before);assert.deepEqual(x.editor.planningRequest().skus,['D']);x.editor.cancel();
 });
