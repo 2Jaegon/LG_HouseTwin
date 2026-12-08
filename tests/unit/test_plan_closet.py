@@ -202,3 +202,42 @@ def test_closets_back_to_back_each_keep_their_own_unit():
                                    spaces=[PlanSpace(names=["복도"], x_mm=2000, y_mm=2000)]))
     units = [o for o in room.objects if o.category == "storage"]
     assert sorted((round(u.position[0], 2), u.bbox_m.w) for u in units) == [(3.63, 0.85), (3.63, 0.85), (4.43, 0.85), (4.43, 0.85)]
+
+
+# ---- 수납장 상자는 3D에 선 벽 면과 문 자리에서 만든다 (그림에서 읽은 상자는 벽 두께·자리가 3D와 다르다) ----
+def _gaps(room, unit):
+    """수납장 등 ↔ 뒤 벽 면(x = 4.9), 앞 ↔ 문 줄 벽 면(x = 4.11), m"""
+    return round(4.9 - (unit.position[0] + unit.bbox_m.d / 2), 4), round(unit.position[0] - unit.bbox_m.d / 2 - 4.11, 4)
+
+
+def test_closet_unit_sits_on_the_back_wall_face_even_when_the_drawn_box_is_shallower():
+    """우리 집 도면: 그림의 벽이 3D 벽(0.1 · 0.2 m)보다 두껍게 그려져 읽은 상자가 뒤 벽 면에서 22 ~ 53 mm, 문 줄에서 40 mm 떠 있었다.
+    수납장은 3D 문 줄 벽 면에서 뒤 벽 면까지 채운다"""
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=NICHE, exact=True,
+                                   openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=1150, width_mm=1700, closet=True, leaves=2)],
+                                   symbols=[PlanSymbol(kind="closet", x1=4150, y1=1150, x2=4847, y2=2850)],  # 앞 40, 뒤 53 mm 뜬 상자
+                                   spaces=[PlanSpace(names=["복도"], x_mm=2000, y_mm=2000)]))
+    unit, = [o for o in room.objects if o.category == "storage"]
+    assert _gaps(room, unit) == (0.0, 0.0) and unit.bbox_m.d == 0.79
+
+
+def test_closet_unit_stands_behind_its_door_opening_even_when_the_drawn_box_is_off_to_the_side():
+    """우리 집 도면: 읽은 상자가 문 자리에서 옆으로 42 mm 어긋나 있었다 (벽은 치수에 맞춰 옮기는데 상자는 그림 자리 그대로).
+    수납장은 3D 문 자리 폭 그대로 그 뒤에 선다"""
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=NICHE, exact=True,
+                                   openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=1150, width_mm=1700, closet=True, leaves=2)],
+                                   symbols=[PlanSymbol(kind="closet", x1=4110, y1=1108, x2=4900, y2=2808)],
+                                   spaces=[PlanSpace(names=["복도"], x_mm=2000, y_mm=2000)]))
+    unit, = [o for o in room.objects if o.category == "storage"]
+    assert abs(unit.position[2] - 2.0) < 0.001 and unit.bbox_m.w == 1.7
+
+
+def test_split_closet_units_fill_the_door_opening_and_reach_the_back_wall():
+    """문 8짝 수납장(네 칸)도 같다: 읽은 상자가 옆으로 42 mm, 뒤로 22 mm 어긋나도 네 칸이 문 자리를 채우고 등은 뒤 벽 면"""
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=CW, exact=True,
+                                   openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=300, width_mm=3400, closet=True, leaves=8)],
+                                   symbols=[PlanSymbol(kind="closet", x1=4110, y1=342, x2=4878, y2=3742)],
+                                   spaces=[PlanSpace(names=["침실"], x_mm=2000, y_mm=2000)]))
+    units = sorted((o for o in room.objects if o.category == "storage"), key=lambda o: o.position[2])
+    assert [round(u.position[2], 3) for u in units] == [0.725, 1.575, 2.425, 3.275]
+    assert all(_gaps(room, u) == (0.0, 0.0) and abs(u.bbox_m.w - 0.85) < 0.002 for u in units)

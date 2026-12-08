@@ -295,47 +295,57 @@ CLOSET_REACH_M = 1.5  # 붙박이장 문 자리에서 이 안에 가운데가 �
 
 
 def _closet_units(room: Room, closet_leaves: dict[str, int]) -> Room:
-    """붙박이장 문 자리(트인 곳)마다 뒤 수납장을 문 두 짝마다 한 칸으로 나눈다. 문 자리는 그대로 둔다"""
-    if not closet_leaves:
-        return room
+    """붙박이장 문 자리(트인 곳)마다 뒤 수납장을 3D에 선 벽에 맞춰 세우고, 문 두 짝마다 한 칸으로 나눈다. 문 자리는 그대로 둔다"""
     walls = {w.wall_id: w for w in room.walls}
     objects = list(room.objects)
     for o in room.openings:
-        n = closet_leaves.get(o.opening_id, 1)
-        if o.type == "opening" and n >= 2 and o.wall_id in walls:
-            objects = _closet_pairs(walls[o.wall_id], o, n, objects)
+        if o.type == "opening" and o.wall_id in walls:
+            objects = _closet_pairs(walls[o.wall_id], o, closet_leaves.get(o.opening_id, 1), objects, room.walls)
     return room.model_copy(update={"objects": objects})
 
 
-def _closet_pairs(w: Wall, o: Opening, n: int, objects: list[RoomObject]) -> list[RoomObject]:
-    """붙박이장 문 자리 o(문 n짝) 뒤 수납장을 두 짝마다 한 칸으로 나눈다"""
+def _closet_pairs(w: Wall, o: Opening, n: int, objects: list[RoomObject], walls: list[Wall]) -> list[RoomObject]:
+    """붙박이장 문 자리 o(문 n짝) 뒤 수납장을 문 자리 폭으로, 문 줄 벽 면에서 뒤 벽 면까지 세우고 두 짝마다 한 칸으로 나눈다.
+    도면에서 읽은 상자는 그림 자리라 3D 벽과 수 cm 어긋난다 (그림 벽 두께가 3D 벽 두께와 다르고, 벽은 치수에 맞춰 옮긴다)"""
     L = math.dist(w.start, w.end) or 1
     u = ((w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L)
     t0, t1 = o.offset_m, o.offset_m + o.width_m
 
-    def local(ob: RoomObject):  # 벽 start에서 따라간 거리, 왼쪽으로 떨어진 거리
-        dx, dy = ob.position[0] - w.start[0], ob.position[2] - w.start[1]
+    def local(x: float, y: float):  # 벽 start에서 따라간 거리, 왼쪽으로 떨어진 거리
+        dx, dy = x - w.start[0], y - w.start[1]
         return dx * u[0] + dy * u[1], -dx * u[1] + dy * u[0]
 
-    unit = min((ob for ob in objects if ob.category == "storage" and t0 - 0.05 <= local(ob)[0] <= t1 + 0.05
-                and abs(local(ob)[1]) <= CLOSET_REACH_M), key=lambda ob: abs(local(ob)[1]), default=None)  # 등을 맞댄 수납장은 가까운 쪽
+    def at(ob: RoomObject):
+        return local(ob.position[0], ob.position[2])
+
+    unit = min((ob for ob in objects if ob.category == "storage" and t0 - 0.05 <= at(ob)[0] <= t1 + 0.05
+                and abs(at(ob)[1]) <= CLOSET_REACH_M), key=lambda ob: abs(at(ob)[1]), default=None)  # 등을 맞댄 수납장은 가까운 쪽
     if unit is None:
         return objects
-    t, _ = local(unit)
-    pair = 2 * unit.bbox_m.w / n
-    lo, hi = t - unit.bbox_m.w / 2, t + unit.bbox_m.w / 2
+    side = 1 if at(unit)[1] > 0 else -1
+    front = side * w.thickness_m / 2                      # 문 줄 벽의 칸 쪽 면
+    backs = []
+    for q in walls:  # 뒤 벽: 문 줄과 나란하고 문 자리 뒤에 걸친 벽 가운데 가장 가까운 것의 칸 쪽 면
+        (a, da), (b, db) = local(*q.start), local(*q.end)
+        if q is w or abs(da - db) > 1e-6 or min(max(a, b), t1) - max(min(a, b), t0) < 0.05:
+            continue
+        face = side * da - q.thickness_m / 2
+        if w.thickness_m / 2 < face <= CLOSET_REACH_M:
+            backs.append(face)
+    back = side * min(backs) if backs else at(unit)[1] + side * unit.bbox_m.d / 2  # 뒤 벽이 없으면 읽은 깊이 그대로
+    depth, mid = abs(back - front), (front + back) / 2
+    pairs = max(1, math.ceil(n / 2 - 1e-6))
+    pair = (t1 - t0) / (n / 2) if n >= 2 else t1 - t0
     parts = []
-    k = 0
-    while lo + k * pair < hi - 1e-6:
-        a, b = lo + k * pair, min(lo + (k + 1) * pair, hi)
-        mid = (a + b) / 2 - t
-        parts.append(unit.model_copy(update={"object_id": f"{unit.object_id}{chr(ord('a') + k)}",
-                                             "bbox_m": unit.bbox_m.model_copy(update={"w": round(b - a, 3)}),
-                                             "position": (round(unit.position[0] + u[0] * mid, 3), unit.position[1],
-                                                          round(unit.position[2] + u[1] * mid, 3))}))
-        k += 1
-    at = objects.index(unit)
-    return objects[:at] + parts + objects[at + 1:]
+    for k in range(pairs):
+        a, b = t0 + k * pair, min(t0 + (k + 1) * pair, t1)
+        t = (a + b) / 2
+        parts.append(unit.model_copy(update={
+            "object_id": f"{unit.object_id}{chr(ord('a') + k)}" if n >= 2 else unit.object_id,
+            "bbox_m": unit.bbox_m.model_copy(update={"w": round(b - a, 3), "d": round(depth, 3)}),
+            "position": (round(w.start[0] + u[0] * t - u[1] * mid, 3), unit.position[1], round(w.start[1] + u[1] * t + u[0] * mid, 3))}))
+    i = objects.index(unit)
+    return objects[:i] + parts + objects[i + 1:]
 
 
 KITCHEN_UNIT_M = 0.9   # 하부장 한 칸 폭: 상판 길이를 이 밑으로 고르게 나눈다 (한 덩이면 긴 장에 문 두 짝이 된다)

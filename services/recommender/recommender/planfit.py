@@ -664,7 +664,8 @@ def calibrate_scan_objects(objects, scan_walls, plan_walls):
                     if dc <= -0.15:
                         continue
                     pg = dc - (pw.thickness_m or DEFAULT_THICK_M) / 2 - hd
-                    if abs(pg) <= PLAN_BACK_MAX_M and (best_pw is None or abs(pg) < abs(best_pw)):
+                    moved = pg - max(0.0, scan_gap)  # 그 벽이 스캔 자리에서 옮겨 간 거리: 가구와 벽 사이 틈은 빼고 잰다
+                    if abs(moved) <= PLAN_BACK_MAX_M and (best_pw is None or abs(moved) < abs(best_pw - max(0.0, scan_gap))):
                         best_pw = pg
                 if best_pw is not None and o.scan_depth_m is not None:
                     # 스캔이 깊이를 못 재 벽까지 늘려 둔 장: 잰 앞면은 그 자리에 두고 등만 도면 벽 면에 댄다 (스캔 깊이보다 얕아지지는 않게)
@@ -672,7 +673,7 @@ def calibrate_scan_objects(objects, scan_walls, plan_walls):
                     hd += grow / 2
                     cx, cz = cx + bu[0] * grow / 2, cz + bu[1] * grow / 2
                 elif best_pw is not None and abs(best_pw - max(0.0, scan_gap)) >= SHIFT_MIN_M:
-                    want = max(0.0, min(scan_gap, 0.02))  # 스캔 벽에 닿아 있던 것은 도면 벽에도 닿는다
+                    want = max(0.0, scan_gap)  # 벽과의 틈은 스캔이 잰 그대로: 닿아 있던 것은 닿고, 떨어져 있던 것은 그만큼 떨어진다
                     shift = best_pw - want
                     cx, cz = cx + bu[0] * shift, cz + bu[1] * shift
 
