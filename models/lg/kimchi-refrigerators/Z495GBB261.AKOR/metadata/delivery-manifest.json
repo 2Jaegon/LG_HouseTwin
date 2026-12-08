@@ -109,5 +109,10 @@
     "configured_full_extension": "configured_request_reached",
     "physical_kinematics": "needs_verification",
     "verification_complete": false
+  },
+  "clearance_coverage": {
+    "path": "metadata/clearance-coverage.json",
+    "sha256": "df0dc3fc819caa87b50ccc968f16908bdbd8190877c72fe57d111923f95dec76",
+    "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
   }
 }

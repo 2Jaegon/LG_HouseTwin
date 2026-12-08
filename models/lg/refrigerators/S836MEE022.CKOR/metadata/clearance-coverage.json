@@ -1,0 +1,28 @@
+{
+  "sku": "S836MEE022.CKOR",
+  "asset_sha256": "4622526f0af7cbb717706b556c80131aa23d25c49bd1ff66da987106c0485fb1",
+  "contract_sha256": "616dcb2af34e254909494bdc79b2657f1024b049a93e24790eee83b7391702a9",
+  "category": "refrigerators",
+  "type": "freestanding",
+  "default_profile": "manual_general",
+  "rear_mm": 100.0,
+  "left_mm": 100,
+  "right_mm": 100,
+  "top_mm": 100,
+  "minimum_cabinet_whd_mm": [
+    null,
+    null,
+    null
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general",
+    "guide_single"
+  ]
+}

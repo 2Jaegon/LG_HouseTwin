@@ -1,7 +1,7 @@
 {
   "sku": "M876GBB582.AKOR",
   "asset_sha256": "cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2",
-  "contract_sha256": "1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26",
+  "contract_sha256": "d57b723ce099b654e8647628ab58ddacdd8ce022b2fc7a729633015fc282d8fb",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     914.0000343322754,

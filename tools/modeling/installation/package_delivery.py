@@ -1,7 +1,7 @@
 """Overlay installation and runtime contact-guard updates; preserve previous ZIPs."""
 from pathlib import Path
 import hashlib,json,zipfile,subprocess,re
-R=Path(__file__).resolve().parents[3];D=R/'docs/modeling/installation-20261204';M=R/'docs/modeling/motion-self-collision-20261208';V=M/'geometry-v2';OUT=R.parent/'output/lg-fridge-motion-guard-20261208'
+R=Path(__file__).resolve().parents[3];D=R/'docs/modeling/installation-20261204';M=R/'docs/modeling/motion-self-collision-20261208';V=M/'geometry-v2';C=R/'docs/modeling/clearance-audit-20261208';OUT=R.parent/'output/lg-fridge-motion-guard-20261208'
 read=lambda p:json.loads(p.read_text('utf-8-sig'))
 def sha(p):
  h=hashlib.sha256()
@@ -18,13 +18,13 @@ def package():
  verification=read(V/'handoff.json');assert verification['verification_run_complete'] and verification['verification_complete'] is False
  overlay={}
  def add(p):real(p);overlay[p.relative_to(R).as_posix()]=p
- for folder in [D,M,R/'tools/modeling/installation']:
+ for folder in [D,M,C,R/'tools/modeling/installation']:
   for p in folder.rglob('*'):
    if p.is_file() and '__pycache__' not in p.parts and p.name!='aggregate-package.json':add(p)
  for name in ['docs/modeling/progress.json','docs/modeling/NEXT.md','tools/modeling/viewer/inspection.html','tools/modeling/kimchi/viewer/index.html']:add(R/name)
  for c in registry['models']:
   m=R/c['model_path']
-  for name in ['metadata/installation-layout.json','metadata/site-requirements.json','metadata/motion-safety.json','metadata/motion-verification.json','metadata/delivery-manifest.json','qa/installation-layout.json','qa/motion-self-collision.json','README.md']:add(m/name)
+  for name in ['metadata/installation-layout.json','metadata/site-requirements.json','metadata/motion-safety.json','metadata/motion-verification.json','metadata/clearance-coverage.json','metadata/delivery-manifest.json','qa/installation-layout.json','qa/motion-self-collision.json','README.md']:add(m/name)
   for p in (m/'references/installation-20261204').rglob('*'):
    if p.is_file():add(p)
  OUT.mkdir(parents=True,exist_ok=True);target=OUT/'LG-fridges-and-kimchi-47-motion-verification-v2-20261208.zip'
@@ -32,7 +32,7 @@ def package():
  assert target.resolve()!=old.resolve()
  counts=handoff['type_counts'];start='LG 냉장고27종 + 김치냉장고20종 = 47종. 2026-12-08 문·서랍 접촉 제한 및 설치 판정 v2 전달본.\n\n모두 압축 해제하고 루트에서 python -m http.server 8781 --bind 127.0.0.1 실행 후 http://127.0.0.1:8781/tools/modeling/installation/index.html 을 여세요.\n현재 설치 기준/개발자 전달: docs/modeling/installation-20261204/DEVELOPER-HANDOFF.md 및 site-assessment-v2/DEVELOPER-HANDOFF.md, 모델별 metadata/installation-layout.json·site-requirements.json.\n'+f'일반{counts["freestanding"]}, 키친핏 계열{counts["kitchen_fit"]}, 타입 미확인{counts["unknown"]}. 가구도어 부착형 완전 빌트인으로 확인된 모델{counts["fully_integrated"]}.\n'+'문·서랍 제어는 tools/modeling/installation/rig-adapter.mjs를 반드시 경유합니다. 원본 GLB 클립이나 native 제어의 동시 최대 재생은 접촉 제한을 우회합니다. docs/modeling/motion-self-collision-20261208/DEVELOPER-HANDOFF.md와 metadata/motion-safety.json을 확인하세요.\n접촉 제한은 현재 모형의 표면 교차를 막는 소프트웨어 보완입니다. 실제 제품 최대 인출량·힌지 정확도를 확정하거나 원본 형상을 수정한 결과가 아닙니다. 일부 냉동 서랍은 짧게 제한되며 실물 형상·힌지 검증이 남아 있습니다.\n공간 충족/추가 작업 필요/현재 조건 불가/확인 필요를 항목별로 반환합니다. 공사 허용만으로 통과하지 않습니다. 미확인 환기·급수·다리·실물 전체 경로·현장 설비는 확인 필요입니다.\n기존 F3D/STEP/BLEND와 GLB는 그대로 포함합니다. 운영 배포·현장 설치 승인·외관 정확도 재검증은 아닙니다.\n'
  with zipfile.ZipFile(old) as src,zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as dst:
-  start='[검증 미완료 모델 포함 / 정상 최대 인출 미통과 20종]\n이 ZIP은 검증 결과와 WIP를 보존한 검토용 전달본입니다. 47종 전체가 실물처럼 최대 인출된다는 의미가 아닙니다. geometry-v2/DEVELOPER-HANDOFF.md와 모델별 metadata/motion-verification.json을 먼저 읽으세요.\n\n'+start
+  start='[검증 미완료 모델 포함 / 정상 최대 인출 미통과 20종]\n이 ZIP은 검증 결과와 WIP를 보존한 검토용 전달본입니다. 47종 전체가 실물처럼 최대 인출된다는 의미가 아닙니다. docs/modeling/motion-self-collision-20261208/geometry-v2/DEVELOPER-HANDOFF.md와 모델별 metadata/motion-verification.json을 먼저 읽으세요.\n설치 이격 감사: docs/modeling/clearance-audit-20261208/README-KO.md 및 model-clearances.csv. 후면·좌·우 47종, 상부37종의 기본 프로필 수치 등록. 상부10종과 실제 개폐·환기·조합·현장 조건은 확인 필요입니다.\n검수 서버는 python tools/modeling/installation/serve_review.py --port 8787 로 실행하면 이전 규칙 캐시를 사용하지 않습니다.\n\n'+start
   for n in src.namelist():
    if n in overlay or n=='START-HERE-47.txt':continue
    assert not any(x in n for x in ['Z403MEEF53','.git/','__pycache__','node_modules/.cache']) and not n.lower().endswith(('.zip','.blend1','.blend2','.pyc')),n
@@ -57,6 +57,7 @@ def package():
    manifest=json.loads(z.read(pre+'metadata/delivery-manifest.json'));assert manifest['installation_layout']['contract']['sha256']==c['contract_sha256']
    assert hashlib.sha256(z.read(pre+'metadata/motion-safety.json')).hexdigest()==manifest['motion_safety']['sha256']
    assert hashlib.sha256(z.read(pre+'metadata/motion-verification.json')).hexdigest()==manifest['motion_verification']['sha256']
+   assert hashlib.sha256(z.read(pre+'metadata/clearance-coverage.json')).hexdigest()==manifest['clearance_coverage']['sha256']
    assert json.loads(z.read(pre+'metadata/motion-verification.json'))['verification_complete'] is False
    assert json.loads(z.read(pre+'qa/motion-self-collision.json'))['guarded_crossings']==[]
    assert hashlib.sha256(z.read(pre+'metadata/site-requirements.json')).hexdigest()==manifest['installation_layout']['site_requirements']['sha256']
@@ -84,6 +85,7 @@ def package():
   'baseline_package_preserved':baseline,'all_previous_source_and_GLB_payloads_preserved':True,'preserved_binary_entries':preserved,'overlay_files':len(overlay),
   'actual_r160_runtime_controls_checked':47,'modeling_verification_complete':False,'configured_full_extension_blocked_models':verification['configured_full_extension_blocked_models'],'physical_kinematics_verified_models':0,'geometry_WIP':verification['next_required_evidence'],'motion_guard':'drawer-contact-20261208-v1','real_full_drawer_extraction_and_hinge_kinematics':'needs_verification','physical_installation':'needs_verification','production_deployed':False,'zip_local_only':True,
   'implementation_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),
+  'clearance_audit':{'manifest':'docs/modeling/clearance-audit-20261208/handoff.json','registered_default_gap_counts':read(C/'handoff.json')['registered_default_gap_counts'],'all_installation_clearances_verified':False},
   'excluded':['unselected Z403 WIP','handoff input ZIPs','automatic backups','unrelated project changes','credentials','caches']}
  with (D/'aggregate-package.json').open('w',encoding='utf8',newline='\n') as f:f.write(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
  with (M/'aggregate-package.json').open('w',encoding='utf8',newline='\n') as f:f.write(json.dumps(result,ensure_ascii=False,indent=2)+'\n')

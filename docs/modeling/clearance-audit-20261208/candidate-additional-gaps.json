@@ -1,0 +1,728 @@
+[
+  {
+    "file": "models/lg/refrigerators/A202S.AKOR/references/manual/A202S-20230912.pdf",
+    "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+    "skus": [
+      "A202S.AKOR",
+      "A202W.AKOR"
+    ],
+    "page": 15,
+    "context": "치수 • 제품의 크기와 주변 공간을 확인한 후 설치하세요. 설치할 때 알아두기 • 제품과 벽면 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 제품과 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 제품 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 나올",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/A202S.AKOR/references/manual/A202S-20230912.pdf",
+    "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+    "skus": [
+      "A202S.AKOR",
+      "A202W.AKOR"
+    ],
+    "page": 17,
+    "context": "이지 않았는지 확인하고 문을 꽉 닫으세요. 제품 주위에 적당한 공간이 있나요? • 제품을 좌우 벽면에서 최소 5 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은 가요? • 주위 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/A202S.AKOR/references/manual/A202S-20230912.pdf",
+    "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+    "skus": [
+      "A202S.AKOR",
+      "A202W.AKOR"
+    ],
+    "page": 19,
+    "context": " 제품은 바닥이 단단하고 수평인 곳에 설치하세요. 제품 뒷면이 벽에 닿았나요? • 제품을 좌우 벽면에서 최소 5 cm 이상 떨어진 곳에 설치하세요. 제품 뒤나 위에 물건이 떨어져 있나요? • 제품 뒤 또는 위에 있는 물건을 치우세요. 제품에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리나요?",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/D646GBB041.CKOR/references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+    "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+    "skus": [
+      "D646GBB041.CKOR",
+      "D646MEE021.CKOR",
+      "D646SLL041.CKOR"
+    ],
+    "page": 33,
+    "context": "수 • 냉장고의 크기와 주변 공간을 확인한 후 설치하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 2.5 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/D646GBB041.CKOR/references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+    "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+    "skus": [
+      "D646GBB041.CKOR",
+      "D646MEE021.CKOR",
+      "D646SLL041.CKOR"
+    ],
+    "page": 39,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 7보다 아래인가요? •주 위 온 도 가 5 7보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 7보다 높은가요? • 주위",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/D646GBB041.CKOR/references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+    "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+    "skus": [
+      "D646GBB041.CKOR",
+      "D646MEE021.CKOR",
+      "D646SLL041.CKOR"
+    ],
+    "page": 41,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/G646GBB021.AKOR/references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+    "sha256": "2f3585aa015207520c2da17e59b3d53941b4ca140730422f3f97224ef531e19a",
+    "skus": [
+      "G646GBB021.AKOR",
+      "G646GBB031.AKOR",
+      "G646MEE021.AKOR"
+    ],
+    "page": 26,
+    "context": " • 제품 치수는 냉장고 안에 부착된 스티커를 참고하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 2.5 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 치수 (mm) A 914 B 1860 C 709 D ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/G646GBB021.AKOR/references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+    "sha256": "2f3585aa015207520c2da17e59b3d53941b4ca140730422f3f97224ef531e19a",
+    "skus": [
+      "G646GBB021.AKOR",
+      "G646GBB031.AKOR",
+      "G646MEE021.AKOR"
+    ],
+    "page": 32,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 7보다 아래인가요? •주 위 온 도 가 5 7보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 7보다 높은가요? • 주위",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/G646GBB021.AKOR/references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+    "sha256": "2f3585aa015207520c2da17e59b3d53941b4ca140730422f3f97224ef531e19a",
+    "skus": [
+      "G646GBB021.AKOR",
+      "G646GBB031.AKOR",
+      "G646MEE021.AKOR"
+    ],
+    "page": 34,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 2.5 cm 이상 떨어진 곳에 설치하세요. 증상 원인 및 해결책",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+    "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+    "skus": [
+      "G646GBB341.AKOR"
+    ],
+    "page": 26,
+    "context": " • 제품 치수는 냉장고 안에 부착된 스티커를 참고하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 2.5 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 치수 (mm) A 914 B 1860 C 709 D ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+    "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+    "skus": [
+      "G646GBB341.AKOR"
+    ],
+    "page": 32,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 7보다 아래인가요? •주 위 온 도 가 5 7보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 7보다 높은가요? • 주위",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+    "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+    "skus": [
+      "G646GBB341.AKOR"
+    ],
+    "page": 34,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 2.5 cm 이상 떨어진 곳에 설치하세요. 증상 원인 및 해결책",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/H876GBB011.CKOR/references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+    "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d",
+    "skus": [
+      "H876GBB011.CKOR",
+      "H876GBB111.CKOR",
+      "T876MEE012.CKOR"
+    ],
+    "page": 20,
+    "context": " • 제품 치수는 냉장고 안에 부착된 스티커를 참고하세요. 설치할 때 알아두기 • 제품과 벽면 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/H876GBB011.CKOR/references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+    "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d",
+    "skus": [
+      "H876GBB011.CKOR",
+      "H876GBB111.CKOR",
+      "T876MEE012.CKOR"
+    ],
+    "page": 25,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/H876GBB011.CKOR/references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+    "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d",
+    "skus": [
+      "H876GBB011.CKOR",
+      "H876GBB111.CKOR",
+      "T876MEE012.CKOR"
+    ],
+    "page": 27,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 증상 원인 및 해결책",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/M616GBB0M1.AKOR/references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+    "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3",
+    "skus": [
+      "M616GBB0M1.AKOR"
+    ],
+    "page": 25,
+    "context": " • 제품 치수는 냉장고 안에 부착된 스티커를 참고하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 2.5 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/M616GBB0M1.AKOR/references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+    "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3",
+    "skus": [
+      "M616GBB0M1.AKOR"
+    ],
+    "page": 31,
+    "context": "잘 되지 않아요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/M616GBB0M1.AKOR/references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+    "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3",
+    "skus": [
+      "M616GBB0M1.AKOR"
+    ],
+    "page": 33,
+    "context": "고에서 시끄러운 소음이나 이상한 소리가 나요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 2.5 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/M876GBB231.AKOR/references/manual/dQbWntI8yekzEcptSzr1w.pdf",
+    "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+    "skus": [
+      "M876GBB231.AKOR"
+    ],
+    "page": 26,
+    "context": " • 제품 치수는 냉장고 안에 부착된 스티커를 참고하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/M876GBB231.AKOR/references/manual/dQbWntI8yekzEcptSzr1w.pdf",
+    "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+    "skus": [
+      "M876GBB231.AKOR"
+    ],
+    "page": 32,
+    "context": "잘 되지 않아요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/M876GBB231.AKOR/references/manual/dQbWntI8yekzEcptSzr1w.pdf",
+    "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+    "skus": [
+      "M876GBB231.AKOR"
+    ],
+    "page": 34,
+    "context": "고에서 시끄러운 소음이나 이상한 소리가 나요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+    "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+    "skus": [
+      "M876GBB582.AKOR"
+    ],
+    "page": 31,
+    "context": " • 제품 치수는 냉장고 안에 부착된 스티커를 참고하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 치수 (mm) 프리스탠딩 제품 공간핏 제품 A 914",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+    "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+    "skus": [
+      "M876GBB582.AKOR"
+    ],
+    "page": 37,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+    "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+    "skus": [
+      "M876GBB582.AKOR"
+    ],
+    "page": 39,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/P606GBB092.CKOR/references/manual/P606GBB092-20260924.pdf",
+    "sha256": "3901cb2d69fd2bdcd4ba5470ca05adeab870788a21bb1c415d164199ee62d64c",
+    "skus": [
+      "P606GBB092.CKOR"
+    ],
+    "page": 32,
+    "context": "수 • 냉장고의 크기와 주변 공간을 확인한 후 설치하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 2.5 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/P606GBB092.CKOR/references/manual/P606GBB092-20260924.pdf",
+    "sha256": "3901cb2d69fd2bdcd4ba5470ca05adeab870788a21bb1c415d164199ee62d64c",
+    "skus": [
+      "P606GBB092.CKOR"
+    ],
+    "page": 38,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 7보다 아래인가요? •주 위 온 도 가 5 7보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 7보다 높은가요? • 주위",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/P606GBB092.CKOR/references/manual/P606GBB092-20260924.pdf",
+    "sha256": "3901cb2d69fd2bdcd4ba5470ca05adeab870788a21bb1c415d164199ee62d64c",
+    "skus": [
+      "P606GBB092.CKOR"
+    ],
+    "page": 41,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/Q405MEE131.AKOR/references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+    "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269",
+    "skus": [
+      "Q405MEE131.AKOR",
+      "Q405MEE133.AKOR"
+    ],
+    "page": 22,
+    "context": " • 제품 치수는 냉장고 안에 부착된 스티커를 참고하세요. 설치할 때 알아두기 • 제품과 벽면 사이는 최소 2.5 cm의 간격을 유지하여 설치해주세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/Q405MEE131.AKOR/references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+    "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269",
+    "skus": [
+      "Q405MEE131.AKOR",
+      "Q405MEE133.AKOR"
+    ],
+    "page": 25,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/Q405MEE131.AKOR/references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+    "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269",
+    "skus": [
+      "Q405MEE131.AKOR",
+      "Q405MEE133.AKOR"
+    ],
+    "page": 27,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+    "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+    "skus": [
+      "S834MEE111.CKOR"
+    ],
+    "page": 21,
+    "context": "수 • 냉장고의 크기와 주변 공간을 확인한 후 설치하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+    "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+    "skus": [
+      "S834MEE111.CKOR"
+    ],
+    "page": 25,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+    "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+    "skus": [
+      "S834MEE111.CKOR"
+    ],
+    "page": 27,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/S836MDS002.CKOR/references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+    "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba",
+    "skus": [
+      "S836MDS002.CKOR"
+    ],
+    "page": 21,
+    "context": "수 • 냉장고의 크기와 주변 공간을 확인한 후 설치하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/S836MDS002.CKOR/references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+    "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba",
+    "skus": [
+      "S836MDS002.CKOR"
+    ],
+    "page": 25,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 7보다 아래인가요? •주 위 온 도 가 5 7보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 7보다 높은가요? • 주위",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/S836MDS002.CKOR/references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+    "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba",
+    "skus": [
+      "S836MDS002.CKOR"
+    ],
+    "page": 27,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/S836MEE022.CKOR/references/manual/ligy9hfMumSaMBuWNZFGrA.pdf",
+    "sha256": "cc34f96cf2077c3ef304d7047d956ce2b78adb6203dcb253c08b8c9e63b2c503",
+    "skus": [
+      "S836MEE022.CKOR"
+    ],
+    "page": 22,
+    "context": "수 • 냉장고의 크기와 주변 공간을 확인한 후 설치하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/S836MEE022.CKOR/references/manual/ligy9hfMumSaMBuWNZFGrA.pdf",
+    "sha256": "cc34f96cf2077c3ef304d7047d956ce2b78adb6203dcb253c08b8c9e63b2c503",
+    "skus": [
+      "S836MEE022.CKOR"
+    ],
+    "page": 26,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/S836MEE022.CKOR/references/manual/ligy9hfMumSaMBuWNZFGrA.pdf",
+    "sha256": "cc34f96cf2077c3ef304d7047d956ce2b78adb6203dcb253c08b8c9e63b2c503",
+    "skus": [
+      "S836MEE022.CKOR"
+    ],
+    "page": 28,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/T873MEE111.CKOR/references/manual/a8sdGu0vrerKMqWmu5nkQ.pdf",
+    "sha256": "e6083d41fe9ea960624c43d122b71f3d44df0408607fe1a7b8103fb064c062a0",
+    "skus": [
+      "T873MEE111.CKOR"
+    ],
+    "page": 20,
+    "context": " • 제품 치수는 냉장고 안에 부착된 스티커를 참고하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/T873MEE111.CKOR/references/manual/a8sdGu0vrerKMqWmu5nkQ.pdf",
+    "sha256": "e6083d41fe9ea960624c43d122b71f3d44df0408607fe1a7b8103fb064c062a0",
+    "skus": [
+      "T873MEE111.CKOR"
+    ],
+    "page": 25,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/T873MEE111.CKOR/references/manual/a8sdGu0vrerKMqWmu5nkQ.pdf",
+    "sha256": "e6083d41fe9ea960624c43d122b71f3d44df0408607fe1a7b8103fb064c062a0",
+    "skus": [
+      "T873MEE111.CKOR"
+    ],
+    "page": 27,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 증상 원인 및 해결책",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/T876MEE1H1.CKOR/references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+    "sha256": "d009424463187ba55982fdc1f3ef94f4f30687758bf4f6b6dbec291e249d3815",
+    "skus": [
+      "T876MEE1H1.CKOR",
+      "T876MQQ1H1.CKOR"
+    ],
+    "page": 22,
+    "context": " • 제품 치수는 냉장고 안에 부착된 스티커를 참고하세요. 설치할 때 알아두기 • 제품과 벽면 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/T876MEE1H1.CKOR/references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+    "sha256": "d009424463187ba55982fdc1f3ef94f4f30687758bf4f6b6dbec291e249d3815",
+    "skus": [
+      "T876MEE1H1.CKOR",
+      "T876MQQ1H1.CKOR"
+    ],
+    "page": 27,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/refrigerators/T876MEE1H1.CKOR/references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+    "sha256": "d009424463187ba55982fdc1f3ef94f4f30687758bf4f6b6dbec291e249d3815",
+    "skus": [
+      "T876MEE1H1.CKOR",
+      "T876MQQ1H1.CKOR"
+    ],
+    "page": 29,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 증상 원인 및 해결책",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/manual/manual-1.pdf",
+    "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+    "skus": [
+      "K135LW123.AKOR",
+      "Z135MEE123.AKOR"
+    ],
+    "page": 17,
+    "context": "치수 • 제품의 크기와 주변 공간을 확인한 후 설치하세요. 설치할 때 알아두기 • 제품과 벽면 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/manual/manual-1.pdf",
+    "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+    "skus": [
+      "K135LW123.AKOR",
+      "Z135MEE123.AKOR"
+    ],
+    "page": 20,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/manual/manual-1.pdf",
+    "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+    "skus": [
+      "K135LW123.AKOR",
+      "Z135MEE123.AKOR"
+    ],
+    "page": 22,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 증상 원인 및 해결책",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/K220S111.AKOR/references/manual/manual-1.pdf",
+    "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+    "skus": [
+      "K220S111.AKOR",
+      "K225MB131.AKOR",
+      "Z225MEE151.AKOR"
+    ],
+    "page": 19,
+    "context": "치수 • 제품의 크기와 주변 공간을 확인한 후 설치하세요. 설치할 때 알아두기 • 제품과 벽면 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/K220S111.AKOR/references/manual/manual-1.pdf",
+    "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+    "skus": [
+      "K220S111.AKOR",
+      "K225MB131.AKOR",
+      "Z225MEE151.AKOR"
+    ],
+    "page": 22,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/K220S111.AKOR/references/manual/manual-1.pdf",
+    "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+    "skus": [
+      "K220S111.AKOR",
+      "K225MB131.AKOR",
+      "Z225MEE151.AKOR"
+    ],
+    "page": 24,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 증상 원인 및 해결책",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z330MEEF11.AKOR/references/manual/manual-1.pdf",
+    "sha256": "594b38d6cedfeb2607651c078f031157e5f3d6d5a0fc72d40b4ed0da941ea14a",
+    "skus": [
+      "Z330MEEF11.AKOR"
+    ],
+    "page": 26,
+    "context": " 설치할 공간의 높이가 1787 mm가 넘는지 확인하세요. 설치할 때 알아두기 • 제품과 천장, 벽면 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z330MEEF11.AKOR/references/manual/manual-1.pdf",
+    "sha256": "594b38d6cedfeb2607651c078f031157e5f3d6d5a0fc72d40b4ed0da941ea14a",
+    "skus": [
+      "Z330MEEF11.AKOR"
+    ],
+    "page": 29,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z330MEEF11.AKOR/references/manual/manual-1.pdf",
+    "sha256": "594b38d6cedfeb2607651c078f031157e5f3d6d5a0fc72d40b4ed0da941ea14a",
+    "skus": [
+      "Z330MEEF11.AKOR"
+    ],
+    "page": 32,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 2.5 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/references/manual/manual-1.pdf",
+    "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+    "skus": [
+      "Z386GBB221.AKOR",
+      "Z386GBB281.AKOR",
+      "Z386GQQ261.AKOR",
+      "Z386MEE241.AKOR",
+      "Z386MQQ221.AKOR",
+      "Z386SLL261.AKOR",
+      "Z386SLL281.AKOR",
+      "Z386SVV261.AKOR",
+      "Z386SVV281.AKOR"
+    ],
+    "page": 35,
+    "context": "수 • 냉장고의 크기와 주변 공간을 확인한 후 설치하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 2.5 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/references/manual/manual-1.pdf",
+    "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+    "skus": [
+      "Z386GBB221.AKOR",
+      "Z386GBB281.AKOR",
+      "Z386GQQ261.AKOR",
+      "Z386MEE241.AKOR",
+      "Z386MQQ221.AKOR",
+      "Z386SLL261.AKOR",
+      "Z386SLL281.AKOR",
+      "Z386SVV261.AKOR",
+      "Z386SVV281.AKOR"
+    ],
+    "page": 39,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/references/manual/manual-1.pdf",
+    "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+    "skus": [
+      "Z386GBB221.AKOR",
+      "Z386GBB281.AKOR",
+      "Z386GQQ261.AKOR",
+      "Z386MEE241.AKOR",
+      "Z386MQQ221.AKOR",
+      "Z386SLL261.AKOR",
+      "Z386SLL281.AKOR",
+      "Z386SVV261.AKOR",
+      "Z386SVV281.AKOR"
+    ],
+    "page": 42,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 2.5 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/references/manual/manual-1.pdf",
+    "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+    "skus": [
+      "Z484GBB172.AKOR",
+      "Z484GBB173.AKOR"
+    ],
+    "page": 28,
+    "context": "수 • 냉장고의 크기와 주변 공간을 확인한 후 설치하세요. 설치할 때 알아두기 • 제품과 후면 벽 사이는 최소 2.5 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/references/manual/manual-1.pdf",
+    "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+    "skus": [
+      "Z484GBB172.AKOR",
+      "Z484GBB173.AKOR"
+    ],
+    "page": 33,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/references/manual/manual-1.pdf",
+    "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+    "skus": [
+      "Z484GBB172.AKOR",
+      "Z484GBB173.AKOR"
+    ],
+    "page": 36,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 2.5 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/references/manual/manual-1.pdf",
+    "sha256": "95e0cb8cc109b17629557d0db6c89a4515f17e30fccee6357056287a0dd3fd1f",
+    "skus": [
+      "Z490MPSF11.AKOR"
+    ],
+    "page": 25,
+    "context": "수 • 냉장고의 크기와 주변 공간을 확인한 후 설치하세요. 설치할 때 알아두기 • 제품과 천장, 벽면 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/references/manual/manual-1.pdf",
+    "sha256": "95e0cb8cc109b17629557d0db6c89a4515f17e30fccee6357056287a0dd3fd1f",
+    "skus": [
+      "Z490MPSF11.AKOR"
+    ],
+    "page": 28,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/references/manual/manual-1.pdf",
+    "sha256": "95e0cb8cc109b17629557d0db6c89a4515f17e30fccee6357056287a0dd3fd1f",
+    "skus": [
+      "Z490MPSF11.AKOR"
+    ],
+    "page": 31,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 2.5 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z495GBB261.AKOR/references/manual/manual-1.pdf",
+    "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+    "skus": [
+      "Z495GBB261.AKOR",
+      "Z495GBB271.AKOR"
+    ],
+    "page": 29,
+    "context": "수 • 냉장고의 크기와 주변 공간을 확인한 후 설치하세요. 설치할 때 알아두기 • 제품과 천장, 벽면 사이는 최소 10 cm의 간격을 유지하여 설치하세요. - 냉장고와 벽 사이가 너무 가까우면 바람이 통하지 않아 식품이 냉각되는 힘이 떨어집니다. - 냉장고 겉에 이슬이 맺힐 수 있고, 전기요금이 많이 ",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z495GBB261.AKOR/references/manual/manual-1.pdf",
+    "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+    "skus": [
+      "Z495GBB261.AKOR",
+      "Z495GBB271.AKOR"
+    ],
+    "page": 33,
+    "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+    "automatic_rule_registration": false
+  },
+  {
+    "file": "models/lg/kimchi-refrigerators/Z495GBB261.AKOR/references/manual/manual-1.pdf",
+    "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+    "skus": [
+      "Z495GBB261.AKOR",
+      "Z495GBB271.AKOR"
+    ],
+    "page": 36,
+    "context": "고는 바닥이 단단하고 수평인 곳에 설치하세요. 냉장고 뒷면이 벽에 닿았나요? • 냉장고를 후면 벽에서 최소 2.5 cm 이상 떨어진 곳에 설치하세요. 냉장고 뒤나 위에 물건이 떨어져 있나요? • 냉장고 뒤 또는 위에 있는 물건을 치우세요. 냉장고에서 소리가 들려요. “딱” “뚝” 하는 소리가 들리",
+    "automatic_rule_registration": false
+  }
+]

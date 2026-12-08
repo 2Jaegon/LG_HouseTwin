@@ -1,0 +1,27 @@
+{
+  "sku": "K220S111.AKOR",
+  "asset_sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4",
+  "contract_sha256": "c655eb9925ebea159e10c1b6d12d9480a37e36d569cbd30d30d6f3cef1318d6f",
+  "category": "kimchi-refrigerators",
+  "type": "freestanding",
+  "default_profile": "manual_general",
+  "rear_mm": 100.0,
+  "left_mm": 100.0,
+  "right_mm": 100.0,
+  "top_mm": null,
+  "minimum_cabinet_whd_mm": [
+    null,
+    null,
+    null
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general"
+  ]
+}

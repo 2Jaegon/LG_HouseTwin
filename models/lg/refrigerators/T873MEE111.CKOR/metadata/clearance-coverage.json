@@ -1,0 +1,27 @@
+{
+  "sku": "T873MEE111.CKOR",
+  "asset_sha256": "8db37ef8625d28b1ab9e526b8f662c49e023eae579da518208c5cba38f38e042",
+  "contract_sha256": "cbddb36c000a7523b26a88b103b0b2c1bd1d6c142ddf5d0024c19c3b62a26a36",
+  "category": "refrigerators",
+  "type": "freestanding",
+  "default_profile": "manual_general",
+  "rear_mm": 100.0,
+  "left_mm": 100,
+  "right_mm": 100,
+  "top_mm": 100,
+  "minimum_cabinet_whd_mm": [
+    null,
+    null,
+    null
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general"
+  ]
+}

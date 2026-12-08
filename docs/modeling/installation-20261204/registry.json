@@ -332,7 +332,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/D646GBB041.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "2fb26b2a9a32ee37d567c291fb40f6b502892bf65c3f93cd16f167f2604aa4ce",
+      "contract_sha256": "50daaedaaeb9b1354de0d6b22b280da28c37c95cc617b5590fbb3fb722949ec7",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -393,7 +393,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/D646MEE021.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "6c88cb0b1fdf554b0972299b93b98cdfd569b05dc8064019a0b5daacf81b136f",
+      "contract_sha256": "5e4920e60c8af4b9a73fa92ba274155e435b059e923adadb3bd8a95de32544a3",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -454,7 +454,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/D646SLL041.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "228cc06600dd7ab09a03fe86c048ebf2e018a0bc3e607b0827038ec1a01a6891",
+      "contract_sha256": "38fe4c6f5b0e5713b88a8c08919a6568a26ecc075e38201dc444d64b0c8d7476",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -515,7 +515,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/G646GBB021.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "2bc30d1efe02b9b167ca404bbaef2d733aaa7ea85041f1e20f9fd3397326863f",
+      "contract_sha256": "ac5ebaa5217169502f1084933484b1133cadfce9c37944877e4b4f25d498fb49",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -576,7 +576,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/G646GBB031.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "fcbc3b4d2be9fe5db163fc1ebaf6e69db81f2d50734a1941150971ed63942049",
+      "contract_sha256": "bd60816e79b75a852b49c0dc4dc7dbf02c9eb44364c92275b04edfc0c3a355d7",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -633,7 +633,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/G646GBB341.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "1ccfadf91a6baf5f1f1b4084b450a22de154799b9f86302966c9759a74a8978a",
+      "contract_sha256": "a002bf8b46d256f04e4330cae000de9dfdc5db4f2d1456bce1bee02d2166f876",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -694,7 +694,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/G646MEE021.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "f878ad40cf371e5e4799edf2488331cc9b13ae1530a792c0f57f65f9fc90e3c1",
+      "contract_sha256": "d1424f676dbfda4e03ab196da0942b71d711d4e8873761d2aaa850095c969777",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -755,7 +755,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/H876GBB011.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "05ec2d8214fe0b22fc1d61d440d750724c9c769c0f94d6da7b1e64b005091787",
+      "contract_sha256": "6dcbbe3a0d7c9b7c90862841bcc65119aed77df130943873e2dfab98fe1bdbff",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -820,7 +820,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/H876GBB111.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "bb86500ac88992c2f163e9efdafe249bd3e4c859365a9432653406549c9376a0",
+      "contract_sha256": "91a17db200d1d39a0ac0fe43e39051071de152308ec0f0a46131512d7292922f",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -881,7 +881,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/M616GBB0M1.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "4d48e27506ebe2eb05fb4e5687e8aeb09078303f022108c57e1f51e83402c16b",
+      "contract_sha256": "d93e643cea1f75b8e729a6fd7314e00e6b7abc7739240a462ad7b6a408607aa5",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -946,7 +946,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/M876GBB231.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "fe36bdb531fa34fb618c46613fbb5bf13df2eeed0b9c5a3391bf47819ac32ec6",
+      "contract_sha256": "7348c8cce2e6c420e46a437a2ab5a23f8b4447750f39ff0860a904552c4428ce",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1003,7 +1003,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/M876GBB582.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26",
+      "contract_sha256": "d57b723ce099b654e8647628ab58ddacdd8ce022b2fc7a729633015fc282d8fb",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1064,7 +1064,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/P606GBB092.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "d0e130c10390a9a1c8441f3f17d0a14a469d6c0b5026e7461e933fd65bbcd91d",
+      "contract_sha256": "e75ed93910c75690c71fbf495f09b351f93d0af904daa7e24477efc3ecc0623b",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -1125,7 +1125,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/Q405MEE131.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "f57e1c92a1f14f4ce1365dfbbda630cd5fcf5dc280c6c1d26ff253796165fe3f",
+      "contract_sha256": "8880e507ffd1f66bc6abebe8f3e36761359de9e248a28141287da64342e47df2",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -1186,7 +1186,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/Q405MEE133.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "c58c00194ab19ade5a880d5cc56641ba0020fce74ba4d728b7cc6b296c3d2a91",
+      "contract_sha256": "d346ab5eaed87f97d8ca09062dafb409273efdb0036eaa130911fa29c2dbf476",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -1251,7 +1251,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/S834MEE111.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "114796658782cf426da668e5472581193ef908a9cae2fd8f995eaec3678b40b0",
+      "contract_sha256": "3c3dd125dc26eafb12391660e52d4e16dae805d8dbcab268d6c3c637a72c0dfb",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1312,7 +1312,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/S836MDS002.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "82746be7183330de5a50a3983726f32acd50a20b10c59c4f8488e12aaf5be06c",
+      "contract_sha256": "ae4131f19933c9c5abe3a7bf9e651fedd2911d9c072c0b71abb4f8a9c2822ecd",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1373,7 +1373,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/S836MEE022.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "c3da606350cb6b3979e74f0a0dd1458b2ac935d24ace9f529a3f1e4258f50e8e",
+      "contract_sha256": "616dcb2af34e254909494bdc79b2657f1024b049a93e24790eee83b7391702a9",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1438,7 +1438,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/T873MEE111.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "c331f9a73ec2b402698d70503a213aca51facaa3fef52c6cb52efcd3282b195f",
+      "contract_sha256": "cbddb36c000a7523b26a88b103b0b2c1bd1d6c142ddf5d0024c19c3b62a26a36",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1499,7 +1499,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/T876MEE012.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "9a0a169e450bae4395e65b8c841b28183adacf561069c19af75d7f2eabcb5cc6",
+      "contract_sha256": "76cd771ee5b6a60e1c9ffe926c1a229dce30d662f4814656744b8121675eec76",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1556,7 +1556,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/T876MEE1H1.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "ad5f626fe3022e0e60ac815f717e462a277bda6ef8fb7b36cc69efffe37054e1",
+      "contract_sha256": "0c8d0488bbd254aaee6e2c5fd46a4daf047d9e602cecfb113f2e9eef830107a5",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1621,7 +1621,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/T876MQQ1H1.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "556b5fc7cf574a760652496f37a00a3fffbdc41fdb98673e3661fb17ce76a91e",
+      "contract_sha256": "6baea2175639c9f118e5d026dd6e9e84ef4a0ea4a75eadc720c0064c9f809e9e",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1992,7 +1992,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "3285e4a7684d68fff9680b0488cbbcd9770255bf9b9eaf847d5710e52b7cb312",
+      "contract_sha256": "6afab299db153274605818274a4cd9ff2dc803c23ee2859e64b0858116684e68",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2045,7 +2045,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386GBB281.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "56435acd44f604bf83fc527b5bdf335c52b601f73aaf2aad42486e05401367d8",
+      "contract_sha256": "3b390ee8998e566e62b7541dffceb9e2e61780642d2077244fc9ad90082fc9a5",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2098,7 +2098,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386GQQ261.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "59bac4d0a435243e6dc1bd912ee4e6588bab839bca82efc93d96b5f216936b7f",
+      "contract_sha256": "47129636cc11949191736b255403036c454a6ff02e34a68d5156d4546b8b6330",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2151,7 +2151,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386MEE241.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "e5d7d18c402db0a75b9d541f6f84282c0492b545f64f25f93851b9da0ef7f613",
+      "contract_sha256": "97e6b05d96fcd8f26f5cf369a48f288d47df68e70580e55289663301ffddbe78",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2204,7 +2204,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386MQQ221.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "a1787cc77edb765150f663860ce97ac4171325df6e9c369c450ba5cd80b2ae8b",
+      "contract_sha256": "78d845d464dc9e170b9b46f35a3fccc54fc5a64aed45dddb52a5454b21137836",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2257,7 +2257,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386SLL261.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "ec3acacf88958c7f8a5fa77b7602e6d7a1b4adc8b4c7e9ef4fb7055d2b034ebc",
+      "contract_sha256": "93f3293a3bd7f1b6d72bdce800c56082af50b690f6975e0212b1fdf031c314f7",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2310,7 +2310,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386SLL281.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "7df2836274c06abb7217a429f5e1580737664a970e59d58de90b7a5bd0e55238",
+      "contract_sha256": "d2e5206b36d95a04868d9c8b55d51fb4ecbbddb9ac5753ae0ba6e93adace1b23",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2363,7 +2363,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386SVV261.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "1289a9ed5824a043c69467bd51874556339f1dbb7bfc017a9ee9ce868e71c041",
+      "contract_sha256": "54e993cdd00dac8c2d5452a9d6733f78441235a8866ab32cdb112e0b0b13890d",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2416,7 +2416,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386SVV281.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "c885a34d0d6e55a95f1924dacca99ae48a07067b42874f75ae5a919ee6ff98e7",
+      "contract_sha256": "82827710b2092f453baf72eddac1802e141171c4bbdb0fbb0ffa2f3f0f29482d",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2469,7 +2469,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "4fb9dc8938001bf084c98629d4dea8d105b2d3e604139c8ab025d23d84e0fa38",
+      "contract_sha256": "66dfae47f1ce240e538651fa0f217b52e806fe41a9b9eede0315e15483530060",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2522,7 +2522,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z484GBB173.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "12a28c6e4f03d784909cbbc798a78dbed4def57355b0cacc02f77b3547d3cf5e",
+      "contract_sha256": "451abda3de6367fa011487d7d90fa96212cb8b1d850212096f2b84e4cfb0b384",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",

@@ -1,7 +1,7 @@
 {
   "sku": "Q405MEE133.AKOR",
   "asset_sha256": "7f4b5b406dc7b2aabfce0f9203d33fc2ba409679f864274e8237555f6168384a",
-  "contract_sha256": "c58c00194ab19ade5a880d5cc56641ba0020fce74ba4d728b7cc6b296c3d2a91",
+  "contract_sha256": "d346ab5eaed87f97d8ca09062dafb409273efdb0036eaa130911fa29c2dbf476",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     697.0000267028809,

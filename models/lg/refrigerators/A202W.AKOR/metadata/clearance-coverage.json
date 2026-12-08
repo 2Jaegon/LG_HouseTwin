@@ -1,0 +1,27 @@
+{
+  "sku": "A202W.AKOR",
+  "asset_sha256": "515bccb1abed03a102a5e99fce200abec6d46c90da1bb93af05d0dd681856129",
+  "contract_sha256": "ecbc410861a4f0faab9d5f55c830a6cf450aa79c4e3af83b6e118ae982f066e3",
+  "category": "refrigerators",
+  "type": "freestanding",
+  "default_profile": "manual_general",
+  "rear_mm": 100.0,
+  "left_mm": 100.0,
+  "right_mm": 100.0,
+  "top_mm": null,
+  "minimum_cabinet_whd_mm": [
+    null,
+    null,
+    null
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general"
+  ]
+}

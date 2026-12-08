@@ -1,5 +1,5 @@
 // Pure millimetre planning. Product meshes and door laws are never resized/rebuilt here.
-export const VERSION='thermal-layout-20261204-v1';
+export const VERSION='thermal-layout-20261208-v2';
 export const TYPES={freestanding:'일반형 · 프리스탠딩',kitchen_fit:'가구 밀착형 · 키친핏 계열',fully_integrated:'완전 빌트인 · 가구도어 결합형',unknown:'설치 타입 확인 필요'};
 const number=x=>typeof x==='number'&&Number.isFinite(x),positive=x=>number(x)&&x>0,nonnegative=x=>number(x)&&x>=0;
 const pending=reason=>({state:'needs_verification',reason});
@@ -12,6 +12,9 @@ export function planInstallation(contract,input={}){
  const p=contract.profiles.find(x=>x.id===input.profile_id);
  if(!p){item('profile','needs_verification','공식 근거가 연결된 설치 프로필 선택 필요');return finish();}
  if(p.evidence_status!=='official_document_reviewed'){item('evidence','needs_verification','설치 수치의 공식 근거 검토가 완료되지 않음');return finish();}
+ if(input.installation_scenario!==undefined&&input.installation_scenario!=='single'){
+  item('installation_scenario','needs_verification','현재 프로필은 단독 배치용입니다. 조합 설치는 정확 모델 조합·사이 간격·키트·환기 조건 확인이 필요합니다.');return finish();
+ }
  if(contract.type.category==='unknown')item('type','needs_verification','공식 설치 타입 미확인 · 프로필 수치와 별도 확인');
  const mode=input.mode??'new_cabinet';
  if(!['new_cabinet','existing_niche'].includes(mode)){item('mode','needs_verification','지원되는 설치 상황 선택 필요');return finish();}

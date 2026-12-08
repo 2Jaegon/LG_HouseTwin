@@ -1,0 +1,28 @@
+{
+  "sku": "Z225MEE151.AKOR",
+  "asset_sha256": "d45559003e3964314948b410f18b104b39aeac70dba7003b4ba4e25c433642d0",
+  "contract_sha256": "4f0db50bc813b69af453d0e15f45b8acf2636a2edbf14fb3552dc3e84e1e8c23",
+  "category": "kimchi-refrigerators",
+  "type": "freestanding",
+  "default_profile": "manual_general",
+  "rear_mm": 100.0,
+  "left_mm": 100.0,
+  "right_mm": 100.0,
+  "top_mm": null,
+  "minimum_cabinet_whd_mm": [
+    null,
+    null,
+    null
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general",
+    "guide_single"
+  ]
+}

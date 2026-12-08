@@ -1732,9 +1732,9 @@
   },
   "motion_geometry_verification": {
     "revision": "motion-evidence-20261208-v2",
-    "verification_run_complete": false,
+    "verification_run_complete": true,
     "verification_complete": false,
-    "runtime_checked_models": null,
+    "runtime_checked_models": 47,
     "configured_full_extension_blocked_models": [
       "D646GBB041.CKOR",
       "D646MEE021.CKOR",
@@ -1770,5 +1770,44 @@
       "G646MEE021.AKOR freezer drawer outer width/depth, inner door cross-section and measured rail full travel",
       "Equivalent exact-SKU evidence for the other blocked models; do not copy G646 hinge assumptions into freestanding or other families"
     ]
+  },
+  "installation_clearance_audit": {
+    "revision": "clearance-audit-20261208",
+    "model_count": 47,
+    "profiles": 75,
+    "registered_default_gap_counts": {
+      "rear": 47,
+      "left": 47,
+      "right": 47,
+      "top": 37
+    },
+    "default_all_four_numeric_models": 37,
+    "remaining_top_unknown_skus": [
+      "A202S.AKOR",
+      "A202W.AKOR",
+      "B053S14.AKOR",
+      "B053W14.AKOR",
+      "B103S14.AKOR",
+      "K135LW123.AKOR",
+      "K220S111.AKOR",
+      "K225MB131.AKOR",
+      "Z135MEE123.AKOR",
+      "Z225MEE151.AKOR"
+    ],
+    "official_source_file_page_hash_checks_passed": true,
+    "general_manual_supplement_models": 33,
+    "general_manual_supplement_source_pages": 16,
+    "general_manual_and_dedicated_fit_profiles_separate": true,
+    "exact_pair_profiles_registered": 0,
+    "front_full_sweeps": "needs_verification",
+    "ventilation_routes": "needs_verification",
+    "physical_installation_verified_models": 0,
+    "fully_integrated_selected_models": 0,
+    "node_boundary_and_unknown_checks": 711,
+    "actual_r160_runtime_checked_models": 47,
+    "audit_complete": true,
+    "all_installation_clearances_verified": false,
+    "production_deployed": false,
+    "csv": "docs/modeling/clearance-audit-20261208/model-clearances.csv"
   }
 }

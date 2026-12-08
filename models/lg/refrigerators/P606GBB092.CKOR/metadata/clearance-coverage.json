@@ -1,0 +1,27 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "asset_sha256": "ef1f7e60f9e9a72d650da7f2144c29d9957483426936ba5ab9ac92faed566b79",
+  "contract_sha256": "e75ed93910c75690c71fbf495f09b351f93d0af904daa7e24477efc3ecc0623b",
+  "category": "refrigerators",
+  "type": "kitchen_fit",
+  "default_profile": "manual_general",
+  "rear_mm": 25.0,
+  "left_mm": 100,
+  "right_mm": 100,
+  "top_mm": 100,
+  "minimum_cabinet_whd_mm": [
+    null,
+    null,
+    null
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general"
+  ]
+}

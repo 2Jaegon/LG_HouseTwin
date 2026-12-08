@@ -1,0 +1,27 @@
+{
+  "sku": "B103S14.AKOR",
+  "asset_sha256": "5c7692b3ceef121e7fbec19088fc0f0d86a28cc3c60b5f99b1f4154082a4ef54",
+  "contract_sha256": "1d43ab9663dd9b375bddf834bb24843a9481f37c9ed7e2140cd809f4db7ade27",
+  "category": "refrigerators",
+  "type": "freestanding",
+  "default_profile": "manual_general",
+  "rear_mm": 100.0,
+  "left_mm": 100.0,
+  "right_mm": 100.0,
+  "top_mm": null,
+  "minimum_cabinet_whd_mm": [
+    null,
+    null,
+    null
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general"
+  ]
+}

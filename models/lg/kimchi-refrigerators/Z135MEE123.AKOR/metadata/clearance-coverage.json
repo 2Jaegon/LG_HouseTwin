@@ -1,0 +1,28 @@
+{
+  "sku": "Z135MEE123.AKOR",
+  "asset_sha256": "03fcd1d026c3e3073211d0b72203ebefb6aa0655e2cfeec2e222c4997819544b",
+  "contract_sha256": "8634791ec65ba28cee530751155442aa78f6cd6d97e519e9894a270054b83788",
+  "category": "kimchi-refrigerators",
+  "type": "freestanding",
+  "default_profile": "manual_general",
+  "rear_mm": 100.0,
+  "left_mm": 100.0,
+  "right_mm": 100.0,
+  "top_mm": null,
+  "minimum_cabinet_whd_mm": [
+    null,
+    null,
+    null
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general",
+    "guide_single"
+  ]
+}

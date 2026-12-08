@@ -1,0 +1,28 @@
+{
+  "sku": "Z386GBB281.AKOR",
+  "asset_sha256": "107fb4dec85df509b53d908a72229d3db5089119be87ea8d1dfd78531c1a4d04",
+  "contract_sha256": "3b390ee8998e566e62b7541dffceb9e2e61780642d2077244fc9ad90082fc9a5",
+  "category": "kimchi-refrigerators",
+  "type": "kitchen_fit",
+  "default_profile": "guide_single",
+  "rear_mm": 4,
+  "left_mm": 4,
+  "right_mm": 4,
+  "top_mm": 9,
+  "minimum_cabinet_whd_mm": [
+    705,
+    1869,
+    700
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general",
+    "guide_single"
+  ]
+}

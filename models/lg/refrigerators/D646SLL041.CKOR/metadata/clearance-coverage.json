@@ -1,0 +1,28 @@
+{
+  "sku": "D646SLL041.CKOR",
+  "asset_sha256": "d9d8d0e53c7c8c5f6ea1e77810c49631c4c5313715d2c0186d48ec4a54ca9e50",
+  "contract_sha256": "38fe4c6f5b0e5713b88a8c08919a6568a26ecc075e38201dc444d64b0c8d7476",
+  "category": "refrigerators",
+  "type": "kitchen_fit",
+  "default_profile": "guide_single",
+  "rear_mm": 2,
+  "left_mm": 4,
+  "right_mm": 4,
+  "top_mm": 9,
+  "minimum_cabinet_whd_mm": [
+    919,
+    1869,
+    700
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general",
+    "guide_single"
+  ]
+}

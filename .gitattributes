@@ -98,6 +98,13 @@ docs/modeling/motion-self-collision-20261208/**/*.png filter=lfs diff=lfs merge=
 docs/modeling/motion-self-collision-20261208/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 models/lg/refrigerators/**/metadata/motion-verification.json -text
 models/lg/kimchi-refrigerators/**/metadata/motion-verification.json -text
+docs/modeling/clearance-audit-20261208/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/modeling/clearance-audit-20261208/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/modeling/clearance-audit-20261208/**/*.json -text
+docs/modeling/clearance-audit-20261208/**/*.csv -text
+models/lg/refrigerators/**/metadata/clearance-coverage.json -text
+models/lg/kimchi-refrigerators/**/metadata/clearance-coverage.json -text
+models/lg/**/references/installation-20261204/clearance-supplement.json -text
 models/lg/refrigerators/**/references/installation-20261204/*.json -text
 models/lg/kimchi-refrigerators/**/references/installation-20261204/*.json -text
 

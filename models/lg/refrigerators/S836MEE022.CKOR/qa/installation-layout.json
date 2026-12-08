@@ -1,7 +1,7 @@
 {
   "sku": "S836MEE022.CKOR",
   "asset_sha256": "4622526f0af7cbb717706b556c80131aa23d25c49bd1ff66da987106c0485fb1",
-  "contract_sha256": "c3da606350cb6b3979e74f0a0dd1458b2ac935d24ace9f529a3f1e4258f50e8e",
+  "contract_sha256": "616dcb2af34e254909494bdc79b2657f1024b049a93e24790eee83b7391702a9",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     912.9999876022339,

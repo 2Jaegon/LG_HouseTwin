@@ -66,7 +66,7 @@
     "revision": "site-assessment-20261204-v2",
     "contract": {
       "path": "metadata/installation-layout.json",
-      "sha256": "ad5f626fe3022e0e60ac815f717e462a277bda6ef8fb7b36cc69efffe37054e1"
+      "sha256": "0c8d0488bbd254aaee6e2c5fd46a4daf047d9e602cecfb113f2e9eef830107a5"
     },
     "site_requirements": {
       "path": "metadata/site-requirements.json",
@@ -99,5 +99,10 @@
     "configured_full_extension": "blocked_by_rendered_contact",
     "physical_kinematics": "needs_verification",
     "verification_complete": false
+  },
+  "clearance_coverage": {
+    "path": "metadata/clearance-coverage.json",
+    "sha256": "546be045b8777f610eec862483ed597bd7a6a67a674bb1d4fba8b44628e6bc31",
+    "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
   }
 }

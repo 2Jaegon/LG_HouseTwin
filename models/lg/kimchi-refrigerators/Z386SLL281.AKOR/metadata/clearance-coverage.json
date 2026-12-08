@@ -1,0 +1,28 @@
+{
+  "sku": "Z386SLL281.AKOR",
+  "asset_sha256": "dbbb5e51ceb71b828161a56e5479d0933294c6acc157d2715390e74e8df2d22f",
+  "contract_sha256": "d2e5206b36d95a04868d9c8b55d51fb4ecbbddb9ac5753ae0ba6e93adace1b23",
+  "category": "kimchi-refrigerators",
+  "type": "kitchen_fit",
+  "default_profile": "guide_single",
+  "rear_mm": 4,
+  "left_mm": 4,
+  "right_mm": 4,
+  "top_mm": 9,
+  "minimum_cabinet_whd_mm": [
+    705,
+    1869,
+    700
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general",
+    "guide_single"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "sku": "Z386MQQ221.AKOR",
+  "asset_sha256": "fc2bbf95be3d40f1b214ec2466581f2909a10af24c8bba476e4f0a124e7b302c",
+  "contract_sha256": "78d845d464dc9e170b9b46f35a3fccc54fc5a64aed45dddb52a5454b21137836",
+  "category": "kimchi-refrigerators",
+  "type": "kitchen_fit",
+  "default_profile": "guide_single",
+  "rear_mm": 4,
+  "left_mm": 4,
+  "right_mm": 4,
+  "top_mm": 9,
+  "minimum_cabinet_whd_mm": [
+    705,
+    1869,
+    700
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general",
+    "guide_single"
+  ]
+}

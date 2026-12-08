@@ -1,7 +1,7 @@
 {
   "sku": "Z386MQQ221.AKOR",
   "asset_sha256": "fc2bbf95be3d40f1b214ec2466581f2909a10af24c8bba476e4f0a124e7b302c",
-  "contract_sha256": "a1787cc77edb765150f663860ce97ac4171325df6e9c369c450ba5cd80b2ae8b",
+  "contract_sha256": "78d845d464dc9e170b9b46f35a3fccc54fc5a64aed45dddb52a5454b21137836",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     697.0000267028809,

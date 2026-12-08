@@ -1,0 +1,28 @@
+{
+  "sku": "Z484GBB173.AKOR",
+  "asset_sha256": "03e1afe13bd12aef4c3b26c7d99ccfac88b10479607c8f754b8d7db3c4111623",
+  "contract_sha256": "451abda3de6367fa011487d7d90fa96212cb8b1d850212096f2b84e4cfb0b384",
+  "category": "kimchi-refrigerators",
+  "type": "kitchen_fit",
+  "default_profile": "guide_single",
+  "rear_mm": 25,
+  "left_mm": 4,
+  "right_mm": 4,
+  "top_mm": 15,
+  "minimum_cabinet_whd_mm": [
+    843,
+    1875,
+    700
+  ],
+  "cabinet_datum_verified": false,
+  "ventilation_route": "needs_verification",
+  "front_door_drawer_lid_sweep": "needs_verification",
+  "pair_installation": "needs_verification_exact_combination",
+  "maintenance_withdrawal": "needs_verification",
+  "physical_installation": "needs_verification",
+  "all_installation_clearances_verified": false,
+  "profiles": [
+    "manual_general",
+    "guide_single"
+  ]
+}

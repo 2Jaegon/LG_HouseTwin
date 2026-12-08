@@ -1,6 +1,6 @@
 {
   "schema": "housetwin.installation-layout/1",
-  "revision": "2026-12-04-v2",
+  "revision": "2026-12-08-clearance-supplement",
   "sku": "S836MDS002.CKOR",
   "model": "S836MDS002",
   "category": "refrigerators",
@@ -21,14 +21,14 @@
   "profiles": [
     {
       "id": "manual_general",
-      "label": "정확 모델 설명서 · 일반 배치",
+      "label": "정확 모델 설명서 · 일반 배치 / 냉각 기본 간격 포함",
       "context": "manual_general_standalone_conditions",
       "evidence_status": "official_document_reviewed",
       "clearances_mm": {
         "rear": 100.0,
-        "left": null,
-        "right": null,
-        "top": null
+        "left": 100,
+        "right": 100,
+        "top": 100
       },
       "evidence": {
         "rear": {
@@ -39,6 +39,42 @@
           "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba",
           "render": "docs/modeling/installation-20261204/references/manual-pages/e5f2695d0708-p21.png",
           "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        "left": {
+          "category": "official_exact_support_linked_manual_general_troubleshooting",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+          "file": "models/lg/refrigerators/S836MDS002.CKOR/references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+          "page": 25,
+          "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba",
+          "render": "docs/modeling/clearance-audit-20261208/references/e5f2695d0708-p25.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim.",
+          "section": "고장 신고 전 확인하기 > 냉장·냉동 > 주위 공간",
+          "reviewed": "2026-12-08",
+          "scope": "General cooling troubleshooting advice only. Kept in manual_general; not copied into Fit & Max guide profile, not a universal clearance and not an actual airflow approval."
+        },
+        "right": {
+          "category": "official_exact_support_linked_manual_general_troubleshooting",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+          "file": "models/lg/refrigerators/S836MDS002.CKOR/references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+          "page": 25,
+          "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba",
+          "render": "docs/modeling/clearance-audit-20261208/references/e5f2695d0708-p25.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim.",
+          "section": "고장 신고 전 확인하기 > 냉장·냉동 > 주위 공간",
+          "reviewed": "2026-12-08",
+          "scope": "General cooling troubleshooting advice only. Kept in manual_general; not copied into Fit & Max guide profile, not a universal clearance and not an actual airflow approval."
+        },
+        "top": {
+          "category": "official_exact_support_linked_manual_general_troubleshooting",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+          "file": "models/lg/refrigerators/S836MDS002.CKOR/references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+          "page": 25,
+          "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba",
+          "render": "docs/modeling/clearance-audit-20261208/references/e5f2695d0708-p25.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim.",
+          "section": "고장 신고 전 확인하기 > 냉장·냉동 > 주위 공간",
+          "reviewed": "2026-12-08",
+          "scope": "General cooling troubleshooting advice only. Kept in manual_general; not copied into Fit & Max guide profile, not a universal clearance and not an actual airflow approval."
         }
       },
       "sources": [
@@ -50,6 +86,18 @@
           "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba",
           "render": "docs/modeling/installation-20261204/references/manual-pages/e5f2695d0708-p21.png",
           "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        {
+          "category": "official_exact_support_linked_manual_general_troubleshooting",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+          "file": "models/lg/refrigerators/S836MDS002.CKOR/references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+          "page": 25,
+          "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba",
+          "render": "docs/modeling/clearance-audit-20261208/references/e5f2695d0708-p25.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim.",
+          "section": "고장 신고 전 확인하기 > 냉장·냉동 > 주위 공간",
+          "reviewed": "2026-12-08",
+          "scope": "General cooling troubleshooting advice only. Kept in manual_general; not copied into Fit & Max guide profile, not a universal clearance and not an actual airflow approval."
         }
       ],
       "official_opening_whd_mm": [
@@ -62,6 +110,10 @@
         {
           "id": "manual_cabinet_application",
           "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        },
+        {
+          "id": "general_troubleshooting_scope",
+          "label": "일반 냉각 문제 해결의 천장·좌우 100mm 지침을 적용한 배치 · 전용 밀착 설치가이드 조건과 혼합 금지"
         }
       ],
       "unknown": [
@@ -257,7 +309,25 @@
       "field": "rear",
       "manual": 100.0,
       "guide": 50,
-      "resolution": "Separate selectable contexts. No summing, silent substitution or automatic physical approval."
+      "resolution": "Separate applicable contexts. General troubleshooting and exact dedicated installation guide must not be silently merged or substituted."
+    },
+    {
+      "field": "left",
+      "manual": 100,
+      "guide": 50,
+      "resolution": "Separate applicable contexts. General troubleshooting and exact dedicated installation guide must not be silently merged or substituted."
+    },
+    {
+      "field": "right",
+      "manual": 100,
+      "guide": 50,
+      "resolution": "Separate applicable contexts. General troubleshooting and exact dedicated installation guide must not be silently merged or substituted."
+    },
+    {
+      "field": "top",
+      "manual": 100,
+      "guide": 20,
+      "resolution": "Separate applicable contexts. General troubleshooting and exact dedicated installation guide must not be silently merged or substituted."
     }
   ],
   "physical_installation": "needs_verification",

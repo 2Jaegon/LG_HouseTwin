@@ -1,0 +1,30 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "model_path": "models/lg/refrigerators/T876MEE1H1.CKOR",
+  "contract": "models/lg/refrigerators/T876MEE1H1.CKOR/metadata/installation-layout.json",
+  "axes": [
+    "top"
+  ],
+  "values_mm": {
+    "top": 100
+  },
+  "source": {
+    "category": "official_exact_support_linked_manual_general_troubleshooting",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw",
+    "file": "models/lg/refrigerators/T876MEE1H1.CKOR/references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+    "page": 27,
+    "sha256": "d009424463187ba55982fdc1f3ef94f4f30687758bf4f6b6dbec291e249d3815",
+    "render": "docs/modeling/clearance-audit-20261208/references/d00942446318-p27.png",
+    "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim.",
+    "section": "고장 신고 전 확인하기 > 냉장·냉동 > 주위 공간",
+    "reviewed": "2026-12-08",
+    "scope": "General cooling troubleshooting advice only. Kept in manual_general; not copied into Fit & Max guide profile, not a universal clearance and not an actual airflow approval."
+  },
+  "context": "을 꽉 닫으세요. 냉장고 주위에 적당한 공간이 있나요? • 냉장고를 설치할 때는 냉장고를 천장과 좌우 벽면에서 최소 10 cm 이상 떨어진 곳에 설치하세요. 설치한 곳의 온도가 5 ℃보다 아래인가요? • 주위 온도가 5 ℃보다 높은 곳에 설치하세요. 설치한 곳의 온도가 43 ℃보다 높은가요? • 주위 온",
+  "visually_reviewed": true,
+  "visual_review_sheets": [
+    "references/supplement-sheet-0.jpg",
+    "references/supplement-sheet-1.jpg",
+    "references/supplement-sheet-2.jpg"
+  ]
+}

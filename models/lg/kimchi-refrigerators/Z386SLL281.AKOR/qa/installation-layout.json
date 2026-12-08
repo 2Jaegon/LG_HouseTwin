@@ -1,7 +1,7 @@
 {
   "sku": "Z386SLL281.AKOR",
   "asset_sha256": "dbbb5e51ceb71b828161a56e5479d0933294c6acc157d2715390e74e8df2d22f",
-  "contract_sha256": "7df2836274c06abb7217a429f5e1580737664a970e59d58de90b7a5bd0e55238",
+  "contract_sha256": "d2e5206b36d95a04868d9c8b55d51fb4ecbbddb9ac5753ae0ba6e93adace1b23",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     697.0000267028809,

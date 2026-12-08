@@ -1,7 +1,7 @@
 {
   "sku": "G646GBB021.AKOR",
   "asset_sha256": "ac26f1cb0ea27cdb018c0ab8f5e08cc916a699ac427d90257d03348a7bb19072",
-  "contract_sha256": "2bc30d1efe02b9b167ca404bbaef2d733aaa7ea85041f1e20f9fd3397326863f",
+  "contract_sha256": "ac5ebaa5217169502f1084933484b1133cadfce9c37944877e4b4f25d498fb49",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     913.9999747276306,

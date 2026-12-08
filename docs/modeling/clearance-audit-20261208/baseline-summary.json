@@ -1,0 +1,15 @@
+{
+  "model_count": 47,
+  "profile_count": 75,
+  "registered_default_gap_counts": {
+    "rear": 47,
+    "left": 39,
+    "right": 39,
+    "top": 24
+  },
+  "default_all_four_numeric_models": 24,
+  "physical_installation_verified_models": 0,
+  "pair_profiles_registered": 0,
+  "missing_or_invalid_evidence": [],
+  "scope": "Audit of stored official-source linkage and rule coverage, plus full-text numeric clearance discovery. Candidate contexts are not automatically registered and are not a visual or field approval."
+}

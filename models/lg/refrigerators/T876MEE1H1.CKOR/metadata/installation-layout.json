@@ -1,6 +1,6 @@
 {
   "schema": "housetwin.installation-layout/1",
-  "revision": "2026-12-04-v2",
+  "revision": "2026-12-08-clearance-supplement",
   "sku": "T876MEE1H1.CKOR",
   "model": "T876MEE1H1",
   "category": "refrigerators",
@@ -21,14 +21,14 @@
   "profiles": [
     {
       "id": "manual_general",
-      "label": "정확 모델 설명서 · 일반 배치",
+      "label": "정확 모델 설명서 · 일반 배치 / 냉각 기본 간격 포함",
       "context": "manual_general_standalone_conditions",
       "evidence_status": "official_document_reviewed",
       "clearances_mm": {
         "rear": 100.0,
         "left": 100.0,
         "right": 100.0,
-        "top": null
+        "top": 100
       },
       "evidence": {
         "rear": {
@@ -57,6 +57,18 @@
           "sha256": "d009424463187ba55982fdc1f3ef94f4f30687758bf4f6b6dbec291e249d3815",
           "render": "docs/modeling/installation-20261204/references/manual-pages/d00942446318-p22.png",
           "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        "top": {
+          "category": "official_exact_support_linked_manual_general_troubleshooting",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw",
+          "file": "models/lg/refrigerators/T876MEE1H1.CKOR/references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+          "page": 27,
+          "sha256": "d009424463187ba55982fdc1f3ef94f4f30687758bf4f6b6dbec291e249d3815",
+          "render": "docs/modeling/clearance-audit-20261208/references/d00942446318-p27.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim.",
+          "section": "고장 신고 전 확인하기 > 냉장·냉동 > 주위 공간",
+          "reviewed": "2026-12-08",
+          "scope": "General cooling troubleshooting advice only. Kept in manual_general; not copied into Fit & Max guide profile, not a universal clearance and not an actual airflow approval."
         }
       },
       "sources": [
@@ -68,6 +80,18 @@
           "sha256": "d009424463187ba55982fdc1f3ef94f4f30687758bf4f6b6dbec291e249d3815",
           "render": "docs/modeling/installation-20261204/references/manual-pages/d00942446318-p22.png",
           "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        {
+          "category": "official_exact_support_linked_manual_general_troubleshooting",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw",
+          "file": "models/lg/refrigerators/T876MEE1H1.CKOR/references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+          "page": 27,
+          "sha256": "d009424463187ba55982fdc1f3ef94f4f30687758bf4f6b6dbec291e249d3815",
+          "render": "docs/modeling/clearance-audit-20261208/references/d00942446318-p27.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim.",
+          "section": "고장 신고 전 확인하기 > 냉장·냉동 > 주위 공간",
+          "reviewed": "2026-12-08",
+          "scope": "General cooling troubleshooting advice only. Kept in manual_general; not copied into Fit & Max guide profile, not a universal clearance and not an actual airflow approval."
         }
       ],
       "official_opening_whd_mm": [
@@ -80,6 +104,10 @@
         {
           "id": "manual_cabinet_application",
           "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        },
+        {
+          "id": "general_troubleshooting_scope",
+          "label": "일반 냉각 문제 해결의 천장·좌우 100mm 지침을 적용한 배치 · 전용 밀착 설치가이드 조건과 혼합 금지"
         }
       ],
       "unknown": [
