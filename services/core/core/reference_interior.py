@@ -96,18 +96,44 @@ def _tiles(rect,pattern):
     return out
 
 
+def cabinetry_report(placements,runs,*,prefer_block=False):
+    """선호 문구 대신 실제 생성 부재와 같은 줄의 인접 장을 설명한다."""
+    from recommender.cabinet import KINDS
+    by_id={p['placement_id']:p['cab'] for p in placements if p.get('cab')}
+    report={'applied':[],'unknown':[],'changed':[]}
+    caps=[]
+    for cab in by_id.values():
+        cap=cab.get('ceiling_finish') or {}
+        if cap.get('state')=='on' and (cap.get('parts') or cap.get('height_mm')==0):
+            caps.append(cap)
+        report['unknown'].extend(c['label'] for c in cap.get('checks') or [] if c.get('label'))
+    if caps:report['applied'].append(f'천장까지 이어지는 상부·키큰장 마감 시안 {len(caps)}개 (설치 확인 상태 유지)')
+    block=False
+    for run in runs:
+        tall=sorted((c for c in run.get('cabinets') or [] if c.get('placement_id') in by_id
+                     and KINDS.get(by_id[c['placement_id']].get('kind'),{}).get('band')=='tall'),key=lambda c:c['s0'])
+        if any(abs(b['s0']-a['s0']-a['w'])<=20 for a,b in zip(tall,tall[1:])):
+            report['applied'].append('키큰장 블록: 같은 벽에 인접한 실제 키큰장·가전장 구성')
+            block=True
+            break
+    if prefer_block and not block:
+        report['changed'].append('키큰장 블록: 생성된 장의 수·간격 때문에 연속 블록 대신 개별 장으로 조정했어요')
+    return report
+
+
 def build_interior(room,state,spec,reference,wall_info):
     ref=reference.model_dump() if hasattr(reference,'model_dump') else reference
     m,details=ref.get('materialPreferences') or {},ref.get('detailPreferences') or {}
     report={'applied':[],'changed':[],'excluded':[],'unknown':[]}
     out={'reference_id':ref['referenceId'],'zone_id':spec.get('zone_id'),'parts':[],'report':report,'checks':[]}
     areas=spec.get('area') or []
-    if not spec.get('zone_id') or len(areas)!=1 or len(areas[0])<3:
+    has_region=bool(spec.get('zone_id') and len(areas)==1 and len(areas[0])>=3)
+    if not has_region and spec.get('scope')!='wall':
         report['excluded'].append('선택한 한 주방 영역이 없어 벽·바닥 마감을 만들지 않았어요')
         return out
-    polygon=areas[0];parts=out['parts'];out['polygon_m']=polygon
+    polygon=areas[0] if has_region else None;parts=out['parts'];out['polygon_m']=polygon
     floor_kind=details.get('floor_kind')
-    if floor_kind in ('wood','tile') and m.get('floor'):
+    if polygon and floor_kind in ('wood','tile') and m.get('floor'):
         parts.extend(_floor(polygon,floor_kind,m['floor']))
         report['applied'].append('선택 주방 영역의 '+('목재 패턴 바닥' if floor_kind=='wood' else '타일 패턴 바닥'))
     by_id={p.get('placement_id'):p for p in state.get('placements') or []}
@@ -119,7 +145,8 @@ def build_interior(room,state,spec,reference,wall_info):
         if wall is None:continue
         height=(info.get('ceiling') or {}).get('mm')
         height=height/1000 if height else (wall.measured.height_m if wall.measured and wall.measured.height_m else wall.scanned.height_m)
-        upper=[by_id[c['placement_id']] for c in run.get('cabinets') or [] if c.get('tier')=='wall' and c.get('placement_id') in by_id]
+        run_cabinets={c['placement_id']:c for c in run.get('cabinets') or []}
+        upper=[by_id[c['placement_id']] for c in run_cabinets.values() if c.get('tier')=='wall' and c.get('placement_id') in by_id]
         if m.get('backsplash') and details.get('backsplash_pattern') in ('brick','vertical','solid'):
             for ct in (run.get('finishes') or {}).get('countertops') or []:
                 box=ct.get('box')
@@ -130,18 +157,21 @@ def build_interior(room,state,spec,reference,wall_info):
                 if overlaps:y1=min(y1,*overlaps)
                 if y1<=y0:continue
                 rects=[[ct['s0']/1000,y0,ct['s1']/1000,y1]]
-                L=math.dist(wall.start,wall.end) or 1
-                u=[(wall.end[i]-wall.start[i])/L for i in (0,1)]
-                for opening in (o for o in room.openings if o.wall_id==wid):
-                    ends=[to_s(fr,[wall.start[i]+u[i]*at for i in (0,1)])[0]/1000 for at in (opening.offset_m,opening.offset_m+opening.width_m)]
+                members=set(info.get('wall_ids') or [wid])
+                actual_walls={w.wall_id:w for w in room.walls}
+                for opening in (o for o in room.openings if o.wall_id in members):
+                    actual=actual_walls[opening.wall_id]
+                    L=math.dist(actual.start,actual.end) or 1
+                    u=[(actual.end[i]-actual.start[i])/L for i in (0,1)]
+                    ends=[to_s(fr,[actual.start[i]+u[i]*at for i in (0,1)])[0]/1000 for at in (opening.offset_m,opening.offset_m+opening.width_m)]
                     cut=[min(ends),opening.sill_m,max(ends),opening.sill_m+opening.height_m]
                     rects=[r for rect in rects for r in _subtract(rect,cut)]
                 for rect in rects:
                     for a,b,c,d in _tiles(rect,details['backsplash_pattern']):
                         center=from_s(fr,(a+c)*500,4)
                         p=_box(f'reference:backsplash:{len(parts)}','reference_backsplash',[center[0],(b+d)/2,center[1]],
-                               [c-a,d-b,.006],fr['yaw']-math.pi/2,m['backsplash'],wall_id=wid,pattern=details['backsplash_pattern'])
-                        if _inside_box(p,polygon):parts.append(p)
+                               [c-a,d-b,.006],fr['yaw']-math.pi/2,m['backsplash'],wall_id=wid,wall_range_mm=[a*1000,c*1000],pattern=details['backsplash_pattern'])
+                        if polygon is None or _inside_box(p,polygon):parts.append(p)
         if (ref.get('finishPreferences') or {}).get('indirect_light'):
             for p in upper:
                 if (p.get('cab') or {}).get('kind') not in ('wall','glass_wall'):continue
@@ -152,7 +182,9 @@ def build_interior(room,state,spec,reference,wall_info):
                            [x+math.cos(yaw)*off,base-.005,z+math.sin(yaw)*off],[w-.06,.008,.012],yaw-math.pi/2,
                            '#fff0ce',proposal=True,wall_id=wid)
                 light['material']={'roughness':.4,'metallic':0,'emissive':'#ffe8bb'}
-                if _inside_box(light,polygon):parts.append(light)
+                module=run_cabinets[p['placement_id']]
+                light['extras']['wall_range_mm']=[module['s0']+30,module['s0']+module['w']-30]
+                if polygon is None or _inside_box(light,polygon):parts.append(light)
     if any(p['kind']=='reference_backsplash' for p in parts):
         report['applied'].append('실제 벽의 상판 위 백스플래시 (문·창 제외)')
     elif m.get('backsplash'):

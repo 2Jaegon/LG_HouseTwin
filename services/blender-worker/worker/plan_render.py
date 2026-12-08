@@ -87,6 +87,12 @@ def render_png(room: Room, out: str | Path, state: dict | None = None, size=(128
         "-z": [(-1, -1, -1), (1, -1, -1), (1, 1, -1), (-1, 1, -1)],
     }
     for b in sorted(boxes, key=depth):
+        surface=(b.get("extras") or {}).get("reference_surface")
+        if surface:
+            vertices=[(x,surface["height_m"],z) for x,z in surface["polygon_m"]]
+            for tri in surface["triangles"]:
+                d.polygon([_proj(vertices[i],scale,ox,oy) for i in tri],fill=(*_hex(b["color"]),255))
+            continue
         cs = _corners(b)
         rgb = _hex(b["color"])
         alpha = 140 if b["kind"] == "window" else 255

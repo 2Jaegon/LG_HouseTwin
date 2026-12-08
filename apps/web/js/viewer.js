@@ -29,6 +29,7 @@ import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
 import { counterHoles } from "./cabinet.js";
 import { ceilingSurface, ceilingRings, ceilingGeometry } from "./ceiling.js";
 import { makeKitchenAreaLayer } from "./kitchenarea3d.js";
+import { buildReferenceInterior } from "./referenceinterior3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
 import { sunLevels } from "./sunlight.js";
@@ -1593,7 +1594,7 @@ export function makeViewer(el, handlers = {}) {
             o.material.envMapIntensity = 0.25; // 방은 반사를 약하게: 해 그림자가 보이게
           }
           if (o.isMesh && (kind === "wall" || kind === "door" || kind === "window")) walls.push(o);
-          if (kind === "product" || kind === "ceiling") o.visible = false; // 제품·영역 천장은 화면에서 직접 그린다
+          if (kind === "product" || kind === "ceiling" || kind?.startsWith("reference_")) o.visible = false; // 상태 기반 미리보기와 이중 표시하지 않는다
         });
         shell = null;
         openWalls(last.list, true); // 창 자리 벽을 뚫고 그림자용 벽을 만든다 (dressRoom이 창 두께를 바꾸기 전에)
@@ -1660,7 +1661,7 @@ export function makeViewer(el, handlers = {}) {
         for (const ct of f.countertops || []) if (ct.box) items.push({ kind: "counter", box: ct.box, finish: fin(ct.s0, ct.s1), holes: counterHoles(ct.box, under) });
         for (const pl of f.plinths || []) if (pl.box) items.push({ kind: "filler", box: pl.box, finish: fin(pl.s0, pl.s1) });
       }
-      const sig = JSON.stringify(items);
+      const sig = JSON.stringify({items,reference:asm?.reference_design});
       if (sig === asmSig) return;
       asmSig = sig;
       clear(asmG);
@@ -1676,6 +1677,7 @@ export function makeViewer(el, handlers = {}) {
         g.userData = { asmFinish: it.kind };
         asmG.add(g);
       }
+      asmG.add(buildReferenceInterior(asm?.reference_design));
       roomEnvDirty = true;
     },
     /** 고른 제품이 차지하는 공간(본체 + 문 여는 공간 + 이격)을 바닥에 점선으로. null이면 지운다. pts: 평면 좌표 [[x, y], …] */

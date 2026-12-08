@@ -254,8 +254,9 @@ class LayoutMixin:
         if island:
             asm["island"] = island
         reference_design = None
+        from .reference_state import replace_reference_state
         if ref is not None:
-            from .reference_interior import build_interior
+            from .reference_interior import build_interior, cabinetry_report
             from recommender.cabinet import palette
             owned=self._candidate_placements(q,spec)
             owned_ids={x["placement_id"] for x in owned if x.get("cab")}
@@ -271,6 +272,8 @@ class LayoutMixin:
             walls={w["wall_id"]:self._wall_info(room,w["wall_id"],q) for w in spec["walls"]}
             reference_design=build_interior(room,q["scene_state"],spec,ref,walls)
             report=reference_design["report"]
+            actual_cabinets=cabinetry_report(owned,asm.get("runs") or [],prefer_block=ref.tallUnitPreferences.block is True)
+            for key in ("applied","unknown","changed"):report[key].extend(actual_cabinets[key])
             if owned_ids and fin:report["applied"].append("선택 영역 가구의 색·재질 마감")
             if owned_ids and fin.get("handle")=="push":report["applied"].append("무손잡이 플랫 도어 (푸시 마감)")
             for _,plan in plans:
@@ -280,14 +283,18 @@ class LayoutMixin:
             lp=ref.layoutPreferences.primary
             if lp==spec["layout"]:report["applied"].append("레이아웃: "+style_ref.LAYOUT_KO[lp])
             elif lp!="unknown":report["changed"].append("레이아웃: "+style_ref.LAYOUT_KO[lp]+" → "+style_ref.LAYOUT_KO[spec["layout"]]+" (설치·동선 조건을 먼저 비교했어요)")
+            if lp in ("island","peninsula") and spec["layout"]!=lp:
+                report["excluded"].append(style_ref.LAYOUT_KO[lp]+": 설치·동선 우선 비교에서 선택되지 않았어요")
             report["unknown"].extend(ref.unknownFields)
             for key in ("applied","changed","excluded","unknown"):report[key]=list(dict.fromkeys(report[key]))
             report["furniture"]=[{"placement_id":x["placement_id"],"kind":x["cab"]["kind"],"preset":x["cab"].get("preset"),
                                   "outer_mm":copy.deepcopy(x["cab"]["outer_mm"]),"parts":copy.deepcopy(x["cab"]["parts"]),
                                   "finish":copy.deepcopy(x["cab"]["finish"])} for x in owned if x.get("cab")]
-            asm["reference_design"]=reference_design
-            asm["reference"]={"id":ref.referenceId,"title":ref.title,"report":report,"source":ref.analyzed_by.get("source"),
-                              "photo_checked":bool(ref.analyzed_by.get("photo_checked"))}
+            reference={"id":ref.referenceId,"title":ref.title,"report":report,"source":ref.analyzed_by.get("source"),
+                       "photo_checked":bool(ref.analyzed_by.get("photo_checked"))}
+            replace_reference_state(asm,spec,reference_design,reference)
+        else:
+            replace_reference_state(asm,spec)
         reps = [self._run_report(room, q, next(r for r in self._runs(q) if r["run_id"] == rep["run"]["run_id"]),
                                  self._wall_info(room, wid, q), []) for (wid, _), rep in zip(plans, reps)]  # 다른 벽까지 다 놓은 뒤 다시 판정
         for (_,plan),rep in zip(plans,reps):

@@ -1063,6 +1063,14 @@ export async function customer(pid) {
   const homeSt = { auto: true };
   const homeCtx = {
     api, pid, toast, nameOf: (sku) => nameOf(sku), priceOf: (sku) => prodOf(sku)?.price_krw ?? null,
+    referenceContext: () => {
+      const active=runEd?.planningRequest?.();
+      if (active) return active;
+      const stored=project.scene_state.kitchen_assembly?.spec;
+      return stored?.requested_skus ? {skus:[...stored.requested_skus],scope:stored.scope || "kitchen",zone_id:stored.zone_id,
+        wall_id:stored.start_wall || stored.walls?.[0]?.wall_id,wall_range_mm:stored.wall_range_mm,clear:stored.clear_objects || []}
+        : {skus:plannedForFlow().skus};
+    },
     benefitOf: (sku) => prodOf(sku)?.benefit ?? null, get benefitMeta() { return benefitMeta; },
     preview: (ss) => { if (!homeReal) homeReal = project.scene_state; selPl = null; selObj = null; multi = new Set(); project.scene_state = ss; draw(); renderInspector(); },
     restore: () => { if (homeReal) project.scene_state = homeReal; homeReal = null; draw(); },

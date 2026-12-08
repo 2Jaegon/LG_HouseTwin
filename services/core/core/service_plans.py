@@ -538,7 +538,8 @@ class PlanMixin:
         furniture=Counter((x["cab"]["kind"],x["cab"]["parts"].get("style", ""),x["cab"].get("preset", ""))
                           for x in self._candidate_placements(q,spec) if x.get("cab"))
         furniture=[{"kind":kind,"style":style,"preset":preset,"count":n,
-                    "label":("인출식 팬트리" if style=="pullout" else "서랍 하부장" if style in ("drawer","drawers") else KINDS[kind]["label"])}
+                    "label":("하단 오픈 니치 상부장" if style=="niche" else "가전 니치 키큰장" if style=="homecafe"
+                             else "인출식 팬트리" if style=="pullout" else "서랍 하부장" if style in ("drawer","drawers") else KINDS[kind]["label"])}
                    for (kind,style,preset),n in sorted(furniture.items())]
         return {"id": f"plan_{sid}", "spec": spec, "layout": spec["layout"], "walls": spec["walls"], "island": res["island"],
                 "pantry": bool(spec.get("pantry")), "blocking": [], "modules": sum(len(pl["modules"]) for _, pl in res["plans"]),
