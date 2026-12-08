@@ -1316,6 +1316,8 @@ export function openRunEditor(mount, ctx, start = {}) {
       selectedSkus=[...skus];st.selectionNeedsRecheck=true;ctx.picked?.([...selectedSkus]);selectedPlans();
     }
     render();restorePanelState(mount,panel);
+    const epoch=previewEpoch;
+    globalThis.requestAnimationFrame?.(()=>{if(currentPreview(epoch))restorePanelState(mount,panel);});
     if(!st.flow && st.wall_id && (confirmed || !manual?.rep)){if(reloadWall)loadWall(st.wall_id);else refresh();}
     return true;
   };
