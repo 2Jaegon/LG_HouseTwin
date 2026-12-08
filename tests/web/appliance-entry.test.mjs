@@ -37,3 +37,15 @@ test('외부 모델 변경은 중복 수량을 보존하고 영역·범위·취�
   assert.equal(flow.replaceAppliances(fs,Array(13).fill('F')),false);assert.deepEqual(fs.skus,['D','D','F']);
   assert.equal(flow.replaceAppliances(fs,[]),false);assert.deepEqual(fs.skus,['D','D','F']);
 });
+
+test('가전 확정 뒤에는 조건을 요약하고 식사 방식만 먼저 보이며 취향은 선택 사항으로 묶는다',()=>{
+  const fs=ready();flow.setScope(fs,'kitchen');
+  fs.zones=[{zone_id:'z',purpose:'kitchen',polygon_m:[[0,0],[8,0],[8,6],[0,6]]}];flow.setZone(fs,fs.zones[0]);
+  fs.area={auto:['w1','w2'],allowed:['w1','w2'],items:[]};
+  const html=flow.flowHtml(fs,helpers);
+  assert.match(html,/data-pf-conditions-summary/);assert.match(html,/실제 벽 2면/);
+  assert.match(html,/<summary>세부 취향 조정[^<]*<\/summary>/);
+  assert.match(html,/식사는 어디서 하나요/);
+  assert.ok(html.indexOf('식사는 어디서 하나요')<html.indexOf('<summary>세부 취향 조정'));
+  assert.doesNotMatch(html,/5\. 배치안/);assert.match(html,/4\. 배치안/);
+});
