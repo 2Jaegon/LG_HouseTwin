@@ -41,11 +41,17 @@ class LightMixin:
         if 'base' not in data:
             walls=list(room.walls) if room else []
             measured=[w.measured.height_m for w in walls if w.measured and w.measured.height_m]
-            scan=[w.scanned.height_m for w in walls if w.scanned.height_m]
+            scan=[(w.measured.height_m if w.measured and w.measured.height_m else w.scanned.height_m) for w in walls if (w.measured and w.measured.height_m) or w.scanned.height_m]
             confirmed=bool(walls and len(measured)==len(walls));values=measured if confirmed else scan
             mm=round(min(values)*1000) if values else None
-            data['base']={'mm':mm,'ok':bool(mm),'confirmed':confirmed,'src':'measured' if confirmed else 'scan' if mm else 'unknown'}
+            data['base']={'mm':mm,'ok':bool(mm),'confirmed':confirmed,'src':'measured' if confirmed else 'mixed' if measured else 'scan' if mm else 'unknown'}
         data.setdefault('zones',[])
+        from recommender.ceiling_finish import surface_for_state
+        surface=surface_for_state(p['scene_state'])
+        if surface:
+            derived={'id':'kitchen:'+surface['zone_id'],'kind':'ceiling','polygon_m':surface['polygon_m'],'height_mm':surface['height_m']*1000,
+                     'source':surface['origin'],'confirmed':surface['confirmed'],'derived':True}
+            data['zones']=[derived]+[z for z in data['zones'] if z.get('id')!=derived['id']]
         return data
 
     def ceiling_info(self,pid):
@@ -79,7 +85,7 @@ class LightMixin:
                               'source':str(z.get('source') or 'reported')[:40],'confirmed':z.get('confirmed') is True})
             if len({x['id'] for x in clean})!=len(clean):raise _invalid('천장 구역 id가 겹쳐요')
             data['zones']=clean
-        p['scene_state']['ceiling']=data;self._sync_lights(p)
+        p['scene_state']['ceiling']={**data,'zones':[z for z in data['zones'] if not z.get('derived')]};self._sync_lights(p)
         saved=self._save_project(p)
         return {**data,'project':saved,'scene_state':saved['scene_state']}
 
@@ -152,6 +158,12 @@ class LightMixin:
             if L.get('table_id'):
                 host=next((s for s in env['supports'] if s['id']==L['table_id'] and s['kind']=='surface'),None)
                 if host:
+                    fr={'c':host['c'],'long_rad':host['yaw'],'top_mm':host['height_mm']}
+                    key=[*host['c'],host['yaw'],host['height_mm']]
+                    if L.get('follow') and L.get('rel') and L.get('table_key')!=key:
+                        center,row=P.follow_pose(fr,L['rel']);L['center_xz']=list(center);L['row_rad']=row;setup.update(center_xz=list(center),row_rad=row)
+                    if L.get('follow'):
+                        L['rel']=P.rel_to_table(fr,tuple(L['center_xz']),L.get('row_rad') or 0);L['table_key']=key
                     setup.update(mode='table',top_mm=host['height_mm'],gap_mm=L.get('gap_mm') or 800)
                     env['table']={'c':host['c'],'yaw':host['yaw'],'w':host['w'],'d':host['d'],'top_mm':host['height_mm']}
                 else:return {'state':'blocked','geometry_state':'blocked','can_place':False,'installation_verified':False,'issues':[{'code':'support_required','level':'no','label':'연결한 식탁·아일랜드가 없어요'}],'lamps':[]}
@@ -172,8 +184,8 @@ class LightMixin:
         if not (p.get('scene_state') or {}).get('ceiling_lights') or not p.get('scan'):return
         room=self._load_room(p['project_id'])
         for L in p['scene_state']['ceiling_lights']:
-            res=self._solve_light(p,room,L)
-            if res['can_place']:self._apply_light(L,res)
+            trial=copy.deepcopy(L);res=self._solve_light(p,room,trial)
+            if res['can_place']:self._apply_light(trial,res);L.clear();L.update(trial)
             else:
                 L['state']=res['state'];L['geometry_state']=res['geometry_state'];L['issues']=copy.deepcopy(res['issues']);L['installation_verified']=False
                 if res['geometry_state']=='need_ceiling':L['lamps']=[];L['position_y_mm']=None
@@ -220,6 +232,7 @@ class LightMixin:
         old=next((x for x in p['scene_state'].get('ceiling_lights') or [] if x['light_id']==lid),None)
         if old is None:raise _invalid('조명을 찾을 수 없어요')
         L=copy.deepcopy(old);L.update({k:v for k,v in args.items() if k!='dry_run'})
+        if any(k in args for k in ('center_xz','row_rad','follow','table_id')):L.pop('rel',None);L.pop('table_key',None)
         res=self._solve_light(p,room,L)
         return self._light_result(p,L,res,args.get('dry_run',True) is not False)
 

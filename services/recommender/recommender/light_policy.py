@@ -87,6 +87,14 @@ def evaluate(model: dict, setup: dict, ceiling: dict, env: dict) -> dict:
             anchor=tuple(lamp['anchor_xz']);shape=_shape(model,anchor,row)
             if not _covers(shape,polygons) or any(not _covers(_circle(p,model['canopy_d_mm']/2000),polygons) for p in P.canopy_points(model,anchor,row)):
                 add('outside_room','조명 갓 또는 천장판 전체가 방 안에 들어와야 해요')
+            for point in P.canopy_points(model,anchor,row):
+                canopy=_circle(point,model['canopy_d_mm']/2000)
+                for zone in ceiling.get('zones') or []:
+                    if not _over(canopy,zone['polygon_m']):continue
+                    if zone.get('kind')=='opening':add('canopy_on_opening','천장판이 천장 개구부를 침범해요')
+                    elif zone.get('kind') in ('beam','ceiling') and not polygon_inside(canopy,zone['polygon_m'],1e-6) and zone.get('height_mm')!=height:
+                        add('canopy_on_edge','천장판이 보 또는 천장 단차 경계를 가로질러요')
+                    if not zone.get('confirmed'):add('ceiling_unconfirmed','선택 위치의 천장 구역 높이와 출처 확인이 필요해요','check')
             bottom=lamp.get('bottom_mm')
             if bottom is not None and bottom<0:
                 add('below_floor','조명이 바닥 아래로 내려와요')
@@ -129,6 +137,7 @@ def evaluate(model: dict, setup: dict, ceiling: dict, env: dict) -> dict:
                 if math.dist(center,face)>.005 or sum(f*n for f,n in zip([-math.sin(row),math.cos(row)],normal))<.99:
                     add('wall_alignment','벽등의 뒷면을 실제 벽면에 맞추고 빛이 방 안쪽을 향하게 해 주세요')
                 if s+lo[0]/1000<0 or s+hi[0]/1000>length:add('wall_extent','벽등이 선택한 벽 구간을 벗어나요')
+                if wall.get('height_mm') and anchor_y+hi[1]>wall['height_mm']+.5:add('wall_height','벽등이 실제 장착 벽의 상단을 벗어나요')
                 for opening in wall.get('openings') or []:
                     if s*1000+hi[0]>opening['s0_mm'] and s*1000+lo[0]<opening['s1_mm'] and anchor_y+hi[1]>opening['y0_mm'] and anchor_y+lo[1]<opening['y1_mm']:
                         add('wall_opening','벽등이 문 또는 창의 개구부를 침범해요')
@@ -148,7 +157,8 @@ def evaluate(model: dict, setup: dict, ceiling: dict, env: dict) -> dict:
             # 벽등의 자기 벽만 제외한다. 다른 벽이나 파티션 관통은 막는다.
             for a,b,thickness in env.get('walls') or []:
                 if place=='wall' and wall and tuple(a)==tuple(wall['a']) and tuple(b)==tuple(wall['b']):continue
-                if any(P._seg_cross(p,q,a,b) for p,q in zip(shape,shape[1:]+shape[:1])) or any(P._seg_dist(p,a,b)<(thickness or 0)/2-1e-6 for p in shape):
+                box_center=P._to_world(tuple(center),row,(lo[0]+hi[0])/2,(lo[2]+hi[2])/2)
+                if P._seg_rect_dist(tuple(a),tuple(b),box_center,row,(hi[0]-lo[0])/1000,(hi[2]-lo[2])/1000)<(thickness or 0)/2+1e-6:
                     add('hits_wall','조명 본체가 벽을 관통하거나 닿아요')
         else:result['position_y_mm']=None
     if not base.get('confirmed') and height is not None:add('ceiling_unconfirmed','천장 높이는 확인 전 값이에요. 출처와 실측값을 확인해 주세요','check')
