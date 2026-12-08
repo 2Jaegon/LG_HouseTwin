@@ -160,11 +160,18 @@ def product_size(p: Product) -> Optional[tuple[float, float, float]]:
     return d.w / 1000, d.h / 1000, d.d / 1000
 
 
-def _clear(p: Product) -> tuple[float, float, float, bool]:
+def _clear(p: Product) -> tuple[float, float, float, tuple[str, ...]]:
+    """옆·뒤·위 이격(m)과 값이 없는 쪽 이름들. 없는 쪽은 0으로 보고 판정한다 (빈 튜플이면 다 있음)."""
     c = p.clearance_mm
     # side_total(한쪽에만 두면 되는 옆 여유)은 어느 쪽에 둘지 몰라 사각형에는 넣지 않는다
-    unknown = (c.side is None and c.side_total is None) or c.back is None or c.top is None
-    return (c.side or 0) / 1000, (c.back or 0) / 1000, (c.top or 0) / 1000, unknown
+    missing = tuple(name for name, v in (("옆", c.side if c.side is not None else c.side_total), ("위", c.top), ("뒤", c.back))
+                    if v is None)
+    return (c.side or 0) / 1000, (c.back or 0) / 1000, (c.top or 0) / 1000, missing
+
+
+def clearance_unknown_label(missing: tuple[str, ...]) -> str:
+    """'뒤 여유 정보 없음 (제품 크기만으로 판단)': 빠진 쪽만 말한다."""
+    return f"{'·'.join(missing)} 여유 정보 없음 (제품 크기만으로 판단)"
 
 
 # ---------- 가구 위에 올려 두기 ----------
@@ -517,7 +524,7 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
             break
 
     if clear_unknown:
-        add("clearance_unknown", Verdict.CONDITIONAL)
+        add("clearance_unknown", Verdict.CONDITIONAL, label=clearance_unknown_label(clear_unknown))
     if cfg.scanned_max_conditional:
         add("scan_based", Verdict.CONDITIONAL)
     v = worst(verdicts) if verdicts else Verdict.FIT
