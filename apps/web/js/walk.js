@@ -72,7 +72,22 @@ export function doorHang(o, p1, p2, centre) {
   return { ends: o.hinge === "both" ? ["start", "end"] : [o.hinge === "end" ? "end" : "start"], n: [nx + 0, ny + 0] };
 }
 
-/** 방문 문짝이 열린 자리 (doorHang 규칙으로 90° 연 자리). 양개문은 반 폭 문짝 두 장.
+/** 미닫이문: 도면에 열리는 호 없이 문짝만 그린 문 (room.json operation). 문짝이 벽 줄 안에서 옆으로 비켜나 방으로 열리는 자리가 없다 */
+export const isSliding = (o) => o?.operation === "sliding";
+export const SLIDE_LAP_M = 0.04, SLIDE_TRACK_M = 0.02; // 닫힌 두 장이 가운데에서 겹치는 길이, 벽 가운데 줄에서 레일까지
+
+/** 닫힌 미닫이 문짝 두 장 (평면 좌표 선분 [[시작, 끝], [시작, 끝]]). 문 양 끝에서 가운데를 조금 넘어 서로 겹치고,
+ *  벽 가운데 줄 양쪽 레일에 한 장씩 놓인다. 평면도(plan.js)가 그리고 3D(room3d.js)가 같은 겹침·레일로 단다 */
+export function slidePanels(p1, p2) {
+  const dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+  const half = Math.min(L, (L + SLIDE_LAP_M) / 2), tx = -uy * SLIDE_TRACK_M, ty = ux * SLIDE_TRACK_M;
+  return [
+    [[p1[0] + tx, p1[1] + ty], [p1[0] + ux * half + tx, p1[1] + uy * half + ty]],
+    [[p2[0] - ux * half - tx, p2[1] - uy * half - ty], [p2[0] - tx, p2[1] - ty]],
+  ];
+}
+
+/** 방문 문짝이 열린 자리 (doorHang 규칙으로 90° 연 자리). 양개문은 반 폭 문짝 두 장. 미닫이문은 열린 문짝이 없다.
  *  반환: [{id, hinge, tip, width}] (평면 좌표). 3D에서 걸어 갈 때 문을 이 자리로 연다 */
 export function doorLeaves(room, hiddenOpenings = [], hiddenWalls = []) {
   const shut = new Set(hiddenOpenings || []), noWall = new Set(hiddenWalls || []);
@@ -83,7 +98,7 @@ export function doorLeaves(room, hiddenOpenings = [], hiddenWalls = []) {
   const out = [];
   for (const o of room.openings || []) {
     const w = walls[o.wall_id];
-    if (!w || o.type !== "door" || shut.has(o.opening_id)) continue;
+    if (!w || o.type !== "door" || shut.has(o.opening_id) || isSliding(o)) continue;
     const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
     const at = (m) => [w.start[0] + (dx * m) / L, w.start[1] + (dy * m) / L];
     const p1 = at(o.offset_m), p2 = at(o.offset_m + o.width_m);

@@ -429,7 +429,8 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
             so = match[0]
             used.add(so.opening_id)
             openings.append(Opening(opening_id=so.opening_id, type=so.type, wall_id=host.wall_id, offset_m=offset,
-                                    width_m=width, height_m=so.height_m, sill_m=so.sill_m, hinge=po.hinge, swing=po.swing))
+                                    width_m=width, height_m=so.height_m, sill_m=so.sill_m, hinge=po.hinge, swing=po.swing,
+                                    operation=po.operation))
             kept.append(so.opening_id)
         else:
             oid = "f" + po.opening_id
