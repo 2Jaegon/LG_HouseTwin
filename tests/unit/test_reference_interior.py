@@ -83,3 +83,35 @@ def test_refreshed_region_removes_old_parts_and_unknown_preferences_create_nothi
     result=build(*args)
     assert result['parts']==[]
     assert result['reference_id']=='manual_ref'
+
+
+def test_stale_reference_is_rejected_before_any_candidate_can_change_the_scene(tmp_path,monkeypatch):
+    from core.service import Service
+    svc=Service(storage=tmp_path/'st')
+    def touched(*args):raise AssertionError('stale 레퍼런스를 배치하기 전에 거부해야 한다')
+    monkeypatch.setattr(svc,'_clear_planned_zone',touched)
+    p={'scene_state':{'placements':[]}}
+    spec={'scope':'kitchen','zone_id':'z','layout':'straight','walls':[],
+          'reference_id':'ref_white_vertical','reference_revision':'0'*64}
+    before=deepcopy(p)
+    result,q=svc._try_spec(Room(walls=[]),p,spec,{})
+    assert result['ok'] is False and q is None
+    assert result['issues'][0]['code']=='reference_stale' and p==before
+
+
+def test_exported_glb_contains_exact_reference_surfaces_and_light_material(tmp_path):
+    import json,struct
+    from worker.glb import boxes_for_room,write_glb
+    room,state,spec,ref,walls=setup()
+    design=build(room,state,spec,ref,walls)
+    state['kitchen_assembly']['reference_design']=design
+    boxes=boxes_for_room(room,state)
+    parts=[b for b in boxes if b.get('extras',{}).get('reference_part')]
+    assert len(parts)==len(design['parts'])
+    path=write_glb(parts,tmp_path/'reference.glb')
+    data=path.read_bytes();length=struct.unpack_from('<I',data,12)[0];gltf=json.loads(data[20:20+length])
+    floor=next(n for n in gltf['nodes'] if n['extras']['kind']=='reference_floor')
+    assert floor['scale']==[1,1,1] and floor['translation']==[0,0,0]
+    primitive=gltf['meshes'][floor['mesh']]['primitives'][0]
+    assert gltf['accessors'][primitive['attributes']['POSITION']]['count']>=3
+    assert any(m.get('emissiveFactor') for m in gltf['materials'])
