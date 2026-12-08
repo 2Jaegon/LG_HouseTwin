@@ -72,17 +72,23 @@ for t in (t for t in truth if t["kind"] in ("door", "window", "opening")):
 
 objs = {k: v for k, v in nodes.items() if k.startswith("o") and k[1:].isdigit()}
 for t in (t for t in truth if t["kind"] == "object"):
-    k, n = min(objs.items(), key=lambda kv: (plan(kv[1]["c"]) - plan(t["center"])).length)
+    # 짝은 앞면 가운데와 높이로 찾는다: 벽까지 깊어진 장은 가운데가 뒤로 가고, 장 안 오븐은 평면 자리가 장과 같다
+    tf = Vector(t["center"]) + Vector(t["z_axis"]).normalized() * t["size"][2] / 2
+    k, n = min(objs.items(), key=lambda kv: (kv[1]["c"] + kv[1]["z"] * kv[1]["size"][2] / 2 - tf).length)
     off = plan(n["c"]) - plan(t["center"])
     d = off.length
     W, H, D = n["size"]
     front = math.degrees(math.acos(max(-1.0, min(1.0, plan(n["z"]).normalized().dot(plan(t["z_axis"]).normalized())))))
-    # 붙박이 장·가전은 스캔이 못 본 벽에 등을 대고(뒤로 0.8 m 안), 옆 벽에 묻힌 줄은 옆으로 빼낸다(0.1 m 안): worker/orient.py
+    # 옆 벽에 묻힌 붙박이 줄은 옆으로 빼낸다(0.1 m 안). 스캔이 깊이를 못 잰 장은 앞면을 그대로 두고 벽까지 깊어진다: worker/orient.py
     back, side = -off.dot(plan(t["z_axis"]).normalized()), abs(off.dot(plan(t["x_axis"]).normalized()))
-    seated = t["cat"] in BUILT_IN and -TOL < back < 0.8 and side < 0.1
-    note = f" (벽으로 {back * 1000:.0f}mm, 옆으로 {side * 1000:.0f}mm 옮김)" if seated and d >= TOL else ""
-    check(f"{t['cat']} {t['name']}→{k}", (d < TOL or seated) and abs(n["c"].y - t["center"][1]) < TOL and abs(W - t["size"][0]) < TOL
-          and abs(D - t["size"][2]) < TOL and abs(H - t["size"][1]) < TOL and front < TOL_DEG,
+    grown = D - t["size"][2]
+    deep = t["cat"] == "storage" and grown > TOL
+    front_moved = abs(back - grown / 2)  # 깊어진 만큼의 절반만 가운데가 뒤로 가야 앞면이 제자리
+    place_ok = (front_moved < TOL and side < 0.1) if (deep or t["cat"] in BUILT_IN) else d < TOL
+    note = f" (앞면 {front_moved * 1000:.1f}mm 안에서 그대로, 벽까지 {grown * 1000:.0f}mm 깊어짐)" if deep else (
+        f" (옆으로 {side * 1000:.0f}mm 옮김)" if d >= TOL and place_ok else "")
+    check(f"{t['cat']} {t['name']}→{k}", place_ok and abs(n["c"].y - t["center"][1]) < TOL and abs(W - t["size"][0]) < TOL
+          and (deep or abs(grown) < TOL) and abs(H - t["size"][1]) < TOL and front < TOL_DEG,
           f"가운데 {d * 1000:.1f}mm{note} 폭 {W:.3f}/{t['size'][0]:.3f} 깊이 {D:.3f}/{t['size'][2]:.3f} 높이 {H:.3f}/{t['size'][1]:.3f} 앞쪽 {front:.1f}°")
 
 print("\n".join(rows))

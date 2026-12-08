@@ -83,6 +83,7 @@ class RoomObject(_Strict):
     bbox_m: BBox
     position: tuple[float, float, float]  # (x, y=높이 중심, z) — 평면 좌표는 (x, z)
     yaw_rad: float = 0.0
+    scan_depth_m: Optional[float] = None  # 스캔이 깊이를 못 재 벽까지 늘린 장이면 스캔이 적은 깊이 (worker/orient.seat_on_wall)
 
 
 class RoomLabel(_Strict):

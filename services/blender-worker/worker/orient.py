@@ -127,7 +127,12 @@ def fix_wall_facing_fixtures(objects: Sequence[RoomObject], walls: Sequence[Wall
 
 # ---------- 스캔이 못 본 벽 ----------
 BUILT_IN = frozenset({"storage", "refrigerator", "oven", "dishwasher", "washer_dryer"})  # 벽에 붙여 짓는 장·가전
-BEHIND_MAX_M = 0.8   # 등 뒤 틈이 이보다 좁으면 사람이 못 지나간다: 바닥이 아니라 스캔이 못 본 자리
+CARCASS = frozenset({"storage"})  # 벽까지 깊이를 늘려도 되는 것: 장 몸통. 가전·설비는 제 치수가 있다
+DEFAULT_DEPTH_M = 0.6  # RoomPlan이 깊이를 못 쟀을 때 채우는 값
+DEPTH_TOL_M = 0.002
+BEHIND_MAX_M = 0.8   # 등 뒤 틈이 이보다 넓으면 사람이 지나가는 통로다: 깊이가 기본값이어도 그대로 둔다
+ROW_FRONT_M = 0.06   # 앞면이 이 안으로 맞으면 같은 줄
+ROW_NEXT_M = 0.15    # 줄에서 옆 장과 이 안으로 붙어 있어야 같은 줄
 ALONG_SIN = math.sin(math.radians(8.0))  # 등이 벽과 이 안으로 나란해야 그 벽을 등진 것
 ON_WALL_SHARE = 0.4  # 가구 폭의 이만큼은 벽 길이 안에 있어야 그 벽 앞
 MIN_WALL_M = 0.3
@@ -159,39 +164,34 @@ def _gap_behind(o: RoomObject, walls: Sequence[Wall]) -> float | None:
     return best
 
 
+def _same_row(o: RoomObject, seed: RoomObject) -> bool:
+    """o가 seed와 같은 쪽을 보고 앞면을 맞춰 나란히 선 장인지 (위아래로 겹친 상부장 포함)"""
+    f, fo = front_of(seed.yaw_rad), front_of(o.yaw_rad)
+    if f[0] * fo[0] + f[1] * fo[1] < math.cos(math.radians(8.0)):
+        return False
+    rel = (o.position[0] - seed.position[0], o.position[2] - seed.position[2])
+    ahead = rel[0] * f[0] + rel[1] * f[1] + o.bbox_m.d / 2 - seed.bbox_m.d / 2  # 두 앞면의 앞뒤 차이
+    aside = abs(rel[0] * f[1] - rel[1] * f[0]) - o.bbox_m.w / 2 - seed.bbox_m.w / 2  # 옆으로 벌어진 틈
+    return abs(ahead) <= ROW_FRONT_M and aside <= ROW_NEXT_M
+
+
 def seat_on_wall(objects: Sequence[RoomObject], walls: Sequence[Wall]) -> list[RoomObject]:
-    """등 뒤 벽과 사람이 못 지나갈 틈을 두고 선 붙박이 장·가전을 벽 안쪽 면에 댄다. 크기·옆 자리·앞쪽은 그대로.
-    RoomPlan은 천장까지 닿는 장 뒤의 벽을 못 봐서 벽 자리는 짐작하고 장 깊이는 0.6 m로 채운다 (docs/scan3d/README.md).
-    옮긴 장 위·안에 놓인 것(개수대·쿡탑)은 같은 만큼 따라간다."""
-    shifts: dict[str, float] = {}
-    for o in objects:
-        if o.category in BUILT_IN:
-            gap = _gap_behind(o, walls)
-            if gap is not None and 1e-4 < gap < BEHIND_MAX_M:
-                shifts[o.object_id] = gap
-
-    def moved(o: RoomObject, by: float, f: Point) -> RoomObject:
-        return o.model_copy(update={"position": (round(o.position[0] - f[0] * by, 4), o.position[1], round(o.position[2] - f[1] * by, 4))})
-
-    def host(o: RoomObject) -> RoomObject | None:
-        """o가 놓인 옮긴 장: o 가운데가 그 장 바닥 네모 안"""
-        for h in objects:
-            if h.object_id not in shifts:
-                continue
-            rel = (o.position[0] - h.position[0], o.position[2] - h.position[2])
-            f = front_of(h.yaw_rad)
-            if abs(rel[0] * f[1] - rel[1] * f[0]) <= h.bbox_m.w / 2 and abs(rel[0] * f[0] + rel[1] * f[1]) <= h.bbox_m.d / 2:
-                return h
-        return None
-
+    """스캔이 깊이를 못 잰 장(깊이가 RoomPlan 기본값 0.600 m)은 앞면을 그대로 두고 등 뒤 벽 안쪽 면까지 깊이를 늘린다.
+    RoomPlan은 천장까지 닿는 장 뒤의 벽을 못 봐서 잰 것은 앞면뿐이다 (docs/scan3d/README.md). 폭·옆 자리·앞쪽은 그대로고,
+    그 장과 앞면을 맞춰 한 줄로 선 장도 같이 늘린다. 스캔이 적은 깊이는 scan_depth_m에 남긴다. 안에 든 오븐·개수대는 건드리지 않는다."""
+    gaps = {o.object_id: g for o in objects if o.category in CARCASS
+            and (g := _gap_behind(o, walls)) is not None and 1e-4 < g < BEHIND_MAX_M}
+    seeds = [o for o in objects if o.object_id in gaps and abs(o.bbox_m.d - DEFAULT_DEPTH_M) <= DEPTH_TOL_M]
     out = []
     for o in objects:
-        if o.object_id in shifts:
-            out.append(moved(o, shifts[o.object_id], front_of(o.yaw_rad)))
-        elif (h := host(o)) is not None:
-            out.append(moved(o, shifts[h.object_id], front_of(h.yaw_rad)))
-        else:
+        if o.object_id not in gaps or not any(s is o or _same_row(o, s) for s in seeds):
             out.append(o)
+            continue
+        f, gap = front_of(o.yaw_rad), gaps[o.object_id]
+        out.append(o.model_copy(update={
+            "bbox_m": o.bbox_m.model_copy(update={"d": round(o.bbox_m.d + gap, 4)}),
+            "position": (round(o.position[0] - f[0] * gap / 2, 4), o.position[1], round(o.position[2] - f[1] * gap / 2, 4)),
+            "scan_depth_m": o.bbox_m.d}))
     return out
 
 

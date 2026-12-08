@@ -138,3 +138,12 @@ def test_cabinet_already_on_its_wall_is_not_sent_to_a_wall_further_behind():
     behind = wall(9, (0, -0.5), (6, -0.5))
     cab = obj(1, "storage", 3.0, 0.3499, 1.0, 0.6, h=2.3)   # 위쪽 벽 안쪽 면 z = 0.05
     assert seat_on_wall([cab], [*WALLS, behind]) == [cab]
+
+
+def test_seat_on_wall_keeps_the_front_and_records_the_scanned_depth():
+    """깊이 0.600 장의 등이 벽 면(z = 0.05)에서 0.63 m 떠 있다 → 앞면 z = 1.28 그대로, 깊이 1.23, 스캔 깊이 0.6을 남긴다"""
+    from worker.orient import seat_on_wall
+
+    out, = seat_on_wall([obj(1, "storage", 3.0, 0.98, 1.0, 0.6, h=2.3)], WALLS)
+    assert out.bbox_m.d == pytest.approx(1.23, abs=1e-3) and out.position[2] + out.bbox_m.d / 2 == pytest.approx(1.28, abs=1e-3)
+    assert out.scan_depth_m == pytest.approx(0.6)
