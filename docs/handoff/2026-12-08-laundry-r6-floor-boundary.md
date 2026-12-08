@@ -69,3 +69,21 @@ node --test --experimental-test-coverage tests/web/collide.test.mjs tests/web/fl
 웹은 기존 충돌 14개와 신규 경계 6개를 합쳐 **20 PASS**, `collide.js` line **96.78%**, branch **92.07%**다. Python/JS 동일 입력의 결과도 pytest에서 비교했다. Python compile, JS syntax, `git diff --check`는 PASS이며 변경 경계 파일에서 키·외부 실행을 추가하지 않았다. 전체 `--all`은 중복 실행하지 않고 통합 담당자에게 맡긴다.
 
 남은 현장 확인은 바닥 테두리·실제 설치 공간, 키트 exact 적용 및 전문 설치, 실제 적층 치수·단차·수평·고정, 급배수·전원·환기, 실제 문 열림/정비 공간이다. 모델·렌더만으로 이를 적합 확정하지 않는다.
+
+## 통합 회귀의 좌표·장착 계약 복구
+
+통합 전체 회귀에서 영역 배치·혜택·MCP, 스캔 장 끼우기, 유리문 장착 실패가 나와 기존 경계를 유지하며 원인을 분리했다. 신규 `tests/integration/test_floor_boundary_regressions.py`는 **4 FAILED / 1 PASS**를 실제 실행한 뒤 RED checkpoint `6e3d7822`를 남겼고, 최소 수정 `daedc799`에서 **동일 5 PASS / 6.27초**를 확인했다.
+
+- synthetic 주방의 영역 배치는 실제 벽 정면 `pi/2`를 표시용 `1.5708`로 반올림해 냉장고 뒤 모서리가 `z=-0.000001092776 m`로 나왔다. 약 1.09 µm 이탈로 엄격한 바닥 검사가 거부한 경우다. `_model_fit`은 실제 벽의 `WallFrame`으로 정확한 정면과 본체 깊이 절반 기준을 복원한다. 변경은 기존 4자리 표시 반올림에 해당하는 각도·0.1 mm 이내 위치 오차에만 적용한다. 실제 제품 크기나 바닥 허용 오차를 늘리지 않는다. 집을 0 / 0.37 / 1.12 rad 돌린 경우에도 전체 본체가 실제 바닥 안이며 원래 치수를 유지함을 검증했다.
+- 스캔 물체의 yaw는 폭(+X) 축이고 배치 yaw는 정면 축이다. 기존 `_scan_hosts`가 이 둘을 같은 값으로 사용해 폭 1.2 m·깊이 0.6 m인 장을 실제와 90도 다른 모양으로 끼워 넣었다. 공통 `collide._object`/실제 3D와 동일하게 `scanYaw+pi/2`로 변환하고, 그 두 방향 중 벽에 가까운 쪽을 등으로 고른다. 호스트 모서리와 실제 스캔 모서리가 일치하며 대체 장·식기세척기 폭 합계와 바닥 포함이 유지되는지 검사했다.
+- 베란다 유리문은 기존 `MOUNT_SKUS`에 포함되어 벽 가운데 줄에 거는 건축 부재다. 별도 예외 목록에서 빠져 있던 `decor:glassdoor`를 개별 추정으로 늘리지 않고 기존 `MOUNT_SKUS` 정의를 재사용했다. 원래 창이 있던 벽만 쓰는 설치 규칙도 보존했다. 일반 가구·가전의 경계 예외는 추가하지 않았다.
+
+이 단계의 생산 변경은 `core/service.py`와 `core/service_groups.py`뿐이다. 원래 실패한 기존 시연·MCP·slot·windows·benefits 테스트는 수정하지 않았다. 회전 본체·오목한 경계·여러 바닥 사이의 빈 곳·미확인 모델 설치 상태를 완화하지 않았다.
+
+다음 연관 회귀를 실제 실행해 **80 PASS / 135.31초**를 확인했다. 기존 실패 시연·MCP 두 타겟, slot/windows/benefits 전체, 새 경계 5개와 기존 전체 본체 경계·모델 외곽 API 검사를 포함한다.
+
+```powershell
+../LG_HouseTwin/.venv/Scripts/python.exe ../run_kitchen_tests.py --repo . tests/integration/test_api_flow.py::test_full_demo_flow tests/integration/test_mcp_tools.py::test_chat_flow_updates_shared_state tests/integration/test_slot_in.py tests/integration/test_windows.py tests/integration/test_benefits_api.py tests/integration/test_floor_boundary_regressions.py tests/integration/test_floor_boundary_service.py tests/unit/test_floor_boundary.py tests/unit/test_uploaded_model_review.py tests/integration/test_uploaded_model_review_api.py -q -n0
+```
+
+Python compile、JS syntax、diff check는 PASS다. `GRAPHIFY_BACKEND=none graphify update .`는 exit 0, 10,608 nodes / 27,984 edges / 407 communities로 갱신했다. 원본 환경·사용자 프로젝트·서버·브라우저를 변경하지 않았으며 전체 회귀는 통합 담당자에게 맡긴다.
