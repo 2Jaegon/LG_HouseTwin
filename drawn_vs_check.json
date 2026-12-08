@@ -1,0 +1,503 @@
+[
+ {
+  "sku": "decor:cab_dishwasher",
+  "kind": "dishwasher",
+  "asm": true,
+  "drawn": [
+   654,
+   880,
+   600,
+   0,
+   880
+  ],
+  "check": [
+   654,
+   910,
+   600,
+   0,
+   910
+  ],
+  "off": [
+   0,
+   0
+  ],
+  "front": 0
+ },
+ {
+  "sku": "decor:cab_sink",
+  "kind": "sink",
+  "asm": true,
+  "drawn": [
+   800,
+   1210,
+   610,
+   0,
+   1210
+  ],
+  "check": [
+   800,
+   1210,
+   610,
+   0,
+   1210
+  ],
+  "off": [
+   0,
+   5
+  ],
+  "front": 10
+ },
+ {
+  "sku": "decor:cab_base",
+  "kind": "base",
+  "asm": true,
+  "drawn": [
+   452,
+   880,
+   610,
+   0,
+   880
+  ],
+  "check": [
+   452,
+   910,
+   610,
+   0,
+   910
+  ],
+  "off": [
+   0,
+   5
+  ],
+  "front": 10
+ },
+ {
+  "sku": "decor:cab_fridge",
+  "kind": "fridge",
+  "asm": false,
+  "drawn": [
+   994,
+   2400,
+   750,
+   0,
+   2400
+  ],
+  "check": [
+   994,
+   2400,
+   750,
+   0,
+   2400
+  ],
+  "off": [
+   0,
+   15
+  ],
+  "front": 30
+ },
+ {
+  "sku": "decor:cab_wall",
+  "kind": "wall",
+  "asm": false,
+  "drawn": [
+   602,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "check": [
+   602,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "off": [
+   0,
+   15
+  ],
+  "front": 30
+ },
+ {
+  "sku": "decor:cab_wall",
+  "kind": "wall",
+  "asm": false,
+  "drawn": [
+   602,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "check": [
+   602,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "off": [
+   0,
+   15
+  ],
+  "front": 30
+ },
+ {
+  "sku": "decor:cab_wall",
+  "kind": "wall",
+  "asm": false,
+  "drawn": [
+   602,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "check": [
+   602,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "off": [
+   0,
+   15
+  ],
+  "front": 30
+ },
+ {
+  "sku": "DUB61TBE",
+  "asm": false,
+  "drawn": [
+   598,
+   815,
+   567,
+   60,
+   875
+  ],
+  "check": [
+   598,
+   815,
+   567,
+   60,
+   875
+  ],
+  "off": [
+   0,
+   0
+  ],
+  "front": 0
+ },
+ {
+  "sku": "G646MEE021",
+  "asm": false,
+  "drawn": [
+   914,
+   1860,
+   709,
+   0,
+   1860
+  ],
+  "check": [
+   914,
+   1860,
+   709,
+   0,
+   1860
+  ],
+  "off": [
+   0,
+   0
+  ],
+  "front": 0
+ },
+ {
+  "sku": "decor:cab_filler",
+  "kind": "filler",
+  "asm": false,
+  "drawn": [
+   50,
+   910,
+   600,
+   0,
+   910
+  ],
+  "check": [
+   50,
+   910,
+   600,
+   0,
+   910
+  ],
+  "off": [
+   0,
+   0
+  ],
+  "front": 0
+ },
+ {
+  "sku": "decor:cab_base",
+  "kind": "base",
+  "asm": true,
+  "drawn": [
+   795,
+   880,
+   610,
+   0,
+   880
+  ],
+  "check": [
+   795,
+   910,
+   610,
+   0,
+   910
+  ],
+  "off": [
+   0,
+   5
+  ],
+  "front": 10
+ },
+ {
+  "sku": "decor:cab_base",
+  "kind": "base",
+  "asm": true,
+  "drawn": [
+   795,
+   880,
+   610,
+   0,
+   880
+  ],
+  "check": [
+   795,
+   910,
+   610,
+   0,
+   910
+  ],
+  "off": [
+   0,
+   5
+  ],
+  "front": 10
+ },
+ {
+  "sku": "decor:cab_base",
+  "kind": "base",
+  "asm": true,
+  "drawn": [
+   795,
+   880,
+   610,
+   0,
+   880
+  ],
+  "check": [
+   795,
+   910,
+   610,
+   0,
+   910
+  ],
+  "off": [
+   0,
+   5
+  ],
+  "front": 10
+ },
+ {
+  "sku": "decor:cab_cooktop_base",
+  "kind": "cooktop_base",
+  "asm": true,
+  "drawn": [
+   801,
+   880,
+   610,
+   0,
+   880
+  ],
+  "check": [
+   800,
+   910,
+   610,
+   0,
+   910
+  ],
+  "off": [
+   0,
+   5
+  ],
+  "front": 10
+ },
+ {
+  "sku": "decor:cab_base",
+  "kind": "base",
+  "asm": true,
+  "drawn": [
+   600,
+   880,
+   610,
+   0,
+   880
+  ],
+  "check": [
+   600,
+   910,
+   610,
+   0,
+   910
+  ],
+  "off": [
+   0,
+   5
+  ],
+  "front": 10
+ },
+ {
+  "sku": "decor:cab_wall",
+  "kind": "wall",
+  "asm": false,
+  "drawn": [
+   878,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "check": [
+   878,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "off": [
+   0,
+   15
+  ],
+  "front": 30
+ },
+ {
+  "sku": "decor:cab_wall",
+  "kind": "wall",
+  "asm": false,
+  "drawn": [
+   828,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "check": [
+   828,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "off": [
+   0,
+   15
+  ],
+  "front": 30
+ },
+ {
+  "sku": "decor:cab_wall",
+  "kind": "wall",
+  "asm": false,
+  "drawn": [
+   829,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "check": [
+   829,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "off": [
+   0,
+   15
+  ],
+  "front": 30
+ },
+ {
+  "sku": "decor:cab_hood_cab",
+  "kind": "hood_cab",
+  "asm": false,
+  "drawn": [
+   600,
+   400,
+   380,
+   1600,
+   2000
+  ],
+  "check": [
+   600,
+   400,
+   380,
+   1600,
+   2000
+  ],
+  "off": [
+   0,
+   15
+  ],
+  "front": 30
+ },
+ {
+  "sku": "decor:cab_wall",
+  "kind": "wall",
+  "asm": false,
+  "drawn": [
+   700,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "check": [
+   700,
+   950,
+   400,
+   1450,
+   2400
+  ],
+  "off": [
+   0,
+   15
+  ],
+  "front": 30
+ },
+ {
+  "sku": "BEI3HRBLE",
+  "asm": false,
+  "drawn": [
+   575,
+   59,
+   515,
+   855,
+   914
+  ],
+  "check": [
+   575,
+   59,
+   515,
+   855,
+   914
+  ],
+  "off": [
+   0,
+   0
+  ],
+  "front": 0
+ }
+]
