@@ -54,12 +54,12 @@ export function mountLighting(host,ctx){
     }catch(e){if(mine===generation){error=e.message;restore();}}
     finally{if(mine===generation){busy=false;render();}}
   };
-  const arm=()=>{ctx.arm?.((xz,hit={})=>{
+  const arm=()=>{if(busy)return;ctx.arm?.((xz,hit={})=>{
     if(disposed||busy)return;invalidate();fields.center_xz=[...xz];
     const m=model(),mounts=ceiling?.mounts || {},id=hit.type==='object'?'obj:'+hit.id:hit.id;
     const support=(mounts.supports || []).find(s=>s.id===id&&s.kind===(m.place==='under_cabinet'?'underside':'surface'));
     if(m.place==='surface'||m.place==='under_cabinet')fields.support_id=support?.id || fields.support_id;
-    if(m.place==='pendant')fields.table_id=support&&/table|island/.test(support.label)?support.id:'';
+    if(m.place==='pendant')fields.table_id=support&&(/table|island/.test(support.sku || '')||['table','island'].includes(support.category))?support.id:'';
     if(m.place==='wall'){
       const wall=(mounts.walls || []).find(w=>w.id===(hit.type==='wall'?hit.id:fields.wall_id));
       if(wall){fields.wall_id=wall.id;const dx=wall.b[0]-wall.a[0],dz=wall.b[1]-wall.a[1],len=Math.hypot(dx,dz),u=[dx/len,dz/len],s=Math.max(0,Math.min(len,(xz[0]-wall.a[0])*u[0]+(xz[1]-wall.a[1])*u[1]));fields.center_xz=wall.a.map((v,i)=>v+u[i]*s+wall.inward[i]*wall.thickness_m/2);fields.row_deg=Math.atan2(-wall.inward[0],wall.inward[1])*180/Math.PI;}
@@ -85,14 +85,14 @@ export function mountLighting(host,ctx){
       ${check?`<p><b>${check.state==='blocked'?'설치불가':check.can_place?'배치 가능 · 설치 확인 필요':'배치 전 추가 확인 필요'}</b></p>${(check.issues || []).map(i=>`<p class="lighting-issue ${esc(i.level)}">${esc(i.label)}</p>`).join('')}${(check.lamps || []).length?`<p class="lighting-note">등별 줄 길이 ${(check.lamps || []).map(l=>l.cord_mm==null?'미정':Math.round(l.cord_mm)+' mm').join(' / ')}</p>`:''}`:''}
       <div class="lighting-actions"><button data-light-preview>미리보기·다시 검증</button><button data-light-apply${!check?.can_place?' disabled':''}>계획 조명 적용</button><button data-light-cancel>미리보기 취소</button>${selected?'<button data-light-delete>조명 삭제</button>':''}</div>`:''}
       ${error?`<p class="lighting-issue no">${esc(error)}</p>`:''}<details><summary>천장 높이와 출처</summary><label>천장 높이 (mm)<input data-light-ceiling type="number" step="any" value="${esc(ceiling?.base?.mm ?? '')}"></label><label>출처<select data-light-ceiling-source>${[['measured','실측'],['scan','스캔'],['reported','직접 입력']].map(([v,l])=>`<option value="${v}"${ceiling?.base?.src===v?' selected':''}>${l}</option>`).join('')}</select></label><label><input type="checkbox" data-light-ceiling-confirmed${ceiling?.base?.confirmed?' checked':''}>이 높이를 확인했어요</label><button data-light-ceiling-save>천장 정보 저장</button><p class="lighting-note">빈 높이를 저장하면 확인값을 해제해요. 스캔 출처를 실측으로 자동 변경하지 않아요.</p></details></section>`;
-    host.querySelectorAll('[data-light-model]').forEach(button=>button.addEventListener('click',()=>{invalidate();selected=null;active=button.dataset.lightModel;seed(null);ctx.onSelect?.(null);render();arm();}));
-    host.querySelectorAll('[data-light-field]').forEach(input=>input.addEventListener('change',()=>{const key=input.dataset.lightField;const next=input.type==='checkbox'?input.checked:input.value;invalidate();fields[key]=next;render();}));
+    host.querySelectorAll('[data-light-model]').forEach(button=>button.addEventListener('click',()=>{if(busy)return;invalidate();selected=null;active=button.dataset.lightModel;seed(null);ctx.onSelect?.(null);render();arm();}));
+    host.querySelectorAll('[data-light-field]').forEach(input=>input.addEventListener('change',()=>{if(busy)return;const key=input.dataset.lightField;const next=input.type==='checkbox'?input.checked:input.value;invalidate();fields[key]=next;render();}));
     host.querySelector('[data-light-arm]')?.addEventListener('click',arm);
     host.querySelector('[data-light-preview]')?.addEventListener('click',preview);
     host.querySelector('[data-light-apply]')?.addEventListener('click',apply);
-    host.querySelector('[data-light-cancel]')?.addEventListener('click',()=>{invalidate();ctx.disarm?.();render();});
+    host.querySelector('[data-light-cancel]')?.addEventListener('click',()=>{if(busy)return;invalidate();ctx.disarm?.();render();});
     host.querySelector('[data-light-delete]')?.addEventListener('click',async()=>{if(busy)return;invalidate();busy=true;const mine=++generation;try{const r=await request(`${url}/ceiling-lights/${encodeURIComponent(selected)}`,'DELETE');if(!disposed&&mine===generation){selected=null;active=null;await notify(r);}}catch(e){if(mine===generation)error=e.message;}finally{if(mine===generation){busy=false;render();}}});
-    host.querySelector('[data-light-ceiling-save]')?.addEventListener('click',async()=>{if(busy)return;const input=host.querySelector('[data-light-ceiling]'),value=input.value.trim();const body={base_mm:value===''?null:Number(value),base_source:host.querySelector('[data-light-ceiling-source]').value,base_confirmed:host.querySelector('[data-light-ceiling-confirmed]').checked};invalidate();busy=true;const mine=++generation;try{const r=await request(`${url}/ceiling`,'PUT',body);if(!disposed&&mine===generation){ceiling=r;await notify({...r,applied:true});}}catch(e){if(mine===generation)error=e.message;}finally{if(mine===generation){busy=false;render();}}});
+    host.querySelector('[data-light-ceiling-save]')?.addEventListener('click',async()=>{if(busy)return;const input=host.querySelector('[data-light-ceiling]'),value=input.value.trim();const body={base_mm:value===''?null:Number(value),base_source:host.querySelector('[data-light-ceiling-source]').value,base_confirmed:host.querySelector('[data-light-ceiling-confirmed]').checked};invalidate();busy=true;const mine=++generation;try{const r=await request(`${url}/ceiling`,'PUT',body);if(!disposed&&mine===generation){ceiling={...ceiling,...r};await notify({...r,applied:true});}}catch(e){if(mine===generation)error=e.message;}finally{if(mine===generation){busy=false;render();}}});
     if(busy)host.querySelectorAll('button,input,select').forEach(el=>{el.disabled=true;});
     restorePanelState(host,panel);
   }
@@ -100,7 +100,7 @@ export function mountLighting(host,ctx){
   const ready=ctx.api('/api/ceiling-lights/models').then(async data=>{if(disposed)return;catalog=data;ctx.onModels?.(data.models);render();await refreshContext();}).catch(e=>{if(!disposed){error=e.message;render();}});
   render();
   return {ready,renderLibrary:render,refreshContext,
-    select(id){if(disposed||draft?.light?.light_id===id)return;invalidate();selected=id;const L=lights().find(l=>l.light_id===id);active=L?.model || null;seed(L);ctx.disarm?.();ctx.onSelect?.(id);render();},
+    select(id){if(disposed||busy||draft?.light?.light_id===id)return;invalidate();selected=id;const L=lights().find(l=>l.light_id===id);active=L?.model || null;seed(L);ctx.disarm?.();ctx.onSelect?.(id);render();},
     dispose(){if(disposed)return;disposed=true;invalidate();ctx.disarm?.();host.innerHTML='';},
   };
 }

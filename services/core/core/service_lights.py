@@ -13,6 +13,7 @@ from recommender.fit import DOOR_CATEGORIES, FitConfig, front_space
 from recommender.door_clearance import door_front_requirement
 from . import config
 from .kitchen_area import polygon_inside, room_outlines
+from .decor import DECOR
 
 _ABSENT=object()
 FIELDS={'model','center_xz','table_id','support_id','wall_id','row_rad','spacing_mm','gap_mm','bottom_mm','height_mm',
@@ -115,9 +116,16 @@ class LightMixin:
                                'base_m':o.position[1]-o.bbox_m.h/2})
         for x in candidates:
             w,h,d=x['size_m'];row=(x.get('yaw_rad') or 0)-math.pi/2;base=(x.get('base_m') or 0)*1000
-            box={'id':x['placement_id'],'label':x.get('sku') or '기존 가구','c':list(x['center_xz']),'yaw':row,'w':w,'d':d,'z0_mm':base,'z1_mm':base+h*1000}
+            sku=x.get('sku') or '';cab=x.get('cab') or {};category=sku[5:] if sku.startswith('scan:') else 'island' if (cab.get('parts') or {}).get('island') else None
+            if sku.startswith('decor:'):label=(DECOR.get(sku[6:]) or {}).get('label') or '맞춤가구'
+            elif sku.startswith('scan:'):
+                from .service_groups import OBJECT_KO
+                label=OBJECT_KO.get(category,'기존 가구')
+            else:
+                try:product=self.catalog.get(sku);label=getattr(product,'name','가전');category=product.category
+                except KeyError:label='가전'
+            box={'id':x['placement_id'],'label':label,'sku':sku,'category':category,'c':list(x['center_xz']),'yaw':row,'w':w,'d':d,'z0_mm':base,'z1_mm':base+h*1000}
             boxes.append(box)
-            sku=x.get('sku') or '';cab=x.get('cab') or {}
             if sku in ('decor:table','decor:islandtable','decor:island','decor:storage','decor:tvstand','decor:console','scan:table','scan:storage') or cab:
                 supports.append({**box,'kind':'surface','height_mm':base+h*1000})
             if base>0 and (cab or sku in ('decor:shelf','decor:wallcab')):
