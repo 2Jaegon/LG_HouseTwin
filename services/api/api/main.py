@@ -2243,7 +2243,7 @@ def ceiling_info(pid: str, s: Service = S):
 
 @app.put("/api/projects/{pid}/ceiling")
 def set_ceiling(pid: str, body: CeilingIn, s: Service = S):
-    return s.set_ceiling(pid, body.model_dump(exclude_unset=True))
+    return {**s.set_ceiling(pid, body.model_dump(exclude_unset=True)), "applied": True}
 
 
 @app.post("/api/projects/{pid}/ceiling-lights")
