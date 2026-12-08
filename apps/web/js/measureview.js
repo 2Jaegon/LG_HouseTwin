@@ -11,18 +11,23 @@ const START_KO = { x: "왼쪽 바깥선에서", y: "맨 위 치수선 시작에�
 const mm = (v) => Math.round(v).toLocaleString("ko-KR");
 const signed = (v) => (v > 0 ? `+${mm(v)}` : v < 0 ? `−${mm(-v)}` : "0");
 const nameOf = (names, id) => names[id]?.name ?? "벽 없음";
-/** 서로 다른 숫자가 가리키는 줄: 토막 하나가 아니라 줄이 지나가는 방들로 부른다 */
-const lineName = (names, c) => {
-  const rooms = [...new Set(c.line_walls.flatMap((id) => names[id]?.rooms ?? []))];
+/** 서로 다른 숫자가 가리키는 줄: 토막 하나가 아니라 줄이 지나가는 방으로 부른다. 두 방까지만: 문이 난 벽의 방(현관),
+ *  문이 없으면 긴 벽의 방부터 */
+const lineName = (names, c, house) => {
+  const doors = new Set((house?.openings ?? []).filter((o) => o.type === "door").map((o) => o.wall_id));
+  const length = Object.fromEntries((house?.walls ?? []).map((w) => [w.wall_id, Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1])]));
+  const withDoor = c.line_walls.filter((id) => doors.has(id));
+  const order = withDoor.length ? withDoor : [...c.line_walls].sort((a, b) => (length[b] ?? 0) - (length[a] ?? 0));
+  const rooms = [...new Set(order.flatMap((id) => names[id]?.rooms ?? []))].slice(0, 2);
   return rooms.length ? `${rooms.join("·")} 옆 ${c.axis === "x" ? "세로줄" : "가로줄"}` : nameOf(names, c.wall_id);
 };
 
 export const endText = (s, names) => (s.kind === "free" || !names[s.wall_id] ? "벽이 없는 자리" : `${names[s.wall_id].name} ${s.kind === "corner" ? "모서리" : "면"}`);
 
 /** '도면과 비교' 칸의 내용. 구간 줄(data-row)과 서로 다른 숫자(data-conflict)를 누르면 평면도에 그 구간을 긋는다 */
-export function compareHtml(out, names) {
+export function compareHtml(out, names, house = null) {
   if (!out.available) return `<p class="mv-empty">${esc(out.reason)}</p>`;
-  const conflicts = out.conflicts.map((c, i) => `<button type="button" class="mv-note warn" data-conflict="${i}">${START_KO[c.axis]} ${esc(lineName(names, c))}까지: ${SIDE_KO[c.a.side]} 치수줄 ${mm(c.a.mm)}, ${SIDE_KO[c.b.side]} 치수줄 ${mm(c.b.mm)}. 도면 숫자가 서로 달라서 집은 ${mm(c.built_mm)}에 맞췄어요 (벽 길이가 아니라 그 벽이 선 자리예요)</button>`).join("");
+  const conflicts = out.conflicts.map((c, i) => `<button type="button" class="mv-note warn" data-conflict="${i}">${START_KO[c.axis]} ${esc(lineName(names, c, house))}까지: ${SIDE_KO[c.a.side]} 치수줄 ${mm(c.a.mm)}, ${SIDE_KO[c.b.side]} 치수줄 ${mm(c.b.mm)}. 도면 숫자가 서로 달라서 집은 ${mm(c.built_mm)}에 맞췄어요 (벽 길이가 아니라 그 벽이 선 자리예요)</button>`).join("");
   const gone = out.rows.some((r) => r.status === "no_wall") ? ["'벽 없음'은 만든 집에 그 자리 벽이 없는 곳이에요. 계단·엘리베이터처럼 집에 넣지 않은 자리일 수 있어요"] : [];
   const notes = [...out.notes, ...gone].map((n) => `<p class="mv-note">${esc(n)}</p>`).join("");
   const groups = ["top", "bottom", "left", "right"].map((side) => {
@@ -198,7 +203,7 @@ export async function openMeasureView(pid, onChange) {
   const pickWall = (id) => { wall = id; asked = null; wallPanel(); draw(); side.scrollTop = 0; };
 
   const comparePanel = () => {
-    side.innerHTML = compareHtml(out, names);
+    side.innerHTML = compareHtml(out, names, room);
     const mark = (el, span) => {
       picked = span;
       side.querySelectorAll(".on").forEach((x) => x.classList.remove("on"));

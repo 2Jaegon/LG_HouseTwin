@@ -75,3 +75,13 @@ test("저장한 뒤에는 집 전체를 얼마나 고쳤는지 말한다", () =>
   assert.equal(savedText({ scene_state: { house_scale: 1.05 } }), "잰 벽에 맞춰 집 전체를 5% 늘렸어요");
   assert.equal(savedText({ scene_state: {} }), "잰 길이를 저장했어요");
 });
+
+test("줄이 방 여럿을 지나면 문이 난 방으로 짧게 부른다 (방 이름 여덟 개를 늘어놓지 않는다)", () => {
+  const rooms = ["발코니 1", "침실 1", "욕실 1", "현관", "침실 3"];
+  const many = Object.fromEntries(rooms.map((r, i) => [`s${i}`, { name: `${r} 오른쪽 벽`, rooms: [r] }]));
+  const house = { walls: rooms.map((_, i) => wall(`s${i}`, [14.52, i], [14.52, i + 1])), openings: [{ opening_id: "d1", type: "door", wall_id: "s3" }, { opening_id: "w1", type: "window", wall_id: "s0" }] };
+  const out = { ...result, conflicts: [{ ...result.conflicts[0], wall_id: "s0", line_walls: Object.keys(many) }] };
+  assert.match(text(compareHtml(out, { ...names, ...many }, house)), /왼쪽 바깥선에서 현관 옆 세로줄까지/);
+  const shut = text(compareHtml(out, { ...names, ...many }, { ...house, openings: [] }));
+  assert.match(shut, /왼쪽 바깥선에서 발코니 1·침실 1 옆 세로줄까지/, "문이 없으면 긴 벽부터 두 방까지만");
+});
