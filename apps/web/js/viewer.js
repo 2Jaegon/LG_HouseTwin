@@ -1530,7 +1530,7 @@ export function makeViewer(el, handlers = {}) {
             o.castShadow = kind === "object";
             o.material.envMapIntensity = 0.25; // 방은 반사를 약하게: 해 그림자가 보이게
           }
-          if (o.isMesh && (kind === "wall" || kind === "door" || kind === "window")) walls.push(o);
+          if (o.isMesh && (kind === "wall" || kind === "door" || kind === "window" || kind === "beam")) walls.push(o); // 보도 카메라 쪽이면 벽처럼 흐려진다
           if (kind === "product") o.visible = false; // 제품은 화면에서 직접 그린다
         });
         shell = null;

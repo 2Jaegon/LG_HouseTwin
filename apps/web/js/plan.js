@@ -72,6 +72,13 @@ export function planView(svg, room, opts = {}) {
     const sel = opts.selectedWall === w.wall_id ? " sel" : "";
     html += `<line class="wall${w.measured ? " measured" : ""}${sel}" data-wall="${w.wall_id}" x1="${w.start[0]}" y1="${w.start[1]}" x2="${w.end[0]}" y2="${w.end[1]}" style="stroke-width:${Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX))}px;cursor:pointer"/>`;
   }
+  for (const b of room.beams || []) { // 보: 천장 밑에 있는 것이라 벽 선이 아니라 양쪽 면 점선 두 줄 (밑은 통로)
+    const dx = b.end[0] - b.start[0], dy = b.end[1] - b.start[1], L = Math.hypot(dx, dy) || 1, h = b.thickness_m / 2;
+    for (const s of [h, -h]) {
+      const ox = (-dy / L) * s, oy = (dx / L) * s;
+      html += `<line class="beam" x1="${+(b.start[0] + ox).toFixed(4)}" y1="${+(b.start[1] + oy).toFixed(4)}" x2="${+(b.end[0] + ox).toFixed(4)}" y2="${+(b.end[1] + oy).toFixed(4)}" stroke-dasharray="${sw(6)} ${sw(4)}" style="stroke:#8a8f98;stroke-width:${sw(1.2)}px;fill:none;pointer-events:none"/>`;
+    }
+  }
   const walls = Object.fromEntries(room.walls.map((w) => [w.wall_id, w]));
   const lines = room.walls.map((w) => ({ a: V(w.start), b: V(w.end), half: Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX)) / 2 })); // 이름표가 피할 선
   let doors = "";

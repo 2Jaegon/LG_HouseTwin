@@ -177,3 +177,16 @@ test("스캔 + 도면 집은 도면을 놓은 각도만큼 돌려 그린다: 올
   const wx = home.walls.flatMap((w) => [w.start[0], w.end[0]]);
   assert.ok(Math.abs(turned.pv.worldBox[0] - (Math.min(...wx) - (turned.vb[2] - (Math.max(...xs) - Math.min(...xs))) / 2)) < 0.05);
 });
+
+test("보는 평면도에 벽이 아니라 점선 두 줄로 그린다 (밑은 통로, 벽 목록·벽 길이 이름표에 없다)", () => {
+  const svg = { setAttribute() {}, innerHTML: "" };
+  const home = { ...room, beams: [{ beam_id: "b1", start: [2, 0], end: [2, 3], thickness_m: 0.16, bottom_m: 2.12, top_m: 2.31 }] };
+  planView(svg, home, {});
+  const beams = [...svg.innerHTML.matchAll(/<line class="beam"[^>]*>/g)].map(([s]) => s);
+  assert.equal(beams.length, 2);
+  assert.ok(beams.every((s) => /stroke-dasharray/.test(s)));
+  assert.deepEqual(beams.map((s) => +/ x1="([\d.-]+)"/.exec(s)[1]).sort(), [1.92, 2.08]); // 보 두께만큼 벌어진 두 줄
+  assert.equal([...svg.innerHTML.matchAll(/<line class="wall/g)].length, 4);
+  planView(svg, room, {});
+  assert.ok(!svg.innerHTML.includes('class="beam"')); // 보가 없는 집
+});
