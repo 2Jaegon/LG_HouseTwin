@@ -149,7 +149,9 @@ export function buildWorld(room, placements = [], hidden = [], ss = {}) {
   const xs = standing.flatMap((w) => [w.start[0], w.end[0]]), ys = standing.flatMap((w) => [w.start[1], w.end[1]]);
   const bounds = xs.length ? [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] : [-5, -5, 5, 5];
   // 방이 여러 개여도 바깥벽을 한 바퀴 돈 외곽으로 집 밖에 나가지 않게 한다 (평면도·와이파이와 같은 규칙)
-  return { walls, boxes, bounds, poly: roomOutline(standing) };
+  // 스캔 바닥이 깔린 곳도 집 안이다: 벽을 다 못 찍어 테두리가 닫히지 않은 방(트인 통로 너머 거실)도 걸어 들어간다
+  const floors = (room.floors?.length ? room.floors : room.floor ? [room.floor] : []).filter((r) => r?.length >= 3);
+  return { walls, boxes, bounds, poly: roomOutline(standing), floors };
 }
 
 function insidePoly([x, y], poly) {
@@ -180,7 +182,7 @@ const boxDist = ([px, py], b) => {
 export function isBlocked(p, world, r = RADIUS, minH = 0) {
   const [x0, y0, x1, y1] = world.bounds;
   if (p[0] < x0 || p[0] > x1 || p[1] < y0 || p[1] > y1) return true;
-  if (world.poly && !insidePoly(p, world.poly)) return true;
+  if (world.poly && !insidePoly(p, world.poly) && !(world.floors || []).some((r) => insidePoly(p, r))) return true;
   for (const w of world.walls) if (segDist(p, w.a, w.b) < w.t / 2 + r) return true;
   for (const b of world.boxes) if ((b.h ?? Infinity) >= minH && boxDist(p, b) < r) return true;
   return false;
