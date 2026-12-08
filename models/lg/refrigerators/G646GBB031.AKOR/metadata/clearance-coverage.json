@@ -1,7 +1,7 @@
 {
   "sku": "G646GBB031.AKOR",
-  "asset_sha256": "11c9a157e2bacb354e4499e3c93bce69b74404a3de14c24e690a377ad61205fe",
-  "contract_sha256": "bd60816e79b75a852b49c0dc4dc7dbf02c9eb44364c92275b04edfc0c3a355d7",
+  "asset_sha256": "abaab373b8111f5c3e090e4237134bdaf37e3c301cc4b9f46c69c571d5209f62",
+  "contract_sha256": "80f752db708ea47cc96b664fbe450248ad373e8fc6e1b7f04588d3c2c3492287",
   "category": "refrigerators",
   "type": "kitchen_fit",
   "default_profile": "guide_single",

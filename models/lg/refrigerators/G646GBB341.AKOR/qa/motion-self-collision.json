@@ -347,7 +347,7 @@
       }
     }
   },
-  "first_guarded_all_open_ms": 715.9270999999999,
+  "first_guarded_all_open_ms": 746.2392,
   "scope": "Rendered triangle surface crossings; continuous linear drawer movement tested by SAT guard. Fixed doors, preserved geometry and original kinematics. Not real hinge geometry or official drawer travel.",
   "physical_installation": "needs_verification"
 }

@@ -1,0 +1,1096 @@
+{
+  "revision": "photo-guided-20261208-v4",
+  "scope": "Six own-source G646/D646 display motions. Closed geometry, drawer sizes and all official/temporary limits preserved. This is not physical hinge certification.",
+  "models": [
+    {
+      "sku": "G646MEE021.AKOR",
+      "model": "G646MEE021",
+      "model_path": "models/lg/refrigerators/G646MEE021.AKOR",
+      "previous_registry": {
+        "sku": "G646MEE021.AKOR",
+        "model": "G646MEE021",
+        "category": "refrigerators",
+        "model_path": "models/lg/refrigerators/G646MEE021.AKOR",
+        "asset": "web/G646MEE021-inspection.glb",
+        "asset_sha256": "a16966bb6d9f5eaa4999afe86dfd68864d3d762cc0c4a3bab6eb2ee4d260c414",
+        "nominal_whd_mm": [
+          914,
+          1860,
+          709
+        ],
+        "controller": "models/lg/refrigerators/G646MEE021.AKOR/integration/selected-controller.mjs",
+        "factory": "createFridgeController",
+        "previous_type": "fit_max",
+        "preserved_assets": [
+          {
+            "path": "source/v3/G646MEE021-v3.f3d",
+            "sha256": "7a46c345f4a8afe319f77c2051cf2469dc0fb166ec63e839f6652777842f9520"
+          },
+          {
+            "path": "source/v3/G646MEE021-v3.step",
+            "sha256": "f8b6e81cfc273d329d6f773e83bfafbb7af3e74ccf44c3d65d49b8949e908eb9"
+          },
+          {
+            "path": "source/v3/G646MEE021-v3.blend",
+            "sha256": "5d14b17d195dae73a9925e1405f72c5d2da32ee3958612f0f0e029f5d032acf3"
+          },
+          {
+            "path": "web/G646MEE021-inspection.glb",
+            "sha256": "a16966bb6d9f5eaa4999afe86dfd68864d3d762cc0c4a3bab6eb2ee4d260c414"
+          },
+          {
+            "path": "web/G646MEE021-closed.glb",
+            "sha256": "c5404c7fb5d9bd70453f836f8beccbd2eef2b08e828590b6486eedfa3b77fc44"
+          },
+          {
+            "path": "web/G646MEE021-lower-open.glb",
+            "sha256": "f1628127b502ae6c94de4c0d72a1000dc0bc6593c2dcadacf022998a50faf88a"
+          },
+          {
+            "path": "web/G646MEE021-open.glb",
+            "sha256": "85605beb4ae43d835d577f03a9f1996c8f406b533e5b135bfa849795dce97dc8"
+          },
+          {
+            "path": "web/G646MEE021-upper-open.glb",
+            "sha256": "33d253ada911a5c7c9c2c260d983c38a12b805750594504affe089bd2d78c41d"
+          }
+        ],
+        "contract": "models/lg/refrigerators/G646MEE021.AKOR/metadata/installation-layout.json",
+        "contract_sha256": "d1424f676dbfda4e03ab196da0942b71d711d4e8873761d2aaa850095c969777",
+        "type": {
+          "category": "kitchen_fit",
+          "official_label": "Fit & Max",
+          "source": "models/lg/refrigerators/G646MEE021.AKOR/references/installation-20261204/product.json",
+          "source_url": "https://www.lge.co.kr/product/refrigerators/g646mee021",
+          "exact_identity_verified": true,
+          "fully_integrated_panel_evidence": null
+        },
+        "default_profile": "guide_single"
+      },
+      "previous_source": "models/lg/refrigerators/G646MEE021.AKOR/source/v3/G646MEE021-v3.blend",
+      "previous_source_sha256": "5d14b17d195dae73a9925e1405f72c5d2da32ee3958612f0f0e029f5d032acf3",
+      "previous_motion_sha256": "675aad26e6f267a3f4eb64042838cc8879dd683c0aa2447308976898f616e153",
+      "previous_controller_sha256": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
+      "photos": [
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780856/gallery/medium03.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780856/gallery/medium03.jpg",
+          "sha256": "5011276cedd51de532291bab6fff03920b6648992f4c839a8b31087890424d32",
+          "bytes": 17078,
+          "path": "references/gallery/03_medium03.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/03_medium03.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780856/gallery/medium04.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780856/gallery/medium04.jpg",
+          "sha256": "c019727f9da97d97c3b765d8819a9dceec75a814d5e7142f492e57af4eb17bb4",
+          "bytes": 14580,
+          "path": "references/gallery/04_medium04.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/04_medium04.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780856/gallery/medium05.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780856/gallery/medium05.jpg",
+          "sha256": "0b5b88069ab61c87944ea3785c1eab61e3721d8eaa9354bff5ff2bf6bfc9fdb4",
+          "bytes": 26576,
+          "path": "references/gallery/05_medium05.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/05_medium05.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780856/gallery/medium06.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780856/gallery/medium06.jpg",
+          "sha256": "3f65934669819939daadce648dae5432fe13a3c6efc7fb670179e6d50bde1aff",
+          "bytes": 37632,
+          "path": "references/gallery/06_medium06.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/06_medium06.jpg"
+        }
+      ],
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/06_medium06.jpg"
+          ]
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/06_medium06.jpg"
+          ]
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/06_medium06.jpg"
+          ]
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/G646MEE021.AKOR/references/gallery/06_medium06.jpg"
+          ]
+        }
+      },
+      "source_geometry_change": false,
+      "drawer_dimensions_changed": false,
+      "angle_limits_changed": false,
+      "travel_limits_changed": false,
+      "official_freezer_maximum_confirmed": false,
+      "official_hinge_law_confirmed": false
+    },
+    {
+      "sku": "G646GBB031.AKOR",
+      "model": "G646GBB031",
+      "model_path": "models/lg/refrigerators/G646GBB031.AKOR",
+      "previous_registry": {
+        "sku": "G646GBB031.AKOR",
+        "model": "G646GBB031",
+        "category": "refrigerators",
+        "model_path": "models/lg/refrigerators/G646GBB031.AKOR",
+        "asset": "web/G646GBB031-inspection.glb",
+        "asset_sha256": "11c9a157e2bacb354e4499e3c93bce69b74404a3de14c24e690a377ad61205fe",
+        "nominal_whd_mm": [
+          914,
+          1860,
+          709
+        ],
+        "controller": "models/lg/refrigerators/G646GBB031.AKOR/integration/g031-controller.mjs",
+        "factory": "createFridgeController",
+        "previous_type": "fit_max",
+        "preserved_assets": [
+          {
+            "path": "source/v3/G646GBB031-v3.f3d",
+            "sha256": "6e103a3d2ebfa01c7b1c3f66a78613d7b21e06de101976d3968d292f8f2c80af"
+          },
+          {
+            "path": "source/v3/G646GBB031-v3.step",
+            "sha256": "fc6ee522063caa8ab102b0b03538e54fabda9ff0965eec6e0584e51808d1860c"
+          },
+          {
+            "path": "source/v3/G646GBB031-v3.blend",
+            "sha256": "66a4f629e3c39f1ffcbc752d65ef4ed2b2b2d1c0d91c5b391f4c5ffd106e6450"
+          },
+          {
+            "path": "web/G646GBB031-inspection.glb",
+            "sha256": "11c9a157e2bacb354e4499e3c93bce69b74404a3de14c24e690a377ad61205fe"
+          },
+          {
+            "path": "web/G646GBB031-closed.glb",
+            "sha256": "24c58951e95e3ed6a41deb7bbff768c12026b7d2863bbca20f7927ce43c6cba1"
+          },
+          {
+            "path": "web/G646GBB031-lower-open.glb",
+            "sha256": "83a66fd79928f9702c6efa364d97d153c34bdffe1cf27c94d01282f73fa3a9ea"
+          },
+          {
+            "path": "web/G646GBB031-open.glb",
+            "sha256": "791f865fc1483ae21b2acd62bf4519fdab795a0f839d8d04db1d11bd1dc05748"
+          },
+          {
+            "path": "web/G646GBB031-upper-open.glb",
+            "sha256": "e75d085dcd3b44a4a31098e96db1bab0bb9969617e173eafc1a7f8b941847fbe"
+          }
+        ],
+        "contract": "models/lg/refrigerators/G646GBB031.AKOR/metadata/installation-layout.json",
+        "contract_sha256": "bd60816e79b75a852b49c0dc4dc7dbf02c9eb44364c92275b04edfc0c3a355d7",
+        "type": {
+          "category": "kitchen_fit",
+          "official_label": "Fit & Max",
+          "source": "models/lg/refrigerators/G646GBB031.AKOR/references/installation-20261204/product.json",
+          "source_url": "https://www.lge.co.kr/product/refrigerators/g646gbb031",
+          "exact_identity_verified": true,
+          "fully_integrated_panel_evidence": null
+        },
+        "default_profile": "guide_single"
+      },
+      "previous_source": "models/lg/refrigerators/G646GBB031.AKOR/source/v3/G646GBB031-v3.blend",
+      "previous_source_sha256": "66a4f629e3c39f1ffcbc752d65ef4ed2b2b2d1c0d91c5b391f4c5ffd106e6450",
+      "previous_motion_sha256": "edbee8c58d2c4f7e3733247606fdce2c6c5cade6cc9033878184026f8e291114",
+      "previous_controller_sha256": "f59d2fcf2c96c27fe2de4da76d1805ebae5a5a0b6c69a59ed5ca853803b3d45a",
+      "photos": [
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium03.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium03.jpg",
+          "sha256": "b01f555cd625546d14f1f403d23251b73efd1937c5b205bea57c27b3c9b1bdec",
+          "bytes": 18232,
+          "path": "references/gallery/03_medium03.jpg",
+          "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence",
+          "repo_file": "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/03_medium03.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium04.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium04.jpg",
+          "sha256": "8d37024ea12529af9c2061e7e1e91f364ce8907d9300563d02eeb098fd5d356e",
+          "bytes": 14690,
+          "path": "references/gallery/04_medium04.jpg",
+          "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence",
+          "repo_file": "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/04_medium04.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium05.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium05.jpg",
+          "sha256": "f6fd72a7617c83bcb4999d73dddf63477fdf74dad2747b1142e9de807ab396be",
+          "bytes": 27668,
+          "path": "references/gallery/05_medium05.jpg",
+          "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence",
+          "repo_file": "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/05_medium05.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium06.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium06.jpg",
+          "sha256": "82d6d38db17cb8ddadc662570fa43fec8cc4c2af03c6b3f76467d6844bda8a68",
+          "bytes": 37126,
+          "path": "references/gallery/06_medium06.jpg",
+          "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence",
+          "repo_file": "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/06_medium06.jpg"
+        }
+      ],
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/06_medium06.jpg"
+          ]
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/06_medium06.jpg"
+          ]
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/06_medium06.jpg"
+          ]
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/06_medium06.jpg"
+          ]
+        }
+      },
+      "source_geometry_change": false,
+      "drawer_dimensions_changed": false,
+      "angle_limits_changed": false,
+      "travel_limits_changed": false,
+      "official_freezer_maximum_confirmed": false,
+      "official_hinge_law_confirmed": false
+    },
+    {
+      "sku": "G646GBB021.AKOR",
+      "model": "G646GBB021",
+      "model_path": "models/lg/refrigerators/G646GBB021.AKOR",
+      "previous_registry": {
+        "sku": "G646GBB021.AKOR",
+        "model": "G646GBB021",
+        "category": "refrigerators",
+        "model_path": "models/lg/refrigerators/G646GBB021.AKOR",
+        "asset": "web/G646GBB021-inspection.glb",
+        "asset_sha256": "ac26f1cb0ea27cdb018c0ab8f5e08cc916a699ac427d90257d03348a7bb19072",
+        "nominal_whd_mm": [
+          914,
+          1860,
+          709
+        ],
+        "controller": "models/lg/refrigerators/G646GBB021.AKOR/integration/selected-controller.mjs",
+        "factory": "createFridgeController",
+        "previous_type": "fit_max",
+        "preserved_assets": [
+          {
+            "path": "source/v3/G646GBB021-v3.f3d",
+            "sha256": "71dc3927df82bd05f9b294619f2c4d2237b051d30134ec0787140471b44d2143"
+          },
+          {
+            "path": "source/v3/G646GBB021-v3.step",
+            "sha256": "f4341a8c9bc3224a69cdf5c6a57983bc59ed0eee8e8052298bc1204ebe478d63"
+          },
+          {
+            "path": "source/v3/G646GBB021-v3.blend",
+            "sha256": "68e8810cb343b6cd0a723dd736434f3bb4a252b82058658fb9fc3840bb7a1030"
+          },
+          {
+            "path": "web/G646GBB021-inspection.glb",
+            "sha256": "ac26f1cb0ea27cdb018c0ab8f5e08cc916a699ac427d90257d03348a7bb19072"
+          },
+          {
+            "path": "web/G646GBB021-closed.glb",
+            "sha256": "7e0c768bc50d01c17008a7ba9fa3292c08ebbec176fd6574b7601ff9c0422c5a"
+          },
+          {
+            "path": "web/G646GBB021-lower-open.glb",
+            "sha256": "1dd181f384c19db0c6299e482ce4b3ae9d1ed21f79abbcfece9b686075bb122a"
+          },
+          {
+            "path": "web/G646GBB021-open.glb",
+            "sha256": "778fd7f228d89dcde461b92421ad3e97bd509809a17b274a7efd383d59507f81"
+          },
+          {
+            "path": "web/G646GBB021-upper-open.glb",
+            "sha256": "1d2e14e8ffef818b763787ef22f6601a2fffb28f0475a4bc425e1d1a1a3f3fdb"
+          }
+        ],
+        "contract": "models/lg/refrigerators/G646GBB021.AKOR/metadata/installation-layout.json",
+        "contract_sha256": "ac5ebaa5217169502f1084933484b1133cadfce9c37944877e4b4f25d498fb49",
+        "type": {
+          "category": "kitchen_fit",
+          "official_label": "Fit & Max",
+          "source": "models/lg/refrigerators/G646GBB021.AKOR/references/installation-20261204/product.json",
+          "source_url": "https://www.lge.co.kr/product/refrigerators/g646gbb021",
+          "exact_identity_verified": true,
+          "fully_integrated_panel_evidence": null
+        },
+        "default_profile": "guide_single"
+      },
+      "previous_source": "models/lg/refrigerators/G646GBB021.AKOR/source/v3/G646GBB021-v3.blend",
+      "previous_source_sha256": "68e8810cb343b6cd0a723dd736434f3bb4a252b82058658fb9fc3840bb7a1030",
+      "previous_motion_sha256": "5b862702ffe0070c43ca3e0b0b29a62c51b9cdfc97ba9f57bcc33a1a2f2948bf",
+      "previous_controller_sha256": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
+      "photos": [
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium03.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium03.jpg",
+          "sha256": "9af07b0d5788c7b54d6182d87974f1caf1efdfd7628b83edd968acaccb2a1d34",
+          "bytes": 17184,
+          "path": "references/gallery/03_medium03.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/03_medium03.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium04.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium04.jpg",
+          "sha256": "8d37024ea12529af9c2061e7e1e91f364ce8907d9300563d02eeb098fd5d356e",
+          "bytes": 14690,
+          "path": "references/gallery/04_medium04.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/04_medium04.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium05.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium05.jpg",
+          "sha256": "8caae0afd47f62b005b5cebbefc899fbeec8f7095c4e4070fbc0c716eb94c876",
+          "bytes": 26738,
+          "path": "references/gallery/05_medium05.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/05_medium05.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium06.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium06.jpg",
+          "sha256": "01634b2569ffbae44236869dded704c9ce6fea144845022f2df31862dde601bd",
+          "bytes": 37570,
+          "path": "references/gallery/06_medium06.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/06_medium06.jpg"
+        }
+      ],
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/06_medium06.jpg"
+          ]
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/06_medium06.jpg"
+          ]
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/06_medium06.jpg"
+          ]
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/G646GBB021.AKOR/references/gallery/06_medium06.jpg"
+          ]
+        }
+      },
+      "source_geometry_change": false,
+      "drawer_dimensions_changed": false,
+      "angle_limits_changed": false,
+      "travel_limits_changed": false,
+      "official_freezer_maximum_confirmed": false,
+      "official_hinge_law_confirmed": false
+    },
+    {
+      "sku": "D646GBB041.CKOR",
+      "model": "D646GBB041",
+      "model_path": "models/lg/refrigerators/D646GBB041.CKOR",
+      "previous_registry": {
+        "sku": "D646GBB041.CKOR",
+        "model": "D646GBB041",
+        "category": "refrigerators",
+        "model_path": "models/lg/refrigerators/D646GBB041.CKOR",
+        "asset": "web/D646GBB041-inspection.glb",
+        "asset_sha256": "98557a750c9064731029df56c753e99f539392068d0b607094ab7e073a51fc9f",
+        "nominal_whd_mm": [
+          914,
+          1860,
+          709
+        ],
+        "controller": "models/lg/refrigerators/D646GBB041.CKOR/integration/d646-controller.mjs",
+        "factory": "createFridgeController",
+        "previous_type": "fit_max",
+        "preserved_assets": [
+          {
+            "path": "source/v3/D646GBB041-v3.f3d",
+            "sha256": "4244eb6d1a2f0bdce74ff090ee0d5a7b0568bb216dd551fe512e78662321e374"
+          },
+          {
+            "path": "source/v3/D646GBB041-v3.step",
+            "sha256": "38b4feb140e384c808626072e713e074687bc871b7d46f539fbc54dd5917432e"
+          },
+          {
+            "path": "source/v3/D646GBB041-v3.blend",
+            "sha256": "0ed952899a69ea3ac46b83a347f3378b34fef5c286c927fbcb1fbb7f017dd653"
+          },
+          {
+            "path": "web/D646GBB041-inspection.glb",
+            "sha256": "98557a750c9064731029df56c753e99f539392068d0b607094ab7e073a51fc9f"
+          },
+          {
+            "path": "web/D646GBB041-closed.glb",
+            "sha256": "ce4a82b155c4dd7109fa60c43c3fe9eca470eca182aedd201dc7468e53d54ee9"
+          },
+          {
+            "path": "web/D646GBB041-open.glb",
+            "sha256": "9ad19f6c6968d6974652e0f1d7c42b15549df2f558bbabacc515454c7f8d04c6"
+          },
+          {
+            "path": "web/D646GBB041-upper-open.glb",
+            "sha256": "32e15cff9b8b6a249e1f60c2d7b85731fd94b9ae95638e0c1bf995fcfd21c9ad"
+          }
+        ],
+        "contract": "models/lg/refrigerators/D646GBB041.CKOR/metadata/installation-layout.json",
+        "contract_sha256": "50daaedaaeb9b1354de0d6b22b280da28c37c95cc617b5590fbb3fb722949ec7",
+        "type": {
+          "category": "kitchen_fit",
+          "official_label": "Fit & Max",
+          "source": "models/lg/refrigerators/D646GBB041.CKOR/references/installation-20261204/product.json",
+          "source_url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+          "exact_identity_verified": true,
+          "fully_integrated_panel_evidence": null
+        },
+        "default_profile": "guide_single"
+      },
+      "previous_source": "models/lg/refrigerators/D646GBB041.CKOR/source/v3/D646GBB041-v3.blend",
+      "previous_source_sha256": "0ed952899a69ea3ac46b83a347f3378b34fef5c286c927fbcb1fbb7f017dd653",
+      "previous_motion_sha256": "8821e0310ff3194c1996cd625aa145e6f08355ed63c6f71941935340b7ed9313",
+      "previous_controller_sha256": "10e433f5ed54f9500b11446c5565a952133d18e2816a29b07b8c7a246a33e8c3",
+      "photos": [
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium03.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium03.jpg",
+          "sha256": "8edde4ed1f3a30f3087963f2a03f750dada478ee8068fed84259aba212a46f66",
+          "bytes": 17924,
+          "path": "references/gallery/03_medium03.jpg",
+          "review_status": "visually_reviewed_exact_gallery; layout/food separated",
+          "repo_file": "models/lg/refrigerators/D646GBB041.CKOR/references/gallery/03_medium03.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium04.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium04.jpg",
+          "sha256": "647f108ff2437eef5cd1b103e1e0e7f9d46fa5fa2190166d30a1464448b6f7a8",
+          "bytes": 10548,
+          "path": "references/gallery/04_medium04.jpg",
+          "review_status": "visually_reviewed_exact_gallery; layout/food separated",
+          "repo_file": "models/lg/refrigerators/D646GBB041.CKOR/references/gallery/04_medium04.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium05.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium05.jpg",
+          "sha256": "8422338b643676ff84ed2133aa0e5aa39eaa5a773969e0806b5107d637a471ce",
+          "bytes": 12126,
+          "path": "references/gallery/05_medium05.jpg",
+          "review_status": "visually_reviewed_exact_gallery; layout/food separated",
+          "repo_file": "models/lg/refrigerators/D646GBB041.CKOR/references/gallery/05_medium05.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium06.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium06.jpg",
+          "sha256": "68e51189c949c3cb9ccbf2760123bee90ee4897f4be8c2f7eecdcaf569cf7b90",
+          "bytes": 45170,
+          "path": "references/gallery/06_medium06.jpg",
+          "review_status": "visually_reviewed_exact_gallery; layout/food separated",
+          "repo_file": "models/lg/refrigerators/D646GBB041.CKOR/references/gallery/06_medium06.jpg"
+        }
+      ],
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/D646GBB041.CKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/D646GBB041.CKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/D646GBB041.CKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/D646GBB041.CKOR/references/gallery/06_medium06.jpg"
+          ]
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/D646GBB041.CKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/D646GBB041.CKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/D646GBB041.CKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/D646GBB041.CKOR/references/gallery/06_medium06.jpg"
+          ]
+        }
+      },
+      "source_geometry_change": false,
+      "drawer_dimensions_changed": false,
+      "angle_limits_changed": false,
+      "travel_limits_changed": false,
+      "official_freezer_maximum_confirmed": false,
+      "official_hinge_law_confirmed": false
+    },
+    {
+      "sku": "D646MEE021.CKOR",
+      "model": "D646MEE021",
+      "model_path": "models/lg/refrigerators/D646MEE021.CKOR",
+      "previous_registry": {
+        "sku": "D646MEE021.CKOR",
+        "model": "D646MEE021",
+        "category": "refrigerators",
+        "model_path": "models/lg/refrigerators/D646MEE021.CKOR",
+        "asset": "web/D646MEE021-inspection.glb",
+        "asset_sha256": "9eed25c358190290f7b27fe1e9a303ad2875e220adbdf8f714f82526e0a1d7ef",
+        "nominal_whd_mm": [
+          914,
+          1860,
+          709
+        ],
+        "controller": "models/lg/refrigerators/D646MEE021.CKOR/integration/selected-controller.mjs",
+        "factory": "createFridgeController",
+        "previous_type": "fit_max",
+        "preserved_assets": [
+          {
+            "path": "source/v3/D646MEE021-v3.f3d",
+            "sha256": "43639aa73df53f4f46378588a3f70ac516ba4697dfee47eb97f4b9ff786ea15d"
+          },
+          {
+            "path": "source/v3/D646MEE021-v3.step",
+            "sha256": "505c633f28ebae9a28ca45db46c2ad36be15e754ee23618f3beff80d4b185741"
+          },
+          {
+            "path": "source/v3/D646MEE021-v3.blend",
+            "sha256": "3af9d67ca3ba858f9cac00671b33a243988da7db17941bfad8a8953114adafac"
+          },
+          {
+            "path": "web/D646MEE021-inspection.glb",
+            "sha256": "9eed25c358190290f7b27fe1e9a303ad2875e220adbdf8f714f82526e0a1d7ef"
+          },
+          {
+            "path": "web/D646MEE021-closed.glb",
+            "sha256": "62dd545a50095d885bb3be047bcf68f4f0d10eff02c3d9eb7bcc778f5dcb3667"
+          },
+          {
+            "path": "web/D646MEE021-lower-open.glb",
+            "sha256": "d4444801ed5f57aecde537718e1531ef64657d8271fafaedb41b4acf13a3eaa5"
+          },
+          {
+            "path": "web/D646MEE021-open.glb",
+            "sha256": "c753243882ae23a0e88d4d23462aeb79daf5690e0947e35acf72fc52165c1476"
+          },
+          {
+            "path": "web/D646MEE021-upper-open.glb",
+            "sha256": "099eefda14e88954de2729111b36096f3bd6b6ec1df0c3fb514e64774e865371"
+          }
+        ],
+        "contract": "models/lg/refrigerators/D646MEE021.CKOR/metadata/installation-layout.json",
+        "contract_sha256": "5e4920e60c8af4b9a73fa92ba274155e435b059e923adadb3bd8a95de32544a3",
+        "type": {
+          "category": "kitchen_fit",
+          "official_label": "Fit & Max",
+          "source": "models/lg/refrigerators/D646MEE021.CKOR/references/installation-20261204/product.json",
+          "source_url": "https://www.lge.co.kr/product/refrigerators/d646mee021",
+          "exact_identity_verified": true,
+          "fully_integrated_panel_evidence": null
+        },
+        "default_profile": "guide_single"
+      },
+      "previous_source": "models/lg/refrigerators/D646MEE021.CKOR/source/v3/D646MEE021-v3.blend",
+      "previous_source_sha256": "3af9d67ca3ba858f9cac00671b33a243988da7db17941bfad8a8953114adafac",
+      "previous_motion_sha256": "cfd32105b1e247c58bceef43fdcc66e2ab4b223418035135e3024a94c3bea323",
+      "previous_controller_sha256": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
+      "photos": [
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10902827/gallery/medium03.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10902827/gallery/medium03.jpg",
+          "sha256": "7d9836de8d19b8ac955c2ad67c47b80a411bda9d2d2d2165dd25423f87bf0020",
+          "bytes": 17004,
+          "path": "references/gallery/03_medium03.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/03_medium03.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10902827/gallery/medium04.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10902827/gallery/medium04.jpg",
+          "sha256": "a454174e036f848ef449f33033cd90804d306cb42d805a1c007d5ff9ba6ac74f",
+          "bytes": 7952,
+          "path": "references/gallery/04_medium04.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/04_medium04.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10902827/gallery/medium05.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10902827/gallery/medium05.jpg",
+          "sha256": "95cccb5190e7182014c56963c8e325394d1285c530770a0a9383cdbe5c671280",
+          "bytes": 10332,
+          "path": "references/gallery/05_medium05.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/05_medium05.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10902827/gallery/medium06.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10902827/gallery/medium06.jpg",
+          "sha256": "4eb81361d11405814ef5789e12409a12ab6cec9e09c5074112d41b0d4d54d48f",
+          "bytes": 43946,
+          "path": "references/gallery/06_medium06.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/06_medium06.jpg"
+        }
+      ],
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/06_medium06.jpg"
+          ]
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/06_medium06.jpg"
+          ]
+        }
+      },
+      "source_geometry_change": false,
+      "drawer_dimensions_changed": false,
+      "angle_limits_changed": false,
+      "travel_limits_changed": false,
+      "official_freezer_maximum_confirmed": false,
+      "official_hinge_law_confirmed": false
+    },
+    {
+      "sku": "D646SLL041.CKOR",
+      "model": "D646SLL041",
+      "model_path": "models/lg/refrigerators/D646SLL041.CKOR",
+      "previous_registry": {
+        "sku": "D646SLL041.CKOR",
+        "model": "D646SLL041",
+        "category": "refrigerators",
+        "model_path": "models/lg/refrigerators/D646SLL041.CKOR",
+        "asset": "web/D646SLL041-inspection.glb",
+        "asset_sha256": "d9d8d0e53c7c8c5f6ea1e77810c49631c4c5313715d2c0186d48ec4a54ca9e50",
+        "nominal_whd_mm": [
+          914,
+          1860,
+          709
+        ],
+        "controller": "models/lg/refrigerators/D646SLL041.CKOR/integration/selected-controller.mjs",
+        "factory": "createFridgeController",
+        "previous_type": "fit_max",
+        "preserved_assets": [
+          {
+            "path": "source/v3/D646SLL041-v3.f3d",
+            "sha256": "e4eba69bd423c7495ae41ea4606789f140a19156d59dbba47ad2bef5f0b15ea6"
+          },
+          {
+            "path": "source/v3/D646SLL041-v3.step",
+            "sha256": "c5ec781c4839b3413ee0ee98988eceeb5859979823b3b20e20efeed7a8c3aa12"
+          },
+          {
+            "path": "source/v3/D646SLL041-v3.blend",
+            "sha256": "9de4034eecbe276dfead93658252d441b7535e0e8455ffd1309999c2a4d2ab36"
+          },
+          {
+            "path": "web/D646SLL041-inspection.glb",
+            "sha256": "d9d8d0e53c7c8c5f6ea1e77810c49631c4c5313715d2c0186d48ec4a54ca9e50"
+          },
+          {
+            "path": "web/D646SLL041-closed.glb",
+            "sha256": "629f9b04bb98b8ab4f9308650f549b4b924555e3fd6b75be52889df73b7bdfd9"
+          },
+          {
+            "path": "web/D646SLL041-lower-open.glb",
+            "sha256": "545351607959d15aa77ab710b3846adbaa9610f2cd808c3fcada9a242360202c"
+          },
+          {
+            "path": "web/D646SLL041-open.glb",
+            "sha256": "f148ad409f172ebfab646e8bfd027bf3000dd63c36d3a2a7b6fce5bf1f269a60"
+          },
+          {
+            "path": "web/D646SLL041-upper-open.glb",
+            "sha256": "d8c7289099612e82897963cc3fbe63f57e12c70061d08e1dafa84ba4d7f127d4"
+          }
+        ],
+        "contract": "models/lg/refrigerators/D646SLL041.CKOR/metadata/installation-layout.json",
+        "contract_sha256": "38fe4c6f5b0e5713b88a8c08919a6568a26ecc075e38201dc444d64b0c8d7476",
+        "type": {
+          "category": "kitchen_fit",
+          "official_label": "Fit & Max",
+          "source": "models/lg/refrigerators/D646SLL041.CKOR/references/installation-20261204/product.json",
+          "source_url": "https://www.lge.co.kr/product/refrigerators/d646sll041",
+          "exact_identity_verified": true,
+          "fully_integrated_panel_evidence": null
+        },
+        "default_profile": "guide_single"
+      },
+      "previous_source": "models/lg/refrigerators/D646SLL041.CKOR/source/v3/D646SLL041-v3.blend",
+      "previous_source_sha256": "9de4034eecbe276dfead93658252d441b7535e0e8455ffd1309999c2a4d2ab36",
+      "previous_motion_sha256": "30b5bd53561f6dc0673e0058c50e62c701c1eba5a46b2a3170abeba73a93a64f",
+      "previous_controller_sha256": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
+      "photos": [
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907836/gallery/medium03.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907836/gallery/medium03.jpg",
+          "sha256": "13c93797b91adf81faf9229faf9787611b023e08a9b9d4068e7e374184b7435d",
+          "bytes": 20104,
+          "path": "references/gallery/03_medium03.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/03_medium03.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907836/gallery/medium04.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907836/gallery/medium04.jpg",
+          "sha256": "df0a09f5dc2bc3770bb2518e8a85ad8f6fc582f3bbc37c8d86b9445d87fb3a2f",
+          "bytes": 11364,
+          "path": "references/gallery/04_medium04.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/04_medium04.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907836/gallery/medium05.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907836/gallery/medium05.jpg",
+          "sha256": "1601a528485e2d79090d480e6bfb286f5ee076456f9b644cd239a786447f25bf",
+          "bytes": 12970,
+          "path": "references/gallery/05_medium05.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/05_medium05.jpg"
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907836/gallery/medium06.jpg",
+          "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907836/gallery/medium06.jpg",
+          "sha256": "26c38a594f29c841b84a01b9be49e6d9513811063d9ba2a361d30498a2729633",
+          "bytes": 47312,
+          "path": "references/gallery/06_medium06.jpg",
+          "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof",
+          "repo_file": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/06_medium06.jpg"
+        }
+      ],
+      "hinges": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/06_medium06.jpg"
+          ]
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24,
+          "revision": "photo-guided-20261208-v4",
+          "category": "visualization_reconstruction",
+          "physical_path_verified": false,
+          "installation_eligible": false,
+          "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+          "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+          "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+          "photo_sources": [
+            "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/03_medium03.jpg",
+            "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/04_medium04.jpg",
+            "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/05_medium05.jpg",
+            "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/06_medium06.jpg"
+          ]
+        }
+      },
+      "source_geometry_change": false,
+      "drawer_dimensions_changed": false,
+      "angle_limits_changed": false,
+      "travel_limits_changed": false,
+      "official_freezer_maximum_confirmed": false,
+      "official_hinge_law_confirmed": false
+    }
+  ],
+  "not_modified_G646GBB341_reason": "Different guide-endpoint reconstruction; its remaining frame/basket conflicts require a separate evidence review, not copying this six-model preview law.",
+  "remaining_other_models": "Different families are not given G646 motion. Existing contact guard and unknown physical status retained."
+}

@@ -331,7 +331,29 @@
         -0.41850000619888306,
         0.9100000262260437,
         0.33650001883506775
-      ]
+      ],
+      "display_revision": {
+        "virtual_origin_offset_glb_mm": [
+          -37.00000047683716,
+          0,
+          0
+        ],
+        "retained_inward_peak_mm": 28,
+        "retained_forward_peak_mm": 24,
+        "revision": "photo-guided-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+        "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+        "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+        "photo_sources": [
+          "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/06_medium06.jpg"
+        ]
+      }
     },
     "door_upper_right": {
       "pivot_mm": [
@@ -366,7 +388,29 @@
         0.41850000619888306,
         0.9100000262260437,
         0.33650001883506775
-      ]
+      ],
+      "display_revision": {
+        "virtual_origin_offset_glb_mm": [
+          37.00000047683716,
+          0,
+          0
+        ],
+        "retained_inward_peak_mm": 28,
+        "retained_forward_peak_mm": 24,
+        "revision": "photo-guided-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+        "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+        "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+        "photo_sources": [
+          "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/D646MEE021.CKOR/references/gallery/06_medium06.jpg"
+        ]
+      }
     }
   },
   "drawers": {
@@ -4467,8 +4511,10 @@
   },
   "coordinate_system": "m Y-up +Z-front floor-center scale1",
   "motion_usage": {
-    "purpose": "visualization_only",
-    "installation_eligible": false
+    "purpose": "photo-guided display reconstruction; not factory kinematics",
+    "installation_eligible": false,
+    "revision": "photo-guided-20261208-v4",
+    "source_geometry_unchanged": true
   },
   "asset_kinds": [
     "closed",

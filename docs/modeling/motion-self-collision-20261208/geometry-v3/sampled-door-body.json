@@ -1,0 +1,38 @@
+[
+  {
+    "sku": "G646MEE021.AKOR",
+    "checks": 444,
+    "hits": [],
+    "method": "one-degree sampled rendered door versus BodyCase only; not continuous rotation CCD or factory hinge validation"
+  },
+  {
+    "sku": "G646GBB031.AKOR",
+    "checks": 444,
+    "hits": [],
+    "method": "one-degree sampled rendered door versus BodyCase only; not continuous rotation CCD or factory hinge validation"
+  },
+  {
+    "sku": "G646GBB021.AKOR",
+    "checks": 444,
+    "hits": [],
+    "method": "one-degree sampled rendered door versus BodyCase only; not continuous rotation CCD or factory hinge validation"
+  },
+  {
+    "sku": "D646GBB041.CKOR",
+    "checks": 222,
+    "hits": [],
+    "method": "one-degree sampled rendered door versus BodyCase only; not continuous rotation CCD or factory hinge validation"
+  },
+  {
+    "sku": "D646MEE021.CKOR",
+    "checks": 222,
+    "hits": [],
+    "method": "one-degree sampled rendered door versus BodyCase only; not continuous rotation CCD or factory hinge validation"
+  },
+  {
+    "sku": "D646SLL041.CKOR",
+    "checks": 222,
+    "hits": [],
+    "method": "one-degree sampled rendered door versus BodyCase only; not continuous rotation CCD or factory hinge validation"
+  }
+]

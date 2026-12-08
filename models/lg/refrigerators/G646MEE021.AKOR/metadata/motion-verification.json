@@ -1,91 +1,10 @@
 {
   "revision": "motion-evidence-20261208-v2",
-  "asset_sha256": "a16966bb6d9f5eaa4999afe86dfd68864d3d762cc0c4a3bab6eb2ee4d260c414",
-  "configured_full_extension": "blocked_by_rendered_contact",
+  "asset_sha256": "69748c5fd090889b30a64f17e98188672116221b86ed745587dd5c5dae0c6dd1",
+  "configured_full_extension": "configured_request_reached",
   "missing_controls": [],
-  "limited_drawers": [
-    {
-      "id": "drawer_veg_left",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.7451859807453867,
-      "requested_visual_mm": 200,
-      "accepted_visual_mm": 149.03719614907735,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_storage_left",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.8766893891122195,
-      "requested_visual_mm": 170,
-      "accepted_visual_mm": 149.03719614907732,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_left_1",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.12027885924187373,
-      "requested_visual_mm": 260,
-      "accepted_visual_mm": 31.27250340288717,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_left_2",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.12027885924187373,
-      "requested_visual_mm": 260,
-      "accepted_visual_mm": 31.27250340288717,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_left_3",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.12027885924187373,
-      "requested_visual_mm": 260,
-      "accepted_visual_mm": 31.27250340288717,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_veg_right",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.7451859807453867,
-      "requested_visual_mm": 200,
-      "accepted_visual_mm": 149.03719614907735,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_storage_right",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.8766893891122195,
-      "requested_visual_mm": 170,
-      "accepted_visual_mm": 149.03719614907732,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_right_1",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.12027885924187373,
-      "requested_visual_mm": 260,
-      "accepted_visual_mm": 31.27250340288717,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_right_2",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.12027885924187373,
-      "requested_visual_mm": 260,
-      "accepted_visual_mm": 31.27250340288717,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_right_3",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.12027885924187373,
-      "requested_visual_mm": 260,
-      "accepted_visual_mm": 31.27250340288717,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    }
-  ],
-  "unguarded_geometry": "surface_crossing_detected",
+  "limited_drawers": [],
+  "unguarded_geometry": "no_strict_surface_crossing_detected_in_tested_pose",
   "physical_kinematics": "needs_verification",
   "physical_installation": "needs_verification",
   "verification_complete": false,
@@ -93,7 +12,7 @@
   "sku": "G646MEE021.AKOR",
   "original_angle_limits_preserved": true,
   "continuous_linear_contact_guard": "tools/modeling/installation/self-collision.mjs",
-  "native_full_pose_surface_crossings": 10,
+  "native_full_pose_surface_crossings": 0,
   "door_change_retracts_drawers": true,
   "closed_upper_door_thickness_mm": 65.99998474121094,
   "same_top_camera_angles": [
@@ -107,15 +26,15 @@
       "door_bounds_min_mm": [
         -455.5000066757202,
         902.0000100135803,
-        288.50001096725464
+        288.500040769577
       ],
       "door_bounds_max_mm": [
         -2.4999999441206455,
         1860.0000143051147,
-        354.4999957084656
+        354.50002551078796
       ],
       "outside_body_left_mm": 0,
-      "forward_of_body_front_mm": 65.99998474121094,
+      "forward_of_body_front_mm": 66.00001454353333,
       "path_category": "existing_visualization_estimate"
     },
     {
@@ -126,17 +45,17 @@
       ],
       "body_front_z_mm": 288.50001096725464,
       "door_bounds_min_mm": [
-        -440.3207599200558,
+        -441.07180163035196,
         902.0000100135803,
-        299.7140964663677
+        325.87706878086897
       ],
       "door_bounds_max_mm": [
-        -73.91299574327162,
+        -74.66403745356779,
         1860.0000143051147,
-        666.1217450685907
+        692.2847173830919
       ],
       "outside_body_left_mm": 0,
-      "forward_of_body_front_mm": 377.621734101336,
+      "forward_of_body_front_mm": 403.7847064158373,
       "path_category": "existing_visualization_estimate"
     },
     {
@@ -147,17 +66,17 @@
       ],
       "body_front_z_mm": 288.50001096725464,
       "door_bounds_min_mm": [
-        -409.634179811075,
+        -458.3620704626837,
         902.0000100135803,
-        312.4753979771649
+        349.47539845400206
       ],
       "door_bounds_max_mm": [
-        -343.63419506986395,
+        -392.3620857214726,
         1860.0000143051147,
-        765.4754047087645
+        802.4754051856016
       ],
-      "outside_body_left_mm": 0,
-      "forward_of_body_front_mm": 476.9753937415099,
+      "outside_body_left_mm": 1.3620830988683719,
+      "forward_of_body_front_mm": 513.975394218347,
       "path_category": "existing_visualization_estimate"
     },
     {
@@ -168,17 +87,17 @@
       ],
       "body_front_z_mm": 288.50001096725464,
       "door_bounds_min_mm": [
-        -549.4975969924501,
+        -627.1523709404474,
         902.0000100135803,
-        295.77227833535534
+        330.5408955595198
       ],
       "door_bounds_max_mm": [
-        -332.9374448612384,
+        -410.5922188092357,
         1860.0000143051147,
-        743.6317076866885
+        778.400324910853
       ],
-      "outside_body_left_mm": 92.49760962863485,
-      "forward_of_body_front_mm": 455.1316967194339,
+      "outside_body_left_mm": 170.1523835766321,
+      "forward_of_body_front_mm": 489.90031394359835,
       "path_category": "existing_visualization_estimate"
     }
   ],

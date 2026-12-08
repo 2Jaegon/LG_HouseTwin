@@ -1,0 +1,32 @@
+[
+  {
+    "name": "zero",
+    "url": "https://static.lge.co.kr/kr/images/refrigerators/md10780841/ZEROHINGE_SWING.mp4",
+    "cache": "tmp/drawer-path-media/zero.mp4",
+    "sha256": "86a41125cb96db3572e48ef2cdcbf32b4761540bf96ed91a4f3df7e49e4ddc4f",
+    "bytes": 967086,
+    "reference_product_page": "https://www.lge.co.kr/product/refrigerators/g646mee021",
+    "applicability": "Exact page linked G646 family demonstration; marketing rendering, not engineering measurement or exact freezer maximum",
+    "review": "Frames extracted; visual review logged separately"
+  },
+  {
+    "name": "storage",
+    "url": "https://static.lge.co.kr/kr/images/refrigerators/md10780845/26_Subpoint_A_G646_071_pc.mp4",
+    "cache": "tmp/drawer-path-media/storage.mp4",
+    "sha256": "d0cc2445a555414dff3d06cc15338a99683f14c203c25b9a661f94a48b4e73f2",
+    "bytes": 587944,
+    "reference_product_page": "https://www.lge.co.kr/product/refrigerators/g646mee021",
+    "applicability": "Exact page linked G646 family demonstration; marketing rendering, not engineering measurement or exact freezer maximum",
+    "review": "Frames extracted; visual review logged separately"
+  },
+  {
+    "name": "main",
+    "url": "https://static.lge.co.kr/kr/images/refrigerators/md10780846/26_G646_341_Main_Point.mp4",
+    "cache": "tmp/drawer-path-media/main.mp4",
+    "sha256": "4ca238a65ef58cf465c638f12402235698296c4746643d50f9e4d41fbabb95d9",
+    "bytes": 338821,
+    "reference_product_page": "https://www.lge.co.kr/product/refrigerators/g646mee021",
+    "applicability": "Exact page linked G646 family demonstration; marketing rendering, not engineering measurement or exact freezer maximum",
+    "review": "Frames extracted; visual review logged separately"
+  }
+]

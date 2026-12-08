@@ -4,19 +4,19 @@
   "product_type": "fit_max",
   "full_sku_identity_verified": true,
   "source_product": "references/inspection-v1/official-product.json",
-  "controller_path": "models/lg/refrigerators/G646GBB031.AKOR/integration/g031-controller.mjs",
+  "controller_path": "models/lg/refrigerators/G646GBB031.AKOR/integration/motion-v4-controller.mjs",
   "controller_factory": "createFridgeController",
-  "controller_sha256": "2b1a80ef8383d854a880b6fb91b8e00f6424efda8cc5664a467877a2e4c3494e",
+  "controller_sha256": "6dd1d2752662e062932b77a97dd197597acce4536264e166085aa17b8ec9d024",
   "motion_path": "metadata/parts-motion.json",
-  "motion_sha256": "edbee8c58d2c4f7e3733247606fdce2c6c5cade6cc9033878184026f8e291114",
-  "asset": "web/G646GBB031-inspection.glb",
-  "asset_sha256": "11c9a157e2bacb354e4499e3c93bce69b74404a3de14c24e690a377ad61205fe",
+  "motion_sha256": "37e109966be2b4b68f7af538e2cc890dff76ece66b95de436186b61719b6e6a9",
+  "asset": "web/G646GBB031-inspection-v4.glb",
+  "asset_sha256": "abaab373b8111f5c3e090e4237134bdaf37e3c301cc4b9f46c69c571d5209f62",
   "shapes_path": "metadata/inspection-shapes.json",
-  "shapes_sha256": "4d48b0d4dc05c900c2a63bff5d7655453be577dfa31b4bfca56061d80ac26a58",
+  "shapes_sha256": "568531eae42a355fa8f1e086fccefc2e8c3fec2f641c173f3fd0dc98d239cc7c",
   "policy_path": "metadata/installation-policy.json",
   "policy_sha256": "ed64cad7412e9f9a2595a5f939cb52d9470b51d7fd6749f8519b1e6c708c3219",
-  "controller_code_sha256_LF": "f59d2fcf2c96c27fe2de4da76d1805ebae5a5a0b6c69a59ed5ca853803b3d45a",
-  "motion_semantic_sha256": "220fc44342831510b02a555c71924170d42274bb829f1d1aac8912868e948efc",
+  "controller_code_sha256_LF": "fb8d8f49f0dc9dcb86df6f77be962e2c7a7d40e0fa5c3523bc2665798c8a7479",
+  "motion_semantic_sha256": "ac5738780465490b4a681518f7eabdfd7fa976ac05408e9ce01674a6ab0ccffa",
   "shapes_semantic_sha256": "28f4d7af0120f71ce8e0aef89845d71d644f1e7019569cbd0260656b5b7c4f03",
   "policy_semantic_sha256": "6c47fb00fc31631c54e8a1e399d28ea3dc22c82716af196dd3dc428f9ee7a2b5",
   "nominal_whd_mm": [
@@ -153,18 +153,21 @@
   },
   "before": "qa/inspection-v1/before.json",
   "preservation": {
-    "geometry_material_animation_binary_unchanged": true,
-    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "geometry_material_animation_binary_unchanged": false,
+    "all_mesh_material_and_door_drawer_animations_preserved": false,
     "shelf_animation_correction": null,
     "BIN_chunk_sha256": "8fb41c2a0dbc171e289a7dbba55108aada6ef00e516b7aadb3dbad5b78c47474",
     "original_interactive_glb": "web/G646GBB031-interactive.glb",
     "original_sha256": "cfb6e50d2257cdeff292b398c3ef91aca64b1e891bf9e1be38c41672b358c90e",
-    "preserved_node_count": 291
+    "preserved_node_count": 291,
+    "closed_geometry_and_materials_preserved": true,
+    "door_animation_change": "photo-guided-20261208-v4",
+    "previous_source_and_assets_preserved": true
   },
   "editable_sources": {
     "CAD": "source/v3/G646GBB031-v3.f3d",
     "STEP": "source/v3/G646GBB031-v3.step",
-    "BLEND": "source/v3/G646GBB031-v3.blend"
+    "BLEND": "source/v4/G646GBB031-v4.blend"
   },
   "invalidates_on": [
     "asset/motion/shapes/policy/controller hash",
@@ -178,12 +181,13 @@
   "editable_source_sha256": {
     "source/v3/G646GBB031-v3.f3d": "6e103a3d2ebfa01c7b1c3f66a78613d7b21e06de101976d3968d292f8f2c80af",
     "source/v3/G646GBB031-v3.step": "fc6ee522063caa8ab102b0b03538e54fabda9ff0965eec6e0584e51808d1860c",
-    "source/v3/G646GBB031-v3.blend": "66a4f629e3c39f1ffcbc752d65ef4ed2b2b2d1c0d91c5b391f4c5ffd106e6450"
+    "source/v4/G646GBB031-v4.blend": "ce51101432fad1d8b9d4e8ab04447be9b9df6cfa6386b05dd3d9da3b21eda6f7"
   },
   "inspection_values": "metadata/inspection-values.json",
   "inspection_values_sha256": "0f0f5175fea505a9ef439df1bdb66e43c490aadb8e3699edfb6ed40ecce67fd6",
   "space_input_schema": "docs/modeling/space-input.schema.json",
   "inspection_engine": "tools/modeling/viewer/inspection-engine.mjs",
   "inspection_engine_sha256_LF": "e1896cbfc5a19d780159f0a97607d2a1fac03c7d4bdaaa80a18f45e5170e5f1f",
-  "delivery_state": "additional_inspection_complete_public_physical_gaps_separated"
+  "delivery_state": "motion_v4_source_clip_and_runtime_checked_physical_unverified",
+  "physical_kinematics": "needs_verification"
 }

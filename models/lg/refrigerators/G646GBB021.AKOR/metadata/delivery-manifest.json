@@ -1,10 +1,114 @@
 {
   "sku": "G646GBB021.AKOR",
-  "revision": "inspection-v1",
-  "date": "2026-12-02",
-  "latest_source_revision": "v3",
-  "interactive_asset": "web/G646GBB021-inspection.glb",
+  "revision": "photo-guided-20261208-v4",
+  "date": "2026-12-08",
+  "latest_source_revision": "v4-motion (CAD solids v3 retained)",
+  "interactive_asset": "web/G646GBB021-inspection-v4.glb",
   "final_files": [
+    {
+      "path": "source/v3/G646GBB021-v3.f3d",
+      "bytes": 1486491,
+      "sha256": "71dc3927df82bd05f9b294619f2c4d2237b051d30134ec0787140471b44d2143"
+    },
+    {
+      "path": "source/v3/G646GBB021-v3.step",
+      "bytes": 2200660,
+      "sha256": "f4341a8c9bc3224a69cdf5c6a57983bc59ed0eee8e8052298bc1204ebe478d63"
+    },
+    {
+      "path": "source/v4/G646GBB021-v4.blend",
+      "bytes": 2300605,
+      "sha256": "5bf0e4d77e0c6e614207854b2d93c37b1d7c56826e0407aa6a546f5664a6e3e1"
+    },
+    {
+      "path": "web/G646GBB021-closed-v4.glb",
+      "sha256": "39b91dab73b2bf4c58e1cd7fe47f96108f5f257318fcee56d95cbcc9a28fcb3d",
+      "bytes": 4334772
+    },
+    {
+      "path": "web/G646GBB021-open-v4.glb",
+      "sha256": "6ba2d20a318e3a1081b2eee41d6a23e85b1e493720d01920741303322cc32ed5",
+      "bytes": 4334996
+    },
+    {
+      "path": "web/G646GBB021-inspection-v4.glb",
+      "sha256": "bf41231cac784c235fa5ac2a100182315836eb031d01013abbbb0160cfa94c13",
+      "bytes": 4348440
+    }
+  ],
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
+  "scores": {
+    "closed_score": 93.75,
+    "open_score": 91.25
+  },
+  "physical_accuracy_percent": null,
+  "installation_sweep": "needs_verification",
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/G646GBB021-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null,
+  "installation_layout": {
+    "revision": "site-assessment-20261204-v2",
+    "contract": {
+      "path": "metadata/installation-layout.json",
+      "sha256": "d75414d19c819e755811232310939d19a1b039d09770a110eb8e5592ac6536e6"
+    },
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "d98f28addf7f0f5b9d90b035a8d742625959d3a36466bb1af3f0cffbafb1cbf2"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
+    "normalized_type": "kitchen_fit",
+    "default_profile": "guide_single",
+    "registry": "docs/modeling/installation-20261204/registry.json",
+    "viewer": "tools/modeling/installation/index.html?sku=G646GBB021.AKOR",
+    "engine": "tools/modeling/installation/layout-engine.mjs",
+    "rig_adapter": "tools/modeling/installation/rig-adapter.mjs",
+    "legacy_policy_scope": "Historical sweep/scene evidence only. Current rear clearance and automatic cabinet planning MUST use installation-layout.json; do not merge profiles.",
+    "qa": "qa/installation-layout.json",
+    "physical_installation": "needs_verification",
+    "ventilation_performance": "needs_verification",
+    "source_and_GLB_geometry_unchanged": true,
+    "production_deployed": false
+  },
+  "motion_safety": {
+    "path": "metadata/motion-safety.json",
+    "sha256": "c3f90069feceda5b9d96ba56c36dcd273fd346d0294d7809ca7b96d28c4ba467",
+    "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
+    "source_scope": "software self-contact guard; not manufacturer full extraction limit",
+    "QA": "qa/motion-self-collision.json"
+  },
+  "motion_verification": {
+    "path": "metadata/motion-verification.json",
+    "sha256": "8d8db7fb11a4ab0dd6d021960dbe770a49be3952d35c82f73ac875985f546d27",
+    "configured_full_extension": "configured_request_reached",
+    "physical_kinematics": "needs_verification",
+    "verification_complete": false
+  },
+  "clearance_coverage": {
+    "path": "metadata/clearance-coverage.json",
+    "sha256": "7a39b5d3e3608f9e4610c1b4bf73813ca9b629ea9302e812f278ddfd0e23edb4",
+    "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
+  },
+  "motion_revision": {
+    "plan": "docs/modeling/motion-self-collision-20261208/geometry-v3/revision-plan.json",
+    "controller": "models/lg/refrigerators/G646GBB021.AKOR/integration/motion-v4-controller.mjs",
+    "source": "models/lg/refrigerators/G646GBB021.AKOR/source/v4/G646GBB021-v4.blend",
+    "closed_geometry_preserved": true,
+    "physical_kinematics": "needs_verification",
+    "QA": "source reopened and clip/runtime matched; browser review WIP"
+  },
+  "previous_final_files_preserved": [
     {
       "path": "source/v3/G646GBB021-v3.f3d",
       "bytes": 1486491,
@@ -45,69 +149,5 @@
       "bytes": 4334140,
       "sha256": "1d2e14e8ffef818b763787ef22f6601a2fffb28f0475a4bc425e1d1a1a3f3fdb"
     }
-  ],
-  "inspection_contract": "metadata/inspection-contract.json",
-  "inspection_shapes": "metadata/inspection-shapes.json",
-  "inspection_scenes": "metadata/inspection-scenes.json",
-  "installation_policy": "metadata/installation-policy.json",
-  "value_provenance": "metadata/inspection-values.json",
-  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
-  "node_QA": "qa/inspection-v1/regression.json",
-  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
-  "scores": {
-    "closed_score": 93.75,
-    "open_score": 91.25
-  },
-  "physical_accuracy_percent": null,
-  "installation_sweep": "needs_verification",
-  "operational_registration": false,
-  "production_connected": false,
-  "field_verified": false,
-  "original_source_and_assets_preserved": true,
-  "old_interactive_asset": "web/G646GBB021-interactive.glb",
-  "old_interactive_asset_superseded_for_current_handoff": true,
-  "derived_master_note": null,
-  "installation_layout": {
-    "revision": "site-assessment-20261204-v2",
-    "contract": {
-      "path": "metadata/installation-layout.json",
-      "sha256": "ac5ebaa5217169502f1084933484b1133cadfce9c37944877e4b4f25d498fb49"
-    },
-    "site_requirements": {
-      "path": "metadata/site-requirements.json",
-      "sha256": "d98f28addf7f0f5b9d90b035a8d742625959d3a36466bb1af3f0cffbafb1cbf2"
-    },
-    "assessment": "tools/modeling/installation/site-assessment.mjs",
-    "normalized_type": "kitchen_fit",
-    "default_profile": "guide_single",
-    "registry": "docs/modeling/installation-20261204/registry.json",
-    "viewer": "tools/modeling/installation/index.html?sku=G646GBB021.AKOR",
-    "engine": "tools/modeling/installation/layout-engine.mjs",
-    "rig_adapter": "tools/modeling/installation/rig-adapter.mjs",
-    "legacy_policy_scope": "Historical sweep/scene evidence only. Current rear clearance and automatic cabinet planning MUST use installation-layout.json; do not merge profiles.",
-    "qa": "qa/installation-layout.json",
-    "physical_installation": "needs_verification",
-    "ventilation_performance": "needs_verification",
-    "source_and_GLB_geometry_unchanged": true,
-    "production_deployed": false
-  },
-  "motion_safety": {
-    "path": "metadata/motion-safety.json",
-    "sha256": "d0b604f0ee76becbf363336f51d4ede6c3bc6fe023bba447497b351ffee7b113",
-    "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
-    "source_scope": "software self-contact guard; not manufacturer full extraction limit",
-    "QA": "qa/motion-self-collision.json"
-  },
-  "motion_verification": {
-    "path": "metadata/motion-verification.json",
-    "sha256": "b691d743853b22ba2b5803c08abf8d79227945b223432a75dd9f1fd861735824",
-    "configured_full_extension": "blocked_by_rendered_contact",
-    "physical_kinematics": "needs_verification",
-    "verification_complete": false
-  },
-  "clearance_coverage": {
-    "path": "metadata/clearance-coverage.json",
-    "sha256": "ddec4734eb09817b1fbe217f6a849e930adc0ceb6786b264145d53bc341bd0a0",
-    "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
-  }
+  ]
 }

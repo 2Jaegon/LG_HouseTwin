@@ -1690,7 +1690,7 @@
   "installation_layout": {
     "revision": "2026-12-04-v2",
     "model_count": 47,
-    "status": "handoff_complete_physical_unverified",
+    "status": "engine_complete_browser_and_package_finalization_WIP",
     "type_counts": {
       "freestanding": 25,
       "kitchen_fit": 22,
@@ -1701,8 +1701,10 @@
     "handoff": "docs/modeling/installation-20261204/handoff.json",
     "geometry_preserved": true,
     "node_cases": 1521,
-    "actual_r160_passed": 47,
-    "remaining_implementation_WIP": [],
+    "actual_r160_passed": null,
+    "remaining_implementation_WIP": [
+      "final browser UI edge cases and aggregate ZIP"
+    ],
     "site_assessment": {
       "version": "site-assessment-20261204-v2",
       "rule_files": "model metadata/site-requirements.json",
@@ -1722,27 +1724,32 @@
     "zip_manifest": "docs/modeling/installation-20261204/aggregate-package.json"
   },
   "motion_self_collision": {
-    "status": "runtime_checked_full_extraction_NOT_verified",
+    "status": "six_source_motions_revised_factory_kinematics_unverified",
     "model_count": 47,
-    "raw_affected_models": 20,
+    "raw_affected_models": 14,
     "guarded_affected_models": 0,
     "report": "docs/modeling/motion-self-collision-20261208/handoff.json",
     "physical_installation": "needs_verification",
     "production_deployed": false
   },
   "motion_geometry_verification": {
-    "revision": "motion-evidence-20261208-v2",
-    "verification_run_complete": true,
+    "revision": "photo-guided-20261208-v4",
+    "verification_run_complete": false,
     "verification_complete": false,
-    "runtime_checked_models": 47,
-    "configured_full_extension_blocked_models": [
+    "source_motion_modified_models": [
+      "G646MEE021.AKOR",
+      "G646GBB031.AKOR",
+      "G646GBB021.AKOR",
       "D646GBB041.CKOR",
       "D646MEE021.CKOR",
-      "D646SLL041.CKOR",
-      "G646GBB021.AKOR",
-      "G646GBB031.AKOR",
+      "D646SLL041.CKOR"
+    ],
+    "source_geometry_modified": false,
+    "canonical_GLBs_modified": true,
+    "all_previous_source_and_GLBs_preserved": true,
+    "runtime_checked_models": null,
+    "configured_full_extension_blocked_models": [
       "G646GBB341.AKOR",
-      "G646MEE021.AKOR",
       "H876GBB011.CKOR",
       "H876GBB111.CKOR",
       "M616GBB0M1.AKOR",
@@ -1758,17 +1765,14 @@
       "T876MQQ1H1.CKOR"
     ],
     "physical_kinematics_verified_models": 0,
-    "official_G646_upper_angle_deg": 110,
-    "official_G646_family_drawing": "G646_03.png",
     "official_freezer_maximum_deg": null,
     "official_full_drawer_travel_mm": null,
     "original_angle_and_drawer_limits_preserved": true,
-    "original_source_and_GLB_geometry_preserved": true,
     "production_deployed": false,
     "next_required_evidence": [
-      "G646MEE021.AKOR freezer door opening plan or real top-view video over the entire motion, with fixed body datum and maximum protrusion",
-      "G646MEE021.AKOR freezer drawer outer width/depth, inner door cross-section and measured rail full travel",
-      "Equivalent exact-SKU evidence for the other blocked models; do not copy G646 hinge assumptions into freestanding or other families"
+      "Exact-SKU freezer door opening plan or fixed-camera top-view real video through the complete range, including maximum body-referenced protrusion",
+      "Exact-SKU drawer outer dimensions and rail full extension travel, and applicable removal procedure",
+      "G646GBB341 separate review: existing guide-endpoint reconstruction is not replaced by another model; remaining 13 different-family models are not assigned G646 kinematics"
     ]
   },
   "installation_clearance_audit": {

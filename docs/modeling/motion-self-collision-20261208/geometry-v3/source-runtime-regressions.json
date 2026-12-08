@@ -1,0 +1,114 @@
+{
+  "models": [
+    {
+      "sku": "G646MEE021.AKOR",
+      "asset_sha256": "69748c5fd090889b30a64f17e98188672116221b86ed745587dd5c5dae0c6dd1",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        709.0000212192535
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.000029202714786282436,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "G646GBB031.AKOR",
+      "asset_sha256": "abaab373b8111f5c3e090e4237134bdaf37e3c301cc4b9f46c69c571d5209f62",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        709.0000212192535
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.000029202714786282436,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "G646GBB021.AKOR",
+      "asset_sha256": "bf41231cac784c235fa5ac2a100182315836eb031d01013abbbb0160cfa94c13",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        709.0000212192535
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.000029202714786282436,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "D646GBB041.CKOR",
+      "asset_sha256": "add4b8d302cad5d8502116702e6cb16ba63ddb99bc9e0c23ac834d5b96ef6989",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        709.0000212192535
+      ],
+      "exported_door_clips_checked": 2,
+      "source_clip_samples": 122,
+      "source_clip_runtime_max_position_delta_mm": 0.000029202714786282436,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "D646MEE021.CKOR",
+      "asset_sha256": "efe82be449f5ed57ce839696d55976eda6ce78648a19d2d11b46ae84a7d5af2d",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        709.0000212192535
+      ],
+      "exported_door_clips_checked": 2,
+      "source_clip_samples": 122,
+      "source_clip_runtime_max_position_delta_mm": 0.000029202714786282436,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "D646SLL041.CKOR",
+      "asset_sha256": "bdcded9475628285fbdcde37b492af7837897013990e1d6dde603616c1dcd4c7",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        709.0000212192535
+      ],
+      "exported_door_clips_checked": 2,
+      "source_clip_samples": 122,
+      "source_clip_runtime_max_position_delta_mm": 0.000029202714786282436,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    }
+  ],
+  "passed": true,
+  "physical_certification": false
+}

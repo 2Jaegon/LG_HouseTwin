@@ -1,0 +1,33 @@
+{
+  "sku": "G646MEE021.AKOR",
+  "actual_tool": "Blender 5.3.0",
+  "source": "models/lg/refrigerators/G646MEE021.AKOR/source/v4/G646MEE021-v4.blend",
+  "source_sha256": "7f667c717cfa03ffafb6347a534ef3365e076a9a97d42b0e3b695c6e0d57ec6c",
+  "source_v3_preserved": true,
+  "closed_mesh_bounds_preserved": true,
+  "all_mesh_vertices_and_materials_preserved": true,
+  "door_location_rotation_actions_rebaked": true,
+  "drawer_geometry_and_travel_preserved": true,
+  "angle_limits_preserved": true,
+  "mesh_count": 268,
+  "original_node_count": 288,
+  "exports": [
+    {
+      "path": "web/G646MEE021-closed-v4.glb",
+      "sha256": "45a2a3b8e05f6eff01d3f33ff00972f46acd83f0de246c42c3d7f587e314b4c8",
+      "bytes": 4334792
+    },
+    {
+      "path": "web/G646MEE021-open-v4.glb",
+      "sha256": "9685370a06a1a4c1a57fc8de78140d458b26806abe8e80ab55a498ae0efd4e30",
+      "bytes": 4335016
+    },
+    {
+      "path": "web/G646MEE021-inspection-v4.glb",
+      "sha256": "69748c5fd090889b30a64f17e98188672116221b86ed745587dd5c5dae0c6dd1",
+      "bytes": 4348460
+    }
+  ],
+  "physical_kinematics": "needs_verification",
+  "verification_complete": false
+}

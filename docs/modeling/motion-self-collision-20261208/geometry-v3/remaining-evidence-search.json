@@ -1,0 +1,460 @@
+{
+  "models": [
+    {
+      "sku": "G646GBB341.AKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+          "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 15,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 20,
+              "topics": [
+                "냉동실 서랍 분리"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "H876GBB011.CKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/H876GBB011.CKOR/references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+          "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 14,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 16,
+              "topics": [
+                "냉장실 서랍 분리"
+              ]
+            },
+            {
+              "page": 17,
+              "topics": [
+                "냉동실 서랍 분리"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "H876GBB111.CKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/H876GBB111.CKOR/references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+          "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 14,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 16,
+              "topics": [
+                "냉장실 서랍 분리"
+              ]
+            },
+            {
+              "page": 17,
+              "topics": [
+                "냉동실 서랍 분리"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "M616GBB0M1.AKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/M616GBB0M1.AKOR/references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Dcda4GSDyDAzSHJEoaNHAw",
+          "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 14,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 19,
+              "topics": [
+                "냉장실 서랍 분리"
+              ]
+            },
+            {
+              "page": 22,
+              "topics": [
+                "냉동실 서랍 분리"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "M876GBB231.AKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/M876GBB231.AKOR/references/manual/dQbWntI8yekzEcptSzr1w.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+          "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 14,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 21,
+              "topics": [
+                "냉장실 서랍 분리"
+              ]
+            },
+            {
+              "page": 22,
+              "topics": [
+                "냉동실 서랍 분리"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+          "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 15,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 24,
+              "topics": [
+                "냉장실 서랍 분리"
+              ]
+            },
+            {
+              "page": 26,
+              "topics": [
+                "냉동실 서랍 분리"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/P606GBB092.CKOR/references/manual/P606GBB092-20260924.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P606GBB092-20260924",
+          "sha256": "3901cb2d69fd2bdcd4ba5470ca05adeab870788a21bb1c415d164199ee62d64c",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 16,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 20,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 22,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 49,
+              "topics": [
+                "문열림",
+                "문 열림"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "S834MEE111.CKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+          "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 14,
+              "topics": [
+                "문 열림"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "S836MDS002.CKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/S836MDS002.CKOR/references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=pYFpi7CzmmgetzthPkurQ",
+          "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 14,
+              "topics": [
+                "문 열림"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "S836MEE022.CKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/S836MEE022.CKOR/references/manual/ligy9hfMumSaMBuWNZFGrA.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ligy9hfMumSaMBuWNZFGrA",
+          "sha256": "cc34f96cf2077c3ef304d7047d956ce2b78adb6203dcb253c08b8c9e63b2c503",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 14,
+              "topics": [
+                "문 열림"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "T873MEE111.CKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/T873MEE111.CKOR/references/manual/a8sdGu0vrerKMqWmu5nkQ.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=a8sdGu0vrerKMqWmu5nkQ",
+          "sha256": "e6083d41fe9ea960624c43d122b71f3d44df0408607fe1a7b8103fb064c062a0",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 14,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 16,
+              "topics": [
+                "냉장실 서랍 분리"
+              ]
+            },
+            {
+              "page": 17,
+              "topics": [
+                "냉동실 서랍 분리"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "T876MEE012.CKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/T876MEE012.CKOR/references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+          "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 14,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 16,
+              "topics": [
+                "냉장실 서랍 분리"
+              ]
+            },
+            {
+              "page": 17,
+              "topics": [
+                "냉동실 서랍 분리"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "T876MEE1H1.CKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/T876MEE1H1.CKOR/references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw",
+          "sha256": "d009424463187ba55982fdc1f3ef94f4f30687758bf4f6b6dbec291e249d3815",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 15,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 17,
+              "topics": [
+                "냉장실 서랍 분리"
+              ]
+            },
+            {
+              "page": 18,
+              "topics": [
+                "냉동실 서랍 분리"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    },
+    {
+      "sku": "T876MQQ1H1.CKOR",
+      "official_documents": [
+        {
+          "file": "models/lg/refrigerators/T876MQQ1H1.CKOR/references/installation-20261204/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw",
+          "sha256": "d009424463187ba55982fdc1f3ef94f4f30687758bf4f6b6dbec291e249d3815",
+          "targeted_full_text_search_pages": [
+            {
+              "page": 15,
+              "topics": [
+                "문 열림"
+              ]
+            },
+            {
+              "page": 17,
+              "topics": [
+                "냉장실 서랍 분리"
+              ]
+            },
+            {
+              "page": 18,
+              "topics": [
+                "냉동실 서랍 분리"
+              ]
+            }
+          ],
+          "review_scope": "Text index only; no numerical factory hinge path or full drawer travel established by this search"
+        }
+      ],
+      "physical_hinge_law": null,
+      "official_freezer_maximum_deg": null,
+      "official_full_drawer_travel_mm": null,
+      "automatic_rule_or_motion_update": false
+    }
+  ],
+  "scope": "Existing exact-SKU support-linked manuals searched; topic hits are leads, not blanket visual review or proof of absence in all official material"
+}

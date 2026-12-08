@@ -1,12 +1,12 @@
 {
   "sku": "G646MEE021.AKOR",
-  "asset_sha256": "a16966bb6d9f5eaa4999afe86dfd68864d3d762cc0c4a3bab6eb2ee4d260c414",
-  "contract_sha256": "d1424f676dbfda4e03ab196da0942b71d711d4e8873761d2aaa850095c969777",
+  "asset_sha256": "69748c5fd090889b30a64f17e98188672116221b86ed745587dd5c5dae0c6dd1",
+  "contract_sha256": "17ed2e0e6493a356191e3135b1e79bcb6af886cbd3ad8a4b0a002889e48ff00e",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     913.9999747276306,
     1860.0000143051147,
-    708.9999914169312
+    709.0000212192535
   ],
   "official_rear_mm": 2,
   "actual_closed_rear_mm": 50.99999999999999,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 14
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

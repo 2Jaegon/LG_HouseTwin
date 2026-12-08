@@ -309,7 +309,29 @@
         -0.41850000619888306,
         0.9020000696182251,
         0.33650001883506775
-      ]
+      ],
+      "display_revision": {
+        "virtual_origin_offset_glb_mm": [
+          -37.00000047683716,
+          0,
+          0
+        ],
+        "retained_inward_peak_mm": 28,
+        "retained_forward_peak_mm": 24,
+        "revision": "photo-guided-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+        "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+        "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+        "photo_sources": [
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/06_medium06.jpg"
+        ]
+      }
     },
     "door_upper_right": {
       "pivot_mm": [
@@ -344,7 +366,29 @@
         0.41850000619888306,
         0.9020000696182251,
         0.33650001883506775
-      ]
+      ],
+      "display_revision": {
+        "virtual_origin_offset_glb_mm": [
+          37.00000047683716,
+          0,
+          0
+        ],
+        "retained_inward_peak_mm": 28,
+        "retained_forward_peak_mm": 24,
+        "revision": "photo-guided-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+        "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+        "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+        "photo_sources": [
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/06_medium06.jpg"
+        ]
+      }
     },
     "door_lower_left": {
       "pivot_mm": [
@@ -379,7 +423,29 @@
         -0.41850000619888306,
         0.027000000700354576,
         0.33650001883506775
-      ]
+      ],
+      "display_revision": {
+        "virtual_origin_offset_glb_mm": [
+          -37.00000047683716,
+          0,
+          0
+        ],
+        "retained_inward_peak_mm": 28,
+        "retained_forward_peak_mm": 24,
+        "revision": "photo-guided-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+        "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+        "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+        "photo_sources": [
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/06_medium06.jpg"
+        ]
+      }
     },
     "door_lower_right": {
       "pivot_mm": [
@@ -414,7 +480,29 @@
         0.41850000619888306,
         0.027000000700354576,
         0.33650001883506775
-      ]
+      ],
+      "display_revision": {
+        "virtual_origin_offset_glb_mm": [
+          37.00000047683716,
+          0,
+          0
+        ],
+        "retained_inward_peak_mm": 28,
+        "retained_forward_peak_mm": 24,
+        "revision": "photo-guided-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "anchor_definition": "Virtual reference at the existing closed door frame outer seam; not a measured manufacturer hinge pin",
+        "endpoint_basis": "Exact-model empty open gallery: door frame remains outside the drawer mouth. Remove unsupported monotonic inward drift at the open endpoint; preserve original mid-path display amplitudes.",
+        "intermediate_path_status": "Smooth preview interpolation only; intermediate factory linkage not published",
+        "photo_sources": [
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/G646GBB031.AKOR/references/gallery/06_medium06.jpg"
+        ]
+      }
     }
   },
   "drawers": {
@@ -6014,9 +6102,11 @@
     "status": "manual one-stage motion; distance visualization estimate"
   },
   "motion_usage": {
-    "purpose": "visualization_only",
+    "purpose": "photo-guided display reconstruction; not factory kinematics",
     "installation_eligible": false,
-    "evidence_ledger": "metadata/evidence-ledger.json"
+    "evidence_ledger": "metadata/evidence-ledger.json",
+    "revision": "photo-guided-20261208-v4",
+    "source_geometry_unchanged": true
   },
   "source_scope": "Own22 original meshes/103 CAD history retained; not fully parametric manufacturing CAD. Compound hinge law is visualization-only."
 }

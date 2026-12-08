@@ -1,7 +1,7 @@
 {
   "sku": "D646SLL041.CKOR",
-  "asset_sha256": "d9d8d0e53c7c8c5f6ea1e77810c49631c4c5313715d2c0186d48ec4a54ca9e50",
-  "contract_sha256": "38fe4c6f5b0e5713b88a8c08919a6568a26ecc075e38201dc444d64b0c8d7476",
+  "asset_sha256": "bdcded9475628285fbdcde37b492af7837897013990e1d6dde603616c1dcd4c7",
+  "contract_sha256": "4f777456896c33579a20880b68e36cbb15bd194af85182e6c9b6832586b72e69",
   "category": "refrigerators",
   "type": "kitchen_fit",
   "default_profile": "guide_single",

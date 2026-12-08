@@ -1,0 +1,360 @@
+{
+  "scope": "Unpublished candidate display reconstruction; not a source edit, real travel validation or factory kinematics proof",
+  "models": [
+    {
+      "sku": "D646GBB041.CKOR",
+      "closed_bounds": {
+        "min": [
+          -0.4569999873638153,
+          0,
+          -0.3544999957084656
+        ],
+        "max": [
+          0.4569999873638153,
+          1.8600000143051147,
+          0.3544999957084656
+        ]
+      },
+      "candidate_full_pose_crossings": [],
+      "proposed_display_revision": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        }
+      }
+    },
+    {
+      "sku": "D646MEE021.CKOR",
+      "closed_bounds": {
+        "min": [
+          -0.4569999873638153,
+          0,
+          -0.3544999957084656
+        ],
+        "max": [
+          0.4569999873638153,
+          1.8600000143051147,
+          0.3544999957084656
+        ]
+      },
+      "candidate_full_pose_crossings": [],
+      "proposed_display_revision": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        }
+      }
+    },
+    {
+      "sku": "D646SLL041.CKOR",
+      "closed_bounds": {
+        "min": [
+          -0.4569999873638153,
+          0,
+          -0.3544999957084656
+        ],
+        "max": [
+          0.4569999873638153,
+          1.8600000143051147,
+          0.3544999957084656
+        ]
+      },
+      "candidate_full_pose_crossings": [],
+      "proposed_display_revision": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        }
+      }
+    },
+    {
+      "sku": "G646GBB021.AKOR",
+      "closed_bounds": {
+        "min": [
+          -0.4569999873638153,
+          0,
+          -0.3544999957084656
+        ],
+        "max": [
+          0.4569999873638153,
+          1.8600000143051147,
+          0.3544999957084656
+        ]
+      },
+      "candidate_full_pose_crossings": [],
+      "proposed_display_revision": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        }
+      }
+    },
+    {
+      "sku": "G646GBB031.AKOR",
+      "closed_bounds": {
+        "min": [
+          -0.4569999873638153,
+          0,
+          -0.3544999957084656
+        ],
+        "max": [
+          0.4569999873638153,
+          1.8600000143051147,
+          0.3544999957084656
+        ]
+      },
+      "candidate_full_pose_crossings": [],
+      "proposed_display_revision": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        }
+      }
+    },
+    {
+      "sku": "G646GBB341.AKOR",
+      "closed_bounds": {
+        "min": [
+          -0.4570000171661377,
+          0,
+          -0.35450002551078796
+        ],
+        "max": [
+          0.4570000171661377,
+          1.8600001335144043,
+          0.35450005531311035
+        ]
+      },
+      "candidate_full_pose_crossings": [
+        {
+          "drawer": "drawer_upper_left_produce",
+          "door": "door_upper_left",
+          "moving_mesh": "drawer_upper_left_produce_front",
+          "fixed_mesh": "basket_door_upper_left_1_bottom",
+          "moving_triangle": 112,
+          "fixed_triangle": 289,
+          "point_model_m": [
+            -0.3970000147819519,
+            1.0450000762939453,
+            0.37064999461174014
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "drawer": "drawer_upper_right_produce",
+          "door": "door_upper_right",
+          "moving_mesh": "drawer_upper_right_produce_front",
+          "fixed_mesh": "basket_door_upper_right_1_bottom",
+          "moving_triangle": 0,
+          "fixed_triangle": 288,
+          "point_model_m": [
+            0.3966500163078308,
+            1.0450000762939453,
+            0.3709999930858612
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        }
+      ],
+      "proposed_display_revision": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            0,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 66.00001454353333,
+          "retained_forward_peak_mm": 16.319248667432873
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            0,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 66.00001454353333,
+          "retained_forward_peak_mm": 16.319248667432873
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            0,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 66.00001454353333,
+          "retained_forward_peak_mm": 16.31920867211585
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            0,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 66.00001454353333,
+          "retained_forward_peak_mm": 16.319248667432873
+        }
+      }
+    },
+    {
+      "sku": "G646MEE021.AKOR",
+      "closed_bounds": {
+        "min": [
+          -0.4569999873638153,
+          0,
+          -0.3544999957084656
+        ],
+        "max": [
+          0.4569999873638153,
+          1.8600000143051147,
+          0.3544999957084656
+        ]
+      },
+      "candidate_full_pose_crossings": [],
+      "proposed_display_revision": {
+        "door_upper_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        },
+        "door_upper_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        },
+        "door_lower_left": {
+          "virtual_origin_offset_glb_mm": [
+            -37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        },
+        "door_lower_right": {
+          "virtual_origin_offset_glb_mm": [
+            37.00000047683716,
+            0,
+            0
+          ],
+          "retained_inward_peak_mm": 28,
+          "retained_forward_peak_mm": 24
+        }
+      }
+    }
+  ]
+}

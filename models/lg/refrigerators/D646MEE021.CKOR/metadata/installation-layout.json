@@ -17,7 +17,7 @@
     1860,
     709
   ],
-  "asset_sha256": "9eed25c358190290f7b27fe1e9a303ad2875e220adbdf8f714f82526e0a1d7ef",
+  "asset_sha256": "efe82be449f5ed57ce839696d55976eda6ce78648a19d2d11b46ae84a7d5af2d",
   "profiles": [
     {
       "id": "manual_general",
@@ -457,5 +457,6 @@
       "source": null
     },
     "physical_installation": "needs_verification"
-  }
+  },
+  "motion_geometry_revision": "photo-guided-20261208-v4"
 }

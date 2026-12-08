@@ -1,7 +1,7 @@
 {
   "sku": "D646MEE021.CKOR",
-  "asset_sha256": "9eed25c358190290f7b27fe1e9a303ad2875e220adbdf8f714f82526e0a1d7ef",
-  "contract_sha256": "5e4920e60c8af4b9a73fa92ba274155e435b059e923adadb3bd8a95de32544a3",
+  "asset_sha256": "efe82be449f5ed57ce839696d55976eda6ce78648a19d2d11b46ae84a7d5af2d",
+  "contract_sha256": "3c7e3acbd591843939ab09d11d7488f73401c9f84c49fd5ce6c19145de2e851a",
   "category": "refrigerators",
   "type": "kitchen_fit",
   "default_profile": "guide_single",

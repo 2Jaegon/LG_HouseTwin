@@ -1,0 +1,33 @@
+{
+  "sku": "D646SLL041.CKOR",
+  "actual_tool": "Blender 5.3.0",
+  "source": "models/lg/refrigerators/D646SLL041.CKOR/source/v4/D646SLL041-v4.blend",
+  "source_sha256": "0e652fcab296e48d77e86229b7cbbdfe03e77944a31d7a507793875a64236f8d",
+  "source_v3_preserved": true,
+  "closed_mesh_bounds_preserved": true,
+  "all_mesh_vertices_and_materials_preserved": true,
+  "door_location_rotation_actions_rebaked": true,
+  "drawer_geometry_and_travel_preserved": true,
+  "angle_limits_preserved": true,
+  "mesh_count": 221,
+  "original_node_count": 237,
+  "exports": [
+    {
+      "path": "web/D646SLL041-closed-v4.glb",
+      "sha256": "3649fa436c5488c0f1f97b0ae7cb8edc95310e151576c58a0a4131bb4bc86ba2",
+      "bytes": 4302480
+    },
+    {
+      "path": "web/D646SLL041-open-v4.glb",
+      "sha256": "45bb6e9c750194fe51101cb30e5761ef65f9ae1f926bedd71dbc2105a4bb9618",
+      "bytes": 4302576
+    },
+    {
+      "path": "web/D646SLL041-inspection-v4.glb",
+      "sha256": "bdcded9475628285fbdcde37b492af7837897013990e1d6dde603616c1dcd4c7",
+      "bytes": 4314964
+    }
+  ],
+  "physical_kinematics": "needs_verification",
+  "verification_complete": false
+}
