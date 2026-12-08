@@ -666,8 +666,13 @@ def calibrate_scan_objects(objects, scan_walls, plan_walls):
                     pg = dc - (pw.thickness_m or DEFAULT_THICK_M) / 2 - hd
                     if abs(pg) <= PLAN_BACK_MAX_M and (best_pw is None or abs(pg) < abs(best_pw)):
                         best_pw = pg
-                if best_pw is not None and abs(best_pw - max(0.0, scan_gap)) >= SHIFT_MIN_M:
-                    want = max(0.01, min(max(0.01, scan_gap), 0.02))
+                if best_pw is not None and o.scan_depth_m is not None:
+                    # 스캔이 깊이를 못 재 벽까지 늘려 둔 장: 잰 앞면은 그 자리에 두고 등만 도면 벽 면에 댄다 (스캔 깊이보다 얕아지지는 않게)
+                    grow = max(best_pw, o.scan_depth_m - 2 * hd)
+                    hd += grow / 2
+                    cx, cz = cx + bu[0] * grow / 2, cz + bu[1] * grow / 2
+                elif best_pw is not None and abs(best_pw - max(0.0, scan_gap)) >= SHIFT_MIN_M:
+                    want = max(0.0, min(scan_gap, 0.02))  # 스캔 벽에 닿아 있던 것은 도면 벽에도 닿는다
                     shift = best_pw - want
                     cx, cz = cx + bu[0] * shift, cz + bu[1] * shift
 
@@ -702,7 +707,8 @@ def calibrate_scan_objects(objects, scan_walls, plan_walls):
 
         pos = (round(cx, 4), cy, round(cz, 4))
         if pos != o.position or yaw != o.yaw_rad:
-            out.append(o.model_copy(update={"position": pos, "yaw_rad": yaw}))
+            box = o.bbox_m if hd == o.bbox_m.d / 2 else o.bbox_m.model_copy(update={"d": round(2 * hd, 4)})
+            out.append(o.model_copy(update={"position": pos, "yaw_rad": yaw, "bbox_m": box}))
         else:
             out.append(o)
     return out

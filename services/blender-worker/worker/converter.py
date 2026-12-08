@@ -23,7 +23,7 @@ from pxr import Gf, Usd, UsdGeom
 
 from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims, Wall
 
-from .orient import fix_wall_facing_fixtures, orient_objects
+from .orient import clear_side_walls, fix_wall_facing_fixtures, orient_objects, seat_on_wall
 from .tidy import GAP_M, tidy_openings
 
 CLASSIFY_RULES: list[tuple[str, str]] = [
@@ -423,6 +423,9 @@ def convert_stage(stage: Usd.Stage) -> Room:
     floors = _floors(stage, scale, up)
     guessed = {o.object_id: o for o in orient_objects(objects, walls)}
     objects = fix_wall_facing_fixtures([o if o.object_id in known else guessed[o.object_id] for o in objects], walls)
+    objects = seat_on_wall(objects, walls)  # 스캔이 못 본 벽 앞에 떠 있는 붙박이 장·가전은 벽에 댄다
+    aside = {o.object_id: o for o in clear_side_walls(objects, walls)}  # 옆 벽에 묻힌 줄은 빼낸다: 벽 면을 잰 RoomPlan 스캔만 (벽을 가운데 줄로 그린 파일은 그대로)
+    objects = [aside[o.object_id] if o.object_id in known else o for o in objects]
     openings += _hole_openings(walls_raw, walls, openings, floor_y)
     return tidy_openings(square_up(Room(walls=walls, openings=openings, objects=objects, labels=_sections(stage, scale, up),
                                         floor=floors[0] if floors else None, floors=floors or None)))

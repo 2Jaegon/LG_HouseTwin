@@ -442,3 +442,42 @@ def test_plan_structure_carries_the_sliding_door_over_from_the_plan():
     assert (by["fd14"].operation, by["fd14"].hinge) == ("sliding", None)  # 도면에만 있는 미닫이
     assert (by["fd1"].operation, by["fd1"].hinge, by["fd1"].swing) == ("swing", "end", "left")
 
+
+
+def _kitchen_case():
+    """우리 집 주방: 스캔이 잰 벽 면 y = 0.484, 도면 벽 안쪽 면은 239 mm 더 안쪽(y = 0.723)"""
+    from core.models import ScannedDims, Wall
+
+    def wall(wid, a, b, t):
+        return Wall(wall_id=wid, start=a, end=b, thickness_m=t, scanned=ScannedDims(length_m=math.dist(a, b), height_m=2.3133))
+
+    return [wall("w3", (0.0, 0.484), (4.712, 0.484), 0.16)], [wall("f1", (0.0, 0.623), (4.712, 0.623), 0.2)]
+
+
+def test_measured_cabinet_flush_on_the_scanned_wall_moves_flush_onto_the_plan_wall():
+    """깊이를 잰 장(0.554)이 스캔 벽 면에 등을 대고 있었으면, 도면 벽 면이 239 mm 안쪽이어도 묻히지 않고 그 면에 닿게 옮긴다. 크기는 그대로"""
+    from core.models import BBox, RoomObject
+    from recommender.planfit import calibrate_scan_objects
+
+    scan_walls, plan_walls = _kitchen_case()
+    cab = RoomObject(object_id="o2", category="storage", bbox_m=BBox(w=0.535, h=0.827, d=0.554), position=(1.74, 0.41, 0.761), yaw_rad=0.0)
+    [out] = calibrate_scan_objects([cab], scan_walls, plan_walls)
+    assert out.position[2] - 0.277 == pytest.approx(0.723, abs=0.001)
+    assert out.position[0] == pytest.approx(1.74, abs=0.001) and out.bbox_m == cab.bbox_m
+
+
+@pytest.mark.parametrize("plan_face", [0.723, 0.3])
+def test_cabinet_deepened_to_the_scanned_wall_keeps_its_front_on_the_plan_wall(plan_face):
+    """스캔이 깊이를 못 재 벽까지 늘린 키큰장(스캔 깊이 0.6, 앞면 y = 1.725): 도면 벽 면이 스캔보다 안쪽(0.723)이든 바깥(0.3)이든
+    앞면은 그 자리, 등만 도면 벽 면에 닿는다. 통째로 옮기지 않는다"""
+    from core.models import BBox, RoomObject
+    from recommender.planfit import calibrate_scan_objects
+
+    scan_walls, plan_walls = _kitchen_case()
+    plan_walls = [plan_walls[0].model_copy(update={"start": (0.0, plan_face - 0.1), "end": (4.712, plan_face - 0.1)})]
+    cab = RoomObject(object_id="o8", category="storage", bbox_m=BBox(w=1.543, h=2.312, d=1.241), position=(1.74, 1.156, 1.1045),
+                     yaw_rad=0.0, scan_depth_m=0.6)
+    [out] = calibrate_scan_objects([cab], scan_walls, plan_walls)
+    assert out.position[2] + out.bbox_m.d / 2 == pytest.approx(1.725, abs=0.001)   # 앞면
+    assert out.position[2] - out.bbox_m.d / 2 == pytest.approx(plan_face, abs=0.001)  # 등
+    assert (out.bbox_m.w, out.bbox_m.h, out.scan_depth_m) == (1.543, 2.312, 0.6)
