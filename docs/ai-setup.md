@@ -99,6 +99,31 @@ npx skills add mattpocock/skills -g -a claude-code
 
 확인: `npx skills list -g`에 `find-skills`, `test-driven-development`, `verification-before-completion`, `karpathy-guidelines`, `grilling`, `tdd` 등이 보인다.
 
+그다음 겹치는 6개는 뺀다. 여러 갈래를 나눠 돌리고 넘기는 일은 아래 Orca가 맡는다.
+
+```powershell
+npx skills remove dispatching-parallel-agents subagent-driven-development using-git-worktrees handoff claude-handoff chief-of-staff -g -y
+```
+
+다시 쓰고 싶으면 하나씩 넣는다: superpowers 쪽 세 개는 `npx skills add obra/superpowers --skill <이름> -g -a claude-code -a codex -y`, 나머지 세 개는 `npx skills add mattpocock/skills --skill <이름> -g -a claude-code -a codex -y`.
+
+## 4-1. Orca (여러 에이전트 나눠 돌리기)
+
+2026-12-08부터 여러 갈래 작업은 Orca(stablyai/orca, MIT, 무료)로 나눠 돌린다. 갈래마다 워크트리를 하나씩 만들고 그 안에서 Claude Code가 따로 일한 뒤 결과를 돌려준다.
+
+```powershell
+winget install --id StablyAI.Orca -e
+npx skills add stablyai/orca --skill orca-cli --skill orchestration -g -a claude-code -a codex -y
+```
+
+설치 뒤 Orca를 한 번 열어 Claude Code 로그인이 돼 있는지 보고, 이 저장소를 등록한다.
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\orca\resources\bin\orca.exe" repo add --path "<저장소 폴더>" --json
+```
+
+확인: `orca status --json`에 `app.running: true`, `orca agent installed --json`에 `claude`. `orca` 명령을 못 찾으면 위처럼 전체 경로로 부른다. 쓰는 법은 [workflow.md](workflow.md) 9장.
+
 ## 5. graphify (코드 지도)
 
 ```powershell

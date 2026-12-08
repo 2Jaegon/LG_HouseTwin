@@ -23,7 +23,7 @@ Claude Code는 `ecc:이름`, Codex는 `$이름`, 그 밖의 도구는 "<이름> 
 | 리뷰 | `/ecc:code-review`, `python-review` | `requesting-code-review` |
 | 긴 세션 | `strategic-compact` | 아래 6 |
 | 위험한 명령 막기 | `gateguard` | 아래 7 |
-| 일 나누기·동시 진행 | `plan-orchestrate`, `team-agent-orchestration`, `parallel-execution-optimizer` | `dispatching-parallel-agents`, `subagent-driven-development`, `using-git-worktrees` (아래 9) |
+| 일 나누기·동시 진행 | `plan-orchestrate` (나눌 계획) | Orca `orchestration`(갈래마다 워커), `orca-cli`(워크트리·터미널·넘기기) (아래 9) |
 
 결과를 보고할 때는 쓴 스킬 이름을 같이 적는다.
 
@@ -111,12 +111,22 @@ ECC 훅이다. 처음 고치는 파일, 위험한 명령(삭제, 강제 체크�
 |---|---|
 | 조사·검색·문서 읽기, 질문이 여럿 | 질문마다 서브에이전트 하나, 한 번에 같이 띄운다 (읽기만 해서 안전) |
 | 코드 탐색이 넓을 때 | 탐색 전용 서브에이전트에 "graphify부터" 넣어 맡기고 결론만 받는다 |
-| 서로 다른 파일을 고치는 조각 여럿 | 조각마다 워크트리(또는 별도 스레드)를 두고 동시에. 끝나면 하나씩 머지 |
+| 서로 다른 파일을 고치는 조각 여럿 | Orca 워커로 조각마다 새 워크트리를 두고 동시에 (아래 'Orca로 나누기'). 끝나면 하나씩 머지 |
 | 리뷰 | 내 결론을 주지 말고 코드만 줘서 독립 리뷰 (ECC `code-reviewer`, `python-reviewer`, `security-reviewer`) |
 | 같은 파일, 앞 결과가 필요한 일, 원인 모르는 디버깅 | 나누지 않고 순서대로 |
 | 몇 분이면 끝나는 일 | 직접 한다 (서브에이전트는 토큰이 더 든다) |
 
-### 맡기는 지시문 (superpowers `dispatching-parallel-agents`)
+### Orca로 나누기 (2026-12-08부터 기본)
+코드를 고치는 갈래가 둘 이상이면 Orca 워커로 나눈다. 설치는 [ai-setup.md](ai-setup.md) 4-1.
+1. 갈래마다 지시문 파일을 하나씩 쓴다 (아래 '맡기는 지시문' 다섯 가지 + 브랜치 이름, 포트, 겹치는 파일).
+2. 나눠 맡기는 쪽은 Orca 터미널 안에서 돌아야 결과 알림을 받는다. Orca 밖이면 `orca terminal create --worktree path:<저장소> --title coordinator --keep-open --json`으로 터미널을 하나 만들고 모든 `orchestration` 명령에 `--from <그 터미널 handle>`을 붙인다.
+3. `orca orchestration run-create --environment local --objective "<목표>"` 후 갈래마다
+   `orca orchestration worker-start --environment local --spec-file <파일> --worktree new-top-level --repo id:<저장소 id> --name <이름> --base-branch origin/jaegon --agent claude --json`
+   (동시에 여럿은 `orca skills get orchestration --reference references/parallel-start.md`의 PowerShell 방법).
+4. 끝난 갈래의 보고는 `orca orchestration check --wait --run <run id> --types "worker_done,escalation,question"`로 받는다. 워커는 PR까지만 열고, 머지는 나눠 맡긴 쪽이 하나씩 한다.
+5. 새 워크트리에는 `.env`·`.env.ai`·`storage/`·graphify 그래프가 없다. 지시문에 복사·`uv sync`·graphify 만들기와 갈래마다 다른 `API_PORT`를 적는다.
+
+### 맡기는 지시문
 1. 범위 하나: 파일·질문을 정확히 (예: "tests/unit/test_fit.py 실패 3개").
 2. 필요한 맥락 전부: 서브에이전트는 내 대화를 못 본다. 경로, 오류 메시지, 이미 확인한 것.
 3. 하지 말 것: "다른 파일은 고치지 마", "커밋하지 마".
