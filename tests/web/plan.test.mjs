@@ -97,6 +97,22 @@ test("양개문도 그린 쪽으로 연다", () => {
   assert.deepEqual(s.map((x) => x.tip), [[1, -0.8], [2.6, -0.8]]);   // 오른쪽 = y− (집 밖)
 });
 
+// 2026-12-08 지예: 도면에 열리는 호가 없는 문(전실 d5, 드레스룸 d14)을 여닫이 두 짝으로 그렸다.
+// 미닫이문은 호 없이, 벽 줄 위에 서로 겹친 문짝 두 장으로 그린다 (walk.js slidePanels, 3D와 같은 자리).
+test("미닫이문은 호 없이 벽 줄 위에 겹친 문짝 두 장으로 그린다", () => {
+  const svg = { setAttribute() {}, innerHTML: "" };
+  planView(svg, { ...room, openings: [{ opening_id: "d5", type: "door", wall_id: "w0", offset_m: 1, width_m: 1, height_m: 2.1, sill_m: 0, operation: "sliding" }] });
+  assert.equal([...svg.innerHTML.matchAll(/class="swing" d="/g)].length, 0, "열리는 호가 없다");
+  const panels = [...svg.innerHTML.matchAll(/class="swing slide" x1="([-\d.e]+)" y1="([-\d.e]+)" x2="([-\d.e]+)" y2="([-\d.e]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.equal(panels.length, 2);
+  const [a, b] = panels;   // 문은 w0 (y = 0) 위 x = 1..2
+  assert.ok(Math.abs(a[0] - 1) < 1e-9 && Math.abs(b[2] - 2) < 1e-9, "문 양 끝에서 시작한다");
+  assert.ok(a[2] > 1.5 && b[0] < 1.5 && a[2] > b[0], "가운데에서 서로 겹친다");
+  assert.ok(a[1] === a[3] && b[1] === b[3] && a[1] * b[1] < 0, "벽 줄과 나란히, 벽 가운데 줄 양쪽에 한 장씩");
+  assert.ok(Math.abs(a[1]) < 0.08 && Math.abs(b[1]) < 0.08, "벽 두께 안");
+  assert.ok(/class="door" x1="1" y1="0" x2="2" y2="0"/.test(svg.innerHTML), "벽은 문 폭만큼 비운다");
+});
+
 // ---- 2026-12-07 운영 집 (도면만 p_031 · 스캔 + 도면 p_033) ----
 // 벽 이름표가 변기·욕조 이름 위에 놓이고, 벽 선에 그어지고, 문 자리에 잘리고, 평면도 위·아래 밖으로 나가 잘렸다.
 // 스캔 + 도면 집은 스캔 좌표라 올린 도면에서 90° 돌아가 보였다 → 도면을 놓은 각도(floorplan.place.rot_deg)만큼 돌려 그린다.

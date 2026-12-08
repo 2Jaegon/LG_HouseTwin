@@ -56,3 +56,19 @@ def test_cooktop_and_sink_sit_in_the_counter_top_where_the_plan_drew_them():
 def test_symbols_without_a_counter_are_not_kitchen_things():
     room = kitchen([STOVE, SINK])
     assert [o for o in room.objects if o.category in ("stove", "sink", "storage")] == []
+
+
+def test_counter_drawn_into_a_wall_is_cut_at_the_wall_face():
+    """그림에서 찾은 상판 띠가 벽 두께까지 들어가 있어도 하부장은 벽 면에서 끝난다 (우리 집: 끝 칸이 아래 벽을 172 mm 뚫고 나왔다)"""
+    from worker.clear_walls import overlaps
+    walls = [PlanWall(x1=0, y1=0, x2=8000, y2=0), PlanWall(x1=8000, y1=0, x2=8000, y2=6000),
+             PlanWall(x1=8000, y1=6000, x2=0, y2=6000), PlanWall(x1=0, y1=6000, x2=0, y2=0),
+             PlanWall(x1=5000, y1=5400, x2=8000, y2=5400, exterior=False)]           # 상판 아래 끝을 지나는 벽 (면 5.35 ~ 5.45)
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True,
+                                   symbols=[PlanSymbol(kind="counter", x1=7300, y1=1000, x2=7950, y2=5500)],
+                                   spaces=[PlanSpace(names=["주방 및 식당"], x_mm=4000, y_mm=3000)]))
+    cabs = sorted((o for o in room.objects if o.category == "storage"), key=lambda o: o.position[2])
+    assert overlaps(cabs, room.walls) == []
+    assert abs(cabs[-1].position[2] + cabs[-1].bbox_m.w / 2 - 5.35) < 1e-6          # 끝 칸은 벽 면까지
+    assert abs(cabs[0].position[0] + cabs[0].bbox_m.d / 2 - 7.9) < 1e-6             # 등은 벽 안쪽 면
+    assert len({o.bbox_m.w for o in cabs}) == 1                                     # 칸 폭은 고르게

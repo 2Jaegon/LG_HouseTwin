@@ -57,6 +57,8 @@ class Opening(_Strict):
     # 문: 경첩이 벽 start·end 어느 쪽인지(both = 양개문), 벽 start→end를 따라 서서 어느 쪽으로 열리는지. 도면에서만 안다
     hinge: Optional[Literal["start", "end", "both"]] = None
     swing: Optional[Literal["left", "right"]] = None
+    # 문 여는 방식: 여닫이(swing), 미닫이(sliding = 도면에 열리는 호 없이 문짝만 그린 문). 이 칸이 없던 예전 집은 여닫이
+    operation: Literal["swing", "sliding"] = "swing"
 
 
 class Beam(_Strict):

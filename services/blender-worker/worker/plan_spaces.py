@@ -298,8 +298,8 @@ def open_sealed_rooms(room: Room, two_leaf: Iterable[str] = ()) -> Room:
             n = next(k for k in range(n + 1, len(used) + len(turned) + 2) if f"d{k}" not in used)
             used.add(f"d{n}")
             upd = {"opening_id": f"d{n}", "type": "door", "height_m": DOOR_H_M, "sill_m": 0.0}
-            if o.opening_id in two_leaf_set and o.hinge is None:
-                upd["hinge"] = "both"
+            if o.opening_id in two_leaf_set and o.hinge is None:  # 호 없이 문짝 두 짝만 그린 문은 미닫이
+                upd["operation"] = "sliding"
             o = o.model_copy(update=upd)
         openings.append(o)
     return room.model_copy(update={"openings": openings})

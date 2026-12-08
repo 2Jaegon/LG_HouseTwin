@@ -6,7 +6,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { finishTexture, tileMeters, BUMP, ROUGH } from "./finishes.js";
 import { partsOf, partColours, lookOf } from "./furncolors.js";
 import { rowXs } from "./repeat.js";
-import { ceilingHeight, doorHang } from "./walk.js";
+import { ceilingHeight, doorHang, isSliding, SLIDE_LAP_M, SLIDE_TRACK_M } from "./walk.js";
 
 const FURN_DIR = "models/furniture/";
 const PLANK_M = 2.4;          // 바닥 무늬 한 장이 덮는 길이 (m)
@@ -610,10 +610,12 @@ export function openingLook(o) {
   return s.x >= WIDE_WINDOW_M ? "window4" : "window";
 }
 export const WIDE_DOOR_M = 3.2, WIDE_WINDOW_M = 2.4;
+const SLIDE_OPEN = 0.92; // 미닫이 문짝이 다 열렸을 때 제 폭의 이만큼 비켜난다 (손잡이 쪽 끝은 문틀에 남는다)
 
 /** 모델을 스캔한 자리 크기에 맞추고, 같은 재질끼리 한 덩이로 합친다 (창 하나에 그리는 횟수 서너 번). 안쪽 면이 방을 본다.
  *  방문은 문짝(leaf*)을 따로 떼어 경첩에 단다: 도면에서 읽은 문은 그린 대로, 모르는 것은 문 시작 쪽이 경첩이고 집 가운데 쪽으로 열린다 (walk.js doorHang).
- *  양개문(hinge both, 열리는 쪽을 몰라도)은 반 폭 문짝 두 장을 양 끝 경첩에 단다. doors에 문짝마다 {pivot, hinge, mid}를 넣어 둔다 */
+ *  양개문(hinge both, 열리는 쪽을 몰라도)은 반 폭 문짝 두 장을 양 끝 경첩에 단다. doors에 문짝마다 {pivot, hinge, mid}를 넣어 둔다.
+ *  미닫이문(walk.js isSliding)은 반 폭 문짝 두 장을 앞뒤 레일에 가운데가 겹치게 세운다. 돌지 않고 벽 줄을 따라 제 끝 쪽으로 비켜난다 (slide = 비켜나는 길이) */
 function fittedOpening(o, t, roomMid, house, doors) {
   const s = o.scale, depth = Math.max(t.ref.d, s.z + 0.04), isDoor = o.userData.kind === "door";
   const g = fitFurniture(t.scene, t.ref, new THREE.Vector3(s.x, s.y, depth));
@@ -672,18 +674,23 @@ function fittedOpening(o, t, roomMid, house, doors) {
   leaf.forEach((m) => { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); });
   // 양개문(hinge both): 문짝을 경첩 쪽에서 문 가운데(모델 원점)까지 폭으로 줄여 두 장. 두 번째 장은 문 가운데를 두고
   // 거울로 뒤집어 반대 끝 경첩에 단다 (같은 쪽으로 열림, 두 장이 가운데에서 맞닿음)
-  const both = hang.ends.length === 2, far = last;
+  const sliding = isSliding(o.userData), both = sliding || hang.ends.length === 2, far = last;
   const leaves = both ? [leaf, leaf.map((m) => Object.assign(m.clone(), { raycast: m.raycast }))] : [leaf];
   leaves.forEach((meshes, i) => {
     const pivot = new THREE.Group(); // 경첩 축: 문짝 앞면 왼쪽 모서리
     pivot.position.set(box.min.x, 0, box.max.z);
-    const k = !both ? 1 : box.min.x < 0 ? Math.min(1, -box.min.x / (box.max.x - box.min.x)) : 0.5;
+    const full = box.max.x - box.min.x;
+    let k = !both ? 1 : box.min.x < 0 ? Math.min(1, -box.min.x / full) : 0.5;
+    if (sliding) { // 가운데에서 겹치게 조금 넓히고, 두 장을 앞뒤 레일로 나눈다
+      k = Math.min(1, k + SLIDE_LAP_M / 2 / full);
+      pivot.position.z += (i === 1 ? -1 : 1) * SLIDE_TRACK_M;
+    }
     meshes.forEach((m) => { m.scale.x = k; m.position.set(-box.min.x * k, 0, -box.max.z); pivot.add(m); });
     let hold = pivot;
     if (i === 1) { hold = new THREE.Group(); hold.scale.x = -1; hold.add(pivot); }
     root.add(hold);
     const at = i === 1 ? far : hinge;
-    doors.push({ pivot, hinge: [at.x, at.z], mid: [o.position.x, o.position.z], open: 0 });
+    doors.push({ pivot, hinge: [at.x, at.z], mid: [o.position.x, o.position.z], open: 0, ...(sliding ? { slide: full * k * SLIDE_OPEN, x0: pivot.position.x } : {}) });
   });
   root.add(...out);
   const all = [...out, ...leaves.flat()];

@@ -528,7 +528,8 @@ export function makeViewer(el, handlers = {}) {
       d.want = !on ? 0 : far < DOOR_NEAR_M ? 1 : far > DOOR_FAR_M ? 0 : d.want ?? 0;
       if (dt != null && Math.abs(d.want - d.open) < 1e-3) { if (d.open === d.want) continue; d.open = d.want; }
       else d.open += (d.want - d.open) * (dt == null ? 1 : Math.min(1, dt / DOOR_SWING_S));
-      d.pivot.rotation.y = (-Math.PI / 2) * d.open;
+      if (d.slide) d.pivot.position.x = d.x0 - d.slide * d.open; // 미닫이: 돌지 않고 벽 줄을 따라 제 끝 쪽으로
+      else d.pivot.rotation.y = (-Math.PI / 2) * d.open;
       doorsBusy = true;
     }
   };
@@ -1872,7 +1873,7 @@ export function makeViewer(el, handlers = {}) {
     roomDoors() {
       return (model?.userData.doors || []).map((d) => {
         const at = new THREE.Vector3().setFromMatrixPosition(d.pivot.matrixWorld);
-        return { hinge: d.hinge, pivot: [at.x, at.z], open: d.open };
+        return { hinge: d.hinge, pivot: [at.x, at.z], open: d.open, ...(d.slide ? { slide: d.slide } : {}) };
       });
     },
     shownPlates() { let n = 0; products.traverse((o) => { if (o.userData.verdictPlate && o.visible) n += 1; }); return n; },

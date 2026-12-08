@@ -346,11 +346,35 @@ def _covered(o, at, scan_objects) -> bool:
     return False
 
 
+SAME_WALL_M = 0.35     # 도면 벽과 스캔 벽이 이 안에서 나란하면 같은 자리의 벽
+SAME_WALL_SHARE = 0.5  # 도면 벽 길이의 이만큼 넘게 스캔 벽이 따라가야 한다
+
+
+def _scanned_full(a, b, scan_walls, height_m: float) -> bool:
+    """도면 벽 a-b 자리에서 스캔이 천장까지 선 벽을 쟀는지. 도면이 낮게 본 벽이라도 실제로 높으면 높게 세운다"""
+    L = math.dist(a, b)
+    if L < 1e-6:
+        return False
+    ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    for sw in scan_walls:
+        h = (sw.measured.height_m if sw.measured and sw.measured.height_m else None) or sw.scanned.height_m
+        if h < height_m - LOW_WALL_GAP_M:
+            continue
+        ends = [((p[0] - a[0]) * ux + (p[1] - a[1]) * uy, -(p[0] - a[0]) * uy + (p[1] - a[1]) * ux) for p in (sw.start, sw.end)]
+        if max(abs(v) for _, v in ends) > SAME_WALL_M:
+            continue
+        us = sorted(u for u, _ in ends)
+        if min(us[1], L) - max(us[0], 0.0) > SAME_WALL_SHARE * L:
+            return True
+    return False
+
+
 def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, keep_size: bool, height_m: float,
                    plan_labels=(), plan_objects=(), scan_floors=(), outside_walls=None, scan_objects=()):
     """도면 집 전체를 스캔 좌표의 벽·문·창으로 만든다. 순수 계산.
 
-    - 벽: 도면 벽 전부 (id 'f' + 도면 id), 높이는 스캔 천장 높이. 도면이 난간·허리벽으로 본 낮은 벽은 그 높이 그대로.
+    - 벽: 도면 벽 전부 (id 'f' + 도면 id), 높이는 스캔 천장 높이. 도면이 난간·턱으로 본 낮은 벽은 그 높이 그대로
+      (그 자리에서 스캔이 천장까지 선 벽을 쟀으면 천장까지).
     - 문·창: 도면 것. 같은 자리에 같은 종류 스캔 문·창이 있으면 그 id와 높이·창턱을 이어받는다(숨긴 문·창 기억이 이어진다).
       문 열림(경첩·열리는 쪽)은 도면 것을 쓴다. 도면에 없는 스캔 문·창은 가까운 도면 벽으로 옮겨 단다.
       스캔 문이 도면 창과 같은 자리면 가장 많이 겹친 창 하나가 스캔 문이 된다 (창턱 있는 창은 도면 자리·폭, 바닥까지 내려오는 유리문은 스캔 자리·폭). 가까운 도면 벽이 없는 스캔 창은 방 바깥쪽 도면 벽에 단다.
@@ -372,7 +396,7 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
     for w in plan_walls:
         a, b = f(w.start), f(w.end)
         a, b = (round(a[0], 4), round(a[1], 4)), (round(b[0], 4), round(b[1], 4))
-        low = w.scanned.height_m < ceiling - LOW_WALL_GAP_M
+        low = w.scanned.height_m < ceiling - LOW_WALL_GAP_M and not _scanned_full(a, b, scan_walls, height_m)
         walls.append(Wall(wall_id="f" + w.wall_id, start=a, end=b, thickness_m=w.thickness_m,
                           scanned=ScannedDims(length_m=round(math.dist(a, b), 3), height_m=w.scanned.height_m if low else height_m)))
     if not keep_size:  # 어림한 도면: 겹쳐 맞춘 배율은 벽 바깥 면에 붙을 때가 있어, 스캔 방 안쪽 크기로 한 번 더 맞춘다
@@ -429,7 +453,8 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
             so = match[0]
             used.add(so.opening_id)
             openings.append(Opening(opening_id=so.opening_id, type=so.type, wall_id=host.wall_id, offset_m=offset,
-                                    width_m=width, height_m=so.height_m, sill_m=so.sill_m, hinge=po.hinge, swing=po.swing))
+                                    width_m=width, height_m=so.height_m, sill_m=so.sill_m, hinge=po.hinge, swing=po.swing,
+                                    operation=po.operation))
             kept.append(so.opening_id)
         else:
             oid = "f" + po.opening_id
