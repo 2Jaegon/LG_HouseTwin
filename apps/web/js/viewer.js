@@ -1505,8 +1505,10 @@ export function makeViewer(el, handlers = {}) {
       } else ctl.enabled = true;
     }
     if (held && !held.dropping && rotKey && held.surface !== "wall" && !held.group) { // E를 누른 채 마우스를 좌우로: 잡은 물건이 돈다 (Shift는 45°씩)
-      held.spin = (held.spin ?? held.yaw) + e.movementX * SPIN_RAD_PER_PX;
-      held.yaw = e.shiftKey ? Math.round(held.spin / SNAP_RAD) * SNAP_RAD : held.spin;
+      const spin = (held.spin ?? held.yaw) + e.movementX * SPIN_RAD_PER_PX;
+      const yaw = e.shiftKey ? Math.round(spin / SNAP_RAD) * SNAP_RAD : spin;
+      if (handlers.canPose?.({ ...held, yaw }) === false) return;
+      held.spin = spin; held.yaw = yaw;
       held.turned = true;
       held.freeYaw = undefined;
       handlers.onHoldMove?.(held, held.xz);
