@@ -3,6 +3,7 @@ from pathlib import Path
 import json,hashlib,shutil
 R=Path(__file__).resolve().parents[3];D=R/'docs/modeling/motion-self-collision-20261208/geometry-v3';read=lambda p:json.loads(p.read_text('utf-8-sig'));sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 SKUS=['G646MEE021.AKOR','G646GBB031.AKOR','G646GBB021.AKOR','D646GBB041.CKOR','D646MEE021.CKOR','D646SLL041.CKOR']
+assert not (D/'revision-plan.json').exists(),'Preserve the existing revision plan and before-state; create a new revision for later changes.'
 reg=read(R/'docs/modeling/installation-20261204/registry.json');probe=read(D/'candidate-probe.json');rows=[]
 for sku in SKUS:
  c=next(x for x in reg['models'] if x['sku']==sku);m=R/c['model_path'];p=next(x for x in probe['models'] if x['sku']==sku);mo=read(m/'metadata/parts-motion.json');src=m/'source/v3'/(c['model']+'-v3.blend');before=D/'before'/sku;before.mkdir(parents=True,exist_ok=True)

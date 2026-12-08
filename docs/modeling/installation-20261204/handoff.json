@@ -14,6 +14,7 @@
     "rig-adapter.mjs": "37d2da41b7dd7e27d232df6bfb82537d2587311b05b819a435be55fe720bbc58",
     "self-collision.mjs": "43fdbf426a5a7bfcc90ba518bb3f7f038345286ae3b8cdceb7a270cab13c13b8",
     "motion-verification.mjs": "90878508a79e2030fd398360be0b7ff4c8abf78fc6ee24edfb648183212efcfb",
+    "reconstruct_g646_pose.mjs": "acc7aacc5828ce8ab1844a5646ccb535c3e96f07ca4d221980a246680f798120",
     "viewer.mjs": "8fcb3dee1f7223d5fb4a8def4eadb0a48d851c8fa7480761cf19a2e6358ed701",
     "index.html": "cc8cc11ae6f2d5db6cb8fd4f2f10243c1b02b2bb3802574efe215265f120b8f8",
     "verify.mjs": "0c8291d02bc9762be29d02ba22bc77e880b5850788325c88e243c6cb98d2dfb2",
@@ -33,13 +34,13 @@
   },
   "actual_browser": {
     "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "passed_models": null,
+    "passed_models": 47,
     "revision": "160"
   },
   "current_revision_tool_use": {
-    "Fusion": "not used; previous F3D/STEP preserved, hashes verified",
-    "Blender": "G646MEE021 v3 BLEND and inspection GLB actually opened in Blender 5.3 at frame 0; 268 named mesh world bounds compared. Read-only verification, no source save or GLB export. Evidence: docs/modeling/motion-self-collision-20261208/geometry-v2/blender-source-verification.json and .log. Other models not opened in Blender during this verification.",
-    "Three.js": "actual r160 browser GLB decoding/rendering, original controllers, independent clones, placement and rotation; runtime success separated from blocked full extraction and unverified physical kinematics"
+    "Fusion": "Open-document list and API documentation read only. No CAD edits/export. Existing v3 closed CAD solids preserved.",
+    "Blender": "Actually opened six own v3 BLEND sources, changed only door translation/rotation actions, saved v4 BLEND and exported actual closed/open/animated GLBs. Reopened all six sources and GLBs, compared mesh bounds and edited/reverted one vertex without saving. Evidence geometry-v3/*-blend.json and blend-reopen.json.",
+    "Three.js": "Actual r160 GLB/source-clip/runtime comparison; continuous linear drawer contact guard; one-degree sampled door/BodyCase check. Browser runtime is separate from factory hinge and physical installation verification."
   },
   "site_assessment": {
     "version": "site-assessment-20261204-v2",
@@ -55,9 +56,8 @@
     "actual_site_approval": false,
     "appearance_accuracy_validation": false
   },
-  "remaining_implementation_WIP": [
-    "final browser UI edge cases and aggregate ZIP"
-  ],
+  "remaining_implementation_WIP": [],
   "physical_installation": "needs_verification",
-  "production_deployed": false
+  "production_deployed": false,
+  "motion_revision": "docs/modeling/motion-self-collision-20261208/geometry-v3/handoff.json"
 }

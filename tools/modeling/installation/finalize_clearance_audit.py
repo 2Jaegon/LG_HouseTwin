@@ -4,7 +4,7 @@ R=Path(__file__).resolve().parents[3];D=R/'docs/modeling/clearance-audit-2026120
 def write(p,v):
  with p.open('w',encoding='utf8',newline='\n') as f:f.write(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
 def main(final=False):
- a=read(D/'audit.json');reg=read(OLD/'registry.json');tests=read(D/'regressions.json');assert a['model_count']==47 and not a['missing_or_invalid_evidence'] and tests['passed']
+ a=read(D/'audit.json');reg=read(OLD/'registry.json');tests=read(D/'regressions.json');motion=R/'docs/modeling/motion-self-collision-20261208/geometry-v3/handoff.json';motion_count=len(read(motion)['configured_full_extension_blocked_models']) if motion.exists() else 20;assert a['model_count']==47 and not a['missing_or_invalid_evidence'] and tests['passed']
  if final:
   q=read(OLD/'r160-live-review.json');assert q['engine_version']=='thermal-layout-20261208-v2' and len(q['review'])==47
   for c in reg['models']:
@@ -40,10 +40,10 @@ G646MEE021 예: 일반 설명서 프로필은 후면 25mm와 일반 냉각 지�
 
 실물 경로가 미확인인 20종의 최대 인출 문제는 `../motion-self-collision-20261208/geometry-v2/DEVELOPER-HANDOFF.md`에 별도로 남아 있다. 설치 이격 보완이 그 형상·힌지 문제를 해결한 것은 아니다.
 '''
- (D/'README-KO.md').write_text(text,'utf8')
+ text=text.replace('미확인인 20종','미확인인 '+str(motion_count)+'종').replace('geometry-v2/DEVELOPER-HANDOFF.md','geometry-v3/DEVELOPER-HANDOFF.md' if motion.exists() else 'geometry-v2/DEVELOPER-HANDOFF.md');(D/'README-KO.md').write_text(text,'utf8')
  p=R/'docs/modeling/progress.json';progress=read(p);progress['installation_clearance_audit']=v;write(p,progress)
  note='# 설치 이격 감사 및 남은 확인 — 2026-12-08\n\n후면47/좌47/우47/상부37종의 기본 프로필 수치를 출처와 함께 등록했다. 상부 미확인10종 및 개폐·뚜껑·환기·정확 조합·서비스 인출·현장은 확인 필요다. 감사/CSV는 docs/modeling/clearance-audit-20261208. 일반 냉각 지침과 전용 밀착 설치가이드는 별도 프로필이다. 최대 인출20종 미통과는 geometry-v2에 남아 있으며 실물 재현 완료로 표시하지 않는다. 운영 배포 없음.\n'
- (D/'NEXT.md').write_text(note,'utf8');p=R/'docs/modeling/NEXT.md';old=p.read_text('utf-8-sig');tag='<!-- clearance-audit-20261208 -->';end='<!-- previous-clearance-next -->'
+ note=note.replace('최대 인출20종','최대 인출'+str(motion_count)+'종').replace('geometry-v2','geometry-v3' if motion.exists() else 'geometry-v2');(D/'NEXT.md').write_text(note,'utf8');p=R/'docs/modeling/NEXT.md';old=p.read_text('utf-8-sig');tag='<!-- clearance-audit-20261208 -->';end='<!-- previous-clearance-next -->'
  if tag in old:old=old.split(end,1)[-1].lstrip()
  p.write_text(tag+'\n'+note+'\n'+end+'\n'+old,'utf8');print('CLEARANCE_AUDIT_FINAL',final,v['registered_default_gap_counts'],'all_installation_approved',False)
 if __name__=='__main__':

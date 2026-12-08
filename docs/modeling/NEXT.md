@@ -4,10 +4,16 @@
 6종 BLEND/문 클립/GLB 보완. 닫힌 메시·재질·서랍 크기·각도/이동량 상한 유지. 사진 기반 가상 경로이며 공장 경첩 법칙은 미확인이다. 현재 설정 최대 인출 미통과14종, 실물 경로/최대 인출량 검증은47종 모두 확인 필요. geometry-v3/DEVELOPER-HANDOFF.md 및 handoff.json 참조. 운영 배포 없음.
 
 <!-- previous-motion-source-next -->
+<!-- clearance-audit-20261208 -->
+# 설치 이격 감사 및 남은 확인 — 2026-12-08
+
+후면47/좌47/우47/상부37종의 기본 프로필 수치를 출처와 함께 등록했다. 상부 미확인10종 및 개폐·뚜껑·환기·정확 조합·서비스 인출·현장은 확인 필요다. 감사/CSV는 docs/modeling/clearance-audit-20261208. 일반 냉각 지침과 전용 밀착 설치가이드는 별도 프로필이다. 최대 인출14종 미통과는 geometry-v3에 남아 있으며 실물 재현 완료로 표시하지 않는다. 운영 배포 없음.
+
+<!-- previous-clearance-next -->
 <!-- motion-self-collision-20261208 -->
 # 문·서랍 자체 간섭 보완 — 2026-12-08
 
-WIP runtime guard and Node audit complete; live r160 and ZIP pending
+runtime_guard_complete_real_kinematics_unverified
 
 G646MEE021의 실제 모형에서 문-서랍 표면 교차를 재현했고47종 중20종에서 같은 유형을 검출했다. 공통 제어 경유 시 서랍의 선형 인출 전체 구간을 렌더된 삼각형으로 검사해 최초 접촉 전 제한한다. 문 각도를 바꾸기 전에 서랍부터 닫는다.
 
@@ -19,7 +25,7 @@ G646MEE021의 실제 모형에서 문-서랍 표면 교차를 재현했고47종 
 <!-- installation-layout-20261204 -->
 # 47종 설치 항목별 판정 v2 — 2026-12-04
 
-공식 47종 계약·배치 엔진·원본 보존 및 항목별 판정 회귀 완료. 최종 r160·통합 ZIP은 WIP.
+실제 r160 47종 재검수와 판정 구현을 완료했다. 구현 WIP 없음. 통합 ZIP은 aggregate-package.json 기준.
 
 일반25 / 키친핏 계열22 / 설치 타입 미확인0 / 가구도어 결합형 완전 빌트인 확인0. 기존 미확인5종은 공식 필터 적용 후 정확 SKU가 남는 것을 실제 웹에서 확인했다. 상세 스펙 필드 누락과 분류 근거는 별도 기록했다.
 

@@ -1,6 +1,6 @@
 {
   "revision": "photo-guided-20261208-v4",
-  "verification_run_complete": false,
+  "verification_run_complete": true,
   "verification_complete": false,
   "source_motion_modified_models": [
     "G646MEE021.AKOR",
@@ -13,7 +13,7 @@
   "source_geometry_modified": false,
   "canonical_GLBs_modified": true,
   "all_previous_source_and_GLBs_preserved": true,
-  "runtime_checked_models": null,
+  "runtime_checked_models": 47,
   "configured_full_extension_blocked_models": [
     "G646GBB341.AKOR",
     "H876GBB011.CKOR",

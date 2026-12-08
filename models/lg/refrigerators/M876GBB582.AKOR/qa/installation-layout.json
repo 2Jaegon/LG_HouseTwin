@@ -16,5 +16,11 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
+  "actual_browser_review": {
+    "path": "docs/modeling/installation-20261204/r160-live-review.json",
+    "revision": "160",
+    "passed": true,
+    "individual_controls": 15
+  }
 }

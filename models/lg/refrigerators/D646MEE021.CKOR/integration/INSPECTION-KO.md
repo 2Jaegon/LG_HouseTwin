@@ -1,3 +1,9 @@
+<!-- current-motion-v4 -->
+# 현재 문 동작 전달본 v4
+
+최신 가동 파일은 web/D646MEE021-inspection-v4.glb, 제어기는 integration/motion-v4-controller.mjs, 동작 데이터는 metadata/parts-motion.json이다. 새 편집 원본은 source/v4 BLEND이며 닫힌 CAD 고정 형상은 source/v3 F3D/STEP를 보존한다. 공식 사진 기반 시각화 보완이며 실제 힌지 법칙·냉동문 최대각·전 인출량은 확인 필요다. 이전 원본과 아래 이전 전달 기록은 보존했다. 상세 범위는 docs/modeling/motion-self-collision-20261208/geometry-v3/DEVELOPER-HANDOFF.md.
+
+<!-- previous-motion-delivery -->
 # D646MEE021.CKOR 추가 공간·개폐 검수 전달
 
 최신 편집 원본은 source/v3, 최신 가동 GLB는 web/D646MEE021-inspection.glb다. 기존 v2와 이전 GLB는 저장소에서 보존했다.

@@ -106,7 +106,7 @@
     "source": "models/lg/refrigerators/D646SLL041.CKOR/source/v4/D646SLL041-v4.blend",
     "closed_geometry_preserved": true,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened and clip/runtime matched; browser review WIP"
+    "QA": "source reopened, clip/runtime matched; actual r160 checked"
   },
   "previous_final_files_preserved": [
     {

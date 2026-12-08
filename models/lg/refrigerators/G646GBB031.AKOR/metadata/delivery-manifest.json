@@ -106,7 +106,7 @@
     "source": "models/lg/refrigerators/G646GBB031.AKOR/source/v4/G646GBB031-v4.blend",
     "closed_geometry_preserved": true,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened and clip/runtime matched; browser review WIP"
+    "QA": "source reopened, clip/runtime matched; actual r160 checked"
   },
   "previous_final_files_preserved": [
     {
