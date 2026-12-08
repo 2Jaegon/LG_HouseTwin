@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+import * as THREE from '../../apps/web/vendor/three/three.module.min.js';
+
+const source=await readFile(new URL('../../apps/web/js/viewer.js',import.meta.url),'utf8');
+// 실제 viewer 메서드를 경계에서 분리한다. Node는 WebGL을 모사하지 않고 변경 신호·요청 순서만 검사한다.
+function method(name,env){
+  const start=source.indexOf(`    ${name}(`);assert.ok(start>=0,name+' method');
+  const end=source.indexOf('\n    },',start);assert.ok(end>=0);
+  return vm.runInNewContext('({'+source.slice(start,end+6)+'})',env)[name];
+}
+function constant(name,env){
+  const start=source.indexOf(`  const ${name} =`);assert.ok(start>=0,name+' closure');
+  const end=source.indexOf('\n  };',start);assert.ok(end>=0);
+  return vm.runInNewContext(source.slice(start,end+5)+`;${name}`,env);
+}
+const placement={placement_id:'cab',sku:'test',center_xz:[0,0],size_m:[1,1,1],yaw_rad:0};
+function placementsEnv(){
+  const env={THREE,last:{list:[],selectedId:null},roomEnvDirty:false,warmSig:'',warmNeeded:false,templates:new Map(),products:new THREE.Group(),dragging:null,held:null,
+    setCarve(){},openWalls(){},builtWallHoles:()=>[],modelKey:p=>p.sku,productBox:p=>{const g=new THREE.Group();g.userData.placementId=p.placement_id;return g;},clear:g=>g.clear(),renderer:{shadowMap:{needsUpdate:false}},occlusionDirty:false};
+  env.invalidateOcclusion=()=>{env.renderer.shadowMap.needsUpdate=true;env.occlusionDirty=true;};
+  return env;
+}
+test('removing a placement removes geometry and dirties the shadow map before the next frame',()=>{
+  const env=placementsEnv(),set=method('setPlacements',env);set([placement],null);env.renderer.shadowMap.needsUpdate=false;env.occlusionDirty=false;
+  set([],null);assert.equal(env.products.children.length,0);assert.equal(env.renderer.shadowMap.needsUpdate,true);assert.equal(env.occlusionDirty,true);
+});
+test('unchanged placements do not force another shadow/GTAO refresh',()=>{
+  const env=placementsEnv(),set=method('setPlacements',env);set([placement],null);env.renderer.shadowMap.needsUpdate=false;env.occlusionDirty=false;
+  set([placement],null);assert.equal(env.products.children.length,1);assert.equal(env.renderer.shadowMap.needsUpdate,false);assert.equal(env.occlusionDirty,false);
+});
+test('one dirty geometry frame refreshes GTAO even in forced lite mode and then returns to lite rendering',()=>{
+  let full=0,lite=0;const env={THREE,roomEnvDirty:false,roomEnvAt:0,ROOM_ENV_REST_MS:700,ROOM_ENV_EVERY_MS:2500,lastBusy:0,fullRun:0,fullMs:0,held:null,dragging:null,doorsBusy:false,walkers:[],walkersPaused:false,
+    cam:{position:new THREE.Vector3(),quaternion:new THREE.Quaternion()},seenPos:new THREE.Vector3(),seenQuat:new THREE.Quaternion(),walk:null,warmNeeded:false,forceLite:true,sunBusy:false,wakeAt:0,drawnAt:0,QUIET_MS:500,QUIET_EVERY_MS:150,SETTLE_MS:220,WALK_SLOW_FRAME_MS:19,SLOW_FRAME_MS:28,liteFrames:0,
+    renderer:{shadowMap:{autoUpdate:false,needsUpdate:true},setRenderTarget(){},render(){lite++;}},composer:{render(){full++;}},scene:{background:null},occlusionDirty:true,occlusionFrames:0};
+  const frame=constant('renderFrame',env);frame(1000,16);assert.equal(full,1);assert.equal(env.occlusionDirty,false);
+  frame(1016,16);assert.equal(full,1);assert.equal(lite,1);
+});
+function loadEnv(){
+  const jobs=[],announced=[];const env={THREE,loader:{load(url,done,progress,fail){jobs.push({url,done,fail});}},scene:new THREE.Scene(),model:null,held:null,grid:null,walls:[],shell:null,finishSet:{},alive:true,sceneLoadGeneration:0,
+    center:new THREE.Vector3(),framed:true,keepCam:false,openWalls(){},dressRoom:()=>[],furnish(){},applySun(){},flagLast:[],assetsLoading:false,announceScene:(url,ok)=>announced.push([url,ok]),toast(){},clear:g=>g.clear(),syncRoomVisibility:()=>false,invalidateOcclusion(){},roomEnvDirty:false,warmNeeded:false,queueMicrotask};
+  env.api={load:method('load',env)};return {env,jobs,announced};
+}
+test('a slower old scene.glb response cannot resurrect deleted furniture',()=>{
+  const {env,jobs}=loadEnv();env.api.load('old.glb');env.api.load('new.glb');
+  const old=new THREE.Group(),latest=new THREE.Group();old.name='deleted furniture';latest.name='latest';
+  jobs[1].done({scene:latest});jobs[0].done({scene:old});assert.equal(env.model,latest);assert.deepEqual(env.scene.children,[latest]);
+});
+test('late scene load success and failure after disposal do not mutate or announce the viewer',()=>{
+  const {env,jobs,announced}=loadEnv();env.api.load('room.glb');env.alive=false;
+  jobs[0].done({scene:new THREE.Group()});jobs[0].fail();assert.equal(env.scene.children.length,0);assert.equal(announced.length,0);
+});
