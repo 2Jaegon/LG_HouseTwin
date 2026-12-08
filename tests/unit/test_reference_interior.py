@@ -46,6 +46,23 @@ def test_actual_backsplash_avoids_window_and_light_is_a_proposal_with_unconfirme
     assert args==before
 
 
+@pytest.mark.parametrize('opening_type,sill,height',[('window',1.1,.9),('door',0,2.1)])
+def test_backsplash_subtracts_openings_on_every_member_of_a_merged_wall(opening_type,sill,height):
+    room,state,spec,ref,walls=setup()
+    data=room.model_dump()
+    data['walls'][0]['end']=[2,0]
+    data['walls'].append({**deepcopy(data['walls'][0]),'wall_id':'w2','start':[2,0],'end':[4,0]})
+    data['openings']=[{'opening_id':'second','type':opening_type,'wall_id':'w2','offset_m':.5,
+                       'width_m':1,'height_m':height,'sill_m':sill}]
+    walls['w1']['wall_ids']=['w1','w2']
+    result=build(Room.model_validate(data),state,spec,ref,walls)
+    splash=[p for p in result['parts'] if p['kind']=='reference_backsplash']
+    assert splash
+    for part in splash:
+        x,y,_=part['center'];w,h,_=part['size']
+        assert min(x+w/2,3.5)-max(x-w/2,2.5)<=1e-6 or min(y+h/2,sill+height)-max(y-h/2,sill)<=1e-6
+
+
 @pytest.mark.parametrize('polygon',[
     [[0,0],[4,0],[4,1],[1,1],[1,3],[0,3]],
     [[0,0],[4,0],[3,3],[1,2],[0,3]],
