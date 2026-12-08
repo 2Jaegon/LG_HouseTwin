@@ -1,0 +1,793 @@
+{
+  "products": [
+    {
+      "schema_version": 1,
+      "sku": "WU923ACB",
+      "name": "LG 정수기 WU923ACB",
+      "placement": "under_sink",
+      "dual": true,
+      "geometry_group": "WU923ACB",
+      "sales": {
+        "channel": "consumer_purchase",
+        "status": "purchase_ui_and_delivery_dates_observed",
+        "checked_at": "2026-12-08",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+        "order_submitted": false,
+        "subscription_separate": true,
+        "evidence_section": "구매 / 배송일 지정 / 구매하기"
+      },
+      "supply": "mains",
+      "storage": "direct_flow",
+      "drainage": "unknown",
+      "manual_verified": false,
+      "dimensions": {
+        "value": [
+          170,
+          420,
+          410
+        ],
+        "unit": "mm",
+        "sku": "WU923ACB",
+        "installation": "under_sink",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "공식 제품 크기 W×H×D; 돌출부 포함 범위는 별도 확인",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "faucet": {
+        "value": [
+          48,
+          264,
+          188
+        ],
+        "unit": "mm",
+        "sku": "WU923ACB",
+        "installation": "under_sink",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+        "page": null,
+        "section": "스펙 / 파우셋 Ø×H×D",
+        "datum": "상판 위 출수부 외형",
+        "status": "verified",
+        "checked_at": "2026-12-04"
+      },
+      "rotation": {
+        "value": 180,
+        "unit": "degree",
+        "sku": "WU923ACB",
+        "installation": "under_sink",
+        "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_25",
+        "page": null,
+        "section": "topic_25",
+        "datum": "maximum total rotation; left/right datum not specified",
+        "status": "verified",
+        "checked_at": "2026-12-04"
+      },
+      "power": {
+        "value": 2820,
+        "unit": "W",
+        "sku": "WU923ACB",
+        "installation": "under_sink",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "정격 입력; 전류에서 소비전력 추정하지 않음",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "finish": {
+        "name": "솔리드 베이지",
+        "hex_approx": "#e6e3df",
+        "colorimetry_verified": false
+      },
+      "external_components": {
+        "inventory_complete": false,
+        "items": [
+          {
+            "id": "outlet_support",
+            "name": "출수구 지지대",
+            "required": "installation_specific_confirmation",
+            "dimensions_mm": null,
+            "source": {
+              "value": "listed",
+              "unit": "enum",
+              "sku": "WU923ACB",
+              "installation": "under_sink",
+              "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_20",
+              "page": null,
+              "section": "topic_20",
+              "datum": "accessory item 3",
+              "status": "verified",
+              "checked_at": "2026-12-04"
+            },
+            "geometry_status": "unknown"
+          },
+          {
+            "id": "holder_screw",
+            "name": "홀더·나사",
+            "required": "installation_specific_confirmation",
+            "dimensions_mm": null,
+            "source": {
+              "value": "listed",
+              "unit": "enum",
+              "sku": "WU923ACB",
+              "installation": "under_sink",
+              "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_20",
+              "page": null,
+              "section": "topic_20",
+              "datum": "accessory item 5",
+              "status": "verified",
+              "checked_at": "2026-12-04"
+            },
+            "geometry_status": "unknown"
+          },
+          {
+            "id": "rubber_packing",
+            "name": "고무패킹",
+            "required": "installation_specific_confirmation",
+            "dimensions_mm": null,
+            "source": {
+              "value": "listed",
+              "unit": "enum",
+              "sku": "WU923ACB",
+              "installation": "under_sink",
+              "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_20",
+              "page": null,
+              "section": "topic_20",
+              "datum": "accessory item 6",
+              "status": "verified",
+              "checked_at": "2026-12-04"
+            },
+            "geometry_status": "unknown"
+          }
+        ],
+        "note": "외장 통을 추정 생성하지 않음; 브라켓/펌프의 정확 SKU 적용·외형 미확인"
+      },
+      "connections": [],
+      "clearances": {},
+      "support_footprint": null,
+      "service_envelope": null,
+      "motion": {
+        "node": "WaterHeadPivot",
+        "axis_web": [
+          0,
+          1,
+          0
+        ],
+        "official_pivot_mm": null,
+        "official_limits_deg": null,
+        "preview_only": true,
+        "preview_range_deg": [
+          0,
+          180
+        ],
+        "preview_zero": "illustrative front; not manufacturer datum",
+        "secondary_node": "WashHeadPivot",
+        "secondary_preview_range_deg": [
+          0,
+          180
+        ],
+        "secondary_evidence": {
+          "value": "manual left/right movement; do not exceed 180 degrees",
+          "unit": "text",
+          "sku": "WU923ACB",
+          "installation": "under_sink",
+          "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_25",
+          "page": null,
+          "section": "topic_25",
+          "datum": "washing outlet; pivot and dimensions estimated",
+          "status": "verified",
+          "checked_at": "2026-12-04"
+        }
+      },
+      "asset": {
+        "file": "water-purifiers/WU923ACB.glb",
+        "units": "m",
+        "up": "+Y",
+        "front": "+Z",
+        "origin": "faucet mounting center",
+        "lower_node": "LowerAssembly",
+        "source_pipeline": "Existing Fusion F3D amended -> STEP reopened -> named OBJ mm parts -> existing Blender m -> GLB Y-up",
+        "glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
+        "review_status": "source_modified_or_family_reused; appearance acceptance pending"
+      },
+      "unknowns": [
+        "배수 요구와 연결점",
+        "급수 경로 길이/수압",
+        "전원선 길이/플러그 공간",
+        "정비 여유",
+        "측후상부 이격",
+        "외장품 구성/치수",
+        "출수구 피벗/끝각/궤적",
+        "상판 재질별 타공 충돌",
+        "설명서 세부 설치도·연결 포트·옵션 치수 미확인"
+      ],
+      "appearance": {
+        "score": null,
+        "status": "partially_reviewed",
+        "reason": "세척수 출수부 비례·금속 노즐·상부 조작 인쇄 수정. 하부 외관, 후면 및 전체 방향별 채점 미완료."
+      },
+      "manual": {
+        "id": "MFL71729103",
+        "version": "06",
+        "support_url": "https://www.lge.co.kr/support/product-WU923ACB",
+        "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html",
+        "applicability": "WU923A** / WU823AS / WU523A** / WU524A**",
+        "sections_reviewed": [
+          "topic_19",
+          "topic_20",
+          "topic_25",
+          "topic_30",
+          "topic_31",
+          "topic_32"
+        ],
+        "review_complete": false
+      },
+      "installation_facts": {
+        "water_pressure_kpa": {
+          "value": [
+            147,
+            780
+          ],
+          "unit": "kPa",
+          "sku": "WU923ACB",
+          "installation": "under_sink",
+          "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_31",
+          "page": null,
+          "section": "topic_31",
+          "datum": "cold potable inlet pressure",
+          "status": "verified",
+          "checked_at": "2026-12-04"
+        },
+        "supply_type": {
+          "value": "cold_potable_mains",
+          "unit": "enum",
+          "sku": "WU923ACB",
+          "installation": "under_sink",
+          "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_31",
+          "page": null,
+          "section": "topic_31",
+          "datum": "supply connection; hot line prohibited",
+          "status": "verified",
+          "checked_at": "2026-12-04"
+        },
+        "ambient_c": {
+          "value": [
+            5,
+            35
+          ],
+          "unit": "C",
+          "sku": "WU923ACB",
+          "installation": "under_sink",
+          "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_30",
+          "page": null,
+          "section": "topic_30",
+          "datum": "ambient at installed product",
+          "status": "verified",
+          "checked_at": "2026-12-04"
+        },
+        "wall_gap_mm": {
+          "value": 10,
+          "unit": "mm",
+          "sku": "WU923ACB",
+          "installation": "under_sink",
+          "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_30",
+          "page": null,
+          "section": "topic_30",
+          "datum": "product surface to wall",
+          "status": "conflicting_datum",
+          "checked_at": "2026-12-04"
+        },
+        "relief_discharge": {
+          "value": "open_to_atmosphere_downward_frostfree",
+          "unit": "enum",
+          "sku": "WU923ACB",
+          "installation": "under_sink",
+          "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_31",
+          "page": null,
+          "section": "topic_31",
+          "datum": "hot-water safety-valve pipe; sink endpoint not specified",
+          "status": "verified",
+          "checked_at": "2026-12-04"
+        },
+        "side_rear_gap_mm": {
+          "value": 100,
+          "unit": "mm",
+          "sku": "WU923ACB",
+          "installation": "under_sink",
+          "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_30",
+          "page": null,
+          "section": "topic_30",
+          "datum": "side/rear surface to obstruction",
+          "status": "verified",
+          "checked_at": "2026-12-04"
+        },
+        "power_supply": {
+          "value": {
+            "volts": 220,
+            "dedicated": true,
+            "grounded": true
+          },
+          "unit": "electrical",
+          "sku": "WU923ACB",
+          "installation": "under_sink",
+          "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_32",
+          "page": null,
+          "section": "topic_32",
+          "datum": "outlet",
+          "status": "verified",
+          "checked_at": "2026-12-04"
+        },
+        "clearance_conflict": {
+          "value": [
+            "wall 10 mm",
+            "side/rear 100 mm"
+          ],
+          "unit": "text",
+          "sku": "WU923ACB",
+          "installation": "under_sink",
+          "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_30",
+          "page": null,
+          "section": "topic_30",
+          "datum": "wall direction unspecified; confirmation needed",
+          "status": "conflict",
+          "checked_at": "2026-12-04"
+        }
+      },
+      "internal_components": [
+        {
+          "id": "filters",
+          "external": false,
+          "note": "Manual accessory figure shows two replacement filters; not modeled as external tanks"
+        }
+      ],
+      "family": "dual",
+      "default_elevation_mm": 850,
+      "model_detail_status": "preview_only",
+      "visual_revision_v9": {
+        "changed_parts": [
+          "WashArm",
+          "WashCollar",
+          "WashNozzle",
+          "HeadNozzle"
+        ],
+        "geometry_detail_status": "photo_estimated",
+        "installation_dimensions_changed": false,
+        "control_texture": "embedded",
+        "score": null
+      },
+      "sink_bowl_mounting": {
+        "sink_hole": {
+          "value": 28,
+          "unit": "mm",
+          "applies_to_skus": [
+            "WU923ACB"
+          ],
+          "sku": "WU923ACB",
+          "installation": "under_sink / sink_bowl_mount",
+          "status": "verified",
+          "source_url": "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide",
+          "page": null,
+          "section": "빌트인 정수기 순서 2 / 싱크볼 환경",
+          "datum": "싱크볼 출수부 고정 구멍 지름; 전선 통과 구멍과 별개",
+          "checked_at": "2026-12-08",
+          "applicability": "Exact WU923ACB PDP links this installation guide; sink-bowl section is general built-in mounting guidance. WU923AS size example is not used to infer part dimensions.",
+          "manual_page_29_crosscheck": "pending: supplied PDF and official HTML could not be retrieved"
+        },
+        "ring_seating": {
+          "value": 52,
+          "unit": "mm",
+          "applies_to_skus": [
+            "WU923ACB"
+          ],
+          "sku": "WU923ACB",
+          "installation": "under_sink / sink_bowl_mount",
+          "status": "verified",
+          "source_url": "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide",
+          "page": null,
+          "section": "빌트인 정수기 순서 2 / 싱크볼 환경",
+          "datum": "구멍 중심 주위 상면 데코링이 연속 평탄하게 안착하는 원형 영역 지름",
+          "checked_at": "2026-12-08",
+          "applicability": "Exact WU923ACB PDP links this installation guide; sink-bowl section is general built-in mounting guidance. WU923AS size example is not used to infer part dimensions.",
+          "manual_page_29_crosscheck": "pending: supplied PDF and official HTML could not be retrieved"
+        },
+        "underside_fixing": {
+          "value": [
+            102,
+            70
+          ],
+          "unit": "mm",
+          "applies_to_skus": [
+            "WU923ACB"
+          ],
+          "sku": "WU923ACB",
+          "installation": "under_sink / sink_bowl_mount",
+          "status": "verified",
+          "source_url": "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide",
+          "page": null,
+          "section": "빌트인 정수기 순서 2 / 싱크볼 환경",
+          "datum": "싱크볼 하판 출수부 고정 위치의 유효 가로×세로; 배관·보강대 침범 제외",
+          "checked_at": "2026-12-08",
+          "applicability": "Exact WU923ACB PDP links this installation guide; sink-bowl section is general built-in mounting guidance. WU923AS size example is not used to infer part dimensions.",
+          "manual_page_29_crosscheck": "pending: supplied PDF and official HTML could not be retrieved"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "sku": "WS513SH",
+      "name": "LG 정수기 WS513SH",
+      "placement": "floor_standing",
+      "dual": false,
+      "geometry_group": "floor513",
+      "supply": "mains",
+      "storage": "cold_hot_internal_tanks",
+      "drainage": "unknown",
+      "manual_verified": false,
+      "faucet": null,
+      "rotation": {
+        "value": null,
+        "unit": "degree",
+        "sku": "WS513SH",
+        "installation": "floor_standing",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/ws513sh",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "총 회전량; 축과 영점 미확인",
+        "status": "unknown",
+        "checked_at": "2026-12-07"
+      },
+      "finish": {
+        "name": "에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "external_components": {
+        "inventory_complete": false,
+        "items": [],
+        "note": "내장 필터는 외장 통으로 만들지 않음; 필수 외장품 목록 확인 필요"
+      },
+      "connections": [],
+      "clearances": {},
+      "support_footprint": null,
+      "service_envelope": null,
+      "motion": {
+        "node": "WaterHeadPivot",
+        "axis_web": [
+          0,
+          1,
+          0
+        ],
+        "official_pivot_mm": null,
+        "official_limits_deg": null,
+        "preview_only": true,
+        "preview_range_deg": null
+      },
+      "asset": {
+        "file": "water-purifiers/WS513SH.glb",
+        "units": "m",
+        "up": "+Y",
+        "front": "+Z",
+        "origin": "floor base center",
+        "lower_node": null,
+        "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+        "native_cad_verified": true,
+        "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
+        "glb_sha256": "f5be6945f54840fc6dd8fe7c1ab1f618ed2fea60ecce95546ee190c37b3afedd",
+        "review_status": "source_modified_or_family_reused; appearance acceptance pending"
+      },
+      "unknowns": [
+        "정확 SKU 설치 설명서 대조 미완료",
+        "연결점·실제 호스 경로·허용 길이",
+        "배수 조건 및 전원 연결",
+        "정비·필터교환 공간",
+        "연결부와 부품 상세 치수"
+      ],
+      "appearance": {
+        "score": null,
+        "status": "unverified",
+        "reason": "공식 외관 대조 및 90점 초과 검수 미완료"
+      },
+      "sales": {
+        "channel": "consumer_purchase",
+        "status": "purchase_ui_and_delivery_dates_observed",
+        "checked_at": "2026-12-07",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/ws513sh",
+        "order_submitted": false,
+        "subscription_separate": true,
+        "evidence_section": "구매 / 배송일 지정 / 구매하기"
+      },
+      "dimensions": {
+        "value": [
+          360,
+          1257,
+          462
+        ],
+        "unit": "mm",
+        "sku": "WS513SH",
+        "installation": "floor_standing",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/ws513sh",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "공식 제품 크기 W×H×D; 돌출부 포함 범위는 별도 확인",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "power": {
+        "value": 350,
+        "unit": "W",
+        "sku": "WS513SH",
+        "installation": "floor_standing",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/ws513sh",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "정격 입력; 전류에서 소비전력 추정하지 않음",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "family": "floor513",
+      "default_elevation_mm": 0,
+      "storage_volumes": {
+        "value": {
+          "cold": 7.5,
+          "hot": 3.7
+        },
+        "unit": "L",
+        "sku": "WS513SH",
+        "installation": "floor_standing",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/ws513sh",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "내장 냉온수 탱크; 수동 원수통 아님",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "model_detail_status": "preview_only"
+    },
+    {
+      "schema_version": 1,
+      "sku": "WD522MH",
+      "name": "LG 정수기 WD522MH",
+      "placement": "countertop",
+      "dual": false,
+      "geometry_group": "slim522",
+      "supply": "mains",
+      "storage": "direct_flow",
+      "drainage": "unknown",
+      "manual_verified": false,
+      "faucet": null,
+      "rotation": {
+        "value": null,
+        "unit": "degree",
+        "sku": "WD522MH",
+        "installation": "countertop",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mh",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "총 회전량; 축과 영점 미확인",
+        "status": "unknown",
+        "checked_at": "2026-12-07"
+      },
+      "finish": {
+        "name": "에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "external_components": {
+        "inventory_complete": false,
+        "items": [],
+        "note": "내장 필터는 외장 통으로 만들지 않음; 필수 외장품 목록 확인 필요"
+      },
+      "connections": [],
+      "clearances": {},
+      "support_footprint": null,
+      "service_envelope": null,
+      "motion": {
+        "node": "WaterHeadPivot",
+        "axis_web": [
+          0,
+          1,
+          0
+        ],
+        "official_pivot_mm": null,
+        "official_limits_deg": null,
+        "preview_only": true,
+        "preview_range_deg": null
+      },
+      "asset": {
+        "file": "water-purifiers/WD522MH.glb",
+        "units": "m",
+        "up": "+Y",
+        "front": "+Z",
+        "origin": "countertop base center",
+        "lower_node": null,
+        "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+        "native_cad_verified": true,
+        "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
+        "glb_sha256": "9251cd95240fb10add4ea934859d1f3704a15378d98def046ea607fe6b948fc1",
+        "review_status": "source_modified_or_family_reused; appearance acceptance pending",
+        "geometry_source_sku": "WD522MC",
+        "geometry_reuse_scope": "WD522M exterior family only; exact rear fittings not confirmed",
+        "geometry_source_urls": [
+          "https://www.lge.co.kr/story/newsroom/236237",
+          "https://www.lge.co.kr/product/water-purifiers/wd522mh"
+        ]
+      },
+      "unknowns": [
+        "정확 SKU 설치 설명서 대조 미완료",
+        "연결점·실제 호스 경로·허용 길이",
+        "배수 조건 및 전원 연결",
+        "정비·필터교환 공간",
+        "연결부와 부품 상세 치수"
+      ],
+      "appearance": {
+        "score": null,
+        "status": "unverified",
+        "reason": "공식 외관 대조 및 90점 초과 검수 미완료"
+      },
+      "sales": {
+        "channel": "consumer_purchase",
+        "status": "purchase_ui_and_delivery_dates_observed",
+        "checked_at": "2026-12-07",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mh",
+        "order_submitted": false,
+        "subscription_separate": true,
+        "evidence_section": "구매 / 배송일 지정 / 구매하기"
+      },
+      "dimensions": {
+        "value": [
+          132,
+          363,
+          451
+        ],
+        "unit": "mm",
+        "sku": "WD522MH",
+        "installation": "countertop",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mh",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "공식 제품 크기 W×H×D; 돌출부 포함 범위는 별도 확인",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "power": {
+        "value": 2900,
+        "unit": "W",
+        "sku": "WD522MH",
+        "installation": "countertop",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mh",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "정격 입력; 전류에서 소비전력 추정하지 않음",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "family": "slim522",
+      "default_elevation_mm": 850,
+      "model_detail_status": "preview_only"
+    },
+    {
+      "schema_version": 1,
+      "sku": "WD522MN",
+      "name": "LG 정수기 WD522MN",
+      "placement": "countertop",
+      "dual": false,
+      "geometry_group": "slim522",
+      "supply": "mains",
+      "storage": "direct_flow",
+      "drainage": "unknown",
+      "manual_verified": false,
+      "faucet": null,
+      "rotation": {
+        "value": null,
+        "unit": "degree",
+        "sku": "WD522MN",
+        "installation": "countertop",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mn",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "총 회전량; 축과 영점 미확인",
+        "status": "unknown",
+        "checked_at": "2026-12-07"
+      },
+      "finish": {
+        "name": "카밍 클레이 브라운",
+        "hex_approx": "#8b7768",
+        "colorimetry_verified": false
+      },
+      "external_components": {
+        "inventory_complete": false,
+        "items": [],
+        "note": "내장 필터는 외장 통으로 만들지 않음; 필수 외장품 목록 확인 필요"
+      },
+      "connections": [],
+      "clearances": {},
+      "support_footprint": null,
+      "service_envelope": null,
+      "motion": {
+        "node": "WaterHeadPivot",
+        "axis_web": [
+          0,
+          1,
+          0
+        ],
+        "official_pivot_mm": null,
+        "official_limits_deg": null,
+        "preview_only": true,
+        "preview_range_deg": null
+      },
+      "asset": {
+        "file": "water-purifiers/WD522MN.glb",
+        "units": "m",
+        "up": "+Y",
+        "front": "+Z",
+        "origin": "countertop base center",
+        "lower_node": null,
+        "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+        "native_cad_verified": true,
+        "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
+        "glb_sha256": "ccdedba785af51d100a7b357c76a1db0d5e59b4a7948d2d217f270fbbe77e992",
+        "review_status": "source_modified_or_family_reused; appearance acceptance pending",
+        "geometry_source_sku": "WD522MC",
+        "geometry_reuse_scope": "WD522M exterior family only; exact rear fittings not confirmed",
+        "geometry_source_urls": [
+          "https://www.lge.co.kr/story/newsroom/236237",
+          "https://www.lge.co.kr/product/water-purifiers/wd522mn"
+        ]
+      },
+      "unknowns": [
+        "정확 SKU 설치 설명서 대조 미완료",
+        "연결점·실제 호스 경로·허용 길이",
+        "배수 조건 및 전원 연결",
+        "정비·필터교환 공간",
+        "연결부와 부품 상세 치수"
+      ],
+      "appearance": {
+        "score": null,
+        "status": "unverified",
+        "reason": "공식 외관 대조 및 90점 초과 검수 미완료"
+      },
+      "sales": {
+        "channel": "consumer_purchase",
+        "status": "purchase_ui_and_delivery_dates_observed",
+        "checked_at": "2026-12-07",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mn",
+        "order_submitted": false,
+        "subscription_separate": true,
+        "evidence_section": "구매 / 배송일 지정 / 구매하기"
+      },
+      "dimensions": {
+        "value": [
+          132,
+          363,
+          451
+        ],
+        "unit": "mm",
+        "sku": "WD522MN",
+        "installation": "countertop",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mn",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "공식 제품 크기 W×H×D; 돌출부 포함 범위는 별도 확인",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "power": {
+        "value": 2900,
+        "unit": "W",
+        "sku": "WD522MN",
+        "installation": "countertop",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mn",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "정격 입력; 전류에서 소비전력 추정하지 않음",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "family": "slim522",
+      "default_elevation_mm": 850,
+      "model_detail_status": "preview_only"
+    }
+  ]
+}

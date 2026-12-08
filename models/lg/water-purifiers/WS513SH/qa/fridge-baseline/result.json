@@ -1,0 +1,21 @@
+{
+  "sku": "WS513SH",
+  "pipeline": "existing Fusion -> STEP reopen -> per-part OBJ -> existing Blender -> GLB reimport",
+  "bounds_xyz_mm": [
+    360.00001430511475,
+    462.0000123977661,
+    1257.0000886917114
+  ],
+  "source_reopened": true,
+  "glb_reimported": true,
+  "nodes_preserved": true,
+  "appearance_pass": false,
+  "appearance_pending": [
+    "control printing",
+    "official multi-view photo comparison",
+    "rear details"
+  ],
+  "installation_full_verified": false,
+  "browser_verified": false,
+  "glb_sha256": "f5be6945f54840fc6dd8fe7c1ab1f618ed2fea60ecce95546ee190c37b3afedd"
+}

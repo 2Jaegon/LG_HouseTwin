@@ -1,0 +1,73 @@
+{
+  "sku": "WU923ACB",
+  "coordinate_system": {
+    "CAD": "mm Z-up -Y-front",
+    "BLEND": "m Z-up -Y-front",
+    "GLB": "m Y-up +Z-front",
+    "origin": "upper fixed base center; LowerAssembly independent",
+    "scale": 1
+  },
+  "node_names": [
+    "FixedBase",
+    "FixedColumn",
+    "FixedAssembly",
+    "LowerBody",
+    "LowerAssembly",
+    "WashArm",
+    "WashCollar",
+    "WashNozzle",
+    "WashHeadPivot",
+    "HeadArm",
+    "HeadNozzle",
+    "WaterHeadPivot"
+  ],
+  "controls": {
+    "node": "WaterHeadPivot",
+    "axis_web": [
+      0,
+      1,
+      0
+    ],
+    "official_pivot_mm": null,
+    "official_limits_deg": null,
+    "preview_only": true,
+    "preview_range_deg": [
+      0,
+      180
+    ],
+    "preview_zero": "illustrative front; not manufacturer datum",
+    "secondary_node": "WashHeadPivot",
+    "secondary_preview_range_deg": [
+      0,
+      180
+    ],
+    "secondary_evidence": {
+      "value": "manual left/right movement; do not exceed 180 degrees",
+      "unit": "text",
+      "sku": "WU923ACB",
+      "installation": "under_sink",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_25",
+      "page": null,
+      "section": "topic_25",
+      "datum": "washing outlet; pivot and dimensions estimated",
+      "status": "verified",
+      "checked_at": "2026-12-04"
+    }
+  },
+  "binding": "per placement clone; never use global scene.getObjectByName for selected instance",
+  "hidden_lower_remains_in_installation_checks": true,
+  "official_rotation": {
+    "value": 180,
+    "unit": "degree",
+    "sku": "WU923ACB",
+    "installation": "under_sink",
+    "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_25",
+    "page": null,
+    "section": "topic_25",
+    "datum": "maximum total rotation; left/right datum not specified",
+    "status": "verified",
+    "checked_at": "2026-12-04"
+  },
+  "physical_motion_path_verified": false,
+  "glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b"
+}

@@ -57,7 +57,9 @@
     "lower_node": null,
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
-    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified"
+    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
+    "glb_sha256": "f5be6945f54840fc6dd8fe7c1ab1f618ed2fea60ecce95546ee190c37b3afedd",
+    "review_status": "source_modified_or_family_reused; appearance acceptance pending"
   },
   "unknowns": [
     "정확 SKU 설치 설명서 대조 미완료",

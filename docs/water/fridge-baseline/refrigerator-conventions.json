@@ -1,0 +1,19 @@
+{
+  "reference": "models/lg/refrigerators/G646GBB341.AKOR/metadata/parts-motion.json",
+  "index_reference": "models/lg/refrigerators/G646GBB341.AKOR/integration/housetwin-index-entry.json",
+  "reused": [
+    "mm CAD",
+    "m BLEND/GLB",
+    "Z-up to Y-up",
+    "front -Y to +Z",
+    "per-clone controls",
+    "SKU-only index merge"
+  ],
+  "not_copied": [
+    "door hinge path",
+    "refrigerator clearances",
+    "drawer rules"
+  ],
+  "web_reference": "https://lg-housetwin.pages.dev/#/new",
+  "production_modified": false
+}

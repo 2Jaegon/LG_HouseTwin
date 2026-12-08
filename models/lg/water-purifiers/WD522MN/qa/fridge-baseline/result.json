@@ -1,0 +1,22 @@
+{
+  "sku": "WD522MN",
+  "geometry_source": "WD522MC v8 refined native",
+  "appearance_pass": false,
+  "color_calibrated": false,
+  "per_sku_finish": {
+    "name": "카밍 클레이 브라운",
+    "hex_approx": "#8b7768",
+    "colorimetry_verified": false
+  },
+  "source_reopened": true,
+  "glb_reimported": true,
+  "bounds_xyz_mm": [
+    131.99999928474426,
+    451.200008392334,
+    363.0000054836273
+  ],
+  "installation_rules_inherited": false,
+  "physical_movement_path_verified": false,
+  "browser_verified": false,
+  "glb_sha256": "ccdedba785af51d100a7b357c76a1db0d5e59b4a7948d2d217f270fbbe77e992"
+}

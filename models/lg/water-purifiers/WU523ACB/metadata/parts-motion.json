@@ -1,0 +1,52 @@
+{
+  "sku": "WU523ACB",
+  "coordinate_system": {
+    "CAD": "mm Z-up -Y-front",
+    "BLEND": "m Z-up -Y-front",
+    "GLB": "m Y-up +Z-front",
+    "origin": "upper fixed base center; LowerAssembly independent",
+    "scale": 1
+  },
+  "node_names": [
+    "FixedBase",
+    "FixedColumn",
+    "FixedAssembly",
+    "LowerBody",
+    "LowerAssembly",
+    "HeadArm",
+    "HeadNozzle",
+    "WaterHeadPivot"
+  ],
+  "controls": {
+    "node": "WaterHeadPivot",
+    "axis_web": [
+      0,
+      1,
+      0
+    ],
+    "official_pivot_mm": null,
+    "official_limits_deg": null,
+    "preview_only": true,
+    "preview_range_deg": [
+      0,
+      180
+    ],
+    "preview_zero": "illustrative front; not manufacturer datum"
+  },
+  "binding": "per placement clone; never use global scene.getObjectByName for selected instance",
+  "hidden_lower_remains_in_installation_checks": true,
+  "official_rotation": {
+    "value": 180,
+    "unit": "degree",
+    "sku": "WU523ACB",
+    "installation": "under_sink",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wu523acb",
+    "page": null,
+    "section": "180˚ 스윙 출수구",
+    "datum": "전체 회전 범위; 좌우 끝각과 기준 방향 미확인",
+    "status": "verified",
+    "checked_at": "2026-12-04"
+  },
+  "physical_motion_path_verified": false,
+  "glb_sha256": "70f1ab472d0fa288f97375de1e4e23b029fb88b61ca7cb883788760d28979332"
+}

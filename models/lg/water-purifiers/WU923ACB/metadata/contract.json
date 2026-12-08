@@ -186,7 +186,9 @@
     "front": "+Z",
     "origin": "faucet mounting center",
     "lower_node": "LowerAssembly",
-    "source_pipeline": "Existing Fusion F3D amended -> STEP reopened -> named OBJ mm parts -> existing Blender m -> GLB Y-up"
+    "source_pipeline": "Existing Fusion F3D amended -> STEP reopened -> named OBJ mm parts -> existing Blender m -> GLB Y-up",
+    "glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
+    "review_status": "source_modified_or_family_reused; appearance acceptance pending"
   },
   "unknowns": [
     "배수 요구와 연결점",

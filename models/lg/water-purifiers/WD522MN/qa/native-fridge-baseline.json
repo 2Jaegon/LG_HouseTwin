@@ -1,0 +1,30 @@
+{
+  "sku": "WD522MN",
+  "geometry_source": "WD522MC",
+  "roundtrip": [
+    {
+      "format": "f3d",
+      "bodies": 34,
+      "size_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "format": "step",
+      "bodies": 34,
+      "size_xyz_mm": [
+        132.04000000000002,
+        451.23,
+        363.03999999999996
+      ]
+    }
+  ],
+  "source_urls": [
+    "https://www.lge.co.kr/story/newsroom/236237",
+    "https://www.lge.co.kr/product/water-purifiers/wd522mn"
+  ],
+  "scope": "WD522M external appearance family; rear fittings and physical movement path unverified",
+  "installation_rules_inherited": false
+}

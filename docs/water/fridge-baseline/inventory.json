@@ -1,0 +1,346 @@
+{
+  "total": 30,
+  "counts": {
+    "countertop": 20,
+    "under_sink": 8,
+    "floor_standing": 2
+  },
+  "changed": [
+    "WU923ACB",
+    "WS513SH",
+    "WD522MH",
+    "WD522MN"
+  ],
+  "products": [
+    {
+      "sku": "WD323ACB",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "ba0b4ab2057adcd3eee5e0f59a4bcf142cca74332e775d48de6135de5b4f4644",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD323AWB",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "427569910494dee582da6eded3fbc847796bc29475f695627c32926d579efb01",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD325AHB",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "2ac7b32ee099f9c05d6a059c5c5a9c31574f7dedf86f3c172692b4a99698a2fe",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD325AS",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "5de6701517422894926f039642ac9b517619b6380575129699fbc036016381f0",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD520ACB",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "9c74150b77d780cb5c1e27a1e5410e83324908a7f9557aa0b2073a95238b8eaa",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD520AWB",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "be3a5615f5171d2348b124d1050ac1f99aff54e06fb557c9387de3aa6d65a6c6",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD520MC",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "d30616a37454f2b30f8645ab415c2a7af649de271f680d3883e6aa0a4d647e53",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD520MH",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "b480196170e6529409f7e049f40e2cb5d5e53d085f98d394dca208243dbe73e0",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD520VCT",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "c70db5872693b94e287edb19a8821bca447b0d614ba9ab81784413f3ab333546",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD520VHT",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "52712180b5c2487fa930b7e9eb810f3e715d90e7e8cb736d1efacddff7a776f1",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD522MC",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "ebed62dc8b5ee34bf8c27f5f49b08fef2dfd2bdb156ca96acc291a26bc2262ac",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD522MH",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "수정/재출력",
+      "glb_sha256": "9251cd95240fb10add4ea934859d1f3704a15378d98def046ea607fe6b948fc1",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD522MN",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "수정/재출력",
+      "glb_sha256": "ccdedba785af51d100a7b357c76a1db0d5e59b4a7948d2d217f270fbbe77e992",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD523VCT",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "94f4cb3059012aa1db26141ebabf13900ec8b769708e621f0d898c31d7d3d882",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD523VHT",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "827ab6219e0f93a3882eb0b5c6ab1d5e065a802f77c84b96f894a7c0edd56b1a",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD525ACB",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "41d25fa3378a228f20e8d462787ac1e06875dda5bf811852c06a541e07dbfa42",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD525AGB",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "08d71ba7fb3619844f707f263948005992676149c47eb591d6ac462abf78c0b0",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD525AHB",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "32cd92d1846d14b13a365a0990b0584502969c9059673396dffa782512f721e5",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD525AS",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "c619c5ad7355e4d9297fbfda0fbd9d800be410ec2b087a51970d5a4859df7f10",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WD723RH",
+      "placement": "countertop",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "462e164b4d23affef8983eee4bd994ab989c59706e8175329844270343e2743e",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WS511SH",
+      "placement": "floor_standing",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "36a17e5e3fe830284367bb2b3e0137d11975c885ef04d84fdd51d067b7e65f0c",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WS513SH",
+      "placement": "floor_standing",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "수정/재출력",
+      "glb_sha256": "f5be6945f54840fc6dd8fe7c1ab1f618ed2fea60ecce95546ee190c37b3afedd",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WU523ACB",
+      "placement": "under_sink",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "70f1ab472d0fa288f97375de1e4e23b029fb88b61ca7cb883788760d28979332",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WU523AWB",
+      "placement": "under_sink",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "76cd95b3c3580556ca45ff8c529ed2b73c682cef04283829d47acfe6e245af59",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WU823AS",
+      "placement": "under_sink",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "1f8664b631f399b6638706c60aff81a2f01a6057125b15013e9f2493db459327",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WU923ABB",
+      "placement": "under_sink",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "ea5e4566f24af4d3f337271c0772ee280920a2ad5e01e08c40267de1e9eba04f",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WU923ACB",
+      "placement": "under_sink",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "수정/재출력",
+      "glb_sha256": "6e41420b9a37f345e59e92cde2ba44b2e67f5545f4a5a307a6711336ea4c349b",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WU923ANB",
+      "placement": "under_sink",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "accffaa21c2a0cdadab09b784baf08d9218d2d3530d5377b294299d2bec0ff6f",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WU923AS",
+      "placement": "under_sink",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "a16e7690a4012de21c637e9000320534f8a037786d745e587aa194094f33c6b8",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    },
+    {
+      "sku": "WU923AWB",
+      "placement": "under_sink",
+      "native_files_present": true,
+      "glb_present": true,
+      "action": "기존 원본 유지; 외관 검수 대기",
+      "glb_sha256": "9eb06eef4f4461ae601a388f6731f6c11020517cf0bee6427da8a328f2e74367",
+      "appearance_pass": false,
+      "installation_full_verified": false,
+      "editor_pass": false
+    }
+  ]
+}

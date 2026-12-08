@@ -1,0 +1,56 @@
+{
+  "sku": "WD520MH",
+  "coordinate_system": {
+    "CAD": "mm Z-up -Y-front",
+    "BLEND": "m Z-up -Y-front",
+    "GLB": "m Y-up +Z-front",
+    "origin": "selected countertop base center",
+    "scale": 1
+  },
+  "node_names": [
+    "DesktopOutletPivot",
+    "Body",
+    "CompactOutletHead",
+    "DripTray",
+    "TopLCD",
+    "TrayGrid",
+    "WaterNozzle",
+    "FixedAssembly",
+    "WaterHeadPivot"
+  ],
+  "controls": {
+    "node": "WaterHeadPivot",
+    "axis_web": [
+      0,
+      1,
+      0
+    ],
+    "official_pivot_mm": null,
+    "official_limits_deg": null,
+    "preview_only": true,
+    "preview_range_deg": null,
+    "vertical_movement": {
+      "supported": false,
+      "enabled": false,
+      "travel_mm": null,
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520mh",
+      "section": "제품 상세 스펙 / 상하 무빙"
+    }
+  },
+  "binding": "per placement clone; never use global scene.getObjectByName for selected instance",
+  "hidden_lower_remains_in_installation_checks": true,
+  "official_rotation": {
+    "value": null,
+    "unit": "degree",
+    "sku": "WD520MH",
+    "installation": "countertop",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520mh",
+    "page": null,
+    "section": "제품 상세 스펙",
+    "datum": "총 회전량; 축과 영점 미확인",
+    "status": "unknown",
+    "checked_at": "2026-12-07"
+  },
+  "physical_motion_path_verified": false,
+  "glb_sha256": "b480196170e6529409f7e049f40e2cb5d5e53d085f98d394dca208243dbe73e0"
+}

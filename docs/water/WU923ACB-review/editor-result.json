@@ -24,7 +24,7 @@
     "control": 10013,
     "water": 10013
   },
-  "conclusion": "브라우저에서는 4194만 접속됨. 실행 셸의 10013을 전체 브라우저 장애로 일반화할 수 없음. 정상 세탁기 URL/서버 식별 필요.",
+  "conclusion": "배포 냉장고 편집기 진입 성공. 정수기 로컬 4195 connect 실패와 분리. 배포에는 정수기 패치를 올리지 않음.",
   "not_executed": [
     "WU923ACB catalog",
     "placement",
@@ -33,5 +33,13 @@
     "verdict card",
     "save/reload"
   ],
-  "security_settings_changed": false
+  "security_settings_changed": false,
+  "user_clarification": "2026-12-08: 세탁기 미등록. 비교 기준은 배포 사이트의 냉장고.",
+  "supplied_control": {
+    "url": "https://lg-housetwin.pages.dev/#/new",
+    "sample_editor_opened": true,
+    "catalog_count_observed": 261,
+    "screenshot": "supplied-editor.jpg",
+    "WU923ACB_reviewed_glb_loaded": false
+  }
 }

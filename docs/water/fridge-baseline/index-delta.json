@@ -1,0 +1,308 @@
+{
+  "models": {
+    "WU923ACB": {
+      "file": "water-purifiers/WU923ACB.glb",
+      "catalog": "catalog/water-purifiers/WU923ACB.json",
+      "size_m": [
+        0.048,
+        0.264,
+        0.188
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "faucet mounting center",
+      "geometry_group": "dual",
+      "finish": {
+        "name": "솔리드 베이지",
+        "hex_approx": "#e6e3df",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": [
+            0,
+            180
+          ],
+          "enabled": true
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": true
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "FixedBase",
+        "FixedColumn",
+        "FixedAssembly",
+        "LowerBody",
+        "LowerAssembly",
+        "WashArm",
+        "WashCollar",
+        "WashNozzle",
+        "WashHeadPivot",
+        "HeadArm",
+        "HeadNozzle",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Existing Fusion F3D amended -> STEP reopened -> named OBJ mm parts -> existing Blender m -> GLB Y-up"
+    },
+    "WS513SH": {
+      "file": "water-purifiers/WS513SH.glb",
+      "catalog": "catalog/water-purifiers/WS513SH.json",
+      "size_m": [
+        0.36,
+        1.257,
+        0.462
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "floor base center",
+      "geometry_group": "floor513",
+      "finish": {
+        "name": "에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DesktopOutletPivot",
+        "DispensingRecess",
+        "FloorCabinet",
+        "Lever",
+        "Lever:1",
+        "Outlet",
+        "Outlet:1",
+        "RearRiser",
+        "StatusIndicator",
+        "StatusIndicator:1",
+        "StatusIndicator:2",
+        "Tray",
+        "UpperControls",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD522MH": {
+      "file": "water-purifiers/WD522MH.glb",
+      "catalog": "catalog/water-purifiers/WD522MH.json",
+      "size_m": [
+        0.132,
+        0.363,
+        0.451
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "slim522",
+      "finish": {
+        "name": "에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DeskNozzle",
+        "DeskNozzleStem",
+        "DesktopOutletPivot",
+        "DeskBlackPanel",
+        "DeskBody",
+        "DeskCanopy",
+        "DeskControlIcon_0",
+        "DeskControlIcon_1",
+        "DeskControlIcon_2",
+        "DeskControlIcon_3",
+        "DeskControlIcon_4",
+        "DeskControlSeam",
+        "DeskDispenseIcon",
+        "DeskDisplay",
+        "DeskFlute_0",
+        "DeskFlute_1",
+        "DeskFlute_2",
+        "DeskFlute_3",
+        "DeskFlute_4",
+        "DeskFlute_5",
+        "DeskFlute_6",
+        "DeskFlute_7",
+        "DeskFlute_8",
+        "DeskFlute_9",
+        "DeskFlute_10",
+        "DeskFlute_11",
+        "DeskFlute_12",
+        "DeskFlute_13",
+        "DeskFlute_14",
+        "DeskFlute_15",
+        "DeskFlute_16",
+        "DeskFlute_17",
+        "DeskFlute_18",
+        "DeskFlute_19",
+        "DeskFlute_20",
+        "DeskFlute_21",
+        "DeskFlute_22",
+        "DeskFlute_23",
+        "DeskFlute_24",
+        "DeskFlute_25",
+        "DeskFlute_26",
+        "DripTray",
+        "DripTrayInset",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD522MN": {
+      "file": "water-purifiers/WD522MN.glb",
+      "catalog": "catalog/water-purifiers/WD522MN.json",
+      "size_m": [
+        0.132,
+        0.363,
+        0.451
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "slim522",
+      "finish": {
+        "name": "카밍 클레이 브라운",
+        "hex_approx": "#8b7768",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DeskNozzle",
+        "DeskNozzleStem",
+        "DesktopOutletPivot",
+        "DeskBlackPanel",
+        "DeskBody",
+        "DeskCanopy",
+        "DeskControlIcon_0",
+        "DeskControlIcon_1",
+        "DeskControlIcon_2",
+        "DeskControlIcon_3",
+        "DeskControlIcon_4",
+        "DeskControlSeam",
+        "DeskDispenseIcon",
+        "DeskDisplay",
+        "DeskFlute_0",
+        "DeskFlute_1",
+        "DeskFlute_2",
+        "DeskFlute_3",
+        "DeskFlute_4",
+        "DeskFlute_5",
+        "DeskFlute_6",
+        "DeskFlute_7",
+        "DeskFlute_8",
+        "DeskFlute_9",
+        "DeskFlute_10",
+        "DeskFlute_11",
+        "DeskFlute_12",
+        "DeskFlute_13",
+        "DeskFlute_14",
+        "DeskFlute_15",
+        "DeskFlute_16",
+        "DeskFlute_17",
+        "DeskFlute_18",
+        "DeskFlute_19",
+        "DeskFlute_20",
+        "DeskFlute_21",
+        "DeskFlute_22",
+        "DeskFlute_23",
+        "DeskFlute_24",
+        "DeskFlute_25",
+        "DeskFlute_26",
+        "DripTray",
+        "DripTrayInset",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    }
+  }
+}

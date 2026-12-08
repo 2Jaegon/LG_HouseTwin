@@ -1,0 +1,50 @@
+{
+  "sku": "WD525AGB",
+  "coordinate_system": {
+    "CAD": "mm Z-up -Y-front",
+    "BLEND": "m Z-up -Y-front",
+    "GLB": "m Y-up +Z-front",
+    "origin": "selected countertop base center",
+    "scale": 1
+  },
+  "node_names": [
+    "ControlDisplay",
+    "Nozzle",
+    "OutletArm",
+    "DesktopOutletPivot",
+    "DripTray",
+    "RoundedBody",
+    "TopPanel",
+    "TrayGrid",
+    "FixedAssembly",
+    "WaterHeadPivot"
+  ],
+  "controls": {
+    "node": "WaterHeadPivot",
+    "axis_web": [
+      0,
+      1,
+      0
+    ],
+    "official_pivot_mm": null,
+    "official_limits_deg": null,
+    "preview_only": true,
+    "preview_range_deg": null
+  },
+  "binding": "per placement clone; never use global scene.getObjectByName for selected instance",
+  "hidden_lower_remains_in_installation_checks": true,
+  "official_rotation": {
+    "value": null,
+    "unit": "degree",
+    "sku": "WD525AGB",
+    "installation": "countertop",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd525agb",
+    "page": null,
+    "section": "제품 상세 스펙",
+    "datum": "총 회전량; 축과 영점 미확인",
+    "status": "unknown",
+    "checked_at": "2026-12-07"
+  },
+  "physical_motion_path_verified": false,
+  "glb_sha256": "08d71ba7fb3619844f707f263948005992676149c47eb591d6ac462abf78c0b0"
+}

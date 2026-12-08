@@ -1,0 +1,22 @@
+{
+  "sku": "WD522MH",
+  "geometry_source": "WD522MC v8 refined native",
+  "appearance_pass": false,
+  "color_calibrated": false,
+  "per_sku_finish": {
+    "name": "에센스 화이트",
+    "hex_approx": "#efeee7",
+    "colorimetry_verified": false
+  },
+  "source_reopened": true,
+  "glb_reimported": true,
+  "bounds_xyz_mm": [
+    131.99999928474426,
+    451.200008392334,
+    363.0000054836273
+  ],
+  "installation_rules_inherited": false,
+  "physical_movement_path_verified": false,
+  "browser_verified": false,
+  "glb_sha256": "9251cd95240fb10add4ea934859d1f3704a15378d98def046ea607fe6b948fc1"
+}

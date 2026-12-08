@@ -57,7 +57,15 @@
     "lower_node": null,
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
-    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified"
+    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
+    "glb_sha256": "9251cd95240fb10add4ea934859d1f3704a15378d98def046ea607fe6b948fc1",
+    "review_status": "source_modified_or_family_reused; appearance acceptance pending",
+    "geometry_source_sku": "WD522MC",
+    "geometry_reuse_scope": "WD522M exterior family only; exact rear fittings not confirmed",
+    "geometry_source_urls": [
+      "https://www.lge.co.kr/story/newsroom/236237",
+      "https://www.lge.co.kr/product/water-purifiers/wd522mh"
+    ]
   },
   "unknowns": [
     "정확 SKU 설치 설명서 대조 미완료",
