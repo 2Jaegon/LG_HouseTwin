@@ -1,4 +1,10 @@
-"""영역을 고르기 전의 모델 비교는 설치 판정·주방 영역 선택이 아니다."""
+"""영역을 고르기 전의 모델 비교는 설치 판정·주방 영역 선택이 아니다.
+
+TDD 근거: 부모의 가전 사전 선택 요청에서 도출했다.
+동일 파일 -q -n0 실제 실행: RED 12 failed/5 passed(3e0c506),
+최소 구현 GREEN 17 passed(33e7bad). 새 단계의 미정 상태·실제 모델·무저장,
+모순/엄격 입력과 기존 선택 영역 계약을 API로 확인한다.
+"""
 import copy
 
 import pytest
@@ -92,7 +98,7 @@ def test_before_area_does_not_filter_by_unselected_real_wall_width(home):
     initial = recommend(client, pid, before_area=True)
     assert initial.status_code == 200, initial.text
     narrow = room.model_copy(deep=True)
-    narrow.walls[0].end = [0.15, 0]
+    narrow.walls[0].end = (0.15, 0)
     narrow.walls[0].scanned.length_m = 0.15
     svc._save_room(pid, narrow)
     after = recommend(client, pid, before_area=True)
@@ -157,4 +163,17 @@ def test_default_recommendations_keep_existing_selected_zone_contract(home):
     explicit = recommend(client, pid, zone_id=first)
     assert explicit.status_code == 200, explicit.text
     assert explicit.json()["planning_context"]["kitchen"]["area_m2"] == 6
+
+
+def test_default_wall_recommendations_keep_explicit_wall_and_range_validation(home):
+    client, svc, pid, room = home
+    assert recommend(client, pid, scope="wall").status_code == 422
+    for span in ([500, 100], [0, 8001]):
+        assert recommend(client, pid, scope="wall", wall_id="w1", wall_range_mm=span).status_code == 422
+    response = recommend(client, pid, scope="wall", wall_id="w1", wall_range_mm=[0, 8000])
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["recommendations"]
+    assert result["planning_context"]["kitchen"]["area_m2"] is None
+    assert "source" not in result["planning_context"]["kitchen"]
 
