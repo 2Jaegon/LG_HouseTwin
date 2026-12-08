@@ -3,7 +3,7 @@ import pytest
 
 from core.models import Opening, Room, ScannedDims, Wall
 from worker.tidy import NoRoom
-from worker.wall_edit import edit_openings, edit_walls, log_edit, replay
+from worker.wall_edit import edit_openings, edit_walls, log_edit, log_hang, replay
 
 
 def wall(wid, a, b, t=0.2, h=2.4):
@@ -157,3 +157,28 @@ def test_replay_moves_the_log_to_where_the_drawing_now_sits():
     log = {"removed": [], "added": [[[1, 0], [1, 3]]]}
     after, _, [wid] = replay(house(), log, lambda p: (p[0] + 0.5, p[1]))
     assert after.wall(wid).start == (1.5, 0.0) and after.wall(wid).end == (1.5, 3.0)
+
+
+# ── 문 여는 쪽 ──
+def test_hang_log_keeps_the_last_choice_per_door():
+    log = log_hang(None, ((1, 0), (1.9, 0)), "start", "left")
+    log = log_hang(log, ((1, 0), (1.9, 0)), "end", "right")
+    assert log["hangs"] == [[[1, 0], [1.9, 0], "b", "right"]]  # 경첩이 벽 end 쪽 = 적어 둔 둘째 끝
+
+
+def test_replay_turns_the_door_the_way_the_customer_set_it():
+    room = house(openings=[door("d1", "w1", 1.0)])  # w1: (0,0)→(4,0), 문 x 1.0 ~ 1.9
+    log = log_hang(None, ((1, 0), (1.9, 0)), "end", "right")
+    after, _, _ = replay(room, log, lambda p: p)
+    d = after.openings[0]
+    assert (d.hinge, d.swing) == ("end", "right")
+
+
+def test_replay_keeps_the_hang_when_the_rebuilt_wall_runs_the_other_way():
+    flipped = house()
+    flipped.walls[0] = wall("w1", (4, 0), (0, 0))  # 같은 벽을 거꾸로 다시 만듦
+    room = flipped.model_copy(update={"openings": [door("d1", "w1", 2.1)]})  # x 1.9 ~ 1.0
+    log = log_hang(None, ((1, 0), (1.9, 0)), "end", "right")  # 처음엔 (0,0)→(4,0) 벽에서 x 1.9 쪽 경첩, 오른쪽
+    after, _, _ = replay(room, log, lambda p: p)
+    d = after.openings[0]
+    assert (d.hinge, d.swing) == ("start", "left")

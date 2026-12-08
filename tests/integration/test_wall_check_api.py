@@ -247,3 +247,85 @@ def test_edits_survive_fitting_the_drawing_to_the_scan_again(client):
     # 도면을 빼면 고친 것도 같이 없어지고 스캔 그대로
     client.delete(f"/api/projects/{pid}/floorplan")
     assert _check(client, pid)["needed"] is False
+
+
+def _hang(client, pid, oid, hinge, swing):
+    return client.put(f"/api/projects/{pid}/openings/{oid}/hang", json={"hinge": hinge, "swing": swing})
+
+
+def test_a_door_can_be_turned_to_open_the_other_way(client):
+    pid = _plan_home(client)["project_id"]
+    oid = _put_door(client, pid)
+    version = client.get(f"/api/projects/{pid}/version").json()["version"]
+    r = _hang(client, pid, oid, "end", "right")
+    assert r.status_code == 200, r.text
+    door = next(o for o in _room(client, pid)["openings"] if o["opening_id"] == oid)
+    assert (door["hinge"], door["swing"]) == ("end", "right")
+    assert client.get(f"/api/projects/{pid}/version").json()["version"] > version
+
+
+@pytest.mark.parametrize("body", [{"hinge": "middle", "swing": "left"}, {"hinge": "start", "swing": "up"},
+                                  {"hinge": "start"}, {"hinge": "start", "swing": "left", "extra": 1}])
+def test_bad_hangs_are_refused(client, body):
+    pid = _plan_home(client)["project_id"]
+    oid = _put_door(client, pid)
+    assert client.put(f"/api/projects/{pid}/openings/{oid}/hang", json=body).status_code == 422
+    assert _hang(client, pid, "nope", "start", "left").status_code == 404
+
+
+def test_only_doors_that_swing_can_be_turned(client):
+    pid = _plan_home(client)["project_id"]
+    r = client.put(f"/api/projects/{pid}/walls", json={"openings": [{"wall_id": "w1", "type": "window", "offset_m": 0.5, "width_m": 1.2}]})
+    win = r.json()["openings_added"][0]
+    assert _hang(client, pid, win, "start", "left").status_code == 422
+
+
+def _hung(room, o):
+    """문이 실제로 어떻게 달렸나: (경첩 자리, 열리는 쪽 단위 벡터), 집 좌표"""
+    w = next(w for w in room["walls"] if w["wall_id"] == o["wall_id"])
+    (x0, y0), (x1, y1) = w["start"], w["end"]
+    L = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+    dx, dy = (x1 - x0) / L, (y1 - y0) / L
+    t = o["offset_m"] + (o["width_m"] if o["hinge"] == "end" else 0)
+    side = 1 if o["swing"] == "left" else -1
+    return (x0 + dx * t, y0 + dy * t), (-dy * side, dx * side)
+
+
+def test_the_turned_door_stays_turned_after_fitting_the_drawing_again(client):
+    with open(SAMPLE, "rb") as f:
+        pid = client.post("/api/projects", files={"file": ("room.usdz", f)}).json()["project_id"]
+    _reader(client, _whole_plan())
+    fp = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]
+    oid = _put_door(client, pid, _inner(_room(client, pid))["wall_id"])
+    assert _hang(client, pid, oid, "end", "right").status_code == 200
+    before = _room(client, pid)
+    (h0, n0) = _hung(before, next(o for o in before["openings"] if o["opening_id"] == oid))
+    place = {k: fp["place"][k] for k in ("rot_deg", "scale", "tx", "ty")}
+    assert client.put(f"/api/projects/{pid}/floorplan/place", json=place).status_code == 200
+    after = _room(client, pid)
+    hung = [o for o in after["openings"] if o["type"] == "door" and o.get("hinge")]
+    assert len(hung) == 1, "다시 맞춘 뒤 여는 쪽을 정한 문이 하나여야 한다"
+    h1, n1 = _hung(after, hung[0])
+    assert h1 == pytest.approx(h0, abs=0.05) and n1 == pytest.approx(n0, abs=0.01)
+
+
+def test_a_door_from_the_drawing_stays_turned_after_fitting_again(client):
+    """넣은 문 없이 도면·스캔에 있던 문만 뒤집어도 (wall_edits에 hangs만 있어도) 다시 맞출 때 그대로"""
+    with open(SAMPLE, "rb") as f:
+        pid = client.post("/api/projects", files={"file": ("room.usdz", f)}).json()["project_id"]
+    _reader(client, _whole_plan())
+    fp = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]
+    before = _room(client, pid)
+    door = next(o for o in before["openings"] if o["type"] == "door" and o.get("operation", "swing") == "swing")
+    h0, n0 = _hung(before, {**door, "hinge": door.get("hinge") or "start", "swing": door.get("swing") or "left"})
+    turned = {"hinge": "end" if door.get("hinge") != "end" else "start", "swing": "right" if door.get("swing") != "right" else "left"}
+    assert _hang(client, pid, door["opening_id"], **turned).status_code == 200
+    log = client.get(f"/api/projects/{pid}").json()["floorplan"]["wall_edits"]
+    assert set(log) == {"hangs"}
+    h0, n0 = _hung(_room(client, pid), {**door, **turned})
+    place = {k: fp["place"][k] for k in ("rot_deg", "scale", "tx", "ty")}
+    assert client.put(f"/api/projects/{pid}/floorplan/place", json=place).status_code == 200
+    after = _room(client, pid)
+    hits = [o for o in after["openings"] if o["type"] == "door" and o.get("hinge")
+            and _hung(after, o)[0] == pytest.approx(h0, abs=0.05)]
+    assert hits and _hung(after, hits[0])[1] == pytest.approx(n0, abs=0.01)

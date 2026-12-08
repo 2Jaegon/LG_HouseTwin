@@ -16,7 +16,7 @@ import { APP_CATS } from "./planflow.js";
 import { gapNotes } from "./gapnote.js";
 import { energyBadge } from "./energy.js";
 import { materialLabel } from "./surface.js";
-import { buildWorld } from "./walk.js";
+import { buildWorld, flipHang, hangOf } from "./walk.js";
 import { tourStops, findPath, lookYaw, nearestStop, nearFree } from "./stops.js";
 import { planView, placedSvg } from "./plan.js";
 import { diningHintSvg } from "./dininghint3d.js";
@@ -1701,6 +1701,11 @@ export async function customer(pid) {
       await put(`/api/projects/${pid}/openings/${step.id}/size`, step.body);
       return op && { kind: "opSize", id: step.id, body: { width_m: op.width_m, height_m: op.height_m } };
     }
+    if (step.kind === "opHang") {
+      const op = room.openings.find((q) => q.opening_id === step.id), had = op && hangOf(room, op);
+      await put(`/api/projects/${pid}/openings/${step.id}/hang`, step.body);
+      return had && { kind: "opHang", id: step.id, body: had };
+    }
     if (step.kind === "furnClear") { // 모두 치우기 되돌리기: 치운 그대로(번호·색·그룹) 다시 놓는다
       const ok = await post(`/api/projects/${pid}/furniture/restore`, { token: step.token }).then(() => true, () => false);
       return ok ? { kind: "furnReclear" } : null;
@@ -2555,11 +2560,21 @@ export async function customer(pid) {
     remember({ kind: "opSize", id: op.opening_id, body: before });
     await refresh(true);
   });
+  // 여닫이문 여는 쪽 뒤집기: 지금 그려진 모양(정하지 않았으면 집 가운데 쪽으로 열린 모양)에서 안팎이나 경첩 끝만 바꾼다
+  const turnDoor = guard(async (op, what) => {
+    const before = hangOf(room, op);
+    if (!before) return;
+    await put(`/api/projects/${pid}/openings/${op.opening_id}/hang`, flipHang(before, what));
+    remember({ kind: "opHang", id: op.opening_id, body: before });
+    await refresh(true);
+  });
   const opBar = (op) => {
     const cur = { w: Math.round(op.width_m * 1000), h: Math.round(op.height_m * 1000) }, names = { w: "폭", h: "높이" };
+    const swings = op.type === "door" && op.operation !== "sliding";
     actBar.classList.add("sizing");
     actBar.innerHTML = `<div class="sz-row"><span class="act-tag">${op.type === "window" ? "창" : "문"}</span>${["w", "h"].map((k) => `<label class="sz-f">${names[k]}<input type="number" inputmode="numeric" data-dim="${k}" min="${OP_MIN[k]}" max="${OP_MAX[k]}" step="10" value="${cur[k]}" aria-label="${names[k]} (mm)"></label>`).join("")}
-        <span class="sz-unit">mm</span><button class="primary small" id="szDone">완료</button></div>`;
+        <span class="sz-unit">mm</span><button class="primary small" id="szDone">완료</button></div>${swings ? `<div class="sz-presets"><button class="chip" data-flip="swing">안팎 바꾸기</button>${op.hinge === "both" ? "" : `<button class="chip" data-flip="hinge">경첩 바꾸기</button>`}</div>` : ""}`;
+    actBar.querySelectorAll("[data-flip]").forEach((b) => (b.onclick = () => turnDoor(op, b.dataset.flip)));
     actBar.querySelectorAll("[data-dim]").forEach((inp) => {
       inp.onchange = () => {
         const k = inp.dataset.dim, n = Math.round(+inp.value);
