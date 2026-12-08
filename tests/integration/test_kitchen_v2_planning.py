@@ -34,6 +34,15 @@ def test_optional_house_area_survives_legacy_profile_save_and_can_be_cleared(kit
         assert c.put(url, json={"area_m2": bad}).status_code == 422
 
 
+def test_optional_area_clear_does_not_change_legacy_owned_null_semantics(kitchen):
+    c,svc,pid,zid=kitchen
+    svc.put_home_profile(pid,{"owned":[{"category":"refrigerator"}]})
+    assert len(svc.get_home(pid)["owned"])==1
+    result=c.put(f"/api/projects/{pid}/home/profile",json={"owned":None,"area_m2":None})
+    assert result.status_code==200,result.text
+    assert len(result.json()["owned"])==1
+
+
 def test_recommendations_use_selected_zone_and_household_without_saving(kitchen):
     c, svc, pid, zid = kitchen
     c.put(f"/api/projects/{pid}/home/profile", json={"people": "4인 이상", "area_m2": 84})
@@ -75,7 +84,7 @@ def test_search_options_survive_candidate_validation_without_replacing_actual_sh
              "display_tall":"prefer","hood_style":"hidden","island_functions":["storage"],"island_seating":0}
     spec=main.CandSpecIn.model_validate({"layout":"island","walls":[{"wall_id":"w1","roles":["sink"]}],
         "island_shape":"waterfall","island_variant":"generous","island_size_mm":[3600,1200],"planning_options":options})
-    assert spec.model_dump()["planning_options"]==options
+    assert spec.model_dump(exclude_none=True)["planning_options"]==options
     assert spec.island_shape=="waterfall"
 
 
