@@ -197,7 +197,7 @@ const j = async (p) => (await fetch(BASE + p)).json();
 
   // 도면·실측 (선택 입력)
   await page.click('.side-tabs [data-tab="extra"]');
-  await page.fill('#walls tr:first-child input[name="length_m"]', room.walls[0].scanned.length_m.toFixed(3));
+  await page.fill('#walls tr:first-child input[name="length_m"]', String(Math.round(room.walls[0].scanned.length_m * 1000))); // 표는 mm
   await page.click("#walls tr:first-child [data-save]");
   await wait(1500);
   const room2 = await j(`/api/projects/${pid}/room`);
