@@ -209,3 +209,23 @@ def test_peninsula_actual_top_connects_to_the_wall_kitchen_without_changing_body
     assert wall and pen
     distance=min(_seg_dist(p,b[i],b[(i+1)%len(b)]) for a in pen for b in wall for p in a for i in range(len(b)))
     assert distance<1e-6, distance
+
+
+def test_real_l_shape_fits_concave_zone_even_when_its_bounding_rectangle_does_not(island_env):
+    from core.kitchen_area import foot,polygon_inside,near_or_in
+    polygon=[[1.49,0],[6.51,0],[6.51,3.43],[4.18,3.43],[4.18,4.57],[1.49,4.57]]
+    result=build(island_env,"l_return",size=(3000,1800),area=[polygon])
+    assert result is not None
+    for p in island_env[2]["scene_state"]["placements"]:
+        assert polygon_inside(foot(p),polygon)
+    xs,zs=zip(*result["outline_m"])
+    assert not all(near_or_in(p,polygon,0) for p in ((min(xs),min(zs)),(max(xs),min(zs)),(max(xs),max(zs)),(min(xs),max(zs))))
+
+
+def test_real_internal_wall_cannot_be_ignored_by_the_island_walkway(island_env):
+    service,room,project,wall_plan=island_env
+    raw=room.model_dump(mode="json")
+    raw["walls"].append({"wall_id":"partition","start":[0,3],"end":[8,3],"thickness_m":.1,
+                          "scanned":{"length_m":8,"height_m":2.4}})
+    env=(service,Room.model_validate(raw),project,wall_plan)
+    assert build(env,"rectangle",size=(2400,1000)) is None
