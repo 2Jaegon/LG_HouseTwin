@@ -52,3 +52,18 @@ test('late scene load success and failure after disposal do not mutate or announ
   const {env,jobs,announced}=loadEnv();env.api.load('room.glb');env.alive=false;
   jobs[0].done({scene:new THREE.Group()});jobs[0].fail();assert.equal(env.scene.children.length,0);assert.equal(announced.length,0);
 });
+function visibilityEnv(){
+  const env=placementsEnv();env.model=new THREE.Group();env.sceneVisibility={objects:new Set(),walls:new Set(),openings:new Set()};env.sceneVisibilityKey='';env.hiddenVisibility=new WeakMap();
+  env.isSceneNodeHidden=constant('isSceneNodeHidden',env);env.syncRoomVisibility=constant('syncRoomVisibility',env);return env;
+}
+test('hidden scan furniture and its late fitted mesh disappear without waiting for scene.glb',()=>{
+  const env=visibilityEnv(),box=new THREE.Mesh();box.name='scanned';box.userData.kind='object';env.model.add(box);
+  const set=method('setSceneVisibility',env);set({hidden_objects:['scanned']});assert.equal(box.visible,false);assert.equal(env.renderer.shadowMap.needsUpdate,true);
+  const fitted=new THREE.Group();fitted.userData.objectId='scanned';fitted.add(new THREE.Mesh());env.model.add(fitted);env.syncRoomVisibility();assert.equal(fitted.visible,false);
+  env.renderer.shadowMap.needsUpdate=false;set({hidden_objects:['scanned']});assert.equal(env.renderer.shadowMap.needsUpdate,false);
+  set({hidden_objects:[]});assert.equal(box.visible,true);assert.equal(fitted.visible,true);
+});
+test('removing a wall rebuilds its shadow shell and hides its attached baseboard',()=>{
+  const env=visibilityEnv(),wall=new THREE.Mesh(),baseboard=new THREE.Mesh();wall.name='w';wall.userData={kind:'wall',baseboard};env.model.add(wall,baseboard);let rebuilt=0;env.openWalls=()=>rebuilt++;
+  method('setSceneVisibility',env)({hidden_walls:['w']});assert.equal(wall.visible,false);assert.equal(baseboard.visible,false);assert.equal(rebuilt,1);
+});
