@@ -6,7 +6,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { finishTexture, tileMeters, BUMP, ROUGH } from "./finishes.js";
 import { partsOf, partColours, lookOf } from "./furncolors.js";
 import { rowXs } from "./repeat.js";
-import { ceilingHeight, doorHang, isSliding, SLIDE_LAP_M } from "./walk.js";
+import { ceilingHeight, doorHang, isSliding, SLIDE_LAP_M, SLIDE_TRACK_M } from "./walk.js";
 
 const FURN_DIR = "models/furniture/";
 const PLANK_M = 2.4;          // 바닥 무늬 한 장이 덮는 길이 (m)
@@ -679,7 +679,7 @@ function fittedOpening(o, t, roomMid, house, doors) {
     let k = !both ? 1 : box.min.x < 0 ? Math.min(1, -box.min.x / full) : 0.5;
     if (sliding) { // 가운데에서 겹치게 조금 넓히고, 두 장을 앞뒤 레일로 나눈다
       k = Math.min(1, k + SLIDE_LAP_M / 2 / full);
-      pivot.position.z += ((i === 1 ? -1 : 1) * (box.max.z - box.min.z)) / 2;
+      pivot.position.z += (i === 1 ? -1 : 1) * SLIDE_TRACK_M;
     }
     meshes.forEach((m) => { m.scale.x = k; m.position.set(-box.min.x * k, 0, -box.max.z); pivot.add(m); });
     let hold = pivot;
