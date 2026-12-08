@@ -28,7 +28,7 @@ import { openPlanFit, resultSentence } from "./planfit.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
-import { openMeasureView } from "./measureview.js";
+import { DIM_EDGE_PX, dimChainSvg, openMeasureView } from "./measureview.js";
 import { openWallCheck } from "./wallcheck.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
@@ -675,6 +675,7 @@ export async function customer(pid) {
   if (VIEWS.includes(saved.view) && saved.view !== "3d") setView(saved.view, restoredCam);
   const svg = document.getElementById("plan");
   let mode = "move", draft = [], dragging = null, version = -1, zoneSel = null, project, room, zones, pv;
+  let dims = null; // 도면 치수 대조 (GET floorplan/compare), 평면도 치수줄
   let homeInfo = null, onbShown = false, tourLater = null; // 우리 집 정보 (온보딩·보유 가전·설비 핀)
   // 만드는 중 화면(.mk) 밑에서 먼저 그려 두는 동안에도 안내창은 열지 않는다
   const popupOpen = () => !!document.querySelector(".mk, .pf, .onb");
@@ -3470,8 +3471,9 @@ export async function customer(pid) {
     syncOutlines();
     if (!project || !room) return; // 집을 다 받기 전에 3D를 누른 경우
     pv = planView(svg, room, { zones, placements: project.scene_state.placements, hidden: project.scene_state.hidden_objects, hiddenOpenings: project.scene_state.hidden_openings,
-      selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands() });
+      selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands() });
     drawDraft();
+    pv.layer.insertAdjacentHTML("beforeend", dimChainSvg(pv, room, dims, viewTurnDeg(project, room))); // 도면처럼 네 변 밖 치수줄 (도면으로 만든 집)
     pv.layer.insertAdjacentHTML("beforeend", `<g id="stopDots"></g><defs><radialGradient id="camFade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#a50034" stop-opacity=".5"/><stop offset=".55" stop-color="#a50034" stop-opacity=".2"/><stop offset="1" stop-color="#a50034" stop-opacity="0"/></radialGradient></defs><polygon class="cam-mark" id="camMark" points="0,0 0,0 0,0" style="fill:url(#camFade);stroke:none"/><circle class="cam-dot" id="camDot" r="${pv.sw(5)}"/>`);
     drawStopDots();
     if (!drag3d) viewer.setPlacements(project.scene_state.placements, selPl);
@@ -4077,11 +4079,12 @@ export async function customer(pid) {
     const v = (await api(`/api/projects/${pid}/version`)).version;
     if (!force && v === version) return;
     const got = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`),
-      api(`/api/projects/${pid}/rooms`).catch(() => ({ rooms: [], sides: {} })), api(`/api/projects/${pid}/home`).catch(() => null)]);
+      api(`/api/projects/${pid}/rooms`).catch(() => ({ rooms: [], sides: {} })), api(`/api/projects/${pid}/home`).catch(() => null),
+      api(`/api/projects/${pid}/floorplan/compare`).catch(() => null)]);
     if (seen !== editSeq) return; // 저장이 끝나면 다시 읽는다
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
-    [project, room, zones, ROOMS, homeInfo] = got;
+    [project, room, zones, ROOMS, homeInfo, dims] = got;
     viewer.setTurn(viewTurnDeg(project, room)); // 스캔 + 도면 집: 3D 첫 시점도 올린 도면 방향으로
     viewer.setHomeMarks(homeMarks(homeInfo));
     // 창은 한 번에 하나만 (지예 고객 점검, 2026-12-04): 도면 맞추기 → 우리 집 질문 → 둘러보기 안내 차례로

@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 
 TOL_MM = 30        # 이 안이면 OK
-MATCH_MM = 400     # 눈금에서 이보다 먼 벽은 그 눈금의 벽이 아니다
+MATCH_MM = 250     # 눈금에서 이보다 먼 벽은 그 눈금의 벽이 아니다 (계단·엘리베이터처럼 집에 없는 선을 다른 벽에 짝짓지 않게)
 CONFLICT_MM = (10, 300)  # 마주 보는 두 치수줄이 같은 벽을 이만큼 다르게 적었으면 알린다
 SAME_MM = 5        # 이 안의 벽 가운데선은 같은 줄
 STRAIGHT = math.tan(math.radians(2))

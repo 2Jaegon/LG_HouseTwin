@@ -968,6 +968,12 @@ button.busy:disabled { opacity: 1; cursor: progress; }
 .plan .mv-ext { stroke-dasharray: 0.08 0.06; }
 .plan .mv-dot { fill: #fff; stroke: var(--lg); pointer-events: none; }
 .plan text.mv-len { fill: var(--lg-deep); font-weight: 700; stroke: #fff; paint-order: stroke; pointer-events: none; }
+/* 평면도 치수줄: 원래 도면처럼 네 변 밖에. 도면 숫자와 다른 구간만 붉게 */
+.plan .dim-line { stroke: #4a4a4a; pointer-events: none; }
+.plan .dim-ext { stroke: #9a9a9a; stroke-dasharray: 0.06 0.05; pointer-events: none; }
+.plan text.dim-len { fill: #333; stroke: #fff; paint-order: stroke; pointer-events: none; }
+.plan text.dim-len.warn { fill: var(--lg); font-weight: 700; }
+.studio:not([data-view="plan"]):not([data-view="split"]) .plan-pane .dim-chain { display: none; } /* 작은 평면도에서는 숨긴다 */
 @media (max-width: 760px) {
   .mv-head { flex-wrap: wrap; gap: 6px; }
   .mv-tabs { order: 3; flex-basis: 100%; }

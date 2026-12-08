@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 
 globalThis.document = { getElementById: () => null };
 globalThis.window = globalThis;
-const { compareHtml, spanMarks, endText, tapeHint, savedText } = await import("../../apps/web/js/measureview.js");
+const { compareHtml, spanMarks, endText, tapeHint, savedText, dimChainSvg } = await import("../../apps/web/js/measureview.js");
 
 const wall = (id, s, e) => ({ wall_id: id, start: s, end: e, thickness_m: 0.1 });
 const room = { walls: [wall("l", [0, 0], [0, 9]), wall("entry", [14.52, 1], [14.52, 7]), wall("top", [0, 0], [19.86, 0]), wall("r", [19.86, 0], [19.86, 9])] };
@@ -91,4 +91,22 @@ test("줄이 방 여럿을 지나면 문이 난 방으로 짧게 부른다 (방 
   assert.match(text(compareHtml(out, { ...names, ...many }, house)), /현관 옆 세로줄 자리: 거실 왼쪽 바깥벽에서/);
   const shut = text(compareHtml(out, { ...names, ...many }, { ...house, openings: [] }));
   assert.match(shut, /발코니 1·침실 1 옆 세로줄 자리/, "문이 없으면 긴 벽부터 두 방까지만");
+});
+
+test("평면도 치수줄: 도면처럼 구간마다 집 치수를 적고, 도면과 다르면 도면 숫자를 같이 붉게 적는다", () => {
+  const pv = { sw: (px) => px * 0.01 };
+  const svg = dimChainSvg(pv, room, result, 0);
+  const labels = [...svg.matchAll(/<text[^>]*class="([^"]*)"[^>]*>([^<]*)<\/text>/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(labels.map((l) => l[1]), ["3,550", "3,620 (도면 3,800)"]); // 벽이 없는 구간은 그을 자리가 없어 빠진다
+  assert.ok(!labels[0][0].includes("warn") && labels[1][0].includes("warn"));
+  assert.match(svg, /class="dim-chain"/);
+  assert.equal(dimChainSvg(pv, room, { available: false, rows: [] }, 0), "");
+});
+
+test("평면도 치수줄은 줄마다 바깥으로 한 칸씩 물러나 겹치지 않는다 (나눈 줄 안쪽, 전체 줄 바깥)", () => {
+  const pv = { sw: (px) => px * 0.01 };
+  const two = { ...result, rows: [row({}), row({ row: 1, total: true, drawing_mm: 19860, built_mm: 19860, to_wall: "r" })] };
+  const ys = [...dimChainSvg(pv, room, two, 0).matchAll(/<line class="dim-line dim-main"[^>]*y1="([-\d.]+)"/g)].map((m) => +m[1]);
+  assert.equal(ys.length, 2);
+  assert.ok(ys[1] < ys[0], "전체 줄이 더 위(바깥)");
 });
