@@ -35,6 +35,22 @@ test('미선택 설계 진입은 별도 picker나 자동 SKU 추가를 실행하
   assert.equal(await open({rows:{base:[{app:{sku:'F'}}]}}),false);assert.equal(chosen,0);assert.equal(entered,0);
 });
 
+test('기존 서버 인원·공간 추천을 LG 선택 카드에 표시해도 모델·수량은 자동 변경하지 않는다',()=>{
+  const state={skus:[],saving:false,editing:false},recommendation={sku:'F',reasons:['3인 가구 용량 비교']};
+  const html=entry.inlineApplianceCardHtml(products.F,state,{recommendations:[recommendation],planning_context:{household:{people_count:3,confirmed_count:true}}});
+  assert.match(html,/인원수 기반 추천/);assert.match(html,/3인 가구 용량 비교/);assert.deepEqual(state.skus,[]);
+  const unknown=entry.inlineApplianceCardHtml(products.F,state,{recommendations:[recommendation],planning_context:{household:{confirmed_count:false}}});assert.match(unknown,/공간 기준 추천/);assert.doesNotMatch(unknown,/인원수 기반 추천/);
+});
+
+test('빈 선택 저장·수량 경계·재시도·이탈 후 응답은 모델을 주입하거나 잠금을 풀지 않는다',async()=>{
+  let fail=true;const writes=[];const model=entry.createInlineApplianceSelection({initial:{skus:['F'],confirmed:true},productOf:s=>products[s],save:async skus=>{writes.push(skus);if(fail)throw Error('실패');return {skus,confirmed:!!skus.length};}});
+  for(const n of [-1,13,NaN])assert.equal(model.setQuantity('F',n),false);
+  model.setQuantity('F',2);await tick();model.sync({skus:['F'],confirmed:true});assert.deepEqual(model.state().skus,['F','F']);assert.equal(model.state().ready,false);
+  fail=false;await model.retry();assert.equal(model.state().ready,true);
+  model.setQuantity('F',0);await tick();assert.deepEqual(writes.at(-1),[]);assert.equal(model.state().ready,false);
+  const pending=wait();let saved=0;const other=entry.createInlineApplianceSelection({initial:{skus:[],confirmed:false},productOf:s=>products[s],save:()=>pending.promise,onSaved:()=>saved++});other.setQuantity('F',1);other.dispose();pending.resolve({skus:['F'],confirmed:true});await tick();assert.equal(saved,0);
+});
+
 const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8').replace(/\r\n/g,'\n');
 function actualLoad(scope){const begin=source.indexOf('const load = async (force) => {'),end=source.indexOf('\n  };\n  setHint();',begin);assert.ok(begin>=0&&end>begin);return vm.runInNewContext('('+source.slice(begin+'const load = '.length,end+4).trim().replace(/;$/,'')+')',scope);}
 for(const key of ['drag','drag3d','runEd','lightRealState','laundryRealState'])test(`조회 대기 중 ${key} 시작 뒤 도착한 실제 load 응답이 미리보기를 덮지 않는다`,async()=>{
