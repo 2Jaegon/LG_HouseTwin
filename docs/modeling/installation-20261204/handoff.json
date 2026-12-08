@@ -11,10 +11,13 @@
   "viewer": "tools/modeling/installation/index.html",
   "runtime_sha256": {
     "layout-engine.mjs": "985e99c707e746e08c66175c4204872fc582db37e02740d1495951c6d94c0e2d",
-    "rig-adapter.mjs": "af307990cf5d82e6c87a18fc255726916966adfb55a726f13c50eca3b77fce82",
-    "viewer.mjs": "8bc9dbe11a067fbc4dbab0f4db3631184f4b3564df70ccbe86badb3a5b3b3ddd",
+    "rig-adapter.mjs": "37d2da41b7dd7e27d232df6bfb82537d2587311b05b819a435be55fe720bbc58",
+    "self-collision.mjs": "43fdbf426a5a7bfcc90ba518bb3f7f038345286ae3b8cdceb7a270cab13c13b8",
+    "viewer.mjs": "1e35c8b515d328fd432663d4bc76f58bf866ad9265acc89f658c2aecf3097927",
     "index.html": "cc8cc11ae6f2d5db6cb8fd4f2f10243c1b02b2bb3802574efe215265f120b8f8",
     "verify.mjs": "0c8291d02bc9762be29d02ba22bc77e880b5850788325c88e243c6cb98d2dfb2",
+    "verify_self_collision.mjs": "0dd20a8028c81882f78b14303d68f8de7633000ff70a5a62ffeba8ba2955d97f",
+    "audit_self_collision.mjs": "07d9daf4f6ff367bf0ab8c6ee089f5dbb0b19dafa72d45d6fd2346ff30ff51b0",
     "site-assessment.mjs": "d3dc1b4777a531b9408aa820d4e467736a683a74b48b37f33384a01b6cde9241",
     "site-ui.mjs": "d9b0e14b2f7b0fbd26ba23c20954d3c020290e2e2c90bb673b9069538de8d078",
     "verify_site.mjs": "8e7541dc47ae08d6237344688deeb0aedf942869a1cf37f01e6e3cf3ae046f85"

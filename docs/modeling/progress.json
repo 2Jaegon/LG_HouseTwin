@@ -1722,7 +1722,7 @@
     "zip_manifest": "docs/modeling/installation-20261204/aggregate-package.json"
   },
   "motion_self_collision": {
-    "status": "WIP runtime guard and Node audit complete; live r160 and ZIP pending",
+    "status": "runtime_guard_complete_real_kinematics_unverified",
     "model_count": 47,
     "raw_affected_models": 20,
     "guarded_affected_models": 0,

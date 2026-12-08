@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-08",
   "model_count": 47,
   "type_counts": {
     "freestanding": 25,
@@ -8,10 +8,10 @@
     "unknown": 0
   },
   "combined_47": {
-    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-installation-47-20261204\\LG-fridges-and-kimchi-47-installation-v2-20261204.zip",
-    "bytes": 1003528487,
-    "sha256": "7d8fa4432d2977500428258fb36557909d53afb4cd0430ed0e713cd66ea7b2b0",
-    "entries": 4464,
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-motion-guard-20261208\\LG-fridges-and-kimchi-47-motion-guard-20261208.zip",
+    "bytes": 1003795185,
+    "sha256": "6a2a14410af52ed08a503df7a7dcff45da59c29ddc7781a931d51317066b661e",
+    "entries": 4569,
     "crc_test": true
   },
   "baseline_package_preserved": {
@@ -23,13 +23,15 @@
   },
   "all_previous_source_and_GLB_payloads_preserved": true,
   "preserved_binary_entries": 329,
-  "overlay_files": 430,
+  "overlay_files": 535,
   "actual_r160_models_passed": 47,
   "implementation_WIP": [],
+  "motion_guard": "drawer-contact-20261208-v1",
+  "real_full_drawer_extraction_and_hinge_kinematics": "needs_verification",
   "physical_installation": "needs_verification",
   "production_deployed": false,
   "zip_local_only": true,
-  "implementation_commit": "7d716f119637aebc98498b86175740586236485c",
+  "implementation_commit": "489e312d0f1bc2db2bca69cde7a25947f20f3d5a",
   "excluded": [
     "unselected Z403 WIP",
     "handoff input ZIPs",

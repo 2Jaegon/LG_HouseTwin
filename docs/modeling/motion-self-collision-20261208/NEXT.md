@@ -1,6 +1,6 @@
 # 문·서랍 자체 간섭 보완 — 2026-12-08
 
-WIP runtime guard and Node audit complete; live r160 and ZIP pending
+runtime_guard_complete_real_kinematics_unverified
 
 G646MEE021의 실제 모형에서 문-서랍 표면 교차를 재현했고47종 중20종에서 같은 유형을 검출했다. 공통 제어 경유 시 서랍의 선형 인출 전체 구간을 렌더된 삼각형으로 검사해 최초 접촉 전 제한한다. 문 각도를 바꾸기 전에 서랍부터 닫는다.
 
