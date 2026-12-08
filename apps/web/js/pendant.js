@@ -20,7 +20,7 @@ export function placementBody(model,fields,dryRun=true){
 
 const CSS=`.lighting-panel{display:grid;gap:10px;padding:10px 0}.lighting-panel label{display:grid;gap:4px;font-size:13px}.lighting-panel input,.lighting-panel select{max-width:100%;min-height:34px}.lighting-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lighting-actions{display:flex;flex-wrap:wrap;gap:6px}.lighting-note{font-size:12px;color:#6b6060;line-height:1.5}.lighting-issue{padding:6px;background:#fff0d1;font-size:12px}.lighting-issue.no{background:#fbe3e1}.lighting-library .dgrid{max-height:none}`;
 export function mountLighting(host,ctx){
-  let catalog={models:[]},ceiling=null,active=null,selected=null,fields={},draft=null,busy=false,error=null,disposed=false,generation=0;
+  let catalog={models:[]},ceiling=null,active=null,selected=null,fields={},draft=null,busy=false,error=null,disposed=false,generation=0,contextGeneration=0;
   const memory={};
   const request=(path,method,body)=>ctx.api(path,{method,body:body===undefined?undefined:JSON.stringify(body)});
   const url=`/api/projects/${encodeURIComponent(ctx.pid)}`;
@@ -96,9 +96,10 @@ export function mountLighting(host,ctx){
     if(busy)host.querySelectorAll('button,input,select').forEach(el=>{el.disabled=true;});
     restorePanelState(host,panel);
   }
-  const ready=Promise.all([ctx.api('/api/ceiling-lights/models'),ctx.api(`${url}/ceiling`)]).then(([data,info])=>{if(disposed)return;catalog=data;ceiling=info;ctx.onModels?.(data.models);render();}).catch(e=>{if(!disposed){error=e.message;render();}});
+  const refreshContext=async()=>{const mine=++contextGeneration;try{const info=await ctx.api(`${url}/ceiling`);if(disposed||mine!==contextGeneration)return;ceiling=info;render();return info;}catch(e){if(!disposed&&mine===contextGeneration){error=e.message;render();}}};
+  const ready=ctx.api('/api/ceiling-lights/models').then(async data=>{if(disposed)return;catalog=data;ctx.onModels?.(data.models);render();await refreshContext();}).catch(e=>{if(!disposed){error=e.message;render();}});
   render();
-  return {ready,renderLibrary:render,
+  return {ready,renderLibrary:render,refreshContext,
     select(id){if(disposed||draft?.light?.light_id===id)return;invalidate();selected=id;const L=lights().find(l=>l.light_id===id);active=L?.model || null;seed(L);ctx.disarm?.();ctx.onSelect?.(id);render();},
     dispose(){if(disposed)return;disposed=true;invalidate();ctx.disarm?.();host.innerHTML='';},
   };

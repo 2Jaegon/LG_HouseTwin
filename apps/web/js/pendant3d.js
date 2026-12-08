@@ -61,7 +61,7 @@ export function createLightLayer(scene,{loadModel,wake=()=>{},onError=()=>{}}={}
       if(mine===generation){mark();wake();}
     },
     select(id){selected=id;mark();wake();},
-    pick(raycaster){for(const hit of raycaster.intersectObject(group,true)){let node=hit.object;while(node&&!node.userData?.lightId)node=node.parent;if(node?.userData?.lightId)return node.userData.lightId;}return null;},
+    pick(raycaster){for(const hit of raycaster.intersectObject(group,true)){let visible=true;for(let p=hit.object;p;p=p.parent)if(!p.visible){visible=false;break;}if(!visible)continue;let node=hit.object;while(node&&!node.userData?.lightId)node=node.parent;if(node?.userData?.lightId)return node.userData.lightId;}return null;},
     info(id){
       group.updateMatrixWorld(true);
       const one=key=>{const item=items.get(key);if(!item)return null;const bounds=new THREE.Box3().setFromObject(item.root);
