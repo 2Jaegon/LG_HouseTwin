@@ -93,3 +93,32 @@ def test_finite_and_strict_validation_is_enforced_beyond_api():
     from core.service import Invalid
     with pytest.raises(Invalid):s.set_ceiling('p',{'base_mm':float('nan')})
     with pytest.raises(Invalid):s.place_light('p',{'model':'dome1','center_xz':[3,2],'exec':'bad'})
+
+
+def test_partial_measured_wall_height_is_preferred_to_its_higher_scan():
+    s=service();wall=s.room.walls[0]
+    s.room=s.room.model_copy(update={'walls':[wall.model_copy(update={'measured':__import__('core.models',fromlist=['MeasuredDims']).MeasuredDims(height_m=2.3)}),wall.model_copy(update={'wall_id':'w2'})]})
+    c=s.ceiling_info('p')['base']
+    assert c['mm']==2300 and c['confirmed'] is False and c['src']=='mixed'
+
+
+def test_existing_selected_kitchen_ceiling_only_applies_to_its_own_polygon():
+    s=service();s.p['scene_state'].update(kitchen={'ceiling_mm':2400},kitchen_assembly={'zone_id':'z','zone_polygon_m':[[2,1],[4,1],[4,3],[2,3]],'runs':[]})
+    inside=s.place_light('p',{'model':'dome1','center_xz':[3,2],'bottom_mm':1700})
+    outside=s.place_light('p',{'model':'dome1','center_xz':[1,2],'bottom_mm':1700})
+    assert inside['light']['lamps'][0]['anchor_y_mm']==2400
+    assert outside['light']['lamps'][0]['anchor_y_mm']==2600
+
+
+def test_explicit_table_follow_moves_as_a_unit_and_keeps_old_position_if_blocked():
+    s=service();prepare(s)
+    table={'placement_id':'table','sku':'decor:table','center_xz':[2,2],'size_m':[1.8,.8,.9],'base_m':0,'yaw_rad':1.5707963267948966}
+    s.p['scene_state']['placements']=[table]
+    r=s.place_light('p',{'model':'dome1','table_id':'table','follow':True,'dry_run':False})
+    table=s.p['scene_state']['placements'][0];table['center_xz']=[3,2]
+    s._sync_lights(s.p);light=s.p['scene_state']['ceiling_lights'][0]
+    assert light['center_xz']==[3,2]
+    table['center_xz']=[4,2]
+    s.p['scene_state']['placements'].append({'placement_id':'block','sku':'decor:storage','center_xz':[4,2],'size_m':[.8,2.5,.8],'base_m':0,'yaw_rad':0})
+    s._sync_lights(s.p)
+    assert light['center_xz']==[3,2] and light['state']=='blocked'

@@ -180,3 +180,38 @@ def test_under_cabinet_led_stretches_profile_only_and_must_fit_real_underside():
 @pytest.mark.parametrize('value', [float('nan'),float('inf'),True])
 def test_invalid_numeric_inputs_are_blocked(value):
     assert check(center_xz=[value,2])['can_place'] is False
+
+
+def test_small_opening_inside_canopy_is_not_missed_by_boundary_samples():
+    c=copy.deepcopy(CEILING)
+    c['zones']=[{'id':'tiny','kind':'opening','height_mm':None,'polygon_m':[[3.015,2.015],[3.025,2.015],[3.025,2.025],[3.015,2.025]]}]
+    result=check(ceiling=c)
+    assert not result['can_place'] and result['state']=='blocked'
+
+
+def test_floor_lamp_cannot_enclose_an_entire_short_wall_segment():
+    r=check('floor1',env=environment(walls=[([2.95,2],[3.05,2],.1)]))
+    assert not r['can_place'] and 'hits_wall' in codes(r)
+
+
+def test_sconce_cannot_extend_above_the_actual_mounting_wall():
+    wall={'id':'short','a':[0,0],'b':[6,0],'thickness_m':.1,'inward':[0,1],'height_mm':1750,'openings':[]}
+    r=check('sconce1',center_xz=[3,.05],wall_id='short',height_mm=1700,row_rad=0,env=environment(mount_walls=[wall]))
+    assert not r['can_place']
+
+
+def test_shared_rail_checks_entire_span_and_unknown_or_open_ceiling():
+    P=importlib.import_module('recommender.pendant')
+    assert P.ceiling_rail(CEILING,(2,2),(4,2))['state']=='ok'
+    assert P.ceiling_rail({'base':{'ok':False},'zones':[]},(2,2),(4,2))['state']=='need_ceiling'
+    c=copy.deepcopy(CEILING);c['zones']=[{'id':'hole','kind':'opening','polygon_m':[[2.8,1.9],[3.2,1.9],[3.2,2.1],[2.8,2.1]]}]
+    assert P.ceiling_rail(c,(2,2),(4,2))['state']=='blocked'
+
+
+def test_table_frame_and_relative_follow_keep_rotation_and_top_dimensions():
+    P=importlib.import_module('recommender.pendant')
+    fr=P.table_frame({'center_xz':[2,2],'size_m':[.8,.76,1.8],'yaw_rad':0,'base_m':.1})
+    assert fr['top_mm']==860 and fr['w']==1.8
+    rel=P.rel_to_table(fr,(2.3,2.1),.2)
+    center,row=P.follow_pose(fr,rel)
+    assert center==pytest.approx((2.3,2.1)) and row==pytest.approx(.2)
