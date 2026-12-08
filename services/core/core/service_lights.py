@@ -50,8 +50,9 @@ class LightMixin:
 
     def ceiling_info(self,pid):
         p=self.get_project(pid);room=self._load_room(pid)
+        env=self._light_env(p,room)
         return {**self._ceiling_data(p,room),'note':'천장 출처와 확인 상태를 보존해요. 경사 천장은 지원하지 않아요.',
-                'range_mm':[1,10000],'scene_state':copy.deepcopy(p['scene_state'])}
+                'range_mm':[1,10000],'mounts':{'walls':env['mount_walls'],'supports':env['supports']},'scene_state':copy.deepcopy(p['scene_state'])}
 
     def set_ceiling(self,pid,body):
         if set(body)-{'base_mm','base_source','base_confirmed','zones'}:raise _invalid('모르는 천장 입력 항목이에요')
