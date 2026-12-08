@@ -21,6 +21,7 @@ const textW = (text, size) => [...text].reduce((a, c) => a + (KO.test(c) ? 1 : C
 
 /** opts.viewDeg(°): 집 좌표를 그만큼 돌려서 그린다 (화면 = R(viewDeg)·집). 스캔 + 도면 집을 올린 도면 방향으로 보여 줄 때 쓴다.
  *  room.json은 그대로이고 그림만 돈다: 글자·격자·나침반·축척은 똑바로, 누른 자리(toWorld)는 집 좌표로 돌아온다.
+ *  opts.edgePx: 바깥 여백(화면 px). 치수줄을 덧그릴 때 넓힌다.
  *  돌렸을 때는 집 좌표로 그리는 것들이 <g id="planLayer"> 안에 있다. 뒤에 덧그릴 것은 반환한 layer에 넣는다 */
 export function planView(svg, room, opts = {}) {
   const deg = opts.viewDeg || 0, rad = (deg * Math.PI) / 180, cs = Math.cos(rad), sn = Math.sin(rad);
@@ -29,7 +30,7 @@ export function planView(svg, room, opts = {}) {
   const box = (ps) => [Math.min(...ps.map((p) => p[0])), Math.min(...ps.map((p) => p[1])), Math.max(...ps.map((p) => p[0])), Math.max(...ps.map((p) => p[1]))];
   const ends = room.walls.flatMap((w) => [w.start, w.end]);
   const [minX, minY, maxX, maxY] = box(ends.map(V)), [wx0, wy0, wx1, wy1] = box(ends);
-  const pad = Math.max(0.5, (EDGE_PX * (maxX - minX)) / 600); // 큰 집은 화면 1px이 길어서 여백도 넓혀야 바깥 이름표가 들어간다
+  const pad = Math.max(0.5, ((opts.edgePx || EDGE_PX) * (maxX - minX)) / 600); // 큰 집은 화면 1px이 길어서 여백도 넓혀야 바깥 이름표가 들어간다
   const view = [minX - pad, minY - pad, maxX + pad, maxY + pad];
   svg.setAttribute("viewBox", `${view[0]} ${view[1]} ${view[2] - view[0]} ${view[3] - view[1]}`);
   const across = maxX - minX + 2 * pad, down = maxY - minY + 2 * pad;
