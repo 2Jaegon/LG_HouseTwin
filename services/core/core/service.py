@@ -1515,7 +1515,8 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
                 b = (c[0] - math.cos(yaw) * o.bbox_m.d / 2, c[1] - math.sin(yaw) * o.bbox_m.d / 2)
                 return min((point_segment_distance(b, tuple(w.start), tuple(w.end)) for w in walls), default=0.0)
 
-            yaw = min((o.yaw_rad, o.yaw_rad + math.pi), key=off_wall)
+            # 스캔 yaw는 폭 축(+X), placement yaw는 정면 축이다 (collide._object/3D와 동일).
+            yaw = min((o.yaw_rad + math.pi/2, o.yaw_rad + math.pi*1.5), key=off_wall)
             out.append({"placement_id": o.object_id, "sku": "decor:basecab", "scanned": True, "door_m": 0.0, "center_xz": list(c),
                         "yaw_rad": yaw, "size_m": [o.bbox_m.w, round(top, 3), o.bbox_m.d], "hex": None})
         return out
@@ -1708,6 +1709,22 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
     def _model_fit(self, room: Room, zone: Zone, prod: Product):
         visual, _ = model_review_product(prod)
         result = check_fit(room, zone, visual, self.fit_cfg)
+        if result.placement and result.wall_id:
+            from recommender.geometry import WallFrame, centroid
+            wall=room.wall(result.wall_id)
+            fr=WallFrame(wall.start,wall.end,centroid(zone.polygon_m))
+            x=result.placement
+            u,v=fr.to_local(x['center_xz'])
+            yaw=math.atan2(fr.v_axis[1],fr.v_axis[0])
+            # check_fit의 표시용 4자리 반올림만 되돌린다. 바닥 허용 오차나 본체 크기를 늘리지 않는다.
+            angle=(x['yaw_rad']-yaw+math.pi)%(2*math.pi)-math.pi
+            if abs(angle)<=5.1e-5 and abs(v-x['size_m'][2]/2)<=1e-4:
+                half=x['size_m'][0]/2
+                bounded=max(half,min(fr.length-half,u)) if fr.length>=2*half else u
+                if abs(bounded-u)<=1e-4:
+                    u=bounded
+                x['center_xz']=list(fr.to_world(u,x['size_m'][2]/2))
+                x['yaw_rad']=yaw
         if model_review_for(prod.sku) is not None:
             # 벽 실측 깊이가 넉넉해도 사용자가 고른 다각형을 넘어갈 수 없다.
             from .kitchen_area import foot, polygon_inside

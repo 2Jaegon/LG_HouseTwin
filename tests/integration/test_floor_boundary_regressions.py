@@ -51,7 +51,10 @@ def test_scan_cabinet_host_preserves_its_real_width_axis_when_replaced_with_modu
 
 
 def test_glass_door_uses_the_existing_wall_center_mount_contract(home):
-    s,pid=home;r=s.get_room(pid)
+    s,_=home
+    # 원래 창이 있는 벽에만 유리문을 설치하는 기존 규칙도 그대로 지킨다.
+    pid=s.create_project_from_usdz((config.ROOT/'data/samples/apt_living_kitchen.usdz').read_bytes(),'a.usdz')['project_id']
+    r=s.get_room(pid)
     result=s.place_at(pid,'decor:glassdoor',[3.6,.3])
     x=result['placement']
     assert x['center_xz'][1]==pytest.approx(0.)

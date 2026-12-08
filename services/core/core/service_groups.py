@@ -12,6 +12,7 @@ import math
 
 from recommender.collide import body, bodies_from, fits, sweep, fits_floor, floors_from
 from recommender.slot import DOOR_BACK_M as SLOT_HOSTS, slotable
+from recommender.pose import MOUNT_SKUS
 
 from .decor import DECOR, PREFIX, is_decor, is_flat
 
@@ -26,7 +27,7 @@ def _gid() -> str:
 
 
 class GroupMixin:
-    FLOOR_STRUCTURES = frozenset({'decor:wall','decor:door','decor:window'})
+    FLOOR_STRUCTURES = MOUNT_SKUS | {'decor:wall'}
 
     def _floor_result(self, room, p, prod, result, exclude=None):
         """미리보기와 실제 저장의 회전 본체/표시 외곽 판정을 함께 쓴다."""
