@@ -95,7 +95,7 @@ def dw_cab(inner_w=600, h=850, d=600, **parts):
 
 def test_dishwasher_width_bands_follow_the_guide():
     rule = RULES.get("DUE6BGE")
-    assert judge(prod("DUE6BGE"), dw_cab(602), rule)["verdict"] == "fit"
+    assert judge(prod("DUE6BGE"), dw_cab(602), rule, {"front_checked": True, "front": []})["verdict"] == "fit"
     narrow = judge(prod("DUE6BGE"), dw_cab(599), rule)
     assert axis(narrow, "w")["verdict"] == "conditional" and narrow["verdict"] == "conditional"
     tiny = judge(prod("DUE6BGE"), dw_cab(596), rule)

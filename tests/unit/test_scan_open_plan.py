@@ -188,3 +188,54 @@ def test_scanned_door_wider_than_one_leaf_opens_both_ways(tmp_path):
 def test_scanned_single_door_keeps_hinge_unknown(tmp_path):
     o, = [o for o in _scan(tmp_path, front_door=0.9).openings if o.wall_id == "w1"]
     assert o.type == "door" and o.hinge is None
+
+
+def test_arched_hole_in_scanned_wall_becomes_an_opening(tmp_path):
+    """구멍 윗부분이 호(아치)를 그려 세로 칸마다 윗높이가 조금씩 달라도 막힌 벽이 아니라 하나의 트인 곳으로 읽는다"""
+    slices = []
+    n = 12
+    x0, x1 = -0.9, 0.9
+    for i in range(n):
+        xa, xb = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
+        xm = (xa + xb) / 2
+        # 호: 양 끝 1.65 m(y=0.45)에서 한가운데 2.15 m(y=0.95)로 둥글게 올라간다 (칸 폭 0.15 m < HOLE_MIN_M 0.3 m)
+        top = 0.45 + 0.50 * math.sqrt(max(0.0, 1.0 - (xm / 0.9) ** 2))
+        slices.append((round(xa, 4), round(xb, 4), -1.2, round(top, 4)))
+    r = _scan(tmp_path, divider_holes=slices)
+    op, = r.openings
+    assert op.type == "opening"
+    assert op.width_m == pytest.approx(1.8, abs=0.03)
+    assert op.sill_m == pytest.approx(0.0, abs=0.01)
+    assert op.height_m == pytest.approx(2.15, abs=0.03)
+
+
+def test_convert_usdz_opens_non_ascii_korean_path(tmp_path, monkeypatch):
+    """Windows에서 '문서' 같은 한글 폴더 아래 USDZ도 상대·절대 경로 모두 오류 없이 연다"""
+    _scan(tmp_path)
+    ko_dir = tmp_path / "우리집_문서"
+    ko_dir.mkdir()
+    ko_usdz = ko_dir / "거실스캔.usdz"
+    ko_usdz.write_bytes((tmp_path / "rp.usdz").read_bytes())
+    monkeypatch.chdir(ko_dir)
+    assert len(convert_usdz("거실스캔.usdz").walls) == 5
+    assert len(convert_usdz(ko_usdz).walls) == 5
+
+
+def test_passage_at_the_end_of_a_scanned_wall_keeps_its_wall_and_the_header_above_it(tmp_path):
+    """우리 집 거실·주방 사이 (12-08): 벽 한쪽 끝까지 뚫린 통로와 그 위에 남은 벽(실제 보).
+    스캔만으로 만든 집은 벽을 그대로 세우고, 통로는 잰 폭·높이대로 뚫고, 그 위 윗벽은 벽 높이까지 남긴다"""
+    r = _scan(tmp_path, divider_holes=[(-2.0, 0.8, -1.2, 0.92)])   # 로컬 x -2.0(벽 끝) ~ 0.8: 폭 2.8 m, 바닥부터 2.12 m
+    assert len(r.walls) == 5
+    op, = r.openings
+    w = r.wall(op.wall_id)
+    assert _len(w) == pytest.approx(4.0, abs=0.005) and w.scanned.height_m == pytest.approx(2.4, abs=0.005)
+    assert op.type == "opening" and op.sill_m == pytest.approx(0.0, abs=0.005)
+    assert op.width_m == pytest.approx(2.8, abs=0.005) and op.height_m == pytest.approx(2.12, abs=0.005)
+    # 통로는 벽 끝에 붙어 있다. 문·창 자리 바로잡기(tidy)가 끝에 닿은 바깥벽 두께 + 틈 5 cm만큼만 안쪽으로 옮긴다 (우리 집 스캔에서는 5 cm)
+    assert _len(w) - op.offset_m - op.width_m <= T + 0.05 + 0.005
+    boxes = {b["name"]: b for b in boxes_for_room(r)}
+    wb, ob = boxes[w.wall_id], boxes[op.opening_id]
+    assert wb["size"][1] == pytest.approx(2.4, abs=0.005)            # 벽 상자는 천장까지
+    top = ob["center"][1] + ob["size"][1] / 2
+    assert top == pytest.approx(2.12, abs=0.005)                      # 뚫린 곳은 2.12 m까지: 그 위 28 cm가 윗벽
+    assert wb["size"][1] - top == pytest.approx(0.28, abs=0.01)

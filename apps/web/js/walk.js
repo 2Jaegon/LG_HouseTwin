@@ -59,9 +59,36 @@ function mountedHole(p, walls) {
 
 export const LEAF_T_M = 0.04; // 문짝 두께
 
-/** 방문 문짝이 열린 자리 (평면도 plan.js 문 기호와 같은 규칙). 도면에서 읽은 문은 경첩 끝(hinge)·열리는 쪽(swing:
- *  벽 start→end를 따라 서서 left·right) 그대로, 모르면(스캔한 문) 문 시작 쪽이 경첩이고 집 가운데 쪽으로 90° 연다.
- *  양개문(hinge both)은 반 폭 문짝 두 장. 반환: [{id, hinge, tip, width}] (평면 좌표). 3D에서 걸어 갈 때 문을 이 자리로 연다 */
+/** 문짝 다는 법 하나 (평면도 plan.js 문 기호와 같은 규칙. 걸어 보기 충돌과 3D room3d.js가 같이 쓴다).
+ *  o = { hinge, swing }, p1·p2 = 문 양 끝 (벽 start→end 순서, 평면 좌표), centre = 집 가운데.
+ *  경첩 끝(hinge start·end·both)은 아는 대로, 모르면 문 시작 쪽. 열리는 쪽(swing: 벽 start→end를 따라 서서 left·right)은
+ *  아는 대로, 모르면(스캔한 문, 도면에서 못 읽은 문) 집 가운데 쪽. 양개문(both)은 양 끝 경첩에 반 폭 두 짝.
+ *  반환 { ends: ["start"] | ["end"] | ["start", "end"], n: 열리는 쪽 단위 벡터 } */
+export function doorHang(o, p1, p2, centre) {
+  const dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.hypot(dx, dy) || 1;
+  let nx = -dy / L, ny = dx / L; // 벽 왼쪽
+  const away = () => (p1[0] + nx - centre[0]) ** 2 + (p1[1] + ny - centre[1]) ** 2 > (p1[0] - centre[0]) ** 2 + (p1[1] - centre[1]) ** 2;
+  if (o.swing ? o.swing === "right" : away()) { nx = -nx; ny = -ny; }
+  return { ends: o.hinge === "both" ? ["start", "end"] : [o.hinge === "end" ? "end" : "start"], n: [nx + 0, ny + 0] };
+}
+
+/** 미닫이문: 도면에 열리는 호 없이 문짝만 그린 문 (room.json operation). 문짝이 벽 줄 안에서 옆으로 비켜나 방으로 열리는 자리가 없다 */
+export const isSliding = (o) => o?.operation === "sliding";
+export const SLIDE_LAP_M = 0.04, SLIDE_TRACK_M = 0.02; // 닫힌 두 장이 가운데에서 겹치는 길이, 벽 가운데 줄에서 레일까지
+
+/** 닫힌 미닫이 문짝 두 장 (평면 좌표 선분 [[시작, 끝], [시작, 끝]]). 문 양 끝에서 가운데를 조금 넘어 서로 겹치고,
+ *  벽 가운데 줄 양쪽 레일에 한 장씩 놓인다. 평면도(plan.js)가 그리고 3D(room3d.js)가 같은 겹침·레일로 단다 */
+export function slidePanels(p1, p2) {
+  const dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+  const half = Math.min(L, (L + SLIDE_LAP_M) / 2), tx = -uy * SLIDE_TRACK_M, ty = ux * SLIDE_TRACK_M;
+  return [
+    [[p1[0] + tx, p1[1] + ty], [p1[0] + ux * half + tx, p1[1] + uy * half + ty]],
+    [[p2[0] - ux * half - tx, p2[1] - uy * half - ty], [p2[0] - tx, p2[1] - ty]],
+  ];
+}
+
+/** 방문 문짝이 열린 자리 (doorHang 규칙으로 90° 연 자리). 양개문은 반 폭 문짝 두 장. 미닫이문은 열린 문짝이 없다.
+ *  반환: [{id, hinge, tip, width}] (평면 좌표). 3D에서 걸어 갈 때 문을 이 자리로 연다 */
 export function doorLeaves(room, hiddenOpenings = [], hiddenWalls = []) {
   const shut = new Set(hiddenOpenings || []), noWall = new Set(hiddenWalls || []);
   const walls = Object.fromEntries((room.walls || []).filter((w) => !noWall.has(w.wall_id)).map((w) => [w.wall_id, w]));
@@ -71,16 +98,12 @@ export function doorLeaves(room, hiddenOpenings = [], hiddenWalls = []) {
   const out = [];
   for (const o of room.openings || []) {
     const w = walls[o.wall_id];
-    if (!w || o.type !== "door" || shut.has(o.opening_id)) continue;
+    if (!w || o.type !== "door" || shut.has(o.opening_id) || isSliding(o)) continue;
     const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
     const at = (m) => [w.start[0] + (dx * m) / L, w.start[1] + (dy * m) / L];
     const p1 = at(o.offset_m), p2 = at(o.offset_m + o.width_m);
-    let nx = -dy / L, ny = dx / L;
-    if (o.swing) { if (o.swing === "right") { nx = -nx; ny = -ny; } }
-    else if ((p1[0] + nx - cx) ** 2 + (p1[1] + ny - cy) ** 2 > (p1[0] - cx) ** 2 + (p1[1] - cy) ** 2) { nx = -nx; ny = -ny; }
-    const leaf = (h, r) => ({ id: o.opening_id, hinge: h, tip: [h[0] + nx * r, h[1] + ny * r], width: r });
-    if (o.hinge === "both") out.push(leaf(p1, o.width_m / 2), leaf(p2, o.width_m / 2));
-    else out.push(leaf(o.hinge === "end" ? p2 : p1, o.width_m));
+    const { ends, n } = doorHang(o, p1, p2, [cx, cy]), r = o.width_m / ends.length;
+    for (const e of ends) { const h = e === "end" ? p2 : p1; out.push({ id: o.opening_id, hinge: h, tip: [h[0] + n[0] * r, h[1] + n[1] * r], width: r }); }
   }
   return out;
 }
@@ -126,7 +149,9 @@ export function buildWorld(room, placements = [], hidden = [], ss = {}) {
   const xs = standing.flatMap((w) => [w.start[0], w.end[0]]), ys = standing.flatMap((w) => [w.start[1], w.end[1]]);
   const bounds = xs.length ? [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] : [-5, -5, 5, 5];
   // 방이 여러 개여도 바깥벽을 한 바퀴 돈 외곽으로 집 밖에 나가지 않게 한다 (평면도·와이파이와 같은 규칙)
-  return { walls, boxes, bounds, poly: roomOutline(standing) };
+  // 스캔 바닥이 깔린 곳도 집 안이다: 벽을 다 못 찍어 테두리가 닫히지 않은 방(트인 통로 너머 거실)도 걸어 들어간다
+  const floors = (room.floors?.length ? room.floors : room.floor ? [room.floor] : []).filter((r) => r?.length >= 3);
+  return { walls, boxes, bounds, poly: roomOutline(standing), floors };
 }
 
 function insidePoly([x, y], poly) {
@@ -157,7 +182,7 @@ const boxDist = ([px, py], b) => {
 export function isBlocked(p, world, r = RADIUS, minH = 0) {
   const [x0, y0, x1, y1] = world.bounds;
   if (p[0] < x0 || p[0] > x1 || p[1] < y0 || p[1] > y1) return true;
-  if (world.poly && !insidePoly(p, world.poly)) return true;
+  if (world.poly && !insidePoly(p, world.poly) && !(world.floors || []).some((r) => insidePoly(p, r))) return true;
   for (const w of world.walls) if (segDist(p, w.a, w.b) < w.t / 2 + r) return true;
   for (const b of world.boxes) if ((b.h ?? Infinity) >= minH && boxDist(p, b) < r) return true;
   return false;

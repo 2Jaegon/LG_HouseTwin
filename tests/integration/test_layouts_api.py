@@ -44,9 +44,11 @@ def test_candidates_without_ai_are_distinct_and_valid(c, pid, cands):
     assert len({signature(x["spec"]) for x in got}) == len(got)  # 같은 구조 중복 없음
     for x in got:
         assert x["score"]["parts"]["keep"] is None  # 설비를 모르면 구조 유지 점수 없음
-        assert x["score"]["total"] is not None and 0 <= x["score"]["total"] <= 100
+        assert x["score"]["total"] is None
+        assert x["assessment"]["installation"]["status"] in ("pass","check")
         assert x["type_ko"] and x["layout_ko"]
-    assert {x["type"] for x in got} <= {"balanced", "storage", "counter", "open"}
+    assert {x["type"] for x in got} == {"priority"}
+    assert [x["assessment"]["rank_key"] for x in got] == sorted(x["assessment"]["rank_key"] for x in got)
     again = c.post(f"/api/projects/{pid}/assembly/candidates", json={}).json()
     assert [x["id"] for x in again["candidates"]] == [x["id"] for x in got]  # 같은 집이면 같은 결과
 
@@ -89,3 +91,31 @@ def test_multi_wall_layout_when_house_allows(c, pid, cands):
     pv = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": multi[0]["spec"]}).json()
     runs = pv["scene_state"]["cab_runs"]
     assert len({r["run_id"] for r in runs}) == len(runs)  # 벽마다 다른 세트 (미리보기 id가 겹치지 않는다)
+
+
+# ---- 고른 가전으로 만드는 조합 (주방 탭 '우리 집 추천 조합' 카드) ----
+PICK = ["G646MEE021", "DUB61TBE", "BEI3HRBLE"]  # 냉장고 · 식기세척기 · 인덕션
+
+
+def test_candidates_use_the_chosen_appliances(c, pid):
+    r = c.post(f"/api/projects/{pid}/assembly/candidates", json={"skus": PICK})
+    assert r.status_code == 200, r.text
+    got = r.json()
+    assert got["candidates"] and got["not_placed"] == []
+    for x in got["candidates"]:
+        assert x["apps"]["cooktop"] == {"sku": "BEI3HRBLE", "recommended": False}
+        assert [f["sku"] for f in x["apps"]["fridges"]] == ["G646MEE021"]
+        assert x["apps"]["dishwasher"] in ({"sku": "DUB61TBE", "recommended": False}, None)  # 짧은 벽이면 뺀 까닭이 카드에
+
+
+def test_candidates_say_which_chosen_skus_are_left_out(c, pid):
+    got = c.post(f"/api/projects/{pid}/assembly/candidates", json={"skus": [*PICK, "NOPE123"]}).json()
+    assert got["not_placed"] == [{"sku": "NOPE123", "why": "카탈로그에 없는 모델이에요"}]
+
+
+def test_preview_with_the_card_apps_draws_the_chosen_cooktop(c, pid):
+    card = c.post(f"/api/projects/{pid}/assembly/candidates", json={"skus": PICK}).json()["candidates"][0]
+    pv = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": card["spec"], "apps": card["apps"]}).json()
+    assert pv["ok"], pv
+    skus = {x["sku"] for x in pv["scene_state"]["placements"] if not x.get("cab")}
+    assert "BEI3HRBLE" in skus and "G646MEE021" in skus

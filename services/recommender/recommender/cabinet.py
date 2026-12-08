@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 from pathlib import Path
 
 FINISHES_PATH = Path(__file__).resolve().parents[3] / "data" / "finishes" / "cabinet_finishes.json"
@@ -28,15 +29,20 @@ PART_RANGE: dict[str, tuple] = {
     "shelves": (0, 8), "drawers": (0, 6), "doors": (0, 4),
     "kick_across": (False, True),              # 식기세척기 자리 앞까지 걸레받이를 이어 붙임
     "bowl": (False, True),                     # 싱크볼·수전
-    "style": (ENUM, ("door", "drawer", "open", "pullout", "flap", "homecafe")),  # 문짝·서랍 유형
+    "style": (ENUM, ("door", "drawer", "open", "pullout", "flap", "homecafe", "niche")),  # 문짝·서랍 유형
     "hinge": (ENUM, ("l", "r")),               # 한 짝 문이 열리는 쪽 (경첩 쪽)
     "niche_y": (0, 2000), "niche_h": (0, 1500),  # 키큰장 가운데 열린 칸·가전 칸 (밑면 높이, 높이)
+    "niche_dividers": (0, 4),                  # 상부장 하단 니치의 얇은 세로 구획 수
+    "display": (False, True), "internal_light": (False, True),
+    "frame_w": (8, 40),                       # 진열장 프레임 형상, 제조사 설치 규격 아님
+    "hood_style": (ENUM, ("hidden", "chimney")),
     "leg_b": (300, 1500),                      # 코너장: 옆 벽을 따라 차지하는 길이
     "corner": (ENUM, ("l", "r")),              # 코너장: 꺾이는 쪽 (정면에서 봤을 때)
     "door_leg": (ENUM, ("a", "b")),            # 코너장: 문이 달린 쪽 (a = 이 벽, b = 옆 벽)
     "overhang": (0, 600),                      # 아일랜드 상판 돌출 (앉는 쪽)
     "storage": (ENUM, ("front", "back", "both")),  # 아일랜드 수납 방향
     "attach_wall": (False, True),              # 아일랜드 한쪽을 벽에 붙임 (반도형)
+    "island": (False, True),                   # 기능형 아일랜드의 하부 모듈 (벽면 천장 마감 제외)
     "side_w": (0, 1200),                       # TV월 좌우 키큰 수납 폭
     "media_h": (0, 1200),                      # TV월 아래 미디어장 높이
     "cable": (False, True),                    # TV월 배선 통로
@@ -44,7 +50,7 @@ PART_RANGE: dict[str, tuple] = {
     "cutout_w": (0, 1000), "cutout_d": (0, 700),  # 인덕션 상판 타공 (공식 타공 치수를 확인한 경우만)
 }
 # 종류마다 고를 수 있는 문짝·서랍 유형
-STYLES = {"base": ("door", "drawer", "open", "pullout"), "wall": ("door", "flap", "open"),
+STYLES = {"base": ("door", "drawer", "open", "pullout"), "wall": ("door", "flap", "open", "niche"),
           "tall": ("door", "pullout", "open", "homecafe"), "low": ("door", "drawer", "open"), "low_wall": ("door", "drawer", "open")}
 FRAME = {"side_l": 18, "side_r": 18, "back": 0, "filler_l": 0, "filler_r": 0, "end_l": 0, "end_r": 0}
 BASE = {**FRAME, "counter": 30, "toe_kick": 150, "toe_recess": 50}
@@ -65,7 +71,7 @@ KINDS: dict[str, dict] = {
     "base": {"label": "하부장", "stage": 1, "band": "base", "outer": (600, 910, 600),
              "parts": {**BASE2, "back": 9, "style": "door", **DOOR, "shelves": 1, "drawers": 3}},
     "wall": {"label": "상부장", "stage": 1, "hang": 1450, "band": "wall", "outer": (800, 700, 350),
-             "parts": {**FRAME, "back": 9, "shelves": 2, "doors": 2, "style": "door", "hinge": "r"}},
+             "parts": {**FRAME, "back": 9, "shelves": 2, "doors": 2, "style": "door", "hinge": "r", "niche_h":180,"niche_dividers":1}},
     "pantry": {"label": "키큰 팬트리장", "stage": 1, "band": "tall", "outer": (600, 2100, 600), "parts": {**FRAME, "back": 9, "toe_kick": 100, "toe_recess": 50, "shelves": 4, "doors": 1}},
     "tall": {"label": "키큰장", "stage": 1, "band": "tall", "outer": (600, 2280, 600),
              "parts": {**FRAME, "back": 9, "toe_kick": 80, "toe_recess": 50, "style": "door", **DOOR, "shelves": 4, "drawers": 4,
@@ -73,7 +79,8 @@ KINDS: dict[str, dict] = {
     "glass_wall": {"label": "유리 상부장", "stage": 1, "hang": 1450, "band": "wall", "outer": (800, 700, 370), "glass": True,
                    "parts": {**FRAME, "back": 9, "shelves": 2, "doors": 2}},
     "glass_tall": {"label": "유리 키큰장", "stage": 1, "band": "tall", "outer": (600, 2080, 400), "glass": True,
-                   "parts": {**FRAME, "back": 9, "toe_kick": 80, "toe_recess": 50, "shelves": 4, **DOOR}},
+                   "parts": {**FRAME, "back": 9, "toe_kick": 80, "toe_recess": 50, "shelves": 4, **DOOR,
+                             "display": False, "internal_light": False, "frame_w": 22}},
     "low": {"label": "낮은 수납장", "stage": 1, "band": "base", "outer": (1200, 380, 400),
             "parts": {**FRAME, "back": 9, "toe_kick": 0, "toe_recess": 0, "style": "door", "doors": 2, "hinge": "r", "drawers": 2, "shelves": 1}},
     "low_wall": {"label": "벽걸이 하부장", "stage": 1, "hang": 300, "band": "base", "outer": (1800, 380, 400),
@@ -90,7 +97,7 @@ KINDS: dict[str, dict] = {
                   "parts": {**FRAME, "back": 0, "toe_kick": 80, "toe_recess": 50, "niche_y": 850, "niche_h": 600, "drawers": 2, "doors": 1}},
     "cooktop_base": {"label": "인덕션 하부장", "stage": 1, "band": "base", "host": ("cooktop",), "outer": (800, 910, 600),
                      "parts": {**BASE2, "back": 9, "drawers": 2, "cutout_w": 0, "cutout_d": 0}},
-    "hood_cab": {"label": "후드 상부장", "stage": 1, "hang": 1600, "band": "wall", "outer": (600, 400, 350), "parts": {**FRAME, "back": 9, "doors": 1}},
+    "hood_cab": {"label": "후드 상부장", "stage": 1, "hang": 1600, "band": "wall", "outer": (600, 400, 350), "parts": {**FRAME, "back": 9, "doors": 1, "hood_style":"hidden"}},
     "counter": {"label": "연속 상판", "stage": 1, "outer": (1800, 30, 620), "base": 820, "parts": {}},
     "filler": {"label": "틈막이판", "stage": 1, "band": "base", "outer": (50, 850, 20), "parts": {}},
     "end_panel": {"label": "측면 마감판", "stage": 1, "band": "base", "outer": (20, 880, 620), "parts": {}},
@@ -111,7 +118,12 @@ def envelope_mm(cab: dict) -> dict:
     front = 0
     if kind not in _NO_HANDLE and (cab.get("finish") or {}).get("handle") != "push":
         front = HANDLE_OUT_MM - (COUNTER_OVERHANG_MM if kind in _HANDLE_SET_BACK else 0)
-    top = max(0, round(cab.get("top_fill_mm") or 0))
+    if kind == "island_storage" or parts.get("island") or cab.get("island"):
+        top = 0
+    elif "ceiling_finish" in cab:
+        top = max([0] + [p["box"][4] - cab["outer_mm"]["h"] for p in cab["ceiling_finish"].get("parts", [])])
+    else:
+        top = max(0, round(cab.get("top_fill_mm") or 0))
     if kind == "sink" and parts.get("bowl") and (parts.get("counter") or 0) > 0:
         top = max(top, FAUCET_H_MM)
     return {"front": front, "top": top}
@@ -166,7 +178,7 @@ def normalize(cfg: dict) -> dict:
         outer[a] = _int_if(v)
     parts = dict(spec["parts"])
     for k, v in (cfg.get("parts") or {}).items():
-        if k not in spec["parts"]:
+        if k not in spec["parts"] and k != "island":
             raise ValueError(f"{spec['label']}에는 {k} 부재가 없어요")
         lo, hi = PART_RANGE[k]
         if lo == ENUM:
@@ -183,7 +195,14 @@ def normalize(cfg: dict) -> dict:
         v = _num(v, k)
         if not lo <= v <= hi:
             raise ValueError(f"{k}는 {lo}~{hi} 사이여야 해요")
-        parts[k] = int(v) if k in ("shelves", "drawers", "doors") else _int_if(v)
+        parts[k] = int(v) if k in ("shelves", "drawers", "doors", "niche_dividers") else _int_if(v)
+    if kind=="wall" and parts.get("style")=="niche":
+        # 18mm 바닥판/구분판/천판 + 최소 120mm 닫힌 수납. 사진의 실측치가 아닌 프로젝트 설계 가정.
+        if parts["niche_h"]<=0 or outer["h"]-parts["niche_h"]-54<120:
+            raise ValueError("하단 니치와 닫힌 상부 수납을 함께 둘 높이가 부족해요")
+        clear_w=outer["w"]-sum(parts.get(k,0) for k in ("side_l","side_r","filler_l","filler_r","end_l","end_r"))
+        if clear_w-parts["niche_dividers"]*18<=0:
+            raise ValueError("니치 세로판을 두고 남는 열린 폭이 없어요")
     out = {"kind": kind, "mode": mode, "outer_mm": outer, "parts": parts}
     if mode == "existing":
         # 줄자 실측·도면·스캔 값은 따로 둔다 (판정은 실측 → 도면 → 스캔 순서, 서로 덮어쓰지 않는다)
@@ -222,6 +241,25 @@ def normalize(cfg: dict) -> dict:
         out["dims_by"] = "user"
     if isinstance(cfg.get("run"), dict):  # 벽면 세트에 묶인 장
         out["run"] = copy.deepcopy(cfg["run"])
+    if "installation_voids_mm" in cfg:
+        from .ceiling_finish import validated_voids
+        out["installation_voids_mm"] = validated_voids(cfg["installation_voids_mm"])
+    if "worktop_extension_parts" in cfg:
+        extension = cfg["worktop_extension_parts"]
+        if not isinstance(extension, list):
+            raise ValueError("돌출 상판 부재는 목록이어야 해요")
+        out["worktop_extension_parts"] = []
+        for p in extension:
+            b = p.get("box") if isinstance(p, dict) else None
+            if (not isinstance(p, dict) or not isinstance(p.get("name"), str) or not p["name"].strip()
+                    or not isinstance(b, (list, tuple)) or len(b) != 6
+                    or any(isinstance(v, bool) or not isinstance(v, (int,float)) or not math.isfinite(v) for v in b)
+                    or any(b[i+3] <= b[i] for i in range(3))):
+                raise ValueError("돌출 상판 부재는 이름과 양의 크기를 가진 로컬 mm 상자가 필요해요")
+            out["worktop_extension_parts"].append({"name": p["name"], "box": list(b)})
+    if "rear_finish" in cfg:
+        from .island_finish import validate_rear_finish
+        out["rear_finish"] = validate_rear_finish(cfg["rear_finish"])
     return out
 
 

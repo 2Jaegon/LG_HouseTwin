@@ -7,7 +7,8 @@
 
 주방 상판도 찾는다: 벽에 붙은 깊이 0.4~0.8 m, 길이 1.2 m 넘는 띠를 중간 밝기 색으로 고르게 칠하고 방 쪽에 테두리 선을 그은 것.
 그 안의 테두리·가스레인지·개수대 선은 벽이 아니다 (drop_counter_lines).
-상판 끝에서 뻗어 나가 바닥 한가운데서 끝나는 막대는 아일랜드 상판이다 (counter_runs, 3D에서 허리 높이).
+상판 안의 흰 네모는 개수대, 화구 동그라미가 든 칸은 가스레인지다 (counter_parts). 3D에서 싱크대·쿡탑으로 놓는다.
+상판 끝에서 뻗어 나간 검은 막대는 벽이다. 다른 벽처럼 천장까지 선다 (지예 2026-12-08, 전에는 0.9 m 아일랜드로 봤다).
 좌표는 그림 픽셀. mm로 바꾸는 일은 worker/plan_vector.py가 한다.
 """
 from __future__ import annotations
@@ -35,11 +36,13 @@ COUNTER_BACK = 0.8            # 상판 긴 변의 이만큼 넘게 벽에 붙어
 NEAR_PX = 3                   # 상판 뒤 벽 면·테두리 선까지 이만큼 떨어져도 붙은 것
 EDGE_LUM = 100                # 테두리 선은 이보다 어둡다
 FRONT_COVER = 0.6             # 방 쪽 긴 변의 이만큼 넘게 테두리 선이 있어야 상판 (벽 밑 그늘진 바닥은 없다)
+PART_MM = (250, 1000)         # 상판 안 기호(가스레인지·개수대) 한 변
+SINK_LIGHT = 0.8              # 흰 칸 안이 이만큼 넘게 희면 개수대. 화구 선이 섞여 덜 희면 가스레인지
 
 
 @dataclass
 class PxSymbol:
-    kind: str                 # "bathtub" | "bowl" | "counter"
+    kind: str                 # "bathtub" | "bowl" | "counter" | "stove" | "sink"
     x0: float
     y0: float
     x1: float                 # 끝 (포함 안 함)
@@ -204,6 +207,31 @@ def find_counters(img: Image.Image, walls: list[PxWall], mm_per_px: float) -> li
     return out
 
 
+def counter_parts(img: Image.Image, counters: list[PxSymbol], mm_per_px: float) -> list[PxSymbol]:
+    """상판 안에 그린 가스레인지(stove)·개수대(sink). 상판 칠이 아닌 픽셀 덩어리 가운데 한 변이 0.25 ~ 1 m인 것.
+    물받이 줄 같은 가는 선, 상자 끝에 걸친 벽·테두리는 그보다 얇거나 길어서 빠진다"""
+    if not counters:
+        return []
+    a = np.asarray(img.convert("RGB")).astype(np.int16)
+    lum = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
+    out: list[PxSymbol] = []
+    for c in counters:
+        x0, y0, x1, y1 = int(c.x0), int(c.y0), int(c.x1), int(c.y1)
+        sub = lum[y0:y1, x0:x1]
+        for _, c0, r0, c1, r1 in _groups((sub < COUNTER_LUM[0]) | (sub >= COUNTER_LUM[1])):
+            lo, hi = sorted(((c1 - c0) * mm_per_px, (r1 - r0) * mm_per_px))
+            if not (PART_MM[0] <= lo and hi <= PART_MM[1]):
+                continue
+            light = sub[r0:r1, c0:c1] >= LIGHT_LUM
+            rows, cols = np.flatnonzero(light.any(axis=1)), np.flatnonzero(light.any(axis=0))
+            if not len(rows):
+                continue
+            solid = light[rows[0]:rows[-1] + 1, cols[0]:cols[-1] + 1].mean()  # 테두리 선을 뺀 흰 칸 안이 얼마나 고르게 흰지
+            kind = "sink" if solid >= SINK_LIGHT else "stove"
+            out.append(PxSymbol(kind, float(x0 + c0), float(y0 + r0), float(x0 + c1), float(y0 + r1)))
+    return out
+
+
 def drop_counter_lines(walls: list[PxWall], counters: list[PxSymbol]) -> list[PxWall]:
     """상판 띠 안에 다 들어가는 벽 조각(테두리·기호 칸 선)을 뺀다. 상판 뒤 벽과 상판 밖으로 뻗은 벽은 남는다"""
     def inside(w: PxWall, c: PxSymbol) -> bool:
@@ -211,31 +239,3 @@ def drop_counter_lines(walls: list[PxWall], counters: list[PxSymbol]) -> list[Px
         x0, y0, x1, y1 = (w.a, w.pos - h, w.b, w.pos + h) if w.horiz else (w.pos - h, w.a, w.pos + h, w.b)
         return x0 >= c.x0 - NEAR_PX and x1 <= c.x1 + NEAR_PX and y0 >= c.y0 - NEAR_PX and y1 <= c.y1 + NEAR_PX
     return [w for w in walls if not any(inside(w, c) for c in counters)]
-
-
-def _attached(w: PxWall, e: float, walls: list[PxWall]) -> bool:
-    """w의 끝 e가 다른 벽에 닿는다 (가로지르는 벽이든, 같은 줄로 이어지는 벽이든)"""
-    for p in walls:
-        if p is w:
-            continue
-        if p.horiz != w.horiz:
-            if abs(p.pos - e) <= p.thick / 2 + NEAR_PX and p.a - NEAR_PX <= w.pos <= p.b + NEAR_PX:
-                return True
-        elif abs(p.pos - w.pos) <= (p.thick + w.thick) / 2 and min(abs(p.a - e), abs(p.b - e)) <= NEAR_PX:
-            return True
-    return False
-
-
-def counter_runs(walls: list[PxWall], counters: list[PxSymbol]) -> list[bool]:
-    """벽마다 아일랜드 상판인지: 한쪽 끝은 상판 자리에 붙고 다른 끝은 아무 벽에도 닿지 않는다"""
-    def at_counter(w: PxWall, e: float) -> bool:
-        x, y = (e, w.pos) if w.horiz else (w.pos, e)
-        r = NEAR_PX + w.thick
-        return any(c.x0 - r <= x <= c.x1 + r and c.y0 - r <= y <= c.y1 + r for c in counters)
-
-    def island(w: PxWall) -> bool:
-        for e, o in ((w.a, w.b), (w.b, w.a)):
-            if at_counter(w, e) and not at_counter(w, o) and not _attached(w, o, walls):
-                return True
-        return False
-    return [bool(counters) and island(w) for w in walls]

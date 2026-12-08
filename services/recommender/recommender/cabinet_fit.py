@@ -14,6 +14,7 @@ from pathlib import Path
 from core.models import Product
 
 from .cabinet import interior
+from .door_clearance import door_front_check
 
 RULES_PATH = Path(__file__).resolve().parents[3] / "data" / "catalog" / "install_rules.json"
 AXES = {"w": "폭", "h": "높이", "d": "깊이"}
@@ -122,6 +123,8 @@ def judge(product: Product, cab: dict, rule: dict | None, neighbours: dict | Non
                 "summary": "공식 설치 기준이 없어 외형만 견줬어요. 공식 설치 여부는 판정 불가예요"}
     axes = [_axis(a, rule["axes"][a], inside[a], src) for a in "whd"]
     checks = [_check(c, cab, rule, nb) for c in rule.get("checks", [])]
+    if product.category == "dishwasher":
+        checks.append(door_front_check(product, rule, nb))
     verdict = _worst([x["verdict"] for x in axes] + [_CHECK_VERDICT[c["status"]] for c in checks if c["status"] in _CHECK_VERDICT])
     looked = ["장 안쪽 폭·높이·깊이"] + [c["label"] for c in checks if c["status"] in ("ok", "blocked", "check")]
     scope = f"검사한 범위: {', '.join(looked)} ({SOURCE_KO[src]} 기준)"

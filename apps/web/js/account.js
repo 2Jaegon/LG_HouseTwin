@@ -1,6 +1,8 @@
 // 계정: 로그인 창(고객·기사), 상단 계정 버튼, 내 집 목록, 기사 관리(관리자), 리모델링 저장 막대(자동·수동 저장)
-import { $app, cleanup, esc, api, post, toast, guard, currentUser, authToken, setAuth, onAuth } from "./core.js";
+import { $app, cleanup, esc, api, post, toast, guard, currentUser, authToken, setAuth, onAuth, CATEGORY, CATEGORY_GROUP } from "./core.js";
 import { josa } from "./josa.js";
+import { authHtml, authShell, checkAuth } from "./authview.js";
+import { needsSurvey, surveyHtml, pickAnswer, paintChips } from "./prefs.js";
 
 const ROLE = { customer: "고객", technician: "기사", admin: "관리자" };
 const TECH_STATUS = { pending: "승인 대기", approved: "승인됨", suspended: "이용 중지", rejected: "거절됨" };
@@ -47,19 +49,39 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
   let done;
   const result = new Promise((r) => (done = r));
   const state = { role, mode };
-  const finish = (u) => {
+  const finish = (u, fresh = false) => {
     dlg.close();
     toast(u.role === "technician" && u.status === "pending" ? "가입했어요. 관리자 승인 후 기사 기능을 쓸 수 있어요"
       : u.role === "admin" ? "관리자 계정으로 로그인했어요" : `${u.name}님, ${ROLE[u.role]} 계정으로 로그인했어요`);
     done(u);
+    if (fresh && needsSurvey(u)) openSurvey();
   };
-  const showErr = (msg) => { const err = dlg.querySelector(".auth-err"); if (err) { err.hidden = false; err.textContent = msg; } };
+  // 칸이 있으면 그 칸 바로 아래에 적고 이어 준다(읽어 주는 도구가 어느 칸인지 안다). 없으면 보내기 단추 위
+  const showErr = (msg, input) => {
+    const err = dlg.querySelector(".auth-err");
+    if (!err) return;
+    const unmark = (i) => { i.removeAttribute("aria-invalid"); i.removeAttribute("aria-describedby"); };
+    dlg.querySelectorAll("[aria-invalid]").forEach(unmark);
+    err.hidden = false;
+    err.textContent = msg;
+    if (!input) { dlg.querySelector(".auth-go").before(err); return; }
+    (input.closest(".pw-row") || input).after(err);
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", "authErr");
+    input.focus();
+    input.addEventListener("input", () => { err.hidden = true; unmark(input); }, { once: true });
+  };
+  // showModal은 첫 단추(×)에 초점을 둔다: 마우스 쓰는 화면에서는 첫 칸으로. 폰은 자판이 구글 단추를 가려 두지 않는다
+  const focusFirst = () => {
+    const el = dlg.querySelector("form")?.elements;
+    (el?.email?.value ? el.password : el?.email)?.focus();
+  };
   // 구글에서 돌아오면: 있는 계정이면 바로 로그인, 처음인 기사면 소속 정보를 더 받는다
   const google = async ({ credential }) => {
     try {
       const out = await post("/api/auth/google", { credential, role: state.role });
       setAuth(out.token, out.user);
-      finish(out.user);
+      finish(out.user, out.created);
     } catch (ex) {
       if (ex.status === 428) { keep(); state.gcred = credential; state.mode = "signup"; render(); return; }
       showErr(ex.message);
@@ -80,21 +102,18 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
     } catch { /* 구글 스크립트가 막히면 이메일 로그인만 보인다 */ }
   };
   const renderGoogleTech = () => {
-    dlg.innerHTML = `
-      <form method="dialog" class="auth-form" novalidate>
-        <button type="button" class="auth-x" aria-label="닫기">×</button>
-        <h2 id="authH">구글 계정으로 기사 가입</h2>
-        <p class="auth-reason">${esc(jwtEmail(state.gcred))} 계정으로 가입해요. 소속만 알려 주세요.</p>
-        <div class="auth-2">
-          <div><label for="aCenter">서비스센터</label><input id="aCenter" name="center" required maxlength="60" placeholder="예: 강남 서비스센터"></div>
-          <div><label for="aNo">사번</label><input id="aNo" name="employee_no" required maxlength="30"></div>
-        </div>
-        <label for="aPhone">연락처</label><input id="aPhone" name="phone" type="tel" required maxlength="30" autocomplete="tel">
-        <p class="auth-note">기사 계정은 관리자가 확인하고 승인하면 상담 요청과 스캔 등록을 쓸 수 있어요.</p>
-        <p class="auth-err" role="alert" hidden></p>
-        <button class="primary auth-go">가입하기</button>
-        <p class="auth-switch"><a href="#" data-back>다른 방법으로 가입</a></p>
-      </form>`;
+    dlg.innerHTML = authShell(`
+      <h2 id="authH">구글 계정으로 기사 가입</h2>
+      <p class="auth-reason">${esc(jwtEmail(state.gcred))} 계정으로 가입해요. 소속만 알려 주세요.</p>
+      <div class="auth-2">
+        <div><label for="aCenter">서비스센터</label><input id="aCenter" name="center" required maxlength="60" placeholder="예: 강남 서비스센터"></div>
+        <div><label for="aNo">사번</label><input id="aNo" name="employee_no" required maxlength="30"></div>
+      </div>
+      <label for="aPhone">연락처</label><input id="aPhone" name="phone" type="tel" required maxlength="30" autocomplete="tel">
+      <p class="auth-note">관리자가 확인하고 승인하면 상담 요청과 스캔 등록을 쓸 수 있어요.</p>
+      <p class="auth-err" id="authErr" role="alert" hidden></p>
+      <button class="primary auth-go">가입하기</button>
+      <p class="auth-switch"><a href="#" data-back>다른 방법으로 가입</a></p>`);
     dlg.querySelector(".auth-x").onclick = () => dlg.close();
     dlg.querySelector("[data-back]").onclick = (e) => { e.preventDefault(); state.gcred = null; render(); };
     const form = dlg.querySelector("form");
@@ -102,8 +121,8 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
     form.onsubmit = async (e) => {
       e.preventDefault();
       const go = dlg.querySelector(".auth-go");
-      const miss = [...form.elements].find((i) => i.required && !i.value.trim());
-      if (miss) { showErr(`${dlg.querySelector(`label[for="${miss.id}"]`)?.textContent.trim()}을(를) 넣어 주세요`); miss.focus(); return; }
+      const bad = checkAuth(Object.fromEntries(new FormData(form)), true);
+      if (bad) { showErr(bad.msg, form.elements[bad.field]); return; }
       go.disabled = true;
       try {
         const out = await post("/api/auth/google", { credential: state.gcred, role: "technician", ...Object.fromEntries(new FormData(form)) });
@@ -113,67 +132,54 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
         // 구글 확인은 1시간짜리라 오래 두면 다시 눌러야 한다
         if (ex.status === 401) { state.gcred = null; render(); showErr("구글 확인 시간이 지났어요. 구글 버튼을 다시 눌러 주세요"); return; }
         showErr(ex.message);
-      } finally { go.disabled = false; }
+      } finally {
+        go.disabled = false;
+        if (dlg.open && !dlg.contains(document.activeElement)) go.focus();
+      }
     };
     form.elements.center.focus();
   };
   const render = () => {
     if (state.gcred && state.role === "technician") return renderGoogleTech();
-    const signup = state.mode === "signup", tech = state.role === "technician";
-    dlg.innerHTML = `
-      <form method="dialog" class="auth-form" novalidate>
-        <button type="button" class="auth-x" aria-label="닫기">×</button>
-        <h2 id="authH">${signup ? (tech ? "기사 회원가입" : "회원가입") : "로그인"}</h2>
-        ${reason ? `<p class="auth-reason">${esc(reason)}</p>` : ""}
-        <div class="role-pick" role="radiogroup" aria-label="계정 종류">
-          <button type="button" role="radio" aria-checked="${!tech}" data-role="customer">
-            <b>고객</b><span>우리 집을 꾸미고 저장해요</span></button>
-          <button type="button" role="radio" aria-checked="${tech}" data-role="technician">
-            <b>기사</b><span>방문 스캔을 등록하고 고객 집을 도와요</span></button>
-        </div>
-        <div class="g-wrap" hidden>
-          <div class="g-btn"></div>
-          <p class="auth-or"><span>또는 이메일로</span></p>
-        </div>
-        <label for="aEmail">이메일</label>
-        <input id="aEmail" name="email" type="email" autocomplete="email" required maxlength="254">
-        <label for="aPw">비밀번호${signup ? " <em>8자 이상</em>" : ""}</label>
-        <input id="aPw" name="password" type="password" autocomplete="${signup ? "new-password" : "current-password"}" required minlength="${signup ? 8 : 1}" maxlength="128">
-        ${signup ? `
-          <label for="aName">이름</label><input id="aName" name="name" required maxlength="40" autocomplete="name">
-          ${tech ? `
-            <div class="auth-2">
-              <div><label for="aCenter">서비스센터</label><input id="aCenter" name="center" required maxlength="60" placeholder="예: 강남 서비스센터"></div>
-              <div><label for="aNo">사번</label><input id="aNo" name="employee_no" required maxlength="30"></div>
-            </div>
-            <label for="aPhone">연락처</label><input id="aPhone" name="phone" type="tel" required maxlength="30" autocomplete="tel">
-            <p class="auth-note">기사 계정은 관리자가 확인하고 승인하면 상담 요청과 스캔 등록을 쓸 수 있어요.</p>` : ""}` : ""}
-        <p class="auth-err" role="alert" hidden></p>
-        <button class="primary auth-go">${signup ? "가입하기" : `${tech ? "기사로" : ""} 로그인`.trim()}</button>
-        <p class="auth-switch">${signup ? "이미 계정이 있나요? <a href='#' data-mode='login'>로그인</a>" : `처음이라면 <a href='#' data-mode='signup'>${tech ? "기사 회원가입" : "회원가입"}</a>`}</p>
-      </form>`;
+    const signup = state.mode === "signup";
+    dlg.innerHTML = authHtml({ mode: state.mode, role: state.role, reason }, esc);
     dlg.querySelector(".auth-x").onclick = () => dlg.close();
-    dlg.querySelectorAll("[data-role]").forEach((b) => (b.onclick = () => { keep(); state.role = b.dataset.role; render(); }));
-    dlg.querySelector("[data-mode]").onclick = (e) => { e.preventDefault(); keep(); state.mode = e.target.dataset.mode; render(); };
+    dlg.querySelectorAll("[data-go]").forEach((a) => (a.onclick = (e) => {
+      e.preventDefault();
+      keep();
+      [state.mode, state.role] = a.dataset.go.split(":");
+      render();
+    }));
     const form = dlg.querySelector("form");
     for (const [k, v] of Object.entries(state.values || {})) if (form.elements[k]) form.elements[k].value = v;
+    const see = dlg.querySelector(".pw-see");
+    see.onclick = () => {
+      const pw = form.elements.password, show = pw.type === "password";
+      pw.type = show ? "text" : "password";
+      see.textContent = show ? "숨기기" : "보기";
+    };
     form.onsubmit = async (e) => {
       e.preventDefault();
-      const err = dlg.querySelector(".auth-err"), go = dlg.querySelector(".auth-go");
+      const go = dlg.querySelector(".auth-go");
       const f = Object.fromEntries(new FormData(form));
-      const miss = [...form.elements].find((i) => i.required && !i.value.trim());
-      if (miss) { err.hidden = false; err.textContent = `${dlg.querySelector(`label[for="${miss.id}"]`)?.firstChild.textContent.trim() || "빈 칸"}을(를) 넣어 주세요`; miss.focus(); return; }
+      const bad = checkAuth(f, signup);
+      if (bad) { showErr(bad.msg, form.elements[bad.field]); return; }
       go.disabled = true;
+      const label = go.textContent;
+      go.textContent = "확인 중…";
       try {
         const out = signup ? await post("/api/auth/signup", { ...f, role: state.role }) : await post("/api/auth/login", f);
         setAuth(out.token, out.user);
-        finish(out.user);
+        finish(out.user, signup);
       } catch (ex) {
-        err.hidden = false;
-        err.textContent = ex.status === 422 && !signup ? "이메일과 비밀번호를 확인해 주세요" : ex.message;
-      } finally { go.disabled = false; }
+        showErr(ex.status === 422 && !signup ? "이메일과 비밀번호를 확인해 주세요" : ex.message);
+      } finally {
+        go.disabled = false;
+        go.textContent = label;
+        if (dlg.open && !dlg.contains(document.activeElement)) go.focus(); // 꺼진 단추에서 빠져나간 초점을 되돌린다
+      }
     };
-    (form.elements.email.value ? form.elements.password : form.elements.email).focus();
+    focusFirst();
     drawGoogle();
   };
   const keep = () => { const form = dlg.querySelector("form"); if (form) state.values = Object.fromEntries([...new FormData(form)].filter(([k]) => k !== "password")); };
@@ -181,7 +187,39 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // 바깥 누르면 닫기
   render();
   dlg.showModal();
+  if (matchMedia("(pointer: fine)").matches) focusFirst();
   return result;
+}
+
+/** 가입 설문(목적·관심 가전). 건너뛰어도 계정에 적어 다시 묻지 않는다. 계정 메뉴에서 다시 열 수 있다 */
+export function openSurvey() {
+  const u = currentUser();
+  if (!u) return;
+  document.querySelector("dialog.survey")?.remove();
+  const dlg = document.createElement("dialog");
+  dlg.className = "auth survey";
+  dlg.setAttribute("aria-labelledby", "surveyH");
+  document.body.append(dlg);
+  let state = { purpose: u.prefs?.purpose || null, interests: [...(u.prefs?.interests || [])] };
+  const save = async (answers) => {
+    try {
+      const user = await api("/api/me/prefs", { method: "PUT", body: JSON.stringify(answers) });
+      setAuth(authToken(), user); // 첫 화면 등이 바로 맞춰진다
+      dlg.close();
+    } catch (ex) {
+      const err = dlg.querySelector(".auth-err");
+      err.hidden = false;
+      err.textContent = ex.message;
+    }
+  };
+  dlg.innerHTML = surveyHtml(state, CATEGORY_GROUP, (c) => CATEGORY[c] || c);
+  const chips = dlg.querySelectorAll(".onb-chip");
+  chips.forEach((b) => (b.onclick = () => { state = pickAnswer(state, b.dataset); paintChips(chips, state); }));
+  dlg.querySelector("[data-save]").onclick = () => save(state);
+  // '나중에': 처음 묻는 것이면 건너뛴 것을 적고, 다시 연 것이면 그대로 닫는다
+  dlg.querySelector("[data-skip]").onclick = () => (u.prefs ? dlg.close() : save({ purpose: null, interests: [] }));
+  dlg.addEventListener("close", () => dlg.remove());
+  dlg.showModal();
 }
 
 export async function logout() {
@@ -207,12 +245,15 @@ export function mountAccount(el) {
         <a role="menuitem" href="#/me">${u.role === "customer" ? "내 집" : "내가 맡은 집"}</a>
         ${isTech(u) ? `<a role="menuitem" href="#/t">기사 화면</a>` : ""}
         ${u.role === "admin" ? `<a role="menuitem" href="#/admin">기사 관리</a>` : ""}
+        ${u.role === "customer" ? `<button role="menuitem" class="acct-prefs">내 관심 설정</button>` : ""}
         <button role="menuitem" class="acct-out">로그아웃</button>
       </div>`;
     const btn = el.querySelector("#acctBtn"), menu = el.querySelector(".acct-menu");
     const show = (on) => { menu.hidden = !on; btn.setAttribute("aria-expanded", String(on)); };
     btn.onclick = (e) => { e.stopPropagation(); show(menu.hidden); };
     menu.onclick = (e) => { if (e.target.closest("a,button")) show(false); };
+    const prefsBtn = el.querySelector(".acct-prefs");
+    if (prefsBtn) prefsBtn.onclick = openSurvey;
     el.querySelector(".acct-out").onclick = () => logout().then(() => { if (/^#\/(me|admin|t)/.test(location.hash)) location.hash = "#/"; });
   };
   document.addEventListener("click", () => { const m = el.querySelector(".acct-menu"); if (m && !m.hidden) { m.hidden = true; el.querySelector("#acctBtn")?.setAttribute("aria-expanded", "false"); } });

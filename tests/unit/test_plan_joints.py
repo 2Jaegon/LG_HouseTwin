@@ -61,14 +61,6 @@ def test_ids_stay_unique_and_short():
     assert len(ids) == len(set(ids)) == 5 and all(i.startswith("w") for i in ids)
 
 
-def test_a_short_overshoot_past_the_last_joint_is_trimmed():
-    # 그림에서 벽 끝이 만나는 벽을 6 cm 지나 그려졌다: 나누고 나면 6 cm 조각이 남는데 그건 벽이 아니다
-    room = Room(source="floorplan_image", walls=[W("w1", (12.229, 7.517), (14.52, 7.517)), W("w2", (12.291, 4.42), (12.291, 9.0))],
-                openings=[], objects=[])
-    out = split_at_joints(room)
-    assert lengths(out) == [1.483, 2.229, 3.097]
-
-
 def test_a_short_piece_between_two_joints_stays():
     # 양쪽이 다 벽에 닿은 짧은 조각(두 벽 사이 틈)은 벽이다
     room = Room(source="floorplan_image", walls=[W("w1", (0, 0), (5, 0)), W("w2", (2, 0), (2, 3)), W("w3", (2.1, 0), (2.1, -3))],

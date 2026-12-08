@@ -18,6 +18,7 @@ import math
 
 from recommender.layout_score import pick, score
 from recommender.runs import TIERS
+from recommender.kitchen_composition import COMPOSITION_PROFILES
 
 from .service_groups import OBJECT_KO
 from .service_layouts import LAYOUT_KO
@@ -25,9 +26,9 @@ from .service_layouts import LAYOUT_KO
 SLOT_OF_CAT = {"refrigerator": "fridges", "kimchi_refrigerator": "fridges", "freezer": "fridges",
                "dishwasher": "dishwasher", "cooktop": "cooktop"}
 SLOT_KO = {"fridges": "냉장고", "dishwasher": "식기세척기", "cooktop": "인덕션"}
-MAX_FRIDGES = 3
+MAX_FRIDGES = 12
 MAX_PLAN_ATTEMPTS = 128  # 전체안 우선, 남는 범위에서 부분안. 선택 조합 탐색이 끝없이 늘지 않게 한다.
-ZONE_TOUCH_M = 0.3   # 주방 영역 테두리에서 이만큼 안이면 그 벽이 영역에 닿았다고 본다
+ZONE_TOUCH_M = 0.02  # 실제 벽 면과 영역의 계산 오차. 열린 경계를 벽으로 확장하지 않는다
 
 
 def _seg_dist(p, a, b) -> float:
@@ -57,11 +58,163 @@ def _touches(wall, poly) -> bool:
 
 
 class PlanMixin:
+    def _selected_kitchen_zone(self, p, zone_id=None):
+        from .service import Invalid
+        zones = [z for z in self.list_zones(p["project_id"]) if z.get("purpose") == "kitchen"]
+        if zone_id:
+            selected = next((z for z in zones if z["zone_id"] == zone_id), None)
+            if selected is None:
+                raise Invalid("선택한 주방 영역이 없어요. 영역을 다시 선택해 주세요")
+            return selected
+        if len(zones) > 1:
+            raise Invalid("여러 주방 영역 중 한 영역을 선택해 주세요")
+        return zones[0] if zones else None
+
+    def _planning_revision(self, room, p, zone_id, skus, scope="kitchen"):
+        selected = self._selected_kitchen_zone(p, zone_id) if scope=="kitchen" else None
+        products = []
+        for sku in sorted(skus):
+            try:
+                products.append(self.catalog.get(sku).model_dump(mode="json"))
+            except (KeyError, ValueError):
+                products.append(sku)
+        data = [room.model_dump(mode="json"), selected, p.get("scene_state"), p.get("home"), products]
+        def canonical(value):
+            if isinstance(value,dict):
+                return {k:canonical(v) for k,v in value.items() if v is not None and v!={} and v!=[]}
+            if isinstance(value,list):
+                return [canonical(v) for v in value]
+            return value
+        return hashlib.sha256(json.dumps(canonical(data), sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+
+    def _planning_wall_options(self, room, p, selected=None):
+        from recommender.runs import frame, to_s
+        from .kitchen_area import wall_spans
+        out = []
+        for wid in self._walls_geo(room,p):
+            fr = frame(self._wall_info(room,wid,p))
+            length = round(fr["L"]*1000,1)
+            ranges = wall_spans(fr,to_s,[selected["polygon_m"]],length,ZONE_TOUCH_M) if selected else [[0.,length]]
+            if ranges:
+                out.append({"wall_id":wid,"length_mm":length,"ranges_mm":ranges})
+        return out
+
+    def kitchen_planning_context(self, pid):
+        p, room = self.get_project(pid), self.get_room(pid)
+        return {**copy.deepcopy(p["scene_state"].get("kitchen",{}).get("planning_site") or {}),
+                "wall_options":self._planning_wall_options(room,p)}
+
+    def assembly_recommendations(self,pid,scope="kitchen",zone_id=None,wall_id=None,wall_range_mm=None):
+        from .service import Invalid
+        from .kitchen_context import planning_context,recommend_appliances
+        p,room=self.get_project(pid),self.get_room(pid)
+        selected=self._selected_kitchen_zone(p,zone_id) if scope=="kitchen" else None
+        context=planning_context(room,p,selected)
+        walls=self._planning_wall_options(room,p,selected)
+        if scope=="wall":
+            if not wall_id:
+                raise Invalid("사용할 벽을 선택해 주세요")
+            wid=self._wall_info(room,wall_id,p)["wall_id"]
+            walls=[w for w in walls if w["wall_id"]==wid]
+            if wall_range_mm is not None:
+                if not walls or not all(math.isfinite(x) for x in wall_range_mm) or not 0<=wall_range_mm[0]<wall_range_mm[1]<=walls[0]["length_mm"]+.1:
+                    raise Invalid("사용할 벽 구간을 실제 벽 길이 안에서 선택해 주세요")
+                walls=[{**walls[0],"ranges_mm":[wall_range_mm]}]
+        rows=recommend_appliances(self.catalog.products,context,walls) if walls else []
+        rows=[r for r in rows if r["rank"]<=6]
+        return {"planning_context":context,"recommendations":rows,
+                "revision":self._planning_revision(room,p,zone_id,[x["sku"] for x in rows],scope=scope)}
+
+    def update_kitchen_planning_context(self, pid, data):
+        p = self.get_project(pid)
+        site = p["scene_state"].setdefault("kitchen",{}).setdefault("planning_site",{})
+        for key,value in data.items():
+            if key == "site_checks":
+                site.setdefault(key,{}).update(copy.deepcopy(value))
+            else:
+                site[key]=copy.deepcopy(value)
+        self._save_project(p)
+        return self.kitchen_planning_context(pid)
+
+    def _candidate_placements(self,q,spec):
+        walls={w["wall_id"] for w in spec["walls"]}
+        run_ids={r["run_id"] for r in self._runs(q) if r["wall_id"] in walls}
+        island=(q["scene_state"].get("kitchen_assembly") or {}).get("island") or {}
+        ids=set(island.get("placement_ids") or [island.get("placement_id")]) if spec.get("island") or spec.get("peninsula") else set()
+        ids.discard(None)
+        ids.update(x["placement_id"] for x in q["scene_state"]["placements"] if ((x.get("cab") or {}).get("run") or {}).get("id") in run_ids)
+        return [x for x in q["scene_state"]["placements"] if x["placement_id"] in ids or x.get("in_cab") in ids]
+
+    def _candidate_assessment(self,room,q,spec,res):
+        from collections import Counter
+        from .kitchen_design import movement_review,rank_key
+        from recommender.assembly import ROLE_OF_KIND
+        owned=self._candidate_placements(q,spec)
+        installation=self._kitchen_install_review(room,q,spec,placements=owned)
+        installation["checks"] += [{"code":i["code"],"label":i["label"],"status":"check"} for r in res["reports"] for i in r["issues"] if i["level"]=="check"]
+        installation["checks"] += [{"code":"cabinet_fit","label":f["label"],"reason":f["summary"],"status":"check"}
+                                  for r in res["reports"] for f in r["fit"] if f["verdict"] in ("unknown","conditional")]
+        installation["checks"] += [{**copy.deepcopy(x["model_review"]),"code":"model_review","status":"check",
+                                    "sku":x["sku"],"placement_id":x["placement_id"]}
+                                  for x in owned if (x.get("model_review") or {}).get("state")=="check"]
+        actual=Counter(x["sku"] for x in owned if not x.get("cab") and self._cat(x.get("sku")) in SLOT_OF_CAT)
+        blocked=list(res["blocking"])
+        if "requested_skus" in spec and actual != Counter(spec["requested_skus"]):
+            blocked.append("선택한 가전 모델과 수량을 모두 배치하지 못했어요")
+        blocked += [self._label(x)+": 가구 본체·문 열림·설치 공간이 겹쳐요" for x in owned if x.get("verdict")=="no_fit"]
+        installation["blocked_reasons"]=list(dict.fromkeys(installation["blocked_reasons"]+blocked))
+        if installation["blocked_reasons"]:
+            installation["status"]="blocked"
+        elif any(c["status"]=="check" for c in installation["checks"]):
+            installation["status"]="check"
+        module_roles={c.get("placement_id"):c.get("type") for r in (q["scene_state"].get("kitchen_assembly") or {}).get("runs",[]) for c in r.get("cabinets",[])}
+        points={}
+        prep_options=[]
+        door_spaces=[]
+        from recommender.door_clearance import door_front_requirement
+        for x in owned:
+            if not x.get("cab") and self._cat(x.get("sku"))=="dishwasher":
+                requirement=door_front_requirement(self.catalog.get(x["sku"]),self.cab_rules.get(x["sku"]))
+                door_spaces.append({"placement":x,"projection_m":requirement["mm"]/1000 if requirement["mm"] is not None else None,
+                                    "confirmed":requirement["confirmed"],"source":requirement["source"]})
+                off=x["size_m"][2]/2+.45
+                points["dishwasher"]=[x["center_xz"][0]+math.cos(x["yaw_rad"])*off,x["center_xz"][1]+math.sin(x["yaw_rad"])*off]
+        for x in owned:
+            if not x.get("cab"):
+                continue
+            role=x.get("planning_role") or module_roles.get(x["placement_id"]) or ROLE_OF_KIND.get(x["cab"]["kind"])
+            role="fridge" if role=="tall" and x["cab"]["kind"]=="fridge" else role
+            if role in ("sink","cooktop","fridge","prep"):
+                off=x["size_m"][2]/2+.45
+                point=[x["center_xz"][0]+math.cos(x["yaw_rad"])*off,x["center_xz"][1]+math.sin(x["yaw_rad"])*off]
+                if role=="prep":
+                    prep_options.append(point)
+                points.setdefault(role,point)
+            installation["checks"].extend(copy.deepcopy((x["cab"].get("rear_finish") or {}).get("checks") or []))
+            if x["cab"].get("parts",{}).get("internal_light"):
+                installation["checks"].append({"code":"display_lighting_unverified","status":"check",
+                    "label":"진열장 내부 조명의 전원·발열·고정·정비 접근 확인 필요"})
+        if installation["status"]!="blocked" and any(c["status"]=="check" for c in installation["checks"]):
+            installation["status"]="check"
+        reservation=(q["scene_state"].get("kitchen_assembly") or {}).get("dining_reservation") or {}
+        movement=movement_review(room,q["scene_state"]["placements"],points,q["scene_state"].get("hidden_objects") or [],
+                                 door_spaces=door_spaces,work_options={"prep":prep_options},
+                                 extra_obstacles=reservation.get("clearance_polygons_m") or [])
+        if "prep" not in points and "sink" in points and "cooktop" in points:
+            movement["sequence_penalty"]+=1
+            movement["checks"].append("싱크와 조리기기 사이 별도 손질 작업 공간 확인 필요")
+        front_bad=sum("front" in i["code"] for r in res["reports"] for i in r["issues"])
+        height_bad=sum("height" in i["code"] or "ceiling" in i["code"] for r in res["reports"] for i in r["issues"])
+        aesthetics={"score":max(0,100-10*front_bad-10*height_bad),"front_alignment":front_bad==0,"height_alignment":height_bad==0,
+                    "materials_known":all(bool((x.get("cab") or {}).get("finish")) for x in owned if x.get("cab")),"checks":[]}
+        return {"installation":installation,"movement":movement,"aesthetics":aesthetics,
+                "rank_key":list(rank_key(installation,movement,aesthetics)),"construction_review":installation["construction_review"]}
+
     # ---- 고른 가전 ----
     def _plan_apps(self, skus: list[str]) -> tuple[dict, list[dict]]:
         """고른 SKU → 엔진 입력 apps. 냉장고류는 여러 대, 식기세척기·인덕션은 1대. 나머지는 지우지 않고 not_placed에 까닭과 같이."""
         apps, out = {"fridges": [], "dishwasher": None, "cooktop": None}, []
-        for sku in dict.fromkeys(skus):
+        for sku in skus:
             slot = SLOT_OF_CAT.get(self._cat(sku))
             if slot is None:
                 out.append({"sku": sku, "why": "빌트인 배치안에서 아직 다루지 않는 종류예요" if self._cat(sku) else "카탈로그에 없는 모델이에요"})
@@ -100,23 +253,20 @@ class PlanMixin:
         return spec
 
     # ---- 같은 주방 ----
-    def _kitchen_walls(self, room, p: dict, wall_id: str) -> tuple[list[str], str]:
-        zs = [z for z in self.list_zones(p["project_id"]) if z.get("purpose") == "kitchen"]
-        if zs:
-            got = set()
-            for z in zs:
-                got |= set(z.get("wall_ids") or []) or {w.wall_id for w in room.walls if _touches(w, z["polygon_m"])}
-            return sorted(got | {wall_id}), "zone"
+    def _kitchen_walls(self, room, p: dict, wall_id: str | None, zone_id=None) -> tuple[list[str], str]:
+        selected = self._selected_kitchen_zone(p,zone_id)
+        if selected:
+            return [w["wall_id"] for w in self._planning_wall_options(room,p,selected)], "zone"
         geo = self._walls_geo(room, p)
         cs, fs = self._corners(geo), self._facing(geo)
         got = {wall_id} | {c[2] for c in cs if c[0] == wall_id} | {c[0] for c in cs if c[2] == wall_id}
         got |= {f[1] for f in fs if f[0] == wall_id} | {f[0] for f in fs if f[1] == wall_id}
         return sorted(got), "linked"
 
-    def _kitchen_area(self, p: dict) -> list[list[list[float]]]:
-        """그린 주방 영역 다각형들 (없으면 빈 목록 = 영역 제한 없음)."""
-        return [[list(map(float, pt)) for pt in z["polygon_m"]] for z in self.list_zones(p["project_id"])
-                if z.get("purpose") == "kitchen" and len(z.get("polygon_m") or []) >= 3]
+    def _kitchen_area(self, p: dict, zone_id=None) -> list[list[list[float]]]:
+        """선택한 한 영역만 사용한다. 여러 영역의 임의 합집합은 금지한다."""
+        z = self._selected_kitchen_zone(p,zone_id)
+        return [[list(map(float,pt)) for pt in z["polygon_m"]]] if z else []
 
     def _wall_existing(self, p: dict) -> dict:
         """벽마다 이미 있는 세트의 장 개수. 배치안이 그 벽을 쓰면 바뀐다."""
@@ -140,35 +290,100 @@ class PlanMixin:
         return q
 
     # ---- 배치안 ----
+    @staticmethod
+    def _compose_specs(specs):
+        profiles=list(COMPOSITION_PROFILES.values())
+        for i,spec in enumerate(specs):
+            spec.setdefault("composition",copy.deepcopy(profiles[i%len(profiles)]))
+        return specs
+
     def _plan_specs(self, room, p0: dict, scope: str, wall_id: str, apps: dict, walls: list[str]) -> list[dict]:
         if scope == "wall":
             roles = self._roles(apps, sink=False)
             sides = ("l", "r") if "tall" in roles else (None,)
-            return [{"layout": "straight", "scope": "wall", "walls": [{"wall_id": wall_id, "roles": roles, "tall_side": s}]} for s in sides]
+            return self._compose_specs([{"layout": "straight", "scope": "wall", "walls": [{"wall_id": wall_id, "roles": roles, "tall_side": s}]} for s in sides])
         seen, out = set(), []
         # 1800mm 휴리스틱으로 제외된 벽도 실제 선택 제품·싱크 구성으로 검사한다.
         # 공식 제품 치수·문/장애물·설치 조건은 _try_spec에서 그대로 검사한다.
-        compact = [{"layout": "straight", "walls": [{"wall_id": wall_id,
-                    "roles": self._roles(apps, sink=True), "tall_side": side}]} for side in ("l", "r")]
+        compact = [{"layout": "straight", "walls": [{"wall_id": wid,
+                    "roles": self._roles(apps, sink=True), "tall_side": side}]} for wid in walls for side in ("l", "r")]
         for spec in self._layout_specs(room, self._free_copy(p0, walls)) + compact:
             ws = [w["wall_id"] for w in spec["walls"]]
-            if wall_id not in ws or not set(ws) <= set(walls):
+            if (wall_id and wall_id not in ws) or not set(ws) <= set(walls):
                 continue
             spec = self._fit_roles({**spec, "scope": "kitchen"}, apps)
             k = json.dumps(spec, sort_keys=True)
             if k not in seen:
                 seen.add(k)
                 out.append(spec)
-        return out
+        return self._compose_specs(out)
 
-    def _plan_try(self, room, p0: dict, spec: dict, apps: dict) -> tuple[dict | None, str | None]:
+    def _plan_try(self, room, p0: dict, spec: dict, apps: dict, rejected=None) -> tuple[dict | None, str | None]:
         spec = copy.deepcopy(spec)
         res, q = self._try_spec(room, p0, spec, apps)
         if not res["ok"]:
             return None, (res.get("issues") or [{}])[0].get("label")
         if res["blocking"]:
+            if rejected is not None:
+                rejected.append({"spec":spec,"layout":spec["layout"],"layout_ko":LAYOUT_KO[spec["layout"]],
+                    "assessment":res.get("assessment"),"can_preview":False,"can_apply":False,"blocking":res["blocking"]})
             return None, res["blocking"][0]
         return {"res": res, "q": q, "spec": spec}, None
+
+    def _functional_specs(self, room, p, specs, walls, apps, functions, seating, *, polygon=None, shapes=None, context=None,dining_mode=None):
+        """열린 경계에도 실제 뒤 벽이 있으면 섬을 검토한다. 영역 크기 검사는 실제 배치 후 수행한다."""
+        out=[s for s in specs if not s.get("island") and not s.get("peninsula")]
+        if polygon is not None:
+            from .island_shapes import variant_options
+            options=variant_options(polygon,household_count=seating or None,
+                house_area_m2=(context or {}).get("house",{}).get("area_m2"),dining_mode=dining_mode,
+                shapes=shapes if shapes is not None else (["rectangle","waterfall","l_return","dining_recess","peninsula"] if dining_mode=="island" else ["rectangle","waterfall","l_return","peninsula"]))
+            # Large targets are tried first in roomy kitchens; the complete
+            # body and operating-space checks still decide which can fit.
+            if (context or {}).get("kitchen",{}).get("area_m2",0)>=20:
+                options.sort(key=lambda x:{"generous":0,"standard":1,"compact":2}[x["island_variant"]])
+            groups={}
+            for option in options:
+                pen=option["island_shape"]=="peninsula"
+                for function in (["storage"] if pen else functions):
+                    if function in ("cooktop","mixed") and not apps.get("cooktop"):
+                        continue
+                    roles=self._roles(apps,True)
+                    if function in ("sink","mixed"):roles=[r for r in roles if r not in ("sink","dishwasher")]
+                    if function in ("cooktop","mixed"):roles=[r for r in roles if r!="cooktop"]
+                    group=groups.setdefault((option["island_shape"],function,option["island_variant"]),[])
+                    for wid in walls:
+                        for side in (("l","r") if pen else (None,)):
+                            spec={"layout":"peninsula" if pen else "island","scope":"kitchen","island":not pen,
+                                "island_function":function,"island_seating":seating,**option,
+                                "walls":[{"wall_id":wid,"roles":roles,"tall_side":("r" if side=="l" else "l") if pen else None}]}
+                            if pen:
+                                spec["peninsula"]={"side":side,"len":min(3000,option["island_size_mm"][0])}
+                                spec["walls"][0]["reserve"]={side:option["island_size_mm"][1]+1010}
+                            group.append(spec)
+            variants=[]
+            base=out[:32]
+            capacity=MAX_PLAN_ATTEMPTS-len(base)
+            for group_items in itertools.zip_longest(*groups.values()):
+                variants.extend(s for s in group_items if s is not None)
+                if len(variants)>=capacity:break
+            return self._compose_specs(base+variants[:capacity])
+        for wid in walls:
+            for function in functions:
+                if function in ("cooktop","mixed") and not apps.get("cooktop"):
+                    continue
+                roles=self._roles(apps,True)
+                if function in ("sink","mixed"):
+                    roles=[r for r in roles if r not in ("sink","dishwasher")]
+                if function in ("cooktop","mixed"):
+                    roles=[r for r in roles if r!="cooktop"]
+                out.append({"layout":"island","scope":"kitchen","island":True,"island_function":function,"island_seating":seating,
+                            "walls":[{"wall_id":wid,"roles":roles,"tall_side":None}]})
+            for side in ("l","r"):
+                out.append({"layout":"peninsula","scope":"kitchen","island_function":"storage","island_seating":seating,
+                            "peninsula":{"side":side,"len":1500},"walls":[{"wall_id":wid,"roles":self._roles(apps,True),
+                                "tall_side":"r" if side=="l" else "l","reserve":{side:1900 if seating else 1668}}]})
+        return self._compose_specs(out)
 
     def _plan_partial(self, room, p0: dict, spec: dict, apps: dict, err: str | None, try_plan=None) -> list[tuple[dict, dict, list[dict]]]:
         """다 못 넣는 배치안: 가장 적게 빼고 들어가는 조합들 (하나 빼기 → 둘 빼기 …). 빠진 모델과 까닭을 적는다.
@@ -191,26 +406,80 @@ class PlanMixin:
                 return out
         return []
 
-    def assembly_plans(self, pid: str, scope: str, wall_id: str, skus: list[str],
-                       walls_pick: list[str] | None = None, clear: list[str] | None = None) -> dict:
+    def assembly_plans(self, pid: str, scope: str, wall_id: str | None, skus: list[str],
+                       walls_pick: list[str] | None = None, clear: list[str] | None = None, *,
+                       zone_id=None, wall_range_mm=None, island_functions=None, island_seating=0,
+                       reference_id=None,reference_analysis=None,island_shapes=None,dining_mode=None,dining_seats=None,
+                       display_tall=None,hood_style=None) -> dict:
         """walls_pick: 주방 전체에서 쓸 벽 (없으면 자동). clear: 숨기고 계산할 스캔 가구 (service_area)."""
         room, p0 = self.get_room(pid), self.get_project(pid)
-        room.wall(wall_id)  # 없는 벽이면 KeyError
+        from .service import Invalid
+        from recommender import style_ref
+        from recommender.kitchen_composition import from_reference
+        ref = self._ref(reference_id,reference_analysis) if reference_id or reference_analysis is not None else None
+        selected = self._selected_kitchen_zone(p0,zone_id) if scope == "kitchen" else None
+        from .kitchen_context import planning_context
+        planning=planning_context(room,p0,selected)
+        if dining_mode is not None and scope!="kitchen":
+            dining_mode=None  # One wall has no authority to reserve another room's floor.
+        seats=dining_seats or min(6,planning["household"]["minimum_people"] or 2)
+        if dining_mode=="island":island_seating=seats
+        if scope == "wall" and not wall_id:
+            raise Invalid("사용할 벽을 선택해 주세요")
+        if wall_id:
+            room.wall(wall_id)
+            wall_id = self._wall_info(room, wall_id, p0)["wall_id"]
+        if scope == "kitchen" and not selected and not wall_id:
+            raise Invalid("주방 영역을 선택하거나 새로 그려 주세요")
+        if wall_range_mm is not None:
+            lengths={w["wall_id"]:w["length_mm"] for w in self._planning_wall_options(room,p0)}
+            if scope != "wall" or not all(math.isfinite(x) for x in wall_range_mm) or not 0 <= wall_range_mm[0] < wall_range_mm[1] <= lengths[wall_id]+.1:
+                raise Invalid("사용할 벽 구간을 실제 벽 길이 안에서 선택해 주세요")
         clear = list(dict.fromkeys(clear or []))
         self._area_check_clear(room, clear)
         apps, not_placed = self._plan_apps(skus)
-        auto, how = self._kitchen_walls(room, p0, wall_id) if scope == "kitchen" else ([wall_id], "wall")
+        auto, how = self._kitchen_walls(room, p0, wall_id,zone_id) if scope == "kitchen" else ([wall_id], "wall")
         walls = auto
         if scope == "kitchen" and walls_pick is not None:
-            walls, how = self._area_walls(room, walls_pick, wall_id), "picked"
+            walls, how = [wid for wid in auto if wid in walls_pick], "picked"
+        context = {"selected_zone":({**selected,"width_mm":round((max(x[0] for x in selected["polygon_m"])-min(x[0] for x in selected["polygon_m"]))*1000),
+                        "depth_mm":round((max(x[1] for x in selected["polygon_m"])-min(x[1] for x in selected["polygon_m"]))*1000)} if selected else None),
+                   "wall_options":self._planning_wall_options(room,p0,selected),"planning_context":planning}
+        if not skus and selected:
+            return {**context,"scope":scope,"wall_id":None,"walls_allowed":walls,"items":self._area_items(room,p0,walls,clear,{}),
+                    "candidates":[],"partial":[],"work_plans":[],"clear_plans":[],"excluded":[],"not_placed":[],"note":None}
         existing = self._wall_existing(p0)
-        specs = self._plan_specs(room, p0, scope, wall_id, apps, walls) if self._app_skus(apps) else []
+        specs = self._plan_specs(room, p0, scope, None if selected or scope=="kitchen" and walls_pick is not None else wall_id, apps, walls) if self._app_skus(apps) else []
+        if selected:
+            modern=island_shapes is not None or dining_mode is not None
+            specs=self._functional_specs(room,p0,specs,walls,apps,island_functions if island_functions is not None else ["storage","sink","cooktop","mixed"],island_seating,
+                polygon=selected["polygon_m"] if modern else None,shapes=island_shapes,context=planning,dining_mode=dining_mode)
+        revision = self._planning_revision(room,p0,selected["zone_id"] if selected else None,skus,scope=scope)
+        for spec in specs:
+            spec.update(requested_skus=list(skus),conditions_revision=revision)
+            if ref:
+                spec.update(reference_id=ref.referenceId,reference_revision=style_ref.fingerprint(ref),composition=from_reference(ref))
+                if reference_analysis is not None:
+                    spec["reference"] = ref.model_dump()
+            if display_tall is not None:spec.setdefault("composition",{})["display_tall"]=display_tall
+            if hood_style is not None:spec.setdefault("composition",{})["hood_style"]=hood_style
+            if dining_mode is not None:
+                spec.update(dining_mode=dining_mode,dining_seats=seats)
+            if any(x is not None for x in (island_shapes,dining_mode,display_tall,hood_style)):
+                spec["planning_options"]={k:v for k,v in {"scope":scope,"zone_id":(selected or {}).get("zone_id"),
+                    "wall_id":wall_id,"wall_range_mm":wall_range_mm,"skus":list(skus),"clear":list(clear),
+                    "island_shapes":island_shapes,"island_functions":island_functions,"island_seating":island_seating,
+                    "dining_mode":dining_mode,"dining_seats":seats,"display_tall":display_tall,"hood_style":hood_style}.items() if v is not None}
+            if selected:
+                spec["zone_id"]=selected["zone_id"]
+            if wall_range_mm is not None:
+                spec["wall_range_mm"]=list(wall_range_mm)
         for spec in specs if clear else []:
             spec["clear_objects"] = list(clear)
-        area = self._kitchen_area(p0) if scope == "kitchen" else []
+        area = self._kitchen_area(p0,zone_id) if scope == "kitchen" else []
         for spec in specs if area else []:  # 그린 주방 영역: 벽 구간 제한·영역 밖 배치 제외 (service_layouts._try_spec)
             spec["area"] = area
-        full, partial, why, failed = [], [], {}, []
+        full, partial, why, failed, rejected = [], [], {}, [], []
         attempts = 0
 
         def try_plan(*args):
@@ -218,7 +487,7 @@ class PlanMixin:
             if attempts >= MAX_PLAN_ATTEMPTS:
                 return None, "선택한 조합의 추가 배치 검토가 필요해요"
             attempts += 1
-            return self._plan_try(*args)
+            return self._plan_try(*args,rejected)
 
         for spec in specs:
             got, err = try_plan(room, p0, spec, apps)
@@ -252,6 +521,11 @@ class PlanMixin:
         top = max((c["_m"]["storage_l"] for c in full + partial + work + cleared), default=0)
         for c in full + partial + work + cleared:
             c["score"] = score(c["_m"], {"storage_l": top})
+            if c.get("assessment"):
+                c["score"]["total"]=None
+                c["score"]["ranking"]="installation_movement_aesthetics"
+        if not_placed:
+            full=[]  # 지원하지 못한 추가 수량을 누락한 후보를 정상 추천하지 않는다.
         chosen = self._plan_pick(full)
         part = pick(partial, n=2)
         note = None
@@ -270,7 +544,7 @@ class PlanMixin:
         if (not chosen and not part and not work and not cleared) or not_placed:
             adjustments.append({
                 "id": "adjustment-review", "kind": "adjustment", "layout_ko": "선택한 가전 유지 · 조건 조정안",
-                "wall_id": wall_id, "requested_skus": list(dict.fromkeys(skus)), "spec": None,
+                "wall_id": wall_id, "requested_skus": list(skus), "spec": None,
                 "can_preview": False, "can_apply": False,
                 "blocking": list(dict.fromkeys([x["why"] for x in not_placed] + [v for v in why.values() if v]))
                     or ["현재 공간과 선택한 조합의 추가 확인이 필요해요"],
@@ -282,12 +556,13 @@ class PlanMixin:
         for c in cleared:
             for x in c["clears"]:
                 blocks[x["id"]] = blocks.get(x["id"], 0) + 1
-        return {"scope": scope, "wall_id": wall_id, "walls_allowed": walls, "walls_from": how, "walls_auto": auto, "apps": apps,
+        return {**context,"scope": scope, "wall_id": wall_id, "walls_allowed": walls, "walls_from": how, "walls_auto": auto, "apps": apps,
                 "clear": clear, "clear_plans": [self._plan_out(c) for c in cleared],
                 "items": self._area_items(room, p0, walls, clear, blocks) if scope == "kitchen" else [],
                 "not_placed": not_placed, "candidates": [self._plan_out(c) for c in chosen],
-                "partial": [self._plan_out(c) for c in part], "tried": len(specs), "note": note,
+                "partial": [{**self._plan_out(c),"can_preview":False,"can_apply":False} for c in part], "tried": len(specs), "note": note,
                 "attempts": attempts, "search_limited": attempts >= MAX_PLAN_ATTEMPTS, "adjustments": adjustments,
+                "rejected":rejected,
                 "work_plans": [self._plan_out(c) for c in pick(work, n=2)], "blocked_by_owned": blocked,
                 "excluded": [{"layout": k, "layout_ko": LAYOUT_KO[k], "why": v} for k, v in why.items()
                              if v and k not in {c["layout"] for c in chosen}]}
@@ -337,13 +612,43 @@ class PlanMixin:
         notes = ([f"고른 벽(벽 {num[wall_id]})의 기존 장 {existing[wall_id]}개는 새 배치로 바뀌어요"] if existing.get(wall_id) else []) \
             + (["냉장고 옆에 키큰 팬트리를 더했어요"] if spec.get("pantry") else [])
         sid = hashlib.sha1(json.dumps([spec, apps], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
+        from collections import Counter
+        from recommender.cabinet import KINDS
+        furniture=Counter((x["cab"]["kind"],x["cab"]["parts"].get("style", ""),x["cab"].get("preset", ""))
+                          for x in self._candidate_placements(q,spec) if x.get("cab"))
+        furniture=[{"kind":kind,"style":style,"preset":preset,"count":n,
+                    "label":("하단 오픈 니치 상부장" if style=="niche" else "가전 니치 키큰장" if style=="homecafe"
+                             else "인출식 팬트리" if style=="pullout" else "서랍 하부장" if style in ("drawer","drawers") else KINDS[kind]["label"])}
+                   for (kind,style,preset),n in sorted(furniture.items())]
         return {"id": f"plan_{sid}", "spec": spec, "layout": spec["layout"], "walls": spec["walls"], "island": res["island"],
                 "pantry": bool(spec.get("pantry")), "blocking": [], "modules": sum(len(pl["modules"]) for _, pl in res["plans"]),
-                "apps": apps, "unplaced": unplaced, "replaces": replaces, "notes": notes, "_m": self._metrics(room, q, res), "_res": res}
+                "apps": apps, "unplaced": unplaced, "replaces": replaces, "notes": notes, "_m": self._metrics(room, q, res), "_res": res,
+                "assessment":res.get("assessment"),"furniture":furniture,
+                "reference_result":copy.deepcopy(res.get("reference_result") or {}),
+                "dining_reservation":copy.deepcopy((q["scene_state"].get("kitchen_assembly") or {}).get("dining_reservation")),
+                "composition":[pl["composition"] for _,pl in res["plans"] if pl.get("composition")]}
 
     @staticmethod
     def _plan_pick(full: list[dict]) -> list[dict]:
         """서로 다른 배치안 최대 4개. 기존 세트를 바꾸는 안만 뽑혔으면 안 바꾸는 안을 하나 넣고, 그 반대도 (둘 다 보여 준다)."""
+        if any(c.get("assessment") for c in full):
+            ordered=pick(full,n=len(full))
+            # Keep the best representative of each feasible shape/function so a
+            # large number of furniture variants cannot hide an entire option.
+            representatives={}
+            for c in ordered:
+                representatives.setdefault((c["layout"],c["spec"].get("island_function"),c["spec"].get("island_shape")),c["id"])
+            maximum=24 if any(c["spec"].get("island_shape") for c in full) else 16
+            ids=set(list(representatives.values())[:maximum])
+            for variant in ("generous","standard","compact"):
+                for c in ordered:
+                    if len(ids)>=maximum:break
+                    if c["spec"].get("island_variant")==variant:ids.add(c["id"])
+            for c in ordered:
+                if len(ids)>=maximum:
+                    break
+                ids.add(c["id"])
+            return [c for c in ordered if c["id"] in ids]
         chosen = pick(full)
         for want in (False, True):
             if any(bool(c["replaces"]) == want for c in chosen):
@@ -357,9 +662,19 @@ class PlanMixin:
         res = c["_res"]
         checks = sorted({i["label"] for r in res["reports"] for i in r["issues"] if i["level"] == "check"}
                         | {f"{f['label']}: {f['summary']}" for r in res["reports"] for f in r["fit"] if f["verdict"] in ("unknown", "conditional")})
-        return {"id": c["id"], "type": c.get("type"), "type_ko": c.get("type_ko"), "layout": c["layout"], "layout_ko": LAYOUT_KO[c["layout"]],
+        function=(c["spec"].get("island_function"))
+        name=LAYOUT_KO[c["layout"]]+(" · "+{"storage":"작업·수납형","sink":"싱크·식기세척기형","cooktop":"인덕션형","mixed":"싱크·인덕션 복합형"}[function] if function else "")
+        reference = None
+        if c["spec"].get("reference_id"):
+            from recommender import style_ref
+            reference = style_ref.describe(self._ref(c["spec"]["reference_id"],c["spec"].get("reference")))
+        return {"id": c["id"], "type": c.get("type"), "type_ko": c.get("type_ko"), "layout": c["layout"], "layout_ko": name,
                 "spec": c["spec"], "apps": c["apps"], "score": c["score"], "checks": checks, "island": c["island"],
                 "unplaced": c["unplaced"], "replaces": c["replaces"], "notes": c["notes"], "clears": c.get("clears", []),
+                "furniture":c.get("furniture",[]),"composition":c.get("composition",[]),
+                "reference":reference,"reference_result":copy.deepcopy(c.get("reference_result") or {}),
+                "assessment":c.get("assessment"),"can_preview":True,"can_apply":not bool(c["unplaced"]),
+                "dining_reservation":copy.deepcopy(c.get("dining_reservation")),
                 "walls": [{"wall_id": wid, "roles": w["roles"], "fill_rate": pl["fill_rate"],
                            "modules": [{"role": m["role"], "w": m["w"], "tier": m["tier"], "sku": m.get("sku")} for m in pl["modules"]]}
                           for (wid, pl), w in zip(res["plans"], c["spec"]["walls"])]}

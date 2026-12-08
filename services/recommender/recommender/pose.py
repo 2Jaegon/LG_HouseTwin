@@ -122,6 +122,10 @@ def wall_rect(w: Wall) -> list[g.Pt]:
 
 
 def room_center(room: Room) -> g.Pt:
+    if room.floor:
+        return g.centroid(room.floor)
+    if room.floors:
+        return g.centroid(max(room.floors,key=len))
     mids = [((w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2) for w in room.walls]
     return g.centroid(mids)
 
@@ -132,6 +136,10 @@ def _inward(room: Room, w: Wall) -> g.WallFrame:
 
 def inside_room(room: Room, p: g.Pt) -> bool:
     """네 방향 광선 중 셋 이상이 벽에 닿으면 방 안 (스캔 벽 사이 틈을 견디기 위해)."""
+    floors=list(room.floors or []) or ([room.floor] if room.floor else [])
+    if floors:
+        from core.kitchen_area import near_or_in
+        return any(near_or_in(p,poly,.02) for poly in floors)
     segs = [(tuple(w.start), tuple(w.end)) for w in room.walls]
     hits = 0
     for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
