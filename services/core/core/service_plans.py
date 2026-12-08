@@ -351,7 +351,7 @@ class PlanMixin:
                     roles=self._roles(apps,True)
                     if function in ("sink","mixed"):roles=[r for r in roles if r not in ("sink","dishwasher")]
                     if function in ("cooktop","mixed"):roles=[r for r in roles if r!="cooktop"]
-                    group=groups.setdefault((option["island_shape"],function),[])
+                    group=groups.setdefault((option["island_shape"],function,option["island_variant"]),[])
                     for wid in walls:
                         for side in (("l","r") if pen else (None,)):
                             spec={"layout":"peninsula" if pen else "island","scope":"kitchen","island":not pen,
@@ -362,10 +362,12 @@ class PlanMixin:
                                 spec["walls"][0]["reserve"]={side:option["island_size_mm"][1]+1010}
                             group.append(spec)
             variants=[]
+            base=out[:32]
+            capacity=MAX_PLAN_ATTEMPTS-len(base)
             for group_items in itertools.zip_longest(*groups.values()):
                 variants.extend(s for s in group_items if s is not None)
-                if len(variants)>=96:break
-            return self._compose_specs(out[:32]+variants[:96])
+                if len(variants)>=capacity:break
+            return self._compose_specs(base+variants[:capacity])
         for wid in walls:
             for function in functions:
                 if function in ("cooktop","mixed") and not apps.get("cooktop"):
@@ -635,9 +637,13 @@ class PlanMixin:
             # large number of furniture variants cannot hide an entire option.
             representatives={}
             for c in ordered:
-                representatives.setdefault((c["layout"],c["spec"].get("island_function"),c["spec"].get("island_shape"),c["spec"].get("island_variant")),c["id"])
+                representatives.setdefault((c["layout"],c["spec"].get("island_function"),c["spec"].get("island_shape")),c["id"])
             maximum=24 if any(c["spec"].get("island_shape") for c in full) else 16
             ids=set(list(representatives.values())[:maximum])
+            for variant in ("generous","standard","compact"):
+                for c in ordered:
+                    if len(ids)>=maximum:break
+                    if c["spec"].get("island_variant")==variant:ids.add(c["id"])
             for c in ordered:
                 if len(ids)>=maximum:
                     break

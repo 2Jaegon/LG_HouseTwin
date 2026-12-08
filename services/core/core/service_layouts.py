@@ -170,6 +170,8 @@ class LayoutMixin:
     def _try_spec(self, room, p0: dict, spec: dict, apps: dict) -> tuple[dict, dict | None]:
         """후보 하나를 사본에 채워 본다. 돌려줌: (결과, 사본 프로젝트 | 실패면 None). spec의 tall_side는 실제 고른 쪽으로 채운다.
         spec.scope(범위 → 벽 → 가전 흐름)가 있으면 이전 설계안을 통째로 빼지 않는다: 쓰는 벽의 세트만 새로 채우고 나머지 벽은 그대로."""
+        if spec.get("dining_mode")=="island" and not (spec.get("island") or spec.get("peninsula")):
+            return {"ok":False,"issues":[{"code":"dining_seating","level":"no","label":"아일랜드에서 식사하려면 요청한 좌석을 갖춘 아일랜드·반도형 안이 필요해요"}]},None
         ref = None
         if spec.get("reference_id"):
             from recommender import style_ref
@@ -225,25 +227,39 @@ class LayoutMixin:
         if spec.get("dining_mode")=="separate":
             from .kitchen_dining import reservations,obstacles_for
             dining_options=reservations(areas[0] if areas else [],spec.get("dining_seats") or 2,
-                                        obstacles_for(room,q["scene_state"]))
+                                        obstacles_for(room,q["scene_state"],product_lookup=self.catalog.get,rule_lookup=self.cab_rules.get))
             if spec.get("dining_hint_id"):
                 dining_options=[r for r in dining_options if r["hint_id"]==spec["dining_hint_id"]]
             if not dining_options:
                 return {"ok":False,"issues":[{"code":"dining_space","level":"no",
                     "label":"선택 영역 안에 식탁 본체와 의자 인출 자리를 확보할 수 없어요. 영역 또는 식사 방식을 조정해 주세요"}]},None
             dining=dining_options[0]
-        if spec.get("dining_mode")=="island" and not (spec.get("island") or spec.get("peninsula")):
-            return {"ok":False,"issues":[{"code":"dining_seating","level":"no","label":"아일랜드에서 식사하려면 요청한 좌석을 갖춘 아일랜드·반도형 안이 필요해요"}]},None
+        elif spec.get("scope")=="wall":
+            from .kitchen_dining import obstacles_for,overlap
+            dining=copy.deepcopy((p0["scene_state"].get("kitchen_assembly") or {}).get("dining_reservation"))
+            if dining and dining.get("mode")=="separate":
+                polygons=([dining["table_polygon_m"]] if dining.get("table_polygon_m") else [])+list(dining.get("clearance_polygons_m") or [])
+                obstacles=obstacles_for(room,q["scene_state"],product_lookup=self.catalog.get,rule_lookup=self.cab_rules.get)
+                if any(overlap(poly,ob) for poly in polygons for ob in obstacles):
+                    return {"ok":False,"issues":[{"code":"dining_space","level":"no",
+                        "label":"이 벽 배치가 기존 식탁 예약·의자 인출 공간과 겹쳐요. 식사 자리를 조정한 뒤 다시 계산해 주세요"}]},None
         island = None
         if (spec.get("island") or spec.get("peninsula")) and spec.get("island_function"):
             from .kitchen_island import build
-            for reservation in dining_options:
+            if spec.get("island_shape") and dining is not None:
                 trial=copy.deepcopy(q)
-                island=build(self,room,trial,{**spec,"dining_reservation":reservation},apps,plans[0])
+                island=build(self,room,trial,{**spec,"dining_reservations":dining_options},apps,plans[0])
                 if island is not None:
                     q=trial
-                    dining=reservation
-                    break
+                    dining=next(r for r in dining_options if r["hint_id"]==island["dining_hint_id"])
+            else:
+                for reservation in dining_options:
+                    trial=copy.deepcopy(q)
+                    island=build(self,room,trial,{**spec,"dining_reservation":reservation},apps,plans[0])
+                    if island is not None:
+                        q=trial
+                        dining=reservation
+                        break
             if island is None:
                 return {"ok":False,"issues":[{"code":"island_blocked","level":"no","label":"선택 기능의 본체·작업대·사방 통로·문 열림을 영역 안에 확보할 수 없어요"}]},None
         elif spec.get("island"):
@@ -265,12 +281,12 @@ class LayoutMixin:
                                                  "label": "주방 영역 밖으로 나가요 (장·가전 바닥 전체가 영역 안에 있어야 해요)"}]}, None
         asm = q["scene_state"]["kitchen_assembly"]
         asm["layout"] = spec["layout"]
-        asm.pop("plan_options",None)
+        if spec.get("scope")!="wall":asm.pop("plan_options",None)
         if spec.get("planning_options"):
             asm["plan_options"]=copy.deepcopy(spec["planning_options"])
         asm.pop("dining_reservation",None)
         if dining:
-            spec["dining_hint_id"]=dining["hint_id"]
+            if dining.get("hint_id"):spec["dining_hint_id"]=dining["hint_id"]
             asm["dining_reservation"]=copy.deepcopy(dining)
         elif spec.get("dining_mode")=="island":
             if (island or {}).get("seating",0)<(spec.get("dining_seats") or 2):

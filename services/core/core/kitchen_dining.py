@@ -50,7 +50,7 @@ def reservations(polygon, seats, obstacles=(), *, limit=16):
                 table=_box(x,z,width/1000,depth/1000,yaw)
                 ident=hashlib.sha1(json.dumps([table,seats],sort_keys=True).encode()).hexdigest()[:12]
                 out.append({"hint_id":ident,"mode":"separate","table_polygon_m":table,"clearance_polygons_m":[clearance],
-                    "seats":seats,"label":f"{seats}인 식탁 추천 자리 · 의자 인출 공간 포함",
+                    "seats":seats,"label":f"식탁 추천 자리 · {seats}석 가정 · 의자 인출 공간 포함",
                     "dimensions_mm":[width,depth,750],"source":"planning_default","confirmed":False,
                     "assumptions":["제품 미선택: 식탁·의자 크기는 설계 가정", "별도 식탁·의자는 실제 가구로 추가하지 않아요"],
                     "_key":(-z, x, yaw)})
@@ -67,7 +67,7 @@ def reservations(polygon, seats, obstacles=(), *, limit=16):
     return chosen
 
 
-def obstacles_for(room, scene):
+def obstacles_for(room, scene, *, product_lookup=None, rule_lookup=None):
     """기존/새 장의 작동 공간, 유지 가구, 실제 문 스윙을 식탁 예약에서 뺀다."""
     from .kitchen_area import foot
     from recommender.pose import rect
@@ -77,10 +77,25 @@ def obstacles_for(room, scene):
         if p.get("center_xz") and p.get("size_m") and (p.get("base_m") or 0)<1.4 and not p.get("in_cab") and not p.get("on"):
             q={**p,"_front_extension_m": max(.6,p.get("required_front_m") or 0)}
             out.append(foot(q))
+        if product_lookup and not p.get("cab") and p.get("sku") and p.get("center_xz") and p.get("size_m") and (p.get("base_m") or 0)<1.4:
+            from recommender.fit import front_space,FitConfig,DOOR_CATEGORIES
+            from recommender.door_clearance import door_front_requirement
+            try:
+                product=product_lookup(p["sku"])
+            except (KeyError,ValueError):
+                continue
+            mm,_=front_space(product,FitConfig())
+            if product.category=="dishwasher":
+                requirement=door_front_requirement(product,rule_lookup(p["sku"]) if rule_lookup else None)
+                if requirement["confirmed"]:mm=requirement["mm"]
+            if mm is None and product.category in DOOR_CATEGORIES:
+                mm=product.door_swing_mm or FitConfig().front_default_mm
+            if mm:
+                out.append(foot({**p,"_front_extension_m":max(.6,mm/1000)}))
     # Project-standard door clearance boxes (model-specific appliance doors are
     # separately rechecked by candidate assessment).
     for opening in room.openings:
-        if opening.type != "door" or not opening.wall_id:
+        if opening.type not in ("door","opening") or not opening.wall_id:
             continue
         wall=room.wall(opening.wall_id)
         length=math.dist(wall.start,wall.end)
@@ -88,6 +103,11 @@ def obstacles_for(room, scene):
             continue
         u=[(wall.end[i]-wall.start[i])/length for i in (0,1)]
         n=[-u[1],u[0]]
-        center=[wall.start[i]+u[i]*(opening.offset_m+opening.width_m/2)+n[i]*opening.width_m/2 for i in (0,1)]
-        out.append(_box(*center,opening.width_m,opening.width_m,math.atan2(u[1],u[0])))
+        depth=(opening.width_m/2 if opening.hinge=="both" else opening.width_m) if opening.type=="door" else min(opening.width_m,1.)
+        # swing is relative to start→end, independent of wall winding. Unknown
+        # swing reserves both sides; it never silently becomes a confirmed door.
+        signs=[1] if opening.swing=="left" else [-1] if opening.swing=="right" else [-1,1]
+        for sign in signs:
+            center=[wall.start[i]+u[i]*(opening.offset_m+opening.width_m/2)+sign*n[i]*depth/2 for i in (0,1)]
+            out.append(_box(*center,opening.width_m,depth,math.atan2(u[1],u[0])))
     return out

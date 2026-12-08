@@ -67,7 +67,11 @@ def signature(c: dict) -> tuple:
     walls = tuple(sorted((w["wall_id"], tuple(sorted(w["roles"])), w.get("tall_side") if "tall" in w["roles"] else None)
                          for w in c["walls"]))
     furniture=tuple(sorted((f["kind"],f.get("style",""),f.get("preset",""),f["count"]) for f in c.get("furniture",[])))
-    return (c["layout"], walls, bool(c.get("island")), bool(c.get("pantry")),(c.get("spec") or {}).get("island_function"),furniture)
+    spec=c.get("spec") or {}
+    island=c.get("island") if isinstance(c.get("island"),dict) else {}
+    geometry=(island.get("shape") or spec.get("island_shape"),
+              tuple(island.get("actual_size_mm") or spec.get("island_size_mm") or []),island.get("seating"))
+    return (c["layout"], walls, bool(c.get("island")), bool(c.get("pantry")),spec.get("island_function"),furniture,geometry)
 
 
 PICK = (("balanced", "균형형", lambda c: (c["score"]["total"] or 0,)),
