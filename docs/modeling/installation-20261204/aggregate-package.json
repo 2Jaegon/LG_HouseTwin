@@ -8,10 +8,10 @@
     "unknown": 0
   },
   "combined_47": {
-    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-motion-guard-20261208\\LG-fridges-and-kimchi-47-motion-verification-v2-20261208.zip",
-    "bytes": 1010706352,
-    "sha256": "8e5fa6b86395f5ea947381b14dff129b08c467db6e1f9255a71300373d27e3d8",
-    "entries": 4762,
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-motion-guard-20261208\\LG-fridges-and-kimchi-47-source-motion-v3-20261208.zip",
+    "bytes": 1058944937,
+    "sha256": "91a93eeb5a34db2692bbd5a214bd3613c92050dda64a10c420591d853c1c29ce",
+    "entries": 4862,
     "crc_test": true
   },
   "baseline_package_preserved": {
@@ -23,17 +23,11 @@
   },
   "all_previous_source_and_GLB_payloads_preserved": true,
   "preserved_binary_entries": 329,
-  "overlay_files": 728,
+  "overlay_files": 1073,
   "actual_r160_runtime_controls_checked": 47,
   "modeling_verification_complete": false,
   "configured_full_extension_blocked_models": [
-    "D646GBB041.CKOR",
-    "D646MEE021.CKOR",
-    "D646SLL041.CKOR",
-    "G646GBB021.AKOR",
-    "G646GBB031.AKOR",
     "G646GBB341.AKOR",
-    "G646MEE021.AKOR",
     "H876GBB011.CKOR",
     "H876GBB111.CKOR",
     "M616GBB0M1.AKOR",
@@ -49,17 +43,25 @@
     "T876MQQ1H1.CKOR"
   ],
   "physical_kinematics_verified_models": 0,
+  "source_motion_modified_models": [
+    "G646MEE021.AKOR",
+    "G646GBB031.AKOR",
+    "G646GBB021.AKOR",
+    "D646GBB041.CKOR",
+    "D646MEE021.CKOR",
+    "D646SLL041.CKOR"
+  ],
   "geometry_WIP": [
-    "G646MEE021.AKOR freezer door opening plan or real top-view video over the entire motion, with fixed body datum and maximum protrusion",
-    "G646MEE021.AKOR freezer drawer outer width/depth, inner door cross-section and measured rail full travel",
-    "Equivalent exact-SKU evidence for the other blocked models; do not copy G646 hinge assumptions into freestanding or other families"
+    "Exact-SKU freezer door opening plan or fixed-camera top-view real video through the complete range, including maximum body-referenced protrusion",
+    "Exact-SKU drawer outer dimensions and rail full extension travel, and applicable removal procedure",
+    "G646GBB341 separate review: existing guide-endpoint reconstruction is not replaced by another model; remaining 13 different-family models are not assigned G646 kinematics"
   ],
   "motion_guard": "drawer-contact-20261208-v1",
   "real_full_drawer_extraction_and_hinge_kinematics": "needs_verification",
   "physical_installation": "needs_verification",
   "production_deployed": false,
   "zip_local_only": true,
-  "implementation_commit": "db22238b0bb8fe344c50ce0dba957169f9e79dbf",
+  "implementation_commit": "0d682a16cb7f56bb790e6229220feb488a77f458",
   "clearance_audit": {
     "manifest": "docs/modeling/clearance-audit-20261208/handoff.json",
     "registered_default_gap_counts": {
