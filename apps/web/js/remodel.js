@@ -2772,6 +2772,7 @@ export async function customer(pid) {
     const altBox = box.querySelector("#altBox");
     if (!altBox) return;
     altBox.innerHTML = altPanelHtml(data);
+    altBox.scrollIntoView({ block: "nearest", behavior: "smooth" }); // 아래 신청 막대에 가리지 않게
     altBox.querySelectorAll("[data-alt-apply]").forEach((b) => (b.onclick = guard(async () => {
       b.disabled = true;
       try {
@@ -2818,9 +2819,9 @@ export async function customer(pid) {
         <h2 class="insp-name">${esc(p.name)}</h2>
         ${p.demo_only ? `<p class="insp-meta"><span class="badge demo">가상 데이터 · 실제 제품 아님</span></p>` : ""}
         ${typeof fv?.price_krw === "number" ? `<p class="insp-price">${priceTagHtml(fv.price_krw, fv.benefit)} <span class="muted">LGE.COM 판매가${fv.benefit?.status === "적용" ? " · 쿠폰 적용" : ""}</span></p>${needsCheck(fv.benefit) ? `<p class="hint-sm">${esc(fv.benefit.reason)}</p>` : ""}` : ""}
+        ${altButtonHtml(x)}
         <div class="insp-benefit" id="inspBenefit"></div>
         ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
-        ${altButtonHtml(x)}
         ${dimsHtml(dimsBasis(x, p, viewer.drawnBox?.(x.placement_id)))}
         ${doorRowHtml(x.placement_id)}
         <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${safeHref(p.source_url) && !p.demo_only ? `<a href="${esc(safeHref(p.source_url))}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p>`;
