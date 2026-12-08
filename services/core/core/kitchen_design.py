@@ -48,7 +48,7 @@ def rank_key(installation, movement, aesthetics):
         round((movement.get("length_m") or 0)+(movement.get("operation_length_m") or 0),2),-(aesthetics.get("score") or 0))
 
 
-def movement_review(room, placements, points, hidden=(), door_spaces=(), work_options=None):
+def movement_review(room, placements, points, hidden=(), door_spaces=(), work_options=None, extra_obstacles=()):
     """같은 점유 격자를 출입구·세척→손질→조리에 재사용한다. 집 밖과 대각선 틈은 통과하지 않는다."""
     from recommender.pose import rect
     from sim.flow import FlowConfig, _Grid, _astar, _entrance
@@ -58,9 +58,10 @@ def movement_review(room, placements, points, hidden=(), door_spaces=(), work_op
            for o in room.objects if o.object_id not in hidden]
     polys += [foot(p) for p in placements if p.get("center_xz") and p.get("size_m")
               and (p.get("base_m") or 0)<1.4 and not p.get("in_cab") and not p.get("on")]
+    polys += list(extra_obstacles)
     outlines=room_outlines(room)
     def grid_for(extra=()):
-        grid=_Grid(room,cfg,polys+list(extra))
+        grid=_Grid(room,cfg,polys+list(extra),bounds=[p for a in outlines for p in a])
         for j in range(grid.ny):
             for i in range(grid.nx):
                 if outlines and not any(near_or_in(grid.center(i,j),a,0.) for a in outlines):
@@ -73,6 +74,8 @@ def movement_review(room, placements, points, hidden=(), door_spaces=(), work_op
         return 0<=i<grid.nx and 0<=j<grid.ny and not grid.block[j][i] and grid.clear[j][i]>=cfg.body_width_m/2
     def locate(p,grid):
         if p is None:
+            return None
+        if outlines and not any(near_or_in(p,a,0.) for a in outlines):
             return None
         c=grid.cell(p)
         if ok(c,grid):

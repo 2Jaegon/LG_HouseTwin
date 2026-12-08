@@ -45,7 +45,7 @@ class ReferenceMixin:
 
     def assembly_reference(self, pid: str, ref_id: str | None = None, analysis: dict | None = None, commit: bool = False,
                            zone_id=None,conditions_revision=None, *, skus=None,scope="kitchen",wall_id=None,
-                           wall_range_mm=None,clear=None,reference_revision=None) -> dict:
+                           wall_range_mm=None,clear=None,reference_revision=None,**planning_options) -> dict:
         ref = self._ref(ref_id, analysis)
         current_ref_revision = style_ref.fingerprint(ref)
         if reference_revision and reference_revision != current_ref_revision:
@@ -59,7 +59,7 @@ class ReferenceMixin:
         selected=self._selected_kitchen_zone(p0,zone_id) if scope=="kitchen" else None
         zone_id=selected["zone_id"] if selected else None
         if skus is not None:
-            return self._reference_selected(pid,ref,list(skus),commit,scope,wall_id,zone_id,wall_range_mm,clear,conditions_revision,analysis)
+            return self._reference_selected(pid,ref,list(skus),commit,scope,wall_id,zone_id,wall_range_mm,clear,conditions_revision,analysis,**planning_options)
         apps = self._asm_default_apps()
         oven = self._ref_oven() if not ref.analyzed_by.get("image") and ({"oven", "microwave"} & set(ref.tallUnitPreferences.contents)) else None
         if oven:
@@ -128,7 +128,7 @@ class ReferenceMixin:
         actual = (project.get("scene_state",{}).get("kitchen_assembly",{}).get("reference_design") or {}).get("report") or actual
         return copy.deepcopy(actual if actual is not None else fallback or {"applied":[],"changed":[],"excluded":[],"unknown":[]})
 
-    def _reference_selected(self,pid,ref,skus,commit,scope,wall_id,zone_id,wall_range_mm,clear,conditions_revision,analysis=None):
+    def _reference_selected(self,pid,ref,skus,commit,scope,wall_id,zone_id,wall_range_mm,clear,conditions_revision,analysis=None,**planning_options):
         """명시한 선택은 일반 배치 생성·미리보기·적용 경로로 그대로 보낸다."""
         room,project = self.get_room(pid),self.get_project(pid)
         revision = self._planning_revision(room,project,zone_id,skus,scope=scope)
@@ -139,7 +139,7 @@ class ReferenceMixin:
         if scope=="kitchen" and not zone_id and not wall_id:
             return {"ok":False,"requires_zone_selection":True,"issues":["설계할 주방 영역 한 개를 먼저 선택해 주세요"]}
         plans = self.assembly_plans(pid,scope,wall_id,skus,clear=clear,zone_id=zone_id,wall_range_mm=wall_range_mm,
-                                    reference_id=ref.referenceId,reference_analysis=analysis)
+                                    reference_id=ref.referenceId,reference_analysis=analysis,**planning_options)
         chosen,fit = style_ref.match(ref,plans["candidates"])
         if plans.get("not_placed") or not chosen:
             return {"ok":False,"reference":style_ref.describe(ref),"not_placed":plans.get("not_placed",[]),

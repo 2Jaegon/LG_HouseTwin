@@ -104,6 +104,27 @@ class PlanMixin:
         return {**copy.deepcopy(p["scene_state"].get("kitchen",{}).get("planning_site") or {}),
                 "wall_options":self._planning_wall_options(room,p)}
 
+    def assembly_recommendations(self,pid,scope="kitchen",zone_id=None,wall_id=None,wall_range_mm=None):
+        from .service import Invalid
+        from .kitchen_context import planning_context,recommend_appliances
+        p,room=self.get_project(pid),self.get_room(pid)
+        selected=self._selected_kitchen_zone(p,zone_id) if scope=="kitchen" else None
+        context=planning_context(room,p,selected)
+        walls=self._planning_wall_options(room,p,selected)
+        if scope=="wall":
+            if not wall_id:
+                raise Invalid("사용할 벽을 선택해 주세요")
+            wid=self._wall_info(room,wall_id,p)["wall_id"]
+            walls=[w for w in walls if w["wall_id"]==wid]
+            if wall_range_mm is not None:
+                if not walls or not all(math.isfinite(x) for x in wall_range_mm) or not 0<=wall_range_mm[0]<wall_range_mm[1]<=walls[0]["length_mm"]+.1:
+                    raise Invalid("사용할 벽 구간을 실제 벽 길이 안에서 선택해 주세요")
+                walls=[{**walls[0],"ranges_mm":[wall_range_mm]}]
+        rows=recommend_appliances(self.catalog.products,context,walls) if walls else []
+        rows=[r for r in rows if r["rank"]<=6]
+        return {"planning_context":context,"recommendations":rows,
+                "revision":self._planning_revision(room,p,zone_id,[x["sku"] for x in rows],scope=scope)}
+
     def update_kitchen_planning_context(self, pid, data):
         p = self.get_project(pid)
         site = p["scene_state"].setdefault("kitchen",{}).setdefault("planning_site",{})
@@ -170,10 +191,15 @@ class PlanMixin:
                     prep_options.append(point)
                 points.setdefault(role,point)
             installation["checks"].extend(copy.deepcopy((x["cab"].get("rear_finish") or {}).get("checks") or []))
+            if x["cab"].get("parts",{}).get("internal_light"):
+                installation["checks"].append({"code":"display_lighting_unverified","status":"check",
+                    "label":"진열장 내부 조명의 전원·발열·고정·정비 접근 확인 필요"})
         if installation["status"]!="blocked" and any(c["status"]=="check" for c in installation["checks"]):
             installation["status"]="check"
+        reservation=(q["scene_state"].get("kitchen_assembly") or {}).get("dining_reservation") or {}
         movement=movement_review(room,q["scene_state"]["placements"],points,q["scene_state"].get("hidden_objects") or [],
-                                 door_spaces=door_spaces,work_options={"prep":prep_options})
+                                 door_spaces=door_spaces,work_options={"prep":prep_options},
+                                 extra_obstacles=reservation.get("clearance_polygons_m") or [])
         if "prep" not in points and "sink" in points and "cooktop" in points:
             movement["sequence_penalty"]+=1
             movement["checks"].append("싱크와 조리기기 사이 별도 손질 작업 공간 확인 필요")
@@ -304,9 +330,42 @@ class PlanMixin:
             return None, res["blocking"][0]
         return {"res": res, "q": q, "spec": spec}, None
 
-    def _functional_specs(self, room, p, specs, walls, apps, functions, seating):
+    def _functional_specs(self, room, p, specs, walls, apps, functions, seating, *, polygon=None, shapes=None, context=None,dining_mode=None):
         """열린 경계에도 실제 뒤 벽이 있으면 섬을 검토한다. 영역 크기 검사는 실제 배치 후 수행한다."""
         out=[s for s in specs if not s.get("island") and not s.get("peninsula")]
+        if polygon is not None:
+            from .island_shapes import variant_options
+            options=variant_options(polygon,household_count=seating or None,
+                house_area_m2=(context or {}).get("house",{}).get("area_m2"),dining_mode=dining_mode,
+                shapes=shapes if shapes is not None else (["rectangle","waterfall","l_return","dining_recess","peninsula"] if dining_mode=="island" else ["rectangle","waterfall","l_return","peninsula"]))
+            # Large targets are tried first in roomy kitchens; the complete
+            # body and operating-space checks still decide which can fit.
+            if (context or {}).get("kitchen",{}).get("area_m2",0)>=20:
+                options.sort(key=lambda x:{"generous":0,"standard":1,"compact":2}[x["island_variant"]])
+            groups={}
+            for option in options:
+                pen=option["island_shape"]=="peninsula"
+                for function in (["storage"] if pen else functions):
+                    if function in ("cooktop","mixed") and not apps.get("cooktop"):
+                        continue
+                    roles=self._roles(apps,True)
+                    if function in ("sink","mixed"):roles=[r for r in roles if r not in ("sink","dishwasher")]
+                    if function in ("cooktop","mixed"):roles=[r for r in roles if r!="cooktop"]
+                    group=groups.setdefault((option["island_shape"],function),[])
+                    for wid in walls:
+                        for side in (("l","r") if pen else (None,)):
+                            spec={"layout":"peninsula" if pen else "island","scope":"kitchen","island":not pen,
+                                "island_function":function,"island_seating":seating,**option,
+                                "walls":[{"wall_id":wid,"roles":roles,"tall_side":("r" if side=="l" else "l") if pen else None}]}
+                            if pen:
+                                spec["peninsula"]={"side":side,"len":min(3000,option["island_size_mm"][0])}
+                                spec["walls"][0]["reserve"]={side:option["island_size_mm"][1]+1010}
+                            group.append(spec)
+            variants=[]
+            for group_items in itertools.zip_longest(*groups.values()):
+                variants.extend(s for s in group_items if s is not None)
+                if len(variants)>=96:break
+            return self._compose_specs(out[:32]+variants[:96])
         for wid in walls:
             for function in functions:
                 if function in ("cooktop","mixed") and not apps.get("cooktop"):
@@ -348,7 +407,8 @@ class PlanMixin:
     def assembly_plans(self, pid: str, scope: str, wall_id: str | None, skus: list[str],
                        walls_pick: list[str] | None = None, clear: list[str] | None = None, *,
                        zone_id=None, wall_range_mm=None, island_functions=None, island_seating=0,
-                       reference_id=None,reference_analysis=None) -> dict:
+                       reference_id=None,reference_analysis=None,island_shapes=None,dining_mode=None,dining_seats=None,
+                       display_tall=None,hood_style=None) -> dict:
         """walls_pick: 주방 전체에서 쓸 벽 (없으면 자동). clear: 숨기고 계산할 스캔 가구 (service_area)."""
         room, p0 = self.get_room(pid), self.get_project(pid)
         from .service import Invalid
@@ -356,6 +416,12 @@ class PlanMixin:
         from recommender.kitchen_composition import from_reference
         ref = self._ref(reference_id,reference_analysis) if reference_id or reference_analysis is not None else None
         selected = self._selected_kitchen_zone(p0,zone_id) if scope == "kitchen" else None
+        from .kitchen_context import planning_context
+        planning=planning_context(room,p0,selected)
+        if dining_mode is not None and scope!="kitchen":
+            dining_mode=None  # One wall has no authority to reserve another room's floor.
+        seats=dining_seats or min(6,planning["household"]["minimum_people"] or 2)
+        if dining_mode=="island":island_seating=seats
         if scope == "wall" and not wall_id:
             raise Invalid("사용할 벽을 선택해 주세요")
         if wall_id:
@@ -376,14 +442,16 @@ class PlanMixin:
             walls, how = [wid for wid in auto if wid in walls_pick], "picked"
         context = {"selected_zone":({**selected,"width_mm":round((max(x[0] for x in selected["polygon_m"])-min(x[0] for x in selected["polygon_m"]))*1000),
                         "depth_mm":round((max(x[1] for x in selected["polygon_m"])-min(x[1] for x in selected["polygon_m"]))*1000)} if selected else None),
-                   "wall_options":self._planning_wall_options(room,p0,selected)}
+                   "wall_options":self._planning_wall_options(room,p0,selected),"planning_context":planning}
         if not skus and selected:
             return {**context,"scope":scope,"wall_id":None,"walls_allowed":walls,"items":self._area_items(room,p0,walls,clear,{}),
                     "candidates":[],"partial":[],"work_plans":[],"clear_plans":[],"excluded":[],"not_placed":[],"note":None}
         existing = self._wall_existing(p0)
         specs = self._plan_specs(room, p0, scope, None if selected or scope=="kitchen" and walls_pick is not None else wall_id, apps, walls) if self._app_skus(apps) else []
         if selected:
-            specs=self._functional_specs(room,p0,specs,walls,apps,island_functions if island_functions is not None else ["storage","sink","cooktop","mixed"],island_seating)
+            modern=island_shapes is not None or dining_mode is not None
+            specs=self._functional_specs(room,p0,specs,walls,apps,island_functions if island_functions is not None else ["storage","sink","cooktop","mixed"],island_seating,
+                polygon=selected["polygon_m"] if modern else None,shapes=island_shapes,context=planning,dining_mode=dining_mode)
         revision = self._planning_revision(room,p0,selected["zone_id"] if selected else None,skus,scope=scope)
         for spec in specs:
             spec.update(requested_skus=list(skus),conditions_revision=revision)
@@ -391,6 +459,15 @@ class PlanMixin:
                 spec.update(reference_id=ref.referenceId,reference_revision=style_ref.fingerprint(ref),composition=from_reference(ref))
                 if reference_analysis is not None:
                     spec["reference"] = ref.model_dump()
+            if display_tall is not None:spec.setdefault("composition",{})["display_tall"]=display_tall
+            if hood_style is not None:spec.setdefault("composition",{})["hood_style"]=hood_style
+            if dining_mode is not None:
+                spec.update(dining_mode=dining_mode,dining_seats=seats)
+            if any(x is not None for x in (island_shapes,dining_mode,display_tall,hood_style)):
+                spec["planning_options"]={k:v for k,v in {"scope":scope,"zone_id":(selected or {}).get("zone_id"),
+                    "wall_id":wall_id,"wall_range_mm":wall_range_mm,"skus":list(skus),"clear":list(clear),
+                    "island_shapes":island_shapes,"island_functions":island_functions,"island_seating":island_seating,
+                    "dining_mode":dining_mode,"dining_seats":seats,"display_tall":display_tall,"hood_style":hood_style}.items() if v is not None}
             if selected:
                 spec["zone_id"]=selected["zone_id"]
             if wall_range_mm is not None:
@@ -546,6 +623,7 @@ class PlanMixin:
                 "apps": apps, "unplaced": unplaced, "replaces": replaces, "notes": notes, "_m": self._metrics(room, q, res), "_res": res,
                 "assessment":res.get("assessment"),"furniture":furniture,
                 "reference_result":copy.deepcopy(res.get("reference_result") or {}),
+                "dining_reservation":copy.deepcopy((q["scene_state"].get("kitchen_assembly") or {}).get("dining_reservation")),
                 "composition":[pl["composition"] for _,pl in res["plans"] if pl.get("composition")]}
 
     @staticmethod
@@ -557,10 +635,11 @@ class PlanMixin:
             # large number of furniture variants cannot hide an entire option.
             representatives={}
             for c in ordered:
-                representatives.setdefault((c["layout"],c["spec"].get("island_function")),c["id"])
-            ids=set(representatives.values())
+                representatives.setdefault((c["layout"],c["spec"].get("island_function"),c["spec"].get("island_shape"),c["spec"].get("island_variant")),c["id"])
+            maximum=24 if any(c["spec"].get("island_shape") for c in full) else 16
+            ids=set(list(representatives.values())[:maximum])
             for c in ordered:
-                if len(ids)>=16:
+                if len(ids)>=maximum:
                     break
                 ids.add(c["id"])
             return [c for c in ordered if c["id"] in ids]
@@ -589,6 +668,7 @@ class PlanMixin:
                 "furniture":c.get("furniture",[]),"composition":c.get("composition",[]),
                 "reference":reference,"reference_result":copy.deepcopy(c.get("reference_result") or {}),
                 "assessment":c.get("assessment"),"can_preview":True,"can_apply":not bool(c["unplaced"]),
+                "dining_reservation":copy.deepcopy(c.get("dining_reservation")),
                 "walls": [{"wall_id": wid, "roles": w["roles"], "fill_rate": pl["fill_rate"],
                            "modules": [{"role": m["role"], "w": m["w"], "tier": m["tier"], "sku": m.get("sku")} for m in pl["modules"]]}
                           for (wid, pl), w in zip(res["plans"], c["spec"]["walls"])]}

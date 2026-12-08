@@ -1,0 +1,93 @@
+"""가구를 생성하지 않는 식탁·의자 인출 자리 예약. m 단위의 가상 장애물."""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+
+from .kitchen_area import polygon_inside, _cuts, in_poly
+
+
+def overlap(a, b):
+    """일반 단순 다각형 교차. 오목한 형상을 볼록 SAT로 합치지 않는다."""
+    if any(in_poly(p, b) for p in a) or any(in_poly(p, a) for p in b):
+        return True
+    return any(_cuts(p, q, r, s) for p,q in zip(a, a[1:]+a[:1]) for r,s in zip(b, b[1:]+b[:1]))
+
+
+def _box(x, z, w, d, yaw):
+    u,v=(math.cos(yaw), math.sin(yaw)),(-math.sin(yaw),math.cos(yaw))
+    return [[round(x+a*u[0]+b*v[0],5), round(z+a*u[1]+b*v[1],5)] for a,b in ((-w/2,-d/2),(w/2,-d/2),(w/2,d/2),(-w/2,d/2))]
+
+
+def reservations(polygon, seats, obstacles=(), *, limit=16):
+    """선택 영역에 전체 본체+의자 인출 공간이 들어가는 결정적 후보. 치수는 설계 가정."""
+    if len(polygon) < 3:
+        return []
+    seats = min(6, max(1, seats))
+    width = 900 if seats <= 2 else 1400 if seats <= 4 else 1800
+    depth = 800 if seats <= 4 else 900
+    # Chairs are on the two long sides. 750 mm is a planning allowance for
+    # pulling out a chair; actual chosen chairs/table must be measured later.
+    ew, ed = width/1000 + .2, depth/1000 + 1.5
+    x0,x1=min(p[0] for p in polygon),max(p[0] for p in polygon)
+    z0,z1=min(p[1] for p in polygon),max(p[1] for p in polygon)
+    angles = sorted({round(math.atan2(b[1]-a[1],b[0]-a[0]) % math.pi,6) for a,b in zip(polygon,polygon[1:]+polygon[:1])})
+    out=[]
+    for yaw in angles:
+        bw=abs(math.cos(yaw))*ew+abs(math.sin(yaw))*ed
+        bd=abs(math.sin(yaw))*ew+abs(math.cos(yaw))*ed
+        if bw>x1-x0 or bd>z1-z0:
+            continue
+        nx,nz=max(1,math.ceil((x1-x0-bw)/.35)), max(1,math.ceil((z1-z0-bd)/.35))
+        for iz in range(nz+1):
+            for ix in range(nx+1):
+                x=x0+bw/2+(x1-x0-bw)*ix/nx
+                z=z0+bd/2+(z1-z0-bd)*iz/nz
+                clearance=_box(x,z,ew,ed,yaw)
+                if not polygon_inside(clearance,polygon,tol=0) or any(overlap(clearance, o) for o in obstacles):
+                    continue
+                table=_box(x,z,width/1000,depth/1000,yaw)
+                ident=hashlib.sha1(json.dumps([table,seats],sort_keys=True).encode()).hexdigest()[:12]
+                out.append({"hint_id":ident,"mode":"separate","table_polygon_m":table,"clearance_polygons_m":[clearance],
+                    "seats":seats,"label":f"{seats}인 식탁 추천 자리 · 의자 인출 공간 포함",
+                    "dimensions_mm":[width,depth,750],"source":"planning_default","confirmed":False,
+                    "assumptions":["제품 미선택: 식탁·의자 크기는 설계 가정", "별도 식탁·의자는 실제 가구로 추가하지 않아요"],
+                    "_key":(-z, x, yaw)})
+    # Spread candidates rather than retaining sixteen neighboring grid cells.
+    out.sort(key=lambda r:r.pop("_key"))
+    chosen=[]
+    for r in out:
+        p=r["table_polygon_m"]; center=[sum(x[i] for x in p)/4 for i in (0,1)]
+        if any(math.dist(center,[sum(x[i] for x in c["table_polygon_m"])/4 for i in (0,1)]) < .7 for c in chosen):
+            continue
+        chosen.append(r)
+        if len(chosen)>=limit:
+            break
+    return chosen
+
+
+def obstacles_for(room, scene):
+    """기존/새 장의 작동 공간, 유지 가구, 실제 문 스윙을 식탁 예약에서 뺀다."""
+    from .kitchen_area import foot
+    from recommender.pose import rect
+    hidden=set(scene.get("hidden_objects") or [])
+    out=[rect((o.position[0],o.position[2]),o.yaw_rad,o.bbox_m.w,o.bbox_m.d) for o in room.objects if o.object_id not in hidden]
+    for p in scene.get("placements") or []:
+        if p.get("center_xz") and p.get("size_m") and (p.get("base_m") or 0)<1.4 and not p.get("in_cab") and not p.get("on"):
+            q={**p,"_front_extension_m": max(.6,p.get("required_front_m") or 0)}
+            out.append(foot(q))
+    # Project-standard door clearance boxes (model-specific appliance doors are
+    # separately rechecked by candidate assessment).
+    for opening in room.openings:
+        if opening.type != "door" or not opening.wall_id:
+            continue
+        wall=room.wall(opening.wall_id)
+        length=math.dist(wall.start,wall.end)
+        if not length:
+            continue
+        u=[(wall.end[i]-wall.start[i])/length for i in (0,1)]
+        n=[-u[1],u[0]]
+        center=[wall.start[i]+u[i]*(opening.offset_m+opening.width_m/2)+n[i]*opening.width_m/2 for i in (0,1)]
+        out.append(_box(*center,opening.width_m,opening.width_m,math.atan2(u[1],u[0])))
+    return out

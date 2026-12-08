@@ -47,9 +47,11 @@ def _pip(p: Pt, poly: Sequence[Pt]) -> bool:
 
 
 class _Grid:
-    def __init__(self, room: Room, cfg: FlowConfig, polys: list[Sequence[Pt]], gaps: Iterable[Sequence[Pt]] = ()):
+    def __init__(self, room: Room, cfg: FlowConfig, polys: list[Sequence[Pt]], gaps: Iterable[Sequence[Pt]] = (), *, bounds=()):
         xs = [c for w in room.walls for c in (w.start[0], w.end[0])] or [-1.0, 1.0]
         ys = [c for w in room.walls for c in (w.start[1], w.end[1])] or [-1.0, 1.0]
+        xs += [p[0] for p in bounds]
+        ys += [p[1] for p in bounds]
         if max(xs) - min(xs) > 200.0 or max(ys) - min(ys) > 200.0:
             raise ValueError("방 크기가 허용 범위(200m)를 초과했습니다")
         pad = 0.6

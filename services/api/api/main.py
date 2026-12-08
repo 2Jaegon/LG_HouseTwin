@@ -1168,6 +1168,25 @@ class CompositionIn(BaseModel):
     pantry: Literal["off", "prefer"] = "prefer"
     reference_id: Optional[str] = Field(None, min_length=1, max_length=80)
     appliance_niche: Optional[Literal["off","prefer"]] = None
+    display_tall: Optional[Literal["off","prefer"]] = None
+    hood_style: Optional[Literal["hidden","chimney"]] = None
+
+
+class PlanningOptionsIn(BaseModel):
+    model_config = {"extra":"forbid"}
+    scope: Optional[Literal["kitchen","wall"]] = None
+    zone_id: Optional[str] = Field(None,max_length=40)
+    wall_id: Optional[str] = Field(None,max_length=40)
+    wall_range_mm: Optional[list[float]] = Field(None,min_length=2,max_length=2)
+    skus: Optional[list[str]] = Field(None,max_length=12)
+    clear: Optional[list[str]] = Field(None,max_length=100)
+    island_shapes: Optional[list[Literal["rectangle","waterfall","l_return","dining_recess","peninsula"]]] = Field(None,max_length=5)
+    island_functions: Optional[list[Literal["storage","sink","cooktop","mixed"]]] = Field(None,max_length=4)
+    island_seating: Optional[int] = Field(None,ge=0,le=6)
+    dining_mode: Optional[Literal["separate","island","none"]] = None
+    dining_seats: Optional[int] = Field(None,ge=1,le=6)
+    display_tall: Optional[Literal["off","prefer"]] = None
+    hood_style: Optional[Literal["hidden","chimney"]] = None
 
 
 class CandSpecIn(BaseModel):
@@ -1193,6 +1212,13 @@ class CandSpecIn(BaseModel):
     wall_range_mm: Optional[list[float]] = Field(None, min_length=2, max_length=2)
     island_function: Optional[Literal["storage", "sink", "cooktop", "mixed"]] = None
     island_seating: int = Field(0, ge=0, le=6)
+    island_shape: Optional[Literal["rectangle","waterfall","l_return","dining_recess","peninsula"]] = None
+    island_variant: Optional[Literal["compact","standard","generous"]] = None
+    island_size_mm: Optional[list[Annotated[float, Field(gt=0, le=10000, allow_inf_nan=False)]]] = Field(None,min_length=2,max_length=2)
+    dining_mode: Optional[Literal["separate","island","none"]] = None
+    dining_seats: Optional[int] = Field(None,ge=1,le=6)
+    dining_hint_id: Optional[str] = Field(None,max_length=40)
+    planning_options: Optional[PlanningOptionsIn] = None
 
 
 class CandApplyIn(BaseModel):
@@ -1223,6 +1249,24 @@ class PlansIn(BaseModel):
     walls: Optional[list[str]] = Field(None, max_length=40)  # 주방 전체에서 쓸 벽 (없으면 자동)
     clear: list[str] = Field(default_factory=list, max_length=100)  # 치우고 계산할 스캔 가구
     reference_id: Optional[str] = Field(None, min_length=1, max_length=40)
+    island_shapes: Optional[list[Literal["rectangle","waterfall","l_return","dining_recess","peninsula"]]] = Field(None,max_length=5)
+    dining_mode: Optional[Literal["separate","island","none"]] = None
+    dining_seats: Optional[int] = Field(None,ge=1,le=6)
+    display_tall: Optional[Literal["off","prefer"]] = None
+    hood_style: Optional[Literal["hidden","chimney"]] = None
+
+
+class RecommendationsIn(BaseModel):
+    model_config = {"extra":"forbid"}
+    scope: Literal["kitchen","wall"] = "kitchen"
+    zone_id: Optional[str] = Field(None,max_length=40)
+    wall_id: Optional[str] = Field(None,max_length=40)
+    wall_range_mm: Optional[list[float]] = Field(None,min_length=2,max_length=2)
+
+
+@app.post("/api/projects/{pid}/assembly/recommendations")
+def assembly_recommendations(pid: str, body: RecommendationsIn, s: Service = S):
+    return s.assembly_recommendations(pid,**body.model_dump())
 
 
 @app.post("/api/projects/{pid}/assembly/plans")
@@ -1231,7 +1275,9 @@ def assembly_plans(pid: str, body: PlansIn, s: Service = S):
     try:
         return s.assembly_plans(pid, body.scope, body.wall_id, body.skus, body.walls, body.clear,
                                 zone_id=body.zone_id, wall_range_mm=body.wall_range_mm,
-                                island_functions=body.island_functions, island_seating=body.island_seating,reference_id=body.reference_id)
+                                island_functions=body.island_functions, island_seating=body.island_seating,reference_id=body.reference_id,
+                                island_shapes=body.island_shapes,dining_mode=body.dining_mode,dining_seats=body.dining_seats,
+                                display_tall=body.display_tall,hood_style=body.hood_style)
     except NotFound:
         raise
     except KeyError:
@@ -1304,6 +1350,13 @@ class RefApplyIn(BaseModel):
     wall_id: Optional[str] = Field(None,max_length=40)
     wall_range_mm: Optional[list[float]] = Field(None,min_length=2,max_length=2)
     clear: list[str] = Field(default_factory=list,max_length=100)
+    island_shapes: Optional[list[Literal["rectangle","waterfall","l_return","dining_recess","peninsula"]]] = Field(None,max_length=5)
+    island_functions: Optional[list[Literal["storage","sink","cooktop","mixed"]]] = Field(None,max_length=4)
+    island_seating: int = Field(0,ge=0,le=6)
+    dining_mode: Optional[Literal["separate","island","none"]] = None
+    dining_seats: Optional[int] = Field(None,ge=1,le=6)
+    display_tall: Optional[Literal["off","prefer"]] = None
+    hood_style: Optional[Literal["hidden","chimney"]] = None
 
 
 @app.get("/api/references")
@@ -1324,13 +1377,17 @@ async def analyze_reference(file: UploadFile = File(...), s: Service = S):
 def preview_reference(pid: str, body: RefApplyIn, s: Service = S):
     return s.assembly_reference(pid, body.reference_id, body.analysis, commit=False,zone_id=body.zone_id,
         skus=body.skus,scope=body.scope,wall_id=body.wall_id,wall_range_mm=body.wall_range_mm,clear=body.clear,
-        conditions_revision=body.conditions_revision,reference_revision=body.reference_revision)
+        conditions_revision=body.conditions_revision,reference_revision=body.reference_revision,
+        island_shapes=body.island_shapes,dining_mode=body.dining_mode,dining_seats=body.dining_seats,
+        display_tall=body.display_tall,hood_style=body.hood_style,island_functions=body.island_functions,island_seating=body.island_seating)
 
 
 @app.post("/api/projects/{pid}/assembly/reference")
 def apply_reference(pid: str, body: RefApplyIn, s: Service = S):
     return s.assembly_reference(pid, body.reference_id, body.analysis, commit=True,zone_id=body.zone_id,conditions_revision=body.conditions_revision,
-        skus=body.skus,scope=body.scope,wall_id=body.wall_id,wall_range_mm=body.wall_range_mm,clear=body.clear,reference_revision=body.reference_revision)
+        skus=body.skus,scope=body.scope,wall_id=body.wall_id,wall_range_mm=body.wall_range_mm,clear=body.clear,reference_revision=body.reference_revision,
+        island_shapes=body.island_shapes,dining_mode=body.dining_mode,dining_seats=body.dining_seats,
+        display_tall=body.display_tall,hood_style=body.hood_style,island_functions=body.island_functions,island_seating=body.island_seating)
 
 
 @app.post("/api/projects/{pid}/assembly/module/preview")
@@ -1780,6 +1837,7 @@ class HomeProfileIn(_Strict):
     planned: list[ApplianceIn] = Field(default_factory=list, max_length=30)
     remodel: Literal["none", "partial", "full", "unknown"] = "unknown"
     spaces: SpacesIn = Field(default_factory=SpacesIn)
+    area_m2: Optional[float] = Field(None,strict=True,gt=0,le=2000,allow_inf_nan=False)
 
 
 XZ = Annotated[list[float], Field(min_length=2, max_length=2)]
@@ -1850,7 +1908,10 @@ def home_get(pid: str, s: Service = S):
 
 @app.put("/api/projects/{pid}/home/profile")
 def home_profile(pid: str, body: HomeProfileIn, s: Service = S):
-    return s.put_home_profile(pid, body.model_dump(exclude_none=True))
+    data=body.model_dump(exclude_none=True)
+    if "area_m2" in body.model_fields_set:
+        data["area_m2"]=body.area_m2
+    return s.put_home_profile(pid,data)
 
 
 @app.post("/api/projects/{pid}/home/skip")

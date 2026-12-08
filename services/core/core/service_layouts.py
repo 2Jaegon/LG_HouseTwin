@@ -220,10 +220,30 @@ class LayoutMixin:
             w["tall_side"] = out["plan"]["tall_side"]
             plans.append((w["wall_id"], out["plan"]))
             reps.append(out["run"])
+        dining=None
+        dining_options=[None]
+        if spec.get("dining_mode")=="separate":
+            from .kitchen_dining import reservations,obstacles_for
+            dining_options=reservations(areas[0] if areas else [],spec.get("dining_seats") or 2,
+                                        obstacles_for(room,q["scene_state"]))
+            if spec.get("dining_hint_id"):
+                dining_options=[r for r in dining_options if r["hint_id"]==spec["dining_hint_id"]]
+            if not dining_options:
+                return {"ok":False,"issues":[{"code":"dining_space","level":"no",
+                    "label":"선택 영역 안에 식탁 본체와 의자 인출 자리를 확보할 수 없어요. 영역 또는 식사 방식을 조정해 주세요"}]},None
+            dining=dining_options[0]
+        if spec.get("dining_mode")=="island" and not (spec.get("island") or spec.get("peninsula")):
+            return {"ok":False,"issues":[{"code":"dining_seating","level":"no","label":"아일랜드에서 식사하려면 요청한 좌석을 갖춘 아일랜드·반도형 안이 필요해요"}]},None
         island = None
         if (spec.get("island") or spec.get("peninsula")) and spec.get("island_function"):
             from .kitchen_island import build
-            island=build(self,room,q,spec,apps,plans[0])
+            for reservation in dining_options:
+                trial=copy.deepcopy(q)
+                island=build(self,room,trial,{**spec,"dining_reservation":reservation},apps,plans[0])
+                if island is not None:
+                    q=trial
+                    dining=reservation
+                    break
             if island is None:
                 return {"ok":False,"issues":[{"code":"island_blocked","level":"no","label":"선택 기능의 본체·작업대·사방 통로·문 열림을 영역 안에 확보할 수 없어요"}]},None
         elif spec.get("island"):
@@ -245,6 +265,21 @@ class LayoutMixin:
                                                  "label": "주방 영역 밖으로 나가요 (장·가전 바닥 전체가 영역 안에 있어야 해요)"}]}, None
         asm = q["scene_state"]["kitchen_assembly"]
         asm["layout"] = spec["layout"]
+        asm.pop("plan_options",None)
+        if spec.get("planning_options"):
+            asm["plan_options"]=copy.deepcopy(spec["planning_options"])
+        asm.pop("dining_reservation",None)
+        if dining:
+            spec["dining_hint_id"]=dining["hint_id"]
+            asm["dining_reservation"]=copy.deepcopy(dining)
+        elif spec.get("dining_mode")=="island":
+            if (island or {}).get("seating",0)<(spec.get("dining_seats") or 2):
+                return {"ok":False,"issues":[{"code":"dining_seating","level":"no","label":"요청한 인원만큼 아일랜드 좌석과 의자 인출 공간을 확보하지 못했어요"}]},None
+            asm["dining_reservation"]={"mode":"island","seats":spec.get("dining_seats") or 2,
+                "label":"아일랜드 식사 자리 · 별도 식탁 없음","source":"planning_default","confirmed":False,
+                "seating_bays":copy.deepcopy((island or {}).get("seating_bays") or []),
+                "table_polygon_m":[],"clearance_polygons_m":[],"dimensions_mm":[],
+                "assumptions":["실제 의자 높이·크기와 인출 공간 현장 확인 필요"]}
         if spec.get("zone_id"):
             asm["zone_id"]=spec["zone_id"]
             asm["zone_polygon_m"]=copy.deepcopy(areas[0])
@@ -302,6 +337,12 @@ class LayoutMixin:
             rep["issues"].extend(copy.deepcopy(i) for i in plan.get("issues") or [] if i.get("level")=="check" and (i["code"],i["label"]) not in known)
         if reference_design and reps:
             reps[0]["issues"].extend({"code":c["code"],"label":c["label"],"level":"check"} for c in reference_design["checks"])
+        if island and reps:
+            reps[0]["issues"].extend({"code":c.get("code","island_geometry"),"label":c["label"],"level":"check"}
+                                     for c in island.get("geometry_checks") or [] if c.get("status")!="pass")
+        if dining and reps:
+            reps[0]["issues"].append({"code":"dining_dimensions_assumed","level":"check",
+                "label":"식탁·의자 미선택: 추천 자리 치수와 의자 인출 공간은 실제 제품 선택 후 확인 필요"})
         bad = [i["label"] for r in reps for i in r["issues"] if i["level"] == "no"]
         bad += [f"{f['label']}: {f['summary']}" for r in reps for f in r["fit"] if f["verdict"] == "no_fit"]
         res={"ok": True, "plans": plans, "reports": reps, "blocking": sorted(set(bad)), "island": island}

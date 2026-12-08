@@ -315,7 +315,7 @@ def _fills(wall: dict, modules: list[dict], ops: list[dict], say, name) -> None:
         m["top_fill_mm"] = cf["height_mm"]
         for check in cf["checks"]:
             say(check["code"], check["status"], m, check["label"])
-        if (cf["height_mm"] or 0) > FILL_MAX_MM:
+        if (cf["height_mm"] or 0) > FILL_MAX_MM and cf.get("mode") != "storage":
             say("fill_tall", "info", m, f"{name(m)} 위 마감판이 {round(cf['height_mm']):,} mm예요. 장 높이를 키우는 편이 보기 좋아요")
 
 
