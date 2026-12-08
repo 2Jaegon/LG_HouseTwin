@@ -34,6 +34,7 @@ def test_actual_backsplash_avoids_window_and_light_is_a_proposal_with_unconfirme
     splash=[p for p in result['parts'] if p['kind']=='reference_backsplash']
     lights=[p for p in result['parts'] if p['kind']=='reference_light']
     assert splash and lights
+    assert all(p['extras'].get('wall_range_mm') for p in splash+lights)
     for p in splash:
         cx,y,cz=p['center'];w,h,d=p['size']
         assert y+h/2<=1.6+.0001 and y-h/2>=.91-.0001
