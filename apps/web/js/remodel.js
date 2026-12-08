@@ -1048,7 +1048,11 @@ export async function customer(pid) {
     }, start);
     syncUndo();
   };
-  const guardedRun=createApplianceEntry({prepare:async()=>await designReady&&studio.isConnected,getSelection:currentAppliances,choose:chooseDesignAppliances,enter:openSelectedRun,onError:e=>toast(e.message,true)});
+  const guardedRun=createApplianceEntry({prepare:async()=>{
+    if(!await designReady||!studio.isConnected)return false;
+    if(!homeInfo){homeInfo=await api(`/api/projects/${pid}/home`);if(studio.isConnected)renderDecorLib();}
+    return studio.isConnected;
+  },getSelection:currentAppliances,choose:chooseDesignAppliances,enter:openSelectedRun,onError:e=>toast(e.message,true)});
   const openRun=(start={})=>{
     // 기존 제품을 감싸는 진입에서도 같은 모델의 선택 여부를 확인한다.
     if(start.anchor_app){const app=(realState||project.scene_state).placements.find(p=>p.placement_id===start.anchor_app);if(app?.sku)start={...start,rows:{...start.rows,base:(start.rows?.base||[]).map(m=>m.app?.id===start.anchor_app?{...m,app:{...m.app,sku:app.sku}}:m)}};}
