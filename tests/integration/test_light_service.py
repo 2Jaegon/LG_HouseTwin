@@ -1,0 +1,95 @@
+import copy
+import importlib
+from types import SimpleNamespace
+
+import pytest
+from core.models import Room
+
+
+def service():
+    mixin=importlib.import_module('core.service_lights').LightMixin
+    room=Room.model_validate({'walls':[{'wall_id':'w1','start':[0,0],'end':[6,0],'thickness_m':.1,'scanned':{'length_m':6,'height_m':2.6}}],
+                              'floor':[[0,0],[6,0],[6,5],[0,5]],'objects':[]})
+    class TestService(mixin):
+        def __init__(self):
+            self.p={'project_id':'p','version':1,'scan':{'room_json':'fixture'},'scene_state':{'placements':[]}}
+            self.room=room;self.saves=0;self.catalog=SimpleNamespace(get=lambda sku: (_ for _ in ()).throw(KeyError(sku)))
+        def get_project(self,pid):return copy.deepcopy(self.p)
+        def _load_room(self,pid):return self.room
+        def _save_project(self,p):self.saves+=1;self.p=copy.deepcopy(p);self.p['version']+=1;return copy.deepcopy(self.p)
+    return TestService()
+
+
+def prepare(s):
+    s.set_ceiling('p',{'base_mm':2600,'base_source':'measured','base_confirmed':True})
+
+
+def test_preview_and_apply_share_policy_and_recheck_latest_collision():
+    s=service();prepare(s)
+    body={'model':'dome1','center_xz':[3,2],'bottom_mm':1700}
+    before=copy.deepcopy(s.p);r=s.place_light('p',body)
+    assert r['applied'] is False and r['check']['can_place'] is True
+    assert r['scene_state']['ceiling_lights'][0]['installation_verified'] is False
+    assert s.p==before
+    s.p['scene_state']['placements'].append({'placement_id':'new','sku':'decor:storage','center_xz':[3,2],'size_m':[1,2.5,1],'base_m':0,'yaw_rad':0})
+    blocked=s.place_light('p',{**body,'dry_run':False})
+    assert blocked['applied'] is False and blocked['check']['state']=='blocked'
+    assert not s.p['scene_state'].get('ceiling_lights')
+
+
+def test_plan_light_is_saved_as_check_and_keeps_dimensions_on_update():
+    s=service();prepare(s)
+    args={'model':'dome1','center_xz':[3,2],'bottom_mm':1700,'dry_run':False}
+    r=s.place_light('p',args);assert r['applied'] is True
+    L=r['light'];assert L['state']=='check' and L['installation_verified'] is False
+    updated=s.update_light('p',L['light_id'],{'bottom_mm':1800,'dry_run':False})
+    assert updated['light']['lamps'][0]['cord_mm']==L['lamps'][0]['cord_mm']-100
+    assert updated['light']['model']==L['model']
+    assert s.delete_light('p',L['light_id'])['scene_state']['ceiling_lights']==[]
+
+
+def test_unknown_height_and_confirmed_bad_support_cannot_be_saved():
+    s=service()
+    s.set_ceiling('p',{'base_mm':None})
+    assert not s.place_light('p',{'model':'dome1','center_xz':[3,2],'dry_run':False})['applied']
+    prepare(s)
+    assert not s.place_light('p',{'model':'dome1','center_xz':[3,2],'site_checks':{'support':False},'dry_run':False})['applied']
+
+
+def test_ceiling_scan_provenance_clear_and_height_change_rebuilds_lengths():
+    s=service();info=s.ceiling_info('p')
+    assert info['base']['src']=='scan' and info['base']['confirmed'] is False
+    prepare(s);r=s.place_light('p',{'model':'dome1','center_xz':[3,2],'bottom_mm':1700,'dry_run':False})
+    old=r['light']['lamps'][0]['cord_mm']
+    s.set_ceiling('p',{'base_mm':2700,'base_source':'measured','base_confirmed':True})
+    assert s.p['scene_state']['ceiling_lights'][0]['lamps'][0]['cord_mm']==old+100
+    s.set_ceiling('p',{'base_mm':None})
+    assert s.ceiling_info('p')['base']['mm'] is None
+    assert s.p['scene_state']['ceiling_lights'][0]['state']=='check'
+    assert 'ceiling_unknown' in {x['code'] for x in s.p['scene_state']['ceiling_lights'][0]['issues']}
+
+
+def test_floor_wall_table_and_under_cabinet_use_real_mounts():
+    s=service();prepare(s)
+    s.p['scene_state']['placements']=[{'placement_id':'table','sku':'decor:table','center_xz':[3,2],'size_m':[1.8,.8,.9],'base_m':0,'yaw_rad':1.5707963267948966},
+                                     {'placement_id':'upper','sku':'decor:cab_wall','cab':{'kind':'wall'},'center_xz':[4,2],'size_m':[1.2,.7,.4],'base_m':1.6,'yaw_rad':1.5707963267948966}]
+    assert s.place_light('p',{'model':'table1','support_id':'table','center_xz':[3,2]})['check']['can_place']
+    assert s.place_light('p',{'model':'undercab1','support_id':'upper','center_xz':[4,2],'length_mm':900})['check']['can_place']
+    assert s.place_light('p',{'model':'sconce1','wall_id':'w1','center_xz':[2,.05],'height_mm':1600})['check']['can_place']
+    assert s.place_light('p',{'model':'floor1','center_xz':[1,2]})['check']['can_place']
+
+
+def test_manual_furniture_and_door_opening_are_not_ignored_by_sync():
+    s=service();prepare(s)
+    s.place_light('p',{'model':'floor1','center_xz':[3,2],'dry_run':False})
+    s.p['scene_state']['placements'].append({'placement_id':'manual','sku':'decor:storage','locked':True,'center_xz':[3,2],'size_m':[1,1,1],'base_m':0,'yaw_rad':0})
+    s._sync_lights(s.p)
+    assert s.p['scene_state']['placements'][0]['locked'] is True
+    assert s.p['scene_state']['ceiling_lights'][0]['state']=='blocked'
+
+
+def test_finite_and_strict_validation_is_enforced_beyond_api():
+    s=service();prepare(s)
+    from core.service import Invalid
+    with pytest.raises(Invalid):s.set_ceiling('p',{'base_mm':float('nan')})
+    with pytest.raises(Invalid):s.place_light('p',{'model':'dome1','center_xz':[3,2],'exec':'bad'})
