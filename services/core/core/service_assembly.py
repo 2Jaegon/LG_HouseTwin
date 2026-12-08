@@ -168,10 +168,11 @@ class AssemblyMixin:
             if m.get("doors") is not None:
                 parts["doors"] = m["doors"]
             for s in ("l", "r"):
-                if m.get(f"end_{s}") and f"end_{s}" in KINDS[m["kind"]]["parts"]:
-                    parts[f"end_{s}"] = 18
-                if m.get(f"filler_{s}") and f"filler_{s}" in KINDS[m["kind"]]["parts"]:
-                    parts[f"filler_{s}"] = m[f"filler_{s}"]
+                # 계획이 계산한 외경과 일치시킨다. 생략하면 같은 preset의 예전 측판/필러가 병합되어 남는다.
+                if f"end_{s}" in KINDS[m["kind"]]["parts"]:
+                    parts[f"end_{s}"] = 18 if m.get(f"end_{s}") else 0
+                if f"filler_{s}" in KINDS[m["kind"]]["parts"]:
+                    parts[f"filler_{s}"] = m.get(f"filler_{s}") or 0
             if parts:
                 row["parts"] = parts
             if m["role"] in ("storage", "prep", "upper", "tall"):
