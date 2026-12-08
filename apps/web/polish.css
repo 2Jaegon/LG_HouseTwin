@@ -34,7 +34,7 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .sample:hover:not(:disabled) { transform: none; border: 0; box-shadow: none; background: none; }
 .sample-img { border-radius: var(--r-card); background: var(--warm-grey); transition: box-shadow .2s var(--ease); }
 .sample-img img { transition: transform .35s var(--ease); }
-.sample:hover:not(:disabled) .sample-img { box-shadow: 0 0 0 2px var(--lg); }
+.sample:hover:not(:disabled) .sample-img { box-shadow: 0 0 0 1.5px var(--ink); }
 .sample:hover:not(:disabled) .sample-img img { transform: scale(1.03); }
 .sample b { padding: 0 2px; font-size: 14px; text-align: left; }
 .sample-img em { left: 8px; top: 8px; font-size: 11px; padding: 2px 8px; background: rgba(255, 255, 255, .92); }
@@ -47,7 +47,8 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .studio:not(.app) .studio-title .sub { display: none; }
 .fbtn { height: 36px; padding: 0 14px; border-radius: 999px; border-color: transparent; background: rgba(255, 255, 255, .7); font-weight: 600; }
 .fbtn:hover:not(:disabled) { background: #fff; border-color: var(--line); }
-.fbtn.primary { border-radius: 999px; }
+.fbtn.primary { border-radius: 999px; background: var(--ink); border-color: var(--ink); color: #fff; }
+.fbtn.primary:hover:not(:disabled) { background: #34322f; border-color: #34322f; }
 
 /* ---- 3D 위 도구줄: 버튼마다 테두리 대신 한 묶음 ---- */
 .stage .toolbar { border-bottom: 0; padding: 8px 10px; gap: 4px; }
@@ -72,19 +73,21 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .lib .fbox { border-radius: var(--r-card); }
 
 /* ---- 제품 목록: 상자 대신 줄, 배치하기는 조용한 회색 버튼 ---- */
+.studio:not(.app) .lib #lib { gap: 0; }
 .studio .lib .prod, .studio:not(.app) .lib .prod {
-  border: 0; border-radius: var(--r-card); background: none; box-shadow: none; padding: 12px 8px; transition: background-color .15s;
+  border: 0; border-radius: 12px; background: none; box-shadow: none; padding: 10px 8px; transition: background-color .14s var(--ease);
 }
 .studio .lib .prod + .prod { box-shadow: 0 -1px 0 var(--line-soft); border-radius: 0; }
-.studio .lib .prod:hover { background: var(--drafting); box-shadow: none; border-radius: var(--r-card); }
+.studio .lib .prod:hover:not(.armed) { background: #f3efe8; box-shadow: none; border-radius: 12px; }
 .studio .lib .prod:hover + .prod { box-shadow: none; }
-.studio .lib .prod.armed { background: var(--lg-soft); box-shadow: inset 0 0 0 1.5px var(--lg); border-radius: var(--r-card); }
+.studio .lib .prod.armed { background: var(--lg-soft); box-shadow: inset 0 0 0 1.5px var(--lg); border-radius: 12px; }
 .studio .lib .prod .dot.tile, .studio:not(.app) .lib .prod .dot.tile { border: 0; border-radius: var(--r-in); background-color: var(--warm-grey); box-shadow: none; }
 .card-foot { border-top: 0; padding-top: 2px; }
 .studio .lib .prod .place-btn {
   padding: 6px 14px; border-radius: 999px; border: 0; background: var(--warm-grey); color: var(--ink); font-weight: 600; font-size: 12.5px;
 }
-.studio .lib .prod .place-btn:hover, .studio .lib .prod.armed .place-btn { background: var(--lg); color: #fff; }
+.studio .lib .prod .place-btn:hover { background: var(--ink); color: #fff; }
+.studio .lib .prod.armed .place-btn { background: var(--lg); color: #fff; }
 .studio .lib .prod .price { font-weight: 700; }
 
 /* ---- 오른쪽 아래 합계·신청: 빈 흰 판 없이 ---- */
@@ -112,7 +115,6 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 /* 도구줄 띠를 3D 바탕과 같은 색으로: 흰 띠가 사라지고 도구 묶음만 떠 보인다 */
 .studio .stage, .studio .stage .toolbar { background: #e1d8ca; } /* viewer.js STAGE_BG_SHOWN과 같은 색 */
 .stage .toolbar .icon-row { background: #fff; box-shadow: 0 1px 2px rgba(60, 48, 30, .06), 0 6px 16px -10px rgba(60, 48, 30, .25); }
-.stage .toolbar .icon-btn:hover:not(:disabled) { background: var(--warm-grey); box-shadow: none; }
 /* 놓은 제품이 없을 때 신청 버튼은 오른쪽 작은 알약으로 */
 .studio:not(.app) .side .order-bar:has(.order-total[hidden]) { display: flex; justify-content: flex-end; }
 .studio:not(.app) .side .order-bar .ghost { width: auto; padding: 10px 18px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .94); font-size: 13.5px; font-weight: 600; color: var(--ink); }
@@ -144,10 +146,9 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .lib, .lib *, .order-sheet, .keys-pop, .bot-log, .side-body, .pd-modal { scrollbar-width: thin; scrollbar-color: rgba(29, 28, 26, .18) transparent; }
 /* 걸어 보기: 위 띠가 3D 바탕색이라 흰 판과 두 색으로 갈려 보이던 것 */
 .studio.walking .stage, .studio.walking .stage .toolbar { background: var(--sheet); }
-/* 걸어 보기 키 안내: 검정 판 대신 흰 유리 판 (viewer.js 인라인 스타일을 덮는다) */
-.walk-hud { background: rgba(255, 255, 255, .92) !important; color: var(--ink) !important; font: 12.5px/1.55 var(--font) !important;
-  border-radius: 14px !important; padding: 8px 16px !important; box-shadow: 0 1px 2px rgba(60, 48, 30, .08), 0 8px 20px -12px rgba(60, 48, 30, .35);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+/* 걸어 보기 키 안내: 검정 판 대신 깔끔한 흰 판 (viewer.js 인라인 스타일을 덮는다) */
+.walk-hud { background: rgba(255, 255, 255, .96) !important; color: var(--ink) !important; font: 12.5px/1.55 var(--font) !important;
+  border: 1px solid var(--line) !important; border-radius: 14px !important; padding: 8px 16px !important; box-shadow: 0 1px 2px rgba(60, 48, 30, .08), 0 8px 20px -12px rgba(60, 48, 30, .28); }
 /* 가구 타일: 테두리 상자 대신 그림 면 + 이름 */
 .dtile { border: 0; background: none; padding: 0 0 4px; gap: 6px; }
 .dtile .dimg { border-radius: 12px; background: var(--warm-grey); transition: box-shadow .15s; }
@@ -185,35 +186,32 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
   --shadow-floating-pill: 0 1px 2px rgba(29, 28, 26, .06), 0 8px 24px -8px rgba(42, 34, 24, .18);
 }
 
-/* 상단 바: 정제된 글래스 헤더 */
+/* 상단 바: 정제된 헤더 */
 .top {
-  background: rgba(250, 248, 244, .82);
+  background: rgba(250, 248, 244, .96);
   border-bottom: 1px solid var(--border-hairline);
-  -webkit-backdrop-filter: saturate(1.8) blur(22px);
-  backdrop-filter: saturate(1.8) blur(22px);
 }
 .brand .wm { letter-spacing: -.035em; font-size: 18.5px; }
 
 /* 첫 화면 업로드 슬롯 상태 안내 */
 .start-box { padding: 20px; }
 .slot {
-  background: rgba(247, 245, 241, .88);
-  border: 1.5px solid rgba(29, 28, 26, .06);
+  background: rgba(247, 245, 241, .92);
+  border: 1.5px solid rgba(29, 28, 26, .08);
   border-radius: 16px;
   padding: 18px 14px;
   gap: 7px;
-  transition: transform .16s var(--ease), background-color .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease);
+  transition: background-color .15s var(--ease), border-color .15s var(--ease), box-shadow .15s var(--ease);
 }
 .slot:hover, .slot:focus-visible {
   background: #fff;
-  border-color: rgba(29, 28, 26, .22);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px -12px rgba(42, 34, 24, .18);
+  border-color: rgba(29, 28, 26, .28);
+  box-shadow: 0 6px 16px -12px rgba(42, 34, 24, .18);
 }
 .slot.has {
   background: #fff;
   border-color: var(--lg);
-  box-shadow: 0 0 0 3px rgba(165, 0, 52, .08), 0 8px 20px -12px rgba(165, 0, 52, .22);
+  box-shadow: inset 0 0 0 1px var(--lg), 0 6px 16px -12px rgba(42, 34, 24, .14);
 }
 .slot-t em {
   background: rgba(29, 28, 26, .06);
@@ -227,18 +225,18 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 }
 .slots-note {
   margin: 2px 0 0;
-  padding: 9px 12px;
-  border-radius: 12px;
-  background: rgba(247, 245, 241, .78);
-  border: 1px solid rgba(29, 28, 26, .05);
-  color: #544f48;
+  padding: 2px 2px 0;
+  border-radius: 10px;
+  background: transparent;
+  border: 0;
+  color: var(--graphite);
   font-size: 12.5px;
   line-height: 1.5;
-  transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+  transition: background-color .2s var(--ease), color .2s var(--ease);
 }
 .slots-note[data-mode="both"] {
-  background: #eef7f2;
-  border-color: rgba(30, 122, 79, .22);
+  padding: 8px 11px;
+  background: var(--fit-bg);
   color: var(--fit);
   font-weight: 600;
 }
@@ -261,29 +259,28 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
   box-shadow: var(--shadow-elevated);
 }
 .stage .toolbar {
-  padding: 10px 12px;
+  padding: 8px 10px;
   gap: 6px;
 }
 .stage .toolbar .icon-row {
-  background: var(--surface-glass);
-  border: 1px solid rgba(255, 255, 255, .85);
-  box-shadow: var(--shadow-floating-pill);
-  -webkit-backdrop-filter: saturate(1.5) blur(16px);
-  backdrop-filter: saturate(1.5) blur(16px);
+  background: var(--sheet);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(29, 28, 26, .06), 0 6px 14px -10px rgba(42, 34, 24, .18);
 }
 .stage .toolbar .icon-btn {
   border-radius: 10px;
-  transition: background-color .14s var(--ease), color .14s var(--ease), transform .12s var(--ease);
+  color: var(--graphite);
+  transition: background-color .14s var(--ease), color .14s var(--ease);
 }
-.stage .toolbar .icon-btn:hover:not(:disabled):not(.on) {
-  background: rgba(29, 28, 26, .06);
+.stage .toolbar .icon-btn:hover:not(:disabled):not(.on):not([aria-pressed="true"]) {
+  background: var(--warm-grey);
+  color: var(--ink);
+  box-shadow: none;
 }
 .stage .toolbar #pinBtn, .stage .toolbar #homeBtn, .stage .toolbar .furn-btn {
-  background: var(--surface-glass);
-  border: 1px solid rgba(255, 255, 255, .85);
-  box-shadow: var(--shadow-floating-pill);
-  -webkit-backdrop-filter: saturate(1.5) blur(16px);
-  backdrop-filter: saturate(1.5) blur(16px);
+  background: var(--sheet);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(29, 28, 26, .06), 0 6px 14px -10px rgba(42, 34, 24, .18);
 }
 .stage .toolbar .furn-btn.on {
   background: var(--ink);
@@ -292,28 +289,23 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 }
 
 /* 왼쪽 라이브러리 검색·필터·카드 */
+.lib-side { gap: 6px; }
 .lib #q {
   background: #fff;
   border: 1px solid var(--line);
-  padding: 9px 14px;
+  padding: 8px 13px;
   transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
 }
-.lib #q:focus {
+.lib #q:focus:not(:focus-visible) {
   border-color: var(--ink);
   box-shadow: 0 0 0 3px rgba(29, 28, 26, .07);
 }
 .lib .lib-tabs {
   background: #ece7de;
-  padding: 3.5px;
+  padding: 3px;
   border-radius: 12px;
 }
-.studio .lib .prod {
-  border-radius: 12px;
-  transition: background-color .14s var(--ease), transform .14s var(--ease);
-}
-.studio .lib .prod:hover {
-  background: #f3efe8;
-}
+.combo-mood-label { display: block; margin: 12px 0 6px; font-size: var(--t-xs); color: var(--graphite); font-weight: 600; }
 
 /* 오른쪽 인스펙터 · 도면 정합 카드 · 하우니 대화창 */
 .side-tabs {
@@ -336,19 +328,15 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 }
 .fp-fit .hint-sm { margin: 0; }
 .bot-panel {
-  border: 1px solid var(--border-hairline);
-  background: rgba(255, 255, 255, .97);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  border: 1px solid var(--line);
+  background: var(--sheet);
 }
 .bot-head {
-  background: rgba(247, 245, 241, .8);
+  background: var(--drafting);
 }
 /* 온보딩 설문이 3D 생성 창 위에 뜰 때 위계가 또렷하게 보이도록 */
 body:has(.mk) .onb {
-  background: rgba(29, 28, 26, .34);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: rgba(29, 28, 26, .42);
 }
 body:has(.mk) .onb-card {
   border: 1px solid rgba(255, 255, 255, .9);
@@ -404,7 +392,7 @@ body:has(.mk) .onb-card {
 .visit-chip:has(:focus-visible) { outline: 2px solid var(--lg); outline-offset: 2px; }
 .visit-chip.on, .visit-chip:has(:checked) {
   border-color: var(--lg); background: #fff;
-  box-shadow: 0 0 0 1px var(--lg), 0 4px 12px -6px rgba(165, 0, 52, .22);
+  box-shadow: inset 0 0 0 1px var(--lg);
 }
 .visit-chip b, .visit-chip span { font-size: var(--t-sm); font-weight: 600; color: var(--ink); }
 .visit-chip.on b, .visit-chip.on span, .visit-chip:has(:checked) b, .visit-chip:has(:checked) span { color: var(--lg); }
