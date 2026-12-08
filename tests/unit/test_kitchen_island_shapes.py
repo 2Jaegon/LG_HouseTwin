@@ -171,3 +171,41 @@ def test_only_reserved_chair_pullout_can_reject_a_separate_table(island_env):
     env=(service,room,{"scene_state":{"placements":[]}},wall_plan)
     reservation={"table_polygon_m":[[20,20],[21,20],[21,21],[20,21]],"clearance_polygons_m":[room.floor]}
     assert build(env,dining_reservation=reservation) is None
+
+
+def test_module_manifest_reports_actual_created_storage_depth(island_env):
+    result=build(island_env,"rectangle",size=(3000,1200))
+    assert result
+    cabinets=[p for p in island_env[2]["scene_state"]["placements"] if p.get("island") and p.get("cab")]
+    assert len(result["modules"])==len(cabinets)
+    for module,cabinet in zip(result["modules"],cabinets):
+        assert [module[k] for k in "whd"]==[cabinet["cab"]["outer_mm"][k] for k in "whd"]
+
+
+@pytest.mark.parametrize("side",["l","r"])
+def test_peninsula_actual_top_connects_to_the_wall_kitchen_without_changing_body_models(island_env,side):
+    from recommender.runs import frame,from_s
+    from core.kitchen_area import _seg_dist
+    from recommender.pose import rect
+    from worker.glb import boxes_for_room
+    service,room,project,wall_plan=island_env
+    cfg=service._run_cfg({"preset":"base_drawer3"},None,None)
+    fr=frame(service._wall_info(room,"w1",project))
+    start=1710 if side=="l" else 8000-1710-600
+    x={"placement_id":"wall_existing","sku":"decor:cab_base","cab":cfg,
+       "center_xz":from_s(fr,start+300,314),"yaw_rad":fr["yaw"],"size_m":[.6,.91,.6],"base_m":0,
+       "wall_id":"w1","kind":"decor","verdict":"unknown","reasons":[]}
+    project["scene_state"]["placements"].append(x)
+    before=deepcopy(x)
+    result=build(island_env,"peninsula",size=(1800,700),peninsula={"side":side,"len":1800})
+    assert result is not None and result["peninsula"]
+    assert next(p for p in project["scene_state"]["placements"] if p["placement_id"]=="wall_existing")["size_m"]==before["size_m"]
+    boxes=boxes_for_room(room,project["scene_state"])
+    def top_polygons(ids):
+        return [rect((b["center"][0],b["center"][2]),b["yaw"],b["size"][0],b["size"][2]) for b in boxes
+                if b.get("extras",{}).get("placement_id") in ids and
+                   (b.get("extras",{}).get("cabinet_role")=="top" or b.get("part")=="worktop")]
+    wall=top_polygons({"wall_existing"});pen=top_polygons(set(result["placement_ids"]))
+    assert wall and pen
+    distance=min(_seg_dist(p,b[i],b[(i+1)%len(b)]) for a in pen for b in wall for p in a for i in range(len(b)))
+    assert distance<1e-6, distance
