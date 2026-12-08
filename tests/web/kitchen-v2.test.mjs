@@ -72,3 +72,18 @@ test('새 형태·식사 옵션은 구형 서버 대체계산에서 조용히 �
   const result=await requestPlans(async path=>{paths.push(path);throw Error('연결 실패');},'p',{scope:'wall',wall_id:'w',skus:['KEEP'],dining_mode:'island',dining_seats:3,island_shapes:['waterfall'],display_tall:'prefer',hood_style:'hidden'});
   assert.equal(paths.length,1);assert.equal(result.source,'review');assert.equal(result.adjustments[0].can_apply,false);
 });
+
+test('저장한 안에서 사진을 다시 비교해도 식사·형태·가구 선호와 같은 가전 대수를 복원한다',async()=>{
+  const refs=await import('../../apps/web/js/referencegallery.js');assert.equal(typeof refs.storedReferenceSelection,'function');
+  const asm={spec:{requested_skus:['KEEP','KEEP'],scope:'kitchen',zone_id:'z',clear_objects:['old'],island_shape:'waterfall',dining_mode:'island',dining_seats:5,composition:{display_tall:'off',hood_style:'chimney'}}};
+  assert.deepEqual(refs.storedReferenceSelection(asm),{skus:['KEEP','KEEP'],scope:'kitchen',zone_id:'z',clear:['old'],island_shapes:['waterfall'],dining_mode:'island',dining_seats:5,display_tall:'off',hood_style:'chimney'});
+  asm.plan_options={skus:['KEEP'],scope:'wall',wall_id:'w',wall_range_mm:[300,4000],island_shapes:['rectangle','waterfall'],dining_mode:'none'};
+  assert.deepEqual(refs.storedReferenceSelection(asm),asm.plan_options);
+  assert.deepEqual(refs.storedReferenceSelection(null,{skus:[]}),{skus:[]});
+});
+
+test('식사 자리 안내는 임시 예약과 좌석 가정을 구분하여 가구 설치 완료로 말하지 않는다',()=>{
+  const fs=flow.newFlow({skus:['KEEP']});flow.setScope(fs,'wall');flow.setWall(fs,'w');flow.setWallRange(fs,[0,6000]);
+  fs.plans={scope:'wall',candidates:[{id:'dining',layout_ko:'배치안',apps:{fridges:[{sku:'KEEP'}]},spec:{},dining_reservation:{mode:'separate',seats:4,dimensions_mm:[1400,800],source:'planning_default',confirmed:false}}],partial:[],excluded:[],not_placed:[]};
+  const html=flow.flowHtml(fs,helpers);assert.match(html,/별도 식사 자리/);assert.match(html,/4석/);assert.match(html,/임시 예약/);assert.match(html,/1,400 × 800 mm/);assert.doesNotMatch(html,/식탁 설치 완료/);
+});
