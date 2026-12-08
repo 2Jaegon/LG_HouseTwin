@@ -159,6 +159,66 @@ def test_only_the_link_holder_can_save(client, monkeypatch):
     assert _save(client, pid, remove=[gone], headers={"x-share-token": home["share_token"]}).status_code == 200
 
 
+def _put_door(client, pid, wall_id="w1"):
+    r = client.put(f"/api/projects/{pid}/walls", json={"openings": [{"wall_id": wall_id, "type": "door", "offset_m": 0.5, "width_m": 0.9}]})
+    assert r.status_code == 200, r.text
+    return r.json()["openings_added"][0]
+
+
+def test_check_gives_each_opening_its_id(client):
+    pid = _plan_home(client)["project_id"]
+    oid = _put_door(client, pid)
+    got = _check(client, pid)["openings"]
+    assert [o["id"] for o in got] == [oid]
+    assert {o["id"] for o in got} == {o["opening_id"] for o in _room(client, pid)["openings"]}
+
+
+def test_doors_and_windows_go_on_a_new_wall_and_an_old_one(client):
+    pid = _plan_home(client)["project_id"]
+    before = _room(client, pid)
+    outer = max(before["walls"], key=lambda w: ((w["end"][0] - w["start"][0]) ** 2 + (w["end"][1] - w["start"][1]) ** 2))
+    body = {"add": [{"start": [0.5, 1.0], "end": [3.0, 1.0], "openings": [{"type": "door", "offset_m": 0.8, "width_m": 0.9}]}],
+            "openings": [{"wall_id": outer["wall_id"], "type": "window", "offset_m": 2.0, "width_m": 1.2}]}
+    r = client.put(f"/api/projects/{pid}/walls", json=body)
+    assert r.status_code == 200, r.text
+    out = r.json()
+    assert len(out["openings_added"]) == 2
+    after = {o["opening_id"]: o for o in _room(client, pid)["openings"]}
+    d, w = (after[i] for i in out["openings_added"])
+    assert (d["type"], d["wall_id"], d["width_m"]) == ("door", out["added"][0], 0.9)
+    assert (w["type"], w["wall_id"], w["sill_m"]) == ("window", outer["wall_id"], 0.9)
+
+
+def test_a_wrongly_read_door_can_be_taken_out(client):
+    pid = _plan_home(client)["project_id"]
+    gone = _put_door(client, pid)
+    r = client.put(f"/api/projects/{pid}/walls", json={"remove_openings": [gone]})
+    assert r.status_code == 200, r.text
+    assert gone not in {o["opening_id"] for o in _room(client, pid)["openings"]}
+
+
+@pytest.mark.parametrize("body", [
+    {"openings": [{"wall_id": "w999", "type": "door", "offset_m": 0, "width_m": 0.9}]},
+    {"openings": [{"wall_id": "w1", "type": "gate", "offset_m": 0, "width_m": 0.9}]},
+    {"openings": [{"wall_id": "w1", "type": "door", "offset_m": 0, "width_m": 0.1}]},
+    {"remove_openings": ["nope"]},
+    {"add": [{"start": [0.5, 1.0], "end": [0.9, 1.0], "openings": [{"type": "door", "offset_m": 0, "width_m": 0.9}]}]},  # 벽보다 넓다
+])
+def test_bad_openings_are_refused(client, body):
+    pid = _plan_home(client)["project_id"]
+    before = _room(client, pid)
+    r = client.put(f"/api/projects/{pid}/walls", json=body)
+    assert r.status_code in (404, 422), r.text
+    assert _room(client, pid) == before
+
+
+def test_door_on_a_wall_removed_in_the_same_save_is_refused(client):
+    pid = _plan_home(client)["project_id"]
+    gone = _inner(_room(client, pid))["wall_id"]
+    r = client.put(f"/api/projects/{pid}/walls", json={"remove": [gone], "openings": [{"wall_id": gone, "type": "door", "offset_m": 0.2, "width_m": 0.9}]})
+    assert r.status_code == 422
+
+
 def test_edits_survive_fitting_the_drawing_to_the_scan_again(client):
     with open(SAMPLE, "rb") as f:
         pid = client.post("/api/projects", files={"file": ("room.usdz", f)}).json()["project_id"]
@@ -173,12 +233,17 @@ def test_edits_survive_fitting_the_drawing_to_the_scan_again(client):
     out = _save(client, pid, remove=[gone["wall_id"]], add=[([1.0, 0.0], [1.0, 2.0])]).json()
     new = next(w for w in _room(client, pid)["walls"] if w["wall_id"] == out["added"][0])
     assert new["seen_m"] == [0, 0]  # 스캔이 본 적 없는 벽
+    r = client.put(f"/api/projects/{pid}/walls", json={"openings": [{"wall_id": new["wall_id"], "type": "door", "offset_m": 0.5, "width_m": 0.9}]})
+    assert r.status_code == 200, r.text
     place = {k: fp["place"][k] for k in ("rot_deg", "scale", "tx", "ty")}
     r = client.put(f"/api/projects/{pid}/floorplan/place", json=place)  # '도면에 맞추기'에서 저장
     assert r.status_code == 200, r.text
-    walls = _room(client, pid)["walls"]
+    after = _room(client, pid)
+    walls = after["walls"]
     assert not any(abs(w["start"][0] - x) < 0.1 and abs(w["end"][0] - x) < 0.1 for w in walls)
-    assert any(abs(w["start"][0] - 1.0) < 0.1 and abs(w["end"][0] - 1.0) < 0.1 for w in walls)
+    drawn = [w for w in walls if abs(w["start"][0] - 1.0) < 0.1 and abs(w["end"][0] - 1.0) < 0.1]
+    assert drawn
+    assert any(o["type"] == "door" and o["wall_id"] == drawn[0]["wall_id"] and abs(o["width_m"] - 0.9) < 0.01 for o in after["openings"])
     # 도면을 빼면 고친 것도 같이 없어지고 스캔 그대로
     client.delete(f"/api/projects/{pid}/floorplan")
     assert _check(client, pid)["needed"] is False
