@@ -137,3 +137,37 @@ def test_plan_budget_checks_every_shape_function_and_size_before_extra_walls():
     actual={(s["island_shape"],s["island_function"],s["island_variant"]) for s in got if s.get("island_shape")}
     assert actual==expected
     assert len(got)<=MAX_PLAN_ATTEMPTS
+
+
+@pytest.mark.parametrize("reverse,swing",[(False,"right"),(True,"left"),(False,None)])
+def test_dining_keeps_door_sweep_on_the_correct_side_for_either_wall_direction(reverse,swing):
+    from core.kitchen_dining import obstacles_for,reservations,overlap
+    raw=room().model_dump()
+    raw["floor"]=[[0,0],[4,0],[4,4],[0,4]]
+    raw["walls"][0].update(start=[0,4] if reverse else [0,0],end=[0,0] if reverse else [0,4])
+    raw["openings"]=[{"opening_id":"entry","type":"door","wall_id":"w1","offset_m":.2 if reverse else 2.8,
+        "width_m":1,"height_m":2.1,"swing":swing}]
+    r=Room.model_validate(raw)
+    sweep=[[0,2.8],[1,2.8],[1,3.8],[0,3.8]]
+    obstacles=obstacles_for(r,{"placements":[]})
+    assert any(overlap(p,sweep) for p in obstacles)
+    got=reservations(r.floor,4,obstacles=obstacles)
+    assert got
+    assert all(not overlap(p,sweep) for d in got for p in d["clearance_polygons_m"])
+
+
+def test_non_island_layout_is_rejected_before_building_when_island_dining_requested():
+    from core.service_layouts import LayoutMixin
+    result,project=LayoutMixin._try_spec(object(),None,{},
+        {"scope":"kitchen","dining_mode":"island","layout":"straight","walls":[{"wall_id":"w1","roles":[]}]},{})
+    assert not result["ok"] and project is None
+    assert result["issues"][0]["code"]=="dining_seating"
+
+
+def test_dining_reserves_model_door_projection_beyond_the_generic_work_aisle():
+    from core.kitchen_dining import obstacles_for
+    from core.kitchen_area import in_poly
+    model=product("FR",650).model_copy(update={"door_swing_mm":1200})
+    p={"sku":"FR","placement_id":"app","center_xz":[3,.35],"size_m":[.7,1.8,.7],"yaw_rad":math.pi/2,"base_m":0}
+    obstacles=obstacles_for(room(),{"placements":[p]},product_lookup=lambda sku:model)
+    assert any(in_poly([3,1.6],o) for o in obstacles)

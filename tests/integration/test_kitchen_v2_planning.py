@@ -65,6 +65,10 @@ def test_dining_hint_is_not_a_table_placement_and_survives_preview_apply(kitchen
     r = c.post(f"/api/projects/{pid}/assembly/plans", json=body)
     assert r.status_code == 200, r.text
     assert r.json()["candidates"], r.json()
+    islands=[x for x in r.json()["candidates"] if x["layout"]=="island"]
+    assert {x["spec"]["island_shape"] for x in islands}=={"rectangle","waterfall"}
+    assert len({tuple(x["island"]["actual_size_mm"]) for x in islands})>1
+    assert any(x["island"]["actual_size_mm"][0]>=3000 for x in islands)
     candidate = next(x for x in r.json()["candidates"] if x["layout"] == "island")
     assert candidate["dining_reservation"]["mode"] == "separate"
     payload = {"spec": candidate["spec"], "apps": candidate["apps"]}
@@ -142,3 +146,37 @@ def test_table_hint_is_server_recomputed_and_forged_hint_cannot_apply(kitchen):
     assert out.status_code==200 and not out.json()["ok"],out.text
     assert out.json()["issues"][0]["code"]=="dining_space"
     assert svc.get_project(pid)["scene_state"]==before
+
+
+def test_wall_redesign_preserves_existing_dining_reservation_in_preview_and_apply(kitchen):
+    c,svc,pid,zid=kitchen
+    url=f"/api/projects/{pid}/assembly"
+    generated=c.post(url+"/plans",json={"scope":"kitchen","zone_id":zid,"skus":["G646MEE021"],
+        "island_shapes":[],"dining_mode":"separate","dining_seats":2}).json()
+    first=generated["candidates"][0]
+    applied=c.post(url+"/candidates/apply",json={"spec":first["spec"],"apps":first["apps"]})
+    assert applied.status_code==200 and applied.json()["assembly_result"]["ok"],applied.text
+    reserved=copy.deepcopy(svc.get_project(pid)["scene_state"]["kitchen_assembly"]["dining_reservation"])
+    result=c.post(url+"/plans",json={"scope":"wall","wall_id":"w1","skus":["G646MEE021"]})
+    assert result.status_code==200 and result.json()["candidates"],result.text
+    chosen=result.json()["candidates"][0]
+    payload={"spec":chosen["spec"],"apps":chosen["apps"]}
+    preview=c.post(url+"/candidates/preview",json=payload).json()
+    assert preview["ok"] and preview["scene_state"]["kitchen_assembly"].get("dining_reservation")==reserved
+    applied=c.post(url+"/candidates/apply",json=payload)
+    assert applied.status_code==200 and applied.json()["assembly_result"]["ok"],applied.text
+    assert svc.get_project(pid)["scene_state"]["kitchen_assembly"]["dining_reservation"]==reserved
+
+
+def test_wall_redesign_cannot_silently_build_through_existing_dining_space(kitchen):
+    c,svc,pid,zid=kitchen
+    project=svc.get_project(pid)
+    from recommender.assembly import new_assembly
+    project["scene_state"]["kitchen_assembly"]={**new_assembly("existing"),"dining_reservation":{
+        "mode":"separate","table_polygon_m":[[0,0],[8,0],[8,1],[0,1]],
+        "clearance_polygons_m":[[[0,0],[8,0],[8,2],[0,2]]],"seats":4,"source":"planning_default","confirmed":False}}
+    svc._save_project(project)
+    result=c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"wall","wall_id":"w1","skus":["G646MEE021"]})
+    assert result.status_code==200,result.text
+    assert not result.json()["candidates"]
+    assert "식탁" in result.json()["note"]
