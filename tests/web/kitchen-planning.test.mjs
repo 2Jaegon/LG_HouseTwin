@@ -61,7 +61,7 @@ test('벽 한 면은 벽과 사용 구간을 먼저 선택하고 범위 밖 가�
   const fs = flow.newFlow(); flow.setScope(fs, 'wall'); flow.setWall(fs, 'w1');
   assert.equal(flow.planReady(fs), false);
   flow.setWallRange(fs, [200, 4800]); flow.addSku(fs, 'F');
-  assert.deepEqual(flow.planRequest(fs), {scope:'wall',wall_id:'w1',wall_range_mm:[200,4800],skus:['F']});
+  assert.deepEqual(flow.planRequest(fs), {scope:'wall',wall_id:'w1',wall_range_mm:[200,4800],skus:['F'],display_tall:'prefer',hood_style:'hidden'});
   const req = flow.planRequest(fs); flow.setWallRange(fs, [200,4500]);
   assert.equal(flow.samePlanRequest(fs, req), false);
   assert.equal(flow.setWallRange(fs, [4500,200]), false);
@@ -250,7 +250,7 @@ test('천장 정면도는 공통 부재의 분리된 통풍 공간을 통판으�
   assert.equal(view.ceilingFinishSvg({...mod,ceiling_finish:{parts:[]}},'#eee',2400,2500),'');
 });
 
-async function setupPlanner({zonesPending=false,previewPending=false,applyStale=false,modelPending=false,candidates=1}={}) {
+async function setupPlanner({zonesPending=false,previewPending=false,applyStale=false,modelPending=false,candidates=1,recommendationsPending=false}={}) {
   globalThis.document={getElementById:()=>null,dispatchEvent(){}};globalThis.window={};
   const {openRunEditor}=await import('../../apps/web/js/wallrun.js');
   const mount=new FlowMount(),requests=[],saves=[],previews=[],ready={},marks=[];
@@ -260,6 +260,7 @@ async function setupPlanner({zonesPending=false,previewPending=false,applyStale=
     const body=opts?.body&&JSON.parse(opts.body);requests.push({path,body});
     if(path.endsWith('/zones'))return zonesPending?new Promise(resolve=>{ready.zones=resolve;}):zones;
     if(path.endsWith('/context'))return {site_checks:{},hood_mount:'unknown',wall_options:[{wall_id:'w1',length_mm:6000,ranges_mm:[[0,6000]]}]};
+    if(path.endsWith('/recommendations'))return recommendationsPending?new Promise(resolve=>{ready.recommendations=resolve;}):{planning_context:{},recommendations:[],revision:'recommendation-version'};
     if(path.endsWith('/plans'))return response(body.skus.length?[c,...(candidates>1?[{...c,id:'next'}]:[])]:[]);
     if(path.endsWith('/preview'))return previewPending?new Promise(resolve=>{ready.preview=resolve;}):{ok:true,scene_state:scene};
     if(path.endsWith('/apply'))return applyStale?{ok:false,issues:[{code:'planning_stale',label:'최신 조건으로 다시 만들어 주세요'}]}:{ok:true,scene_state:scene};
@@ -357,6 +358,33 @@ test('미리보기 뒤에도 펼쳐 놓은 설치·동선 상세를 유지해 �
   await mount.fire('[data-pf-card="good"]'); await tick();
   assert.equal(mount.querySelector('[data-pf-card="good"]').querySelectorAll('details')[1].open,true);
   editor.cancel();
+});
+
+test('형태·식사·후드·유리장과 가전 수량 이벤트가 패널 위치를 보존한 채 실제 요청에 연결된다',async()=>{
+  const {mount,editor,requests}=await setupPlanner();
+  await mount.fire('[data-pf-scope="kitchen"]');await tick();await mount.fire('[data-pf-zone="two"]');await tick();
+  mount.querySelector('.pfl').scrollTop=480;
+  await mount.fire('[data-pf-dining-mode="island"]');assert.equal(mount.querySelector('.pfl').scrollTop,480);
+  await mount.fire('[data-pf-dining-seats]','change','5');assert.equal(mount.querySelector('.pfl').scrollTop,480);
+  await mount.fire('[data-pf-hood-style]','change','chimney');assert.equal(mount.querySelector('.pfl').scrollTop,480);
+  const glass=mount.querySelector('[data-pf-display-tall]');glass.checked=false;await mount.fire('[data-pf-display-tall]','change');
+  for(const shape of ['rectangle','l_return','dining_recess','peninsula']){mount.querySelector(`[data-pf-shape="${shape}"]`).checked=false;await mount.fire(`[data-pf-shape="${shape}"]`,'change');}
+  await mount.fire('[data-pf-add="F"]');assert.equal(mount.querySelector('.pfl').scrollTop,480);
+  await mount.fire('[data-pf-run]');await tick();
+  const req=requests.filter(r=>r.path.endsWith('/plans')&&r.body.skus.length).at(-1).body;
+  assert.deepEqual(req.skus,['F','F']);assert.equal(req.zone_id,'two');assert.equal(req.dining_mode,'island');assert.equal(req.dining_seats,5);assert.equal(req.island_seating,5);
+  assert.deepEqual(req.island_shapes,['waterfall']);assert.equal(req.display_tall,'off');assert.equal(req.hood_style,'chimney');
+  editor.cancel();
+});
+
+test('늦은 추천 응답·공간 재조회는 현재 스크롤과 사용자가 고른 대수를 덮어쓰지 않는다',async()=>{
+  const {mount,editor,ready,requests}=await setupPlanner({recommendationsPending:true});
+  await mount.fire('[data-pf-scope="kitchen"]');await tick();await mount.fire('[data-pf-zone="two"]');await tick();
+  mount.querySelector('.pfl').scrollTop=520;await mount.fire('[data-pf-add="F"]');await mount.fire('[data-pf-dining-mode="island"]');
+  ready.recommendations({planning_context:{household:{label:'4인 이상',minimum_people:4,confirmed_count:false}},recommendations:[{sku:'OTHER',rank:1,label:'다른 모델',reasons:['공간 검토']}],revision:'new'});await tick();
+  assert.equal(mount.querySelector('.pfl').scrollTop,520);assert.deepEqual(editor.planningRequest().skus,['F','F']);assert.equal(editor.planningRequest().dining_seats,4);assert.equal(editor.planningRequest().island_seating,4);
+  editor.refreshPlanningContext();await tick();assert.equal(mount.querySelector('.pfl').scrollTop,520);
+  assert.equal(requests.filter(r=>r.path.endsWith('/recommendations')).length,2);editor.cancel();
 });
 
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
