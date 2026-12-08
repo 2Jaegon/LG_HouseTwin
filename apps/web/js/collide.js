@@ -196,9 +196,12 @@ function pieces(a,b,es) {
 function inFloors(poly,floors) {
   if(!floors.length) return true;
   const covered=p=>floors.some(f=>inside(p,f)),es=floors.flatMap(edges);
+  for(const f of floors) if(poly.every(p=>inside(p,f))&&edges(poly).every(([a,b])=>pieces(a,b,edges(f)).every(p=>inside(p,f)))) return true;
   if(!poly.every(covered)) return false;
   if(edges(poly).some(([a,b])=>pieces(a,b,es).some(p=>!covered(p)))) return false;
   for(const [a,b] of es) {
+    if(Math.max(a[0],b[0])<Math.min(...poly.map(p=>p[0]))-EPS_M||Math.min(a[0],b[0])>Math.max(...poly.map(p=>p[0]))+EPS_M||
+       Math.max(a[1],b[1])<Math.min(...poly.map(p=>p[1]))-EPS_M||Math.min(a[1],b[1])>Math.max(...poly.map(p=>p[1]))+EPS_M) continue;
     const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
     if(len<1e-12) continue;
     for(const p of pieces(a,b,[...es,...edges(poly)])) for(const sign of [-1,1]) {
@@ -225,13 +228,23 @@ function floorSweep(movers,delta,floors) {
   if(!floors.length) return null;
   for(const m of movers) if(!fitsFloor([m],[0,0],floors)&&!fitsFloor([m],delta,floors))
     return {delta:[0,0],hit:'__floor__',by:m.id,normal:null};
-  const starts=movers.filter(m=>fitsFloor([m],[0,0],floors));
-  const valid=t=>starts.every(m=>inFloors(hull([...corners(m),...corners(at(m,delta[0]*t,delta[1]*t))]),floors));
+  const es=floors.flatMap(edges),starts=movers.map(m=>{
+    let entry=0;
+    if(!fitsFloor([m],[0,0],floors)) {
+      const cs=corners(m),ts=[...new Set([0,1,...cs.flatMap(p=>es.flatMap(([a,b])=>cuts(p,[p[0]+delta[0],p[1]+delta[1]],a,b))),
+        ...floors.flatMap(f=>f.flatMap(p=>edges(cs).flatMap(([a,b])=>cuts(p,[p[0]-delta[0],p[1]-delta[1]],a,b))))])].sort((a,b)=>a-b);
+      entry=1;
+      for(let i=1;i<ts.length;i++) if(fitsFloor([m],delta.map(d=>d*(ts[i-1]+ts[i])/2),floors)){entry=ts[i-1];break;}
+    }
+    return [m,entry];
+  });
+  const memberValid=(m,entry,t)=>t<entry||inFloors(hull([...corners(at(m,delta[0]*entry,delta[1]*entry)),...corners(at(m,delta[0]*t,delta[1]*t))]),floors);
+  const valid=t=>starts.every(([m,entry])=>memberValid(m,entry,t));
   if(valid(1)) return null;
   let lo=0,hi=1;
   for(let i=0;i<BISECT;i++){const mid=(lo+hi)/2;if(valid(mid))lo=mid;else hi=mid;}
   const t=Math.max(0,lo-GAP_M/Math.max(Math.hypot(...delta),GAP_M));
-  const failed=starts.find(m=>!inFloors(hull([...corners(m),...corners(at(m,delta[0]*hi,delta[1]*hi))]),floors)) || starts[0];
+  const failed=(starts.find(([m,entry])=>!memberValid(m,entry,hi)) || starts[0])[0];
   return {delta:delta.map(d=>r12(d*t)),hit:'__floor__',by:failed.id,normal:null};
 }
 /** 벽·가구 충돌과 집 바닥 외곽 중 먼저 닿는 곳에서 멈춘다. */

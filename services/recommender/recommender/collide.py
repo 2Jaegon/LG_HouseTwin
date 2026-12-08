@@ -304,6 +304,10 @@ def _in_floors(poly, floors):
     if not floors:
         return True  # 측정 바닥도 닫힌 외곽도 없으면 기존 충돌 판정을 보존한다.
     covered=lambda p:any(_inside(p,f) for f in floors)
+    # 대부분의 이동은 바닥 하나 안에서 끝난다. 이 경우 합집합의 내부 구멍은 없다.
+    for f in floors:
+        if all(_inside(p,f) for p in poly) and all(_inside(p,f) for a,b in _edges(poly) for p in _pieces(a,b,_edges(f))):
+            return True
     edges=[e for f in floors for e in _edges(f)]
     if not all(covered(p) for p in poly):
         return False
@@ -312,6 +316,9 @@ def _in_floors(poly, floors):
     # 외곽이 모두 안이어도 여러 바닥 사이의 빈 구멍을 가구가 덮으면 안 된다.
     # 합집합 내부의 맞닿는 이음새는 양쪽이 모두 covered라 허용한다.
     for a,b in edges:
+        if (max(a[0],b[0]) < min(p[0] for p in poly)-EPS_M or min(a[0],b[0]) > max(p[0] for p in poly)+EPS_M
+                or max(a[1],b[1]) < min(p[1] for p in poly)-EPS_M or min(a[1],b[1]) > max(p[1] for p in poly)+EPS_M):
+            continue
         dx,dy=b[0]-a[0],b[1]-a[1]
         length=math.hypot(dx,dy)
         if length < 1e-12:
@@ -354,9 +361,21 @@ def _floor_sweep(movers, delta, floors):
     for m in movers:
         if not fits_floor([m],[0,0],floors) and not fits_floor([m],delta,floors):
             return {'delta':[0.,0.], 'hit':'__floor__','by':m['id'],'normal':None}
-    starts=[m for m in movers if fits_floor([m],[0,0],floors)]
+    starts=[]
+    edges=[e for f in floors for e in _edges(f)]
+    for m in movers:
+        entry=0.
+        if not fits_floor([m],[0,0],floors):
+            corners=_corners(m)
+            # 위상이 달라지는 모든 꼭짓점/변 교차 시각에서 나눠 최초 복귀점을 찾는다.
+            ts=sorted(set([0.,1.]+[t for p in corners for a,b in edges for t in _cuts(p,(p[0]+delta[0],p[1]+delta[1]),a,b)]
+                +[t for f in floors for p in f for a,b in _edges(corners) for t in _cuts(p,(p[0]-delta[0],p[1]-delta[1]),a,b)]))
+            entry=next((lo for lo,hi in zip(ts,ts[1:]) if fits_floor([m],[delta[0]*(lo+hi)/2,delta[1]*(lo+hi)/2],floors)),1.)
+        starts.append((m,entry))
+    def member_valid(m,entry,t):
+        return t < entry or _in_floors(_hull(_corners(_at(m,delta[0]*entry,delta[1]*entry))+_corners(_at(m,delta[0]*t,delta[1]*t))),floors)
     def valid(t):
-        return all(_in_floors(_hull(_corners(m)+_corners(_at(m,delta[0]*t,delta[1]*t))),floors) for m in starts)
+        return all(member_valid(m,entry,t) for m,entry in starts)
     if valid(1.):
         return None
     lo,hi=0.,1.
@@ -365,7 +384,7 @@ def _floor_sweep(movers, delta, floors):
         if valid(mid):lo=mid
         else:hi=mid
     t=max(0.,lo-GAP_M/max(math.hypot(*delta),GAP_M))
-    failed=next((m for m in starts if not _in_floors(_hull(_corners(m)+_corners(_at(m,delta[0]*hi,delta[1]*hi))),floors)),starts[0])
+    failed=next((m for m,entry in starts if not member_valid(m,entry,hi)),starts[0][0])
     return {'delta':[_r(delta[0]*t),_r(delta[1]*t)],'hit':'__floor__','by':failed['id'],'normal':None}
 
 
