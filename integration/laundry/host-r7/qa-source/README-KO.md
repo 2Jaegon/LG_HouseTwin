@@ -14,4 +14,6 @@ v218 `test_host_r7_height.py`는 1800/1970/1980/1990/1995/2000/2030 mm에서 미
 
 `v218-evidence-reuse.json`은 v217 실제 호스트를 읽어 `_laundry_cap` 한 함수만 변경됐고 문 API·초기 복원·runtime JS·56 GLB가 그대로임을 증명한다. v217의56모션/20원바디 독립 증거는 해당 이전 manifest의 증거로 재사용하고, v218 cold56 복원·판정·새 높이 경계·4공식 직렬은 별도 실제 편집기 검수다. 서비스워커는 버전 문자열만218로 바뀌므로, sw를 포함한 파일6개가 전부 바이트 동일하다고 주장하지 않는다.
 
+v219 구매 회귀는 JS3/서버3 RED를 먼저 확인했다. 같은 실제 pure pricing 함수의 false/0 표현·미지원필드 비추정·중복/unknown 가격·대표 냉장고/식기세척기 금액 및 기존 가구 제외를 검증한다. 서버는20초과 models:null 기본 경로와 명시 목록의 같은 제외·중복/unknown 보존을 검증했다. 집중 Python139 PASS, 전체 웹905 PASS/4 skip이다. `v219-evidence-reuse.json`에 service의 estimate_benefits만 변경됐고, remodel 변경7곳이 가격 범위에 제한되며 모션·복원·치수·설치/직렬 함수와56자산이 불변임을 기록한다. 새 실제58 cold복원·양 합계·혜택 입력·RG정보전용 행·다른 가전 검수는 별도다.
+
 원본 전체 Python 결과와 A/B 후속 결과는 `docs/laundry/rear-r7/host/verification-summary.json`을 참조한다. 원본 GLB 36개 보존으로 정적 파일 집합 테스트 1건은 실패가 남는다. 기존 검사를 임의로 PASS로 바꾸지 않는다.

@@ -1,0 +1,85 @@
+{
+  "purpose": "Immutable v217 motion/independent-door and partial-stack evidence, not v218 final acceptance",
+  "host_manifest_sha256": "22ecff92a68d326cdb9b599cb4464ac42e32db9d6f97b9bd523fdbdb3e7392f3",
+  "source_version": "v217",
+  "files": [
+    {
+      "file": "checkpoint-motion.json",
+      "sha256": "58eb963fb75bf16d991f08d0cd4c262d2af4f03578c9577c157d8a7fb8e03137"
+    },
+    {
+      "file": "checkpoint-cases.json",
+      "sha256": "a87fd9f2f9a1c79403d0739d3f7222bc2bfceb4717357305271f11a78794d802"
+    },
+    {
+      "file": "door-queue-closed.json",
+      "sha256": "1572bf31cd131d192dab2417ff79a70762ddf4f3749547336d5b5162589c73b7"
+    },
+    {
+      "file": "door-queue-closed_after_full.json",
+      "sha256": "6aa4a0c8ff9be03b7adb00440d386b2a6bfcea2f2fcb88495d339990bf7a41b6"
+    },
+    {
+      "file": "door-queue-full.json",
+      "sha256": "a96d3922bef5d34665c868e02547681b8e58a6a285a281c9d8f23bfcfbeacf02"
+    },
+    {
+      "file": "door-queue-independent_dryer_full_washer_unchanged.json",
+      "sha256": "2df842d3add5f4aa95fa6aed00da7559ac1f3a3c3217de73a34d80a8d8007706"
+    },
+    {
+      "file": "door-queue-independent_washer_mid_dryer_closed.json",
+      "sha256": "4f53994a2a059dde56f00a1c648944e3736bdccbfa8657d1307c8fef85966e88"
+    },
+    {
+      "file": "door-queue-mid.json",
+      "sha256": "34e95f9137cc06f08b34fca77eae10c669ebe23dc0e297f01b0fa7754a2039c9"
+    },
+    {
+      "file": "server-states-closed.json",
+      "sha256": "2c66884285367ba6595fcf040e841f562084347ebf4e0bae324e1dbe5e8d0bd9"
+    },
+    {
+      "file": "server-states-closed_after_full.json",
+      "sha256": "89e5ad9c306d2294a5119ac5840705e640415c17913c1eb62d69fe6bcf939534"
+    },
+    {
+      "file": "server-states-full.json",
+      "sha256": "945b0552b77aad614e6cfc5d17b96578f104211c4e52c4832dffa08410389b7f"
+    },
+    {
+      "file": "server-states-independent_dryer_full_washer_unchanged.json",
+      "sha256": "ff1a74543e7ce01112cc4abba3b4d807b791d44591579ae1b7c839409d7933fb"
+    },
+    {
+      "file": "server-states-independent_washer_mid_dryer_closed.json",
+      "sha256": "8b1ef882510ee32bf2eef0a9598b1cd06d5df195fdd48308657a5af828ce9c4a"
+    },
+    {
+      "file": "server-states-mid.json",
+      "sha256": "8418922d28202c576262d899a90705dbe8b39a2abfb57000353399b7d23d9972"
+    },
+    {
+      "file": "FG24EN-current-editor-open.png",
+      "sha256": "51343d99efd22250ea0383be2e4e81b5265be398a4cf498304cff2c134767ea5"
+    },
+    {
+      "file": "F17NTPR-current-editor-open.png",
+      "sha256": "6c5005bc15a37285978ede1f421edf972a65ba18538ad701d0e10f72aa61bec6"
+    },
+    {
+      "file": "RD20ENER-current-editor-open.png",
+      "sha256": "94db4c9bfc95e5b64b4b3d15deea3951ac4e018bf7227fd155b2b7cd2980e36c"
+    },
+    {
+      "file": "RH10VTA-current-editor-open.png",
+      "sha256": "7ce8ac4bc98fe66fb86471e51da8dadd2c19ad14fef538ee62d570e860593737"
+    },
+    {
+      "file": "W2421EEAMR-two-independent-doors.png",
+      "sha256": "e804d7a23c1b3c7de2dee7e1763666713a5da0c2cee5366cd5a6ce0e11bb51ec"
+    }
+  ],
+  "final_v218_acceptance": false,
+  "physical_installation_approved": false
+}

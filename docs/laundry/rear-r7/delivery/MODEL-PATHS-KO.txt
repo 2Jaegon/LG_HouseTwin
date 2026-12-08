@@ -1,0 +1,224 @@
+W2320WANR.AKOR1
+  GLB: models/lg/laundry/W2320WANR/web/W2320WANR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-W-Classic-D20-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+WL2521WDUR.AKOR
+  GLB: models/lg/laundry/WL2521WDUR/web/WL2521WDUR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+WL2521EGZUR.AKOR
+  GLB: models/lg/laundry/WL2521EGZUR/web/WL2521EGZUR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+WL2522EGZUR.AKOR
+  GLB: models/lg/laundry/WL2522EGZUR/web/WL2522EGZUR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+W2520WZNM.AKOR3
+  GLB: models/lg/laundry/W2520WZNM/web/W2520WZNM-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-W-Classic-D20-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+W2321EEAM.AKOR1
+  GLB: models/lg/laundry/W2321EEAM/web/W2321EEAM-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+W2420WDR.AKOR1
+  GLB: models/lg/laundry/W2420WDR/web/W2420WDR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-W-Classic-D20-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+W2421EEAMR.AKOR1
+  GLB: models/lg/laundry/W2421EEAMR/web/W2421EEAMR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+W2421EGAMR.AKOR1
+  GLB: models/lg/laundry/W2421EGAMR/web/W2421EGAMR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+W2421GEAMR.AKOR1
+  GLB: models/lg/laundry/W2421GEAMR/web/W2421GEAMR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+W2421GGAMR.AKOR1
+  GLB: models/lg/laundry/W2421GGAMR/web/W2421GGAMR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+W2421WAMR.AKOR1
+  GLB: models/lg/laundry/W2421WAMR/web/W2421WAMR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+WA2323EGZNR.AKOR
+  GLB: models/lg/laundry/WA2323EGZNR/web/WA2323EGZNR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-WA-LCD-Recessed-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+RD20KNTR.AKOR
+  GLB: models/lg/laundry/RD20KNTR/web/RD20KNTR-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD20ENER-824/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD20ENER-824/source/r7
+WL2521EGNR.AKOR
+  GLB: models/lg/laundry/WL2521EGNR/web/WL2521EGNR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+RD21ESER.AKOR
+  GLB: models/lg/laundry/RD21ESER/web/RD21ESER-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/r7
+RD20WSQR.AKOR
+  GLB: models/lg/laundry/RD20WSQR/web/RD20WSQR-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/r7
+WA2525YMP6R.AKOR
+  GLB: models/lg/laundry/WA2525YMP6R/web/WA2525YMP6R-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+RD20VNR.AKOR
+  GLB: models/lg/laundry/RD20VNR/web/RD20VNR-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD20ENER-824/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD20ENER-824/source/r7
+RD25VSR.AKOR
+  GLB: models/lg/laundry/RD25VSR/web/RD25VSR-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+WA2525TTP6R.AKOR
+  GLB: models/lg/laundry/WA2525TTP6R/web/WA2525TTP6R-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+RD25ESER.AKOR
+  GLB: models/lg/laundry/RD25ESER/web/RD25ESER-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+RD25TSR.AKOR
+  GLB: models/lg/laundry/RD25TSR/web/RD25TSR-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+WA2525UUP6R.AKOR
+  GLB: models/lg/laundry/WA2525UUP6R/web/WA2525UUP6R-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+RD20ENER.AKOR
+  GLB: models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD20ENER-824/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD20ENER-824/source/r7
+W2420EGZR.AKOR1
+  GLB: models/lg/laundry/W2420EGZR/web/W2420EGZR-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-W-Classic-D20-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+WA2525TAP6R.AKOR
+  GLB: models/lg/laundry/WA2525TAP6R/web/WA2525TAP6R-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+WA2525EGP6R.AKOR
+  GLB: models/lg/laundry/WA2525EGP6R/web/WA2525EGP6R-interactive.glb
+  BLEND: models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source
+  Fusion/STEP: models/lg/laundry/groups/LT-W-Classic-830-r6/source
+RD20WNR.AKOR
+  GLB: models/lg/laundry/RD20WNR/web/RD20WNR-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD20ENER-824/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD20ENER-824/source/r7
+RD21GSGR.AKOR
+  GLB: models/lg/laundry/RD21GSGR/web/RD21GSGR-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/r7
+RD25GSGR.AKOR
+  GLB: models/lg/laundry/RD25GSGR/web/RD25GSGR-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+RD20GNGR.AKOR
+  GLB: models/lg/laundry/RD20GNGR/web/RD20GNGR-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD20ENER-824/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD20ENER-824/source/r7
+RD20KNR.AKOR
+  GLB: models/lg/laundry/RD20KNR/web/RD20KNR-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD20ENER-824/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD20ENER-824/source/r7
+RD25ASR.AKOR
+  GLB: models/lg/laundry/RD25ASR/web/RD25ASR-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+RD25ISR.AKOR
+  GLB: models/lg/laundry/RD25ISR/web/RD25ISR-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+RH10VTA.AKOR
+  GLB: models/lg/laundry/RH10VTA/web/RH10VTA-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RH10-600-660-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RH10-600-660-r6/source/r7
+RH10WTW.AKOR
+  GLB: models/lg/laundry/RH10WTW/web/RH10WTW-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RH10-600-660-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RH10-600-660-r6/source/r7
+RH10WTA.AKOR
+  GLB: models/lg/laundry/RH10WTA/web/RH10WTA-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RH10-600-660-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RH10-600-660-r6/source/r7
+F24WDLPR.AKOR2
+  GLB: models/lg/laundry/F24WDLPR/web/F24WDLPR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/r7
+F24VDSPR.AKOR2
+  GLB: models/lg/laundry/F24VDSPR/web/F24VDSPR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/r7
+F21VDSKR.AKOR2
+  GLB: models/lg/laundry/F21VDSKR/web/F21VDSKR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-F21-Traditional-770-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-F21-Traditional-770-r6/source/r7
+F17NTPR.AKOR1
+  GLB: models/lg/laundry/F17NTPR/web/F17NTPR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-F17-650-780-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-F17-650-780-r6/source/r7
+F19WDWPR.AKOR2
+  GLB: models/lg/laundry/F19WDWPR/web/F19WDWPR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/r7
+F24WDWPR.AKOR2
+  GLB: models/lg/laundry/F24WDWPR/web/F24WDWPR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/r7
+FG19VNR.AKOR2
+  GLB: models/lg/laundry/FG19VNR/web/FG19VNR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7
+FG19WNR.AKOR2
+  GLB: models/lg/laundry/FG19WNR/web/FG19WNR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7
+FG21GNR.AKOR2
+  GLB: models/lg/laundry/FG21GNR/web/FG21GNR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7
+FG21KNR.AKOR2
+  GLB: models/lg/laundry/FG21KNR/web/FG21KNR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7
+FG21VNR.AKOR2
+  GLB: models/lg/laundry/FG21VNR/web/FG21VNR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7
+FX23GNGR.AKOR2
+  GLB: models/lg/laundry/FX23GNGR/web/FX23GNGR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-FX25/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-FX25/source/r7
+FX23WNAR.AKOR2
+  GLB: models/lg/laundry/FX23WNAR/web/FX23WNAR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-FX25/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-FX25/source/r7
+RD25IS.AKOR
+  GLB: models/lg/laundry/RD25IS/web/RD25IS-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7
+FX25EAR.AKOR2
+  GLB: models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-FX25/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-FX25/source/r7
+FX25GAR.AKOR2
+  GLB: models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-FX25/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-FX25/source/r7
+FG24EN.AKOR2
+  GLB: models/lg/laundry/FG24EN/web/FG24EN-interactive.glb
+  BLEND: models/lg/laundry/groups/LW-FG24EN/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LW-FG24EN/source/r7
+RG20GN.AKOR
+  GLB: models/lg/laundry/RG20GN/web/RG20GN-interactive.glb
+  BLEND: models/lg/laundry/groups/LD-RG20GN-820/source/r7
+  Fusion/STEP: models/lg/laundry/groups/LD-RG20GN-820/source/r7

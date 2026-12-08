@@ -1,0 +1,11 @@
+✔ purchase eligibility exactly mirrors Product flag values and does not infer unsupported instance flags (3.6703ms)
+✔ shared totals preserve duplicate fridge and DW prices, separate excluded vs unknown, and do not include furniture (1.541ms)
+✔ both totals and benefit requests use the common production eligibility and catalog price path (0.3383ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88.3646

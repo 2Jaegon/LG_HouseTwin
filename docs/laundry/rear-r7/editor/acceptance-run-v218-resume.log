@@ -1,0 +1,35 @@
+R7 resumed exact-source/56-asset-verified motion checkpoint
+R7 cold page opening
+R7 all56 controllers ready
+R7 actual height boundaries verified: 7 unknown heights check, 900mm lower-unit impossible blocked, all synthetic heights restored
+SET_DOOR_UI FX25GAR DoorHinge 40
+SET_DOOR_UI RD20ENER DoorHinge 80
+R7 official stack verified FX25GAR RD20ENER WMKITG
+SET_DOOR_UI FX25EAR DoorHinge 40
+SET_DOOR_UI RD20ENER DoorHinge 80
+R7 official stack verified FX25EAR RD20ENER WMKITE
+SET_DOOR_UI FX23GNGR DoorHinge 40
+SET_DOOR_UI RD20ENER DoorHinge 80
+R7 official stack verified FX23GNGR RD20ENER WMKITE
+SET_DOOR_UI FG24EN DoorHinge 40
+SET_DOOR_UI RG20GN DoorHinge 80
+R7 official stack verified FG24EN RG20GN WMKITE1
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#orderBtn')
+    - locator resolved to <button id="orderBtn" class="primary">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    27 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+
+    at run (C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-laundry-upload-r5-20261207\tools\laundry\browser_acceptance_r7.cjs:490:37)

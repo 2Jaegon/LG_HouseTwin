@@ -1,0 +1,1057 @@
+{
+  "test_input_synthetic": true,
+  "actual_measurement": false,
+  "host_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+  "prior_check_off_repaired_inside_boundary": true,
+  "original_center_restored": [
+    22.12,
+    14.6
+  ],
+  "baseline_poses": [
+    {
+      "id": "pl_042",
+      "sku": "W2320WANR",
+      "center_xz": [
+        2.0,
+        2.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_043",
+      "sku": "WL2521WDUR",
+      "center_xz": [
+        4.5,
+        2.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_044",
+      "sku": "WL2521EGZUR",
+      "center_xz": [
+        7.0,
+        2.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_045",
+      "sku": "WL2522EGZUR",
+      "center_xz": [
+        9.5,
+        2.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_046",
+      "sku": "W2520WZNM",
+      "center_xz": [
+        12.0,
+        2.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_047",
+      "sku": "W2321EEAM",
+      "center_xz": [
+        14.5,
+        2.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_048",
+      "sku": "W2420WDR",
+      "center_xz": [
+        17.0,
+        2.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_049",
+      "sku": "W2421EEAMR",
+      "center_xz": [
+        19.5,
+        2.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_050",
+      "sku": "W2421EGAMR",
+      "center_xz": [
+        22.0,
+        2.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_051",
+      "sku": "W2421GEAMR",
+      "center_xz": [
+        2.0,
+        4.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_052",
+      "sku": "W2421GGAMR",
+      "center_xz": [
+        4.5,
+        4.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_053",
+      "sku": "W2421WAMR",
+      "center_xz": [
+        7.0,
+        4.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_054",
+      "sku": "WA2323EGZNR",
+      "center_xz": [
+        9.5,
+        4.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_055",
+      "sku": "RD20KNTR",
+      "center_xz": [
+        12.0,
+        4.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_056",
+      "sku": "WL2521EGNR",
+      "center_xz": [
+        14.5,
+        4.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_057",
+      "sku": "RD21ESER",
+      "center_xz": [
+        17.0,
+        4.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_058",
+      "sku": "RD20WSQR",
+      "center_xz": [
+        19.5,
+        4.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_059",
+      "sku": "WA2525YMP6R",
+      "center_xz": [
+        22.0,
+        4.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_060",
+      "sku": "RD20VNR",
+      "center_xz": [
+        2.0,
+        7.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_061",
+      "sku": "RD25VSR",
+      "center_xz": [
+        4.5,
+        7.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_062",
+      "sku": "WA2525TTP6R",
+      "center_xz": [
+        7.0,
+        7.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_063",
+      "sku": "RD25ESER",
+      "center_xz": [
+        9.5,
+        7.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_064",
+      "sku": "RD25TSR",
+      "center_xz": [
+        12.0,
+        7.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_065",
+      "sku": "WA2525UUP6R",
+      "center_xz": [
+        14.5,
+        7.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_066",
+      "sku": "RD20ENER",
+      "center_xz": [
+        11.272719,
+        14.532073
+      ],
+      "yaw_rad": 1.6507963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 80.0
+      }
+    },
+    {
+      "id": "pl_067",
+      "sku": "W2420EGZR",
+      "center_xz": [
+        19.5,
+        7.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_068",
+      "sku": "WA2525TAP6R",
+      "center_xz": [
+        22.0,
+        7.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_069",
+      "sku": "WA2525EGP6R",
+      "center_xz": [
+        2.0,
+        9.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        1.89,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      }
+    },
+    {
+      "id": "pl_070",
+      "sku": "RD20WNR",
+      "center_xz": [
+        4.5,
+        9.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_071",
+      "sku": "RD21GSGR",
+      "center_xz": [
+        7.0,
+        9.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_072",
+      "sku": "RD25GSGR",
+      "center_xz": [
+        9.5,
+        9.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_073",
+      "sku": "RD20GNGR",
+      "center_xz": [
+        12.0,
+        9.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_074",
+      "sku": "RD20KNR",
+      "center_xz": [
+        14.5,
+        9.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_075",
+      "sku": "RD25ASR",
+      "center_xz": [
+        17.0,
+        9.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_076",
+      "sku": "RD25ISR",
+      "center_xz": [
+        19.5,
+        9.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_077",
+      "sku": "RH10VTA",
+      "center_xz": [
+        22.0,
+        9.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.6,
+        0.85,
+        0.66
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_078",
+      "sku": "RH10WTW",
+      "center_xz": [
+        2.0,
+        12.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.6,
+        0.85,
+        0.66
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_079",
+      "sku": "RH10WTA",
+      "center_xz": [
+        4.5,
+        12.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.6,
+        0.85,
+        0.66
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_080",
+      "sku": "F24WDLPR",
+      "center_xz": [
+        7.0,
+        12.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_081",
+      "sku": "F24VDSPR",
+      "center_xz": [
+        9.5,
+        12.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_082",
+      "sku": "F21VDSKR",
+      "center_xz": [
+        12.0,
+        12.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_083",
+      "sku": "F17NTPR",
+      "center_xz": [
+        14.5,
+        12.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.65,
+        0.95,
+        0.78
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_084",
+      "sku": "F19WDWPR",
+      "center_xz": [
+        17.0,
+        12.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_085",
+      "sku": "F24WDWPR",
+      "center_xz": [
+        19.5,
+        12.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_086",
+      "sku": "FG19VNR",
+      "center_xz": [
+        22.0,
+        12.0
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_087",
+      "sku": "FG19WNR",
+      "center_xz": [
+        2.0,
+        14.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_088",
+      "sku": "FG21GNR",
+      "center_xz": [
+        4.5,
+        14.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_089",
+      "sku": "FG21KNR",
+      "center_xz": [
+        7.0,
+        14.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_090",
+      "sku": "FG21VNR",
+      "center_xz": [
+        9.5,
+        14.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_091",
+      "sku": "FX23GNGR",
+      "center_xz": [
+        12.12,
+        14.6
+      ],
+      "yaw_rad": 1.6507963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 40.0
+      }
+    },
+    {
+      "id": "pl_092",
+      "sku": "FX23WNAR",
+      "center_xz": [
+        14.5,
+        14.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_093",
+      "sku": "RD25IS",
+      "center_xz": [
+        17.0,
+        14.5
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 0.0
+      }
+    },
+    {
+      "id": "pl_094",
+      "sku": "FX25EAR",
+      "center_xz": [
+        19.62,
+        14.6
+      ],
+      "yaw_rad": 1.6507963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 40.0
+      }
+    },
+    {
+      "id": "pl_095",
+      "sku": "FX25GAR",
+      "center_xz": [
+        22.12,
+        14.6
+      ],
+      "yaw_rad": 1.6507963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 40.0
+      }
+    },
+    {
+      "id": "pl_096",
+      "sku": "FG24EN",
+      "center_xz": [
+        2.12,
+        17.1
+      ],
+      "yaw_rad": 1.6507963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 40.0
+      }
+    },
+    {
+      "id": "pl_097",
+      "sku": "RG20GN",
+      "center_xz": [
+        1.272719,
+        17.032073
+      ],
+      "yaw_rad": 1.6507963267948966,
+      "base_m": 0.0,
+      "size_m": [
+        0.7,
+        0.99,
+        0.82
+      ],
+      "laundry_door_state": {
+        "DoorHinge": 80.0
+      }
+    }
+  ],
+  "physical_installation_approved": false,
+  "path_mode_blocked": {
+    "id": "pl_085",
+    "kind": "placement",
+    "label": "LG \ud2b8\ub86c \uc138\ud0c1\uae30"
+  },
+  "requested_outside_center": [
+    -100,
+    -100
+  ],
+  "actual_center": [
+    21.070820383298003,
+    1.5671096045839992
+  ],
+  "outside_request_not_accepted": true,
+  "path_mode_persisted_pose_unchanged": false,
+  "all56_poses_door_states_and_null_wall_measurements_restored": true
+}

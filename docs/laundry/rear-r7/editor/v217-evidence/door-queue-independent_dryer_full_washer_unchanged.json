@@ -1,0 +1,368 @@
+{
+  "phase": "independent_dryer_full_washer_unchanged",
+  "expected_ui_writes": 20,
+  "observed_http_writes": 20,
+  "writes": [
+    {
+      "placement_id": "pl_042",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734940002,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 1648,
+      "saved_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_043",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734941650,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 359,
+      "saved_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_044",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734942010,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 323,
+      "saved_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_045",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734942335,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 456,
+      "saved_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_046",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734942793,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 340,
+      "saved_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_047",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734943134,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 344,
+      "saved_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_048",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734943480,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 347,
+      "saved_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_049",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734943828,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 324,
+      "saved_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_050",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734944155,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 323,
+      "saved_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_051",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734944480,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 321,
+      "saved_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_052",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734944803,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 353,
+      "saved_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_053",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734945157,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 217,
+      "saved_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_054",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734945274,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 344,
+      "saved_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_056",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734945619,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 316,
+      "saved_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_059",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734945937,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 340,
+      "saved_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_062",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734946279,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 343,
+      "saved_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_065",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734946625,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 327,
+      "saved_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_067",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734946954,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 366,
+      "saved_state": {
+        "DoorHingeWasher": 58,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_068",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734947321,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 339,
+      "saved_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "placement_id": "pl_069",
+      "method": "PUT",
+      "requested_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "started_ms": 1796734947662,
+      "completed": true,
+      "http_status": 200,
+      "elapsed_ms": 456,
+      "saved_state": {
+        "DoorHingeWasher": 60,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    }
+  ],
+  "deadline_ms": 210000
+}

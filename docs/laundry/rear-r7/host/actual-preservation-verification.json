@@ -2,7 +2,7 @@
   "passed": true,
   "actual_editor_origin": "http://localhost:8010",
   "host_baseline_commit": "cc272656",
-  "host_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+  "host_manifest_sha256": "cc4a26f672da3904fa8e736f70405a925c28abde25892bce6b48a297747d9865",
   "physical_installation_approved": false,
   "production_deployed": false,
   "merge_performed_by_this_task": false,

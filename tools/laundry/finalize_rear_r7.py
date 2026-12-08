@@ -46,7 +46,7 @@ def main():
             current_editor_verified_host_manifest_sha256=digest(manifest),
             current_editor_verified_host_asset_sha256=index[c['sku']]['asset_sha256'],
             current_editor_origin='http://localhost:8010',
-            editor_verification_scope='Executed v218 current cold restore/site/stack acceptance, with explicitly attributed v217 motion evidence reused only through verified identical assets and unchanged motion/restore functions',
+            editor_verification_scope='Executed current manifest-bound local editor acceptance; earlier motion/installation/stack evidence is reused only with explicitly attributed source revisions and verified unchanged assets and relevant functions',
             front_appearance_scores_reused_from_unchanged_front_meshes=True)
         if category != 'wash_tower':
             assert c['rear_appearance']['full_rear_accuracy_verified'] is False

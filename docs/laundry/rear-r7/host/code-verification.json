@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "passed_scope": "v218 new height guard10 and112 focused code regressions; scoped v217 full/motion evidence reuse declared; actual v218 editor acceptance and field approval separate",
-  "manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+  "passed_scope": "v219 pricing code139 focused/905web and explicit unchanged source evidence; actual new price/UI acceptance and physical installation approval separate",
+  "manifest_sha256": "cc4a26f672da3904fa8e736f70405a925c28abde25892bce6b48a297747d9865",
   "baseline": "cc272656",
   "payload_files": 49,
   "updated_unit_assets": 36,
@@ -13,13 +13,13 @@
     "apps/web/js/laundrypanel.js": "17dd3a8910f9c6f629cdb82a581aa426636f76f6169d862272df1edbb0e12075",
     "services/api/api/main.py": "77f9c7d4b76a924d05977c26c9800aa6b0dccd0932f8efce52ce26bfd800971e",
     "apps/web/js/viewer.js": "9084bdef537f976f57f9f28727dfaf0664335b070ec26a2c7efe38bedf24d955",
-    "apps/web/js/remodel.js": "796db85317844778e992795b691977b8dea71f6bad25c131130f8b1e0052b596",
-    "apps/web/sw.js": "78e9779a49a09ad1da44a35488d0ce39ee15ed9d84397ee1ef2c66e22a4074bb",
+    "apps/web/js/remodel.js": "3391ec95d35182d3a29dde564979d453909593c6499039af7716d943746aec9c",
+    "apps/web/sw.js": "ff4de2ebe1388227eab165411c6f569cc02e916cc9fda5984bee0cc5b2298fe5",
     "data/catalog/laundry_r6.json": "ec734672512553f325f200c7ca87c0ff1db14b09018b7fa2120b904e0500e73c",
     "apps/web/models/products/index.json": "ed0249e68f489aa9b6684a375095ea8248152c639942eb38c6263ca1da6e6115",
     "apps/web/models/products/handoff.json": "2308d8097af90533d38d56bda31fdf8adb28f8af1f803f942b9f4778c250cfd1",
     "apps/web/js/rigs/parts.js": "61d19b5130d3a78c1e315b85723a3c11047462b0b3eaab324c7fa8d76d00395c",
-    "services/core/core/service.py": "ee3b67df9425a438c106b84b20d1e5d9d355f3a25dc1818ee5c7d6c162886e2e",
+    "services/core/core/service.py": "8fe035e43528e511a8aa2716433634e7957e92ce702548bf6513cd54d3988fb2",
     "apps/web/js/guide.js": "2ccac3f35a34bf1591117f375563a412d1fb80ad011bf28b983820a3a3e37849"
   },
   "all_original_python_tests_passed": false,
@@ -138,6 +138,17 @@
       "focused_regression_failed": 0,
       "qa_only_existing_test_expectation_patch": "qa-source/laundry-stack-height-test-update.patch",
       "scope": "unverified mounting completion height deferred in first _judge and cap; body-height sum not a minimum; proven lower individual height/planar/official order failures and readonly DB preservation retained"
+    },
+    "v219_purchase": {
+      "web_red_failed": 3,
+      "python_red_failed": 3,
+      "web_new_green_passed": 3,
+      "focused_python_passed": 139,
+      "focused_python_failed": 0,
+      "full_web_passed": 905,
+      "full_web_skipped": 4,
+      "full_web_failed": 0,
+      "scope": "shared predicate and totals; default/explicit benefits; exact exclusion flags; duplicate/unknown semantics; fridge/DW/furniture/kitchen preservation"
     }
   },
   "metric_unsupported_or_unknown_is_passed": false,
@@ -146,7 +157,7 @@
   "unverified_rear_projection_remains_null": true,
   "source_geometry_or_front_reverified_by_this_code_report": false,
   "actual_8010_parent_apply_reported": "v2182 guarded forward files installed and server restarted by parent;49 hashes and original13docs/6files/477 records preserved; editor supplemental acceptance separate",
-  "sw_version": "lgb-shell-v218",
+  "sw_version": "lgb-shell-v219",
   "final_copy_delta": {
     "previous_manifest_sha256": "11ddd60d97e65a53134f74184e12ccbb81f22eef30722c77a06e21cf8742bf28",
     "files": [
@@ -318,5 +329,66 @@
     "other_model_records_preserved": 477,
     "server_restart_by_parent": true,
     "actual_editor_supplemental_acceptance": "running separately: v218 cold56 restore/status, height boundaries, four stacks"
-  }
+  },
+  "purchase_totals_issue": {
+    "status": "resolved_code_pending_actual_v219_acceptance",
+    "reported_v218_order_sheet_total_krw": 139076000,
+    "reported_v218_footer_total_krw": 140866000,
+    "reported_excluded_information_model_price_krw": 1790000,
+    "common_eligibility": "Exact Product.purchase_eligible values false/0/false-string/0-string; no SKU hardcoding",
+    "common_price_source": "product.price_krw",
+    "server_paths": [
+      "models:null/default over20",
+      "explicit models list"
+    ],
+    "duplicate_quantity_and_unknown_preserved": true,
+    "unsupported_owned_new_purchase_semantics_added": false,
+    "geometry_motion_installation_changed": false
+  },
+  "v219_delta": {
+    "previous_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+    "new_manifest_sha256": "cc4a26f672da3904fa8e736f70405a925c28abde25892bce6b48a297747d9865",
+    "changed_existing_payload_files": [
+      {
+        "path": "apps/web/js/remodel.js",
+        "old_after_sha256": "796db85317844778e992795b691977b8dea71f6bad25c131130f8b1e0052b596",
+        "after_sha256": "3391ec95d35182d3a29dde564979d453909593c6499039af7716d943746aec9c",
+        "bytes": 343086
+      },
+      {
+        "path": "apps/web/sw.js",
+        "old_after_sha256": "78e9779a49a09ad1da44a35488d0ce39ee15ed9d84397ee1ef2c66e22a4074bb",
+        "after_sha256": "ff4de2ebe1388227eab165411c6f569cc02e916cc9fda5984bee0cc5b2298fe5",
+        "bytes": 7467
+      },
+      {
+        "path": "services/core/core/service.py",
+        "old_after_sha256": "ee3b67df9425a438c106b84b20d1e5d9d355f3a25dc1818ee5c7d6c162886e2e",
+        "after_sha256": "8fe035e43528e511a8aa2716433634e7957e92ce702548bf6513cd54d3988fb2",
+        "bytes": 181488
+      }
+    ],
+    "new_payload_files": 0,
+    "unchanged_previous_payload_files": 46,
+    "changed_service_functions": [
+      "Service.estimate_benefits"
+    ],
+    "frontend_change_scope": [
+      "pure purchase eligibility/totals",
+      "benefit SKU filter",
+      "order row price/CTA",
+      "order and footer totals/unknown vs excluded counts"
+    ],
+    "sw_version": "lgb-shell-v219",
+    "api_restart_required": true,
+    "actual_host_written": false,
+    "motion_geometry_installation_rules_changed": false,
+    "owned_or_new_purchase_semantics_added": false
+  },
+  "v219_evidence_reuse": "v219-evidence-reuse.json",
+  "latest_full_python_v219": {
+    "executed": false,
+    "reason": "Only estimate_benefits and price-only frontend regions change;139 focused code/API regressions and905 full web pass; prior full5073 is explicitly v217 evidence"
+  },
+  "actual_v219_acceptance": "Pending parent guarded3 file apply, API restart, actual58 cold/totals/benefit SKU/RG row checks"
 }

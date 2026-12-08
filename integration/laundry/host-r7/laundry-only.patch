@@ -10242,12 +10242,20 @@
 +}
 --- a/apps/web/js/remodel.js
 +++ b/apps/web/js/remodel.js
-@@ -1,3 +1,4 @@
+@@ -1,3 +1,12 @@
 +import { LAUNDRY_R6_SKUS } from "./rigs/laundry-r6-models.js";
++export function purchaseEligible(product) {
++  return ![false, 0, "false", "0"].includes(product?.options?.purchase_eligible);
++}
++export function purchaseTotals(lines, productOf) {
++  const eligible=lines.filter(line=>purchaseEligible(productOf(line.sku)));
++  const prices=eligible.map(line=>productOf(line.sku)?.price_krw).filter(price=>typeof price==="number");
++  return {total_krw:prices.reduce((sum,price)=>sum+price,0),eligible_count:eligible.length,excluded_count:lines.length-eligible.length,priced_count:prices.length,unknown_price_count:eligible.length-prices.length};
++}
  // 화면: 우리 집 가상 리모델링 (제품 배치, 색·재질, 살아 보기)
  import { ringRadius } from "./rotring.js";
  import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
-@@ -10,7 +11,7 @@
+@@ -10,7 +19,7 @@
  import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
  import { capturePanelState, restorePanelState } from "./panelstate.js";
  import { mountLighting } from "./pendant.js";
@@ -10256,7 +10264,7 @@
  import { applianceSelection, confirmedApplianceSelection, createApplianceEntry, createInlineApplianceSelection, inlineApplianceCardHtml, inlineApplianceEntryHtml, hasConfirmedAppliances, plannedApplianceProfile, planningEntryStart } from "./applianceentry.js";
  import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
  import { nearWalls, openRunEditor } from "./wallrun.js";
-@@ -75,7 +76,20 @@
+@@ -75,7 +84,20 @@
  
  export async function customer(pid) {
    const token = new URLSearchParams(location.hash.split("?")[1] || "").get("t");
@@ -10278,7 +10286,7 @@
    let lighting=null,lightModels=[],lightArm=null,lightRealState=null,selectedLightId=null;
    let laundryPanel=null,laundryRealState=null;
    function previewStyle(){studio.classList.toggle('scene-preview',!!(lightRealState||laundryRealState));}
-@@ -573,7 +587,8 @@
+@@ -573,7 +595,8 @@
      onHoverHit: (h) => furnHover(h),
      onLeave: () => { hovering = false; leaveProbe(); },
      // 문 열리는 모델이 늦게 도착했으면, 고른 그 제품(또는 그것을 넣은 장) 패널을 다시 그려 '문 열어 보기'를 띄운다
@@ -10288,7 +10296,7 @@
      onClick: ({ hit, point, event }) => {
        if (!project || !room) return; // 집을 다 받기 전에 누른 것은 넘긴다
        if(lightArm&&point){lightArm(point,hit||{});return;}
-@@ -1602,7 +1617,7 @@
+@@ -1602,7 +1625,7 @@
          <button class="ghost small pd-close" id="pdClose" aria-label="상세 창 닫기">닫기</button>
        </div>
        <table class="pd-spec"><tbody>${rows.map(([k, val]) => `<tr><th>${k}</th><td>${val}</td></tr>`).join("")}</tbody></table>
@@ -10297,7 +10305,7 @@
        <div class="pd-actions">
          <button class="primary" id="pdPlace" ${sized ? "" : "disabled"}>${sized ? "넣어 보기" : "치수가 없어 놓을 수 없어요"}</button>
          ${sized && cabHostKind(p) && cabPresets ? `<button class="ghost" id="pdCab" title="${ruleSkus.has(sku) ? "LG 공식 설치 기준으로 판정해요" : "공식 설치 기준이 없어 외형만 견줘요"}">맞춤장 만들기</button>` : ""}
-@@ -1912,7 +1927,7 @@
+@@ -1912,7 +1935,7 @@
        const r = await post(`/api/projects/${pid}/placements`, h ? { sku, center_xz: h.xz, yaw_rad: h.yaw, snap: false, base_m: h.base } : { sku, center_xz: p, yaw_rad: yaw0 });
        remember({ kind: "remove", id: r.placement.placement_id });
        selPl = r.placement.placement_id; selObj = null; armed = null; lastHang = null; ghost(null); setTab("sel");
@@ -10306,7 +10314,7 @@
        setHint(); renderLib();
        await refresh(true);
        return;
-@@ -1930,7 +1945,7 @@
+@@ -1930,7 +1953,7 @@
      remember(withSlot({ kind: "remove", id: r.placement.placement_id }, r));
      if (armed === sku && armedTurned) markTurned({ kind: "placement", id: r.placement.placement_id }); // 돌려서 놓은 것도 그 방향을 지킨다
      selPl = r.placement.placement_id; selObj = null; armed = null; ghost(null); setTab("sel");
@@ -10315,7 +10323,7 @@
      setHint(); renderLib();
      await refresh(true);
    });
-@@ -2322,6 +2337,11 @@
+@@ -2322,6 +2345,11 @@
    // ---- 오른쪽 패널 ----
    // 3D 위: 고른 제품의 판정 한 줄, 아래 조작 버튼 (키보드 없이 다 되게)
    const actBar = document.getElementById("actBar"), fitBadge = document.getElementById("fitBadge");
@@ -10327,7 +10335,7 @@
    const BADGE = { fit: "배치가 가능합니다!", conditional: "현장 확인이 필요해요", no_fit: "이 자리에는 안 들어가요", unknown: "판정할 정보가 부족해요" };
    const autoPlace = guard(async (sku, size_m = null) => {
      if (cabKindOf(sku)) { const r = await placeCab(sku, null); viewer.lookAt(r.placement.center_xz); return; }
-@@ -2914,7 +2934,7 @@
+@@ -2914,7 +2942,7 @@
      if (app) { box.querySelector(".cab-head")?.insertAdjacentHTML("afterend", doorRowHtml(app.placement_id)); wireDoorRow(box, app.placement_id); }
      // 검사 치수: 장 본체와 본체 밖 부재(손잡이·천장 마감판·수전), 장에 든 가전은 그 모델과 견준다 (⑥)
      box.querySelector(".cab-head")?.insertAdjacentHTML("afterend", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab))
@@ -10336,7 +10344,7 @@
      wireCabPanel(box, x, {
        close: () => { selPl = null; draw(); renderInspector(); renderPlacements(); },
        patch: (body) => cabCall(() => { rememberPlacement(x.placement_id); return api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(body) }); }),
-@@ -2966,7 +2986,7 @@
+@@ -2966,7 +2994,7 @@
          ${typeof fv?.price_krw === "number" ? `<p class="insp-price">${priceTagHtml(fv.price_krw, fv.benefit)} <span class="muted">LGE.COM 판매가${fv.benefit?.status === "적용" ? " · 쿠폰 적용" : ""}</span></p>${needsCheck(fv.benefit) ? `<p class="hint-sm">${esc(fv.benefit.reason)}</p>` : ""}` : ""}
          <div class="insp-benefit" id="inspBenefit"></div>
          ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
@@ -10345,7 +10353,7 @@
          ${doorRowHtml(x.placement_id)}
          ${['washer','dryer','washer_dryer','wash_tower'].includes(p.category)?'<div id="laundryPanel"></div>':''}
          <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${safeHref(p.source_url) && !p.demo_only ? `<a href="${esc(safeHref(p.source_url))}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p>`;
-@@ -2975,6 +2995,8 @@
+@@ -2975,6 +3003,8 @@
        const laundryHost=box.querySelector('#laundryPanel');
        if(laundryHost)laundryPanel=mountLaundryPanel(laundryHost,{
          pid,api,toast,nameOf,placements:()=>project.scene_state.placements,
@@ -10354,37 +10362,44 @@
          ownedSkus:()=>[...(homeInfo?.owned||[]),...(homeInfo?.profile?.owned||[])].map(o=>o.sku).filter(Boolean),
          restore:restoreLaundryPreview,
          onScene:async response=>{
-@@ -3034,7 +3056,7 @@
+@@ -3034,7 +3064,7 @@
    let benefitIssuer = "";
    let benefitIncludeAffiliate = false;
    const loadBenefitEstimate = async (pls, issuer = benefitIssuer, includeAffiliate = benefitIncludeAffiliate) => {
 -    const skus = pls.map((x) => x.sku).filter(Boolean);
-+    const skus = pls.filter(x=>prodOf(x.sku)?.options?.purchase_eligible!=="false").map((x) => x.sku).filter(Boolean);
++    const skus = pls.filter(x=>purchaseEligible(prodOf(x.sku))).map((x) => x.sku).filter(Boolean);
      if (!skus.length) return null;
      const effIssuer = issuer || "";
      const effAff = effIssuer === "NONE" ? false : Boolean(includeAffiliate);
-@@ -3095,7 +3117,7 @@
+@@ -3095,9 +3125,8 @@
        const sv = shownVerdict(x.verdict, x.reasons);
        return sv === "conditional" || sv === "unknown";
      }).length;
 -    const priceOf = (x) => (prodOf(x.sku) || {}).price_krw;
-+    const priceOf = (x) => {const p=prodOf(x.sku)||{};return p.options?.purchase_eligible==="false"?null:p.price_krw;};
-     const known = pls.map(priceOf).filter((n) => typeof n === "number");
-     const sum = known.reduce((a, b) => a + b, 0);
+-    const known = pls.map(priceOf).filter((n) => typeof n === "number");
+-    const sum = known.reduce((a, b) => a + b, 0);
++    const purchase = purchaseTotals(pls, prodOf);
++    const sum = purchase.total_krw;
      const sumStatus = bad
-@@ -3109,9 +3131,9 @@
+       ? ` · <b class="bad">${bad}개는 지금 자리에 설치하기 어려워요</b>`
+       : (warn ? ` · <b class="cond">${warn}개는 현장 점검 또는 정보 보완이 필요해요</b>` : ""); // 전원·급배수는 아래 제품별 확인에서 따로 본다
+@@ -3109,10 +3138,12 @@
        <ul class="order-list">${pls.map((x) => { const p = prodOf(x.sku) || { name: x.sku }; const link = safeHref(p.source_url); return `<li class="${x.verdict === "no_fit" ? "nofit" : ""}">
          <i class="dot" style="background:${safeHex(x.hex, "#fff")}"></i>
          <span class="nm">${esc(p.name)}<small>${esc(x.sku)}${x.color ? ` · ${esc(x.color)}` : ""}</small></span>
 -        ${typeof p.price_krw === "number" ? `<b class="order-price">${priceTagHtml(p.price_krw, p.benefit)}</b>` : ""}
-+        ${p.options?.purchase_eligible==="false" ? `<small>정보 전용 · 단품 구매·금액 합산 제외</small>` : typeof p.price_krw === "number" ? `<b class="order-price">${priceTagHtml(p.price_krw, p.benefit)}</b>` : ""}
++        ${!purchaseEligible(p) ? `<small>정보 전용 · 단품 구매·금액 합산 제외</small>` : typeof p.price_krw === "number" ? `<b class="order-price">${priceTagHtml(p.price_krw, p.benefit)}</b>` : ""}
          ${x.verdict === "no_fit" ? `<button class="btn small order-fix" data-fix="${esc(x.placement_id)}">자리 옮기기</button>` : ""}
 -        ${link && !p.demo_only ? `<a class="btn ghost small" href="${esc(link)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}</li>`; }).join("")}</ul>
-+        ${link && !p.demo_only && p.options?.purchase_eligible!=="false" ? `<a class="btn ghost small" href="${esc(link)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}</li>`; }).join("")}</ul>
-       ${known.length ? `<p class="order-all"><span>합계</span><b>${sum.toLocaleString("ko-KR")}원</b></p>` : ""}
+-      ${known.length ? `<p class="order-all"><span>합계</span><b>${sum.toLocaleString("ko-KR")}원</b></p>` : ""}
++        ${link && !p.demo_only && purchaseEligible(p) ? `<a class="btn ghost small" href="${esc(link)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}</li>`; }).join("")}</ul>
++      ${purchase.priced_count ? `<p class="order-all"><span>합계</span><b>${sum.toLocaleString("ko-KR")}원</b></p>` : ""}
++      ${purchase.excluded_count ? `<p class="hint-sm">구매 제외 ${purchase.excluded_count}개는 금액 합산에서 제외했어요.</p>` : ""}
++      ${purchase.unknown_price_count ? `<p class="hint-sm">구매 대상 중 가격 정보가 없는 ${purchase.unknown_price_count}개는 빼고 더했어요.</p>` : ""}
        <div class="order-benefits" id="orderBenefits" aria-busy="true"><p class="hint-sm">할인 혜택을 확인하고 있어요…</p></div>
        <p class="order-note">구매는 LGE.COM 제품 페이지에서 해요. 공사 여부와 비용은 현장 확인 뒤 정해져요. 지금 있는 가전(보유 가전)은 합계에 넣지 않았어요.</p>
-@@ -3221,6 +3243,7 @@
+       <div class="order-actions ir-box" id="irBox"></div>`
+@@ -3221,6 +3252,7 @@
    };
    // 설치 체크: 안 되는 것만, 왜 안 되는지와 어떻게 하면 되는지를 같이. 누르면 그 제품으로 간다
    const FIX = {
@@ -10392,7 +10407,20 @@
      hits_wall: "벽에서 조금 떼거나 '벽에 붙이기'를 눌러 보세요", outside_room: "방 안쪽으로 옮겨 주세요",
      overlaps_object: "가구를 옮기거나 '가구 치우기'로 치워 보세요", overlaps_placement: "다른 제품과 겹쳐요. 한쪽을 옮겨 주세요",
      not_on_wall: "벽이나 가벽 가까이를 누르면 벽에 달려요",
-@@ -4234,14 +4257,14 @@
+@@ -3290,10 +3322,9 @@
+     document.getElementById("orderMini").hidden = !pls.length;
+     renderCheck(pls);
+     // 신청 버튼 위에 합계를 같이: 놓은 제품이 있어야 버튼이 강조된다
+-    const price = (x) => familyOf(x.sku)?.variants.find((q) => q.sku === x.sku)?.price_krw;
+-    const known = pls.map(price).filter((v) => typeof v === "number"), tot = document.getElementById("orderTotal");
++    const purchase = purchaseTotals(pls, prodOf), tot = document.getElementById("orderTotal");
+     tot.hidden = !pls.length;
+-    tot.innerHTML = pls.length ? `<span>LG 가전 ${pls.length}개</span><b>${known.length ? `${known.reduce((a, b) => a + b, 0).toLocaleString("ko-KR")}원` : "가격 정보 없음"}</b>${known.length < pls.length ? `<small>가격 정보가 없는 ${pls.length - known.length}개는 빼고 더했어요</small>` : ""}<span class="order-benefit-sub" id="orderBenefitSub" hidden></span>` : "";
++    tot.innerHTML = pls.length ? `<span>LG 가전 ${pls.length}개</span><b>${purchase.priced_count ? `${purchase.total_krw.toLocaleString("ko-KR")}원` : purchase.eligible_count ? "가격 정보 없음" : "구매 대상 없음"}</b>${purchase.unknown_price_count ? `<small>가격 정보가 없는 ${purchase.unknown_price_count}개는 빼고 더했어요</small>` : ""}${purchase.excluded_count ? `<small>구매 제외 ${purchase.excluded_count}개는 합계에 넣지 않았어요</small>` : ""}<span class="order-benefit-sub" id="orderBenefitSub" hidden></span>` : "";
+     updateOrderBenefitSub(pls);
+     const ob = document.getElementById("orderBtn");
+     ob.classList.toggle("primary", pls.length > 0); ob.classList.toggle("ghost", !pls.length);
+@@ -4234,14 +4265,14 @@
      return (chain = chain.catch((e) => console.error("다시 읽기 실패", e)).then(() => load(force)));
    };
    const load = async (force) => {
@@ -10489,7 +10517,7 @@
 -  );
 -});
 +// 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-+const VERSION = "lgb-shell-v218"; // v213: 최신 도면 치수줄과 통합. v212: 목록 가전 직접 선택·적층·조명·도면 경계·즉시 그림자 갱신. v211: 앞 단계 가전 모델·수량 확정 후 맞춤가구 설계. v210: 화면 전체 그림자 줄이기, 도면 다른 벽 알림 정리(폰에서 하우니가 글을 가리던 것). v209: 미닫이 문짝이 옆 벽 끝을 지나지 않게, 걸어 보기에서 두꺼운 벽의 문도 문 폭 그대로. v208: 문 여는 쪽(안팎·경첩) 뒤집기. v207: 벽 고치기 도구에 라인 아이콘, 확대·축소를 도면 위 떠 있는 버튼으로. v206: 벽 고치기에서 벽을 누르면 커다란 검은 초점 테두리가 뜨던 것. v205: 평면도 벽 끝을 3D와 같은 자리에서 끊기, 천장까지 닿는 스캔 장·벽에 건 장은 민문 장. v204: 벽 고치기 다시 열기·벽에 문·창 넣고 빼기. v203: 기사 화면 벽 표 mm·벽 이름, 도면 대조표 누적 거리를 벽 이름으로. v202: 평면도 벽 이름·길이 표기와 치수 재기 창. v201: 가구 끌기 벽 넘어가기·문 자리 통과. v200: 도면 벽 확인 화면·설문 중 3D 미리 그리기
++const VERSION = "lgb-shell-v219"; // v213: 최신 도면 치수줄과 통합. v212: 목록 가전 직접 선택·적층·조명·도면 경계·즉시 그림자 갱신. v211: 앞 단계 가전 모델·수량 확정 후 맞춤가구 설계. v210: 화면 전체 그림자 줄이기, 도면 다른 벽 알림 정리(폰에서 하우니가 글을 가리던 것). v209: 미닫이 문짝이 옆 벽 끝을 지나지 않게, 걸어 보기에서 두꺼운 벽의 문도 문 폭 그대로. v208: 문 여는 쪽(안팎·경첩) 뒤집기. v207: 벽 고치기 도구에 라인 아이콘, 확대·축소를 도면 위 떠 있는 버튼으로. v206: 벽 고치기에서 벽을 누르면 커다란 검은 초점 테두리가 뜨던 것. v205: 평면도 벽 끝을 3D와 같은 자리에서 끊기, 천장까지 닿는 스캔 장·벽에 건 장은 민문 장. v204: 벽 고치기 다시 열기·벽에 문·창 넣고 빼기. v203: 기사 화면 벽 표 mm·벽 이름, 도면 대조표 누적 거리를 벽 이름으로. v202: 평면도 벽 이름·길이 표기와 치수 재기 창. v201: 가구 끌기 벽 넘어가기·문 자리 통과. v200: 도면 벽 확인 화면·설문 중 3D 미리 그리기
 +const SHELL = [
 +  "./js/pendant.js", "./js/pendant3d.js", "./js/laundrypanel.js", "./js/rigs/laundry-r6-models.js",
 +  "./js/visit.js", "./js/wallnames.js", "./js/measureview.js",
@@ -44940,6 +44968,33 @@
          if reviewed and cond.sort == "recommended":
              res["items"].sort(key=lambda x:(FIND_ORDER.index(x["fit"]["verdict"]) if x.get("fit") else 0,
                                              find_slack(x["fit"]) if x.get("fit") and x["fit"]["verdict"] != "no_fit" else 0))
+@@ -2982,11 +2993,16 @@
+         catalog_prices: dict[str, int] = {}
+         catalog_names: dict[str, str] = {}
+         catalog_categories: dict[str, str] = {}
++        purchase_skus = []
+         for sku in skus:
+             try:
+                 prod = self.catalog.get(sku)
+             except NotFound:
+-                continue
++                purchase_skus.append(sku)  # 기존 미확인 SKU 결과와 중복/수량 의미는 유지한다.
++                continue
++            if not prod.purchase_eligible:
++                continue
++            purchase_skus.append(sku)
+             catalog_names[sku] = prod.name
+             if getattr(prod, "category", None):
+                 catalog_categories[sku] = str(prod.category)
+@@ -2995,7 +3011,7 @@
+         snapshot, fallback_used, error_note = self.benefit_client.get_snapshot()
+         available_skus = {p.sku for p in self.catalog.products if p.on_sale}
+         return calc_benefits(
+-            skus,
++            purchase_skus,
+             snapshot,
+             catalog_prices=catalog_prices,
+             preferred_channel=preferred_channel,
 --- a/apps/web/js/guide.js
 +++ b/apps/web/js/guide.js
 @@ -6,6 +6,7 @@

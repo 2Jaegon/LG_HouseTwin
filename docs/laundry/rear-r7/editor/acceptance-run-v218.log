@@ -1,0 +1,26 @@
+R7 reused historical v217 angle phases only after explicit unchanged-component equivalence; current-version site/stack/cold checks required
+R7 cold page opening
+R7 all56 controllers ready
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  [
+    {
+      base_m: 0,
+      center_xz: [
+        2,
+...
+      center_xz: [
++       7.032584105747,
++       0.4416486940599995
+-       22.12,
+-       14.6
+      ],
+      id: 'pl_095',
+      laundry_door_state: {
+        DoorHinge: 40
+      },
+
+    at checkHeightBoundaries (C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-laundry-upload-r5-20261207\tools\laundry\browser_acceptance_r7.cjs:284:60)
+    at async run (C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-laundry-upload-r5-20261207\tools\laundry\browser_acceptance_r7.cjs:402:101)

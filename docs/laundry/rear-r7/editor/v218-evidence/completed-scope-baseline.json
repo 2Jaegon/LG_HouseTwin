@@ -1,0 +1,18 @@
+{
+  "host_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+  "runtime_files": {
+    "js/laundrypanel.js": "17dd3a8910f9c6f629cdb82a581aa426636f76f6169d862272df1edbb0e12075",
+    "js/rigs/laundry.js": "141ec5603785c804c684d70c12325ab1ebd0ba0b0b4a249bfb11600894329849",
+    "js/viewer.js": "9084bdef537f976f57f9f28727dfaf0664335b070ec26a2c7efe38bedf24d955",
+    "js/remodel.js": "796db85317844778e992795b691977b8dea71f6bad25c131130f8b1e0052b596",
+    "js/guide.js": "2ccac3f35a34bf1591117f375563a412d1fb80ad011bf28b983820a3a3e37849",
+    "js/rigs/laundry-r6-models.js": "0ba39dc8cad007af3e88222a8c8f8412e5a4cac7792348983231f409187ba6d6",
+    "js/rigs/parts.js": "61d19b5130d3a78c1e315b85723a3c11047462b0b3eaab324c7fa8d76d00395c",
+    "js/benefit.js": "47fb3399c0e124039038a44b62f8ae011c681ae629b166b4b8700814ae6ac2f7",
+    "sw.js": "78e9779a49a09ad1da44a35488d0ce39ee15ed9d84397ee1ef2c66e22a4074bb"
+  },
+  "completed_scope_result": "docs/laundry/rear-r7/editor/v218-evidence/results-before-purchase-total-review.json",
+  "completed_scope_result_sha256": "cc691f350daceefebe538f5a4a41d6e0ad1318fc6f5b1b032d7509c6791b51bc",
+  "purchase_aggregate_consistency_passed": false,
+  "physical_installation_approved": false
+}

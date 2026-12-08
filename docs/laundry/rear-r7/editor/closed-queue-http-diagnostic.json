@@ -1,0 +1,155 @@
+{
+  "purpose": "synthetic_only_read_diagnostic",
+  "last_put_statuses": [
+    {
+      "placement_id": "pl_048",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_049",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_050",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_051",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_052",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_053",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_054",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_056",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_059",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_062",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_065",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_067",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_068",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_069",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_042",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_043",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_044",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_045",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_046",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_047",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_048",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_049",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_050",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_051",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_052",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_053",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_054",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_056",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_059",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_062",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_065",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_067",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_068",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_069",
+      "http_status": 200
+    },
+    {
+      "placement_id": "pl_095",
+      "http_status": 200
+    }
+  ],
+  "single_door_get": {
+    "sku": "WL2521EGNR",
+    "http_status": 200,
+    "seconds": 2.143,
+    "state": {
+      "DoorHingeWasher": 58.0,
+      "DoorHingeDryer": 120
+    }
+  },
+  "physical_installation_approved": false
+}

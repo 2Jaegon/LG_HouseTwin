@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
   "revision": "r7-rear",
-  "status": "v218_height_guard_applied_final_editor_acceptance_in_progress",
+  "status": "r7_local_models_editor_and_sealed_delivery_verified_remote_pending",
   "upload_branch": "jiyeonson",
   "operational_deployment": false,
   "merge_performed": false,
@@ -109,9 +109,9 @@
     "canonical_tower_glbs_preserved": 60,
     "model_source_and_render_verified": true,
     "actual_8010_applied_files": 49,
-    "actual_8010_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
-    "actual_editor_final_verified": false,
-    "sealed_zip_verified": false,
+    "actual_8010_manifest_sha256": "cc4a26f672da3904fa8e736f70405a925c28abde25892bce6b48a297747d9865",
+    "actual_editor_final_verified": true,
+    "sealed_zip_verified": true,
     "remote_verified": false,
     "code_focused_python_passed": 102,
     "code_full_python_passed": 5073,
@@ -121,8 +121,18 @@
     "v217_independent_one_body_models_verified": 20,
     "v217_official_stacks_verified": 4,
     "v217_negative_stack_cases_verified": 4,
-    "current_focused_python_passed": 112,
-    "full_python_evidence_revision": "v217"
+    "current_focused_python_passed": 139,
+    "full_python_evidence_revision": "v217",
+    "actual_editor_verified_model_skus": 56,
+    "actual_editor_report": "docs/laundry/rear-r7/editor/results.json",
+    "purchase_total_consistency_verified": true,
+    "upload_worktree": "tmp/laundry-r7-publish-20261208",
+    "upload_head_before_final_acceptance": "193be64d3dc67a8eb1f6b60ce066cd3762fd8c85",
+    "upload_performed": false,
+    "source_worktree": "HouseTwin-laundry-upload-r5-20261207",
+    "pending_issue": null,
+    "current_web_passed": 905,
+    "sealed_zip_apply_rollback_verified": true
   },
   "physical_installation_approved": false,
   "installation_unknowns": [
@@ -134,10 +144,9 @@
     "actual_service_delivery_assembly_workspace"
   ],
   "next_actions": [
-    "Complete actual8010 56-SKU acceptance and4 official modeled stacks",
-    "SealWeb/Sources/QA ZIP and execute delivered apply/rollback",
-    "Normalpush jiyeonson preserving latest unrelated changes; independently downloadGit/LFS",
-    "Keep rear dimensions/materials, kit offsets, full door sweeps and field utilities pending"
+    "Normal push jiyeonson preserving unrelated changes",
+    "Independently fetch Git and fresh-empty LFS storage, hash all payload/current models/native sources/threeZIPs",
+    "Keep physical installation and unconfirmed rear/kit/utility conditions pending"
   ],
   "history": "history/r6/progress-after-batch12.json",
   "revision_history": [

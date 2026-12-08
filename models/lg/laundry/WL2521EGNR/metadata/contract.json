@@ -587,16 +587,21 @@
     "appearance_closed_score": 90.0,
     "appearance_open_score": 90.0,
     "appearance_revision": "r6-batch11",
-    "release_gate": "appearance_and_editor_pass_installation_pending",
+    "release_gate": "r7_editor_reviewed_unchanged_one_body_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
     "appearance_review": "docs/laundry/expansion-60/batch-11/visual-review.json",
-    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_editor_review": "docs/laundry/rear-r7/editor/results.json",
     "current_verified_asset_sha256": {
       "closed": "fa04e8e3071c53eb3b4c4b7ab457f70c828a09bacf3006d44503f6a3531e8ea2",
       "interactive": "a4fadb8adb934585a81c17b1df7bd04b48c20f50bd4cc5c094e05b2c67b81ea0",
       "open": "985ab4607f858358b92c266a76b9e852e2f551b20cdfd6235f0b140aebfdee34"
-    }
+    },
+    "current_editor_verified_host_manifest_sha256": "cc4a26f672da3904fa8e736f70405a925c28abde25892bce6b48a297747d9865",
+    "current_editor_verified_host_asset_sha256": "48f2cb2895e7361686bc0d623d880616f0f5d8902d0477d9e29b4fb2025d1e30",
+    "current_editor_origin": "http://localhost:8010",
+    "editor_verification_scope": "Executed current manifest-bound local editor acceptance; earlier motion/installation/stack evidence is reused only with explicitly attributed source revisions and verified unchanged assets and relevant functions",
+    "front_appearance_scores_reused_from_unchanged_front_meshes": true
   },
   "geometry_reuse": {
     "approved": true,

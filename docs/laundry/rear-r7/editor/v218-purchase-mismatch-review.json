@@ -1,0 +1,40 @@
+{
+  "host_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+  "final_acceptance_passed": false,
+  "issue": {
+    "code": "information_only_sku_included_in_aggregate_total",
+    "status": "unresolved",
+    "sku": "RG20GN",
+    "purchase_eligible": "false",
+    "correct_order_sheet_total_krw": 139076000,
+    "aggregate_summary_total_krw": 140866000,
+    "difference_krw": 1790000,
+    "RG20GN_catalog_price_krw": 1790000,
+    "actual_catalog_and_synthetic58_total_verified": true,
+    "source_locations": [
+      {
+        "file": "apps/web/js/remodel.js",
+        "line": 3120,
+        "scope": "order sheet priceOf filters purchase_eligible=false"
+      },
+      {
+        "file": "apps/web/js/remodel.js",
+        "line": 3316,
+        "scope": "renderPlacements aggregate price callback does not filter purchase_eligible=false"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "RG20GN-aggregate-mismatch-order-v218.png",
+        "sha256": "ccbde8983de84ae7beed4f0a5bbf36eb904f7f1f341b2d96b319f129b58546f5"
+      },
+      {
+        "file": "RG20GN-aggregate-mismatch-summary-v218.png",
+        "sha256": "c4bd5ccbea3f739de8db7c511eab90e00dbb31eb9072233d06a8fe4b0cb250b9"
+      }
+    ],
+    "actual_purchase_performed": false
+  },
+  "historical_scope_result_superseded": true,
+  "physical_installation_approved": false
+}

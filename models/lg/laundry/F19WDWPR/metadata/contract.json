@@ -353,15 +353,23 @@
     "appearance_closed_score": 90.0,
     "appearance_open_score": 90.0,
     "appearance_revision": "r6-batch05",
-    "release_gate": "r7_rear_schematic_updated_actual_editor_review_pending",
-    "editor_verified": false,
+    "release_gate": "r7_rear_schematic_and_editor_reviewed_installation_pending",
+    "editor_verified": true,
     "physical_installation_approved": false,
     "appearance_review": "docs/laundry/expansion-60/batch-05/visual-review.json",
     "current_editor_review": "docs/laundry/rear-r7/editor/results.json",
-    "current_verified_asset_sha256": {},
+    "current_verified_asset_sha256": {
+      "closed": "8d5a712301b78e815454a01ce9d86a78e5205f982cec1c2731cf3f95712edabd",
+      "interactive": "1a5ed5b1e2e1d27ecf2b89354ad3bbd7d798ced6e5a1435e8bf8183f94514acf",
+      "open": "1dd83fcfb4bd956313de9fdf9372243ad30cb3ae8d375c187305d09f0d234f7b"
+    },
     "rear_review": "official_schematic_contour_only_dimensions_material_pending",
     "rear_appearance_score": null,
-    "front_appearance_scores_reused_from_unchanged_front_meshes": true
+    "front_appearance_scores_reused_from_unchanged_front_meshes": true,
+    "current_editor_verified_host_manifest_sha256": "cc4a26f672da3904fa8e736f70405a925c28abde25892bce6b48a297747d9865",
+    "current_editor_verified_host_asset_sha256": "078349e5a87fc46d3f06cabf1a9c0e20e69995f93bb17b780d0d1a37e1d4767a",
+    "current_editor_origin": "http://localhost:8010",
+    "editor_verification_scope": "Executed current manifest-bound local editor acceptance; earlier motion/installation/stack evidence is reused only with explicitly attributed source revisions and verified unchanged assets and relevant functions"
   },
   "geometry_reuse": {
     "approved": true,

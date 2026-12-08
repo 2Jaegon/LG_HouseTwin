@@ -1,0 +1,355 @@
+{
+  "version": "v217",
+  "host_manifest_sha256": "22ecff92a68d326cdb9b599cb4464ac42e32db9d6f97b9bd523fdbdb3e7392f3",
+  "runtime_motion_files": {
+    "js/laundrypanel.js": "17dd3a8910f9c6f629cdb82a581aa426636f76f6169d862272df1edbb0e12075",
+    "js/rigs/laundry.js": "141ec5603785c804c684d70c12325ab1ebd0ba0b0b4a249bfb11600894329849",
+    "js/viewer.js": "9084bdef537f976f57f9f28727dfaf0664335b070ec26a2c7efe38bedf24d955",
+    "js/remodel.js": "796db85317844778e992795b691977b8dea71f6bad25c131130f8b1e0052b596",
+    "js/guide.js": "2ccac3f35a34bf1591117f375563a412d1fb80ad011bf28b983820a3a3e37849",
+    "js/rigs/laundry-r6-models.js": "0ba39dc8cad007af3e88222a8c8f8412e5a4cac7792348983231f409187ba6d6",
+    "js/rigs/parts.js": "61d19b5130d3a78c1e315b85723a3c11047462b0b3eaab324c7fa8d76d00395c"
+  },
+  "canonical_and_actual_host_assets": [
+    {
+      "sku": "W2320WANR",
+      "canonical_sha256": "4eb10c63206aecad8c4d3c174eee98a0c50ed385b734b852426b04c301bfa483",
+      "host_asset": "W2320WANR-interactive-b65365.glb",
+      "host_sha256": "b65365edf7638c5d946eec51dbc3ead92f6cecc74d4a3f9b583f063a741aec0a"
+    },
+    {
+      "sku": "WL2521WDUR",
+      "canonical_sha256": "99b8240699157bf6c3f367c5319d4271fe3f03a62c0ce43f096f1472f5d57b17",
+      "host_asset": "WL2521WDUR-interactive-44e042.glb",
+      "host_sha256": "44e042356c3495efe11a3f0d253b33fc94ecb9b2c36d1d5816e31f74f07659cb"
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "canonical_sha256": "664431ddf6d40eeec160a0c103950e3702e9b64fd327b5162a23f12bc5a3ef7f",
+      "host_asset": "WL2521EGZUR-interactive-ef1324.glb",
+      "host_sha256": "ef1324e862e959acb09266644dbef3dcea1e5bafa886d0e89118842b5fe03e75"
+    },
+    {
+      "sku": "WL2522EGZUR",
+      "canonical_sha256": "c05ee57295a11b2e4f55b8b240931c0098f95630e8115e8343ae981f99731a1b",
+      "host_asset": "WL2522EGZUR-interactive-f6dbe7.glb",
+      "host_sha256": "f6dbe723375428c103c9d9dc7ae555e9430c66b1bebaf1b7cf012b89ec070c7f"
+    },
+    {
+      "sku": "W2520WZNM",
+      "canonical_sha256": "f10ed265503a0e7ca8d6e1f5837b58beedee5ddb700e1831462aa6c906a3e499",
+      "host_asset": "W2520WZNM-interactive-bb8370.glb",
+      "host_sha256": "bb83708a1e2e7404303a3f708f537942a29bd07c88a0da81b71018473ea17020"
+    },
+    {
+      "sku": "W2321EEAM",
+      "canonical_sha256": "bd5e65969cad16b347f6c7180e289000ad8013ac2e1ce99b9fddac6ed0d02ae5",
+      "host_asset": "W2321EEAM-interactive-4a15dd.glb",
+      "host_sha256": "4a15dd2ad1571a8581ce32db2c4155c8a00ff135af5097f7b8850a97b2f7a411"
+    },
+    {
+      "sku": "W2420WDR",
+      "canonical_sha256": "a04599afe0154a2bcded89f69253124871be153df3a7cf4cacd48df1cfbca857",
+      "host_asset": "W2420WDR-interactive-3b16ee.glb",
+      "host_sha256": "3b16ee8ffb9d0c4c186016fc533aa3d52cd9874b49a7c02f0fcbc2b1cb97d73a"
+    },
+    {
+      "sku": "W2421EEAMR",
+      "canonical_sha256": "39c3868107c3769bc5ff2b0db0aa57f6ba311dbcabf4470f5d067afc0d08b976",
+      "host_asset": "W2421EEAMR-interactive-050e7e.glb",
+      "host_sha256": "050e7e57d77e470b3b03ab2fa85592233b5cbde88be9ebe2c1ec3af11411ad69"
+    },
+    {
+      "sku": "W2421EGAMR",
+      "canonical_sha256": "bf210fd09df8750c862c7ed3b98e7dbcc020131537bb18dd71c98d53c266b6ec",
+      "host_asset": "W2421EGAMR-interactive-2cee45.glb",
+      "host_sha256": "2cee45842b672532f08ab824ff10736deadd5a93ff108266f233bd8d78e95407"
+    },
+    {
+      "sku": "W2421GEAMR",
+      "canonical_sha256": "94a1fa1145108e0243b646a8cf0cf42cf0ba5ed3ac5e1a9e8137b311e3ca12b6",
+      "host_asset": "W2421GEAMR-interactive-20eb79.glb",
+      "host_sha256": "20eb79bfb3529570726eb0843a3fe728eba8ca4488cb8fd3832ad11f040d14d0"
+    },
+    {
+      "sku": "W2421GGAMR",
+      "canonical_sha256": "70d481276aa62a7dd1d0bed9425e59ba8044c1cbc4f4fb7eb3189fbb51f99cb0",
+      "host_asset": "W2421GGAMR-interactive-2bb7d4.glb",
+      "host_sha256": "2bb7d411bf335f065ead7eba7234cb663bfd3d2149945c32bd8236117439ce5c"
+    },
+    {
+      "sku": "W2421WAMR",
+      "canonical_sha256": "5cd093b935a2ad6e7223c5121c98c106e7580713980bbf95c9d6ca5106c12847",
+      "host_asset": "W2421WAMR-interactive-d66a16.glb",
+      "host_sha256": "d66a16f5fe032886164e11ec5bdba2abdf7d661ffa6248deafe29be0832a4224"
+    },
+    {
+      "sku": "WA2323EGZNR",
+      "canonical_sha256": "3fee4eec241ef25aaeb470356a93d62c3aa08d1f27595640fa90b17872b7f004",
+      "host_asset": "WA2323EGZNR-interactive-b9a03d.glb",
+      "host_sha256": "b9a03dc226861ca2d104e4b4ed34c1213f7c26acb9c7b9c726e5b272de99e074"
+    },
+    {
+      "sku": "RD20KNTR",
+      "canonical_sha256": "11d8b42f6aad258be4ff7a9f2f91904d327063bc55569e57a619f859a88f3cf6",
+      "host_asset": "RD20KNTR-interactive-a887e4.glb",
+      "host_sha256": "a887e4d849890a9a055a5942bbd5d2b97fc566ea999101a8c4dc101fe637f073"
+    },
+    {
+      "sku": "WL2521EGNR",
+      "canonical_sha256": "a4fadb8adb934585a81c17b1df7bd04b48c20f50bd4cc5c094e05b2c67b81ea0",
+      "host_asset": "WL2521EGNR-interactive-48f2cb.glb",
+      "host_sha256": "48f2cb2895e7361686bc0d623d880616f0f5d8902d0477d9e29b4fb2025d1e30"
+    },
+    {
+      "sku": "RD21ESER",
+      "canonical_sha256": "92fd8b275789cf7303c4797e7ab3ae48fdac1514fcb06a8fdead32737b4c0337",
+      "host_asset": "RD21ESER-interactive-d45114.glb",
+      "host_sha256": "d45114c77050142eb302a8f2a18d5a24da804298bf68c20d220286dd8831bb03"
+    },
+    {
+      "sku": "RD20WSQR",
+      "canonical_sha256": "5b1284bb17b53945400c69e65cb0529d8c66412d2b0238aeebacc274a261ef5a",
+      "host_asset": "RD20WSQR-interactive-b61aec.glb",
+      "host_sha256": "b61aecedf3bb920d02e8364d8550b2745362679672203636eab58801e3591540"
+    },
+    {
+      "sku": "WA2525YMP6R",
+      "canonical_sha256": "ff23520f1fc55a563032385eb0cde978e06cec4233ca762f9e615b632e07f30f",
+      "host_asset": "WA2525YMP6R-interactive-e7a290.glb",
+      "host_sha256": "e7a290ecc0855d63e72ea351ec0173f29bf74e306422a6e186af0c89f77dbb85"
+    },
+    {
+      "sku": "RD20VNR",
+      "canonical_sha256": "0b85ca3a37f69043dea74742884cbf6b5163eca47c7fd0996aecf293e5217078",
+      "host_asset": "RD20VNR-interactive-d7fed6.glb",
+      "host_sha256": "d7fed62e47883e0ef6caf2d0544ea49c0f2c6626a52504ba9370365add449101"
+    },
+    {
+      "sku": "RD25VSR",
+      "canonical_sha256": "8ef9c93865dd098ac78105efb52a0076130f6f424eac525e6e49ad840669a078",
+      "host_asset": "RD25VSR-interactive-d95b98.glb",
+      "host_sha256": "d95b986e1b4a3a76354fb8ca96f8ff140ef64fd28ad2688ce7617be5d4662407"
+    },
+    {
+      "sku": "WA2525TTP6R",
+      "canonical_sha256": "5832dda3d9cb8cc935039b8e37f93b3f7016457e3b22967c40027ba0941bdb8b",
+      "host_asset": "WA2525TTP6R-interactive-521e9c.glb",
+      "host_sha256": "521e9c7914722a5ba9250b34c558838df03a807845dbe933a426cbc1aa7cb5f7"
+    },
+    {
+      "sku": "RD25ESER",
+      "canonical_sha256": "d845edc96c0045fb526158bed09242a73856a4f8c7e2d1a6b7f519c31e482dc9",
+      "host_asset": "RD25ESER-interactive-bba4a3.glb",
+      "host_sha256": "bba4a376573605223933e66c2b08f7eacf8bb4280527a77bc9fca2b51e47a8d9"
+    },
+    {
+      "sku": "RD25TSR",
+      "canonical_sha256": "ad5cd84a5b4f114ba444c380db80be78844211a150f752f2ee87d02d1b11bb58",
+      "host_asset": "RD25TSR-interactive-2f9fee.glb",
+      "host_sha256": "2f9fee1c83337b176273ca5aeaca62479d82c05931a0c08a198dca5fbfede8a0"
+    },
+    {
+      "sku": "WA2525UUP6R",
+      "canonical_sha256": "68807ca5770c976d95a3a436c33cabcf97dd0d1d0caa26d6acf1bcbcf5c34e26",
+      "host_asset": "WA2525UUP6R-interactive-0b0ca3.glb",
+      "host_sha256": "0b0ca36793f67ba280a3a74630ef7ab8ac81446f8a809a12a463748b32084f49"
+    },
+    {
+      "sku": "RD20ENER",
+      "canonical_sha256": "3eeb4fae157b2e2b6c5e49c6a1f5ab11b8af0d84e66e051a264c39be29dea281",
+      "host_asset": "RD20ENER-interactive-5f8df1.glb",
+      "host_sha256": "5f8df192f556a4e0cbe55cf2b15de52626bd620f8039d40806cf9a9277f8fbc2"
+    },
+    {
+      "sku": "W2420EGZR",
+      "canonical_sha256": "a9936ed8c31c5fce7a32aea012c0f086a6f99160604ad0a88d0ca8d6a96a6700",
+      "host_asset": "W2420EGZR-interactive-d26950.glb",
+      "host_sha256": "d26950fdb13d72c945c516ccf0d104203de4beb0177f26884219ce80f09c9cbc"
+    },
+    {
+      "sku": "WA2525TAP6R",
+      "canonical_sha256": "31b108ea98984a13b5178cc1b647671feb393877af07929d1c667ae614dff587",
+      "host_asset": "WA2525TAP6R-interactive-1e17a1.glb",
+      "host_sha256": "1e17a108e22399a710c029672972c00243f0adb7a02d031d4bf2030c3312fd52"
+    },
+    {
+      "sku": "WA2525EGP6R",
+      "canonical_sha256": "f18cf8d30e1c73c95f2442e3e735d1d9de495746a70e70000188976b5a017170",
+      "host_asset": "WA2525EGP6R-interactive-7f7172.glb",
+      "host_sha256": "7f7172c7afe81b874bec0ec00c7a931a6ff72949c4cebd562523d0ba78504099"
+    },
+    {
+      "sku": "RD20WNR",
+      "canonical_sha256": "80a9e9a8e8db076ea29cf8863b98980578e6e52eb363d6b4b56665dd107db01a",
+      "host_asset": "RD20WNR-interactive-eb5a77.glb",
+      "host_sha256": "eb5a770a553259cb6456457d0eb703a0309462efa000c93b98b467caab77f7b3"
+    },
+    {
+      "sku": "RD21GSGR",
+      "canonical_sha256": "5251c00781d60366c8fad02926f85bd08b2b5c468511196bd35729a7d71c60af",
+      "host_asset": "RD21GSGR-interactive-c6df2e.glb",
+      "host_sha256": "c6df2e4096ac96afa8dad98ac3ce88a09d73f0f140e35b1f188952088eff0ee4"
+    },
+    {
+      "sku": "RD25GSGR",
+      "canonical_sha256": "a906d11ec55d08ca121f4afac9cf4a424d03bceb64c39c6dc48d58527ea59177",
+      "host_asset": "RD25GSGR-interactive-71667a.glb",
+      "host_sha256": "71667a9677f3a942841c65746b2ff02ccb3a7c20189ce012a7e238bb39440578"
+    },
+    {
+      "sku": "RD20GNGR",
+      "canonical_sha256": "f07f7e5aa435e0e858ed37699a54c6befd581e587d9d3901c051179ffe7837e4",
+      "host_asset": "RD20GNGR-interactive-fd6318.glb",
+      "host_sha256": "fd6318f82120291c1aa6e6d8bb43bfe60299b0252cbd9e58669538dd11718653"
+    },
+    {
+      "sku": "RD20KNR",
+      "canonical_sha256": "47f2a64b031e1bbe56583d2741a04a6cb1432d2daae8305f1a65b141eb5c6cbe",
+      "host_asset": "RD20KNR-interactive-80dc75.glb",
+      "host_sha256": "80dc752cfb72e5904fa98db355f9029cfbb2843e281aabe45e84df5f84b629bd"
+    },
+    {
+      "sku": "RD25ASR",
+      "canonical_sha256": "a15d0896ab21f54f9194a8efa4e425518ab38fcb2b16e0cfd5fd2f91264db5f5",
+      "host_asset": "RD25ASR-interactive-22ee2b.glb",
+      "host_sha256": "22ee2b65eed55554fdf9ad9796a3a6c35eb9813ab66e281b0d163c5d81968c34"
+    },
+    {
+      "sku": "RD25ISR",
+      "canonical_sha256": "e17c114359544f9dce20d4d3a1e6ede5ad5be530225d83457507c34247dfc884",
+      "host_asset": "RD25ISR-interactive-b2e433.glb",
+      "host_sha256": "b2e433bf345bad13618dd5aed697490ef5d3d4d40f0d54711d71dfc4e10d63a5"
+    },
+    {
+      "sku": "RH10VTA",
+      "canonical_sha256": "09846b88bb2cb3762befc2bad89942182c2590f2262788bcc2ea9c9dd8ae9d9f",
+      "host_asset": "RH10VTA-interactive-6159e5.glb",
+      "host_sha256": "6159e555c5f81aa97e0db455de51f6385d988223018cbd0383aacec817cdb849"
+    },
+    {
+      "sku": "RH10WTW",
+      "canonical_sha256": "6bfb6fda95c5e653521d8730e3288b739e7a33ec911bed43e2b54275c093238c",
+      "host_asset": "RH10WTW-interactive-35f91b.glb",
+      "host_sha256": "35f91beb7492be3ae1922d1e8e264dd46802f6f329e9746ddcf29b1cb5292e0b"
+    },
+    {
+      "sku": "RH10WTA",
+      "canonical_sha256": "05eb69f4134670e63dde01fb88317a2eda53ba2ea94c328c4580a3a05fdc6f7b",
+      "host_asset": "RH10WTA-interactive-2db93b.glb",
+      "host_sha256": "2db93bd29c5307aaef2f4a1143738351f2926f523538c8caac9726e43bc77110"
+    },
+    {
+      "sku": "F24WDLPR",
+      "canonical_sha256": "67617557db606fde1bc26d2850d5fffb8fef8934c93b08e862c841ac31efe881",
+      "host_asset": "F24WDLPR-interactive-905279.glb",
+      "host_sha256": "9052793202258296ebf653d0d54f545623af1f75024a51284d8df22d2b885535"
+    },
+    {
+      "sku": "F24VDSPR",
+      "canonical_sha256": "7388a78329fa2fb5e137c834f4a372bea23b4beae5181288b6e600b885628b08",
+      "host_asset": "F24VDSPR-interactive-684343.glb",
+      "host_sha256": "684343fc2fcd2fab06534d240d64ef7087e8dc3c0346ba72d48fc8a675d79864"
+    },
+    {
+      "sku": "F21VDSKR",
+      "canonical_sha256": "c40ff1f4c2244dd6817e0081120860ad22720318fede4b7ef55b7cf6cae00a74",
+      "host_asset": "F21VDSKR-interactive-e78c93.glb",
+      "host_sha256": "e78c938f149fb1d8a5bfeead7cbd03686143b826b5952aa52d9339b82b126427"
+    },
+    {
+      "sku": "F17NTPR",
+      "canonical_sha256": "193c917c75a0e79fd5cefc700da8155d8e1e259e65a8e3f89fd496087dc2a100",
+      "host_asset": "F17NTPR-interactive-587183.glb",
+      "host_sha256": "58718322a3e06e241a1abf6355cf657688333ca309884eb0ea97fba09e353d91"
+    },
+    {
+      "sku": "F19WDWPR",
+      "canonical_sha256": "1a5ed5b1e2e1d27ecf2b89354ad3bbd7d798ced6e5a1435e8bf8183f94514acf",
+      "host_asset": "F19WDWPR-interactive-078349.glb",
+      "host_sha256": "078349e5a87fc46d3f06cabf1a9c0e20e69995f93bb17b780d0d1a37e1d4767a"
+    },
+    {
+      "sku": "F24WDWPR",
+      "canonical_sha256": "e003bb25cf1d8bb93242821bf0ce34ee6b28345ba92c45ad3ed15a8a1fe2603a",
+      "host_asset": "F24WDWPR-interactive-8af338.glb",
+      "host_sha256": "8af338b07f6f1c774aef4227a2b8e5c044a82b37c4ec41b64b7f06a0b1b71f57"
+    },
+    {
+      "sku": "FG19VNR",
+      "canonical_sha256": "dd169139aa68ca33db7a78e4db3ad3c18b5b9ee4129fa476fad9835f95c94569",
+      "host_asset": "FG19VNR-interactive-4a425e.glb",
+      "host_sha256": "4a425e8fe752cc4c5626e4e8aee81088077e2ee871a9d31a6110b08da2a60c9f"
+    },
+    {
+      "sku": "FG19WNR",
+      "canonical_sha256": "80448b8c1bc6e3619a3e38aab45c4b25f1d3a5c9d0cfd4a39ab6958fbb779baa",
+      "host_asset": "FG19WNR-interactive-d709db.glb",
+      "host_sha256": "d709db53178d8f6055aec1d8e45daebd92b18ae314df753873831a99ce116bf0"
+    },
+    {
+      "sku": "FG21GNR",
+      "canonical_sha256": "82eb03b5a7a2e36cdd7e97c6e96ca4bcd8617411b71ecf6651da1b778adce77e",
+      "host_asset": "FG21GNR-interactive-0dfc21.glb",
+      "host_sha256": "0dfc218c3ca4ad894e1355e14ed73456fc4ca9aae1bebba456ed1a9fede722e0"
+    },
+    {
+      "sku": "FG21KNR",
+      "canonical_sha256": "5b2396e195ecdf133ed59934c618bbcb39a1230870a6abd8d04a77617f5cfcfa",
+      "host_asset": "FG21KNR-interactive-e5eb90.glb",
+      "host_sha256": "e5eb90fdcd4991a8a05d801610a042f8a806c253ce245be09feae171dca22211"
+    },
+    {
+      "sku": "FG21VNR",
+      "canonical_sha256": "f1c0f1ffffaec13164a2df45167337cc826c7e494288557a2283499302b420bc",
+      "host_asset": "FG21VNR-interactive-0b75c6.glb",
+      "host_sha256": "0b75c601fbe9fcc07d7ff126ca4b4de02ecded876c2cd9404dd15a0a9f88afc6"
+    },
+    {
+      "sku": "FX23GNGR",
+      "canonical_sha256": "af1ba81d61c573a2a8b748f56c0872ae17257b6656feace563f7937f288b9824",
+      "host_asset": "FX23GNGR-interactive-da7886.glb",
+      "host_sha256": "da7886353061e7c8b95d5f32d27aed45418f928910154b501da27f37789d0428"
+    },
+    {
+      "sku": "FX23WNAR",
+      "canonical_sha256": "341cedfb082dfb2f5d20ee2af4170334d0a0d4f9128ca32e263636aab4399478",
+      "host_asset": "FX23WNAR-interactive-89c123.glb",
+      "host_sha256": "89c1235da0c4ab14e65f4f6fb0627c4854c0d043a472f02fbca16c2962708587"
+    },
+    {
+      "sku": "RD25IS",
+      "canonical_sha256": "f0caa5709d87a9d005d164b3870d71c8e86d0479041528f353fd0735f9a2d14f",
+      "host_asset": "RD25IS-interactive-a7f0d1.glb",
+      "host_sha256": "a7f0d1f439ce1930f3280e1ff7a4289a0db7f81b5f3609e31678951005bff541"
+    },
+    {
+      "sku": "FX25EAR",
+      "canonical_sha256": "cfc67873ac22846f179afb4d16cae5941a3196c4c274e0a0495b38eadb6f74db",
+      "host_asset": "FX25EAR-interactive-747e65.glb",
+      "host_sha256": "747e6587359d8c85efbbd01c63aa48b0b6109e199bc05e185909f070bae2df92"
+    },
+    {
+      "sku": "FX25GAR",
+      "canonical_sha256": "c6181f2a8ca950321aa91417a913b71c6a8d6046a57a1fb7640c108858416b72",
+      "host_asset": "FX25GAR-interactive-902425.glb",
+      "host_sha256": "9024257fe06138bd4447b291e90720a967d46aca34e0fb5ef5122321d1d6fd5e"
+    },
+    {
+      "sku": "FG24EN",
+      "canonical_sha256": "39b3f238e682f313f7b6e167a11bd52295e0b4950d897e75713121a51a1459c9",
+      "host_asset": "FG24EN-interactive-489ca2.glb",
+      "host_sha256": "489ca2c4244af71e264d04d6487c9527fff36d098506eecc7e919dcab8a4f959"
+    },
+    {
+      "sku": "RG20GN",
+      "canonical_sha256": "ba030b15d17a82006d51cd4c53726069a3b8f8d3e4ba21e252d95123afaaa6c0",
+      "host_asset": "RG20GN-interactive-655acb.glb",
+      "host_sha256": "655acbc5b5fbb1eb3eb5f56f1e410a08a77ca8b708f8858bf2e02cd30ff00294"
+    }
+  ],
+  "service_v217_sha256": "ee3b67df9425a438c106b84b20d1e5d9d355f3a25dc1818ee5c7d6c162886e2e",
+  "service_laundry_v217_sha256": "76e3d7847da1625c7a9913df0ebafb09cb0c4c2c71f202bae52da171ef9667d3",
+  "sw_v217_sha256": "4b3b6836ad853c3f409832d5a40cc432ac0937e4e84178d739ba5a53236f5c14",
+  "motion_equivalence_to_later_version_not_yet_verified": true
+}

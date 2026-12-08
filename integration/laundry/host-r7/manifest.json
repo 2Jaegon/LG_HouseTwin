@@ -31,12 +31,12 @@
     },
     "apps/web/js/remodel.js": {
       "before_sha256": "f8861e4f2ff4029a5df4ea58794ac3882459f781762017dc188d4cdd76401b5c",
-      "after_sha256": "796db85317844778e992795b691977b8dea71f6bad25c131130f8b1e0052b596",
-      "bytes": 342320
+      "after_sha256": "3391ec95d35182d3a29dde564979d453909593c6499039af7716d943746aec9c",
+      "bytes": 343086
     },
     "apps/web/sw.js": {
       "before_sha256": "3615bd183098dcfc354f2f4569a66e77419f619eedbb8640710305f1810e5357",
-      "after_sha256": "78e9779a49a09ad1da44a35488d0ce39ee15ed9d84397ee1ef2c66e22a4074bb",
+      "after_sha256": "ff4de2ebe1388227eab165411c6f569cc02e916cc9fda5984bee0cc5b2298fe5",
       "bytes": 7467
     },
     "data/catalog/laundry_r6.json": {
@@ -241,8 +241,8 @@
     },
     "services/core/core/service.py": {
       "before_sha256": "9ced8278ae4c7461625fb4924fd26af82a4dba9d878d7d5033971d33962201f2",
-      "after_sha256": "ee3b67df9425a438c106b84b20d1e5d9d355f3a25dc1818ee5c7d6c162886e2e",
-      "bytes": 181227
+      "after_sha256": "8fe035e43528e511a8aa2716433634e7957e92ce702548bf6513cd54d3988fb2",
+      "bytes": 181488
     },
     "apps/web/js/guide.js": {
       "before_sha256": "f228772b0b4934e165bef50a94e73afb2352a717ec37165977a88dcfa1c2dffd",

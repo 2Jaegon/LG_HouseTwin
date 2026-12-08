@@ -1,0 +1,15 @@
+{
+  "test_input_synthetic": true,
+  "project_scope": "new_synthetic_only",
+  "placements": 58,
+  "laundry_skus": 56,
+  "existing_appliance_examples": 2,
+  "RG20GN": {
+    "price_krw": 1790000,
+    "purchase_eligible": "false"
+  },
+  "eligible_catalog_total_krw": 139076000,
+  "all_catalog_prices_total_krw": 140866000,
+  "difference_krw": 1790000,
+  "no_purchase_executed": true
+}

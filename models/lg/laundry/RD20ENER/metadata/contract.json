@@ -247,15 +247,23 @@
   "qa": {
     "appearance_closed_score": 90.0,
     "appearance_open_score": 90.0,
-    "release_gate": "r7_rear_schematic_updated_actual_editor_review_pending",
+    "release_gate": "r7_rear_schematic_and_editor_reviewed_installation_pending",
     "appearance_revision": "r2",
-    "editor_verified": false,
+    "editor_verified": true,
     "current_editor_review": "docs/laundry/rear-r7/editor/results.json",
-    "current_verified_asset_sha256": {},
+    "current_verified_asset_sha256": {
+      "closed": "7c1935c32456615f1aadb4f1db2366890c132bd330c4d23f633a322bdafa9f46",
+      "interactive": "3eeb4fae157b2e2b6c5e49c6a1f5ab11b8af0d84e66e051a264c39be29dea281",
+      "open": "d8b7b6972da5ae1443cfb2afb86ade66df1eb7670007262a32f20d85622cdb39"
+    },
     "physical_installation_approved": false,
     "rear_review": "official_schematic_contour_only_dimensions_material_pending",
     "rear_appearance_score": null,
-    "front_appearance_scores_reused_from_unchanged_front_meshes": true
+    "front_appearance_scores_reused_from_unchanged_front_meshes": true,
+    "current_editor_verified_host_manifest_sha256": "cc4a26f672da3904fa8e736f70405a925c28abde25892bce6b48a297747d9865",
+    "current_editor_verified_host_asset_sha256": "5f8df192f556a4e0cbe55cf2b15de52626bd620f8039d40806cf9a9277f8fbc2",
+    "current_editor_origin": "http://localhost:8010",
+    "editor_verification_scope": "Executed current manifest-bound local editor acceptance; earlier motion/installation/stack evidence is reused only with explicitly attributed source revisions and verified unchanged assets and relevant functions"
   },
   "geometry_reuse": {
     "approved": false,

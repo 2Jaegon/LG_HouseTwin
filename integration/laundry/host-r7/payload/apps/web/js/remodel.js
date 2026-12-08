@@ -1,4 +1,12 @@
 import { LAUNDRY_R6_SKUS } from "./rigs/laundry-r6-models.js";
+export function purchaseEligible(product) {
+  return ![false, 0, "false", "0"].includes(product?.options?.purchase_eligible);
+}
+export function purchaseTotals(lines, productOf) {
+  const eligible=lines.filter(line=>purchaseEligible(productOf(line.sku)));
+  const prices=eligible.map(line=>productOf(line.sku)?.price_krw).filter(price=>typeof price==="number");
+  return {total_krw:prices.reduce((sum,price)=>sum+price,0),eligible_count:eligible.length,excluded_count:lines.length-eligible.length,priced_count:prices.length,unknown_price_count:eligible.length-prices.length};
+}
 // 화면: 우리 집 가상 리모델링 (제품 배치, 색·재질, 살아 보기)
 import { ringRadius } from "./rotring.js";
 import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
@@ -3056,7 +3064,7 @@ export async function customer(pid) {
   let benefitIssuer = "";
   let benefitIncludeAffiliate = false;
   const loadBenefitEstimate = async (pls, issuer = benefitIssuer, includeAffiliate = benefitIncludeAffiliate) => {
-    const skus = pls.filter(x=>prodOf(x.sku)?.options?.purchase_eligible!=="false").map((x) => x.sku).filter(Boolean);
+    const skus = pls.filter(x=>purchaseEligible(prodOf(x.sku))).map((x) => x.sku).filter(Boolean);
     if (!skus.length) return null;
     const effIssuer = issuer || "";
     const effAff = effIssuer === "NONE" ? false : Boolean(includeAffiliate);
@@ -3117,9 +3125,8 @@ export async function customer(pid) {
       const sv = shownVerdict(x.verdict, x.reasons);
       return sv === "conditional" || sv === "unknown";
     }).length;
-    const priceOf = (x) => {const p=prodOf(x.sku)||{};return p.options?.purchase_eligible==="false"?null:p.price_krw;};
-    const known = pls.map(priceOf).filter((n) => typeof n === "number");
-    const sum = known.reduce((a, b) => a + b, 0);
+    const purchase = purchaseTotals(pls, prodOf);
+    const sum = purchase.total_krw;
     const sumStatus = bad
       ? ` · <b class="bad">${bad}개는 지금 자리에 설치하기 어려워요</b>`
       : (warn ? ` · <b class="cond">${warn}개는 현장 점검 또는 정보 보완이 필요해요</b>` : ""); // 전원·급배수는 아래 제품별 확인에서 따로 본다
@@ -3131,10 +3138,12 @@ export async function customer(pid) {
       <ul class="order-list">${pls.map((x) => { const p = prodOf(x.sku) || { name: x.sku }; const link = safeHref(p.source_url); return `<li class="${x.verdict === "no_fit" ? "nofit" : ""}">
         <i class="dot" style="background:${safeHex(x.hex, "#fff")}"></i>
         <span class="nm">${esc(p.name)}<small>${esc(x.sku)}${x.color ? ` · ${esc(x.color)}` : ""}</small></span>
-        ${p.options?.purchase_eligible==="false" ? `<small>정보 전용 · 단품 구매·금액 합산 제외</small>` : typeof p.price_krw === "number" ? `<b class="order-price">${priceTagHtml(p.price_krw, p.benefit)}</b>` : ""}
+        ${!purchaseEligible(p) ? `<small>정보 전용 · 단품 구매·금액 합산 제외</small>` : typeof p.price_krw === "number" ? `<b class="order-price">${priceTagHtml(p.price_krw, p.benefit)}</b>` : ""}
         ${x.verdict === "no_fit" ? `<button class="btn small order-fix" data-fix="${esc(x.placement_id)}">자리 옮기기</button>` : ""}
-        ${link && !p.demo_only && p.options?.purchase_eligible!=="false" ? `<a class="btn ghost small" href="${esc(link)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}</li>`; }).join("")}</ul>
-      ${known.length ? `<p class="order-all"><span>합계</span><b>${sum.toLocaleString("ko-KR")}원</b></p>` : ""}
+        ${link && !p.demo_only && purchaseEligible(p) ? `<a class="btn ghost small" href="${esc(link)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}</li>`; }).join("")}</ul>
+      ${purchase.priced_count ? `<p class="order-all"><span>합계</span><b>${sum.toLocaleString("ko-KR")}원</b></p>` : ""}
+      ${purchase.excluded_count ? `<p class="hint-sm">구매 제외 ${purchase.excluded_count}개는 금액 합산에서 제외했어요.</p>` : ""}
+      ${purchase.unknown_price_count ? `<p class="hint-sm">구매 대상 중 가격 정보가 없는 ${purchase.unknown_price_count}개는 빼고 더했어요.</p>` : ""}
       <div class="order-benefits" id="orderBenefits" aria-busy="true"><p class="hint-sm">할인 혜택을 확인하고 있어요…</p></div>
       <p class="order-note">구매는 LGE.COM 제품 페이지에서 해요. 공사 여부와 비용은 현장 확인 뒤 정해져요. 지금 있는 가전(보유 가전)은 합계에 넣지 않았어요.</p>
       <div class="order-actions ir-box" id="irBox"></div>`
@@ -3313,10 +3322,9 @@ export async function customer(pid) {
     document.getElementById("orderMini").hidden = !pls.length;
     renderCheck(pls);
     // 신청 버튼 위에 합계를 같이: 놓은 제품이 있어야 버튼이 강조된다
-    const price = (x) => familyOf(x.sku)?.variants.find((q) => q.sku === x.sku)?.price_krw;
-    const known = pls.map(price).filter((v) => typeof v === "number"), tot = document.getElementById("orderTotal");
+    const purchase = purchaseTotals(pls, prodOf), tot = document.getElementById("orderTotal");
     tot.hidden = !pls.length;
-    tot.innerHTML = pls.length ? `<span>LG 가전 ${pls.length}개</span><b>${known.length ? `${known.reduce((a, b) => a + b, 0).toLocaleString("ko-KR")}원` : "가격 정보 없음"}</b>${known.length < pls.length ? `<small>가격 정보가 없는 ${pls.length - known.length}개는 빼고 더했어요</small>` : ""}<span class="order-benefit-sub" id="orderBenefitSub" hidden></span>` : "";
+    tot.innerHTML = pls.length ? `<span>LG 가전 ${pls.length}개</span><b>${purchase.priced_count ? `${purchase.total_krw.toLocaleString("ko-KR")}원` : purchase.eligible_count ? "가격 정보 없음" : "구매 대상 없음"}</b>${purchase.unknown_price_count ? `<small>가격 정보가 없는 ${purchase.unknown_price_count}개는 빼고 더했어요</small>` : ""}${purchase.excluded_count ? `<small>구매 제외 ${purchase.excluded_count}개는 합계에 넣지 않았어요</small>` : ""}<span class="order-benefit-sub" id="orderBenefitSub" hidden></span>` : "";
     updateOrderBenefitSub(pls);
     const ob = document.getElementById("orderBtn");
     ob.classList.toggle("primary", pls.length > 0); ob.classList.toggle("ghost", !pls.length);

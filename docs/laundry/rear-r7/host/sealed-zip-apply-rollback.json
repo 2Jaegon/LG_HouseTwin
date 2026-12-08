@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "revision": "r7",
+  "sealed_web_zip_sha256": "b83fdb06f622c4148a91e6e7a03da51869e64aeb5d18bc19c15602c113b81fb3",
+  "host_manifest_sha256": "cc4a26f672da3904fa8e736f70405a925c28abde25892bce6b48a297747d9865",
+  "archive_entries_verified": 297,
+  "patch_files_applied_and_restored": 49,
+  "executed_applier_from_sealed_zip": true,
+  "executed": [
+    {
+      "mode": "--check",
+      "passed": true
+    },
+    {
+      "mode": "--apply",
+      "passed": true
+    },
+    {
+      "mode": "--verify-installed",
+      "passed": true
+    },
+    {
+      "mode": "--rollback",
+      "passed": true
+    }
+  ],
+  "baseline": "cc272656",
+  "synthetic_protected_sentinels_unchanged": 2,
+  "real_host_mutated_by_this_test": false,
+  "original_project_data_copied": false,
+  "physical_installation_approved": false,
+  "scope": "Sealed ZIP byte integrity and exact-baseline file apply/rollback; actual editor acceptance is separate",
+  "validation_process_io_encoding": "utf-8 (PYTHONIOENCODING)",
+  "initial_transport_decode_failure_restored_before_retry": true
+}

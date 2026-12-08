@@ -1,0 +1,89 @@
+{
+  "stage": "closed_queue_failure_diagnostic",
+  "project_id": "p_003",
+  "new_synthetic_project": true,
+  "get_project_seconds": 2.381,
+  "nonzero_count": 8,
+  "nonzero_rows": [
+    {
+      "sku": "WL2521EGNR",
+      "placement_id": "pl_056",
+      "expected_closed": 0,
+      "actual_saved_nonzero": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      },
+      "stack_on": null
+    },
+    {
+      "sku": "WA2525YMP6R",
+      "placement_id": "pl_059",
+      "expected_closed": 0,
+      "actual_saved_nonzero": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      },
+      "stack_on": null
+    },
+    {
+      "sku": "WA2525TTP6R",
+      "placement_id": "pl_062",
+      "expected_closed": 0,
+      "actual_saved_nonzero": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      },
+      "stack_on": null
+    },
+    {
+      "sku": "WA2525UUP6R",
+      "placement_id": "pl_065",
+      "expected_closed": 0,
+      "actual_saved_nonzero": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      },
+      "stack_on": null
+    },
+    {
+      "sku": "W2420EGZR",
+      "placement_id": "pl_067",
+      "expected_closed": 0,
+      "actual_saved_nonzero": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120.0
+      },
+      "stack_on": null
+    },
+    {
+      "sku": "WA2525TAP6R",
+      "placement_id": "pl_068",
+      "expected_closed": 0,
+      "actual_saved_nonzero": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      },
+      "stack_on": null
+    },
+    {
+      "sku": "WA2525EGP6R",
+      "placement_id": "pl_069",
+      "expected_closed": 0,
+      "actual_saved_nonzero": {
+        "DoorHingeWasher": 60.0,
+        "DoorHingeDryer": 120.0
+      },
+      "stack_on": null
+    },
+    {
+      "sku": "FX25GAR",
+      "placement_id": "pl_095",
+      "expected_closed": 0,
+      "actual_saved_nonzero": {
+        "DoorHinge": 40.0
+      },
+      "stack_on": null
+    }
+  ],
+  "physical_installation_approved": false
+}

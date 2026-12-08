@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "price_only_reuse_approved": true,
+  "from_host_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+  "to_host_manifest_sha256": "cc4a26f672da3904fa8e736f70405a925c28abde25892bce6b48a297747d9865",
+  "previous_scope_result_sha256": "cc691f350daceefebe538f5a4a41d6e0ad1318fc6f5b1b032d7509c6791b51bc",
+  "unchanged_door_and_site_stack_functions": true,
+  "pricing_only_js_change_verified": true,
+  "independent_service_ast_methods_changed": [
+    "Service.estimate_benefits"
+  ],
+  "independent_remodel_diff_hunks_verified": [
+    {
+      "operation": "insert",
+      "old_lines": [
+        2,
+        1
+      ],
+      "new_lines": [
+        2,
+        9
+      ]
+    },
+    {
+      "operation": "replace",
+      "old_lines": [
+        3059,
+        3059
+      ],
+      "new_lines": [
+        3067,
+        3067
+      ]
+    },
+    {
+      "operation": "replace",
+      "old_lines": [
+        3120,
+        3122
+      ],
+      "new_lines": [
+        3128,
+        3129
+      ]
+    },
+    {
+      "operation": "replace",
+      "old_lines": [
+        3134,
+        3134
+      ],
+      "new_lines": [
+        3141,
+        3141
+      ]
+    },
+    {
+      "operation": "replace",
+      "old_lines": [
+        3136,
+        3137
+      ],
+      "new_lines": [
+        3143,
+        3146
+      ]
+    },
+    {
+      "operation": "replace",
+      "old_lines": [
+        3316,
+        3317
+      ],
+      "new_lines": [
+        3325,
+        3325
+      ]
+    },
+    {
+      "operation": "replace",
+      "old_lines": [
+        3319,
+        3319
+      ],
+      "new_lines": [
+        3327,
+        3327
+      ]
+    }
+  ],
+  "sw_only_218_to_219_version_literal_changed": true,
+  "current_changed_file_hashes": {
+    "apps/web/js/remodel.js": "3391ec95d35182d3a29dde564979d453909593c6499039af7716d943746aec9c",
+    "apps/web/sw.js": "ff4de2ebe1388227eab165411c6f569cc02e916cc9fda5984bee0cc5b2298fe5",
+    "services/core/core/service.py": "8fe035e43528e511a8aa2716433634e7957e92ce702548bf6513cd54d3988fb2"
+  },
+  "host_agent_receipt": {
+    "file": "docs/laundry/rear-r7/host/v219-evidence-reuse.json",
+    "sha256": "918c6cc21af9f526605de15fe83079e798631668b630a53c843ddb5d9559f8bb"
+  },
+  "reuse_scope": "v217 full angle phases; v218 actual site/height/stack/legacy-door controls only. Failed monetary totals never reused.",
+  "physical_installation_approved": false
+}

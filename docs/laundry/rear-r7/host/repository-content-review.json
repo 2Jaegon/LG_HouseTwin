@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "scope": "Repository content review; executed runtime checks are in code-verification.json",
+  "source_and_structured_files_whitespace_check": {
+    "passed": true,
+    "files": 102
+  },
+  "strict_all_staged_files_whitespace_check_passed": false,
+  "raw_artifacts_not_reformatted": [
+    "terminal execution logs",
+    "JUnit XML",
+    "nested review patches",
+    "exact-byte tested Windows payload apps/web/js/rigs/parts.js"
+  ],
+  "tested_parts_payload_sha256": "61d19b5130d3a78c1e315b85723a3c11047462b0b3eaab324c7fa8d76d00395c",
+  "tested_parts_payload_crcrlf_lines": 162,
+  "normalized_parts_change_is_only_two_new_laundry_door_labels": true,
+  "all_existing_non_laundry_parts_logic_normalized_identical": true,
+  "reason_tested_payload_not_reformatted": "Preserve the exact bytes bound to executed editor/code receipts; duplicated carriage returns are whitespace accepted by JavaScript and do not change existing appliance logic",
+  "private_recovery_bytes_published": false
+}

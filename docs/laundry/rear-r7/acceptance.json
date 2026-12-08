@@ -1,0 +1,35 @@
+{
+  "actual_editor_origin": "http://localhost:8010",
+  "verified_model_skus": 56,
+  "host_baseline_commit": "cc272656",
+  "existing_projects_preserved": true,
+  "other_appliances_preserved": true,
+  "qa_private_data_reviewed": true,
+  "field_installation_approved": false,
+  "production_deployed": false,
+  "merge_performed_by_this_task": false,
+  "purchase_performed": false,
+  "reports": {
+    "model": "docs/laundry/rear-r7/model-verification.json",
+    "rear_render": "docs/laundry/rear-r7/render-verification.json",
+    "actual_editor": "docs/laundry/rear-r7/editor/results.json",
+    "host_application": "docs/laundry/rear-r7/host/actual-application-verification.json",
+    "preservation": "docs/laundry/rear-r7/host/actual-preservation-verification.json",
+    "host_assets": "integration/laundry/host-r7/asset-conversion.json",
+    "code": "docs/laundry/rear-r7/host/code-verification.json"
+  },
+  "editor_artifacts": [
+    "docs/laundry/rear-r7/editor/information-only-RG20GN-summary-total.png",
+    "docs/laundry/rear-r7/editor/information-only-RG20GN-no-unit-purchase.png",
+    "docs/laundry/rear-r7/editor/G646MEE021-final-current-existing-appliance.png",
+    "docs/laundry/rear-r7/editor/DUE6BGE-final-current-existing-appliance.png",
+    "docs/laundry/rear-r7/editor/FX25GAR-RD20ENER-official-stack.png",
+    "docs/laundry/rear-r7/editor/FX25EAR-RD20ENER-official-stack.png",
+    "docs/laundry/rear-r7/editor/FX23GNGR-RD20ENER-official-stack.png",
+    "docs/laundry/rear-r7/editor/FG24EN-RG20GN-official-stack.png",
+    "docs/laundry/rear-r7/editor/FG24EN-current-editor-open.png",
+    "docs/laundry/rear-r7/editor/F17NTPR-current-editor-open.png",
+    "docs/laundry/rear-r7/editor/RD20ENER-current-editor-open.png",
+    "docs/laundry/rear-r7/editor/RH10VTA-current-editor-open.png"
+  ]
+}

@@ -2993,11 +2993,16 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         catalog_prices: dict[str, int] = {}
         catalog_names: dict[str, str] = {}
         catalog_categories: dict[str, str] = {}
+        purchase_skus = []
         for sku in skus:
             try:
                 prod = self.catalog.get(sku)
             except NotFound:
+                purchase_skus.append(sku)  # 기존 미확인 SKU 결과와 중복/수량 의미는 유지한다.
                 continue
+            if not prod.purchase_eligible:
+                continue
+            purchase_skus.append(sku)
             catalog_names[sku] = prod.name
             if getattr(prod, "category", None):
                 catalog_categories[sku] = str(prod.category)
@@ -3006,7 +3011,7 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         snapshot, fallback_used, error_note = self.benefit_client.get_snapshot()
         available_skus = {p.sku for p in self.catalog.products if p.on_sale}
         return calc_benefits(
-            skus,
+            purchase_skus,
             snapshot,
             catalog_prices=catalog_prices,
             preferred_channel=preferred_channel,

@@ -1,0 +1,98 @@
+{
+  "version": "v217",
+  "host_manifest_sha256": "22ecff92a68d326cdb9b599cb4464ac42e32db9d6f97b9bd523fdbdb3e7392f3",
+  "motion_complete": true,
+  "models_verified": 56,
+  "official_stack_cases": [
+    {
+      "lower": "FX25GAR",
+      "upper": "RD20ENER",
+      "kit": "WMKITG",
+      "existing_ids_reused": true,
+      "automatic_new_sku_additions": 0,
+      "independent_doors": true,
+      "save_reload_restored": true,
+      "actual_3d_upper_elevated": true,
+      "group_move_and_rotation": true,
+      "unstack_same_ids_skus_and_cleared_kit": true,
+      "site_status": "check",
+      "installed_height_mm": null,
+      "physical_installation_approved": false
+    },
+    {
+      "lower": "FX25EAR",
+      "upper": "RD20ENER",
+      "kit": "WMKITE",
+      "existing_ids_reused": true,
+      "automatic_new_sku_additions": 0,
+      "independent_doors": true,
+      "save_reload_restored": true,
+      "actual_3d_upper_elevated": true,
+      "group_move_and_rotation": true,
+      "unstack_same_ids_skus_and_cleared_kit": true,
+      "site_status": "check",
+      "installed_height_mm": null,
+      "physical_installation_approved": false
+    },
+    {
+      "lower": "FX23GNGR",
+      "upper": "RD20ENER",
+      "kit": "WMKITE",
+      "existing_ids_reused": true,
+      "automatic_new_sku_additions": 0,
+      "independent_doors": true,
+      "save_reload_restored": true,
+      "actual_3d_upper_elevated": true,
+      "group_move_and_rotation": true,
+      "unstack_same_ids_skus_and_cleared_kit": true,
+      "site_status": "check",
+      "installed_height_mm": null,
+      "physical_installation_approved": false
+    },
+    {
+      "lower": "FG24EN",
+      "upper": "RG20GN",
+      "kit": "WMKITE1",
+      "existing_ids_reused": true,
+      "automatic_new_sku_additions": 0,
+      "independent_doors": true,
+      "save_reload_restored": true,
+      "actual_3d_upper_elevated": true,
+      "group_move_and_rotation": true,
+      "unstack_same_ids_skus_and_cleared_kit": true,
+      "site_status": "check",
+      "installed_height_mm": null,
+      "physical_installation_approved": false
+    }
+  ],
+  "negative_cases": [
+    {
+      "case": "unknown_FG24EN_RD20ENER",
+      "compatibility": "unknown",
+      "status": "check",
+      "not_saved": true
+    },
+    {
+      "case": "wrong_kit_not_declared_incompatible",
+      "compatibility": "confirmed",
+      "status": "check",
+      "not_saved": true
+    },
+    {
+      "case": "required_kit_missing",
+      "compatibility": "confirmed",
+      "status": "check",
+      "not_saved": true
+    },
+    {
+      "case": "one_body_cannot_be_used_as_lower_unit",
+      "compatibility": "incompatible",
+      "status": "blocked",
+      "not_saved": true
+    }
+  ],
+  "final_acceptance_complete": false,
+  "v218_final_acceptance": false,
+  "reason": "Held for v218 unknown-kit-gap/ceiling-boundary correction; historical motion scope retained without re-labeling",
+  "physical_installation_approved": false
+}

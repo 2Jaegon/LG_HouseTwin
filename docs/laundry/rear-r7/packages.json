@@ -1,0 +1,48 @@
+{
+  "revision": "r7",
+  "model_skus": 56,
+  "unit_skus": 36,
+  "one_body_towers": 20,
+  "active_geometry_groups": 17,
+  "rear_revised_native_families": 12,
+  "host_baseline_commit": "cc272656",
+  "actual_editor_acceptance": {
+    "file": "docs/laundry/rear-r7/editor/results.json",
+    "sha256": "9733b14ae0af182a34cdaefcf8fb81b44670d0fea4f4a2d588798802c4a54868"
+  },
+  "existing_host_required": true,
+  "prior_laundry_zip_chain_required_for_host_apply": false,
+  "field_installation_approved": false,
+  "packages": [
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\LG-Laundry-R7-56-FINAL\\LG-Laundry-R7-56-Web.zip",
+      "sha256": "b83fdb06f622c4148a91e6e7a03da51869e64aeb5d18bc19c15602c113b81fb3",
+      "bytes": 212887717,
+      "files": 297,
+      "zip_entries": 298,
+      "manifest_entry": "MANIFEST.json",
+      "integrity_verified": true,
+      "repository_file": "docs/laundry/rear-r7/delivery/LG-Laundry-R7-56-Web.zip"
+    },
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\LG-Laundry-R7-56-FINAL\\LG-Laundry-R7-56-Sources.zip",
+      "sha256": "0d282ed12d2c07d38bf5a229ee77842a47451bda4973ebdefe0c6854cc2d7380",
+      "bytes": 339876553,
+      "files": 561,
+      "zip_entries": 562,
+      "manifest_entry": "MANIFEST.json",
+      "integrity_verified": true,
+      "repository_file": "docs/laundry/rear-r7/delivery/LG-Laundry-R7-56-Sources.zip"
+    },
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\LG-Laundry-R7-56-FINAL\\LG-Laundry-R7-56-QA.zip",
+      "sha256": "a7021778709c200649ee7ede9411455e67aca3a82f3d97c0b2702bbc21c75c6e",
+      "bytes": 55442244,
+      "files": 344,
+      "zip_entries": 345,
+      "manifest_entry": "MANIFEST.json",
+      "integrity_verified": true,
+      "repository_file": "docs/laundry/rear-r7/delivery/LG-Laundry-R7-56-QA.zip"
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "passed": true,
+  "previous_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+  "actual_host_baseline": "v218 read only",
+  "changed_service_functions": [
+    "Service.estimate_benefits"
+  ],
+  "unchanged_service_function_hashes": {
+    "now": "298e4c427715ac0ade5e34ace37e740352a5964dcbf4937c5cdbbe594d6668ec",
+    "_validate_usdz_zip": "bc99c166d30ed799a66f993547ac6b2b7d360e6389be20bab202c46d829f7afa",
+    "Catalog.__init__": "52e78b3ac2fd73b9b46b73592314b379d8688a0abdbab239fcf58c2ba922225b",
+    "Catalog.get": "e5e2a0efd5a67e2d4ce14672bbb7d4cd9bdbdd86d76b61d8fed871673c460099",
+    "Catalog.search": "df3d72d5ab417d298b96de2010542fb16f78a3393dff1160524bf3a431a26b6e",
+    "Catalog.families": "8bb71bdc3ebad6f07183c52cb7f29753e9ecdb2cec006d41889f7d36dce4316a",
+    "Catalog.family_of": "d5f3f89b4b9114707cabbe9d8859b5553c502eb5c9edd995a09cbcbce6edaabb",
+    "Service.__init__": "85baf7903546a55c2e4b404bcadf7f0808038ddeff6266a04eab6a0cbd64e8eb",
+    "Service.pdir": "3b0dbeb5eddbf280d96d0a8df242f9d98ef1bfd67a41b26c656b60bbc774b10b",
+    "Service.create_request": "9913765c5aeeae1b9e29c66b903c28548d3e183b90a46cd4e22a25b72ecd88a2",
+    "Service.create_install_request": "8752c883473ea241276bab49364208d5c367eb95fd5e833ff831314bfbe719ce",
+    "Service.before_glb": "49002d1be39914090de3c3b8364d2805a1f3e85ce0f8d46819469a2b944bdfea",
+    "Service.list_requests": "be5f906668c415b54af6374fffe612bbdcd35a843589cce476bddc57f7b67877",
+    "Service.my_requests": "bc8831435c4d9f94dc593030779dfc56dedef9d31a6668c699be40a57d4a35f2",
+    "Service.get_request": "2b6f572efb0ce4682bf97ec2ba37627f833b7289428e9be5777230bde72f00da",
+    "Service._set_request_status": "ad1980398ca3e47fb742c561b9d8b4b812ab3c75b45da012cb01a7788d53f096",
+    "Service.create_project_from_usdz": "fd48acabe6dc25acce31a859be93f3b4af271ebf73298867f9f626bcb3209923",
+    "Service._new_project": "95fc369ff8f06bc142a52cef3cd2948110c24b957b37842c6ebd708d2579ccdb",
+    "Service.create_project_from_plan": "3f4c1193c07f4c09e85e7ed56182673d28cdf7b98bd84ed250e4ec1a544da654",
+    "Service.list_projects": "1c00393a5ef71841c2bc162d9336b8aeab8a0379bd2002975f31da176cc5f0de",
+    "Service.visible_projects": "402e6215386c6bf597ecdf3644515dd386fe5e1caa5f8d725fe99ad2979e14d5",
+    "Service.delete_project": "590fc1979946b9c407b85398299cef1afe2f9af44eb3cb85e82dd57f6fac2837",
+    "Service.my_projects": "19a38efd36a334f8d65e2e1a7d4e02962f1d32f3971509e778fbd25907eab3d0",
+    "Service.claim_project": "e0ba997ccaea3b70db1d4955b1cc51bbe1c07743ab3697942c45fbeb1a586f72",
+    "Service._can_save": "0e68c220ad4027096d6216bf7c3eb42e547f6012cded946152977f2243f720d9",
+    "Service.save_snapshot": "055940b8af3458e06ecb642fbf3ec3533fac48a407961e8b055e7787e678a0c3",
+    "Service.list_saves": "9afce86be2469b5678be0f26f9fbb04b74c6d5cb1322eb1fe476dd62fed48bd2",
+    "Service._get_save": "091d57320e09fd1b005881ee3aa5b5dd81a3eabb3d410488c797c26d42d4f1bb",
+    "Service.delete_save": "79a1a8210e3097ac6a21a970d998168baebac3a7475863783b84ea5f92376af7",
+    "Service.restore_save": "b10f0fb7ce25f1f5a0211561dee65bad8c57e52b5e6674673c99256f67d1ae53",
+    "Service.get_project": "8e399bd466d231d5698edeb5e0a0db60287da9b3687ee03d293771f5fca73e2f",
+    "Service._fix_cooktop_height": "7ddd2f27befb1ddaccdbcb85e049ccb9867740a95160e9b32f90583864c21062",
+    "Service._save_project": "d5bd6688876110922b29d768613ba5202406704751482fccd3677d061239a9b2",
+    "Service._load_room": "9455bb5bc3054c3edce9404dafb2c85d55998ab1be427338bb460e9857bb2ece",
+    "Service.get_room": "8cea620a6be9cac62baa9d84dd85af2514db4bbb28cd4913c8ef0136f5916967",
+    "Service._save_room": "abb43dfe563f5ce8346b98dd57b69578f6d9cd65952484e15ec6746e7f033ec7",
+    "Service._reestimate": "b9df38c02bb3b61918d54ebdb5602d2f2cd92d9b24b79c92fbbf56a0feb8be85",
+    "Service._rescale_house": "7e180f5a5065ee4d7518dd9081b1d29b169129205ee6c6fc71c6ad2595333f59",
+    "Service._plan_built": "d4411967371c5e4a4d207116aa156cc8273c091ee4060b8c836760622e45b619",
+    "Service._unscale_for_plan": "0f82e6f8bc0ce9e5f1bfacdb7b374d54e4d226372e036128c506fd8b136b2924",
+    "Service._after_measure": "b1b94c76c905a406be74f7186bb499e21de0e581682dd43ca7c468a510c9b139",
+    "Service.set_measurement": "5f5276716a8c7a60990bb392383c17462b94fa0d51fc133eab7b56f813bf8b5b",
+    "Service._plan_ext": "94dd01bc2bd3fb8ef09ea8ceb4bcc77087e580e5d9548288a97159f47bab602b",
+    "Service.set_floorplan": "31ade87ed3cf2bb4f1fb597cae73eceaa70e113fa49adbf5b1077d5e20b911e7",
+    "Service.apply_floorplan": "21c9ef67a1aaef2f61d59621985cab4130498665284e6f84eec4df8641fe79c8",
+    "Service._plan_room": "09259feeed6ad6d4c764c07054c194d46be5691c1f0cea80df474465b06a8034",
+    "Service.floorplan_compare": "8fa034c3f6b98e3ba74a9948b92dc26f3fa07d31570c456fc710b22ffa5f64c0",
+    "Service._plan_image": "eab4fa016c4f9f565cf3a7143473c3d456ab59b7b9e988872af759b428ed72a3",
+    "Service._scan_base": "0de32edc199adec39aaa933d0d21fe9cbd5eb63e11f82b156f751e9ca359acfc",
+    "Service._keep_base": "eacfd190dfa089c8faa826d27da78f5c571e35764136fee3b5a4b8d2d404e9e0",
+    "Service._from_base": "1a422dc93bc3485f5e1dd9fcc263474a7346772ef6ef105de56a919d739cefd3",
+    "Service._apply_place": "1fa332bae9f5ef3a7ddbb169cf5389e7aecf90b517756152d5adb4b90129545e",
+    "Service._remap_walls": "97311f08d07f3765af44817f81de11230e5628605a81f7c1766bbfd650dfb2be",
+    "Service._rebase_opening": "aecd70103ee19a56a33d7e388131b87d1e46ca6a5170cc501c89a067144170e2",
+    "Service.floorplan_place": "aa16dca6878469f13de51247ecc856784d2f49ae997ab7d71738a39f0e744c4a",
+    "Service.set_floorplan_place": "5fe43198e88e7bba0112834c0f0167667e1d9fa944e25dbb24bf1eac50cda1d2",
+    "Service.set_floorplan_choice": "afe7fbf58a55f3e984053daf780321a38a1a5d97866067d713ea8c34162cd40d",
+    "Service._back_to_scan": "b637247f119b979c042d6ec7b185b6e904e97165d66d8881578fb7df94459d81",
+    "Service.clear_floorplan": "7b4dcc1ba207711047bbfbd85a34cd2afd42e548c27037187786e36096974779",
+    "Service.floorplan_path": "a63a4bfe47b6d46e39d8a24a06ab8f972aa1478207f3c8452253ac240ea9bf8a",
+    "Service.clear_measurement": "0209cadbb280ec71aea0c449700c44e054049d6b1efee456f24e46c056f189b8",
+    "Service.create_zone": "6f2fed10a9c215e3cecdb17d11a4ef78d6b5fce2d940c8fa789ebb22e6042d20",
+    "Service._apply_project_style_to_new_zone": "edfa7cc49dd6759aad40a82af65d9d7caf50c5811625f98e319028398e681573",
+    "Service.list_zones": "70e19dabde7df6127434eda9809264694064214e534c98ceadbe669c33383e10",
+    "Service.get_zone": "91bb37c12c5ddda43c5486668601aa60f522101f7a4bd124b67c3008125789ce",
+    "Service._check_kitchen_zone": "0dc49cf805037f969e544e9587a2e7621d0b6a371c77d6099a2333129466ee1b",
+    "Service.update_zone": "a985681117cbf481247c98d5291ccdaa7299fa8d401faeb7760f3b5c659abd7f",
+    "Service.delete_zone": "1f00e2b7b51db7c4f430a817a0bbfe10a89e7b12768913e302e8789c06ae7eec",
+    "Service._zone_model": "3dc29643d253d83d1d5dd495830584efb4e627caddf54482245c009b4bf9637c",
+    "Service.set_style": "2b8182985dc5b00da1ed8f66e4877d6cb68c332b9b664fa9087e9c10d643eb1c",
+    "Service.apply_material": "3fd75100f26e22d7675072c8516452c08a983e1086198dedd42d34be299dfffa",
+    "Service.get_finish": "ea2f0fc658127f4a99e1059f5a588e3ae9747cf08ce2425937db1df0e60949ae",
+    "Service.rooms": "35b861f294d69925497ae6d7b78d6b161c36617576942dadde5af9b1dc06e1a4",
+    "Service.apply_finish": "2bbff84c73faefd7e4eb20914e60582bda9f6e78d24fa7bd026fe0525667ea54",
+    "Service.finishes_brief": "0daf31244ce4bd749c07a3944c7a632ba05473a4f83a3cc3e67b4e9d0e6ab351",
+    "Service.ai_style": "bdad55da4bea7bcb8eb5094aa861fa0b4927ac43482e1eb17874475092f8d9f1",
+    "Service._chat_products": "032823cf036afc92fbe41f9420951141fa5ec9d6bb4afaae801f7e3ba2b528b3",
+    "Service.place_product": "7eb2bd5d20f2b76aa9267aa15c866454ef9b39195042b32822386c1087cef84c",
+    "Service._color_option": "59d0bfe034547674b2988c1b881bf855b0c8596f3224d4a0353647a5ac3ba989",
+    "Service._hidden": "7bbf219616fc92767caae52bac216b64cfb128062ea6d626bb274f58855aa99d",
+    "Service._standing": "b5a7c4b040f39beca52f7287a80706ca2cdc15730ba06d4a2fe1f1cb5f517809",
+    "Service._blocked_off": "e9fdc5d917fbaabc4913e0aafa0075b7de2439e3f3fcb7666e5cc700041d1385",
+    "Service._item": "7739c64090d77176cff0780e91209c2479cc2193275024e8ec57bfe694c7da4c",
+    "Service._others": "2aa364f4c3f258ef97e140b5ba99eebd7d8c5fe221465e0463cab0b4501d2351",
+    "Service._gap_others": "42e3e79d68a4e4faffb0c92a881ebc3e215ff101613950a390340ac091f3105f",
+    "Service._gaps": "a447f0924796f4b953473429e2f0898244ff9dd7a76f5c80ed71b2d4faa2e288",
+    "Service._pose": "1cfb154a8d235d4c83685f21e8a4fcc4780f8482f6b87b279e5d25731513ae54",
+    "Service._wall_faces": "44a7b1401085a0f2d5fe5db3bd3160f5181150ca044586aa4d6f6987b89281fa",
+    "Service._wall_lines": "4de760e771e655524a3775520bb12c856c43449f3501516c6ea6efb382ae5e87",
+    "Service._settle": "6470822181e9a66ecc4ec69e97a82e791060999854fe9c32c844ff5f7a4b5b7c",
+    "Service._scan_hosts": "afe6f34eaaef42731b805e061f884cbc2a04265f5ec67d27a50d565dca4609cf",
+    "Service._slot_hosts": "0dc93abb250319f2fe3b64c669e875f1ffe65bcc83c34fbd0d9b974056237c0d",
+    "Service._slot": "a64f57431209df3a642891251061e225093de9bb49ac3662e1fed805ae0dd5c0",
+    "Service.project_view": "9584b9005a9ac8101d46c58d87b6917efdbb80e5b13b541da31e72da4f61e068",
+    "Service._scratch": "daafd860106e08009da34255f296648bfe6be3d4171876796be5c85f518a7643",
+    "Service._apply_slot": "ac79a40ba79abc9538ecd5440a61f268dcf670911e98015bb9e4cbdd53bc3d71",
+    "Service._slot_covers": "4a26e6430dd457d6e0d4b6fa2b1d8b191e35e4873ac73e396a238c262c89a34c",
+    "Service._inset": "bd3a18461e6fa9aea977812efb6fd9329aad11c27adc4334b4fb09977e234a5c",
+    "Service._counters": "cf37b19e09566197d28d9f32b720f2862796266d8c7f55b8b538d998f59fd8ca",
+    "Service._undersink": "527f84dcbb162a9835bdb76074bf6990fa6497ecba3d7b0a5e4c06303fd48fd0",
+    "Service._judge": "e6e1bca2b639b59cf5c7be33bc4a5c69b298d8d1d5e2a3fb6800a9d8662fa846",
+    "Service._model_note": "f246ec06111dc15e63cbf5452c063b57b88c83b852a14aa420f9688c11a80483",
+    "Service._model_pose_result": "2415deac659ae7fbbf01412be2101a05baa589bf6b219d694e6246b69570f53b",
+    "Service._model_fit_dict": "0eda17b0544759e3ef7dff29739efbe466b7ce453f3eb66de7609c258d40f9d9",
+    "Service._model_fit": "647b9a56615a040d6592a5d1c31092a414a0e3933a7a8801b1d1f12e933bfe36",
+    "Service._model_review_placements": "bf7e1e1688f25c37519c9e6fdd431146c466b590e2d7e6fb607a8f58276f8a1f",
+    "Service._tops": "77bd7a719c69007d477e27a0de81f2bbfbea1d30ccab425a4f861a24ef2178b1",
+    "Service._surfaces": "537a8132befebff2343e01a3f2434219dae1f88d2285e84002595711e482badc",
+    "Service._seat": "d411f14bdc471bbdad3dd71dc0137109bc5b60e00a5f6d0260e5fd1e3f33096f",
+    "Service._on_top": "eaaf91c42dd25059d9c14644d8bc32d7ccee31965c9fba48da330e52a07c807f",
+    "Service._off_wall": "4489940cc02e75df68dde669fae5f0e8b62ede3a999790cceb102335dc6e0a74",
+    "Service._add_sink_cabinet": "74438f71ee6d96a0d3d36adba67239d320beb32da42906dbf4bfafbd188f017b",
+    "Service._env_m": "e349d452a5643b38b9d60d3842fee7960d7295c844e843694557ff4c04908376",
+    "Service._rejudge_all": "2a044498db4badc0cdb37142b29bf8e22804b7fb87fc11a07c5d5ab4425e5eb8",
+    "Service.pose_check": "746998aae733bb3b08ae5f4f86a92920ab7ecdd17c0289fd399e9ace8f5a9506",
+    "Service.place_at": "a2ab37ad0cc0dae64d823d5d840c469b335bbaf5779b0cf1d20ca4bce27023b6",
+    "Service._spot": "95dc714ab3736e78e07d207fb255fc0fd8d0a642dbf94d1b57e0b9b833abdfc1",
+    "Service._middle": "d3e0225abc2dd4904885dde5bc22d5d4cd00fa6968834df1cfa77e2cb3b0f48f",
+    "Service._bay": "e2ed5186bb5c4ef05b9f04eeaf45441c6c572fc63b56f32b94d91cca6c7704f7",
+    "Service._auto_spot": "5bb4c8be1267cd3ce1ebd7ec2a02db4f58103e1e5821240e0f3c67d6a29af6c1",
+    "Service.auto_place": "f45862d15c03f94e31b5909c4baf3de557db48b8eb1a68fd32cbb169a4daca3a",
+    "Service.copy_placement": "35be10082b41576615f51eb6a90416555eaaa3f5c96441782c934631123fdc55",
+    "Service.fit_gap": "34088bfc915d2d9843c816593e55a4668c20bb5f1ba375dca8c9070e01afc62f",
+    "Service.set_wall_hidden": "4c06a48386466984f698e5ecd032953d213ae8c7444329cc668d1fea6e322aad",
+    "Service.set_opening_hidden": "b3f0ecc47f8d7df3d5c6806d3d2522cf2e85a411b87e6832df7b17f6f59fdb4c",
+    "Service.set_opening_size": "6e1efe640ce1bcb40b3f564214ed46cf0c65aada6ddba18638796ba89d1dcdb3",
+    "Service.auto_align": "8ae790e86c5fb4070f8ace9cf028f108ba0b9b433127ce1d7ce6103d9b52bad1",
+    "Service._near_wall_spot": "56c0a0c1aac27e92613d495b76ae58b6596e00137ae2d011cc72b8ff1a10a0b9",
+    "Service.suggest": "007ddc6934f5cba9ef027fd7a9c33e16033af665bda94ae45122c79c336a2051",
+    "Service._find_placement": "844165a0c5af8620ca0990f7bf5bcc7d26d81538fe5093b6566773eba3ac2cbc",
+    "Service.move_placement": "26a51c4e788c6a019dbd462120840db6717b4dfd1c4d9bbe5a1c25fee91ba337",
+    "Service._rigid": "892b4ad66f72fa0c1ad25903d2a76ccd72fbf19782a4f02dd9ff6a558b81fce2",
+    "Service._carry": "aba5f31e2cb952d3f19dd5c87b787b4a54a3306e8a82f18307a521c161f71ff0",
+    "Service.delete_placement": "4b4517576b13d1ac9facaf5832f113bdcccc8f731d3bc0e2f2de9d5907cd64b7",
+    "Service.set_locked": "c732c1c2a6e9e23606a613423168cd3ba635ec473aa9307bff6a318fe7ad8dc0",
+    "Service.set_object_hidden": "b4d8e6dde777951c680e8815a2f5e27016f5744fb3d60e105ac59c742d9b865d",
+    "Service.set_object_color": "67bb69e066fa20b790bd82c65e43ca6bcb9391cdc55f3605bd8873a06e9335f3",
+    "Service.set_objects_hidden": "76fc695788c19decb3827446c42bd4d46921afc8d8b29ed3235732ffa7cee103",
+    "Service.move_object": "f544f094299a05b42bb2a2e92ebfa0bd25d95c3a32702568c1f659ba12103778",
+    "Service.reset_object": "cbd5b8c2d01040d68504dd351c5b71841a8369f9c26fee011adc5f951dab6343",
+    "Service.set_site": "f31e4148daed899a09ede57b787e06d4a4f8951939ee2f4aa2d09532f56cd156",
+    "Service._sun_site": "a62375429eed8da97542ab723ca5cc01b96930f39fbe59a983b9bcafb26624e1",
+    "Service.daylight": "e099a6ac6963e551c4dde7a5d418fba62edf5c8681d4c0d5b9fcc269599c20c2",
+    "Service.life_check": "a9000b3aed6775294f5d16e972759ea0efb116c71185d4eb5be27953c6824dad",
+    "Service._metal_blockers": "97436bd7938e7d710c0742c5f26b36cb946b6c1a2f0b06038789223c124db822",
+    "Service.set_router": "c7d7b7b58ca5f08019308df40ca985eca3b7d17c5a87d305b889efe934bc1c5e",
+    "Service.set_wall_material": "92340d63b413060633b694f2b9f5c7c6820ebef9fb2b48819fcc217e39bf2f55",
+    "Service._surface_top": "78eb193324a7ee7ed5c32f7cb593754e43f3b77608c3e76c9185b41f9cdec5d7",
+    "Service._surface_under": "77f009cfda24b71eb2bfbb31ef1126a7ac53ed7b9a41de4e19e649ada70935bb",
+    "Service.wifi": "d7c32ac7f7df8c3300489b075de34a751a18c04f8c117af04d14a83f5876f83e",
+    "Service.wifi_best": "8ae52dedd36937b746237b78615fedf04592d8543951573c3c6dc9d731476d76",
+    "Service.set_mark": "256df3692b1feca2db01e8162630117de4dca4b6ca8f31d2dbaaa1200355e725",
+    "Service.flow": "be71c9043c7bead6a7f33250492ab6ed8ac65c13f50fcbe030a58b24abb25d43",
+    "Service.remove_product": "9d09ac2ba6b442c6344f72edd51afce8540e246deaf25731445aa585490ea74b",
+    "Service.render": "cb249f00f9017ac590c5211a41cdaa3966bba050ab0fd8ca4974b60a08248b43",
+    "Service.surface_placements": "1d19952608f076124654b9f42bfdd2105369c3d06048cf69d37e98dda43d392d",
+    "Service._scene_inputs": "742d3875dd4ab7a80718879b08c696bb02776220ea5d4e35fbdc889972ca488c",
+    "Service._rebuild": "7add9ed1f9ffd3cf3c4c73411d86155872d0e0b213600955199a5c7af1c94c88",
+    "Service.check_fit": "4f6f05cb93ae83bca415ef9f7afbe6a0d677bfd7bff0bbf22eb66d52ece7305f",
+    "Service.recommend": "d69d8021903f3e0077d7a5f0a72e7d0457100b6440017eb9ff3c0b67d5e72557",
+    "Service.find": "2b7b17231cf66fedf48aca516f9d5e97100db4d9c1126c92eefd4efd72844cc5",
+    "Service.install_check": "7f6041a5a920141fbf3a6b207f11d9ad604e1baf11c74a0a8b8b80cc75d54d7f",
+    "Service.results": "e12b29d5e4796a1a1a4abc1cae1ca4f8a5c8e2fb9dd385aac5a07d96feb7ec8c"
+  },
+  "service_laundry_entire_file_unchanged": true,
+  "unchanged_runtime_files": [
+    {
+      "path": "apps/web/js/laundrypanel.js",
+      "sha256": "17dd3a8910f9c6f629cdb82a581aa426636f76f6169d862272df1edbb0e12075"
+    },
+    {
+      "path": "apps/web/js/viewer.js",
+      "sha256": "9084bdef537f976f57f9f28727dfaf0664335b070ec26a2c7efe38bedf24d955"
+    },
+    {
+      "path": "apps/web/js/guide.js",
+      "sha256": "2ccac3f35a34bf1591117f375563a412d1fb80ad011bf28b983820a3a3e37849"
+    },
+    {
+      "path": "apps/web/js/rigs/laundry.js",
+      "sha256": "141ec5603785c804c684d70c12325ab1ebd0ba0b0b4a249bfb11600894329849"
+    },
+    {
+      "path": "apps/web/js/rigs/parts.js",
+      "sha256": "61d19b5130d3a78c1e315b85723a3c11047462b0b3eaab324c7fa8d76d00395c"
+    },
+    {
+      "path": "apps/web/js/rigs/laundry-r6-models.js",
+      "sha256": "0ba39dc8cad007af3e88222a8c8f8412e5a4cac7792348983231f409187ba6d6"
+    }
+  ],
+  "unchanged_remodel_sections": [
+    {
+      "section": "door_persistence",
+      "sha256": "717b03fb7dbf7fb9bedf8b4c355442ca4774eae70a4a2ec99738db5a9a498717",
+      "unchanged": true
+    },
+    {
+      "section": "dims_render",
+      "sha256": "dd2a660dce271d72c207f347e34c708b8cdeed2239e58a07dc325a116323a7e3",
+      "unchanged": true
+    },
+    {
+      "section": "viewer_motion_and_restore",
+      "sha256": "b8ddcd24ead4c957a6f804cf1b20c015bf2c5a9ce9e7e93ee765fe1027ae2345",
+      "unchanged": true
+    }
+  ],
+  "all_remodel_changes_in_pricing_only": true,
+  "remodel_pricing_diff_ranges": [
+    {
+      "scope": "pricing_exports",
+      "old_lines": [
+        2,
+        1
+      ],
+      "new_lines": [
+        2,
+        9
+      ],
+      "operation": "insert"
+    },
+    {
+      "scope": "benefit_sku_filter",
+      "old_lines": [
+        3059,
+        3059
+      ],
+      "new_lines": [
+        3067,
+        3067
+      ],
+      "operation": "replace"
+    },
+    {
+      "scope": "order_price",
+      "old_lines": [
+        3120,
+        3122
+      ],
+      "new_lines": [
+        3128,
+        3129
+      ],
+      "operation": "replace"
+    },
+    {
+      "scope": "order_rows_and_total",
+      "old_lines": [
+        3134,
+        3134
+      ],
+      "new_lines": [
+        3141,
+        3141
+      ],
+      "operation": "replace"
+    },
+    {
+      "scope": "order_rows_and_total",
+      "old_lines": [
+        3136,
+        3137
+      ],
+      "new_lines": [
+        3143,
+        3146
+      ],
+      "operation": "replace"
+    },
+    {
+      "scope": "footer_price",
+      "old_lines": [
+        3316,
+        3317
+      ],
+      "new_lines": [
+        3325,
+        3325
+      ],
+      "operation": "replace"
+    },
+    {
+      "scope": "footer_price",
+      "old_lines": [
+        3319,
+        3319
+      ],
+      "new_lines": [
+        3327,
+        3327
+      ],
+      "operation": "replace"
+    }
+  ],
+  "unchanged_other_pricing_modules": [
+    {
+      "path": "services/recommender/recommender/kitchen_cases.py",
+      "sha256": "f374b15daf341ecc97b9542d405cfc7176541739a5ba207645a4c326cf80e7cb",
+      "in_payload_changes": false
+    },
+    {
+      "path": "services/core/core/service_kitchen.py",
+      "sha256": "7bd34d59e707f5d8650138412aeaba0ce91aafe66b10614fd6a4b5f111f29208",
+      "in_payload_changes": false
+    },
+    {
+      "path": "apps/web/js/benefit.js",
+      "sha256": "47fb3399c0e124039038a44b62f8ae011c681ae629b166b4b8700814ae6ac2f7",
+      "in_payload_changes": false
+    },
+    {
+      "path": "apps/web/js/kitchen.js",
+      "sha256": "4edfce1a7861b4e7dba67a82695e253868d1bc6fcf2a3c95a649e099be770aab",
+      "in_payload_changes": false
+    }
+  ],
+  "prior_evidence": [
+    {
+      "path": "docs/laundry/rear-r7/host/v218-motion-checkpoint.json",
+      "sha256": "a4d4912871b4ce3190a9ec11237aac643ed383892f4c06eb63d2f3d3103f3340",
+      "evidence_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+      "stage": "motion-all56-save-reload-complete",
+      "stage_passed": true,
+      "overall_passed": false,
+      "motion_complete": true,
+      "official_stack_cases": 4,
+      "negative_cases": 5,
+      "reuse_scope": "Prior motion provenance follows v218-evidence-reuse.json; v218 cold/status/height/stack stage evidence only, never reuse failed price totals"
+    },
+    {
+      "path": "docs/laundry/rear-r7/host/v218-field-stack-checkpoint.json",
+      "sha256": "5246deeca33ccdcd1190ca10be5f4947817d0e1625d7410b0b15f274bc2e906b",
+      "evidence_manifest_sha256": "7740b8d03b8442976407ecb85b152bcda5e9159c5ad79927f803e982264e4027",
+      "stage": "cases-negative-reversed_dryer_below_washer_blocked",
+      "stage_passed": true,
+      "overall_passed": false,
+      "motion_complete": true,
+      "official_stack_cases": 4,
+      "negative_cases": 5,
+      "reuse_scope": "Prior motion provenance follows v218-evidence-reuse.json; v218 cold/status/height/stack stage evidence only, never reuse failed price totals"
+    }
+  ],
+  "reuse_original_v217_motion_proof": "docs/laundry/rear-r7/host/v218-evidence-reuse.json",
+  "new_actual_checks_required": [
+    "cold58 restoration",
+    "two catalog-price totals equal",
+    "benefits default and explicit SKU exclusion",
+    "RG information-only row no price/CTA",
+    "fridge DW and furniture/kitchen preservation"
+  ],
+  "new_owned_new_purchase_semantics_added": false,
+  "physical_installation_approved": false,
+  "new_manifest_sha256": "cc4a26f672da3904fa8e736f70405a925c28abde25892bce6b48a297747d9865"
+}

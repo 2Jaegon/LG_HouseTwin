@@ -1,0 +1,17 @@
+{
+  "host_manifest_sha256": "cc4a26f672da3904fa8e736f70405a925c28abde25892bce6b48a297747d9865",
+  "test_input_synthetic": true,
+  "placements": 58,
+  "expected_eligible_catalog_total_krw": 139076000,
+  "floating_summary_total_krw": 139076000,
+  "order_sheet_total_krw": 139076000,
+  "expected_purchase_excluded_count": 1,
+  "floating_excluded_count_label": "LG 가전 58개\n139,076,000원\n구매 제외 1개는 합계에 넣지 않았어요",
+  "order_sheet_excluded_count_label": "구매 제외 1개는 금액 합산에서 제외했어요.",
+  "RG20GN_catalog_price_krw": 1790000,
+  "RG20GN_purchase_eligible": false,
+  "RG20GN_unit_link_and_price_excluded": true,
+  "KX25GA20ENR_set_purchase_CTA_absent": true,
+  "actual_purchase_performed": false,
+  "passed": true
+}

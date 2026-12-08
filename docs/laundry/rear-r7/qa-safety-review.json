@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "public_text_files_checked": 526,
+  "original_and_synthetic_capabilities_absent": true,
+  "private_recovery_payloads_absent": true,
+  "customer_project_images_or_database_included": false,
+  "explicit_synthetic_editor_screenshots": 12,
+  "evidence": "docs/laundry/rear-r7/editor/final-audit.json"
+}

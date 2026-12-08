@@ -1,0 +1,12 @@
+R7 resumed exact-source/56-asset-verified motion checkpoint
+R7 cold page opening
+R7 all56 controllers ready
+SET_DOOR_UI FG24EN DoorHinge 40
+SET_DOOR_UI RG20GN DoorHinge 80
+DOOR_API PUT /api/projects/p_003/placements/pl_097/laundry-doors {"state":{"DoorHinge":80}}
+R7 official stack verified FG24EN RG20GN WMKITE1
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(/아래에 둘 세탁기|아래.*세탁기/.test(dryerPanel))
+
+    at run (C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-laundry-upload-r5-20261207\tools\laundry\browser_acceptance_r7.cjs:379:77)

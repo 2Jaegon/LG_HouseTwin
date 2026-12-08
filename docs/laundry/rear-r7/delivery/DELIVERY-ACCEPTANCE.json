@@ -1,0 +1,58 @@
+{
+  "actual_editor_origin": "http://localhost:8010",
+  "verified_model_skus": 56,
+  "host_baseline_commit": "cc272656",
+  "existing_projects_preserved": true,
+  "other_appliances_preserved": true,
+  "qa_private_data_reviewed": true,
+  "field_installation_approved": false,
+  "production_deployed": false,
+  "merge_performed_by_this_task": false,
+  "purchase_performed": false,
+  "revision": "r7",
+  "reports": {
+    "model": {
+      "file": "docs/laundry/rear-r7/model-verification.json",
+      "sha256": "08802501fd8289f1923e0ba36a9c80a11e290bf567ae8037f8bc3f8becc3278d"
+    },
+    "rear_render": {
+      "file": "docs/laundry/rear-r7/render-verification.json",
+      "sha256": "ed6f99f44307bfcd99cf042fb936f881f4752839fd54c1f38c7ff0e738877ea2"
+    },
+    "actual_editor": {
+      "file": "docs/laundry/rear-r7/editor/results.json",
+      "sha256": "9733b14ae0af182a34cdaefcf8fb81b44670d0fea4f4a2d588798802c4a54868"
+    },
+    "host_application": {
+      "file": "docs/laundry/rear-r7/host/actual-application-verification.json",
+      "sha256": "52775627a782f02fde21bb596f01c7d7d2a54e4aec3fb21e3b0640f712d79d53"
+    },
+    "preservation": {
+      "file": "docs/laundry/rear-r7/host/actual-preservation-verification.json",
+      "sha256": "dc0cd17bf2edde7040840d1eea17366b55846998790de1a51d8b629983564e17"
+    },
+    "host_assets": {
+      "file": "integration/laundry/host-r7/asset-conversion.json",
+      "sha256": "ccecbae4b8f750f51f77db7ae2cab3cb735bfe45fe9cf454135ed2fe78632d99"
+    },
+    "code": {
+      "file": "docs/laundry/rear-r7/host/code-verification.json",
+      "sha256": "a450cbf4010b6a7186224c2421a506eeb90ac817c8db80397fce1174b8df7123"
+    }
+  },
+  "scope": "Executed local editor, files and code only; rear dimensions/materials and field conditions remain pending",
+  "editor_artifacts": [
+    "docs/laundry/rear-r7/editor/information-only-RG20GN-summary-total.png",
+    "docs/laundry/rear-r7/editor/information-only-RG20GN-no-unit-purchase.png",
+    "docs/laundry/rear-r7/editor/G646MEE021-final-current-existing-appliance.png",
+    "docs/laundry/rear-r7/editor/DUE6BGE-final-current-existing-appliance.png",
+    "docs/laundry/rear-r7/editor/FX25GAR-RD20ENER-official-stack.png",
+    "docs/laundry/rear-r7/editor/FX25EAR-RD20ENER-official-stack.png",
+    "docs/laundry/rear-r7/editor/FX23GNGR-RD20ENER-official-stack.png",
+    "docs/laundry/rear-r7/editor/FG24EN-RG20GN-official-stack.png",
+    "docs/laundry/rear-r7/editor/FG24EN-current-editor-open.png",
+    "docs/laundry/rear-r7/editor/F17NTPR-current-editor-open.png",
+    "docs/laundry/rear-r7/editor/RD20ENER-current-editor-open.png",
+    "docs/laundry/rear-r7/editor/RH10VTA-current-editor-open.png"
+  ]
+}

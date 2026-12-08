@@ -1,0 +1,42 @@
+{
+  "synthetic_only": true,
+  "sku": "WL2521EGNR",
+  "placement_id": "pl_056",
+  "after_full_python_regression_completed": true,
+  "requests": [
+    {
+      "method": "GET",
+      "seconds": 2.087,
+      "status": 200,
+      "state": {
+        "DoorHingeWasher": 58.0,
+        "DoorHingeDryer": 120
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "method": "PUT",
+      "seconds": 2.111,
+      "status": 200,
+      "state": {
+        "DoorHingeWasher": 0.0,
+        "DoorHingeDryer": 0.0
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    },
+    {
+      "method": "GET",
+      "seconds": 2.071,
+      "status": 200,
+      "state": {
+        "DoorHingeWasher": 0,
+        "DoorHingeDryer": 0
+      },
+      "preview_only": true,
+      "physical_collision_eligible": false
+    }
+  ],
+  "physical_installation_approved": false
+}
