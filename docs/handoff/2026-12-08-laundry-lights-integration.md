@@ -27,3 +27,13 @@ PR #72. ECC `tdd-workflow`, `verification-loop`, `git-workflow` 적용. 원본 �
 ## 확인이 필요한 조건
 
 실측 바닥/천장과 구조 지지·전원·급배수·환기·전용 키트의 실제 체결 높이/단차·문/필터/정비 공간은 현장 확인이 필요하다. 적층 화면의15mm 간격은 추정값이며 설치 검증으로 승격하지 않는다. 조명은 사진 기반 계획 모델이므로 실제 제조사 설치 기준이 제공되지 않은 상태를 계속 표시한다. 원래 자료와 이전 교체 모델은 해시/아카이브로 보존한다.
+
+## 최종 전수 검사와 자원 오류 재개
+
+최신 jaegon `3c908874`(#71/#73/#74)를 합친 애플리케이션 코드 `2f5fc4ac`에서 `tests --all -q -n4`로 **5056개**를 실행했다. 중간 C: 여유가 0이 되어 4853 PASS / 기존1 SKIP / 기존3 XFAIL 뒤 199개가 디스크/SQLite 저장 실패의 영향을 받았다. 완료된 임시 워크트리는 커밋·브랜치를 유지하고 미추적 산출물을 따로 보존해 정리했으며 약8GB를 확보했다.
+
+실패·오류199개 ID를 로그에서 추출해 빠짐없이 재개한 결과196 PASS였다. 나머지3개는 모듈 안 앞선 가전 선택·케이스 생성에 의존하는 `test_hauni_kitchen.py`로, 선택 실행의 순서가 달라 선행 상태가 없었다. 해당 파일 전체를 순서대로 실행해10 PASS를 확인했다. 이 재개 동안 애플리케이션/Python 소스는 바꾸지 않았다. 따라서 최종 코드의 서로 다른5052개가 모두 통과했고, 기존 SKIP1/XFAIL3은 그대로다. 한 명령의 완전 GREEN으로 과장하지 않으며, 전수 실행+환경 오류 재개 기록을 함께 남긴다.
+
+최종 웹 전체는 `node --test --test-concurrency=1 tests/web/*.test.mjs` **896 PASS / 0 FAIL**. 최종 실제 Chrome E2E도7개 흐름이 PASS이고 예외0이다. 테스트는 실제 summary 클릭으로 조명 분류를 펼치고 응답/동작을 함께 기다리도록 보강했다. 구문 검사·diff·실제 환경값 유출·25MB 자산 한도 검사를 통과했다. ruff/pyright 실행 파일은 설치되어 있지 않아 실행하지 않았다.
+
+로컬 검증 로그(커밋하지 않음): `../laundry-lights-final-python.log`, `../laundry-lights-disk-retry.log`, `../laundry-lights-disk-retry-nodes.json`, `../laundry-lights-kitchen-sequence-retry.log`, `../laundry-lights-final-web.log`, `../laundry-lights-final-e2e.log`. 원본8010 사용자 탭을 새로고침하거나 원본 집/초안을 수정하지 않았다.

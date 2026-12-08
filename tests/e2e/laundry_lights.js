@@ -9,6 +9,7 @@ const token=new URLSearchParams(url.hash.split('?')[1]||'').get('t');
 const safe=e=>String(e).replaceAll(token||'\0','[redacted]');
 (async()=>{
   const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||'chrome'});
+  let activePage;
   try{
     const context=await browser.newContext({viewport:{width:1440,height:1000},serviceWorkers:'block'});
     await context.addInitScript(()=>localStorage.setItem('lgb.tour.v1','1'));
@@ -17,7 +18,7 @@ const safe=e=>String(e).replaceAll(token||'\0','[redacted]');
       if((['localhost','127.0.0.1'].includes(u.hostname)&&u.port==='8010')||(pid&&pid!=='p_001')||(!['GET','HEAD','OPTIONS'].includes(r.method())&&u.origin!==url.origin))return route.abort('blockedbyclient');
       return route.continue();
     });
-    const page=await context.newPage();
+    const page=activePage=await context.newPage();
     const errors=[];page.on('pageerror',e=>errors.push(safe(e.message)));
     const get=async()=>{const r=await context.request.get(`${url.origin}/api/projects/p_001`,{headers:{'X-Share-Token':token}});assert(r.ok());return r.json();};
     const fixtureRequest=async(suffix,method,data)=>{const r=await context.request.fetch(`${url.origin}/api/projects/p_001${suffix}`,{method,data,headers:{'X-Share-Token':token}});assert(r.ok(),`${method} ${suffix}`);return r.json();};
@@ -25,7 +26,7 @@ const safe=e=>String(e).replaceAll(token||'\0','[redacted]');
     for(const light of (await get()).scene_state.ceiling_lights||[])await fixtureRequest(`/ceiling-lights/${encodeURIComponent(light.light_id)}`,'DELETE');
     await fixtureRequest('/ceiling','PUT',{base_mm:null});
     await fixtureRequest(`/placements/${fixture.ids.table}`,'PATCH',{center_xz:[5,4],yaw_rad:Math.PI/2,snap:false,slot:false,check:'off'});
-    const response=async(action,suffix,method='POST')=>{const pending=page.waitForResponse(r=>r.url().split('?')[0].endsWith(suffix)&&r.request().method()===method);await action();const r=await pending;assert(r.ok(),`${method} ${suffix}: ${await r.text()}`);return r.json();};
+    const response=async(action,suffix,method='POST')=>{const [r]=await Promise.all([page.waitForResponse(r=>r.url().split('?')[0].endsWith(suffix)&&r.request().method()===method,{timeout:60000}),action()]);assert(r.ok(),`${method} ${suffix}: ${await r.text()}`);return r.json();};
     const field=async(key,value)=>{const el=page.locator(`[data-light-field="${key}"]`);await el.fill(String(value));await el.dispatchEvent('change');};
     const clickFloor=async(xz)=>{const p=await page.evaluate(xz=>window.__lgbToScreen(xz),xz);assert(p&&p.every(Number.isFinite));await page.mouse.click(p[0],p[1]);};
     await page.goto(url.href,{waitUntil:'domcontentloaded'});
@@ -67,7 +68,8 @@ const safe=e=>String(e).replaceAll(token||'\0','[redacted]');
     await fixtureRequest(`/placements/${fixture.ids.table}`,'PATCH',{center_xz:tableBefore.center_xz,yaw_rad:tableBefore.yaw_rad,snap:false,slot:false,check:'off'});
     console.log('PASS 검사 끔 요청도 가구 전체 외곽을 집 바닥 안으로 제한');
     await page.locator('#libTabs [data-tab="decor"]').click();
-    await page.locator('[data-light-model="floor1"]').evaluate(el=>{el.closest('details').open=true;});
+    const floorSection=page.locator('#lightingLib details').filter({has:page.locator('[data-light-model="floor1"]')});
+    if(!await page.locator('[data-light-model="floor1"]').isVisible())await floorSection.locator('summary').click();
     await page.locator('[data-light-model="floor1"]').click();
     const floor=await response(()=>clickFloor([4,3]),'/ceiling-lights');
     assert(floor.check.can_place&&!floor.applied);assert.equal(((await get()).scene_state.ceiling_lights||[]).length,0);
@@ -110,5 +112,12 @@ const safe=e=>String(e).replaceAll(token||'\0','[redacted]');
     assert.deepEqual(errors,[]);
     await page.screenshot({path:path.resolve(__dirname,'../../../laundry-lights-browser-final.png')});
     console.log('PASS 새로고침 저장 복원·브라우저 예외 없음');
+  }catch(error){
+    if(activePage){
+      const diagnostic=await activePage.evaluate(()=>{const el=document.querySelector('[data-light-model="floor1"]'),parents=[];for(let n=el;n;n=n.parentElement)parents.push({tag:n.tagName,id:n.id,className:n.className,open:n.open,hidden:n.hidden,display:getComputedStyle(n).display});return {parents,tab:document.querySelector('.lib')?.dataset.tab};}).catch(()=>null);
+      fs.writeFileSync(path.resolve(__dirname,'../../../laundry-lights-browser-failure.json'),JSON.stringify(diagnostic,null,2));
+      await activePage.screenshot({path:path.resolve(__dirname,'../../../laundry-lights-browser-failure.png')}).catch(()=>{});
+    }
+    throw error;
   }finally{await browser.close();}
 })().catch(e=>{console.error(safe(e.message));process.exitCode=1;});
