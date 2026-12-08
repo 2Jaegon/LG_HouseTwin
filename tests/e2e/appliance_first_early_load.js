@@ -24,6 +24,7 @@ const waiting = new Promise(resolve => { signal = resolve; });
 let stage = 'Chrome 시작', browser;
 const deadline = setTimeout(() => {
   console.error('TIMEOUT: '+stage);
+  process.exitCode = 2;
   browser?.close().catch(()=>{});
   setTimeout(()=>process.exit(2),1000).unref();
 },59000);
