@@ -195,7 +195,7 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
             product=service.catalog.get(module["sku"]);need=door_front_requirement(product,service.cab_rules.get(module["sku"]))
             if need["confirmed"]:
                 front_min=max(front_min,need["mm"]+600);front_preferred=max(front_preferred,need["mm"]+900)
-        templates.append({"module":module,"cfg":cfg,"r":pos+module["w"]/2,"f":-cfg["outer_mm"]["d"]/2,"turn":0})
+        templates.append({"module":{**module,**cfg["outer_mm"]},"cfg":cfg,"r":pos+module["w"]/2,"f":-cfg["outer_mm"]["d"]/2,"turn":0})
         pos+=module["w"]
     max_body=max(t["cfg"]["outer_mm"]["d"] for t in templates)
     rear=max(t["cfg"]["rear_finish"]["additional_rear_mm"] for t in templates)
@@ -207,6 +207,10 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
         if back<end-.001:
             cfg["worktop_extension_parts"]=[{"name":"seating_overhang" if seating else "island_depth_extension",
                 "box":[-o["w"]/2,o["h"]-cfg["parts"].get("counter",30),back,o["w"]/2,o["h"],end]}]
+        if spec.get("peninsula"):
+            # 손잡이 외곽으로 비워 둔 10mm를 실제 상판 부재로 이어 벽면 작업대와 연결한다.
+            cfg.setdefault("worktop_extension_parts",[]).append({"name":"peninsula_counter_join",
+                "box":[-o["w"]/2,o["h"]-cfg["parts"].get("counter",30),o["d"]/2,o["w"]/2,o["h"],o["d"]/2+10]})
     if shape in ("waterfall","dining_recess"):
         for t,side in ((templates[0],-1),(templates[-1],1)):
             cfg=t["cfg"];o=cfg["outer_mm"];x=side*o["w"]/2
@@ -217,7 +221,7 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
         for module_width in split_width(program["return_mm"]):
             module={"role":"return_storage","w":module_width,"preset":"base_drawer3","h":910,"d":600}
             cfg=config(module);o=cfg["outer_mm"];extra=cfg["rear_finish"]["additional_rear_mm"]
-            templates.append({"module":module,"cfg":cfg,"r":width/2-extra-o["d"]/2,
+            templates.append({"module":{**module,**o},"cfg":cfg,"r":width/2-extra-o["d"]/2,
                               "f":-depth-pos-module_width/2,"turn":math.pi/2})
             pos+=module_width
     local_rects=[]

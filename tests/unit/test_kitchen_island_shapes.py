@@ -204,7 +204,7 @@ def test_peninsula_actual_top_connects_to_the_wall_kitchen_without_changing_body
     def top_polygons(ids):
         return [rect((b["center"][0],b["center"][2]),b["yaw"],b["size"][0],b["size"][2]) for b in boxes
                 if b.get("extras",{}).get("placement_id") in ids and
-                   (b.get("extras",{}).get("cabinet_role")=="top" or b.get("part")=="worktop")]
+                   (b.get("extras",{}).get("cabinet_role")=="top" or b.get("extras",{}).get("worktop_extension"))]
     wall=top_polygons({"wall_existing"});pen=top_polygons(set(result["placement_ids"]))
     assert wall and pen
     distance=min(_seg_dist(p,b[i],b[(i+1)%len(b)]) for a in pen for b in wall for p in a for i in range(len(b)))
