@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_white_vertical",
+  "title": "화이트 · 세로 타일 작업벽",
+  "analyzed_by": {
+    "source": "사용자 제공 사진 직접 관찰",
+    "photo_checked": true,
+    "prompt_version": "manual-2026-12-08",
+    "model": null,
+    "image": "/img/kitchen-references/ref_white_vertical.png",
+    "source_filename": "codex-clipboard-26eb6b61-674a-4f1a-856a-8bb3052a3f0e.png",
+    "sha256": "01c8ab68836a34f858b065a7d45ee6d49198ab65a93cb731d391ce8838961a1a",
+    "evidence": [
+      "천장에 이어지는 닫힌 화이트 상부장",
+      "상부장 아래 세로 줄눈 타일",
+      "손잡이가 돌출되지 않은 평판 하부장",
+      "앞쪽 작업대와 코너가 보이나 사진 밖 연결 구조는 미확인"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "u",
+    "alternatives": [
+      "peninsula",
+      "l"
+    ],
+    "confidence": 0.65
+  },
+  "wallFill": {
+    "to_ceiling": true,
+    "continuous_front": true,
+    "appliances_integrated": null
+  },
+  "tallUnitPreferences": {
+    "block": null,
+    "contents": [
+      "storage"
+    ],
+    "position": "unknown"
+  },
+  "cabinetRules": {
+    "upper": "to_ceiling",
+    "lower": "doors",
+    "door_style": "flat",
+    "handle": "handleless"
+  },
+  "appliancePreferences": [],
+  "functionalZonePreferences": {
+    "sink_at_window": null,
+    "cooktop_own_wall": true,
+    "island_role": "none"
+  },
+  "counter": {
+    "continuous": true,
+    "corner_joined": true
+  },
+  "materialPreferences": {
+    "upper": "#efeee8",
+    "lower": "#efeee8",
+    "tall": "#efeee8",
+    "counter": "#e5e2d9",
+    "backsplash": "#e4e2da",
+    "floor": "#d9d7d0",
+    "upper_kind": "matte",
+    "lower_kind": "matte",
+    "tall_kind": "matte",
+    "counter_kind": "unknown"
+  },
+  "colorPalette": [
+    "#efeee8",
+    "#e5e2d9",
+    "#d9d7d0"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "indirect_light": null,
+    "notes": [
+      "사진 색은 조명에 따라 달라지는 근사 관찰값",
+      "기존 선택 가전과 실제 설치 판정이 사진 선호보다 우선"
+    ]
+  },
+  "detailPreferences": {
+    "upper_niche": false,
+    "appliance_niche": false,
+    "backsplash_pattern": "vertical",
+    "floor_kind": "tile"
+  },
+  "adaptationRules": [
+    "선택한 가전 모델과 수량을 유지하고 사진 속 가전을 추가하지 않음",
+    "벽·창·문·영역과 설치 조건에 따라 가능한 구조로 조정",
+    "니치와 마감은 실제 생성된 부재만 적용으로 보고"
+  ],
+  "confidence": 0.75,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "ceiling_height",
+    "hood_installation",
+    "ceiling_structure",
+    "material_specifications"
+  ]
+}
