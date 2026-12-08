@@ -1,0 +1,184 @@
+"""도면 벽 확인 API: 3D를 보기 전에 잘못 읽은 벽을 지우고 빠진 벽을 그려 room.json에 저장한다."""
+import io
+import sys
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from PIL import Image, ImageDraw
+
+from api import main
+from core.service import Service
+
+sys.path.insert(0, str(Path(__file__).parent))
+from test_api_flow import PNG_1PX, SAMPLE, _reader, _whole_plan  # noqa: E402
+
+
+@pytest.fixture()
+def client(tmp_path, monkeypatch):
+    monkeypatch.setenv("USE_BLENDER", "0")
+    svc = Service(storage=tmp_path)
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    from api import gate
+    gate.reset_plan_limits()
+    yield TestClient(main.app)
+    main.app.dependency_overrides.clear()
+
+
+def _plan_home(client, data=PNG_1PX):
+    """도면만 올린 집: 두 방 (바깥벽 4 + 칸막이)"""
+    _reader(client, _whole_plan())
+    r = client.post("/api/projects/from-plan", files={"file": ("도면.png", data, "image/png")})
+    assert r.status_code == 201, r.text
+    return r.json()
+
+
+def _drawing() -> bytes:
+    """위 도면 집(바깥 면 3.9 × 9.43 m)을 90 px/m로 그린 그림. 집 왼쪽 위 바깥 면이 (100, 100)"""
+    im = Image.new("RGB", (600, 1100), "white")
+    ImageDraw.Draw(im).rectangle((100, 100, 451, 949), outline="black", width=18)
+    out = io.BytesIO()
+    im.save(out, "PNG")
+    return out.getvalue()
+
+
+def _room(client, pid):
+    return client.get(f"/api/projects/{pid}/room").json()
+
+
+def _check(client, pid):
+    r = client.get(f"/api/projects/{pid}/walls/check")
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def _save(client, pid, remove=(), add=(), **kw):
+    return client.put(f"/api/projects/{pid}/walls", json={"remove": list(remove), "add": [{"start": a, "end": b} for a, b in add]}, **kw)
+
+
+def _inner(room):
+    """칸막이 벽: 두 방 사이, 집 테두리가 아닌 곧은 벽"""
+    for i in (0, 1):
+        vs = [q[i] for w in room["walls"] for q in (w["start"], w["end"])]
+        for w in room["walls"]:
+            if abs(w["start"][i] - w["end"][i]) < 0.01 and min(vs) + 0.5 < w["start"][i] < max(vs) - 0.5:
+                return w
+    raise AssertionError("칸막이가 없다")
+
+
+def test_plan_home_offers_the_walls_on_top_of_the_drawing(client):
+    pid = _plan_home(client, _drawing())["project_id"]
+    got = _check(client, pid)
+    room = _room(client, pid)
+    assert got["needed"] is True and got["turn_deg"] == 0
+    assert [w["id"] for w in got["walls"]] == [w["wall_id"] for w in room["walls"]]
+    assert got["walls"][0].keys() >= {"start", "end", "thickness_m", "height_m"}
+    # 도면 그림을 집 좌표에 겹쳐 놓는 행렬: 그림 속 집 테두리 왼쪽 위가 집 왼쪽 위 바깥 면에 온다
+    img = got["image"]
+    a, b, c, d, e, f = img["matrix"]
+    assert (img["w"], img["h"]) == (600, 1100)
+    x0 = min(q[0] for w in room["walls"] for q in (w["start"], w["end"]))
+    y0 = min(q[1] for w in room["walls"] for q in (w["start"], w["end"]))
+    assert a * 100 + c * 100 + e == pytest.approx(x0 - 0.1, abs=0.05)
+    assert b * 100 + d * 100 + f == pytest.approx(y0 - 0.1, abs=0.05)
+    assert b == pytest.approx(0) and c == pytest.approx(0)
+
+
+def test_scan_only_home_skips_the_check(client):
+    with open(SAMPLE, "rb") as f:
+        pid = client.post("/api/projects", files={"file": ("room.usdz", f)}).json()["project_id"]
+    got = _check(client, pid)
+    assert got["needed"] is False and got["walls"] == []
+    assert _save(client, pid, remove=["w1"]).status_code == 422  # 스캔이 잰 벽은 여기서 지우지 않는다
+
+
+def test_saving_removes_and_adds_walls_in_room_json_and_rebuilds_3d(client):
+    pid = _plan_home(client)["project_id"]
+    before = _room(client, pid)
+    gone = _inner(before)
+    version = client.get(f"/api/projects/{pid}/version").json()["version"]
+    built = client.get(f"/api/projects/{pid}/files/scene.glb").content
+    r = _save(client, pid, remove=[gone["wall_id"]], add=[([1.0, 0.0], [1.0, 2.0])])
+    assert r.status_code == 200, r.text
+    out = r.json()
+    assert out["removed"] == [gone["wall_id"]] and len(out["added"]) == 1 and out["version"] > version
+    assert "share_token" not in out
+    after = _room(client, pid)
+    ids = {w["wall_id"] for w in after["walls"]}
+    assert gone["wall_id"] not in ids and out["added"][0] in ids
+    assert not any(o["wall_id"] == gone["wall_id"] for o in after["openings"])
+    assert client.get(f"/api/projects/{pid}/files/scene.glb").content != built
+
+
+def test_nothing_changed_saves_nothing(client):
+    pid = _plan_home(client)["project_id"]
+    version = client.get(f"/api/projects/{pid}/version").json()["version"]
+    r = _save(client, pid)
+    assert r.status_code == 200 and r.json()["version"] == version
+
+
+def test_removed_wall_is_forgotten_everywhere(client):
+    pid = _plan_home(client)["project_id"]
+    gone = _inner(_room(client, pid))["wall_id"]
+    svc = main.app.dependency_overrides[main.get_service]()
+    p = svc.get_project(pid)
+    p["scene_state"].update(hidden_walls=[gone], wall_colors={gone: "#FFFFFF", "w1": "#000000"}, wall_materials={gone: "glass"})
+    svc._save_project(p)
+    assert _save(client, pid, remove=[gone]).status_code == 200
+    st = client.get(f"/api/projects/{pid}").json()["scene_state"]
+    assert st["hidden_walls"] == [] and st["wall_colors"] == {"w1": "#000000"} and st["wall_materials"] == {}
+
+
+@pytest.mark.parametrize("body", [
+    {"remove": ["w999"], "add": []},
+    {"remove": [], "add": [{"start": [0, 0], "end": [0.05, 0]}]},   # 너무 짧다
+    {"remove": [], "add": [{"start": [0, 0], "end": [500, 0]}]},     # 집 밖
+    {"remove": [], "add": [{"start": [0, 0]}]},
+    {"remove": [], "add": [], "extra": 1},
+])
+def test_bad_edits_are_refused(client, body):
+    pid = _plan_home(client)["project_id"]
+    before = _room(client, pid)
+    r = client.put(f"/api/projects/{pid}/walls", json=body)
+    assert r.status_code in (404, 422), r.text
+    assert _room(client, pid) == before
+
+
+def test_a_house_cannot_lose_all_its_walls(client):
+    pid = _plan_home(client)["project_id"]
+    ids = [w["wall_id"] for w in _room(client, pid)["walls"]]
+    assert _save(client, pid, remove=ids[2:]).status_code == 422
+
+
+def test_only_the_link_holder_can_save(client, monkeypatch):
+    monkeypatch.setenv("SHARE_GATE", "1")
+    home = _plan_home(client)
+    pid = home["project_id"]
+    gone = _inner(_room(client, pid))["wall_id"]
+    assert _save(client, pid, remove=[gone]).status_code == 403
+    assert _save(client, pid, remove=[gone], headers={"x-share-token": home["share_token"]}).status_code == 200
+
+
+def test_edits_survive_fitting_the_drawing_to_the_scan_again(client):
+    with open(SAMPLE, "rb") as f:
+        pid = client.post("/api/projects", files={"file": ("room.usdz", f)}).json()["project_id"]
+    _reader(client, _whole_plan())
+    fp = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]
+    assert fp["applied"]["by"] == "plan"
+    assert _check(client, pid)["needed"] is True
+    before = _room(client, pid)
+    gone = _inner(before)
+    x = gone["start"][0]
+    assert abs(gone["end"][0] - x) < 0.01  # 이 도면의 칸막이는 스캔 좌표에서 세로
+    out = _save(client, pid, remove=[gone["wall_id"]], add=[([1.0, 0.0], [1.0, 2.0])]).json()
+    new = next(w for w in _room(client, pid)["walls"] if w["wall_id"] == out["added"][0])
+    assert new["seen_m"] == [0, 0]  # 스캔이 본 적 없는 벽
+    place = {k: fp["place"][k] for k in ("rot_deg", "scale", "tx", "ty")}
+    r = client.put(f"/api/projects/{pid}/floorplan/place", json=place)  # '도면에 맞추기'에서 저장
+    assert r.status_code == 200, r.text
+    walls = _room(client, pid)["walls"]
+    assert not any(abs(w["start"][0] - x) < 0.1 and abs(w["end"][0] - x) < 0.1 for w in walls)
+    assert any(abs(w["start"][0] - 1.0) < 0.1 and abs(w["end"][0] - 1.0) < 0.1 for w in walls)
+    # 도면을 빼면 고친 것도 같이 없어지고 스캔 그대로
+    client.delete(f"/api/projects/{pid}/floorplan")
+    assert _check(client, pid)["needed"] is False

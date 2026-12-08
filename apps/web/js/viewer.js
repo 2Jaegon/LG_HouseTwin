@@ -24,6 +24,7 @@ import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 import { toast } from "./core.js";
+import { announceScene } from "./sceneready.js";
 import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.js";
 import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
@@ -36,6 +37,11 @@ import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
 import { sunLevels } from "./sunlight.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
+
+// 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
+let assetsLoading = false;
+THREE.DefaultLoadingManager.onStart = () => { assetsLoading = true; };
+THREE.DefaultLoadingManager.onLoad = () => { assetsLoading = false; };
 
 const VERDICT_HEX = { fit: 0x1e7a4f, conditional: 0x1e7a4f, no_fit: 0xb3261e, unknown: 0x5b6370 };
 // 고른 것도 판정 색 그대로 (빨강 = 안 들어감으로 읽히므로 선택·필요 공간에 LG 레드를 쓰지 않는다)
@@ -890,9 +896,9 @@ export function makeViewer(el, handlers = {}) {
   const productTopY = (xz, skipId) => productTops(skipId).reduce((m, t) => (t.top > m && t.has(xz) ? t.top : m), 0);
   const topY = (surface, xz, skipId) => (surface === "router" ? surfaceY(xz) : surface === "product" ? productTopY(xz, skipId) : null);
   // 들고 있는 것(그룹이면 구성원 모두)을 마지막으로 갈 수 있던 자리에서 to까지 옮길 때 실제로 갈 수 있는 자리
-  const blockHeld = (to) => {
+  const blockHeld = (to, want = to) => {
     if (!held || !handlers.block) return to;
-    const at = handlers.block(held, held.valid || held.xz, to, held.yaw);
+    const at = handlers.block(held, held.valid || held.xz, to, held.yaw, want);
     held.valid = [...at];
     return at;
   };
@@ -1475,6 +1481,7 @@ export function makeViewer(el, handlers = {}) {
       const q = held.surface ? planePoint(e, held.plane) : floorPoint(e, 0.01);
       if (q) {
         held.xz = [q[0] + held.grab[0], q[1] + held.grab[1]];
+        const want = held.xz; // 포인터가 정한 자리 (붙기 전). 벽 넘어가기는 이 자리로 잰다
         // 벽·가전 옆에 가까이 가면 착 붙는다 (Alt를 누르고 있으면 붙지 않는다)
         // 벽에 붙으면서 돌아간 방향은 벽에서 떼면 원래대로 돌아온다 (지나가다 붙었다고 방향이 바뀐 채 남지 않게)
         // 그룹은 붙이지 않는다 (구성원 간격·방향 그대로 평행 이동)
@@ -1482,7 +1489,7 @@ export function makeViewer(el, handlers = {}) {
         setCarve(sn?.carve || null);
         if (sn) { held.freeYaw ??= held.yaw; held.xz = sn.xz; held.yaw = sn.yaw; }
         else if (held.freeYaw !== undefined) { held.yaw = held.freeYaw; held.freeYaw = undefined; }
-        held.xz = blockHeld(held.xz); // 다른 가구·벽을 지나가지 않게: 처음 닿는 자리에서 멈추고 맞닿은 면을 따라 미끄러진다
+        held.xz = blockHeld(held.xz, want); // 다른 가구·벽을 지나가지 않게: 처음 닿는 자리에서 멈추고 맞닿은 면을 따라 미끄러진다
         handlers.onHoldMove?.(held, held.xz);
       }
       return;
@@ -1496,7 +1503,7 @@ export function makeViewer(el, handlers = {}) {
       if (dragging.moved) {
         const sn = !dragging.surface && !e.altKey && handlers.snap?.({ kind: "placement", id: dragging.id }, c, undefined);
         const at0 = sn ? sn.xz : c;
-        const at = handlers.block ? handlers.block({ kind: "placement", id: dragging.id, surface: dragging.surface }, dragging.valid || dragging.orig, at0, sn ? sn.yaw : undefined) : at0;
+        const at = handlers.block ? handlers.block({ kind: "placement", id: dragging.id, surface: dragging.surface }, dragging.valid || dragging.orig, at0, sn ? sn.yaw : undefined, c) : at0;
         dragging.valid = at;
         setCarve(sn?.carve || null);
         dragging.yaw = sn ? sn.yaw : undefined;
@@ -1618,7 +1625,8 @@ export function makeViewer(el, handlers = {}) {
         if (!framed) { frame(keepCam); framed = true; }
         applySun();
         if (flagLast[0]) { flagged = null; api.flagWall(...flagLast); }
-      }, undefined, () => toast("3D 파일을 불러오지 못했습니다", true));
+        announceScene(url, true, () => assetsLoading); // 만드는 중 화면이 3D가 다 그려지길 기다린다
+      }, undefined, () => { announceScene(url, false); toast("3D 파일을 불러오지 못했습니다", true); });
     },
     /** 놓은 제품을 다시 그린다. 끌고 있는 중이면 건너뛴다. */
     setPlacements(list, selectedId) {

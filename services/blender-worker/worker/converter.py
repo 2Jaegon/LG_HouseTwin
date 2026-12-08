@@ -23,6 +23,7 @@ from pxr import Gf, Usd, UsdGeom
 
 from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims, Wall
 
+from .ceiling import level_ceiling
 from .orient import clear_side_walls, fix_wall_facing_fixtures, orient_objects, seat_on_wall
 from .tidy import GAP_M, tidy_openings
 
@@ -427,8 +428,9 @@ def convert_stage(stage: Usd.Stage) -> Room:
     aside = {o.object_id: o for o in clear_side_walls(objects, walls)}  # 옆 벽에 묻힌 줄은 빼낸다: 벽 면을 잰 RoomPlan 스캔만 (벽을 가운데 줄로 그린 파일은 그대로)
     objects = [aside[o.object_id] if o.object_id in known else o for o in objects]
     openings += _hole_openings(walls_raw, walls, openings, floor_y)
-    return tidy_openings(square_up(Room(walls=walls, openings=openings, objects=objects, labels=_sections(stage, scale, up),
-                                        floor=floors[0] if floors else None, floors=floors or None)))
+    room = Room(walls=walls, openings=openings, objects=objects, labels=_sections(stage, scale, up),
+                floor=floors[0] if floors else None, floors=floors or None)
+    return tidy_openings(square_up(level_ceiling(room)))  # 천장까지 선 벽은 스캔 최대 높이로 (worker/ceiling.py)
 
 
 # ---------- 비스듬한 스캔 ----------

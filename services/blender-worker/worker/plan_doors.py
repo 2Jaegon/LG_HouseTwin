@@ -26,6 +26,7 @@ ARC_HIT = 0.5                # 호 위에 선이 있는 비율이 호 안팎보�
 RING = (0.7, 1.3)            # 호 안팎은 반지름의 이만큼 자리. 벽처럼 넓게 칠한 곳은 안팎도 칠해져 있어 호가 아니다
 SINGLE_MM, DOUBLE_MM = 1300.0, 2400.0  # 외문·양개문 폭이 이보다 넓으면 문이 아니다 (발코니 큰 창)
 RADII = (0.85, 1.0, 1.15)    # 끊긴 폭은 벽 끝에서 재서 문짝 길이와 몇 px 다르다
+ARC_FULL, ARC_BLANK = 0.75, 0.2  # 문으로 정해진 자리의 방향 읽기: 호 선이 이만큼 이어지고 호 안쪽이 이만큼만 차 있으면 호
 DOOR_MM = (550.0, 1300.0)    # 벽 끝과 앞 벽 사이가 이만큼이면 문 자리일 수 있다
 OVERLAP = 0.5                # 발코니 두 창이 좁은 쪽 폭의 이만큼 넘게 겹쳐야 짝이다
 CLOSET_MM = 1200.0           # 붙박이장 깊이: 문 줄 뒤 나란한 벽까지 이만큼 안
@@ -63,25 +64,46 @@ def _ring(ink: np.ndarray, w: PxWall, hinges, base: float, side: int, k: float) 
     return float(np.concatenate(got).mean())
 
 
-def _best_arc(ink: np.ndarray, w: PxWall, a: float, b: float, mm_per_px: float | None = None):
-    """벽 w의 [a, b] 자리 옆 호 가운데 가장 잘 맞는 것 → (점수, 경첩 "a"·"b"·"both", 열리는 쪽 +1·-1).
-    점수 = 호 위에 선이 있는 비율 - 호 안팎에 있는 비율 (-1~1). 열리는 쪽은 벽 중심선 자리(pos)가 커지는 쪽이 +1"""
+def _arcs(w: PxWall, a: float, b: float, mm_per_px: float | None):
+    """벽 w의 [a, b] 자리에 있을 수 있는 호: (열리는 쪽, 호 중심 줄, 경첩 "a"·"b"·"both", 경첩들)"""
     L = b - a
     if L <= 2:
-        return 0.0, None, 0
+        return
     configs = [("a", ((a, 1, L),)), ("b", ((b, -1, L),)), ("both", ((a, 1, L / 2), (b, -1, L / 2)))]
     if mm_per_px:
         configs = [c for c in configs if L * mm_per_px <= (SINGLE_MM if len(c[1]) == 1 else DOUBLE_MM)]
-    best = (0.0, None, 0)
     for side in (1, -1):
         for base in (w.pos, w.pos + side * w.thick / 2):  # 호 중심을 벽 가운데에 그리기도, 벽 면에 그리기도 한다
             for hinge, hinges in configs:
-                off = max(_ring(ink, w, hinges, base, side, q) for q in RING)
-                for k in RADII:
-                    got = _ring(ink, w, hinges, base, side, k) - off
-                    if got > best[0]:
-                        best = (got, hinge, side)
+                yield side, base, hinge, hinges
+
+
+def _best_arc(ink: np.ndarray, w: PxWall, a: float, b: float, mm_per_px: float | None = None):
+    """벽 w의 [a, b] 자리 옆 호 가운데 가장 잘 맞는 것 → (점수, 경첩 "a"·"b"·"both", 열리는 쪽 +1·-1).
+    점수 = 호 위에 선이 있는 비율 - 호 안팎에 있는 비율 (-1~1). 열리는 쪽은 벽 중심선 자리(pos)가 커지는 쪽이 +1"""
+    best = (0.0, None, 0)
+    for side, base, hinge, hinges in _arcs(w, a, b, mm_per_px):
+        off = max(_ring(ink, w, hinges, base, side, q) for q in RING)
+        for k in RADII:
+            got = _ring(ink, w, hinges, base, side, k) - off
+            if got > best[0]:
+                best = (got, hinge, side)
     return best
+
+
+def _full_arc(ink: np.ndarray, w: PxWall, a: float, b: float, mm_per_px: float | None = None):
+    """호 바깥은 보지 않고 찾는다 → (경첩, 열리는 쪽) 또는 None. 문틀 안쪽에서 시작한 호는 바깥 비교 원에,
+    좁은 칸의 문은 옆 벽에 걸려 점수가 깎인다 (우리 집 주방 옆 발코니 문). 문인지 가리는 데는 쓰지 않는다"""
+    best, how = 0.0, None
+    for side, base, hinge, hinges in _arcs(w, a, b, mm_per_px):
+        inside = _ring(ink, w, hinges, base, side, RING[0])
+        if inside > ARC_BLANK:
+            continue
+        for k in RADII:
+            on = _ring(ink, w, hinges, base, side, k)
+            if on >= ARC_FULL and on - inside > best:
+                best, how = on - inside, (hinge, side)
+    return how
 
 
 def arc_score(ink: np.ndarray, w: PxWall, a: float, b: float, mm_per_px: float | None = None) -> float:
@@ -91,10 +113,14 @@ def arc_score(ink: np.ndarray, w: PxWall, a: float, b: float, mm_per_px: float |
 
 
 def door_swing(ink: np.ndarray, w: PxWall, a: float, b: float, mm_per_px: float | None = None) -> tuple[str, int] | None:
-    """문이 어떻게 열리는지: (경첩 "start"(a 쪽)·"end"(b 쪽)·"both"(양개문), 열리는 쪽 +1·-1). 호가 없으면 None"""
+    """문이 어떻게 열리는지: (경첩 "start"(a 쪽)·"end"(b 쪽)·"both"(양개문), 열리는 쪽 +1·-1). 호가 없으면 None.
+    a-b는 이미 문으로 정해진 자리다. 구분선이 있는 두 짝 문(미닫이)은 뚜렷한 호만 본다"""
     score, hinge, side = _best_arc(ink, w, a, b, mm_per_px)
     if score < ARC_HIT or hinge is None:
-        return None
+        full = _full_arc(ink, w, a, b, mm_per_px) if closet_leaves(ink, w, a, b) < 2 else None
+        if full is None:
+            return None
+        hinge, side = full
     return {"a": "start", "b": "end"}.get(hinge, hinge), side
 
 

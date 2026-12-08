@@ -17,6 +17,7 @@ const j = async (p) => (await fetch(BASE + p)).json();
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript(() => { try { localStorage.setItem("lgb.tour.v1", "1"); } catch { /* 안내만 건너뛴다 */ } });
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -31,7 +32,7 @@ const j = async (p) => (await fetch(BASE + p)).json();
   await page.setInputFiles("#fp", path.join(ROOT, "docs/specs/usdz-analysis-2026-11-18.png"));
   await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
   await page.click("#go");
-  await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 60000 });
+  await require("./pass_making.js")(page);
   const pid = page.url().split("#/c/")[1].split("?")[0];
   await page.waitForSelector("#lib .prod");
   await wait(2500);

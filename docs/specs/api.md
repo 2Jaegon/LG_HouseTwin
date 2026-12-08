@@ -102,6 +102,21 @@
 
 실측 `PUT /api/projects/{pid}/walls/{wid}/measured`의 `by`는 `technician` 또는 `customer`. 고객도 직접 넣을 수 있다.
 
+## 벽 확인 (2026-12-08)
+
+도면이 있으면 3D를 보여 주기 전에 고객이 2D에서 잘못 읽힌 벽을 지우고 빠진 벽을 그린다 (`apps/web/js/wallcheck.js`). 숨기기(`walls/{wid}/hidden`)와 달리 `room.json`에서 실제로 지우고 더한다.
+
+| 메서드 | 경로 | 설명 |
+|---|---|---|
+| GET | `/api/projects/{pid}/walls/check` | `needed`(벽이 도면에서 온 집: 도면만 올린 집, 도면 구조를 맞춘 스캔 집), `walls[]`(`id, start, end, thickness_m, height_m`), `openings[]`, `labels[]`, `turn_deg`(도면 방향으로 돌려 보일 각도), `image`(`{w, h, matrix}`: 도면 그림 px → 집 m, PDF면 null). 스캔만 올린 집은 `needed: false` |
+| PUT | `/api/projects/{pid}/walls` | `{remove: [wall_id], add: [{start: [x, z], end: [x, z]}]}` 한 번에 저장하고 3D를 다시 만든다 → `{removed, added, version}`. 바뀐 게 없으면 아무것도 안 한다 |
+
+- 지운 벽의 문·창도 지우고, 그 벽을 가리키던 숨긴 벽·벽 색·벽 재질·영역·놓은 제품의 `wall_id`를 정리한다.
+- 새 벽의 두께·높이는 옆 벽을 따른다: 이어 그린 벽은 그 벽 그대로, 아니면 닿는 벽 가운데 가장 얇은 두께와 가장 높은 높이.
+- 새 벽은 20 cm 이상, 집 테두리에서 3 m 안. 남는 벽이 3장보다 적으면 422. 스캔이 잰 벽만 있는 집은 422.
+- 고객 링크 문지기(`X-Share-Token`)를 지킨다.
+- 스캔 + 도면 집은 고친 것을 도면 좌표로 `floorplan.wall_edits`에 적어 두고, 도면을 다시 맞춰도(`floorplan/place`) 다시 적용한다. 도면을 빼거나 새로 올리면 없어진다.
+
 ## 살아 보기 (참고용 근사, `services/sim`)
 | 메서드 | 경로 | 설명 |
 |---|---|---|

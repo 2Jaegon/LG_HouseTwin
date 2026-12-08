@@ -26,6 +26,7 @@ import { floorplanBox, installRequestBox } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
+import { MADE } from "./sceneready.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { openMeasureView } from "./measureview.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
@@ -37,7 +38,7 @@ import { optionSteps, priceScale } from "./options.js";
 import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesProductQuery, matchingProductSku, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
 import { startTour, tourSeen } from "./tour.js";
 import { snapPose } from "./snap.js";
-import { bodiesFrom, body as colBody, sweep } from "./collide.js";
+import { bodiesFrom, body as colBody, moveThrough, wallLines } from "./collide.js";
 import { slotPose, DOOR_BACK_M } from "./slot.js";
 import { stretchTo, handlesFor } from "./stretch.js";
 import { hangAtRay, hangNear, defaultBase, clampBase } from "./wallmount.js";
@@ -607,11 +608,11 @@ export async function customer(pid) {
       fitBadge.hidden = true;
       if (x) preview({ sku: x.sku, center_xz: xz, yaw_rad: h.yaw, snap: false, placement_id: h.id, ...sizeArgs(x), ...slotArg(x.sku, x.size_m, xz, h.yaw, h.id), ...(h.surface === "wall" ? { base_m: Math.max(0, h.y) } : {}) }, (r) => { viewer.holdVerdict(r.verdict); showGaps(r); });
     },
-    // 끄는 길에 다른 가구·벽이 있으면 닿는 자리에서 멈춘다 (그룹이면 구성원 모두의 실제 형상으로)
-    block: (h, from, to, yaw) => {
+    // 끄는 길에 다른 가구·벽이 있으면 닿는 자리에서 멈춘다 (그룹이면 구성원 모두의 실제 형상으로). want = 포인터가 정한 자리
+    block: (h, from, to, yaw, want) => {
       if (h.kind !== "placement") return to;
       const g = h.group && moveSet(h.id), mate = h.group && !g && pairOf(h.id);
-      const r = blockMove(g ? [h.id, ...g.ids.filter((i) => i !== h.id)] : mate ? [h.id, mate] : [h.id], yaw, from, to, h.surface === "wall" ? h.y : undefined);
+      const r = blockMove(g ? [h.id, ...g.ids.filter((i) => i !== h.id)] : mate ? [h.id, mate] : [h.id], yaw, from, to, h.surface === "wall" ? h.y : undefined, want);
       blockNote(r.hit, r.normal);
       return r.xz;
     },
@@ -673,7 +674,8 @@ export async function customer(pid) {
   const svg = document.getElementById("plan");
   let mode = "move", draft = [], dragging = null, version = -1, zoneSel = null, project, room, zones, pv;
   let homeInfo = null, onbShown = false, tourLater = null; // 우리 집 정보 (온보딩·보유 가전·설비 핀)
-  const popupOpen = () => !!document.querySelector(".pf, .onb");
+  // 만드는 중 화면(.mk) 밑에서 먼저 그려 두는 동안에도 안내창은 열지 않는다
+  const popupOpen = () => !!document.querySelector(".mk, .pf, .onb");
   // 도면을 붙였는데 아직 맞추기 창을 안 보여 준 집 (그 창이 먼저다)
   const fitPending = () => { const at = project?.floorplan?.uploaded_at; return !!(project?.floorplan?.place && at && uiState(pid).planFitAsked !== at); };
   // 앞 창이 닫히면: 도면 맞춘 결과를 한 문장으로 알리고, 아직 안 물은 우리 집 질문 → 둘러보기 안내 차례로 연다
@@ -683,6 +685,14 @@ export async function customer(pid) {
     if (homeInfo?.pending && !onbShown) { onbShown = true; setTimeout(() => openOnb(), 300); return; }
     if (tourLater) { const t = tourLater; tourLater = null; setTimeout(t, 400); }
   };
+  // 만드는 중 화면이 닫히면 다시 읽어, 미뤄 둔 창(도면 맞추기 → 우리 집 질문 → 둘러보기)을 차례대로 연다
+  const onMade = async () => {
+    const fit = fitPending();
+    await (chain = chain.catch(() => {}).then(() => load(true)));
+    if (!fit && !onbShown && tourLater) { const t = tourLater; tourLater = null; setTimeout(t, 400); }
+  };
+  document.addEventListener(MADE, onMade);
+  cleanup.push(() => document.removeEventListener(MADE, onMade));
   let tabletop = () => false; // 카탈로그를 받은 뒤 채운다
   let mountOf = () => null;   // 설치 방식: wall(벽에 건다) · flush(뒷면을 벽에) · builtin(벽이나 장에). 서버가 정한다
   let slotOf = () => false;   // 하부장·키큰장 칸에 끼워 넣는 빌트인인지 (서버가 정한다)
@@ -827,7 +837,8 @@ export async function customer(pid) {
   const plOf = (id) => project?.scene_state.placements.find((q) => q.placement_id === id);
   // 옮기는 길에 다른 가구·벽이 있으면 처음 닿는 자리에서 멈춘다. 서버(recommender/collide.py)와 같은 계산
   // ids[0]이 끄는 것, 나머지는 같이 움직이는 그룹 구성원 (지금 간격 그대로)
-  const blockMove = (ids, yaw, from, to, baseY) => {
+  // 벽에 막힌 채 포인터(want)가 벽 너머로 멀어지면 건너편으로 넘긴다 (collide.js moveThrough)
+  const blockMove = (ids, yaw, from, to, baseY, want = to) => {
     const lead = plOf(ids[0]);
     if (!project || !room || !lead?.size_m || lead.tabletop) return { xz: to, hit: null, normal: null };
     const movers = ids.map(plOf).filter((q) => q?.size_m).map((q) => {
@@ -843,8 +854,11 @@ export async function customer(pid) {
     const ss = project.scene_state;
     const obs = bodiesFrom(ss.placements, room.walls, room.objects, ids, {
       flat: decorList.filter((d) => d.flat).map((d) => d.sku), hidden: [...(ss.hidden_objects || []), ...(ss.hidden_walls || [])],
-      slot_hosts: slotIn ? Object.keys(DOOR_BACK_M) : [], scan_hosts: (ss.scan_hosts || []).map((c) => c.placement_id) });
-    const r = sweep(movers, [to[0] - from[0], to[1] - from[1]], obs);
+      slot_hosts: slotIn ? Object.keys(DOOR_BACK_M) : [], scan_hosts: (ss.scan_hosts || []).map((c) => c.placement_id),
+      openings: room.openings.filter((o) => !(ss.hidden_openings || []).includes(o.opening_id)) });
+    const off = (p) => [p[0] - from[0], p[1] - from[1]];
+    const lines = wallLines(room.walls, ss.hidden_walls || [], ss.placements.filter((q) => !ids.includes(q.placement_id)));
+    const r = moveThrough(movers, off(to), off(want), obs, lines, { search: baseY === undefined }); // 벽에 건 것은 가리키는 벽 자리로만
     return { xz: [from[0] + r.delta[0], from[1] + r.delta[1]], hit: r.hit, normal: r.normal };
   };
   // 닿은 것을 한 줄로: '오른쪽 서랍장과 닿았어요'. 같은 것에 닿아 있는 동안은 되풀이하지 않는다
