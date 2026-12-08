@@ -20,10 +20,19 @@ def scan_ceiling_m(walls) -> float:
 
 
 def level_ceiling(room: Room) -> Room:
-    """천장까지 선 벽을 천장 높이에 맞추고, 그 위로 나온 문·창·트인 곳은 천장까지로 줄인다"""
+    """천장까지 선 벽을 천장 높이에 맞추고, 그 위로 나온 문·창·트인 곳·물건은 천장까지로 줄인다"""
     top = scan_ceiling_m(room.walls)
     walls = [w.model_copy(update={"scanned": w.scanned.model_copy(update={"height_m": top})})
              if w.scanned.height_m >= top - LOW_WALL_GAP_M else w for w in room.walls]
     openings = [o.model_copy(update={"height_m": round(top - o.sill_m, 4)}) if o.sill_m + o.height_m > top else o
                 for o in room.openings]
-    return room.model_copy(update={"walls": walls, "openings": openings})
+    return room.model_copy(update={"walls": walls, "openings": openings, "objects": [_under(o, top) for o in room.objects]})
+
+
+def _under(o, top: float):
+    """천장 위로 나온 물건은 밑면을 그대로 두고 윗면만 천장에 맞춘다 (천장을 뚫고 서 있을 수는 없다)"""
+    base, over = o.position[1] - o.bbox_m.h / 2, o.position[1] + o.bbox_m.h / 2 - top
+    if over <= 1e-6 or base >= top:
+        return o
+    return o.model_copy(update={"bbox_m": o.bbox_m.model_copy(update={"h": round(top - base, 4)}),
+                                "position": (o.position[0], round((base + top) / 2, 4), o.position[2])})
