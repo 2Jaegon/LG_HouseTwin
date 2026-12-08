@@ -16,7 +16,7 @@ function sourceHtml(candidate){
 
 /** onScene은 전체 응답을 받는다. dispose는 임시 미리보기만 복원하고 부모의 새 DOM은 지우지 않는다. */
 export function mountLaundryPanel(host,ctx,placement){
-  const lowerId=placement.placement_id,base=`/api/projects/${encodeURIComponent(ctx.pid)}`;
+  const lowerId=placement.placement_id;
   const st={loading:false,busy:null,data:null,index:-1,target:'',error:null,result:null,preview:false,previewRequest:null,applied:false,placements:[],owned:[]};
   const memory={};let disposed=false,generation=0,listeners=[];
   const name=sku=>ctx.nameOf?.(sku)||sku;
@@ -59,7 +59,7 @@ export function mountLaundryPanel(host,ctx,placement){
     if(dryRun)reset();
     const version=++generation;st.busy=dryRun?'preview':'apply';st.error=null;render();
     try{
-      const response=await ctx.api(`${base}/laundry-stacks`,{method:'POST',body:JSON.stringify({...body,dry_run:dryRun})});
+      const response=await ctx.api(`/api/projects/${encodeURIComponent(ctx.pid)}/laundry-stacks`,{method:'POST',body:JSON.stringify({...body,dry_run:dryRun})});
       if(disposed||version!==generation)return;
       st.result=response;
       const accepted=response?.ok===true&&!resultBlocked(response)&&!!response.scene_state&&(dryRun?response.preview===true&&response.applied===false:response.applied===true);
@@ -75,7 +75,7 @@ export function mountLaundryPanel(host,ctx,placement){
   async function load(){
     if(disposed||st.busy==='apply')return;reset();const version=++generation;st.loading=true;st.data=null;st.index=-1;st.target='';render();
     try{
-      const data=await ctx.api(`${base}/placements/${encodeURIComponent(lowerId)}/laundry`);
+      const data=await ctx.api(`/api/projects/${encodeURIComponent(ctx.pid)}/placements/${encodeURIComponent(lowerId)}/laundry`);
       if(disposed||version!==generation)return;
       st.data={...data,candidates:Array.isArray(data?.candidates)?data.candidates:[]};
       st.placements=[...(ctx.placements?.()||[])];

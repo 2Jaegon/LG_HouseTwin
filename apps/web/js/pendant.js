@@ -22,8 +22,7 @@ const CSS=`.lighting-panel{display:grid;gap:10px;padding:10px 0}.lighting-panel 
 export function mountLighting(host,ctx){
   let catalog={models:[]},ceiling=null,active=null,selected=null,fields={},draft=null,busy=false,error=null,disposed=false,generation=0,contextGeneration=0;
   const memory={};
-  const request=(path,method,body)=>ctx.api(path,{method,body:body===undefined?undefined:JSON.stringify(body)});
-  const url=`/api/projects/${encodeURIComponent(ctx.pid)}`;
+  const request=(suffix,method,body)=>ctx.api(`/api/projects/${encodeURIComponent(ctx.pid)}${suffix}`,{method,body:body===undefined?undefined:JSON.stringify(body)});
   const lights=()=>ctx.getScene()?.ceiling_lights || [];
   const current=()=>draft?.light || lights().find(l=>l.light_id===selected);
   const model=()=>catalog.models.find(m=>m.key===active || m.key===current()?.model);
@@ -38,7 +37,7 @@ export function mountLighting(host,ctx){
     if(busy)return;const mine=++generation;busy=true;error=null;
     const body=placementBody(m,fields,true);if(selected)delete body.model;
     render();
-    try{const response=await request(selected?`${url}/ceiling-lights/${encodeURIComponent(selected)}`:`${url}/ceiling-lights`,selected?'PATCH':'POST',body);
+    try{const response=await request(selected?`/ceiling-lights/${encodeURIComponent(selected)}`:'/ceiling-lights',selected?'PATCH':'POST',body);
       if(disposed||mine!==generation)return;
       draft={body,light:response.light,check:response.check};
       if(response.check?.can_place)await notify(response);else restore();
@@ -47,7 +46,7 @@ export function mountLighting(host,ctx){
   };
   const apply=async()=>{
     if(!draft?.check?.can_place||busy)return;const mine=++generation,body={...draft.body,dry_run:false};busy=true;render();
-    try{const response=await request(selected?`${url}/ceiling-lights/${encodeURIComponent(selected)}`:`${url}/ceiling-lights`,selected?'PATCH':'POST',body);
+    try{const response=await request(selected?`/ceiling-lights/${encodeURIComponent(selected)}`:'/ceiling-lights',selected?'PATCH':'POST',body);
       if(disposed||mine!==generation)return;
       if(response.applied){selected=response.light.light_id;active=response.light.model;draft=null;seed(response.light);await notify(response);ctx.toast?.('설치 확인이 필요한 계획 조명을 적용했어요');}
       else{draft={body:{...body,dry_run:true},light:response.light,check:response.check};restore();}
@@ -91,12 +90,12 @@ export function mountLighting(host,ctx){
     host.querySelector('[data-light-preview]')?.addEventListener('click',preview);
     host.querySelector('[data-light-apply]')?.addEventListener('click',apply);
     host.querySelector('[data-light-cancel]')?.addEventListener('click',()=>{if(busy)return;invalidate();ctx.disarm?.();render();});
-    host.querySelector('[data-light-delete]')?.addEventListener('click',async()=>{if(busy)return;invalidate();busy=true;const mine=++generation;try{const r=await request(`${url}/ceiling-lights/${encodeURIComponent(selected)}`,'DELETE');if(!disposed&&mine===generation){selected=null;active=null;await notify(r);}}catch(e){if(mine===generation)error=e.message;}finally{if(mine===generation){busy=false;render();}}});
-    host.querySelector('[data-light-ceiling-save]')?.addEventListener('click',async()=>{if(busy)return;const input=host.querySelector('[data-light-ceiling]'),value=input.value.trim();const body={base_mm:value===''?null:Number(value),base_source:host.querySelector('[data-light-ceiling-source]').value,base_confirmed:host.querySelector('[data-light-ceiling-confirmed]').checked};invalidate();busy=true;const mine=++generation;try{const r=await request(`${url}/ceiling`,'PUT',body);if(!disposed&&mine===generation){ceiling={...ceiling,...r};await notify({...r,applied:true});}}catch(e){if(mine===generation)error=e.message;}finally{if(mine===generation){busy=false;render();}}});
+    host.querySelector('[data-light-delete]')?.addEventListener('click',async()=>{if(busy)return;invalidate();busy=true;const mine=++generation;try{const r=await request(`/ceiling-lights/${encodeURIComponent(selected)}`,'DELETE');if(!disposed&&mine===generation){selected=null;active=null;await notify(r);}}catch(e){if(mine===generation)error=e.message;}finally{if(mine===generation){busy=false;render();}}});
+    host.querySelector('[data-light-ceiling-save]')?.addEventListener('click',async()=>{if(busy)return;const input=host.querySelector('[data-light-ceiling]'),value=input.value.trim();const body={base_mm:value===''?null:Number(value),base_source:host.querySelector('[data-light-ceiling-source]').value,base_confirmed:host.querySelector('[data-light-ceiling-confirmed]').checked};invalidate();busy=true;const mine=++generation;try{const r=await request('/ceiling','PUT',body);if(!disposed&&mine===generation){ceiling={...ceiling,...r};await notify({...r,applied:true});}}catch(e){if(mine===generation)error=e.message;}finally{if(mine===generation){busy=false;render();}}});
     if(busy)host.querySelectorAll('button,input,select').forEach(el=>{el.disabled=true;});
     restorePanelState(host,panel);
   }
-  const refreshContext=async()=>{const mine=++contextGeneration;try{const info=await ctx.api(`${url}/ceiling`);if(disposed||mine!==contextGeneration)return;ceiling=info;render();return info;}catch(e){if(!disposed&&mine===contextGeneration){error=e.message;render();}}};
+  const refreshContext=async()=>{const mine=++contextGeneration;try{const info=await request('/ceiling');if(disposed||mine!==contextGeneration)return;ceiling=info;render();return info;}catch(e){if(!disposed&&mine===contextGeneration){error=e.message;render();}}};
   const ready=ctx.api('/api/ceiling-lights/models').then(async data=>{if(disposed)return;catalog=data;ctx.onModels?.(data.models);render();await refreshContext();}).catch(e=>{if(!disposed){error=e.message;render();}});
   render();
   return {ready,renderLibrary:render,refreshContext,
