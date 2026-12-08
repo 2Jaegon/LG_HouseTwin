@@ -11,5 +11,6 @@
  "axis": "-Y",
  "direction": "left_hinge_front_view",
  "physical_collision_eligible": false,
- "evidence": "해당 공식 사진에 맞춘 표시 추정이며 최대 문 각도·실제 스윕 검증이 아니다."
+ "evidence": "해당 공식 사진에 맞춘 표시 추정이며 최대 문 각도·실제 스윕 검증이 아니다.",
+ "geometry_group": "LW-FG24EN"
 }

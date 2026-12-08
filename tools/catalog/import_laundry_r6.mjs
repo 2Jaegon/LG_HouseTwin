@@ -87,7 +87,7 @@ for(const [sku,row] of Object.entries(registry.models)){
   fs.writeFileSync(path.join(OUT,file),encoded);
   const bbox=Object.fromEntries(['w','h','d'].map((axis,i)=>[axis,Math.round((bounds.max[i]-bounds.min[i])*1000)]));
   index.models[sku]={file,layout:'handoff',bbox_mm:bbox,rig:`rigs/${sku}.json`,asset_sha256:hash};
-  save(path.join(OUT,'rigs',sku+'.json'),{sku:row.full_sales_code,package_id:registry.revision,hinges,axis:'-Y',direction:row.motion.direction,
+  save(path.join(OUT,'rigs',sku+'.json'),{sku:row.full_sales_code,package_id:registry.revision,geometry_group:row.geometry_group,hinges,axis:'-Y',direction:row.motion.direction,
     physical_collision_eligible:false,evidence:'해당 공식 사진에 맞춘 표시 추정이며 최대 문 각도·실제 스윕 검증이 아니다.'});
   const official=row.dimensions_mm,delta=Object.fromEntries([['w','width'],['h','height'],['d','depth']].map(([key,axis])=>[key,bbox[key]-official[axis]]));
   const info={package_id:registry.revision,family_id:row.geometry_group,handoff_sku:row.full_sales_code,color:row.finish?.name,
