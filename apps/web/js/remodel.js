@@ -42,7 +42,7 @@ import { optionSteps, priceScale } from "./options.js";
 import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesProductQuery, matchingProductSku, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
 import { startTour, tourSeen } from "./tour.js";
 import { snapPose } from "./snap.js";
-import { bodiesFrom, body as colBody, moveThrough, wallLines } from "./collide.js";
+import { bodiesFrom, body as colBody, moveThrough, wallLines, sweep, floorsFrom, fitsFloor } from "./collide.js";
 import { slotPose, DOOR_BACK_M } from "./slot.js";
 import { stretchTo, handlesFor } from "./stretch.js";
 import { hangAtRay, hangNear, defaultBase, clampBase } from "./wallmount.js";
@@ -629,12 +629,14 @@ export async function customer(pid) {
     },
     // 끄는 길에 다른 가구·벽이 있으면 닿는 자리에서 멈춘다 (그룹이면 구성원 모두의 실제 형상으로). want = 포인터가 정한 자리
     block: (h, from, to, yaw, want) => {
+      if (h.kind === "object") { const r=blockObjectMove(h.id,yaw,from,to,want);blockNote(r.hit,r.normal);return r.xz; }
       if (h.kind !== "placement") return to;
       const g = h.group && moveSet(h.id), mate = h.group && !g && pairOf(h.id);
       const r = blockMove(g ? [h.id, ...g.ids.filter((i) => i !== h.id)] : mate ? [h.id, mate] : [h.id], yaw, from, to, h.surface === "wall" ? h.y : undefined, want);
       blockNote(r.hit, r.normal);
       return r.xz;
     },
+    canPose: it => poseFitsFloor(it),
     // 들고 옮기거나 끌 때 벽·가전 옆에 착 붙는 자리 (없으면 null)
     snap: (h, xz, yaw) => {
       if (h.kind !== "placement") return null;
@@ -862,14 +864,15 @@ export async function customer(pid) {
   // 벽에 막힌 채 포인터(want)가 벽 너머로 멀어지면 건너편으로 넘긴다 (collide.js moveThrough)
   const blockMove = (ids, yaw, from, to, baseY, want = to) => {
     const lead = plOf(ids[0]);
-    if (!project || !room || !lead?.size_m || lead.tabletop) return { xz: to, hit: null, normal: null };
+    if (!project || !room || !lead?.size_m) return { xz: to, hit: null, normal: null };
+    ids=[...ids];
+    for(let n=0;n<ids.length;n++)for(const q of project.scene_state.placements)if(!ids.includes(q.placement_id)&&[q.on,q.in_cab,q.host_of].includes(ids[n]))ids.push(q.placement_id);
     const movers = ids.map(plOf).filter((q) => q?.size_m).map((q) => {
-      const b = colBody(q);
+      const center=[q.center_xz[0]+from[0]-lead.center_xz[0],q.center_xz[1]+from[1]-lead.center_xz[1]];
+      const b = colBody({...q,center_xz:center,...(q===lead&&yaw!==undefined?{yaw_rad:yaw}:{})});
       if (q === lead) {
-        b.xz = [...from];
-        if (yaw !== undefined) b.yaw = yaw;
         if (baseY !== undefined) { b.y1 = baseY + (b.y1 - b.y0); b.y0 = baseY; }
-      } else b.xz = [q.center_xz[0] + from[0] - lead.center_xz[0], q.center_xz[1] + from[1] - lead.center_xz[1]];
+      }
       return b;
     });
     const slotIn = ids.length === 1 && !isDecor(lead.sku) && slotOf(lead.sku); // 장 칸에 끼우는 빌트인은 끼우기 규칙이 따로 본다
@@ -880,8 +883,38 @@ export async function customer(pid) {
       openings: room.openings.filter((o) => !(ss.hidden_openings || []).includes(o.opening_id)) });
     const off = (p) => [p[0] - from[0], p[1] - from[1]];
     const lines = wallLines(room.walls, ss.hidden_walls || [], ss.placements.filter((q) => !ids.includes(q.placement_id)));
-    const r = moveThrough(movers, off(to), off(want), obs, lines, { search: baseY === undefined }); // 벽에 건 것은 가리키는 벽 자리로만
+    const floors=floorsFrom(room);
+    const r = lead.tabletop?sweep(movers,off(to),[],{floors}):moveThrough(movers, off(to), off(want), obs, lines, { search: baseY === undefined, floors }); // 벽에 건 것은 가리키는 벽 자리로만
     return { xz: [from[0] + r.delta[0], from[1] + r.delta[1]], hit: r.hit, normal: r.normal };
+  };
+  const blockObjectMove = (id, yaw, from, to, want=to) => {
+    const object=objOf(id);
+    if(!object||!room||!project)return {xz:to,hit:null,normal:null};
+    const mover=bodiesFrom([],[],[object],[])[0];
+    mover.xz=[...from];mover.yaw=(yaw??object.yaw_rad??0)+Math.PI/2;
+    const ss=project.scene_state;
+    const obs=bodiesFrom(ss.placements,room.walls,room.objects,[],{hidden:[id,...(ss.hidden_objects||[]),...(ss.hidden_walls||[])],openings:room.openings.filter(o=>!(ss.hidden_openings||[]).includes(o.opening_id))});
+    const off=p=>[p[0]-from[0],p[1]-from[1]];
+    const r=moveThrough([mover],off(to),off(want),obs,wallLines(room.walls,ss.hidden_walls||[],ss.placements),{floors:floorsFrom(room)});
+    return {xz:[from[0]+r.delta[0],from[1]+r.delta[1]],hit:r.hit,normal:r.normal};
+  };
+  const poseFitsFloor = it => {
+    if(it.kind==='router'||!room)return true;
+    let movers;
+    if(it.kind==='placement'){
+      const x=plOf(it.id);if(!x?.size_m)return true;
+      const ids=[it.id];
+      for(let n=0;n<ids.length;n++)for(const q of project.scene_state.placements)if(!ids.includes(q.placement_id)&&[q.on,q.in_cab,q.host_of].includes(ids[n]))ids.push(q.placement_id);
+      const angle=it.yaw-x.yaw_rad,c=Math.cos(angle),s=Math.sin(angle);
+      movers=ids.map(plOf).filter(q=>q?.size_m).map(q=>{
+        const dx=q.center_xz[0]-x.center_xz[0],dz=q.center_xz[1]-x.center_xz[1];
+        return colBody({...q,center_xz:[it.xz[0]+dx*c-dz*s,it.xz[1]+dx*s+dz*c],yaw_rad:q.yaw_rad+angle});
+      });
+    }else{
+      const o=objOf(it.id);if(!o)return true;
+      const mover=bodiesFrom([],[],[o],[])[0];mover.xz=[...it.xz];mover.yaw=it.yaw+Math.PI/2;movers=[mover];
+    }
+    return fitsFloor(movers,[0,0],floorsFrom(room));
   };
   // 닿은 것을 한 줄로: '오른쪽 서랍장과 닿았어요'. 같은 것에 닿아 있는 동안은 되풀이하지 않는다
   let lastBlock = null;
@@ -891,7 +924,7 @@ export async function customer(pid) {
     if (lastBlock === hit) return;
     lastBlock = hit;
     const x = plOf(hit), o = !x && room.objects.find((q) => q.object_id === hit);
-    const name = x ? (decorOf(x.sku)?.name || prodOf(x.sku)?.name || "가구") : o ? OBJ[o.category] || "기존 가구" : "벽";
+    const name = hit==='__floor__'?'도면 바깥 경계':x ? (decorOf(x.sku)?.name || prodOf(x.sku)?.name || "가구") : o ? OBJ[o.category] || "기존 가구" : "벽";
     let side = "";
     if (normal && viewer) { // 닿은 쪽 = 빼내는 쪽의 반대. 지금 화면 기준으로 말한다
       const { fwd, right } = viewer.screenAxes(), dx = -normal[0], dz = -normal[1];
@@ -1016,6 +1049,9 @@ export async function customer(pid) {
   const BAY_PRESET = { fridge: "bay_fridge", dishwasher: "bay_dishwasher", oven_tall: "bay_oven", cooktop_base: "bay_cooktop", tvwall: "tvwall" };
   // 브라우저 점검(tests/e2e)용: 지금 화면 장면과 고르기
   window.__lgbScene = () => project?.scene_state.placements || [];
+  window.__lgbToScreen = (xz,y=0) => viewer.toScreen(xz,y);
+  window.__lgbBounds = id => viewer.drawnBox(id);
+  window.__lgbDoorNode = (id,part) => viewer.doorNode(id,part);
   window.__lgbLights = () => project?.scene_state.ceiling_lights || [];
   window.__lgbLightInfo = id => viewer.lightInfo(id);
   window.__lgbDoors = id => viewer.doorsOf(id);
@@ -1996,7 +2032,9 @@ export async function customer(pid) {
     if (!pv) return;
     const p = pv.toWorld(e);
     if (drag) {
-      const c = [drag.orig[0] + p[0] - drag.start[0], drag.orig[1] + p[1] - drag.start[1]];
+      const target = [drag.orig[0] + p[0] - drag.start[0], drag.orig[1] + p[1] - drag.start[1]];
+      const r=blockMove(drag.set?[drag.plid,...drag.set.ids.filter(id=>id!==drag.plid)]:[drag.plid],drag.yaw,drag.orig,target),c=r.xz;
+      blockNote(r.hit,r.normal);
       if (Math.hypot(p[0] - drag.start[0], p[1] - drag.start[1]) > 0.04) drag.moved = true;
       if (drag.moved) {
         svg.querySelector(`[data-pl="${drag.plid}"]`)?.classList.add("dragging");
@@ -2012,8 +2050,10 @@ export async function customer(pid) {
       const d = drag; drag = null; ghost(null);
       if (d.moved) {
         const p = pv.toWorld(e);
-        if (d.set) { if (!d.set.ids.some(isLocked)) saveGroupMove(d.set, [p[0] - d.start[0], p[1] - d.start[1]]); else draw(); return; } // 고른 것·그룹은 같이
-        patch(d.plid, { center_xz: [d.orig[0] + p[0] - d.start[0], d.orig[1] + p[1] - d.start[1]], yaw_rad: d.yaw });
+        const target=[d.orig[0]+p[0]-d.start[0],d.orig[1]+p[1]-d.start[1]],r=blockMove(d.set?[d.plid,...d.set.ids.filter(id=>id!==d.plid)]:[d.plid],d.yaw,d.orig,target);
+        blockNote(r.hit,r.normal);
+        if (d.set) { if (!d.set.ids.some(isLocked)) saveGroupMove(d.set, [r.xz[0] - d.orig[0], r.xz[1] - d.orig[1]]); else draw(); return; } // 고른 것·그룹은 같이
+        patch(d.plid, { center_xz:r.xz, yaw_rad: d.yaw });
       } else draw();
       return;
     }
@@ -2074,6 +2114,7 @@ export async function customer(pid) {
     }
   };
   const savePose = guard(async (it) => {
+    if(!poseFitsFloor(it)){toast('가구 전체가 도면 안에 들어오는 위치로 옮겨 주세요');draw();return;}
     const kept = undoStack.length, wasShut = it.kind === "placement" && shutsDoor(project.scene_state.placements.find((q) => q.placement_id === it.id));
     if (it.kind === "placement") rememberPlacement(it.id);
     else { const o = objOf(it.id); if (o) remember({ kind: "objPose", id: it.id, pose: (project.scene_state.object_poses || {})[it.id] ? { center_xz: [o.position[0], o.position[2]], yaw_rad: o.yaw_rad } : null }); }
@@ -2178,9 +2219,11 @@ export async function customer(pid) {
     } else {
       // 방향키도 같은 검사: 다른 가구·벽에 닿으면 그 자리에서 멈춘다 (돌리기만 할 때는 길이 없다)
       const to = [it.xz[0] + dx, it.xz[1] + dz];
-      const r = it.kind === "placement" && (dx || dz) ? blockMove([it.id], it.yaw, it.xz, to) : { xz: to, hit: null };
+      const r = dx||dz?(it.kind === "placement"?blockMove([it.id],it.yaw,it.xz,to):blockObjectMove(it.id,it.yaw,it.xz,to)):{xz:to,hit:null};
       blockNote(r.hit, r.normal);
-      pendingKey = { ...it, xz: r.xz, yaw: it.yaw + dyaw };
+      const next={...it,xz:r.xz,yaw:it.yaw+dyaw};
+      if(!poseFitsFloor(next)){blockNote('__floor__',null);return;}
+      pendingKey = next;
     }
     if (dyaw) markTurned(it);
     clearTimeout(keyTimer);
