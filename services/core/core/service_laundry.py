@@ -94,7 +94,7 @@ class LaundryMixin:
                     continue
                 review = L.review_pair(product,upper,row.get("recommended_kit"))
                 candidates.append({**review,"upper_sku":upper.sku,"kit_sku":row.get("recommended_kit"),
-                    "requires_existing_upper":not upper.on_sale})
+                    "requires_existing_upper":not upper.on_sale or upper.options.get("purchase_eligible")=="false"})
         return {"placement_id":placement_id,"sku":product.sku,"category":product.category,"one_body":product.category=="wash_tower",
                 "current_stack":copy.deepcopy(current),"candidates":candidates}
 
@@ -120,7 +120,7 @@ class LaundryMixin:
             review["can_stack"]=False
             review["checks"].append({"code":"laundry_link_conflict","status":"blocked","label":"기존 적층·가구 연결을 먼저 분리해 주세요"})
             review["status"]="blocked"
-        if not upper_id and not product.on_sale and not any(x.get("sku")==product.sku for x in owned):
+        if not upper_id and (not product.on_sale or product.options.get("purchase_eligible")=="false") and not any(x.get("sku")==product.sku for x in owned):
             review["can_stack"]=False
             review["checks"].append({"code":"laundry_existing_only","status":"check","label":"새 구매 대상이 아니에요. 명시한 기존 보유 건조기만 사용할 수 있어요"})
         if not review["can_stack"]:
