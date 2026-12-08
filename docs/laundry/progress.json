@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
   "revision": "r7-rear",
-  "status": "r7_local_models_editor_and_sealed_delivery_verified_remote_pending",
+  "status": "r7_models_local_web_editor_delivery_and_remote_verified_field_installation_pending",
   "upload_branch": "jiyeonson",
   "operational_deployment": false,
   "merge_performed": false,
@@ -112,7 +112,7 @@
     "actual_8010_manifest_sha256": "cc4a26f672da3904fa8e736f70405a925c28abde25892bce6b48a297747d9865",
     "actual_editor_final_verified": true,
     "sealed_zip_verified": true,
-    "remote_verified": false,
+    "remote_verified": true,
     "code_focused_python_passed": 102,
     "code_full_python_passed": 5073,
     "code_full_python_known_retention_failures": 1,
@@ -128,11 +128,15 @@
     "purchase_total_consistency_verified": true,
     "upload_worktree": "tmp/laundry-r7-publish-20261208",
     "upload_head_before_final_acceptance": "193be64d3dc67a8eb1f6b60ce066cd3762fd8c85",
-    "upload_performed": false,
+    "upload_performed": true,
     "source_worktree": "HouseTwin-laundry-upload-r5-20261207",
     "pending_issue": null,
     "current_web_passed": 905,
-    "sealed_zip_apply_rollback_verified": true
+    "sealed_zip_apply_rollback_verified": true,
+    "upload_payload_commit": "e20cd3fff361ffda9fbfff4031d11d82e3c7d7c8",
+    "remote_verification": "docs/laundry/rear-r7/remote-verification.json",
+    "remote_union_files_verified": 1145,
+    "remote_unique_lfs_objects_verified": 459
   },
   "physical_installation_approved": false,
   "installation_unknowns": [
@@ -144,9 +148,9 @@
     "actual_service_delivery_assembly_workspace"
   ],
   "next_actions": [
-    "Normal push jiyeonson preserving unrelated changes",
-    "Independently fetch Git and fresh-empty LFS storage, hash all payload/current models/native sources/threeZIPs",
-    "Keep physical installation and unconfirmed rear/kit/utility conditions pending"
+    "Keep rear precision/materials, kit datums/completed height/full door sweeps and actual utilities/support/access pending",
+    "Recheck exact official sales state before any new purchase demonstration",
+    "Use current R7 complete BLEND/native sources; preserve other appliance paths and original projects"
   ],
   "history": "history/r6/progress-after-batch12.json",
   "revision_history": [
@@ -159,5 +163,13 @@
   ],
   "rear_revised_unit_skus": 36,
   "rear_revised_native_families": 12,
-  "preserved_one_body_skus": 20
+  "preserved_one_body_skus": 20,
+  "completion": {
+    "files": "complete",
+    "local_web": "complete_8010_v219",
+    "editor": "complete_in_documented_scope_with_versioned_equivalence",
+    "delivery_zip": "sealed_and_apply_rollback_verified",
+    "remote_upload": "independent_Git_LFS_download_verified",
+    "physical_installation": "not_approved_pending_official_and_field_values"
+  }
 }
