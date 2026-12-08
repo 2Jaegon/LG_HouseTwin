@@ -1,5 +1,6 @@
 // 앞 단계에서 확정한 SKU 배열이 설계의 원본이다. 반복 SKU는 수량이며 자동 정리하지 않는다.
 const validList=skus=>Array.isArray(skus)&&skus.length>0&&skus.length<=12&&skus.every(s=>typeof s==='string'&&s.trim().length>0&&s.length<=40);
+const sameModels=(a,b)=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
 
 export const hasConfirmedAppliances=selection=>selection?.confirmed===true&&validList(selection.skus);
 
@@ -49,9 +50,9 @@ export function createApplianceEntry({getSelection,choose,enter,onError=()=>{}})
       const current=getSelection(),seeded=mergeApplianceSeeds(current.skus,applianceSeeds(start));
       if(!hasConfirmedAppliances(current)||JSON.stringify(seeded)!==JSON.stringify(current.skus)){
         const selected=await choose({...current,skus:seeded});
-        if(!selected)return false;
+        if(!validList(selected))return false;
         const latest=getSelection();
-        if(!hasConfirmedAppliances(latest)||JSON.stringify(latest.skus)!==JSON.stringify(selected))return false;
+        if(!hasConfirmedAppliances(latest)||!sameModels(latest.skus,selected))return false;
         const required=applianceSeeds(start);
         if(JSON.stringify(mergeApplianceSeeds(selected,required))!==JSON.stringify(selected)){
           onError(new Error('이 제품으로 장을 만들려면 해당 제품을 선택 목록에 유지해 주세요'));
