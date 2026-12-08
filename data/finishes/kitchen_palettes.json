@@ -1,0 +1,36 @@
+{
+  "_note": "주방 마감 조합(팔레트). 사진 한 곳의 부위별 마감을 묶은 것으로 배치(레퍼런스)와 따로 둔다. groups의 값은 cabinet_finishes.json id다. observed.hex는 사진 픽셀 근삿값(조명·그림자 포함)이라 원색이 아니고 미리보기용이다. status: photo 사진에서 확인 / estimate 추정 / unknown 판별 불가. principles는 관찰한 조합에 대한 해석일 뿐 규칙이 아니다.",
+  "palettes": [
+    {
+      "palette_id": "pal_k01_marble_oak",
+      "label": "웜화이트 + 결 대리석 아일랜드 + 오크 홈",
+      "photo_ids": [1, 2],
+      "groups": {
+        "upper": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
+        "lower": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "push"},
+        "tall": {"front": "warmwhite_matte", "body": "warmwhite_matte", "handle": "groove_alu"},
+        "island": {"front": "marble_white_panel", "body": "marble_white_panel", "accent": "oak_medium", "handle": "groove_oak"},
+        "counter": {"top": "stone_white"},
+        "island_counter": {"top": "steel_brushed"}
+      },
+      "observed": [
+        {"part": "upper", "hex": "#C9C0B7", "value": 75, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "손잡이 없는 웜화이트 무광. 사진1 벽장 픽셀(조명 포함)"},
+        {"part": "lower", "hex": "#C9C0B7", "value": 75, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "벽장과 같은 면재로 보임"},
+        {"part": "tall", "hex": "#C9C0B7", "value": 75, "kind": "matte", "gloss": "matte", "grain": null, "roughness": 0.85, "transparency": 0, "status": "photo", "note": "키큰장 문 옆에 세로 J 홈"},
+        {"part": "island", "hex": "#D8D6D2", "value": 84, "kind": "stone_veined", "gloss": "satin", "grain": {"dir": "diagonal", "scale_mm": null}, "roughness": 0.3, "transparency": 0, "status": "photo", "note": "회색 결이 비스듬히 흐르는 흰 대리석 패널. 실물 석재·세라믹·필름은 구분 불가"},
+        {"part": "counter", "hex": null, "value": null, "kind": "stone", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "벽 쪽 상판은 사진에서 작게 보여 밝은 석재로만 추정"},
+        {"part": "island_counter", "hex": "#C2B9B0", "value": 73, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "unknown", "note": "얇은 상판, 석재인지 스테인리스인지 사진으로 판별 불가. 조합에는 steel_brushed를 시안으로 둠"},
+        {"part": "backsplash", "hex": "#CBC2BA", "value": 76, "kind": "stone_veined", "gloss": "satin", "grain": {"dir": "diagonal", "scale_mm": null}, "roughness": 0.3, "transparency": 0, "status": "photo", "note": "벽 전체 대리석 슬랩. 장 마감이 아니라 관찰만 기록"},
+        {"part": "glass", "hex": null, "value": null, "kind": "glass", "gloss": "unknown", "grain": null, "roughness": null, "transparency": null, "status": "unknown", "note": "사진에 유리장 없음"},
+        {"part": "handle", "hex": null, "value": null, "kind": "metal", "gloss": "satin", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "벽장·하부장은 푸시, 키큰장은 금속 J 홈(알루미늄 추정), 아일랜드는 오크 홈. 홈이 가늘어 색은 못 잼"},
+        {"part": "accent", "hex": "#7F776D", "value": 46, "kind": "wood", "gloss": "matte", "grain": {"dir": "h", "scale_mm": null}, "roughness": 0.6, "transparency": 0, "status": "estimate", "note": "아일랜드 오크 띠·걸레받이. 그림자 속 픽셀이라 색은 추정, 미리보기는 oak_medium"},
+        {"part": "floor", "hex": null, "value": null, "kind": "unknown", "gloss": "unknown", "grain": null, "roughness": null, "transparency": 0, "status": "estimate", "note": "밝은 회색 바닥으로 보임, 재질 판별 불가. 바닥은 장 마감이 아니라 관찰만 기록"}
+      ],
+      "principles": [
+        {"text": "넓은 면(벽장·하부장·키큰장)은 밝은 무광 단색으로 비우고, 결 있는 석재와 나무는 아일랜드에 모았다", "status": "interpretation"},
+        {"text": "나무색은 손잡이 홈과 걸레받이 같은 가는 띠로만 나와 흰 면을 끊어 준다", "status": "interpretation"}
+      ],
+      "user_editable": ["upper", "lower", "tall", "island", "counter", "island_counter", "accent", "handle"]
+    }
+  ]
+}
