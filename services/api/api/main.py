@@ -1476,6 +1476,17 @@ def size_opening(pid: str, oid: str, body: OpeningSizeIn, s: Service = S):
     return s.set_opening_size(pid, oid, body.width_m, body.height_m)
 
 
+class OpeningHangIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    hinge: Literal["start", "end", "both"] = Field(..., description="경첩 쪽: 벽 start 쪽 끝, end 쪽 끝, 양쪽(양여닫이)")
+    swing: Literal["left", "right"] = Field(..., description="열리는 쪽: 벽 start→end 방향의 왼쪽·오른쪽")
+
+
+@app.put("/api/projects/{pid}/openings/{oid}/hang")
+def hang_opening(pid: str, oid: str, body: OpeningHangIn, s: Service = S):
+    return s.set_opening_hang(pid, oid, body.hinge, body.swing)
+
+
 @app.post("/api/projects/{pid}/placements/{plid}/auto-align")
 def auto_align(pid: str, plid: str, s: Service = S):
     return s.auto_align(pid, plid)

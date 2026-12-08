@@ -170,7 +170,39 @@ def log_edit(log: dict | None, removed: list[Seg], added: list[Seg], put: list =
     doors += [[*row((a, b)), kind] for a, b, kind in put]
     if doors or no_doors:
         out.update(doors=doors, no_doors=no_doors)
+    if log.get("hangs"):
+        out["hangs"] = log["hangs"]
     return out
+
+
+_HINGE_END = {"start": "a", "end": "b", "both": "both"}
+
+
+def log_hang(log: dict | None, span: Seg, hinge: str, swing: str) -> dict:
+    """고객이 정한 문 여는 쪽. span: 문 두 끝(벽 start 쪽이 먼저, 도면 좌표). 경첩은 그 끝(a·b)으로, 여는 쪽은 a→b 기준으로 적는다.
+    같은 문을 다시 정하면 앞의 것을 바꾼다."""
+    log = dict(log or {})
+    row = [[round(float(v), 3) for v in span[0]], [round(float(v), 3) for v in span[1]]]
+    hangs = [h for h in log.get("hangs") or [] if not _covered(_mid(h), _mid(h), span)]
+    log["hangs"] = hangs + [[*row, _HINGE_END[hinge], swing]]
+    return log
+
+
+def _apply_hangs(room: Room, hangs: list, at) -> Room:
+    """적어 둔 여는 쪽을 가운데가 그 자리에 오는 문에 다시 단다. 다시 만든 벽이 거꾸로 가면 뒤집어 단다."""
+    walls = {w.wall_id: w for w in room.walls}
+    ops = list(room.openings)
+    for a, b, end, swing in hangs:
+        a, b = at(a), at(b)
+        for i, o in enumerate(ops):
+            w = walls.get(o.wall_id)
+            if o.type != "door" or w is None or not _covered(_mid(opening_span(room, o)), _mid(opening_span(room, o)), (a, b)):
+                continue
+            same = _off(a, w.start, w.end)[0] <= _off(b, w.start, w.end)[0]
+            hinge = "both" if end == "both" else ("start" if (end == "a") == same else "end")
+            side = swing if same else {"left": "right", "right": "left"}[swing]
+            ops[i] = o.model_copy(update={"hinge": hinge, "swing": side})
+    return room.model_copy(update={"openings": ops})
 
 
 def replay(room: Room, log: dict, at) -> tuple[Room, list[str], list[str]]:
@@ -197,4 +229,6 @@ def replay(room: Room, log: dict, at) -> tuple[Room, list[str], list[str]]:
             room, _ = edit_openings(room, put=[(w.wall_id, kind, round(t0, 3), round(t1 - t0, 3))])
         except (NoRoom, ValueError):
             continue
+    if log.get("hangs"):
+        room = _apply_hangs(room, log["hangs"], at)
     return room, remove, added
