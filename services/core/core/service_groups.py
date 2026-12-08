@@ -36,6 +36,7 @@ class GroupMixin:
         pls = p["scene_state"]["placements"]
         me = [x for x in pls if x.get("placement_id") in movers]
         slot_in = any(not is_decor(x["sku"]) and (prod := self._prod(x["sku"])) is not None and slotable(prod) for x in me)
+        shut = set(p["scene_state"].get("hidden_openings") or [])  # 없앤 창은 벽으로 메운 자리
         return bodies_from(
             pls,
             [w.model_dump() for w in room.walls],
@@ -45,6 +46,7 @@ class GroupMixin:
             hidden=self._blocked_off(p),
             slot_hosts=list(SLOT_HOSTS) if slot_in else [],
             scan_hosts=[c["placement_id"] for c in p["scene_state"].get("scan_hosts") or []],
+            openings=[o.model_dump() for o in room.openings if o.opening_id not in shut],  # 문 자리는 벽이 아니다
         )
 
     def _thing(self, room, p: dict, thing_id: str) -> dict:

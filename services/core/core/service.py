@@ -850,6 +850,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         """
         from recommender.plandiff import reconcile
         from recommender.planfit import calibrate_scan_objects, plan_structure, plan_transform, scan_beams
+        from worker.ceiling import scan_ceiling_m
         from worker.orient import clear_side_walls, fix_wall_facing_fixtures
         from worker.outline import floor_outline
         from worker.plan_place import scan_faces
@@ -869,11 +870,11 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             # 치수가 적힌 도면은 도면 길이 그대로, 어림한 도면은 모양만 도면이고 크기는 스캔에 맞춘다.
             lengths = {}
             place = (pl.rot_deg, pl.scale, pl.tx, pl.ty)
-            heights = sorted(w.scanned.height_m for w in room.walls) or [2.4]
+            ceiling = scan_ceiling_m(room.walls)  # 천장은 스캔 벽의 최대 높이 (지예, 2026-12-08)
             faces = scan_faces(room)  # 도면 벽 면은 스캔이 잰 방 쪽 면에 맞춘다 (벽선은 두께 가운데 줄)
             floors = room.floors or ([room.floor] if room.floor else [o for o in [floor_outline(room.walls)] if o])
             walls, openings, added, changed, wall_map, labels, plan_objects = plan_structure(
-                faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2],
+                faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=ceiling,
                 plan_labels=plan.labels, plan_objects=plan.objects, scan_floors=floors, outside_walls=outside_walls(plan),
                 scan_objects=room.objects)
             scan_objs = calibrate_scan_objects(room.objects, faces.walls, walls)
@@ -891,7 +892,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             # 트인 곳은 벽 끝까지 갈 수 있어 문·창 자리 바로잡기(tidy_openings) 뒤에 낸다
             fixed_up = reconcile(faces.walls, room.walls, room.openings, floors)
             # 보: 도면은 그리지 않는다. 스캔이 통로 위에 잰 윗벽은 도면 통로 위 천장 밑에 보로 남긴다 (벽은 세우지 않는다, 지예 2026-12-08)
-            beams = scan_beams(scan.walls, scan.openings, fixed_up.walls, ceiling_m=heights[len(heights) // 2])
+            beams = scan_beams(scan.walls, scan.openings, fixed_up.walls, ceiling_m=ceiling)
             room = room.model_copy(update={"walls": fixed_up.walls, "openings": fixed_up.openings, "beams": beams or None})
             diffs = fixed_up.diffs
             gone = []
