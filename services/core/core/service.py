@@ -871,7 +871,11 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2],
                 plan_labels=plan.labels, plan_objects=plan.objects, scan_floors=floors, outside_walls=outside_walls(plan),
                 scan_objects=room.objects)
-            scan_objs = fix_wall_facing_fixtures(clear_side_walls(calibrate_scan_objects(room.objects, faces.walls, walls), walls), walls)
+            scan_objs = calibrate_scan_objects(room.objects, faces.walls, walls)
+            # 도면 벽이 스캔 벽보다 안쪽이라 옆면이 벽에 묻힌 장 줄은 빼낸다. 스캔에서 이미 벽에 걸쳐 있던 것(벽을 가운데 줄로 그린 파일)은 그대로 둔다
+            in_scan = {o.object_id for o, c in zip(room.objects, clear_side_walls(room.objects, room.walls)) if c.position != o.position}
+            scan_objs = [o if o.object_id in in_scan else c for o, c in zip(scan_objs, clear_side_walls(scan_objs, walls))]
+            scan_objs = fix_wall_facing_fixtures(scan_objs, walls)
             calibrated = {n.object_id: [list(n.position), n.yaw_rad]
                           for old, n in zip(room.objects, scan_objs) if (n.position, n.yaw_rad) != (old.position, old.yaw_rad)}
             # 방 이름·전체 바닥: 집 전체를 아는 도면 이름을 쓰고(없으면 스캔 구역 이름 그대로), 집 전체 벽 테두리가 바닥이 되도록 부분 스캔 바닥은 비운다
