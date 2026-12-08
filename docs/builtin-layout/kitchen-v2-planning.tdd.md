@@ -50,6 +50,7 @@ ECC `tdd-workflow`, `verification-loop`, `codebase-onboarding`, `git-workflow`�
 - 실제 브라우저의 영역 우선→3인/84㎡/선택56㎡ 문맥→G646GBB031/DUB61TBE 각1대→24개 비교안→4260×1200mm 워터폴 싱크형 미리보기→적용을 확인했다. 식사 방식 선택 전후 스크롤1026px 유지, 후보 상세/아래쪽 비교 위치 유지, 설치 확인 필요와 공사 검토 표시, 식탁의 선/라벨만 있는2D·3D 표시, 저장 완료와 콘솔 오류0을 확인했다. 원본p002 화면은 변경하지 않은 격리된8012 프로젝트다.
 - 같은 후보를 서버로 다시 미리보기한 결과와 UI로 적용한 장면의 **23개 배치 전체 SKU·위치·yaw·크기·실제 가구 설정/마감 부재** 및 식사 예약이 동일하다(ID만 재번호화). 검증 기하 해시 `89a3c0b3bd2135376de07b650218e47618555146175015c7a524a1fe4b05ee47`. 실제 가전은각1대이며 별도 식탁·의자 배치는0개다.
 - 해당 적용 장면을 실제 Blender5.3/GPU로 PNG·GLB·blend로 생성했다. 저장blend에서 공통 가구/천장/상판/후면 부재 **365개**의 위치·yaw·local 외경, 워터폴 석재 끝2개, 프레임 진열장 LED/선반, 실제 천장 수납 선반을 수치 검증했다. 식탁 윤곽은 렌더에 포함하지 않는다. 별도의118부재 fixture는 숨김/노출 후드 형상도 확인했다. 이 렌더는 현장 시공/가전 설치 완료를 의미하지 않는다.
+- 최종 결과 확인에서 인덕션을 고르지 않으면 조리 전용 벽의 명시적 `roles=[]`가 기존 기본값 분기에 의해 전체 가전 역할로 승격되어 ㄱ/ㄷ/11자형이 수량 불일치로 제외되는 기존 결함을 확인했다. **2 실패**를 `fba0849`로 남긴 뒤, 역할 생략/None만 기존 전체 기본값으로 처리했다. 명시 빈 역할은 기존 autofill의 수납 벽이 된다. **2 통과/11.31초**, 실제 4벽 API에서 straight/l/u/galley가 모두 생성되고 ㄷ자 미리보기의 선택 냉장고·식세기 각1대가 보존됨을 확인했다. 이전71.07초 HTTP의 해당3형태 제외 사유는 이 보정 전 결과이며 현재 제한으로 남기지 않는다.
 
 ```powershell
 ..\LG_HouseTwin\.venv\Scripts\python.exe ..\run_kitchen_tests.py --repo . tests/unit/test_kitchen_planning_context.py tests/integration/test_kitchen_v2_planning.py tests/unit/test_kitchen_island_shapes.py tests/unit/test_kitchen_v2_cabinet_details.py -q -n0 --cov=core.kitchen_context --cov=core.kitchen_dining --cov-report=term-missing

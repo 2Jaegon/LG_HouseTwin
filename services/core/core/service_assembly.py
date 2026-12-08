@@ -67,7 +67,7 @@ class AssemblyMixin:
         """spec: 이 벽이 맡을 기능(roles: tall·sink·dishwasher·cooktop, 없으면 전부), 코너(corner: {l|r: 옆 벽 장이 차지한 mm}),
         코너에서 시작하는 줄이면 lead. 여러 벽 레이아웃(ㄱ·ㄷ·11자)은 벽마다 이 spec으로 나눠 채운다."""
         ends, spec = ends or {}, spec or {}
-        roles = set(spec.get("roles") or ROLES)
+        roles = set(ROLES if spec.get("roles") is None else spec["roles"])
         corner = spec.get("corner") or {}
         wall = self._wall_info(room, wall_id, p)
         fr = frame(wall)
