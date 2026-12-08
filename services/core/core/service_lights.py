@@ -9,6 +9,8 @@ from functools import lru_cache
 from recommender import light_policy as policy
 from recommender import pendant as P
 from recommender.pose import _thick, _inward
+from recommender.fit import DOOR_CATEGORIES, FitConfig, front_space
+from recommender.door_clearance import door_front_requirement
 from . import config
 from .kitchen_area import polygon_inside, room_outlines
 
@@ -90,7 +92,7 @@ class LightMixin:
         return {**data,'project':saved,'scene_state':saved['scene_state']}
 
     def _light_env(self,p,room,skip=None):
-        scene=p['scene_state'];boxes=[];supports=[];walls=[];mount_walls=[];doors=[]
+        scene=p['scene_state'];boxes=[];supports=[];walls=[];mount_walls=[];doors=[];checks=[]
         hidden_walls=set(scene.get('hidden_walls') or [])
         for wall in room.walls:
             if wall.wall_id in hidden_walls:continue
@@ -126,6 +128,18 @@ class LightMixin:
                 boxes.append({'id':x['placement_id']+':'+part.get('name','part'),'label':'가구 마감 부재','c':[cx,cz],'yaw':row,'w':(b[3]-b[0])/1000,'d':(b[5]-b[2])/1000,'z0_mm':base+b[1],'z1_mm':base+b[4]})
             # 모델별 요구 front가 있으면 문·사용 공간도 장애물로 보존한다.
             front=x.get('required_front_m') or (x.get('env_m') or {}).get('front') or 0
+            if not sku.startswith(('decor:','scan:')):
+                try:product=self.catalog.get(sku)
+                except KeyError:product=None
+                if product and product.category in DOOR_CATEGORIES:
+                    cfg=getattr(self,'fit_cfg',None) or FitConfig()
+                    mm,assumed=front_space(product,cfg)
+                    if product.category=='dishwasher':
+                        requirement=door_front_requirement(product,(getattr(self,'cab_rules',{}) or {}).get(sku))
+                        if requirement['confirmed']:mm,assumed=requirement['mm'],False
+                    if mm is None:mm,assumed=product.door_swing_mm or cfg.front_default_mm,product.door_swing_mm is None
+                    front=max(front,mm/1000)
+                    if assumed:checks.append({'code':'appliance_door_unknown','level':'check','label':'가전 문 열림 공간은 프로젝트 가정으로 예약했어요. 실제 모델 규격 확인이 필요해요'})
             if front:
                 f=[math.cos(x.get('yaw_rad') or 0),math.sin(x.get('yaw_rad') or 0)]
                 doors.append({**box,'label':'가전 문·사용 공간','c':[box['c'][i]+f[i]*(d+front)/2 for i in (0,1)],'d':front})
@@ -149,7 +163,7 @@ class LightMixin:
             bounds=light.get('bounds_mm')
             if bounds:boxes.append({'id':light['light_id'],'label':'다른 조명','c':light['center_xz'],'yaw':light.get('row_rad') or 0,'w':(bounds['max'][0]-bounds['min'][0])/1000,'d':(bounds['max'][2]-bounds['min'][2])/1000,'z0_mm':bounds['min'][1],'z1_mm':bounds['max'][1]})
         return {'polygons':room_outlines(room),'walls':walls,'boxes':boxes,'supports':supports,'mount_walls':mount_walls,'door_sweeps':doors,
-                'walkways':copy.deepcopy(scene.get('walkway_polygons_m') or [])}
+                'walkways':copy.deepcopy(scene.get('walkway_polygons_m') or []),'checks':checks}
 
     def _solve_light(self,p,room,L):
         model=self._light_model(L['model']);env=self._light_env(p,room,L.get('light_id'));ceiling=self._ceiling_data(p,room)

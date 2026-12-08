@@ -53,7 +53,7 @@ def evaluate(model: dict, setup: dict, ceiling: dict, env: dict) -> dict:
     supports[{id,kind:surface|underside,c,yaw,w,d,height_mm}], mount_walls, walkways.
     row_rad는 GLB +X 방향이다. 제품/갓 크기는 변형하지 않는다.
     """
-    issues=[]
+    issues=copy.deepcopy(env.get('checks') or [])
     result={'state':'check','geometry_state':'ok','installation_state':'check','can_place':True,
             'installation_verified':False,'issues':issues,'lamps':[],'ceiling':copy.deepcopy(ceiling)}
     def add(code,label,level='no'):
