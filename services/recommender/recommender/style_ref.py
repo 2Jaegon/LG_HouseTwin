@@ -145,6 +145,26 @@ def builtin() -> list[ReferenceAnalysis]:
     return [validate(json.loads(f.read_text(encoding="utf-8"))) for f in sorted(REF_DIR.glob("ref_*.json"))]
 
 
+def describe(ref: ReferenceAnalysis) -> dict:
+    """관찰한 디자인 정보만 목록과 후보에 돌려준다. 설치 승인이 아니다."""
+    d = ref.detailPreferences.model_dump()
+    labels = []
+    if ref.cabinetRules.upper == "to_ceiling":
+        labels.append("천장까지 닫힌 상부장")
+    if d["upper_niche"]:
+        labels.append("하단 오픈 니치")
+    if d["appliance_niche"]:
+        labels.append("가전 니치")
+    if ref.cabinetRules.handle == "handleless":
+        labels.append("무손잡이")
+    labels += [x for x in ({"brick":"벽돌 패턴 벽면","vertical":"세로 타일","solid":"단색 작업벽"}.get(d["backsplash_pattern"]),
+                           {"wood":"목재 바닥","tile":"타일 바닥"}.get(d["floor_kind"])) if x]
+    if ref.finishPreferences.indirect_light:
+        labels.append("간접조명")
+    return {"id":ref.referenceId,"title":ref.title,"image":ref.analyzed_by.get("image"),
+            "details":d,"summary":" · ".join(labels),"evidence":list(ref.analyzed_by.get("evidence") or [])}
+
+
 def _rgb(h: str) -> tuple[int, int, int]:
     return int(h[1:3], 16), int(h[3:5], 16), int(h[5:7], 16)
 

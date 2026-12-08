@@ -1164,9 +1164,10 @@ class PeninsulaIn(BaseModel):
 class CompositionIn(BaseModel):
     model_config = {"extra": "forbid"}
     lower: Literal["mixed", "drawers", "doors"] = "mixed"
-    upper: Literal["closed", "glass_mixed", "open", "none"] = "glass_mixed"
+    upper: Literal["closed", "glass_mixed", "niche_mixed", "open", "none"] = "glass_mixed"
     pantry: Literal["off", "prefer"] = "prefer"
     reference_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    appliance_niche: Optional[Literal["off","prefer"]] = None
 
 
 class CandSpecIn(BaseModel):
@@ -1181,6 +1182,8 @@ class CandSpecIn(BaseModel):
     aisle_mm: Optional[float] = None
     scope: Optional[Literal["kitchen", "wall"]] = None  # 범위 → 벽 → 가전 흐름: 쓰는 벽의 세트만 바꾸고 범위를 같이 저장
     reference: Optional[dict] = None
+    reference_id: Optional[str] = Field(None, min_length=1, max_length=40)
+    reference_revision: Optional[str] = Field(None, min_length=1, max_length=64)
     clear_objects: list[str] = Field(default_factory=list, max_length=100)  # 적용할 때 숨길 스캔 가구 (주방 영역 '치우기')
     # 주방 영역 (배치안 카드가 그대로 돌려보냄). 서버는 이 값을 믿지 않고 저장된 주방 영역으로 다시 계산한다
     area: Optional[list[list[list[float]]]] = Field(default=None, max_length=8)
@@ -1219,6 +1222,7 @@ class PlansIn(BaseModel):
     skus: list[str] = Field(default_factory=list, max_length=12)
     walls: Optional[list[str]] = Field(None, max_length=40)  # 주방 전체에서 쓸 벽 (없으면 자동)
     clear: list[str] = Field(default_factory=list, max_length=100)  # 치우고 계산할 스캔 가구
+    reference_id: Optional[str] = Field(None, min_length=1, max_length=40)
 
 
 @app.post("/api/projects/{pid}/assembly/plans")
@@ -1227,7 +1231,7 @@ def assembly_plans(pid: str, body: PlansIn, s: Service = S):
     try:
         return s.assembly_plans(pid, body.scope, body.wall_id, body.skus, body.walls, body.clear,
                                 zone_id=body.zone_id, wall_range_mm=body.wall_range_mm,
-                                island_functions=body.island_functions, island_seating=body.island_seating)
+                                island_functions=body.island_functions, island_seating=body.island_seating,reference_id=body.reference_id)
     except NotFound:
         raise
     except KeyError:
@@ -1294,6 +1298,12 @@ class RefApplyIn(BaseModel):
     analysis: Optional[dict] = None
     zone_id: Optional[str] = Field(None,max_length=40)
     conditions_revision: Optional[str] = Field(None,max_length=64)
+    reference_revision: Optional[str] = Field(None,max_length=64)
+    skus: Optional[list[str]] = Field(None,max_length=12)
+    scope: Literal["kitchen","wall"] = "kitchen"
+    wall_id: Optional[str] = Field(None,max_length=40)
+    wall_range_mm: Optional[list[float]] = Field(None,min_length=2,max_length=2)
+    clear: list[str] = Field(default_factory=list,max_length=100)
 
 
 @app.get("/api/references")
@@ -1312,12 +1322,15 @@ async def analyze_reference(file: UploadFile = File(...), s: Service = S):
 
 @app.post("/api/projects/{pid}/assembly/reference/preview")
 def preview_reference(pid: str, body: RefApplyIn, s: Service = S):
-    return s.assembly_reference(pid, body.reference_id, body.analysis, commit=False,zone_id=body.zone_id)
+    return s.assembly_reference(pid, body.reference_id, body.analysis, commit=False,zone_id=body.zone_id,
+        skus=body.skus,scope=body.scope,wall_id=body.wall_id,wall_range_mm=body.wall_range_mm,clear=body.clear,
+        conditions_revision=body.conditions_revision,reference_revision=body.reference_revision)
 
 
 @app.post("/api/projects/{pid}/assembly/reference")
 def apply_reference(pid: str, body: RefApplyIn, s: Service = S):
-    return s.assembly_reference(pid, body.reference_id, body.analysis, commit=True,zone_id=body.zone_id,conditions_revision=body.conditions_revision)
+    return s.assembly_reference(pid, body.reference_id, body.analysis, commit=True,zone_id=body.zone_id,conditions_revision=body.conditions_revision,
+        skus=body.skus,scope=body.scope,wall_id=body.wall_id,wall_range_mm=body.wall_range_mm,clear=body.clear,reference_revision=body.reference_revision)
 
 
 @app.post("/api/projects/{pid}/assembly/module/preview")

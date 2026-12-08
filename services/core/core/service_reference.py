@@ -20,7 +20,7 @@ OVEN_CATS = ("oven",)
 class ReferenceMixin:
     def references(self) -> dict:
         refs = style_ref.builtin()
-        return {"references": [{"id": r.referenceId, "title": r.title, "layout": r.layoutPreferences.primary,
+        return {"references": [{**style_ref.describe(r), "layout": r.layoutPreferences.primary,
                                 "layout_ko": style_ref.LAYOUT_KO.get(r.layoutPreferences.primary, "모름"),
                                 "colors": r.colorPalette, "source": r.analyzed_by.get("source"),
                                 "photo_checked": bool(r.analyzed_by.get("photo_checked"))} for r in refs],
@@ -44,18 +44,24 @@ class ReferenceMixin:
         return {"sku": ps[0].sku, "recommended": True} if ps else None
 
     def assembly_reference(self, pid: str, ref_id: str | None = None, analysis: dict | None = None, commit: bool = False,
-                           zone_id=None,conditions_revision=None) -> dict:
+                           zone_id=None,conditions_revision=None, *, skus=None,scope="kitchen",wall_id=None,
+                           wall_range_mm=None,clear=None,reference_revision=None) -> dict:
         ref = self._ref(ref_id, analysis)
+        current_ref_revision = style_ref.fingerprint(ref)
+        if reference_revision and reference_revision != current_ref_revision:
+            return {"ok":False,"issues":[{"code":"reference_stale","level":"no","label":"사진 분석·가구 구성이 바뀌었어요. 미리보기를 다시 생성해 주세요"}]}
         from recommender.kitchen_composition import from_reference
         composition = from_reference(ref)
         room, p0 = self.get_room(pid), self.get_project(pid)
         zones=[z for z in self.list_zones(pid) if z.get("purpose")=="kitchen"]
-        if not zone_id and len(zones)>1:
+        if scope=="kitchen" and not zone_id and len(zones)>1:
             return {"ok":False,"requires_zone_selection":True,"issues":["설계할 주방 영역 한 개를 먼저 선택해 주세요"]}
-        selected=self._selected_kitchen_zone(p0,zone_id)
+        selected=self._selected_kitchen_zone(p0,zone_id) if scope=="kitchen" else None
         zone_id=selected["zone_id"] if selected else None
+        if skus is not None:
+            return self._reference_selected(pid,ref,list(skus),commit,scope,wall_id,zone_id,wall_range_mm,clear,conditions_revision,analysis)
         apps = self._asm_default_apps()
-        oven = self._ref_oven() if ({"oven", "microwave"} & set(ref.tallUnitPreferences.contents)) else None
+        oven = self._ref_oven() if not ref.analyzed_by.get("image") and ({"oven", "microwave"} & set(ref.tallUnitPreferences.contents)) else None
         if oven:
             apps["oven"] = oven
         revision=self._planning_revision(room,p0,zone_id,[s for _,s in self._app_skus(apps)])
@@ -83,11 +89,15 @@ class ReferenceMixin:
                 "finish": {k: v for k, v in fin.items() if k != "body"}}
         report = style_ref.explain(ref, chosen, home)
         spec = copy.deepcopy(chosen["spec"])
+        spec.update(reference_id=ref.referenceId,reference_revision=current_ref_revision)
+        if analysis is not None:
+            spec["reference"] = ref.model_dump()
         res, q = self._try_spec(room, p0, spec, apps)
         if not res["ok"] or res["blocking"]:
             return {"ok": False, "reference": ref.model_dump(), "issues": [x.get("label", x) if isinstance(x, dict) else x for x in (res.get("issues") or res.get("blocking") or [])]}
-        if fin:
+        if fin and not res.get("reference_result"):
             self._asm_set_finish(q, {k: v["id"] for k, v in fin.items()})
+        report = self._reference_report(q,report)
         self._rejudge_all(room,q)
         install=self._kitchen_install_review(room,q,spec,placements=self._candidate_placements(q,spec))
         if install["status"]=="blocked":
@@ -98,7 +108,8 @@ class ReferenceMixin:
         out = {"ok": True, "reference": {"id": ref.referenceId, "title": ref.title}, "layout": chosen["layout"],
                "layout_ko": style_ref.LAYOUT_KO[chosen["layout"]], "fit": fit, "report": report, "spec": spec, "apps": apps,
                "finish": {k: v["id"] for k, v in fin.items()}, "score": chosen["score"],"assessment":chosen.get("assessment"),
-               "conditions_revision":revision,"zone_id":zone_id}
+               "conditions_revision":revision,"reference_revision":current_ref_revision,"zone_id":zone_id,
+               "reference_result":copy.deepcopy(res.get("reference_result") or report)}
         if not commit:
             return {**out, "preview": True, "scene_state": q["scene_state"]}
         self._renumber(q)
@@ -108,6 +119,45 @@ class ReferenceMixin:
         res2 = self._rebuild(pid)
         res2["assembly_result"] = out
         return res2
+
+    @staticmethod
+    def _reference_report(project, fallback=None):
+        """미리 생성한 부재의 실제 보고를 우선하고 사진 관찰을 구현했다고 주장하지 않는다."""
+        actual = (project.get("scene_state",{}).get("reference_design") or {}).get("report")
+        # 인테리어는 assembly에 종속되어 저장된다.
+        actual = (project.get("scene_state",{}).get("kitchen_assembly",{}).get("reference_design") or {}).get("report") or actual
+        return copy.deepcopy(actual if actual is not None else fallback or {"applied":[],"changed":[],"excluded":[],"unknown":[]})
+
+    def _reference_selected(self,pid,ref,skus,commit,scope,wall_id,zone_id,wall_range_mm,clear,conditions_revision,analysis=None):
+        """명시한 선택은 일반 배치 생성·미리보기·적용 경로로 그대로 보낸다."""
+        room,project = self.get_room(pid),self.get_project(pid)
+        revision = self._planning_revision(room,project,zone_id,skus,scope=scope)
+        if conditions_revision and conditions_revision != revision:
+            return {"ok":False,"issues":[{"code":"planning_stale","level":"no","label":"영역·가구·설비 조건이 바뀌었어요. 미리보기를 다시 생성해 주세요"}]}
+        if not skus:
+            return {"ok":False,"not_placed":[],"issues":["배치할 가전을 먼저 선택해 주세요"]}
+        if scope=="kitchen" and not zone_id and not wall_id:
+            return {"ok":False,"requires_zone_selection":True,"issues":["설계할 주방 영역 한 개를 먼저 선택해 주세요"]}
+        plans = self.assembly_plans(pid,scope,wall_id,skus,clear=clear,zone_id=zone_id,wall_range_mm=wall_range_mm,
+                                    reference_id=ref.referenceId,reference_analysis=analysis)
+        chosen,fit = style_ref.match(ref,plans["candidates"])
+        if plans.get("not_placed") or not chosen:
+            return {"ok":False,"reference":style_ref.describe(ref),"not_placed":plans.get("not_placed",[]),
+                    "issues":[plans.get("note") or "선택한 가전과 설치 조건을 모두 유지하는 배치가 없어요"],
+                    "excluded":plans.get("excluded",[])}
+        result = self.assembly_apply_candidate(pid,chosen["spec"],chosen["apps"],commit=commit)
+        if not result.get("ok",True):
+            return result
+        report = copy.deepcopy(chosen.get("reference_result") or self._reference_report({"scene_state":result.get("scene_state",{})}))
+        out = {"ok":True,"reference":style_ref.describe(ref),"layout":chosen["layout"],"layout_ko":chosen["layout_ko"],
+               "fit":fit,"report":report,"reference_result":report,"spec":chosen["spec"],"apps":chosen["apps"],
+               "score":chosen["score"],"assessment":chosen.get("assessment"),"zone_id":zone_id,
+               "conditions_revision":revision,"reference_revision":style_ref.fingerprint(ref),
+               "furniture":chosen.get("furniture",[]),"composition":chosen.get("composition",[])}
+        if commit:
+            result["assembly_result"] = {**result.get("assembly_result",{}),**out}
+            return result
+        return {**result,**out,"preview":True}
 
     def analyze_reference(self, data: bytes, mime: str, ref_id: str) -> dict:
         """사진 한 장 → 검증된 분석 JSON (저장하지 않는다. 적용은 assembly_reference(analysis=...))."""

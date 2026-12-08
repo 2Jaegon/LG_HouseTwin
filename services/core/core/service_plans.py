@@ -347,10 +347,14 @@ class PlanMixin:
 
     def assembly_plans(self, pid: str, scope: str, wall_id: str | None, skus: list[str],
                        walls_pick: list[str] | None = None, clear: list[str] | None = None, *,
-                       zone_id=None, wall_range_mm=None, island_functions=None, island_seating=0) -> dict:
+                       zone_id=None, wall_range_mm=None, island_functions=None, island_seating=0,
+                       reference_id=None,reference_analysis=None) -> dict:
         """walls_pick: 주방 전체에서 쓸 벽 (없으면 자동). clear: 숨기고 계산할 스캔 가구 (service_area)."""
         room, p0 = self.get_room(pid), self.get_project(pid)
         from .service import Invalid
+        from recommender import style_ref
+        from recommender.kitchen_composition import from_reference
+        ref = self._ref(reference_id,reference_analysis) if reference_id or reference_analysis is not None else None
         selected = self._selected_kitchen_zone(p0,zone_id) if scope == "kitchen" else None
         if scope == "wall" and not wall_id:
             raise Invalid("사용할 벽을 선택해 주세요")
@@ -383,6 +387,10 @@ class PlanMixin:
         revision = self._planning_revision(room,p0,selected["zone_id"] if selected else None,skus,scope=scope)
         for spec in specs:
             spec.update(requested_skus=list(skus),conditions_revision=revision)
+            if ref:
+                spec.update(reference_id=ref.referenceId,reference_revision=style_ref.fingerprint(ref),composition=from_reference(ref))
+                if reference_analysis is not None:
+                    spec["reference"] = ref.model_dump()
             if selected:
                 spec["zone_id"]=selected["zone_id"]
             if wall_range_mm is not None:
@@ -536,6 +544,7 @@ class PlanMixin:
                 "pantry": bool(spec.get("pantry")), "blocking": [], "modules": sum(len(pl["modules"]) for _, pl in res["plans"]),
                 "apps": apps, "unplaced": unplaced, "replaces": replaces, "notes": notes, "_m": self._metrics(room, q, res), "_res": res,
                 "assessment":res.get("assessment"),"furniture":furniture,
+                "reference_result":copy.deepcopy(res.get("reference_result") or {}),
                 "composition":[pl["composition"] for _,pl in res["plans"] if pl.get("composition")]}
 
     @staticmethod
@@ -569,10 +578,15 @@ class PlanMixin:
                         | {f"{f['label']}: {f['summary']}" for r in res["reports"] for f in r["fit"] if f["verdict"] in ("unknown", "conditional")})
         function=(c["spec"].get("island_function"))
         name=LAYOUT_KO[c["layout"]]+(" · "+{"storage":"작업·수납형","sink":"싱크·식기세척기형","cooktop":"인덕션형","mixed":"싱크·인덕션 복합형"}[function] if function else "")
+        reference = None
+        if c["spec"].get("reference_id"):
+            from recommender import style_ref
+            reference = style_ref.describe(self._ref(c["spec"]["reference_id"],c["spec"].get("reference")))
         return {"id": c["id"], "type": c.get("type"), "type_ko": c.get("type_ko"), "layout": c["layout"], "layout_ko": name,
                 "spec": c["spec"], "apps": c["apps"], "score": c["score"], "checks": checks, "island": c["island"],
                 "unplaced": c["unplaced"], "replaces": c["replaces"], "notes": c["notes"], "clears": c.get("clears", []),
                 "furniture":c.get("furniture",[]),"composition":c.get("composition",[]),
+                "reference":reference,"reference_result":copy.deepcopy(c.get("reference_result") or {}),
                 "assessment":c.get("assessment"),"can_preview":True,"can_apply":not bool(c["unplaced"]),
                 "walls": [{"wall_id": wid, "roles": w["roles"], "fill_rate": pl["fill_rate"],
                            "modules": [{"role": m["role"], "w": m["w"], "tier": m["tier"], "sku": m.get("sku")} for m in pl["modules"]]}
