@@ -66,3 +66,9 @@ test('레퍼런스 조합도 형태·식사와 가구 외형 선택을 빠뜨리
   for(const key of ['skus','zone_id','island_shapes','island_functions','island_seating','dining_mode','dining_seats','display_tall','hood_style'])assert.deepEqual(selected[key],request[key],key);
   selected.island_shapes.push('rectangle');assert.deepEqual(request.island_shapes,['waterfall']);
 });
+
+test('새 형태·식사 옵션은 구형 서버 대체계산에서 조용히 버리지 않는다',async()=>{
+  const {requestPlans}=await import('../../apps/web/js/planclient.js');const paths=[];
+  const result=await requestPlans(async path=>{paths.push(path);throw Error('연결 실패');},'p',{scope:'wall',wall_id:'w',skus:['KEEP'],dining_mode:'island',dining_seats:3,island_shapes:['waterfall'],display_tall:'prefer',hood_style:'hidden'});
+  assert.equal(paths.length,1);assert.equal(result.source,'review');assert.equal(result.adjustments[0].can_apply,false);
+});
