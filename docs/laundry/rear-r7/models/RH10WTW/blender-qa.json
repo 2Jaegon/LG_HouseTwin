@@ -1,0 +1,38 @@
+{
+  "sku": "RH10WTW",
+  "reimported_final_glb": true,
+  "glb_sha256": "6bfb6fda95c5e653521d8730e3288b739e7a33ec911bed43e2b54275c093238c",
+  "bounds_m": {
+    "min": [
+      -0.3002900183200836,
+      -0.32999998331069946,
+      0.0
+    ],
+    "max": [
+      0.3002900183200836,
+      0.33000001311302185,
+      0.8500000238418579
+    ],
+    "size": [
+      0.6005800366401672,
+      0.6599999964237213,
+      0.8500000238418579
+    ]
+  },
+  "rear_profile": "dryer_compact_oblong",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RH10WTW/rear.png",
+      "sha256": "8771251a11743ca212c6989f4327284458fd2bea3340fcead6a11b2297e04fb4",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RH10WTW/rear-threequarter.png",
+      "sha256": "72cc26505f66e749a418c51a0cd09a60878ee7edea3b4eacf7e8f7efdebbb6f2",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

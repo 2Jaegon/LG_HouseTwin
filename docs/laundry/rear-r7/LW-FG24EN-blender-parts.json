@@ -1,0 +1,12 @@
+{
+  "group": "LW-FG24EN",
+  "source_fusion": {
+    "file": "models/lg/laundry/groups/LW-FG24EN/source/r7/LW-FG24EN-rear-r7.f3d",
+    "sha256": "eb6e2648cd2cac68427081b23679c0226a25625cfeefe0f56214e78bf80c7885",
+    "bytes": 393418
+  },
+  "new_parts": 14,
+  "file": "models/lg/laundry/groups/LW-FG24EN/source/r7/LW-FG24EN-rear-r7-parts.glb",
+  "sha256": "c0636ef5e6c0af8bd08fca195aef58039a23b9cfa783f3ef5e8ccc81dfc47d3a",
+  "material_colours_and_press_depth_are_display_estimates": true
+}

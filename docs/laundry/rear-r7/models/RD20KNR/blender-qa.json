@@ -1,0 +1,38 @@
+{
+  "sku": "RD20KNR",
+  "reimported_final_glb": true,
+  "glb_sha256": "47f2a64b031e1bbe56583d2741a04a6cb1432d2daae8305f1a65b141eb5c6cbe",
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD20KNR/rear.png",
+      "sha256": "900a9ea8eb42d3639584802b9017d0fd825691192734a7f9ab304c667a319f71",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD20KNR/rear-threequarter.png",
+      "sha256": "879319301062d7a3960a5d40c6e32c4d24d95b0cfe6dce1b37d09d05f06bc40f",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

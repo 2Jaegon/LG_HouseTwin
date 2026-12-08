@@ -1,0 +1,38 @@
+{
+  "sku": "FX25EAR",
+  "reimported_final_glb": true,
+  "glb_sha256": "cfc67873ac22846f179afb4d16cae5941a3196c4c274e0a0495b38eadb6f74db",
+  "bounds_m": {
+    "min": [
+      -0.3500000238418579,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.3500000238418579,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7000000476837158,
+      0.8300000131130219,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "washer_rounded_rect",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/FX25EAR/rear.png",
+      "sha256": "d778abcaf14eea873811fcd1a8581d3a0da25f3ff858ffacb165e2cbdeb82247",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/FX25EAR/rear-threequarter.png",
+      "sha256": "3e9f875846d9acbbd1c60e49b79b8df433922372aa64de7e8f07e12e6042a6ca",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

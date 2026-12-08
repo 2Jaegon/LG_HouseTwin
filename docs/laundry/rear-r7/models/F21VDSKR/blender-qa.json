@@ -1,0 +1,59 @@
+{
+  "sku": "F21VDSKR",
+  "reimported_final_glb": true,
+  "glb_sha256": "c40ff1f4c2244dd6817e0081120860ad22720318fede4b7ef55b7cf6cae00a74",
+  "bounds_m": {
+    "min": [
+      -0.3504300117492676,
+      -0.38499999046325684,
+      0.0
+    ],
+    "max": [
+      0.3504300117492676,
+      0.3850000202655792,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7008600234985352,
+      0.7700000107288361,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "washer_rounded_rect",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/F21VDSKR/rear.png",
+      "sha256": "48287b841c2cb8465a82653d4b6c4b167ce4b18d60a57d4c250bf0c11b6c9f52",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F21VDSKR/rear-threequarter.png",
+      "sha256": "788ba24190a088229150deff63b4f17f0864df226cda261b5d2917a5dc3355f6",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F21VDSKR/closed-front.png",
+      "sha256": "9803fbcc07134fb411ed19d62c89aeac2fbde4cf61b0c810844c177363c56654",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F21VDSKR/open-threequarter.png",
+      "sha256": "216fe2b2f0472a504187c3a2f9497f85b8e4332ec1ca0e858667d995d285fe53",
+      "door_angle_display_only": 115,
+      "camera_projected_bounds_ndc": {
+        "min": [
+          0.11587285995483398,
+          0.0599999874830246
+        ],
+        "max": [
+          0.8841270208358765,
+          0.93999844789505
+        ]
+      },
+      "full_product_and_door_in_frame": true
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

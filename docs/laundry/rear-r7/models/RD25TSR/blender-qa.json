@@ -1,0 +1,38 @@
+{
+  "sku": "RD25TSR",
+  "reimported_final_glb": true,
+  "glb_sha256": "ad5cd84a5b4f114ba444c380db80be78844211a150f752f2ee87d02d1b11bb58",
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD25TSR/rear.png",
+      "sha256": "897fcdd91270dc3a04bde98168c87a8f18ffcccaf92b6d25d8a193a63cee262d",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD25TSR/rear-threequarter.png",
+      "sha256": "317bce3ecf7f726bdc3e06c9860f161cad31243b955150309f9e2d7dec8a62d4",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

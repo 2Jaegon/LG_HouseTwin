@@ -1,0 +1,38 @@
+{
+  "sku": "FX25GAR",
+  "reimported_final_glb": true,
+  "glb_sha256": "c6181f2a8ca950321aa91417a913b71c6a8d6046a57a1fb7640c108858416b72",
+  "bounds_m": {
+    "min": [
+      -0.3500000238418579,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.3500000238418579,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7000000476837158,
+      0.8300000131130219,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "washer_rounded_rect",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/FX25GAR/rear.png",
+      "sha256": "efcf80c39d42c70a99f127bc99eca0bf4de5bd7ae042d935264fea8bbc2f5c13",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/FX25GAR/rear-threequarter.png",
+      "sha256": "fffed6d7810297baac359638dff58c7d655e5dcb4267e94f79611f5fa3adc948",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

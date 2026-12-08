@@ -1,0 +1,346 @@
+{
+  "revision": "r7-rear-appearance-independent-review",
+  "status": "four_representative_final_glbs_and_framing_reviewed",
+  "scope": "대표4종의 현재canonical GLB와 blender-qa SHA 일치, 각4PNG 해시와QA렌더영수증일치를확인한뒤총16최종이미지 독립육안검토. 후면형상종류와최종전체문프레이밍범위만확인한다.",
+  "reviewed_models": [
+    {
+      "sku": "FG24EN",
+      "status": "schematic_shape_family_reviewed",
+      "images": [
+        {
+          "file": "docs/laundry/rear-r7/models/FG24EN/rear.png",
+          "sha256": "06811fb15713b62079e2196df9315f871de8ab763041fe99d4536c8a9d7eb15e",
+          "render_sha256_matches_qa_receipt": true
+        },
+        {
+          "file": "docs/laundry/rear-r7/models/FG24EN/rear-threequarter.png",
+          "sha256": "0aa701fbea7e72bc397163f157db73e195dabfe7346736a16508b8b01c0ae5f8",
+          "render_sha256_matches_qa_receipt": true
+        },
+        {
+          "file": "docs/laundry/rear-r7/models/FG24EN/closed-front.png",
+          "sha256": "1b8e3c3af6c21be130a459ab8d822b63ac9365e2395892c9ec4624ae2bf81a61",
+          "render_sha256_matches_qa_receipt": true
+        },
+        {
+          "file": "docs/laundry/rear-r7/models/FG24EN/open-threequarter.png",
+          "sha256": "79375d06a6bb4048b309258cc485531f6f57fac8df75e27ac7c829e401ec0c23",
+          "render_sha256_matches_qa_receipt": true,
+          "camera_projected_bounds_ndc": {
+            "min": [
+              0.07650464028120041,
+              0.06000003218650818
+            ],
+            "max": [
+              0.9234954118728638,
+              0.9399983882904053
+            ]
+          },
+          "full_product_and_door_in_frame_visually_confirmed": true,
+          "projection_values_source": "Parent Blender world_to_camera_view receipt; read/checked here, not independently recalculated."
+        }
+      ],
+      "official_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+        "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/manual-0.pdf",
+        "sha256": "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-04",
+        "model": "FG24EN",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-0a8d358e-p13.png",
+        "render_sha256": "bc54071d4ef063466da3c1085f7527cbd64bba5fe89086638d761520dfadef80"
+      },
+      "rear_observation": "공식 p13의 직사각 외장 안 둥근사각 후면 성형이라는 형상 종류와 일치한다. 이전의 큰 원통은 보이지 않는다. 상단 두 접속 표시와 중앙 둘레 네 원형 표시가 구분되어 있다. 사선에서 후면이 본체와 분리된 두꺼운 원판으로 보이지 않는다.",
+      "rear_shape_family_obvious_mismatch_found": false,
+      "rear_numeric_score": null,
+      "rear_full_appearance_accuracy_approved": false,
+      "rear_details_remaining": [
+        "공식 도해의 상단 비정형 프레스 연결부/미세 굴곡이 단순화됐다.",
+        "급수구의 나사/연결부, 전원선 및 배수호스 경로는 완전 재현되어 있지 않다.",
+        "네 원형 표시를 실제 설치 상태 운송볼트 잔존으로 오해하면 안 된다."
+      ],
+      "front_closed_observation": "조작부·문·세제함/서비스 커버가 정상 표시되고 후면 수정으로 인한 명백한 전면 형상 훼손은 이 이미지에서 발견되지 않았다.",
+      "front_open_observation": "최종 열림 사선에서 문 전체 외곽과 본체 상판·우측면·하단 다리가 프레임 안에 여백을 두고 들어온다. 문·드럼·래치가 개별 형상으로 보이며 이전 프레이밍 잘림이 해소됐다.",
+      "historic_front_closed_open_90_scope": "기존 고정 정성평가 결과를 변경 없는 전면 메시 범위에서만 재사용할 수 있다. 본 검토는 전면 메시의 바이트/좌표 동일성을 독립 검증하지 않았으며, 그 근거는 부모의 lossless patch 검증에 의존한다. 후면 또는 전체 제품 정확도90으로 확장하지 않는다.",
+      "new_front_numeric_rescore_performed": false,
+      "new_motion_or_site_approval": false,
+      "glb_sha256": "39b3f238e682f313f7b6e167a11bd52295e0b4950d897e75713121a51a1459c9",
+      "qa_glb_sha256_matches_current_canonical": true,
+      "reimported_final_glb": true,
+      "render_device": "CPU",
+      "whole_open_product_framing_passed": true,
+      "framing_followup": null,
+      "new_rear_numeric_rescore_performed": false
+    },
+    {
+      "sku": "F17NTPR",
+      "status": "schematic_shape_family_reviewed",
+      "images": [
+        {
+          "file": "docs/laundry/rear-r7/models/F17NTPR/rear.png",
+          "sha256": "af95b5b9b4825be8c1bfa17f923a9ab109382625d7bf61211ca4fc0a218c9aa5",
+          "render_sha256_matches_qa_receipt": true
+        },
+        {
+          "file": "docs/laundry/rear-r7/models/F17NTPR/rear-threequarter.png",
+          "sha256": "8a0d3334333b213adc72c39841e45c9ae1204200b0f8df4cf95ed001a2de0264",
+          "render_sha256_matches_qa_receipt": true
+        },
+        {
+          "file": "docs/laundry/rear-r7/models/F17NTPR/closed-front.png",
+          "sha256": "528a1b15be60d467a17562bf0cacb2eb0d6a5a9f6c271c2ae78fb304b29631ee",
+          "render_sha256_matches_qa_receipt": true
+        },
+        {
+          "file": "docs/laundry/rear-r7/models/F17NTPR/open-threequarter.png",
+          "sha256": "5251745e119946eed27d7fe02f15fa07852a6373e2d2e8120458200ee72e3554",
+          "render_sha256_matches_qa_receipt": true,
+          "camera_projected_bounds_ndc": {
+            "min": [
+              0.11665140837430954,
+              0.06000000983476639
+            ],
+            "max": [
+              0.8833486437797546,
+              0.9399983286857605
+            ]
+          },
+          "full_product_and_door_in_frame_visually_confirmed": true,
+          "projection_values_source": "Parent Blender world_to_camera_view receipt; read/checked here, not independently recalculated."
+        }
+      ],
+      "official_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=3j0bcVuSe6RF3OsAmoyA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/manual-current.pdf",
+        "sha256": "b3faf362b8fad98c477190f1579126222c768721d8f2956f394af1ca73070a9f",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "F17NTPR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-b3faf362-p13.png",
+        "render_sha256": "07770fa3dfb5e65c91240c866c8183ef464c6ba43d659b552ff1317dd9965c65"
+      },
+      "rear_observation": "공식 p13에 나타난 세로로 긴 둥근사각 중심과 좌우 세로 홈이라는 형상 종류를 구분했다. 일반 세탁기 후면과 다른 긴 비율이 보이며 큰 공통 원통은 보이지 않는다.",
+      "rear_shape_family_obvious_mismatch_found": false,
+      "rear_numeric_score": null,
+      "rear_full_appearance_accuracy_approved": false,
+      "rear_details_remaining": [
+        "공식 도해의 외곽 호스 보관 경로·상단 전원선·운송볼트/캡 세부는 단순화 또는 생략됐다.",
+        "긴 홈의 실제 깊이와 모서리 형상, 후면 판재 재질·색상은 자료로 확정되지 않는다."
+      ],
+      "front_closed_observation": "조작부·문·세제함/서비스 커버가 정상 표시되고 후면 수정으로 인한 명백한 전면 형상 훼손은 이 이미지에서 발견되지 않았다.",
+      "front_open_observation": "최종 열림 사선에서 문 전체 외곽과 본체 상판·우측면·하단 다리가 프레임 안에 여백을 두고 들어온다. 문·드럼·래치가 개별 형상으로 보이며 이전 프레이밍 잘림이 해소됐다.",
+      "historic_front_closed_open_90_scope": "기존 고정 정성평가 결과를 변경 없는 전면 메시 범위에서만 재사용할 수 있다. 본 검토는 전면 메시의 바이트/좌표 동일성을 독립 검증하지 않았으며, 그 근거는 부모의 lossless patch 검증에 의존한다. 후면 또는 전체 제품 정확도90으로 확장하지 않는다.",
+      "new_front_numeric_rescore_performed": false,
+      "new_motion_or_site_approval": false,
+      "glb_sha256": "193c917c75a0e79fd5cefc700da8155d8e1e259e65a8e3f89fd496087dc2a100",
+      "qa_glb_sha256_matches_current_canonical": true,
+      "reimported_final_glb": true,
+      "render_device": "CPU",
+      "whole_open_product_framing_passed": true,
+      "framing_followup": null,
+      "new_rear_numeric_rescore_performed": false
+    },
+    {
+      "sku": "RD20ENER",
+      "status": "schematic_shape_family_reviewed",
+      "official_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+        "file": "models/lg/laundry/RD20ENER/references/manual-baseline-current.pdf",
+        "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+        "pdf_page": 40,
+        "printed_page": 40,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-03",
+        "model": "RD20ENER",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-98636310-p40.png",
+        "render_sha256": "3c05b3dd5972ed01325c6f399824b05bcc682af5ede6868188e9b516dce92358"
+      },
+      "rear_observation": "큰 동심원 성형부가 직사각 후면 안에 있고 하단 연결 영역이 후면 시점 오른쪽에 있어 공식p40의 형상 종류와 방향에 맞는다. 이전 평면 원통 단일체보다 도해의 동심원 구분이 보인다.",
+      "rear_shape_family_obvious_mismatch_found": false,
+      "rear_numeric_score": null,
+      "rear_full_appearance_accuracy_approved": false,
+      "rear_details_remaining": [
+        "공식 하단 비대칭·경사 요철과 실제 배수 커넥터는 둥근사각 영역으로 간소화되어 있다.",
+        "상단 미세 가공, 실제 성형 깊이·소재·색·포트 좌표는 미확인이다."
+      ],
+      "front_closed_observation": "조작부와 닫힌 문이 정상 표시된다. 유리의 반사/굴절은 기존 시각화 근사이며 실제 광학물성으로 확정하지 않는다.",
+      "historic_front_closed_open_90_scope": "기존 고정 정성평가는 전면 메시·재질·텍스처가 변경되지 않았다는 별도 lossless 검증 범위에서만 재사용한다. 후면90으로 확장하지 않는다.",
+      "new_front_numeric_rescore_performed": false,
+      "new_motion_or_site_approval": false,
+      "glb_sha256": "3eeb4fae157b2e2b6c5e49c6a1f5ab11b8af0d84e66e051a264c39be29dea281",
+      "qa_glb_sha256_matches_current_canonical": true,
+      "reimported_final_glb": true,
+      "render_device": "CPU",
+      "front_open_observation": "최종 열림 사선에서 문 전체 외곽과 본체 상판·우측면·하단 다리가 프레임 안에 여백을 두고 들어온다. 문·드럼·래치가 개별 형상으로 보이며 이전 프레이밍 잘림이 해소됐다.",
+      "whole_open_product_framing_passed": true,
+      "framing_followup": null,
+      "images": [
+        {
+          "file": "docs/laundry/rear-r7/models/RD20ENER/rear.png",
+          "sha256": "615e8841c33b3fefe41dc6c933adfdc7a30d43f37c55e8aa84c895e5d0152f91",
+          "render_sha256_matches_qa_receipt": true
+        },
+        {
+          "file": "docs/laundry/rear-r7/models/RD20ENER/rear-threequarter.png",
+          "sha256": "0eb49bf0fbe557c2ae74ad853aed61a3b58fb397363cdd14cf8b8fc25af0a726",
+          "render_sha256_matches_qa_receipt": true
+        },
+        {
+          "file": "docs/laundry/rear-r7/models/RD20ENER/closed-front.png",
+          "sha256": "24f1a33ce6f9565755a6bbbae09315209a007fde22a91baf51ba06dfc7dcecbf",
+          "render_sha256_matches_qa_receipt": true
+        },
+        {
+          "file": "docs/laundry/rear-r7/models/RD20ENER/open-threequarter.png",
+          "sha256": "ecf27cf7570f4c8f2bdc6f8177f00ec80b19d99d2b91a32768b47c3b3962e422",
+          "render_sha256_matches_qa_receipt": true,
+          "camera_projected_bounds_ndc": {
+            "min": [
+              0.10350268334150314,
+              0.0599999874830246
+            ],
+            "max": [
+              0.8964973092079163,
+              0.93999844789505
+            ]
+          },
+          "full_product_and_door_in_frame_visually_confirmed": true,
+          "projection_values_source": "Parent Blender world_to_camera_view receipt; read/checked here, not independently recalculated."
+        }
+      ],
+      "new_rear_numeric_rescore_performed": false
+    },
+    {
+      "sku": "RH10VTA",
+      "status": "schematic_shape_family_reviewed",
+      "official_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/manual-current.pdf",
+        "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+        "pdf_page": 35,
+        "printed_page": 35,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RH10VTA",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-35ba1296-p35.png",
+        "render_sha256": "b8fa1d9228e71395cdda75d38a88dafd7b60d0a321226f30011c0e1aed3b72e0"
+      },
+      "rear_observation": "공식p35의 긴 비대칭 타원/강낭콩형 성형부와 하부로 갈수록 뒤 시점 오른쪽으로 기운 윤곽이 보인다. 상단의 환기 구역, 하단 왼쪽 환기 구역, 하단 오른쪽 연결 영역이 구분되며 RD계열 동심원과 다른 후면으로 표현됐다.",
+      "rear_shape_family_obvious_mismatch_found": false,
+      "rear_numeric_score": null,
+      "rear_full_appearance_accuracy_approved": false,
+      "rear_details_remaining": [
+        "공식의 실제 루버 형태·미세 프레스·커넥터·케이블 경로는 단순화/생략됐다.",
+        "성형부 깊이·소재·색·포트 좌표 및 돌출량은 미확인이다."
+      ],
+      "front_closed_observation": "전통형 다이얼·우측 표시부·물통과 닫힌 문이 정상 표시된다.",
+      "historic_front_closed_open_90_scope": "기존 고정 정성평가는 전면 메시·재질·텍스처가 변경되지 않았다는 별도 lossless 검증 범위에서만 재사용한다. 후면90으로 확장하지 않는다.",
+      "new_front_numeric_rescore_performed": false,
+      "new_motion_or_site_approval": false,
+      "glb_sha256": "09846b88bb2cb3762befc2bad89942182c2590f2262788bcc2ea9c9dd8ae9d9f",
+      "qa_glb_sha256_matches_current_canonical": true,
+      "reimported_final_glb": true,
+      "render_device": "CPU",
+      "whole_open_product_framing_passed": true,
+      "front_open_observation": "최종 열림 사선에서 문 전체 외곽과 본체 상판·우측면·하단 다리가 프레임 안에 여백을 두고 들어온다. 문·드럼·래치가 개별 형상으로 보이며 이전 프레이밍 잘림이 해소됐다.",
+      "framing_followup": null,
+      "new_rear_numeric_rescore_performed": false,
+      "images": [
+        {
+          "file": "docs/laundry/rear-r7/models/RH10VTA/rear.png",
+          "sha256": "4e938808f5199b61dac39b46ddf45ad0f16df280940e698fb4944099b5ae5d69",
+          "render_sha256_matches_qa_receipt": true
+        },
+        {
+          "file": "docs/laundry/rear-r7/models/RH10VTA/rear-threequarter.png",
+          "sha256": "0537070d4cc555100f8dd36841fb99463edc46736a6167fb38e7715c7c12c35d",
+          "render_sha256_matches_qa_receipt": true
+        },
+        {
+          "file": "docs/laundry/rear-r7/models/RH10VTA/closed-front.png",
+          "sha256": "74c9fd1e8b84d47d3ffa49959910af24c042217e456bf54ad79526c0b598f8aa",
+          "render_sha256_matches_qa_receipt": true
+        },
+        {
+          "file": "docs/laundry/rear-r7/models/RH10VTA/open-threequarter.png",
+          "sha256": "494c5cace271835198798dd0bb271e4d78d05ac59529574bc15e487d0ded5327",
+          "render_sha256_matches_qa_receipt": true,
+          "camera_projected_bounds_ndc": {
+            "min": [
+              0.11144620180130005,
+              0.06000000983476639
+            ],
+            "max": [
+              0.8885537385940552,
+              0.9399982690811157
+            ]
+          },
+          "full_product_and_door_in_frame_visually_confirmed": true,
+          "projection_values_source": "Parent Blender world_to_camera_view receipt; read/checked here, not independently recalculated."
+        }
+      ]
+    }
+  ],
+  "deferred_models": [],
+  "global_limits": [
+    "모든 후면 성형 깊이·돌출량·소재·RGB색·정확 포트 좌표는 미확인이다.",
+    "공용 설명서 도해의 형상 종류 확인을 모델의 실측 설계·설치 인터페이스 검증으로 사용하지 않는다.",
+    "rear90 등 숫자 후면 외관 점수를 부여하지 않았고, 기존 전면90을 후면/제품전체 정확도로 확장하지 않는다.",
+    "후면의 미세 프레스·호스·전원선·연결부·루버는 단순화/생략됐다.",
+    "이 검토는 대표4종의16이미지 범위이며, 모든36수정SKU를 독립육안재평가한 것은 아니다. 모델별공식도해매핑36종과 부모의내보내기검증을별도로참조한다.",
+    "실제8010 편집기·저장복원·물리간섭·현장설치검수는별도다."
+  ],
+  "superseded_intermediate_history": [
+    {
+      "sku": "FG24EN",
+      "status": "superseded_intermediate_framing_failure",
+      "old_open_render_sha256": "ec56ee2792598e76ecb98d93761cf434e3d41c332c58ad92d19eb1581d11fa72",
+      "reason": "문/드럼/래치가 보이나 현재 열림 사선은 본체 상판 상부와 우측 본체 외곽이 프레임에서 잘린다. 문 왼쪽 테두리도 경계에 붙어 일부 잘림 가능성이 있어 전체 문+본체 프레이밍 통과로 사용하면 안 된다.",
+      "resolved_by": "Final projection-fitted re-render with measured NDC margin and independent visual reinspection."
+    },
+    {
+      "sku": "F17NTPR",
+      "status": "superseded_intermediate_framing_failure",
+      "old_open_render_sha256": "6ac15537a50af12650920032f4bab8d77fd39b00250176984b5a5a7608383458",
+      "reason": "문/드럼/래치가 보이나 현재 열림 사선은 본체 상판 상부와 우측 본체 외곽이 프레임에서 잘린다. 문 왼쪽 테두리도 경계에 붙어 일부 잘림 가능성이 있어 전체 문+본체 프레이밍 통과로 사용하면 안 된다.",
+      "resolved_by": "Final projection-fitted re-render with measured NDC margin and independent visual reinspection."
+    },
+    {
+      "sku": "RD20ENER",
+      "status": "superseded_intermediate_framing_failure",
+      "old_open_render_sha256": "555fe340dc7a6fcac3f4605d3c63d6dc1a5477d386c03bc347797720e6c4bc37",
+      "reason": "문/드럼/래치가 보이나 현재 열림 사선은 본체 상판 상부와 우측 본체 외곽이 프레임에서 잘린다. 문 왼쪽 테두리도 경계에 붙어 일부 잘림 가능성이 있어 전체 문+본체 프레이밍 통과로 사용하면 안 된다.",
+      "resolved_by": "Final projection-fitted re-render with measured NDC margin and independent visual reinspection."
+    }
+  ],
+  "summary": {
+    "representative_models_reviewed": 4,
+    "final_images_reviewed": 16,
+    "current_glb_sha_matches": 4,
+    "qa_render_hashes_match": 16,
+    "whole_open_product_framing_passed": 4,
+    "rear_numeric_scores_assigned": 0,
+    "new_front_numeric_scores_assigned": 0,
+    "physical_installation_approved": false
+  }
+}

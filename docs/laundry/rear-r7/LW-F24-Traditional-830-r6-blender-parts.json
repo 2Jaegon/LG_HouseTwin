@@ -1,0 +1,12 @@
+{
+  "group": "LW-F24-Traditional-830-r6",
+  "source_fusion": {
+    "file": "models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/r7/LW-F24-Traditional-830-r6-rear-r7.f3d",
+    "sha256": "88a30249ee034f555e1d21355ec11e1b3c4feb7050671f5f65381a20b6ee8403",
+    "bytes": 395896
+  },
+  "new_parts": 14,
+  "file": "models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/r7/LW-F24-Traditional-830-r6-rear-r7-parts.glb",
+  "sha256": "9ec17557da04323c00c3defa159cba2ada4d8e2e160e434f35b0a6752900c885",
+  "material_colours_and_press_depth_are_display_estimates": true
+}

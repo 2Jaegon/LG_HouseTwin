@@ -82,7 +82,8 @@
       "angle_source": "해당 SKU 공식 열린 사진의 펼쳐진 자세 대응용 개별 시각화 추정. 실제 최대각 아님",
       "physical_collision_eligible": false,
       "rim_radius_m": 0.3
-    }
+    },
+    "physical_collision_eligible": false
   },
   "installation": {
     "profiles": {},
@@ -123,17 +124,16 @@
   "qa": {
     "appearance_closed_score": 90.0,
     "appearance_open_score": 90.0,
-    "release_gate": "appearance_and_editor_pass_installation_pending",
+    "release_gate": "r7_rear_schematic_updated_actual_editor_review_pending",
     "appearance_revision": "r6-batch12",
-    "editor_verified": true,
+    "editor_verified": false,
     "physical_installation_approved": false,
     "appearance_review": "docs/laundry/expansion-60/batch-12/visual-review.json",
-    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
-    "current_verified_asset_sha256": {
-      "closed": "f14060b6c8157e2839e87e291e190adc2a737448ecb40180586e2a6b1efbae49",
-      "interactive": "95f049ccbbd150166a8e08e3e7196b40883b25e474741bfd212aed5e29da161d",
-      "open": "2136c0bb9af4fcb0ca798ee9b3a852ff483092e1facb459760d09af016042d1e"
-    }
+    "current_editor_review": "docs/laundry/rear-r7/editor/results.json",
+    "current_verified_asset_sha256": {},
+    "rear_review": "official_schematic_contour_only_dimensions_material_pending",
+    "rear_appearance_score": null,
+    "front_appearance_scores_reused_from_unchanged_front_meshes": true
   },
   "geometry_reuse": {
     "approved": true,
@@ -177,5 +177,41 @@
       "door-inner-detail.png",
       "latch-detail.png"
     ]
+  },
+  "rear_appearance": {
+    "revision": "r7",
+    "profile": "dryer_concentric",
+    "source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+      "file": "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-0.pdf",
+      "sha256": "865dbaa3524b004b54172a703be346764806e9325aff0117d9296743d72a0c8c",
+      "pdf_page": 35,
+      "printed_page": 35,
+      "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+      "source_checked_at": "2026-12-04",
+      "model": "RG20GN",
+      "exact_sku_support_mapping_reused": true,
+      "common_manual_warning": true,
+      "figure_units": "not dimensioned",
+      "measurement_datum": null,
+      "render_file": "docs/laundry/rear-r7/official-865dbaa3-p35.png",
+      "render_sha256": "33572d580476b5428cf06df967c948cb88dd5c7c506e7d129da5aa9997e21546"
+    },
+    "evidence_scope": "Common official manual rear diagram mapped through this exact SKU support page; schematic contour class only",
+    "display_geometry": "Continuous rear casing and model-specific stamped outline; local dimensions and finish are visual estimates",
+    "mechanical_dimensions_verified": false,
+    "verified_projection_mm": null,
+    "material_accuracy_verified": false,
+    "full_rear_accuracy_verified": false,
+    "display_positions_are_connection_points": false,
+    "not_installation_evidence": [
+      "press depth",
+      "rear datum/projection",
+      "port coordinates",
+      "hose/cable routes",
+      "kit mounting"
+    ],
+    "native_source_directory": "models/lg/laundry/groups/LD-RG20GN-820/source/r7",
+    "prior_front_appearance_scores_scope": "Historical closed/open front, controls, drum, latch and door review; not a 90/100 approval for the rear"
   }
 }

@@ -1,0 +1,194 @@
+[
+  {
+    "group": "LW-F17-650-780-r6",
+    "sku": "F17NTPR",
+    "skus": [
+      "F17NTPR"
+    ],
+    "category": "washer",
+    "outer_dimensions_mm": {
+      "width": 650,
+      "height": 950,
+      "depth": 780
+    },
+    "baseline_fusion": "models/lg/laundry/groups/LW-F17-650-780-r6/source/LW-F17-650-780-r6.f3d"
+  },
+  {
+    "group": "LW-F19-WhiteDoor-770-r6",
+    "sku": "F19WDWPR",
+    "skus": [
+      "F19WDWPR"
+    ],
+    "category": "washer",
+    "outer_dimensions_mm": {
+      "width": 700,
+      "height": 990,
+      "depth": 770
+    },
+    "baseline_fusion": "models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/LW-F19-WhiteDoor-770-r6.f3d"
+  },
+  {
+    "group": "LW-F21-Traditional-770-r6",
+    "sku": "F21VDSKR",
+    "skus": [
+      "F21VDSKR"
+    ],
+    "category": "washer",
+    "outer_dimensions_mm": {
+      "width": 700,
+      "height": 990,
+      "depth": 770
+    },
+    "baseline_fusion": "models/lg/laundry/groups/LW-F21-Traditional-770-r6/source/LW-F21-Traditional-770-r6.f3d"
+  },
+  {
+    "group": "LW-F24-Traditional-830-r6",
+    "sku": "F24VDSPR",
+    "skus": [
+      "F24VDSPR",
+      "F24WDLPR",
+      "F24WDWPR"
+    ],
+    "category": "washer",
+    "outer_dimensions_mm": {
+      "width": 700,
+      "height": 990,
+      "depth": 830
+    },
+    "baseline_fusion": "models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/LW-F24-Traditional-830-r6.f3d"
+  },
+  {
+    "group": "LW-FG19-21-770-r6",
+    "sku": "FG19VNR",
+    "skus": [
+      "FG19VNR",
+      "FG19WNR",
+      "FG21GNR",
+      "FG21KNR",
+      "FG21VNR"
+    ],
+    "category": "washer",
+    "outer_dimensions_mm": {
+      "width": 700,
+      "height": 990,
+      "depth": 770
+    },
+    "baseline_fusion": "models/lg/laundry/groups/LW-FG19-21-770-r6/source/LW-FG19-21-770-r6.f3d"
+  },
+  {
+    "group": "LW-FG24EN",
+    "sku": "FG24EN",
+    "skus": [
+      "FG24EN"
+    ],
+    "category": "washer",
+    "outer_dimensions_mm": {
+      "width": 700,
+      "height": 990,
+      "depth": 830
+    },
+    "baseline_fusion": "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.f3d"
+  },
+  {
+    "group": "LW-FX25",
+    "sku": "FX23GNGR",
+    "skus": [
+      "FX23GNGR",
+      "FX23WNAR",
+      "FX25EAR",
+      "FX25GAR"
+    ],
+    "category": "washer",
+    "outer_dimensions_mm": {
+      "width": 700,
+      "height": 990,
+      "depth": 830
+    },
+    "baseline_fusion": "models/lg/laundry/groups/LW-FX25/source/LW-FX25.f3d"
+  },
+  {
+    "group": "LD-RD20ENER-824",
+    "sku": "RD20ENER",
+    "skus": [
+      "RD20ENER",
+      "RD20GNGR",
+      "RD20KNR",
+      "RD20KNTR",
+      "RD20VNR",
+      "RD20WNR"
+    ],
+    "category": "dryer",
+    "outer_dimensions_mm": {
+      "width": 700,
+      "height": 990,
+      "depth": 824
+    },
+    "baseline_fusion": "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824.f3d"
+  },
+  {
+    "group": "LD-RD20-Steam-824-r6",
+    "sku": "RD20WSQR",
+    "skus": [
+      "RD20WSQR",
+      "RD21ESER",
+      "RD21GSGR"
+    ],
+    "category": "dryer",
+    "outer_dimensions_mm": {
+      "width": 700,
+      "height": 990,
+      "depth": 824
+    },
+    "baseline_fusion": "models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/LD-RD20-Steam-824-r6.f3d"
+  },
+  {
+    "group": "LD-RD25-Steam-824-r6",
+    "sku": "RD25ASR",
+    "skus": [
+      "RD25ASR",
+      "RD25ESER",
+      "RD25GSGR",
+      "RD25IS",
+      "RD25ISR",
+      "RD25TSR",
+      "RD25VSR"
+    ],
+    "category": "dryer",
+    "outer_dimensions_mm": {
+      "width": 700,
+      "height": 990,
+      "depth": 824
+    },
+    "baseline_fusion": "models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/LD-RD25-Steam-824-r6.f3d"
+  },
+  {
+    "group": "LD-RG20GN-820",
+    "sku": "RG20GN",
+    "skus": [
+      "RG20GN"
+    ],
+    "category": "dryer",
+    "outer_dimensions_mm": {
+      "width": 700,
+      "height": 990,
+      "depth": 820
+    },
+    "baseline_fusion": "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.f3d"
+  },
+  {
+    "group": "LD-RH10-600-660-r6",
+    "sku": "RH10VTA",
+    "skus": [
+      "RH10VTA",
+      "RH10WTA",
+      "RH10WTW"
+    ],
+    "category": "dryer",
+    "outer_dimensions_mm": {
+      "width": 600,
+      "height": 850,
+      "depth": 660
+    },
+    "baseline_fusion": "models/lg/laundry/groups/LD-RH10-600-660-r6/source/LD-RH10-600-660-r6.f3d"
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "sku": "RD25IS",
+  "reimported_final_glb": true,
+  "glb_sha256": "f0caa5709d87a9d005d164b3870d71c8e86d0479041528f353fd0735f9a2d14f",
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD25IS/rear.png",
+      "sha256": "cf0947ca1205a8e3fea25464d1480ee3239da6f055d63262883cd337bbc41bf8",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD25IS/rear-threequarter.png",
+      "sha256": "d2f3aa1daa0c487b4b498234e5ab6335830ac60080bdf6b791684480b037aa76",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

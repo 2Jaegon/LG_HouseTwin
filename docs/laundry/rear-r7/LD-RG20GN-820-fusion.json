@@ -1,0 +1,986 @@
+{
+  "group": "LD-RG20GN-820",
+  "skus": [
+    "RG20GN"
+  ],
+  "revision": "r7",
+  "profile": "dryer_concentric",
+  "baseline": "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.f3d",
+  "baseline_sha256": "67bbc5002df17b197ec680e320e44223aa57653d57cdf2c4551b7140e9e412c3",
+  "baseline_unchanged": true,
+  "official_sources": [
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+      "file": "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-0.pdf",
+      "sha256": "865dbaa3524b004b54172a703be346764806e9325aff0117d9296743d72a0c8c",
+      "pdf_page": 35,
+      "printed_page": 35,
+      "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+      "source_checked_at": "2026-12-04",
+      "model": "RG20GN",
+      "exact_sku_support_mapping_reused": true,
+      "common_manual_warning": true,
+      "figure_units": "not dimensioned",
+      "measurement_datum": null,
+      "render_file": "docs/laundry/rear-r7/official-865dbaa3-p35.png",
+      "render_sha256": "33572d580476b5428cf06df967c948cb88dd5c7c506e7d129da5aa9997e21546"
+    }
+  ],
+  "retained_native_parts": 48,
+  "new_parts": [
+    {
+      "name": "R7RearSideClosure_-1",
+      "material": "R7Cabinet",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearSideClosure_1",
+      "material": "R7Cabinet",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearTopClosure",
+      "material": "R7Cabinet",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearBottomClosure",
+      "material": "R7Cabinet",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearPlate",
+      "material": "R7Panel",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearCircularStamp",
+      "material": "R7Panel",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearOuterConcentric",
+      "material": "R7Panel",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearInnerConcentric",
+      "material": "R7Panel",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearCenterPress",
+      "material": "R7Panel",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearLowerAsymmetricPress",
+      "material": "R7Panel",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearUpperVentVisual_0",
+      "material": "R7Shadow",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearUpperVentVisual_1",
+      "material": "R7Shadow",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearUpperVentVisual_2",
+      "material": "R7Shadow",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearUpperVentVisual_3",
+      "material": "R7Shadow",
+      "parent": "Body",
+      "display_coordinates_only": true
+    },
+    {
+      "name": "R7RearDrainAreaVisual",
+      "material": "R7Shadow",
+      "parent": "Body",
+      "display_coordinates_only": true
+    }
+  ],
+  "parts_bounds_mm": [
+    {
+      "name": "LevelFoot_-305_-310",
+      "lo": [
+        -317.0,
+        -322.0,
+        0.0
+      ],
+      "hi": [
+        -293.0,
+        -298.0,
+        20.0
+      ]
+    },
+    {
+      "name": "LevelFoot_-305_350",
+      "lo": [
+        -317.0,
+        338.0,
+        0.0
+      ],
+      "hi": [
+        -293.0,
+        362.0,
+        20.0
+      ]
+    },
+    {
+      "name": "LevelFoot_305_-310",
+      "lo": [
+        293.0,
+        -322.0,
+        0.0
+      ],
+      "hi": [
+        317.0,
+        -298.0,
+        20.0
+      ]
+    },
+    {
+      "name": "LevelFoot_305_350",
+      "lo": [
+        293.0,
+        338.0,
+        0.0
+      ],
+      "hi": [
+        317.0,
+        362.0,
+        20.0
+      ]
+    },
+    {
+      "name": "SidePressLineEstimate_-1_0",
+      "lo": [
+        -350.0,
+        50.0,
+        210.0
+      ],
+      "hi": [
+        -349.94,
+        51.29999999999999,
+        860.0
+      ]
+    },
+    {
+      "name": "SidePressLineEstimate_-1_1",
+      "lo": [
+        -350.0,
+        140.0,
+        210.0
+      ],
+      "hi": [
+        -349.94,
+        141.3,
+        860.0
+      ]
+    },
+    {
+      "name": "SidePressLineEstimate_-1_2",
+      "lo": [
+        -350.0,
+        230.0,
+        210.0
+      ],
+      "hi": [
+        -349.94,
+        231.3,
+        860.0
+      ]
+    },
+    {
+      "name": "SidePressLineEstimate_1_0",
+      "lo": [
+        349.94,
+        50.0,
+        210.0
+      ],
+      "hi": [
+        350.0,
+        51.29999999999999,
+        860.0
+      ]
+    },
+    {
+      "name": "SidePressLineEstimate_1_1",
+      "lo": [
+        349.94,
+        140.0,
+        210.0
+      ],
+      "hi": [
+        350.0,
+        141.3,
+        860.0
+      ]
+    },
+    {
+      "name": "SidePressLineEstimate_1_2",
+      "lo": [
+        349.94,
+        230.0,
+        210.0
+      ],
+      "hi": [
+        350.0,
+        231.3,
+        860.0
+      ]
+    },
+    {
+      "name": "CabinetSide_-1",
+      "lo": [
+        -350.0,
+        -352.0,
+        20.0
+      ],
+      "hi": [
+        -335.99999999999994,
+        345.0,
+        990.0
+      ]
+    },
+    {
+      "name": "CabinetSide_1",
+      "lo": [
+        335.99999999999994,
+        -352.0,
+        20.0
+      ],
+      "hi": [
+        350.0,
+        345.0,
+        990.0
+      ]
+    },
+    {
+      "name": "CabinetTop",
+      "lo": [
+        -336.0,
+        -352.0,
+        974.0
+      ],
+      "hi": [
+        336.0,
+        345.0,
+        990.0
+      ]
+    },
+    {
+      "name": "CabinetBottom",
+      "lo": [
+        -336.0,
+        -352.0,
+        20.0
+      ],
+      "hi": [
+        336.0,
+        333.0,
+        32.0
+      ]
+    },
+    {
+      "name": "FrontPanelWithAperture",
+      "lo": [
+        -348.0,
+        -360.0,
+        20.0
+      ],
+      "hi": [
+        348.0,
+        -348.0,
+        974.0
+      ]
+    },
+    {
+      "name": "PaintedApertureCollar",
+      "lo": [
+        -292.0,
+        -372.0,
+        258.0
+      ],
+      "hi": [
+        292.0,
+        -358.0,
+        842.0
+      ]
+    },
+    {
+      "name": "Gasket",
+      "lo": [
+        -242.0,
+        -374.0,
+        308.0
+      ],
+      "hi": [
+        242.0,
+        -346.0,
+        792.0
+      ]
+    },
+    {
+      "name": "DrumWall",
+      "lo": [
+        -230.0,
+        -344.0,
+        320.0
+      ],
+      "hi": [
+        230.0,
+        80.0,
+        780.0
+      ]
+    },
+    {
+      "name": "DrumBack",
+      "lo": [
+        -226.0,
+        80.0,
+        324.0
+      ],
+      "hi": [
+        226.0,
+        86.00000000000001,
+        776.0
+      ]
+    },
+    {
+      "name": "DrumRearEmboss_44",
+      "lo": [
+        -44.0,
+        65.0,
+        506.0
+      ],
+      "hi": [
+        44.0,
+        80.0,
+        594.0
+      ]
+    },
+    {
+      "name": "DrumRearEmboss_91",
+      "lo": [
+        -91.0,
+        65.0,
+        459.0
+      ],
+      "hi": [
+        91.0,
+        80.0,
+        641.0
+      ]
+    },
+    {
+      "name": "DrumRearEmboss_139",
+      "lo": [
+        -139.0,
+        65.0,
+        411.0
+      ],
+      "hi": [
+        139.0,
+        80.0,
+        689.0
+      ]
+    },
+    {
+      "name": "DrumRearEmboss_193",
+      "lo": [
+        -193.0,
+        65.0,
+        357.0
+      ],
+      "hi": [
+        193.0,
+        80.0,
+        743.0
+      ]
+    },
+    {
+      "name": "DrumCentralHub",
+      "lo": [
+        -43.0,
+        35.0,
+        507.0
+      ],
+      "hi": [
+        43.0,
+        80.0,
+        593.0
+      ]
+    },
+    {
+      "name": "DrumLifter_0",
+      "lo": [
+        -23.0,
+        -310.0,
+        326.0
+      ],
+      "hi": [
+        23.0,
+        50.0,
+        346.0
+      ]
+    },
+    {
+      "name": "DrumLifter_1",
+      "lo": [
+        -205.48969044771428,
+        -310.0,
+        632.0814157129578
+      ],
+      "hi": [
+        -165.16918237202555,
+        50.0,
+        681.918584287042
+      ]
+    },
+    {
+      "name": "DrumLifter_2",
+      "lo": [
+        165.16918237202532,
+        -310.0,
+        632.081415712958
+      ],
+      "hi": [
+        205.48969044771414,
+        50.0,
+        681.9185842870421
+      ]
+    },
+    {
+      "name": "DoorOuterRim",
+      "lo": [
+        -300.0,
+        -410.0,
+        250.0
+      ],
+      "hi": [
+        300.0,
+        -375.99999999999994,
+        850.0
+      ]
+    },
+    {
+      "name": "DoorInnerLiner",
+      "lo": [
+        -291.0,
+        -375.99999999999994,
+        259.0
+      ],
+      "hi": [
+        291.0,
+        -370.0,
+        841.0
+      ]
+    },
+    {
+      "name": "DoorGlass",
+      "lo": [
+        -221.0,
+        -406.0000000000001,
+        329.0
+      ],
+      "hi": [
+        221.0,
+        -403.0,
+        771.0
+      ]
+    },
+    {
+      "name": "DoorGlassBowl_0",
+      "lo": [
+        -220.0,
+        -374.0,
+        330.0
+      ],
+      "hi": [
+        220.0,
+        -354.0,
+        770.0
+      ]
+    },
+    {
+      "name": "DoorGlassBowl_1",
+      "lo": [
+        -207.0,
+        -354.0,
+        343.0
+      ],
+      "hi": [
+        207.0,
+        -334.0,
+        757.0
+      ]
+    },
+    {
+      "name": "DoorGlassBowl_2",
+      "lo": [
+        -192.0,
+        -334.0,
+        358.0
+      ],
+      "hi": [
+        192.0,
+        -314.0,
+        742.0
+      ]
+    },
+    {
+      "name": "DoorGlassBowlEnd",
+      "lo": [
+        -184.0,
+        -316.0,
+        366.0
+      ],
+      "hi": [
+        184.0,
+        -311.99999999999994,
+        734.0
+      ]
+    },
+    {
+      "name": "DoorHandleGrip",
+      "lo": [
+        255.0,
+        -384.00000000000006,
+        485.0
+      ],
+      "hi": [
+        280.0,
+        -375.0,
+        615.0
+      ]
+    },
+    {
+      "name": "DoorLatchHook",
+      "lo": [
+        263.0,
+        -371.0,
+        541.0
+      ],
+      "hi": [
+        278.0,
+        -349.0,
+        559.0
+      ]
+    },
+    {
+      "name": "DoorLockReceptacle",
+      "lo": [
+        276.0,
+        -364.0,
+        536.0
+      ],
+      "hi": [
+        293.0,
+        -348.00000000000006,
+        564.0
+      ]
+    },
+    {
+      "name": "DoorLockScrew_523",
+      "lo": [
+        282.0,
+        -365.0,
+        520.0
+      ],
+      "hi": [
+        288.0,
+        -363.0,
+        526.0
+      ]
+    },
+    {
+      "name": "DoorLockScrew_577",
+      "lo": [
+        282.0,
+        -365.0,
+        574.0
+      ],
+      "hi": [
+        288.0,
+        -363.0,
+        580.0
+      ]
+    },
+    {
+      "name": "TankDrawer",
+      "lo": [
+        -333.0,
+        -361.0,
+        840.0
+      ],
+      "hi": [
+        -130.0,
+        -356.0,
+        954.0
+      ]
+    },
+    {
+      "name": "DrawerHandleRecess",
+      "lo": [
+        -305.0,
+        -344.0,
+        858.0
+      ],
+      "hi": [
+        -160.0,
+        -331.99999999999994,
+        888.0
+      ]
+    },
+    {
+      "name": "ControlDial",
+      "lo": [
+        -40.0,
+        -372.0,
+        870.0
+      ],
+      "hi": [
+        40.0,
+        -362.0,
+        950.0
+      ]
+    },
+    {
+      "name": "ControlDisplay",
+      "lo": [
+        130.00000000000003,
+        -361.99999999999994,
+        883.9999999999999
+      ],
+      "hi": [
+        322.0,
+        -361.0,
+        942.0
+      ]
+    },
+    {
+      "name": "TouchButton_-80",
+      "lo": [
+        -92.0,
+        -361.4999999999999,
+        898.0
+      ],
+      "hi": [
+        -68.0,
+        -360.5,
+        922.0
+      ]
+    },
+    {
+      "name": "TouchButton_80",
+      "lo": [
+        68.0,
+        -361.4999999999999,
+        898.0
+      ],
+      "hi": [
+        92.0,
+        -360.5,
+        922.0
+      ]
+    },
+    {
+      "name": "LintFilterAccess",
+      "lo": [
+        -160.0,
+        -362.0,
+        317.0
+      ],
+      "hi": [
+        160.0,
+        -325.0,
+        332.0
+      ]
+    },
+    {
+      "name": "HingeKnuckle_-275",
+      "lo": [
+        -275.0,
+        -378.0,
+        455.0
+      ],
+      "hi": [
+        -267.0,
+        -357.0,
+        645.0
+      ]
+    },
+    {
+      "name": "HingeKnuckle_-263",
+      "lo": [
+        -263.0,
+        -378.0,
+        455.0
+      ],
+      "hi": [
+        -255.0,
+        -357.0,
+        645.0
+      ]
+    },
+    {
+      "name": "R7RearSideClosure_-1",
+      "lo": [
+        -350.0,
+        344.0,
+        20.0
+      ],
+      "hi": [
+        -335.99999999999994,
+        404.0,
+        990.0
+      ]
+    },
+    {
+      "name": "R7RearSideClosure_1",
+      "lo": [
+        335.99999999999994,
+        344.0,
+        20.0
+      ],
+      "hi": [
+        350.0,
+        404.0,
+        990.0
+      ]
+    },
+    {
+      "name": "R7RearTopClosure",
+      "lo": [
+        -336.0,
+        344.0,
+        974.0
+      ],
+      "hi": [
+        336.0,
+        404.0,
+        990.0
+      ]
+    },
+    {
+      "name": "R7RearBottomClosure",
+      "lo": [
+        -336.0,
+        344.0,
+        20.0
+      ],
+      "hi": [
+        336.0,
+        404.0,
+        32.0
+      ]
+    },
+    {
+      "name": "R7RearPlate",
+      "lo": [
+        -336.0,
+        401.99999999999994,
+        20.0
+      ],
+      "hi": [
+        336.0,
+        404.0,
+        974.0
+      ]
+    },
+    {
+      "name": "R7RearCircularStamp",
+      "lo": [
+        -329.0,
+        403.9999999999999,
+        265.0
+      ],
+      "hi": [
+        329.0,
+        407.0,
+        923.0
+      ]
+    },
+    {
+      "name": "R7RearOuterConcentric",
+      "lo": [
+        -324.0,
+        407.0,
+        270.0
+      ],
+      "hi": [
+        324.0,
+        408.0,
+        918.0
+      ]
+    },
+    {
+      "name": "R7RearInnerConcentric",
+      "lo": [
+        -252.0,
+        407.0,
+        342.0
+      ],
+      "hi": [
+        252.0,
+        408.9999999999999,
+        846.0
+      ]
+    },
+    {
+      "name": "R7RearCenterPress",
+      "lo": [
+        -34.300000000000004,
+        407.0,
+        559.7
+      ],
+      "hi": [
+        34.300000000000004,
+        410.0,
+        628.3
+      ]
+    },
+    {
+      "name": "R7RearLowerAsymmetricPress",
+      "lo": [
+        -297.5,
+        404.0,
+        39.60000000000001
+      ],
+      "hi": [
+        -122.5,
+        406.99999999999994,
+        217.8
+      ]
+    },
+    {
+      "name": "R7RearUpperVentVisual_0",
+      "lo": [
+        -140.0,
+        407.0,
+        915.75
+      ],
+      "hi": [
+        140.0,
+        407.69999999999993,
+        916.95
+      ]
+    },
+    {
+      "name": "R7RearUpperVentVisual_1",
+      "lo": [
+        -140.0,
+        407.0,
+        921.75
+      ],
+      "hi": [
+        140.0,
+        407.69999999999993,
+        922.95
+      ]
+    },
+    {
+      "name": "R7RearUpperVentVisual_2",
+      "lo": [
+        -140.0,
+        407.0,
+        927.75
+      ],
+      "hi": [
+        140.0,
+        407.69999999999993,
+        928.95
+      ]
+    },
+    {
+      "name": "R7RearUpperVentVisual_3",
+      "lo": [
+        -140.0,
+        407.0,
+        933.75
+      ],
+      "hi": [
+        140.0,
+        407.69999999999993,
+        934.95
+      ]
+    },
+    {
+      "name": "R7RearDrainAreaVisual",
+      "lo": [
+        -294.0,
+        407.0,
+        79.20000000000003
+      ],
+      "hi": [
+        -238.0,
+        410.0,
+        198.00000000000006
+      ]
+    }
+  ],
+  "bounds_mm": {
+    "min": [
+      -350.0,
+      -410.0,
+      0.0
+    ],
+    "max": [
+      350.0,
+      410.0,
+      990.0
+    ],
+    "size": [
+      700.0,
+      820.0,
+      990.0
+    ]
+  },
+  "display_detail_dimensions_are_estimates": true,
+  "mechanical_dimensions_verified": false,
+  "all_prior_documents_preserved": true,
+  "source_document": "Untitled",
+  "files": [
+    {
+      "file": "models/lg/laundry/groups/LD-RG20GN-820/source/r7/LD-RG20GN-820-rear-r7-mm.mtl",
+      "sha256": "cd574ef87b9c12f795a5f1330c6676b45c2488c1f96c1586980ce20f4a7c86e8",
+      "bytes": 111
+    },
+    {
+      "file": "models/lg/laundry/groups/LD-RG20GN-820/source/r7/LD-RG20GN-820-rear-r7-mm.obj",
+      "sha256": "afd924143637e79d6fa70238eb00f9d6fe0fce184130a9903ef133c7e50405d3",
+      "bytes": 4668972
+    },
+    {
+      "file": "models/lg/laundry/groups/LD-RG20GN-820/source/r7/LD-RG20GN-820-rear-r7.f3d",
+      "sha256": "bb27b40e32dde2cd39099c9f03d42a06640609246b4d28a7a8d27731b89d20ab",
+      "bytes": 299665
+    },
+    {
+      "file": "models/lg/laundry/groups/LD-RG20GN-820/source/r7/LD-RG20GN-820-rear-r7.step",
+      "sha256": "6953259a0249378ae89493522f08f8af61ba09e392be8d71d40b392632871031",
+      "bytes": 334309
+    }
+  ]
+}

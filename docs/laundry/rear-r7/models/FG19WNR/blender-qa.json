@@ -1,0 +1,38 @@
+{
+  "sku": "FG19WNR",
+  "reimported_final_glb": true,
+  "glb_sha256": "80448b8c1bc6e3619a3e38aab45c4b25f1d3a5c9d0cfd4a39ab6958fbb779baa",
+  "bounds_m": {
+    "min": [
+      -0.35009998083114624,
+      -0.38499999046325684,
+      0.0
+    ],
+    "max": [
+      0.35009998083114624,
+      0.3850000202655792,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7001999616622925,
+      0.7700000107288361,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "washer_rounded_rect",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/FG19WNR/rear.png",
+      "sha256": "bcaffdbfa1ab6dcd4db9ea16c75bace18ac193823c4ff201f1397dd2626f2363",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/FG19WNR/rear-threequarter.png",
+      "sha256": "83d6cfa3061171f15408bbec04e5ccbd88bc56fdfbb5a6ef5fc6b7af03022a79",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

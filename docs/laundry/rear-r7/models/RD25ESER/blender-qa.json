@@ -1,0 +1,38 @@
+{
+  "sku": "RD25ESER",
+  "reimported_final_glb": true,
+  "glb_sha256": "d845edc96c0045fb526158bed09242a73856a4f8c7e2d1a6b7f519c31e482dc9",
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD25ESER/rear.png",
+      "sha256": "8fe847f90b7f93bb40bee1f11d7d8f8254b5f30144cebbb80d5af674070128d6",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD25ESER/rear-threequarter.png",
+      "sha256": "cab8720e205826b435f5a2984235e573faf0ad3af6d2a166843f042df33ff391",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

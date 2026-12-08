@@ -1,0 +1,38 @@
+{
+  "sku": "RD20GNGR",
+  "reimported_final_glb": true,
+  "glb_sha256": "f07f7e5aa435e0e858ed37699a54c6befd581e587d9d3901c051179ffe7837e4",
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD20GNGR/rear.png",
+      "sha256": "1a8c412a4fc6af02c90241b19662e521e7f2061b522770c2a46846bf0267bb68",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD20GNGR/rear-threequarter.png",
+      "sha256": "71f424ed251da6adeefd590656869dbbd066b9b107f45925ef14b19e2bcf276f",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

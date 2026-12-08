@@ -1,0 +1,59 @@
+{
+  "sku": "F17NTPR",
+  "reimported_final_glb": true,
+  "glb_sha256": "193c917c75a0e79fd5cefc700da8155d8e1e259e65a8e3f89fd496087dc2a100",
+  "bounds_m": {
+    "min": [
+      -0.32534000277519226,
+      -0.39010000228881836,
+      0.0
+    ],
+    "max": [
+      0.32534000277519226,
+      0.39000001549720764,
+      0.9500000476837158
+    ],
+    "size": [
+      0.6506800055503845,
+      0.780100017786026,
+      0.9500000476837158
+    ]
+  },
+  "rear_profile": "washer_tall_rounded_rect",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/F17NTPR/rear.png",
+      "sha256": "af95b5b9b4825be8c1bfa17f923a9ab109382625d7bf61211ca4fc0a218c9aa5",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F17NTPR/rear-threequarter.png",
+      "sha256": "8a0d3334333b213adc72c39841e45c9ae1204200b0f8df4cf95ed001a2de0264",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F17NTPR/closed-front.png",
+      "sha256": "528a1b15be60d467a17562bf0cacb2eb0d6a5a9f6c271c2ae78fb304b29631ee",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F17NTPR/open-threequarter.png",
+      "sha256": "5251745e119946eed27d7fe02f15fa07852a6373e2d2e8120458200ee72e3554",
+      "door_angle_display_only": 115,
+      "camera_projected_bounds_ndc": {
+        "min": [
+          0.11665140837430954,
+          0.06000000983476639
+        ],
+        "max": [
+          0.8833486437797546,
+          0.9399983286857605
+        ]
+      },
+      "full_product_and_door_in_frame": true
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

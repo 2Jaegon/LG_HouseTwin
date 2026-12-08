@@ -1,0 +1,38 @@
+{
+  "sku": "RD25ISR",
+  "reimported_final_glb": true,
+  "glb_sha256": "e17c114359544f9dce20d4d3a1e6ede5ad5be530225d83457507c34247dfc884",
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD25ISR/rear.png",
+      "sha256": "9c80ee15f0dcc9076400d8379b8c0483a00d16b0e0b776082b2f70cfda7d7e61",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD25ISR/rear-threequarter.png",
+      "sha256": "3f8af1ac650ed46e03a8693360ab18f7ffc1bdeb2839d8fbc02b1fda330644ad",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

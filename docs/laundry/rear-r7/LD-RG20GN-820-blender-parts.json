@@ -1,0 +1,12 @@
+{
+  "group": "LD-RG20GN-820",
+  "source_fusion": {
+    "file": "models/lg/laundry/groups/LD-RG20GN-820/source/r7/LD-RG20GN-820-rear-r7.f3d",
+    "sha256": "bb27b40e32dde2cd39099c9f03d42a06640609246b4d28a7a8d27731b89d20ab",
+    "bytes": 299665
+  },
+  "new_parts": 15,
+  "file": "models/lg/laundry/groups/LD-RG20GN-820/source/r7/LD-RG20GN-820-rear-r7-parts.glb",
+  "sha256": "f3e7c05cf57ebffdea6ec98730b253520640ef48b536e98a607564d9e7124c15",
+  "material_colours_and_press_depth_are_display_estimates": true
+}

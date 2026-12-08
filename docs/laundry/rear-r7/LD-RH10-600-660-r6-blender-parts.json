@@ -1,0 +1,12 @@
+{
+  "group": "LD-RH10-600-660-r6",
+  "source_fusion": {
+    "file": "models/lg/laundry/groups/LD-RH10-600-660-r6/source/r7/LD-RH10-600-660-r6-rear-r7.f3d",
+    "sha256": "0e620a48a5c6040fb55d30207de910f90909c2f337d713e19cbf3190d9db2a13",
+    "bytes": 284928
+  },
+  "new_parts": 22,
+  "file": "models/lg/laundry/groups/LD-RH10-600-660-r6/source/r7/LD-RH10-600-660-r6-rear-r7-parts.glb",
+  "sha256": "9a9df49697b6018fc2c2340b7654889d720154016a123c01020dfb212ac42b2c",
+  "material_colours_and_press_depth_are_display_estimates": true
+}

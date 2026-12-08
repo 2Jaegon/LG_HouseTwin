@@ -1,0 +1,2819 @@
+{
+  "passed": true,
+  "unit_glbs": 108,
+  "unchanged_tower_glbs": 60,
+  "all56_installation_commerce_dimensions_and_other_contract_fields_unchanged": true,
+  "active_scene_bounds_checked": true,
+  "manufacturer_tolerance_available": false,
+  "physical_motion_or_installation_approved": false,
+  "models": [
+    {
+      "sku": "F17NTPR",
+      "file": "models/lg/laundry/F17NTPR/web/F17NTPR-closed.glb",
+      "sha256": "a32c9d87cbb5954331a2d40ce03a9f601f3075868841830c6000af54d1eb0754",
+      "bounds_m": {
+        "min": [
+          -0.32534000277519226,
+          0.0,
+          -0.39000001549720764
+        ],
+        "max": [
+          0.32534000277519226,
+          0.9500000476837158,
+          0.39010000228881836
+        ],
+        "size": [
+          0.6506800055503845,
+          0.9500000476837158,
+          0.780100017786026
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F17NTPR",
+      "file": "models/lg/laundry/F17NTPR/web/F17NTPR-interactive.glb",
+      "sha256": "193c917c75a0e79fd5cefc700da8155d8e1e259e65a8e3f89fd496087dc2a100",
+      "bounds_m": {
+        "min": [
+          -0.32534000277519226,
+          0.0,
+          -0.39000001549720764
+        ],
+        "max": [
+          0.32534000277519226,
+          0.9500000476837158,
+          0.39010000228881836
+        ],
+        "size": [
+          0.6506800055503845,
+          0.9500000476837158,
+          0.780100017786026
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F17NTPR",
+      "file": "models/lg/laundry/F17NTPR/web/F17NTPR-open.glb",
+      "sha256": "7063b478e67e1bfa705ffa1442f5e0a86765e24862002afe0a2ef5f5878a0ba9",
+      "bounds_m": {
+        "min": [
+          -0.5301016104199048,
+          0.0,
+          -0.39000001549720764
+        ],
+        "max": [
+          0.32534000277519226,
+          0.9500000476837158,
+          0.8696878714643759
+        ],
+        "size": [
+          0.855441613195097,
+          0.9500000476837158,
+          1.2596878869615835
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F19WDWPR",
+      "file": "models/lg/laundry/F19WDWPR/web/F19WDWPR-closed.glb",
+      "sha256": "8d5a712301b78e815454a01ce9d86a78e5205f982cec1c2731cf3f95712edabd",
+      "bounds_m": {
+        "min": [
+          -0.3504300117492676,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.38519999384880066
+        ],
+        "size": [
+          0.7008600234985352,
+          0.9900000691413879,
+          0.7702000141143799
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F19WDWPR",
+      "file": "models/lg/laundry/F19WDWPR/web/F19WDWPR-interactive.glb",
+      "sha256": "1a5ed5b1e2e1d27ecf2b89354ad3bbd7d798ced6e5a1435e8bf8183f94514acf",
+      "bounds_m": {
+        "min": [
+          -0.3504300117492676,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.38519999384880066
+        ],
+        "size": [
+          0.7008600234985352,
+          0.9900000691413879,
+          0.7702000141143799
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F19WDWPR",
+      "file": "models/lg/laundry/F19WDWPR/web/F19WDWPR-open.glb",
+      "sha256": "1dd83fcfb4bd956313de9fdf9372243ad30cb3ae8d375c187305d09f0d234f7b",
+      "bounds_m": {
+        "min": [
+          -0.5567713025087057,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.8868805689882393
+        ],
+        "size": [
+          0.9072013142579732,
+          0.9900000691413879,
+          1.2718805892538185
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F21VDSKR",
+      "file": "models/lg/laundry/F21VDSKR/web/F21VDSKR-closed.glb",
+      "sha256": "4398add55a26e460e10834fda02875cf0492d87d345c8e98c4409c9d6aab4da5",
+      "bounds_m": {
+        "min": [
+          -0.3504300117492676,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.38499999046325684
+        ],
+        "size": [
+          0.7008600234985352,
+          0.9900000691413879,
+          0.7700000107288361
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F21VDSKR",
+      "file": "models/lg/laundry/F21VDSKR/web/F21VDSKR-interactive.glb",
+      "sha256": "c40ff1f4c2244dd6817e0081120860ad22720318fede4b7ef55b7cf6cae00a74",
+      "bounds_m": {
+        "min": [
+          -0.3504300117492676,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.38499999046325684
+        ],
+        "size": [
+          0.7008600234985352,
+          0.9900000691413879,
+          0.7700000107288361
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F21VDSKR",
+      "file": "models/lg/laundry/F21VDSKR/web/F21VDSKR-open.glb",
+      "sha256": "2354bd624b642512b2c7e5cd98393b13e64fcf6cc29514b5b1f67e9dd0165442",
+      "bounds_m": {
+        "min": [
+          -0.5564209876780054,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.8911067612581866
+        ],
+        "size": [
+          0.906850999427273,
+          0.9900000691413879,
+          1.2761067815237657
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F24VDSPR",
+      "file": "models/lg/laundry/F24VDSPR/web/F24VDSPR-closed.glb",
+      "sha256": "54499f93e93a0db1bfd68c50cd99667030127cc02f154997512a22070322b2b9",
+      "bounds_m": {
+        "min": [
+          -0.3504300117492676,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7008600234985352,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F24VDSPR",
+      "file": "models/lg/laundry/F24VDSPR/web/F24VDSPR-interactive.glb",
+      "sha256": "7388a78329fa2fb5e137c834f4a372bea23b4beae5181288b6e600b885628b08",
+      "bounds_m": {
+        "min": [
+          -0.3504300117492676,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7008600234985352,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F24VDSPR",
+      "file": "models/lg/laundry/F24VDSPR/web/F24VDSPR-open.glb",
+      "sha256": "65875df4a3e0b34f33d238830eafe21688f10edc64807103b527921dd9c6b6a4",
+      "bounds_m": {
+        "min": [
+          -0.5564209769030548,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.9211066688250421
+        ],
+        "size": [
+          0.9068509886523224,
+          0.9900000691413879,
+          1.3361066902827141
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F24WDLPR",
+      "file": "models/lg/laundry/F24WDLPR/web/F24WDLPR-closed.glb",
+      "sha256": "d99303a206d04028fe76805d5de0cb3591a6c13437921c2a62147c645bcc16d6",
+      "bounds_m": {
+        "min": [
+          -0.3504300117492676,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7008600234985352,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F24WDLPR",
+      "file": "models/lg/laundry/F24WDLPR/web/F24WDLPR-interactive.glb",
+      "sha256": "67617557db606fde1bc26d2850d5fffb8fef8934c93b08e862c841ac31efe881",
+      "bounds_m": {
+        "min": [
+          -0.3504300117492676,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7008600234985352,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F24WDLPR",
+      "file": "models/lg/laundry/F24WDLPR/web/F24WDLPR-open.glb",
+      "sha256": "477c948288b1db031e2f16c42633d482e2eaa6c63c1b4298f341bde704c8020e",
+      "bounds_m": {
+        "min": [
+          -0.5564209769030548,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.9211066688250421
+        ],
+        "size": [
+          0.9068509886523224,
+          0.9900000691413879,
+          1.3361066902827141
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F24WDWPR",
+      "file": "models/lg/laundry/F24WDWPR/web/F24WDWPR-closed.glb",
+      "sha256": "2fea3d834e357c7635d1c9bbe9a78f48aea2c1fb84cab38aba59a8f907472ae8",
+      "bounds_m": {
+        "min": [
+          -0.3504300117492676,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7008600234985352,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F24WDWPR",
+      "file": "models/lg/laundry/F24WDWPR/web/F24WDWPR-interactive.glb",
+      "sha256": "e003bb25cf1d8bb93242821bf0ce34ee6b28345ba92c45ad3ed15a8a1fe2603a",
+      "bounds_m": {
+        "min": [
+          -0.3504300117492676,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7008600234985352,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "F24WDWPR",
+      "file": "models/lg/laundry/F24WDWPR/web/F24WDWPR-open.glb",
+      "sha256": "5d1180abf82d86b80d0454a24ab842f37165b3bdd85f2b7b774e4f1354360e41",
+      "bounds_m": {
+        "min": [
+          -0.5564209769030548,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3504300117492676,
+          0.9900000691413879,
+          0.9211066688250421
+        ],
+        "size": [
+          0.9068509886523224,
+          0.9900000691413879,
+          1.3361066902827141
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG19VNR",
+      "file": "models/lg/laundry/FG19VNR/web/FG19VNR-closed.glb",
+      "sha256": "dffa10acd7bf587a8f7f3b4a384826bf93fce5311882be58d9d53cbe9958d8aa",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.38499999046325684
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.7700000107288361
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG19VNR",
+      "file": "models/lg/laundry/FG19VNR/web/FG19VNR-interactive.glb",
+      "sha256": "dd169139aa68ca33db7a78e4db3ad3c18b5b9ee4129fa476fad9835f95c94569",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.38499999046325684
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.7700000107288361
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG19VNR",
+      "file": "models/lg/laundry/FG19VNR/web/FG19VNR-open.glb",
+      "sha256": "0646d81d9b99ecae5861dc3d84779be96201805f95acb11be5b8f8ee40a05b30",
+      "bounds_m": {
+        "min": [
+          -0.5564209876780054,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.8911067612581866
+        ],
+        "size": [
+          0.9065209685091516,
+          0.9900000691413879,
+          1.2761067815237657
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG19WNR",
+      "file": "models/lg/laundry/FG19WNR/web/FG19WNR-closed.glb",
+      "sha256": "ca480eb841d821bb76419934e9a8a52ebf85a51a598159da1d8b27c93350bc0e",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.38499999046325684
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.7700000107288361
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG19WNR",
+      "file": "models/lg/laundry/FG19WNR/web/FG19WNR-interactive.glb",
+      "sha256": "80448b8c1bc6e3619a3e38aab45c4b25f1d3a5c9d0cfd4a39ab6958fbb779baa",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.38499999046325684
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.7700000107288361
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG19WNR",
+      "file": "models/lg/laundry/FG19WNR/web/FG19WNR-open.glb",
+      "sha256": "b5e3d3ce7e1729f7a6524d379c7ec1b10d00c33e1373f9b116a92ea00b49f92e",
+      "bounds_m": {
+        "min": [
+          -0.5564209876780054,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.8911067612581866
+        ],
+        "size": [
+          0.9065209685091516,
+          0.9900000691413879,
+          1.2761067815237657
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG21GNR",
+      "file": "models/lg/laundry/FG21GNR/web/FG21GNR-closed.glb",
+      "sha256": "269dc326184f9321035d304d2f37b52c950967a451508c1031970d1927ee834c",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.38499999046325684
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.7700000107288361
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG21GNR",
+      "file": "models/lg/laundry/FG21GNR/web/FG21GNR-interactive.glb",
+      "sha256": "82eb03b5a7a2e36cdd7e97c6e96ca4bcd8617411b71ecf6651da1b778adce77e",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.38499999046325684
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.7700000107288361
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG21GNR",
+      "file": "models/lg/laundry/FG21GNR/web/FG21GNR-open.glb",
+      "sha256": "540c999c5e925e9490157212ac3d8c2678c58d5aa1abf7b78193674f12d95d8d",
+      "bounds_m": {
+        "min": [
+          -0.5564209876780054,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.8911067612581866
+        ],
+        "size": [
+          0.9065209685091516,
+          0.9900000691413879,
+          1.2761067815237657
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG21KNR",
+      "file": "models/lg/laundry/FG21KNR/web/FG21KNR-closed.glb",
+      "sha256": "0857aaaecb82f5ba3c74a71bb3dded52e5514159dd417eb12d36d8f8bf569c70",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.38499999046325684
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.7700000107288361
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG21KNR",
+      "file": "models/lg/laundry/FG21KNR/web/FG21KNR-interactive.glb",
+      "sha256": "5b2396e195ecdf133ed59934c618bbcb39a1230870a6abd8d04a77617f5cfcfa",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.38499999046325684
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.7700000107288361
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG21KNR",
+      "file": "models/lg/laundry/FG21KNR/web/FG21KNR-open.glb",
+      "sha256": "c89ec55dae56c13bb5064010d7554f5dc14bcb25cd98bb4910734652860d2d5a",
+      "bounds_m": {
+        "min": [
+          -0.5564209876780054,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.8911067612581866
+        ],
+        "size": [
+          0.9065209685091516,
+          0.9900000691413879,
+          1.2761067815237657
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG21VNR",
+      "file": "models/lg/laundry/FG21VNR/web/FG21VNR-closed.glb",
+      "sha256": "1e767af243faba2f3406843199982f704db045251366b1db5f988b2ae78e8bbe",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.38499999046325684
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.7700000107288361
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG21VNR",
+      "file": "models/lg/laundry/FG21VNR/web/FG21VNR-interactive.glb",
+      "sha256": "f1c0f1ffffaec13164a2df45167337cc826c7e494288557a2283499302b420bc",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.38499999046325684
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.7700000107288361
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG21VNR",
+      "file": "models/lg/laundry/FG21VNR/web/FG21VNR-open.glb",
+      "sha256": "db36ba28cd1bbf56e51e792234856cbdec7bd9761bfb50663b854fff2c4b552e",
+      "bounds_m": {
+        "min": [
+          -0.5564209876780054,
+          0.0,
+          -0.3850000202655792
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.8911067612581866
+        ],
+        "size": [
+          0.9065209685091516,
+          0.9900000691413879,
+          1.2761067815237657
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG24EN",
+      "file": "models/lg/laundry/FG24EN/web/FG24EN-closed.glb",
+      "sha256": "36e89fac8643f9ac0c2f6b09d09d0ea6e2b2e5054dded66deb3c186cee42e615",
+      "bounds_m": {
+        "min": [
+          -0.35011953115463257,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.35011953115463257,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7002390623092651,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG24EN",
+      "file": "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb",
+      "sha256": "39b3f238e682f313f7b6e167a11bd52295e0b4950d897e75713121a51a1459c9",
+      "bounds_m": {
+        "min": [
+          -0.35011953115463257,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.35011953115463257,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7002390623092651,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FG24EN",
+      "file": "models/lg/laundry/FG24EN/web/FG24EN-open.glb",
+      "sha256": "46270b9056f5d74b4769be82760a3c1c768ce4b3e92c458684b5efa769b18565",
+      "bounds_m": {
+        "min": [
+          -0.7494196080960167,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.35011953115463257,
+          0.9900000691413879,
+          0.7740707781979854
+        ],
+        "size": [
+          1.0995391392506493,
+          0.9900000691413879,
+          1.1890707996556575
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FX23GNGR",
+      "file": "models/lg/laundry/FX23GNGR/web/FX23GNGR-closed.glb",
+      "sha256": "458cf7248fce00d421b51ec8230c886cdfe2d7279b2ac7bb0c11c7a9727f8734",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FX23GNGR",
+      "file": "models/lg/laundry/FX23GNGR/web/FX23GNGR-interactive.glb",
+      "sha256": "af1ba81d61c573a2a8b748f56c0872ae17257b6656feace563f7937f288b9824",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FX23GNGR",
+      "file": "models/lg/laundry/FX23GNGR/web/FX23GNGR-open.glb",
+      "sha256": "3e9c4336ef1e00f478a9e739ba6887aaf661463494d637286a1c62b3e9c4390f",
+      "bounds_m": {
+        "min": [
+          -0.5564209769030548,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.9211066688250421
+        ],
+        "size": [
+          0.906520957734201,
+          0.9900000691413879,
+          1.3361066902827141
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FX23WNAR",
+      "file": "models/lg/laundry/FX23WNAR/web/FX23WNAR-closed.glb",
+      "sha256": "b79bc24d0084f6cdb1a41f711b9649c2236f15aa85cdcb563ed206b606016798",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FX23WNAR",
+      "file": "models/lg/laundry/FX23WNAR/web/FX23WNAR-interactive.glb",
+      "sha256": "341cedfb082dfb2f5d20ee2af4170334d0a0d4f9128ca32e263636aab4399478",
+      "bounds_m": {
+        "min": [
+          -0.35009998083114624,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7001999616622925,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FX23WNAR",
+      "file": "models/lg/laundry/FX23WNAR/web/FX23WNAR-open.glb",
+      "sha256": "7e92d7a2a50000cee97d83cb622331b4b7fe8f77f0a3463981a29e9f4a906032",
+      "bounds_m": {
+        "min": [
+          -0.5564209769030548,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.35009998083114624,
+          0.9900000691413879,
+          0.9211066688250421
+        ],
+        "size": [
+          0.906520957734201,
+          0.9900000691413879,
+          1.3361066902827141
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FX25EAR",
+      "file": "models/lg/laundry/FX25EAR/web/FX25EAR-closed.glb",
+      "sha256": "fc539d901925c312c65b02d31fdb27dcd60c516754b2a356818deb37b9952bf8",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FX25EAR",
+      "file": "models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb",
+      "sha256": "cfc67873ac22846f179afb4d16cae5941a3196c4c274e0a0495b38eadb6f74db",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FX25EAR",
+      "file": "models/lg/laundry/FX25EAR/web/FX25EAR-open.glb",
+      "sha256": "408717815a5af7dc399e700b49a3665848389611afe481b601b98dda69c139b7",
+      "bounds_m": {
+        "min": [
+          -0.5564209769030548,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.9211066688250421
+        ],
+        "size": [
+          0.9064210007449127,
+          0.9900000691413879,
+          1.3361066902827141
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FX25GAR",
+      "file": "models/lg/laundry/FX25GAR/web/FX25GAR-closed.glb",
+      "sha256": "7e02f56e86e63018ffb47fc94f9e66004f77461c6f8f60210cdadb8698f9218a",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FX25GAR",
+      "file": "models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb",
+      "sha256": "c6181f2a8ca950321aa91417a913b71c6a8d6046a57a1fb7640c108858416b72",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.41499999165534973
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9900000691413879,
+          0.8300000131130219
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "FX25GAR",
+      "file": "models/lg/laundry/FX25GAR/web/FX25GAR-open.glb",
+      "sha256": "86945ba050a6e2a4221f625a71bae4c0c9a2733f07b09b51b80f004e41fb0ca1",
+      "bounds_m": {
+        "min": [
+          -0.5564209769030548,
+          0.0,
+          -0.4150000214576721
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.9211066688250421
+        ],
+        "size": [
+          0.9064210007449127,
+          0.9900000691413879,
+          1.3361066902827141
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20ENER",
+      "file": "models/lg/laundry/RD20ENER/web/RD20ENER-closed.glb",
+      "sha256": "7c1935c32456615f1aadb4f1db2366890c132bd330c4d23f633a322bdafa9f46",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9900000691413879,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20ENER",
+      "file": "models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb",
+      "sha256": "3eeb4fae157b2e2b6c5e49c6a1f5ab11b8af0d84e66e051a264c39be29dea281",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9900000691413879,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20ENER",
+      "file": "models/lg/laundry/RD20ENER/web/RD20ENER-open.glb",
+      "sha256": "d8b7b6972da5ae1443cfb2afb86ade66df1eb7670007262a32f20d85622cdb39",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9489807416539894,
+          0.9900000691413879,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20GNGR",
+      "file": "models/lg/laundry/RD20GNGR/web/RD20GNGR-closed.glb",
+      "sha256": "f40a52c6f57dd6ac9d019355e386aed6d7a14c43f552b0ccd27ea9d8425f5f2b",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9900000691413879,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9900000691413879,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20GNGR",
+      "file": "models/lg/laundry/RD20GNGR/web/RD20GNGR-interactive.glb",
+      "sha256": "f07f7e5aa435e0e858ed37699a54c6befd581e587d9d3901c051179ffe7837e4",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9900000691413879,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9900000691413879,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20GNGR",
+      "file": "models/lg/laundry/RD20GNGR/web/RD20GNGR-open.glb",
+      "sha256": "2b645e0457737b07a86fe6bef79e101121fc8f69c543da4dbb2aa38cdc92c2e4",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9900000691413879,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9492307235341774,
+          0.9900000691413879,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20KNR",
+      "file": "models/lg/laundry/RD20KNR/web/RD20KNR-closed.glb",
+      "sha256": "2e77b23bc95f0f0a6e92a537fa8b3f884accdaf8996724c088797f725f1c7283",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9900000691413879,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9900000691413879,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20KNR",
+      "file": "models/lg/laundry/RD20KNR/web/RD20KNR-interactive.glb",
+      "sha256": "47f2a64b031e1bbe56583d2741a04a6cb1432d2daae8305f1a65b141eb5c6cbe",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9900000691413879,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9900000691413879,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20KNR",
+      "file": "models/lg/laundry/RD20KNR/web/RD20KNR-open.glb",
+      "sha256": "f247178e6bc92df3aad3a5848237658071be97b9dd9cf869f093ce4006caae01",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9900000691413879,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9492307235341774,
+          0.9900000691413879,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20KNTR",
+      "file": "models/lg/laundry/RD20KNTR/web/RD20KNTR-closed.glb",
+      "sha256": "7de9fd9c137987f133cc2d7e6672f40487bfd5b5b72f2de399f872dc2f1b7bb6",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9900000691413879,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20KNTR",
+      "file": "models/lg/laundry/RD20KNTR/web/RD20KNTR-interactive.glb",
+      "sha256": "11d8b42f6aad258be4ff7a9f2f91904d327063bc55569e57a619f859a88f3cf6",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9900000691413879,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20KNTR",
+      "file": "models/lg/laundry/RD20KNTR/web/RD20KNTR-open.glb",
+      "sha256": "787587139ba278f8828af3e9b92c5b665ddf1a00ebb445c31817002f53e1d0b3",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9489807416539894,
+          0.9900000691413879,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20VNR",
+      "file": "models/lg/laundry/RD20VNR/web/RD20VNR-closed.glb",
+      "sha256": "6dc80b1ad47d8783e485093c658a60e026e370f18ff64f83e00bd7f4ec9cb798",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9900000691413879,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20VNR",
+      "file": "models/lg/laundry/RD20VNR/web/RD20VNR-interactive.glb",
+      "sha256": "0b85ca3a37f69043dea74742884cbf6b5163eca47c7fd0996aecf293e5217078",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9900000691413879,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20VNR",
+      "file": "models/lg/laundry/RD20VNR/web/RD20VNR-open.glb",
+      "sha256": "571c4170b055a7f160ac7dd364b0198820dd066320bf2379b3c28030b8964889",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9489807416539894,
+          0.9900000691413879,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20WNR",
+      "file": "models/lg/laundry/RD20WNR/web/RD20WNR-closed.glb",
+      "sha256": "4ef89f19e5fa6d5f7bb03f994f50272809f01850bfeda78f37c245cbe7223419",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9900000691413879,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9900000691413879,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20WNR",
+      "file": "models/lg/laundry/RD20WNR/web/RD20WNR-interactive.glb",
+      "sha256": "80a9e9a8e8db076ea29cf8863b98980578e6e52eb363d6b4b56665dd107db01a",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9900000691413879,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9900000691413879,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20WNR",
+      "file": "models/lg/laundry/RD20WNR/web/RD20WNR-open.glb",
+      "sha256": "116a1f5ce1a108b9b397962597229e44d2eecbfc655e17a968ba3a84d15bb1bc",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9900000691413879,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9492307235341774,
+          0.9900000691413879,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20WSQR",
+      "file": "models/lg/laundry/RD20WSQR/web/RD20WSQR-closed.glb",
+      "sha256": "7d07391ee34856898f9189018fd76f2ca479339000b488632faec85f551e4ca2",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20WSQR",
+      "file": "models/lg/laundry/RD20WSQR/web/RD20WSQR-interactive.glb",
+      "sha256": "5b1284bb17b53945400c69e65cb0529d8c66412d2b0238aeebacc274a261ef5a",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD20WSQR",
+      "file": "models/lg/laundry/RD20WSQR/web/RD20WSQR-open.glb",
+      "sha256": "9798d9d8710c13ef20d3865b55e8f130365367ffc4a9d95073368a5ecc100cc9",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9901000261306763,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9489807416539894,
+          0.9901000261306763,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD21ESER",
+      "file": "models/lg/laundry/RD21ESER/web/RD21ESER-closed.glb",
+      "sha256": "221035518709a5d84fdb7bc62495527d8a48c70e597f348929f3266d32b65f1a",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD21ESER",
+      "file": "models/lg/laundry/RD21ESER/web/RD21ESER-interactive.glb",
+      "sha256": "92fd8b275789cf7303c4797e7ab3ae48fdac1514fcb06a8fdead32737b4c0337",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD21ESER",
+      "file": "models/lg/laundry/RD21ESER/web/RD21ESER-open.glb",
+      "sha256": "539b3bcd479f5cdae00cbf4941cd1783dce83e60af561924cd60e7e549d1eee6",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9901000261306763,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9489807416539894,
+          0.9901000261306763,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD21GSGR",
+      "file": "models/lg/laundry/RD21GSGR/web/RD21GSGR-closed.glb",
+      "sha256": "a834c674b6aaa54668b16c1ddaaeeec63abef671ba78c9ef7664e9dd364859c4",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD21GSGR",
+      "file": "models/lg/laundry/RD21GSGR/web/RD21GSGR-interactive.glb",
+      "sha256": "5251c00781d60366c8fad02926f85bd08b2b5c468511196bd35729a7d71c60af",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD21GSGR",
+      "file": "models/lg/laundry/RD21GSGR/web/RD21GSGR-open.glb",
+      "sha256": "3bf4b209a78929c4744ba9a69f5c1e87441c5d703eaeec1dcc415ed1bb5dee1e",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9492307235341774,
+          0.9901000261306763,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25ASR",
+      "file": "models/lg/laundry/RD25ASR/web/RD25ASR-closed.glb",
+      "sha256": "e4f737d055b1b05b87d4c231e3780431014ab9992e819728751d328106622504",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25ASR",
+      "file": "models/lg/laundry/RD25ASR/web/RD25ASR-interactive.glb",
+      "sha256": "a15d0896ab21f54f9194a8efa4e425518ab38fcb2b16e0cfd5fd2f91264db5f5",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25ASR",
+      "file": "models/lg/laundry/RD25ASR/web/RD25ASR-open.glb",
+      "sha256": "93b74f6b143a20627a5ff50e888d81aa0041c74c67b0d19c358a0c3ddd7dd2bf",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9492307235341774,
+          0.9901000261306763,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25ESER",
+      "file": "models/lg/laundry/RD25ESER/web/RD25ESER-closed.glb",
+      "sha256": "cb2ac7e82e8cdfa215099bb2201d62fb9715ef101aab28c2d0ef1f9af4b9b412",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25ESER",
+      "file": "models/lg/laundry/RD25ESER/web/RD25ESER-interactive.glb",
+      "sha256": "d845edc96c0045fb526158bed09242a73856a4f8c7e2d1a6b7f519c31e482dc9",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25ESER",
+      "file": "models/lg/laundry/RD25ESER/web/RD25ESER-open.glb",
+      "sha256": "dbbbb4e34fc56d5a4edf2d43f1ad5956bb957d4374f91653c84ad7802512392f",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9492307235341774,
+          0.9901000261306763,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25GSGR",
+      "file": "models/lg/laundry/RD25GSGR/web/RD25GSGR-closed.glb",
+      "sha256": "b5e2e815135ea27d2d722058bd48b479f82011e225f9f4b5b9491fd1a28c4585",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25GSGR",
+      "file": "models/lg/laundry/RD25GSGR/web/RD25GSGR-interactive.glb",
+      "sha256": "a906d11ec55d08ca121f4afac9cf4a424d03bceb64c39c6dc48d58527ea59177",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25GSGR",
+      "file": "models/lg/laundry/RD25GSGR/web/RD25GSGR-open.glb",
+      "sha256": "4e4177134e510133bede122d00888b949094755d8312fea006b3173370301cbe",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9492307235341774,
+          0.9901000261306763,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25IS",
+      "file": "models/lg/laundry/RD25IS/web/RD25IS-closed.glb",
+      "sha256": "92ceb7d388e8684bba55a0eb79cd1dee240ded2ce903738836d8b38d48d7271d",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25IS",
+      "file": "models/lg/laundry/RD25IS/web/RD25IS-interactive.glb",
+      "sha256": "f0caa5709d87a9d005d164b3870d71c8e86d0479041528f353fd0735f9a2d14f",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25IS",
+      "file": "models/lg/laundry/RD25IS/web/RD25IS-open.glb",
+      "sha256": "d87f47ff28b90556d5fac91d5c1490e7f4fa7fe4f800ddd43cee653364abb78b",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9492307235341774,
+          0.9901000261306763,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25ISR",
+      "file": "models/lg/laundry/RD25ISR/web/RD25ISR-closed.glb",
+      "sha256": "5c2fc3d975c578c07cd2956795063f8fc350f7479fde0748d05f8d87d17c33d3",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25ISR",
+      "file": "models/lg/laundry/RD25ISR/web/RD25ISR-interactive.glb",
+      "sha256": "e17c114359544f9dce20d4d3a1e6ede5ad5be530225d83457507c34247dfc884",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25ISR",
+      "file": "models/lg/laundry/RD25ISR/web/RD25ISR-open.glb",
+      "sha256": "23051f4700841fbbfe47fdb85fff67cc75fd3973db15cf41239a3873cbb03dcb",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9492307235341774,
+          0.9901000261306763,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25TSR",
+      "file": "models/lg/laundry/RD25TSR/web/RD25TSR-closed.glb",
+      "sha256": "51ce2382477a3d574d1d541ab87f8c5dd918ba9deff2448ac1a70c6daa4e3fbc",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25TSR",
+      "file": "models/lg/laundry/RD25TSR/web/RD25TSR-interactive.glb",
+      "sha256": "ad5cd84a5b4f114ba444c380db80be78844211a150f752f2ee87d02d1b11bb58",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25TSR",
+      "file": "models/lg/laundry/RD25TSR/web/RD25TSR-open.glb",
+      "sha256": "413693d84b7d3f33f5eefb9e5caa5a375a9cffba3891e79ad55fb3035ec6d396",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9492307235341774,
+          0.9901000261306763,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25VSR",
+      "file": "models/lg/laundry/RD25VSR/web/RD25VSR-closed.glb",
+      "sha256": "648f20c362f29f4799f0c2d6ac1f1d61d6c6ce73ea0f06a9e64bd602245d20cb",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25VSR",
+      "file": "models/lg/laundry/RD25VSR/web/RD25VSR-interactive.glb",
+      "sha256": "8ef9c93865dd098ac78105efb52a0076130f6f424eac525e6e49ad840669a078",
+      "bounds_m": {
+        "min": [
+          -0.3502500057220459,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.41200000047683716
+        ],
+        "size": [
+          0.7005000114440918,
+          0.9901000261306763,
+          0.8240000307559967
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RD25VSR",
+      "file": "models/lg/laundry/RD25VSR/web/RD25VSR-open.glb",
+      "sha256": "0dda8148199fffbcf66cebd4d143de81381ca9f1b111dd137e79ef46806cf49d",
+      "bounds_m": {
+        "min": [
+          -0.5989807178121315,
+          0.0,
+          -0.41200003027915955
+        ],
+        "max": [
+          0.3502500057220459,
+          0.9901000261306763,
+          0.8930267734969497
+        ],
+        "size": [
+          0.9492307235341774,
+          0.9901000261306763,
+          1.3050268037761092
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RG20GN",
+      "file": "models/lg/laundry/RG20GN/web/RG20GN-closed.glb",
+      "sha256": "b3f2013cd0df916215709920d988b9d11934d38252ad114c7689675214a9f5dd",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.4100000262260437
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.4099999964237213
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9900000691413879,
+          0.820000022649765
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RG20GN",
+      "file": "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb",
+      "sha256": "ba030b15d17a82006d51cd4c53726069a3b8f8d3e4ba21e252d95123afaaa6c0",
+      "bounds_m": {
+        "min": [
+          -0.3500000238418579,
+          0.0,
+          -0.4100000262260437
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.4099999964237213
+        ],
+        "size": [
+          0.7000000476837158,
+          0.9900000691413879,
+          0.820000022649765
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RG20GN",
+      "file": "models/lg/laundry/RG20GN/web/RG20GN-open.glb",
+      "sha256": "6af34a009e9000ce7ef1f8b2abad1c253ca9167a487c20e606052e58dc7ad89a",
+      "bounds_m": {
+        "min": [
+          -0.7759539147520185,
+          0.0,
+          -0.4100000262260437
+        ],
+        "max": [
+          0.3500000238418579,
+          0.9900000691413879,
+          0.732330612360593
+        ],
+        "size": [
+          1.1259539385938764,
+          0.9900000691413879,
+          1.1423306385866367
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RH10VTA",
+      "file": "models/lg/laundry/RH10VTA/web/RH10VTA-closed.glb",
+      "sha256": "e201a0215e427f44f8d634bffd7380120f947e8d491e67ae340e61c3cf394dbc",
+      "bounds_m": {
+        "min": [
+          -0.3002900183200836,
+          0.0,
+          -0.33000001311302185
+        ],
+        "max": [
+          0.3002900183200836,
+          0.8500000238418579,
+          0.3299999963045117
+        ],
+        "size": [
+          0.6005800366401672,
+          0.8500000238418579,
+          0.6600000094175336
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RH10VTA",
+      "file": "models/lg/laundry/RH10VTA/web/RH10VTA-interactive.glb",
+      "sha256": "09846b88bb2cb3762befc2bad89942182c2590f2262788bcc2ea9c9dd8ae9d9f",
+      "bounds_m": {
+        "min": [
+          -0.3002900183200836,
+          0.0,
+          -0.33000001311302185
+        ],
+        "max": [
+          0.3002900183200836,
+          0.8500000238418579,
+          0.3299999963045117
+        ],
+        "size": [
+          0.6005800366401672,
+          0.8500000238418579,
+          0.6600000094175336
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RH10VTA",
+      "file": "models/lg/laundry/RH10VTA/web/RH10VTA-open.glb",
+      "sha256": "6e2e14bcb647ee64c5170180a30d02e9b1e9651ebde28f12cdcafe5a455a7069",
+      "bounds_m": {
+        "min": [
+          -0.4973976906435996,
+          0.0,
+          -0.33000001311302185
+        ],
+        "max": [
+          0.3002900183200836,
+          0.8500000238418579,
+          0.7557994808069006
+        ],
+        "size": [
+          0.7976877089636832,
+          0.8500000238418579,
+          1.0857994939199225
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RH10WTA",
+      "file": "models/lg/laundry/RH10WTA/web/RH10WTA-closed.glb",
+      "sha256": "5a1a0484158cbc00be7f0c4036409c343e32914a3a8d37e3056f0564c00aa516",
+      "bounds_m": {
+        "min": [
+          -0.3002900183200836,
+          0.0,
+          -0.33000001311302185
+        ],
+        "max": [
+          0.3002900183200836,
+          0.8500000238418579,
+          0.3299999963045117
+        ],
+        "size": [
+          0.6005800366401672,
+          0.8500000238418579,
+          0.6600000094175336
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RH10WTA",
+      "file": "models/lg/laundry/RH10WTA/web/RH10WTA-interactive.glb",
+      "sha256": "05eb69f4134670e63dde01fb88317a2eda53ba2ea94c328c4580a3a05fdc6f7b",
+      "bounds_m": {
+        "min": [
+          -0.3002900183200836,
+          0.0,
+          -0.33000001311302185
+        ],
+        "max": [
+          0.3002900183200836,
+          0.8500000238418579,
+          0.3299999963045117
+        ],
+        "size": [
+          0.6005800366401672,
+          0.8500000238418579,
+          0.6600000094175336
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RH10WTA",
+      "file": "models/lg/laundry/RH10WTA/web/RH10WTA-open.glb",
+      "sha256": "623e565f98cc0fcde9fb16ba2d688cb5a8c358191b3e9ed7907631f00d937b8d",
+      "bounds_m": {
+        "min": [
+          -0.4973976906435996,
+          0.0,
+          -0.33000001311302185
+        ],
+        "max": [
+          0.3002900183200836,
+          0.8500000238418579,
+          0.7557994808069006
+        ],
+        "size": [
+          0.7976877089636832,
+          0.8500000238418579,
+          1.0857994939199225
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RH10WTW",
+      "file": "models/lg/laundry/RH10WTW/web/RH10WTW-closed.glb",
+      "sha256": "d348463c48ccb5e7aab8c613bf0e855bd1e42a2f00b0512662509ee32f5d0d8d",
+      "bounds_m": {
+        "min": [
+          -0.3002900183200836,
+          0.0,
+          -0.33000001311302185
+        ],
+        "max": [
+          0.3002900183200836,
+          0.8500000238418579,
+          0.3299999963045117
+        ],
+        "size": [
+          0.6005800366401672,
+          0.8500000238418579,
+          0.6600000094175336
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RH10WTW",
+      "file": "models/lg/laundry/RH10WTW/web/RH10WTW-interactive.glb",
+      "sha256": "6bfb6fda95c5e653521d8730e3288b739e7a33ec911bed43e2b54275c093238c",
+      "bounds_m": {
+        "min": [
+          -0.3002900183200836,
+          0.0,
+          -0.33000001311302185
+        ],
+        "max": [
+          0.3002900183200836,
+          0.8500000238418579,
+          0.3299999963045117
+        ],
+        "size": [
+          0.6005800366401672,
+          0.8500000238418579,
+          0.6600000094175336
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    },
+    {
+      "sku": "RH10WTW",
+      "file": "models/lg/laundry/RH10WTW/web/RH10WTW-open.glb",
+      "sha256": "e82a4d8af0c12a2b7c08e993e0fe68672993fc94b7728214a2f297ff54a0427d",
+      "bounds_m": {
+        "min": [
+          -0.4973976906435996,
+          0.0,
+          -0.33000001311302185
+        ],
+        "max": [
+          0.3002900183200836,
+          0.8500000238418579,
+          0.7557994808069006
+        ],
+        "size": [
+          0.7976877089636832,
+          0.8500000238418579,
+          1.0857994939199225
+        ]
+      },
+      "max_bound_change_mm": 0.0,
+      "pipeline_bound_limit_mm": 1,
+      "bound_limit_is_manufacturer_tolerance": false,
+      "nonrear_binary_and_transforms_preserved": true
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "sku": "RG20GN",
+  "reimported_final_glb": true,
+  "glb_sha256": "ba030b15d17a82006d51cd4c53726069a3b8f8d3e4ba21e252d95123afaaa6c0",
+  "bounds_m": {
+    "min": [
+      -0.3500000238418579,
+      -0.4099999964237213,
+      0.0
+    ],
+    "max": [
+      0.3500000238418579,
+      0.4100000262260437,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7000000476837158,
+      0.820000022649765,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RG20GN/rear.png",
+      "sha256": "46451af158d635afa648a64a7c0c4ab87080cd4439c345607116d0c113cb18e8",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RG20GN/rear-threequarter.png",
+      "sha256": "b141715abf46ab6c3bf361492f6c65300597b69a462e644b105b4354cdeefd77",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RG20GN/closed-front.png",
+      "sha256": "b37d94f16b8865dfac241e53363d375d74ea4c44a2ecc77ec5e7a2536cf4ab78",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RG20GN/open-threequarter.png",
+      "sha256": "e700d53b2c3dd2abce407bc41a97cab1ba9c5026b5f43d182c0e1d1798509df6",
+      "door_angle_display_only": 145,
+      "camera_projected_bounds_ndc": {
+        "min": [
+          0.07373620569705963,
+          0.059999980032444
+        ],
+        "max": [
+          0.9262638688087463,
+          0.93999844789505
+        ]
+      },
+      "full_product_and_door_in_frame": true
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

@@ -1,0 +1,59 @@
+{
+  "sku": "RD20ENER",
+  "reimported_final_glb": true,
+  "glb_sha256": "3eeb4fae157b2e2b6c5e49c6a1f5ab11b8af0d84e66e051a264c39be29dea281",
+  "bounds_m": {
+    "min": [
+      -0.3500000238418579,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3500000238418579,
+      0.41200003027915955,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7000000476837158,
+      0.8240000307559967,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD20ENER/rear.png",
+      "sha256": "615e8841c33b3fefe41dc6c933adfdc7a30d43f37c55e8aa84c895e5d0152f91",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD20ENER/rear-threequarter.png",
+      "sha256": "0eb49bf0fbe557c2ae74ad853aed61a3b58fb397363cdd14cf8b8fc25af0a726",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD20ENER/closed-front.png",
+      "sha256": "24f1a33ce6f9565755a6bbbae09315209a007fde22a91baf51ba06dfc7dcecbf",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD20ENER/open-threequarter.png",
+      "sha256": "ecf27cf7570f4c8f2bdc6f8177f00ec80b19d99d2b91a32768b47c3b3962e422",
+      "door_angle_display_only": 120,
+      "camera_projected_bounds_ndc": {
+        "min": [
+          0.10350268334150314,
+          0.0599999874830246
+        ],
+        "max": [
+          0.8964973092079163,
+          0.93999844789505
+        ]
+      },
+      "full_product_and_door_in_frame": true
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

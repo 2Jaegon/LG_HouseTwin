@@ -1,0 +1,38 @@
+{
+  "sku": "RD25VSR",
+  "reimported_final_glb": true,
+  "glb_sha256": "8ef9c93865dd098ac78105efb52a0076130f6f424eac525e6e49ad840669a078",
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD25VSR/rear.png",
+      "sha256": "880cfce8d11ea42499a01636f774da8e94541cdcddb6e94bb6b46d9b8e8ebaef",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD25VSR/rear-threequarter.png",
+      "sha256": "7469281c253f34b324f29b2170c853ffa67761de7d5656a4e3102087335557f8",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

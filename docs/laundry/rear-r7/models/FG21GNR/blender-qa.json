@@ -1,0 +1,38 @@
+{
+  "sku": "FG21GNR",
+  "reimported_final_glb": true,
+  "glb_sha256": "82eb03b5a7a2e36cdd7e97c6e96ca4bcd8617411b71ecf6651da1b778adce77e",
+  "bounds_m": {
+    "min": [
+      -0.35009998083114624,
+      -0.38499999046325684,
+      0.0
+    ],
+    "max": [
+      0.35009998083114624,
+      0.3850000202655792,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7001999616622925,
+      0.7700000107288361,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "washer_rounded_rect",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/FG21GNR/rear.png",
+      "sha256": "accd8a1befee263ebbdb61b629ad7e4228e2da5bce3b001f8f899c2b6243a58b",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/FG21GNR/rear-threequarter.png",
+      "sha256": "e17c10776ba62729cf9f3d33f6802612992d51ddc47aed84faf92636d5514e80",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

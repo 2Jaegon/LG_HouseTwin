@@ -1,0 +1,12 @@
+{
+  "group": "LW-F17-650-780-r6",
+  "source_fusion": {
+    "file": "models/lg/laundry/groups/LW-F17-650-780-r6/source/r7/LW-F17-650-780-r6-rear-r7.f3d",
+    "sha256": "693b84d7ea14240ba166fd2ccebd1495e9ad861354b5279765830b16658a76eb",
+    "bytes": 279104
+  },
+  "new_parts": 10,
+  "file": "models/lg/laundry/groups/LW-F17-650-780-r6/source/r7/LW-F17-650-780-r6-rear-r7-parts.glb",
+  "sha256": "a5d25c11ded79188aa65c30ac086c8164f6c21e3e3f49235b267036a16a3d8e7",
+  "material_colours_and_press_depth_are_display_estimates": true
+}

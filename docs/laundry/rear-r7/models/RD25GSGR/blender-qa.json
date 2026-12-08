@@ -1,0 +1,38 @@
+{
+  "sku": "RD25GSGR",
+  "reimported_final_glb": true,
+  "glb_sha256": "a906d11ec55d08ca121f4afac9cf4a424d03bceb64c39c6dc48d58527ea59177",
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD25GSGR/rear.png",
+      "sha256": "a568d6c688449c772fa899674d1313f7dd8b09d591b43a71359d3ad929a66835",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD25GSGR/rear-threequarter.png",
+      "sha256": "648bcc093e4bad0587c41f6c502cd4a7fdfc7094b15e9e50db07e35cd27959e9",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

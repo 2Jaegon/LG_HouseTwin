@@ -1,0 +1,12 @@
+{
+  "group": "LD-RD25-Steam-824-r6",
+  "source_fusion": {
+    "file": "models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7/LD-RD25-Steam-824-r6-rear-r7.f3d",
+    "sha256": "bf581ae984dc2d80652547c66c1fcd141e2a4626221e240c301a22f3de596637",
+    "bytes": 331833
+  },
+  "new_parts": 15,
+  "file": "models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7/LD-RD25-Steam-824-r6-rear-r7-parts.glb",
+  "sha256": "d6e0e4ac49483bc72c601945e966b581aa732c050773866e5c80dec6e976110c",
+  "material_colours_and_press_depth_are_display_estimates": true
+}

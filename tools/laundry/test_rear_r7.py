@@ -3,7 +3,10 @@ from pathlib import Path
 import hashlib
 import json
 import struct
+import tempfile
 import unittest
+from unittest.mock import patch, Mock
+import rear_r7
 
 ROOT = Path(__file__).resolve().parents[2]
 MODELS = ROOT / 'models/lg/laundry'
@@ -35,6 +38,9 @@ class RearReleaseTests(unittest.TestCase):
                 j, _ = glb(MODELS / sku / 'web' / f'{sku}-interactive.glb')
                 self.assertFalse(any(n.get('name') == 'RearMotorCover' and 'mesh' in n for n in j['nodes']))
                 self.assertTrue(any(n.get('name', '').startswith('R7Rear') and 'mesh' in n for n in j['nodes']))
+                names={n.get('name') for n in j['nodes'] if 'mesh' in n}
+                self.assertEqual('R7RearCircularStamp' in names,review['profile']=='dryer_concentric')
+                self.assertEqual('R7RearOblongStamp' in names,review['profile']=='dryer_compact_oblong')
                 self.assertFalse(c['motion']['physical_collision_eligible'])
                 self.assertFalse(c['qa']['physical_installation_approved'])
 
@@ -49,6 +55,20 @@ class RearReleaseTests(unittest.TestCase):
         self.assertTrue(r['all_nonrear_mesh_buffers_byte_identical'])
         self.assertTrue(r['all_animations_byte_identical'])
         self.assertFalse(r['physical_installation_approved'])
+
+    def test_disk_write_failure_preserves_previous_file_and_removes_staging_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/'model.glb'
+            p.write_bytes(b'previous verified asset')
+            factory=rear_r7.tempfile.NamedTemporaryFile
+            def disk_full(*args,**kwargs):
+                stream=factory(*args,**kwargs)
+                stream.write=Mock(side_effect=OSError(28,'simulated disk full'))
+                return stream
+            with patch.object(rear_r7.tempfile,'NamedTemporaryFile',side_effect=disk_full):
+                with self.assertRaises(OSError):rear_r7.atomic_write(p,b'new asset')
+            self.assertEqual(p.read_bytes(),b'previous verified asset')
+            self.assertEqual(list(Path(folder).iterdir()),[p])
 
 
 if __name__ == '__main__':

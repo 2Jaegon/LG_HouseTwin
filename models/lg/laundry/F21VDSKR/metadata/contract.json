@@ -125,7 +125,8 @@
       "angle_source": "Exact SKU opened photo05; photo-based display pose, not verified maximum or actual pivot.",
       "physical_collision_eligible": false,
       "rim_radius_m": 0.303
-    }
+    },
+    "physical_collision_eligible": false
   },
   "installation": {
     "manual": {
@@ -352,16 +353,15 @@
     "appearance_closed_score": 90.0,
     "appearance_open_score": 90.0,
     "appearance_revision": "r6-batch05",
-    "release_gate": "appearance_and_editor_pass_installation_pending",
-    "editor_verified": true,
+    "release_gate": "r7_rear_schematic_updated_actual_editor_review_pending",
+    "editor_verified": false,
     "physical_installation_approved": false,
     "appearance_review": "docs/laundry/expansion-60/batch-05/visual-review.json",
-    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
-    "current_verified_asset_sha256": {
-      "closed": "4cfad8559ad7a3721a34d1c218d9e2a4e9be88aece29cca0e49bf814366b146e",
-      "interactive": "a85765d16bb475acb8a8a945cd113c3697ae401279c1284c74aafef87d0ff0e1",
-      "open": "b4d65569fa4fe0ee4d4ee50da0cfabcf64716ffa2bd6ddf389edc7f3aa4bc10a"
-    }
+    "current_editor_review": "docs/laundry/rear-r7/editor/results.json",
+    "current_verified_asset_sha256": {},
+    "rear_review": "official_schematic_contour_only_dimensions_material_pending",
+    "rear_appearance_score": null,
+    "front_appearance_scores_reused_from_unchanged_front_meshes": true
   },
   "geometry_reuse": {
     "approved": true,
@@ -384,5 +384,41 @@
     "additional_required_render_views": [
       "open-side.png"
     ]
+  },
+  "rear_appearance": {
+    "revision": "r7",
+    "profile": "washer_rounded_rect",
+    "source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/manual-current.pdf",
+      "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+      "pdf_page": 13,
+      "printed_page": 13,
+      "locator": "알아보기 / 제품 뒷면",
+      "source_checked_at": "2026-12-07",
+      "model": "F21VDSKR",
+      "exact_sku_support_mapping_reused": true,
+      "common_manual_warning": true,
+      "figure_units": "not dimensioned",
+      "measurement_datum": null,
+      "render_file": "docs/laundry/rear-r7/official-078a160a-p13.png",
+      "render_sha256": "44ff47a2fd2a986f75f4fb9506d0258a23ba2b6560e3869c235a5609a61ffbe1"
+    },
+    "evidence_scope": "Common official manual rear diagram mapped through this exact SKU support page; schematic contour class only",
+    "display_geometry": "Continuous rear casing and model-specific stamped outline; local dimensions and finish are visual estimates",
+    "mechanical_dimensions_verified": false,
+    "verified_projection_mm": null,
+    "material_accuracy_verified": false,
+    "full_rear_accuracy_verified": false,
+    "display_positions_are_connection_points": false,
+    "not_installation_evidence": [
+      "press depth",
+      "rear datum/projection",
+      "port coordinates",
+      "hose/cable routes",
+      "kit mounting"
+    ],
+    "native_source_directory": "models/lg/laundry/groups/LW-F21-Traditional-770-r6/source/r7",
+    "prior_front_appearance_scores_scope": "Historical closed/open front, controls, drum, latch and door review; not a 90/100 approval for the rear"
   }
 }

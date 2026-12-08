@@ -1,0 +1,12 @@
+{
+  "group": "LD-RD20ENER-824",
+  "source_fusion": {
+    "file": "models/lg/laundry/groups/LD-RD20ENER-824/source/r7/LD-RD20ENER-824-rear-r7.f3d",
+    "sha256": "d1367de1b84eca383b38731f336222fce56875e95003bad821af0c4dafe2e71a",
+    "bytes": 297607
+  },
+  "new_parts": 15,
+  "file": "models/lg/laundry/groups/LD-RD20ENER-824/source/r7/LD-RD20ENER-824-rear-r7-parts.glb",
+  "sha256": "623d1a962a3aaab656f49d864fe6e7e5b29a6f274ef00eaa14e1ee6208a731f5",
+  "material_colours_and_press_depth_are_display_estimates": true
+}

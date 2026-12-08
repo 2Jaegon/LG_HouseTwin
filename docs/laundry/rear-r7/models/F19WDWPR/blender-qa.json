@@ -1,0 +1,59 @@
+{
+  "sku": "F19WDWPR",
+  "reimported_final_glb": true,
+  "glb_sha256": "1a5ed5b1e2e1d27ecf2b89354ad3bbd7d798ced6e5a1435e8bf8183f94514acf",
+  "bounds_m": {
+    "min": [
+      -0.3504300117492676,
+      -0.38519999384880066,
+      0.0
+    ],
+    "max": [
+      0.3504300117492676,
+      0.3850000202655792,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7008600234985352,
+      0.7702000141143799,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "washer_rounded_rect",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/F19WDWPR/rear.png",
+      "sha256": "f5f977f67f3780d000e92344dc24688dcb8e216394435196243350c419778cd6",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F19WDWPR/rear-threequarter.png",
+      "sha256": "03ab7f079c51293b979070eecd827c396423261ce82a9b4a546521e5b744e066",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F19WDWPR/closed-front.png",
+      "sha256": "33aabc28d396465258f233ed3a1e03f0ef50129052821c3704293d40673db49d",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F19WDWPR/open-threequarter.png",
+      "sha256": "5523e164c52fd2d2a31ea11ddba5bdb35619ce799482cb32b155b73aa30f4349",
+      "door_angle_display_only": 115,
+      "camera_projected_bounds_ndc": {
+        "min": [
+          0.11612576991319656,
+          0.06000002473592758
+        ],
+        "max": [
+          0.8838744163513184,
+          0.9399983882904053
+        ]
+      },
+      "full_product_and_door_in_frame": true
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

@@ -1,0 +1,1450 @@
+{
+  "passed": true,
+  "unit_skus": 36,
+  "final_images": 96,
+  "all_glb_and_image_hashes_match": true,
+  "all_product_and_door_silhouettes_clear_image_edges": true,
+  "physical_motion_or_installation_approved": false,
+  "images": [
+    {
+      "sku": "F17NTPR",
+      "file": "docs/laundry/rear-r7/models/F17NTPR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        98,
+        41,
+        541,
+        719
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F17NTPR",
+      "file": "docs/laundry/rear-r7/models/F17NTPR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        44,
+        53,
+        606,
+        707
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F17NTPR",
+      "file": "docs/laundry/rear-r7/models/F17NTPR/closed-front.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        101,
+        39,
+        539,
+        717
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F17NTPR",
+      "file": "docs/laundry/rear-r7/models/F17NTPR/open-threequarter.png",
+      "image_size_px": [
+        1000,
+        760
+      ],
+      "alpha_bounds_px": [
+        120,
+        51,
+        884,
+        678
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F19WDWPR",
+      "file": "docs/laundry/rear-r7/models/F19WDWPR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        90,
+        42,
+        550,
+        719
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F19WDWPR",
+      "file": "docs/laundry/rear-r7/models/F19WDWPR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        56,
+        606,
+        706
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F19WDWPR",
+      "file": "docs/laundry/rear-r7/models/F19WDWPR/closed-front.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        93,
+        39,
+        547,
+        716
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F19WDWPR",
+      "file": "docs/laundry/rear-r7/models/F19WDWPR/open-threequarter.png",
+      "image_size_px": [
+        1000,
+        760
+      ],
+      "alpha_bounds_px": [
+        118,
+        51,
+        884,
+        676
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F21VDSKR",
+      "file": "docs/laundry/rear-r7/models/F21VDSKR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        90,
+        42,
+        550,
+        719
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F21VDSKR",
+      "file": "docs/laundry/rear-r7/models/F21VDSKR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        56,
+        606,
+        706
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F21VDSKR",
+      "file": "docs/laundry/rear-r7/models/F21VDSKR/closed-front.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        93,
+        39,
+        547,
+        716
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F21VDSKR",
+      "file": "docs/laundry/rear-r7/models/F21VDSKR/open-threequarter.png",
+      "image_size_px": [
+        1000,
+        760
+      ],
+      "alpha_bounds_px": [
+        124,
+        51,
+        885,
+        676
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F24VDSPR",
+      "file": "docs/laundry/rear-r7/models/F24VDSPR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        548,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F24VDSPR",
+      "file": "docs/laundry/rear-r7/models/F24VDSPR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        606,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F24VDSPR",
+      "file": "docs/laundry/rear-r7/models/F24VDSPR/closed-front.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        94,
+        39,
+        546,
+        714
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F24VDSPR",
+      "file": "docs/laundry/rear-r7/models/F24VDSPR/open-threequarter.png",
+      "image_size_px": [
+        1000,
+        760
+      ],
+      "alpha_bounds_px": [
+        119,
+        51,
+        889,
+        674
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F24WDLPR",
+      "file": "docs/laundry/rear-r7/models/F24WDLPR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        548,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F24WDLPR",
+      "file": "docs/laundry/rear-r7/models/F24WDLPR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        606,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F24WDWPR",
+      "file": "docs/laundry/rear-r7/models/F24WDWPR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        548,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "F24WDWPR",
+      "file": "docs/laundry/rear-r7/models/F24WDWPR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        606,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG19VNR",
+      "file": "docs/laundry/rear-r7/models/FG19VNR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG19VNR",
+      "file": "docs/laundry/rear-r7/models/FG19VNR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        55,
+        606,
+        704
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG19VNR",
+      "file": "docs/laundry/rear-r7/models/FG19VNR/closed-front.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        93,
+        39,
+        547,
+        714
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG19VNR",
+      "file": "docs/laundry/rear-r7/models/FG19VNR/open-threequarter.png",
+      "image_size_px": [
+        1000,
+        760
+      ],
+      "alpha_bounds_px": [
+        124,
+        51,
+        885,
+        674
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG19WNR",
+      "file": "docs/laundry/rear-r7/models/FG19WNR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG19WNR",
+      "file": "docs/laundry/rear-r7/models/FG19WNR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        55,
+        606,
+        704
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG21GNR",
+      "file": "docs/laundry/rear-r7/models/FG21GNR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG21GNR",
+      "file": "docs/laundry/rear-r7/models/FG21GNR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        55,
+        606,
+        704
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG21KNR",
+      "file": "docs/laundry/rear-r7/models/FG21KNR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG21KNR",
+      "file": "docs/laundry/rear-r7/models/FG21KNR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        55,
+        606,
+        704
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG21VNR",
+      "file": "docs/laundry/rear-r7/models/FG21VNR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG21VNR",
+      "file": "docs/laundry/rear-r7/models/FG21VNR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        55,
+        606,
+        704
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG24EN",
+      "file": "docs/laundry/rear-r7/models/FG24EN/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        92,
+        42,
+        548,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG24EN",
+      "file": "docs/laundry/rear-r7/models/FG24EN/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        606,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG24EN",
+      "file": "docs/laundry/rear-r7/models/FG24EN/closed-front.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        94,
+        39,
+        546,
+        714
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FG24EN",
+      "file": "docs/laundry/rear-r7/models/FG24EN/open-threequarter.png",
+      "image_size_px": [
+        1000,
+        760
+      ],
+      "alpha_bounds_px": [
+        85,
+        57,
+        924,
+        683
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FX23GNGR",
+      "file": "docs/laundry/rear-r7/models/FX23GNGR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        92,
+        42,
+        548,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FX23GNGR",
+      "file": "docs/laundry/rear-r7/models/FX23GNGR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        606,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FX23GNGR",
+      "file": "docs/laundry/rear-r7/models/FX23GNGR/closed-front.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        94,
+        39,
+        546,
+        715
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FX23GNGR",
+      "file": "docs/laundry/rear-r7/models/FX23GNGR/open-threequarter.png",
+      "image_size_px": [
+        1000,
+        760
+      ],
+      "alpha_bounds_px": [
+        119,
+        51,
+        889,
+        675
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FX23WNAR",
+      "file": "docs/laundry/rear-r7/models/FX23WNAR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        92,
+        42,
+        548,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FX23WNAR",
+      "file": "docs/laundry/rear-r7/models/FX23WNAR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        606,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FX25EAR",
+      "file": "docs/laundry/rear-r7/models/FX25EAR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        92,
+        42,
+        548,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FX25EAR",
+      "file": "docs/laundry/rear-r7/models/FX25EAR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        606,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FX25GAR",
+      "file": "docs/laundry/rear-r7/models/FX25GAR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        92,
+        42,
+        548,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "FX25GAR",
+      "file": "docs/laundry/rear-r7/models/FX25GAR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        606,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20ENER",
+      "file": "docs/laundry/rear-r7/models/RD20ENER/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20ENER",
+      "file": "docs/laundry/rear-r7/models/RD20ENER/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        61,
+        605,
+        698
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20ENER",
+      "file": "docs/laundry/rear-r7/models/RD20ENER/closed-front.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        94,
+        40,
+        546,
+        716
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20ENER",
+      "file": "docs/laundry/rear-r7/models/RD20ENER/open-threequarter.png",
+      "image_size_px": [
+        1000,
+        760
+      ],
+      "alpha_bounds_px": [
+        112,
+        53,
+        896,
+        676
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20GNGR",
+      "file": "docs/laundry/rear-r7/models/RD20GNGR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20GNGR",
+      "file": "docs/laundry/rear-r7/models/RD20GNGR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        61,
+        605,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20KNR",
+      "file": "docs/laundry/rear-r7/models/RD20KNR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20KNR",
+      "file": "docs/laundry/rear-r7/models/RD20KNR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        61,
+        605,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20KNTR",
+      "file": "docs/laundry/rear-r7/models/RD20KNTR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20KNTR",
+      "file": "docs/laundry/rear-r7/models/RD20KNTR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        61,
+        605,
+        698
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20VNR",
+      "file": "docs/laundry/rear-r7/models/RD20VNR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20VNR",
+      "file": "docs/laundry/rear-r7/models/RD20VNR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        61,
+        605,
+        698
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20WNR",
+      "file": "docs/laundry/rear-r7/models/RD20WNR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20WNR",
+      "file": "docs/laundry/rear-r7/models/RD20WNR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        61,
+        605,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20WSQR",
+      "file": "docs/laundry/rear-r7/models/RD20WSQR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        92,
+        42,
+        548,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20WSQR",
+      "file": "docs/laundry/rear-r7/models/RD20WSQR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        61,
+        605,
+        698
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20WSQR",
+      "file": "docs/laundry/rear-r7/models/RD20WSQR/closed-front.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        94,
+        40,
+        546,
+        716
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD20WSQR",
+      "file": "docs/laundry/rear-r7/models/RD20WSQR/open-threequarter.png",
+      "image_size_px": [
+        1000,
+        760
+      ],
+      "alpha_bounds_px": [
+        112,
+        53,
+        896,
+        676
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD21ESER",
+      "file": "docs/laundry/rear-r7/models/RD21ESER/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        92,
+        42,
+        548,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD21ESER",
+      "file": "docs/laundry/rear-r7/models/RD21ESER/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        61,
+        605,
+        698
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD21GSGR",
+      "file": "docs/laundry/rear-r7/models/RD21GSGR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD21GSGR",
+      "file": "docs/laundry/rear-r7/models/RD21GSGR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        605,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25ASR",
+      "file": "docs/laundry/rear-r7/models/RD25ASR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25ASR",
+      "file": "docs/laundry/rear-r7/models/RD25ASR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        605,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25ASR",
+      "file": "docs/laundry/rear-r7/models/RD25ASR/closed-front.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        94,
+        40,
+        546,
+        716
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25ASR",
+      "file": "docs/laundry/rear-r7/models/RD25ASR/open-threequarter.png",
+      "image_size_px": [
+        1000,
+        760
+      ],
+      "alpha_bounds_px": [
+        112,
+        53,
+        896,
+        676
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25ESER",
+      "file": "docs/laundry/rear-r7/models/RD25ESER/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25ESER",
+      "file": "docs/laundry/rear-r7/models/RD25ESER/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        605,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25GSGR",
+      "file": "docs/laundry/rear-r7/models/RD25GSGR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25GSGR",
+      "file": "docs/laundry/rear-r7/models/RD25GSGR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        605,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25IS",
+      "file": "docs/laundry/rear-r7/models/RD25IS/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25IS",
+      "file": "docs/laundry/rear-r7/models/RD25IS/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        605,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25ISR",
+      "file": "docs/laundry/rear-r7/models/RD25ISR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25ISR",
+      "file": "docs/laundry/rear-r7/models/RD25ISR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        605,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25TSR",
+      "file": "docs/laundry/rear-r7/models/RD25TSR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25TSR",
+      "file": "docs/laundry/rear-r7/models/RD25TSR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        605,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25VSR",
+      "file": "docs/laundry/rear-r7/models/RD25VSR/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RD25VSR",
+      "file": "docs/laundry/rear-r7/models/RD25VSR/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        62,
+        605,
+        697
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RG20GN",
+      "file": "docs/laundry/rear-r7/models/RG20GN/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RG20GN",
+      "file": "docs/laundry/rear-r7/models/RG20GN/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        48,
+        61,
+        605,
+        698
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RG20GN",
+      "file": "docs/laundry/rear-r7/models/RG20GN/closed-front.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        94,
+        40,
+        546,
+        716
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RG20GN",
+      "file": "docs/laundry/rear-r7/models/RG20GN/open-threequarter.png",
+      "image_size_px": [
+        1000,
+        760
+      ],
+      "alpha_bounds_px": [
+        83,
+        58,
+        926,
+        687
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RH10VTA",
+      "file": "docs/laundry/rear-r7/models/RH10VTA/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RH10VTA",
+      "file": "docs/laundry/rear-r7/models/RH10VTA/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        49,
+        55,
+        605,
+        704
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RH10VTA",
+      "file": "docs/laundry/rear-r7/models/RH10VTA/closed-front.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        93,
+        40,
+        547,
+        716
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RH10VTA",
+      "file": "docs/laundry/rear-r7/models/RH10VTA/open-threequarter.png",
+      "image_size_px": [
+        1000,
+        760
+      ],
+      "alpha_bounds_px": [
+        120,
+        52,
+        888,
+        676
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RH10WTA",
+      "file": "docs/laundry/rear-r7/models/RH10WTA/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RH10WTA",
+      "file": "docs/laundry/rear-r7/models/RH10WTA/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        49,
+        55,
+        605,
+        704
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RH10WTW",
+      "file": "docs/laundry/rear-r7/models/RH10WTW/rear.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        91,
+        42,
+        549,
+        718
+      ],
+      "clear_image_edges": true
+    },
+    {
+      "sku": "RH10WTW",
+      "file": "docs/laundry/rear-r7/models/RH10WTW/rear-threequarter.png",
+      "image_size_px": [
+        640,
+        760
+      ],
+      "alpha_bounds_px": [
+        49,
+        55,
+        605,
+        704
+      ],
+      "clear_image_edges": true
+    }
+  ]
+}

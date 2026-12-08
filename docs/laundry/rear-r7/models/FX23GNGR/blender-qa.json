@@ -1,0 +1,59 @@
+{
+  "sku": "FX23GNGR",
+  "reimported_final_glb": true,
+  "glb_sha256": "af1ba81d61c573a2a8b748f56c0872ae17257b6656feace563f7937f288b9824",
+  "bounds_m": {
+    "min": [
+      -0.35009998083114624,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.35009998083114624,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7001999616622925,
+      0.8300000131130219,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "washer_rounded_rect",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/FX23GNGR/rear.png",
+      "sha256": "ff1e91d84052fa99fc95ca276093907c335e24e0ba8c670232cf79c63a192b60",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/FX23GNGR/rear-threequarter.png",
+      "sha256": "10e9e77c9cead47b7b29eaee3cfc1571ec3a26c6e2fa694d58e9f058d0b8a558",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/FX23GNGR/closed-front.png",
+      "sha256": "76955400c20f33aadee4b5ac79ede799e43161a055b9766c7a124189aad61089",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/FX23GNGR/open-threequarter.png",
+      "sha256": "df9aae340cd4d8f1a30789c527218341ce0c51bfae4bb852fa37640eade2cf6e",
+      "door_angle_display_only": 115,
+      "camera_projected_bounds_ndc": {
+        "min": [
+          0.11119894683361053,
+          0.059999980032444
+        ],
+        "max": [
+          0.8888011574745178,
+          0.93999844789505
+        ]
+      },
+      "full_product_and_door_in_frame": true
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

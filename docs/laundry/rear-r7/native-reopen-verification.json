@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "sample_Fusion_STEP_reopens": [
+    {
+      "group": "LW-FG24EN",
+      "format": "f3d",
+      "sha256": "eb6e2648cd2cac68427081b23679c0226a25625cfeefe0f56214e78bf80c7885",
+      "bodies": 74,
+      "precise_solid_bounds_mm": [
+        700.239,
+        830.0,
+        990.0
+      ],
+      "reopened_in_Fusion": true,
+      "bound_check_is_manufacturer_tolerance": false
+    },
+    {
+      "group": "LW-FG24EN",
+      "format": "step",
+      "sha256": "bf6fd4fc73b583b482cec26fe4d679c054802e471876ad37a36db1b71ea44c1e",
+      "bodies": 74,
+      "precise_solid_bounds_mm": [
+        700.239,
+        830.0,
+        990.0
+      ],
+      "reopened_in_Fusion": true,
+      "bound_check_is_manufacturer_tolerance": false
+    },
+    {
+      "group": "LD-RD20ENER-824",
+      "format": "f3d",
+      "sha256": "d1367de1b84eca383b38731f336222fce56875e95003bad821af0c4dafe2e71a",
+      "bodies": 63,
+      "precise_solid_bounds_mm": [
+        700.0,
+        824.0,
+        990.0
+      ],
+      "reopened_in_Fusion": true,
+      "bound_check_is_manufacturer_tolerance": false
+    },
+    {
+      "group": "LD-RD20ENER-824",
+      "format": "step",
+      "sha256": "d56f315a1ac5a8f5809838c9bfb3bfea73f98e77afc93433fccc576171c6862f",
+      "bodies": 63,
+      "precise_solid_bounds_mm": [
+        700.0,
+        824.0,
+        990.0
+      ],
+      "reopened_in_Fusion": true,
+      "bound_check_is_manufacturer_tolerance": false
+    }
+  ],
+  "all_prior_documents_preserved": true,
+  "bounds_method": "Union of precise solid bounding boxes; component quick bounding box is not used",
+  "physical_installation_approved": false
+}

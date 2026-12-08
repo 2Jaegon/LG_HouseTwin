@@ -1,0 +1,139 @@
+{
+  "passed": true,
+  "editing_scenes_reopened": 12,
+  "scenes": [
+    {
+      "group": "LW-F17-650-780-r6",
+      "sku_representative": "F17NTPR",
+      "file": "models/lg/laundry/groups/LW-F17-650-780-r6/source/r7/LW-F17-650-780-r6-complete-r7.blend",
+      "sha256": "8f08b6b1085364bdfa7929f9b6d38bd723ef8f580ea33fe50df4f950669693de",
+      "reopened_in_Blender": true,
+      "packed_images": 2,
+      "editable_DoorOpen_track": true,
+      "new_rear_plate_present": true,
+      "old_generic_rear_slab_absent": true
+    },
+    {
+      "group": "LW-F19-WhiteDoor-770-r6",
+      "sku_representative": "F19WDWPR",
+      "file": "models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/r7/LW-F19-WhiteDoor-770-r6-complete-r7.blend",
+      "sha256": "c245753b0d712a2c03bf7d35ed4adaf054cb242225589d6e4e3dc5c87a75987b",
+      "reopened_in_Blender": true,
+      "packed_images": 2,
+      "editable_DoorOpen_track": true,
+      "new_rear_plate_present": true,
+      "old_generic_rear_slab_absent": true
+    },
+    {
+      "group": "LW-F21-Traditional-770-r6",
+      "sku_representative": "F21VDSKR",
+      "file": "models/lg/laundry/groups/LW-F21-Traditional-770-r6/source/r7/LW-F21-Traditional-770-r6-complete-r7.blend",
+      "sha256": "37cbfb6b149a5ccff5e04f7563b304716ed29dc72999dbed515ecc9b096c7b2b",
+      "reopened_in_Blender": true,
+      "packed_images": 2,
+      "editable_DoorOpen_track": true,
+      "new_rear_plate_present": true,
+      "old_generic_rear_slab_absent": true
+    },
+    {
+      "group": "LW-F24-Traditional-830-r6",
+      "sku_representative": "F24VDSPR",
+      "file": "models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/r7/LW-F24-Traditional-830-r6-complete-r7.blend",
+      "sha256": "6a69e40e6d9bccbf37336e28ebcc102f3cbaabfef45134ef5a36a6c2f36120e6",
+      "reopened_in_Blender": true,
+      "packed_images": 2,
+      "editable_DoorOpen_track": true,
+      "new_rear_plate_present": true,
+      "old_generic_rear_slab_absent": true
+    },
+    {
+      "group": "LW-FG19-21-770-r6",
+      "sku_representative": "FG19VNR",
+      "file": "models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7/LW-FG19-21-770-r6-complete-r7.blend",
+      "sha256": "09cb868a1c4a566a8b25b895f39fbf72c59b0086004af6fa9d06ee7fd324f783",
+      "reopened_in_Blender": true,
+      "packed_images": 2,
+      "editable_DoorOpen_track": true,
+      "new_rear_plate_present": true,
+      "old_generic_rear_slab_absent": true
+    },
+    {
+      "group": "LW-FG24EN",
+      "sku_representative": "FG24EN",
+      "file": "models/lg/laundry/groups/LW-FG24EN/source/r7/LW-FG24EN-complete-r7.blend",
+      "sha256": "7b0efd36e5fad7ff332db3516bc9f0d66c600cdfe72f5e142dea1e2933860f5a",
+      "reopened_in_Blender": true,
+      "packed_images": 4,
+      "editable_DoorOpen_track": true,
+      "new_rear_plate_present": true,
+      "old_generic_rear_slab_absent": true
+    },
+    {
+      "group": "LW-FX25",
+      "sku_representative": "FX23GNGR",
+      "file": "models/lg/laundry/groups/LW-FX25/source/r7/LW-FX25-complete-r7.blend",
+      "sha256": "2a29f6034ebb664fe8609f0b9000d13cb6667f1c880061fbe5c0aa7099c978c7",
+      "reopened_in_Blender": true,
+      "packed_images": 2,
+      "editable_DoorOpen_track": true,
+      "new_rear_plate_present": true,
+      "old_generic_rear_slab_absent": true
+    },
+    {
+      "group": "LD-RD20ENER-824",
+      "sku_representative": "RD20ENER",
+      "file": "models/lg/laundry/groups/LD-RD20ENER-824/source/r7/LD-RD20ENER-824-complete-r7.blend",
+      "sha256": "f862bf23b5ef979d64eb9b39671551c024174755d9a034a1dd8e2c7cd9cf4252",
+      "reopened_in_Blender": true,
+      "packed_images": 2,
+      "editable_DoorOpen_track": true,
+      "new_rear_plate_present": true,
+      "old_generic_rear_slab_absent": true
+    },
+    {
+      "group": "LD-RD20-Steam-824-r6",
+      "sku_representative": "RD20WSQR",
+      "file": "models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/r7/LD-RD20-Steam-824-r6-complete-r7.blend",
+      "sha256": "871869b9665af2a94f60367a611f268b39a864fbdf25df59d7fb9159048d4152",
+      "reopened_in_Blender": true,
+      "packed_images": 2,
+      "editable_DoorOpen_track": true,
+      "new_rear_plate_present": true,
+      "old_generic_rear_slab_absent": true
+    },
+    {
+      "group": "LD-RD25-Steam-824-r6",
+      "sku_representative": "RD25ASR",
+      "file": "models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/r7/LD-RD25-Steam-824-r6-complete-r7.blend",
+      "sha256": "3581fad8578bd3641a6401d4af59073251245fbeea10222b6c7db54d9619347b",
+      "reopened_in_Blender": true,
+      "packed_images": 2,
+      "editable_DoorOpen_track": true,
+      "new_rear_plate_present": true,
+      "old_generic_rear_slab_absent": true
+    },
+    {
+      "group": "LD-RG20GN-820",
+      "sku_representative": "RG20GN",
+      "file": "models/lg/laundry/groups/LD-RG20GN-820/source/r7/LD-RG20GN-820-complete-r7.blend",
+      "sha256": "6f13b894dfc6d33e7ce9cceeebf0280a7370ac19090a30aa4934dcf36ae95eb9",
+      "reopened_in_Blender": true,
+      "packed_images": 4,
+      "editable_DoorOpen_track": true,
+      "new_rear_plate_present": true,
+      "old_generic_rear_slab_absent": true
+    },
+    {
+      "group": "LD-RH10-600-660-r6",
+      "sku_representative": "RH10VTA",
+      "file": "models/lg/laundry/groups/LD-RH10-600-660-r6/source/r7/LD-RH10-600-660-r6-complete-r7.blend",
+      "sha256": "4d5e87cfe4e1db0d92a71176e7559879dd89d15ec615e164097f1fd91746e394",
+      "reopened_in_Blender": true,
+      "packed_images": 2,
+      "editable_DoorOpen_track": true,
+      "new_rear_plate_present": true,
+      "old_generic_rear_slab_absent": true
+    }
+  ],
+  "manufacturer_rear_accuracy_or_installation_approved": false
+}

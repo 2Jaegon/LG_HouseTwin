@@ -1,0 +1,1419 @@
+{
+  "passed": true,
+  "modified_unit_skus": 36,
+  "unit_glbs": 108,
+  "unchanged_tower_glbs": 60,
+  "all_nonrear_mesh_buffers_byte_identical": true,
+  "all_animations_byte_identical": true,
+  "all_original_texture_buffers_byte_identical": true,
+  "native_rear_families": 12,
+  "full_rear_dimensional_accuracy_approved": false,
+  "physical_installation_approved": false,
+  "exports": [
+    {
+      "file": "models/lg/laundry/F17NTPR/web/F17NTPR-closed.glb",
+      "sha256": "a32c9d87cbb5954331a2d40ce03a9f601f3075868841830c6000af54d1eb0754",
+      "original_sha256": "4ffe99852e34ff55127babfa59459379ff00298f1685ff25721e8b163b9b4cb5",
+      "retained_original_binary_bytes": 1711656,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 10
+    },
+    {
+      "file": "models/lg/laundry/F17NTPR/web/F17NTPR-interactive.glb",
+      "sha256": "193c917c75a0e79fd5cefc700da8155d8e1e259e65a8e3f89fd496087dc2a100",
+      "original_sha256": "844e6c9286b4e4c0f1f1d9c766dfc06b0fc8de5c91c5886ac4079c890975beee",
+      "retained_original_binary_bytes": 1712276,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 10
+    },
+    {
+      "file": "models/lg/laundry/F17NTPR/web/F17NTPR-open.glb",
+      "sha256": "7063b478e67e1bfa705ffa1442f5e0a86765e24862002afe0a2ef5f5878a0ba9",
+      "original_sha256": "bcaf19f486e7cf823c575ae71a043a6ab9fa90bd2b6d42ef246f24a81ca86ab1",
+      "retained_original_binary_bytes": 1711656,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 10
+    },
+    {
+      "file": "models/lg/laundry/F19WDWPR/web/F19WDWPR-closed.glb",
+      "sha256": "8d5a712301b78e815454a01ce9d86a78e5205f982cec1c2731cf3f95712edabd",
+      "original_sha256": "1d4844dcd0add73e1324460c30e9c3a3532df5ce9590d6ac1f4b8bcaf5427e4a",
+      "retained_original_binary_bytes": 2252296,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F19WDWPR/web/F19WDWPR-interactive.glb",
+      "sha256": "1a5ed5b1e2e1d27ecf2b89354ad3bbd7d798ced6e5a1435e8bf8183f94514acf",
+      "original_sha256": "f73f14dd27047b1d32343e1e63878ff33b50e063021c8eb0eeb9c572dafc7c76",
+      "retained_original_binary_bytes": 2252916,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F19WDWPR/web/F19WDWPR-open.glb",
+      "sha256": "1dd83fcfb4bd956313de9fdf9372243ad30cb3ae8d375c187305d09f0d234f7b",
+      "original_sha256": "619ed4e0555ccd6e92fcc27e26fd59e26f02199abbb3aca3baeb6cbbc344df0f",
+      "retained_original_binary_bytes": 2252296,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F21VDSKR/web/F21VDSKR-closed.glb",
+      "sha256": "4398add55a26e460e10834fda02875cf0492d87d345c8e98c4409c9d6aab4da5",
+      "original_sha256": "4cfad8559ad7a3721a34d1c218d9e2a4e9be88aece29cca0e49bf814366b146e",
+      "retained_original_binary_bytes": 2024928,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F21VDSKR/web/F21VDSKR-interactive.glb",
+      "sha256": "c40ff1f4c2244dd6817e0081120860ad22720318fede4b7ef55b7cf6cae00a74",
+      "original_sha256": "a85765d16bb475acb8a8a945cd113c3697ae401279c1284c74aafef87d0ff0e1",
+      "retained_original_binary_bytes": 2025548,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F21VDSKR/web/F21VDSKR-open.glb",
+      "sha256": "2354bd624b642512b2c7e5cd98393b13e64fcf6cc29514b5b1f67e9dd0165442",
+      "original_sha256": "b4d65569fa4fe0ee4d4ee50da0cfabcf64716ffa2bd6ddf389edc7f3aa4bc10a",
+      "retained_original_binary_bytes": 2024928,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F24VDSPR/web/F24VDSPR-closed.glb",
+      "sha256": "54499f93e93a0db1bfd68c50cd99667030127cc02f154997512a22070322b2b9",
+      "original_sha256": "1360fc4db3eb45cf5dedb6fb4201dc16cb5dd37141dfb363fb6ab9d1d9a2a4a8",
+      "retained_original_binary_bytes": 2018200,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F24VDSPR/web/F24VDSPR-interactive.glb",
+      "sha256": "7388a78329fa2fb5e137c834f4a372bea23b4beae5181288b6e600b885628b08",
+      "original_sha256": "d9dc02009dc37738e035470e96e13f6f3dcbf0a9f43849aa64e1ab3b36723171",
+      "retained_original_binary_bytes": 2018820,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F24VDSPR/web/F24VDSPR-open.glb",
+      "sha256": "65875df4a3e0b34f33d238830eafe21688f10edc64807103b527921dd9c6b6a4",
+      "original_sha256": "0d8ae1a700a25b8b1fd19563ca31f8b7b12f8c77baad61a34e2a80749eed7683",
+      "retained_original_binary_bytes": 2018200,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F24WDLPR/web/F24WDLPR-closed.glb",
+      "sha256": "d99303a206d04028fe76805d5de0cb3591a6c13437921c2a62147c645bcc16d6",
+      "original_sha256": "b029795c8eeca04a2641835f7e19d3fb37648a012197ba0ec53117005937bcd3",
+      "retained_original_binary_bytes": 2018200,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F24WDLPR/web/F24WDLPR-interactive.glb",
+      "sha256": "67617557db606fde1bc26d2850d5fffb8fef8934c93b08e862c841ac31efe881",
+      "original_sha256": "5577e5d7aa74026a566a333f9bd3611e44668be7104b54e1041635cb7ccef6b5",
+      "retained_original_binary_bytes": 2018820,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F24WDLPR/web/F24WDLPR-open.glb",
+      "sha256": "477c948288b1db031e2f16c42633d482e2eaa6c63c1b4298f341bde704c8020e",
+      "original_sha256": "8154fa72396fd04518e13d2b633182089279466f30ecf3ade04671c49d25c597",
+      "retained_original_binary_bytes": 2018200,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F24WDWPR/web/F24WDWPR-closed.glb",
+      "sha256": "2fea3d834e357c7635d1c9bbe9a78f48aea2c1fb84cab38aba59a8f907472ae8",
+      "original_sha256": "4933c60334b5add4b76a6d5be0a1ced1ed7a4f153e0e16609c923a55cbf224bb",
+      "retained_original_binary_bytes": 2018200,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F24WDWPR/web/F24WDWPR-interactive.glb",
+      "sha256": "e003bb25cf1d8bb93242821bf0ce34ee6b28345ba92c45ad3ed15a8a1fe2603a",
+      "original_sha256": "33ff3b63c7be59ec74d8562ae0884574f7aa34d3edb2530d687364a5531aa0f9",
+      "retained_original_binary_bytes": 2018820,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/F24WDWPR/web/F24WDWPR-open.glb",
+      "sha256": "5d1180abf82d86b80d0454a24ab842f37165b3bdd85f2b7b774e4f1354360e41",
+      "original_sha256": "c236d30cf40978ae1fe9253f1acfa5ffe0e6879ba42a0e9616d0ebdd39432228",
+      "retained_original_binary_bytes": 2018200,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG19VNR/web/FG19VNR-closed.glb",
+      "sha256": "dffa10acd7bf587a8f7f3b4a384826bf93fce5311882be58d9d53cbe9958d8aa",
+      "original_sha256": "4b8f579b21d978700d705ce1edb257257db743681d9e97da9d1766d83d3d19df",
+      "retained_original_binary_bytes": 1798728,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG19VNR/web/FG19VNR-interactive.glb",
+      "sha256": "dd169139aa68ca33db7a78e4db3ad3c18b5b9ee4129fa476fad9835f95c94569",
+      "original_sha256": "52525ca4ce0258d9b1b5ede262209260cceedfe0b0a7513f17920c5b2a5876a0",
+      "retained_original_binary_bytes": 1799348,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG19VNR/web/FG19VNR-open.glb",
+      "sha256": "0646d81d9b99ecae5861dc3d84779be96201805f95acb11be5b8f8ee40a05b30",
+      "original_sha256": "57290633c1fa5bca73c1213addffbdab6120c633d2b10c4c467d736292d66916",
+      "retained_original_binary_bytes": 1798728,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG19WNR/web/FG19WNR-closed.glb",
+      "sha256": "ca480eb841d821bb76419934e9a8a52ebf85a51a598159da1d8b27c93350bc0e",
+      "original_sha256": "cf4522891863fe52cf4de08cb439eb947a1a5d6a9b53ac3a3c2287013864ac6a",
+      "retained_original_binary_bytes": 1798728,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG19WNR/web/FG19WNR-interactive.glb",
+      "sha256": "80448b8c1bc6e3619a3e38aab45c4b25f1d3a5c9d0cfd4a39ab6958fbb779baa",
+      "original_sha256": "38d5b70ad9cd02dbbcfc84b28d49d961f192dcff2a9fbbbff9a688f9f07d9bd2",
+      "retained_original_binary_bytes": 1799348,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG19WNR/web/FG19WNR-open.glb",
+      "sha256": "b5e3d3ce7e1729f7a6524d379c7ec1b10d00c33e1373f9b116a92ea00b49f92e",
+      "original_sha256": "6ae87e4dd386d2229999ee492ce55eace4263ed354d11c9f6d14df1be2a2ebc0",
+      "retained_original_binary_bytes": 1798728,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG21GNR/web/FG21GNR-closed.glb",
+      "sha256": "269dc326184f9321035d304d2f37b52c950967a451508c1031970d1927ee834c",
+      "original_sha256": "8f17a8d8fc5824f71c9f7453f73118d9a929801b8b180088fe0f6ddfbd275e5a",
+      "retained_original_binary_bytes": 1798728,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG21GNR/web/FG21GNR-interactive.glb",
+      "sha256": "82eb03b5a7a2e36cdd7e97c6e96ca4bcd8617411b71ecf6651da1b778adce77e",
+      "original_sha256": "35b2d8d4ea02b3cf028f1043ba6271f96f96af4e4b68256d88c503ff54613f47",
+      "retained_original_binary_bytes": 1799348,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG21GNR/web/FG21GNR-open.glb",
+      "sha256": "540c999c5e925e9490157212ac3d8c2678c58d5aa1abf7b78193674f12d95d8d",
+      "original_sha256": "29d6d7b6c1933de2ea7aef2f54f6b1374404576a0fed7b2a3a28958d8fb8effe",
+      "retained_original_binary_bytes": 1798728,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG21KNR/web/FG21KNR-closed.glb",
+      "sha256": "0857aaaecb82f5ba3c74a71bb3dded52e5514159dd417eb12d36d8f8bf569c70",
+      "original_sha256": "9ea8850230959ba01972b9389ece7485a50b4984065b2e43a949d7f06a26f02a",
+      "retained_original_binary_bytes": 1798728,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG21KNR/web/FG21KNR-interactive.glb",
+      "sha256": "5b2396e195ecdf133ed59934c618bbcb39a1230870a6abd8d04a77617f5cfcfa",
+      "original_sha256": "16a87aeaa4d732092aeca4e331f90e71db142784cc59dc8a2672690934aab4f6",
+      "retained_original_binary_bytes": 1799348,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG21KNR/web/FG21KNR-open.glb",
+      "sha256": "c89ec55dae56c13bb5064010d7554f5dc14bcb25cd98bb4910734652860d2d5a",
+      "original_sha256": "f06eebd489a15db28b2ce797e3acbb4a8dfbf0a53ead6dc8055f3143a256232b",
+      "retained_original_binary_bytes": 1798728,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG21VNR/web/FG21VNR-closed.glb",
+      "sha256": "1e767af243faba2f3406843199982f704db045251366b1db5f988b2ae78e8bbe",
+      "original_sha256": "a24247117397969cfd76e155f37ee38c30c5b9c27b16e3b468e16d34199e5229",
+      "retained_original_binary_bytes": 1798728,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG21VNR/web/FG21VNR-interactive.glb",
+      "sha256": "f1c0f1ffffaec13164a2df45167337cc826c7e494288557a2283499302b420bc",
+      "original_sha256": "40cb704e39e645f5134371bd45082bbd75c521f0f4bbe2c9c9ebf790499556af",
+      "retained_original_binary_bytes": 1799348,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG21VNR/web/FG21VNR-open.glb",
+      "sha256": "db36ba28cd1bbf56e51e792234856cbdec7bd9761bfb50663b854fff2c4b552e",
+      "original_sha256": "82c2cf0ca7a82e67483474877ab5469ffc0b48c00fcc119f5f6a9300f8d8a089",
+      "retained_original_binary_bytes": 1798728,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/web/FG24EN-closed.glb",
+      "sha256": "36e89fac8643f9ac0c2f6b09d09d0ea6e2b2e5054dded66deb3c186cee42e615",
+      "original_sha256": "1fe57b93af0c06733d753355d42e1f76de5c43fb56269c1afdc5c0d1ea3224cc",
+      "retained_original_binary_bytes": 2393496,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb",
+      "sha256": "39b3f238e682f313f7b6e167a11bd52295e0b4950d897e75713121a51a1459c9",
+      "original_sha256": "7f2fd83748e1a0ffb09ca6d4286c8b384d2f13b4e9a86273d0e00a07d196b496",
+      "retained_original_binary_bytes": 2394116,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FG24EN/web/FG24EN-open.glb",
+      "sha256": "46270b9056f5d74b4769be82760a3c1c768ce4b3e92c458684b5efa769b18565",
+      "original_sha256": "01cc5ac88101986a1276aa243966f27c77c1ce08d8111c2f99feee5f8ea50fca",
+      "retained_original_binary_bytes": 2393496,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FX23GNGR/web/FX23GNGR-closed.glb",
+      "sha256": "458cf7248fce00d421b51ec8230c886cdfe2d7279b2ac7bb0c11c7a9727f8734",
+      "original_sha256": "a5f48fbad828c65dbd48ed701d79cdce89e0ef0089caf2f3e31ac37f9797a5b6",
+      "retained_original_binary_bytes": 1866856,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FX23GNGR/web/FX23GNGR-interactive.glb",
+      "sha256": "af1ba81d61c573a2a8b748f56c0872ae17257b6656feace563f7937f288b9824",
+      "original_sha256": "73cd592f953a8f5474118f12b929ac798b01289099386b42b07a6f5fd6769e5b",
+      "retained_original_binary_bytes": 1867476,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FX23GNGR/web/FX23GNGR-open.glb",
+      "sha256": "3e9c4336ef1e00f478a9e739ba6887aaf661463494d637286a1c62b3e9c4390f",
+      "original_sha256": "59712d03c0366469722a2e0cb58146d0ac297ff09661b2c0b22c3b625b093a0b",
+      "retained_original_binary_bytes": 1866856,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FX23WNAR/web/FX23WNAR-closed.glb",
+      "sha256": "b79bc24d0084f6cdb1a41f711b9649c2236f15aa85cdcb563ed206b606016798",
+      "original_sha256": "e38ce3fd40c605606ce731b791fae8c247ce78a00e740f305736db6b15b131c8",
+      "retained_original_binary_bytes": 1866856,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FX23WNAR/web/FX23WNAR-interactive.glb",
+      "sha256": "341cedfb082dfb2f5d20ee2af4170334d0a0d4f9128ca32e263636aab4399478",
+      "original_sha256": "ccd8ee2641a8800d8abe07a48b0eae53911f1b53b6fcf5b3a4c7317e713cc52d",
+      "retained_original_binary_bytes": 1867476,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FX23WNAR/web/FX23WNAR-open.glb",
+      "sha256": "7e92d7a2a50000cee97d83cb622331b4b7fe8f77f0a3463981a29e9f4a906032",
+      "original_sha256": "1bff5ec40cc084814a255dd3f5a16375ad85b46149803db85bab0acd3065cf16",
+      "retained_original_binary_bytes": 1866856,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FX25EAR/web/FX25EAR-closed.glb",
+      "sha256": "fc539d901925c312c65b02d31fdb27dcd60c516754b2a356818deb37b9952bf8",
+      "original_sha256": "7e0a7319192a25337bb2c5d234a666d9f11fc07fcdc362f33e32d3b5601d8b27",
+      "retained_original_binary_bytes": 2372840,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb",
+      "sha256": "cfc67873ac22846f179afb4d16cae5941a3196c4c274e0a0495b38eadb6f74db",
+      "original_sha256": "99a870560a1938b538bc54e74c4bb5838607bd523cb525d459b584f559568d62",
+      "retained_original_binary_bytes": 2373460,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FX25EAR/web/FX25EAR-open.glb",
+      "sha256": "408717815a5af7dc399e700b49a3665848389611afe481b601b98dda69c139b7",
+      "original_sha256": "ad4110f5971535c4f2aff18af46a986e82d5076c988f483c044050c114b2f130",
+      "retained_original_binary_bytes": 2372840,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FX25GAR/web/FX25GAR-closed.glb",
+      "sha256": "7e02f56e86e63018ffb47fc94f9e66004f77461c6f8f60210cdadb8698f9218a",
+      "original_sha256": "e0e702f9eba3905936ae0da2533c4482750315fd9c2366363049b931ec9e233c",
+      "retained_original_binary_bytes": 2372840,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb",
+      "sha256": "c6181f2a8ca950321aa91417a913b71c6a8d6046a57a1fb7640c108858416b72",
+      "original_sha256": "bc45aa1d181baeb7536dee1f0ab3d12fe0f8b2a993f8084ccaf974d4d69edd13",
+      "retained_original_binary_bytes": 2373460,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/FX25GAR/web/FX25GAR-open.glb",
+      "sha256": "86945ba050a6e2a4221f625a71bae4c0c9a2733f07b09b51b80f004e41fb0ca1",
+      "original_sha256": "3a7f4f3bd91fa550d7046d4e04ff78303264823f5cda953036e55a32aed722b9",
+      "retained_original_binary_bytes": 2372840,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 14
+    },
+    {
+      "file": "models/lg/laundry/RD20ENER/web/RD20ENER-closed.glb",
+      "sha256": "7c1935c32456615f1aadb4f1db2366890c132bd330c4d23f633a322bdafa9f46",
+      "original_sha256": "9835e8eefa7056f46439db69e5a0ceda561363a84b665b10d88d948146c07790",
+      "retained_original_binary_bytes": 1877960,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb",
+      "sha256": "3eeb4fae157b2e2b6c5e49c6a1f5ab11b8af0d84e66e051a264c39be29dea281",
+      "original_sha256": "9c310e9fc262d74d5244a016aed64f5d244d9f7e86393b61bf0b821a91f1d191",
+      "retained_original_binary_bytes": 1878580,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20ENER/web/RD20ENER-open.glb",
+      "sha256": "d8b7b6972da5ae1443cfb2afb86ade66df1eb7670007262a32f20d85622cdb39",
+      "original_sha256": "cf89b332cbc9e47c21f2a2a31d764a3c51de7db5ff3c6fb672193b9bcb030638",
+      "retained_original_binary_bytes": 1877960,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20GNGR/web/RD20GNGR-closed.glb",
+      "sha256": "f40a52c6f57dd6ac9d019355e386aed6d7a14c43f552b0ccd27ea9d8425f5f2b",
+      "original_sha256": "2f51a18937c68d6df61e4db4adc3794ac1e5a6b6304b872ffc8652aa67694867",
+      "retained_original_binary_bytes": 1957432,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20GNGR/web/RD20GNGR-interactive.glb",
+      "sha256": "f07f7e5aa435e0e858ed37699a54c6befd581e587d9d3901c051179ffe7837e4",
+      "original_sha256": "1a48665cb5d2c59b3cb5c607a940630c18435361043bc73fd485e284549470d3",
+      "retained_original_binary_bytes": 1958052,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20GNGR/web/RD20GNGR-open.glb",
+      "sha256": "2b645e0457737b07a86fe6bef79e101121fc8f69c543da4dbb2aa38cdc92c2e4",
+      "original_sha256": "4be63030b19ee96ce34b7ee5b979c195264b53255e91c686f639aec2bb46cc7b",
+      "retained_original_binary_bytes": 1957432,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20KNR/web/RD20KNR-closed.glb",
+      "sha256": "2e77b23bc95f0f0a6e92a537fa8b3f884accdaf8996724c088797f725f1c7283",
+      "original_sha256": "57ef86d15060bf6b1af0cdd15b42bb35eaab8a00a0b656766972154a94e5733f",
+      "retained_original_binary_bytes": 1957432,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20KNR/web/RD20KNR-interactive.glb",
+      "sha256": "47f2a64b031e1bbe56583d2741a04a6cb1432d2daae8305f1a65b141eb5c6cbe",
+      "original_sha256": "776b2ffc5f07a1d821964c52cf8466b0d873ffdfba8b70cb90e230f41e61feef",
+      "retained_original_binary_bytes": 1958052,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20KNR/web/RD20KNR-open.glb",
+      "sha256": "f247178e6bc92df3aad3a5848237658071be97b9dd9cf869f093ce4006caae01",
+      "original_sha256": "22a5be4bc3f79570f194283d3355135f75617fc22e9059e259246d4e1fe07b19",
+      "retained_original_binary_bytes": 1957432,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20KNTR/web/RD20KNTR-closed.glb",
+      "sha256": "7de9fd9c137987f133cc2d7e6672f40487bfd5b5b72f2de399f872dc2f1b7bb6",
+      "original_sha256": "fa4e070aac90e35f42ef197550e8998b8a0c552a6af6ab1b955586341d823141",
+      "retained_original_binary_bytes": 1877960,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20KNTR/web/RD20KNTR-interactive.glb",
+      "sha256": "11d8b42f6aad258be4ff7a9f2f91904d327063bc55569e57a619f859a88f3cf6",
+      "original_sha256": "fa925f6c23a1b5a572994a1c5096c5aba9bba13fc3f07b6e1141f7f1978d1959",
+      "retained_original_binary_bytes": 1878580,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20KNTR/web/RD20KNTR-open.glb",
+      "sha256": "787587139ba278f8828af3e9b92c5b665ddf1a00ebb445c31817002f53e1d0b3",
+      "original_sha256": "8f8af6e76a998b5c04f374c035d18b8b54c9f2a5497e9c17e628f6c5b8dbc548",
+      "retained_original_binary_bytes": 1877960,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20VNR/web/RD20VNR-closed.glb",
+      "sha256": "6dc80b1ad47d8783e485093c658a60e026e370f18ff64f83e00bd7f4ec9cb798",
+      "original_sha256": "57bfb627efe49b244b3dbed1bd52021cd9d05d7c73c3fb7cd475c9a3acd0acaf",
+      "retained_original_binary_bytes": 1877960,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20VNR/web/RD20VNR-interactive.glb",
+      "sha256": "0b85ca3a37f69043dea74742884cbf6b5163eca47c7fd0996aecf293e5217078",
+      "original_sha256": "90e040009f4bc559432234f05e054940bc3cc9fe5476a7a51698db80f162545f",
+      "retained_original_binary_bytes": 1878580,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20VNR/web/RD20VNR-open.glb",
+      "sha256": "571c4170b055a7f160ac7dd364b0198820dd066320bf2379b3c28030b8964889",
+      "original_sha256": "6cc7c34294e2f2aecf2c553622ffd2bf4746b718821404d397554779a2d8ff80",
+      "retained_original_binary_bytes": 1877960,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20WNR/web/RD20WNR-closed.glb",
+      "sha256": "4ef89f19e5fa6d5f7bb03f994f50272809f01850bfeda78f37c245cbe7223419",
+      "original_sha256": "fc74c977eae5b20f673332219b8be170fafb10f4d06f7753443d3ba2f7fb88ba",
+      "retained_original_binary_bytes": 1966252,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20WNR/web/RD20WNR-interactive.glb",
+      "sha256": "80a9e9a8e8db076ea29cf8863b98980578e6e52eb363d6b4b56665dd107db01a",
+      "original_sha256": "e76f22437cc20fb3632b2d2978df53d0682fe2dc9b24642e1e5cb4a6ae0f8b69",
+      "retained_original_binary_bytes": 1966872,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20WNR/web/RD20WNR-open.glb",
+      "sha256": "116a1f5ce1a108b9b397962597229e44d2eecbfc655e17a968ba3a84d15bb1bc",
+      "original_sha256": "d179c885f1b5e6b6e2e57b867a85a16d6a627aeedfa991358653a3925505af0a",
+      "retained_original_binary_bytes": 1966252,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20WSQR/web/RD20WSQR-closed.glb",
+      "sha256": "7d07391ee34856898f9189018fd76f2ca479339000b488632faec85f551e4ca2",
+      "original_sha256": "2c1c8d87bb619a79f7c9d4123f5afb7439e3c9fd0745acc3f21b0c9b02aeed5a",
+      "retained_original_binary_bytes": 1895784,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20WSQR/web/RD20WSQR-interactive.glb",
+      "sha256": "5b1284bb17b53945400c69e65cb0529d8c66412d2b0238aeebacc274a261ef5a",
+      "original_sha256": "c7bd9a1dce5edb5f5501c2ee54624d1c9d9d19cabd839cba9c2fefa76c044b5e",
+      "retained_original_binary_bytes": 1896404,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD20WSQR/web/RD20WSQR-open.glb",
+      "sha256": "9798d9d8710c13ef20d3865b55e8f130365367ffc4a9d95073368a5ecc100cc9",
+      "original_sha256": "58a61769312aeb4615c37da9007ddad0f5776dc1c67cfad900f16cf006ef5a7e",
+      "retained_original_binary_bytes": 1895784,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD21ESER/web/RD21ESER-closed.glb",
+      "sha256": "221035518709a5d84fdb7bc62495527d8a48c70e597f348929f3266d32b65f1a",
+      "original_sha256": "7aa786fca643dbc974c46c1c72802d3203bad1f76b532c524a898a8e71e94f0c",
+      "retained_original_binary_bytes": 1895784,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD21ESER/web/RD21ESER-interactive.glb",
+      "sha256": "92fd8b275789cf7303c4797e7ab3ae48fdac1514fcb06a8fdead32737b4c0337",
+      "original_sha256": "19a5798dbf007ae09090b56331b1bc9c792c836a5dba676f8213669815114f82",
+      "retained_original_binary_bytes": 1896404,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD21ESER/web/RD21ESER-open.glb",
+      "sha256": "539b3bcd479f5cdae00cbf4941cd1783dce83e60af561924cd60e7e549d1eee6",
+      "original_sha256": "79a4727780a955e1211d82ad68dc3bb2443cd31ebaa9d2d73975dfd2db9971a2",
+      "retained_original_binary_bytes": 1895784,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD21GSGR/web/RD21GSGR-closed.glb",
+      "sha256": "a834c674b6aaa54668b16c1ddaaeeec63abef671ba78c9ef7664e9dd364859c4",
+      "original_sha256": "5f08ca75a962d16603cad673fbc7323da00ed5c6b34b44926020cdae2c08de51",
+      "retained_original_binary_bytes": 1975256,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD21GSGR/web/RD21GSGR-interactive.glb",
+      "sha256": "5251c00781d60366c8fad02926f85bd08b2b5c468511196bd35729a7d71c60af",
+      "original_sha256": "14dc4851c693da91c21b6aa717443717f2f3eaf070f7d63d46f58588b2e733c5",
+      "retained_original_binary_bytes": 1975876,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD21GSGR/web/RD21GSGR-open.glb",
+      "sha256": "3bf4b209a78929c4744ba9a69f5c1e87441c5d703eaeec1dcc415ed1bb5dee1e",
+      "original_sha256": "cd13eb986c3b228cdbac3a6b8e0c859075d441d5487bbc04430b40a6fcf3aa6f",
+      "retained_original_binary_bytes": 1975256,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25ASR/web/RD25ASR-closed.glb",
+      "sha256": "e4f737d055b1b05b87d4c231e3780431014ab9992e819728751d328106622504",
+      "original_sha256": "12136e6f3866805d24664044473912c3536bc1056524229cfda7f24ea49ae39f",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25ASR/web/RD25ASR-interactive.glb",
+      "sha256": "a15d0896ab21f54f9194a8efa4e425518ab38fcb2b16e0cfd5fd2f91264db5f5",
+      "original_sha256": "e1cfd13e5a6b076e682f5746a3e00d2c5a8cf4de4630435a8b74ca247ff538c9",
+      "retained_original_binary_bytes": 1989788,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25ASR/web/RD25ASR-open.glb",
+      "sha256": "93b74f6b143a20627a5ff50e888d81aa0041c74c67b0d19c358a0c3ddd7dd2bf",
+      "original_sha256": "211f9a146fe46156b66c2ae24002ef346e506146d65ceaa1eb7a4a940413aea1",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25ESER/web/RD25ESER-closed.glb",
+      "sha256": "cb2ac7e82e8cdfa215099bb2201d62fb9715ef101aab28c2d0ef1f9af4b9b412",
+      "original_sha256": "6fd4074ec49731e789bcf00aa4332dbe07fd5a8c42d3388a7e7ceea21ad59056",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25ESER/web/RD25ESER-interactive.glb",
+      "sha256": "d845edc96c0045fb526158bed09242a73856a4f8c7e2d1a6b7f519c31e482dc9",
+      "original_sha256": "664e650d1f1391f931543a0054abf1e1710f64f4b7a1033b10324954f8fc9861",
+      "retained_original_binary_bytes": 1989788,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25ESER/web/RD25ESER-open.glb",
+      "sha256": "dbbbb4e34fc56d5a4edf2d43f1ad5956bb957d4374f91653c84ad7802512392f",
+      "original_sha256": "6c86eb7ae96fefce59213771557e50cf8f8e62edd45752c35b6654e01a1b1ca3",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25GSGR/web/RD25GSGR-closed.glb",
+      "sha256": "b5e2e815135ea27d2d722058bd48b479f82011e225f9f4b5b9491fd1a28c4585",
+      "original_sha256": "c84127a40f8069d6165586de6b2bebdfce30cba4214887923def3d514057d114",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25GSGR/web/RD25GSGR-interactive.glb",
+      "sha256": "a906d11ec55d08ca121f4afac9cf4a424d03bceb64c39c6dc48d58527ea59177",
+      "original_sha256": "3f5dd49276c211fdbdf65db8d687a880b8a265b898f217357016abe58b7e9643",
+      "retained_original_binary_bytes": 1989788,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25GSGR/web/RD25GSGR-open.glb",
+      "sha256": "4e4177134e510133bede122d00888b949094755d8312fea006b3173370301cbe",
+      "original_sha256": "8e1406a3821c727b3b7a259ad01d76ac3c963d20d83a0887d8fa7d05fb824989",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25IS/web/RD25IS-closed.glb",
+      "sha256": "92ceb7d388e8684bba55a0eb79cd1dee240ded2ce903738836d8b38d48d7271d",
+      "original_sha256": "c819688038b829978830f593a7ba42d937564c833733bdd30cd48bdd718b080c",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25IS/web/RD25IS-interactive.glb",
+      "sha256": "f0caa5709d87a9d005d164b3870d71c8e86d0479041528f353fd0735f9a2d14f",
+      "original_sha256": "ef52280e92525c0043012d53dc0b375f226a341d4b51291937e70c897f8e9641",
+      "retained_original_binary_bytes": 1989788,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25IS/web/RD25IS-open.glb",
+      "sha256": "d87f47ff28b90556d5fac91d5c1490e7f4fa7fe4f800ddd43cee653364abb78b",
+      "original_sha256": "87d0521383e7b70bb7894b658ffb3c6acc22d6d3fb6ca8e369785f5aa83cdf2b",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25ISR/web/RD25ISR-closed.glb",
+      "sha256": "5c2fc3d975c578c07cd2956795063f8fc350f7479fde0748d05f8d87d17c33d3",
+      "original_sha256": "758ad1527190d3bbbd31bd126a0aa18106510b2ab17fab9d14e96302bb9c77fe",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25ISR/web/RD25ISR-interactive.glb",
+      "sha256": "e17c114359544f9dce20d4d3a1e6ede5ad5be530225d83457507c34247dfc884",
+      "original_sha256": "79709336063feac0294f5330cacee88e0c456e7e7f182ad6aa0bd8dd9e178f09",
+      "retained_original_binary_bytes": 1989788,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25ISR/web/RD25ISR-open.glb",
+      "sha256": "23051f4700841fbbfe47fdb85fff67cc75fd3973db15cf41239a3873cbb03dcb",
+      "original_sha256": "72ef45498d211910a625dc45b0dae50002a1763fd82dd9cb6b95bc6bc37bfbbc",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25TSR/web/RD25TSR-closed.glb",
+      "sha256": "51ce2382477a3d574d1d541ab87f8c5dd918ba9deff2448ac1a70c6daa4e3fbc",
+      "original_sha256": "e2702899fe5bad5102f2db9275b8ae9331e10d9e335b050696cab7729d5e7573",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25TSR/web/RD25TSR-interactive.glb",
+      "sha256": "ad5cd84a5b4f114ba444c380db80be78844211a150f752f2ee87d02d1b11bb58",
+      "original_sha256": "5e81d3ee973a577e67c29687441542ec720370f8bbe3f28b16640af73ff76797",
+      "retained_original_binary_bytes": 1989788,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25TSR/web/RD25TSR-open.glb",
+      "sha256": "413693d84b7d3f33f5eefb9e5caa5a375a9cffba3891e79ad55fb3035ec6d396",
+      "original_sha256": "c46d2777612c60970cbb240d4e343a245ca4035e523b3969009fac7873555436",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25VSR/web/RD25VSR-closed.glb",
+      "sha256": "648f20c362f29f4799f0c2d6ac1f1d61d6c6ce73ea0f06a9e64bd602245d20cb",
+      "original_sha256": "1fc9b8c1773fe871a16133c152ecb921a74ac55ad63d10fba757ed745e395eee",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25VSR/web/RD25VSR-interactive.glb",
+      "sha256": "8ef9c93865dd098ac78105efb52a0076130f6f424eac525e6e49ad840669a078",
+      "original_sha256": "12d189af54e898375d2cf5ebdd63646e0a2cc65fc8286c4eb0edc81a28dbe52f",
+      "retained_original_binary_bytes": 1989788,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RD25VSR/web/RD25VSR-open.glb",
+      "sha256": "0dda8148199fffbcf66cebd4d143de81381ca9f1b111dd137e79ef46806cf49d",
+      "original_sha256": "03a0f96eeb3654499ecb4a5d0ebdca2699488895f6dcdf8b8965393290b0bfb9",
+      "retained_original_binary_bytes": 1989168,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RG20GN/web/RG20GN-closed.glb",
+      "sha256": "b3f2013cd0df916215709920d988b9d11934d38252ad114c7689675214a9f5dd",
+      "original_sha256": "f14060b6c8157e2839e87e291e190adc2a737448ecb40180586e2a6b1efbae49",
+      "retained_original_binary_bytes": 1686960,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb",
+      "sha256": "ba030b15d17a82006d51cd4c53726069a3b8f8d3e4ba21e252d95123afaaa6c0",
+      "original_sha256": "95f049ccbbd150166a8e08e3e7196b40883b25e474741bfd212aed5e29da161d",
+      "retained_original_binary_bytes": 1687580,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RG20GN/web/RG20GN-open.glb",
+      "sha256": "6af34a009e9000ce7ef1f8b2abad1c253ca9167a487c20e606052e58dc7ad89a",
+      "original_sha256": "2136c0bb9af4fcb0ca798ee9b3a852ff483092e1facb459760d09af016042d1e",
+      "retained_original_binary_bytes": 1686960,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 15
+    },
+    {
+      "file": "models/lg/laundry/RH10VTA/web/RH10VTA-closed.glb",
+      "sha256": "e201a0215e427f44f8d634bffd7380120f947e8d491e67ae340e61c3cf394dbc",
+      "original_sha256": "2bb203a22dbb02007526067a6d954850d754621252f720bbbb403eac0020ae08",
+      "retained_original_binary_bytes": 1596972,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 22
+    },
+    {
+      "file": "models/lg/laundry/RH10VTA/web/RH10VTA-interactive.glb",
+      "sha256": "09846b88bb2cb3762befc2bad89942182c2590f2262788bcc2ea9c9dd8ae9d9f",
+      "original_sha256": "9b8d37ba54e8791269034151db67ba2464b9ad262f98f3f38ebd25ea4893bf3a",
+      "retained_original_binary_bytes": 1597592,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 22
+    },
+    {
+      "file": "models/lg/laundry/RH10VTA/web/RH10VTA-open.glb",
+      "sha256": "6e2e14bcb647ee64c5170180a30d02e9b1e9651ebde28f12cdcafe5a455a7069",
+      "original_sha256": "2842ec9bc50a4d122c6876af02a17ed16c936dad0d9a4a66425e450e919dbef0",
+      "retained_original_binary_bytes": 1596972,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 22
+    },
+    {
+      "file": "models/lg/laundry/RH10WTA/web/RH10WTA-closed.glb",
+      "sha256": "5a1a0484158cbc00be7f0c4036409c343e32914a3a8d37e3056f0564c00aa516",
+      "original_sha256": "7882bcbf019f9388149e85e954bedc8c2654cbf4d64baf5b4604dc0a92bfe44d",
+      "retained_original_binary_bytes": 1596972,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 22
+    },
+    {
+      "file": "models/lg/laundry/RH10WTA/web/RH10WTA-interactive.glb",
+      "sha256": "05eb69f4134670e63dde01fb88317a2eda53ba2ea94c328c4580a3a05fdc6f7b",
+      "original_sha256": "32699d6760981eb8c6c2d37303bea02ef539b81591fc69c10b20fe759a3f067d",
+      "retained_original_binary_bytes": 1597592,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 22
+    },
+    {
+      "file": "models/lg/laundry/RH10WTA/web/RH10WTA-open.glb",
+      "sha256": "623e565f98cc0fcde9fb16ba2d688cb5a8c358191b3e9ed7907631f00d937b8d",
+      "original_sha256": "833cec17af6fda5ac6af6a3d3a07f58886d8968d9e21574d16987874b9d9520e",
+      "retained_original_binary_bytes": 1596972,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 22
+    },
+    {
+      "file": "models/lg/laundry/RH10WTW/web/RH10WTW-closed.glb",
+      "sha256": "d348463c48ccb5e7aab8c613bf0e855bd1e42a2f00b0512662509ee32f5d0d8d",
+      "original_sha256": "90deebe725f3fc735c0ecb3fc595ff1bc9a475e72d3c116a1bb8835bb7c5083b",
+      "retained_original_binary_bytes": 1596972,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 22
+    },
+    {
+      "file": "models/lg/laundry/RH10WTW/web/RH10WTW-interactive.glb",
+      "sha256": "6bfb6fda95c5e653521d8730e3288b739e7a33ec911bed43e2b54275c093238c",
+      "original_sha256": "c5a5f4add3506032d0df093ba2479942c8d8ae6db0a4cf00aba601fff81c0035",
+      "retained_original_binary_bytes": 1597592,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 22
+    },
+    {
+      "file": "models/lg/laundry/RH10WTW/web/RH10WTW-open.glb",
+      "sha256": "e82a4d8af0c12a2b7c08e993e0fe68672993fc94b7728214a2f297ff54a0427d",
+      "original_sha256": "41cd82064932f821f4a801b156cacb3d6d77302baedee65ecfc0872eb93ed0a7",
+      "retained_original_binary_bytes": 1596972,
+      "original_meshes_byte_identical": true,
+      "original_animation_tables_byte_identical": true,
+      "superseded_rear_nodes": [
+        "CabinetBack",
+        "RearMotorCover"
+      ],
+      "new_rear_parts": 22
+    }
+  ],
+  "baseline_commit": "8766ba3be698760c8a6f0962ca0b6e98e6eb05cd"
+}

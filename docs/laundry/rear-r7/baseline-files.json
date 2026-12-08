@@ -1,0 +1,1010 @@
+[
+  {
+    "sku": "F17NTPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F17NTPR/web/F17NTPR-closed.glb",
+    "sha256": "4ffe99852e34ff55127babfa59459379ff00298f1685ff25721e8b163b9b4cb5"
+  },
+  {
+    "sku": "F17NTPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F17NTPR/web/F17NTPR-interactive.glb",
+    "sha256": "844e6c9286b4e4c0f1f1d9c766dfc06b0fc8de5c91c5886ac4079c890975beee"
+  },
+  {
+    "sku": "F17NTPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F17NTPR/web/F17NTPR-open.glb",
+    "sha256": "bcaf19f486e7cf823c575ae71a043a6ab9fa90bd2b6d42ef246f24a81ca86ab1"
+  },
+  {
+    "sku": "F19WDWPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F19WDWPR/web/F19WDWPR-closed.glb",
+    "sha256": "1d4844dcd0add73e1324460c30e9c3a3532df5ce9590d6ac1f4b8bcaf5427e4a"
+  },
+  {
+    "sku": "F19WDWPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F19WDWPR/web/F19WDWPR-interactive.glb",
+    "sha256": "f73f14dd27047b1d32343e1e63878ff33b50e063021c8eb0eeb9c572dafc7c76"
+  },
+  {
+    "sku": "F19WDWPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F19WDWPR/web/F19WDWPR-open.glb",
+    "sha256": "619ed4e0555ccd6e92fcc27e26fd59e26f02199abbb3aca3baeb6cbbc344df0f"
+  },
+  {
+    "sku": "F21VDSKR",
+    "category": "washer",
+    "file": "models/lg/laundry/F21VDSKR/web/F21VDSKR-closed.glb",
+    "sha256": "4cfad8559ad7a3721a34d1c218d9e2a4e9be88aece29cca0e49bf814366b146e"
+  },
+  {
+    "sku": "F21VDSKR",
+    "category": "washer",
+    "file": "models/lg/laundry/F21VDSKR/web/F21VDSKR-interactive.glb",
+    "sha256": "a85765d16bb475acb8a8a945cd113c3697ae401279c1284c74aafef87d0ff0e1"
+  },
+  {
+    "sku": "F21VDSKR",
+    "category": "washer",
+    "file": "models/lg/laundry/F21VDSKR/web/F21VDSKR-open.glb",
+    "sha256": "b4d65569fa4fe0ee4d4ee50da0cfabcf64716ffa2bd6ddf389edc7f3aa4bc10a"
+  },
+  {
+    "sku": "F24VDSPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F24VDSPR/web/F24VDSPR-closed.glb",
+    "sha256": "1360fc4db3eb45cf5dedb6fb4201dc16cb5dd37141dfb363fb6ab9d1d9a2a4a8"
+  },
+  {
+    "sku": "F24VDSPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F24VDSPR/web/F24VDSPR-interactive.glb",
+    "sha256": "d9dc02009dc37738e035470e96e13f6f3dcbf0a9f43849aa64e1ab3b36723171"
+  },
+  {
+    "sku": "F24VDSPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F24VDSPR/web/F24VDSPR-open.glb",
+    "sha256": "0d8ae1a700a25b8b1fd19563ca31f8b7b12f8c77baad61a34e2a80749eed7683"
+  },
+  {
+    "sku": "F24WDLPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F24WDLPR/web/F24WDLPR-closed.glb",
+    "sha256": "b029795c8eeca04a2641835f7e19d3fb37648a012197ba0ec53117005937bcd3"
+  },
+  {
+    "sku": "F24WDLPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F24WDLPR/web/F24WDLPR-interactive.glb",
+    "sha256": "5577e5d7aa74026a566a333f9bd3611e44668be7104b54e1041635cb7ccef6b5"
+  },
+  {
+    "sku": "F24WDLPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F24WDLPR/web/F24WDLPR-open.glb",
+    "sha256": "8154fa72396fd04518e13d2b633182089279466f30ecf3ade04671c49d25c597"
+  },
+  {
+    "sku": "F24WDWPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F24WDWPR/web/F24WDWPR-closed.glb",
+    "sha256": "4933c60334b5add4b76a6d5be0a1ced1ed7a4f153e0e16609c923a55cbf224bb"
+  },
+  {
+    "sku": "F24WDWPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F24WDWPR/web/F24WDWPR-interactive.glb",
+    "sha256": "33ff3b63c7be59ec74d8562ae0884574f7aa34d3edb2530d687364a5531aa0f9"
+  },
+  {
+    "sku": "F24WDWPR",
+    "category": "washer",
+    "file": "models/lg/laundry/F24WDWPR/web/F24WDWPR-open.glb",
+    "sha256": "c236d30cf40978ae1fe9253f1acfa5ffe0e6879ba42a0e9616d0ebdd39432228"
+  },
+  {
+    "sku": "FG19VNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG19VNR/web/FG19VNR-closed.glb",
+    "sha256": "4b8f579b21d978700d705ce1edb257257db743681d9e97da9d1766d83d3d19df"
+  },
+  {
+    "sku": "FG19VNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG19VNR/web/FG19VNR-interactive.glb",
+    "sha256": "52525ca4ce0258d9b1b5ede262209260cceedfe0b0a7513f17920c5b2a5876a0"
+  },
+  {
+    "sku": "FG19VNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG19VNR/web/FG19VNR-open.glb",
+    "sha256": "57290633c1fa5bca73c1213addffbdab6120c633d2b10c4c467d736292d66916"
+  },
+  {
+    "sku": "FG19WNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG19WNR/web/FG19WNR-closed.glb",
+    "sha256": "cf4522891863fe52cf4de08cb439eb947a1a5d6a9b53ac3a3c2287013864ac6a"
+  },
+  {
+    "sku": "FG19WNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG19WNR/web/FG19WNR-interactive.glb",
+    "sha256": "38d5b70ad9cd02dbbcfc84b28d49d961f192dcff2a9fbbbff9a688f9f07d9bd2"
+  },
+  {
+    "sku": "FG19WNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG19WNR/web/FG19WNR-open.glb",
+    "sha256": "6ae87e4dd386d2229999ee492ce55eace4263ed354d11c9f6d14df1be2a2ebc0"
+  },
+  {
+    "sku": "FG21GNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG21GNR/web/FG21GNR-closed.glb",
+    "sha256": "8f17a8d8fc5824f71c9f7453f73118d9a929801b8b180088fe0f6ddfbd275e5a"
+  },
+  {
+    "sku": "FG21GNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG21GNR/web/FG21GNR-interactive.glb",
+    "sha256": "35b2d8d4ea02b3cf028f1043ba6271f96f96af4e4b68256d88c503ff54613f47"
+  },
+  {
+    "sku": "FG21GNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG21GNR/web/FG21GNR-open.glb",
+    "sha256": "29d6d7b6c1933de2ea7aef2f54f6b1374404576a0fed7b2a3a28958d8fb8effe"
+  },
+  {
+    "sku": "FG21KNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG21KNR/web/FG21KNR-closed.glb",
+    "sha256": "9ea8850230959ba01972b9389ece7485a50b4984065b2e43a949d7f06a26f02a"
+  },
+  {
+    "sku": "FG21KNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG21KNR/web/FG21KNR-interactive.glb",
+    "sha256": "16a87aeaa4d732092aeca4e331f90e71db142784cc59dc8a2672690934aab4f6"
+  },
+  {
+    "sku": "FG21KNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG21KNR/web/FG21KNR-open.glb",
+    "sha256": "f06eebd489a15db28b2ce797e3acbb4a8dfbf0a53ead6dc8055f3143a256232b"
+  },
+  {
+    "sku": "FG21VNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG21VNR/web/FG21VNR-closed.glb",
+    "sha256": "a24247117397969cfd76e155f37ee38c30c5b9c27b16e3b468e16d34199e5229"
+  },
+  {
+    "sku": "FG21VNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG21VNR/web/FG21VNR-interactive.glb",
+    "sha256": "40cb704e39e645f5134371bd45082bbd75c521f0f4bbe2c9c9ebf790499556af"
+  },
+  {
+    "sku": "FG21VNR",
+    "category": "washer",
+    "file": "models/lg/laundry/FG21VNR/web/FG21VNR-open.glb",
+    "sha256": "82c2cf0ca7a82e67483474877ab5469ffc0b48c00fcc119f5f6a9300f8d8a089"
+  },
+  {
+    "sku": "FG24EN",
+    "category": "washer",
+    "file": "models/lg/laundry/FG24EN/web/FG24EN-closed.glb",
+    "sha256": "1fe57b93af0c06733d753355d42e1f76de5c43fb56269c1afdc5c0d1ea3224cc"
+  },
+  {
+    "sku": "FG24EN",
+    "category": "washer",
+    "file": "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb",
+    "sha256": "7f2fd83748e1a0ffb09ca6d4286c8b384d2f13b4e9a86273d0e00a07d196b496"
+  },
+  {
+    "sku": "FG24EN",
+    "category": "washer",
+    "file": "models/lg/laundry/FG24EN/web/FG24EN-open.glb",
+    "sha256": "01cc5ac88101986a1276aa243966f27c77c1ce08d8111c2f99feee5f8ea50fca"
+  },
+  {
+    "sku": "FX23GNGR",
+    "category": "washer",
+    "file": "models/lg/laundry/FX23GNGR/web/FX23GNGR-closed.glb",
+    "sha256": "a5f48fbad828c65dbd48ed701d79cdce89e0ef0089caf2f3e31ac37f9797a5b6"
+  },
+  {
+    "sku": "FX23GNGR",
+    "category": "washer",
+    "file": "models/lg/laundry/FX23GNGR/web/FX23GNGR-interactive.glb",
+    "sha256": "73cd592f953a8f5474118f12b929ac798b01289099386b42b07a6f5fd6769e5b"
+  },
+  {
+    "sku": "FX23GNGR",
+    "category": "washer",
+    "file": "models/lg/laundry/FX23GNGR/web/FX23GNGR-open.glb",
+    "sha256": "59712d03c0366469722a2e0cb58146d0ac297ff09661b2c0b22c3b625b093a0b"
+  },
+  {
+    "sku": "FX23WNAR",
+    "category": "washer",
+    "file": "models/lg/laundry/FX23WNAR/web/FX23WNAR-closed.glb",
+    "sha256": "e38ce3fd40c605606ce731b791fae8c247ce78a00e740f305736db6b15b131c8"
+  },
+  {
+    "sku": "FX23WNAR",
+    "category": "washer",
+    "file": "models/lg/laundry/FX23WNAR/web/FX23WNAR-interactive.glb",
+    "sha256": "ccd8ee2641a8800d8abe07a48b0eae53911f1b53b6fcf5b3a4c7317e713cc52d"
+  },
+  {
+    "sku": "FX23WNAR",
+    "category": "washer",
+    "file": "models/lg/laundry/FX23WNAR/web/FX23WNAR-open.glb",
+    "sha256": "1bff5ec40cc084814a255dd3f5a16375ad85b46149803db85bab0acd3065cf16"
+  },
+  {
+    "sku": "FX25EAR",
+    "category": "washer",
+    "file": "models/lg/laundry/FX25EAR/web/FX25EAR-closed.glb",
+    "sha256": "7e0a7319192a25337bb2c5d234a666d9f11fc07fcdc362f33e32d3b5601d8b27"
+  },
+  {
+    "sku": "FX25EAR",
+    "category": "washer",
+    "file": "models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb",
+    "sha256": "99a870560a1938b538bc54e74c4bb5838607bd523cb525d459b584f559568d62"
+  },
+  {
+    "sku": "FX25EAR",
+    "category": "washer",
+    "file": "models/lg/laundry/FX25EAR/web/FX25EAR-open.glb",
+    "sha256": "ad4110f5971535c4f2aff18af46a986e82d5076c988f483c044050c114b2f130"
+  },
+  {
+    "sku": "FX25GAR",
+    "category": "washer",
+    "file": "models/lg/laundry/FX25GAR/web/FX25GAR-closed.glb",
+    "sha256": "e0e702f9eba3905936ae0da2533c4482750315fd9c2366363049b931ec9e233c"
+  },
+  {
+    "sku": "FX25GAR",
+    "category": "washer",
+    "file": "models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb",
+    "sha256": "bc45aa1d181baeb7536dee1f0ab3d12fe0f8b2a993f8084ccaf974d4d69edd13"
+  },
+  {
+    "sku": "FX25GAR",
+    "category": "washer",
+    "file": "models/lg/laundry/FX25GAR/web/FX25GAR-open.glb",
+    "sha256": "3a7f4f3bd91fa550d7046d4e04ff78303264823f5cda953036e55a32aed722b9"
+  },
+  {
+    "sku": "RD20ENER",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20ENER/web/RD20ENER-closed.glb",
+    "sha256": "9835e8eefa7056f46439db69e5a0ceda561363a84b665b10d88d948146c07790"
+  },
+  {
+    "sku": "RD20ENER",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb",
+    "sha256": "9c310e9fc262d74d5244a016aed64f5d244d9f7e86393b61bf0b821a91f1d191"
+  },
+  {
+    "sku": "RD20ENER",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20ENER/web/RD20ENER-open.glb",
+    "sha256": "cf89b332cbc9e47c21f2a2a31d764a3c51de7db5ff3c6fb672193b9bcb030638"
+  },
+  {
+    "sku": "RD20GNGR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20GNGR/web/RD20GNGR-closed.glb",
+    "sha256": "2f51a18937c68d6df61e4db4adc3794ac1e5a6b6304b872ffc8652aa67694867"
+  },
+  {
+    "sku": "RD20GNGR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20GNGR/web/RD20GNGR-interactive.glb",
+    "sha256": "1a48665cb5d2c59b3cb5c607a940630c18435361043bc73fd485e284549470d3"
+  },
+  {
+    "sku": "RD20GNGR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20GNGR/web/RD20GNGR-open.glb",
+    "sha256": "4be63030b19ee96ce34b7ee5b979c195264b53255e91c686f639aec2bb46cc7b"
+  },
+  {
+    "sku": "RD20KNR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20KNR/web/RD20KNR-closed.glb",
+    "sha256": "57ef86d15060bf6b1af0cdd15b42bb35eaab8a00a0b656766972154a94e5733f"
+  },
+  {
+    "sku": "RD20KNR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20KNR/web/RD20KNR-interactive.glb",
+    "sha256": "776b2ffc5f07a1d821964c52cf8466b0d873ffdfba8b70cb90e230f41e61feef"
+  },
+  {
+    "sku": "RD20KNR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20KNR/web/RD20KNR-open.glb",
+    "sha256": "22a5be4bc3f79570f194283d3355135f75617fc22e9059e259246d4e1fe07b19"
+  },
+  {
+    "sku": "RD20KNTR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20KNTR/web/RD20KNTR-closed.glb",
+    "sha256": "fa4e070aac90e35f42ef197550e8998b8a0c552a6af6ab1b955586341d823141"
+  },
+  {
+    "sku": "RD20KNTR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20KNTR/web/RD20KNTR-interactive.glb",
+    "sha256": "fa925f6c23a1b5a572994a1c5096c5aba9bba13fc3f07b6e1141f7f1978d1959"
+  },
+  {
+    "sku": "RD20KNTR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20KNTR/web/RD20KNTR-open.glb",
+    "sha256": "8f8af6e76a998b5c04f374c035d18b8b54c9f2a5497e9c17e628f6c5b8dbc548"
+  },
+  {
+    "sku": "RD20VNR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20VNR/web/RD20VNR-closed.glb",
+    "sha256": "57bfb627efe49b244b3dbed1bd52021cd9d05d7c73c3fb7cd475c9a3acd0acaf"
+  },
+  {
+    "sku": "RD20VNR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20VNR/web/RD20VNR-interactive.glb",
+    "sha256": "90e040009f4bc559432234f05e054940bc3cc9fe5476a7a51698db80f162545f"
+  },
+  {
+    "sku": "RD20VNR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20VNR/web/RD20VNR-open.glb",
+    "sha256": "6cc7c34294e2f2aecf2c553622ffd2bf4746b718821404d397554779a2d8ff80"
+  },
+  {
+    "sku": "RD20WNR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20WNR/web/RD20WNR-closed.glb",
+    "sha256": "fc74c977eae5b20f673332219b8be170fafb10f4d06f7753443d3ba2f7fb88ba"
+  },
+  {
+    "sku": "RD20WNR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20WNR/web/RD20WNR-interactive.glb",
+    "sha256": "e76f22437cc20fb3632b2d2978df53d0682fe2dc9b24642e1e5cb4a6ae0f8b69"
+  },
+  {
+    "sku": "RD20WNR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20WNR/web/RD20WNR-open.glb",
+    "sha256": "d179c885f1b5e6b6e2e57b867a85a16d6a627aeedfa991358653a3925505af0a"
+  },
+  {
+    "sku": "RD20WSQR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20WSQR/web/RD20WSQR-closed.glb",
+    "sha256": "2c1c8d87bb619a79f7c9d4123f5afb7439e3c9fd0745acc3f21b0c9b02aeed5a"
+  },
+  {
+    "sku": "RD20WSQR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20WSQR/web/RD20WSQR-interactive.glb",
+    "sha256": "c7bd9a1dce5edb5f5501c2ee54624d1c9d9d19cabd839cba9c2fefa76c044b5e"
+  },
+  {
+    "sku": "RD20WSQR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD20WSQR/web/RD20WSQR-open.glb",
+    "sha256": "58a61769312aeb4615c37da9007ddad0f5776dc1c67cfad900f16cf006ef5a7e"
+  },
+  {
+    "sku": "RD21ESER",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD21ESER/web/RD21ESER-closed.glb",
+    "sha256": "7aa786fca643dbc974c46c1c72802d3203bad1f76b532c524a898a8e71e94f0c"
+  },
+  {
+    "sku": "RD21ESER",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD21ESER/web/RD21ESER-interactive.glb",
+    "sha256": "19a5798dbf007ae09090b56331b1bc9c792c836a5dba676f8213669815114f82"
+  },
+  {
+    "sku": "RD21ESER",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD21ESER/web/RD21ESER-open.glb",
+    "sha256": "79a4727780a955e1211d82ad68dc3bb2443cd31ebaa9d2d73975dfd2db9971a2"
+  },
+  {
+    "sku": "RD21GSGR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD21GSGR/web/RD21GSGR-closed.glb",
+    "sha256": "5f08ca75a962d16603cad673fbc7323da00ed5c6b34b44926020cdae2c08de51"
+  },
+  {
+    "sku": "RD21GSGR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD21GSGR/web/RD21GSGR-interactive.glb",
+    "sha256": "14dc4851c693da91c21b6aa717443717f2f3eaf070f7d63d46f58588b2e733c5"
+  },
+  {
+    "sku": "RD21GSGR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD21GSGR/web/RD21GSGR-open.glb",
+    "sha256": "cd13eb986c3b228cdbac3a6b8e0c859075d441d5487bbc04430b40a6fcf3aa6f"
+  },
+  {
+    "sku": "RD25ASR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25ASR/web/RD25ASR-closed.glb",
+    "sha256": "12136e6f3866805d24664044473912c3536bc1056524229cfda7f24ea49ae39f"
+  },
+  {
+    "sku": "RD25ASR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25ASR/web/RD25ASR-interactive.glb",
+    "sha256": "e1cfd13e5a6b076e682f5746a3e00d2c5a8cf4de4630435a8b74ca247ff538c9"
+  },
+  {
+    "sku": "RD25ASR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25ASR/web/RD25ASR-open.glb",
+    "sha256": "211f9a146fe46156b66c2ae24002ef346e506146d65ceaa1eb7a4a940413aea1"
+  },
+  {
+    "sku": "RD25ESER",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25ESER/web/RD25ESER-closed.glb",
+    "sha256": "6fd4074ec49731e789bcf00aa4332dbe07fd5a8c42d3388a7e7ceea21ad59056"
+  },
+  {
+    "sku": "RD25ESER",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25ESER/web/RD25ESER-interactive.glb",
+    "sha256": "664e650d1f1391f931543a0054abf1e1710f64f4b7a1033b10324954f8fc9861"
+  },
+  {
+    "sku": "RD25ESER",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25ESER/web/RD25ESER-open.glb",
+    "sha256": "6c86eb7ae96fefce59213771557e50cf8f8e62edd45752c35b6654e01a1b1ca3"
+  },
+  {
+    "sku": "RD25GSGR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25GSGR/web/RD25GSGR-closed.glb",
+    "sha256": "c84127a40f8069d6165586de6b2bebdfce30cba4214887923def3d514057d114"
+  },
+  {
+    "sku": "RD25GSGR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25GSGR/web/RD25GSGR-interactive.glb",
+    "sha256": "3f5dd49276c211fdbdf65db8d687a880b8a265b898f217357016abe58b7e9643"
+  },
+  {
+    "sku": "RD25GSGR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25GSGR/web/RD25GSGR-open.glb",
+    "sha256": "8e1406a3821c727b3b7a259ad01d76ac3c963d20d83a0887d8fa7d05fb824989"
+  },
+  {
+    "sku": "RD25IS",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25IS/web/RD25IS-closed.glb",
+    "sha256": "c819688038b829978830f593a7ba42d937564c833733bdd30cd48bdd718b080c"
+  },
+  {
+    "sku": "RD25IS",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25IS/web/RD25IS-interactive.glb",
+    "sha256": "ef52280e92525c0043012d53dc0b375f226a341d4b51291937e70c897f8e9641"
+  },
+  {
+    "sku": "RD25IS",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25IS/web/RD25IS-open.glb",
+    "sha256": "87d0521383e7b70bb7894b658ffb3c6acc22d6d3fb6ca8e369785f5aa83cdf2b"
+  },
+  {
+    "sku": "RD25ISR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25ISR/web/RD25ISR-closed.glb",
+    "sha256": "758ad1527190d3bbbd31bd126a0aa18106510b2ab17fab9d14e96302bb9c77fe"
+  },
+  {
+    "sku": "RD25ISR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25ISR/web/RD25ISR-interactive.glb",
+    "sha256": "79709336063feac0294f5330cacee88e0c456e7e7f182ad6aa0bd8dd9e178f09"
+  },
+  {
+    "sku": "RD25ISR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25ISR/web/RD25ISR-open.glb",
+    "sha256": "72ef45498d211910a625dc45b0dae50002a1763fd82dd9cb6b95bc6bc37bfbbc"
+  },
+  {
+    "sku": "RD25TSR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25TSR/web/RD25TSR-closed.glb",
+    "sha256": "e2702899fe5bad5102f2db9275b8ae9331e10d9e335b050696cab7729d5e7573"
+  },
+  {
+    "sku": "RD25TSR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25TSR/web/RD25TSR-interactive.glb",
+    "sha256": "5e81d3ee973a577e67c29687441542ec720370f8bbe3f28b16640af73ff76797"
+  },
+  {
+    "sku": "RD25TSR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25TSR/web/RD25TSR-open.glb",
+    "sha256": "c46d2777612c60970cbb240d4e343a245ca4035e523b3969009fac7873555436"
+  },
+  {
+    "sku": "RD25VSR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25VSR/web/RD25VSR-closed.glb",
+    "sha256": "1fc9b8c1773fe871a16133c152ecb921a74ac55ad63d10fba757ed745e395eee"
+  },
+  {
+    "sku": "RD25VSR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25VSR/web/RD25VSR-interactive.glb",
+    "sha256": "12d189af54e898375d2cf5ebdd63646e0a2cc65fc8286c4eb0edc81a28dbe52f"
+  },
+  {
+    "sku": "RD25VSR",
+    "category": "dryer",
+    "file": "models/lg/laundry/RD25VSR/web/RD25VSR-open.glb",
+    "sha256": "03a0f96eeb3654499ecb4a5d0ebdca2699488895f6dcdf8b8965393290b0bfb9"
+  },
+  {
+    "sku": "RG20GN",
+    "category": "dryer",
+    "file": "models/lg/laundry/RG20GN/web/RG20GN-closed.glb",
+    "sha256": "f14060b6c8157e2839e87e291e190adc2a737448ecb40180586e2a6b1efbae49"
+  },
+  {
+    "sku": "RG20GN",
+    "category": "dryer",
+    "file": "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb",
+    "sha256": "95f049ccbbd150166a8e08e3e7196b40883b25e474741bfd212aed5e29da161d"
+  },
+  {
+    "sku": "RG20GN",
+    "category": "dryer",
+    "file": "models/lg/laundry/RG20GN/web/RG20GN-open.glb",
+    "sha256": "2136c0bb9af4fcb0ca798ee9b3a852ff483092e1facb459760d09af016042d1e"
+  },
+  {
+    "sku": "RH10VTA",
+    "category": "dryer",
+    "file": "models/lg/laundry/RH10VTA/web/RH10VTA-closed.glb",
+    "sha256": "2bb203a22dbb02007526067a6d954850d754621252f720bbbb403eac0020ae08"
+  },
+  {
+    "sku": "RH10VTA",
+    "category": "dryer",
+    "file": "models/lg/laundry/RH10VTA/web/RH10VTA-interactive.glb",
+    "sha256": "9b8d37ba54e8791269034151db67ba2464b9ad262f98f3f38ebd25ea4893bf3a"
+  },
+  {
+    "sku": "RH10VTA",
+    "category": "dryer",
+    "file": "models/lg/laundry/RH10VTA/web/RH10VTA-open.glb",
+    "sha256": "2842ec9bc50a4d122c6876af02a17ed16c936dad0d9a4a66425e450e919dbef0"
+  },
+  {
+    "sku": "RH10WTA",
+    "category": "dryer",
+    "file": "models/lg/laundry/RH10WTA/web/RH10WTA-closed.glb",
+    "sha256": "7882bcbf019f9388149e85e954bedc8c2654cbf4d64baf5b4604dc0a92bfe44d"
+  },
+  {
+    "sku": "RH10WTA",
+    "category": "dryer",
+    "file": "models/lg/laundry/RH10WTA/web/RH10WTA-interactive.glb",
+    "sha256": "32699d6760981eb8c6c2d37303bea02ef539b81591fc69c10b20fe759a3f067d"
+  },
+  {
+    "sku": "RH10WTA",
+    "category": "dryer",
+    "file": "models/lg/laundry/RH10WTA/web/RH10WTA-open.glb",
+    "sha256": "833cec17af6fda5ac6af6a3d3a07f58886d8968d9e21574d16987874b9d9520e"
+  },
+  {
+    "sku": "RH10WTW",
+    "category": "dryer",
+    "file": "models/lg/laundry/RH10WTW/web/RH10WTW-closed.glb",
+    "sha256": "90deebe725f3fc735c0ecb3fc595ff1bc9a475e72d3c116a1bb8835bb7c5083b"
+  },
+  {
+    "sku": "RH10WTW",
+    "category": "dryer",
+    "file": "models/lg/laundry/RH10WTW/web/RH10WTW-interactive.glb",
+    "sha256": "c5a5f4add3506032d0df093ba2479942c8d8ae6db0a4cf00aba601fff81c0035"
+  },
+  {
+    "sku": "RH10WTW",
+    "category": "dryer",
+    "file": "models/lg/laundry/RH10WTW/web/RH10WTW-open.glb",
+    "sha256": "41cd82064932f821f4a801b156cacb3d6d77302baedee65ecfc0872eb93ed0a7"
+  },
+  {
+    "sku": "W2320WANR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2320WANR/web/W2320WANR-closed.glb",
+    "sha256": "0aad2f6ff1c7e760740722c7e8fb8b7448677f07d901b3701328bd0cafbf5163"
+  },
+  {
+    "sku": "W2320WANR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2320WANR/web/W2320WANR-interactive.glb",
+    "sha256": "4eb10c63206aecad8c4d3c174eee98a0c50ed385b734b852426b04c301bfa483"
+  },
+  {
+    "sku": "W2320WANR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2320WANR/web/W2320WANR-open.glb",
+    "sha256": "f10c585b1c7eb7a80854637d95f7169e0c9a805cbe8bf773f231f19bf2f74f91"
+  },
+  {
+    "sku": "W2321EEAM",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2321EEAM/web/W2321EEAM-closed.glb",
+    "sha256": "8f49af9f463d3ce9ef3bc975d1d94070d70f3262e78c8fbc1e5a3265606971a1"
+  },
+  {
+    "sku": "W2321EEAM",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2321EEAM/web/W2321EEAM-interactive.glb",
+    "sha256": "bd5e65969cad16b347f6c7180e289000ad8013ac2e1ce99b9fddac6ed0d02ae5"
+  },
+  {
+    "sku": "W2321EEAM",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2321EEAM/web/W2321EEAM-open.glb",
+    "sha256": "c57c6fa3d313c42b942233051a6f1272548dfa573fcc47448e4ad9bcf60301eb"
+  },
+  {
+    "sku": "W2420EGZR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2420EGZR/web/W2420EGZR-closed.glb",
+    "sha256": "4c6db4c098b93fc661ee92e63fb5ea7008996694478c21fd12b66b4749b8ffd5"
+  },
+  {
+    "sku": "W2420EGZR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2420EGZR/web/W2420EGZR-interactive.glb",
+    "sha256": "a9936ed8c31c5fce7a32aea012c0f086a6f99160604ad0a88d0ca8d6a96a6700"
+  },
+  {
+    "sku": "W2420EGZR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2420EGZR/web/W2420EGZR-open.glb",
+    "sha256": "72258da63ef76a9b56b82c0ae7891c3d8edceff639da44acd8354b9e6e179bbb"
+  },
+  {
+    "sku": "W2420WDR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2420WDR/web/W2420WDR-closed.glb",
+    "sha256": "873ef65b09e9d68629b905bfacd1b634a768d3b7863607c13f59d3b74ffa756c"
+  },
+  {
+    "sku": "W2420WDR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2420WDR/web/W2420WDR-interactive.glb",
+    "sha256": "a04599afe0154a2bcded89f69253124871be153df3a7cf4cacd48df1cfbca857"
+  },
+  {
+    "sku": "W2420WDR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2420WDR/web/W2420WDR-open.glb",
+    "sha256": "a6830f1dc82058bb0d819cae09d791a55f65fe56ba60effd0019fd7d030f4aa3"
+  },
+  {
+    "sku": "W2421EEAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421EEAMR/web/W2421EEAMR-closed.glb",
+    "sha256": "89c8a6e3698a2e09dd02deb7625a22917d3e22ac0d736cbb1a5cd1c30726f6f9"
+  },
+  {
+    "sku": "W2421EEAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421EEAMR/web/W2421EEAMR-interactive.glb",
+    "sha256": "39c3868107c3769bc5ff2b0db0aa57f6ba311dbcabf4470f5d067afc0d08b976"
+  },
+  {
+    "sku": "W2421EEAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421EEAMR/web/W2421EEAMR-open.glb",
+    "sha256": "9d144d3037c47570c2fc200031a8857956850b6f03689ca4c760dfe9e7906c22"
+  },
+  {
+    "sku": "W2421EGAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421EGAMR/web/W2421EGAMR-closed.glb",
+    "sha256": "b8ddcc1dc3f86c04ad31c79739a561b450a5eb0d10c474bf725d1e400b6770fc"
+  },
+  {
+    "sku": "W2421EGAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421EGAMR/web/W2421EGAMR-interactive.glb",
+    "sha256": "bf210fd09df8750c862c7ed3b98e7dbcc020131537bb18dd71c98d53c266b6ec"
+  },
+  {
+    "sku": "W2421EGAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421EGAMR/web/W2421EGAMR-open.glb",
+    "sha256": "b0a6dfac00714b7ffb8b2cea80db2d15b6a604328c062e7af3578e9e5cfb6310"
+  },
+  {
+    "sku": "W2421GEAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421GEAMR/web/W2421GEAMR-closed.glb",
+    "sha256": "b5c86584c27331e9a53dda64a8cef2b6df8901a9fb711e675c028f90916892e7"
+  },
+  {
+    "sku": "W2421GEAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421GEAMR/web/W2421GEAMR-interactive.glb",
+    "sha256": "94a1fa1145108e0243b646a8cf0cf42cf0ba5ed3ac5e1a9e8137b311e3ca12b6"
+  },
+  {
+    "sku": "W2421GEAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421GEAMR/web/W2421GEAMR-open.glb",
+    "sha256": "bfa51e28d1c42ef32ddeb33d2e785360d0fd31ea5022aa2092160b7fad465531"
+  },
+  {
+    "sku": "W2421GGAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421GGAMR/web/W2421GGAMR-closed.glb",
+    "sha256": "1a6f43c2991cd3fdecbcd45b9fcaf9a216821397d513813b3bc10bbbeb75ab68"
+  },
+  {
+    "sku": "W2421GGAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421GGAMR/web/W2421GGAMR-interactive.glb",
+    "sha256": "70d481276aa62a7dd1d0bed9425e59ba8044c1cbc4f4fb7eb3189fbb51f99cb0"
+  },
+  {
+    "sku": "W2421GGAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421GGAMR/web/W2421GGAMR-open.glb",
+    "sha256": "8b3d9db4177da76498d7cf7831d90bbab667d0de10cdbf35f9a1e7e05f4a1670"
+  },
+  {
+    "sku": "W2421WAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421WAMR/web/W2421WAMR-closed.glb",
+    "sha256": "640437e0f4a18eae87af459a2f30b25c2cc180bbb0c0820a7e432236848d2c31"
+  },
+  {
+    "sku": "W2421WAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421WAMR/web/W2421WAMR-interactive.glb",
+    "sha256": "5cd093b935a2ad6e7223c5121c98c106e7580713980bbf95c9d6ca5106c12847"
+  },
+  {
+    "sku": "W2421WAMR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2421WAMR/web/W2421WAMR-open.glb",
+    "sha256": "0476d87958e7d63797d506b5ca088be892239f7a49864f4a0a871af9fb45c473"
+  },
+  {
+    "sku": "W2520WZNM",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2520WZNM/web/W2520WZNM-closed.glb",
+    "sha256": "40a463869756375908b76b40d2edaf6602496f8fb705a913639cf969d57ecfca"
+  },
+  {
+    "sku": "W2520WZNM",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2520WZNM/web/W2520WZNM-interactive.glb",
+    "sha256": "f10ed265503a0e7ca8d6e1f5837b58beedee5ddb700e1831462aa6c906a3e499"
+  },
+  {
+    "sku": "W2520WZNM",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/W2520WZNM/web/W2520WZNM-open.glb",
+    "sha256": "acc299369e951648010b3aed19e840fe1498a36b3178d715083d5d1b18d81440"
+  },
+  {
+    "sku": "WA2323EGZNR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2323EGZNR/web/WA2323EGZNR-closed.glb",
+    "sha256": "f0cd216304d3d4faea62fe7aa2639d19b2ed34142805e2e12b691084aaf74aed"
+  },
+  {
+    "sku": "WA2323EGZNR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2323EGZNR/web/WA2323EGZNR-interactive.glb",
+    "sha256": "3fee4eec241ef25aaeb470356a93d62c3aa08d1f27595640fa90b17872b7f004"
+  },
+  {
+    "sku": "WA2323EGZNR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2323EGZNR/web/WA2323EGZNR-open.glb",
+    "sha256": "f2be6a1b69c4ceb19e051520e1eef8989e51c28a848d54d3bf4890cef4c2ab6a"
+  },
+  {
+    "sku": "WA2525EGP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525EGP6R/web/WA2525EGP6R-closed.glb",
+    "sha256": "be338a535f119c2b79dba9c1106122818d5933b25771a5540938cf016069a611"
+  },
+  {
+    "sku": "WA2525EGP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525EGP6R/web/WA2525EGP6R-interactive.glb",
+    "sha256": "f18cf8d30e1c73c95f2442e3e735d1d9de495746a70e70000188976b5a017170"
+  },
+  {
+    "sku": "WA2525EGP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525EGP6R/web/WA2525EGP6R-open.glb",
+    "sha256": "191f447ccc518a91ed306279da72a41f56e439fd7fa4a268dce377f277f5d660"
+  },
+  {
+    "sku": "WA2525TAP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525TAP6R/web/WA2525TAP6R-closed.glb",
+    "sha256": "c33e270d516e537129f18af98017cb9f9f5bc004aa67734f31c4490400e649de"
+  },
+  {
+    "sku": "WA2525TAP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525TAP6R/web/WA2525TAP6R-interactive.glb",
+    "sha256": "31b108ea98984a13b5178cc1b647671feb393877af07929d1c667ae614dff587"
+  },
+  {
+    "sku": "WA2525TAP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525TAP6R/web/WA2525TAP6R-open.glb",
+    "sha256": "76066ded81bfce4e3625e37bfd09fe1e3e6d95301610f2f3d3125a9fe4e47f69"
+  },
+  {
+    "sku": "WA2525TTP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525TTP6R/web/WA2525TTP6R-closed.glb",
+    "sha256": "ca3407070afe072788c64c7217f57719cdc1458523e65f2995657f0137ad2b4e"
+  },
+  {
+    "sku": "WA2525TTP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525TTP6R/web/WA2525TTP6R-interactive.glb",
+    "sha256": "5832dda3d9cb8cc935039b8e37f93b3f7016457e3b22967c40027ba0941bdb8b"
+  },
+  {
+    "sku": "WA2525TTP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525TTP6R/web/WA2525TTP6R-open.glb",
+    "sha256": "285a79cdd6325598781b7040e922fe325c0ebc20ecb1853ae094d817608dde9b"
+  },
+  {
+    "sku": "WA2525UUP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525UUP6R/web/WA2525UUP6R-closed.glb",
+    "sha256": "6dfb21db5ca7c2b4b2ac378c3041615ed4faa6b0f5732ce14d572dfe52a82432"
+  },
+  {
+    "sku": "WA2525UUP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525UUP6R/web/WA2525UUP6R-interactive.glb",
+    "sha256": "68807ca5770c976d95a3a436c33cabcf97dd0d1d0caa26d6acf1bcbcf5c34e26"
+  },
+  {
+    "sku": "WA2525UUP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525UUP6R/web/WA2525UUP6R-open.glb",
+    "sha256": "2cdd76087be14ba314f283c94c8bd4d35c4c5fad373dffb09cfb08f0f9d29181"
+  },
+  {
+    "sku": "WA2525YMP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525YMP6R/web/WA2525YMP6R-closed.glb",
+    "sha256": "f013cb26658dc2ae7c5c760b3aedc70fbbb7b0fdc093de591671d79d70f81035"
+  },
+  {
+    "sku": "WA2525YMP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525YMP6R/web/WA2525YMP6R-interactive.glb",
+    "sha256": "ff23520f1fc55a563032385eb0cde978e06cec4233ca762f9e615b632e07f30f"
+  },
+  {
+    "sku": "WA2525YMP6R",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WA2525YMP6R/web/WA2525YMP6R-open.glb",
+    "sha256": "d904662416de2bb7dcb549c82b69eb188149eb990967699074f56fae3872e867"
+  },
+  {
+    "sku": "WL2521EGNR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WL2521EGNR/web/WL2521EGNR-closed.glb",
+    "sha256": "fa04e8e3071c53eb3b4c4b7ab457f70c828a09bacf3006d44503f6a3531e8ea2"
+  },
+  {
+    "sku": "WL2521EGNR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WL2521EGNR/web/WL2521EGNR-interactive.glb",
+    "sha256": "a4fadb8adb934585a81c17b1df7bd04b48c20f50bd4cc5c094e05b2c67b81ea0"
+  },
+  {
+    "sku": "WL2521EGNR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WL2521EGNR/web/WL2521EGNR-open.glb",
+    "sha256": "985ab4607f858358b92c266a76b9e852e2f551b20cdfd6235f0b140aebfdee34"
+  },
+  {
+    "sku": "WL2521EGZUR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WL2521EGZUR/web/WL2521EGZUR-closed.glb",
+    "sha256": "1fb2d152ba476be1636ed704a526987d66cfd7d749524cf2d8faf46e5495c739"
+  },
+  {
+    "sku": "WL2521EGZUR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WL2521EGZUR/web/WL2521EGZUR-interactive.glb",
+    "sha256": "664431ddf6d40eeec160a0c103950e3702e9b64fd327b5162a23f12bc5a3ef7f"
+  },
+  {
+    "sku": "WL2521EGZUR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WL2521EGZUR/web/WL2521EGZUR-open.glb",
+    "sha256": "5b1d6bf1894262bcfcae9f9f3d925be84d43896f814d25b4dc339e41fd91d987"
+  },
+  {
+    "sku": "WL2521WDUR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WL2521WDUR/web/WL2521WDUR-closed.glb",
+    "sha256": "45c0a58790c4b7bc43f6b39119df687e61fb8ece5cbae0e6147ec76102bd0865"
+  },
+  {
+    "sku": "WL2521WDUR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WL2521WDUR/web/WL2521WDUR-interactive.glb",
+    "sha256": "99b8240699157bf6c3f367c5319d4271fe3f03a62c0ce43f096f1472f5d57b17"
+  },
+  {
+    "sku": "WL2521WDUR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WL2521WDUR/web/WL2521WDUR-open.glb",
+    "sha256": "9aa9965f160f052d85c6a80ee159453b4d59adc7ebd92bbca5ce2b2258eb8c58"
+  },
+  {
+    "sku": "WL2522EGZUR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WL2522EGZUR/web/WL2522EGZUR-closed.glb",
+    "sha256": "a15e232d5c8798725c72cd26f103c1a04e0c8496ee434882757ca3c8ed5c32a8"
+  },
+  {
+    "sku": "WL2522EGZUR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WL2522EGZUR/web/WL2522EGZUR-interactive.glb",
+    "sha256": "c05ee57295a11b2e4f55b8b240931c0098f95630e8115e8343ae981f99731a1b"
+  },
+  {
+    "sku": "WL2522EGZUR",
+    "category": "wash_tower",
+    "file": "models/lg/laundry/WL2522EGZUR/web/WL2522EGZUR-open.glb",
+    "sha256": "0f22db799c68e61c6f92b22a4e4b48dc3814c91fa474ad24f370a0ce55dc221e"
+  }
+]

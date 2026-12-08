@@ -1,0 +1,59 @@
+{
+  "sku": "RD20WSQR",
+  "reimported_final_glb": true,
+  "glb_sha256": "5b1284bb17b53945400c69e65cb0529d8c66412d2b0238aeebacc274a261ef5a",
+  "bounds_m": {
+    "min": [
+      -0.3500000238418579,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3500000238418579,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7000000476837158,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD20WSQR/rear.png",
+      "sha256": "24763cd615d8dba9ebb04ac12a33548ad8c9bfd04daf79a74123828de72f6e44",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD20WSQR/rear-threequarter.png",
+      "sha256": "00deefd7962815a2a2cc92f6d8777ad2abdda3739a7f313850a96b9fd1c06cec",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD20WSQR/closed-front.png",
+      "sha256": "e0a10f8b52a7931378de58ab375cb2e9f1f00f9f89a2000e1f22577ccf6bf9f5",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD20WSQR/open-threequarter.png",
+      "sha256": "17305a81ba6554ae8db1f8f218df746936a4eca795165d4fa6b4102111238558",
+      "door_angle_display_only": 120,
+      "camera_projected_bounds_ndc": {
+        "min": [
+          0.10353580117225647,
+          0.06000002101063728
+        ],
+        "max": [
+          0.8964641690254211,
+          0.9399985074996948
+        ]
+      },
+      "full_product_and_door_in_frame": true
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

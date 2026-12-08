@@ -1,0 +1,38 @@
+{
+  "sku": "RD20VNR",
+  "reimported_final_glb": true,
+  "glb_sha256": "0b85ca3a37f69043dea74742884cbf6b5163eca47c7fd0996aecf293e5217078",
+  "bounds_m": {
+    "min": [
+      -0.3500000238418579,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3500000238418579,
+      0.41200003027915955,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7000000476837158,
+      0.8240000307559967,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD20VNR/rear.png",
+      "sha256": "90c7a37dcf1fd5cd110ff4576e588791998b215363f3ab50dc525a8a5595db2a",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD20VNR/rear-threequarter.png",
+      "sha256": "ae1165b904d020669d850270dff95962df9da581866f29ebb8b8637e56075d02",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

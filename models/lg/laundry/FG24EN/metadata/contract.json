@@ -82,7 +82,8 @@
       "angle_source": "해당 SKU 공식 열린 사진의 펼쳐진 자세 대응용 개별 시각화 추정. 실제 최대각 아님",
       "physical_collision_eligible": false,
       "rim_radius_m": 0.303
-    }
+    },
+    "physical_collision_eligible": false
   },
   "installation": {
     "profiles": {},
@@ -123,17 +124,16 @@
   "qa": {
     "appearance_closed_score": 90.0,
     "appearance_open_score": 90.0,
-    "release_gate": "appearance_and_editor_pass_installation_pending",
+    "release_gate": "r7_rear_schematic_updated_actual_editor_review_pending",
     "appearance_revision": "r6-batch12",
-    "editor_verified": true,
+    "editor_verified": false,
     "physical_installation_approved": false,
     "appearance_review": "docs/laundry/expansion-60/batch-12/visual-review.json",
-    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
-    "current_verified_asset_sha256": {
-      "closed": "1fe57b93af0c06733d753355d42e1f76de5c43fb56269c1afdc5c0d1ea3224cc",
-      "interactive": "7f2fd83748e1a0ffb09ca6d4286c8b384d2f13b4e9a86273d0e00a07d196b496",
-      "open": "01cc5ac88101986a1276aa243966f27c77c1ce08d8111c2f99feee5f8ea50fca"
-    }
+    "current_editor_review": "docs/laundry/rear-r7/editor/results.json",
+    "current_verified_asset_sha256": {},
+    "rear_review": "official_schematic_contour_only_dimensions_material_pending",
+    "rear_appearance_score": null,
+    "front_appearance_scores_reused_from_unchanged_front_meshes": true
   },
   "geometry_reuse": {
     "approved": true,
@@ -177,5 +177,41 @@
       "door-inner-detail.png",
       "latch-detail.png"
     ]
+  },
+  "rear_appearance": {
+    "revision": "r7",
+    "profile": "washer_rounded_rect",
+    "source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+      "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/manual-0.pdf",
+      "sha256": "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab",
+      "pdf_page": 13,
+      "printed_page": 13,
+      "locator": "알아보기 / 제품 뒷면",
+      "source_checked_at": "2026-12-04",
+      "model": "FG24EN",
+      "exact_sku_support_mapping_reused": true,
+      "common_manual_warning": true,
+      "figure_units": "not dimensioned",
+      "measurement_datum": null,
+      "render_file": "docs/laundry/rear-r7/official-0a8d358e-p13.png",
+      "render_sha256": "bc54071d4ef063466da3c1085f7527cbd64bba5fe89086638d761520dfadef80"
+    },
+    "evidence_scope": "Common official manual rear diagram mapped through this exact SKU support page; schematic contour class only",
+    "display_geometry": "Continuous rear casing and model-specific stamped outline; local dimensions and finish are visual estimates",
+    "mechanical_dimensions_verified": false,
+    "verified_projection_mm": null,
+    "material_accuracy_verified": false,
+    "full_rear_accuracy_verified": false,
+    "display_positions_are_connection_points": false,
+    "not_installation_evidence": [
+      "press depth",
+      "rear datum/projection",
+      "port coordinates",
+      "hose/cable routes",
+      "kit mounting"
+    ],
+    "native_source_directory": "models/lg/laundry/groups/LW-FG24EN/source/r7",
+    "prior_front_appearance_scores_scope": "Historical closed/open front, controls, drum, latch and door review; not a 90/100 approval for the rear"
   }
 }

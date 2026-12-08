@@ -1,0 +1,38 @@
+{
+  "sku": "RD20WNR",
+  "reimported_final_glb": true,
+  "glb_sha256": "80a9e9a8e8db076ea29cf8863b98980578e6e52eb363d6b4b56665dd107db01a",
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD20WNR/rear.png",
+      "sha256": "5e24c42c4ea07f690aa7f00cf7a132b8c8bb0cac6ac41cbc85d3a44a1c8a51be",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD20WNR/rear-threequarter.png",
+      "sha256": "2a4119dd812813cb058fdb6399f9672e065826471468d689337bfe13a889782a",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

@@ -1,0 +1,38 @@
+{
+  "sku": "RD21ESER",
+  "reimported_final_glb": true,
+  "glb_sha256": "92fd8b275789cf7303c4797e7ab3ae48fdac1514fcb06a8fdead32737b4c0337",
+  "bounds_m": {
+    "min": [
+      -0.3500000238418579,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3500000238418579,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7000000476837158,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD21ESER/rear.png",
+      "sha256": "0b341328cf8d708f786d9ded3bd32606a9a193285bf2d866e764fc5d88588e63",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD21ESER/rear-threequarter.png",
+      "sha256": "bfb8fa0885f3340d61678ad5fd59bde3565ad32fcc87c07d69a99450ddaeed1c",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

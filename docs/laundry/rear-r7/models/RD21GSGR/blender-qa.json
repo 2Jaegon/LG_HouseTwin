@@ -1,0 +1,38 @@
+{
+  "sku": "RD21GSGR",
+  "reimported_final_glb": true,
+  "glb_sha256": "5251c00781d60366c8fad02926f85bd08b2b5c468511196bd35729a7d71c60af",
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD21GSGR/rear.png",
+      "sha256": "14edeabe3f30f367623261389d8a98325dcb14a1fee0cd6b33bd388fe181bdfc",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD21GSGR/rear-threequarter.png",
+      "sha256": "93b094723d981d40a1b431526faf1d6a82f882cd16074bab7b97245ce1f22b51",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

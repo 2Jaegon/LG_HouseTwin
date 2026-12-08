@@ -1,0 +1,59 @@
+{
+  "sku": "F24VDSPR",
+  "reimported_final_glb": true,
+  "glb_sha256": "7388a78329fa2fb5e137c834f4a372bea23b4beae5181288b6e600b885628b08",
+  "bounds_m": {
+    "min": [
+      -0.3504300117492676,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.3504300117492676,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7008600234985352,
+      0.8300000131130219,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "washer_rounded_rect",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/F24VDSPR/rear.png",
+      "sha256": "c289ab9f5f0b5677124fc4ce52f78fe2b9cfc350600d822a590911ab8f191469",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F24VDSPR/rear-threequarter.png",
+      "sha256": "69a01dbb4754ae884dec699f3c5cec23d7864ce6e0eea6f5d805dc9b2470a50e",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F24VDSPR/closed-front.png",
+      "sha256": "0ecd269bbbf9657156dff1b94e4f92ca0a55f8a87e14b3e4bc68afe1df9dd94a",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F24VDSPR/open-threequarter.png",
+      "sha256": "75fd82cb01a3d75cb105fa9fc4b80a7fd970112054032b73709bf8fd06bd5fe4",
+      "door_angle_display_only": 115,
+      "camera_projected_bounds_ndc": {
+        "min": [
+          0.1111200675368309,
+          0.06000000983476639
+        ],
+        "max": [
+          0.8888798356056213,
+          0.93999844789505
+        ]
+      },
+      "full_product_and_door_in_frame": true
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

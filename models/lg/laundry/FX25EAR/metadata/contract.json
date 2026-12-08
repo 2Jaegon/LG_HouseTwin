@@ -122,7 +122,8 @@
       "angle_source": "해당 모델 공식 열린 사진에 맞춘 시각화 추정; 최대각도 아님",
       "physical_collision_eligible": false,
       "rim_radius_m": 0.303
-    }
+    },
+    "physical_collision_eligible": false
   },
   "installation": {
     "power": {
@@ -222,20 +223,55 @@
   "qa": {
     "appearance_closed_score": 90.0,
     "appearance_open_score": 90.0,
-    "release_gate": "appearance_pass_installation_pending",
+    "release_gate": "r7_rear_schematic_updated_actual_editor_review_pending",
     "appearance_revision": "r2",
-    "editor_verified": true,
-    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
-    "current_verified_asset_sha256": {
-      "closed": "7e0a7319192a25337bb2c5d234a666d9f11fc07fcdc362f33e32d3b5601d8b27",
-      "interactive": "99a870560a1938b538bc54e74c4bb5838607bd523cb525d459b584f559568d62",
-      "open": "ad4110f5971535c4f2aff18af46a986e82d5076c988f483c044050c114b2f130"
-    },
-    "physical_installation_approved": false
+    "editor_verified": false,
+    "current_editor_review": "docs/laundry/rear-r7/editor/results.json",
+    "current_verified_asset_sha256": {},
+    "physical_installation_approved": false,
+    "rear_review": "official_schematic_contour_only_dimensions_material_pending",
+    "rear_appearance_score": null,
+    "front_appearance_scores_reused_from_unchanged_front_meshes": true
   },
   "geometry_reuse": {
     "approved": true,
     "basis": "FX25GAR/FX25EAR AKOR2 공식 갤러리 정면·사선·좌힌지·조작부·세제함·규격도 비교. 설치 인터페이스의 비공개 치수는 미확인; 키트 규칙은 별도 SKU 조합."
   },
-  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개."
+  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개.",
+  "rear_appearance": {
+    "revision": "r7",
+    "profile": "washer_rounded_rect",
+    "source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+      "file": "models/lg/laundry/FX25GAR/references/manual-baseline-current.pdf",
+      "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+      "pdf_page": 13,
+      "printed_page": 13,
+      "locator": "알아보기 / 제품 뒷면",
+      "source_checked_at": "2026-12-03",
+      "model": "FX25EAR",
+      "exact_sku_support_mapping_reused": true,
+      "common_manual_warning": true,
+      "figure_units": "not dimensioned",
+      "measurement_datum": null,
+      "render_file": "docs/laundry/rear-r7/official-8c1c7ebc-p13.png",
+      "render_sha256": "37cc4c2ef1fa8c53a4f753351f556206cccf5346952b26882113d1d989dcb6e3"
+    },
+    "evidence_scope": "Common official manual rear diagram mapped through this exact SKU support page; schematic contour class only",
+    "display_geometry": "Continuous rear casing and model-specific stamped outline; local dimensions and finish are visual estimates",
+    "mechanical_dimensions_verified": false,
+    "verified_projection_mm": null,
+    "material_accuracy_verified": false,
+    "full_rear_accuracy_verified": false,
+    "display_positions_are_connection_points": false,
+    "not_installation_evidence": [
+      "press depth",
+      "rear datum/projection",
+      "port coordinates",
+      "hose/cable routes",
+      "kit mounting"
+    ],
+    "native_source_directory": "models/lg/laundry/groups/LW-FX25/source/r7",
+    "prior_front_appearance_scores_scope": "Historical closed/open front, controls, drum, latch and door review; not a 90/100 approval for the rear"
+  }
 }

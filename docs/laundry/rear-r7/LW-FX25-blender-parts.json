@@ -1,0 +1,12 @@
+{
+  "group": "LW-FX25",
+  "source_fusion": {
+    "file": "models/lg/laundry/groups/LW-FX25/source/r7/LW-FX25-rear-r7.f3d",
+    "sha256": "7c6c29d2713f50e2947fe949970cfaef29afd898edc918a0a648e70241ab9ee4",
+    "bytes": 562304
+  },
+  "new_parts": 14,
+  "file": "models/lg/laundry/groups/LW-FX25/source/r7/LW-FX25-rear-r7-parts.glb",
+  "sha256": "e218eda00768659a64e9c5a060a5852fad24b16560907ff76c0c8f1ed3f7abd4",
+  "material_colours_and_press_depth_are_display_estimates": true
+}

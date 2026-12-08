@@ -1,0 +1,59 @@
+{
+  "sku": "FG24EN",
+  "reimported_final_glb": true,
+  "glb_sha256": "39b3f238e682f313f7b6e167a11bd52295e0b4950d897e75713121a51a1459c9",
+  "bounds_m": {
+    "min": [
+      -0.35011953115463257,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.35011953115463257,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7002390623092651,
+      0.8300000131130219,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "washer_rounded_rect",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/FG24EN/rear.png",
+      "sha256": "06811fb15713b62079e2196df9315f871de8ab763041fe99d4536c8a9d7eb15e",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/FG24EN/rear-threequarter.png",
+      "sha256": "0aa701fbea7e72bc397163f157db73e195dabfe7346736a16508b8b01c0ae5f8",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/FG24EN/closed-front.png",
+      "sha256": "1b8e3c3af6c21be130a459ab8d822b63ac9365e2395892c9ec4624ae2bf81a61",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/FG24EN/open-threequarter.png",
+      "sha256": "79375d06a6bb4048b309258cc485531f6f57fac8df75e27ac7c829e401ec0c23",
+      "door_angle_display_only": 140,
+      "camera_projected_bounds_ndc": {
+        "min": [
+          0.07650464028120041,
+          0.06000003218650818
+        ],
+        "max": [
+          0.9234954118728638,
+          0.9399983882904053
+        ]
+      },
+      "full_product_and_door_in_frame": true
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

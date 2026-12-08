@@ -124,7 +124,8 @@
       "angle_source": "Exact-SKU open photo04; approximate visualization pose, not maximum angle.",
       "physical_collision_eligible": false,
       "rim_radius_m": 0.3
-    }
+    },
+    "physical_collision_eligible": false
   },
   "installation": {
     "manual": {
@@ -346,16 +347,15 @@
     "appearance_closed_score": 90.0,
     "appearance_open_score": 90.0,
     "appearance_revision": "r6",
-    "release_gate": "appearance_and_editor_pass_installation_pending",
-    "editor_verified": true,
+    "release_gate": "r7_rear_schematic_updated_actual_editor_review_pending",
+    "editor_verified": false,
     "physical_installation_approved": false,
     "appearance_review": "docs/laundry/expansion-60/batch-01/visual-review.json",
-    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
-    "current_verified_asset_sha256": {
-      "closed": "7aa786fca643dbc974c46c1c72802d3203bad1f76b532c524a898a8e71e94f0c",
-      "interactive": "19a5798dbf007ae09090b56331b1bc9c792c836a5dba676f8213669815114f82",
-      "open": "79a4727780a955e1211d82ad68dc3bb2443cd31ebaa9d2d73975dfd2db9971a2"
-    }
+    "current_editor_review": "docs/laundry/rear-r7/editor/results.json",
+    "current_verified_asset_sha256": {},
+    "rear_review": "official_schematic_contour_only_dimensions_material_pending",
+    "rear_appearance_score": null,
+    "front_appearance_scores_reused_from_unchanged_front_meshes": true
   },
   "geometry_reuse": {
     "approved": true,
@@ -363,5 +363,41 @@
     "scope": "Photo-reviewed display geometry only. No exact kit, plumbing-port or mechanical coordinate equivalence is asserted.",
     "comparison": "docs/laundry/expansion-60/batch-01/geometry-comparison.json"
   },
-  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개."
+  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개.",
+  "rear_appearance": {
+    "revision": "r7",
+    "profile": "dryer_concentric",
+    "source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+      "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+      "pdf_page": 46,
+      "printed_page": 46,
+      "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+      "source_checked_at": "2026-12-07",
+      "model": "RD21ESER",
+      "exact_sku_support_mapping_reused": true,
+      "common_manual_warning": true,
+      "figure_units": "not dimensioned",
+      "measurement_datum": null,
+      "render_file": "docs/laundry/rear-r7/official-36417470-p46.png",
+      "render_sha256": "a3ec436692b00deef116c557c68d9548cd5bf483e05457aefc815068da76a3f3"
+    },
+    "evidence_scope": "Common official manual rear diagram mapped through this exact SKU support page; schematic contour class only",
+    "display_geometry": "Continuous rear casing and model-specific stamped outline; local dimensions and finish are visual estimates",
+    "mechanical_dimensions_verified": false,
+    "verified_projection_mm": null,
+    "material_accuracy_verified": false,
+    "full_rear_accuracy_verified": false,
+    "display_positions_are_connection_points": false,
+    "not_installation_evidence": [
+      "press depth",
+      "rear datum/projection",
+      "port coordinates",
+      "hose/cable routes",
+      "kit mounting"
+    ],
+    "native_source_directory": "models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/r7",
+    "prior_front_appearance_scores_scope": "Historical closed/open front, controls, drum, latch and door review; not a 90/100 approval for the rear"
+  }
 }

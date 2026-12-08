@@ -1,0 +1,12 @@
+{
+  "group": "LW-FG19-21-770-r6",
+  "source_fusion": {
+    "file": "models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7/LW-FG19-21-770-r6-rear-r7.f3d",
+    "sha256": "860e39cda4cc8c738ba83364a619ee08a1a3ebd73cca2acd7d795c6cd581db1b",
+    "bytes": 301763
+  },
+  "new_parts": 14,
+  "file": "models/lg/laundry/groups/LW-FG19-21-770-r6/source/r7/LW-FG19-21-770-r6-rear-r7-parts.glb",
+  "sha256": "f23152d5cbc41c66161f6240f0e66791ec19b261442848595d067f3c8412a047",
+  "material_colours_and_press_depth_are_display_estimates": true
+}

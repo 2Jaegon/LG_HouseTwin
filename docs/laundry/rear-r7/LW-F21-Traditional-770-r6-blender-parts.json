@@ -1,0 +1,12 @@
+{
+  "group": "LW-F21-Traditional-770-r6",
+  "source_fusion": {
+    "file": "models/lg/laundry/groups/LW-F21-Traditional-770-r6/source/r7/LW-F21-Traditional-770-r6-rear-r7.f3d",
+    "sha256": "50131d6f8243c7af5d1ca31df912720fbd1de18567209f5d1a2ec12a3b5f4779",
+    "bytes": 398900
+  },
+  "new_parts": 14,
+  "file": "models/lg/laundry/groups/LW-F21-Traditional-770-r6/source/r7/LW-F21-Traditional-770-r6-rear-r7-parts.glb",
+  "sha256": "800c76a9262fbf60bf47bf24eb3e2078ffef44196a09caee6999bdba52080457",
+  "material_colours_and_press_depth_are_display_estimates": true
+}

@@ -1,0 +1,2120 @@
+{
+  "revision": "r7-rear-evidence",
+  "status": "reviewed",
+  "review_method": "Existing exact-SKU official manual/support mappings were reused; complete relevant PDF pages were rendered with Poppler and visually reviewed. This is an appearance-diagram review, not measured rear engineering geometry.",
+  "summary": {
+    "total_model_skus_scanned": 56,
+    "washer_skus": 16,
+    "dryer_skus": 20,
+    "one_body_skus": 20,
+    "common_cylinder_present_in_unit_glbs": 36,
+    "common_cylinder_present_in_one_body_glbs": 0,
+    "unit_skus_with_rear_diagram_profile": 36,
+    "unique_unit_manuals_reviewed": 13,
+    "profiles": {
+      "washer_rounded_rect": 15,
+      "washer_tall_rounded_rect": 1,
+      "dryer_concentric": 17,
+      "dryer_compact_oblong": 3,
+      "one_body_unchanged": 20
+    }
+  },
+  "correction_to_prior_statement": "Some dryers really do have a circular/concentric rear pressed housing. The incorrect part was universally applying one thick featureless cylinder to every washer and dryer and treating it as reviewed rear geometry.",
+  "profiles": {
+    "washer_rounded_rect": {
+      "observed": "Rectangular cabinet rear with an inset/pressed panel having large rounded lower corners and smaller irregular top details; four indicated transport bolt positions and upper inlet area. No large circular slab is shown.",
+      "eligible_scope": "schematic appearance silhouette only",
+      "unverified": [
+        "pressed depth",
+        "rear cover colour/material",
+        "exact radii and seams",
+        "fastener/inlet/cord/drain coordinates and projection",
+        "CAD-equivalence across differing manuals"
+      ]
+    },
+    "washer_tall_rounded_rect": {
+      "observed": "F17 rear drawing has tall narrow rounded-rectangle central inset, long vertical reinforcing channels at sides, cord route near top centre and drainage hose carried around the outer rear. No large circular slab is shown.",
+      "eligible_scope": "schematic appearance silhouette only",
+      "unverified": [
+        "pressed depth",
+        "rear cover colour/material",
+        "exact radii and channels",
+        "port/cord/drain coordinates and projections"
+      ]
+    },
+    "dryer_concentric": {
+      "observed": "Rectangular outer rear includes a broad circular pressed housing with concentric rings and small centre, upper rectangular/louvre details, and an asymmetric lower-right connection/recess area. A circular rear contour is therefore supported, but not the existing thick, featureless detached-looking cylinder.",
+      "eligible_scope": "schematic appearance silhouette only",
+      "unverified": [
+        "circular housing axial depth",
+        "relative ring heights",
+        "rear cover colour/material",
+        "fastener/inlet/cord/drain coordinates and projection",
+        "all steam/non-steam rear water interfaces must retain each SKU own rules"
+      ]
+    },
+    "dryer_compact_oblong": {
+      "observed": "RH10 manual shows a tall asymmetric oblong/kidney-like rounded rear pressed housing, vent bands at top and lower-left, and lower-right drain connection. It does not show the RD-series circular concentric housing.",
+      "eligible_scope": "schematic appearance silhouette only",
+      "unverified": [
+        "housing axial depth",
+        "rear colour/material",
+        "exact louvre geometry",
+        "rear port/cord/drain coordinates and projection"
+      ]
+    },
+    "one_body_unchanged": {
+      "observed": "All20 existing one-body GLBs were scanned and contain no RearMotorCover node. No arbitrary unit rear-cylinder correction applies to them.",
+      "eligible_scope": "baseline asset node audit only; no new rear accuracy approval",
+      "unverified": [
+        "separate dimensional rear audit remains outside this common-cylinder correction"
+      ]
+    }
+  },
+  "models": [
+    {
+      "sku": "F17NTPR",
+      "category": "washer",
+      "group": "LW-F17-650-780-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "F17NTPR.AKOR1",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_tall_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=3j0bcVuSe6RF3OsAmoyA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/manual-current.pdf",
+        "sha256": "b3faf362b8fad98c477190f1579126222c768721d8f2956f394af1ca73070a9f",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "F17NTPR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-b3faf362-p13.png",
+        "render_sha256": "07770fa3dfb5e65c91240c866c8183ef464c6ba43d659b552ff1317dd9965c65"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "F19WDWPR",
+      "category": "washer",
+      "group": "LW-F19-WhiteDoor-770-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "F19WDWPR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/manual-current.pdf",
+        "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "F19WDWPR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-078a160a-p13.png",
+        "render_sha256": "44ff47a2fd2a986f75f4fb9506d0258a23ba2b6560e3869c235a5609a61ffbe1"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "F21VDSKR",
+      "category": "washer",
+      "group": "LW-F21-Traditional-770-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "F21VDSKR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/manual-current.pdf",
+        "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "F21VDSKR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-078a160a-p13.png",
+        "render_sha256": "44ff47a2fd2a986f75f4fb9506d0258a23ba2b6560e3869c235a5609a61ffbe1"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "F24VDSPR",
+      "category": "washer",
+      "group": "LW-F24-Traditional-830-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "F24VDSPR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24VDSPR.AKOR2/manual-current.pdf",
+        "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "F24VDSPR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-078a160a-p13.png",
+        "render_sha256": "44ff47a2fd2a986f75f4fb9506d0258a23ba2b6560e3869c235a5609a61ffbe1"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "F24WDLPR",
+      "category": "washer",
+      "group": "LW-F24-Traditional-830-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "F24WDLPR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/manual-current.pdf",
+        "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "F24WDLPR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-078a160a-p13.png",
+        "render_sha256": "44ff47a2fd2a986f75f4fb9506d0258a23ba2b6560e3869c235a5609a61ffbe1"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "F24WDWPR",
+      "category": "washer",
+      "group": "LW-F24-Traditional-830-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "F24WDWPR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDWPR.AKOR2/manual-current.pdf",
+        "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "F24WDWPR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-078a160a-p13.png",
+        "render_sha256": "44ff47a2fd2a986f75f4fb9506d0258a23ba2b6560e3869c235a5609a61ffbe1"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "FG19VNR",
+      "category": "washer",
+      "group": "LW-FG19-21-770-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "FG19VNR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/manual-current.pdf",
+        "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "FG19VNR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-b1acad21-p13.png",
+        "render_sha256": "9634f5278d512ba9d49167f1f66080a77de3c5dbe1b7ef5f09251b495b8ea597"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "FG19WNR",
+      "category": "washer",
+      "group": "LW-FG19-21-770-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "FG19WNR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/manual-current.pdf",
+        "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "FG19WNR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-b1acad21-p13.png",
+        "render_sha256": "9634f5278d512ba9d49167f1f66080a77de3c5dbe1b7ef5f09251b495b8ea597"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "FG21GNR",
+      "category": "washer",
+      "group": "LW-FG19-21-770-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "FG21GNR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/manual-current.pdf",
+        "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "FG21GNR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-b1acad21-p13.png",
+        "render_sha256": "9634f5278d512ba9d49167f1f66080a77de3c5dbe1b7ef5f09251b495b8ea597"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "FG21KNR",
+      "category": "washer",
+      "group": "LW-FG19-21-770-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "FG21KNR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/manual-current.pdf",
+        "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "FG21KNR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-b1acad21-p13.png",
+        "render_sha256": "9634f5278d512ba9d49167f1f66080a77de3c5dbe1b7ef5f09251b495b8ea597"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "FG21VNR",
+      "category": "washer",
+      "group": "LW-FG19-21-770-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "FG21VNR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/manual-current.pdf",
+        "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "FG21VNR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-b1acad21-p13.png",
+        "render_sha256": "9634f5278d512ba9d49167f1f66080a77de3c5dbe1b7ef5f09251b495b8ea597"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "FG24EN",
+      "category": "washer",
+      "group": "LW-FG24EN",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "FG24EN.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+        "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/manual-0.pdf",
+        "sha256": "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-04",
+        "model": "FG24EN",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-0a8d358e-p13.png",
+        "render_sha256": "bc54071d4ef063466da3c1085f7527cbd64bba5fe89086638d761520dfadef80"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "FX23GNGR",
+      "category": "washer",
+      "group": "LW-FX25",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "FX23GNGR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=xNrT8CK3QU2HfEUmwEFuEw",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/manual-current.pdf",
+        "sha256": "df3e184240fa756d2b1217d695f8fb68db6c678148363c7c39c5e726d206fde1",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "FX23GNGR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-df3e1842-p13.png",
+        "render_sha256": "bc54071d4ef063466da3c1085f7527cbd64bba5fe89086638d761520dfadef80"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "FX23WNAR",
+      "category": "washer",
+      "group": "LW-FX25",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "FX23WNAR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=xNrT8CK3QU2HfEUmwEFuEw",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/manual-current.pdf",
+        "sha256": "df3e184240fa756d2b1217d695f8fb68db6c678148363c7c39c5e726d206fde1",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "FX23WNAR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-df3e1842-p13.png",
+        "render_sha256": "bc54071d4ef063466da3c1085f7527cbd64bba5fe89086638d761520dfadef80"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "FX25EAR",
+      "category": "washer",
+      "group": "LW-FX25",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "FX25EAR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+        "file": "models/lg/laundry/FX25GAR/references/manual-baseline-current.pdf",
+        "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-03",
+        "model": "FX25EAR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-8c1c7ebc-p13.png",
+        "render_sha256": "37cc4c2ef1fa8c53a4f753351f556206cccf5346952b26882113d1d989dcb6e3"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "FX25GAR",
+      "category": "washer",
+      "group": "LW-FX25",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "FX25GAR.AKOR2",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "washer_rounded_rect",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+        "file": "models/lg/laundry/FX25GAR/references/manual-baseline-current.pdf",
+        "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-03",
+        "model": "FX25GAR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-8c1c7ebc-p13.png",
+        "render_sha256": "37cc4c2ef1fa8c53a4f753351f556206cccf5346952b26882113d1d989dcb6e3"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD20ENER",
+      "category": "dryer",
+      "group": "LD-RD20ENER-824",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD20ENER.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+        "file": "models/lg/laundry/RD20ENER/references/manual-baseline-current.pdf",
+        "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+        "pdf_page": 40,
+        "printed_page": 40,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-03",
+        "model": "RD20ENER",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-98636310-p40.png",
+        "render_sha256": "3c05b3dd5972ed01325c6f399824b05bcc682af5ede6868188e9b516dce92358"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD20GNGR",
+      "category": "dryer",
+      "group": "LD-RD20ENER-824",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD20GNGR.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20GNGR.AKOR/manual-current.pdf",
+        "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+        "pdf_page": 40,
+        "printed_page": 40,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD20GNGR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-98636310-p40.png",
+        "render_sha256": "3c05b3dd5972ed01325c6f399824b05bcc682af5ede6868188e9b516dce92358"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD20KNR",
+      "category": "dryer",
+      "group": "LD-RD20ENER-824",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD20KNR.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNR.AKOR/manual-current.pdf",
+        "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+        "pdf_page": 40,
+        "printed_page": 40,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD20KNR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-98636310-p40.png",
+        "render_sha256": "3c05b3dd5972ed01325c6f399824b05bcc682af5ede6868188e9b516dce92358"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD20KNTR",
+      "category": "dryer",
+      "group": "LD-RD20ENER-824",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD20KNTR.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/manual-current.pdf",
+        "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+        "pdf_page": 40,
+        "printed_page": 40,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD20KNTR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-98636310-p40.png",
+        "render_sha256": "3c05b3dd5972ed01325c6f399824b05bcc682af5ede6868188e9b516dce92358"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD20VNR",
+      "category": "dryer",
+      "group": "LD-RD20ENER-824",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD20VNR.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/manual-current.pdf",
+        "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+        "pdf_page": 40,
+        "printed_page": 40,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD20VNR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-98636310-p40.png",
+        "render_sha256": "3c05b3dd5972ed01325c6f399824b05bcc682af5ede6868188e9b516dce92358"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD20WNR",
+      "category": "dryer",
+      "group": "LD-RD20ENER-824",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD20WNR.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/manual-current.pdf",
+        "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+        "pdf_page": 40,
+        "printed_page": 40,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD20WNR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-98636310-p40.png",
+        "render_sha256": "3c05b3dd5972ed01325c6f399824b05bcc682af5ede6868188e9b516dce92358"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD20WSQR",
+      "category": "dryer",
+      "group": "LD-RD20-Steam-824-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD20WSQR.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+        "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+        "pdf_page": 45,
+        "printed_page": 45,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD20WSQR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-36606a97-p45.png",
+        "render_sha256": "079b26ed0e77edaa9a5b408d7b3146973271b83e380e282548e81955aa697505"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD21ESER",
+      "category": "dryer",
+      "group": "LD-RD20-Steam-824-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD21ESER.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+        "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+        "pdf_page": 46,
+        "printed_page": 46,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD21ESER",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-36417470-p46.png",
+        "render_sha256": "a3ec436692b00deef116c557c68d9548cd5bf483e05457aefc815068da76a3f3"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD21GSGR",
+      "category": "dryer",
+      "group": "LD-RD20-Steam-824-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD21GSGR.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/manual-current.pdf",
+        "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+        "pdf_page": 46,
+        "printed_page": 46,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD21GSGR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-36417470-p46.png",
+        "render_sha256": "a3ec436692b00deef116c557c68d9548cd5bf483e05457aefc815068da76a3f3"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD25ASR",
+      "category": "dryer",
+      "group": "LD-RD25-Steam-824-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD25ASR.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ASR.AKOR/manual-current.pdf",
+        "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+        "pdf_page": 47,
+        "printed_page": 47,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD25ASR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-8838b2f8-p47.png",
+        "render_sha256": "12b411151c328531be52958fea085935e442eced77dd3dd6f127972d0d9573e4"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD25ESER",
+      "category": "dryer",
+      "group": "LD-RD25-Steam-824-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD25ESER.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/manual-current.pdf",
+        "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+        "pdf_page": 47,
+        "printed_page": 47,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD25ESER",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-8838b2f8-p47.png",
+        "render_sha256": "12b411151c328531be52958fea085935e442eced77dd3dd6f127972d0d9573e4"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD25GSGR",
+      "category": "dryer",
+      "group": "LD-RD25-Steam-824-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD25GSGR.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25GSGR.AKOR/manual-current.pdf",
+        "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+        "pdf_page": 47,
+        "printed_page": 47,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD25GSGR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-8838b2f8-p47.png",
+        "render_sha256": "12b411151c328531be52958fea085935e442eced77dd3dd6f127972d0d9573e4"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD25IS",
+      "category": "dryer",
+      "group": "LD-RD25-Steam-824-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD25IS.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WrOKXg7oJQbucsXDedNGYA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/manual-current.pdf",
+        "sha256": "c99cdea55dfaff8441994adce005e6d40bfc8f0ae229b2bc64bf842e6926db74",
+        "pdf_page": 47,
+        "printed_page": 47,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD25IS",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-c99cdea5-p47.png",
+        "render_sha256": "12b411151c328531be52958fea085935e442eced77dd3dd6f127972d0d9573e4"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD25ISR",
+      "category": "dryer",
+      "group": "LD-RD25-Steam-824-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD25ISR.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/manual-current.pdf",
+        "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+        "pdf_page": 47,
+        "printed_page": 47,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD25ISR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-8838b2f8-p47.png",
+        "render_sha256": "12b411151c328531be52958fea085935e442eced77dd3dd6f127972d0d9573e4"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD25TSR",
+      "category": "dryer",
+      "group": "LD-RD25-Steam-824-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD25TSR.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25TSR.AKOR/manual-current.pdf",
+        "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+        "pdf_page": 47,
+        "printed_page": 47,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD25TSR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-8838b2f8-p47.png",
+        "render_sha256": "12b411151c328531be52958fea085935e442eced77dd3dd6f127972d0d9573e4"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RD25VSR",
+      "category": "dryer",
+      "group": "LD-RD25-Steam-824-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RD25VSR.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25VSR.AKOR/manual-current.pdf",
+        "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+        "pdf_page": 47,
+        "printed_page": 47,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD25VSR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-8838b2f8-p47.png",
+        "render_sha256": "12b411151c328531be52958fea085935e442eced77dd3dd6f127972d0d9573e4"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RG20GN",
+      "category": "dryer",
+      "group": "LD-RG20GN-820",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RG20GN.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_concentric",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+        "file": "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-0.pdf",
+        "sha256": "865dbaa3524b004b54172a703be346764806e9325aff0117d9296743d72a0c8c",
+        "pdf_page": 35,
+        "printed_page": 35,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-04",
+        "model": "RG20GN",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-865dbaa3-p35.png",
+        "render_sha256": "33572d580476b5428cf06df967c948cb88dd5c7c506e7d129da5aa9997e21546"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RH10VTA",
+      "category": "dryer",
+      "group": "LD-RH10-600-660-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RH10VTA.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_compact_oblong",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/manual-current.pdf",
+        "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+        "pdf_page": 35,
+        "printed_page": 35,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RH10VTA",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-35ba1296-p35.png",
+        "render_sha256": "b8fa1d9228e71395cdda75d38a88dafd7b60d0a321226f30011c0e1aed3b72e0"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RH10WTA",
+      "category": "dryer",
+      "group": "LD-RH10-600-660-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RH10WTA.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_compact_oblong",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/manual-current.pdf",
+        "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+        "pdf_page": 35,
+        "printed_page": 35,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RH10WTA",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-35ba1296-p35.png",
+        "render_sha256": "b8fa1d9228e71395cdda75d38a88dafd7b60d0a321226f30011c0e1aed3b72e0"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "RH10WTW",
+      "category": "dryer",
+      "group": "LD-RH10-600-660-r6",
+      "rear_motor_cover_nodes": [
+        "RearMotorCover"
+      ],
+      "full_sales_code": "RH10WTW.AKOR",
+      "baseline_has_common_cylinder": true,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "dryer_compact_oblong",
+      "rear_profile_diagram_reviewed": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/manual-current.pdf",
+        "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+        "pdf_page": 35,
+        "printed_page": 35,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RH10WTW",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-35ba1296-p35.png",
+        "render_sha256": "b8fa1d9228e71395cdda75d38a88dafd7b60d0a321226f30011c0e1aed3b72e0"
+      },
+      "full_rear_accuracy_verified": false,
+      "geometry_action": "Replace unsupported common cylinder with this SKU mapped schematic profile; annotate every non-dimensioned coordinate/depth/material as visualization estimate, not installation evidence.",
+      "do_not_infer": [
+        "fitting compatibility from rear shape",
+        "water supply channel from the common diagram",
+        "hoses or connectors from source-pixel lengths",
+        "official 65mm or other cylinder depth"
+      ]
+    },
+    {
+      "sku": "W2320WANR",
+      "category": "wash_tower",
+      "group": "LT-W-Classic-D20-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "W2320WANR.AKOR1",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "W2321EEAM",
+      "category": "wash_tower",
+      "group": "LT-W-Classic-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "W2321EEAM.AKOR1",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "W2420EGZR",
+      "category": "wash_tower",
+      "group": "LT-W-Classic-D20-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "W2420EGZR.AKOR1",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "W2420WDR",
+      "category": "wash_tower",
+      "group": "LT-W-Classic-D20-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "W2420WDR.AKOR1",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "W2421EEAMR",
+      "category": "wash_tower",
+      "group": "LT-W-Classic-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "W2421EEAMR.AKOR1",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "W2421EGAMR",
+      "category": "wash_tower",
+      "group": "LT-W-Classic-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "W2421EGAMR.AKOR1",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "W2421GEAMR",
+      "category": "wash_tower",
+      "group": "LT-W-Classic-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "W2421GEAMR.AKOR1",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "W2421GGAMR",
+      "category": "wash_tower",
+      "group": "LT-W-Classic-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "W2421GGAMR.AKOR1",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "W2421WAMR",
+      "category": "wash_tower",
+      "group": "LT-W-Classic-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "W2421WAMR.AKOR1",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "W2520WZNM",
+      "category": "wash_tower",
+      "group": "LT-W-Classic-D20-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "W2520WZNM.AKOR3",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "WA2323EGZNR",
+      "category": "wash_tower",
+      "group": "LT-WA-LCD-Recessed-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "WA2323EGZNR.AKOR",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "WA2525EGP6R",
+      "category": "wash_tower",
+      "group": "LT-WA-LCD-Flush-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "WA2525EGP6R.AKOR",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "WA2525TAP6R",
+      "category": "wash_tower",
+      "group": "LT-WA-LCD-Flush-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "WA2525TAP6R.AKOR",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "WA2525TTP6R",
+      "category": "wash_tower",
+      "group": "LT-WA-LCD-Flush-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "WA2525TTP6R.AKOR",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "WA2525UUP6R",
+      "category": "wash_tower",
+      "group": "LT-WA-LCD-Flush-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "WA2525UUP6R.AKOR",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "WA2525YMP6R",
+      "category": "wash_tower",
+      "group": "LT-WA-LCD-Flush-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "WA2525YMP6R.AKOR",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "WL2521EGNR",
+      "category": "wash_tower",
+      "group": "LT-WL-LCD-Recessed-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "WL2521EGNR.AKOR",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "category": "wash_tower",
+      "group": "LT-WL-LCD-Recessed-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "WL2521EGZUR.AKOR",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "WL2521WDUR",
+      "category": "wash_tower",
+      "group": "LT-WL-LCD-Recessed-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "WL2521WDUR.AKOR",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    },
+    {
+      "sku": "WL2522EGZUR",
+      "category": "wash_tower",
+      "group": "LT-WL-LCD-Recessed-830-r6",
+      "rear_motor_cover_nodes": [],
+      "full_sales_code": "WL2522EGZUR.AKOR",
+      "baseline_has_common_cylinder": false,
+      "physical_installation_approved": false,
+      "manufacturer_tolerance_available": false,
+      "rear_photograph_reviewed": false,
+      "dimensioned_rear_profile_available": false,
+      "profile": "one_body_unchanged",
+      "rear_profile_diagram_reviewed": false,
+      "manual_source_not_used_for_new_geometry": true
+    }
+  ],
+  "manual_groups": {
+    "b3faf362b8fad98c477190f1579126222c768721d8f2956f394af1ca73070a9f": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=3j0bcVuSe6RF3OsAmoyA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/manual-current.pdf",
+        "sha256": "b3faf362b8fad98c477190f1579126222c768721d8f2956f394af1ca73070a9f",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "F17NTPR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-b3faf362-p13.png",
+        "render_sha256": "07770fa3dfb5e65c91240c866c8183ef464c6ba43d659b552ff1317dd9965c65"
+      },
+      "skus": [
+        "F17NTPR"
+      ]
+    },
+    "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/manual-current.pdf",
+        "sha256": "078a160a72c7a8b45a161edd941ec7095bbf9b8db7bdb69466c5829720cae01c",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "F19WDWPR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-078a160a-p13.png",
+        "render_sha256": "44ff47a2fd2a986f75f4fb9506d0258a23ba2b6560e3869c235a5609a61ffbe1"
+      },
+      "skus": [
+        "F19WDWPR",
+        "F21VDSKR",
+        "F24VDSPR",
+        "F24WDLPR",
+        "F24WDWPR"
+      ]
+    },
+    "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/manual-current.pdf",
+        "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "FG19VNR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-b1acad21-p13.png",
+        "render_sha256": "9634f5278d512ba9d49167f1f66080a77de3c5dbe1b7ef5f09251b495b8ea597"
+      },
+      "skus": [
+        "FG19VNR",
+        "FG19WNR",
+        "FG21GNR",
+        "FG21KNR",
+        "FG21VNR"
+      ]
+    },
+    "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+        "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/manual-0.pdf",
+        "sha256": "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-04",
+        "model": "FG24EN",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-0a8d358e-p13.png",
+        "render_sha256": "bc54071d4ef063466da3c1085f7527cbd64bba5fe89086638d761520dfadef80"
+      },
+      "skus": [
+        "FG24EN"
+      ]
+    },
+    "df3e184240fa756d2b1217d695f8fb68db6c678148363c7c39c5e726d206fde1": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=xNrT8CK3QU2HfEUmwEFuEw",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/manual-current.pdf",
+        "sha256": "df3e184240fa756d2b1217d695f8fb68db6c678148363c7c39c5e726d206fde1",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-07",
+        "model": "FX23GNGR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-df3e1842-p13.png",
+        "render_sha256": "bc54071d4ef063466da3c1085f7527cbd64bba5fe89086638d761520dfadef80"
+      },
+      "skus": [
+        "FX23GNGR",
+        "FX23WNAR"
+      ]
+    },
+    "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+        "file": "models/lg/laundry/FX25GAR/references/manual-baseline-current.pdf",
+        "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+        "pdf_page": 13,
+        "printed_page": 13,
+        "locator": "알아보기 / 제품 뒷면",
+        "source_checked_at": "2026-12-03",
+        "model": "FX25EAR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-8c1c7ebc-p13.png",
+        "render_sha256": "37cc4c2ef1fa8c53a4f753351f556206cccf5346952b26882113d1d989dcb6e3"
+      },
+      "skus": [
+        "FX25EAR",
+        "FX25GAR"
+      ]
+    },
+    "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+        "file": "models/lg/laundry/RD20ENER/references/manual-baseline-current.pdf",
+        "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+        "pdf_page": 40,
+        "printed_page": 40,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-03",
+        "model": "RD20ENER",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-98636310-p40.png",
+        "render_sha256": "3c05b3dd5972ed01325c6f399824b05bcc682af5ede6868188e9b516dce92358"
+      },
+      "skus": [
+        "RD20ENER",
+        "RD20GNGR",
+        "RD20KNR",
+        "RD20KNTR",
+        "RD20VNR",
+        "RD20WNR"
+      ]
+    },
+    "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+        "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+        "pdf_page": 45,
+        "printed_page": 45,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD20WSQR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-36606a97-p45.png",
+        "render_sha256": "079b26ed0e77edaa9a5b408d7b3146973271b83e380e282548e81955aa697505"
+      },
+      "skus": [
+        "RD20WSQR"
+      ]
+    },
+    "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+        "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+        "pdf_page": 46,
+        "printed_page": 46,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD21ESER",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-36417470-p46.png",
+        "render_sha256": "a3ec436692b00deef116c557c68d9548cd5bf483e05457aefc815068da76a3f3"
+      },
+      "skus": [
+        "RD21ESER",
+        "RD21GSGR"
+      ]
+    },
+    "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=N5psseLmpzlR8lIdSBnRKQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ASR.AKOR/manual-current.pdf",
+        "sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+        "pdf_page": 47,
+        "printed_page": 47,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD25ASR",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-8838b2f8-p47.png",
+        "render_sha256": "12b411151c328531be52958fea085935e442eced77dd3dd6f127972d0d9573e4"
+      },
+      "skus": [
+        "RD25ASR",
+        "RD25ESER",
+        "RD25GSGR",
+        "RD25ISR",
+        "RD25TSR",
+        "RD25VSR"
+      ]
+    },
+    "c99cdea55dfaff8441994adce005e6d40bfc8f0ae229b2bc64bf842e6926db74": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WrOKXg7oJQbucsXDedNGYA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/manual-current.pdf",
+        "sha256": "c99cdea55dfaff8441994adce005e6d40bfc8f0ae229b2bc64bf842e6926db74",
+        "pdf_page": 47,
+        "printed_page": 47,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RD25IS",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-c99cdea5-p47.png",
+        "render_sha256": "12b411151c328531be52958fea085935e442eced77dd3dd6f127972d0d9573e4"
+      },
+      "skus": [
+        "RD25IS"
+      ]
+    },
+    "865dbaa3524b004b54172a703be346764806e9325aff0117d9296743d72a0c8c": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=It2PEnqsYsiPadfW5G6i6w",
+        "file": "models/lg/laundry/shared/references/installation-r4/RG20GN/manual-0.pdf",
+        "sha256": "865dbaa3524b004b54172a703be346764806e9325aff0117d9296743d72a0c8c",
+        "pdf_page": 35,
+        "printed_page": 35,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-04",
+        "model": "RG20GN",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-865dbaa3-p35.png",
+        "render_sha256": "33572d580476b5428cf06df967c948cb88dd5c7c506e7d129da5aa9997e21546"
+      },
+      "skus": [
+        "RG20GN"
+      ]
+    },
+    "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/manual-current.pdf",
+        "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+        "pdf_page": 35,
+        "printed_page": 35,
+        "locator": "설치하기 / 배수 방법 선택하기 / 배수 호스 설치하기",
+        "source_checked_at": "2026-12-07",
+        "model": "RH10VTA",
+        "exact_sku_support_mapping_reused": true,
+        "common_manual_warning": true,
+        "figure_units": "not dimensioned",
+        "measurement_datum": null,
+        "render_file": "docs/laundry/rear-r7/official-35ba1296-p35.png",
+        "render_sha256": "b8fa1d9228e71395cdda75d38a88dafd7b60d0a321226f30011c0e1aed3b72e0"
+      },
+      "skus": [
+        "RH10VTA",
+        "RH10WTA",
+        "RH10WTW"
+      ]
+    }
+  },
+  "global_holds": [
+    "Rear protrusion/press depth, port coordinates, actual hose route, kit mounting offsets, completed stack height and full door mechanism remain unverified.",
+    "Common manuals explicitly warn that model appearances can differ; schematic similarity does not prove exact engineering interchangeability.",
+    "Transport-bolt figures show shipping hardware. An installed depiction must not imply shipping bolts remain fitted; hole caps/fastener depiction is appearance-only.",
+    "No scan or source-pixel length proves hidden plumbing, floor support or electrical capacity."
+  ]
+}

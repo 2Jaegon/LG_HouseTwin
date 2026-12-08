@@ -1,0 +1,59 @@
+{
+  "sku": "RD25ASR",
+  "reimported_final_glb": true,
+  "glb_sha256": "a15d0896ab21f54f9194a8efa4e425518ab38fcb2b16e0cfd5fd2f91264db5f5",
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "rear_profile": "dryer_concentric",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/RD25ASR/rear.png",
+      "sha256": "1a4f53517b4418fa129ab5485db6852242debd2160cfadead77a32e6d0179398",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD25ASR/rear-threequarter.png",
+      "sha256": "454cb04162a7ed6069321c4b2398530a76d7923b67928dd929f2c7bd2045ba6f",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD25ASR/closed-front.png",
+      "sha256": "4af2025a934c10982e68d61ea73c1b042bd0172a35d6af6795da582366e08e19",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/RD25ASR/open-threequarter.png",
+      "sha256": "02d9382c8333dff51e42b06ea572da7e29c40019d74f8566aa0997a6f7383ede",
+      "door_angle_display_only": 120,
+      "camera_projected_bounds_ndc": {
+        "min": [
+          0.10347602516412735,
+          0.06000000238418579
+        ],
+        "max": [
+          0.8965237736701965,
+          0.9399985074996948
+        ]
+      },
+      "full_product_and_door_in_frame": true
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

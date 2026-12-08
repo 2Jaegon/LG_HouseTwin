@@ -1,0 +1,38 @@
+{
+  "sku": "FX23WNAR",
+  "reimported_final_glb": true,
+  "glb_sha256": "341cedfb082dfb2f5d20ee2af4170334d0a0d4f9128ca32e263636aab4399478",
+  "bounds_m": {
+    "min": [
+      -0.35009998083114624,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.35009998083114624,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7001999616622925,
+      0.8300000131130219,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "washer_rounded_rect",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/FX23WNAR/rear.png",
+      "sha256": "0f9d15399cc0ee2d7e2e2bacc5d55fdeef62db739ba52bb6ef8d84e0b1d40070",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/FX23WNAR/rear-threequarter.png",
+      "sha256": "5fe91c4c8c7361f2881b9ab8cbcd516f3b675aac50ef31a829f70fa4c35daf67",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

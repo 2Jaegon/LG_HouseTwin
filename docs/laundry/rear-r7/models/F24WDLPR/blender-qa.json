@@ -1,0 +1,38 @@
+{
+  "sku": "F24WDLPR",
+  "reimported_final_glb": true,
+  "glb_sha256": "67617557db606fde1bc26d2850d5fffb8fef8934c93b08e862c841ac31efe881",
+  "bounds_m": {
+    "min": [
+      -0.3504300117492676,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.3504300117492676,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7008600234985352,
+      0.8300000131130219,
+      0.9900000691413879
+    ]
+  },
+  "rear_profile": "washer_rounded_rect",
+  "renders": [
+    {
+      "file": "docs/laundry/rear-r7/models/F24WDLPR/rear.png",
+      "sha256": "1407afeceb0448b11eb57a64f2204fa1719700e8f2601138fcf08928b682dcd9",
+      "door_angle_display_only": 0
+    },
+    {
+      "file": "docs/laundry/rear-r7/models/F24WDLPR/rear-threequarter.png",
+      "sha256": "8c6158885b54f7233d1411321d3f6a7191d16bea09e5b60e2e3af2108373ec11",
+      "door_angle_display_only": 0
+    }
+  ],
+  "render_device": "CPU",
+  "rear_dimensions_or_material_accuracy_approved": false,
+  "physical_installation_approved": false
+}

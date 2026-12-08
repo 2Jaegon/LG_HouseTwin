@@ -1,0 +1,12 @@
+{
+  "group": "LW-F19-WhiteDoor-770-r6",
+  "source_fusion": {
+    "file": "models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/r7/LW-F19-WhiteDoor-770-r6-rear-r7.f3d",
+    "sha256": "9187a06991372e566249ec475f3445bfcda52d8a989eb59211151bd858a35bd6",
+    "bytes": 390190
+  },
+  "new_parts": 14,
+  "file": "models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/r7/LW-F19-WhiteDoor-770-r6-rear-r7-parts.glb",
+  "sha256": "65fd24861259a019eaf33528377f54b86893e40f30176e9c92fd568d61ef4a77",
+  "material_colours_and_press_depth_are_display_estimates": true
+}
