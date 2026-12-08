@@ -269,7 +269,7 @@ function carcass(out, pre, x0, x1, y0, y1, zb, zf, { back = 9, sides = true, top
 }
 
 // 앞면 구성: door(여닫이) · drawer(서랍) · open(문 없음) · pullout(인출 한 판) · flap(위로 여는 한 판)
-function fronts(cab, out, style, x0, x1, y0, y1, zf, { pre = "", n = 1, drawers = 3, handleLow = false, glass = false, dir = 1 } = {}) {
+function fronts(cab, out, style, x0, x1, y0, y1, zf, { pre = "", n = 1, drawers = 3, handleLow = false, glass = false, dir = 1, horizontalHandle = false } = {}) {
   const zA = dir > 0 ? zf - DOOR : zf, zB = dir > 0 ? zf : zf + DOOR, zH = dir > 0 ? zf : zf + DOOR;
   if (style === "open") return;
   if (style === "drawer") {
@@ -305,9 +305,9 @@ function fronts(cab, out, style, x0, x1, y0, y1, zf, { pre = "", n = 1, drawers 
     } else {
       out.push(bx(name, "front", [a, y0, zA, b, y1, zB], meta));
     }
-    const hx = side === "l" ? b - 40 : a + 40;
-    const hy = handleLow ? y0 + 120 : y1 - y0 > 1200 ? y0 + Math.min(1000, (y1 - y0) / 2) : y1 - 120;
-    grip(cab, out, `${name}_handle`, hx, hy, zH, true, dir);
+    const hx = horizontalHandle ? (a + b) / 2 : side === "l" ? b - 40 : a + 40;
+    const hy = horizontalHandle ? y0 + Math.min(50, (y1 - y0) / 2) : handleLow ? y0 + 120 : y1 - y0 > 1200 ? y0 + Math.min(1000, (y1 - y0) / 2) : y1 - 120;
+    grip(cab, out, `${name}_handle`, hx, hy, zH, !horizontalHandle, dir);
   }
 }
 
@@ -412,7 +412,18 @@ function layoutMore(cab) {
   const fy0 = tk + GAP, fy1 = top - GAP, inZ = zf - DOOR - 4;
   const glass = kind === "glass_tall";
   let cavity = null;
-  if (kind === "oven_tall" || (kind === "tall" && style === "homecafe")) {
+  if (kind === "wall" && style === "niche" && P(cab, "niche_h") > 0 && top - P(cab, "niche_h") - 54 >= 120) {
+    // 하단은 열린 칸, 위는 닫힌 수납. 외경·천판·천장 마감은 그대로 유지한다.
+    const ny = PANEL + P(cab, "niche_h"), split = P(cab, "niche_dividers");
+    out.push(bx("niche_separator", "body", [xl, ny, zb + back, xr, ny + PANEL, zf - DOOR]));
+    for (let i = 1; i <= split; i++) {
+      const x = xl + (xr - xl) * i / (split + 1);
+      out.push(bx(`niche_divider${i}`, "body", [x - PANEL / 2, PANEL, zb + back, x + PANEL / 2, ny, zf - DOOR]));
+    }
+    shelfRow(out, "upper_", P(cab, "shelves"), xl, xr, ny + PANEL, top - PANEL, zb + back, inZ);
+    fronts(cab, out, "door", fx0, fx1, ny + PANEL + GAP, fy1, zf, { pre: "upper_", n: doorCount(cab, fx1 - fx0), horizontalHandle: true });
+    cavity = [xl, PANEL, zb + back, xr, ny, zf - DOOR];
+  } else if (kind === "oven_tall" || (kind === "tall" && style === "homecafe")) {
     // 가운데 칸: 오븐장은 가전 자리(뒷판 없음), 홈카페장은 열린 칸. 아래·위는 문이나 서랍
     const ny = Math.max(tk + PANEL, P(cab, "niche_y")), nh = Math.min(P(cab, "niche_h"), top - PANEL - ny);
     out.push(bx("niche_bottom", "body", [xl, ny - PANEL, zb + back, xr, ny, zf - DOOR]));

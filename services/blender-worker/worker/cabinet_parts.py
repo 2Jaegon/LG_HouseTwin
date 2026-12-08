@@ -50,7 +50,7 @@ def _shelves(out, n, x0, x1, y0, y1, zb, zf, pre=""):
 
 
 def _fronts(cab, out, style, x0, x1, y0, y1, zf, *, pre="", n=1, drawers=3,
-            handle_low=False, glass=False, legacy=False, direction=1):
+            handle_low=False, glass=False, legacy=False, direction=1, horizontal_handle=False):
     za, zb, zh = (zf - DOOR, zf, zf) if direction > 0 else (zf, zf + DOOR, zf + DOOR)
     if style == "open":
         return
@@ -88,10 +88,10 @@ def _fronts(cab, out, style, x0, x1, y0, y1, zf, *, pre="", n=1, drawers=3,
         else:
             out.append(_bx(name, "front", [a, y0, za, b, y1, zb], **meta))
         right = (k == 1 or i < k / 2) if legacy else side == "l"
-        hx = b - 40 if right else a + 40
+        hx = (a + b) / 2 if horizontal_handle else b - 40 if right else a + 40
         high = (k == 1 if legacy else True) and y1 - y0 > 1200
-        hy = y0 + 120 if handle_low else y0 + min(1000, (y1 - y0) / 2) if high else y1 - 120
-        _grip(cab, out, name + "_handle", hx, hy, zh, True, direction)
+        hy = y0 + min(50, (y1 - y0) / 2) if horizontal_handle else y0 + 120 if handle_low else y0 + min(1000, (y1 - y0) / 2) if high else y1 - 120
+        _grip(cab, out, name + "_handle", hx, hy, zh, not horizontal_handle, direction)
 
 
 def slab_parts(w, h, d, holes=()):
@@ -166,7 +166,16 @@ def _body(cab):
     style = p.get("style") or ("drawer" if kind == "low_wall" else "door")
     def count(width):
         return p.get("doors") or (2 if width > 650 else 1)
-    if new and (kind == "oven_tall" or (kind == "tall" and style == "homecafe")):
+    if kind == "wall" and style == "niche" and p.get("niche_h", 0) > 0 and top - p["niche_h"] - 54 >= 120:
+        ny, split = PANEL + p["niche_h"], p.get("niche_dividers", 0)
+        out.append(_bx("niche_separator", "body", [xl, ny, zb + back, xr, ny + PANEL, zf - DOOR]))
+        for i in range(1, int(split) + 1):
+            x = xl + (xr - xl) * i / (split + 1)
+            out.append(_bx(f"niche_divider{i}", "body", [x - PANEL / 2, PANEL, zb + back, x + PANEL / 2, ny, zf - DOOR]))
+        _shelves(out, p.get("shelves", 0), xl, xr, ny + PANEL, top - PANEL, zb + back, inz, "upper_")
+        _fronts(cab, out, "door", fx0, fx1, ny + PANEL + GAP, fy1, zf, pre="upper_", n=count(fx1 - fx0), horizontal_handle=True)
+        cavity = [xl, PANEL, zb + back, xr, ny, zf - DOOR]
+    elif new and (kind == "oven_tall" or (kind == "tall" and style == "homecafe")):
         ny = max(tk + PANEL, p.get("niche_y", 0))
         nh = min(p.get("niche_h", 0), top - PANEL - ny)
         out.extend([_bx("niche_bottom", "body", [xl, ny - PANEL, zb + back, xr, ny, zf - DOOR]),

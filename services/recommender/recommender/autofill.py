@@ -279,5 +279,6 @@ def fill_wall(c: dict) -> dict:
             base = trial
         else:
             details = " ".join(i["label"] for i in trial["issues"] if i.get("label"))
-            why = "선택 가전·필수 작업대·창을 유지하면 추가 팬트리를 둘 수 없어 생략했어요. " + details
+            feature = "가전 니치" if (c.get("composition") or {}).get("appliance_niche")=="prefer" else "팬트리"
+            why = f"선택 가전·필수 작업대·창을 유지하면 추가 {feature}를 둘 수 없어 생략했어요. " + details
     return compose(base,c,pantry_reason=why)

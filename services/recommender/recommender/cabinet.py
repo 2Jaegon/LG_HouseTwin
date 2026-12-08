@@ -29,9 +29,10 @@ PART_RANGE: dict[str, tuple] = {
     "shelves": (0, 8), "drawers": (0, 6), "doors": (0, 4),
     "kick_across": (False, True),              # 식기세척기 자리 앞까지 걸레받이를 이어 붙임
     "bowl": (False, True),                     # 싱크볼·수전
-    "style": (ENUM, ("door", "drawer", "open", "pullout", "flap", "homecafe")),  # 문짝·서랍 유형
+    "style": (ENUM, ("door", "drawer", "open", "pullout", "flap", "homecafe", "niche")),  # 문짝·서랍 유형
     "hinge": (ENUM, ("l", "r")),               # 한 짝 문이 열리는 쪽 (경첩 쪽)
     "niche_y": (0, 2000), "niche_h": (0, 1500),  # 키큰장 가운데 열린 칸·가전 칸 (밑면 높이, 높이)
+    "niche_dividers": (0, 4),                  # 상부장 하단 니치의 얇은 세로 구획 수
     "leg_b": (300, 1500),                      # 코너장: 옆 벽을 따라 차지하는 길이
     "corner": (ENUM, ("l", "r")),              # 코너장: 꺾이는 쪽 (정면에서 봤을 때)
     "door_leg": (ENUM, ("a", "b")),            # 코너장: 문이 달린 쪽 (a = 이 벽, b = 옆 벽)
@@ -46,7 +47,7 @@ PART_RANGE: dict[str, tuple] = {
     "cutout_w": (0, 1000), "cutout_d": (0, 700),  # 인덕션 상판 타공 (공식 타공 치수를 확인한 경우만)
 }
 # 종류마다 고를 수 있는 문짝·서랍 유형
-STYLES = {"base": ("door", "drawer", "open", "pullout"), "wall": ("door", "flap", "open"),
+STYLES = {"base": ("door", "drawer", "open", "pullout"), "wall": ("door", "flap", "open", "niche"),
           "tall": ("door", "pullout", "open", "homecafe"), "low": ("door", "drawer", "open"), "low_wall": ("door", "drawer", "open")}
 FRAME = {"side_l": 18, "side_r": 18, "back": 0, "filler_l": 0, "filler_r": 0, "end_l": 0, "end_r": 0}
 BASE = {**FRAME, "counter": 30, "toe_kick": 150, "toe_recess": 50}
@@ -67,7 +68,7 @@ KINDS: dict[str, dict] = {
     "base": {"label": "하부장", "stage": 1, "band": "base", "outer": (600, 910, 600),
              "parts": {**BASE2, "back": 9, "style": "door", **DOOR, "shelves": 1, "drawers": 3}},
     "wall": {"label": "상부장", "stage": 1, "hang": 1450, "band": "wall", "outer": (800, 700, 350),
-             "parts": {**FRAME, "back": 9, "shelves": 2, "doors": 2, "style": "door", "hinge": "r"}},
+             "parts": {**FRAME, "back": 9, "shelves": 2, "doors": 2, "style": "door", "hinge": "r", "niche_h":180,"niche_dividers":1}},
     "pantry": {"label": "키큰 팬트리장", "stage": 1, "band": "tall", "outer": (600, 2100, 600), "parts": {**FRAME, "back": 9, "toe_kick": 100, "toe_recess": 50, "shelves": 4, "doors": 1}},
     "tall": {"label": "키큰장", "stage": 1, "band": "tall", "outer": (600, 2280, 600),
              "parts": {**FRAME, "back": 9, "toe_kick": 80, "toe_recess": 50, "style": "door", **DOOR, "shelves": 4, "drawers": 4,
@@ -190,7 +191,14 @@ def normalize(cfg: dict) -> dict:
         v = _num(v, k)
         if not lo <= v <= hi:
             raise ValueError(f"{k}는 {lo}~{hi} 사이여야 해요")
-        parts[k] = int(v) if k in ("shelves", "drawers", "doors") else _int_if(v)
+        parts[k] = int(v) if k in ("shelves", "drawers", "doors", "niche_dividers") else _int_if(v)
+    if kind=="wall" and parts.get("style")=="niche":
+        # 18mm 바닥판/구분판/천판 + 최소 120mm 닫힌 수납. 사진의 실측치가 아닌 프로젝트 설계 가정.
+        if parts["niche_h"]<=0 or outer["h"]-parts["niche_h"]-54<120:
+            raise ValueError("하단 니치와 닫힌 상부 수납을 함께 둘 높이가 부족해요")
+        clear_w=outer["w"]-sum(parts.get(k,0) for k in ("side_l","side_r","filler_l","filler_r","end_l","end_r"))
+        if clear_w-parts["niche_dividers"]*18<=0:
+            raise ValueError("니치 세로판을 두고 남는 열린 폭이 없어요")
     out = {"kind": kind, "mode": mode, "outer_mm": outer, "parts": parts}
     if mode == "existing":
         # 줄자 실측·도면·스캔 값은 따로 둔다 (판정은 실측 → 도면 → 스캔 순서, 서로 덮어쓰지 않는다)

@@ -17,6 +17,7 @@ COMPOSITION_PROFILES = {
     "display": {"lower":"mixed","upper":"glass_mixed","pantry":"off"},
 }
 PANTRY_KEY = "composition_pantry"
+APPLIANCE_NICHE_KEY = "composition_appliance_niche"
 MIN_FEATURE_W_MM = 400  # 프로젝트 설계 기본값. 해당 preset의 시작 폭, 가전 설치 기준이 아님.
 DESIGN_SOURCES = (
     ("IKEA 유리 상부장·닫힌 수납장 조합", "https://www.ikea.com/kr/ko/rooms/kitchen/gallery/high-gloss-white-kitchen-cabinets-with-lots-of-storage-pub92899050/"),
@@ -30,12 +31,15 @@ def normalize_composition(value: dict | None) -> dict | None:
     """None은 legacy 유지. 명시한 구성만 적용하고 모르는 기능을 추측하지 않는다."""
     if value is None:
         return None
-    choices = {"lower":{"mixed","drawers","doors"},"upper":{"closed","glass_mixed","open","none"},"pantry":{"off","prefer"}}
+    choices = {"lower":{"mixed","drawers","doors"},"upper":{"closed","glass_mixed","niche_mixed","open","none"},
+               "pantry":{"off","prefer"},"appliance_niche":{"off","prefer"}}
     if not isinstance(value,dict) or set(value)-set(choices)-{"reference_id"}:
         raise ValueError("지원하지 않는 주방 가구 구성 필드예요")
     out = copy.deepcopy(COMPOSITION_PROFILES["balanced"])
     for key,allowed in choices.items():
-        v = value.get(key,out[key])
+        if key not in value and key not in out:
+            continue  # optional 신규 기능은 기존 세 profile의 저장 계약에 덧붙이지 않는다.
+        v = value.get(key,out.get(key))
         if not isinstance(v,str) or v not in allowed:
             raise ValueError(f"지원하지 않는 주방 가구 구성: {key}")
         out[key] = v
@@ -54,6 +58,8 @@ def from_reference(ref) -> dict:
         return copy.deepcopy(COMPOSITION_PROFILES["balanced"])
     rules = ref.get("cabinetRules") or {}
     out = copy.deepcopy(COMPOSITION_PROFILES["balanced"])
+    out["upper"] = "closed"  # 사진에 없는 유리 진열장을 일반 balanced 기본값으로 만들지 않는다.
+    details = ref.get("detailPreferences") or {}
     if rules.get("lower") in ("mixed","drawers","doors"):
         out["lower"] = rules["lower"]
     materials = ref.get("materialPreferences") or {}
@@ -61,6 +67,8 @@ def from_reference(ref) -> dict:
     glass_description = any(term in description for term in ("유리상부","유리도어","유리진열장","유리장"))
     if rules.get("upper") == "none":
         out["upper"] = "none"
+    elif details.get("upper_niche") is True:
+        out["upper"] = "niche_mixed"
     elif rules.get("upper") == "open_shelf":
         out["upper"] = "open"
     elif materials.get("upper_kind") == "glass" or rules.get("door_style") == "glass":
@@ -72,6 +80,8 @@ def from_reference(ref) -> dict:
     elif materials.get("upper_kind") in ("wood","matte","gloss","stone"):
         out["upper"] = "closed"
     out["pantry"] = "prefer" if "pantry" in (ref.get("tallUnitPreferences") or {}).get("contents",[]) else "off"
+    if "appliance_niche" in details:
+        out["appliance_niche"] = "prefer" if details["appliance_niche"] is True else "off"
     if ref.get("referenceId"):
         out["reference_id"] = ref["referenceId"]
     return normalize_composition(out)
@@ -80,22 +90,25 @@ def from_reference(ref) -> dict:
 def pantry_request(context: dict) -> tuple[dict | None,str | None]:
     """추가할 비가전 키큰장 또는 생략 사유. 실제 폭/창/작업대 검사는 fill_wall를 재사용한다."""
     profile = normalize_composition(context.get("composition"))
-    if profile is None or profile["pantry"] != "prefer":
+    niche = profile is not None and profile.get("appliance_niche") == "prefer"
+    if profile is None or (profile["pantry"] != "prefer" and not niche):
         return None,None
+    feature = "가전 니치" if niche else "팬트리"
     tall = context.get("tall") or []
     if any(t.get("kind") in ("tall","pantry","glass_tall") and not t.get("sku") for t in tall):
-        return None,None  # 사용자가 선택한 수납·팬트리는 유지하며 중복 생성하지 않는다.
+        return (None,"기존 키큰 수납장을 유지하기 위해 가전 니치를 중복 추가하지 않았어요") if niche else (None,None)
     anchors = [t for t in tall if t.get("kind") in ("fridge","oven_tall")]
     if not anchors:
-        return None,"키큰장 블록이 없는 벽에는 팬트리를 추가하지 않았어요"
-    cfg = normalize(preset_cfg("tall_pullout"))
+        return None,f"키큰장 블록이 없는 벽에는 {feature}를 추가하지 않았어요"
+    preset = "tall_cafe" if niche else "tall_pullout"
+    cfg = normalize(preset_cfg(preset))
     ceiling = context.get("ceiling") or {}
     required_h = max(cfg["outer_mm"]["h"],*(t["h"] for t in anchors))
     if not ceiling.get("ok") or not ceiling.get("mm"):
-        return None,"천장 높이를 확인해야 추가 팬트리의 높이를 결정할 수 있어요"
+        return None,f"천장 높이를 확인해야 추가 {feature}의 높이를 결정할 수 있어요"
     if ceiling["mm"] < required_h:
-        return None,"천장 높이 안에 키큰장과 추가 팬트리를 맞출 수 없어 팬트리를 생략했어요"
-    return {"key":PANTRY_KEY,"preset":"tall_pullout","kind":cfg["kind"],
+        return None,f"천장 높이 안에 키큰장과 추가 {feature}를 맞출 수 없어 생략했어요"
+    return {"key":APPLIANCE_NICHE_KEY if niche else PANTRY_KEY,"preset":preset,"kind":cfg["kind"],
             **{a:cfg["outer_mm"][a] for a in "whd"}},None
 
 
@@ -163,6 +176,12 @@ def compose(plan: dict, context: dict, *, pantry_reason: str | None = None) -> d
             use(m,"wall_glass","glass","싱크·가전·후드 위를 피한 유리 진열장과 닫힌 상부장을 섞었어요")
         if not glass and not any(m["kind"]=="glass_wall" for m in uppers):
             skipped.append({"feature":"glass","reason":"필수 설비 위를 비우고 닫힌 수납도 남길 빈 상부장이 부족해 유리장을 생략했어요"})
+    elif profile["upper"] == "niche_mixed":
+        candidates = [m for m in free if m["h"]>=400 and m["d"]>=250]
+        for m in sorted(candidates,key=lambda m:(-m["w"],m["s0"]))[:max(1,len(uppers)//3)]:
+            use(m,"wall_niche","upper_niche","닫힌 상부 수납 아래에 짧은 오픈 칸과 얇은 세로 구획을 구성했어요")
+        if not candidates:
+            skipped.append({"feature":"upper_niche","reason":"창·후드·설비·기존 장을 보호하고 닫힌 수납과 열린 칸을 함께 둘 높이·폭·깊이가 부족해 하단 니치를 생략했어요"})
     elif profile["upper"] == "open":
         for m in free:
             use(m,"wall_open","open_shelf","필수 설비 위를 피한 빈 상부 모듈을 오픈 선반으로 구성했어요")
@@ -171,7 +190,15 @@ def compose(plan: dict, context: dict, *, pantry_reason: str | None = None) -> d
     for m in mods:
         if m["key"]==PANTRY_KEY:
             applied.append({"feature":"pantry","key":m["key"],"preset":m["preset"],"reason":"선택 가전과 필수 작업대를 모두 유지할 수 있는 여유에 인출형 팬트리를 추가했어요"})
+        elif m["key"]==APPLIANCE_NICHE_KEY:
+            applied.append({"feature":"appliance_niche","key":m["key"],"preset":m["preset"],
+                            "reason":"키큰장 옆 여유에 빈 소형가전 니치를 구성했어요. 실제 제품을 자동 추가하지 않았어요",
+                            "installation_verified":False,"requires":["product_model","dimensions","power","heat","ventilation"]})
+            out.setdefault("issues",[]).append({"code":"appliance_niche_unverified","level":"check",
+                    "label":"빈 가전 니치는 실제 제품 모델·치수·전원·발열·통풍·정비 공간을 확인해야 해요. 설치 조건이 충족된 가전장이 아니에요"})
+            if profile["pantry"]=="prefer":
+                skipped.append({"feature":"pantry","reason":"필수 작업대를 지키며 추가할 키큰장 한 칸은 요청한 가전 니치로 구성해 별도 팬트리를 생략했어요"})
     if pantry_reason:
-        skipped.append({"feature":"pantry","reason":pantry_reason})
+        skipped.append({"feature":"appliance_niche" if profile.get("appliance_niche")=="prefer" else "pantry","reason":pantry_reason})
     out["issues"] = [*out.get("issues",[]),*({"code":"composition_skipped","level":"info","label":s["reason"]} for s in skipped)]
     return out

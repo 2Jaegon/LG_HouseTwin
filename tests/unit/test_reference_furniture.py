@@ -178,7 +178,7 @@ def test_niche_keeps_ceiling_parts_and_actual_glb_opening(tmp_path):
     boxes=boxes_for_room(room,{"placements":[{"placement_id":"niche","sku":"decor:cab_wall","cab":cab,
                 "size_m":[.6,.6,.37],"center_xz":[2,1],"yaw_rad":math.pi/2,"base_m":1.5}]})
     assert any(b["name"]=="cabinet:niche:niche_separator" for b in boxes)
-    assert any(b["part"]=="ceiling_finish" for b in boxes)
+    assert any(b.get("part")=="ceiling_finish" for b in boxes)
     # A point just behind the former lower door is actually empty, rather than an opaque cabinet cube.
     point=[1.9,1.6,1.176]
     assert not any(all(b["center"][i]-b["size"][i]/2<point[i]<b["center"][i]+b["size"][i]/2 for i in range(3))
