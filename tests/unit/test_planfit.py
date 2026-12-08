@@ -481,3 +481,30 @@ def test_cabinet_deepened_to_the_scanned_wall_keeps_its_front_on_the_plan_wall(p
     assert out.position[2] + out.bbox_m.d / 2 == pytest.approx(1.725, abs=0.001)   # 앞면
     assert out.position[2] - out.bbox_m.d / 2 == pytest.approx(plan_face, abs=0.001)  # 등
     assert (out.bbox_m.w, out.bbox_m.h, out.scan_depth_m) == (1.543, 2.312, 0.6)
+
+
+@pytest.mark.parametrize("gap", [0.152, 0.0])
+def test_cabinet_standing_by_a_scanned_wall_moves_with_it_when_the_plan_wall_is_further_out(gap):
+    """우리 집 거실 장 o3(1.2925 × 2.0017 × 0.7058)는 스캔 벽 면에서 152 mm 떨어져 서 있고, 도면 벽 안쪽 면은 그 벽보다 460 mm 바깥이다.
+    벽이 옮겨 간 만큼(460 mm) 장도 같이 간다: 벽과의 틈 152 mm와 크기는 스캔 그대로. 전에는 장 등에서 도면 벽까지(612 mm)로 따져 빠졌다"""
+    from core.models import BBox, RoomObject
+    from recommender.planfit import calibrate_scan_objects
+
+    scan_walls, plan_walls = _kitchen_case()   # 스캔 벽 면 y = 0.484
+    plan_walls = [plan_walls[0].model_copy(update={"start": (0.0, 0.484 - 0.46 - 0.1), "end": (4.712, 0.484 - 0.46 - 0.1)})]  # 안쪽 면 y = 0.024
+    back = 0.484 + gap
+    cab = RoomObject(object_id="o3", category="storage", bbox_m=BBox(w=1.2925, h=2.0017, d=0.7058), position=(1.74, 1.0, back + 0.3529), yaw_rad=0.0)
+    [out] = calibrate_scan_objects([cab], scan_walls, plan_walls)
+    assert out.position[2] - 0.3529 == pytest.approx(0.024 + gap, abs=0.001)
+    assert out.bbox_m == cab.bbox_m and out.position[0] == pytest.approx(1.74, abs=0.001)
+
+
+def test_cabinet_by_a_scanned_wall_stays_when_the_plan_wall_is_too_far_to_be_the_same_wall():
+    """도면 벽 면이 스캔 벽보다 0.6 m 넘게 떨어져 있으면 같은 벽이 아니다: 장을 끌고 가지 않는다"""
+    from core.models import BBox, RoomObject
+    from recommender.planfit import calibrate_scan_objects
+
+    scan_walls, plan_walls = _kitchen_case()
+    plan_walls = [plan_walls[0].model_copy(update={"start": (0.0, 0.484 - 0.7 - 0.1), "end": (4.712, 0.484 - 0.7 - 0.1)})]
+    cab = RoomObject(object_id="o3", category="storage", bbox_m=BBox(w=1.2925, h=2.0017, d=0.7058), position=(1.74, 1.0, 0.484 + 0.152 + 0.3529), yaw_rad=0.0)
+    assert calibrate_scan_objects([cab], scan_walls, plan_walls) == [cab]
