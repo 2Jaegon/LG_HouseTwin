@@ -58,10 +58,13 @@ async function timedPost(api, pid, tail, body, timeoutMs) {
 const protectedError = (e) => [401, 403, 422].includes(e?.status);
 
 /** 최신 POST → 기존 규칙 엔진 POST → 실행 불가능한 조정안. 인증·입력 검사는 우회하지 않는다. */
-export async function requestPlans(api, pid, req, { product = () => null, timeoutMs = 15000, allowedWalls = [req.wall_id] } = {}) {
+export async function requestPlans(api, pid, req, { product = () => null, timeoutMs, allowedWalls = [req.wall_id] } = {}) {
+  const baseTimeoutMs=timeoutMs ?? 15000;
+  // 전체 주방의 다중 형태 탐색만 기다린다. 단일 면·구형 대체 계산의 연결 예산은 유지한다.
+  const primaryTimeoutMs=timeoutMs ?? (req.scope==='kitchen'&&req.island_shapes?.length>1?120000:15000);
   let primaryError;
   try {
-    const r = await timedPost(api, pid, "/plans", req, timeoutMs);
+    const r = await timedPost(api, pid, "/plans", req, primaryTimeoutMs);
     if (!r || !Array.isArray(r.candidates) || !Array.isArray(r.partial)) throw new TypeError("Invalid plan response");
     return complete({ ...r, source: "plans" }, req);
   } catch (e) {
@@ -75,7 +78,7 @@ export async function requestPlans(api, pid, req, { product = () => null, timeou
       adjustments: [adjustmentDraft(req, ["선택한 영역·벽 구간·가전 수량·가구와 식사 조건을 검증할 계산 서버에 연결하지 못했어요"], "connection")] }, req);
   }
   try {
-    const raw = await timedPost(api, pid, "/candidates", { apps: req.skus.length ? selected.apps : null }, timeoutMs);
+    const raw = await timedPost(api, pid, "/candidates", { apps: req.skus.length ? selected.apps : null }, baseTimeoutMs);
     if (!raw || !Array.isArray(raw.candidates)) throw new TypeError("Invalid candidate response");
     const candidates = [], partial = [];
     const wanted = new Set(req.skus), allowed = new Set(allowedWalls);
@@ -102,7 +105,7 @@ export async function requestPlans(api, pid, req, { product = () => null, timeou
       for (const side of ["l", "r"]) {
         const spec = { layout: "straight", walls: [{ wall_id: req.wall_id, roles, tall_side: side }] };
         try {
-          const pv = await timedPost(api, pid, "/candidates/preview", { spec, apps: selected.apps }, timeoutMs);
+          const pv = await timedPost(api, pid, "/candidates/preview", { spec, apps: selected.apps }, baseTimeoutMs);
           if (!pv?.ok || !pv.scene_state) {
             excluded.push(...list(pv?.issues).map(x => ({ layout: "straight", layout_ko: "일자형", why: x.label })));
             continue;

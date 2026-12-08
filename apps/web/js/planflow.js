@@ -209,9 +209,13 @@ function cardHtml(c, fs, h, partial) {
   const walls = (c.walls || []).map((w) => `벽 ${h.wallNo(w.wall_id)}: ${(w.roles || []).map((r) => ROLE_KO[r]).join("·") || "수납장"}`).join(" / ")
     + (c.island ? (c.layout === "peninsula" ? " / 반도형 작업대" : " / 아일랜드") : "");
   const dining=c.dining_reservation;
+  const islandShape=c.island?.shape || c.spec?.island_shape;
+  const actualSize=c.island?.actual_size_mm;
+  const actualKnown=Array.isArray(actualSize)&&actualSize.length===2&&actualSize.every(n=>Number.isFinite(n)&&n>0);
+  const islandSize=actualKnown?actualSize:c.spec?.island_size_mm;
   return `<article class="pfl-card${on ? " on" : ""}${partial ? " part" : ""}" ${previewable ? `data-pf-card="${esc(c.id)}" tabindex="0" role="button" aria-pressed="${on}"` : 'role="group"'}>
     <header><b>${esc(c.layout_ko)}</b><span class="pfl-walls">${esc(walls)}</span></header>
-    ${c.spec?.island_shape ? `<p class="pfl-note">${esc(ISLAND_SHAPES.find(([id])=>id===c.spec.island_shape)?.[1]||c.spec.island_shape)} · ${{compact:'컴팩트',standard:'표준',generous:'여유형'}[c.spec.island_variant]||'치수 확인 필요'}${c.spec.island_size_mm?.length===2?` · ${c.spec.island_size_mm.map(n=>Number.isFinite(n)?n.toLocaleString('ko-KR'):'?').join(' × ')} mm`:''}</p>` : ''}
+    ${islandShape ? `<p class="pfl-note">${esc(ISLAND_SHAPES.find(([id])=>id===islandShape)?.[1]||islandShape)} · ${{compact:'컴팩트',standard:'표준',generous:'여유형'}[c.spec?.island_variant]||'치수 확인 필요'}${islandSize?.length===2?` · ${actualKnown?'생성 치수':'설계 목표'} ${islandSize.map(n=>Number.isFinite(n)?n.toLocaleString('ko-KR'):'?').join(' × ')} mm`:''}</p>` : ''}
     ${dining&&['separate','island'].includes(dining.mode)?`<p class="pfl-note">${dining.mode==='island'?'식탁 겸용 아일랜드':'별도 식사 자리'}${Number.isInteger(dining.seats)?` · ${dining.seats}석`:''}${dining.dimensions_mm?.length===2?` · ${dining.dimensions_mm.map(n=>Number.isFinite(n)?n.toLocaleString('ko-KR'):'?').join(' × ')} mm`:''} · ${dining.confirmed===true?'확인한 예약 공간':'임시 예약 · 현장 확인 필요'}</p>`:''}
     ${furnitureHtml(c.furniture)}
     ${installationHtml(install)}
@@ -281,10 +285,10 @@ export function plansHtml(fs, h) {
   const np = r.not_placed.length ? `<div class="pfl-np"><b>배치하지 않은 모델</b><ul>${r.not_placed.map((x) => `<li>${esc(h.nameOf(x.sku))} <small>${esc(x.why)}</small></li>`).join("")}</ul></div>` : "";
   const note = r.note ? `<p class="pfl-msg">${esc(r.note)}</p>` : "";
   const exList = `<ul class="pfl-ex">${r.excluded.map((x) => `<li><b>${esc(x.layout_ko)}</b> ${esc(x.why)}</li>`).join("")}</ul>`;
-  const oneWall = r.scope === "kitchen" && ["legacy", "review"].includes(r.source);
+  const oneWall = r.scope === "kitchen" && r.source === "legacy";
   const ex = !r.excluded.length ? "" : !r.candidates.length || oneWall ? exList
     : `<details class="pfl-part pfl-exd"><summary>뺀 형태 ${r.excluded.length}개 <small>왜 안 되는지 보기</small></summary>${exList}</details>`;
-  const draft = oneWall ? `<p class="pfl-draft"><span class="kit-tag check">주방 전체 검토 미완료 · 한 면 초안</span> 주방 전체 배치안을 계산하지 못해 벽 한 면에만 놓은 초안이에요. 다른 벽·형태는 아직 보지 않았어요.</p>` : "";
+  const draft = oneWall ? `<p class="pfl-draft"><span class="kit-tag check">주방 전체 검토 미완료 · 한 면 초안</span> 주방 전체 배치안을 계산하지 못해 벽 한 면에만 놓은 초안이에요. 다른 벽·형태는 아직 보지 않았어요.</p>` : r.scope === "kitchen" && r.source === "review" ? `<p class="pfl-draft"><span class="kit-tag check">주방 전체 검토 미완료 · 연결 확인 필요</span>계산 결과를 받지 못했어요. 연결을 확인한 뒤 다시 계산해 주세요. 아래 조정안은 실제로 생성된 배치가 아니에요.</p>` : "";
   const normal = r.candidates.filter(c=>c.assessment?.installation?.status !== "blocked");
   const rejected = [...r.candidates.filter(c=>c.assessment?.installation?.status === "blocked"), ...(Array.isArray(r.rejected) ? r.rejected : [])];
   const cards = normal.map((c) => cardHtml(c, fs, h, false)).join("");
