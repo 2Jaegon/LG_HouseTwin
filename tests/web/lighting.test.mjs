@@ -88,3 +88,43 @@ test('refreshContext preserves typed fields and scroll and ignores older mount r
   pending[0]({mounts:{walls:[],supports:[{id:'old-table',kind:'surface',label:'옛 식탁'}]}});await old;
   assert.doesNotMatch(host.innerHTML,/old-table/);handle.dispose();
 });
+
+function controller(){
+  const host=new Host(),requests=[],info={base:{mm:2600,confirmed:true,src:'measured'},mounts:{walls:[],supports:[{id:'table',kind:'surface',label:'실제 식탁'}]}};
+  let committed={ceiling_lights:[]},scene=structuredClone(committed),arm=null,restores=0;
+  const ctx={pid:'p',api:async(path,opts)=>{
+    const body=opts?.body?JSON.parse(opts.body):null;requests.push({path,body,method:opts?.method});
+    if(path.endsWith('/models'))return catalog;
+    if(path.endsWith('/ceiling'))return opts?.method==='PUT'?{base:{mm:body.base_mm,src:body.base_source,confirmed:body.base_confirmed},scene_state:scene}:info;
+    if(opts?.method==='DELETE')return {applied:true,scene_state:{ceiling_lights:[]}};
+    const old=committed.ceiling_lights[0],light={...old,...body,model:body.model||old?.model,light_id:body.dry_run?'preview':'saved',center_xz:body.center_xz||old?.center_xz};
+    return {applied:body.dry_run===false,check:{can_place:true,state:'check',issues:[{level:'check',label:'전원 확인 필요'}]},light,scene_state:{ceiling_lights:[light]}};
+  },getScene:()=>scene,onScene:r=>{scene=structuredClone(r.scene_state);if(r.applied)committed=structuredClone(scene);},arm:fn=>{arm=fn;},restore:()=>{restores++;scene=structuredClone(committed);},toast(){},disarm(){},onSelect(){}};
+  return {host,ctx,requests,get arm(){return arm;},get restores(){return restores;},get scene(){return scene;}};
+}
+test('controller previews before apply, invalidates edited input, restores cancellation and deletes saved lights',async()=>{
+  const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="floor1"]').handlers.click();x.arm([2,2]);await new Promise(r=>setTimeout(r,0));
+  assert.equal(x.requests.at(-1).body.dry_run,true);assert.equal(x.scene.ceiling_lights[0].light_id,'preview');
+  await x.host.querySelector('[data-light-apply]').handlers.click();assert.equal(x.scene.ceiling_lights[0].light_id,'saved');
+  const row=x.host.querySelector('[data-light-field="row_deg"]');row.value='20';row.handlers.change();assert.match(x.host.innerHTML,/data-light-apply disabled/);
+  await x.host.querySelector('[data-light-preview]').handlers.click();assert.equal(x.requests.at(-1).method,'PATCH');assert.equal(x.requests.at(-1).body.model,undefined);
+  x.host.querySelector('[data-light-cancel]').handlers.click();assert.equal(x.scene.ceiling_lights[0].light_id,'saved');
+  await x.host.querySelector('[data-light-delete]').handlers.click();assert.deepEqual(x.scene.ceiling_lights,[]);
+  handle.dispose();assert.ok(x.restores>=3);
+});
+test('saving ceiling information preserves the already loaded real mounting surfaces',async()=>{
+  const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="table1"]').handlers.click();assert.match(x.host.innerHTML,/실제 식탁/);
+  x.host.querySelector('[data-light-ceiling]').value='2700';x.host.querySelector('[data-light-ceiling-source]').value='measured';x.host.querySelector('[data-light-ceiling-confirmed]').checked=true;
+  await x.host.querySelector('[data-light-ceiling-save]').handlers.click();assert.match(x.host.innerHTML,/실제 식탁/);handle.dispose();
+});
+test('an in-flight apply keeps its generation when stale model, field and cancel handlers fire',async()=>{
+  const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="floor1"]').handlers.click();x.arm([2,2]);await new Promise(r=>setTimeout(r,0));
+  const modelClick=x.host.querySelector('[data-light-model="table1"]').handlers.click,input=x.host.querySelector('[data-light-field="row_deg"]'),cancel=x.host.querySelector('[data-light-cancel]').handlers.click;
+  const api=x.ctx.api;let finish;x.ctx.api=(path,opts)=>JSON.parse(opts?.body||'{}').dry_run===false?new Promise(r=>{finish=()=>api(path,opts).then(r);}):api(path,opts);
+  const applying=x.host.querySelector('[data-light-apply]').handlers.click();
+  modelClick();input.value='30';input.handlers.change();cancel();handle.select('some-other-light');
+  finish();await applying;assert.equal(x.scene.ceiling_lights[0]?.model,'floor1');assert.equal(x.scene.ceiling_lights[0]?.light_id,'saved');handle.dispose();
+});

@@ -131,3 +131,10 @@ def test_catalog_product_door_space_is_reserved_without_placement_metadata():
     result=s.place_light('p',{'model':'floor1','center_xz':[4.1,2]})
     assert result['check']['state']=='blocked'
     assert any('문' in i['label'] for i in result['check']['issues'])
+
+
+def test_real_mount_names_are_readable_and_keep_sku_for_support_type():
+    s=service();prepare(s)
+    s.p['scene_state']['placements']=[{'placement_id':'table','sku':'decor:table','center_xz':[3,2],'size_m':[1.8,.8,.9],'base_m':0,'yaw_rad':0}]
+    support=s.ceiling_info('p')['mounts']['supports'][0]
+    assert support['label']=='식탁' and support['sku']=='decor:table'
