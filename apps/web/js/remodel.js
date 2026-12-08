@@ -9,6 +9,7 @@ import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
 import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { mountHomeCombos } from "./homecombos.js";
+import { storedReferenceSelection } from "./referencegallery.js";
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
@@ -18,6 +19,7 @@ import { materialLabel } from "./surface.js";
 import { buildWorld } from "./walk.js";
 import { tourStops, findPath, lookYaw, nearestStop, nearFree } from "./stops.js";
 import { planView, placedSvg } from "./plan.js";
+import { diningHintSvg } from "./dininghint3d.js";
 import { renderPlanDiff } from "./plandiff.js";
 import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox } from "./pages.js";
@@ -910,7 +912,7 @@ export async function customer(pid) {
   const plannedForFlow = () => {
     const cats = APP_CATS.map(([c]) => c), mine = (homeInfo?.profile?.planned || []).filter((x) => cats.includes(x.category));
     const skus = mine.filter((x) => x.sku && ["built_in", "built_in_look"].includes(prodOf(x.sku)?.install_type)).map((x) => x.sku);
-    return { skus, cat: (mine.find((x) => !x.sku) || mine[0])?.category };
+    return { skus, cat: (mine.find((x) => !x.sku) || mine[0])?.category, people: homeInfo?.profile?.people || "unknown" };
   };
   // ---- 벽면 맞춤가구 편집기 (wallrun.js): 미리보기는 화면에만, 확정해야 저장 ----
   const BAY_PRESET = { fridge: "bay_fridge", dishwasher: "bay_dishwasher", oven_tall: "bay_oven", cooktop_base: "bay_cooktop", tvwall: "tvwall" };
@@ -933,6 +935,7 @@ export async function customer(pid) {
     runEd = openRunEditor(document.getElementById("runEd"), {
       pid, room, presets: cabPresets, finishes: cabInfo.finishes, kinds: Object.fromEntries(cabInfo.kinds.map((k) => [k.kind, k])),
       api, toast, nameOf, candidates: cabCandidates, category: (sku) => prodOf(sku)?.category,
+      homeProfile: () => homeInfo?.profile, editHome: () => openOnb(),
       planned: plannedForFlow, // 온보딩에서 고른 구매 예정 가전을 배치안 가전 목록에 미리 담는다
       builtIn: (sku) => ["built_in", "built_in_look"].includes(prodOf(sku)?.install_type), // 빌트인·빌트인 핏만 맞춤장에 넣는다
       placed: () => (realState || project.scene_state).placements,
@@ -1066,10 +1069,7 @@ export async function customer(pid) {
     referenceContext: () => {
       const active=runEd?.planningRequest?.();
       if (active) return active;
-      const stored=project.scene_state.kitchen_assembly?.spec;
-      return stored?.requested_skus ? {skus:[...stored.requested_skus],scope:stored.scope || "kitchen",zone_id:stored.zone_id,
-        wall_id:stored.start_wall || stored.walls?.[0]?.wall_id,wall_range_mm:stored.wall_range_mm,clear:stored.clear_objects || []}
-        : {skus:plannedForFlow().skus};
+      return storedReferenceSelection(project.scene_state.kitchen_assembly,{skus:plannedForFlow().skus});
     },
     benefitOf: (sku) => prodOf(sku)?.benefit ?? null, get benefitMeta() { return benefitMeta; },
     preview: (ss) => { if (!homeReal) homeReal = project.scene_state; selPl = null; selObj = null; multi = new Set(); project.scene_state = ss; draw(); renderInspector(); },
@@ -3002,7 +3002,7 @@ export async function customer(pid) {
   const openOnb = guard(async () => {
     const home = homeInfo || await api(`/api/projects/${pid}/home`);
     // 닫히면 다시 읽고(도면 맞추기 차례면 그 창이 뜬다), 아니면 둘러보기 안내
-    openOnboarding({ pid, home, catalog, onDone: () => { refresh(true); if (tourLater && !fitPending()) { const t = tourLater; tourLater = null; setTimeout(t, 400); } } });
+    openOnboarding({ pid, home, catalog, onDone: async () => { if(runEd){homeInfo=await api(`/api/projects/${pid}/home`);runEd.refreshPlanningContext?.();}else await refresh(true); if (tourLater && !fitPending()) { const t = tourLater; tourLater = null; setTimeout(t, 400); } } });
   });
   document.getElementById("homeBtn").onclick = openOnb;
   document.getElementById("pinBtn").onclick = () => {
@@ -3427,7 +3427,7 @@ export async function customer(pid) {
     syncOutlines();
     if (!project || !room) return; // 집을 다 받기 전에 3D를 누른 경우
     pv = planView(svg, room, { zones, placements: project.scene_state.placements, hidden: project.scene_state.hidden_objects, hiddenOpenings: project.scene_state.hidden_openings,
-      selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands() });
+      selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands() });
     drawDraft();
     svg.insertAdjacentHTML("beforeend", `<g id="stopDots"></g><defs><radialGradient id="camFade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#a50034" stop-opacity=".5"/><stop offset=".55" stop-color="#a50034" stop-opacity=".2"/><stop offset="1" stop-color="#a50034" stop-opacity="0"/></radialGradient></defs><polygon class="cam-mark" id="camMark" points="0,0 0,0 0,0" style="fill:url(#camFade);stroke:none"/><circle class="cam-dot" id="camDot" r="${pv.sw(5)}"/>`);
     drawStopDots();

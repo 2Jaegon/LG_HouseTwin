@@ -77,7 +77,7 @@ test('저장한 안에서 사진을 다시 비교해도 식사·형태·가구 �
   const refs=await import('../../apps/web/js/referencegallery.js');assert.equal(typeof refs.storedReferenceSelection,'function');
   const asm={spec:{requested_skus:['KEEP','KEEP'],scope:'kitchen',zone_id:'z',clear_objects:['old'],island_shape:'waterfall',dining_mode:'island',dining_seats:5,composition:{display_tall:'off',hood_style:'chimney'}}};
   assert.deepEqual(refs.storedReferenceSelection(asm),{skus:['KEEP','KEEP'],scope:'kitchen',zone_id:'z',clear:['old'],island_shapes:['waterfall'],dining_mode:'island',dining_seats:5,display_tall:'off',hood_style:'chimney'});
-  asm.plan_options={skus:['KEEP'],scope:'wall',wall_id:'w',wall_range_mm:[300,4000],island_shapes:['rectangle','waterfall'],dining_mode:'none'};
+  asm.plan_options={skus:['KEEP'],scope:'wall',wall_id:'w',wall_range_mm:[300,4000],clear:[],island_shapes:['rectangle','waterfall'],dining_mode:'none',dining_seats:5,display_tall:'off',hood_style:'chimney'};
   assert.deepEqual(refs.storedReferenceSelection(asm),asm.plan_options);
   assert.deepEqual(refs.storedReferenceSelection(null,{skus:[]}),{skus:[]});
 });
@@ -86,4 +86,26 @@ test('식사 자리 안내는 임시 예약과 좌석 가정을 구분하여 가
   const fs=flow.newFlow({skus:['KEEP']});flow.setScope(fs,'wall');flow.setWall(fs,'w');flow.setWallRange(fs,[0,6000]);
   fs.plans={scope:'wall',candidates:[{id:'dining',layout_ko:'배치안',apps:{fridges:[{sku:'KEEP'}]},spec:{},dining_reservation:{mode:'separate',seats:4,dimensions_mm:[1400,800],source:'planning_default',confirmed:false}}],partial:[],excluded:[],not_placed:[]};
   const html=flow.flowHtml(fs,helpers);assert.match(html,/별도 식사 자리/);assert.match(html,/4석/);assert.match(html,/임시 예약/);assert.match(html,/1,400 × 800 mm/);assert.doesNotMatch(html,/식탁 설치 완료/);
+});
+
+test('벽 구간·설비·가구 정보 변경은 추천을 다시 읽으며 실패·취소·재시도는 선택 모델을 바꾸지 않는다',async()=>{
+  const rec=await import('../../apps/web/js/kitchenrecommendations.js');
+  const fs=flow.newFlow({skus:['KEEP']});flow.setScope(fs,'wall');flow.setWall(fs,'w');flow.setWallRange(fs,[200,4000]);
+  const calls=[],profile={people:'unknown'};let failure=true;
+  const api=async(path,opts)=>{calls.push(JSON.parse(opts.body));if(failure)throw Error('<연결 실패>');return {planning_context:context(),recommendations:[{sku:'REC1',label:'선택하지 않은 모델'}]};};
+  await rec.loadRecommendations(fs,api,'p',{profile});assert.equal(fs.recommendationsLoading,false);assert.equal(fs.recommendationError,'<연결 실패>');
+  assert.match(rec.recommendationsHtml(fs),/&lt;연결 실패&gt;/);await rec.loadRecommendations(fs,api,'p',{profile});assert.equal(calls.length,1,'같은 조건의 자동 재시도 반복 금지');
+  failure=false;await rec.loadRecommendations(fs,api,'p',{profile,force:true});assert.equal(calls.length,2);assert.deepEqual(calls[1],{scope:'wall',wall_id:'w',wall_range_mm:[200,4000]});
+  flow.setWallRange(fs,[300,3800]);await rec.loadRecommendations(fs,api,'p',{profile});assert.equal(calls.length,3);
+  fs.site={hood_power:{state:'unknown'}};await rec.loadRecommendations(fs,api,'p',{profile});assert.equal(calls.length,4);
+  profile.people='3인';await rec.loadRecommendations(fs,api,'p',{profile});assert.equal(calls.length,5);assert.deepEqual(fs.skus,['KEEP']);
+  const revision=fs.recommendation_revision;await rec.loadRecommendations(fs,async()=>({planning_context:context(1,true),recommendations:[{sku:'OLD'}],revision:'late'}),'p',{profile,force:true,current:()=>false});
+  assert.equal(fs.recommendation_revision,revision);assert.notEqual(fs.recommendations[0]?.sku,'OLD');
+});
+
+test('가구원 정보는 수정하지 않은 임시 좌석만 갱신하고 사용자가 고른 좌석을 덮어쓰지 않는다',()=>{
+  const fs=flow.newFlow();assert.equal(flow.applyHouseholdContext(fs,{}),false);
+  assert.equal(flow.applyHouseholdContext(fs,context(3,true)),true);assert.equal(fs.dining_seats,3);assert.equal(fs.dining_seats_source,'profile');
+  assert.equal(flow.applyHouseholdContext(fs,context(3,true)),false);flow.setDining(fs,'island',5);
+  assert.equal(flow.applyHouseholdContext(fs,context(1,true)),false);assert.equal(fs.dining_seats,5);assert.equal(fs.island_seating,5);
 });

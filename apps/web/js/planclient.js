@@ -70,9 +70,9 @@ export async function requestPlans(api, pid, req, { product = () => null, timeou
   }
   const selected = selectedApps(req, product);
   // 구형 서버는 영역·선택 구간·동일 모델 수량 계약을 검증하지 못한다. 조건을 버린 초안을 만들지 않는다.
-  if (req.zone_id || req.wall_range_mm || req.reference_id || new Set(req.skus).size !== req.skus.length) {
+  if (req.zone_id || req.wall_range_mm || req.reference_id || ['island_shapes','dining_mode','dining_seats','display_tall','hood_style'].some(key=>req[key]!==undefined) || new Set(req.skus).size !== req.skus.length) {
     return complete({ candidates: [], partial: [], source: "review", tried: 0,
-      adjustments: [adjustmentDraft(req, ["선택한 영역·벽 구간·가전 수량을 검증할 계산 서버에 연결하지 못했어요"], "connection")] }, req);
+      adjustments: [adjustmentDraft(req, ["선택한 영역·벽 구간·가전 수량·가구와 식사 조건을 검증할 계산 서버에 연결하지 못했어요"], "connection")] }, req);
   }
   try {
     const raw = await timedPost(api, pid, "/candidates", { apps: req.skus.length ? selected.apps : null }, timeoutMs);

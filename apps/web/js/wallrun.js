@@ -4,7 +4,9 @@
 import { bayCardHtml } from "./baycard.js";
 import { esc } from "./core.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
-import { addSku, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, samePlanRequest, setIsland, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
+import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
+import { capturePanelState, restorePanelState } from "./panelstate.js";
+import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
 import { wireReferenceGallery } from "./referencegallery.js";
 import { siteAnswer } from "./kitchensite.js";
 import { requestPlans } from "./planclient.js";
@@ -154,6 +156,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     flow: start.wall_id || start.run || start.rows ? null : newFlow(ctx.planned?.()), flowKeep: null,
   };
   let first = start.rows ? TIERS.flatMap((t) => (start.rows[t] || []).map((m) => ({ t, m }))) : [];
+  const panelMemory={};
   const all = () => TIERS.flatMap((t) => st.rows[t].map((m, i) => ({ m, t, i })));
   const find = (u) => all().find((q) => q.m.uid === u);
   const modOf = (mid) => all().find((q) => q.m.id === mid || q.m._pid === mid);
@@ -561,7 +564,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const flowStatus = (fs, id, c, placements) => {
     const missing = Object.fromEntries([...(fs.plans?.not_placed || []), ...(c.unplaced || [])].map((u) => [u.sku, u.why]));
     const models = {};
-    const show = () => { if (st.flow === fs && fs.previewId === id) { fs.status = productStatus(fs.skus, placements, missing, models); render({ keepPlanScroll: true }); } };
+    const show = () => { if (st.flow === fs && fs.previewId === id) { fs.status = productStatus(fs.skus, placements, missing, models); render(); } };
     show();
     fs.skus.filter((sku) => placements.some((p) => p.sku === sku && !p.cab))
       .forEach((sku) => ctx.modelShown?.(sku).then((m) => { models[sku] = m; show(); }));
@@ -592,7 +595,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       const r = await ctx.api('/api/references');
       if (st.flow === fs) fs.references = Array.isArray(r.references) ? r.references : [];
     } catch(e) { if (st.flow === fs) fs.referenceError = e.message || '사진 목록을 읽지 못했어요'; }
-    finally { fs.referencesLoading = false; if (st.flow === fs) render({keepPlanScroll:true}); }
+    finally { fs.referencesLoading = false; if (st.flow === fs) render(); }
   };
   const siteSave = async fs => {
     if (!fs.siteDirty || fs.siteSaving) return;
@@ -684,8 +687,15 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (fs.scope === "wall" && fs.wall_id && !fs.wallRangeError) wallRangeLoad(fs);
     if (fs.scope === "kitchen" && fs.zone?.zone_id && !fs.contextError) contextLoad(fs);
     if (locationReady(fs) && !fs.referenceError) referenceLoad(fs);
+    if(locationReady(fs))loadRecommendations(fs,ctx.api,ctx.pid,{
+      profile:ctx.homeProfile?.(),current:()=>st.flow===fs&&!closed&&fs.recommendation_key===recommendationKey(fs,ctx.homeProfile?.()),
+      context:value=>{const preview=!!fs.previewId;if(applyHouseholdContext(fs,value)&&preview)ctx.restore();},
+      changed:()=>{if(st.flow===fs)render();},
+    });
+    mount.querySelector('[data-pf-recommendations-retry]')?.addEventListener('click',()=>{fs.recommendation_key=null;render();});
+    mount.querySelector('[data-pf-household-edit]')?.addEventListener('click',()=>ctx.editHome?.());
     wireReferenceGallery(mount,{
-      select:id=>{if(id===fs.reference_id || !id && !fs.reference_id)return;flowOff();setReference(fs,id);render({keepPlanScroll:true});},
+      select:id=>{if(id===fs.reference_id || !id && !fs.reference_id)return;flowOff();setReference(fs,id);render();},
       imageFailed:id=>{if(!fs.referenceImageFailures.includes(id))fs.referenceImageFailures.push(id);},
       retry:()=>{fs.referenceError=null;referenceLoad(fs);},
     });
@@ -708,6 +718,13 @@ export function openRunEditor(mount, ctx, start = {}) {
     }));
     mount.querySelectorAll("[data-pf-island]").forEach(i=>i.addEventListener("change",()=>{flowOff();const funcs=fs.island_functions.filter(x=>x!==i.dataset.pfIsland);if(i.checked)funcs.push(i.dataset.pfIsland);setIsland(fs,funcs,fs.island_seating);render();}));
     mount.querySelector("[data-pf-seating]")?.addEventListener("change",e=>{flowOff();setIsland(fs,fs.island_functions,e.target.value);render();});
+    mount.querySelectorAll('[data-pf-shape]').forEach(i=>i.addEventListener('change',()=>{flowOff();const shapes=planRequest(fs).island_shapes.filter(x=>x!==i.dataset.pfShape);if(i.checked)shapes.push(i.dataset.pfShape);setIslandShapes(fs,shapes);render();}));
+    mount.querySelector('[data-pf-shapes-auto]')?.addEventListener('click',()=>{flowOff();setIslandShapes(fs,null);render();});
+    mount.querySelectorAll('[data-pf-dining-mode]').forEach(b=>b.addEventListener('click',()=>{flowOff();setDining(fs,b.dataset.pfDiningMode,fs.dining_seats,false);render();}));
+    mount.querySelector('[data-pf-dining-seats]')?.addEventListener('input',()=>{fs.dining_seats_edited=true;fs.dining_seats_source='user';});
+    mount.querySelector('[data-pf-dining-seats]')?.addEventListener('change',e=>{flowOff();setDining(fs,fs.dining_mode,e.target.value);e.target.value=String(fs.dining_seats);render();});
+    mount.querySelector('[data-pf-display-tall]')?.addEventListener('change',e=>{flowOff();setFurniturePreferences(fs,{display_tall:e.target.checked?'prefer':'off'});render();});
+    mount.querySelector('[data-pf-hood-style]')?.addEventListener('change',e=>{flowOff();setFurniturePreferences(fs,{hood_style:e.target.value});render();});
     const ka = mount.querySelector(".ka");
     if (ka && fs.ka) {
       wireEditor(ka, fs.ka, ctx.room, { changed: markArea });
@@ -739,7 +756,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       el.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); flowPreview(el.dataset.pfCard); } });
     });
     mount.querySelectorAll("[data-pf-apply]").forEach((b) => b.addEventListener("click", () => flowApply(b.dataset.pfApply)));
-    mount.querySelector("[data-pf-off]")?.addEventListener("click", () => { flowOff(); render({ keepPlanScroll: true }); });
+    mount.querySelector("[data-pf-off]")?.addEventListener("click", () => { flowOff(); render(); });
     mount.querySelector("[data-pf-manual]")?.addEventListener("click", () => { flowOff(); st.flowKeep = fs; st.flow = null; ctx.markWall?.(null); render(); });
   };
   const leaveHtml = () => (st.leaving ? `<div class="re-leave" role="alertdialog" aria-label="저장하지 않은 변경"><span>저장하지 않은 변경이 있어요</span>
@@ -902,15 +919,9 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
 
   const FOLD_IC = (open) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${open ? "m9 6 6 6-6 6" : "m15 6-6 6 6 6"}"/></svg>`;
-  const render = ({ keepPlanScroll = false } = {}) => {
+  const render = () => {
     if (closed) return;
-    // 미리보기/모델 상태 갱신은 보고 있던 카드와 펼친 상세를 그대로 둔다.
-    const scroller = keepPlanScroll ? mount.querySelector(".pfl") : null;
-    const scrollTop = scroller?.scrollTop, viewport = scroller?.getBoundingClientRect();
-    const cards = scroller ? [...scroller.querySelectorAll("[data-pf-card]")].map(card => ({
-      id: card.dataset.pfCard, rect: card.getBoundingClientRect(), open: [...card.querySelectorAll("details")].map(d => d.open),
-    })) : [];
-    const anchor = cards.find(c => c.rect.bottom > viewport.top && c.rect.top < viewport.bottom);
+    const panelState=capturePanelState(mount,panelMemory);
     markArea();
     const rep = st.rep;
     mount.hidden = false;
@@ -946,7 +957,7 @@ export function openRunEditor(mount, ctx, start = {}) {
           <div class="re-el">${rep ? elevationSvg(rep, st, st.cabs, ctx.finishes, H(), ceil) : `<p class="re-wait">불러오는 중…</p>`}
             ${empty && !st.adding && !rep.fridges?.length ? `<div class="re-empty"><p>넣을 장을 하나씩 골라요</p><button class="primary" id="reAddBig">+ 가구 추가</button></div>` : ""}</div>
         </div>
-        <div class="re-side">
+        <div class="re-side" data-panel-scroll="manual-properties">
           ${propsHtml()}${fridgeHtml()}
           ${st.adding ? palette() : ""}
           ${rep ? issueHtml(rep.issues, rep.notes || []) + sourceText(rep) + `<details class="re-checks"><summary>설치 조건 자세히 확인</summary>${resultHtml(rep)}</details>` : ""}
@@ -954,17 +965,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       </div>`}`;
     if (st.busy) mount.querySelectorAll("input, select, button").forEach((el) => { el.disabled = true; });
     wire();
-    const nextScroller = scroller && mount.querySelector(".pfl");
-    if (nextScroller) {
-      const nextCards = [...nextScroller.querySelectorAll("[data-pf-card]")];
-      for (const card of nextCards) {
-        const before = cards.find(c => c.id === card.dataset.pfCard);
-        if (before) [...card.querySelectorAll("details")].forEach((d,i) => { if (before.open[i] !== undefined) d.open = before.open[i]; });
-      }
-      nextScroller.scrollTop = scrollTop;
-      const sameCard = anchor && nextCards.find(c => c.dataset.pfCard === anchor.id);
-      if (sameCard) nextScroller.scrollTop += (sameCard.getBoundingClientRect().top - nextScroller.getBoundingClientRect().top) - (anchor.rect.top - viewport.top);
-    }
+    restorePanelState(mount,panelState);
   };
   const H = () => 2400;
 
@@ -1246,6 +1247,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     },
     picking: () => st.picking,
     planningRequest: () => st.flow ? planRequest(st.flow) : null,
+    refreshPlanningContext:()=>{if(st.flow){flowOff();invalidateFlow(st.flow);st.flow.recommendation_key=null;render();}},
     has: (pid) => !!modOf(pid) || !!fridgeOf(pid),
     cancel: () => close(),
     redraw: () => { if (st.rep) { st.doors = ctx.doors(st.rep.scene_state) || []; render(); } },

@@ -50,8 +50,24 @@ export function referenceResultHtml(report, {title='사진 스타일 반영 결�
 
 export function referenceSelection(context) {
   const value = context || {}, out = {};
-  for (const key of ['skus','scope','wall_id','wall_range_mm','zone_id','clear']) {
+  for (const key of ['skus','scope','wall_id','wall_range_mm','zone_id','clear','island_functions','island_seating','island_shapes','dining_mode','dining_seats','display_tall','hood_style']) {
     if (value[key] !== undefined && value[key] !== null) out[key] = Array.isArray(value[key]) ? [...value[key]] : value[key];
   }
   return out;
+}
+
+/** 저장한 설계와 다음 사진 비교에 동일한 선택 조건을 쓴다. 실제 후보 형태는 단일 값이다. */
+export function storedReferenceSelection(assembly,fallback={}) {
+  if(!assembly)return referenceSelection(fallback);
+  const spec=assembly.spec || {},fromSpec=referenceSelection({
+    skus:spec.requested_skus,scope:spec.scope,zone_id:spec.zone_id || assembly.zone_id,
+    wall_id:spec.start_wall || spec.walls?.[0]?.wall_id,wall_range_mm:spec.wall_range_mm,clear:spec.clear_objects,
+    island_shapes:spec.island_shape?[spec.island_shape]:undefined,island_seating:spec.island_seating,
+    dining_mode:spec.dining_mode,dining_seats:spec.dining_seats,
+    display_tall:spec.composition?.display_tall,hood_style:spec.composition?.hood_style,
+  });
+  const result={...referenceSelection(fallback),...fromSpec,...referenceSelection(assembly.plan_options)};
+  if(result.scope==='wall')delete result.zone_id;
+  else if(result.scope==='kitchen'){delete result.wall_id;delete result.wall_range_mm;}
+  return result;
 }

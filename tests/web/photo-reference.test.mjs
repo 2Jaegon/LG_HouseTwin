@@ -22,7 +22,7 @@ test('사진 스타일 선택은 SKU 대수·선택 영역·치울 가구를 보
   const old=flow.planRequest(fs);fs.plans={candidates:[]};fs.previewId='old';
   assert.equal(typeof flow.setReference,'function');
   assert.equal(flow.setReference(fs,IDS[0]),true);
-  assert.deepEqual(flow.planRequest(fs),{scope:'kitchen',zone_id:'two',skus:['F','F','D'],island_functions:['storage','sink','cooktop','mixed'],island_seating:0,clear:['o1'],reference_id:IDS[0]});
+  assert.deepEqual(flow.planRequest(fs),{scope:'kitchen',zone_id:'two',skus:['F','F','D'],island_functions:['storage','sink','cooktop','mixed'],island_seating:0,island_shapes:['rectangle','waterfall','l_return','peninsula'],dining_mode:'separate',dining_seats:2,display_tall:'prefer',hood_style:'hidden',clear:['o1'],reference_id:IDS[0]});
   assert.equal(flow.samePlanRequest(fs,old),false);assert.equal(fs.plans,null);assert.equal(fs.previewId,null);
   flow.setReference(fs,null);assert.equal('reference_id' in flow.planRequest(fs),false);
   assert.deepEqual(fs.skus,['F','F','D']);assert.equal(fs.zone.zone_id,'two');assert.deepEqual(fs.clear,['o1']);
@@ -40,7 +40,7 @@ test('영역 선택 후 사진 네 개를 고르고 실제 후보 spec을 미리
   await h.mount.fire(`[data-pf-apply="${IDS[0]}"]`);await pause();
   const preview=h.calls.find(c=>c.path.endsWith('/candidates/preview')).body;
   const applied=h.calls.find(c=>c.path.endsWith('/candidates/apply')).body;
-  assert.deepEqual(applied,preview);assert.equal(applied.spec.reference_revision,'ref-revision');
+  assert.deepEqual(applied,preview);assert.equal(applied.spec.reference_revision,'ref-revision');assert.equal(applied.spec.island_shape,'waterfall');assert.deepEqual(applied.spec.island_size_mm,[2800,1000]);assert.equal(applied.spec.dining_hint_id,'server-reserved');assert.equal(applied.spec.dining_mode,'separate');assert.equal(applied.spec.dining_seats,2);
   assert.deepEqual(applied.spec.requested_skus,['F','F','D']);assert.equal(applied.spec.zone_id,'two');assert.deepEqual(applied.spec.clear_objects,['o1']);assert.equal(h.saved.length,1);
 });
 
@@ -130,7 +130,7 @@ async function planner(){
   globalThis.document={getElementById:()=>null,dispatchEvent(){}};globalThis.window={};
   const {openRunEditor}=await import('../../apps/web/js/wallrun.js');
   const h={mount:new Mount(),calls:[],saved:[],previews:[],restores:[],holdPlans:null,holdPreview:null};
-  h.result=req=>({scope:'kitchen',walls_allowed:['w1','w2'],walls_auto:['w1','w2'],items:[{id:'o1',label:'수납장'}],not_placed:[],partial:[],excluded:[],candidates:req.skus.length?[{id:req.reference_id||'default',layout:'straight',layout_ko:'일자형',walls:[],apps:{fridges:[{sku:'F'},{sku:'F'}],dishwasher:{sku:'D'}},unplaced:[],replaces:[],notes:[],checks:[],spec:{layout:'straight',walls:[],scope:'kitchen',zone_id:req.zone_id,requested_skus:req.skus,clear_objects:req.clear||[],reference_id:req.reference_id,reference_revision:'ref-revision',conditions_revision:'latest'},reference:REFS.find(r=>r.id===req.reference_id),reference_result:req.reference_id?{applied:['화이트 도어 반영'],changed:['싱크 위 닫힌 수납 유지'],excluded:['유리장 설치 자리 부족'],unknown:['조명 위치 현장 확인']}:undefined,furniture:[{label:'닫힌 상부장',count:2}]}]:[]});
+  h.result=req=>({scope:'kitchen',walls_allowed:['w1','w2'],walls_auto:['w1','w2'],items:[{id:'o1',label:'수납장'}],not_placed:[],partial:[],excluded:[],candidates:req.skus.length?[{id:req.reference_id||'default',layout:'straight',layout_ko:'일자형',walls:[],apps:{fridges:[{sku:'F'},{sku:'F'}],dishwasher:{sku:'D'}},unplaced:[],replaces:[],notes:[],checks:[],spec:{layout:'straight',walls:[],scope:'kitchen',zone_id:req.zone_id,requested_skus:req.skus,clear_objects:req.clear||[],reference_id:req.reference_id,reference_revision:'ref-revision',conditions_revision:'latest',island_shape:'waterfall',island_variant:'compact',island_size_mm:[2800,1000],dining_hint_id:'server-reserved',dining_mode:req.dining_mode,dining_seats:req.dining_seats,planning_options:{island_shapes:req.island_shapes}},reference:REFS.find(r=>r.id===req.reference_id),reference_result:req.reference_id?{applied:['화이트 도어 반영'],changed:['싱크 위 닫힌 수납 유지'],excluded:['유리장 설치 자리 부족'],unknown:['조명 위치 현장 확인']}:undefined,furniture:[{label:'닫힌 상부장',count:2}]}]:[]});
   const ctx={pid:'p',room:ROOM,presets:{presets:[],sources:{}},kinds:{},finishes:{panel:[]},placed:()=>[],runs:()=>[],doors:()=>[],planned:()=>({skus:['F','F','D']}),category:()=> 'refrigerator',planProducts:()=>[{sku:'F',name:'냉장고'}],nameOf:s=>s,wallPick(){},markKitchenArea(){},restore:()=>h.restores.push(true),preview:ss=>h.previews.push(ss),toast(){},saved:r=>h.saved.push(r),confirmed(){},api:async(path,opts)=>{
     const body=opts?.body&&JSON.parse(opts.body);h.calls.push({path,body});
     if(path==='/api/references')return{references:REFS};if(path.endsWith('/zones'))return ZONES;if(path.endsWith('/context'))return{site_checks:{}};

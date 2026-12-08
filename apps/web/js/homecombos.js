@@ -3,6 +3,7 @@
 // 가격은 카탈로그에 있는 값만 더한다. 없으면 금액을 지어내지 않고 '가격 정보 없음'. 할인은 서버가 준 할인 시트 값만 (benefit.js).
 import { cartHtml, cartOf, payPref } from "./benefit.js";
 import { referenceGalleryHtml, referenceResultHtml, referenceSelection, wireReferenceGallery } from "./referencegallery.js";
+import { capturePanelState, restorePanelState } from "./panelstate.js";
 // core.js는 문서(document)를 바로 읽어 node 테스트에서 못 불러온다: 같은 규칙의 esc를 여기 둔다
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -56,16 +57,17 @@ export function refsHtml(st) {
 
 /** 주방 탭에 붙인다. referenceContext()는 현재 고른 가전·영역·유지 조건을 제공한다. */
 export function mountHomeCombos(box, ctx, st) {
+  const panelMemory={};
   const currentContext = () => ctx.referenceContext?.() || {};
   const fingerprint = () => JSON.stringify(currentContext());
   const advance = () => st.choiceSeq = (st.choiceSeq || 0) + 1;
   const restore = () => { if (st.previewId || st.refPreview) ctx.restore(); st.previewId=null; st.refPreview=null; };
   const draw = () => {
-    const scrollTop = box.scrollTop, old=box.querySelector(".hc");
+    const panelState=capturePanelState(box,panelMemory),old=box.querySelector(".hc");
     const html=combosHtml(st,ctx);
     if(old)old.outerHTML=html;else box.insertAdjacentHTML("afterbegin",html);
     wire();
-    if(Number.isFinite(scrollTop))box.scrollTop=scrollTop;
+    restorePanelState(box,panelState);
   };
   const loadReferences = async(force=false) => {
     if(st.referencesLoading || !force && Array.isArray(st.refs))return;

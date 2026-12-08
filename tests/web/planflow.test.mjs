@@ -75,7 +75,7 @@ test("여러 가전을 고르고, 범위·벽을 바꿔도 목록은 남고 배�
   fs.plans = { candidates: [], partial: [] };
   chooseWall(fs, "w2");
   assert.equal(fs.plans, null);
-  assert.deepEqual(planRequest(fs), { scope: "wall", wall_id: "w2", wall_range_mm: [0,4000], skus: ["F1", "D1", "C1"] }); // 세 SKU 다 엔진으로
+  assert.deepEqual(planRequest(fs), { scope: "wall", wall_id: "w2", wall_range_mm: [0,4000], skus: ["F1", "D1", "C1"],display_tall:'prefer',hood_style:'hidden' }); // 세 SKU 다 엔진으로
   dropSku(fs, "D1");
   assert.deepEqual(fs.skus, ["F1", "C1"]);
   const html = flowHtml(fs, h);

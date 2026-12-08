@@ -31,13 +31,18 @@ export function utilityQuestion(space, cats, needs, spaceCats) {
   return water ? "기존 전원·급배수 연결점을 그대로 사용할 예정인가요?" : "기존 콘센트를 그대로 사용할 예정인가요?";
 }
 const STEPS = ["people", "owned", "planned", "remodel", "spaces", "works"];
+export function homeAreaPatch(value,touched) {
+  if(!touched)return {};
+  if(String(value??'').trim()==='')return {area_m2:null};
+  const area=Number(value);return Number.isFinite(area)&&area>0?{area_m2:area}:null;
+}
 
 /** 새 집을 만든 뒤(또는 '우리 집 정보'를 눌렀을 때) 묻는다. 좌표·배관 길이·회로는 묻지 않는다. 안 고르면 '아직 모름'.
  *  집이 아직 없을 때(3D로 만드는 동안)는 save(답)·later()를 넘기면 서버 대신 그쪽으로 넘긴다 (makeflow.js). */
 export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
   const prof = home.profile;
   const st = {
-    people: prof.people, remodel: prof.remodel,
+    people: prof.people, remodel: prof.remodel,area_m2:prof.area_m2??'',area_touched:false,
     owned: home.owned.map((o) => ({ category: o.category, sku: o.sku || null })),
     planned: plannedFor(prof.planned, home.pending, currentUser()?.prefs), // 가입 때 고른 관심 가전은 미리 골라 둔다
     spaces: JSON.parse(JSON.stringify(prof.spaces)),
@@ -64,7 +69,7 @@ export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
   const utilQ = (s) => utilityQuestion(s, chosen(), home.utility_needs || {}, home.space_cats || {});
   const body = () => {
     const k = STEPS[step];
-    if (k === "people") return `<h2>몇 인 가구인가요?</h2><div class="onb-chips big">${["1인", "2인", "3인", "4인 이상"].map((v) => chip(st.people === v, `data-people="${v}"`, v)).join("")}</div>`;
+    if (k === "people") return `<h2>몇 인 가구인가요?</h2><div class="onb-chips big">${["1인", "2인", "3인", "4인 이상"].map((v) => chip(st.people === v, `data-people="${v}"`, v)).join("")}</div><label class="onb-model"><span>집 전용면적 ㎡ (선택)</span><input type="number" min="0.1" step="0.1" data-home-area value="${esc(st.area_m2)}" placeholder="확인한 경우만 입력"></label><p class="sub">모르면 비워 두세요. 미입력 시 도면·스캔 바닥에서 추정하며 실제 전용면적 확인이 필요해요. 4인 이상은 정확히 4명으로 보지 않아요.</p>`;
     if (k === "owned") return `<h2>지금 쓰고 있는 가전을 골라 주세요</h2><p class="sub">종류만 골라도 돼요. 어디에 있는지는 편집기에서 표시해요.</p>${pickHtml("owned")}`;
     if (k === "planned") return `<h2>새로 살 계획인 가전이 있나요?</h2><p class="sub">고른 가전은 맞춤가구 배치안을 만들 때 미리 골라 둬요.</p>${pickHtml("planned")}`;
     if (k === "remodel") return `<h2>리모델링·인테리어 계획이 있나요?</h2><div class="onb-chips big">${[["none", "안 해요"], ["partial", "일부 공간만"], ["full", "집 전체"], ["unknown", "아직 모르겠어요"]]
@@ -92,6 +97,7 @@ export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
       st[key] = i >= 0 ? st[key].filter((_, j) => j !== i) : [...st[key], { category: c, sku: null }];
     };
     box.querySelectorAll("[data-people]").forEach((b) => (b.onclick = () => { st.people = st.people === b.dataset.people ? "unknown" : b.dataset.people; render(); }));
+    box.querySelector('[data-home-area]')?.addEventListener('input',e=>{st.area_m2=e.target.value;st.area_touched=true;});
     box.querySelectorAll("[data-remodel]").forEach((b) => (b.onclick = () => { st.remodel = st.remodel === b.dataset.remodel ? "unknown" : b.dataset.remodel; render(); }));
     box.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { toggleCat(STEPS[step], b.dataset.cat); render(); }));
     box.querySelectorAll("[data-model]").forEach((s) => (s.onchange = () => { st[STEPS[step]][+s.dataset.model].sku = s.value || null; }));
@@ -104,9 +110,11 @@ export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
       close(); onDone?.(false);
     });
     box.querySelector("#onbNext").onclick = guard(async () => {
+      const area=homeAreaPatch(st.area_m2,st.area_touched);
+      if(!area){toast('집 전용면적을 0보다 큰 ㎡ 숫자로 입력하거나 비워 주세요',true);return;}
       if (step < STEPS.length - 1) { step++; render(); return; }
       const spaces = Object.fromEntries(Object.entries(st.spaces).map(([s, r]) => [s, s === "kitchen" ? r : { on: r.on, utility: r.utility }]));
-      const answers = { people: st.people, remodel: st.remodel, owned: st.owned, planned: st.planned, spaces };
+      const answers = { people: st.people, remodel: st.remodel, owned: st.owned, planned: st.planned, spaces,...area };
       if (save) await save(answers); else await put(`/api/projects/${pid}/home/profile`, answers);
       close();
       if (!save) toast("우리 집 정보를 저장했어요. 기존 가전과 설비 위치는 '설비·기존 가전'에서 표시할 수 있어요");
