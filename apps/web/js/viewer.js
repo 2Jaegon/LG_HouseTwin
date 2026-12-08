@@ -252,6 +252,31 @@ export function makeViewer(el, handlers = {}) {
   let objectColors = {};         // 스캔 가구 id → 고른 색
   let objectPartColors = {};     // 스캔 가구 id → {부위: 색}
   let model = null, framed = false, keepCam = false, alive = true, walls = [], center = new THREE.Vector3();
+  let sceneVisibility = { objects: new Set(), walls: new Set(), openings: new Set() }, sceneVisibilityKey = "";
+  const hiddenVisibility = new WeakMap();
+  const isSceneNodeHidden = (node) => {
+    const kind = node.userData?.kind ?? node.parent?.userData?.kind;
+    if (node.userData?.objectId && sceneVisibility.objects.has(node.userData.objectId)) return true;
+    return kind === "object" ? sceneVisibility.objects.has(node.name)
+      : kind === "wall" ? sceneVisibility.walls.has(node.name)
+      : ["door", "window", "opening"].includes(kind) && sceneVisibility.openings.has(node.name);
+  };
+  const syncRoomVisibility = (root = model) => {
+    if (!root) return false;
+    let changed = false;
+    const attached = new Set();
+    root.traverse((node) => { if (isSceneNodeHidden(node) && node.userData?.baseboard) attached.add(node.userData.baseboard); });
+    root.traverse((node) => {
+      if (isSceneNodeHidden(node) || attached.has(node)) {
+        if (!hiddenVisibility.has(node)) hiddenVisibility.set(node, node.visible);
+        if (node.visible) { node.visible = false; changed = true; }
+      } else if (hiddenVisibility.has(node)) {
+        const visible = hiddenVisibility.get(node); hiddenVisibility.delete(node);
+        if (node.visible !== visible) { node.visible = visible; changed = true; }
+      }
+    });
+    return changed;
+  };
   const tmp = new THREE.Vector3(), toCam = new THREE.Vector3();
 
   // 화면에서 그리는 층: 바닥 오버레이 → 놓은 제품 → 미리 보기
@@ -636,6 +661,14 @@ export function makeViewer(el, handlers = {}) {
   const QUIET_MS = 500, QUIET_EVERY_MS = 150; // 걷다가 가만히 서 있으면 가끔만 다시 그린다 → 다시 걸을 때 첫 장이 안 밀린다
   let fullMs = 0, lastBusy = 0, liteFrames = 0, forceLite = false;
   let warmNeeded = false, warmSig = "", warmCount = 0, drawnAt = 0, skipped = 0, fullRun = 0;
+  let occlusionDirty = false, occlusionFrames = 0;
+  const invalidateOcclusion = () => {
+    occlusionDirty = true;
+    renderer.shadowMap.needsUpdate = true;
+    roomEnvDirty = true;
+    warmNeeded = true;
+    wakeAt = Math.max(wakeAt, performance.now() + 200);
+  };
   // 처음 화면에 들어오는 물건은 그리는 준비(셰이더·그림 올리기)에 한참 걸려 걷다가 멈칫한다.
   // 걷기 시작할 때 안 보이는 것까지 한 번 그려 두면 돌아볼 때 멈칫하지 않는다.
   const warmUp = () => {
@@ -675,6 +708,12 @@ export function makeViewer(el, handlers = {}) {
     myGloss.forEach((m) => { if (!m.envMap) m.needsUpdate = true; m.envMap = roomEnv.texture; });
   };
   const renderFrame = (now, dtMs) => {
+    if (occlusionDirty) {
+      occlusionDirty = false; occlusionFrames += 1; drawnAt = now; fullRun = 0;
+      renderer.shadowMap.needsUpdate = true;
+      composer.render();
+      return;
+    }
     if (roomEnvDirty && now - lastBusy > ROOM_ENV_REST_MS && now - roomEnvAt > ROOM_ENV_EVERY_MS) bakeRoomEnv(now);
     if (fullRun >= 2) fullMs = fullMs ? fullMs * 0.8 + dtMs * 0.2 : dtMs; // 곱게 그린 장이 이어질 때 다음 장까지 걸린 시간
     const moves = !!held || !!dragging || doorsBusy || (walkers.length > 0 && !walkersPaused);
@@ -741,7 +780,7 @@ export function makeViewer(el, handlers = {}) {
     spotKey = key;
     cutWalls(model, spots);
     if (shell) { model.remove(shell); shell.traverse((o) => o.geometry?.dispose()); }
-    shell = shadowShell(model, spots.filter((s) => !s.door));
+    shell = shadowShell({ traverse: (visit) => model.traverse((node) => { if (!isSceneNodeHidden(node)) visit(node); }) }, spots.filter((s) => !s.door));
     shell.visible = !!realSun;
     model.add(shell);
     refreshCeilings();
@@ -1598,10 +1637,13 @@ export function makeViewer(el, handlers = {}) {
   };
 
   const loader = new GLTFLoader();
+  let sceneLoadGeneration = 0;
   let finishSet = {};
   const api = {
     load(url) {
+      const generation = ++sceneLoadGeneration;
       loader.load(url + (url.includes("?") ? "&" : "?") + "v=" + Date.now(), (g) => {
+        if (!alive || generation !== sceneLoadGeneration) { clear(g.scene); return; }
         if (model) scene.remove(model);
         if (held?.kind === "object") { held = null; if (grid) grid.visible = false; } // 들고 있던 가구는 새 방으로 바뀜
         model = g.scene;
@@ -1623,17 +1665,36 @@ export function makeViewer(el, handlers = {}) {
         walls.push(...dressRoom(model, finishSet, () => alive && model === mine, (made) => {
           walls = walls.filter((w) => !w.userData.gone);
           walls.push(...made);
-          roomEnvDirty = true; warmNeeded = true;
+          syncRoomVisibility(mine); invalidateOcclusion();
           if (flagLast[0]) { flagged = null; api.flagWall(...flagLast); } // 벽을 다시 입혔으면 강조도 다시
         }));
-        furnish(model, () => alive && model === mine, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id]);
+        furnish(model, () => {
+          if (!alive || model !== mine) return false;
+          // furnish는 이 확인 직후 동기적으로 메시를 붙인다. 같은 작업의 마이크로태스크에서 다음 그림 전에 숨김 상태를 적용한다.
+          queueMicrotask(() => { if (alive && model === mine) { syncRoomVisibility(mine); invalidateOcclusion(); } });
+          return true;
+        }, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id]);
+        syncRoomVisibility(model);
         scene.add(model);
         new THREE.Box3().setFromObject(model).getCenter(center);
         if (!framed) { frame(keepCam); framed = true; }
         applySun();
+        invalidateOcclusion();
         if (flagLast[0]) { flagged = null; api.flagWall(...flagLast); }
         announceScene(url, true, () => assetsLoading); // 만드는 중 화면이 3D가 다 그려지길 기다린다
-      }, undefined, () => { announceScene(url, false); toast("3D 파일을 불러오지 못했습니다", true); });
+      }, undefined, () => { if (!alive || generation !== sceneLoadGeneration) return; announceScene(url, false); toast("3D 파일을 불러오지 못했습니다", true); });
+    },
+    /** 서버 GLB를 기다리지 않고 치운 스캔 가구·벽을 숨긴다. 새 GLB와 늦게 온 가구에도 같은 상태를 적용한다. */
+    setSceneVisibility(state = {}) {
+      const next = { objects: new Set(state.hidden_objects || []), walls: new Set(state.hidden_walls || []), openings: new Set(state.hidden_openings || []) };
+      const key = JSON.stringify(Object.values(next).map((ids) => [...ids].sort()));
+      if (key === sceneVisibilityKey) return false;
+      const wallsChanged = JSON.stringify([...next.walls].sort()) !== JSON.stringify([...sceneVisibility.walls].sort());
+      sceneVisibility = next; sceneVisibilityKey = key;
+      const changed = syncRoomVisibility();
+      if (wallsChanged && model) openWalls(last.list, true);
+      if (changed || wallsChanged) invalidateOcclusion();
+      return changed;
     },
     /** 놓은 제품을 다시 그린다. 끌고 있는 중이면 건너뛴다. */
     setPlacements(list, selectedId) {
@@ -1661,8 +1722,10 @@ export function makeViewer(el, handlers = {}) {
       }
       const stay = new Set(next);
       const gone = products.children.filter((c) => !stay.has(c));
+      const changed = gone.length || next.some((g) => g.parent !== products);
       if (gone.length) { const tmpG = new THREE.Group(); gone.forEach((c) => tmpG.add(c)); clear(tmpG); }
       next.forEach((g) => { if (g.parent !== products) products.add(g); });
+      if (changed) invalidateOcclusion();
     },
     /** 빌트인 설계안(kitchen_assembly)의 연속 상판·걸레받이를 그린다. 장마다 따로 있던 상판·걸레받이는 cabinet.js가 숨긴다.
      *  마감 색은 그 구간 첫 장의 상판·몸통 마감을 따른다. asm이 없으면 지운다. */
@@ -1701,7 +1764,7 @@ export function makeViewer(el, handlers = {}) {
         asmG.add(g);
       }
       asmG.add(buildReferenceInterior(asm?.reference_design));
-      roomEnvDirty = true;
+      invalidateOcclusion();
     },
     /** 고른 제품이 차지하는 공간(본체 + 문 여는 공간 + 이격)을 바닥에 점선으로. null이면 지운다. pts: 평면 좌표 [[x, y], …] */
     setNeed(pts, baseY = 0) {
@@ -2478,7 +2541,7 @@ export function makeViewer(el, handlers = {}) {
     /** 배치 하나의 화면 외곽 (검사 치수 칸이 견준다). 아직 안 그렸으면 null */
     drawnBox(id) { return api.drawnBoxes().find((b) => b.placement_id === id) || null; },
     /** 그리기 상태 (점검용): 곱게 그린 한 장에 걸리는 시간(ms), 가볍게 그린 장 수 */
-    renderInfo() { return { fullMs: Math.round(fullMs), liteFrames, warmCount, skipped }; },
+    renderInfo() { return { fullMs: Math.round(fullMs), liteFrames, warmCount, skipped, occlusionDirty, occlusionFrames }; },
     /** 느린 PC에서 움직일 때 쓰는 가벼운 그리기를 계속 켜 둔다 (점검용) */
     setLite(on) { forceLite = !!on; },
     walkInfo() {

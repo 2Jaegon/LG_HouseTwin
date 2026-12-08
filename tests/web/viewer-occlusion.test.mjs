@@ -67,3 +67,15 @@ test('removing a wall rebuilds its shadow shell and hides its attached baseboard
   const env=visibilityEnv(),wall=new THREE.Mesh(),baseboard=new THREE.Mesh();wall.name='w';wall.userData={kind:'wall',baseboard};env.model.add(wall,baseboard);let rebuilt=0;env.openWalls=()=>rebuilt++;
   method('setSceneVisibility',env)({hidden_walls:['w']});assert.equal(wall.visible,false);assert.equal(baseboard.visible,false);assert.equal(rebuilt,1);
 });
+test('rebuilt shadow shell excludes explicitly removed walls while retaining other walls',()=>{
+  const env=visibilityEnv();for(const name of ['removed','kept']){const wall=new THREE.Mesh();wall.name=name;wall.userData.kind='wall';env.model.add(wall);}
+  env.sceneVisibility.walls.add('removed');let cast=[];Object.assign(env,{glazedSpots:()=>[],spotKey:'',cutWalls(){},shell:null,realSun:null,refreshCeilings(){},shadowShell:root=>{root.traverse(o=>{if(o.userData.kind==='wall')cast.push(o.name);});return new THREE.Group();}});
+  constant('openWalls',env)([],true);assert.deepEqual(cast,['kept']);
+});
+test('a late furnish job applies current hidden IDs before the next animation frame',async()=>{
+  const {env,jobs}=loadEnv();env.sceneVisibility={objects:new Set(['scan']),walls:new Set(),openings:new Set()};env.hiddenVisibility=new WeakMap();
+  env.isSceneNodeHidden=constant('isSceneNodeHidden',env);env.syncRoomVisibility=constant('syncRoomVisibility',env);
+  let current;env.furnish=(root,isCurrent)=>{current=isCurrent;};env.api.load('room.glb');const root=new THREE.Group();jobs[0].done({scene:root});
+  assert.equal(current(),true);const fitted=new THREE.Group();fitted.userData.objectId='scan';root.add(fitted);
+  await Promise.resolve();assert.equal(fitted.visible,false);
+});
