@@ -52,11 +52,11 @@ function report(body){
 function setup({selected=['F'],start={},previewPending=false,autoPending=false,applyPending=false,refitPending=false,runsPending=false,sitePending=false,legacy=false,assembly=false}={}){
   globalThis.document={getElementById:()=>null,dispatchEvent(){}};globalThis.window={};
   const mount=new Mount(),requests=[],previews=[],toasts=[],picked=[],change=deferred(),ready={},saved=[];
-  let selectedNow=[...selected],changes=0,runs=[];
+  let selectedNow=[...selected],changes=0,runs=[],currentScene={placements:[],tag:'committed'};
   if(start.run)runs=[start.run];
   const ctx={pid:'p',room,presets,kinds,finishes:{panel:[],top:[],handle:[],glass:[]},placed:()=>[],runs:()=>runs,doors:()=>[],
-    planned:()=>({skus:['OLD'],people:'3인'}),category,nameOf:s=>s,wallPick(){},markKitchenArea(){},restore(){},toast:(...x)=>toasts.push(x),
-    picked:skus=>picked.push([...skus]),preview:ss=>previews.push(ss),candidates:()=>[{sku:'UNSELECTED',name:'내부 카탈로그 모델',rule:true}],
+    planned:()=>({skus:['OLD'],people:'3인'}),category,nameOf:s=>s,wallPick(){},markKitchenArea(){},restore(){currentScene={placements:[],tag:'committed'};},toast:(...x)=>toasts.push(x),
+    currentScene:()=>currentScene,picked:skus=>picked.push([...skus]),preview:ss=>{previews.push(ss);currentScene=ss;},candidates:()=>[{sku:'UNSELECTED',name:'내부 카탈로그 모델',rule:true}],
     planProducts:()=>['F','D','C','OLD'].map(s=>({sku:s,name:s,category:category(s)})),assembly:()=>assembly?{runs:[{run_id:'r',wall_id:'w1',slots:[{slot_id:'s',sku:'F',appliance:'fridge'}],cabinets:[]}]}:null,
     saved:r=>{saved.push(r);if(r.run?.run)runs=[r.run.run];},confirmed(){},
     api:async(path,opts)=>{
@@ -79,7 +79,7 @@ function setup({selected=['F'],start={},previewPending=false,autoPending=false,a
     }};
   if(!legacy){ctx.selectedSkus=()=>[...selectedNow];ctx.changeAppliances=async()=>{changes++;const next=await change.promise;if(next)selectedNow=[...next];return next;};}
   const editor=openRunEditor(mount,ctx,start);
-  return {mount,editor,ctx,requests,previews,toasts,picked,change,ready,saved,get changes(){return changes;}};
+  return {mount,editor,ctx,requests,previews,toasts,picked,change,ready,saved,get changes(){return changes;},get scene(){return currentScene;}};
 }
 async function location(x,scope='wall'){
   await x.mount.fire(`[data-pf-scope="${scope}"]`);await tick();
@@ -207,4 +207,38 @@ test('a selected freestanding TV keeps its explicit host seed without an interna
 test('even an empty manual wall shows the confirmed model quantities and external change action',async()=>{
   const x=setup({selected:['F','F'],start:{wall_id:'w1'}});await previewTick();
   assert.match(x.mount.innerHTML,/data-pf-change-appliances/);assert.match(x.mount.innerHTML,/F/);assert.match(x.mount.innerHTML,/2대/);x.editor.cancel();
+});
+test('cancelling external selection restores completed candidates, preview and the exact scene',async()=>{
+  const x=setup();await location(x);await x.mount.fire('[data-pf-run]');await x.mount.fire('[data-pf-card="good"]');
+  const before=structuredClone(x.scene),plans=x.requests.filter(r=>r.path.endsWith('/plans')).length;
+  const changing=x.editor.changeAppliances();assert.notDeepEqual(x.scene,before);
+  x.change.resolve(null);await changing;
+  assert.match(x.mount.innerHTML,/data-pf-card="good"/);assert.match(x.mount.innerHTML,/data-pf-apply="good"/);
+  assert.deepEqual(x.scene,before);assert.equal(x.requests.filter(r=>r.path.endsWith('/plans')).length,plans);x.editor.cancel();
+});
+test('cancellation keeps finished candidate results but never accepts the previous pending preview',async()=>{
+  const x=setup({previewPending:true});await location(x);await x.mount.fire('[data-pf-run]');
+  const old=x.mount.fire('[data-pf-card="good"]');await tick();
+  const change=x.editor.changeAppliances();x.change.resolve(null);await change;
+  assert.match(x.mount.innerHTML,/data-pf-card="good"/);assert.doesNotMatch(x.mount.innerHTML,/data-pf-apply/);
+  x.ready.preview.resolve({ok:true,scene_state:{placements:[{sku:'OLD'}]}});await old;
+  assert.equal(x.previews.length,0);assert.doesNotMatch(x.mount.innerHTML,/data-pf-apply/);x.editor.cancel();
+});
+test('a completed manual preview is restored on cancellation without a redundant request',async()=>{
+  const x=setup({start:{wall_id:'w1',rows:{base:[{preset:'bay_fridge',app:{sku:'F'}}],wall:[]}}});await previewTick();
+  const before=structuredClone(x.scene),count=x.requests.filter(r=>r.path.endsWith('/runs/preview')).length;
+  const change=x.editor.changeAppliances();x.change.resolve(null);await change;
+  assert.deepEqual(x.scene,before);assert.equal(x.mount.querySelector('#rePlace').disabled,false);
+  await previewTick();assert.equal(x.requests.filter(r=>r.path.endsWith('/runs/preview')).length,count);x.editor.cancel();
+});
+test('edited pending manual geometry stays unsavable until a new generation revalidates it',async()=>{
+  const x=setup({start:{wall_id:'w1',rows:{base:[{preset:'bay_fridge',app:{sku:'F'}}],wall:[]}}});await previewTick();
+  const original=x.ctx.api,pending=[];
+  x.ctx.api=(path,opts)=>{if(path.endsWith('/runs/preview')){const req={body:JSON.parse(opts.body),...deferred()};pending.push(req);return req.promise;}return original(path,opts);};
+  await x.mount.fire('#reW','change','950');await previewTick();
+  const change=x.editor.changeAppliances();x.change.resolve(null);await change;
+  assert.equal(x.mount.querySelector('#rePlace').disabled,true);
+  pending[0].resolve(report(pending[0].body));await tick();assert.equal(x.mount.querySelector('#rePlace').disabled,true);
+  await previewTick();assert.equal(pending.length,2);pending[1].resolve(report(pending[1].body));await tick();
+  assert.equal(x.mount.querySelector('#rePlace').disabled,false);assert.equal(x.scene.placements.find(p=>p.cab).cab.outer_mm.w,950);x.editor.cancel();
 });
