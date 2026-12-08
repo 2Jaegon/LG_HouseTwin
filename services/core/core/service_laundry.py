@@ -5,8 +5,10 @@ import copy
 import math
 
 from recommender.fit import Verdict
+from recommender.pose import check_pose
 
 from . import laundry_stack as L
+from .model_datum import review_product
 
 
 class LaundryMixin:
@@ -39,9 +41,29 @@ class LaundryMixin:
                 "w":lower["size_m"][0],"d":lower["size_m"][2],"top_m":upper["base_m"]}
 
     def _laundry_cap(self, p, placement_id, result):
-        upper = next((x for x in p["scene_state"]["placements"] if x["placement_id"] == placement_id and x.get("stack_on")), None)
+        if placement_id is None:
+            return result
+        placements=p["scene_state"]["placements"]
+        item=next((x for x in placements if x["placement_id"]==placement_id),None)
+        upper=item if item and item.get("stack_on") else next((x for x in placements if x.get("stack_on")==placement_id),None)
         if upper:
             _, review = self._laundry_review(p, upper)
+            if item and review["can_stack"]:
+                # 공식 전용키트 가이드의 최소 여유. 원래 본체·카탈로그 값은 수정하지 않는다.
+                product,_=review_product(self.catalog.get(item["sku"]))
+                minimum={axis:max(50.,getattr(product.clearance_mm,axis) or 0.) for axis in ("side","back","top")}
+                if not item.get("stack_on"):
+                    minimum["top"]=0.  # 최소 높이 여유는 적층 전체 위이며 두 본체 사이의 키트 간격이 아니다.
+                clearance=product.clearance_mm.model_copy(update=minimum)
+                product=product.model_copy(update={"clearance_mm":clearance,
+                    "door_swing_mm":product.door_swing_mm+50 if product.door_swing_mm is not None else None})
+                checked=check_pose(self.get_room(p["project_id"]),product,result.pose,self.fit_cfg,
+                    others=self._others(p,placement_id),hidden=self._blocked_off(p),host=self._laundry_host(p,placement_id))
+                for reason in checked.reasons:
+                    if reason.get("verdict")=="no_fit":
+                        result.verdict=Verdict.NO_FIT
+                        if not any(x.get("code")==reason["code"] and x.get("ref")==reason.get("ref") for x in result.reasons):
+                            result.reasons.append({**reason,"source":{"url":L.GUIDE,"checked_at":"2026-12-08","minimum_clearance_mm":50}})
             if review["status"] == "blocked":
                 result.verdict = Verdict.NO_FIT
             elif not review["can_stack"] and result.verdict != Verdict.NO_FIT:
