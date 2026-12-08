@@ -1567,6 +1567,9 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .hc-card details summary { cursor: pointer; color: #4a4f55; }
 .hc-note { color: #7a5a00; }
 .hc-ex { margin-top: 8px; font-size: 13px; }
+.hc-left { margin: 4px 0 8px; font-size: 13px; }
+.hc-left ul { margin: 2px 0 0; padding-left: 18px; }
+.hc-left li b { font-weight: 600; }
 .hc-ex ul { margin: 4px 0 0; padding-left: 18px; }
 .hc-refs { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
 .hc-refs h4 { margin: 0; font-size: 14px; }
