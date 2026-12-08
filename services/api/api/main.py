@@ -2197,6 +2197,13 @@ class CeilingIn(BaseModel):
     zones: Optional[list[CeilingZoneIn]] = Field(None, max_length=80)
 
 
+class LightSiteChecksIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    power: Optional[bool] = Field(None, strict=True)
+    support: Optional[bool] = Field(None, strict=True)
+    manufacturer_installation: Optional[bool] = Field(None, strict=True)
+
+
 class LightPoseIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     table_id: Optional[str] = Field(None, min_length=1, max_length=80)
@@ -2211,6 +2218,7 @@ class LightPoseIn(BaseModel):
     spacing_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
     row_rad: Optional[FiniteFloat] = None
     follow: Optional[bool] = Field(None, strict=True)
+    site_checks: Optional[LightSiteChecksIn] = None
     dry_run: bool = Field(True, strict=True)
 
 
