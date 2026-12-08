@@ -5,6 +5,13 @@ import * as entry from '../../apps/web/js/applianceentry.js';
 
 const catalog={F:{sku:'F',category:'refrigerator'},D:{sku:'D',category:'dishwasher'},T:{sku:'T',category:'tv'}};
 
+test('새로고침 직후 진입은 저장된 가전 읽기를 기다리고 중복 선택 화면을 열지 않는다',async()=>{
+  let selection={skus:[],confirmed:false},chosen=0,entered=0;
+  const run=entry.createApplianceEntry({prepare:async()=>{await Promise.resolve();selection={skus:['F','F'],confirmed:true};},getSelection:()=>selection,choose:()=>{chosen++;return null;},enter:()=>{entered++;}});
+  assert.equal(await run(),true);
+  assert.equal(chosen,0);assert.equal(entered,1);
+});
+
 test('이전 화면의 실제 모델은 중복 수량과 TV까지 보존하며 종류만 선택한 상태는 미확정이다',()=>{
   const profile={planned:[{category:'refrigerator',sku:'F'},{category:'refrigerator',sku:'F'},{category:'tv',sku:'T'}]};
   const selection=applianceSelection(profile,{});
