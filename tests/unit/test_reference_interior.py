@@ -99,6 +99,19 @@ def test_stale_reference_is_rejected_before_any_candidate_can_change_the_scene(t
     assert result['issues'][0]['code']=='reference_stale' and p==before
 
 
+def test_reference_palette_updates_only_owned_cabinets_and_not_another_zone(tmp_path):
+    from core.service import Service
+    from recommender.cabinet import normalize
+    svc=Service(storage=tmp_path/'st')
+    p={'scene_state':{'placements':[{'placement_id':name,'cab':normalize({'kind':'base'})} for name in ('selected','other')],
+       'kitchen_assembly':{'runs':[{'cabinets':[{'placement_id':'selected'},{'placement_id':'other'}]}],'style':{'front':'walnut'}}}}
+    other=deepcopy(p['scene_state']['placements'][1])
+    svc._asm_set_finish(p,{'front':'warmwhite_matte','handle':'push'},placement_ids={'selected'})
+    assert p['scene_state']['placements'][0]['cab']['finish']['handle']=='push'
+    assert p['scene_state']['placements'][1]==other
+    assert p['scene_state']['kitchen_assembly']['style']=={'front':'walnut'}
+
+
 def test_exported_glb_contains_exact_reference_surfaces_and_light_material(tmp_path):
     import json,struct
     from worker.glb import boxes_for_room,write_glb
