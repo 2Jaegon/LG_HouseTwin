@@ -9,6 +9,7 @@ import { wantVelocity, ease, isMoving } from "./camkeys.js";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import { EYE_H, RUN, WALK, easeVel, isBlocked, moveVector, spawnPoint, step } from "./walk.js";
 import { lookYaw } from "./stops.js";
+import { viewToWorld } from "./planmath.js";
 import { wallFade } from "./cutaway.js";
 import { selectableWallChains } from "./wallspan.js";
 import { pointerAngle, turnTo, snapTurn, degLabel } from "./rotring.js";
@@ -536,7 +537,8 @@ export function makeViewer(el, handlers = {}) {
       d.want = !on ? 0 : far < DOOR_NEAR_M ? 1 : far > DOOR_FAR_M ? 0 : d.want ?? 0;
       if (dt != null && Math.abs(d.want - d.open) < 1e-3) { if (d.open === d.want) continue; d.open = d.want; }
       else d.open += (d.want - d.open) * (dt == null ? 1 : Math.min(1, dt / DOOR_SWING_S));
-      d.pivot.rotation.y = (-Math.PI / 2) * d.open;
+      if (d.slide) d.pivot.position.x = d.x0 - d.slide * d.open; // 미닫이: 돌지 않고 벽 줄을 따라 제 끝 쪽으로
+      else d.pivot.rotation.y = (-Math.PI / 2) * d.open;
       doorsBusy = true;
     }
   };
@@ -811,13 +813,15 @@ export function makeViewer(el, handlers = {}) {
     const near = box.clone().expandByScalar(1);
     return cam.position.y >= 1.4 && cam.position.distanceTo(ctl.target) >= 2 && near.containsPoint(ctl.target);
   };
+  let viewTurn = 0; // 평면도를 돌려 그리는 각도(°, planmath.viewTurnDeg)
   const frame = (keep = false) => {
     if (!model) return;
     const box = new THREE.Box3().setFromObject(model);
     const c = box.getCenter(new THREE.Vector3());
     const s = box.getSize(new THREE.Vector3()).length() * Math.max(1, 1.2 / cam.aspect);
     if (!keep || !sensibleCam(box)) {
-      cam.position.set(c.x - s * 0.35, c.y + s * 1.05, c.z + s * 0.55);
+      const [ox, oz] = viewToWorld([-0.35, 0.55], viewTurn); // 평면도를 돌려 그리는 집은 그 방향에서 본다
+      cam.position.set(c.x + s * ox, c.y + s * 1.05, c.z + s * oz);
       ctl.target.copy(c);
     }
     // 그림자 범위를 방에 맞춘다
@@ -1596,7 +1600,7 @@ export function makeViewer(el, handlers = {}) {
             o.castShadow = kind === "object";
             o.material.envMapIntensity = 0.25; // 방은 반사를 약하게: 해 그림자가 보이게
           }
-          if (o.isMesh && (kind === "wall" || kind === "door" || kind === "window")) walls.push(o);
+          if (o.isMesh && (kind === "wall" || kind === "door" || kind === "window" || kind === "beam")) walls.push(o);
           if (kind === "product" || kind === "ceiling" || kind?.startsWith("reference_")) o.visible = false; // 상태 기반 미리보기와 이중 표시하지 않는다
         });
         shell = null;
@@ -1942,7 +1946,7 @@ export function makeViewer(el, handlers = {}) {
     roomDoors() {
       return (model?.userData.doors || []).map((d) => {
         const at = new THREE.Vector3().setFromMatrixPosition(d.pivot.matrixWorld);
-        return { hinge: d.hinge, pivot: [at.x, at.z], open: d.open };
+        return { hinge: d.hinge, pivot: [at.x, at.z], open: d.open, ...(d.slide ? { slide: d.slide } : {}) };
       });
     },
     shownPlates() { let n = 0; products.traverse((o) => { if (o.userData.verdictPlate && o.visible) n += 1; }); return n; },
@@ -2129,14 +2133,16 @@ export function makeViewer(el, handlers = {}) {
       renderer.setSize(cw, ch, false); composer.setSize(cw, ch);
       cam.updateProjectionMatrix();
       let image, mask, boxes = [], objects = [];
+      const swapped = [], prevBg = scene.background, prevTm = renderer.toneMapping;
+      let black = null, white = null;
       try {
         composer.render();
         image = onBoard("edge");
         boxes = productBoxes().map((x) => ({ ...x, box: toBoard(x.box) }));
         objects = objectBoxes().map((x) => ({ ...x, box: toBoard(x.box) }));
-        const black = new THREE.MeshBasicMaterial({ color: 0x000000 }), white = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        black = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        white = new THREE.MeshBasicMaterial({ color: 0xffffff });
         const lgOf = (o) => { for (let q = o; q && q !== scene; q = q.parent) if (q.parent === products) return !!q.userData.sku && !q.userData.sku.startsWith("decor:"); return false; };
-        const swapped = [];
         scene.traverse((o) => {
           if (!o.visible) return;
           if (o.isMesh) {
@@ -2146,14 +2152,13 @@ export function makeViewer(el, handlers = {}) {
             swapped.push([o, o.material]); o.material = lgOf(o) ? white : black;
           } else if (o.isLine || o.isPoints || o.isSprite) hide(o);
         });
-        const bg = scene.background, tm = renderer.toneMapping;
         scene.background = new THREE.Color(0x000000); renderer.toneMapping = THREE.NoToneMapping;
         renderer.render(scene, cam);
         mask = onBoard("#000");
-        swapped.forEach(([o, m]) => (o.material = m));
-        scene.background = bg; renderer.toneMapping = tm;
-        black.dispose(); white.dispose();
       } finally {
+        swapped.forEach(([o, m]) => { o.material = m; });
+        scene.background = prevBg; renderer.toneMapping = prevTm;
+        black?.dispose(); white?.dispose();
         hidden.forEach((o) => (o.visible = true));
         renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
         cam.aspect = aspect; cam.updateProjectionMatrix();
@@ -2342,6 +2347,8 @@ export function makeViewer(el, handlers = {}) {
       const target = new THREE.Vector3(x, 0.8, z);
       camGlide = { target, pos: target.clone().add(cam.position.clone().sub(ctl.target)) };
     },
+    /** 방 전체 보기의 방향을 평면도와 맞춘다. 아직 방을 안 잡았으면 처음 잡을 때 쓰고, 이미 잡았는데 각도가 바뀌면 다시 잡는다 */
+    setTurn(deg) { if (deg === viewTurn) return; viewTurn = deg; if (framed && !keepCam && !walk) frame(); },
     reframe(keep = false) { if (!keep) keepCam = false; setTimeout(() => { resize(); if (!walk) frame(keep && keepCam); }, 280); },
     /** 지금 카메라 자리 (다시 왔을 때 같은 눈높이로 보이게 저장용) */
     camera() { const c = walk ? walk.saved : { pos: cam.position, target: ctl.target };

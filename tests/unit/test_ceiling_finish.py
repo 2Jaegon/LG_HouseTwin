@@ -203,5 +203,3 @@ def test_canonical_geometry_agrees_between_web_worker_glb_and_keeps_body_size(tm
             assert world["center"] == pytest.approx([2 + math.cos(q)*x - math.sin(q)*z, 1.6+y,
                                                        1 + math.sin(q)*x + math.cos(q)*z])
             assert world["size"] == pytest.approx([(b[i+3]-b[i])/1000 for i in range(3)])
-
-

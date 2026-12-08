@@ -67,6 +67,8 @@ MATERIAL_TARGETS = ("wall", "floor", "door", "window", "object")
 
 
 HOME_NAME_MAX = 40
+SCAN_NO_WALLS = ("이 스캔 파일에는 벽이 없어요. 사진처럼 찍은 3D 메시로 내보낸 파일로 보여요. "
+                 "스캔 앱에서 방 구조(RoomPlan)로 내보낸 USDZ를 올려 주세요")
 
 
 class NotFound(KeyError):
@@ -196,11 +198,22 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Invalid("올바르지 않은 프로젝트 ID")
         return target
 
-    # ---- F1 상담 요청 (목업) ----
-    def create_request(self, name: str, contact: str, address: str, preferred_at: str | None) -> dict:
+    # ---- F1 방문 스캔 상담 요청 ----
+    def create_request(self, name: str, contact: str, address: str, preferred_at: str | None,
+                       scope: str | None = None, note: str | None = None, user: dict | None = None) -> dict:
         rid = self.db.next_id("r")
-        req = {"request_id": rid, "customer": {"name": name, "contact": contact}, "address": address,
-               "preferred_at": preferred_at, "status": "requested", "created_at": now()}
+        req = {
+            "request_id": rid,
+            "customer": {"name": name.strip(), "contact": contact.strip()},
+            "address": address.strip(),
+            "preferred_at": preferred_at,
+            "scope": (scope or "").strip() or None,
+            "note": (note or "").strip() or None,
+            "user_id": user["user_id"] if user else None,
+            "customer_user_id": user["user_id"] if user and user.get("role") == "customer" else None,
+            "status": "requested",
+            "created_at": now(),
+        }
         return self.db.put("request", rid, req)
 
     def create_install_request(self, pid: str, name: str, contact: str, address: str, preferred_at: str | None) -> dict:
@@ -237,18 +250,36 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     def list_requests(self) -> list[dict]:
         return self.db.list("request")
 
+    def my_requests(self, user: dict) -> list[dict]:
+        """로그인한 사용자가 신청한 방문 스캔 요청 목록. 스캔이 끝났으면 3D 집 링크 토큰을 같이 돌려준다."""
+        uid = user["user_id"]
+        out = []
+        for r in self.db.list("request"):
+            if r.get("user_id") != uid:
+                continue
+            item = dict(r)
+            pid = item.get("project_id")
+            if pid:
+                p = self.db.get("project", pid)
+                if p and (user.get("role") == "admin" or uid in (p.get("owner_id"), p.get("technician_id")) or p.get("owner_id") is None):
+                    item["share_token"] = p.get("share_token")
+            out.append(item)
+        return out
+
     def get_request(self, rid: str) -> dict:
         r = self.db.get("request", rid)
         if r is None:
             raise NotFound(rid)
         return r
 
-    def _set_request_status(self, rid: str | None, status: str) -> None:
+    def _set_request_status(self, rid: str | None, status: str, project_id: str | None = None) -> None:
         if not rid:
             return
         r = self.db.get("request", rid)
         if r:
             r["status"] = status
+            if project_id:
+                r["project_id"] = project_id
             self.db.put("request", rid, r)
 
     # ---- F2·F4 스캔 등록 ----
@@ -257,8 +288,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                                  name: str | None = None, on_stage=None) -> dict:
         from worker.runner import process_scan  # 지연 import: pxr 로딩 비용
 
-        if request_id:
-            self.get_request(request_id)
+        req = self.get_request(request_id) if request_id else None
         if scanned_by not in ("technician", "customer"):
             raise Invalid("scanned_by는 technician 또는 customer")
         name = (name or "").strip()
@@ -278,19 +308,24 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         try:
             if ext == ".usdz":
                 _validate_usdz_zip(usdz)
-            process_scan(usdz, d / "scan")
+            room = process_scan(usdz, d / "scan")
         except Exception as e:
             shutil.rmtree(d, ignore_errors=True)
             raise Invalid("스캔 변환 실패: 올바른 USDZ 파일인지 확인해 주세요") from e
+        if not room.walls:
+            shutil.rmtree(d, ignore_errors=True)
+            raise Invalid(SCAN_NO_WALLS)
         scan = {"source": "ugscan_roomplan_usdz", "usdz": str(usdz.relative_to(self.root)),
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": scanned_by}
-        self.db.put("project", pid, self._new_project(pid, name, scan, user, request_id))
-        self._set_request_status(request_id, "scanned")
+        self.db.put("project", pid, self._new_project(pid, name, scan, user, request_id, req=req))
+        self._set_request_status(request_id, "scanned", project_id=pid)
         stage("scene")
         self._rebuild(pid)
         return self.get_project(pid)
 
-    def _new_project(self, pid: str, name: str | None, scan: dict, user: dict | None, request_id: str | None = None) -> dict:
+    def _new_project(self, pid: str, name: str | None, scan: dict, user: dict | None,
+                     request_id: str | None = None, req: dict | None = None) -> dict:
+        owner_id = user["user_id"] if user and user["role"] == "customer" else (req.get("customer_user_id") if req else None)
         return {
             "project_id": pid, "name": name, "request_id": request_id, "created_at": now(), "status": "scanned",
             "scan": scan,
@@ -298,8 +333,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             "scene_state": {"materials": {}, "finish": None, "placements": [], "home": new_home()},
             "style": {"prompt": None, "reference_image": None, "palette": [], "materials": []},
             "share_token": secrets.token_urlsafe(16), "version": 0,
-            # 로그인한 채로 올리면 고객은 주인, 기사는 담당 기사가 된다
-            "owner_id": user["user_id"] if user and user["role"] == "customer" else None,
+            # 로그인한 채로 올리면 고객은 주인, 기사는 담당 기사가 된다 (방문 신청 고객 계정도 이어받는다)
+            "owner_id": owner_id,
             "technician_id": user["user_id"] if is_approved_tech(user) and user["role"] == "technician" else None,
         }
 
@@ -780,9 +815,9 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             f.write_text(self._load_room(pid).model_dump_json(indent=2), encoding="utf-8")
 
     @staticmethod
-    def _from_base(base: Room, now_room: Room, drop=()) -> Room:
+    def _from_base(base: Room, now_room: Room, drop=(), calibrated: dict | None = None) -> Room:
         """스캔 그대로의 벽 자리·문·창에, 지금 집의 가구와 줄자로 잰 값을 얹는다 (도면으로 맞춘 값은 뺀다).
-        drop: 앞서 도면에서 가져다 놓은 물건 id (다시 맞추면 새로 놓으니 뺀다)"""
+        drop: 앞서 도면에서 가져다 놓은 물건 id. calibrated: 도면 벽에 맞춰 보정했던 스캔 가구 좌표(직접 옮기지 않았으면 원래 스캔 자리로 복원)"""
         measured = {w.wall_id: w.measured for w in now_room.walls}
         walls = []
         for w in base.walls:
@@ -791,7 +826,18 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 rest = m.model_copy(update={"length_m": None, "by": None, "at": None})
                 m = rest if (rest.height_m is not None or rest.depth_m is not None) else None
             walls.append(w.model_copy(update={"measured": m}))
-        return base.model_copy(update={"walls": walls, "objects": [o for o in now_room.objects if o.object_id not in drop]})
+        base_objs = {o.object_id: o for o in base.objects}
+        cal = calibrated or {}
+        objs = []
+        for o in now_room.objects:
+            if o.object_id in drop:
+                continue
+            prev = cal.get(o.object_id)
+            if prev and o.object_id in base_objs and [list(o.position), o.yaw_rad] == prev:
+                objs.append(base_objs[o.object_id])
+            else:
+                objs.append(o)
+        return base.model_copy(update={"walls": walls, "objects": objs})
 
     def _apply_place(self, p: dict, fp: dict, room: Room, plan: Room, pl) -> dict:
         """도면 위 자리에서 스캔한 부분을 도면에 맞춘다 (치수가 적힌 도면만).
@@ -802,16 +848,18 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         자리를 못 찾았거나 어림한 도면이면 3D는 스캔 그대로 두고, 못 찾았을 때만 길이가 비슷한 벽끼리 맞춘다.
         """
         from recommender.plandiff import reconcile
-        from recommender.planfit import plan_structure
+        from recommender.planfit import calibrate_scan_objects, plan_structure, scan_beams
+        from worker.orient import clear_side_walls, fix_wall_facing_fixtures
         from worker.outline import floor_outline
         from worker.plan_place import scan_faces
+        from worker.plan_spaces import outside_walls
         from worker.tidy import tidy_openings
 
         pid = p["project_id"]
         self._keep_base(pid)
-        room = self._from_base(self._scan_base(pid), room, drop=fp.get("objects") or ())
+        room = scan = self._from_base(self._scan_base(pid), room, drop=fp.get("objects") or (), calibrated=fp.get("calibrated"))
         dims = fp.get("scale_from") == "dimensions"
-        changed, added, diffs, plan_objects = [], [], [], []
+        changed, added, diffs, plan_objects, calibrated = [], [], [], [], {}
         if pl.found:
             if dims and not (PLAN_SCALE_OK[0] <= pl.scale <= PLAN_SCALE_OK[1]):
                 raise Invalid("도면과 스캔 크기가 너무 달라요. 도면에 맞추기에서 크기를 다시 맞춰 주세요")
@@ -824,14 +872,25 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             floors = room.floors or ([room.floor] if room.floor else [o for o in [floor_outline(room.walls)] if o])
             walls, openings, added, changed, wall_map, labels, plan_objects = plan_structure(
                 faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2],
-                plan_labels=plan.labels, plan_objects=plan.objects, scan_floors=floors)
-            # 방 이름: 집 전체를 아는 도면 이름을 쓰고, 도면에 이름이 없으면 스캔 구역 이름 그대로
-            room = tidy_openings(room.model_copy(update={"walls": walls, "openings": openings, "objects": room.objects + plan_objects,
+                plan_labels=plan.labels, plan_objects=plan.objects, scan_floors=floors, outside_walls=outside_walls(plan),
+                scan_objects=room.objects)
+            scan_objs = calibrate_scan_objects(room.objects, faces.walls, walls)
+            # 도면 벽이 스캔 벽보다 안쪽이라 옆면이 벽에 묻힌 장 줄은 빼낸다. 스캔에서 이미 벽에 걸쳐 있던 것(벽을 가운데 줄로 그린 파일)은 그대로 둔다
+            in_scan = {o.object_id for o, c in zip(room.objects, clear_side_walls(room.objects, room.walls)) if c.position != o.position}
+            scan_objs = [o if o.object_id in in_scan else c for o, c in zip(scan_objs, clear_side_walls(scan_objs, walls))]
+            scan_objs = fix_wall_facing_fixtures(scan_objs, walls)
+            calibrated = {n.object_id: [list(n.position), n.yaw_rad]
+                          for old, n in zip(room.objects, scan_objs) if (n.position, n.yaw_rad) != (old.position, old.yaw_rad)}
+            # 방 이름·전체 바닥: 집 전체를 아는 도면 이름을 쓰고(없으면 스캔 구역 이름 그대로), 집 전체 벽 테두리가 바닥이 되도록 부분 스캔 바닥은 비운다
+            room = tidy_openings(room.model_copy(update={"walls": walls, "openings": openings, "objects": scan_objs + plan_objects,
+                                                         "floor": None, "floors": None,
                                                          **({"labels": labels} if labels else {})}))
             # 도면과 스캔이 다를 때 (지예, 2026-12-07): 벽은 도면 그대로, 스캔에서 뚫린 곳만 도면 벽에 트인 곳으로 낸다.
             # 트인 곳은 벽 끝까지 갈 수 있어 문·창 자리 바로잡기(tidy_openings) 뒤에 낸다
             fixed_up = reconcile(faces.walls, room.walls, room.openings, floors)
-            room = room.model_copy(update={"walls": fixed_up.walls, "openings": fixed_up.openings})
+            # 보: 도면은 그리지 않는다. 스캔이 통로 위에 잰 윗벽은 도면 통로 위 천장 밑에 보로 남긴다 (벽은 세우지 않는다, 지예 2026-12-08)
+            beams = scan_beams(scan.walls, scan.openings, fixed_up.walls, ceiling_m=heights[len(heights) // 2])
+            room = room.model_copy(update={"walls": fixed_up.walls, "openings": fixed_up.openings, "beams": beams or None})
             diffs = fixed_up.diffs
             self._remap_walls(p, wall_map)
             fp = {**fp, "wall_map": {**(fp.get("wall_map") or {}), **wall_map}}  # 도면을 빼면 거꾸로 돌려놓는다
@@ -852,7 +911,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         self._save_room(pid, room)
         asked = fp.get("choices") or {}
         diffs = [{**d, "asked": d["key"] in asked} for d in diffs]
-        p["floorplan"] = {**fp, "place": pl.as_dict(), "note": None, "diffs": diffs, "objects": [o.object_id for o in plan_objects],
+        p["floorplan"] = {**fp, "place": pl.as_dict(), "note": None, "diffs": diffs,
+                          "objects": [o.object_id for o in plan_objects], "calibrated": calibrated,
                           "applied": {"walls": fixed, "openings": changed, "added": added, "by": by, "at": now()}}
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
@@ -968,7 +1028,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         base = self.pdir(pid) / "plan" / "scan_room.json"
         if not base.exists():
             return False
-        room = self._from_base(self._scan_base(pid), self._load_room(pid), drop=(fp or p.get("floorplan") or {}).get("objects") or ())
+        meta = fp or p.get("floorplan") or {}
+        room = self._from_base(self._scan_base(pid), self._load_room(pid), drop=meta.get("objects") or (), calibrated=meta.get("calibrated"))
         base.unlink()
         back = {}
         for scan_id, plan_id in ((fp or p.get("floorplan") or {}).get("wall_map") or {}).items():

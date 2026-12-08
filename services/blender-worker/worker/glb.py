@@ -18,6 +18,7 @@ from recommender.cabinet import palette
 
 from .outline import floor_outline
 from .cabinet_parts import cabinet_layout, counter_holes
+from .wall_gaps import corner_fill, slabs_of_walls
 
 DEFAULT_COLORS = {
     "wall": "#EDEBE7", "floor": "#C9B8A0", "door": "#8A6A4F", "window": "#9EC9E6",
@@ -82,13 +83,21 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
         boxes[0]["outline"] = [[round(x, 3), round(z, 3)] for x, z in rings[0]]
         if len(rings) > 1:
             boxes[0]["outlines"] = [[[round(x, 3), round(z, 3)] for x, z in r] for r in rings]
+    grow = corner_fill(slabs_of_walls(room.walls))  # ㄱ자 모서리 바깥 귀퉁이를 메운다 (room.json 벽 길이는 그대로)
     for w in room.walls:
         dx, dz = w.end[0] - w.start[0], w.end[1] - w.start[1]
         L = math.hypot(dx, dz)
         h = (w.measured.height_m if w.measured and w.measured.height_m else None) or w.scanned.height_m
-        boxes.append({"name": w.wall_id, "kind": "wall", "center": [(w.start[0] + w.end[0]) / 2, h / 2, (w.start[1] + w.end[1]) / 2],
-                      "size": [L, h, w.thickness_m or 0.1], "yaw": math.atan2(dz, dx),
+        g0, g1 = grow.get(w.wall_id, (0.0, 0.0))
+        ux, uz = (dx / L, dz / L) if L else (0.0, 0.0)
+        mx, mz = (w.start[0] + w.end[0]) / 2 + ux * (g1 - g0) / 2, (w.start[1] + w.end[1]) / 2 + uz * (g1 - g0) / 2
+        boxes.append({"name": w.wall_id, "kind": "wall", "center": [mx, h / 2, mz],
+                      "size": [L + g0 + g1, h, w.thickness_m or 0.1], "yaw": math.atan2(dz, dx),
                       "color": (state.get("wall_colors") or {}).get(w.wall_id, colors["wall"])})
+    for b in room.beams or []:  # 보: 벽이 아니라 천장 밑에 뜬 상자 (밑은 통로)
+        dx, dz = b.end[0] - b.start[0], b.end[1] - b.start[1]
+        boxes.append({"name": b.beam_id, "kind": "beam", "center": [(b.start[0] + b.end[0]) / 2, (b.bottom_m + b.top_m) / 2, (b.start[1] + b.end[1]) / 2],
+                      "size": [math.hypot(dx, dz), b.top_m - b.bottom_m, b.thickness_m], "yaw": math.atan2(dz, dx), "color": colors["wall"]})
     walls = {w.wall_id: w for w in room.walls}
     for o in room.openings:
         w = walls.get(o.wall_id)
@@ -101,7 +110,7 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
         boxes.append({"name": o.opening_id, "kind": o.type, "center": [cx, o.sill_m + o.height_m / 2, cz],
                       "size": [o.width_m, o.height_m, (w.thickness_m or 0.1) + 0.02], "yaw": math.atan2(dz, dx),
                       "color": colors.get(o.type, colors["opening"]),
-                      **({"extras": {"hinge": o.hinge, "swing": o.swing}} if o.hinge and o.swing else {})})
+                      **({"extras": extras} if (extras := _door_extras(o)) else {})})
     for ob in room.objects:
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],
@@ -344,6 +353,12 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
         + bn
     )
     return atomic_write_bytes(out, payload)
+
+
+def _door_extras(o) -> dict:
+    """웹 3D가 문짝을 다는 데 쓰는 값: 경첩·열리는 쪽(도면에서 읽은 문), 미닫이면 여는 방식"""
+    out = {k: v for k, v in (("hinge", o.hinge), ("swing", o.swing)) if v} if o.hinge else {}
+    return {**out, "operation": o.operation} if o.operation == "sliding" else out
 
 
 def room_to_glb(room: Room, out: str | Path, state: dict | None = None) -> Path:

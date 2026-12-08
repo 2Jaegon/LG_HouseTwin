@@ -745,8 +745,8 @@ export function openRunEditor(mount, ctx, start = {}) {
       render();
       const el = mount.querySelector("#pfQ"); el?.focus(); el?.setSelectionRange(pos, pos);
     });
-    mount.querySelectorAll("[data-pf-add]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (addSku(fs, b.dataset.pfAdd)) render(); }));
-    mount.querySelectorAll("[data-pf-drop]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (dropSku(fs, b.dataset.pfDrop)) render(); }));
+    mount.querySelectorAll("[data-pf-add]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (addSku(fs, b.dataset.pfAdd)) { ctx.picked?.(fs.skus); render(); } }));
+    mount.querySelectorAll("[data-pf-drop]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (dropSku(fs, b.dataset.pfDrop)) { ctx.picked?.(fs.skus); render(); } }));
     mount.querySelector("[data-pf-run]")?.addEventListener("click", flowRun);
     // 주방 전체: 쓸 벽·벽 앞 가구를 바꾸면 바로 다시 계산한다 (치우기는 적용할 때 숨기기로 저장)
     mount.querySelectorAll("[data-pf-wall-toggle]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (toggleWall(fs, b.dataset.pfWallToggle)) flowRun(); }));

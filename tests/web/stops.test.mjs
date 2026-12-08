@@ -1,6 +1,7 @@
 // 둘러보기에서 들를 곳과 그 사이 길 (apps/web/js/stops.js). 실행: node --test tests/web/*.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { buildWorld, isBlocked } from "../../apps/web/js/walk.js";
 import { tourStops, findPath, lookYaw, nearestStop } from "../../apps/web/js/stops.js";
 
@@ -132,4 +133,107 @@ test("가구·가전을 볼 때도 사이에 다른 가구가 끼지 않는 자�
     const p = [fr.pos[0] + ((to[0] - fr.pos[0]) * i) / n, fr.pos[1] + ((to[1] - fr.pos[1]) * i) / n];
     assert.ok(!isBlocked(p, world, 0.05, 1.2), `사이에 키 큰 가구가 있다: ${p}`);
   }
+});
+
+test("도면에 현관이 적힌 집은 그 옆 집 밖으로 난 문이 현관이다: 방 사이 문이 더 넓어도 그 문이 아니다", () => {
+  // 8 m × 4 m 집을 x = 5 벽이 둘로 나눈다. 가운데 벽에 1.7 m 양개문, 오른쪽 바깥벽에 0.9 m 현관문
+  const HOME = {
+    walls: [
+      { wall_id: "w1", start: [0, 0], end: [8, 0], thickness_m: 0.1 },
+      { wall_id: "w2", start: [8, 0], end: [8, 4], thickness_m: 0.1 },
+      { wall_id: "w3", start: [8, 4], end: [0, 4], thickness_m: 0.1 },
+      { wall_id: "w4", start: [0, 4], end: [0, 0], thickness_m: 0.1 },
+      { wall_id: "w5", start: [5, 0], end: [5, 4], thickness_m: 0.1 },
+    ],
+    openings: [
+      { opening_id: "d1", type: "door", wall_id: "w5", offset_m: 1.0, width_m: 1.7, hinge: "both" },
+      { opening_id: "d2", type: "door", wall_id: "w2", offset_m: 1.5, width_m: 0.9 },
+    ],
+    objects: [],
+    labels: [{ text: "거실", at: [2.5, 2] }, { text: "현관", at: [7.1, 1.95] }],
+  };
+  const stops = tourStops(HOME, [], [], buildWorld(HOME), NAMES);
+  const entry = stops[0];
+  assert.equal(entry.name, "현관");
+  assert.ok(entry.pos[0] > 6.5 && Math.abs(entry.pos[1] - 1.95) < 0.3, `현관문 안쪽에 선다: ${entry.pos}`);
+  assert.ok(-Math.sin(entry.yaw) < -0.9, "집 안쪽(-x)을 본다");
+  // 방 이름이 없는 스캔은 어느 문이 현관인지 몰라 전처럼 가장 넓은 문에서 시작한다
+  const scan = { ...HOME, labels: [] };
+  const first = tourStops(scan, [], [], buildWorld(scan), NAMES)[0];
+  assert.ok(first.name === "현관" && Math.abs(first.pos[0] - 5) < 1.2, `가장 넓은 문 옆: ${first.pos}`);
+});
+
+// 2026-12-07 운영: 도면으로 만든 집(벽 89장)에서 현관에 서서 작은 도면의 먼 발코니를 누르면 탭이 3분 넘게 멈췄다.
+// 길 값(cost)을 32비트로 적어 두고 64비트로 견줘서, 같은 길이의 길이 나올 때마다 "더 짧다"고 보고 같은 칸을 끝없이 다시 넣었다.
+const HOUSE = JSON.parse(fs.readFileSync(new URL("./fixtures/house-plan.json", import.meta.url)));
+
+test("큰 집에서 먼 발코니까지 가는 길도 0.2초 안에 찾는다", () => {
+  const world = buildWorld(HOUSE, [], []);
+  const from = tourStops(HOUSE, [], [], world, { objects: {} })[0].pos; // 현관
+  for (const far of [[14.07, 13.89], [17, 14.6], [17.83, 14.84]]) {
+    const t0 = performance.now();
+    const path = findPath(from, far, world);
+    const ms = performance.now() - t0;
+    assert.ok(path && path.length > 2, `${far}까지 길이 없다`);
+    assert.ok(ms < 200, `${far}까지 ${ms.toFixed(0)} ms`);
+    for (const p of path.slice(1, -1)) assert.ok(!isBlocked(p, world, 0.2), `길이 벽을 지난다: ${p}`);
+  }
+});
+
+test("갈 수 없는 곳은 집 전체를 한 번만 훑고 길이 없다고 답한다", () => {
+  const world = buildWorld(HOUSE, [], []);
+  world.walls.push({ a: [13, 0], b: [13, 16], t: 0.2 }); // 집을 둘로 막는 벽
+  const from = tourStops(HOUSE, [], [], world, { objects: {} })[0].pos;
+  const t0 = performance.now();
+  const far = from[0] > 13 ? [2, 12] : [17, 14.6]; // 막는 벽 건너편 (현관은 오른쪽, 왼쪽 침실은 건너편)
+  assert.ok(!isBlocked(far, world), "건너편 자리는 설 수 있는 곳");
+  assert.equal(findPath(from, far, world), null);
+  assert.ok(performance.now() - t0 < 200);
+});
+
+// 2026-12-08: 우리 집 현관은 깊이 2.35 m라, 현관문을 등지고 똑바로 보면 걸어 보기 첫 화면이 맞은편 회색 벽이었다.
+// 현관에서는 집 안으로 들어가는 중문 쪽을 본다 (도면만 올린 집, 스캔 + 도면을 합쳐 270° 돌아간 집 둘 다).
+const MERGED = JSON.parse(fs.readFileSync(new URL("./fixtures/house-merged.json", import.meta.url)));
+const fwdOf = (s) => [-Math.sin(s.yaw), -Math.cos(s.yaw)];
+/** s가 보는 쪽으로 벽·키 큰 가구에 막히기 전까지 트인 거리 (m, 5 cm 간격) */
+const openAhead = (s, world, max = 6) => {
+  const f = fwdOf(s);
+  for (let d = 0.05; d <= max; d += 0.05) if (isBlocked([s.pos[0] + f[0] * d, s.pos[1] + f[1] * d], world, 0.05, 1.2)) return d;
+  return max;
+};
+const openingMid = (room, id) => {
+  const o = room.openings.find((x) => x.opening_id === id), w = room.walls.find((x) => x.wall_id === o.wall_id);
+  const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]), t = (o.offset_m + o.width_m / 2) / L;
+  return [w.start[0] + (w.end[0] - w.start[0]) * t, w.start[1] + (w.end[1] - w.start[1]) * t];
+};
+
+for (const [what, house, inner] of [["도면만 올린 집", HOUSE, "d7"], ["스캔 + 도면을 합친 집", MERGED, "fd7"]]) {
+  test(`${what}: 현관에서는 맞은편 벽이 아니라 집 안으로 들어가는 중문 쪽을 본다`, () => {
+    const world = buildWorld(house, [], []);
+    const entry = tourStops(house, [], [], world, { objects: {} })[0];
+    assert.equal(entry.name, "현관");
+    assert.ok(openAhead(entry, world) >= 3, `보는 쪽이 ${openAhead(entry, world).toFixed(2)} m 앞에서 막힌다`);
+    const c = openingMid(house, inner), d = Math.hypot(c[0] - entry.pos[0], c[1] - entry.pos[1]), f = fwdOf(entry);
+    const cos = (f[0] * (c[0] - entry.pos[0]) + f[1] * (c[1] - entry.pos[1])) / d;
+    assert.ok(cos > 0.95, `중문(${inner}) 쪽을 보지 않는다: cos ${cos.toFixed(2)}`);
+  });
+}
+
+test("현관 앞이 벽으로 막혔고 보이는 안쪽 문도 없으면 집 가운데 쪽을 본다", () => {
+  // 8 m × 4 m 집. 오른쪽 벽에 현관문, 문에서 2 m 앞(x = 6)에 위쪽 절반만 가리는 벽이 서 있다
+  const home = {
+    walls: [
+      { wall_id: "w1", start: [0, 0], end: [8, 0], thickness_m: 0.1 },
+      { wall_id: "w2", start: [8, 0], end: [8, 4], thickness_m: 0.1 },
+      { wall_id: "w3", start: [8, 4], end: [0, 4], thickness_m: 0.1 },
+      { wall_id: "w4", start: [0, 4], end: [0, 0], thickness_m: 0.1 },
+      { wall_id: "w5", start: [6, 0], end: [6, 2.2], thickness_m: 0.1 },
+    ],
+    openings: [{ opening_id: "d1", type: "door", wall_id: "w2", offset_m: 0.5, width_m: 0.9 }],
+    objects: [],
+    labels: [{ text: "현관", at: [7.1, 1] }],
+  };
+  const world = buildWorld(home), entry = tourStops(home, [], [], world, NAMES)[0], f = fwdOf(entry);
+  const to = [4 - entry.pos[0], 2 - entry.pos[1]], cos = (f[0] * to[0] + f[1] * to[1]) / Math.hypot(...to);
+  assert.ok(cos > 0.99, `집 가운데(4, 2) 쪽을 보지 않는다: cos ${cos.toFixed(2)}`);
 });

@@ -6,7 +6,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { finishTexture, tileMeters, BUMP, ROUGH } from "./finishes.js";
 import { partsOf, partColours, lookOf } from "./furncolors.js";
 import { rowXs } from "./repeat.js";
-import { ceilingHeight } from "./walk.js";
+import { ceilingHeight, doorHang, isSliding, SLIDE_LAP_M, SLIDE_TRACK_M } from "./walk.js";
 
 const FURN_DIR = "models/furniture/";
 const PLANK_M = 2.4;          // 바닥 무늬 한 장이 덮는 길이 (m)
@@ -566,6 +566,10 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
       fitBaseboard(o);
       add.push(bb);
       extra.push(bb);
+    } else if (kind === "beam") { // 보: 벽과 같은 칠, 걸레받이 없음
+      const old = o.material;
+      if (finishes.wall) { o.material = finishMaterial(finishes.wall, old.color, s.x, s.y); old.dispose(); }
+      else old.roughness = 0.92;
     } else if (kind === "window" || kind === "door") {
       openings.push(o);
     } else if (kind === "opening") {
@@ -606,27 +610,26 @@ export function openingLook(o) {
   return s.x >= WIDE_WINDOW_M ? "window4" : "window";
 }
 export const WIDE_DOOR_M = 3.2, WIDE_WINDOW_M = 2.4;
+const SLIDE_OPEN = 0.92; // 미닫이 문짝이 다 열렸을 때 제 폭의 이만큼 비켜난다 (손잡이 쪽 끝은 문틀에 남는다)
 
 /** 모델을 스캔한 자리 크기에 맞추고, 같은 재질끼리 한 덩이로 합친다 (창 하나에 그리는 횟수 서너 번). 안쪽 면이 방을 본다.
- *  방문은 문짝(leaf*)을 따로 떼어 경첩에 단다: 도면에서 읽은 문은 그린 대로, 스캔한 문은 문 시작 쪽이 경첩이고 집 가운데 쪽으로 열린다 (walk.js doorLeaves).
- *  양개문(hinge both)은 반 폭 문짝 두 장을 양 끝 경첩에 단다. doors에 문짝마다 {pivot, hinge, mid}를 넣어 둔다 */
+ *  방문은 문짝(leaf*)을 따로 떼어 경첩에 단다: 도면에서 읽은 문은 그린 대로, 모르는 것은 문 시작 쪽이 경첩이고 집 가운데 쪽으로 열린다 (walk.js doorHang).
+ *  양개문(hinge both, 열리는 쪽을 몰라도)은 반 폭 문짝 두 장을 양 끝 경첩에 단다. doors에 문짝마다 {pivot, hinge, mid}를 넣어 둔다.
+ *  미닫이문(walk.js isSliding)은 반 폭 문짝 두 장을 앞뒤 레일에 가운데가 겹치게 세운다. 돌지 않고 벽 줄을 따라 제 끝 쪽으로 비켜난다 (slide = 비켜나는 길이) */
 function fittedOpening(o, t, roomMid, house, doors) {
   const s = o.scale, depth = Math.max(t.ref.d, s.z + 0.04), isDoor = o.userData.kind === "door";
   const g = fitFurniture(t.scene, t.ref, new THREE.Vector3(s.x, s.y, depth));
   const q = o.quaternion.clone(), front = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
   const along = new THREE.Vector3(1, 0, 0).applyQuaternion(o.quaternion); // 벽 start → end (glb.py yaw)
-  // 도면에서 읽은 문은 경첩 끝(hinge: start·end·both)과 열리는 쪽(swing: 벽 start→end를 따라 서서 left·right)을 안다 (glb.py extras)
-  const drawn = isDoor && o.userData.swing ? o.userData : null;
-  const atEnd = drawn?.hinge === "end";
-  const hinge = o.position.clone().addScaledVector(along, (atEnd ? 1 : -1) * s.x / 2);
+  // 경첩 끝과 열리는 쪽은 walk.js doorHang 하나로 정한다: 도면에서 읽은 값(glb.py extras의 hinge·swing)은 그대로,
+  // 모르는 것(스캔한 문, 도면에서 열리는 쪽을 못 읽은 문)은 문 시작 쪽 경첩·집 가운데 쪽
+  const first = o.position.clone().addScaledVector(along, -s.x / 2), last = o.position.clone().addScaledVector(along, s.x / 2);
+  const hang = isDoor ? doorHang(o.userData, [first.x, first.z], [last.x, last.z], [house.x, house.z]) : null;
+  const atEnd = hang?.ends[0] === "end";
+  const hinge = atEnd ? last : first;
   let mirror = false;
   if (isDoor) {
-    const n = new THREE.Vector3(-along.z, 0, along.x); // 벽 왼쪽 (평면 (x, y) = 3D (x, z))
-    if (drawn) { if (drawn.swing === "right") n.negate(); }
-    else { // 스캔한 문: 경첩에서 벽 법선 한쪽으로 1 m 나가 봐서 집 가운데에서 멀어지면 반대쪽
-      const d2 = (v) => (v.x - house.x) ** 2 + (v.z - house.z) ** 2;
-      if (d2(hinge.clone().add(n)) > d2(hinge)) n.negate();
-    }
+    const n = new THREE.Vector3(hang.n[0], 0, hang.n[1]); // 열리는 쪽 (평면 (x, y) = 3D (x, z))
     if (front.dot(n) < 0) q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI));
     const x = new THREE.Vector3(1, 0, 0).applyQuaternion(q).dot(along);
     mirror = atEnd ? x > 0 : x < 0; // 모델 경첩(왼쪽 -x)을 경첩 끝으로
@@ -671,18 +674,23 @@ function fittedOpening(o, t, roomMid, house, doors) {
   leaf.forEach((m) => { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); });
   // 양개문(hinge both): 문짝을 경첩 쪽에서 문 가운데(모델 원점)까지 폭으로 줄여 두 장. 두 번째 장은 문 가운데를 두고
   // 거울로 뒤집어 반대 끝 경첩에 단다 (같은 쪽으로 열림, 두 장이 가운데에서 맞닿음)
-  const both = drawn?.hinge === "both", far = hinge.clone().addScaledVector(along, s.x);
+  const sliding = isSliding(o.userData), both = sliding || hang.ends.length === 2, far = last;
   const leaves = both ? [leaf, leaf.map((m) => Object.assign(m.clone(), { raycast: m.raycast }))] : [leaf];
   leaves.forEach((meshes, i) => {
     const pivot = new THREE.Group(); // 경첩 축: 문짝 앞면 왼쪽 모서리
     pivot.position.set(box.min.x, 0, box.max.z);
-    const k = !both ? 1 : box.min.x < 0 ? Math.min(1, -box.min.x / (box.max.x - box.min.x)) : 0.5;
+    const full = box.max.x - box.min.x;
+    let k = !both ? 1 : box.min.x < 0 ? Math.min(1, -box.min.x / full) : 0.5;
+    if (sliding) { // 가운데에서 겹치게 조금 넓히고, 두 장을 앞뒤 레일로 나눈다
+      k = Math.min(1, k + SLIDE_LAP_M / 2 / full);
+      pivot.position.z += (i === 1 ? -1 : 1) * SLIDE_TRACK_M;
+    }
     meshes.forEach((m) => { m.scale.x = k; m.position.set(-box.min.x * k, 0, -box.max.z); pivot.add(m); });
     let hold = pivot;
     if (i === 1) { hold = new THREE.Group(); hold.scale.x = -1; hold.add(pivot); }
     root.add(hold);
     const at = i === 1 ? far : hinge;
-    doors.push({ pivot, hinge: [at.x, at.z], mid: [o.position.x, o.position.z], open: 0 });
+    doors.push({ pivot, hinge: [at.x, at.z], mid: [o.position.x, o.position.z], open: 0, ...(sliding ? { slide: full * k * SLIDE_OPEN, x0: pivot.position.x } : {}) });
   });
   root.add(...out);
   const all = [...out, ...leaves.flat()];

@@ -103,7 +103,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await page.$eval(clearCard ? ".pfl-clear .pfl-card" : ".pfl-cards .pfl-card", (c) => c.click());
   await page.waitForSelector("[data-pf-apply]", { timeout: 60000 }); await wait(3000);
   const items = await page.evaluate(() => window.__lgbScene().map((x) => ({ sku: x.sku, kind: x.cab?.kind, at: x.center_xz?.map((v) => +v.toFixed(3)), base: x.base_m, preview: !!x.preview })));
-  fs.writeFileSync(path.join(SHOTS || ".", "preview_items.json"), JSON.stringify(items, null, 1));
+  if (SHOTS) fs.writeFileSync(path.join(SHOTS, "preview_items.json"), JSON.stringify(items, null, 1));
   const skus = new Set(items.map((i) => i.sku).filter(Boolean));
   for (const s of SKUS) check(`미리보기 장면에 ${s}`, skus.has(s));
   await page.evaluate((c) => document.getElementById("viewer").viewer.lookAt?.(c), [(kw.start[0] + kw.end[0]) / 2, 0.6]); await wait(1500);
@@ -114,7 +114,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await page.waitForFunction(() => !document.querySelector(".pfl"), null, { timeout: 90000 }).catch(() => {});
   await wait(3000);
   const proj = await get(`/api/projects/${pid}`);
-  fs.writeFileSync(path.join(SHOTS || ".", "applied_scene.json"), JSON.stringify(proj.scene_state, null, 1));
+  if (SHOTS) fs.writeFileSync(path.join(SHOTS, "applied_scene.json"), JSON.stringify(proj.scene_state, null, 1));
   const placed = new Set((proj.scene_state.placements || []).map((p) => p.sku).filter(Boolean));
   for (const s of SKUS) check(`적용 뒤 저장된 배치에 ${s}`, placed.has(s));
   if (clearCard) check("치우면 되는 안을 적용하면 그 가구만 숨김", (proj.scene_state.hidden_objects || []).length >= 1, JSON.stringify(proj.scene_state.hidden_objects));
@@ -129,7 +129,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     return { sku: p.sku, kind: p.cab?.kind, asm: !!p.cab?.asm?.counter, drawn: [mm(d.w), mm(d.h), mm(d.d), mm(d.y0), mm(d.y1)],
       check: [mm(w + e.left + e.right), mm(h + e.top), mm(dd + e.front), mm(y0), mm(y0 + h + e.top)], off: [mm(d.cx), mm(d.cz)], front: mm(e.front) };
   });
-  fs.writeFileSync(path.join(SHOTS || ".", "drawn_vs_check.json"), JSON.stringify(rows, null, 1));
+  if (SHOTS) fs.writeFileSync(path.join(SHOTS, "drawn_vs_check.json"), JSON.stringify(rows, null, 1));
   for (const r of rows) console.log("dims", r.sku, "drawn", r.drawn.join("/"), "check", r.check.join("/"), "off", r.off.join("/"));
   for (const s of SKUS) {
     const r = rows.find((q) => q.sku === s);

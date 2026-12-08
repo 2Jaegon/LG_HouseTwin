@@ -6,6 +6,9 @@ AI는 칸마다 무엇이 적혔는지만 읽는다(core/plan_read.py). 칸 모�
 from __future__ import annotations
 
 import math
+import re
+
+from typing import Iterable
 
 from core.models import Room, RoomLabel, Wall
 
@@ -77,8 +80,11 @@ def drop_shared(room: Room) -> Room:
         if c is not None:
             named.setdefault(c["room_id"], []).append(l.text)
     shared = {rid for rid, ns in named.items() if all(_shared(n) for n in ns)}
-    touching: dict[str, set[str]] = {}  # 칸 → 벽을 사이에 둔 옆 칸들
-    for s in sides.values():
+    opened = {o.wall_id for o in room.openings if o.wall_id}
+    touching: dict[str, set[str]] = {}  # 문·트인 곳으로 통하는 옆 칸들 (막힌 벽 너머 집 안 신발장·수납칸은 번지지 않게)
+    for wid, s in sides.items():
+        if wid not in opened:
+            continue
         left, right = {r for *_, r in s.get("left", [])}, {r for *_, r in s.get("right", [])}
         for a in left:
             touching.setdefault(a, set()).update(right)
@@ -101,6 +107,7 @@ def drop_shared(room: Room) -> Room:
                                    "labels": keep_label})
 
 
+LEDGE_M = 0.3     # 발코니 창 밖 띠(턱)의 바깥 선 높이. 난간 높이로 세우면 창 앞을 막는 반쪽 벽이 된다 (지예, 2026-12-07)
 PARAPET_M = 1.2   # 발코니 바깥 난간벽 높이 (난간 기준 높이 1.2 m). 천장까지 서 있으면 테라스 쪽 벽이 너무 높다 (지예, 2026-12-04)
 STRIP_M = 0.8     # 발코니 바깥 창을 두 줄로 그려 생긴 띠 칸은 이보다 얇다
 
@@ -123,12 +130,39 @@ def _seen(sides: dict, wid: str) -> tuple[set[str], set[str]]:
     return {r for *_, r in s.get("left", [])}, {r for *_, r in s.get("right", [])}
 
 
+def _outward(w, sides: dict, house, cells: set[str] | None = None) -> bool:
+    """한쪽은 칸(cells를 주면 그 칸들만), 반대쪽은 집 밖. 방으로 안 잡히는 작은 칸(덕트)이라도 집 테두리 안이면 집 밖이 아니다"""
+    l, r = _seen(sides, w.wall_id)
+    if cells is None:
+        if bool(l) == bool(r):
+            return False
+    elif not ((l and l <= cells and not r) or (r and r <= cells and not l)):
+        return False
+    if house is None:
+        return True
+    L = math.dist(w.start, w.end) or 1
+    ux, uy = (w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L
+    k = -1 if l else 1  # 빈 쪽 법선: 왼쪽 법선 (-uy, ux)의 반대 또는 그대로
+    mx, my = (w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2
+    return not _inside((mx - k * uy * OUT_PROBE_M, my + k * ux * OUT_PROBE_M), house)
+
+
+def outside_walls(room: Room) -> set[str]:
+    """집 밖을 보는 벽 id: 바깥벽(한쪽은 방, 반대쪽은 집 밖)과 발코니에 닿은 벽.
+    스캔에만 있는 창은 이 벽에만 단다 (recommender.planfit.plan_structure). 방과 방 사이 벽은 들지 않는다"""
+    rooms, sides = find_rooms(room.walls)
+    balc = _balconies(_names_by_cell(room, rooms))
+    house = floor_outline(room.walls)
+    return {w.wall_id for w in room.walls
+            if _outward(w, sides, house) or (set().union(*_seen(sides, w.wall_id)) & balc)}
+
+
 def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     """발코니 바깥쪽. 벽은 split_at_joints로 나눈 다음에 부른다.
     building: 공용부(계단·엘리베이터)를 빼기 전 벽. 뺀 공용부 자리도 건물 안이라 그쪽을 보는 벽은 집 밖이 아니다.
     - 도면에 바깥 창이 그려진 발코니는 그대로 둔다 (방 창 + 바깥 창 2중, 지예 2026-12-04).
     - 창 없이 벽만 그린 발코니는 집 밖을 보는 긴 앞쪽 벽을 난간 높이로 낮춘다(창틀 없이). 짧은 옆벽은 그대로 둔다.
-    - 발코니 밖 얇은 띠 칸: 발코니와 사이 벽에 창이 그려져 있으면 창 밖 난간 자리(띠 바깥 벽만 난간),
+    - 발코니 밖 얇은 띠 칸: 발코니와 사이 벽에 창이 그려져 있으면 창 밖 턱(띠 바깥 벽만 낮은 턱 LEDGE_M),
       창 없이 줄만 그은 띠는 발코니에 합친다."""
     rooms, sides = find_rooms(room.walls)
     names = _names_by_cell(room, rooms)
@@ -163,17 +197,7 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     house = floor_outline(building if building is not None else room.walls)
 
     def outward(w, cells) -> bool:
-        """한쪽은 cells, 반대쪽은 집 밖. 방으로 안 잡히는 작은 칸(덕트)이라도 집 테두리 안이면 집 밖이 아니다"""
-        l, r = _seen(sides, w.wall_id)
-        if not ((l and l <= cells and not r) or (r and r <= cells and not l)):
-            return False
-        if house is None:
-            return True
-        L = math.dist(w.start, w.end) or 1
-        ux, uy = (w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L
-        k = -1 if l else 1  # 빈 쪽 법선: 왼쪽 법선 (-uy, ux)의 반대 또는 그대로
-        mx, my = (w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2
-        return not _inside((mx - k * uy * OUT_PROBE_M, my + k * ux * OUT_PROBE_M), house)
+        return _outward(w, sides, house, cells)
 
     glazed = {o.wall_id for o in room.openings if o.type == "window"}
     def to_ledge(w, rid) -> bool:
@@ -199,15 +223,16 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     low = {w.wall_id for w in room.walls if outward(w, open_) and not end_wall(w)}
     if not low:
         return room
-    walls = [w.model_copy(update={"scanned": w.scanned.model_copy(update={"height_m": PARAPET_M})}) if w.wall_id in low else w
-             for w in room.walls]
+    curb = {w.wall_id for w in room.walls if w.wall_id in low and outward(w, ledges)}  # 창 밖 띠의 바깥 선
+    walls = [w.model_copy(update={"scanned": w.scanned.model_copy(update={"height_m": LEDGE_M if w.wall_id in curb else PARAPET_M})})
+             if w.wall_id in low else w for w in room.walls]
     return room.model_copy(update={"walls": walls, "openings": [o for o in room.openings if o.wall_id not in low]})
 
 
 DOOR_H_M = 2.1  # 문 높이 (plan_room.DOOR와 같다)
 
 
-def open_sealed_rooms(room: Room) -> Room:
+def open_sealed_rooms(room: Room, two_leaf: Iterable[str] = ()) -> Room:
     """현관에서 문으로 못 가는 방 앞 안쪽 벽의 '창'은 문이다.
 
     도면이 문 두 짝을 흰 네모 둘로 그리면 창 기호와 같아 보여 창으로 읽힌다 (집도면: 복도 → 침실 둘 앞 전실).
@@ -265,13 +290,17 @@ def open_sealed_rooms(room: Room) -> Room:
         walk()
     if not turned:
         return room
+    two_leaf_set = set(two_leaf)
     used = {o.opening_id for o in room.openings}
     openings, n = [], 0
     for o in room.openings:
         if o.opening_id in turned:
             n = next(k for k in range(n + 1, len(used) + len(turned) + 2) if f"d{k}" not in used)
             used.add(f"d{n}")
-            o = o.model_copy(update={"opening_id": f"d{n}", "type": "door", "height_m": DOOR_H_M, "sill_m": 0.0})
+            upd = {"opening_id": f"d{n}", "type": "door", "height_m": DOOR_H_M, "sill_m": 0.0}
+            if o.opening_id in two_leaf_set and o.hinge is None:  # 호 없이 문짝 두 짝만 그린 문은 미닫이
+                upd["operation"] = "sliding"
+            o = o.model_copy(update=upd)
         openings.append(o)
     return room.model_copy(update={"openings": openings})
 

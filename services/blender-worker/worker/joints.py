@@ -13,7 +13,6 @@ from core.models import Room, ScannedDims, Wall
 from worker.tidy import _len, _touches
 
 END_M = 0.05  # 벽 끝에서 이보다 가까운 자리는 나누지 않는다 (모서리)
-STUB_M = 0.15  # 마지막 만나는 자리를 이만큼 못 되게 지나 아무 데도 안 닿고 끝나면 그림에서 삐져나온 것: 잘라낸다
 
 
 def _cuts(w: Wall, room: Room) -> list[float]:
@@ -28,12 +27,6 @@ def _cuts(w: Wall, room: Room) -> list[float]:
     return out
 
 
-def _free_end(w: Wall, room: Room, at_start: bool) -> bool:
-    L = _len(w)
-    return not any((u <= END_M) if at_start else (u >= L - END_M)
-                   for o in room.walls if o.wall_id != w.wall_id for u in _touches(w, o))
-
-
 def split_at_joints(room: Room) -> Room:
     pieces: list[Wall] = []
     spans: dict[str, list[tuple[float, int]]] = {}  # 원래 벽 id → (조각 시작 u, pieces 번호)
@@ -41,10 +34,6 @@ def split_at_joints(room: Room) -> Room:
         L = _len(w)
         inner = _cuts(w, room)
         cuts = [0.0, *inner, L]
-        if inner and inner[0] < STUB_M and _free_end(w, room, True):
-            cuts = cuts[1:]
-        if inner and L - inner[-1] < STUB_M and _free_end(w, room, False):
-            cuts = cuts[:-1]
         ux, uy = ((w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L) if L > 1e-9 else (0.0, 0.0)
 
         def at(u: float) -> tuple[float, float]:

@@ -18,10 +18,10 @@ from dataclasses import dataclass, field
 import numpy as np
 from PIL import Image
 
-from worker.plan_doors import balcony, closet_back, closet_leaves, door_swing, end_doors, ink_mask, is_door, split_at_walls
+from worker.plan_doors import balcony, closet_back, closet_leaves, door_swing, end_closets, end_doors, ink_mask, is_door, split_at_walls
 from worker.plan_pixels import PxWall, dark_mask, find_walls, straighten
 from worker.plan_room import PlanOpening, PlanRead, PlanSymbol, PlanWall
-from worker.plan_symbols import counter_runs, drop_counter_lines, find_counters, find_symbols
+from worker.plan_symbols import counter_parts, drop_counter_lines, find_counters, find_symbols
 from worker.plan_ticks import PxChain, find_chains, house_box
 
 FIT_TOL = 0.03       # 예상 눈금 자리에서 줄 길이의 이만큼 안에 있는 후보만 고른다
@@ -29,6 +29,8 @@ FIT_TOL_PX = 3
 MAX_MISS = 0.34      # 줄의 눈금 중 이만큼 넘게 못 찾으면 그 줄과는 짝이 아니다
 SHARE_PX = 2.5       # 다른 줄의 눈금과 이만큼 안이면 같은 보조선
 SAME_MM = 10
+END_PX = 1.0         # 벽 끝이 만나는 벽 면에서 이만큼 벗어나 있어도 그 벽에 닿은 것
+ONE_LINE_PX = 1.0    # 위·아래(왼쪽·오른쪽) 눈금이 그림에서 이 안이면 같은 벽을 가리킨다
 TICK_TO_WALL = 0.75  # 벽 두께의 이만큼(최소 3 px) 안에 눈금이 있으면 그 벽의 치수다
 TICK_TO_WALL_PX = 3
 TICK_TO_WALL_MM = 150  # 그린 사람이 눈금을 벽 중심에서 이만큼까지 비껴 그린다 (집도면 실측 ±4 px)
@@ -228,11 +230,12 @@ class _Axis:
         return hits[0].mm
 
 
-def _split_conflicts(walls: list[PxWall], ax: _Axis, ay: _Axis) -> list[PxWall]:
+def _split_conflicts(walls: list[PxWall], ax: _Axis, ay: _Axis, warn: list[str] | None = None) -> list[PxWall]:
     """그림에서 한 줄로 이어진 벽인데 위·아래(왼쪽·오른쪽) 치수가 서로 다른 자리를 말하면, 가장 큰 끊긴 자리에서 나눈다.
 
-    집도면: 위 치수는 14,520, 아래 치수는 14,700인데 그림에서는 같은 x의 벽 두 개(가운데 현관 양개문으로 끊김)다.
-    끊긴 자리는 뒤 조각 머리에 문·창으로 남긴다 (버리면 현관 양개문이 사라져 현관과 복도가 그냥 트인다).
+    두 눈금이 그림에서도 떨어져 있을 때만이다 (벽 두께 안에서 조금 비낀 두 벽을 한 줄로 찾은 것).
+    집도면처럼 위 14,520 · 아래 14,700 눈금이 그림에서 같은 자리면 곧은 한 벽이라 나누지 않고 알린다 (지예, 2026-12-08).
+    끊긴 자리는 뒤 조각 머리에 문·창으로 남긴다 (버리면 문이 사라져 두 방이 그냥 트인다).
     """
     out = []
     for w in walls:
@@ -241,6 +244,14 @@ def _split_conflicts(walls: list[PxWall], ax: _Axis, ay: _Axis) -> list[PxWall]:
         lo = [k for k in hits if k.side in ("top", "left")]
         hi = [k for k in hits if k.side in ("bottom", "right")]
         if w.gaps and lo and hi and min(abs(p.mm - q.mm) for p in lo for q in hi) > SAME_MM:
+            if min(abs(p.px - q.px) for p in lo for q in hi) <= ONE_LINE_PX:
+                # 두 눈금이 그림에서 같은 자리다: 그림은 곧은 한 벽이고 숫자만 서로 다르다. 숫자대로 나누면 없는 꺾임이 생긴다
+                if warn is not None:
+                    p, q = min(((p, q) for p in lo for q in hi), key=lambda pq: abs(pq[0].px - pq[1].px))
+                    warn.append(f"같은 벽 자리를 {_side_ko(p.side)} 치수는 {_mm(p.mm)}, {_side_ko(q.side)} 치수는 {_mm(q.mm)}로 다르게 적었어요. "
+                                "그림에는 곧은 한 벽이라 가까운 쪽 치수 하나에 맞췄어요")
+                out.append(w)
+                continue
             g = max(w.gaps, key=lambda g: g[1] - g[0])
             out.append(PxWall(w.horiz, w.pos, w.a, g[0], w.thick, [x for x in w.gaps if x[1] <= g[0]]))
             out.append(PxWall(w.horiz, w.pos, g[0], w.b, w.thick, [x for x in w.gaps if x[0] >= g[0]]))
@@ -298,6 +309,18 @@ def _touches(out: list[PlanWall], p: tuple[float, float], skip: int) -> bool:
     return False
 
 
+def met_wall(w: PxWall, e: float, walls: list[PxWall]) -> PxWall | None:
+    """벽 w의 끝 e가 가 닿은 벽 (끝이 그 벽 두께 안). 그 벽이 w의 줄까지 와 있어야 한다:
+    그림에서 한 줄인 벽이 위·아래 치수가 달라 둘로 나뉘면(_split_conflicts) 두 조각이 같은 px에 다른 mm로 선다.
+    w가 닿지도 않는 조각의 숫자를 받으면 벽 끝이 실제로 만나는 조각에 못 미치거나 뚫고 나간다"""
+    def off(p: PxWall) -> float:  # w의 줄이 p의 구간 밖으로 벗어난 px
+        return max(p.a - w.pos, w.pos - p.b, 0.0)
+
+    near = [p for p in walls if p.horiz != w.horiz and abs(p.pos - e) <= p.thick / 2 + END_PX
+            and off(p) <= max(p.thick, w.thick) / 2 + 2]
+    return min(near, key=lambda p: (off(p), abs(p.pos - e)), default=None)
+
+
 def to_mm(values: dict[str, list[list[float]]], warn: list[str]) -> dict[str, list[list[float]]]:
     """cm나 m로 적은 치수를 mm로. 가장 긴 줄 합으로 가린다"""
     longest = max((sum(r) for rows in values.values() for r in rows), default=0.0)
@@ -329,12 +352,12 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
     sx, sy = sx or sy, sy or sx
     counters = find_counters(img, walls, (sx + sy) / 2)
     walls = drop_counter_lines(walls, counters)  # 주방 상판 테두리·기호 선은 벽이 아니다
-    islands = [w for w, f in zip(walls, counter_runs(walls, counters)) if f]  # 상판에 이어진 아일랜드 막대 (나중에 나뉘어도 그 구간)
     box = house_box(walls)
     ax, ay = _Axis(kx, sx), _Axis(ky, sy)
-    walls = _split_conflicts(walls, ax, ay)
+    walls = _split_conflicts(walls, ax, ay, warn)
     ink = ink_mask(img)
     end_doors(ink, walls, (sx + sy) / 2, dark_mask(img))
+    end_closets(ink, walls, (sx + sy) / 2, dark_mask(img))
     split_at_walls(walls)
 
     # 벽 중심선 mm. 가로벽은 y, 세로벽은 x. 눈금은 그 벽에 가까운 쪽 변의 치수를 쓴다
@@ -349,9 +372,9 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
 
     def end_mm(w: PxWall, e: float) -> float:
         # 끝이 다른 벽 중심선에 붙어 있으면 그 벽의 mm를 그대로 쓴다 (모서리가 정확히 만난다)
-        for p, m in zip(walls, pos_mm):
-            if p.horiz != w.horiz and abs(p.pos - e) < 0.5:
-                return m
+        p = met_wall(w, e, walls)
+        if p is not None:
+            return next(m for q, m in zip(walls, pos_mm) if q is p)
         return (ax if w.horiz else ay).free(e)
 
     ext = _exterior(walls)
@@ -362,8 +385,7 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
     for w, m in zip(walls, pos_mm):
         a, b = end_mm(w, w.a), end_mm(w, w.b)
         exterior = w.thick >= ext
-        low = any(i.horiz == w.horiz and abs(i.pos - w.pos) <= 1 and i.a - 1 <= w.a and w.b <= i.b + 1 for i in islands)
-        pw = PlanWall(x1=a, y1=m, x2=b, y2=m, exterior=exterior, counter=low) if w.horiz else             PlanWall(x1=m, y1=a, x2=m, y2=b, exterior=exterior, counter=low)
+        pw = PlanWall(x1=a, y1=m, x2=b, y2=m, exterior=exterior) if w.horiz else PlanWall(x1=m, y1=a, x2=m, y2=b, exterior=exterior)
         idx = len(out)
         out.append(pw)
         conv = ax if w.horiz else ay
@@ -378,16 +400,21 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
                 kind = "door"
             if back is not None:  # 붙박이장 문: 뒤 칸을 수납장 상자로 (벽 면 사이, 끊긴 자리 폭)
                 side = 1 if back.pos > w.pos else -1
-                c0, c1 = sorted((w.pos + side * w.thick / 2, back.pos - side * back.thick / 2))
-                (bx0, bx1), (by0, by1) = ((g0, g1), (c0, c1)) if w.horiz else ((c0, c1), (g0, g1))
-                closets.append(PlanSymbol(kind="closet", x1=ax.free(bx0), y1=ay.free(by0), x2=ax.free(bx1), y2=ay.free(by1)))
+                far = next(v for q, v in zip(walls, pos_mm) if q is back)  # 깊이는 3D에 서는 두 벽 자리(mm)에서 잰다
+                c0, c1 = sorted((m + side * w.thick / 2 * mmpx, far - side * back.thick / 2 * mmpx))
+                (bx0, bx1), (by0, by1) = ((s, e), (c0, c1)) if w.horiz else ((c0, c1), (s, e))
+                closets.append(PlanSymbol(kind="closet", x1=bx0, y1=by0, x2=bx1, y2=by1))
             how = door_swing(ink, w, g0, g1, (sx + sy) / 2) if kind == "door" else None
+            leaves = closet_leaves(ink, w, g0, g1)
             swing = {}
             if how:  # pos가 커지는 쪽(+1): 가로벽(x+ 방향)은 y+ = 왼쪽, 세로벽(y+ 방향)은 x+ = 오른쪽
                 swing = {"hinge": how[0], "swing": ("left" if how[1] > 0 else "right") if w.horiz else ("right" if how[1] > 0 else "left")}
+            elif kind == "door" and back is None and leaves >= 2:  # 호 없이 구분선으로 그린 두 짝 문(드레스룸 등)은 미닫이
+                swing = {"operation": "sliding"}
             if back is not None:
-                swing = {"leaves": closet_leaves(ink, w, g0, g1)}
-            openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width, closet=back is not None, **swing))
+                swing = {"leaves": leaves}
+            openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width, closet=back is not None,
+                                        **({"leaves": leaves} if back is None and leaves >= 2 and "leaves" not in swing else {}), **swing))
     xs, ys = [v for w in out for v in (w.x1, w.x2)], [v for w in out for v in (w.y1, w.y2)]
     outer, inner = balcony(out, openings, ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2), BALCONY_MM)
     for i in outer:
@@ -398,6 +425,6 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
     out = _jogs(out)
     # 욕조·변기·세면대 기호 (욕실 칸에 놓는 일은 worker/plan_fixtures.py)
     symbols = [PlanSymbol(kind=s.kind, x1=ax.free(s.x0), y1=ay.free(s.y0), x2=ax.free(s.x1), y2=ay.free(s.y1))
-               for s in find_symbols(img, walls, mmpx)] + closets
+               for s in find_symbols(img, walls, mmpx) + counters + counter_parts(img, counters, mmpx)] + closets  # 주방 상판과 그 안 가스레인지·개수대도
     plan = PlanRead(readable=True, scale_from="dimensions", walls=out, openings=openings, exact=True, symbols=symbols)
     return Vectorized(plan, warn, {"x": kx, "y": ky})

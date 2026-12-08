@@ -437,9 +437,13 @@ class LayoutMixin:
         return {"points": pts, "prep_mm": prep, "storage_l": store, "fill_rate": sum(fills) / len(fills) if fills else 0,
                 "front_ok": front, "utilities_known": False}
 
-    def assembly_candidates(self, pid: str, apps: dict | None = None) -> dict:
-        """이 집에 맞는 기본 조합(최대 4개). 하우니·LLM 없이 규칙으로. 저장하지 않는다."""
+    def assembly_candidates(self, pid: str, apps: dict | None = None, skus: list[str] | None = None) -> dict:
+        """이 집에 맞는 기본 조합(최대 4개). 하우니·LLM 없이 규칙으로. 저장하지 않는다.
+        skus(고객이 고른 가전)가 있으면 그 모델로 만들고, 조합에 못 넣는 것은 not_placed에 까닭과 같이."""
         room, p0 = self.get_room(pid), self.get_project(pid)
+        not_placed: list[dict] = []
+        if skus:
+            apps, not_placed = self._plan_apps(skus)
         apps = apps or self._asm_default_apps()
         kitchen_zones=[z for z in self.list_zones(pid) if z.get("purpose")=="kitchen"]
         if kitchen_zones:
@@ -450,6 +454,7 @@ class LayoutMixin:
             return {**out,"candidates":out["candidates"][:4],"valid":len(out["candidates"]),"valid_layouts":sorted({x["layout"] for x in out["candidates"]})}
         cands, why, specs = self._all_candidates(room, p0, apps)
         out = self._cands_out(cands, why, specs, apps, pick(cands))
+        out["not_placed"] = not_placed
         if not out["candidates"]:  # 안 되는 까닭이 벽 앞 물건이면 그렇게 알려 준다 (실제 집에서 0개일 때 다음에 할 일)
             hidden = set(p0["scene_state"].get("hidden_objects") or [])
             scanned = [o for o in room.objects if o.object_id not in hidden]

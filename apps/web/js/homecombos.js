@@ -15,6 +15,12 @@ const issueMessage = (r, fallback) => {
   return typeof issue === "string" ? issue : issue?.label || fallback;
 };
 
+/** 조합 요청 본문: 고객이 고른 가전이 있으면 그 모델로 (서버가 종류를 나누고 못 넣는 것은 not_placed로) */
+export const candsBody = (skus) => JSON.stringify(skus && skus.length ? { skus: [...skus] } : {});
+/** 미리보기·적용 본문: 카드에 보여 준 가전 그대로 (안 보내면 서버가 기본 추천 모델로 채운다) */
+export const pickBody = (c) => JSON.stringify({ spec: c.spec, apps: c.apps });
+export const sameSkus = (a, b) => JSON.stringify(a || []) === JSON.stringify(b || []);
+
 /** 서버 결과 → 카드 HTML (순수 함수, 테스트용). st: {list, busy, previewId, note, error} */
 export function combosHtml(st, { nameOf = (s) => s, priceOf = () => null, benefitOf = () => null, benefitMeta = null } = {}) {
   const head = `<div class="hc-head"><h3>우리 집 추천 조합</h3><button class="ghost small" data-hc-run ${st.busy ? "disabled" : ""}>${st.list ? "다시 만들기" : "추천 받기"}</button></div>`;
@@ -23,6 +29,8 @@ export function combosHtml(st, { nameOf = (s) => s, priceOf = () => null, benefi
   if (st.error) return `<section class="dsec hc">${head}<p class="hint-sm">${esc(st.error)}</p>${refsHtml(st)}</section>`;
   if (!st.list) return `<section class="dsec hc">${head}<p class="hint-sm">빈 공간에서 하나씩 놓지 않아도 돼요. 이 집 구조에 맞춘 빌트인 조합을 바로 보여 드려요.</p>${refsHtml(st)}</section>`;
   if (!st.list.length) return `<section class="dsec hc">${head}<p class="hint-sm">${esc(st.note || "이 집에서는 자동으로 만들 수 있는 조합이 없었어요. 벽 길이를 실측하거나 벽면 맞춤가구로 직접 만들어 주세요.")}</p>${ex}${refsHtml(st)}</section>`;
+  const left = (st.notPlaced || []).length ? `<div class="hc-left"><b>조합에 넣지 못한 가전</b><ul>${st.notPlaced.map((x) => `<li><b>${esc(nameOf(x.sku))}</b> ${esc(x.why)}</li>`).join("")}</ul></div>` : "";
+  const basis = `<p class="hint-sm">${(st.forSkus || []).length ? `고른 가전으로 만든 조합이에요` : "고른 가전이 없어 추천 제품으로 채웠어요. 벽면 맞춤가구에서 가전을 고르면 그 모델로 다시 만들어요"}</p>${left}`;
   const cards = st.list.map((c) => {
     const apps = [...(c.apps.fridges || []), c.apps.dishwasher, c.apps.cooktop].filter((a) => a && a.sku);
     const prices = apps.map((a) => priceOf(a.sku));
@@ -43,7 +51,7 @@ export function combosHtml(st, { nameOf = (s) => s, priceOf = () => null, benefi
       <div class="re-acts">${on ? `<button class="primary small" data-hc-apply>이 조합 적용</button><button class="ghost small" data-hc-cancel>미리보기 끄기</button>`
         : `<button class="ghost small" data-hc-preview ${st.previewId || st.refPreview ? "disabled" : ""}>3D로 미리보기</button>`}</div></article>`;
   }).join("");
-  return `<section class="dsec hc">${head}${st.note ? `<p class="hint-sm">${esc(st.note)}</p>` : ""}<div class="hc-list">${cards}</div>${ex}${refsHtml(st)}</section>`;
+  return `<section class="dsec hc">${head}${basis}${st.note ? `<p class="hint-sm">${esc(st.note)}</p>` : ""}<div class="hc-list">${cards}</div>${ex}${refsHtml(st)}</section>`;
 }
 
 /** 레퍼런스로 만들기: 기본 레퍼런스(미리 분석한 JSON)를 이 집 구조에 맞게 바꾼 결과 + 반영·변경·제외와 까닭 */
@@ -58,7 +66,7 @@ export function refsHtml(st) {
 /** 주방 탭에 붙인다. referenceContext()는 현재 고른 가전·영역·유지 조건을 제공한다. */
 export function mountHomeCombos(box, ctx, st) {
   const panelMemory={};
-  const currentContext = () => ctx.referenceContext?.() || {};
+  const currentContext = () => ({...(ctx.referenceContext?.() || {}), ...(ctx.skus ? {skus:[...(ctx.skus() || [])]} : {})});
   const fingerprint = () => JSON.stringify(currentContext());
   const advance = () => st.choiceSeq = (st.choiceSeq || 0) + 1;
   const restore = () => { if (st.previewId || st.refPreview) ctx.restore(); st.previewId=null; st.refPreview=null; };
@@ -77,8 +85,8 @@ export function mountHomeCombos(box, ctx, st) {
     finally{st.referencesLoading=false;if(box.isConnected)draw();}
   };
   const run = async() => {
-    const seq=advance();st.busy=true;st.error=null;draw();
-    try{const r=await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates`,{method:"POST",body:"{}"});if(st.choiceSeq!==seq)return;st.list=r.candidates;st.note=r.note;st.excluded=r.excluded||[];}
+    const seq=advance(),skus=[...(currentContext().skus || [])],context=fingerprint();st.busy=true;st.error=null;draw();
+    try{const r=await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates`,{method:"POST",body:candsBody(skus)});if(st.choiceSeq!==seq||context!==fingerprint())return;st.list=r.candidates;st.note=r.note;st.excluded=r.excluded||[];st.forSkus=skus;st.notPlaced=r.not_placed||[];}
     catch(e){if(st.choiceSeq===seq)st.error=e.message || "조합을 만들지 못했어요";}
     finally{if(st.choiceSeq===seq){st.busy=false;draw();}}
   };
@@ -138,6 +146,10 @@ export function mountHomeCombos(box, ctx, st) {
       });
     });
   };
+  if(ctx.skus&&(st.list||st.error)&&!sameSkus(ctx.skus()||[],st.forSkus)){
+    if(st.previewId)restore();
+    st.list=null;st.error=null;st.previewId=null;st.notPlaced=[];
+  }
   draw();loadReferences();
   if(!st.list&&!st.busy&&!st.error&&st.auto)run();
 }

@@ -376,6 +376,11 @@ def my_projects(u: dict = ME, s: Service = S):
     return s.my_projects(u)
 
 
+@app.get("/api/me/requests")
+def my_requests(u: dict = ME, s: Service = S):
+    return s.my_requests(u)
+
+
 @app.get("/api/admin/technicians")
 def admin_technicians(_: dict = ADMIN, s: Service = S):
     return s.accounts.technicians()
@@ -417,6 +422,8 @@ class RequestIn(BaseModel):
     contact: str = Field(min_length=1, max_length=50)
     address: str = Field(min_length=1, max_length=200)
     preferred_at: Optional[str] = None
+    scope: Optional[str] = Field(default=None, max_length=40)
+    note: Optional[str] = Field(default=None, max_length=500)
 
 
 class MeasureIn(BaseModel):
@@ -545,8 +552,9 @@ def health(s: Service = S):
 
 
 @app.post("/api/requests", status_code=201)
-def create_request(body: RequestIn, s: Service = S):
-    return s.create_request(body.name, body.contact, body.address, body.preferred_at)
+def create_request(body: RequestIn, u: Optional[dict] = ME_OPT, s: Service = S):
+    return s.create_request(body.name, body.contact, body.address, body.preferred_at,
+                            scope=body.scope, note=body.note, user=u)
 
 
 @app.get("/api/requests")
@@ -1230,11 +1238,12 @@ class CandApplyIn(BaseModel):
 class CandsIn(BaseModel):
     model_config = {"extra": "forbid"}
     apps: Optional[AsmAppsIn] = None
+    skus: list[str] = Field(default_factory=list, max_length=12)  # 고객이 고른 가전 (apps보다 먼저 본다)
 
 
 @app.post("/api/projects/{pid}/assembly/candidates")
 def assembly_candidates(pid: str, body: CandsIn, s: Service = S):
-    return s.assembly_candidates(pid, body.apps.model_dump() if body.apps else None)
+    return s.assembly_candidates(pid, body.apps.model_dump() if body.apps else None, body.skus)
 
 
 class PlansIn(BaseModel):

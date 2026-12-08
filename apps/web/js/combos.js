@@ -18,8 +18,8 @@ export function comboPopHtml() {
     <div class="chips combo-cats" id="comboCats">${COMBO_CATS.map(([k, v]) => `<button class="chip" data-cat="${k}" aria-pressed="false">${v}</button>`).join("")}</div>
     <h4>목표 가격 <span class="muted">LG 가전 합계</span></h4>
     <label class="combo-budget"><input id="comboBudget" type="number" inputmode="numeric" min="10" max="10000" step="10" placeholder="예) 300"><span>만 원</span></label>
-    <h4>분위기 <span class="muted">선택</span></h4>
-    <input id="comboMood" maxlength="200" autocomplete="off" placeholder="예) 호텔 같은 침실">
+    <label class="combo-mood-label" for="comboMood">분위기 <span class="muted">선택</span></label>
+    <input id="comboMood" maxlength="200" autocomplete="off" aria-label="분위기 (선택)" placeholder="예) 호텔 같은 침실">
     <div class="chips combo-moods">${MOODS.map((m) => `<button class="chip" data-mood="${esc(m)}">${esc(m)}</button>`).join("")}</div>
     <button class="primary combo-go" id="comboGo">조합 만들기</button>
     <div id="comboRes" aria-live="polite"></div>
