@@ -18,7 +18,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 from core import config
 from core.decor import decor_items
@@ -2173,6 +2173,104 @@ def sample_scan(name: str):
     if name not in SAMPLES:
         raise HTTPException(404)
     return FileResponse(config.ROOT / "data" / "samples" / name, filename=name)
+
+
+# ---- 업로드 조명과 세탁 적층: 미리보기·저장은 같은 Service 판정 사용 ----
+PointXZ = Annotated[list[FiniteFloat], Field(min_length=2, max_length=2)]
+
+
+class CeilingZoneIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: str = Field(min_length=1, max_length=80)
+    kind: Literal["ceiling", "beam", "opening"]
+    polygon_m: list[PointXZ] = Field(min_length=3, max_length=128)
+    height_mm: Optional[FiniteFloat] = Field(None, ge=100, le=20000)
+    source: Optional[str] = Field(None, max_length=80)
+    confirmed: bool = Field(False, strict=True)
+
+
+class CeilingIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    base_mm: Optional[FiniteFloat] = Field(None, ge=100, le=20000)
+    base_source: Optional[str] = Field(None, max_length=80)
+    base_confirmed: Optional[bool] = Field(None, strict=True)
+    zones: Optional[list[CeilingZoneIn]] = Field(None, max_length=80)
+
+
+class LightPoseIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    table_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    support_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    wall_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    center_xz: Optional[list[FiniteFloat]] = Field(None, min_length=2, max_length=2)
+    gap_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    bottom_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    height_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    length_mm: Optional[FiniteFloat] = Field(None, gt=0, le=20000)
+    spacing_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    row_rad: Optional[FiniteFloat] = None
+    follow: Optional[bool] = Field(None, strict=True)
+    dry_run: bool = Field(True, strict=True)
+
+
+class LightPlaceIn(LightPoseIn):
+    model: str = Field(min_length=1, max_length=80)
+
+
+class LightPatchIn(LightPoseIn):
+    on: Optional[bool] = Field(None, strict=True)
+    snap_table: Optional[bool] = Field(None, strict=True)
+
+
+@app.get("/api/ceiling-lights/models")
+def light_models(s: Service = S):
+    return s.light_models()
+
+
+@app.get("/api/projects/{pid}/ceiling")
+def ceiling_info(pid: str, s: Service = S):
+    return s.ceiling_info(pid)
+
+
+@app.put("/api/projects/{pid}/ceiling")
+def set_ceiling(pid: str, body: CeilingIn, s: Service = S):
+    return s.set_ceiling(pid, body.model_dump(exclude_unset=True))
+
+
+@app.post("/api/projects/{pid}/ceiling-lights")
+def place_light(pid: str, body: LightPlaceIn, s: Service = S):
+    return s.place_light(pid, body.model_dump(exclude_none=True))
+
+
+@app.patch("/api/projects/{pid}/ceiling-lights/{light_id}")
+def update_light(pid: str, light_id: str, body: LightPatchIn, s: Service = S):
+    return s.update_light(pid, light_id, body.model_dump(exclude_none=True))
+
+
+@app.delete("/api/projects/{pid}/ceiling-lights/{light_id}")
+def delete_light(pid: str, light_id: str, s: Service = S):
+    return s.delete_light(pid, light_id)
+
+
+class LaundryStackIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    lower_id: str = Field(min_length=1, max_length=80)
+    upper_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    upper_sku: Optional[str] = Field(None, min_length=1, max_length=40)
+    kit_sku: Optional[str] = Field(None, min_length=1, max_length=40)
+    dry_run: bool = Field(True, strict=True)
+
+
+@app.get("/api/projects/{pid}/placements/{placement_id}/laundry")
+def laundry_options(pid: str, placement_id: str, s: Service = S):
+    return s.laundry_options(pid, placement_id)
+
+
+@app.post("/api/projects/{pid}/laundry-stacks")
+def stack_laundry(pid: str, body: LaundryStackIn, s: Service = S):
+    if (body.upper_id is None) == (body.upper_sku is None):
+        raise HTTPException(422, "놓은 건조기 또는 선택한 건조기 모델을 하나만 지정해 주세요")
+    return s.laundry_stack(pid, **body.model_dump(exclude_none=True))
 
 
 if WEB_DIR.exists():
