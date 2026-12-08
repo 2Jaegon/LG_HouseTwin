@@ -1,7 +1,7 @@
 {
   "sku": "T873MEE111.CKOR",
   "revision": "drawer-contact-20261208-v1",
-  "asset_sha256": "8db37ef8625d28b1ab9e526b8f662c49e023eae579da518208c5cba38f38e042",
+  "asset_sha256": "1a74a602c96e6420d546d272b7025bd8c9061fac38b26fe681aae125c0153d81",
   "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
   "guard_module": "tools/modeling/installation/self-collision.mjs",
   "unguarded_clip_playback_is_not_the_supported_drawer_interaction": true,

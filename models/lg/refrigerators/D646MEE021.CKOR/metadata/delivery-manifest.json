@@ -78,8 +78,9 @@
     "qa": "qa/installation-layout.json",
     "physical_installation": "needs_verification",
     "ventilation_performance": "needs_verification",
-    "source_and_GLB_geometry_unchanged": true,
-    "production_deployed": false
+    "source_and_GLB_geometry_unchanged": false,
+    "production_deployed": false,
+    "closed_mesh_geometry_preserved": true
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
@@ -90,7 +91,7 @@
   },
   "motion_verification": {
     "path": "metadata/motion-verification.json",
-    "sha256": "aebf3492512477f1929f0078bb06805e2ec44f12fcea5bdc371ce5225d5ae62f",
+    "sha256": "5de5c54cd1c7410d18542598e9e0428dbe1af990cc4dceda9eb163fc3ace9526",
     "configured_full_extension": "configured_request_reached",
     "physical_kinematics": "needs_verification",
     "verification_complete": false
@@ -106,7 +107,7 @@
     "source": "models/lg/refrigerators/D646MEE021.CKOR/source/v4/D646MEE021-v4.blend",
     "closed_geometry_preserved": true,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened, clip/runtime matched; actual r160 checked"
+    "QA": "source reopened, clips/runtime matched; browser review pending"
   },
   "previous_final_files_preserved": [
     {

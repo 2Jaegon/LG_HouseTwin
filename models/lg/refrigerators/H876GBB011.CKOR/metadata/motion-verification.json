@@ -1,82 +1,20 @@
 {
   "revision": "motion-evidence-20261208-v2",
-  "asset_sha256": "ff24799d83a9b4611665df85eeae1b0b3fe7f1317efcbb9b0992f19a8ba6a9d6",
-  "configured_full_extension": "blocked_by_rendered_contact",
+  "asset_sha256": "d451af97f04eed1f8adc86526fca84cda496422c502217f48fa3ff7179d60595",
+  "configured_full_extension": "configured_request_reached",
   "missing_controls": [],
-  "limited_drawers": [
-    {
-      "id": "drawer_freezer_left_1",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.8408881896106707,
-      "requested_visual_mm": 280,
-      "accepted_visual_mm": 235.4486930909878,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_left_2",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.8408881896106707,
-      "requested_visual_mm": 280,
-      "accepted_visual_mm": 235.4486930909878,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_left_3",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.8408881896106707,
-      "requested_visual_mm": 280,
-      "accepted_visual_mm": 235.4486930909878,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_right_1",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.8408881896106707,
-      "requested_visual_mm": 280,
-      "accepted_visual_mm": 235.4486930909878,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_right_2",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.8408881896106707,
-      "requested_visual_mm": 280,
-      "accepted_visual_mm": 235.4486930909878,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_right_3",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.8408881896106707,
-      "requested_visual_mm": 280,
-      "accepted_visual_mm": 235.4486930909878,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_veg_left",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.9648936158773023,
-      "requested_visual_mm": 265,
-      "accepted_visual_mm": 255.6968082074851,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_veg_right",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.9648935034157085,
-      "requested_visual_mm": 265,
-      "accepted_visual_mm": 255.69677840516275,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    }
-  ],
-  "unguarded_geometry": "surface_crossing_detected",
+  "limited_drawers": [],
+  "unguarded_geometry": "no_strict_surface_crossing_detected_in_tested_pose",
   "physical_kinematics": "needs_verification",
   "physical_installation": "needs_verification",
   "verification_complete": false,
   "scope": "Requested linear drawer movement in the current rendered geometry; no manufacturer hinge/travel certification.",
   "sku": "H876GBB011.CKOR",
-  "original_angle_limits_preserved": true,
+  "original_angle_limits_preserved": false,
+  "official_angle_limits_preserved": true,
+  "drawer_dimensions_and_travel_preserved": true,
+  "source_motion_revision": "remaining14-photo-20261208-v4",
   "continuous_linear_contact_guard": "tools/modeling/installation/self-collision.mjs",
-  "native_full_pose_surface_crossings": 8,
+  "native_full_pose_surface_crossings": 0,
   "door_change_retracts_drawers": true
 }

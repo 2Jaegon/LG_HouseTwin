@@ -1,3 +1,3 @@
-# 원본 동작 v4 및 남은 근거 — 2026-12-08
+# 남은14종 원본·동작 보완 — 2026-12-08
 
-6종 BLEND/문 클립/GLB 보완. 닫힌 메시·재질·서랍 크기·각도/이동량 상한 유지. 사진 기반 가상 경로이며 공장 경첩 법칙은 미확인이다. 현재 설정 최대 인출 미통과14종, 실물 경로/최대 인출량 검증은47종 모두 확인 필요. geometry-v3/DEVELOPER-HANDOFF.md 및 handoff.json 참조. 운영 배포 없음.
+14종의 기존 BLEND에서 문 동작을 보완해 새 source/v4 BLEND와 closed/open/inspection-v4 GLB를 저장했다. 이전6종과 합쳐20종이 새 원본 동작을 사용한다. 47종 모두 현재 설정한 시각화 인출에 도달하며 접촉 보호에 제한된 모델은0종이다. 이는 공식 전 인출량/실물 경로 검증이 아니다. 실제 설치 판정은47종 모두 확인 필요. 공식 최대각·추정 경로·임시값을 구분했다. G646GBB341 냉동문110도 임시 제한은 유지했다. 개발자 전달: docs/modeling/motion-self-collision-20261208/geometry-v4/DEVELOPER-HANDOFF.md. 통합 ZIP은 aggregate-package.json 기준. 운영 배포 없음.

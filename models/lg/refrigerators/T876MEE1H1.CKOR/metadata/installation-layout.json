@@ -17,7 +17,7 @@
     1787,
     918
   ],
-  "asset_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+  "asset_sha256": "a50a40bff82164066d786bf119d9cc88fa0ff755cf936c9cf352066ff2e377b6",
   "profiles": [
     {
       "id": "manual_general",
@@ -242,5 +242,6 @@
       "source": null
     },
     "physical_installation": "needs_verification"
-  }
+  },
+  "motion_geometry_revision": "remaining14-photo-20261208-v4"
 }

@@ -1,7 +1,7 @@
 {
   "sku": "S836MEE022.CKOR",
   "revision": "drawer-contact-20261208-v1",
-  "asset_sha256": "4622526f0af7cbb717706b556c80131aa23d25c49bd1ff66da987106c0485fb1",
+  "asset_sha256": "7ed05833217c979c48f43294d6c5b09aaa70a2bf9a7e65a991d4cc4eae1b3cb7",
   "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
   "guard_module": "tools/modeling/installation/self-collision.mjs",
   "unguarded_clip_playback_is_not_the_supported_drawer_interaction": true,

@@ -12,7 +12,7 @@ def text(p,s):
 def finalize(final=False):
  registry=read(D/'registry.json');reg=read(D/'regressions.json');assert reg['model_count']==47
  counts={k:sum(c['type']['category']==k for c in registry['models']) for k in ['freestanding','kitchen_fit','fully_integrated','unknown']}
- files=['layout-engine.mjs','rig-adapter.mjs','self-collision.mjs','motion-verification.mjs','reconstruct_g646_pose.mjs','viewer.mjs','index.html','verify.mjs','verify_self_collision.mjs','audit_self_collision.mjs','verify_motion_evidence.mjs','review_motion_evidence.mjs','site-assessment.mjs','site-ui.mjs','verify_site.mjs']
+ files=['layout-engine.mjs','rig-adapter.mjs','self-collision.mjs','motion-verification.mjs','reconstruct_g646_pose.mjs','reference-pose.mjs','viewer.mjs','index.html','verify.mjs','verify_self_collision.mjs','audit_self_collision.mjs','verify_motion_evidence.mjs','review_motion_evidence.mjs','site-assessment.mjs','site-ui.mjs','verify_site.mjs']
  runtime={f:sha(R/'tools/modeling/installation'/f) for f in files}
  live=read(D/'r160-live-review.json') if final else None
  if final:

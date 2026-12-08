@@ -19,7 +19,7 @@
       "min_deg": 0,
       "max_deg": 110,
       "official_max_deg": 110,
-      "range_status": "official_product_spec_refrigerator_compartment",
+      "range_status": "official limit preserved; reference path estimated",
       "baseline": [
         "Upper-1Frame",
         "Upper-1Panel"
@@ -46,7 +46,71 @@
         "official_technology_scope": "Exact-model Zero Clearance hinge and upper limit confirmed; numerical axis geometry not published"
       },
       "installation_family": "fit_max_2026_g646",
-      "numeric_hinge_geometry_official": false
+      "numeric_hinge_geometry_official": false,
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          0,
+          0,
+          2.9802322387695312e-05
+        ],
+        "inward_peak_mm": 66.00001454353333,
+        "forward_peak_mm": 16.319248667432873,
+        "forward_endpoint_mm": 16.319248667432873,
+        "source_primary_leaf_depth_mm": 64.2000138759613,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            -0.4555000364780426,
+            0.8600000739097595,
+            0.288500040769577
+          ],
+          "max": [
+            -0.002500000176951289,
+            1.8600001335144043,
+            0.35450005531311035
+          ]
+        },
+        "method": "G646-specific open-pose reference with retained display compound-motion amplitude and forward endpoint",
+        "limits": {
+          "previous_software_max_deg": 110,
+          "software_max_deg": 110,
+          "official_max_deg": 110,
+          "category": "unchanged_official_limit",
+          "photo_pose_estimate_deg": 110,
+          "not_a_measured_angle": true,
+          "basis": "Existing limit retained; main/outer door control and geometry relationship separately reviewed"
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/00_medium-interior01.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/11_g646gbb341.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "closed_position_glb_m": [
+        -0.4555000364780426,
+        0.8600000143051147,
+        0.28850001096725464
+      ],
+      "photo_pose_deg": 110,
+      "previous_temporary_max_deg": null,
+      "evidence": {
+        "path_verified": false,
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
+      }
     },
     "door_upper_right": {
       "pivot_mm": [
@@ -59,7 +123,7 @@
       "min_deg": 0,
       "max_deg": 110,
       "official_max_deg": 110,
-      "range_status": "official_product_spec_refrigerator_compartment",
+      "range_status": "official limit preserved; reference path estimated",
       "baseline": [
         "Upper1Frame",
         "Upper1Panel",
@@ -87,7 +151,71 @@
         "official_technology_scope": "Exact-model Zero Clearance hinge and upper limit confirmed; numerical axis geometry not published"
       },
       "installation_family": "fit_max_2026_g646",
-      "numeric_hinge_geometry_official": false
+      "numeric_hinge_geometry_official": false,
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          0,
+          0,
+          2.9802322387695312e-05
+        ],
+        "inward_peak_mm": 66.00001454353333,
+        "forward_peak_mm": 16.319248667432873,
+        "forward_endpoint_mm": 16.319248667432873,
+        "source_primary_leaf_depth_mm": 64.2000138759613,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            0.002500000176951289,
+            0.8600000739097595,
+            0.288500040769577
+          ],
+          "max": [
+            0.4555000364780426,
+            1.8600001335144043,
+            0.35450005531311035
+          ]
+        },
+        "method": "G646-specific open-pose reference with retained display compound-motion amplitude and forward endpoint",
+        "limits": {
+          "previous_software_max_deg": 110,
+          "software_max_deg": 110,
+          "official_max_deg": 110,
+          "category": "unchanged_official_limit",
+          "photo_pose_estimate_deg": 110,
+          "not_a_measured_angle": true,
+          "basis": "Existing limit retained; main/outer door control and geometry relationship separately reviewed"
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/00_medium-interior01.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/11_g646gbb341.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "closed_position_glb_m": [
+        0.4555000364780426,
+        0.8600000143051147,
+        0.28850001096725464
+      ],
+      "photo_pose_deg": 110,
+      "previous_temporary_max_deg": null,
+      "evidence": {
+        "path_verified": false,
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
+      }
     },
     "door_lower_left": {
       "pivot_mm": [
@@ -100,7 +228,7 @@
       "min_deg": 0,
       "max_deg": 110,
       "official_max_deg": null,
-      "range_status": "provisional_software_cap_not_confirmed_freezer_maximum",
+      "range_status": "visualization temporary 110 degrees; official maximum unconfirmed",
       "baseline": [
         "Lower-1Frame",
         "Lower-1Panel"
@@ -127,7 +255,71 @@
         "official_technology_scope": "G646 installation-envelope reconstruction only; lower hinge geometry and official maximum not independently confirmed"
       },
       "installation_family": "fit_max_2026_g646",
-      "numeric_hinge_geometry_official": false
+      "numeric_hinge_geometry_official": false,
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          0,
+          0,
+          0
+        ],
+        "inward_peak_mm": 66.00001454353333,
+        "forward_peak_mm": 16.31920867211585,
+        "forward_endpoint_mm": 16.31920867211585,
+        "source_primary_leaf_depth_mm": 64.2000138759613,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            -0.4555000364780426,
+            0.027000000700354576,
+            0.28850001096725464
+          ],
+          "max": [
+            -0.002500000176951289,
+            0.8130000233650208,
+            0.35450002551078796
+          ]
+        },
+        "method": "G646-specific open-pose reference with retained display compound-motion amplitude and forward endpoint",
+        "limits": {
+          "previous_software_max_deg": 110,
+          "software_max_deg": 110,
+          "official_max_deg": null,
+          "category": "temporary_visualization_limit",
+          "photo_pose_estimate_deg": 110,
+          "not_a_measured_angle": true,
+          "basis": "Existing limit retained; main/outer door control and geometry relationship separately reviewed"
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/00_medium-interior01.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/11_g646gbb341.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "closed_position_glb_m": [
+        -0.4555000364780426,
+        0.027000000700354576,
+        0.28850001096725464
+      ],
+      "photo_pose_deg": 110,
+      "previous_temporary_max_deg": 110,
+      "evidence": {
+        "path_verified": false,
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
+      }
     },
     "door_lower_right": {
       "pivot_mm": [
@@ -140,7 +332,7 @@
       "min_deg": 0,
       "max_deg": 110,
       "official_max_deg": null,
-      "range_status": "provisional_software_cap_not_confirmed_freezer_maximum",
+      "range_status": "visualization temporary 110 degrees; official maximum unconfirmed",
       "baseline": [
         "Lower1Frame",
         "Lower1Panel"
@@ -167,7 +359,71 @@
         "official_technology_scope": "G646 installation-envelope reconstruction only; lower hinge geometry and official maximum not independently confirmed"
       },
       "installation_family": "fit_max_2026_g646",
-      "numeric_hinge_geometry_official": false
+      "numeric_hinge_geometry_official": false,
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          0,
+          0,
+          2.9802322387695312e-05
+        ],
+        "inward_peak_mm": 66.00001454353333,
+        "forward_peak_mm": 16.319248667432873,
+        "forward_endpoint_mm": 16.319248667432873,
+        "source_primary_leaf_depth_mm": 64.2000138759613,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            0.002500000176951289,
+            0.027000000700354576,
+            0.288500040769577
+          ],
+          "max": [
+            0.4555000364780426,
+            0.8130000233650208,
+            0.35450005531311035
+          ]
+        },
+        "method": "G646-specific open-pose reference with retained display compound-motion amplitude and forward endpoint",
+        "limits": {
+          "previous_software_max_deg": 110,
+          "software_max_deg": 110,
+          "official_max_deg": null,
+          "category": "temporary_visualization_limit",
+          "photo_pose_estimate_deg": 110,
+          "not_a_measured_angle": true,
+          "basis": "Existing limit retained; main/outer door control and geometry relationship separately reviewed"
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/00_medium-interior01.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/11_g646gbb341.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "closed_position_glb_m": [
+        0.4555000364780426,
+        0.027000000700354576,
+        0.28850001096725464
+      ],
+      "photo_pose_deg": 110,
+      "previous_temporary_max_deg": 110,
+      "evidence": {
+        "path_verified": false,
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
+      }
     }
   },
   "drawers": {
@@ -10872,5 +11128,12 @@
     "guide_pose_does_not_confirm_freezer_stop": true,
     "lower_official_maximum_deg": null,
     "numeric_factory_linkage_verified": false
+  },
+  "motion_usage": {
+    "revision": "remaining14-photo-20261208-v4",
+    "purpose": "photo-guided display reconstruction; not factory kinematics",
+    "installation_eligible": false,
+    "source_geometry_unchanged": true,
+    "active_path": "hinge.reference_pose; prior formula retained only for preserved original controller"
   }
 }

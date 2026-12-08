@@ -1,7 +1,7 @@
 {
   "sku": "M616GBB0M1.AKOR",
   "revision": "drawer-contact-20261208-v1",
-  "asset_sha256": "63c1614148b8bd5e9fe535604cf4bf93f1a47dbc2b338efc689a42de24222a41",
+  "asset_sha256": "89c5d3efd10da5157de571d72e42fb57237905264cdc802a3804a6b863b2b798",
   "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
   "guard_module": "tools/modeling/installation/self-collision.mjs",
   "unguarded_clip_playback_is_not_the_supported_drawer_interaction": true,

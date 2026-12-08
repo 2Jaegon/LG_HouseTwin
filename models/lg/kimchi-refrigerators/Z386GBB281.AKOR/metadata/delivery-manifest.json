@@ -105,7 +105,7 @@
   },
   "motion_verification": {
     "path": "metadata/motion-verification.json",
-    "sha256": "6f2325d6c4b643533670beb46712948e0c080753038235dcd48bae8b718fb7b0",
+    "sha256": "4773363dbd39578b1e527eb00135e4c25cbdb4e889e58625456c3870a66c8c98",
     "configured_full_extension": "configured_request_reached",
     "physical_kinematics": "needs_verification",
     "verification_complete": false

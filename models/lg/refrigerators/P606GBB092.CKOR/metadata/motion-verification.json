@@ -1,58 +1,20 @@
 {
   "revision": "motion-evidence-20261208-v2",
-  "asset_sha256": "ef1f7e60f9e9a72d650da7f2144c29d9957483426936ba5ab9ac92faed566b79",
-  "configured_full_extension": "blocked_by_rendered_contact",
+  "asset_sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
+  "configured_full_extension": "configured_request_reached",
   "missing_controls": [],
-  "limited_drawers": [
-    {
-      "id": "drawer_convertible",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.024152266741869682,
-      "requested_visual_mm": 360,
-      "accepted_visual_mm": 8.694816027073086,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_upper_left_produce",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.6537792563053116,
-      "requested_visual_mm": 240,
-      "accepted_visual_mm": 156.9070215132748,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_upper_left_fresh",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.6537792563053116,
-      "requested_visual_mm": 240,
-      "accepted_visual_mm": 156.9070215132748,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_upper_right_produce",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.6537792563053116,
-      "requested_visual_mm": 240,
-      "accepted_visual_mm": 156.9070215132748,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_upper_right_fresh",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.6537792563053116,
-      "requested_visual_mm": 240,
-      "accepted_visual_mm": 156.9070215132748,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    }
-  ],
-  "unguarded_geometry": "surface_crossing_detected",
+  "limited_drawers": [],
+  "unguarded_geometry": "no_strict_surface_crossing_detected_in_tested_pose",
   "physical_kinematics": "needs_verification",
   "physical_installation": "needs_verification",
   "verification_complete": false,
   "scope": "Requested linear drawer movement in the current rendered geometry; no manufacturer hinge/travel certification.",
   "sku": "P606GBB092.CKOR",
   "original_angle_limits_preserved": true,
+  "official_angle_limits_preserved": true,
+  "drawer_dimensions_and_travel_preserved": true,
+  "source_motion_revision": "remaining14-photo-20261208-v4",
   "continuous_linear_contact_guard": "tools/modeling/installation/self-collision.mjs",
-  "native_full_pose_surface_crossings": 4,
+  "native_full_pose_surface_crossings": 0,
   "door_change_retracts_drawers": true
 }

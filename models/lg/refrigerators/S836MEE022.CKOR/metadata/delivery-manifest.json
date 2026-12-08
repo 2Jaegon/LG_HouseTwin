@@ -1,10 +1,115 @@
 {
   "sku": "S836MEE022.CKOR",
-  "revision": "inspection-v1",
-  "date": "2026-12-02",
-  "latest_source_revision": "v3",
-  "interactive_asset": "web/S836MEE022-inspection.glb",
+  "revision": "remaining14-photo-20261208-v4",
+  "date": "2026-12-08",
+  "latest_source_revision": "v4-motion (CAD solids v3 retained)",
+  "interactive_asset": "web/S836MEE022-inspection-v4.glb",
   "final_files": [
+    {
+      "path": "source/v3/S836MEE022-v3.f3d",
+      "bytes": 1431199,
+      "sha256": "b16e397018e246742cdb6dbadcda06fe0a53f2d808490889dfba1b5c84dc0d49"
+    },
+    {
+      "path": "source/v3/S836MEE022-v3.step",
+      "bytes": 1897967,
+      "sha256": "c892ec60eec13508590b1c79d796ab0cc77bad308187e821ff91375314995d1e"
+    },
+    {
+      "path": "source/v4/S836MEE022-v4.blend",
+      "bytes": 4360154,
+      "sha256": "04ad11075674282ff09df679fab20fab827eb316a5dcf2b4050ba2e3b96980cb"
+    },
+    {
+      "path": "web/S836MEE022-closed-v4.glb",
+      "sha256": "1da9ebefe3045757b9ae59e783352de8c0b44d1da692a351939a60d657f4f09e",
+      "bytes": 5722948
+    },
+    {
+      "path": "web/S836MEE022-open-v4.glb",
+      "sha256": "1615150a60982d694631657db4af6d41235a911b99c905353cfb989be44ee202",
+      "bytes": 5723056
+    },
+    {
+      "path": "web/S836MEE022-inspection-v4.glb",
+      "sha256": "7ed05833217c979c48f43294d6c5b09aaa70a2bf9a7e65a991d4cc4eae1b3cb7",
+      "bytes": 5729264
+    }
+  ],
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
+  "scores": {
+    "closed_score": 93.75,
+    "open_score": 91.25
+  },
+  "physical_accuracy_percent": null,
+  "installation_sweep": "needs_verification",
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/S836MEE022-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null,
+  "installation_layout": {
+    "revision": "site-assessment-20261204-v2",
+    "contract": {
+      "path": "metadata/installation-layout.json",
+      "sha256": "5e0f9b7a3c38c3b875c8e9143330aae99769109af1edfef76f5041793cd3ddf7"
+    },
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "07b8da9b0276f04d4ce2d69d5a133fb1d8eefda77e6c2b4a6a60313d9f49599c"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
+    "normalized_type": "freestanding",
+    "default_profile": "manual_general",
+    "registry": "docs/modeling/installation-20261204/registry.json",
+    "viewer": "tools/modeling/installation/index.html?sku=S836MEE022.CKOR",
+    "engine": "tools/modeling/installation/layout-engine.mjs",
+    "rig_adapter": "tools/modeling/installation/rig-adapter.mjs",
+    "legacy_policy_scope": "Historical sweep/scene evidence only. Current rear clearance and automatic cabinet planning MUST use installation-layout.json; do not merge profiles.",
+    "qa": "qa/installation-layout.json",
+    "physical_installation": "needs_verification",
+    "ventilation_performance": "needs_verification",
+    "source_and_GLB_geometry_unchanged": false,
+    "production_deployed": false,
+    "closed_mesh_geometry_preserved": true
+  },
+  "motion_safety": {
+    "path": "metadata/motion-safety.json",
+    "sha256": "85feb7a3c8d1cbb73c346f5e7b74c18cd2c2c1f282dc50d254d4229fb917fd28",
+    "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
+    "source_scope": "software self-contact guard; not manufacturer full extraction limit",
+    "QA": "qa/motion-self-collision.json"
+  },
+  "motion_verification": {
+    "path": "metadata/motion-verification.json",
+    "sha256": "324ff1e43d03c166665c91d02c2d67e57a2f452c9ad5ba132e7d331d91da7ae3",
+    "configured_full_extension": "configured_request_reached",
+    "physical_kinematics": "needs_verification",
+    "verification_complete": false
+  },
+  "clearance_coverage": {
+    "path": "metadata/clearance-coverage.json",
+    "sha256": "caf83e0cbffe2e37a31a88725e6bebbd3dc253d8f45742004cc9c593bf97477f",
+    "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
+  },
+  "motion_revision": {
+    "plan": "docs/modeling/motion-self-collision-20261208/geometry-v4/revision-plan.json",
+    "controller": "models/lg/refrigerators/S836MEE022.CKOR/integration/motion-v4-controller.mjs",
+    "source": "models/lg/refrigerators/S836MEE022.CKOR/source/v4/S836MEE022-v4.blend",
+    "closed_geometry_preserved": true,
+    "physical_kinematics": "needs_verification",
+    "QA": "source reopened, clips/runtime matched; browser review pending"
+  },
+  "previous_final_files_preserved": [
     {
       "path": "source/v3/S836MEE022-v3.f3d",
       "bytes": 1431199,
@@ -45,69 +150,5 @@
       "bytes": 5722172,
       "sha256": "326aa87df17e1e6a92b3be64716a12d7a4e612e3e156e59f8a45b585f7739220"
     }
-  ],
-  "inspection_contract": "metadata/inspection-contract.json",
-  "inspection_shapes": "metadata/inspection-shapes.json",
-  "inspection_scenes": "metadata/inspection-scenes.json",
-  "installation_policy": "metadata/installation-policy.json",
-  "value_provenance": "metadata/inspection-values.json",
-  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
-  "node_QA": "qa/inspection-v1/regression.json",
-  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
-  "scores": {
-    "closed_score": 93.75,
-    "open_score": 91.25
-  },
-  "physical_accuracy_percent": null,
-  "installation_sweep": "needs_verification",
-  "operational_registration": false,
-  "production_connected": false,
-  "field_verified": false,
-  "original_source_and_assets_preserved": true,
-  "old_interactive_asset": "web/S836MEE022-interactive.glb",
-  "old_interactive_asset_superseded_for_current_handoff": true,
-  "derived_master_note": null,
-  "installation_layout": {
-    "revision": "site-assessment-20261204-v2",
-    "contract": {
-      "path": "metadata/installation-layout.json",
-      "sha256": "616dcb2af34e254909494bdc79b2657f1024b049a93e24790eee83b7391702a9"
-    },
-    "site_requirements": {
-      "path": "metadata/site-requirements.json",
-      "sha256": "07b8da9b0276f04d4ce2d69d5a133fb1d8eefda77e6c2b4a6a60313d9f49599c"
-    },
-    "assessment": "tools/modeling/installation/site-assessment.mjs",
-    "normalized_type": "freestanding",
-    "default_profile": "manual_general",
-    "registry": "docs/modeling/installation-20261204/registry.json",
-    "viewer": "tools/modeling/installation/index.html?sku=S836MEE022.CKOR",
-    "engine": "tools/modeling/installation/layout-engine.mjs",
-    "rig_adapter": "tools/modeling/installation/rig-adapter.mjs",
-    "legacy_policy_scope": "Historical sweep/scene evidence only. Current rear clearance and automatic cabinet planning MUST use installation-layout.json; do not merge profiles.",
-    "qa": "qa/installation-layout.json",
-    "physical_installation": "needs_verification",
-    "ventilation_performance": "needs_verification",
-    "source_and_GLB_geometry_unchanged": true,
-    "production_deployed": false
-  },
-  "motion_safety": {
-    "path": "metadata/motion-safety.json",
-    "sha256": "32088cff9eb2ffc516e6ac2fc07ecc54ae148eadd26592707e4a7e2eb8c5feb2",
-    "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
-    "source_scope": "software self-contact guard; not manufacturer full extraction limit",
-    "QA": "qa/motion-self-collision.json"
-  },
-  "motion_verification": {
-    "path": "metadata/motion-verification.json",
-    "sha256": "95b32d3432db6c59924fa9a1c68ad9089bd9caa570b498f914e720e7eef70e95",
-    "configured_full_extension": "blocked_by_rendered_contact",
-    "physical_kinematics": "needs_verification",
-    "verification_complete": false
-  },
-  "clearance_coverage": {
-    "path": "metadata/clearance-coverage.json",
-    "sha256": "36bb9df5270000c4ed52e79d82529650a416e3db3331067630301d3cf4f3cc77",
-    "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
-  }
+  ]
 }

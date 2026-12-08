@@ -33,12 +33,73 @@
       "inboard_endpoint_mm": 26,
       "forward_peak_mm": 6,
       "translation_law": "inboard=13*sin(pi*f)+26*f; forward=6*sin(pi*f), f=degrees/110; reconstructed to match manual32 I1155 open-width footprint, not manufacturer linkage",
-      "range_status": "official refrigerator maximum and manual open width; pivot and path estimated",
+      "range_status": "official limit preserved; reference path estimated",
       "closed_position_glb_m": [
         -0.432,
         0.858,
         0.328
-      ]
+      ],
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          -23.499995470046997,
+          0,
+          -44.50002312660217
+        ],
+        "inward_peak_mm": 13,
+        "forward_peak_mm": 6,
+        "forward_endpoint_mm": 70.20002603530884,
+        "source_primary_leaf_depth_mm": 70.20002603530884,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            -0.455499995470047,
+            0.8579999403953552,
+            0.28349997687339784
+          ],
+          "max": [
+            -0.0014999888073652934,
+            1.8629999952316285,
+            0.3544999866485596
+          ]
+        },
+        "method": "P606 own dispenser upper leaf: source-leaf-depth display advance to reproduce housing/mouth separation in gallery06; not an official translation distance; lower drawer rig preserved",
+        "limits": {
+          "previous_software_max_deg": 110,
+          "software_max_deg": 110,
+          "official_max_deg": 110,
+          "category": "unchanged_official_limit",
+          "photo_pose_estimate_deg": 110,
+          "not_a_measured_angle": true,
+          "basis": "Existing limit retained; main/outer door control and geometry relationship separately reviewed"
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/00_medium-interior01.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/11_medium11.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/12_p616gbb092.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "pose_deg": 110,
+      "photo_pose_deg": 110,
+      "previous_temporary_max_deg": null,
+      "evidence": {
+        "path_verified": false,
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
+      }
     },
     "door_upper_right": {
       "pivot_mm": [
@@ -56,12 +117,73 @@
       "inboard_endpoint_mm": 26,
       "forward_peak_mm": 6,
       "translation_law": "inboard=13*sin(pi*f)+26*f; forward=6*sin(pi*f), f=degrees/110; reconstructed to match manual32 I1155 open-width footprint, not manufacturer linkage",
-      "range_status": "official refrigerator maximum and manual open width; pivot and path estimated",
+      "range_status": "official limit preserved; reference path estimated",
       "closed_position_glb_m": [
         0.432,
         0.858,
         0.328
-      ]
+      ],
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          23.499995470046997,
+          0,
+          -44.499993324279785
+        ],
+        "inward_peak_mm": 13,
+        "forward_peak_mm": 6,
+        "forward_endpoint_mm": 70.20002603530884,
+        "source_primary_leaf_depth_mm": 70.20002603530884,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            0.0014999888073652934,
+            0.8579999403953552,
+            0.28350000667572023
+          ],
+          "max": [
+            0.455499995470047,
+            1.8629999952316285,
+            0.35370003271102907
+          ]
+        },
+        "method": "P606 own dispenser upper leaf: source-leaf-depth display advance to reproduce housing/mouth separation in gallery06; not an official translation distance; lower drawer rig preserved",
+        "limits": {
+          "previous_software_max_deg": 110,
+          "software_max_deg": 110,
+          "official_max_deg": 110,
+          "category": "unchanged_official_limit",
+          "photo_pose_estimate_deg": 110,
+          "not_a_measured_angle": true,
+          "basis": "Existing limit retained; main/outer door control and geometry relationship separately reviewed"
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/00_medium-interior01.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/11_medium11.jpg",
+          "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/12_p616gbb092.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "pose_deg": 110,
+      "photo_pose_deg": 110,
+      "previous_temporary_max_deg": null,
+      "evidence": {
+        "path_verified": false,
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
+      }
     }
   },
   "drawers": {
@@ -8548,5 +8670,12 @@
     "P6161860 height excluded; exact P606 manual32 gives1863"
   ],
   "opening_width_reference_mm": 1155,
-  "opening_width_source": "Exact P606 manual32 / online topic49 I dimension; both upper doors110, reconstructed endpoint calibration. Not factory linkage or site clearance."
+  "opening_width_source": "Exact P606 manual32 / online topic49 I dimension; both upper doors110, reconstructed endpoint calibration. Not factory linkage or site clearance.",
+  "motion_usage": {
+    "revision": "remaining14-photo-20261208-v4",
+    "purpose": "photo-guided display reconstruction; not factory kinematics",
+    "installation_eligible": false,
+    "source_geometry_unchanged": true,
+    "active_path": "hinge.reference_pose; prior formula retained only for preserved original controller"
+  }
 }

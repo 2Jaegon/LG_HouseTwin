@@ -1722,31 +1722,19 @@
     "zip_manifest": "docs/modeling/installation-20261204/aggregate-package.json"
   },
   "motion_self_collision": {
-    "status": "six_source_motions_revised_factory_kinematics_unverified",
+    "status": "all_configured_preview_travel_reached_physical_unverified",
     "model_count": 47,
-    "raw_affected_models": 14,
+    "raw_affected_models": 0,
     "guarded_affected_models": 0,
     "report": "docs/modeling/motion-self-collision-20261208/handoff.json",
     "physical_installation": "needs_verification",
     "production_deployed": false
   },
   "motion_geometry_verification": {
-    "revision": "photo-guided-20261208-v4",
-    "verification_run_complete": true,
+    "revision": "remaining14-photo-guided-20261208-v4",
+    "verification_run_complete": false,
     "verification_complete": false,
-    "source_motion_modified_models": [
-      "G646MEE021.AKOR",
-      "G646GBB031.AKOR",
-      "G646GBB021.AKOR",
-      "D646GBB041.CKOR",
-      "D646MEE021.CKOR",
-      "D646SLL041.CKOR"
-    ],
-    "source_geometry_modified": false,
-    "canonical_GLBs_modified": true,
-    "all_previous_source_and_GLBs_preserved": true,
-    "runtime_checked_models": 47,
-    "configured_full_extension_blocked_models": [
+    "newly_revised_models": [
       "G646GBB341.AKOR",
       "H876GBB011.CKOR",
       "H876GBB111.CKOR",
@@ -1762,15 +1750,180 @@
       "T876MEE1H1.CKOR",
       "T876MQQ1H1.CKOR"
     ],
+    "source_motion_modified_models": [
+      "D646GBB041.CKOR",
+      "D646MEE021.CKOR",
+      "D646SLL041.CKOR",
+      "G646GBB021.AKOR",
+      "G646GBB031.AKOR",
+      "G646GBB341.AKOR",
+      "G646MEE021.AKOR",
+      "H876GBB011.CKOR",
+      "H876GBB111.CKOR",
+      "M616GBB0M1.AKOR",
+      "M876GBB231.AKOR",
+      "M876GBB582.AKOR",
+      "P606GBB092.CKOR",
+      "S834MEE111.CKOR",
+      "S836MDS002.CKOR",
+      "S836MEE022.CKOR",
+      "T873MEE111.CKOR",
+      "T876MEE012.CKOR",
+      "T876MEE1H1.CKOR",
+      "T876MQQ1H1.CKOR"
+    ],
+    "closed_mesh_geometry_preserved": true,
+    "canonical_GLBs_modified": true,
+    "all_previous_source_and_GLBs_preserved": true,
+    "runtime_checked_models": null,
+    "configured_full_extension_blocked_models": [],
     "physical_kinematics_verified_models": 0,
-    "official_freezer_maximum_deg": null,
-    "official_full_drawer_travel_mm": null,
-    "original_angle_and_drawer_limits_preserved": true,
+    "official_angle_limits_preserved": true,
+    "drawer_dimensions_and_travel_preserved": true,
+    "temporary_preview_caps_changed": [
+      {
+        "sku": "H876GBB011.CKOR",
+        "control": "door_lower_left",
+        "previous_temporary_deg": 110,
+        "temporary_photo_pose_deg": 135,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "H876GBB011.CKOR",
+        "control": "door_lower_right",
+        "previous_temporary_deg": 110,
+        "temporary_photo_pose_deg": 135,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "H876GBB111.CKOR",
+        "control": "door_lower_left",
+        "previous_temporary_deg": 110,
+        "temporary_photo_pose_deg": 135,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "H876GBB111.CKOR",
+        "control": "door_lower_right",
+        "previous_temporary_deg": 110,
+        "temporary_photo_pose_deg": 135,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "M876GBB231.AKOR",
+        "control": "door_lower_left",
+        "previous_temporary_deg": 110,
+        "temporary_photo_pose_deg": 135,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "M876GBB231.AKOR",
+        "control": "door_lower_right",
+        "previous_temporary_deg": 110,
+        "temporary_photo_pose_deg": 135,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "S834MEE111.CKOR",
+        "control": "door_left",
+        "previous_temporary_deg": 120,
+        "temporary_photo_pose_deg": 140,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "S834MEE111.CKOR",
+        "control": "door_right",
+        "previous_temporary_deg": 120,
+        "temporary_photo_pose_deg": 140,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "S836MDS002.CKOR",
+        "control": "door_left",
+        "previous_temporary_deg": 120,
+        "temporary_photo_pose_deg": 140,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "S836MDS002.CKOR",
+        "control": "door_right",
+        "previous_temporary_deg": 120,
+        "temporary_photo_pose_deg": 140,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "S836MEE022.CKOR",
+        "control": "door_left",
+        "previous_temporary_deg": 120,
+        "temporary_photo_pose_deg": 140,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "S836MEE022.CKOR",
+        "control": "door_right",
+        "previous_temporary_deg": 120,
+        "temporary_photo_pose_deg": 140,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "T873MEE111.CKOR",
+        "control": "door_lower_left",
+        "previous_temporary_deg": 110,
+        "temporary_photo_pose_deg": 135,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "T873MEE111.CKOR",
+        "control": "door_lower_right",
+        "previous_temporary_deg": 110,
+        "temporary_photo_pose_deg": 135,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "T876MEE012.CKOR",
+        "control": "door_lower_left",
+        "previous_temporary_deg": 110,
+        "temporary_photo_pose_deg": 135,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "T876MEE012.CKOR",
+        "control": "door_lower_right",
+        "previous_temporary_deg": 110,
+        "temporary_photo_pose_deg": 135,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "T876MQQ1H1.CKOR",
+        "control": "door_lower_left",
+        "previous_temporary_deg": 110,
+        "temporary_photo_pose_deg": 135,
+        "official_maximum_deg": null
+      },
+      {
+        "sku": "T876MQQ1H1.CKOR",
+        "control": "door_lower_right",
+        "previous_temporary_deg": 110,
+        "temporary_photo_pose_deg": 135,
+        "official_maximum_deg": null
+      }
+    ],
+    "G646GBB341_freezer_temporary_limit_deg": 110,
+    "additional_body_contact_review": {
+      "models": [
+        "G646GBB341.AKOR",
+        "M876GBB582.AKOR",
+        "P606GBB092.CKOR"
+      ],
+      "passed": false,
+      "scope": "Additional exploratory external body check, including inherited liner/frame contacts. A failed body sample is retained separately from the drawer/door preview regression and is not installation evidence.",
+      "physical_installation": "needs_verification"
+    },
     "production_deployed": false,
     "next_required_evidence": [
-      "Exact-SKU freezer door opening plan or fixed-camera top-view real video through the complete range, including maximum body-referenced protrusion",
-      "Exact-SKU drawer outer dimensions and rail full extension travel, and applicable removal procedure",
-      "G646GBB341 separate review: existing guide-endpoint reconstruction is not replaced by another model; remaining 13 different-family models are not assigned G646 kinematics"
+      "Exact-SKU main/freezer/MagicSpace door opening plan or fixed-camera real top-view video through full motion, including body-side datum and maximum protrusion",
+      "Exact-SKU drawer outer geometry, rail travel and applicable bin/removal procedure",
+      "Factory hinge axes/linkage and model-specific intermediate paths; scene geometry and adjacent furniture must be surveyed separately"
     ]
   },
   "installation_clearance_audit": {
@@ -1813,7 +1966,7 @@
     "csv": "docs/modeling/clearance-audit-20261208/model-clearances.csv"
   },
   "remaining14_motion_revision": {
-    "status": "WIP references reviewed; source edits and r160 review pending",
+    "status": "source_runtime_complete_browser_pending",
     "models": [
       "G646GBB341.AKOR",
       "H876GBB011.CKOR",
@@ -1830,7 +1983,10 @@
       "T876MEE1H1.CKOR",
       "T876MQQ1H1.CKOR"
     ],
-    "official_unknowns_stay_pending": true,
-    "production_deployed": false
+    "source": "docs/modeling/motion-self-collision-20261208/geometry-v4/handoff.json",
+    "physical_installation": "needs_verification",
+    "remaining_implementation_WIP": [
+      "actual r160 review and ZIP"
+    ]
   }
 }

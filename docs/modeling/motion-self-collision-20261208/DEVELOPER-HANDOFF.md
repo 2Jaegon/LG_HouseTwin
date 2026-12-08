@@ -1,4 +1,10 @@
 <!-- motion-v4-current -->
+# 남은14종 원본·동작 보완 — 2026-12-08
+
+14종의 기존 BLEND에서 문 동작을 보완해 새 source/v4 BLEND와 closed/open/inspection-v4 GLB를 저장했다. 이전6종과 합쳐20종이 새 원본 동작을 사용한다. 47종 모두 현재 설정한 시각화 인출에 도달하며 접촉 보호에 제한된 모델은0종이다. 이는 공식 전 인출량/실물 경로 검증이 아니다. 실제 설치 판정은47종 모두 확인 필요. 공식 최대각·추정 경로·임시값을 구분했다. G646GBB341 냉동문110도 임시 제한은 유지했다. 개발자 전달: docs/modeling/motion-self-collision-20261208/geometry-v4/DEVELOPER-HANDOFF.md. 통합 ZIP은 aggregate-package.json 기준. 운영 배포 없음.
+
+<!-- previous-motion-v4 -->
+<!-- motion-v4-current -->
 # 현재 원본 동작 v4
 
 최신 전달 기준은 geometry-v3/DEVELOPER-HANDOFF.md와 handoff.json이다. 6종의 BLEND/GLB 문 동작을 보완했고 설정 최대 인출 미통과는 현재14종이다. 아래는 첫 접촉 보호 도입 당시20종 결과의 역사적 설명이다. 원본 파일 보존과 현재 가동 GLB/동작이 변경되지 않았다는 의미는 다르다. 제조사 경로·공식 전 인출량과 실물 설치는 여전히 확인 필요다.

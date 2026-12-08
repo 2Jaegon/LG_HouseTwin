@@ -1,7 +1,7 @@
 {
   "sku": "H876GBB011.CKOR",
   "revision": "drawer-contact-20261208-v1",
-  "asset_sha256": "ff24799d83a9b4611665df85eeae1b0b3fe7f1317efcbb9b0992f19a8ba6a9d6",
+  "asset_sha256": "d451af97f04eed1f8adc86526fca84cda496422c502217f48fa3ff7179d60595",
   "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
   "guard_module": "tools/modeling/installation/self-collision.mjs",
   "unguarded_clip_playback_is_not_the_supported_drawer_interaction": true,

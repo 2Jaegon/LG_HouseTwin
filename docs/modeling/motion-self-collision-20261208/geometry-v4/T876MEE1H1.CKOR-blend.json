@@ -1,0 +1,34 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "actual_tool": "Blender 5.3.0",
+  "source": "models/lg/refrigerators/T876MEE1H1.CKOR/source/v4/T876MEE1H1-v4.blend",
+  "source_sha256": "437d57324e61ea132c6475878fdb33dfdc45fb5e7ce43c8fb310fe06c0a7c511",
+  "source_v3_preserved": true,
+  "closed_mesh_bounds_preserved": true,
+  "all_mesh_vertices_and_materials_preserved": true,
+  "door_location_rotation_actions_rebaked": true,
+  "drawer_geometry_and_travel_preserved": true,
+  "official_angle_limits_preserved": true,
+  "temporary_preview_caps_changed": false,
+  "mesh_count": 276,
+  "original_node_count": 300,
+  "exports": [
+    {
+      "path": "web/T876MEE1H1-closed-v4.glb",
+      "sha256": "f7451289d1085e8445028407c89613ddbf8a75edc138d2d2235518010b0b88d3",
+      "bytes": 8446132
+    },
+    {
+      "path": "web/T876MEE1H1-open-v4.glb",
+      "sha256": "664d88c9cf4914232c48f111f9f34b1924489a1f102d0132c283f95486f4a324",
+      "bytes": 8446408
+    },
+    {
+      "path": "web/T876MEE1H1-inspection-v4.glb",
+      "sha256": "a50a40bff82164066d786bf119d9cc88fa0ff755cf936c9cf352066ff2e377b6",
+      "bytes": 8460872
+    }
+  ],
+  "physical_kinematics": "needs_verification",
+  "verification_complete": false
+}

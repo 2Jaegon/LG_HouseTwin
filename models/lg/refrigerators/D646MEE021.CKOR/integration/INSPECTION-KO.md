@@ -1,7 +1,7 @@
 <!-- current-motion-v4 -->
-# 현재 문 동작 전달본 v4
+# 현재 문·서랍 동작 전달본 v4
 
-최신 가동 파일은 web/D646MEE021-inspection-v4.glb, 제어기는 integration/motion-v4-controller.mjs, 동작 데이터는 metadata/parts-motion.json이다. 새 편집 원본은 source/v4 BLEND이며 닫힌 CAD 고정 형상은 source/v3 F3D/STEP를 보존한다. 공식 사진 기반 시각화 보완이며 실제 힌지 법칙·냉동문 최대각·전 인출량은 확인 필요다. 이전 원본과 아래 이전 전달 기록은 보존했다. 상세 범위는 docs/modeling/motion-self-collision-20261208/geometry-v3/DEVELOPER-HANDOFF.md.
+web/D646MEE021-inspection-v4.glb + integration/motion-v4-controller.mjs + metadata/parts-motion.json을 함께 사용한다. 편집 원본은 source/v4 BLEND이며 닫힌 CAD 고정 형상은 source/v3 F3D/STEP를 보존했다. 닫힌 메시·재질·서랍 치수·인출량은 유지하고 문 위치/회전 클립을 보완했다. 공식 사진·연결 영상에 따른 시각화 재구성이며 실제 축·복합 경첩 법칙·미확인 최대각·레일 인출량과 설치 적합은 확인 필요다. 임시 표시각은 제조사 최대각이 아니다. 상세 근거와 검수: docs/modeling/motion-self-collision-20261208/geometry-v3/DEVELOPER-HANDOFF.md. 전체 최신 요약은 geometry-v4를 따른다.
 
 <!-- previous-motion-delivery -->
 # D646MEE021.CKOR 추가 공간·개폐 검수 전달

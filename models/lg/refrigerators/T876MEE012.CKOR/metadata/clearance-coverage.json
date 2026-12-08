@@ -1,7 +1,7 @@
 {
   "sku": "T876MEE012.CKOR",
-  "asset_sha256": "7383164470e3e0bb756e035f77d3f7a062ba172d0c7417c86c9a6d66bd67e87e",
-  "contract_sha256": "76cd771ee5b6a60e1c9ffe926c1a229dce30d662f4814656744b8121675eec76",
+  "asset_sha256": "40bc94f0c54923b1b7e21fa6e60bc1d1e45074d7291a58db589a3a068ea20eb0",
+  "contract_sha256": "8ec3b58df15989cdb4f33cc0dc5714c64f88f11d2a626b89bb316f534db99f4c",
   "category": "refrigerators",
   "type": "freestanding",
   "default_profile": "manual_general",

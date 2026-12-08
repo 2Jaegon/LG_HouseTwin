@@ -1,0 +1,34 @@
+{
+  "sku": "T873MEE111.CKOR",
+  "actual_tool": "Blender 5.3.0",
+  "source": "models/lg/refrigerators/T873MEE111.CKOR/source/v4/T873MEE111-v4.blend",
+  "source_sha256": "259e2d3b38f17b6612d2b5ebd3092e127ec89fe69d6a76f387c29c7d1cb2b568",
+  "source_v3_preserved": true,
+  "closed_mesh_bounds_preserved": true,
+  "all_mesh_vertices_and_materials_preserved": true,
+  "door_location_rotation_actions_rebaked": true,
+  "drawer_geometry_and_travel_preserved": true,
+  "official_angle_limits_preserved": true,
+  "temporary_preview_caps_changed": true,
+  "mesh_count": 287,
+  "original_node_count": 305,
+  "exports": [
+    {
+      "path": "web/T873MEE111-closed-v4.glb",
+      "sha256": "0f31f58a7faeeebebdf0754f590aa4fe52607c138d64b34d0d6672c20899bcb9",
+      "bytes": 7754116
+    },
+    {
+      "path": "web/T873MEE111-open-v4.glb",
+      "sha256": "53bbffd4f5d88a5ec848156719efd7e70343b97a06922ce772d1726a8e907556",
+      "bytes": 7754388
+    },
+    {
+      "path": "web/T873MEE111-inspection-v4.glb",
+      "sha256": "1a74a602c96e6420d546d272b7025bd8c9061fac38b26fe681aae125c0153d81",
+      "bytes": 7767848
+    }
+  ],
+  "physical_kinematics": "needs_verification",
+  "verification_complete": false
+}

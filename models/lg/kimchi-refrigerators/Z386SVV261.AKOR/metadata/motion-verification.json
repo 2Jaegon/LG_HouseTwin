@@ -11,6 +11,9 @@
   "scope": "Requested linear drawer movement in the current rendered geometry; no manufacturer hinge/travel certification.",
   "sku": "Z386SVV261.AKOR",
   "original_angle_limits_preserved": true,
+  "official_angle_limits_preserved": true,
+  "drawer_dimensions_and_travel_preserved": true,
+  "source_motion_revision": null,
   "continuous_linear_contact_guard": "tools/modeling/installation/self-collision.mjs",
   "native_full_pose_surface_crossings": 0,
   "door_change_retracts_drawers": true

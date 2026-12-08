@@ -1,7 +1,7 @@
 {
   "sku": "T876MEE1H1.CKOR",
   "revision": "drawer-contact-20261208-v1",
-  "asset_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+  "asset_sha256": "a50a40bff82164066d786bf119d9cc88fa0ff755cf936c9cf352066ff2e377b6",
   "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
   "guard_module": "tools/modeling/installation/self-collision.mjs",
   "unguarded_clip_playback_is_not_the_supported_drawer_interaction": true,

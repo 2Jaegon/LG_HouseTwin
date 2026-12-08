@@ -261,7 +261,7 @@
       "max_deg": 135,
       "pose_deg": 135,
       "official_max_deg": 135,
-      "range_status": "official upper refrigerator 135",
+      "range_status": "official limit preserved; reference path estimated",
       "baseline": [
         "Upper-1Frame"
       ],
@@ -274,13 +274,70 @@
         "max_category": "official_spec",
         "max_source": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
         "path_verified": false,
-        "installation_eligible": false
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
       },
       "closed_position_glb_m": [
         -0.4300000071525574,
         0.8570000529289246,
         0.4410000145435333
-      ]
+      ],
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          -25.499999523162842,
+          0,
+          -81.00000023841858
+        ],
+        "inward_peak_mm": 0,
+        "forward_peak_mm": 0,
+        "forward_endpoint_mm": 0,
+        "source_primary_leaf_depth_mm": 97.19997644424438,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            -0.4555000066757202,
+            0.8569999933242798,
+            0.36000001430511475
+          ],
+          "max": [
+            -0.0024999999441206455,
+            1.8600000143051147,
+            0.45719999074935913
+          ]
+        },
+        "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+        "limits": {
+          "previous_software_max_deg": 135,
+          "software_max_deg": 135,
+          "official_max_deg": 135,
+          "category": "unchanged_official_limit",
+          "photo_pose_estimate_deg": 135,
+          "not_a_measured_angle": true,
+          "basis": "Existing limit retained; main/outer door control and geometry relationship separately reviewed"
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/00_medium-interior01.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/11_medium11.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/12_medium12.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/13_m876gbb231.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "photo_pose_deg": 135,
+      "previous_temporary_max_deg": null
     },
     "door_lower_left": {
       "pivot_mm": [
@@ -290,10 +347,10 @@
       ],
       "parent": null,
       "sign": -1,
-      "max_deg": 110,
-      "pose_deg": 110,
+      "max_deg": 135,
+      "pose_deg": 135,
       "official_max_deg": null,
-      "range_status": "visualization temporary 110; exact official maximum unconfirmed",
+      "range_status": "visualization temporary 135 degrees; official maximum unconfirmed",
       "baseline": [
         "Lower-1Frame",
         "Lower-1Panel"
@@ -307,13 +364,70 @@
         "max_category": "visualization_estimate",
         "max_source": null,
         "path_verified": false,
-        "installation_eligible": false
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
       },
       "closed_position_glb_m": [
         -0.4300000071525574,
         0.027000000700354576,
         0.4410000145435333
-      ]
+      ],
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          -25.499999523162842,
+          0,
+          -81.00000023841858
+        ],
+        "inward_peak_mm": 0,
+        "forward_peak_mm": 0,
+        "forward_endpoint_mm": 0,
+        "source_primary_leaf_depth_mm": 97.19997644424438,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            -0.4555000066757202,
+            0.027000000700354576,
+            0.36000001430511475
+          ],
+          "max": [
+            -0.0024999999441206455,
+            0.8149999976158142,
+            0.45899999141693115
+          ]
+        },
+        "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+        "limits": {
+          "previous_software_max_deg": 110,
+          "software_max_deg": 135,
+          "official_max_deg": null,
+          "category": "temporary_visualization_limit",
+          "photo_pose_estimate_deg": 135,
+          "not_a_measured_angle": true,
+          "basis": "Reviewed exact-model empty full-open photos: ordinary four-door lower leaves visually follow the upper leaf plane; side-by-side reference shows a wider-open inside face. Rounded authored photo pose/preview cap only, not an angular measurement or copied official freezer limit."
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/00_medium-interior01.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/11_medium11.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/12_medium12.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/13_m876gbb231.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "photo_pose_deg": 135,
+      "previous_temporary_max_deg": 110
     },
     "door_upper_right": {
       "pivot_mm": [
@@ -326,7 +440,7 @@
       "max_deg": 135,
       "pose_deg": 135,
       "official_max_deg": 135,
-      "range_status": "official upper refrigerator 135",
+      "range_status": "official limit preserved; reference path estimated",
       "baseline": [
         "Upper1Frame"
       ],
@@ -339,13 +453,70 @@
         "max_category": "official_spec",
         "max_source": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
         "path_verified": false,
-        "installation_eligible": false
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
       },
       "closed_position_glb_m": [
         0.4300000071525574,
         0.8570000529289246,
         0.4410000145435333
-      ]
+      ],
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          25.499999523162842,
+          0,
+          -81.00000023841858
+        ],
+        "inward_peak_mm": 0,
+        "forward_peak_mm": 0,
+        "forward_endpoint_mm": 0,
+        "source_primary_leaf_depth_mm": 97.19997644424438,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            0.0024999999441206455,
+            0.8569999933242798,
+            0.36000001430511475
+          ],
+          "max": [
+            0.4555000066757202,
+            1.8600000143051147,
+            0.45719999074935913
+          ]
+        },
+        "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+        "limits": {
+          "previous_software_max_deg": 135,
+          "software_max_deg": 135,
+          "official_max_deg": 135,
+          "category": "unchanged_official_limit",
+          "photo_pose_estimate_deg": 135,
+          "not_a_measured_angle": true,
+          "basis": "Existing limit retained; main/outer door control and geometry relationship separately reviewed"
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/00_medium-interior01.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/11_medium11.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/12_medium12.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/13_m876gbb231.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "photo_pose_deg": 135,
+      "previous_temporary_max_deg": null
     },
     "door_lower_right": {
       "pivot_mm": [
@@ -355,10 +526,10 @@
       ],
       "parent": null,
       "sign": 1,
-      "max_deg": 110,
-      "pose_deg": 110,
+      "max_deg": 135,
+      "pose_deg": 135,
       "official_max_deg": null,
-      "range_status": "visualization temporary 110; exact official maximum unconfirmed",
+      "range_status": "visualization temporary 135 degrees; official maximum unconfirmed",
       "baseline": [
         "Lower1Frame",
         "Lower1Panel"
@@ -372,13 +543,70 @@
         "max_category": "visualization_estimate",
         "max_source": null,
         "path_verified": false,
-        "installation_eligible": false
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
       },
       "closed_position_glb_m": [
         0.4300000071525574,
         0.027000000700354576,
         0.4410000145435333
-      ]
+      ],
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          25.499999523162842,
+          0,
+          -81.00000023841858
+        ],
+        "inward_peak_mm": 0,
+        "forward_peak_mm": 0,
+        "forward_endpoint_mm": 0,
+        "source_primary_leaf_depth_mm": 97.19997644424438,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            0.0024999999441206455,
+            0.027000000700354576,
+            0.36000001430511475
+          ],
+          "max": [
+            0.4555000066757202,
+            0.8149999976158142,
+            0.45899999141693115
+          ]
+        },
+        "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+        "limits": {
+          "previous_software_max_deg": 110,
+          "software_max_deg": 135,
+          "official_max_deg": null,
+          "category": "temporary_visualization_limit",
+          "photo_pose_estimate_deg": 135,
+          "not_a_measured_angle": true,
+          "basis": "Reviewed exact-model empty full-open photos: ordinary four-door lower leaves visually follow the upper leaf plane; side-by-side reference shows a wider-open inside face. Rounded authored photo pose/preview cap only, not an angular measurement or copied official freezer limit."
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/00_medium-interior01.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/11_medium11.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/12_medium12.jpg",
+          "models/lg/refrigerators/M876GBB231.AKOR/references/gallery/13_m876gbb231.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "photo_pose_deg": 135,
+      "previous_temporary_max_deg": 110
     },
     "door_magic_right": {
       "pivot_mm": [
@@ -9904,8 +10132,11 @@
   },
   "coordinate_system": "m Y-up +Z-front floor-center scale1",
   "motion_usage": {
-    "purpose": "visualization_only",
-    "installation_eligible": false
+    "purpose": "photo-guided display reconstruction; not factory kinematics",
+    "installation_eligible": false,
+    "revision": "remaining14-photo-20261208-v4",
+    "source_geometry_unchanged": true,
+    "active_path": "hinge.reference_pose; prior formula retained only for preserved original controller"
   },
   "asset_kinds": [
     "closed",

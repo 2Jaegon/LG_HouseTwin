@@ -1,7 +1,7 @@
 {
   "sku": "S836MEE022.CKOR",
-  "asset_sha256": "4622526f0af7cbb717706b556c80131aa23d25c49bd1ff66da987106c0485fb1",
-  "contract_sha256": "616dcb2af34e254909494bdc79b2657f1024b049a93e24790eee83b7391702a9",
+  "asset_sha256": "7ed05833217c979c48f43294d6c5b09aaa70a2bf9a7e65a991d4cc4eae1b3cb7",
+  "contract_sha256": "5e0f9b7a3c38c3b875c8e9143330aae99769109af1edfef76f5041793cd3ddf7",
   "category": "refrigerators",
   "type": "freestanding",
   "default_profile": "manual_general",

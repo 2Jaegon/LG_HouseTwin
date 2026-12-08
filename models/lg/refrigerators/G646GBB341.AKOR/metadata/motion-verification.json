@@ -1,98 +1,20 @@
 {
   "revision": "motion-evidence-20261208-v2",
-  "asset_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
-  "configured_full_extension": "blocked_by_rendered_contact",
+  "asset_sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043",
+  "configured_full_extension": "configured_request_reached",
   "missing_controls": [],
-  "limited_drawers": [
-    {
-      "id": "drawer_upper_left_produce",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.6550602379538969,
-      "requested_visual_mm": 220,
-      "accepted_visual_mm": 144.1132523498573,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_upper_left_fresh",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.6550602379538969,
-      "requested_visual_mm": 220,
-      "accepted_visual_mm": 144.1132523498573,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_upper_right_produce",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.6550602379538969,
-      "requested_visual_mm": 220,
-      "accepted_visual_mm": 144.1132523498573,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_upper_right_fresh",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.6550602379538969,
-      "requested_visual_mm": 220,
-      "accepted_visual_mm": 144.1132523498573,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_left_1",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.1308512296350046,
-      "requested_visual_mm": 260,
-      "accepted_visual_mm": 34.02131970510119,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_left_2",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.1308512296350046,
-      "requested_visual_mm": 260,
-      "accepted_visual_mm": 34.02131970510119,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_left_3",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.1308512296350046,
-      "requested_visual_mm": 260,
-      "accepted_visual_mm": 34.02131970510119,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_right_1",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.13085134425932093,
-      "requested_visual_mm": 260,
-      "accepted_visual_mm": 34.021349507423444,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_right_2",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.13085134425932093,
-      "requested_visual_mm": 260,
-      "accepted_visual_mm": 34.021349507423444,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    },
-    {
-      "id": "drawer_freezer_right_3",
-      "requested_fraction": 1,
-      "accepted_fraction": 0.13085134425932093,
-      "requested_visual_mm": 260,
-      "accepted_visual_mm": 34.021349507423444,
-      "travel_source": "visualization_estimate_not_factory_specification"
-    }
-  ],
-  "unguarded_geometry": "surface_crossing_detected",
+  "limited_drawers": [],
+  "unguarded_geometry": "no_strict_surface_crossing_detected_in_tested_pose",
   "physical_kinematics": "needs_verification",
   "physical_installation": "needs_verification",
   "verification_complete": false,
   "scope": "Requested linear drawer movement in the current rendered geometry; no manufacturer hinge/travel certification.",
   "sku": "G646GBB341.AKOR",
   "original_angle_limits_preserved": true,
+  "official_angle_limits_preserved": true,
+  "drawer_dimensions_and_travel_preserved": true,
+  "source_motion_revision": "remaining14-photo-20261208-v4",
   "continuous_linear_contact_guard": "tools/modeling/installation/self-collision.mjs",
-  "native_full_pose_surface_crossings": 10,
+  "native_full_pose_surface_crossings": 0,
   "door_change_retracts_drawers": true
 }

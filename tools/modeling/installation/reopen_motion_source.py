@@ -1,7 +1,7 @@
 """Actually reopen v4 BLEND and exported GLB; compare the unchanged closed geometry."""
 from pathlib import Path
-import bpy,json,hashlib
-R=Path(__file__).resolve().parents[3];D=R/'docs/modeling/motion-self-collision-20261208/geometry-v3';read=lambda p:json.loads(p.read_text('utf-8-sig'));sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();reports=[]
+import bpy,json,hashlib,os
+R=Path(__file__).resolve().parents[3];D=R/'docs/modeling/motion-self-collision-20261208'/os.environ.get('MOTION_PLAN_DIR','geometry-v3');read=lambda p:json.loads(p.read_text('utf-8-sig'));sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();reports=[]
 def boxes():
  out={}
  for o in bpy.data.objects:

@@ -78,8 +78,9 @@
     "qa": "qa/installation-layout.json",
     "physical_installation": "needs_verification",
     "ventilation_performance": "needs_verification",
-    "source_and_GLB_geometry_unchanged": true,
-    "production_deployed": false
+    "source_and_GLB_geometry_unchanged": false,
+    "production_deployed": false,
+    "closed_mesh_geometry_preserved": true
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
@@ -90,7 +91,7 @@
   },
   "motion_verification": {
     "path": "metadata/motion-verification.json",
-    "sha256": "370734cdef07a3df4096ee650d3cc952a1e0fbc02d5b8524a634dabb560528e8",
+    "sha256": "27e76334f2f99a1fcafc400bb00db375a4bb57772e48280b77ddd109cad548a3",
     "configured_full_extension": "configured_request_reached",
     "physical_kinematics": "needs_verification",
     "verification_complete": false
@@ -106,7 +107,7 @@
     "source": "models/lg/refrigerators/G646MEE021.AKOR/source/v4/G646MEE021-v4.blend",
     "closed_geometry_preserved": true,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened, clip/runtime matched; actual r160 checked"
+    "QA": "source reopened, clips/runtime matched; browser review pending"
   },
   "previous_final_files_preserved": [
     {

@@ -1,0 +1,34 @@
+{
+  "sku": "T876MEE012.CKOR",
+  "actual_tool": "Blender 5.3.0",
+  "source": "models/lg/refrigerators/T876MEE012.CKOR/source/v4/T876MEE012-v4.blend",
+  "source_sha256": "c6c7d97197515ce83c4ccf1678b66588fc125d1add9cbaf2acf01a0a9d9c7ac3",
+  "source_v3_preserved": true,
+  "closed_mesh_bounds_preserved": true,
+  "all_mesh_vertices_and_materials_preserved": true,
+  "door_location_rotation_actions_rebaked": true,
+  "drawer_geometry_and_travel_preserved": true,
+  "official_angle_limits_preserved": true,
+  "temporary_preview_caps_changed": true,
+  "mesh_count": 274,
+  "original_node_count": 292,
+  "exports": [
+    {
+      "path": "web/T876MEE012-closed-v4.glb",
+      "sha256": "6b8e917ca448cbc28a21310756ab1ba8636e59585a73fc0b314b01e9b9c2cb93",
+      "bytes": 7479548
+    },
+    {
+      "path": "web/T876MEE012-open-v4.glb",
+      "sha256": "c9d3c4530d235264f7942b924ce9ce481346bde59b8487cb56c4a728be5a547f",
+      "bytes": 7479832
+    },
+    {
+      "path": "web/T876MEE012-inspection-v4.glb",
+      "sha256": "40bc94f0c54923b1b7e21fa6e60bc1d1e45074d7291a58db589a3a068ea20eb0",
+      "bytes": 7493032
+    }
+  ],
+  "physical_kinematics": "needs_verification",
+  "verification_complete": false
+}

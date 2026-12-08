@@ -1,0 +1,34 @@
+{
+  "sku": "S836MDS002.CKOR",
+  "actual_tool": "Blender 5.3.0",
+  "source": "models/lg/refrigerators/S836MDS002.CKOR/source/v4/S836MDS002-v4.blend",
+  "source_sha256": "ce8e7fae5ce73f73cca02f54209982ebeffa91bae6e7194ae08da0904ff07fda",
+  "source_v3_preserved": true,
+  "closed_mesh_bounds_preserved": true,
+  "all_mesh_vertices_and_materials_preserved": true,
+  "door_location_rotation_actions_rebaked": true,
+  "drawer_geometry_and_travel_preserved": true,
+  "official_angle_limits_preserved": true,
+  "temporary_preview_caps_changed": true,
+  "mesh_count": 138,
+  "original_node_count": 148,
+  "exports": [
+    {
+      "path": "web/S836MDS002-closed-v4.glb",
+      "sha256": "571d1f942e89aa4a99817ef5e8ca4c7561734fa0f5ed5df531bc2b0b2c3e676a",
+      "bytes": 4956704
+    },
+    {
+      "path": "web/S836MDS002-open-v4.glb",
+      "sha256": "5f1769521cc706358d5149ff16d5900b59299b5b7f7fb8fbeecac185c716156e",
+      "bytes": 4956808
+    },
+    {
+      "path": "web/S836MDS002-inspection-v4.glb",
+      "sha256": "a70367d7b675006321e9bba9030123f2c08547e635c2c777b9d3f5c685c15182",
+      "bytes": 4963016
+    }
+  ],
+  "physical_kinematics": "needs_verification",
+  "verification_complete": false
+}

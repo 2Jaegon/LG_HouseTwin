@@ -1,0 +1,306 @@
+{
+  "models": [
+    {
+      "sku": "G646GBB341.AKOR",
+      "asset_sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        914.0000343322754,
+        1860.0001335144043,
+        709.0000808238983
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.000029475366286738118,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "H876GBB011.CKOR",
+      "asset_sha256": "d451af97f04eed1f8adc86526fca84cda496422c502217f48fa3ff7179d60595",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        917.9999828338623
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.000056994729970970494,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "H876GBB111.CKOR",
+      "asset_sha256": "0aea73a25641c60c83295cbdf643d953b0e4f26bb27982536ae6fa107ad35087",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        917.9999828338623
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.000056994729970970494,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [
+        "door_magic_right"
+      ],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "M616GBB0M1.AKOR",
+      "asset_sha256": "89c5d3efd10da5157de571d72e42fb57237905264cdc802a3804a6b863b2b798",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        698.0000436306
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.00003318766801596799,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "M876GBB231.AKOR",
+      "asset_sha256": "711f2c8214c1474401d6ebf59ec9ebb371cd957c423cb97ded05454325ae3ada",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        917.9999828338623
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.000044717255204734785,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [
+        "door_magic_right",
+        "door_magic_left"
+      ],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "asset_sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        914.0000343322754,
+        1860.000193119049,
+        918.0000424385071
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.000046533537603405135,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [
+        "door_magic_left",
+        "door_magic_right"
+      ],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "asset_sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        914.0000194311142,
+        1863.0000352859497,
+        709.140044740798
+      ],
+      "exported_door_clips_checked": 2,
+      "source_clip_samples": 122,
+      "source_clip_runtime_max_position_delta_mm": 0.0000672580681864258,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [],
+      "P606_auxiliary_tray": {
+        "additional_visual_travel_mm": 169.99999999999997,
+        "reset_stows_tray": true,
+        "official_travel_verified": false
+      },
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "S834MEE111.CKOR",
+      "asset_sha256": "00fbbfefb70a70dee5a01a3e8a1160a1e920f46f796910b65facd5774bda84c7",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        912.9999876022339,
+        1789.9999860674143,
+        912.9999876022339
+      ],
+      "exported_door_clips_checked": 2,
+      "source_clip_samples": 122,
+      "source_clip_runtime_max_position_delta_mm": 0.000019212398984191655,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [
+        "door_magic_right"
+      ],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "S836MDS002.CKOR",
+      "asset_sha256": "a70367d7b675006321e9bba9030123f2c08547e635c2c777b9d3f5c685c15182",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        912.9999876022339,
+        1789.9999618530273,
+        912.9999876022339
+      ],
+      "exported_door_clips_checked": 2,
+      "source_clip_samples": 122,
+      "source_clip_runtime_max_position_delta_mm": 0.000019212398984191655,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "S836MEE022.CKOR",
+      "asset_sha256": "7ed05833217c979c48f43294d6c5b09aaa70a2bf9a7e65a991d4cc4eae1b3cb7",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        912.9999876022339,
+        1789.9999618530273,
+        912.9999876022339
+      ],
+      "exported_door_clips_checked": 2,
+      "source_clip_samples": 122,
+      "source_clip_runtime_max_position_delta_mm": 0.000019212398984191655,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "T873MEE111.CKOR",
+      "asset_sha256": "1a74a602c96e6420d546d272b7025bd8c9061fac38b26fe681aae125c0153d81",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1786.9999408721924,
+        917.9999828338623
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.000056994729970970494,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [
+        "door_magic_right"
+      ],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "T876MEE012.CKOR",
+      "asset_sha256": "40bc94f0c54923b1b7e21fa6e60bc1d1e45074d7291a58db589a3a068ea20eb0",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1786.9999408721924,
+        917.9999828338623
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.000056994729970970494,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "T876MEE1H1.CKOR",
+      "asset_sha256": "a50a40bff82164066d786bf119d9cc88fa0ff755cf936c9cf352066ff2e377b6",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        914.000004529953,
+        1786.9999408721924,
+        918.0000126361847
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.000056994729970970494,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [
+        "door_magic_right"
+      ],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    },
+    {
+      "sku": "T876MQQ1H1.CKOR",
+      "asset_sha256": "fb7c68fa5f9a7cabbff4e78283c3b4317ceccc88d790fd2b05a638f7f91ad9c1",
+      "three_revision": "160",
+      "closed_whd_mm": [
+        913.9999747276306,
+        1786.9999408721924,
+        917.9999828338623
+      ],
+      "exported_door_clips_checked": 4,
+      "source_clip_samples": 244,
+      "source_clip_runtime_max_position_delta_mm": 0.000056994729970970494,
+      "continuous_linear_drawer_contact_guard_at_open_doors": "all configured display travel reached; not official maximum travel",
+      "rendered_full_pose_crossings": 0,
+      "magic_space_relative_controls_checked": [
+        "door_magic_right"
+      ],
+      "P606_auxiliary_tray": null,
+      "previous_CAD_BLEND_GLB_preserved": true,
+      "physical_kinematics": "needs_verification",
+      "verification_complete": false
+    }
+  ],
+  "passed": true,
+  "physical_certification": false
+}

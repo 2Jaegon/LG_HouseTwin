@@ -677,14 +677,14 @@
       "model": "G646GBB341",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/G646GBB341.AKOR",
-      "asset": "web/G646GBB341-inspection.glb",
-      "asset_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
+      "asset": "web/G646GBB341-inspection-v4.glb",
+      "asset_sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043",
       "nominal_whd_mm": [
         914,
         1860,
         709
       ],
-      "controller": "models/lg/refrigerators/G646GBB341.AKOR/integration/g646-controller.mjs",
+      "controller": "models/lg/refrigerators/G646GBB341.AKOR/integration/motion-v4-controller.mjs",
       "factory": "createG646Controller",
       "previous_type": "fit_max",
       "preserved_assets": [
@@ -715,10 +715,26 @@
         {
           "path": "web/G646GBB341-upper-open.glb",
           "sha256": "754b4f34a5ed3288c4ebc7a852062f362dc1ffa5889e313bb9665d3becde18d2"
+        },
+        {
+          "path": "source/v4/G646GBB341-v4.blend",
+          "sha256": "df6776c1948161ef7d395974aa4345fdf970123ebfe7c725c2d8bf5d7efbc405"
+        },
+        {
+          "path": "web/G646GBB341-closed-v4.glb",
+          "sha256": "837a455aa62923f61c3f7ff1f01a33446d8fd425c1e23afbf22b32874da9b5d0"
+        },
+        {
+          "path": "web/G646GBB341-open-v4.glb",
+          "sha256": "bc61b4fe3b88da7831b1945257b753e8e82b76a3ce1ff9dd8ca2c37d5b5f28ed"
+        },
+        {
+          "path": "web/G646GBB341-inspection-v4.glb",
+          "sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043"
         }
       ],
       "contract": "models/lg/refrigerators/G646GBB341.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "a002bf8b46d256f04e4330cae000de9dfdc5db4f2d1456bce1bee02d2166f876",
+      "contract_sha256": "0d892c47259bb59f25e3c739b8cbc6872a7f77fc49f97e2db788b3641e01c915",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -727,7 +743,8 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "guide_single"
+      "default_profile": "guide_single",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "G646MEE021.AKOR",
@@ -812,14 +829,14 @@
       "model": "H876GBB011",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/H876GBB011.CKOR",
-      "asset": "web/H876GBB011-inspection.glb",
-      "asset_sha256": "ff24799d83a9b4611665df85eeae1b0b3fe7f1317efcbb9b0992f19a8ba6a9d6",
+      "asset": "web/H876GBB011-inspection-v4.glb",
+      "asset_sha256": "d451af97f04eed1f8adc86526fca84cda496422c502217f48fa3ff7179d60595",
       "nominal_whd_mm": [
         914,
         1860,
         918
       ],
-      "controller": "models/lg/refrigerators/H876GBB011.CKOR/integration/selected-controller.mjs",
+      "controller": "models/lg/refrigerators/H876GBB011.CKOR/integration/motion-v4-controller.mjs",
       "factory": "createFridgeController",
       "previous_type": "freestanding",
       "preserved_assets": [
@@ -854,10 +871,26 @@
         {
           "path": "web/H876GBB011-upper-open.glb",
           "sha256": "0db268ab3549d78492e3b8fcf83a325b1901f65ef10f2ee0dcaf175a3d75dd4f"
+        },
+        {
+          "path": "source/v4/H876GBB011-v4.blend",
+          "sha256": "50b9a03f9a39e3f1a131a243c82c9e140c419a35546cf09f2bcb13eead060791"
+        },
+        {
+          "path": "web/H876GBB011-closed-v4.glb",
+          "sha256": "daffa8c34479356f6b3547136cd6a302f618a2d058bd51a0ecba0f7ff8aa56c3"
+        },
+        {
+          "path": "web/H876GBB011-open-v4.glb",
+          "sha256": "949d8957160d7b283fe5a1cab5f5154fb978cb7408f771c0fee50da151e2d435"
+        },
+        {
+          "path": "web/H876GBB011-inspection-v4.glb",
+          "sha256": "d451af97f04eed1f8adc86526fca84cda496422c502217f48fa3ff7179d60595"
         }
       ],
       "contract": "models/lg/refrigerators/H876GBB011.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "6dcbbe3a0d7c9b7c90862841bcc65119aed77df130943873e2dfab98fe1bdbff",
+      "contract_sha256": "5a78ec20bd164fdac42ae6056986d3deaad64a1faab24f2af190f177f69c6b63",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -866,21 +899,22 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "H876GBB111.CKOR",
       "model": "H876GBB111",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/H876GBB111.CKOR",
-      "asset": "web/H876GBB111-inspection.glb",
-      "asset_sha256": "f2f30998ba0da4a2f3798e7e00541f05a8000059ae7d82453396a623d44d0d3d",
+      "asset": "web/H876GBB111-inspection-v4.glb",
+      "asset_sha256": "0aea73a25641c60c83295cbdf643d953b0e4f26bb27982536ae6fa107ad35087",
       "nominal_whd_mm": [
         914,
         1860,
         918
       ],
-      "controller": "models/lg/refrigerators/H876GBB111.CKOR/integration/selected-controller.mjs",
+      "controller": "models/lg/refrigerators/H876GBB111.CKOR/integration/motion-v4-controller.mjs",
       "factory": "createFridgeController",
       "previous_type": "freestanding",
       "preserved_assets": [
@@ -919,10 +953,26 @@
         {
           "path": "web/H876GBB111-upper-open.glb",
           "sha256": "580bdfb61863a8c3e3efb6bf8778a2611b5320437728ec84e5bed703dccb145b"
+        },
+        {
+          "path": "source/v4/H876GBB111-v4.blend",
+          "sha256": "7d87146c79050bdc2557aff873b117fd66eb293c4c3315f0d86f2c412a53253f"
+        },
+        {
+          "path": "web/H876GBB111-closed-v4.glb",
+          "sha256": "6a7619ba5d56c307ab912352a964bc3eacc8e7dc253376612fe27bbb16395f9b"
+        },
+        {
+          "path": "web/H876GBB111-open-v4.glb",
+          "sha256": "44e0edfa740d595e71cf41973d5742ef4266ab30cffe7fc503d4516cdcc889e9"
+        },
+        {
+          "path": "web/H876GBB111-inspection-v4.glb",
+          "sha256": "0aea73a25641c60c83295cbdf643d953b0e4f26bb27982536ae6fa107ad35087"
         }
       ],
       "contract": "models/lg/refrigerators/H876GBB111.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "91a17db200d1d39a0ac0fe43e39051071de152308ec0f0a46131512d7292922f",
+      "contract_sha256": "ce9c315fd7fe71bcd9ffeb68731787578463560600e3b64a895197897bf7e595",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -931,21 +981,22 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "M616GBB0M1.AKOR",
       "model": "M616GBB0M1",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/M616GBB0M1.AKOR",
-      "asset": "web/M616GBB0M1-inspection.glb",
-      "asset_sha256": "63c1614148b8bd5e9fe535604cf4bf93f1a47dbc2b338efc689a42de24222a41",
+      "asset": "web/M616GBB0M1-inspection-v4.glb",
+      "asset_sha256": "89c5d3efd10da5157de571d72e42fb57237905264cdc802a3804a6b863b2b798",
       "nominal_whd_mm": [
         914,
         1860,
         698
       ],
-      "controller": "models/lg/refrigerators/M616GBB0M1.AKOR/integration/selected-controller.mjs",
+      "controller": "models/lg/refrigerators/M616GBB0M1.AKOR/integration/motion-v4-controller.mjs",
       "factory": "createFridgeController",
       "previous_type": "fit_max",
       "preserved_assets": [
@@ -980,10 +1031,26 @@
         {
           "path": "web/M616GBB0M1-upper-open.glb",
           "sha256": "e0a61803147fd86047751eae75f84aa89c5df616f8264466a27ebb5b1169b9ec"
+        },
+        {
+          "path": "source/v4/M616GBB0M1-v4.blend",
+          "sha256": "99a1e94373be31f664f3d0fec93cd5cc3737c6db6b425de687cf4d3c704231a2"
+        },
+        {
+          "path": "web/M616GBB0M1-closed-v4.glb",
+          "sha256": "316619cb42bf8c316fcb83fa6c18602f96ad11f7c7b07f9e83c5671fafcee430"
+        },
+        {
+          "path": "web/M616GBB0M1-open-v4.glb",
+          "sha256": "16b4dd8c339c48cc6b508853fbc50c2d4425b14f92fdb3f25a359249861d11e6"
+        },
+        {
+          "path": "web/M616GBB0M1-inspection-v4.glb",
+          "sha256": "89c5d3efd10da5157de571d72e42fb57237905264cdc802a3804a6b863b2b798"
         }
       ],
       "contract": "models/lg/refrigerators/M616GBB0M1.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "d93e643cea1f75b8e729a6fd7314e00e6b7abc7739240a462ad7b6a408607aa5",
+      "contract_sha256": "af1109b74a2f4c5879ac7e227d4162ce05b0db20f5dbf51c5c429239eb635ef1",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -992,21 +1059,22 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "M876GBB231.AKOR",
       "model": "M876GBB231",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/M876GBB231.AKOR",
-      "asset": "web/M876GBB231-inspection.glb",
-      "asset_sha256": "5e594820c903fb850814cbf6963b32d07351a0d921717d419768213a17dd4167",
+      "asset": "web/M876GBB231-inspection-v4.glb",
+      "asset_sha256": "711f2c8214c1474401d6ebf59ec9ebb371cd957c423cb97ded05454325ae3ada",
       "nominal_whd_mm": [
         914,
         1860,
         918
       ],
-      "controller": "models/lg/refrigerators/M876GBB231.AKOR/integration/selected-controller.mjs",
+      "controller": "models/lg/refrigerators/M876GBB231.AKOR/integration/motion-v4-controller.mjs",
       "factory": "createFridgeController",
       "previous_type": "freestanding",
       "preserved_assets": [
@@ -1045,10 +1113,26 @@
         {
           "path": "web/M876GBB231-upper-open.glb",
           "sha256": "af6a8f9adaee56adbd9e41d1212c2e4e8f36c67e562bb80e9ec473ac247227e1"
+        },
+        {
+          "path": "source/v4/M876GBB231-v4.blend",
+          "sha256": "641154d4488b736716b85e32c2ef13c9dad493a070b2919e51c80368609068c0"
+        },
+        {
+          "path": "web/M876GBB231-closed-v4.glb",
+          "sha256": "a6c9b4318bac004899daa783cfa99b5be4dc8a79f6a43922d675e8a61e88f92f"
+        },
+        {
+          "path": "web/M876GBB231-open-v4.glb",
+          "sha256": "03b7463d470a3a99c38a090b4f00b9c3c2f5d97b2a653363c7784c9ea2c22656"
+        },
+        {
+          "path": "web/M876GBB231-inspection-v4.glb",
+          "sha256": "711f2c8214c1474401d6ebf59ec9ebb371cd957c423cb97ded05454325ae3ada"
         }
       ],
       "contract": "models/lg/refrigerators/M876GBB231.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "7348c8cce2e6c420e46a437a2ab5a23f8b4447750f39ff0860a904552c4428ce",
+      "contract_sha256": "f60c84c7e179e1fc3bbc8fe67ec3edd49fad3ede43f609ebcab54c4a568a7cf1",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1057,21 +1141,22 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "M876GBB582.AKOR",
       "model": "M876GBB582",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/M876GBB582.AKOR",
-      "asset": "web/M876GBB582-inspection.glb",
-      "asset_sha256": "cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2",
+      "asset": "web/M876GBB582-inspection-v4.glb",
+      "asset_sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
       "nominal_whd_mm": [
         914,
         1860,
         918
       ],
-      "controller": "models/lg/refrigerators/M876GBB582.AKOR/integration/m876-controller.mjs",
+      "controller": "models/lg/refrigerators/M876GBB582.AKOR/integration/motion-v4-controller.mjs",
       "factory": "createM876Controller",
       "previous_type": "freestanding",
       "preserved_assets": [
@@ -1102,10 +1187,26 @@
         {
           "path": "web/M876GBB582-open.glb",
           "sha256": "ac9fca79b1c39af1c56b05bfb7b64df6c451d2a7fc1acd2d19ae2ba2aebb11cb"
+        },
+        {
+          "path": "source/v4/M876GBB582-v4.blend",
+          "sha256": "3ff67167f40c5616884421ff4851b813d045a5673a91988c3f9c9fa182e5bb30"
+        },
+        {
+          "path": "web/M876GBB582-closed-v4.glb",
+          "sha256": "158652fbe4517cc687311db761c09a12bbafbfe0e0b8ead9cb9ed8ec126190b6"
+        },
+        {
+          "path": "web/M876GBB582-open-v4.glb",
+          "sha256": "02eb618fb54f63bbaff18186d04a82a9da91ca010d7528b9cbdf5ef61c1b065e"
+        },
+        {
+          "path": "web/M876GBB582-inspection-v4.glb",
+          "sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4"
         }
       ],
       "contract": "models/lg/refrigerators/M876GBB582.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "d57b723ce099b654e8647628ab58ddacdd8ce022b2fc7a729633015fc282d8fb",
+      "contract_sha256": "b37eff2d00de6256d66682f5184d99a6e50fd61cd023ab005bbc3be64a4a5e46",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1114,21 +1215,22 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "P606GBB092.CKOR",
       "model": "P606GBB092",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/P606GBB092.CKOR",
-      "asset": "web/P606GBB092-inspection.glb",
-      "asset_sha256": "ef1f7e60f9e9a72d650da7f2144c29d9957483426936ba5ab9ac92faed566b79",
+      "asset": "web/P606GBB092-inspection-v4.glb",
+      "asset_sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
       "nominal_whd_mm": [
         914,
         1863,
         709
       ],
-      "controller": "models/lg/refrigerators/P606GBB092.CKOR/integration/p606-controller.mjs",
+      "controller": "models/lg/refrigerators/P606GBB092.CKOR/integration/motion-v4-controller.mjs",
       "factory": "createP606Controller",
       "previous_type": "fit_max",
       "preserved_assets": [
@@ -1163,10 +1265,26 @@
         {
           "path": "web/P606GBB092-open.glb",
           "sha256": "a5599c83eba20f51460c2122976ead772eb306119e8c76aa6e828a36e4ce4beb"
+        },
+        {
+          "path": "source/v4/P606GBB092-v4.blend",
+          "sha256": "199272d4b27e4aeca0b15a2b3dabad7ee6580cc38d6f1ba599a3dd4988ba4f77"
+        },
+        {
+          "path": "web/P606GBB092-closed-v4.glb",
+          "sha256": "e0bc0120b6e7da4dae6c2b87a2b2697d39b5e23b4b326d8d458d2e38517f2ee2"
+        },
+        {
+          "path": "web/P606GBB092-open-v4.glb",
+          "sha256": "c1bb01f5a77bc3051ce3a782edbce612d160e45123e5d1efc025a6cdbe6782a7"
+        },
+        {
+          "path": "web/P606GBB092-inspection-v4.glb",
+          "sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc"
         }
       ],
       "contract": "models/lg/refrigerators/P606GBB092.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "e75ed93910c75690c71fbf495f09b351f93d0af904daa7e24477efc3ecc0623b",
+      "contract_sha256": "2fe7ff05d9cdccffc3d525a6595f5c002becf629f9056d1f6ce90192667e9033",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -1175,7 +1293,8 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "Q405MEE131.AKOR",
@@ -1304,14 +1423,14 @@
       "model": "S834MEE111",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/S834MEE111.CKOR",
-      "asset": "web/S834MEE111-inspection.glb",
-      "asset_sha256": "4d91130e2946e2ab82aee40c88532fa18c594bc7035d94bd0c93a7370c473dcc",
+      "asset": "web/S834MEE111-inspection-v4.glb",
+      "asset_sha256": "00fbbfefb70a70dee5a01a3e8a1160a1e920f46f796910b65facd5774bda84c7",
       "nominal_whd_mm": [
         913,
         1790,
         913
       ],
-      "controller": "models/lg/refrigerators/S834MEE111.CKOR/integration/selected-controller.mjs",
+      "controller": "models/lg/refrigerators/S834MEE111.CKOR/integration/motion-v4-controller.mjs",
       "factory": "createFridgeController",
       "previous_type": "freestanding",
       "preserved_assets": [
@@ -1350,10 +1469,26 @@
         {
           "path": "web/S834MEE111-right-open.glb",
           "sha256": "6370648c81ec5b0e0ce912930169e80008d7e89612cb81d2850c2b92a1450d18"
+        },
+        {
+          "path": "source/v4/S834MEE111-v4.blend",
+          "sha256": "bf888a334f1695c7fd5b6447f25e00365e9913e25596a4359aa38d9d1828c519"
+        },
+        {
+          "path": "web/S834MEE111-closed-v4.glb",
+          "sha256": "e73948851f00bc291d6d15580149734437b1181268e5f3af87da76b7307fc70e"
+        },
+        {
+          "path": "web/S834MEE111-open-v4.glb",
+          "sha256": "97e995a2efc6b96103fbf66031c26d8831fd3139e4671c2893b1fae0cfaeed24"
+        },
+        {
+          "path": "web/S834MEE111-inspection-v4.glb",
+          "sha256": "00fbbfefb70a70dee5a01a3e8a1160a1e920f46f796910b65facd5774bda84c7"
         }
       ],
       "contract": "models/lg/refrigerators/S834MEE111.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "3c3dd125dc26eafb12391660e52d4e16dae805d8dbcab268d6c3c637a72c0dfb",
+      "contract_sha256": "43389e5bc2e4a0d86dad0dfaffb97919fbcccd5309c98b05d3d900eb408cbfa2",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1362,21 +1497,22 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "S836MDS002.CKOR",
       "model": "S836MDS002",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/S836MDS002.CKOR",
-      "asset": "web/S836MDS002-inspection.glb",
-      "asset_sha256": "15e47be35efc34d772b698f414efe39336d532bc202ddfc7ef31f399b876955c",
+      "asset": "web/S836MDS002-inspection-v4.glb",
+      "asset_sha256": "a70367d7b675006321e9bba9030123f2c08547e635c2c777b9d3f5c685c15182",
       "nominal_whd_mm": [
         913,
         1790,
         913
       ],
-      "controller": "models/lg/refrigerators/S836MDS002.CKOR/integration/selected-controller.mjs",
+      "controller": "models/lg/refrigerators/S836MDS002.CKOR/integration/motion-v4-controller.mjs",
       "factory": "createFridgeController",
       "previous_type": "freestanding",
       "preserved_assets": [
@@ -1411,10 +1547,26 @@
         {
           "path": "web/S836MDS002-right-open.glb",
           "sha256": "9ccc2a0a80747526aef5cc5ecb475ffe524ddcc1386671339ad8b37b67a0b8b9"
+        },
+        {
+          "path": "source/v4/S836MDS002-v4.blend",
+          "sha256": "ce8e7fae5ce73f73cca02f54209982ebeffa91bae6e7194ae08da0904ff07fda"
+        },
+        {
+          "path": "web/S836MDS002-closed-v4.glb",
+          "sha256": "571d1f942e89aa4a99817ef5e8ca4c7561734fa0f5ed5df531bc2b0b2c3e676a"
+        },
+        {
+          "path": "web/S836MDS002-open-v4.glb",
+          "sha256": "5f1769521cc706358d5149ff16d5900b59299b5b7f7fb8fbeecac185c716156e"
+        },
+        {
+          "path": "web/S836MDS002-inspection-v4.glb",
+          "sha256": "a70367d7b675006321e9bba9030123f2c08547e635c2c777b9d3f5c685c15182"
         }
       ],
       "contract": "models/lg/refrigerators/S836MDS002.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "ae4131f19933c9c5abe3a7bf9e651fedd2911d9c072c0b71abb4f8a9c2822ecd",
+      "contract_sha256": "a986638201b53f9e028d17945bb4dfaaac38a3552f64444733012a24218c26b2",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1423,21 +1575,22 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "S836MEE022.CKOR",
       "model": "S836MEE022",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/S836MEE022.CKOR",
-      "asset": "web/S836MEE022-inspection.glb",
-      "asset_sha256": "4622526f0af7cbb717706b556c80131aa23d25c49bd1ff66da987106c0485fb1",
+      "asset": "web/S836MEE022-inspection-v4.glb",
+      "asset_sha256": "7ed05833217c979c48f43294d6c5b09aaa70a2bf9a7e65a991d4cc4eae1b3cb7",
       "nominal_whd_mm": [
         913,
         1790,
         913
       ],
-      "controller": "models/lg/refrigerators/S836MEE022.CKOR/integration/selected-controller.mjs",
+      "controller": "models/lg/refrigerators/S836MEE022.CKOR/integration/motion-v4-controller.mjs",
       "factory": "createFridgeController",
       "previous_type": "freestanding",
       "preserved_assets": [
@@ -1472,10 +1625,26 @@
         {
           "path": "web/S836MEE022-right-open.glb",
           "sha256": "326aa87df17e1e6a92b3be64716a12d7a4e612e3e156e59f8a45b585f7739220"
+        },
+        {
+          "path": "source/v4/S836MEE022-v4.blend",
+          "sha256": "04ad11075674282ff09df679fab20fab827eb316a5dcf2b4050ba2e3b96980cb"
+        },
+        {
+          "path": "web/S836MEE022-closed-v4.glb",
+          "sha256": "1da9ebefe3045757b9ae59e783352de8c0b44d1da692a351939a60d657f4f09e"
+        },
+        {
+          "path": "web/S836MEE022-open-v4.glb",
+          "sha256": "1615150a60982d694631657db4af6d41235a911b99c905353cfb989be44ee202"
+        },
+        {
+          "path": "web/S836MEE022-inspection-v4.glb",
+          "sha256": "7ed05833217c979c48f43294d6c5b09aaa70a2bf9a7e65a991d4cc4eae1b3cb7"
         }
       ],
       "contract": "models/lg/refrigerators/S836MEE022.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "616dcb2af34e254909494bdc79b2657f1024b049a93e24790eee83b7391702a9",
+      "contract_sha256": "5e0f9b7a3c38c3b875c8e9143330aae99769109af1edfef76f5041793cd3ddf7",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1484,21 +1653,22 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "T873MEE111.CKOR",
       "model": "T873MEE111",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/T873MEE111.CKOR",
-      "asset": "web/T873MEE111-inspection.glb",
-      "asset_sha256": "8db37ef8625d28b1ab9e526b8f662c49e023eae579da518208c5cba38f38e042",
+      "asset": "web/T873MEE111-inspection-v4.glb",
+      "asset_sha256": "1a74a602c96e6420d546d272b7025bd8c9061fac38b26fe681aae125c0153d81",
       "nominal_whd_mm": [
         914,
         1787,
         918
       ],
-      "controller": "models/lg/refrigerators/T873MEE111.CKOR/integration/selected-controller.mjs",
+      "controller": "models/lg/refrigerators/T873MEE111.CKOR/integration/motion-v4-controller.mjs",
       "factory": "createFridgeController",
       "previous_type": "freestanding",
       "preserved_assets": [
@@ -1537,10 +1707,26 @@
         {
           "path": "web/T873MEE111-upper-open.glb",
           "sha256": "61defad2d520faa801d4dd5f6c191668094feb0f78e7e28c8435b066a88ac394"
+        },
+        {
+          "path": "source/v4/T873MEE111-v4.blend",
+          "sha256": "259e2d3b38f17b6612d2b5ebd3092e127ec89fe69d6a76f387c29c7d1cb2b568"
+        },
+        {
+          "path": "web/T873MEE111-closed-v4.glb",
+          "sha256": "0f31f58a7faeeebebdf0754f590aa4fe52607c138d64b34d0d6672c20899bcb9"
+        },
+        {
+          "path": "web/T873MEE111-open-v4.glb",
+          "sha256": "53bbffd4f5d88a5ec848156719efd7e70343b97a06922ce772d1726a8e907556"
+        },
+        {
+          "path": "web/T873MEE111-inspection-v4.glb",
+          "sha256": "1a74a602c96e6420d546d272b7025bd8c9061fac38b26fe681aae125c0153d81"
         }
       ],
       "contract": "models/lg/refrigerators/T873MEE111.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "cbddb36c000a7523b26a88b103b0b2c1bd1d6c142ddf5d0024c19c3b62a26a36",
+      "contract_sha256": "90a133d8a309981698dd81651808a129b4f14f79521365e9787bfa7125ba6f0d",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1549,21 +1735,22 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "T876MEE012.CKOR",
       "model": "T876MEE012",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/T876MEE012.CKOR",
-      "asset": "web/T876MEE012-inspection.glb",
-      "asset_sha256": "7383164470e3e0bb756e035f77d3f7a062ba172d0c7417c86c9a6d66bd67e87e",
+      "asset": "web/T876MEE012-inspection-v4.glb",
+      "asset_sha256": "40bc94f0c54923b1b7e21fa6e60bc1d1e45074d7291a58db589a3a068ea20eb0",
       "nominal_whd_mm": [
         914,
         1787,
         918
       ],
-      "controller": "models/lg/refrigerators/T876MEE012.CKOR/integration/selected-controller.mjs",
+      "controller": "models/lg/refrigerators/T876MEE012.CKOR/integration/motion-v4-controller.mjs",
       "factory": "createFridgeController",
       "previous_type": "freestanding",
       "preserved_assets": [
@@ -1598,10 +1785,26 @@
         {
           "path": "web/T876MEE012-upper-open.glb",
           "sha256": "64afd39c126f4d1f8ac1f53455368d1705f351dcce2280830af9d13f3b7ac93f"
+        },
+        {
+          "path": "source/v4/T876MEE012-v4.blend",
+          "sha256": "c6c7d97197515ce83c4ccf1678b66588fc125d1add9cbaf2acf01a0a9d9c7ac3"
+        },
+        {
+          "path": "web/T876MEE012-closed-v4.glb",
+          "sha256": "6b8e917ca448cbc28a21310756ab1ba8636e59585a73fc0b314b01e9b9c2cb93"
+        },
+        {
+          "path": "web/T876MEE012-open-v4.glb",
+          "sha256": "c9d3c4530d235264f7942b924ce9ce481346bde59b8487cb56c4a728be5a547f"
+        },
+        {
+          "path": "web/T876MEE012-inspection-v4.glb",
+          "sha256": "40bc94f0c54923b1b7e21fa6e60bc1d1e45074d7291a58db589a3a068ea20eb0"
         }
       ],
       "contract": "models/lg/refrigerators/T876MEE012.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "76cd771ee5b6a60e1c9ffe926c1a229dce30d662f4814656744b8121675eec76",
+      "contract_sha256": "8ec3b58df15989cdb4f33cc0dc5714c64f88f11d2a626b89bb316f534db99f4c",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1610,21 +1813,22 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "T876MEE1H1.CKOR",
       "model": "T876MEE1H1",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/T876MEE1H1.CKOR",
-      "asset": "web/T876MEE1H1-inspection.glb",
-      "asset_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+      "asset": "web/T876MEE1H1-inspection-v4.glb",
+      "asset_sha256": "a50a40bff82164066d786bf119d9cc88fa0ff755cf936c9cf352066ff2e377b6",
       "nominal_whd_mm": [
         914,
         1787,
         918
       ],
-      "controller": "models/lg/refrigerators/T876MEE1H1.CKOR/integration/t876-controller.mjs",
+      "controller": "models/lg/refrigerators/T876MEE1H1.CKOR/integration/motion-v4-controller.mjs",
       "factory": "createFridgeController",
       "previous_type": "freestanding",
       "preserved_assets": [
@@ -1655,10 +1859,26 @@
         {
           "path": "web/T876MEE1H1-open.glb",
           "sha256": "07e18db17cc1cda04846f18bb639978ea8f8309a307fde0653d526eea99e0b8f"
+        },
+        {
+          "path": "source/v4/T876MEE1H1-v4.blend",
+          "sha256": "437d57324e61ea132c6475878fdb33dfdc45fb5e7ce43c8fb310fe06c0a7c511"
+        },
+        {
+          "path": "web/T876MEE1H1-closed-v4.glb",
+          "sha256": "f7451289d1085e8445028407c89613ddbf8a75edc138d2d2235518010b0b88d3"
+        },
+        {
+          "path": "web/T876MEE1H1-open-v4.glb",
+          "sha256": "664d88c9cf4914232c48f111f9f34b1924489a1f102d0132c283f95486f4a324"
+        },
+        {
+          "path": "web/T876MEE1H1-inspection-v4.glb",
+          "sha256": "a50a40bff82164066d786bf119d9cc88fa0ff755cf936c9cf352066ff2e377b6"
         }
       ],
       "contract": "models/lg/refrigerators/T876MEE1H1.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "0c8d0488bbd254aaee6e2c5fd46a4daf047d9e602cecfb113f2e9eef830107a5",
+      "contract_sha256": "4340fbc83189beade1a5af62898a01cd0bb5c9b5eb3cca3a1d59e4dfece1f079",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1667,21 +1887,22 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "T876MQQ1H1.CKOR",
       "model": "T876MQQ1H1",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/T876MQQ1H1.CKOR",
-      "asset": "web/T876MQQ1H1-inspection.glb",
-      "asset_sha256": "6ec160d5aaabb9e5169b072debf6cf5e02634d79b85e6fdce441cb4de86ba059",
+      "asset": "web/T876MQQ1H1-inspection-v4.glb",
+      "asset_sha256": "fb7c68fa5f9a7cabbff4e78283c3b4317ceccc88d790fd2b05a638f7f91ad9c1",
       "nominal_whd_mm": [
         914,
         1787,
         918
       ],
-      "controller": "models/lg/refrigerators/T876MQQ1H1.CKOR/integration/selected-controller.mjs",
+      "controller": "models/lg/refrigerators/T876MQQ1H1.CKOR/integration/motion-v4-controller.mjs",
       "factory": "createFridgeController",
       "previous_type": "freestanding",
       "preserved_assets": [
@@ -1720,10 +1941,26 @@
         {
           "path": "web/T876MQQ1H1-upper-open.glb",
           "sha256": "fd3f414870853b292821dfbcd180d9492b6d86d5f10f077ffd2425797cf98023"
+        },
+        {
+          "path": "source/v4/T876MQQ1H1-v4.blend",
+          "sha256": "439189e6f0246169aca1319173429ababd0d70145346e1bb345597a36760f469"
+        },
+        {
+          "path": "web/T876MQQ1H1-closed-v4.glb",
+          "sha256": "0890bd07db635eaefe19e34ce47a411696aaae4fe97ebe19e49f5c715b4d5413"
+        },
+        {
+          "path": "web/T876MQQ1H1-open-v4.glb",
+          "sha256": "56c5ccfc8b86c314cb82b4b4230c79aca17ccab6c7d1e660a23030b0e8a915d2"
+        },
+        {
+          "path": "web/T876MQQ1H1-inspection-v4.glb",
+          "sha256": "fb7c68fa5f9a7cabbff4e78283c3b4317ceccc88d790fd2b05a638f7f91ad9c1"
         }
       ],
       "contract": "models/lg/refrigerators/T876MQQ1H1.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "6baea2175639c9f118e5d026dd6e9e84ef4a0ea4a75eadc720c0064c9f809e9e",
+      "contract_sha256": "9a6f77050c3b732ae5eb6d6b6650eda98dd14864bfb33ca622b09a52c81069bc",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1732,7 +1969,8 @@
         "exact_identity_verified": true,
         "fully_integrated_panel_evidence": null
       },
-      "default_profile": "manual_general"
+      "default_profile": "manual_general",
+      "motion_revision": "remaining14-photo-20261208-v4"
     },
     {
       "sku": "K135LW123.AKOR",

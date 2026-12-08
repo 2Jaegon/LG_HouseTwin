@@ -477,7 +477,7 @@
       "max_deg": 135,
       "pose_deg": 135,
       "official_max_deg": 135,
-      "range_status": "official upper refrigerator 135",
+      "range_status": "official limit preserved; reference path estimated",
       "baseline": [
         "LeftUpperSeal",
         "LeftUpperDoorBack",
@@ -493,13 +493,71 @@
         "max_category": "official_spec",
         "max_source": "https://www.lge.co.kr/product/refrigerators/t873mee111",
         "path_verified": false,
-        "installation_eligible": false
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
       },
       "closed_position_glb_m": [
         -0.4300000071525574,
         0.859000027179718,
         0.4410000145435333
-      ]
+      ],
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          -26.999980211257935,
+          0,
+          -95.50002217292786
+        ],
+        "inward_peak_mm": 0,
+        "forward_peak_mm": 0,
+        "forward_endpoint_mm": 0,
+        "source_primary_leaf_depth_mm": 4.999995231628418,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            -0.4569999873638153,
+            0.8539999723434448,
+            0.34549999237060547
+          ],
+          "max": [
+            -0.0024999999441206455,
+            1.7869999408721924,
+            0.45899999141693115
+          ]
+        },
+        "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+        "limits": {
+          "previous_software_max_deg": 135,
+          "software_max_deg": 135,
+          "official_max_deg": 135,
+          "category": "unchanged_official_limit",
+          "photo_pose_estimate_deg": 135,
+          "not_a_measured_angle": true,
+          "basis": "Existing limit retained; main/outer door control and geometry relationship separately reviewed"
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/00_medium-interior02.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/11_medium11.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/12_medium12.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/13_medium13.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/14_m873mee111.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "photo_pose_deg": 135,
+      "previous_temporary_max_deg": null
     },
     "door_lower_left": {
       "pivot_mm": [
@@ -509,10 +567,10 @@
       ],
       "parent": null,
       "sign": -1,
-      "max_deg": 110,
-      "pose_deg": 110,
+      "max_deg": 135,
+      "pose_deg": 135,
       "official_max_deg": null,
-      "range_status": "visualization temporary 110; exact official maximum unconfirmed",
+      "range_status": "visualization temporary 135 degrees; official maximum unconfirmed",
       "baseline": [
         "LeftLowerSeal",
         "LeftLowerDoorBack",
@@ -528,13 +586,71 @@
         "max_category": "visualization_estimate",
         "max_source": null,
         "path_verified": false,
-        "installation_eligible": false
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
       },
       "closed_position_glb_m": [
         -0.4300000071525574,
         0.02500000037252903,
         0.4410000145435333
-      ]
+      ],
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          -26.999980211257935,
+          0,
+          -95.50002217292786
+        ],
+        "inward_peak_mm": 0,
+        "forward_peak_mm": 0,
+        "forward_endpoint_mm": 0,
+        "source_primary_leaf_depth_mm": 4.999995231628418,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            -0.4569999873638153,
+            0.02500000037252903,
+            0.34549999237060547
+          ],
+          "max": [
+            -0.0024999999441206455,
+            0.8109999895095825,
+            0.45899999141693115
+          ]
+        },
+        "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+        "limits": {
+          "previous_software_max_deg": 110,
+          "software_max_deg": 135,
+          "official_max_deg": null,
+          "category": "temporary_visualization_limit",
+          "photo_pose_estimate_deg": 135,
+          "not_a_measured_angle": true,
+          "basis": "Reviewed exact-model empty full-open photos: ordinary four-door lower leaves visually follow the upper leaf plane; side-by-side reference shows a wider-open inside face. Rounded authored photo pose/preview cap only, not an angular measurement or copied official freezer limit."
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/00_medium-interior02.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/11_medium11.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/12_medium12.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/13_medium13.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/14_m873mee111.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "photo_pose_deg": 135,
+      "previous_temporary_max_deg": 110
     },
     "door_upper_right": {
       "pivot_mm": [
@@ -547,7 +663,7 @@
       "max_deg": 135,
       "pose_deg": 135,
       "official_max_deg": 135,
-      "range_status": "official upper refrigerator 135",
+      "range_status": "official limit preserved; reference path estimated",
       "baseline": [
         "RightUpperSeal",
         "RightUpperDoorBack"
@@ -561,13 +677,71 @@
         "max_category": "official_spec",
         "max_source": "https://www.lge.co.kr/product/refrigerators/t873mee111",
         "path_verified": false,
-        "installation_eligible": false
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
       },
       "closed_position_glb_m": [
         0.4300000071525574,
         0.859000027179718,
         0.4410000145435333
-      ]
+      ],
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          26.49998664855957,
+          0,
+          -95.50002217292786
+        ],
+        "inward_peak_mm": 0,
+        "forward_peak_mm": 0,
+        "forward_endpoint_mm": 0,
+        "source_primary_leaf_depth_mm": 4.999995231628418,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            0.003000000026077032,
+            0.859000027179718,
+            0.34549999237060547
+          ],
+          "max": [
+            0.45649999380111694,
+            1.7869999408721924,
+            0.414000004529953
+          ]
+        },
+        "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+        "limits": {
+          "previous_software_max_deg": 135,
+          "software_max_deg": 135,
+          "official_max_deg": 135,
+          "category": "unchanged_official_limit",
+          "photo_pose_estimate_deg": 135,
+          "not_a_measured_angle": true,
+          "basis": "Existing limit retained; main/outer door control and geometry relationship separately reviewed"
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/00_medium-interior02.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/11_medium11.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/12_medium12.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/13_medium13.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/14_m873mee111.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "photo_pose_deg": 135,
+      "previous_temporary_max_deg": null
     },
     "door_lower_right": {
       "pivot_mm": [
@@ -577,10 +751,10 @@
       ],
       "parent": null,
       "sign": 1,
-      "max_deg": 110,
-      "pose_deg": 110,
+      "max_deg": 135,
+      "pose_deg": 135,
       "official_max_deg": null,
-      "range_status": "visualization temporary 110; exact official maximum unconfirmed",
+      "range_status": "visualization temporary 135 degrees; official maximum unconfirmed",
       "baseline": [
         "RightLowerSeal",
         "RightLowerDoorBack",
@@ -596,13 +770,71 @@
         "max_category": "visualization_estimate",
         "max_source": null,
         "path_verified": false,
-        "installation_eligible": false
+        "installation_eligible": false,
+        "pivot_category": "visualization_estimate"
       },
       "closed_position_glb_m": [
         0.4300000071525574,
         0.02500000037252903,
         0.4410000145435333
-      ]
+      ],
+      "reference_pose": {
+        "virtual_origin_offset_glb_mm": [
+          26.999980211257935,
+          0,
+          -95.50002217292786
+        ],
+        "inward_peak_mm": 0,
+        "forward_peak_mm": 0,
+        "forward_endpoint_mm": 0,
+        "source_primary_leaf_depth_mm": 4.999995231628418,
+        "source_seam_bounds_glb_m": {
+          "min": [
+            0.0024999999441206455,
+            0.02500000037252903,
+            0.34549999237060547
+          ],
+          "max": [
+            0.4569999873638153,
+            0.8109999895095825,
+            0.45899999141693115
+          ]
+        },
+        "method": "Own-source rear outer door seam reference; no G646 compound coefficients",
+        "limits": {
+          "previous_software_max_deg": 110,
+          "software_max_deg": 135,
+          "official_max_deg": null,
+          "category": "temporary_visualization_limit",
+          "photo_pose_estimate_deg": 135,
+          "not_a_measured_angle": true,
+          "basis": "Reviewed exact-model empty full-open photos: ordinary four-door lower leaves visually follow the upper leaf plane; side-by-side reference shows a wider-open inside face. Rounded authored photo pose/preview cap only, not an angular measurement or copied official freezer limit."
+        },
+        "revision": "remaining14-photo-20261208-v4",
+        "category": "visualization_reconstruction",
+        "physical_path_verified": false,
+        "installation_eligible": false,
+        "reference_photos": [
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/00_medium-interior02.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/01_medium01.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/02_medium02.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/03_medium03.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/04_medium04.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/05_medium05.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/06_medium06.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/07_medium07.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/08_medium08.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/09_medium09.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/10_medium10.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/11_medium11.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/12_medium12.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/13_medium13.jpg",
+          "models/lg/refrigerators/T873MEE111.CKOR/references/gallery/14_m873mee111.akor_2p.jpg"
+        ],
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+      },
+      "photo_pose_deg": 135,
+      "previous_temporary_max_deg": 110
     },
     "door_magic_right": {
       "pivot_mm": [
@@ -9459,8 +9691,11 @@
   },
   "coordinate_system": "m Y-up +Z-front floor-center scale1",
   "motion_usage": {
-    "purpose": "visualization_only",
-    "installation_eligible": false
+    "purpose": "photo-guided display reconstruction; not factory kinematics",
+    "installation_eligible": false,
+    "revision": "remaining14-photo-20261208-v4",
+    "source_geometry_unchanged": true,
+    "active_path": "hinge.reference_pose; prior formula retained only for preserved original controller"
   },
   "asset_kinds": [
     "closed",
