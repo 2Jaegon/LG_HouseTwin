@@ -71,3 +71,19 @@ def test_known_unavailable_power_blocks_light_plan_through_rest(home):
     assert response.json()['applied'] is False
     assert any(issue['code'] == 'power_unavailable' for issue in response.json()['check']['issues'])
     assert s.get_project(pid)['scene_state'] == before
+
+
+def test_actual_ui_on_payload_previews_then_saves_one_light(home):
+    client, s, pid = home
+    body = {'model': 'floor1', 'center_xz': [3, 3], 'on': True, 'dry_run': True}
+    preview = client.post(f'/api/projects/{pid}/ceiling-lights', json=body)
+    assert preview.status_code == 200, preview.text
+    assert preview.json()['applied'] is False
+    assert preview.json()['check']['can_place'] is True
+    assert not s.get_project(pid)['scene_state'].get('ceiling_lights')
+    applied = client.post(f'/api/projects/{pid}/ceiling-lights', json={**body, 'dry_run': False})
+    assert applied.status_code == 200, applied.text
+    assert applied.json()['applied'] is True
+    lights = s.get_project(pid)['scene_state']['ceiling_lights']
+    assert len(lights) == 1 and lights[0]['on'] is True
+    assert lights[0]['installation_verified'] is False
