@@ -8,10 +8,10 @@
     "unknown": 0
   },
   "combined_47": {
-    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-motion-guard-20261208\\LG-fridges-and-kimchi-47-motion-guard-20261208.zip",
-    "bytes": 1003795185,
-    "sha256": "6a2a14410af52ed08a503df7a7dcff45da59c29ddc7781a931d51317066b661e",
-    "entries": 4569,
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-motion-guard-20261208\\LG-fridges-and-kimchi-47-motion-verification-v2-20261208.zip",
+    "bytes": 1010706352,
+    "sha256": "8e5fa6b86395f5ea947381b14dff129b08c467db6e1f9255a71300373d27e3d8",
+    "entries": 4762,
     "crc_test": true
   },
   "baseline_package_preserved": {
@@ -23,15 +23,53 @@
   },
   "all_previous_source_and_GLB_payloads_preserved": true,
   "preserved_binary_entries": 329,
-  "overlay_files": 535,
-  "actual_r160_models_passed": 47,
-  "implementation_WIP": [],
+  "overlay_files": 728,
+  "actual_r160_runtime_controls_checked": 47,
+  "modeling_verification_complete": false,
+  "configured_full_extension_blocked_models": [
+    "D646GBB041.CKOR",
+    "D646MEE021.CKOR",
+    "D646SLL041.CKOR",
+    "G646GBB021.AKOR",
+    "G646GBB031.AKOR",
+    "G646GBB341.AKOR",
+    "G646MEE021.AKOR",
+    "H876GBB011.CKOR",
+    "H876GBB111.CKOR",
+    "M616GBB0M1.AKOR",
+    "M876GBB231.AKOR",
+    "M876GBB582.AKOR",
+    "P606GBB092.CKOR",
+    "S834MEE111.CKOR",
+    "S836MDS002.CKOR",
+    "S836MEE022.CKOR",
+    "T873MEE111.CKOR",
+    "T876MEE012.CKOR",
+    "T876MEE1H1.CKOR",
+    "T876MQQ1H1.CKOR"
+  ],
+  "physical_kinematics_verified_models": 0,
+  "geometry_WIP": [
+    "G646MEE021.AKOR freezer door opening plan or real top-view video over the entire motion, with fixed body datum and maximum protrusion",
+    "G646MEE021.AKOR freezer drawer outer width/depth, inner door cross-section and measured rail full travel",
+    "Equivalent exact-SKU evidence for the other blocked models; do not copy G646 hinge assumptions into freestanding or other families"
+  ],
   "motion_guard": "drawer-contact-20261208-v1",
   "real_full_drawer_extraction_and_hinge_kinematics": "needs_verification",
   "physical_installation": "needs_verification",
   "production_deployed": false,
   "zip_local_only": true,
-  "implementation_commit": "489e312d0f1bc2db2bca69cde7a25947f20f3d5a",
+  "implementation_commit": "db22238b0bb8fe344c50ce0dba957169f9e79dbf",
+  "clearance_audit": {
+    "manifest": "docs/modeling/clearance-audit-20261208/handoff.json",
+    "registered_default_gap_counts": {
+      "rear": 47,
+      "left": 47,
+      "right": 47,
+      "top": 37
+    },
+    "all_installation_clearances_verified": false
+  },
   "excluded": [
     "unselected Z403 WIP",
     "handoff input ZIPs",
