@@ -75,10 +75,11 @@ def test_clear_furniture_removes_furniture_only_and_restores_exactly(c, pid):
     kept_hidden = room_objs[0]  # 미리 치워 둔 스캔 가구는 되돌려도 치운 채로
     c.put(f"/api/projects/{pid}/objects/{kept_hidden}/hidden", json={"hidden": True})
     sofa = put(c, pid, -2.5, sku="decor:sofa", size=(2.0, 0.85, 0.9))
-    lamp, plant = put(c, pid, 1.0, 1.0, sku="decor:lamp", size=(0.4, 1.6, 0.4)), put(c, pid, 1.0, -1.0, sku="decor:plant", size=(0.5, 1.2, 0.5))
+    # 실제 스캔 바닥의 x=.64..1.24, z=.34...91 오목한 구간을 침범하지 않는 자리.
+    lamp, plant = put(c, pid, 1.0, 1.3, sku="decor:lamp", size=(0.4, 1.6, 0.4)), put(c, pid, 1.0, -1.0, sku="decor:plant", size=(0.5, 1.2, 0.5))
     c.patch(f"/api/projects/{pid}/placements/{sofa}", json={"hex": "#445566"})
     wall = put(c, pid, 0.0, 2.0, sku="decor:partition", size=(1.2, 2.1, 0.05))  # 벽·문·창·파티션은 집 구조라 남긴다
-    locked = put(c, pid, 2.0, 0.0, sku="decor:chair", size=(0.5, 0.85, 0.52))
+    locked = put(c, pid, 0.0, 0.0, sku="decor:chair", size=(0.5, 0.85, 0.52))  # 방 오른쪽 경계는 x≈1.29
     c.put(f"/api/projects/{pid}/locked", json={"id": locked, "locked": True})  # 고정한 것은 남긴다
     gid = c.post(f"/api/projects/{pid}/groups", json={"ids": [lamp, plant]}).json()["group"]["group_id"]
 

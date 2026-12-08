@@ -1019,33 +1019,37 @@
    }
   },
   "RD20KNTR": {
-   "file": "RD20KNTR-reuse-r1-f1994f.glb",
+   "file": "RD20KNTR-interactive-b73975.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 700,
     "h": 990,
     "d": 824
-   }
+   },
+   "rig": "rigs/RD20KNTR.json",
+   "asset_sha256": "b7397501d2bed40cddba5bb879c80d3866180f2eff2e9b2ed8a16361b36e5dd4"
   },
   "RD21ESER": {
-   "file": "RD21ESER-reuse-r1-5abe7e.glb",
-   "variant": "RD21ESER.AKOR",
+   "file": "RD21ESER-interactive-c761f0.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 700,
     "h": 990,
     "d": 824
-   }
+   },
+   "rig": "rigs/RD21ESER.json",
+   "asset_sha256": "c761f0680de4e9c6c7caade4c3f4870977cd95eedeb75698e00d83c35c723522"
   },
   "RD21GSGR": {
-   "file": "RD21ESER-reuse-r1-5abe7e.glb",
-   "variant": "RD21GSGR.AKOR",
+   "file": "RD21GSGR-interactive-aa20f0.glb",
    "layout": "handoff",
    "bbox_mm": {
-    "w": 700,
+    "w": 701,
     "h": 990,
     "d": 824
-   }
+   },
+   "rig": "rigs/RD21GSGR.json",
+   "asset_sha256": "aa20f0513e650da7f4490373601cec5a8450db8f0c8674b270e929d061857a7b"
   },
   "OLED65C5ENA": {
    "file": "OLED65C5ENA-reuse-r1-509b06.glb",
@@ -1500,24 +1504,26 @@
    }
   },
   "FX23GNGR": {
-   "file": "FX23-b26-c19c6d.glb",
-   "variant": "FX23GNGR.AKOR2",
+   "file": "FX23GNGR-interactive-ac6bfe.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 700,
     "h": 990,
     "d": 830
-   }
+   },
+   "rig": "rigs/FX23GNGR.json",
+   "asset_sha256": "ac6bfeeb3cf62f789c2ba2af503801dd82e3f5010699a7be59f98f81fb25b64b"
   },
   "FX23WNAR": {
-   "file": "FX23-b26-c19c6d.glb",
-   "variant": "FX23WNAR.AKOR2",
+   "file": "FX23WNAR-interactive-ac99ff.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 700,
     "h": 990,
     "d": 830
-   }
+   },
+   "rig": "rigs/FX23WNAR.json",
+   "asset_sha256": "ac99ffcbcbff17c2a5d09c2f740c688342f2578fc75137fe52e3427b6053eed9"
   },
   "RD20ENER": {
    "file": "RD20ENER-interactive-51873f.glb",
@@ -1527,27 +1533,30 @@
     "h": 990,
     "d": 824
    },
-   "rig": "rigs/RD20ENER.json"
+   "rig": "rigs/RD20ENER.json",
+   "asset_sha256": "51873f7daa4d68e950ca281eca3b6a9215f22354e57132e0e2db763a9124c924"
   },
   "RD20GNGR": {
-   "file": "RD20-b26-fc524b.glb",
-   "variant": "RD20GNGR.AKOR",
+   "file": "RD20GNGR-interactive-35e117.glb",
    "layout": "handoff",
    "bbox_mm": {
-    "w": 700,
+    "w": 701,
     "h": 990,
     "d": 824
-   }
+   },
+   "rig": "rigs/RD20GNGR.json",
+   "asset_sha256": "35e1176a42410ac454b3caf34f55731839db620254502165462a55489e037e96"
   },
   "RD20WNR": {
-   "file": "RD20-b26-fc524b.glb",
-   "variant": "RD20WNR.AKOR",
+   "file": "RD20WNR-interactive-77e08c.glb",
    "layout": "handoff",
    "bbox_mm": {
-    "w": 700,
+    "w": 701,
     "h": 990,
     "d": 824
-   }
+   },
+   "rig": "rigs/RD20WNR.json",
+   "asset_sha256": "77e08c3cdea41e174390a4608899e780aa42578f0cced6644bf167444c8ca906"
   },
   "DQ154MWGA": {
    "file": "DQ154-185-214-b26-639d75.glb",
@@ -1625,7 +1634,8 @@
     "h": 990,
     "d": 830
    },
-   "rig": "rigs/FX25EAR.json"
+   "rig": "rigs/FX25EAR.json",
+   "asset_sha256": "4db2a8bce153048312fcd3bdcf0c7957ea043b9fc830807d39aa2d5b460c92be"
   },
   "FX25GAR": {
    "file": "FX25GAR-interactive-b85c3f.glb",
@@ -1635,7 +1645,8 @@
     "h": 990,
     "d": 830
    },
-   "rig": "rigs/FX25GAR.json"
+   "rig": "rigs/FX25GAR.json",
+   "asset_sha256": "b85c3f68d994ccaad17894a053defc6b5f2e19a70b56a73cc881e3acf57b6632"
   },
   "SC5GMR4ES": {
    "file": "SC5-R4-b27-bc72b4.glb",
@@ -3789,14 +3800,15 @@
    }
   },
   "F17NTPR": {
-   "file": "F17-TPR-b63-24edb8.glb",
-   "variant": "F17NTPR.AKOR1",
+   "file": "F17NTPR-interactive-980518.glb",
    "layout": "handoff",
    "bbox_mm": {
-    "w": 650,
+    "w": 651,
     "h": 950,
     "d": 780
-   }
+   },
+   "rig": "rigs/F17NTPR.json",
+   "asset_sha256": "980518b44a66aebf8c9b41534462e2e0111e25e9eb60cc5688e87af648d8eaa6"
   },
   "F19WDLPR": {
    "file": "F19-21-D-glass-b63-e81863.glb",
@@ -3809,14 +3821,15 @@
    }
   },
   "F21VDSKR": {
-   "file": "F19-21-D-glass-b63-e81863.glb",
-   "variant": "F21VDSKR.AKOR2",
+   "file": "F21VDSKR-interactive-034cb1.glb",
    "layout": "handoff",
    "bbox_mm": {
-    "w": 700,
+    "w": 701,
     "h": 990,
     "d": 770
-   }
+   },
+   "rig": "rigs/F21VDSKR.json",
+   "asset_sha256": "034cb12975cab3103a029571e9261d2436549bb1184f1f8d3974655346d95051"
   },
   "F21WDLPR": {
    "file": "F19-21-D-glass-b63-e81863.glb",
@@ -3829,13 +3842,15 @@
    }
   },
   "F19WDWPR": {
-   "file": "F19-WDW-round-b63-4edeae.glb",
+   "file": "F19WDWPR-interactive-969a12.glb",
    "layout": "handoff",
    "bbox_mm": {
-    "w": 700,
+    "w": 701,
     "h": 990,
     "d": 770
-   }
+   },
+   "rig": "rigs/F19WDWPR.json",
+   "asset_sha256": "969a126345ae0a4e95c50b914c4850cc30be3f47be9422bbd0bfb2716f477c41"
   },
   "F24VDLPR": {
    "file": "F24-D-glass-b64-9e8fab.glb",
@@ -3848,34 +3863,37 @@
    }
   },
   "F24VDSPR": {
-   "file": "F24-D-glass-b64-9e8fab.glb",
-   "variant": "F24VDSPR.AKOR2",
+   "file": "F24VDSPR-interactive-6f07b0.glb",
    "layout": "handoff",
    "bbox_mm": {
-    "w": 700,
+    "w": 701,
     "h": 990,
     "d": 830
-   }
+   },
+   "rig": "rigs/F24VDSPR.json",
+   "asset_sha256": "6f07b0b67033b5e64274b53e581f43bdb1bed80b22e56474f84d3ebafc6e6697"
   },
   "F24WDLPR": {
-   "file": "F24-D-glass-b64-9e8fab.glb",
-   "variant": "F24WDLPR.AKOR2",
+   "file": "F24WDLPR-interactive-a3ddd3.glb",
    "layout": "handoff",
    "bbox_mm": {
-    "w": 700,
+    "w": 701,
     "h": 990,
     "d": 830
-   }
+   },
+   "rig": "rigs/F24WDLPR.json",
+   "asset_sha256": "a3ddd36801f9dfb31645d165d9a08c74a9b6f77b5d6bd320274cc42c0f1abc32"
   },
   "F24WDWPR": {
-   "file": "F24-D-glass-b64-9e8fab.glb",
-   "variant": "F24WDWPR.AKOR2",
+   "file": "F24WDWPR-interactive-d8b6e6.glb",
    "layout": "handoff",
    "bbox_mm": {
-    "w": 700,
+    "w": 701,
     "h": 990,
     "d": 830
-   }
+   },
+   "rig": "rigs/F24WDWPR.json",
+   "asset_sha256": "d8b6e6cc52ba6e4808c7baf5434e97664e7103b2a11fdd48761dd811c807f68f"
   },
   "WU823AS": {
    "file": "BUILTIN-DUAL-WU9X3-body-989698.glb",
@@ -4278,14 +4296,15 @@
    "rig": "rigs/MLJ32PWSO.json"
   },
   "FG24EN": {
-   "file": "FG24EN-interactive-e84374.glb",
+   "file": "FG24EN-interactive-53a394.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 700,
     "h": 990,
     "d": 830
    },
-   "rig": "rigs/FG24EN.json"
+   "rig": "rigs/FG24EN.json",
+   "asset_sha256": "53a3949d85013f3f8dca9f43aa14728351e1345f6618f1445964d51ded73b4db"
   },
   "115QNED90BS": {
    "file": "115QNED90-stand-bce1b8.glb",
@@ -4666,6 +4685,435 @@
     "h": 460,
     "d": 550
    }
+  },
+  "W2320WANR": {
+   "file": "W2320WANR-interactive-b65365.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/W2320WANR.json",
+   "asset_sha256": "b65365edf7638c5d946eec51dbc3ead92f6cecc74d4a3f9b583f063a741aec0a"
+  },
+  "WL2521WDUR": {
+   "file": "WL2521WDUR-interactive-44e042.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/WL2521WDUR.json",
+   "asset_sha256": "44e042356c3495efe11a3f0d253b33fc94ecb9b2c36d1d5816e31f74f07659cb"
+  },
+  "WL2521EGZUR": {
+   "file": "WL2521EGZUR-interactive-ef1324.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/WL2521EGZUR.json",
+   "asset_sha256": "ef1324e862e959acb09266644dbef3dcea1e5bafa886d0e89118842b5fe03e75"
+  },
+  "WL2522EGZUR": {
+   "file": "WL2522EGZUR-interactive-f6dbe7.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/WL2522EGZUR.json",
+   "asset_sha256": "f6dbe723375428c103c9d9dc7ae555e9430c66b1bebaf1b7cf012b89ec070c7f"
+  },
+  "W2520WZNM": {
+   "file": "W2520WZNM-interactive-bb8370.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/W2520WZNM.json",
+   "asset_sha256": "bb83708a1e2e7404303a3f708f537942a29bd07c88a0da81b71018473ea17020"
+  },
+  "W2321EEAM": {
+   "file": "W2321EEAM-interactive-4a15dd.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/W2321EEAM.json",
+   "asset_sha256": "4a15dd2ad1571a8581ce32db2c4155c8a00ff135af5097f7b8850a97b2f7a411"
+  },
+  "W2420WDR": {
+   "file": "W2420WDR-interactive-3b16ee.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/W2420WDR.json",
+   "asset_sha256": "3b16ee8ffb9d0c4c186016fc533aa3d52cd9874b49a7c02f0fcbc2b1cb97d73a"
+  },
+  "W2421EEAMR": {
+   "file": "W2421EEAMR-interactive-050e7e.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/W2421EEAMR.json",
+   "asset_sha256": "050e7e57d77e470b3b03ab2fa85592233b5cbde88be9ebe2c1ec3af11411ad69"
+  },
+  "W2421EGAMR": {
+   "file": "W2421EGAMR-interactive-2cee45.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/W2421EGAMR.json",
+   "asset_sha256": "2cee45842b672532f08ab824ff10736deadd5a93ff108266f233bd8d78e95407"
+  },
+  "W2421GEAMR": {
+   "file": "W2421GEAMR-interactive-20eb79.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/W2421GEAMR.json",
+   "asset_sha256": "20eb79bfb3529570726eb0843a3fe728eba8ca4488cb8fd3832ad11f040d14d0"
+  },
+  "W2421GGAMR": {
+   "file": "W2421GGAMR-interactive-2bb7d4.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/W2421GGAMR.json",
+   "asset_sha256": "2bb7d411bf335f065ead7eba7234cb663bfd3d2149945c32bd8236117439ce5c"
+  },
+  "W2421WAMR": {
+   "file": "W2421WAMR-interactive-d66a16.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/W2421WAMR.json",
+   "asset_sha256": "d66a16f5fe032886164e11ec5bdba2abdf7d661ffa6248deafe29be0832a4224"
+  },
+  "WA2323EGZNR": {
+   "file": "WA2323EGZNR-interactive-b9a03d.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/WA2323EGZNR.json",
+   "asset_sha256": "b9a03dc226861ca2d104e4b4ed34c1213f7c26acb9c7b9c726e5b272de99e074"
+  },
+  "WL2521EGNR": {
+   "file": "WL2521EGNR-interactive-48f2cb.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/WL2521EGNR.json",
+   "asset_sha256": "48f2cb2895e7361686bc0d623d880616f0f5d8902d0477d9e29b4fb2025d1e30"
+  },
+  "RD20WSQR": {
+   "file": "RD20WSQR-interactive-ef295f.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 700,
+    "h": 990,
+    "d": 824
+   },
+   "rig": "rigs/RD20WSQR.json",
+   "asset_sha256": "ef295f245c77460edf2bda641f52dfbf7e9f70af718ac780c82bc2f5c3265a3a"
+  },
+  "WA2525YMP6R": {
+   "file": "WA2525YMP6R-interactive-e7a290.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/WA2525YMP6R.json",
+   "asset_sha256": "e7a290ecc0855d63e72ea351ec0173f29bf74e306422a6e186af0c89f77dbb85"
+  },
+  "RD20VNR": {
+   "file": "RD20VNR-interactive-37709a.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 700,
+    "h": 990,
+    "d": 824
+   },
+   "rig": "rigs/RD20VNR.json",
+   "asset_sha256": "37709aee0437133181801fd22b1eabf6e1db3a7018de8f3eaf00ac39450641e6"
+  },
+  "RD25VSR": {
+   "file": "RD25VSR-interactive-354876.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 990,
+    "d": 824
+   },
+   "rig": "rigs/RD25VSR.json",
+   "asset_sha256": "354876fc98a6bb944088a3ab72e9173cf7e2c95406966a3fa5731b5daa85e0fe"
+  },
+  "WA2525TTP6R": {
+   "file": "WA2525TTP6R-interactive-521e9c.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/WA2525TTP6R.json",
+   "asset_sha256": "521e9c7914722a5ba9250b34c558838df03a807845dbe933a426cbc1aa7cb5f7"
+  },
+  "RD25ESER": {
+   "file": "RD25ESER-interactive-329fbe.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 990,
+    "d": 824
+   },
+   "rig": "rigs/RD25ESER.json",
+   "asset_sha256": "329fbee7e83b300bf8681d729a2a1e34e258f3330a5edfcbb3e8ddd2b68b03ea"
+  },
+  "RD25TSR": {
+   "file": "RD25TSR-interactive-1d2a99.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 990,
+    "d": 824
+   },
+   "rig": "rigs/RD25TSR.json",
+   "asset_sha256": "1d2a99b3919b3e611e1951c4c1f5a67377421ee35180664f15f14eaa1d683e0c"
+  },
+  "WA2525UUP6R": {
+   "file": "WA2525UUP6R-interactive-0b0ca3.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/WA2525UUP6R.json",
+   "asset_sha256": "0b0ca36793f67ba280a3a74630ef7ab8ac81446f8a809a12a463748b32084f49"
+  },
+  "W2420EGZR": {
+   "file": "W2420EGZR-interactive-d26950.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/W2420EGZR.json",
+   "asset_sha256": "d26950fdb13d72c945c516ccf0d104203de4beb0177f26884219ce80f09c9cbc"
+  },
+  "WA2525TAP6R": {
+   "file": "WA2525TAP6R-interactive-1e17a1.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/WA2525TAP6R.json",
+   "asset_sha256": "1e17a108e22399a710c029672972c00243f0adb7a02d031d4bf2030c3312fd52"
+  },
+  "WA2525EGP6R": {
+   "file": "WA2525EGP6R-interactive-7f7172.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 1890,
+    "d": 830
+   },
+   "rig": "rigs/WA2525EGP6R.json",
+   "asset_sha256": "7f7172c7afe81b874bec0ec00c7a931a6ff72949c4cebd562523d0ba78504099"
+  },
+  "RD25GSGR": {
+   "file": "RD25GSGR-interactive-12fbf8.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 990,
+    "d": 824
+   },
+   "rig": "rigs/RD25GSGR.json",
+   "asset_sha256": "12fbf8bd26bb0113095cad34aa2162cd6a9fda40abdce7304da08b64dde3c987"
+  },
+  "RD20KNR": {
+   "file": "RD20KNR-interactive-c79c2e.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 990,
+    "d": 824
+   },
+   "rig": "rigs/RD20KNR.json",
+   "asset_sha256": "c79c2ef18443222ac7cfd0a98fc1664ec31190a2a88667518af2992f41330627"
+  },
+  "RD25ASR": {
+   "file": "RD25ASR-interactive-f38716.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 990,
+    "d": 824
+   },
+   "rig": "rigs/RD25ASR.json",
+   "asset_sha256": "f38716c62c55dabf5cedfbfce10083e00455bd4397fc2a2b0ccfd3025623d0e9"
+  },
+  "RD25ISR": {
+   "file": "RD25ISR-interactive-272aae.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 990,
+    "d": 824
+   },
+   "rig": "rigs/RD25ISR.json",
+   "asset_sha256": "272aae0c7c7d77c1fe6ce3a59a5074461799d18fd67adcc8bb8a94e0468184c4"
+  },
+  "RH10VTA": {
+   "file": "RH10VTA-interactive-66a6e3.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 601,
+    "h": 850,
+    "d": 660
+   },
+   "rig": "rigs/RH10VTA.json",
+   "asset_sha256": "66a6e3c7fa2f056378d64e0a8cbf36f9c91e941e50f8ef3437cf590c506b7abf"
+  },
+  "RH10WTW": {
+   "file": "RH10WTW-interactive-4b0391.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 601,
+    "h": 850,
+    "d": 660
+   },
+   "rig": "rigs/RH10WTW.json",
+   "asset_sha256": "4b0391110e47469c9b57824195d716851dc76f4823c7f39e193e6325fe61d7b0"
+  },
+  "RH10WTA": {
+   "file": "RH10WTA-interactive-96be6c.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 601,
+    "h": 850,
+    "d": 660
+   },
+   "rig": "rigs/RH10WTA.json",
+   "asset_sha256": "96be6c7b9d406b8457aec660ee7fc35133c1bdae0e243508045ccaf91b237cf2"
+  },
+  "FG19VNR": {
+   "file": "FG19VNR-interactive-a44bc3.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 700,
+    "h": 990,
+    "d": 770
+   },
+   "rig": "rigs/FG19VNR.json",
+   "asset_sha256": "a44bc3e0df57fd51f2218dad9453217eda04e1f8b2fa69ac9c49cfc94a3e7d8d"
+  },
+  "FG19WNR": {
+   "file": "FG19WNR-interactive-7a7c99.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 700,
+    "h": 990,
+    "d": 770
+   },
+   "rig": "rigs/FG19WNR.json",
+   "asset_sha256": "7a7c995edc1cb8deda70746377a02f63d98c63762bd1a91b452078fd43d265d5"
+  },
+  "FG21GNR": {
+   "file": "FG21GNR-interactive-0e1cd7.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 700,
+    "h": 990,
+    "d": 770
+   },
+   "rig": "rigs/FG21GNR.json",
+   "asset_sha256": "0e1cd72d196deb839c0d30b293e3fcbf349c4fba065cfb0aadf6aec62c0f8386"
+  },
+  "FG21KNR": {
+   "file": "FG21KNR-interactive-0b045e.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 700,
+    "h": 990,
+    "d": 770
+   },
+   "rig": "rigs/FG21KNR.json",
+   "asset_sha256": "0b045eda5bf9e7adf0dd4650b8f612ea4b4cb16718fd08df61c89b9ea830bcbf"
+  },
+  "FG21VNR": {
+   "file": "FG21VNR-interactive-4478de.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 700,
+    "h": 990,
+    "d": 770
+   },
+   "rig": "rigs/FG21VNR.json",
+   "asset_sha256": "4478dea8f738281453fae58f11508636095236ab4476490390c6f2c01eee8e45"
+  },
+  "RD25IS": {
+   "file": "RD25IS-interactive-aeaf03.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 701,
+    "h": 990,
+    "d": 824
+   },
+   "rig": "rigs/RD25IS.json",
+   "asset_sha256": "aeaf0318e5ed95009433366c46a30f37375146db42d021a7f882d7215058ad13"
+  },
+  "RG20GN": {
+   "file": "RG20GN-interactive-1c3658.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 700,
+    "h": 990,
+    "d": 820
+   },
+   "rig": "rigs/RG20GN.json",
+   "asset_sha256": "1c36585f799e4b63c68c0ce23b13f1b35d8d953f8f3a6ee0f07a10909de58c95"
   }
  }
 }

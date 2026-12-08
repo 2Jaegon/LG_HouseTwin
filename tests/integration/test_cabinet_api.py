@@ -3,6 +3,7 @@ import pytest
 from api import main
 from core.service import Service
 from fastapi.testclient import TestClient
+from recommender.collide import body, fits_floor, floors_from
 
 REAL = main.config.ROOT / "data" / "samples" / "ugscan_2026-11-18.usdz"
 
@@ -146,16 +147,18 @@ def test_unknown_kind_is_refused(c, pid):
 
 
 def test_removing_cabinet_takes_out_its_appliance(c, pid):
-    r = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "sku": "G646GBB031", "center_xz": [1.0, 1.0], "yaw_rad": 1.5708})
+    r = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "sku": "G646GBB031", "center_xz": [-2.0, 1.0], "yaw_rad": 1.5708})
+    assert r.status_code == 200, r.text
     cab = r.json()["placement"]["placement_id"]
     fr = next(x["placement_id"] for x in pls(c, pid) if x.get("in_cab") == cab)
+    assert fits_floor([body(p) for p in pls(c, pid)], [0, 0], floors_from(c.get(f"/api/projects/{pid}/room").json()))
     assert c.delete(f"/api/projects/{pid}/placements/{cab}").status_code == 200
     assert not {cab, fr} & {x["placement_id"] for x in pls(c, pid)}  # 장과 같이 놓은 가전도 같이 빠진다
 
 
 def test_plain_placement_and_copy_keep_cabinet_parts(c, pid):
     # 목록에서 그냥 놓아도(되돌리기·MCP) 기본 부재가 붙은 장이 된다
-    r = c.post(f"/api/projects/{pid}/placements", json={"sku": "decor:cab_drawer", "center_xz": [1.0, 1.0], "yaw_rad": 1.5708, "snap": False})
+    r = c.post(f"/api/projects/{pid}/placements", json={"sku": "decor:cab_drawer", "center_xz": [-2.0, 1.0], "yaw_rad": 1.5708, "snap": False})
     assert r.status_code == 200, r.text
     x = next(q for q in pls(c, pid) if q["placement_id"] == r.json()["placement"]["placement_id"])
     assert x["cab"]["kind"] == "drawer" and x["cab"]["outer_mm"]["w"] == pytest.approx(x["size_m"][0] * 1000)
@@ -165,6 +168,7 @@ def test_plain_placement_and_copy_keep_cabinet_parts(c, pid):
     assert r.status_code == 200, r.text
     twin = next(q for q in pls(c, pid) if q["placement_id"] == r.json()["placement"]["placement_id"])
     assert twin["cab"]["parts"]["drawers"] == 4 and twin["cab"]["finish"]["front"] == "sage_matte"
+    assert fits_floor([body(p) for p in pls(c, pid)], [0, 0], floors_from(c.get(f"/api/projects/{pid}/room").json()))
 
 
 def test_switch_to_existing_with_partly_measured_inside(c, pid):

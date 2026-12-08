@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 
 from api import main
 from core.service import Service
+from recommender.collide import bodies_from, body, fits_floor, floors_from
 
 REAL = main.config.ROOT / "data" / "samples" / "ugscan_2026-11-18.usdz"
 SKU = "G646GBB031"  # LGE.COM 실제품 (치수 있음)
@@ -41,9 +42,12 @@ def test_place_move_rotate_delete(c, pid):
     pl = r.json()["placement"]
     assert pl["placement_id"] and pl["wall_id"] in {"w8", "w3", "w2"} and pl["verdict"] in {"fit", "conditional"}
     plid = pl["placement_id"]
-    # 옮기기 (붙이기 끔) → 방 밖
+    # 붙이기를 꺼도 바깥 목표는 도면 경계에서 멈추며 본체 전체가 안에 남는다.
     r = c.patch(f"/api/projects/{pid}/placements/{plid}", json={"center_xz": [-9.0, 2.0], "snap": False})
-    assert r.status_code == 200 and r.json()["placement"]["verdict"] == "no_fit"
+    assert r.status_code == 200, r.text
+    moved = r.json()["placement"]
+    assert moved["center_xz"] != [-9.0, 2.0] and moved["size_m"] == pl["size_m"]
+    assert fits_floor([body(moved)], [0, 0], floors_from(c.get(f"/api/projects/{pid}/room").json()))
     # 색 바꾸기는 카탈로그 옵션 안에서만
     assert c.patch(f"/api/projects/{pid}/placements/{plid}", json={"color": "없는색"}).status_code == 422
     assert c.delete(f"/api/projects/{pid}/placements/{plid}").status_code == 200
@@ -107,21 +111,35 @@ def _table(c, pid):
 
 def test_move_and_rotate_scanned_furniture(c, pid):
     t = _table(c, pid)
+    room = c.get(f"/api/projects/{pid}/room").json()
+    # 옮기기·회전 저장을 검증하므로 다른 스캔 가구만 치우고 실제 벽·바닥은 유지한다.
+    other_ids = [o["object_id"] for o in room["objects"] if o["object_id"] != t["object_id"]]
+    assert c.put(f"/api/projects/{pid}/objects/hidden", json={"hidden": True, "object_ids": other_ids}).status_code == 200
     x, y, z = t["position"]
-    r = c.put(f"/api/projects/{pid}/objects/{t['object_id']}/pose", json={"center_xz": [x + 0.5, z - 0.25], "yaw_rad": t["yaw_rad"] + 0.785})
+    target = [-2.5, z + 0.75]  # 3m 폭 식탁을 45° 돌려도 전체 외곽이 실제 도면 안에 든다.
+    r = c.put(f"/api/projects/{pid}/objects/{t['object_id']}/pose", json={"center_xz": target, "yaw_rad": t["yaw_rad"] + 0.785})
     assert r.status_code == 200, r.text
     moved = next(o for o in c.get(f"/api/projects/{pid}/room").json()["objects"] if o["object_id"] == t["object_id"])
-    assert moved["position"] == pytest.approx([x + 0.5, y, z - 0.25])
+    assert moved["position"] == pytest.approx([target[0], y, target[1]])
     assert moved["yaw_rad"] == pytest.approx(t["yaw_rad"] + 0.785)
-    assert c.get(f"/api/projects/{pid}").json()["scene_state"]["object_poses"][t["object_id"]]["center_xz"] == pytest.approx([x + 0.5, z - 0.25])
+    assert fits_floor(bodies_from([], [], [moved], []), [0, 0], floors_from(room))
+    assert c.get(f"/api/projects/{pid}").json()["scene_state"]["object_poses"][t["object_id"]]["center_xz"] == pytest.approx(target)
 
 
 def test_moving_furniture_away_frees_the_spot(c, pid):
     t = _table(c, pid)
+    room = c.get(f"/api/projects/{pid}/room").json()
+    other_ids = [o["object_id"] for o in room["objects"] if o["object_id"] != t["object_id"]]
+    assert c.put(f"/api/projects/{pid}/objects/hidden", json={"hidden": True, "object_ids": other_ids}).status_code == 200
     x, _, z = t["position"]
     r = c.post(f"/api/projects/{pid}/placements", json={"sku": SKU, "center_xz": [x, z], "yaw_rad": 0, "snap": False}).json()
     assert any(q["code"] == "overlaps_object" and q["ref"] == t["object_id"] for q in r["placement"]["reasons"])
-    c.put(f"/api/projects/{pid}/objects/{t['object_id']}/pose", json={"center_xz": [x + 4.0, z], "yaw_rad": t["yaw_rad"]})
+    # 오른쪽 바깥 대신 같은 방 안의 왼쪽 빈 자리로 이동해 가전과 겹친 자리를 비운다.
+    r = c.put(f"/api/projects/{pid}/objects/{t['object_id']}/pose", json={"center_xz": [-3.5, z], "yaw_rad": t["yaw_rad"]})
+    assert r.status_code == 200, r.text
+    moved = next(o for o in c.get(f"/api/projects/{pid}/room").json()["objects"] if o["object_id"] == t["object_id"])
+    assert moved["position"][0] == pytest.approx(-3.5)
+    assert fits_floor(bodies_from([], [], [moved], []), [0, 0], floors_from(room))
     st = c.get(f"/api/projects/{pid}").json()["scene_state"]
     assert not any(q["code"] == "overlaps_object" and q["ref"] == t["object_id"] for q in st["placements"][0]["reasons"])
 

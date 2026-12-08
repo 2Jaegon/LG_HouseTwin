@@ -5,6 +5,7 @@
 //  - 막히면 그 자리에서 맞닿은 면을 따라 남은 만큼 미끄러진다 (한 번).
 //  - 문·트인 곳은 벽이 아니다 (그 위 윗벽만 막는다). 막힌 자리와 포인터가 많이 벌어지면 벽 너머로 넘긴다 (moveThrough).
 import { passable } from "./walk.js";
+import { roomOutline } from "./symbols.js";
 
 export const EPS_M = 1e-6, STEP_M = 0.01;
 const GAP_M = 1e-5; // 막혀 멈출 때는 이만큼 덜 가서 선다 (판정 pose.overlaps가 맞닿음으로 보게)
@@ -135,7 +136,7 @@ function run(movers, delta, obstacles, base) {
 }
 
 /** movers를 delta만큼 옮길 때 실제로 갈 수 있는 이동 {delta, hit, by, normal} */
-export function sweep(movers, delta, obstacles) {
+function obstacleSweep(movers, delta, obstacles) {
   delta = [Number(delta[0]), Number(delta[1])];
   const obs = near(movers, delta, obstacles), base = new Map();
   for (const m of movers) for (const o of obs) base.set(m.id + "\u0000" + (o.key || o.id), Math.max(0, penetration(m, o)[0]));
@@ -153,6 +154,104 @@ export function sweep(movers, delta, obstacles) {
     }
   }
   return { delta: [r12(dx), r12(dy)], hit: o.id, by: m.id, normal: n ? [r12(n[0]), r12(n[1])] : null };
+}
+
+/** 선택한 주방이 아닌 집 전체의 실제 바닥 합집합. 닫힌 실제 벽 외곽만 fallback으로 쓴다. */
+export function floorsFrom(room) {
+  const floors=(room?.floors || []).filter(f=>f?.length>=3);
+  if(floors.length) return floors;
+  if(room?.floor?.length>=3) return [room.floor];
+  const outline=roomOutline(room?.walls || [],EPS_M) || roomOutline(room?.walls || []);
+  return outline ? [outline] : [];
+}
+const cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+const edges=(p)=>p.map((a,i)=>[a,p[(i+1)%p.length]]);
+function cuts(a,b,c,d) {
+  const u=[b[0]-a[0],b[1]-a[1]],v=[d[0]-c[0],d[1]-c[1]],ca=[c[0]-a[0],c[1]-a[1]],den=cross(u,v);
+  if(Math.abs(den)<1e-12) {
+    if(Math.abs(cross(ca,u))>1e-10) return [];
+    const n=u[0]**2+u[1]**2 || 1e-12;
+    const [lo,hi]=[c,d].map(p=>((p[0]-a[0])*u[0]+(p[1]-a[1])*u[1])/n).sort((x,y)=>x-y);
+    return Math.max(0,lo)<=Math.min(1,hi) ? [Math.max(0,lo),Math.min(1,hi)] : [];
+  }
+  const t=cross(ca,v)/den,s=cross(ca,u)/den;
+  return t>=-1e-10&&t<=1+1e-10&&s>=-1e-10&&s<=1+1e-10 ? [Math.max(0,Math.min(1,t))] : [];
+}
+function inside(p,poly,tol=EPS_M) {
+  let result=false;
+  for(const [a,b] of edges(poly)) {
+    const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy || 1e-12)));
+    if(Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)<=tol) return true;
+    if((a[1]>p[1])!==(b[1]>p[1]) && p[0]<a[0]+dx*(p[1]-a[1])/dy) result=!result;
+  }
+  return result;
+}
+function pieces(a,b,es) {
+  const ts=[...new Set([0,1,...es.flatMap(([c,d])=>cuts(a,b,c,d))])].sort((x,y)=>x-y),out=[];
+  for(let i=1;i<ts.length;i++) if(ts[i]-ts[i-1]>1e-12) {
+    const t=(ts[i]+ts[i-1])/2;out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);
+  }
+  return out;
+}
+function inFloors(poly,floors) {
+  if(!floors.length) return true;
+  const covered=p=>floors.some(f=>inside(p,f)),es=floors.flatMap(edges);
+  for(const f of floors) if(poly.every(p=>inside(p,f))&&edges(poly).every(([a,b])=>pieces(a,b,edges(f)).every(p=>inside(p,f)))) return true;
+  if(!poly.every(covered)) return false;
+  if(edges(poly).some(([a,b])=>pieces(a,b,es).some(p=>!covered(p)))) return false;
+  for(const [a,b] of es) {
+    if(Math.max(a[0],b[0])<Math.min(...poly.map(p=>p[0]))-EPS_M||Math.min(a[0],b[0])>Math.max(...poly.map(p=>p[0]))+EPS_M||
+       Math.max(a[1],b[1])<Math.min(...poly.map(p=>p[1]))-EPS_M||Math.min(a[1],b[1])>Math.max(...poly.map(p=>p[1]))+EPS_M) continue;
+    const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+    if(len<1e-12) continue;
+    for(const p of pieces(a,b,[...es,...edges(poly)])) for(const sign of [-1,1]) {
+      const q=[p[0]-dy/len*EPS_M*4*sign,p[1]+dx/len*EPS_M*4*sign];
+      if(inside(q,poly,0)&&!covered(q)) return false;
+    }
+  }
+  return true;
+}
+function corners(m) {
+  const [u,v]=axes(m.yaw);
+  return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[m.xz[0]+u[0]*m.w/2*a+v[0]*m.d/2*b,m.xz[1]+u[1]*m.w/2*a+v[1]*m.d/2*b]);
+}
+/** 높이와 관계없이 회전한 표시 외곽 전체가 집 바닥 안인지. */
+export function fitsFloor(movers,delta,floors=[]) {
+  return movers.every(m=>inFloors(corners(at(m,...delta)),floors));
+}
+function hull(points) {
+  const pts=[...new Map(points.map(p=>[p.join(','),p])).values()].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const half=seq=>{const out=[];for(const p of seq){while(out.length>1){const a=out.at(-2),b=out.at(-1);if(cross([b[0]-a[0],b[1]-a[1]],[p[0]-b[0],p[1]-b[1]])>0)break;out.pop();}out.push(p);}return out;};
+  return [...half(pts).slice(0,-1),...half([...pts].reverse()).slice(0,-1)];
+}
+function floorSweep(movers,delta,floors) {
+  if(!floors.length) return null;
+  for(const m of movers) if(!fitsFloor([m],[0,0],floors)&&!fitsFloor([m],delta,floors))
+    return {delta:[0,0],hit:'__floor__',by:m.id,normal:null};
+  const es=floors.flatMap(edges),starts=movers.map(m=>{
+    let entry=0;
+    if(!fitsFloor([m],[0,0],floors)) {
+      const cs=corners(m),ts=[...new Set([0,1,...cs.flatMap(p=>es.flatMap(([a,b])=>cuts(p,[p[0]+delta[0],p[1]+delta[1]],a,b))),
+        ...floors.flatMap(f=>f.flatMap(p=>edges(cs).flatMap(([a,b])=>cuts(p,[p[0]-delta[0],p[1]-delta[1]],a,b))))])].sort((a,b)=>a-b);
+      entry=1;
+      for(let i=1;i<ts.length;i++) if(fitsFloor([m],delta.map(d=>d*(ts[i-1]+ts[i])/2),floors)){entry=ts[i-1];break;}
+    }
+    return [m,entry];
+  });
+  const memberValid=(m,entry,t)=>t<entry||inFloors(hull([...corners(at(m,delta[0]*entry,delta[1]*entry)),...corners(at(m,delta[0]*t,delta[1]*t))]),floors);
+  const valid=t=>starts.every(([m,entry])=>memberValid(m,entry,t));
+  if(valid(1)) return null;
+  let lo=0,hi=1;
+  for(let i=0;i<BISECT;i++){const mid=(lo+hi)/2;if(valid(mid))lo=mid;else hi=mid;}
+  const t=Math.max(0,lo-GAP_M/Math.max(Math.hypot(...delta),GAP_M));
+  const failed=(starts.find(([m,entry])=>!memberValid(m,entry,hi)) || starts[0])[0];
+  return {delta:delta.map(d=>r12(d*t)),hit:'__floor__',by:failed.id,normal:null};
+}
+/** 벽·가구 충돌과 집 바닥 외곽 중 먼저 닿는 곳에서 멈춘다. */
+export function sweep(movers,delta,obstacles,{floors=[]}={}) {
+  const boundary=floorSweep(movers,delta,floors),limited=boundary?.delta || delta;
+  const result=obstacleSweep(movers,limited,obstacles),clipped=floorSweep(movers,result.delta,floors);
+  return clipped || (boundary&&!result.hit ? boundary : result);
 }
 
 // ---- 벽 넘어가기 (지예, 2026-12-08). 화면에서만 쓴다: 서버는 도착 자리만 다시 본다 (check "end") ----
@@ -188,13 +287,14 @@ const indoors = (p, lines) => Array.from({ length: 8 }, (_, i) => [Math.cos((i *
  *  넘어갈 자리는 목표(delta), 아니면 포인터 쪽의 첫 빈 자리: 집 안이고, 아무것도 안 겹치고, 지금 선 자리보다 포인터에 가깝다.
  *  그런 자리가 없으면(벽 너머가 집 밖) 벽에 붙은 채로 둔다. delta·want는 movers 자리에서 잰 이동, movers[0]이 끄는 것.
  *  search: false(벽에 건 것)면 목표 자리만 본다. 벽에서 뜬 자리로는 보내지 않는다 */
-export function moveThrough(movers, delta, want, obstacles, lines, { search = true } = {}) {
-  const r = sweep(movers, delta, obstacles), stop = r.delta, lead = movers[0].xz;
+export function moveThrough(movers, delta, want, obstacles, lines, { search = true, floors = [] } = {}) {
+  const r = sweep(movers, delta, obstacles, {floors}), stop = r.delta, lead = movers[0].xz;
+  if(r.hit==='__floor__') return r; // 도면 밖 목표를 다른 방으로 넘기지 않는다.
   const gap = (d) => Math.hypot(want[0] - d[0], want[1] - d[1]), far = gap(stop);
   const from = [lead[0] + stop[0], lead[1] + stop[1]];
   const beyond = (d) => crosses(from, [lead[0] + d[0], lead[1] + d[1]], lines);
   if (far <= PASS_WALL_M || !beyond(want)) return r;
-  const free = (d) => gap(d) < far && beyond(d) && movers.every((m) => {
+  const free = (d) => fitsFloor(movers,d,floors) && !floorSweep(movers,d,floors) && gap(d) < far && beyond(d) && movers.every((m) => {
     const b = at(m, d[0], d[1]);
     return indoors(b.xz, lines) && obstacles.every((o) => penetration(b, o)[0] <= EPS_M);
   });
@@ -206,6 +306,6 @@ export function moveThrough(movers, delta, want, obstacles, lines, { search = tr
   }
   if (!spot) return r;
   // 빈 자리를 간격으로 찾았으니 목표 쪽으로 마저 붙인다 (벽 면에 딱)
-  const rest = sweep(movers.map((m) => at(m, spot[0], spot[1])), [delta[0] - spot[0], delta[1] - spot[1]], obstacles);
+  const rest = sweep(movers.map((m) => at(m, spot[0], spot[1])), [delta[0] - spot[0], delta[1] - spot[1]], obstacles, {floors});
   return { delta: [r12(spot[0] + rest.delta[0]), r12(spot[1] + rest.delta[1])], hit: null, by: null, normal: null };
 }
