@@ -125,3 +125,27 @@ def test_stack_cannot_be_reparented_or_copied_to_duplicate_a_dryer_on_one_suppor
     with pytest.raises(Invalid):svc.copy_placement(pid,upper)
     assert state(svc,pid)==before
 
+
+def test_official_stack_height_clearance_blocks_a_room_that_only_fits_the_closed_bodies(home):
+    svc,pid,_,_,room=home
+    for wall in room.walls:wall.scanned.height_m=2.02
+    svc._save_room(pid,room)
+    before=state(svc,pid)
+    result=stack(home)
+    assert not result['ok'] and state(svc,pid)==before
+    assert any(check.get('code')=='ceiling_low' for check in result['review']['checks'])
+
+
+def test_official_stack_rear_clearance_is_checked_in_apply_and_generic_rejudge(home):
+    svc,pid,lower,upper,_=home
+    svc.move_placement(pid,lower,center_xz=[.49,2],snap=False,check=False)
+    before=state(svc,pid)
+    assert not stack(home)['ok']
+    assert state(svc,pid)==before
+    svc.move_placement(pid,lower,center_xz=[2,2],snap=False,check=False)
+    assert stack(home)['ok']
+    svc.move_placement(pid,upper,center_xz=[.49,2],snap=False,check=False)
+    linked=[x for x in state(svc,pid)['placements'] if x['placement_id'] in (lower,upper)]
+    assert any(x['verdict']=='no_fit' for x in linked)
+    assert any(reason.get('code')=='clearance_blocked' for x in linked for reason in x['reasons'])
+
