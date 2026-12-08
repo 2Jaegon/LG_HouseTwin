@@ -15,7 +15,7 @@ function fixture(placements=[placed('p',2,1.5)]) {
   return scope;
 }
 function actual(name,end,scope) {
-  const begin=source.indexOf(`const ${name} = `),last=source.indexOf(end,begin);
+  const begin=source.indexOf(`const ${name} = `),last=source.indexOf('\n  };',begin)+5;
   assert.ok(begin>=0&&last>begin,`${name} actual handler exists`);
   return vm.runInNewContext('('+source.slice(begin+`const ${name} = `.length,last).trim().replace(/;$/,'')+')',scope);
 }
@@ -42,4 +42,19 @@ test('실제 회전 후보 검사에서 본체 회전 모서리가 밖으로 나
   scope.room.objects=[{object_id:'scan',bbox_m:{w:1.2,h:1,d:.6},position:[3.6,.5,1.5],yaw_rad:Math.PI/2}];
   assert.equal(fn({kind:'object',id:'scan',xz:[3.6,1.5],yaw:Math.PI/2}),true);
   assert.equal(fn({kind:'object',id:'scan',xz:[3.6,1.5],yaw:0}),false);
+});
+test('부모의 회전·이동은 상판 위 자식 외곽도 함께 검사한다',()=>{
+  const scope=fixture([placed('p',2,1.5),placed('upper',3.5,1.5,{on:'p',size_m:[.6,.6,.6]})]);
+  const fn=actual('poseFitsFloor','\n  // 닿은 것을',scope);
+  assert.equal(fn({kind:'placement',id:'p',xz:[2.5,1.5],yaw:Math.PI/2}),false);
+});
+test('실제 평면 그룹 드래그는 클릭한 가구를 기준으로 경계에 멈추고 같은 delta를 저장한다',()=>{
+  const scope=fixture([placed('p',2,1.5),placed('mate',3,1.5)]),previews=[],saves=[];
+  scope.blockMove=actual('blockMove','\n  // 닿은 것을',scope);
+  Object.assign(scope,{pv:{toWorld:()=>[9,1.5]},drag:{plid:'p',sku:'decor:table',orig:[2,1.5],start:[2,1.5],yaw:Math.PI/2,set:{ids:['mate','p']}},blockNote(){},svg:{querySelector:()=>null},preview:r=>previews.push(r),isLocked:()=>false,saveGroupMove:(g,d)=>saves.push(d),draw(){}});
+  const handler=(name,end)=>{const begin=source.indexOf(`svg.${name} = `),last=source.indexOf(end,begin);return vm.runInNewContext('('+source.slice(begin+`svg.${name} = `.length,last).trim().replace(/;$/,'')+')',scope);};
+  handler('onpointermove','\n  svg.onpointerup')({});
+  assert.ok(previews[0].center_xz[0]>2.39&&previews[0].center_xz[0]<=2.40001);
+  handler('onpointerup','\n  svg.ondblclick')({});
+  assert.ok(saves[0][0]>.39&&saves[0][0]<=.40001);
 });
