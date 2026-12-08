@@ -1,0 +1,228 @@
+{
+  "case_xyz_mm": [
+    168.0000126361847,
+    400.00002086162567,
+    398.000031709671
+  ],
+  "official_body_whd_mm": [
+    168,
+    398,
+    400
+  ],
+  "case_group_excludes_head_and_tray": true,
+  "sku": "WD523VHT",
+  "scope": "CAD recipe mesh bounds only; photo-derived details not official dimensions",
+  "glb_sha256": "1f4dfdb6a826799423838f18bdd0c0c493109a5de46f71c9e8e9ec100a7338e0",
+  "rows": [
+    {
+      "part": "DripTray",
+      "cad_xyz_mm": [
+        168,
+        85,
+        16
+      ],
+      "glb_reimport_xyz_mm": [
+        168.0000126361847,
+        84.99999344348907,
+        16.00000075995922
+      ],
+      "max_error_mm": 1.2636184692382812e-05,
+      "within_0_1mm": true
+    },
+    {
+      "part": "TrayGrid",
+      "cad_xyz_mm": [
+        154,
+        73,
+        2
+      ],
+      "glb_reimport_xyz_mm": [
+        154.00001406669617,
+        72.9999989271164,
+        2.0000003278255463
+      ],
+      "max_error_mm": 1.4066696166992188e-05,
+      "within_0_1mm": true
+    },
+    {
+      "part": "ControlHead",
+      "cad_xyz_mm": [
+        98,
+        84,
+        174
+      ],
+      "glb_reimport_xyz_mm": [
+        98.00000488758087,
+        84.00000631809235,
+        173.99999499320984
+      ],
+      "max_error_mm": 6.318092346191406e-06,
+      "within_0_1mm": true
+    },
+    {
+      "part": "ControlPanel",
+      "cad_xyz_mm": [
+        96,
+        1,
+        166
+      ],
+      "glb_reimport_xyz_mm": [
+        96.00000083446503,
+        1.0000020265579224,
+        166.00002348423004
+      ],
+      "max_error_mm": 2.3484230041503906e-05,
+      "within_0_1mm": true
+    },
+    {
+      "part": "WaterNozzle",
+      "cad_xyz_mm": [
+        14,
+        14,
+        12
+      ],
+      "glb_reimport_xyz_mm": [
+        13.944803737103939,
+        13.972371816635132,
+        11.99999451637268
+      ],
+      "max_error_mm": 0.055196262896060944,
+      "within_0_1mm": true
+    },
+    {
+      "part": "NozzleCollar",
+      "cad_xyz_mm": [
+        76,
+        52,
+        8
+      ],
+      "glb_reimport_xyz_mm": [
+        76.00000500679016,
+        52.000001072883606,
+        8.000001311302185
+      ],
+      "max_error_mm": 5.0067901611328125e-06,
+      "within_0_1mm": true
+    },
+    {
+      "part": "Body",
+      "cad_xyz_mm": [
+        166,
+        399,
+        393
+      ],
+      "glb_reimport_xyz_mm": [
+        166.00000858306885,
+        399.00001883506775,
+        393.00003135576844
+      ],
+      "max_error_mm": 3.135576844215393e-05,
+      "within_0_1mm": true
+    },
+    {
+      "part": "SideCoverLeft",
+      "cad_xyz_mm": [
+        1,
+        389,
+        383
+      ],
+      "glb_reimport_xyz_mm": [
+        1.0000020265579224,
+        389.0000134706497,
+        383.00000596791506
+      ],
+      "max_error_mm": 1.3470649719238281e-05,
+      "within_0_1mm": true
+    },
+    {
+      "part": "SideCoverRight",
+      "cad_xyz_mm": [
+        1,
+        389,
+        383
+      ],
+      "glb_reimport_xyz_mm": [
+        1.0000020265579224,
+        389.0000134706497,
+        383.00000596791506
+      ],
+      "max_error_mm": 1.3470649719238281e-05,
+      "within_0_1mm": true
+    },
+    {
+      "part": "FrontLowerCover",
+      "cad_xyz_mm": [
+        166,
+        0.8,
+        220
+      ],
+      "glb_reimport_xyz_mm": [
+        166.00000858306885,
+        0.800013542175293,
+        220.00000858679414
+      ],
+      "max_error_mm": 1.3542175292924341e-05,
+      "within_0_1mm": true
+    },
+    {
+      "part": "FootFrontLeft",
+      "cad_xyz_mm": [
+        18,
+        22,
+        5
+      ],
+      "glb_reimport_xyz_mm": [
+        18.000002950429916,
+        21.99999988079071,
+        5.000000353902578
+      ],
+      "max_error_mm": 2.950429916381836e-06,
+      "within_0_1mm": true
+    },
+    {
+      "part": "FootFrontRight",
+      "cad_xyz_mm": [
+        18,
+        22,
+        5
+      ],
+      "glb_reimport_xyz_mm": [
+        18.000002950429916,
+        21.99999988079071,
+        5.000000353902578
+      ],
+      "max_error_mm": 2.950429916381836e-06,
+      "within_0_1mm": true
+    },
+    {
+      "part": "FootRearLeft",
+      "cad_xyz_mm": [
+        18,
+        22,
+        5
+      ],
+      "glb_reimport_xyz_mm": [
+        18.000002950429916,
+        21.99999988079071,
+        5.000000353902578
+      ],
+      "max_error_mm": 2.950429916381836e-06,
+      "within_0_1mm": true
+    },
+    {
+      "part": "FootRearRight",
+      "cad_xyz_mm": [
+        18,
+        22,
+        5
+      ],
+      "glb_reimport_xyz_mm": [
+        18.000002950429916,
+        21.99999988079071,
+        5.000000353902578
+      ],
+      "max_error_mm": 2.950429916381836e-06,
+      "within_0_1mm": true
+    }
+  ]
+}

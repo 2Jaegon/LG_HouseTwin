@@ -2393,7 +2393,33 @@
           "unreviewed_points": 5,
           "glb_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545"
         }
-      ]
+      ],
+      "route_policy": {
+        "sku": "WD523VCT",
+        "installation": "countertop",
+        "mode": "installer_field_assessment",
+        "status": "verified",
+        "source_url": "https://www.lge.co.kr/model/qna/qna-detail?modelId=MD10801834&questionNo=490574",
+        "page": null,
+        "section": "LG 공식 답변 2026-12-04",
+        "checked_at": "2026-12-08",
+        "unit": "mm",
+        "max_mm": null,
+        "datum": "제품 연결점에서 원수 및 배수 연결점까지의 실제 호스 경로",
+        "summary": "연결 거리는 수압과 배수 구조에 따라 달라지므로 설치환경을 보지 않고 정확한 길이를 안내할 수 없으며 설치기사가 현장 확인",
+        "segments": {
+          "supply": {
+            "from_id": "appliance_supply",
+            "to_id": "supply_site",
+            "datum": "본체 급수 연결점 → 원수 연결점 실제 경로"
+          },
+          "drain": {
+            "from_id": "appliance_drain",
+            "to_id": "drain_site",
+            "datum": "본체 배수 연결점 → 배수 연결점 실제 경로"
+          }
+        }
+      }
     },
     {
       "schema_version": 1,
@@ -2422,7 +2448,9 @@
       "finish": {
         "name": "카밍 에센스 화이트",
         "hex_approx": "#efeee7",
-        "colorimetry_verified": false
+        "colorimetry_verified": false,
+        "render_hex_approx": "#f0efec",
+        "render_color_basis": "WD523VHT official photo approximation, not measured color"
       },
       "external_components": {
         "inventory_complete": false,
@@ -2463,10 +2491,11 @@
         "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
         "native_cad_verified": true,
         "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
-        "glb_sha256": "84b8cdd073ded4988aebd2226963b7bf4026b2cdc42fdf0a0137c2fe68c64314",
+        "glb_sha256": "1f4dfdb6a826799423838f18bdd0c0c493109a5de46f71c9e8e9ec100a7338e0",
         "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending",
         "evaluated_modifiers_exported": true,
-        "roundtrip_evidence": "docs/water/evaluated-30/WD523VHT/result.json"
+        "roundtrip_evidence": "docs/water/WD523VHT-review/roundtrip.json",
+        "source_manifest": "models/lg/water-purifiers/WD523VHT/source/current-source.json"
       },
       "unknowns": [
         "연결점 좌표·확인된 실제 호스 경로·구간별 허용 길이",
@@ -2475,9 +2504,11 @@
         "연결부·필수 외장품 전체 목록 및 상세 치수"
       ],
       "appearance": {
-        "score": null,
-        "status": "unverified",
-        "reason": "공식 외관 대조 및 90점 초과 검수 미완료"
+        "score": 62.5,
+        "denominator": 100,
+        "status": "below_threshold_incomplete_evidence",
+        "evidence": "docs/water/WD523VHT-review/appearance-review.json",
+        "unreviewed_points": 5
       },
       "sales": {
         "channel": "consumer_purchase",

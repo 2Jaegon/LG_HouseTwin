@@ -25,7 +25,9 @@
   "finish": {
     "name": "카밍 에센스 화이트",
     "hex_approx": "#efeee7",
-    "colorimetry_verified": false
+    "colorimetry_verified": false,
+    "render_hex_approx": "#f0efec",
+    "render_color_basis": "WD523VHT official photo approximation, not measured color"
   },
   "external_components": {
     "inventory_complete": false,
@@ -66,10 +68,11 @@
     "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
     "native_cad_verified": true,
     "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
-    "glb_sha256": "84b8cdd073ded4988aebd2226963b7bf4026b2cdc42fdf0a0137c2fe68c64314",
+    "glb_sha256": "1f4dfdb6a826799423838f18bdd0c0c493109a5de46f71c9e8e9ec100a7338e0",
     "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending",
     "evaluated_modifiers_exported": true,
-    "roundtrip_evidence": "docs/water/evaluated-30/WD523VHT/result.json"
+    "roundtrip_evidence": "docs/water/WD523VHT-review/roundtrip.json",
+    "source_manifest": "models/lg/water-purifiers/WD523VHT/source/current-source.json"
   },
   "unknowns": [
     "연결점 좌표·확인된 실제 호스 경로·구간별 허용 길이",
@@ -78,9 +81,11 @@
     "연결부·필수 외장품 전체 목록 및 상세 치수"
   ],
   "appearance": {
-    "score": null,
-    "status": "unverified",
-    "reason": "공식 외관 대조 및 90점 초과 검수 미완료"
+    "score": 62.5,
+    "denominator": 100,
+    "status": "below_threshold_incomplete_evidence",
+    "evidence": "docs/water/WD523VHT-review/appearance-review.json",
+    "unreviewed_points": 5
   },
   "sales": {
     "channel": "consumer_purchase",

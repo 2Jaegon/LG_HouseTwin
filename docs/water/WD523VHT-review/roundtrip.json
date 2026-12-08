@@ -1,0 +1,16 @@
+{
+  "sku": "WD523VHT",
+  "blend_reopened": true,
+  "glb_reimported": true,
+  "texture_embedded": true,
+  "glb_sha256": "1f4dfdb6a826799423838f18bdd0c0c493109a5de46f71c9e8e9ec100a7338e0",
+  "shared_cad": "WD523VCT/source",
+  "body_whd_mm": [
+    168,
+    398,
+    400
+  ],
+  "render_state": "tray hidden to match official photo; shipped tray retained",
+  "appearance_pass": false,
+  "physical_installation_verified": false
+}

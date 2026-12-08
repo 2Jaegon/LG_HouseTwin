@@ -1,0 +1,9 @@
+30 SKU service cases passed
+{"passed": true, "contracts": 30, "counts": {"countertop": 20, "floor_standing": 2, "under_sink": 8}, "checks": ["real SKU category counts", "floor and upper body catalog bounds", "missing utilities never pass", "floor default zero", "hidden state preserves verdict", "fixed outlet rejects movement", "100 mm boundary and persistence", "internal storage is not manual supply", "cold-only wattage not inherited", "drainage not inherited"], "browser_ui_verified": false, "appearance_verified": false, "physical_verified": false}
+...............................................................
+----------------------------------------------------------------------
+Ran 63 tests in 0.071s
+
+OK
+{"service_tests": "passed", "cases": ["missing_supply_unknown", "instance_isolation", "hidden_equipment_same_result", "independent_lower_move", "measured_internal_width_blocks", "measured_trap_blocks", "persist_reopen", "invalid_state_rejected", "direct_route_function", "static_asset_presence", "candidate_pose_rejudged", "desktop_obstacle_blocks", "service_space_blocks", "hidden_service_verdict_preserved", "measured_geometry_persisted", "desktop_travel_60_persisted", "desktop_travel_limit_and_sku_validated"], "browser_ui_verified": false, "http_verified": false, "physical_verified": false}
+{"passed": true, "cases": 8, "checks": ["no selected surface unknown", "measured countertop elevation", "support independent of missing supply", "surface persistence", "too small support blocked", "scan does not certify", "wrong surface rejected", "actual floor elevation"], "browser_verified": false}

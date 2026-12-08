@@ -36,3 +36,4 @@
 Base commit 36e9b0ea. WD523VCT actual Fusion case cover and feet refinement; F3D/STEP reopened, Blender/GLB regenerated. Existing source modifiers exported for every applicable SKU; no speculative geometry shared across colors.
 All 30 remain below final acceptance: a file/mesh test is not visual certification or physical installation approval. Same-PC HTTP connect blocked by WinError 10013; prior browser policy block preserved without retry or bypass.
 Next: official multiview comparison per SKU; missing exact installation connection/pivot/service geometry; actual editor access. Do not invent missing values or mark untested acceptance complete.
+Checkpoint: 3c71722c, jiyeonson, purifier-only 324 files. Automatic tests 54 passed; GLB controls 30 passed. No remote push or deployment.

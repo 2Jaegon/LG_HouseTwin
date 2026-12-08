@@ -1,0 +1,26 @@
+{
+  "sku": "WD523VCT",
+  "installation": "countertop",
+  "mode": "installer_field_assessment",
+  "status": "verified",
+  "source_url": "https://www.lge.co.kr/model/qna/qna-detail?modelId=MD10801834&questionNo=490574",
+  "page": null,
+  "section": "LG 공식 답변 2026-12-04",
+  "checked_at": "2026-12-08",
+  "unit": "mm",
+  "max_mm": null,
+  "datum": "제품 연결점에서 원수 및 배수 연결점까지의 실제 호스 경로",
+  "summary": "연결 거리는 수압과 배수 구조에 따라 달라지므로 설치환경을 보지 않고 정확한 길이를 안내할 수 없으며 설치기사가 현장 확인",
+  "segments": {
+    "supply": {
+      "from_id": "appliance_supply",
+      "to_id": "supply_site",
+      "datum": "본체 급수 연결점 → 원수 연결점 실제 경로"
+    },
+    "drain": {
+      "from_id": "appliance_drain",
+      "to_id": "drain_site",
+      "datum": "본체 배수 연결점 → 배수 연결점 실제 경로"
+    }
+  }
+}

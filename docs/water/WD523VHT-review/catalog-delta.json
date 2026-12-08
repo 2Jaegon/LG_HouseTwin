@@ -1,0 +1,580 @@
+{
+  "products": [
+    {
+      "schema_version": 1,
+      "sku": "WD523VCT",
+      "name": "LG 정수기 WD523VCT",
+      "placement": "countertop",
+      "dual": false,
+      "geometry_group": "moving523",
+      "supply": "mains",
+      "storage": "direct_flow",
+      "drainage": "sink_connection",
+      "manual_verified": true,
+      "faucet": null,
+      "rotation": {
+        "value": null,
+        "unit": "degree",
+        "sku": "WD523VCT",
+        "installation": "countertop",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "총 회전량; 축과 영점 미확인",
+        "status": "unknown",
+        "checked_at": "2026-12-07"
+      },
+      "finish": {
+        "name": "카밍 베이지",
+        "hex_approx": "#c8c0ad",
+        "colorimetry_verified": false,
+        "render_hex_approx": "#e7e4dd",
+        "render_color_basis": "official photo approximation, not measured color"
+      },
+      "external_components": {
+        "inventory_complete": false,
+        "items": [],
+        "note": "내장 필터는 외장 통으로 만들지 않음; 필수 외장품 목록 확인 필요"
+      },
+      "connections": [],
+      "clearances": {},
+      "support_footprint": null,
+      "service_envelope": null,
+      "motion": {
+        "node": null,
+        "axis_web": null,
+        "official_pivot_mm": null,
+        "official_limits_deg": null,
+        "preview_only": true,
+        "preview_range_deg": null,
+        "node_note": "No enabled rotary controller. Empty GLB nodes do not establish movement support.",
+        "vertical_movement": {
+          "supported": true,
+          "enabled": true,
+          "travel_mm": 70,
+          "source_value": 7,
+          "source_unit": "cm",
+          "unit": "mm",
+          "node": "DesktopOutletPivot",
+          "sku": "WD523VCT",
+          "installation": "countertop",
+          "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct?modelId=MD10801834&pdpType=PURCHASE",
+          "page": null,
+          "section": "상하 무빙 출수구 세부정보",
+          "datum": "maximum relative travel; raised local pose is illustrative; moving part path unverified",
+          "status": "travel_verified_moving_geometry_unverified",
+          "preview_only": true,
+          "checked_at": "2026-12-08",
+          "evidence_ref": "turn139776484view1 L668-L671"
+        }
+      },
+      "asset": {
+        "file": "water-purifiers/WD523VCT.glb",
+        "units": "m",
+        "up": "+Y",
+        "front": "+Z",
+        "origin": "countertop base center",
+        "lower_node": null,
+        "source_pipeline": "Fusion edited -> reopened STEP -> Blender -> GLB reimport",
+        "native_cad_verified": true,
+        "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
+        "glb_sha256": "7f295e902b95cd8f01ca6bb4e5ff3989e71d49ab696795f96423fc5eaa8a26f2",
+        "review_status": "scored_below_threshold",
+        "evaluated_modifiers_exported": true,
+        "roundtrip_evidence": "docs/water/evaluated-30/WD523VCT/result.json"
+      },
+      "unknowns": [
+        "연결점 좌표·확인된 실제 호스 경로·구간별 허용 길이",
+        "현장 배수·전원 연결 및 호스 눌림 확인",
+        "필터 교환·본체 인출 공간 실측; 숫자 여유 미공개",
+        "연결부·필수 외장품 전체 목록 및 상세 치수"
+      ],
+      "appearance": {
+        "score": 62.5,
+        "denominator": 100,
+        "status": "below_threshold_incomplete_evidence",
+        "evidence": "docs/water/WD523VCT-case-review/appearance-review.json",
+        "unreviewed_points": 5
+      },
+      "sales": {
+        "channel": "consumer_purchase",
+        "status": "purchase_ui_and_delivery_dates_observed",
+        "checked_at": "2026-12-07",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+        "order_submitted": false,
+        "subscription_separate": true,
+        "evidence_section": "구매 / 배송일 지정 / 구매하기",
+        "page_text_recheck": {
+          "sku": "WD523VCT",
+          "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+          "retrieved_at": "2026-12-08",
+          "source_ref": "turn319520794view3",
+          "purchase_button_in_official_page": true,
+          "delivery_dates_in_retrieved_excerpt": true,
+          "checkout_submitted": false,
+          "live_browser_checkout_verified": false,
+          "note": "Official page text rechecked; excerpts may be cached. Prior consumer purchase evidence retained separately."
+        }
+      },
+      "dimensions": {
+        "value": [
+          168,
+          398,
+          400
+        ],
+        "unit": "mm",
+        "sku": "WD523VCT",
+        "installation": "countertop",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "공식 제품 크기 W×H×D; 돌출부 포함 범위는 별도 확인",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "power": {
+        "value": 2900,
+        "unit": "W",
+        "sku": "WD523VCT",
+        "installation": "countertop",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "정격 입력; 전류에서 소비전력 추정하지 않음",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "family": "moving523",
+      "default_elevation_mm": 850,
+      "geometry_envelope_whd_mm": [
+        168,
+        418,
+        485
+      ],
+      "model_detail_status": "preview_only",
+      "installation_orientations": {
+        "value": [
+          "lengthwise",
+          "crosswise"
+        ],
+        "status": "verified_supported_types_only",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+        "section": "가로/세로 설치",
+        "sku": "WD523VCT",
+        "unit": "enum",
+        "datum": "Installer-selected configuration; reconfiguration is an installation service, not unrestricted head swivel",
+        "configuration_geometry_verified": false
+      },
+      "installation_facts": {
+        "wall_gap_mm": {
+          "value": 100,
+          "unit": "mm",
+          "datum": "제품 외면과 벽면 사이 최단 여유; 본체 중심 간 거리 아님",
+          "status": "verified",
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "sku": "WD523VCT",
+          "installation": "countertop",
+          "applicability": "p.32 WD523V*** / WD520V**"
+        },
+        "ambient_c": {
+          "value": [
+            5,
+            35
+          ],
+          "unit": "degC",
+          "datum": "설치 위치 주변 온도",
+          "status": "verified",
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "sku": "WD523VCT",
+          "installation": "countertop",
+          "applicability": "p.32 WD523V*** / WD520V**"
+        },
+        "water_pressure_kpa": {
+          "value": [
+            147,
+            780
+          ],
+          "unit": "kPa",
+          "datum": "연결 냉수 식수관 공급 수압",
+          "status": "verified",
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "sku": "WD523VCT",
+          "installation": "countertop",
+          "applicability": "p.32 WD523V*** / WD520V**"
+        }
+      },
+      "manual_review_scope": {
+        "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+        "pages": [
+          4,
+          7,
+          21,
+          22,
+          24,
+          32
+        ],
+        "installation_full_verified": false
+      },
+      "maintenance": {
+        "required": true,
+        "filter_access": "front cover pulls forward, filter head lifts and filter pulls outward",
+        "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+        "pages": [
+          21,
+          22
+        ],
+        "clearance_mm": null,
+        "numeric_clearance_status": "not_published",
+        "external_filter": false
+      },
+      "drainage_evidence": {
+        "sku": "WD523VCT",
+        "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+        "pages": [
+          4,
+          24
+        ],
+        "condition": "배수 호스를 하수구에 고정; 온수 안전밸브 연결 관은 대기 개방·하향·동결 방지",
+        "route_limit_mm": null,
+        "tray_is_drain": false
+      },
+      "installation_checks": [
+        {
+          "key": "cold_potable_supply",
+          "expected": true,
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "datum": "연결 원수관은 냉수 식수관"
+        },
+        {
+          "key": "grounding_confirmed",
+          "expected": true,
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "datum": "접지 또는 설명서에 따른 전문기술자 보호조치 확인"
+        },
+        {
+          "key": "exclusive_outlet",
+          "expected": true,
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "datum": "같은 콘센트에 다른 가전 동시 연결 없음; 전용 회로와 다름"
+        },
+        {
+          "key": "voltage_v",
+          "expected": 220,
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "unit": "V",
+          "datum": "연결 콘센트 정격 전압"
+        }
+      ],
+      "appearance_history": [
+        {
+          "score": 57.5,
+          "denominator": 100,
+          "status": "below_threshold_incomplete_evidence",
+          "evidence": "docs/water/WD523VCT-review/appearance-review.json",
+          "unreviewed_points": 5,
+          "glb_sha256": "474c4e1e096b1612ae26d1f3755d2252e14ee80114ea7d9fb757dff12e8d0545"
+        }
+      ],
+      "route_policy": {
+        "sku": "WD523VCT",
+        "installation": "countertop",
+        "mode": "installer_field_assessment",
+        "status": "verified",
+        "source_url": "https://www.lge.co.kr/model/qna/qna-detail?modelId=MD10801834&questionNo=490574",
+        "page": null,
+        "section": "LG 공식 답변 2026-12-04",
+        "checked_at": "2026-12-08",
+        "unit": "mm",
+        "max_mm": null,
+        "datum": "제품 연결점에서 원수 및 배수 연결점까지의 실제 호스 경로",
+        "summary": "연결 거리는 수압과 배수 구조에 따라 달라지므로 설치환경을 보지 않고 정확한 길이를 안내할 수 없으며 설치기사가 현장 확인",
+        "segments": {
+          "supply": {
+            "from_id": "appliance_supply",
+            "to_id": "supply_site",
+            "datum": "본체 급수 연결점 → 원수 연결점 실제 경로"
+          },
+          "drain": {
+            "from_id": "appliance_drain",
+            "to_id": "drain_site",
+            "datum": "본체 배수 연결점 → 배수 연결점 실제 경로"
+          }
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "sku": "WD523VHT",
+      "name": "LG 정수기 WD523VHT",
+      "placement": "countertop",
+      "dual": false,
+      "geometry_group": "moving523",
+      "supply": "mains",
+      "storage": "direct_flow",
+      "drainage": "sink_connection",
+      "manual_verified": true,
+      "faucet": null,
+      "rotation": {
+        "value": null,
+        "unit": "degree",
+        "sku": "WD523VHT",
+        "installation": "countertop",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "총 회전량; 축과 영점 미확인",
+        "status": "unknown",
+        "checked_at": "2026-12-07"
+      },
+      "finish": {
+        "name": "카밍 에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false,
+        "render_hex_approx": "#f0efec",
+        "render_color_basis": "WD523VHT official photo approximation, not measured color"
+      },
+      "external_components": {
+        "inventory_complete": false,
+        "items": [],
+        "note": "내장 필터는 외장 통으로 만들지 않음; 필수 외장품 목록 확인 필요"
+      },
+      "connections": [],
+      "clearances": {},
+      "support_footprint": null,
+      "service_envelope": null,
+      "motion": {
+        "node": null,
+        "axis_web": null,
+        "official_pivot_mm": null,
+        "official_limits_deg": null,
+        "preview_only": true,
+        "preview_range_deg": null,
+        "node_note": "No enabled rotary controller. Empty GLB nodes do not establish movement support.",
+        "vertical_movement": {
+          "supported": true,
+          "enabled": false,
+          "travel_mm": null,
+          "node": "DesktopOutletPivot",
+          "sku": "WD523VHT",
+          "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+          "section": "선택의 이유 / 자동 높낮이 조절",
+          "status": "function_confirmed_numeric_travel_unknown",
+          "preview_only": true
+        }
+      },
+      "asset": {
+        "file": "water-purifiers/WD523VHT.glb",
+        "units": "m",
+        "up": "+Y",
+        "front": "+Z",
+        "origin": "countertop base center",
+        "lower_node": null,
+        "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+        "native_cad_verified": true,
+        "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified",
+        "glb_sha256": "1f4dfdb6a826799423838f18bdd0c0c493109a5de46f71c9e8e9ec100a7338e0",
+        "review_status": "native_reopened; GLB_reimported; appearance_acceptance_pending",
+        "evaluated_modifiers_exported": true,
+        "roundtrip_evidence": "docs/water/WD523VHT-review/roundtrip.json",
+        "source_manifest": "models/lg/water-purifiers/WD523VHT/source/current-source.json"
+      },
+      "unknowns": [
+        "연결점 좌표·확인된 실제 호스 경로·구간별 허용 길이",
+        "현장 배수·전원 연결 및 호스 눌림 확인",
+        "필터 교환·본체 인출 공간 실측; 숫자 여유 미공개",
+        "연결부·필수 외장품 전체 목록 및 상세 치수"
+      ],
+      "appearance": {
+        "score": 62.5,
+        "denominator": 100,
+        "status": "below_threshold_incomplete_evidence",
+        "evidence": "docs/water/WD523VHT-review/appearance-review.json",
+        "unreviewed_points": 5
+      },
+      "sales": {
+        "channel": "consumer_purchase",
+        "status": "purchase_ui_and_delivery_dates_observed",
+        "checked_at": "2026-12-07",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+        "order_submitted": false,
+        "subscription_separate": true,
+        "evidence_section": "구매 / 배송일 지정 / 구매하기",
+        "page_text_recheck": {
+          "sku": "WD523VHT",
+          "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+          "retrieved_at": "2026-12-08",
+          "source_ref": "turn319520794view4",
+          "purchase_button_in_official_page": true,
+          "delivery_dates_in_retrieved_excerpt": true,
+          "checkout_submitted": false,
+          "live_browser_checkout_verified": false,
+          "note": "Official page text rechecked; excerpts may be cached. Prior consumer purchase evidence retained separately."
+        }
+      },
+      "dimensions": {
+        "value": [
+          168,
+          398,
+          400
+        ],
+        "unit": "mm",
+        "sku": "WD523VHT",
+        "installation": "countertop",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "공식 제품 크기 W×H×D; 돌출부 포함 범위는 별도 확인",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "power": {
+        "value": 2900,
+        "unit": "W",
+        "sku": "WD523VHT",
+        "installation": "countertop",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+        "page": null,
+        "section": "제품 상세 스펙",
+        "datum": "정격 입력; 전류에서 소비전력 추정하지 않음",
+        "status": "verified",
+        "checked_at": "2026-12-07"
+      },
+      "family": "moving523",
+      "default_elevation_mm": 850,
+      "geometry_envelope_whd_mm": [
+        168,
+        418,
+        485
+      ],
+      "model_detail_status": "preview_only",
+      "installation_orientations": {
+        "value": [
+          "lengthwise",
+          "crosswise"
+        ],
+        "status": "verified_supported_types_only",
+        "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+        "section": "가로/세로 설치",
+        "sku": "WD523VHT",
+        "unit": "enum",
+        "datum": "Installer-selected configuration; reconfiguration is an installation service, not unrestricted head swivel",
+        "configuration_geometry_verified": false
+      },
+      "installation_facts": {
+        "wall_gap_mm": {
+          "value": 100,
+          "unit": "mm",
+          "datum": "제품 외면과 벽면 사이 최단 여유; 본체 중심 간 거리 아님",
+          "status": "verified",
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "sku": "WD523VHT",
+          "installation": "countertop",
+          "applicability": "p.32 WD523V*** / WD520V**"
+        },
+        "ambient_c": {
+          "value": [
+            5,
+            35
+          ],
+          "unit": "degC",
+          "datum": "설치 위치 주변 온도",
+          "status": "verified",
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "sku": "WD523VHT",
+          "installation": "countertop",
+          "applicability": "p.32 WD523V*** / WD520V**"
+        },
+        "water_pressure_kpa": {
+          "value": [
+            147,
+            780
+          ],
+          "unit": "kPa",
+          "datum": "연결 냉수 식수관 공급 수압",
+          "status": "verified",
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "sku": "WD523VHT",
+          "installation": "countertop",
+          "applicability": "p.32 WD523V*** / WD520V**"
+        }
+      },
+      "manual_review_scope": {
+        "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+        "pages": [
+          4,
+          7,
+          21,
+          22,
+          24,
+          32
+        ],
+        "installation_full_verified": false
+      },
+      "maintenance": {
+        "required": true,
+        "filter_access": "front cover pulls forward, filter head lifts and filter pulls outward",
+        "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+        "pages": [
+          21,
+          22
+        ],
+        "clearance_mm": null,
+        "numeric_clearance_status": "not_published",
+        "external_filter": false
+      },
+      "drainage_evidence": {
+        "sku": "WD523VHT",
+        "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+        "pages": [
+          4,
+          24
+        ],
+        "condition": "배수 호스를 하수구에 고정; 온수 안전밸브 연결 관은 대기 개방·하향·동결 방지",
+        "route_limit_mm": null,
+        "tray_is_drain": false
+      },
+      "installation_checks": [
+        {
+          "key": "cold_potable_supply",
+          "expected": true,
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "datum": "연결 원수관은 냉수 식수관"
+        },
+        {
+          "key": "grounding_confirmed",
+          "expected": true,
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "datum": "접지 또는 설명서에 따른 전문기술자 보호조치 확인"
+        },
+        {
+          "key": "exclusive_outlet",
+          "expected": true,
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "datum": "같은 콘센트에 다른 가전 동시 연결 없음; 전용 회로와 다름"
+        },
+        {
+          "key": "voltage_v",
+          "expected": 220,
+          "source_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BZ1vEFoby00ykhfbMQV5A",
+          "page": 24,
+          "unit": "V",
+          "datum": "연결 콘센트 정격 전압"
+        }
+      ]
+    }
+  ],
+  "merge_policy": "merge only listed purifier keys"
+}

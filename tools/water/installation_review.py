@@ -1,6 +1,7 @@
 """Four-state installation review; preserves legacy verdicts and GLB contracts."""
 from rules import evaluate,route_length,finite,segment_box
 from sink_mounting import sink_mounting_rows
+from field_route import field_route_rows
 
 LABELS={'space_fit':'공간 적합','work_required':'추가 작업 필요','blocked':'현재 조건 불가','unknown':'확인 필요'}
 SCOPES={'none':set(),'furniture':{'furniture'},'utilities':{'furniture','electrical','plumbing'},'unknown':set()}
@@ -9,6 +10,7 @@ def evaluate_installation(model,site):
  result=evaluate(model,site)
  rows=result['rows']
  rows.extend(sink_mounting_rows(model,site))
+ rows.extend(field_route_rows(model,site))
  def add(key,actual,expected,verdict,reason,point,source=None):
   rows.append(dict(id=key,group='설치 추가 검토',actual=actual,official=expected,verdict=verdict,remaining=reason,measurement_point=point,source=source))
  # Topology is field evidence, not inferred from sink proximity or straight distance.

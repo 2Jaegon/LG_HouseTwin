@@ -10,10 +10,18 @@
   "node_names": [
     "ControlHead",
     "ControlPanel",
+    "NozzleCollar",
     "WaterNozzle",
     "DesktopOutletPivot",
     "Body",
     "DripTray",
+    "FootFrontLeft",
+    "FootFrontRight",
+    "FootRearLeft",
+    "FootRearRight",
+    "FrontLowerCover",
+    "SideCoverLeft",
+    "SideCoverRight",
     "TrayGrid",
     "FixedAssembly",
     "WaterHeadPivot"
@@ -53,5 +61,5 @@
     "checked_at": "2026-12-07"
   },
   "physical_motion_path_verified": false,
-  "glb_sha256": "84b8cdd073ded4988aebd2226963b7bf4026b2cdc42fdf0a0137c2fe68c64314"
+  "glb_sha256": "1f4dfdb6a826799423838f18bdd0c0c493109a5de46f71c9e8e9ec100a7338e0"
 }

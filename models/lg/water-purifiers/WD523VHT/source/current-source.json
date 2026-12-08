@@ -1,0 +1,16 @@
+{
+  "sku": "WD523VHT",
+  "canonical_geometry_sku": "WD523VCT",
+  "f3d": "../WD523VCT/source/WD523VCT.f3d",
+  "step": "../WD523VCT/source/WD523VCT.step",
+  "recipe": "../WD523VCT/source/cad-recipe.json",
+  "reason": "Official WD523VHT front/side/dimension views and common manual support reuse of observed exterior geometry. Finish and control texture remain SKU-specific. Hidden connector geometry and installation conditions are not inherited.",
+  "official_body_whd_mm": [
+    168,
+    398,
+    400
+  ],
+  "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+  "legacy_native_files": "WD523VHT.f3d and WD523VHT.step are preserved historical originals, NOT the current render source",
+  "native_checks": "docs/water/WD523VHT-review/shared-cad-reopen.json"
+}

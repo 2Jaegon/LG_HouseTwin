@@ -1,0 +1,71 @@
+{
+  "merge_key": "models",
+  "models": {
+    "WD523VHT": {
+      "file": "water-purifiers/WD523VHT.glb",
+      "catalog": "catalog/water-purifiers/WD523VHT.json",
+      "size_m": [
+        0.168,
+        0.418,
+        0.485
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "moving523",
+      "finish": {
+        "name": "카밍 에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": null,
+          "axis": null,
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "supported": true,
+          "enabled": false,
+          "travel_mm": null,
+          "node": "DesktopOutletPivot",
+          "sku": "WD523VHT",
+          "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+          "section": "선택의 이유 / 자동 높낮이 조절",
+          "status": "function_confirmed_numeric_travel_unknown",
+          "preview_only": true
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlHead",
+        "ControlPanel",
+        "NozzleCollar",
+        "WaterNozzle",
+        "DesktopOutletPivot",
+        "Body",
+        "DripTray",
+        "FootFrontLeft",
+        "FootFrontRight",
+        "FootRearLeft",
+        "FootRearRight",
+        "FrontLowerCover",
+        "SideCoverLeft",
+        "SideCoverRight",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+      "glb_sha256": "1f4dfdb6a826799423838f18bdd0c0c493109a5de46f71c9e8e9ec100a7338e0"
+    }
+  }
+}

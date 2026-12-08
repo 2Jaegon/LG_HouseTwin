@@ -1,0 +1,202 @@
+{
+  "sku": "WD523VHT",
+  "date": "2026-12-08",
+  "score": 62.5,
+  "denominator": 100,
+  "unreviewed_points": 5,
+  "status": "below_threshold_incomplete_evidence",
+  "passed": false,
+  "items": [
+    {
+      "domain": "silhouette_proportion",
+      "item": "front",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "White control face and narrower head agree broadly; foot and seam geometry remain approximate."
+    },
+    {
+      "domain": "silhouette_proportion",
+      "item": "side",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Side cover exists; base recess and nozzle exposure differ from official photo. Opposite side direction must be aligned for a scored overlay."
+    },
+    {
+      "domain": "silhouette_proportion",
+      "item": "threequarter",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "General silhouette agrees; exact camera projection and rear base details are unverified."
+    },
+    {
+      "domain": "silhouette_proportion",
+      "item": "head_body_ratio",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Head width reduced using official photo ratio"
+    },
+    {
+      "domain": "silhouette_proportion",
+      "item": "tray_configuration",
+      "max_points": 5,
+      "grade": null,
+      "points": null,
+      "reason": "Tray omitted in official comparison gallery; not verified"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "moving_head",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Head and control plate separated; approximate depth"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "panel_outline",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "White rectangular control plate follows official front image."
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "chrome_collar",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Chrome collar added; reflection and thickness still approximate"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "nozzle",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Cylinder replaces box; nozzle exposure appears short in oblique view"
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "base_details",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Added native cover boundaries and feet from official photographs. Size, shape and manufacturing joints remain approximate; not full agreement."
+    },
+    {
+      "domain": "outlet_parts",
+      "item": "seams",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Case boundaries present; panel thickness and seam depth are photo estimates."
+    },
+    {
+      "domain": "controls_detail",
+      "item": "logo",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Official gallery logo texture embedded"
+    },
+    {
+      "domain": "controls_detail",
+      "item": "temperature_volume_labels",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Official temperature and volume markings embedded"
+    },
+    {
+      "domain": "controls_detail",
+      "item": "dispense_icon",
+      "max_points": 5,
+      "grade": 1,
+      "points": 5,
+      "reason": "Official dispense icon texture embedded"
+    },
+    {
+      "domain": "controls_detail",
+      "item": "label_position",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Perspective crop and label placement approximate"
+    },
+    {
+      "domain": "color_material",
+      "item": "body_color",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "White material set separately; illumination/white balance are not calibrated."
+    },
+    {
+      "domain": "color_material",
+      "item": "roughness",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Roughness inferred from photographs"
+    },
+    {
+      "domain": "color_material",
+      "item": "chrome",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Metallic response approximate; not measured"
+    },
+    {
+      "domain": "color_material",
+      "item": "print_contrast",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Texture photograph includes lighting; contrast not independently calibrated"
+    },
+    {
+      "domain": "color_material",
+      "item": "side_material",
+      "max_points": 5,
+      "grade": 0.5,
+      "points": 2.5,
+      "reason": "Side appearance broadly similar, cover boundary missing"
+    }
+  ],
+  "glb_sha256": "1f4dfdb6a826799423838f18bdd0c0c493109a5de46f71c9e8e9ec100a7338e0",
+  "rubric_sha256": "6fc74c9722d9a0ba08c8794bee6bbc92e491055ab8d73ab45354bcb010a3fe02",
+  "before_image": "../evaluated-30/WD523VHT/threequarter.png",
+  "before_after_camera_identical": false,
+  "comparison_views": [
+    {
+      "view": "front",
+      "official": "official-1.png",
+      "render": "front-after.png",
+      "official_sha256": "8d672bc5e8ef1b67cb1cbabfaad656f4f922bbe9ecefb74a35d3dd993949d513",
+      "render_sha256": "b65949f1d1fe99336a33eb510f8ab580ed7f78b2c01db25bd1e318d2d1538004"
+    },
+    {
+      "view": "side",
+      "official": "official-3.png",
+      "render": "side-after.png",
+      "official_sha256": "0374ab6a4cf1a83e37f1150fe66fa31db7dba058046aeb1e174a69a8fc760586",
+      "render_sha256": "54698e16988fe764699962bae610a8dd864f4b4f00a750d7c72f6e4659ea7f9b"
+    },
+    {
+      "view": "threequarter",
+      "official": "official-2.png",
+      "render": "threequarter-after.png",
+      "official_sha256": "6b388a0777e2d93fde205b6a7d8a0082d4117457d960d0ca684a6b0caf45b7c8",
+      "render_sha256": "8e6dc960b0b12281e7f0447fd9ba59d4a93b210318e90996c298e7d67f33f702"
+    }
+  ],
+  "physical_installation_verified": false,
+  "previous_score": null,
+  "previous_evidence": "../WD523VCT-review/appearance-review.json",
+  "rubric_source": "docs/water/WD523VCT-review/rubric.json"
+}

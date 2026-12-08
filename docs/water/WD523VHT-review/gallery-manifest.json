@@ -1,0 +1,29 @@
+{
+  "assets": [
+    {
+      "contentType": "image/avif",
+      "id": "955cb10ab99d46d4",
+      "kind": "image",
+      "name": "medium01.jpg",
+      "path": "C:\\Users\\aicam\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f244401-a3c0-4cfd-ad87-7433586e640d}\\Temp/browser-use/assets/e0732c16-054c-4278-be46-d63311dd88fd/955cb10ab99d46d4.jpg",
+      "url": "https://static.lge.co.kr/kr/images/water-purifiers/md10801835/gallery/medium01.jpg?_m2_next=/hdims/format/avif;fallback=webp"
+    },
+    {
+      "contentType": "image/avif",
+      "id": "54b8d8dc720ea8de",
+      "kind": "image",
+      "name": "medium02.jpg",
+      "path": "C:\\Users\\aicam\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f244401-a3c0-4cfd-ad87-7433586e640d}\\Temp/browser-use/assets/e0732c16-054c-4278-be46-d63311dd88fd/54b8d8dc720ea8de.jpg",
+      "url": "https://static.lge.co.kr/kr/images/water-purifiers/md10801835/gallery/medium02.jpg?_m2_next=/hdims/format/avif;fallback=webp"
+    },
+    {
+      "contentType": "image/avif",
+      "id": "d8256402aa0b08a0",
+      "kind": "image",
+      "name": "medium03.jpg",
+      "path": "C:\\Users\\aicam\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{5f244401-a3c0-4cfd-ad87-7433586e640d}\\Temp/browser-use/assets/e0732c16-054c-4278-be46-d63311dd88fd/d8256402aa0b08a0.jpg",
+      "url": "https://static.lge.co.kr/kr/images/water-purifiers/md10801835/gallery/medium03.jpg?_m2_next=/hdims/format/avif;fallback=webp"
+    }
+  ],
+  "failures": []
+}
