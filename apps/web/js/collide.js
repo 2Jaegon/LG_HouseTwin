@@ -3,6 +3,9 @@
 //  - 맞닿음은 겹침이 아니다. 높이가 안 겹치면(상부장 ↔ 하부장) 평면에서 겹쳐도 된다.
 //  - 처음부터 겹쳐 있던 것은 빼낼 수는 있고 더 넣을 수는 없다.
 //  - 막히면 그 자리에서 맞닿은 면을 따라 남은 만큼 미끄러진다 (한 번).
+//  - 문·트인 곳은 벽이 아니다 (그 위 윗벽만 막는다). 막힌 자리와 포인터가 많이 벌어지면 벽 너머로 넘긴다 (moveThrough).
+import { passable } from "./walk.js";
+
 export const EPS_M = 1e-6, STEP_M = 0.01;
 const GAP_M = 1e-5; // 막혀 멈출 때는 이만큼 덜 가서 선다 (판정 pose.overlaps가 맞닿음으로 보게)
 const MAX_STEPS = 4000, BISECT = 40, WALL_H_M = 100;
@@ -25,10 +28,28 @@ export const body = (x) => {
   return { id: x.placement_id, xz: [Number(x.center_xz[0]) + ux * du + vx * dv, Number(x.center_xz[1]) + uy * du + vy * dv], yaw: Number(x.yaw_rad),
     w: Number(w) + e.left + e.right, d: Number(d) + e.front, y0, y1 };
 };
-const wallBody = (wl) => {
+/** 벽 → 막는 상자들. 지나다니는 문 자리(openings)는 비우고 그 위 윗벽만 남긴다. 같은 벽 토막은 key로 가린다 */
+const wallBodies = (wl, openings) => {
   const [sx, sy] = wl.start, [ex, ey] = wl.end, dx = ex - sx, dy = ey - sy, L = Math.hypot(dx, dy);
-  if (L < 1e-6) return null;
-  return { id: wl.wall_id, xz: [(sx + ex) / 2, (sy + ey) / 2], yaw: Math.atan2(dy, dx) + Math.PI / 2, w: L, d: Number(wl.thickness_m || 0.1), y0: 0, y1: WALL_H_M };
+  if (L < 1e-6) return [];
+  const out = [];
+  const piece = (u0, u1, y0) => {
+    if (u1 - u0 <= EPS_M) return;
+    const m = (u0 + u1) / 2 / L;
+    out.push({ id: wl.wall_id, key: `${wl.wall_id}#${out.length}`, xz: [sx + dx * m, sy + dy * m], yaw: Math.atan2(dy, dx) + Math.PI / 2,
+      w: u1 - u0, d: Number(wl.thickness_m || 0.1), y0, y1: WALL_H_M });
+  };
+  const holes = openings.filter((o) => o.wall_id === wl.wall_id && passable(o)).sort((a, b) => a.offset_m - b.offset_m);
+  let u = 0;
+  for (const o of holes) {
+    const u0 = Math.max(u, Number(o.offset_m)), u1 = Math.min(L, Number(o.offset_m) + Number(o.width_m));
+    if (u1 - u0 <= EPS_M) continue;
+    piece(u, u0, 0);
+    piece(u0, u1, Number(o.sill_m || 0) + Number(o.height_m));
+    u = u1;
+  }
+  piece(u, L, 0);
+  return out;
 };
 // 스캔 가구는 3D에서 -yaw로 돌려 그린다 (폭 = 3D x축) → 배치 yaw로는 +90°
 const objectBody = (o) => {
@@ -37,7 +58,7 @@ const objectBody = (o) => {
 };
 
 /** 끄는 것(movers)이 부딪힐 수 있는 상자들. 빼는 규칙은 collide.py bodies_from과 같다 */
-export function bodiesFrom(placements, walls, objects, movers, { flat = [], hidden = [], slot_hosts = [], scan_hosts = [] } = {}) {
+export function bodiesFrom(placements, walls, objects, movers, { flat = [], hidden = [], slot_hosts = [], scan_hosts = [], openings = [] } = {}) {
   const move = new Set(movers), byId = new Map(placements.map((x) => [x.placement_id, x]));
   const linked = new Set();
   for (const i of movers) { const m = byId.get(i); if (m) for (const k of ["on", "in_cab", "host_of"]) if (m[k]) linked.add(m[k]); }
@@ -50,7 +71,7 @@ export function bodiesFrom(placements, walls, objects, movers, { flat = [], hidd
     if (hosts.has(x.sku)) continue;
     out.push(body(x));
   }
-  for (const wl of walls) { if (gone.has(wl.wall_id)) continue; const w = wallBody(wl); if (w) out.push(w); }
+  for (const wl of walls) { if (!gone.has(wl.wall_id)) out.push(...wallBodies(wl, openings)); }
   for (const o of objects) { if (gone.has(o.object_id) || (hosts.size && scans.has(o.object_id))) continue; out.push(objectBody(o)); }
   return out;
 }
@@ -87,7 +108,7 @@ function near(movers, delta, obstacles) {
 function firstHit(movers, base, obstacles, dx, dy, tol = EPS_M) {
   for (const m of movers) for (const o of obstacles) {
     const [pen] = penetration(at(m, dx, dy), o);
-    if (pen > base.get(m.id + "\u0000" + o.id) + tol) return [m, o];
+    if (pen > base.get(m.id + "\u0000" + (o.key || o.id)) + tol) return [m, o];
   }
   return null;
 }
@@ -117,7 +138,7 @@ function run(movers, delta, obstacles, base) {
 export function sweep(movers, delta, obstacles) {
   delta = [Number(delta[0]), Number(delta[1])];
   const obs = near(movers, delta, obstacles), base = new Map();
-  for (const m of movers) for (const o of obs) base.set(m.id + "\u0000" + o.id, Math.max(0, penetration(m, o)[0]));
+  for (const m of movers) for (const o of obs) base.set(m.id + "\u0000" + (o.key || o.id), Math.max(0, penetration(m, o)[0]));
   let [[dx, dy], hit] = run(movers, delta, obs, base);
   if (!hit) return { delta: [r12(dx), r12(dy)], hit: null, by: null, normal: null };
   const [m, o] = hit;
@@ -132,4 +153,58 @@ export function sweep(movers, delta, obstacles) {
     }
   }
   return { delta: [r12(dx), r12(dy)], hit: o.id, by: m.id, normal: n ? [r12(n[0]), r12(n[1])] : null };
+}
+
+// ---- 벽 넘어가기 (지예, 2026-12-08). 화면에서만 쓴다: 서버는 도착 자리만 다시 본다 (check "end") ----
+export const PASS_WALL_M = 0.5; // 막힌 자리와 포인터가 이만큼 넘게 벌어지면 벽 너머로 넘긴다
+const PASS_STEP_M = 0.02, PASS_WALL_T_M = 0.4; // 건너편 빈 자리를 찾는 간격, 포인터 너머로 더 찾는 벽 두께
+
+/** 벽 가운데 줄 [[시작, 끝]]. 문은 닫힌 것으로 본다. 양 끝은 두께 반만큼 늘여 모서리 틈을 메우고, 세운 벽(decor:wall)도 넣는다 */
+export function wallLines(walls, hidden = [], placements = []) {
+  const gone = new Set(hidden);
+  const built = placements.filter((p) => p.sku === "decor:wall" && p.size_m).map((p) => {
+    const [[ux, uy]] = axes(Number(p.yaw_rad)), h = p.size_m[0] / 2, [x, y] = p.center_xz;
+    return { start: [x - ux * h, y - uy * h], end: [x + ux * h, y + uy * h], thickness_m: p.size_m[2] };
+  });
+  return [...walls.filter((w) => !gone.has(w.wall_id)), ...built].map(({ start: a, end: b, thickness_m: t }) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, k = (t || 0.1) / 2 / L;
+    return [[a[0] - dx * k, a[1] - dy * k], [b[0] + dx * k, b[1] + dy * k]];
+  });
+}
+
+/** p에서 d 쪽으로 간 거리(d의 배수)와 선분 [a, b]가 만나는 곳. 안 만나면 null */
+function meet(p, d, [a, b]) {
+  const ex = b[0] - a[0], ey = b[1] - a[1], den = d[0] * ey - d[1] * ex;
+  if (Math.abs(den) < 1e-12) return null;
+  const t = ((a[0] - p[0]) * ey - (a[1] - p[1]) * ex) / den, u = ((a[0] - p[0]) * d[1] - (a[1] - p[1]) * d[0]) / den;
+  return u >= 0 && u <= 1 && t >= 0 ? t : null;
+}
+const crosses = (p, q, lines) => lines.some((l) => { const t = meet(p, [q[0] - p[0], q[1] - p[1]], l); return t !== null && t <= 1; });
+/** 집 안: 8방향으로 그은 선이 모두 벽에 닿는다 */
+const indoors = (p, lines) => Array.from({ length: 8 }, (_, i) => [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)])
+  .every((d) => lines.some((l) => meet(p, d, l) !== null));
+
+/** sweep처럼 옮기되, 벽에 막혀 선 자리와 포인터(want)가 PASS_WALL_M 넘게 벌어지고 그 사이에 벽이 있으면 벽 너머로 넘긴다.
+ *  넘어갈 자리는 목표(delta), 아니면 포인터 쪽의 첫 빈 자리: 집 안이고, 아무것도 안 겹치고, 지금 선 자리보다 포인터에 가깝다.
+ *  그런 자리가 없으면(벽 너머가 집 밖) 벽에 붙은 채로 둔다. delta·want는 movers 자리에서 잰 이동, movers[0]이 끄는 것 */
+export function moveThrough(movers, delta, want, obstacles, lines) {
+  const r = sweep(movers, delta, obstacles), stop = r.delta, lead = movers[0].xz;
+  const gap = (d) => Math.hypot(want[0] - d[0], want[1] - d[1]), far = gap(stop);
+  const from = [lead[0] + stop[0], lead[1] + stop[1]];
+  const beyond = (d) => crosses(from, [lead[0] + d[0], lead[1] + d[1]], lines);
+  if (far <= PASS_WALL_M || !beyond(want)) return r;
+  const free = (d) => gap(d) < far && beyond(d) && movers.every((m) => {
+    const b = at(m, d[0], d[1]);
+    return indoors(b.xz, lines) && obstacles.every((o) => penetration(b, o)[0] <= EPS_M);
+  });
+  let spot = free(delta) ? delta : null;
+  const reach = far + Math.max(...movers.map((m) => Math.hypot(m.w, m.d))) + PASS_WALL_T_M;
+  for (let s = PASS_STEP_M; !spot && s <= reach; s += PASS_STEP_M) {
+    const d = [stop[0] + ((want[0] - stop[0]) * s) / far, stop[1] + ((want[1] - stop[1]) * s) / far];
+    if (free(d)) spot = d;
+  }
+  if (!spot) return r;
+  // 빈 자리를 간격으로 찾았으니 목표 쪽으로 마저 붙인다 (벽 면에 딱)
+  const rest = sweep(movers.map((m) => at(m, spot[0], spot[1])), [delta[0] - spot[0], delta[1] - spot[1]], obstacles);
+  return { delta: [r12(spot[0] + rest.delta[0]), r12(spot[1] + rest.delta[1])], hit: null, by: null, normal: null };
 }
