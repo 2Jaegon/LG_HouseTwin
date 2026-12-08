@@ -12,7 +12,7 @@ for row in plan['models']:
   h=mo['hinges'][id];h['reference_pose' if folder=='geometry-v4' else 'display_revision']=rev;h.setdefault('closed_position_glb_m',h.get('motion_path',{}).get('closed_position_glb_m'));assert h['closed_position_glb_m']
   if folder=='geometry-v4':
    previous=h['max_deg'];h['max_deg']=rev['limits']['software_max_deg'];h['pose_deg']=rev['limits']['photo_pose_estimate_deg'];h['photo_pose_deg']=h['pose_deg'];h['previous_temporary_max_deg']=previous if h.get('official_max_deg') is None else None;h['range_status']='official limit preserved; reference path estimated' if h.get('official_max_deg') is not None else f"visualization temporary {h['max_deg']} degrees; official maximum unconfirmed";h.setdefault('evidence',{}).update(path_verified=False,installation_eligible=False,pivot_category='visualization_estimate')
- 
+
  if proof.get('render_fix'):mo['graphics_revision']=proof['render_fix']
  mo.setdefault('motion_usage',{}).update(revision=plan['revision'],purpose='photo-guided display reconstruction; not factory kinematics',installation_eligible=False,source_geometry_unchanged=not bool(proof.get('render_fix')),active_path='hinge.reference_pose; prior formula retained only for preserved original controller' if folder=='geometry-v4' else 'hinge.display_revision');write(m/'metadata/parts-motion.json',mo);write(m/'metadata/motion-v4.json',mo)
  helper='createReferencePoseController' if folder=='geometry-v4' else 'createDisplayRevision';module='reference-pose.mjs' if folder=='geometry-v4' else 'reconstruct_g646_pose.mjs'

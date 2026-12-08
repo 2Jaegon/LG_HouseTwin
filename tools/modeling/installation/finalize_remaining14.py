@@ -40,12 +40,12 @@ def main(final=False):
      assert h.get('official_max_deg') is None
      changes.append(dict(sku=c['sku'],control=id,previous_temporary_deg=lim['previous_software_max_deg'],temporary_photo_pose_deg=h['max_deg'],official_maximum_deg=None))
    note='# 현재 문·서랍 동작 전달본 v4\n\n'+c['asset']+' + integration/motion-v4-controller.mjs + metadata/parts-motion.json을 함께 사용한다. 편집 원본은 '+Path(mf['motion_revision']['source']).relative_to(c['model_path']).as_posix()+'이며 닫힌 CAD 고정 형상은 source/v3 F3D/STEP를 보존했다. 외형 규격·재질·서랍 치수·인출량은 유지하고 문 위치/회전 클립을 보완했다. 공식 사진·연결 영상에 따른 시각화 재구성이며 실제 축·복합 경첩 법칙·미확인 최대각·레일 인출량과 설치 적합은 확인 필요다. 임시 표시각은 제조사 최대각이 아니다. 상세 근거와 검수: docs/modeling/motion-self-collision-20261208/'+current+'/DEVELOPER-HANDOFF.md. 전체 최신 요약은 geometry-v4를 따른다.\n'
-   
+
    if c['sku']=='P606GBB092.CKOR':note+='\nP606 최신 편집 원본은 source/v4r2/P606GBB092-v4r2.blend다. 기존 v4도 보존했다. 상부2곳·냉동칸2곳 측벽 라이너에 표시용 내측1mm 차이를 줘 본체와 겹친 면의 줄무늬를 제거했다. 뒤판은 기존 위치를 유지했다. 실측 치수가 아니며 제품 외형·문/서랍 크기·동작은 바꾸지 않았다.\n'
    p=m/'README.md';s=p.read_text('utf-8-sig').replace('GLB·Fusion·Blender 원본과 문 동작은 그대로 보존했다.','이전 GLB·CAD·BLEND는 보존했으며 현재 문 동작은 v4 보완을 따른다.');marker='\n## 문 동작 v4 — 2026-12-08\n';p.write_text(s.split(marker)[0]+marker+'\n'+note,encoding='utf8')
    for name in ['README-KO.md','integration/INSPECTION-KO.md']:
     if (m/name).exists():prefix(m/name,'<!-- current-motion-v4 -->','<!-- previous-motion-delivery -->',note)
-  
+
   if c['sku']=='P606GBB092.CKOR':
    sp=m/'metadata/motion-safety.json';safe=read(sp);safe.update(geometry_and_original_native_controllers_preserved=False,previous_versions_preserved=True,active_graphics_change='four side liners separated1mm inward for rendering; nominal envelope and motion unchanged');write(sp,safe);mf['motion_safety']['sha256']=sha(sp)
   write(m/'metadata/delivery-manifest.json',mf)
@@ -75,7 +75,7 @@ def main(final=False):
 
 ## 검수 범위
 
-14개 실제 BLEND/GLB 재열기와 닫힘 메시 경계 대조를 통과했다. 내보낸 클립과 활성 웹 제어 위치를 각 문61개 시점에서 대조했다. 작은 파일 수치 오차는 실물 정확도 점수가 아니다. 매직스페이스 상대 계층·P606 보조 트레이 추가 표시 이동/리셋도 검사했다.
+14개 실제 BLEND/GLB 재열기와 닫힘 메시 경계 대조를 통과했다. 내보낸 클립과 활성 웹 제어 위치·회전을 각 문61개 시점에서 대조했다. 360도·음수 요청이 표시 상한과0도로 제한되는지도 검사했다. 작은 파일 수치 오차는 실물 정확도 점수가 아니다. 매직스페이스 상대 계층·P606 보조 트레이 추가 표시 이동/리셋도 검사했다.
 
 47종의 현재 설정 인출은 문이 최대로 열린 상태에서 연속 선형 삼각형 접촉 검사에 제한되지 않았다. 서랍을 줄여 통과시키지 않았다. 공식 최대 레일 인출량은 미확인이다. 문 각도를 바꿀 때 먼저 서랍을 닫는 공통 보호를 유지한다. sampled-door-body.json은1도 간격 외부 본체 표본 검사다. 유연한 패킹 접촉은 별도 기록했고, G646GBB341의 라이너·M876GBB582의 문틀/라이너·P606의 닫힌 멀리언과 본체 접합부 표면 교차가 남아 있다. 이는 기존 닫힘 원본에도 있는 단순화 접합 형상이 포함된 추가 검출로, 이 검사를 전체 통과했다고 표시하지 않는다. 공식 단면/실측 없이 접합 형상을 임의로 잘라 맞추지 않았으며 실제 경로/설치 판단에는 사용하지 않는다. 이 검사는 회전 전체의 연속 충돌 인증이나 라이너·모든 문 조합의 무간섭 증명이 아니다. 실제 r160의47종 개별 제어·닫힘·열림·회전·독립 복제·배치 검수는 r160-live-review.json, 수동 대표 장면은 r160-manual-review.json/이미지다. 화면 검수와 현장 승인을 분리한다.
 
