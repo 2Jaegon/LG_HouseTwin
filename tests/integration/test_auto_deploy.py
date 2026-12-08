@@ -21,11 +21,16 @@ def test_runs_when_server_code_lands_on_jaegon_and_not_on_other_branches():
     assert "pull_request" not in text  # PR을 올리기만 해서는 배포되지 않는다. 머지돼야 한다
 
 
+# 웹 폴더에 있지만 서버도 읽는 파일 (v2 가구 판정, core/furniture2.py)
+SERVER_READS_FROM_WEB = "apps/web/models/furniture2/catalog.json"
+
+
 def test_only_changes_that_reach_the_server_start_a_deploy():
     push = _text().split("push:", 1)[1].split("workflow_dispatch", 1)[0]
-    for path in ("services/**", "data/**", "deploy/**", "pyproject.toml", "uv.lock"):
+    for path in ("services/**", "data/**", "deploy/**", "pyproject.toml", "uv.lock", SERVER_READS_FROM_WEB):
         assert f'"{path}"' in push, path
-    assert "apps/web" not in push and "docs" not in push  # 웹은 Pages가 올리고, 문서는 서버와 상관없다
+    rest = push.replace(SERVER_READS_FROM_WEB, "")
+    assert "apps/web" not in rest and "docs" not in rest  # 웹은 Pages가 올리고, 문서는 서버와 상관없다
 
 
 def test_can_also_be_started_by_hand():
