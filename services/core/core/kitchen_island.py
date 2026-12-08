@@ -227,6 +227,17 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
                      "size_m":[cfg["outer_mm"][a]/1000 for a in "whd"]})
         x,z=zip(*points);local_rects.append([round(min(x)*1000,6),round(min(z)*1000,6),round(max(x)*1000,6),round(max(z)*1000,6)])
     bounds=[min(r[0] for r in local_rects),min(r[1] for r in local_rects),max(r[2] for r in local_rects),max(r[3] for r in local_rects)]
+    seat_center=0
+    if seating and shape=="l_return":
+        right_limit=min(r[0] for r,t in zip(local_rects,templates) if t["turn"])-600
+        if right_limit+width/2<seating*program["seat_width_mm"]-.1:return None
+        seat_center=(-width/2+right_limit)/2
+    seat_rects=[[seat_center+(i-seating/2)*program["seat_width_mm"],-depth-program["seating_clearance_mm"],
+                 seat_center+(i+1-seating/2)*program["seat_width_mm"],-depth] for i in range(seating)]
+    def local_polygon(box):
+        return [(box[0]/1000,box[1]/1000),(box[2]/1000,box[1]/1000),(box[2]/1000,box[3]/1000),(box[0]/1000,box[3]/1000)]
+    if any(overlaps(local_polygon(seat),local_polygon(body)) for seat in seat_rects for body in local_rects):
+        return None
     scene=project["scene_state"];existing=scene["placements"];hidden=set(scene.get("hidden_objects") or [])
     obstacles=[foot(p) for p in existing if p.get("size_m") and (p.get("base_m") or 0)<1.4 and not p.get("in_cab")]
     detached=[foot(p) for p in existing if p.get("size_m") and (p.get("base_m") or 0)<1.4 and not p.get("in_cab")
@@ -295,8 +306,9 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
             child.update(island=True,planning_role=module["role"],utility_moved=module["role"]=="dishwasher")
     bays=[]
     for i in range(seating):
-        lo=(i-seating/2)*program["seat_width_mm"];hi=lo+program["seat_width_mm"]
+        lo=seat_center+(i-seating/2)*program["seat_width_mm"];hi=lo+program["seat_width_mm"]
         bays.append({"polygon_m":polygon(anchor,yaw,[lo,-depth,hi,-depth+program["knee_depth_mm"]]),
+                     "chair_clearance_polygon_m":polygon(anchor,yaw,seat_rects[i]),
                      "width_mm":program["seat_width_mm"],"depth_mm":program["knee_depth_mm"],
                      "clear_height_mm":min(t["cfg"]["outer_mm"]["h"]-t["cfg"]["parts"].get("counter",30) for t in templates),
                      "source":GUIDE_URL,"installation_verified":False})
@@ -307,5 +319,5 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
             "outline_m":outline,"seating_bays":bays,"aisle_mm":aisle,"seating":seating,"peninsula":bool(pen),
             "modules":[t["module"] for t in templates],"workface":{"wall_id":wid,"front":"working_aisle","yaw_rad":yaw},
             "rear_extension_mm":rear,"geometry_checks":[{"code":"island_structure","status":"check",
-                "label":"상판 지지·석재 측면 고정·전기/급배수와 모델별 방열은 현장 확인이 필요해요"}],
+                "label":"상판 지지·석재 측면 고정·서랍 열림·전기/급배수와 모델별 방열은 현장 확인이 필요해요"}],
             "design_sources":[{"url":GUIDE_URL,"role":"design_guideline"}]}

@@ -23,7 +23,9 @@ def island_program(function, items, seating=0, *, target_size_mm=None,shape=None
     if shape=="dining_recess" and not seating:
         seating=2  # 형태를 직접 고른 경우의 표시용 기본값. 실측/사진에서 읽은 수가 아니다.
     seat_width=610 if explicit else 600
-    desired=max(seating*seat_width,(target_size_mm or [0,0])[0])
+    # L 복귀장(600+68+손잡이10)과 그 앞 600mm 사용 공간은 좌석 너비에 포함하지 않는다.
+    # 600mm는 프로젝트 계획값이며 제조사 서랍 스트로크의 확인값이 아니다.
+    desired=max(seating*seat_width+(1278 if shape=="l_return" and seating else 0),(target_size_mm or [0,0])[0])
     needed=desired-sum(m["w"] for m in modules)
     if needed>0:
         from recommender.assembly import split_width
