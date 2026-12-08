@@ -150,7 +150,8 @@ export function openRunEditor(mount, ctx, start = {}) {
   const externalAppliances = typeof ctx.selectedSkus === "function" && typeof ctx.changeAppliances === "function";
   let selectedSkus = externalAppliances ? [...ctx.selectedSkus()] : null;
   const newSelectedFlow = () => newFlow({ ...ctx.planned?.(), ...(externalAppliances ? {skus:[...selectedSkus],externalAppliances:true} : {}) });
-  let previewEpoch = 0, selectionChange = null;
+  let previewEpoch = 0, selectionChange = null, lastPreviewScene = null;
+  const showPreview = scene => { lastPreviewScene = scene; ctx.preview(scene); };
   const currentPreview = epoch => !closed && !selectionChange && epoch === previewEpoch;
   const st = {
     run_id: null, wall_id: null, room: start.room || start.run?.room || null, rows: { base: [], wall: [] },
@@ -206,7 +207,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       });
       st.cabs = Object.fromEntries(r.scene_state.placements.filter((x) => x.cab).map((x) => [x.placement_id, x.cab]));
       st.ceilOk = !!r.kitchen?.ceiling?.ok;
-      ctx.preview(r.scene_state);
+      showPreview(r.scene_state);
       st.doors = ctx.doors(r.scene_state) || [];
       st.checking = false;
       if (externalAppliances && st.selectionNeedsRecheck) {
@@ -579,15 +580,16 @@ export function openRunEditor(mount, ctx, start = {}) {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/preview`, { method: "POST", body: JSON.stringify({ spec: c.spec, apps: c.apps }) });
       if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)) return;
       if (!r.ok) { flowOff(); invalidateFlow(fs); fs.error = (r.issues || [])[0]?.label || "조건이 바뀌었어요. 배치안을 다시 만들어 주세요"; render(); return; }
-      fs.previewId = id; ctx.preview(r.scene_state);
+      fs.previewId = id; showPreview(r.scene_state);
       flowStatus(fs, id, c, r.scene_state.placements);
     } catch (e) { if(st.flow === fs && fs.requestSeq === seq){flowOff();invalidateFlow(fs);fs.error=e.message || "미리보기를 다시 확인해 주세요";render();} }
   };
   // 고른 가전마다: 장면에 자리가 있는지(위치 계산) → 3D 모델을 실제로 그렸는지 (못 불러오면 치수 상자)
-  const flowStatus = (fs, id, c, placements) => {
+  const flowStatus = (fs, id, c, placements, previous = []) => {
+    const epoch = previewEpoch, seq = fs.requestSeq;
     const missing = Object.fromEntries([...(fs.plans?.not_placed || []), ...(c.unplaced || [])].map((u) => [u.sku, u.why]));
-    const models = {};
-    const show = () => { if (st.flow === fs && fs.previewId === id) { fs.status = productStatus(fs.skus, placements, missing, models); render(); } };
+    const models = Object.fromEntries(previous.filter(x=>["shown","box"].includes(x.state)).map(x=>[x.sku,x.state === "shown" ? "ok" : "fail"]));
+    const show = () => { if (currentPreview(epoch) && st.flow === fs && fs.requestSeq === seq && fs.previewId === id) { fs.status = productStatus(fs.skus, placements, missing, models); render(); } };
     show();
     fs.skus.filter((sku) => placements.some((p) => p.sku === sku && !p.cab))
       .forEach((sku) => ctx.modelShown?.(sku).then((m) => { models[sku] = m; show(); }));
@@ -825,7 +827,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (!r.ok) { ctx.toast((r.plan.issues[0] || {}).label || "이 벽은 자동으로 채울 수 없어요", true); return; }
       st.auto = { body: { ...body, tall_side: r.plan.tall_side, apps: r.apps }, res: r };
       st.swap = null; st.sel = null; st.adding = false;
-      ctx.preview(r.scene_state);
+      showPreview(r.scene_state);
     } catch (e) { if(currentPreview(epoch))ctx.toast(e.message, true); }
     finally { if(currentPreview(epoch)){st.busy = false; render();} }
   };
@@ -860,7 +862,7 @@ export function openRunEditor(mount, ctx, start = {}) {
         return;
       }
       st.swap = { body, res: r };
-      ctx.preview(r.scene_state);
+      showPreview(r.scene_state);
     } catch (e) { if(currentPreview(epoch))ctx.toast(e.message, true); }
     finally { if(currentPreview(epoch)){st.busy = false; render();} }
   };
@@ -941,7 +943,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/refit/preview`, { method: "POST", body: "{}" });
       if (st.wall_id !== wid || !currentPreview(epoch)) return;
-      st.refit = r; ctx.preview(r.scene_state);
+      st.refit = r; showPreview(r.scene_state);
     } catch (e) { if(currentPreview(epoch))ctx.toast(e.message, true); }
     finally { if(currentPreview(epoch)){st.busy = false; render();} }
   };
@@ -1287,21 +1289,34 @@ export function openRunEditor(mount, ctx, start = {}) {
   const beginApplianceChange = () => {
     if (!externalAppliances || closed || selectionChange || st.writing || [st.flow,st.flowKeep].some(fs=>fs?.siteSaving || fs?.ka?.saving)) return null;
     const token=Object.freeze({}), panel=capturePanelState(mount,panelMemory), reloadWall=st.loadingWall;
+    const flows=[...new Set([st.flow,st.flowKeep])].filter(Boolean).map(fs=>({fs,plans:fs.plans,previewId:fs.previewId,status:fs.status,error:fs.error}));
+    const manual=!st.flow && !st.checking && !st.previewError ? {rep:st.rep,auto:st.auto,swap:st.swap,refit:st.refit} : null;
+    const completed=st.flow?.previewId || manual && (manual.rep || manual.auto || manual.swap || manual.refit);
+    const scene=completed ? structuredClone(ctx.currentScene?.() || lastPreviewScene || st.rep?.scene_state || null) : null;
     ++previewEpoch;clearTimeout(timer);++st.seq;
     flowOff();for(const fs of new Set([st.flow,st.flowKeep]))if(fs)invalidateFlow(fs);
     st.auto=null;st.swap=null;st.refit=null;st.rep=null;st.checking=false;st.busy=false;st.loadingWall=false;
-    ctx.restore();ctx.wallPick(false);st.picking=false;selectionChange={token,panel,reloadWall};mount.hidden=true;
+    ctx.restore();ctx.wallPick(false);st.picking=false;selectionChange={token,panel,reloadWall,flows,manual,scene};mount.hidden=true;
     return token;
   };
   const finishApplianceChange = (token,{confirmed=false,skus=null}={}) => {
     if(closed || !selectionChange || selectionChange.token!==token)return false;
     if(confirmed && (!Array.isArray(skus)||skus.length<1||skus.length>12||skus.some(s=>typeof s!=="string"||!s.trim()||s.length>40)))return false;
-    const {panel,reloadWall}=selectionChange;selectionChange=null;
+    const {panel,reloadWall,flows,manual,scene}=selectionChange;selectionChange=null;
+    if(!confirmed){
+      // 완료된 결과만 복원한다. 요청 세대는 유지해 선택 화면을 열기 전의 늦은 응답을 버린다.
+      for(const {fs,plans,previewId,status,error} of flows)Object.assign(fs,{plans,previewId,status,error,busy:false});
+      if(manual)Object.assign(st,manual);
+      if(scene){showPreview(scene);st.doors=ctx.doors(scene) || [];
+        const fs=st.flow,c=fs?.previewId && findPlan(fs,fs.previewId);
+        if(c)flowStatus(fs,fs.previewId,c,scene.placements || [],fs.status || []);
+      }
+    }
     if(confirmed && JSON.stringify(skus)!==JSON.stringify(selectedSkus)){
       selectedSkus=[...skus];st.selectionNeedsRecheck=true;ctx.picked?.([...selectedSkus]);selectedPlans();
     }
     render();restorePanelState(mount,panel);
-    if(!st.flow && st.wall_id){if(reloadWall)loadWall(st.wall_id);else refresh();}
+    if(!st.flow && st.wall_id && (confirmed || !manual?.rep)){if(reloadWall)loadWall(st.wall_id);else refresh();}
     return true;
   };
   const changeAppliances = async () => {
