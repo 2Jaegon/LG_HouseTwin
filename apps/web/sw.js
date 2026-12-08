@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v199"; // 주방 설계 개선과 최신 도면·스캔·화면 개선 통합
+const VERSION = "lgb-shell-v200"; // 주방 사진 마감(결 대리석·트래버틴·미장·홈 손잡이)
 const SHELL = [
   "./js/visit.js",
   "./js/panelstate.js", "./js/kitchenrecommendations.js", "./js/dininghint3d.js",
