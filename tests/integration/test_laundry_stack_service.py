@@ -149,3 +149,22 @@ def test_official_stack_rear_clearance_is_checked_in_apply_and_generic_rejudge(h
     assert any(x['verdict']=='no_fit' for x in linked)
     assert any(reason.get('code')=='clearance_blocked' for x in linked for reason in x['reasons'])
 
+
+def test_information_only_sku_cannot_be_new_purchase_even_when_all_catalog_models_are_loaded(home):
+    svc,pid,lower,upper,_=home
+    svc.catalog.get('RD20ENER').options['purchase_eligible']='false'
+    before=state(svc,pid)
+    candidate=next(x for x in svc.laundry_options(pid,lower)['candidates'] if x['upper_sku']=='RD20ENER')
+    assert candidate['requires_existing_upper'] is True
+    result=svc.laundry_stack(pid,lower,upper_sku='RD20ENER',kit_sku='WMKITG',dry_run=False)
+    assert not result['ok'] and state(svc,pid)==before
+    assert stack(home)['ok']  # 명시한 실제 기존 upper ID는 보존품으로 사용할 수 있다.
+
+
+def test_explicitly_registered_owned_sku_can_be_placed_without_being_a_purchase_offer(home):
+    svc,pid,lower,upper,_=home
+    svc.catalog.get('RD20ENER').options['purchase_eligible']='false'
+    svc.put_home_profile(pid,{'owned':[{'category':'dryer','sku':'RD20ENER'}]})
+    result=svc.laundry_stack(pid,lower,upper_sku='RD20ENER',kit_sku='WMKITG',dry_run=False)
+    assert result['ok'] and len(state(svc,pid)['placements'])==3
+
