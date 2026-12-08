@@ -8,6 +8,7 @@
 - 맞닿음(겹친 깊이 ≤ EPS_M)은 겹침이 아니다. 높이가 겹치지 않으면(상부장 ↔ 하부장) 평면에서 겹쳐도 괜찮다.
 - 처음부터 겹쳐 있던 것(예전에 저장된 자리)은 빼낼 수는 있고 더 깊이 넣을 수는 없다.
 - 막히면 그 자리에서 맞닿은 면을 따라 남은 만큼 미끄러진다 (한 번).
+- 문·트인 곳은 벽이 아니다 (그 위 윗벽만 막는다). 벽 너머로 넘기는 것(moveThrough)은 화면에만 있다: 서버는 도착 자리만 본다.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ STEP_M = 0.01      # 경로를 이 간격으로 본다 (가장 얇은 벽·장�
 MAX_STEPS = 4000
 BISECT = 40
 WALL_H_M = 100.0   # 벽은 높이 제한 없이 막는다
+PASS_SILL_M, PASS_H_M = 0.1, 1.8  # 바닥까지 내려온 이만큼 높은 유리문은 지나다닌다 (화면 walk.js passable과 같다)
 
 
 def _axes(yaw: float):
@@ -55,14 +57,37 @@ def body(x: dict, kind: str = "placement") -> dict:
             "w": float(w) + e["left"] + e["right"], "d": float(d) + e["front"], "y0": y0, "y1": y1}
 
 
-def _wall(wl: dict) -> dict | None:
+def _passable(o: dict) -> bool:
+    return o.get("type") != "window" or (float(o.get("sill_m") or 0.0) <= PASS_SILL_M and o["height_m"] >= PASS_H_M)
+
+
+def _walls(wl: dict, openings) -> list[dict]:
+    """벽 → 막는 상자들. 지나다니는 문 자리는 비우고 그 위 윗벽만 남긴다. 같은 벽 토막은 key로 가린다."""
     (sx, sy), (ex, ey) = wl["start"], wl["end"]
     dx, dy = ex - sx, ey - sy
     L = math.hypot(dx, dy)
     if L < 1e-6:
-        return None
-    return {"id": wl["wall_id"], "xz": [(sx + ex) / 2, (sy + ey) / 2], "yaw": math.atan2(dy, dx) + math.pi / 2,
-            "w": L, "d": float(wl.get("thickness_m") or 0.1), "y0": 0.0, "y1": WALL_H_M}
+        return []
+    out: list[dict] = []
+
+    def piece(u0, u1, y0):
+        if u1 - u0 <= EPS_M:
+            return
+        m = (u0 + u1) / 2 / L
+        out.append({"id": wl["wall_id"], "key": f"{wl['wall_id']}#{len(out)}", "xz": [sx + dx * m, sy + dy * m],
+                    "yaw": math.atan2(dy, dx) + math.pi / 2, "w": u1 - u0, "d": float(wl.get("thickness_m") or 0.1),
+                    "y0": y0, "y1": WALL_H_M})
+
+    u = 0.0
+    for o in sorted((o for o in openings if o.get("wall_id") == wl["wall_id"] and _passable(o)), key=lambda o: o["offset_m"]):
+        u0, u1 = max(u, float(o["offset_m"])), min(L, float(o["offset_m"]) + float(o["width_m"]))
+        if u1 - u0 <= EPS_M:
+            continue
+        piece(u, u0, 0.0)
+        piece(u0, u1, float(o.get("sill_m") or 0.0) + float(o["height_m"]))
+        u = u1
+    piece(u, L, 0.0)
+    return out
 
 
 def _object(o: dict) -> dict:
@@ -73,7 +98,7 @@ def _object(o: dict) -> dict:
 
 
 def bodies_from(placements: list[dict], walls: list[dict], objects: list[dict], movers: list[str], *,
-                flat=(), hidden=(), slot_hosts=(), scan_hosts=()) -> list[dict]:
+                flat=(), hidden=(), slot_hosts=(), scan_hosts=(), openings=()) -> list[dict]:
     """끄는 것(movers)이 부딪힐 수 있는 상자들.
 
     빼는 것: 끄는 것 자신(그룹이면 구성원 모두), 같이 움직이는 것(위에 올린 가전·장 속 가전·같이 놓은 하부장),
@@ -100,11 +125,8 @@ def bodies_from(placements: list[dict], walls: list[dict], objects: list[dict], 
             continue
         out.append(body(x))
     for wl in walls:
-        if wl.get("wall_id") in gone:
-            continue
-        w = _wall(wl)
-        if w:
-            out.append(w)
+        if wl.get("wall_id") not in gone:
+            out += _walls(wl, openings)
     for o in objects:
         if o.get("object_id") in gone or (hosts and o.get("object_id") in scans):
             continue
@@ -154,7 +176,7 @@ def _first_hit(movers, base, obstacles, dx, dy, tol=EPS_M):
     for m in movers:
         for o in obstacles:
             pen, _ = penetration(_at(m, dx, dy), o)
-            if pen > base[(m["id"], o["id"])] + tol:
+            if pen > base[(m["id"], o.get("key") or o["id"])] + tol:
                 return m, o
     return None
 
@@ -203,7 +225,7 @@ def sweep(movers: list[dict], delta, obstacles: list[dict]) -> dict:
     base = {}
     for m in movers:
         for o in obs:
-            base[(m["id"], o["id"])] = max(0.0, penetration(m, o)[0])
+            base[(m["id"], o.get("key") or o["id"])] = max(0.0, penetration(m, o)[0])
     (dx, dy), hit = _run(movers, delta, obs, base)
     if not hit:
         return {"delta": [_r(dx), _r(dy)], "hit": None, "by": None, "normal": None}

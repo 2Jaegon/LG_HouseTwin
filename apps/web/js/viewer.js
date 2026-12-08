@@ -906,9 +906,9 @@ export function makeViewer(el, handlers = {}) {
   const productTopY = (xz, skipId) => productTops(skipId).reduce((m, t) => (t.top > m && t.has(xz) ? t.top : m), 0);
   const topY = (surface, xz, skipId) => (surface === "router" ? surfaceY(xz) : surface === "product" ? productTopY(xz, skipId) : null);
   // 들고 있는 것(그룹이면 구성원 모두)을 마지막으로 갈 수 있던 자리에서 to까지 옮길 때 실제로 갈 수 있는 자리
-  const blockHeld = (to) => {
+  const blockHeld = (to, want = to) => {
     if (!held || !handlers.block) return to;
-    const at = handlers.block(held, held.valid || held.xz, to, held.yaw);
+    const at = handlers.block(held, held.valid || held.xz, to, held.yaw, want);
     held.valid = [...at];
     return at;
   };
@@ -1499,6 +1499,7 @@ export function makeViewer(el, handlers = {}) {
       const q = held.surface ? planePoint(e, held.plane) : floorPoint(e, 0.01);
       if (q) {
         held.xz = [q[0] + held.grab[0], q[1] + held.grab[1]];
+        const want = held.xz; // 포인터가 정한 자리 (붙기 전). 벽 넘어가기는 이 자리로 잰다
         // 벽·가전 옆에 가까이 가면 착 붙는다 (Alt를 누르고 있으면 붙지 않는다)
         // 벽에 붙으면서 돌아간 방향은 벽에서 떼면 원래대로 돌아온다 (지나가다 붙었다고 방향이 바뀐 채 남지 않게)
         // 그룹은 붙이지 않는다 (구성원 간격·방향 그대로 평행 이동)
@@ -1506,7 +1507,7 @@ export function makeViewer(el, handlers = {}) {
         setCarve(sn?.carve || null);
         if (sn) { held.freeYaw ??= held.yaw; held.xz = sn.xz; held.yaw = sn.yaw; }
         else if (held.freeYaw !== undefined) { held.yaw = held.freeYaw; held.freeYaw = undefined; }
-        held.xz = blockHeld(held.xz); // 다른 가구·벽을 지나가지 않게: 처음 닿는 자리에서 멈추고 맞닿은 면을 따라 미끄러진다
+        held.xz = blockHeld(held.xz, want); // 다른 가구·벽을 지나가지 않게: 처음 닿는 자리에서 멈추고 맞닿은 면을 따라 미끄러진다
         handlers.onHoldMove?.(held, held.xz);
       }
       return;
@@ -1520,7 +1521,7 @@ export function makeViewer(el, handlers = {}) {
       if (dragging.moved) {
         const sn = !dragging.surface && !e.altKey && handlers.snap?.({ kind: "placement", id: dragging.id }, c, undefined);
         const at0 = sn ? sn.xz : c;
-        const at = handlers.block ? handlers.block({ kind: "placement", id: dragging.id, surface: dragging.surface }, dragging.valid || dragging.orig, at0, sn ? sn.yaw : undefined) : at0;
+        const at = handlers.block ? handlers.block({ kind: "placement", id: dragging.id, surface: dragging.surface }, dragging.valid || dragging.orig, at0, sn ? sn.yaw : undefined, c) : at0;
         dragging.valid = at;
         setCarve(sn?.carve || null);
         dragging.yaw = sn ? sn.yaw : undefined;
