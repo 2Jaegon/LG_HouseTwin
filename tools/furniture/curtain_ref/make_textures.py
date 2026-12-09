@@ -2,7 +2,7 @@
 
     uv run python tools/furniture/curtain_ref/make_textures.py <OUT>/textures
 
-- inner_weave.png  1024² RGBA: 흰 실 + 알파 0.55~0.75 (실이 겹친 곳이 더 불투명). 색은 GLB 재질 계수(아이보리 고정).
+- inner_weave.png  1024² RGBA: 흰 실 + 알파 0.42~0.58 (실이 겹친 곳이 더 불투명). 색은 GLB 재질 계수(아이보리 고정).
 - outer_weave.png  1024² 흑백: 2×2 바스켓 직조 + 굵기 얼룩. 평균 밝기 ≥ 0.92 (겉 색은 재질 계수로만 바꾼다).
 - outer_normal.png 512² 직조 높이에서 만든 노멀 (OpenGL, +Y 위).
 """
@@ -52,7 +52,7 @@ def make(out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     # 속: 실 간격 16 px. 실 위는 덜 비치고 실 사이는 더 비친다.
     hi = weave_height(N, 16, 1, 11)
-    alpha = np.clip(0.555 + 0.19 * hi ** 0.8 + 0.01 * tile_noise(N, 30, 30, 12), 0.553, 0.749)  # 8비트로 반올림해도 0.55~0.75
+    alpha = np.clip(0.425 + 0.15 * hi ** 0.8 + 0.01 * tile_noise(N, 30, 30, 12), 0.423, 0.579)  # 8비트로 반올림해도 0.42~0.58
     rgb = np.clip(0.97 + 0.03 * hi, 0, 1)
     inner = np.dstack([rgb, rgb, rgb, alpha])
     Image.fromarray((inner * 255).round().astype(np.uint8), "RGBA").save(out / "inner_weave.png", optimize=True)

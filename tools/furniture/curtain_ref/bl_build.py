@@ -59,8 +59,11 @@ def module_mesh(spec: dict, key: str):
             return 0.0
         return -1.0 * (head_bot - z) / (head_bot - hem_top)
 
+    # 닫힘 물결: 마루가 둥근 S자 (designs.wave_point). 모인 물결은 좁은 사인 (주름이 접힌 모양)
+    beta = L["closed_beta"]
+    closed = [designs.wave_point(pc, ac, 2 * math.pi * k / COLS, beta) for k in range(COLS + 1)]
     # 닫힘 물결의 누적 길이 → u (칸 끝에서 정확히 TILES 반복)
-    pts = [(pc * k / COLS, ac * math.sin(2 * math.pi * k / COLS)) for k in range(COLS + 1)]
+    pts = closed
     s = [0.0]
     for a, b in zip(pts, pts[1:]):
         s.append(s[-1] + math.dist(a, b))
@@ -72,9 +75,10 @@ def module_mesh(spec: dict, key: str):
         z = rows[r]
         t = 2 * math.pi * k / COLS
         flare = 1 + FLARE * (top - z) / (top - bottom)
-        base.append((pc * k / COLS, -ac * flare * math.sin(t) + back, z))
+        cx, cz = closed[k]
+        base.append((cx, -cz * flare + back, z))
         stack.append((ps * k / COLS, -a_s * math.sin(t) + back, z))
-        dropk.append((pc * k / COLS, -ac * flare * math.sin(t) + back, z + drop(z)))
+        dropk.append((cx, -cz * flare + back, z + drop(z)))
         uv.append((us[k], z / tile))
 
     nr = len(rows)

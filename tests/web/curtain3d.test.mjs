@@ -42,17 +42,17 @@ const record = (id, extra = {}) => ({
 
 test('closed panel spans fixed to lead and open leaves bundle', async () => {
   const {panelPose} = await mod();
-  const P = panel(-1, 12, 'outer'), L = spec.layers.outer;
+  const L = spec.layers.outer, n = Math.round(1375 / L.pitch_closed_mm), P = panel(-1, n, 'outer');  // 서버 _count와 같은 칸 수
   const closed = panelPose(P, L, 0);
-  assert.equal(closed.modules.length, 12);
-  assert.ok(Math.abs(closed.modules[11].x_mm - P.fixed_mm) < 1e-9);
+  assert.equal(closed.modules.length, n);
+  assert.ok(Math.abs(closed.modules[n - 1].x_mm - P.fixed_mm) < 1e-9);
   assert.ok(Math.abs(closed.modules[0].x_mm + closed.pitch_mm - P.lead_closed_mm) < 1e-9);
   assert.ok(closed.weight < 0.05 && closed.weight > -0.25);
   const open = panelPose(P, L, 1);
   assert.ok(Math.abs(open.pitch_mm - L.pitch_stack_mm) < 1e-9 && open.weight === 1);
-  assert.ok(Math.abs(open.modules[0].x_mm + open.pitch_mm - open.modules[11].x_mm - 12 * L.pitch_stack_mm) < 1e-9);
-  const R = panelPose(panel(1, 12, 'outer'), L, 1);
-  assert.ok(Math.abs(R.modules[11].x_mm + R.pitch_mm - 1385) < 1e-9 && Math.abs(R.modules[0].x_mm - (1385 - 384)) < 1e-9);
+  assert.ok(Math.abs(open.modules[0].x_mm + open.pitch_mm - open.modules[n - 1].x_mm - n * L.pitch_stack_mm) < 1e-9);
+  const R = panelPose(panel(1, n, 'outer'), L, 1);
+  assert.ok(Math.abs(R.modules[n - 1].x_mm + R.pitch_mm - 1385) < 1e-9 && Math.abs(R.modules[0].x_mm - (1385 - n * L.pitch_stack_mm)) < 1e-9);
 });
 
 test('modules only move along x and keep y/z, extra modules hidden, morph = [weight, drop]', async () => {
@@ -123,4 +123,17 @@ test('picking returns the curtain id and skips hidden modules', async () => {
   const hit = new THREE.Raycaster(new THREE.Vector3(2.885, 0.3, 2), new THREE.Vector3(0, 0, -1));  // 가짜 칸은 0.1 m 상자, 세트 높이 +0.3 m
   assert.equal(layer.pick(hit), 'a');
   layer.group.visible = false; assert.equal(layer.pick(hit), null);
+});
+
+test('panelPose matches the shared fixture (same numbers as Python panel_pose)', async () => {
+  const {panelPose} = await import('../../apps/web/js/curtain3d.js');
+  const spec = JSON.parse(await readFile(new URL('../../data/curtains/double_wave.json', import.meta.url)));
+  const fx = JSON.parse(await readFile(new URL('./fixtures/curtain_pose.json', import.meta.url)));
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  for (const c of fx.cases) {
+    const p = panelPose(c.panel, spec.layers[c.layer], c.f);
+    assert.equal(r3(p.pitch_mm), c.expect.pitch_mm, c.name);
+    assert.equal(r3(p.weight), c.expect.weight, c.name);
+    assert.deepEqual(p.modules.map((m) => r3(m.x_mm)), c.expect.modules_x_mm, c.name);
+  }
 });

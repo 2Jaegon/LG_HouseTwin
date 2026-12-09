@@ -143,8 +143,10 @@ def box(label, c, w, d, z0, z1):  # _light_env 상자 형식: yaw = 폭 축 각�
     return {"id": label, "label": label, "c": c, "yaw": 0.0, "w": w, "d": d, "z0_mm": z0, "z1_mm": z1}
 
 
-def cab_right():  # 창 오른쪽 끝 바로 옆, 벽에서 0.25~0.60 m (닫힌 물결보다 깊고 모인 물결보다 얕은 앞면)
-    return box("벽 수납장", [4.25, 0.1 + 0.25 + 0.175], 0.5, 0.35, 1400, 2200)
+def cab_right():  # 창 오른쪽 끝 바로 옆. 벽 쪽 면이 닫힌 물결 앞끝과 모인 물결 앞끝 사이 (사양에서 계산)
+    o = SPEC["layers"]["outer"]
+    back = (SPEC["rail"]["outer_z_mm"] + (o["amp_closed_mm"] + o["amp_stack_mm"]) / 2) / 1000
+    return box("벽 수납장", [4.25, 0.1 + back + 0.175], 0.5, 0.35, 1400, 2200)
 
 
 def sofa_under_window():
@@ -171,3 +173,16 @@ def test_sofa_against_window_hits_when_closed():
 
 def test_far_furniture_is_ignored():
     assert solve(SPEC, frame_from_opening(room(), "o1"), {"mount": "ceiling"}, C, [far_table()])["geometry_state"] == "ok"
+
+
+def test_panel_pose_matches_js_fixture():
+    """웹(curtain3d.js panelPose)과 같은 칸 위치·모양 키 가중치를 낸다: 렌더·검수 스크립트가 같은 열림 모습을 쓴다."""
+    from recommender.curtain import panel_pose
+    fx = json.loads((ROOT / "tests/web/fixtures/curtain_pose.json").read_text(encoding="utf-8"))
+    assert len(fx["cases"]) >= 3 and {c["f"] for c in fx["cases"]} == {0, 0.5, 1}
+    for c in fx["cases"]:
+        got = panel_pose(c["panel"], SPEC["layers"][c["layer"]], c["f"])
+        # fixture는 JS Math.round로 3자리: 반올림 방식이 달라 ±0.001 안에서 비교한다 (반올림 전 값)
+        assert got["pitch_mm"] == pytest.approx(c["expect"]["pitch_mm"], abs=1e-3), c["name"]
+        assert got["weight"] == pytest.approx(c["expect"]["weight"], abs=1e-3), c["name"]
+        assert [m["x_mm"] for m in got["modules"]] == pytest.approx(c["expect"]["modules_x_mm"], abs=1e-3), c["name"]

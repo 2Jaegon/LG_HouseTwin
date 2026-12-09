@@ -184,6 +184,22 @@ def _r(v: float) -> float:
     return round(float(v), 1)
 
 
+def panel_pose(panel: dict, layer: dict, f: float) -> dict:
+    """열림 f(0 닫힘 ~ 1 열림)에서 한쪽 패널의 칸 위치(레일 가운데 기준 mm)와 stack 가중치.
+
+    웹 curtain3d.js panelPose와 같은 계산이다 (tests/web/fixtures/curtain_pose.json으로 묶음).
+    칸 수는 그대로 두고 간격만 줄인다: 원단을 납작하게 줄이거나 칸을 숨기지 않는다.
+    """
+    lead = panel["lead_closed_mm"] + (panel["lead_open_mm"] - panel["lead_closed_mm"]) * f
+    left = panel["fixed_mm"] < panel["lead_closed_mm"]
+    n = panel["count"]
+    p = abs(lead - panel["fixed_mm"]) / n
+    w = (layer["pitch_closed_mm"] - p) / (layer["pitch_closed_mm"] - layer["pitch_stack_mm"])
+    w = min(1.0, max(-0.25, w))
+    xs = [lead - (i + 1) * p if left else lead + i * p for i in range(n)]
+    return {"pitch_mm": p, "weight": w, "modules": [{"x_mm": x} for x in xs]}
+
+
 # ---------- 간섭 ----------
 HIT_M = 0.002  # 닫힌 물결과 모인 물결 깊이 차가 ~9 mm라 그보다 작게 (부동소수 오차는 넘게)
 

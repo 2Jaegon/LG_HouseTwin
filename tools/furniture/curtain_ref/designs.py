@@ -15,21 +15,43 @@ ROOT = Path(__file__).resolve().parents[3]
 SPEC_PATH = ROOT / "data/curtains/double_wave.json"
 
 
-def sine_arc_mm(pitch_mm: float, amp_mm: float) -> float:
-    """물결 한 주기(폭 pitch, 진폭 amp)의 사인 곡선 길이. 400칸 꺾은선으로 잰다."""
+CLOSED_BETA = -0.45  # 닫힌 물결 모양: 레일 선을 거의 수직으로 지나고 마루가 둥근 S자 (사인이면 마루가 칼날처럼 좁다)
+
+
+def wave_point(pitch_mm: float, amp_mm: float, t: float, beta: float = 0.0) -> tuple[float, float]:
+    """물결 한 주기 위의 점 (t = 0 ~ 2π). beta = 0이면 사인, 음수면 마루가 넓고 둥글다.
+
+    x = pitch·(t + beta·sin 2t)/2π, z = amp·sin t. t = 0, π, 2π에서 레일 선(z = 0)을 지난다.
+    """
+    return (pitch_mm * (t + beta * math.sin(2 * t)) / (2 * math.pi), amp_mm * math.sin(t))
+
+
+def wave_arc_mm(pitch_mm: float, amp_mm: float, beta: float = 0.0) -> float:
+    """물결 한 주기의 곡선 길이 (= 원단 길이). 400칸 꺾은선으로 잰다."""
     n = 400
-    pts = [(pitch_mm * i / n, amp_mm * math.sin(2 * math.pi * i / n)) for i in range(n + 1)]
+    pts = [wave_point(pitch_mm, amp_mm, 2 * math.pi * i / n, beta) for i in range(n + 1)]
     return sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
 
 
-def amp_for_arc(pitch_mm: float, arc_mm: float) -> float:
+def sine_arc_mm(pitch_mm: float, amp_mm: float) -> float:
+    """사인 물결 한 주기의 곡선 길이 (모인 물결)."""
+    return wave_arc_mm(pitch_mm, amp_mm, 0.0)
+
+
+def crest_radius_mm(pitch_mm: float, amp_mm: float, beta: float = 0.0) -> float:
+    """물결 마루(가장 깊은 곳)의 곡률 반지름. 작을수록 주름이 날카롭게 보인다."""
+    xp = pitch_mm * (1 - 2 * beta) / (2 * math.pi)
+    return xp * xp / amp_mm if amp_mm else math.inf
+
+
+def amp_for_arc(pitch_mm: float, arc_mm: float, beta: float = 0.0) -> float:
     """곡선 길이가 arc가 되는 진폭 (이분법, 0.01 mm 안). 원단 길이를 지키며 물결을 모을 때 쓴다."""
     if arc_mm <= pitch_mm:
         return 0.0
     lo, hi = 0.0, arc_mm
     while hi - lo > 0.001:
         mid = (lo + hi) / 2
-        if sine_arc_mm(pitch_mm, mid) < arc_mm:
+        if wave_arc_mm(pitch_mm, mid, beta) < arc_mm:
             lo = mid
         else:
             hi = mid
@@ -41,12 +63,12 @@ def _up5(v: float) -> int:
 
 
 LAYERS = {
-    # 사진 1: 아이보리 반투명, 잔 물결. 모인 간격은 시어라 더 얇게 (추정)
-    "inner": {"prefix": "Inner", "pitch_closed_mm": 100, "pitch_stack_mm": 28, "fullness": 2.2,
+    # 사진 1: 아이보리 반투명. 닫힘 물결 간격은 사진에서 잼(약 140 mm), 모인 간격은 닫힘의 약 2/7 (추정)
+    "inner": {"prefix": "Inner", "pitch_closed_mm": 140, "pitch_stack_mm": 40, "fullness": 1.8,
               "modules_max": 40, "material": "Inner_Sheer", "mesh": "InnerModule",
               "color_hex": "#F2EDE2", "color_basis": "photo1_estimate"},  # 속 색은 고정 (사진 1 아이보리, 상대 밝기 추정)
-    # 사진 2: 크림 불투명, 규칙적인 S자 물결. 모인 간격 = 일반 웨이브 테이프 글라이더 2개 폭 (추정)
-    "outer": {"prefix": "Outer", "pitch_closed_mm": 120, "pitch_stack_mm": 32, "fullness": 2.0,
+    # 사진 2: 크림 불투명, 규칙적인 S자 물결. 닫힘 물결 간격은 사진에서 잼(약 146 mm), 모인 간격은 닫힘의 약 2/7 (추정)
+    "outer": {"prefix": "Outer", "pitch_closed_mm": 145, "pitch_stack_mm": 40, "fullness": 1.8,
               "modules_max": 32, "material": "Outer_Fabric", "mesh": "OuterModule"},
 }
 
@@ -61,8 +83,8 @@ COLORS = [
 
 BASIS = {
     "layers": "사진 1·2 모두 가운데서 갈라지는 2장 → 속·겉 모두 양쪽 열림. 속은 창 쪽, 겉은 실내 쪽 (요청).",
-    "pitch": "닫힘 물결 간격은 사진 1·2의 물결 수로 추정. 모인 간격은 일반 웨이브 테이프 기준 추정.",
-    "fullness": "원단 배수(원단 폭 / 레일 폭)는 일반 웨이브 커튼 값으로 추정. 원단 길이를 지키며 진폭을 계산.",
+    "pitch": "닫힘 물결 간격은 사진 1·2에서 잼: 커튼 높이(약 2.3 m, 380~390 px) 대비 물결 반복(가로 줄 자기상관 23~24 px) → 속 약 140 mm, 겉 약 146 mm. 모인 간격은 닫힘 간격의 약 2/7로 추정.",
+    "fullness": "원단 배수(원단 폭 / 레일 폭) 1.8은 일반 웨이브 커튼 값(80 %)으로 추정. 원단 길이를 지키며 진폭을 계산. 닫힌 물결은 마루가 둥근 S자(closed_beta), 모인 물결은 사인.",
     "rail_z": "속 레일 = 모인 속 물결 반폭 + 15 mm(벽에 안 닿게). 겉 레일 = 속 레일 + 두 모인 반폭 + 10 mm. 계산값, Fusion에서 다시 잼.",
     "rail_y": "사진 1~3 모두 천장에서 바로 내려옴 → 천장형 기본. 벽 상단형은 창 위 150 mm 추정.",
     "floor_gap": "사진 1·2: 밑단이 바닥에 거의 닿음 → 10 mm 추정.",
@@ -74,7 +96,8 @@ def spec() -> dict:
     layers = {}
     for key, L in LAYERS.items():
         arc = L["fullness"] * L["pitch_closed_mm"]
-        layers[key] = {**L, "amp_closed_mm": round(amp_for_arc(L["pitch_closed_mm"], arc), 1),
+        layers[key] = {**L, "closed_beta": CLOSED_BETA,
+                       "amp_closed_mm": round(amp_for_arc(L["pitch_closed_mm"], arc, CLOSED_BETA), 1),
                        "amp_stack_mm": round(amp_for_arc(L["pitch_stack_mm"], arc), 1)}
     inner_z = _up5(layers["inner"]["amp_stack_mm"] + 15)
     outer_z = _up5(inner_z + layers["inner"]["amp_stack_mm"] + layers["outer"]["amp_stack_mm"] + 10)
