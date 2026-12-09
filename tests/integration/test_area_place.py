@@ -46,7 +46,7 @@ def test_fridge_goes_into_the_kitchen_zone_not_the_veranda(c, pid):
     zone(cl, pid, "veranda", VERANDA)
     out = place(cl, pid, "DEMO-RF-01")
     assert _inside(out["placement"]["center_xz"], KITCHEN)
-    assert out["area"] == {"kind": "in", "name": "주방"}
+    assert out["area"] == {"kind": "in", "name": "주방", "missed": None}
 
 
 def test_without_a_kitchen_zone_the_fridge_still_skips_the_veranda(c, pid):
@@ -112,3 +112,12 @@ def test_prefill_does_nothing_when_zones_exist(c, pid):
     r = cl.post(f"/api/projects/{pid}/zones/from-rooms")
     assert r.status_code == 200 and r.json()["zones"] == []
     assert len(cl.get(f"/api/projects/{pid}/zones").json()) == 1
+
+
+def test_full_kitchen_zone_is_reported_as_missed(c, pid):
+    """주방 영역이 벽에서 떨어진 작은 칸이라 냉장고가 안 들어가면 다른 곳에 놓고 '주방에 자리가 없었다'고 알려 준다."""
+    cl, _ = c
+    zone(cl, pid, "kitchen", [[3, 1.5], [3.6, 1.5], [3.6, 2.1], [3, 2.1]])  # 벽에서 떨어진 작은 칸
+    out = place(cl, pid, "DEMO-RF-01")
+    assert out["area"]["kind"] != "in"
+    assert out["area"]["missed"] == "주방"

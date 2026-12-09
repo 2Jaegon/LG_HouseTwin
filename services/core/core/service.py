@@ -2080,14 +2080,14 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         return [Area(None, r["name"], set(purposes_of_name(r["name"])), r["polygon"]) for r in rooms if purposes_of_name(r["name"])]
 
     def _auto_spot_in(self, room: Room, p: dict, prod: Product):
-        """(판정 결과, 찾은 범위). 맞는 영역 → 다른 용도 영역 피하기 → 베란다·현관만 피하기 → 어디든 차례로 찾는다."""
+        """(판정 결과, 찾은 범위, 처음 찾아본 범위). 맞는 영역 → 다른 용도 영역 피하기 → 베란다·현관만 피하기 → 어디든 차례로 찾는다."""
         from recommender.areas import search_order, wanted
         order = search_order(self._areas(room, p), wanted(prod.category, prod.zone_fit))
         for region in order:
             r = self._auto_spot_where(room, p, prod, None if region.kind == "any" else region.ok)
             if r is not None:
-                return r, region
-        return None, order[-1]
+                return r, region, order[0]
+        return None, order[-1], order[0]
 
     def _auto_spot_where(self, room: Room, p: dict, prod: Product, where=None):
         sku = prod.sku
@@ -2107,12 +2107,13 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
             cook = self._hoodless(p)
             if cook is not None:
                 return self.hood_add(pid, cook["placement_id"])
-        r, region = self._auto_spot_in(room, p, prod)
+        r, region, first = self._auto_spot_in(room, p, prod)
         if r is None:
             raise Invalid("이 집에서 들어가는 자리를 못 찾았어요. 가구를 치우거나 다른 크기를 골라 보세요")
         out = self.place_at(pid, sku, list(r.pose.center_xz), r.pose.yaw_rad, snap=False, color=color,
                             wall_id=r.pose.wall_id, size_m=size_m)
-        out["area"] = {"kind": region.kind, "name": region.name}  # 화면이 'OO에 놓았어요'·'맞는 영역에 자리가 없어…'를 고른다
+        missed = first.name if first.kind == "in" and region.kind != "in" else None  # 맞는 영역은 있었는데 자리가 없었다
+        out["area"] = {"kind": region.kind, "name": region.name, "missed": missed}  # 화면이 'OO에 놓았어요'·'OO 영역에 자리가 없어…'를 고른다
         return out
 
     def copy_placement(self, pid: str, placement_id: str) -> dict:
