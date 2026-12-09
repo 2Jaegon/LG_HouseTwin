@@ -25,15 +25,15 @@ export function siteHtml(s) {
 
 /** box 안에 자리 실측 칸을 그린다. on: {api, pid, plid, toast, changed(), remember(step)} */
 export async function mountSiteMeasure(box, on) {
-  const url = `/api/projects/${on.pid}/placements/${on.plid}/site`;
+  const call = (opt) => on.api(`/api/projects/${on.pid}/placements/${on.plid}/site`, opt);
   let s;
-  try { s = await on.api(url); } catch { box.innerHTML = ""; return; }
+  try { s = await call(); } catch { box.innerHTML = ""; return; }
   if (!box.isConnected) return;
   box.innerHTML = siteHtml(s);
   const vals = (m) => (m ? Object.fromEntries(AXES.map(([k]) => [k, m[k] ?? null])) : null);
   const save = async (body) => {
     const before = vals(s.measured);
-    await (body ? on.api(url, { method: "PUT", body: JSON.stringify(body) }) : on.api(url, { method: "DELETE" }));
+    await call(body ? { method: "PUT", body: JSON.stringify(body) } : { method: "DELETE" });
     on.remember({ kind: "site", id: on.plid, vals: before });
     await on.changed();
   };

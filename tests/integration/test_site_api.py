@@ -84,6 +84,15 @@ def test_site_values_do_not_rescale_the_whole_house(home):
     assert all(w.measured is None for w in svc._load_room(pid).walls)
 
 
+def test_deep_niche_keeps_the_same_spot_for_the_fridge(home):
+    c, _, pid, plid = home
+    r = c.put(f"/api/projects/{pid}/placements/{plid}/site", json={"w_mm": 1150, "d_mm": 950})
+    assert r.status_code == 200, r.text
+    now = r.json()["now"]
+    assert (now["back"], now["w_mm"], now["d_mm"]) == ("nb", 1150, 950)
+    assert c.get(f"/api/projects/{pid}/placements/{plid}/site").json()["measured"]["d_mm"] == 950
+
+
 def test_a_value_that_cannot_be_this_spot_is_refused(home):
     c, _, pid, plid = home
     r = c.put(f"/api/projects/{pid}/placements/{plid}/site", json={"w_mm": 2500})

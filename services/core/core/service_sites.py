@@ -32,7 +32,7 @@ class SiteMixin:
         at = tuple(x["center_xz"])
         entries = self._site_entries(p)
         base = self._load_room(pid)
-        s = find_site(apply_sites(base, entries)[0], at)
+        s = find_site(apply_sites(base, entries)[0], at, yaw=x.get("yaw_rad"))
         if s is None:
             raise Invalid("이 가전 뒤에서 벽을 찾지 못했어요")
         mine = next((e for e in entries if self._same_site(e, s)), None)

@@ -1887,9 +1887,10 @@ export async function customer(pid) {
       return x && { kind: "add", id, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) }, ...(isDecor(x.sku) && x.hex ? { hex: x.hex } : {}), ...(isDecor(x.sku) && x.part_colors ? { parts: { ...x.part_colors } } : {}), ...(x.top_hex ? { top_hex: x.top_hex } : {}) };
     }
     if (step.kind === "site") { // 자리 실측: 그때 잰 값으로 (없었으면 지우기)
-      const url = `/api/projects/${pid}/placements/${id}/site`, cur = (await api(url)).measured;
+      const site = (opt) => api(`/api/projects/${pid}/placements/${id}/site`, opt), cur = (await site()).measured;
       const body = step.vals && Object.fromEntries(Object.entries(step.vals).filter(([, v]) => v != null));
-      await (body && Object.keys(body).length ? api(url, { method: "PUT", body: JSON.stringify(body) }) : api(url, { method: "DELETE" }));
+      await site(body && Object.keys(body).length ? { method: "PUT", body: JSON.stringify(body) } : { method: "DELETE" });
+      needKey = "";
       return { kind: "site", id, vals: cur };
     }
     if (step.kind === "pose") {
@@ -3119,7 +3120,7 @@ export async function customer(pid) {
         <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${safeHref(p.source_url) && !p.demo_only ? `<a href="${esc(safeHref(p.source_url))}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p>`;
       box.querySelector("#inspDetail").onclick = () => openDetail(x.sku);
       wireDoorRow(box, x.placement_id);
-      if (!x.zone_id) mountSiteMeasure(box.querySelector("#siteBox"), { api, pid, plid: x.placement_id, toast, remember, changed: () => refresh(true) });
+      if (!x.zone_id) mountSiteMeasure(box.querySelector("#siteBox"), { api, pid, plid: x.placement_id, toast, remember, changed: () => { needKey = ""; return refresh(true); } }); // 잰 뒤 틈 안내도 새로
       const laundryHost=box.querySelector('#laundryPanel');
       if(laundryHost)laundryPanel=mountLaundryPanel(laundryHost,{
         pid,api,toast,nameOf,placements:()=>project.scene_state.placements,

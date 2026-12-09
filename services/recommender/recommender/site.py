@@ -19,6 +19,7 @@ PERP_COS = 0.087         # 약 5°: 이보다 작으면 수직
 NICHE_MAX_M = 1.5        # 옆벽이 이보다 짧으면 벽감
 MAX_DELTA_M, MAX_DELTA_RATIO = 0.3, 0.15  # 잰 값이 지금 값과 이보다 크게 다르면 다른 자리를 잰 것
 MIN_SIZE_M = 0.1
+REACH_M = 1.2  # 벽감이 아닌 벽 구간: 뒷벽에서 이만큼 안에 선 가전만 그 자리로 본다
 
 
 class SiteError(ValueError):
@@ -103,9 +104,25 @@ def nearest_wall(room: Room, at) -> Optional[Wall]:
     return min(room.walls, key=lambda w: _seg_dist(at, w.start, w.end), default=None)
 
 
-def find_site(room: Room, at, wall_id: Optional[str] = None) -> Optional[Site]:
-    """at(가전 가운데, 평면 m) 자리. wall_id를 주면 그 벽을 뒷벽으로 본다."""
-    back = next((w for w in room.walls if w.wall_id == wall_id), None) if wall_id else nearest_wall(room, at)
+def behind_wall(room: Room, at, yaw: float) -> Optional[Wall]:
+    """가전 뒤쪽(앞 방향 yaw의 반대)으로 처음 닿는 벽. 벽감이 깊어도 옆벽이 아니라 뒷벽을 고른다. 없으면 가장 가까운 벽."""
+    b = (-math.cos(yaw), -math.sin(yaw))
+    best, hit = None, math.inf
+    for w in room.walls:
+        d, L = _unit(w)
+        if abs(d[0] * b[0] + d[1] * b[1]) > 0.5:  # 뒤로 가는 길과 나란한 벽(옆벽)은 뒷벽이 아니다
+            continue
+        den = b[0] * d[1] - b[1] * d[0]
+        ax, ay = w.start[0] - at[0], w.start[1] - at[1]
+        t, s = (ax * d[1] - ay * d[0]) / den, (ax * b[1] - ay * b[0]) / den
+        if t > 0 and -_t(w) / 2 <= s <= L + _t(w) / 2 and t < hit:
+            best, hit = w, t
+    return best or nearest_wall(room, at)
+
+
+def find_site(room: Room, at, wall_id: Optional[str] = None, yaw: Optional[float] = None) -> Optional[Site]:
+    """at(가전 가운데, 평면 m) 자리. wall_id를 주면 그 벽을, yaw(가전 앞 방향)를 주면 뒤쪽 벽을 뒷벽으로 본다."""
+    back = next((w for w in room.walls if w.wall_id == wall_id), None) if wall_id else         behind_wall(room, at, yaw) if yaw is not None else nearest_wall(room, at)
     if back is None:
         return None
     u, n, L = _frame(back, at)
@@ -265,13 +282,16 @@ def label(e: dict) -> str:
 def site_at(room: Room, entries: list[dict], at) -> Optional[dict]:
     """at이 들어 있는 잰 자리 (판정에서 실측 여유를 쓸 때). 없으면 None."""
     for e in entries:
-        s = find_site(room, at)
+        if e.get("back") not in {w.wall_id for w in room.walls}:
+            continue
+        s = find_site(room, at, e["back"])
         if s is None or (s.back, s.left, s.right) != (e.get("back"), e.get("left"), e.get("right")):
             continue
         back = room.wall(s.back)
         u, n, _ = _frame(back, at)
         uc = (at[0] - back.start[0]) * u[0] + (at[1] - back.start[1]) * u[1]
-        inside = (s.u0 is None or uc >= s.u0 - TOUCH_M) and (s.u1 is None or uc <= s.u1 + TOUCH_M)
+        vc = (at[0] - back.start[0]) * n[0] + (at[1] - back.start[1]) * n[1]
+        inside = (s.u0 is None or uc >= s.u0 - TOUCH_M) and (s.u1 is None or uc <= s.u1 + TOUCH_M)             and 0 < vc <= (s.d_m or REACH_M) + _t(back) / 2  # 뒷벽 앞에 선 가전만 (방 건너편은 아님)
         if inside:
             return e
     return None

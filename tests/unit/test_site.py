@@ -132,6 +132,15 @@ def test_sites_whose_walls_are_gone_are_skipped_and_reported():
     assert out == room and stale == [e]
 
 
+def test_deep_niche_still_picks_the_back_wall_behind_the_fridge():
+    """벽감을 깊게 재면 옆벽이 더 가까워져도, 냉장고 뒤쪽(앞 방향 반대) 벽을 뒷벽으로 본다."""
+    room = niche_room()
+    out = apply_site(room, entry(room, w_mm=1150, d_mm=950))
+    assert find_site(out, FRIDGE).back == "nl"  # 가장 가까운 벽만 보면 틀린다
+    s = find_site(out, FRIDGE, yaw=math.pi / 2)
+    assert (s.back, s.niche) == ("nb", True) and s.w_m == pytest.approx(1.15) and s.d_m == pytest.approx(0.95)
+
+
 def test_measured_site_is_found_at_a_point_inside_it():
     room = niche_room()
     e = entry(room, w_mm=950)
