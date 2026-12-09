@@ -158,6 +158,14 @@ export function createEdit(walls) {
 }
 
 /** 집 전체가 보이는 SVG viewBox. deg만큼 돌려 보여 줄 때의 테두리 (화면 = R(deg)·집) */
+/** 평면 확대·축소: viewBox [x, y, w, h]를 k배로 (k < 1이면 크게). at(같은 좌표계)은 화면에서 제자리에 남는다.
+ *  home(집 전체 보기)의 1/8 ~ 1.6배 폭 사이로만 */
+export function zoomBox(view, home, k, at = null) {
+  const [x, y, w, h] = view, c = at || { x: x + w / 2, y: y + h / 2 };
+  const z = Math.min(Math.max(k, home[2] / 8 / w), (home[2] * 1.6) / w);
+  return [c.x - (c.x - x) * z, c.y - (c.y - y) * z, w * z, h * z];
+}
+
 export function viewBox(walls, deg = 0, pad = 0.6) {
   const r = (deg * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
   const pts = walls.flatMap((w) => [w.start, w.end]).map(([x, z]) => [c * x - s * z, s * x + c * z]);

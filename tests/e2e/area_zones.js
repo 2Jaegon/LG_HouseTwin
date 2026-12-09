@@ -42,6 +42,10 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.click('[data-tool="zone"]');
   await page.selectOption("#hpZoneKind", "other");
   for (const [x, y] of [[0.5, 4.5], [2, 4.5], [2, 5.6], [0.5, 5.6]]) await clickAt(page, x, y);
+  // 잘못 찍은 점은 Ctrl+Z로 하나 지운다
+  await clickAt(page, 3.5, 3.5);
+  await page.keyboard.press("Control+z");
+  await page.waitForTimeout(250);
   await page.screenshot({ path: path.join(SHOTS, "area_2_drawing.png") });
   await clickAt(page, 0.5, 4.5); // 첫 점 = 닫기
   await page.waitForFunction(() => document.querySelectorAll(".hp-zone-btn").length === 4, null, { timeout: 10000 });
@@ -64,6 +68,23 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.keyboard.press("Escape");
   await page.waitForSelector('[data-tool="select"].on', { timeout: 5000 });
   if (!(await page.locator(".hp-first").count())) fail("Esc 한 번은 도구만 끝내고 창은 그대로여야 한다");
+  // 되돌리기: 방금 찍은 급수 핀이 지워진다
+  await page.keyboard.press("Control+z");
+  await page.waitForFunction(() => document.querySelectorAll(".hp-pin").length === 2, null, { timeout: 10000 });
+  // 확대·축소: 휠과 버튼, 전체 보기로 처음 크기
+  const vbW = () => page.evaluate(() => document.querySelector("#hpPlan").viewBox.baseVal.width);
+  const w0 = await vbW();
+  const [mx, my] = await toScreen(page, 6.5, 1.5);
+  await page.mouse.move(mx, my);
+  await page.mouse.wheel(0, -400);
+  await page.waitForTimeout(250);
+  const w1 = await vbW();
+  if (!(w1 < w0 * 0.9)) fail(`휠을 올리면 커져야 한다 (${w0} → ${w1})`);
+  await page.screenshot({ path: path.join(SHOTS, "area_3b_zoomed.png") });
+  await page.click('[data-hpzoom="0.8"]');
+  if (!((await vbW()) < w1)) fail("+ 버튼으로 더 커져야 한다");
+  await page.click('[data-hpzoom="fit"]');
+  if (Math.abs((await vbW()) - w0) > 1e-6) fail("전체 보기로 처음 크기로 돌아와야 한다");
   await page.screenshot({ path: path.join(SHOTS, "area_3_pins.png") });
   await page.click("#hpDone");
 
