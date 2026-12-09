@@ -30,7 +30,7 @@ import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox, installCheck } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
-import { placedText } from "./areas.js";
+import { pickAgain, placedText } from "./areas.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
@@ -630,7 +630,8 @@ export async function customer(pid) {
       if (wallMatPick) { if (hit?.type === "wall") chooseWallMat(hit.id); return; }
       if (roomPicking() && !armed && !viewer.held() && hit?.type !== "placement" && hit?.type !== "object") { // 벽지 탭: 바닥·벽을 누르면 그 방을 칠할 곳으로
         const r = roomAt(viewer.roomPointAt(event));
-        if (r) { pickPaintRoom(r.room_id); return; }
+        if (r) { pickPaintRoom(pickAgain(paintRoom, r.room_id)); return; } // 고른 방을 다시 누르면 푼다
+        if (paintRoom) pickPaintRoom(null); // 방 밖을 누르면 푼다
       }
       if (point && floorAction(point)) return;
       if (hit?.type === "router") { if (mode === "move" && !armed) pickUp(hit, point); return; }
@@ -2417,6 +2418,7 @@ export async function customer(pid) {
     if (k === "y" && e.ctrlKey) { e.preventDefault(); redo(); return; }
     if (k === "g" && (e.ctrlKey || e.metaKey) && !runEd) { e.preventDefault(); if (e.shiftKey) ungroupSel(); else makeGroup(); return; } // Ctrl+G 묶기 · Ctrl+Shift+G 풀기
     if (k === "Escape" && wallMatPick) { setWallMatPick(false); return; }
+    if (k === "Escape" && paintRoom && roomPicking() && !multi.size && !armed && !armedStart && !armedRouter && !wallPicking && !measuring && !wallDraw && !wallMove && !viewer.held()) { pickPaintRoom(null); return; } // 다른 할 일이 없을 때만 고른 방을 푼다
     if (k === "Escape" && multi.size) { multi = new Set(); draw(); renderAct(); }
     if (k === "Escape") { if (armedRouter && project.scene_state.router) { armedRouter = false; viewer.routerFollow(null); wifiCtl(); } if (armedStart && project.scene_state.marks?.start) { armedStart = false; viewer.personFollow(null); flowCtl(); } viewer.cancelHold(); armed = null; ghost(null); if (wallPicking) setWallPick(false); if (measuring) setMeasuring(false); if (wallDraw) setWallDraw(false); if (wallMove) moveWallHandlers.set?.(false); setHint(); renderLib(); return; }
     const in3d = studio.dataset.view !== "plan";
@@ -3779,7 +3781,7 @@ export async function customer(pid) {
     const where = many ? `<div class="room-pick" role="radiogroup" aria-label="칠할 곳">
         <button class="chip${paintRoom ? "" : " on"}" data-room="" role="radio" aria-checked="${!paintRoom}">집 전체</button>
         ${ROOMS.rooms.map((r) => { const on = r.room_id === paintRoom, tone = painted[r.room_id]?.tone; return `<button class="chip${on ? " on" : ""}" data-room="${esc(r.room_id)}" role="radio" aria-checked="${on}">${tone ? `<i class="room-dot" style="background:${esc(tone)}"></i>` : ""}${esc(r.name)}</button>`; }).join("")}
-      </div><p class="room-tip">${paintRoom ? `${esc(ROOMS.rooms.find((r) => r.room_id === paintRoom).name)} 벽만 칠해요` : "3D에서 방을 눌러도 골라져요"}</p>` : "";
+      </div><p class="room-tip">${paintRoom ? `${esc(ROOMS.rooms.find((r) => r.room_id === paintRoom).name)} 벽만 칠해요 · 다시 누르거나 Esc로 풀어요` : "3D에서 방을 눌러도 골라져요"}</p>` : "";
     box.innerHTML = FIN_KIND.map(([kind, title]) => `<section class="dsec"><h3>${title}</h3>${kind === "wall" ? where : ""}
       <div class="fin-sws" role="radiogroup" aria-label="${title} 색깔">${FIN.filter((f) => f.kind === kind).flatMap((f) => f.tones.map((t) => finChip(f, t))).join("")}</div></section>`).join("");
     box.querySelectorAll("[data-room]").forEach((b) => (b.onclick = () => pickPaintRoom(b.dataset.room || null)));

@@ -13,6 +13,9 @@ export function placedText(what, area) {
   return `${what} 공간에 놓았어요. ${tail}`;
 }
 
+/** 방·영역을 눌렀을 때 고를 것. 다른 것은 그것, 이미 고른 것이나 빈 곳(id 없음)은 풀기(null) */
+export const pickAgain = (cur, id) => (id && id !== cur ? id : null);
+
 /** 다각형 가운데(꼭짓점 평균). 이름표 자리 */
 export function centroid(poly) {
   const n = poly.length || 1;
