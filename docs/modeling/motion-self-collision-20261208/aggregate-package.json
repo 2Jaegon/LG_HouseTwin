@@ -2,31 +2,47 @@
   "date": "2026-12-09",
   "model_count": 47,
   "status": "WIP_r160_browser_QA_pending",
+  "top_registered_models": 40,
+  "top_unknown_models": 7,
+  "top_unknown_skus": [
+    "A202S.AKOR",
+    "A202W.AKOR",
+    "K135LW123.AKOR",
+    "K220S111.AKOR",
+    "K225MB131.AKOR",
+    "Z135MEE123.AKOR",
+    "Z225MEE151.AKOR"
+  ],
   "combined_47": {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-top-clearance-20261209\\LG-47-top-clearance-40-r160-pending-20261209.zip",
+    "bytes": 1259621102,
+    "sha256": "27e07de414c7b7fdf7c2224fef1b582b2579a18f76379d41669b8bd70c75c454",
+    "entries": 5708,
+    "crc_test": true
+  },
+  "previous_combined_47_preserved": {
     "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-junctions-20261209\\LG-47-junction-v5-r160-pending-20261209.zip",
     "bytes": 1256959237,
     "sha256": "1c24a0d3bf85dc72fdf244a45666e7fdc494a787355880f371bcdcb68d9bd96e",
     "entries": 5359,
     "crc_test": true
   },
-  "previous_verified_combined_47_preserved": {
-    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-motion-guard-20261208\\LG-fridges-and-kimchi-47-preview-motion-v4-20261208.zip",
-    "bytes": 1234350556,
-    "sha256": "9de7604d4a3f3d33efa76465f26e7a2d0cb4d035fc02c7b5ac60fdb92b43948a",
-    "entries": 5254,
-    "crc_test": true
-  },
   "all_previous_model_binary_payloads_preserved": true,
-  "preserved_binary_entries": 417,
-  "source_and_numeric_QA_complete_models": 3,
+  "preserved_binary_entries": 429,
+  "all_47_active_GLBs_unchanged": true,
   "actual_r160_current_asset_review_complete": false,
   "r160_pending_skus": [
     "G646GBB341.AKOR",
     "M876GBB582.AKOR",
     "P606GBB092.CKOR"
   ],
+  "r160_layout_UI_pending_skus": [
+    "B053S14.AKOR",
+    "B053W14.AKOR",
+    "B103S14.AKOR"
+  ],
   "physical_installation": "needs_verification",
   "production_deployed": false,
   "zip_local_only": true,
-  "implementation_commit": "9912bef9ba1d9b6d0bc7b25150b914d4499f15dc"
+  "implementation_commit": "297e4474b5ffd3600baa10a2ed7da1c2617049a1"
 }

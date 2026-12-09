@@ -19,7 +19,7 @@ def main():
  for folder in [D,OLD,C,R/'tools/modeling/installation']:
   for p in folder.rglob('*'):
    if p.is_file()and '__pycache__'not in p.parts and p.name!='aggregate-package.json':add(p)
- for name in ['docs/modeling/progress.json','docs/modeling/NEXT.md','docs/modeling/motion-self-collision-20261208/junction-v5-20261209/handoff.json']:add(R/name)
+ for name in ['.gitattributes','docs/modeling/progress.json','docs/modeling/NEXT.md','docs/modeling/motion-self-collision-20261208/junction-v5-20261209/handoff.json']:add(R/name)
  for c in reg['models']:
   m=R/c['model_path']
   for name in ['metadata/installation-layout.json','metadata/clearance-coverage.json','metadata/delivery-manifest.json','metadata/motion-verification.json','qa/installation-layout.json']:add(m/name)
