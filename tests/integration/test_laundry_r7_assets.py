@@ -62,6 +62,7 @@ def test_replaced_r6_files_are_recoverable_outside_web_and_towers_are_reused():
     report=read(ROOT/'data/models/laundry-r7-2026-12-09.json')
     assert report['archive_sha256']==FIX['archive_sha256']
     assert report['changed_models']==36 and report['reused_models']==20
+    assert report['retired_from_new_selection']==FIX['retired']
     for m in FIX['models']:
         if m['changed']:
             assert not (MODELS/m['previous_file']).exists()

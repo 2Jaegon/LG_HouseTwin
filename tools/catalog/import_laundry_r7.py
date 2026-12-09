@@ -46,7 +46,7 @@ def import_archive(path:Path,baseline:str='cc272656'):
         for row in rows:
             sku=row['sku'];source=row['assets']['interactive'];entry=supplied_index[sku]
             assert source['file']==f'models/lg/laundry/{sku}/web/{sku}-interactive.glb'
-            assert sha(z.read(source['file']))==source['sha256']
+            raw=z.read(source['file']);assert sha(raw)==source['sha256'] and len(raw)==source['bytes']
             assert row['category']==registry['models'][sku]['category']==cats[sku]
             assert row['outer_dimensions_mm']==registry['models'][sku]['dimensions_mm']
             filename=entry['file'];target=(MODELS/filename).resolve()
@@ -77,8 +77,8 @@ def import_archive(path:Path,baseline:str='cc272656'):
             if model['purchase_eligible']:
                 lineup['models'][sku]={**lineup['models'][sku],'family_id':REVISION+':'+model['geometry_group']}
             else:lineup['models'].pop(sku,None)
-    retired=sorted(s for s in lineup['models'] if cats.get(s) in CATEGORIES and s not in ids)
-    for sku in retired:del lineup['models'][sku]
+    retired=sorted(s for s in old_lineup if cats.get(s) in CATEGORIES and s not in ids)
+    for sku in retired:lineup['models'].pop(sku,None)
     registry.update(revision=REVISION,archive_sha256=digest,asset_imported_at='2026-12-09')
     used={v['file'] for v in index['models'].values()}|{v['file'] for v in read(MODELS/'companions.json')['models'].values()}
     assert ARCHIVE.resolve().is_relative_to(ROOT.resolve());ARCHIVE.mkdir(parents=True,exist_ok=True)
