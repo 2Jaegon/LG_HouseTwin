@@ -6,7 +6,7 @@ globalThis.localStorage ??= { getItem: () => null, setItem: () => {}, removeItem
 globalThis.window ??= globalThis;
 globalThis.location ??= { hash: "", origin: "http://localhost", search: "" };
 globalThis.document ??= { getElementById: () => null, querySelector: () => null, addEventListener: () => {} };
-const { homeMarks, checklistText, utilityQuestion, utilitySideHtml } = await import("../../apps/web/js/homeinfo.js");
+const { homeMarks, checklistText, utilityQuestion, utilitySideHtml, undoTarget } = await import("../../apps/web/js/homeinfo.js");
 
 test("위치를 모르는 보유 가전은 3D에 그리지 않는다", () => {
   const m = homeMarks({ owned: [{ id: "o1", category: "refrigerator", place: null, size_m: [0.9, 1.8, 0.7], keep: true },
@@ -78,4 +78,11 @@ test("배치 화면에는 제품마다 남은 설비 확인 항목만, 공기청
   const h = both;
   assert.doesNotMatch(h, /%/);
   assert.equal(utilitySideHtml({ products: [], owned_unlocated: [] }, () => null), "");
+});
+
+test("되돌리기: 그리던 영역의 점이 있으면 점 하나, 없으면 이 창에서 마지막으로 한 일, 없으면 아무것도", () => {
+  const hist = [{ type: "pin", id: "pin_1" }, { type: "zone", id: "z_1" }];
+  assert.deepEqual(undoTarget([[0, 0]], hist), { type: "point" });
+  assert.deepEqual(undoTarget([], hist), { type: "zone", id: "z_1" });
+  assert.equal(undoTarget([], []), null);
 });

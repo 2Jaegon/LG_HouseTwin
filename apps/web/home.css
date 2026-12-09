@@ -141,3 +141,6 @@
 .zc.kitchen { background: var(--lg); } .zc.living { background: var(--wifi); } .zc.bedroom { background: #8a6bb8; }
 .zc.utility { background: #3f8f8a; } .zc.veranda { background: #8c8a84; } .zc.entrance { background: #b07a3a; }
 .hp-side select { width: 100%; margin-top: 4px; }
+/* 평면 확대·축소 버튼 자리 (모양은 벽 확인 화면의 .wc-zoom) */
+.hp-stage { position: relative; min-height: 0; min-width: 0; }
+.hp-tools button:disabled { opacity: .45; cursor: default; }

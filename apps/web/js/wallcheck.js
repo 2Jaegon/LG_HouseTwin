@@ -1,7 +1,7 @@
 // 도면 벽 확인 화면: 3D를 만들기 전에 잘못 읽힌 벽은 눌러 지우고, 빠진 벽은 두 점을 찍어 그린다.
 // 밑에 올린 도면을 깔아 견줘 본다. 계산(고르기·스냅·되돌리기)은 walledit.js, 저장은 PUT /api/projects/{pid}/walls.
 import { api, apiUrl, esc, toast } from "./core.js";
-import { snapPoint, createEdit, viewBox, hitWall, hitOpening, openingEnds } from "./walledit.js";
+import { snapPoint, createEdit, viewBox, zoomBox, hitWall, hitOpening, openingEnds } from "./walledit.js";
 
 const TAP_PX = 8;    // 이보다 많이 움직이면 누르기가 아니라 끌기
 const REACH_PX = 16; // 손가락·마우스가 벽에 닿았다고 보는 거리 (화면 px)
@@ -16,7 +16,7 @@ const HINT = {
 const PUT = { door: "문", window: "창" };
 // 도구 라인 아이콘 (24 칸, 선 1.6). 벽 그리기는 두 점 잇기, 문·창은 평면도 기호 그대로
 const icon = (d) => `<svg class="wc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const IC = {
+export const IC = {
   erase: icon('<path d="M14.5 4.5l5 5-8.5 8.5H6l-2-2a1.5 1.5 0 0 1 0-2.1z"/><path d="M9 10l5 5"/><path d="M13 20h7"/>'),
   draw: icon('<circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="5.5" r="2"/><path d="M7 17l10-10"/>'),
   door: icon('<path d="M4 20h16"/><path d="M6 20V6"/><path d="M6 6a14 14 0 0 1 14 14"/>'),
@@ -141,12 +141,7 @@ function mount(pid, token, data, resolve, again) {
   const scale = () => Math.hypot(plan.getScreenCTM()?.a || 1, plan.getScreenCTM()?.b || 0); // 화면 px / m
   const toPlan = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(plan.getScreenCTM().inverse()); return [p.x, p.y]; };
   const toBox = (x, y) => new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse());
-  const zoom = (k, at = null) => {
-    const [x, y, w, h] = view, c = at || { x: x + w / 2, y: y + h / 2 };
-    const z = Math.min(Math.max(k, (home[2] / 8) / w), (home[2] * 1.6) / w);
-    setView([c.x - (c.x - x) * z, c.y - (c.y - y) * z, w * z, h * z]);
-    drawDraft();
-  };
+  const zoom = (k, at = null) => { setView(zoomBox(view, home, k, at)); drawDraft(); };
 
   const toggle = (id) => { edit.toggle(id); render(); };
   const undo = () => { if (!saving) { edit.undo(); from = null; render(); } };
