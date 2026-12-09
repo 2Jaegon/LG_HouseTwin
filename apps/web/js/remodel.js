@@ -15,7 +15,7 @@ import { applianceSelection, confirmedApplianceSelection, createApplianceEntry, 
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
-import { recommendationsHtml } from "./kitchenrecommendations.js";
+import { householdText, recommendationsHtml } from "./kitchenrecommendations.js";
 import { gapNotes } from "./gapnote.js";
 import { energyBadge } from "./energy.js";
 import { materialLabel } from "./surface.js";
@@ -1021,7 +1021,9 @@ export async function customer(pid) {
   function renderDesignEntry() {
     const box=document.getElementById('designEntry');if(!box)return;
     const state=inlineAppliances?.state()||{...currentAppliances(),ready:false};
-    box.innerHTML=inlineApplianceEntryHtml(state,nameOf)+recommendationsHtml(designRecommendations);
+    // 추천 기준은 접어 두고 모르는 가구원 수만 제목에 보인다 (제품 목록이 밀려 내려가지 않게)
+    const recs=recommendationsHtml(designRecommendations,{title:false}),wasOpen=box.querySelector('.design-recs')?.open;
+    box.innerHTML=inlineApplianceEntryHtml(state,nameOf)+(recs?`<details class="design-recs"${wasOpen||designRecommendations.recommendationError?' open':''}><summary>추천 기준${designRecommendations.planning_context?` <small>${esc(householdText(designRecommendations.planning_context.household))}</small>`:''}</summary>${recs}</details>`:'');
     box.querySelector('[data-run-new]')?.addEventListener('click',()=>openRun());
     box.querySelector('[data-design-retry]')?.addEventListener('click',()=>inlineAppliances.retry());
     box.querySelector('[data-design-cancel]')?.addEventListener('click',()=>{inlineAppliances.cancel();appliancePickFinish?.(null);});
@@ -3163,7 +3165,7 @@ export async function customer(pid) {
       <div class="order-benefits" id="orderBenefits" aria-busy="true"><p class="hint-sm">할인 혜택을 확인하고 있어요…</p></div>
       <p class="order-note">구매는 LGE.COM 제품 페이지에서 해요. 공사 여부와 비용은 현장 확인 뒤 정해져요. 지금 있는 가전(보유 가전)은 합계에 넣지 않았어요.</p>
       <div class="order-actions ir-box" id="irBox"></div>`
-      : `<p class="order-sum">아직 놓은 제품이 없어요.</p><p class="order-note">왼쪽 목록에서 제품을 골라 3D에 놓으면, 설치할 수 있는 자리인지 검사한 결과와 함께 신청할 수 있어요.</p>`}`;
+      : `<p class="order-sum order-empty">아직 놓은 제품이 없어요.</p><p class="order-note">제품을 3D에 놓으면 설치 검사 결과와 함께 여기서 신청할 수 있어요.</p>`}`;
     orderSheet.setAttribute("aria-modal", "true");
     orderSheet.hidden = false;
     studio?.classList.add("order-open");
@@ -3573,7 +3575,7 @@ export async function customer(pid) {
     photoPrev.hidden = !url;
     photoPrev.innerHTML = url ? `<img src="${url}" alt="붙인 사진"><span>이 사진 느낌으로 꾸며 볼게요</span><button type="button" class="bot-x" id="botPhotoX" aria-label="사진 빼기">×</button>` : "";
     if (url) document.getElementById("botPhotoX").onclick = () => { setPhoto(null); botIn.focus(); };
-    botIn.placeholder = url ? "더 하고 싶은 말 (없어도 돼요)" : "예) 호텔 같은 침실, 가전은 300만 원 안";
+    botIn.placeholder = url ? "더 하고 싶은 말 (없어도 돼요)" : "예) 호텔 같은 침실, 300만 원 안";
   };
   const shrinkPhoto = async (file) => {
     if (!PHOTO_TYPES.includes(file.type)) throw new Error("jpg, png, webp 사진만 붙일 수 있어요");
@@ -4469,7 +4471,7 @@ function botHtml() {
       <div class="bot-photo-prev" id="botPhotoPrev" hidden></div>
       <form class="bot-form" id="botForm"><label class="bot-photo" title="사진 붙이기"><input type="file" id="botPhoto" accept="image/jpeg,image/png,image/webp" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span class="sr">사진 붙이기</span></label><input id="botIn" maxlength="500" autocomplete="off" placeholder="예) 호텔 같은 침실, 가전은 300만 원 안" aria-label="하우니에게 말하기">
+          <span class="sr">사진 붙이기</span></label><input id="botIn" maxlength="500" autocomplete="off" placeholder="예) 호텔 같은 침실, 300만 원 안" aria-label="하우니에게 말하기">
         <button class="primary" aria-label="보내기">보내기</button></form>
     </section>
     <div class="bot-hint" id="botHint" hidden><button class="bot-hint-main" data-open title="하우니 제안 보기"><span></span><b>보기</b></button><button class="bot-x" data-pass aria-label="제안 닫기">×</button></div>
