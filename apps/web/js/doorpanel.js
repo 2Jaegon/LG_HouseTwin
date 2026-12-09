@@ -32,8 +32,7 @@ export function doorPanelHtml({ category, doors, report = null, generic = false 
     .map(p=>`${p.label} ${Math.round(p.officialDeg)}°`).join(" · ");
   return `<section class="door-panel" id="doorPanel" aria-label="문 열어 보기">
     <header><h3>문 열어 보기</h3><span class="dp-tag" title="전달받은 모델의 화면 재현 동작이에요. 문을 열고 닫아도 설치 판정은 바뀌지 않아요">미리보기</span>
-      <span class="dp-sp"></span><button type="button" class="ghost small" id="doorOpen">모두 열기</button>
-      <button type="button" class="ghost small" id="doorClose">모두 닫기</button></header>
+      <span class="dp-sp"></span><button type="button" class="ghost small" id="doorToggle" aria-pressed="${doors.open ? "true" : "false"}">${doors.open ? "모두 닫기" : "모두 열기"}</button></header>
     ${generic ? `<p class="dp-note">사진 참고 가구의 문 동작 미리보기예요. 문을 열고 닫아도 배치 판정은 바뀌지 않고, 문 앞 공간은 따로 검사하지 않아요.</p>`
     : `${official ? `<p class="dp-note">공식 최대 ${esc(official)}</p>` : ""}
     <p class="dp-check ${report ? (report.clear ? "ok" : "bad") : "unk"}" title="${esc(interferenceWhy(report))}"><b>문 간섭</b> ${esc(interferenceText(report))}<span class="sr"> · ${esc(interferenceWhy(report))}</span></p>`}
@@ -49,6 +48,6 @@ export function wireDoorPanel(box, id, viewer, { category, report = null, generi
     wireDoorPanel(box, id, viewer, { category, report, generic, after });
     after?.();
   };
-  sec.querySelector("#doorOpen")?.addEventListener("click", () => { viewer.setDoorsOpen(id, true); redraw(); });
-  sec.querySelector("#doorClose")?.addEventListener("click", () => { viewer.setDoorsOpen(id, false); redraw(); });
+  // 버튼 하나: 하나라도 열려 있으면 모두 닫고, 다 닫혀 있으면 모두 연다
+  sec.querySelector("#doorToggle")?.addEventListener("click", () => { viewer.setDoorsOpen(id, !viewer.doorsOf(id)?.open); redraw(); });
 }

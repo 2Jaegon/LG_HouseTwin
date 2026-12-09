@@ -2906,7 +2906,7 @@ export async function customer(pid) {
     document.getElementById("actGroup")?.addEventListener("click", () => makeGroup());
     document.getElementById("actUngroup")?.addEventListener("click", () => ungroupSel());
     document.getElementById("actInfo")?.addEventListener("click", () => openDetail(x.sku, x));
-    document.getElementById("actDoor")?.addEventListener("click", () => { dooring = target.id; renderAct(); focusDocked("#doorOpen, #dpDone"); });
+    document.getElementById("actDoor")?.addEventListener("click", () => { dooring = target.id; renderAct(); focusDocked("#doorToggle, #dpDone"); });
     document.getElementById("actCopy")?.addEventListener("click", () => copyPlacement(x.placement_id));
     document.getElementById("actSize")?.addEventListener("click", () => { sizing = x.placement_id; renderAct(); actBar.querySelector("[data-dim]")?.select(); });
     document.getElementById("actColor")?.addEventListener("click", () => { colouring = target.id; renderAct(); focusDocked("[data-hex], #clDone"); });

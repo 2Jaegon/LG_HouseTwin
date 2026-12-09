@@ -321,6 +321,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         <select id="hpZoneKind" aria-label="새로 그릴 영역 용도"${tool === "zone" ? "" : " hidden"}>${purposeOpts(newPurpose)}</select>
         ${tool === "zone" ? `<span class="hp-tip">${draft.length >= 3 ? "첫 점을 누르면 영역이 닫혀요" : "꼭짓점을 차례로 눌러 주세요"}</span>${draft.length ? `<button type="button" class="small ghost" id="hpUndo">점 하나 지우기</button>` : ""}` : ""}
         ${Object.entries(PIN_KIND).map(([k, l]) => `<button type="button" class="${tool === k ? "on" : ""}" data-tool="${k}">${iconSvg(k)}${l}</button>`).join("")}
+        ${tool in PIN_KIND && sel?.type !== "relocate" ? `<span class="hp-tip">이어서 눌러 찍어요 · Esc로 끝내기</span>` : ""}
         <select id="hpStatus" aria-label="새로 찍을 핀 상태"${tool === "select" ? " hidden" : ""}>${Object.entries(PIN_STATUS).map(([k, l]) => `<option value="${k}"${k === newStatus ? " selected" : ""}>${l}</option>`).join("")}</select>
       </div>
       <div class="hp-main"><svg class="plan hp-plan" id="hpPlan" aria-label="평면도"></svg>
@@ -468,7 +469,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         const w = pinOnWall(at), from = sel?.type === "relocate" ? sel.from : null;
         const r = await post(`/api/projects/${pid}/pins`, { kind: tool, status: from ? "candidate" : newStatus, source: "user", xz: w.xz, wall_id: w.wall_id, ...(from ? { from_pin: from } : {}) });
         sel = { type: "pin", id: r.pin.pin_id };
-        tool = "select";
+        if (from) tool = "select"; // 옮길 자리는 한 번만. 새로 찍는 핀은 같은 도구로 이어서 찍고, Esc나 다른 도구로 끝낸다
         await changed();
       }
     });
