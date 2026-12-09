@@ -144,3 +144,10 @@
 /* 평면 확대·축소 버튼 자리 (모양은 벽 확인 화면의 .wc-zoom) */
 .hp-stage { position: relative; min-height: 0; min-width: 0; }
 .hp-tools button:disabled { opacity: .45; cursor: default; }
+/* 영역 점 찍기 도움: 붙을 자리 점과 수평·수직 안내선 */
+.hp-snap { pointer-events: none; }
+.hp-guide { stroke: var(--lg); fill: none; opacity: .7; }
+.hp-snap-pt { fill: var(--sheet); stroke: var(--ink); }
+.hp-snap-pt.k-end, .hp-snap-pt.k-line, .hp-snap-pt.k-align { fill: var(--lg); stroke: var(--sheet); }
+/* 도구 줄의 용도·상태 고르기는 버튼과 한 줄에 (전역 select 100% 폭을 덮는다) */
+.hp-tools select { width: auto; flex: none; min-height: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); font: inherit; }

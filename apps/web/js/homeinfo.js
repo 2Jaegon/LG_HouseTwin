@@ -3,7 +3,7 @@
 import { CATEGORY, CATEGORY_GROUP, api, esc, post, put, toast, guard, currentUser } from "./core.js";
 import { plannedFor } from "./prefs.js";
 import { planView, svgText } from "./plan.js";
-import { PURPOSE, centroid, closesAt, zoneName } from "./areas.js";
+import { PURPOSE, centroid, closesAt, snapZonePoint, zoneName } from "./areas.js";
 import { zoomBox } from "./walledit.js";
 import { IC } from "./wallcheck.js";
 
@@ -327,7 +327,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         <button type="button" class="${tool === "select" ? "on" : ""}" data-tool="select">고르기·옮기기</button>
         <button type="button" class="${tool === "zone" ? "on" : ""}" data-tool="zone"><i class="zc ${newPurpose}"></i>영역</button>
         <select id="hpZoneKind" aria-label="새로 그릴 영역 용도"${tool === "zone" ? "" : " hidden"}>${purposeOpts(newPurpose)}</select>
-        ${tool === "zone" ? `<span class="hp-tip">${draft.length >= 3 ? "첫 점을 누르면 영역이 닫혀요" : "꼭짓점을 차례로 눌러 주세요"}</span>` : ""}
+        ${tool === "zone" ? `<span class="hp-tip">${draft.length >= 3 ? "첫 점을 누르면 영역이 닫혀요" : "꼭짓점을 차례로 눌러 주세요"} · 벽·격자에 붙어요 (Alt: 자유롭게)</span>` : ""}
         ${Object.entries(PIN_KIND).map(([k, l]) => `<button type="button" class="${tool === k ? "on" : ""}" data-tool="${k}">${iconSvg(k)}${l}</button>`).join("")}
         ${tool in PIN_KIND && sel?.type !== "relocate" ? `<span class="hp-tip">이어서 눌러 찍어요 · Esc로 끝내기</span>` : ""}
         <button type="button" id="hpUndo" title="되돌리기 (Ctrl+Z)"${undoTarget(draft, hist) ? "" : " disabled"}>${IC.undo}되돌리기</button>
@@ -454,6 +454,23 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     svg.onwheel = (e) => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, toBox(e.clientX, e.clientY)); };
     const touches = new Map();
     let pan = null, pinch = 0, panned = false;
+    // 영역 꼭짓점 찍기 도움: 벽 끝·벽·앞 점과 수평·수직·10 cm 격자에 붙인다 (areas.js snapZonePoint). 붙는 거리는 화면 12px
+    svg.insertAdjacentHTML("beforeend", `<g class="hp-snap"></g>`);
+    const snapG = svg.querySelector(".hp-snap");
+    const snapAt = (e) => {
+      const m = pv.layer.getScreenCTM(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()), raw = [q.x, q.y];
+      if (closesAt(draft, raw, Math.max(0.25, pv.sw(14)))) return { point: draft[0], kind: "end", guides: [], close: true };
+      return snapZonePoint(raw, { walls: room.walls, zones, draft, tol: Math.max(0.05, 12 / Math.hypot(m.a, m.b)), free: e.altKey });
+    };
+    const showSnap = (s) => {
+      if (!s) { snapG.innerHTML = ""; return; }
+      const k = (zv || whole)[2] / whole[2], w = (px) => pv.sw(px) * k, [x, y] = s.point, last = draft[draft.length - 1];
+      snapG.innerHTML = s.guides.map((g) => `<line class="hp-guide" x1="${g.from[0]}" y1="${g.from[1]}" x2="${x}" y2="${y}" style="stroke-width:${w(1.5)}px;stroke-dasharray:${w(4)} ${w(3)}"/>`).join("")
+        + (last ? `<line class="hp-draft" x1="${last[0]}" y1="${last[1]}" x2="${x}" y2="${y}" style="stroke-width:${w(2)}px;stroke-dasharray:${w(6)} ${w(4)}"/>` : "")
+        + `<circle class="hp-snap-pt k-${s.kind}" cx="${x}" cy="${y}" r="${w(s.kind === "grid" || s.kind === "free" ? 4 : 6)}" style="stroke-width:${w(2)}px"/>`;
+    };
+    svg.addEventListener("pointerleave", () => showSnap(null));
+    svg.addEventListener("pointermove", (e) => { if (tool === "zone" && !pan?.moved && touches.size < 2) showSnap(snapAt(e)); });
     svg.addEventListener("pointerdown", (e) => {
       touches.set(e.pointerId, [e.clientX, e.clientY]);
       if (touches.size === 2) { pan = null; drag = null; pinch = 0; return; }
@@ -518,7 +535,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       }
       const at = pv.toWorld(e);
       if (tool === "zone") {
-        if (!closesAt(draft, at, Math.max(0.25, pv.sw(14)))) { draft.push([+at[0].toFixed(3), +at[1].toFixed(3)]); render(); return; }
+        const s = snapAt(e);
+        if (!s.close) { draft.push(s.point); render(); return; }
         const r = await post(`/api/projects/${pid}/zones`, { purpose: newPurpose, polygon_m: draft });
         hist.push({ type: "zone", id: r.zone_id });
         draft = [];
