@@ -76,7 +76,7 @@ class VisitMixin:
         from .service import NotFound
 
         r = self.db.get("request", rid)
-        mine = r and ((key and r.get("access_token") and secrets.compare_digest(key, r["access_token"]))
+        mine = r and ((key and r.get("access_token") and secrets.compare_digest(key.encode(), r["access_token"].encode()))
                       or (user and (user["role"] == "admin" or user["user_id"] == r.get("user_id"))))
         if not mine or not _is_visit(r):
             raise NotFound("신청을 찾을 수 없어요")  # 번호만으로는 있는지도 알려 주지 않는다
@@ -93,7 +93,7 @@ class VisitMixin:
         r = self._customer_request(rid, key, user)
         if r["status"] in DONE:
             raise Conflict("이미 끝났거나 취소된 신청이에요")
-        r["canceled_by"] = "customer"
+        r["canceled_by"] = "admin" if user and user["role"] == "admin" else "customer"
         return self._visit_view(self._move(r, "canceled"))
 
     def _move(self, r: dict, status: str) -> dict:
@@ -174,6 +174,8 @@ class VisitMixin:
             return
         if req.get("status") == "canceled":
             raise Conflict("취소된 신청이에요")
+        if req.get("status") in DONE:
+            raise Conflict("이미 스캔을 마친 신청이에요. 다시 찍었다면 신청 없이 올려 주세요")
         t = req.get("technician_id")
-        if t and user and user["role"] != "admin" and user["user_id"] != t:
+        if t and (not user or (user["role"] != "admin" and user["user_id"] != t)):
             raise Forbidden("다른 기사에게 배정된 신청이에요")

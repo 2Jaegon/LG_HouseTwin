@@ -1,5 +1,5 @@
 // 화면: 내 집 스캔(첫 화면), 방문 스캔 신청, 기사 화면
-import { $app, cleanup, esc, mm, api, apiUrl, post, put, toast, guard, localHomes, forgetHome, sampleHome, rememberSample, currentUser, homeThumb, onAuth, lastHome, homeHref, twoStep } from "./core.js";
+import { $app, cleanup, esc, mm, api, apiUrl, post, put, toast, guard, localHomes, forgetHome, sampleHome, rememberSample, currentUser, homeThumb, onAuth, lastHome, homeHref } from "./core.js";
 import {
   VISIT_SCOPES, VISIT_NOTE_PRESETS, VISIT_STATUS, scopeLabel,
   VISIT_SLOTS, visitStep, stepBar, formatPreferred,
@@ -278,7 +278,7 @@ function visitCard(r) {
   const who = r.technician ? `${r.technician.center ? `${r.technician.center} ` : ""}${r.technician.name} 기사` : "";
   const when = r.visit_at ? `${formatVisitTime(r.visit_at)} 방문` : `희망 ${formatPreferred(r)}`;
   const open = r.project_id && step === 3;
-  const canCancel = step >= 0 && step < 3 && (r.access_token || currentUser());
+  const canCancel = step >= 0 && step < 3 && (r.access_token || (r.user_id && r.user_id === currentUser()?.user_id));
   return `<li class="visit-item" data-rid="${esc(r.request_id)}">
     <div class="visit-item-top"><b>${esc(r.request_id)} · ${esc(r.customer?.name || "")}</b><span class="badge ${st.tone}">${st.label}</span></div>
     ${step >= 0 ? stepBar(step) : ""}
@@ -500,14 +500,14 @@ export async function home() {
       return;
     }
     box.innerHTML = `<ul class="visit-status-list">${items.slice(0, 5).map(visitCard).join("")}</ul>`;
-    box.querySelectorAll("[data-cancel]").forEach((b) => twoStep(b, "한 번 더 누르면 취소돼요", async () => {
+    box.querySelectorAll("[data-cancel]").forEach((b) => (b.onclick = guard(async () => {
       const rid = b.dataset.cancel;
       const k = items.find((x) => x.request_id === rid)?.access_token;
       const r = await post(`/api/requests/${encodeURIComponent(rid)}/cancel${k ? `?k=${encodeURIComponent(k)}` : ""}`, {});
       if (k) saveLocalVisit({ ...r, access_token: k }, false);
       toast("방문 신청을 취소했어요");
       await renderStatus();
-    }));
+    })));
   };
 
   form.onsubmit = async (e) => {
@@ -694,6 +694,7 @@ export async function technicianHome() {
   const open = visits.filter((r) => ["requested", "assigned", "scheduled"].includes(r.status));
   const mine = open.filter((r) => r.technician_id && r.technician_id === me?.user_id)
     .sort((a, b) => String(a.visit_at || a.preferred_date || "").localeCompare(String(b.visit_at || b.preferred_date || "")));
+  const isAdmin = me?.role === "admin";
   const free = open.filter((r) => !r.technician_id).reverse();
   const installs = reqs.filter((r) => r.kind === "install").reverse();
   const now = new Date();
@@ -720,7 +721,7 @@ export async function technicianHome() {
     <li class="tech-req">
       <div class="tech-req-top"><b>희망 ${esc(formatPreferred(r))}</b><span class="muted">${esc(r.request_id)}</span></div>
       ${who(r)}
-      <div class="row"><button type="button" class="small" data-take="${esc(r.request_id)}">내가 맡기</button></div>
+      ${isAdmin ? "" : `<div class="row"><button type="button" class="small" data-take="${esc(r.request_id)}">내가 맡기</button></div>`}
     </li>`).join("");
 
   $app.innerHTML = `
@@ -737,7 +738,7 @@ export async function technicianHome() {
         <h2>스캔 등록</h2>
         <p class="sub">UGScan RoomPlan 모드로 내보낸 USDZ 파일을 올리면 3D 공간과 벽 치수가 만들어져요.</p>
         <label for="rid">방문 신청</label>
-        <select id="rid"><option value="">(신청 없이 등록)</option>${[...mine, ...free].map((r) => `<option value="${esc(r.request_id)}"${r.request_id === ridParam ? " selected" : ""}>${esc(r.request_id)} · ${esc(r.customer.name)} · ${esc(r.address || "")}</option>`).join("")}</select>
+        <select id="rid"><option value="">(신청 없이 등록)</option>${(isAdmin ? open : [...mine, ...free]).map((r) => `<option value="${esc(r.request_id)}"${r.request_id === ridParam ? " selected" : ""}>${esc(r.request_id)} · ${esc(r.customer.name)} · ${esc(r.address || "")}</option>`).join("")}</select>
         <label for="by">스캔한 사람</label>
         <select id="by"><option value="technician">서비스센터 기사</option><option value="customer">고객 셀프 스캔 (L1)</option></select>
         <label>USDZ 파일</label>

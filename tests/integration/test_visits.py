@@ -191,3 +191,30 @@ def test_scan_upload_respects_assignment_and_cancel(client):
     done = c.get(f"/api/requests/{free['request_id']}?k={free['access_token']}").json()
     assert done["status"] == "scanned" and done["technician"]["name"] == "기사b" and done["project_id"] == p.json()["project_id"]
     assert c.patch(f"/api/requests/{free['request_id']}", json={"status": "canceled"}, headers=adm).status_code == 409
+
+
+def test_scan_upload_without_login_cannot_close_assigned_or_finished_requests(client):
+    c = client
+    adm = admin(c)
+    a_id, a = tech(c, "a@example.com", adm)
+    assigned = apply(c)
+    c.patch(f"/api/requests/{assigned['request_id']}", json={"technician_id": a_id}, headers=adm)
+    assert upload(c, assigned["request_id"], {}).status_code == 403  # 로그인 없이 남의 배정 건 마무리 금지
+
+    done = apply(c)
+    assert upload(c, done["request_id"], a).status_code == 201
+    assert upload(c, done["request_id"], a).status_code == 409  # 끝난 신청에 다시 올려 집이 바뀌지 않게
+
+
+def test_odd_token_is_just_not_found(client):
+    c = client
+    rid = apply(c)["request_id"]
+    assert c.get(f"/api/requests/{rid}?k=한글토큰").status_code == 404
+    assert c.post(f"/api/requests/{rid}/cancel?k=한글토큰").status_code == 404
+
+
+def test_admin_cancel_via_customer_route_is_recorded_as_admin(client):
+    c = client
+    adm = admin(c)
+    rid = apply(c)["request_id"]
+    assert c.post(f"/api/requests/{rid}/cancel", headers=adm).json()["canceled_by"] == "admin"

@@ -1,5 +1,5 @@
 // 계정: 로그인 창(고객·기사), 상단 계정 버튼, 내 집 목록, 관리자(방문 신청 배정·기사 관리), 리모델링 저장 막대(자동·수동 저장)
-import { $app, cleanup, esc, api, post, toast, guard, twoStep, currentUser, authToken, setAuth, onAuth, CATEGORY, CATEGORY_GROUP } from "./core.js";
+import { $app, cleanup, esc, api, post, toast, guard, currentUser, authToken, setAuth, onAuth, CATEGORY, CATEGORY_GROUP } from "./core.js";
 import { josa } from "./josa.js";
 import { VISIT_STATUS, formatPreferred, formatVisitTime, scopeLabel } from "./visit.js";
 import { authHtml, authShell, checkAuth } from "./authview.js";
@@ -374,11 +374,11 @@ async function adminVisits(el) {
       toast(`${rid}: ${VISIT_STATUS[r.status].label}${r.technician ? ` · ${r.technician.name} 기사` : ""}${r.visit_at ? ` · ${formatVisitTime(r.visit_at)}` : ""}`);
       swap(r);
     })));
-    el.querySelectorAll("[data-cancel]").forEach((b) => twoStep(b, "한 번 더 누르면 취소돼요", async () => {
+    el.querySelectorAll("[data-cancel]").forEach((b) => (b.onclick = guard(async () => {
       const r = await patch(b.dataset.cancel, { status: "canceled" });
       toast(`${r.request_id} 신청을 취소했어요`);
       swap(r);
-    }));
+    })));
   };
   el.querySelectorAll("#vf [data-f]").forEach((b) => (b.onclick = () => { filter = b.dataset.f; draw(); }));
   draw();
