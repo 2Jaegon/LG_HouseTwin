@@ -1028,13 +1028,13 @@ export async function customer(pid) {
     const aside=studio.querySelector('.lib'),editor=document.getElementById('runEd');
     const previous={run:studio.classList.contains('run-on'),open:studio.classList.contains('lib-open'),tab:libTab,top:aside.scrollTop,side:aside.querySelector('.lib-side')?.scrollTop||0};
     appliancePickPromise=new Promise(resolve=>{appliancePickFinish=skus=>{
-      appliancePickPromise=null;appliancePickFinish=null;studio.classList.remove('appliance-picking');
+      appliancePickPromise=null;appliancePickFinish=null;studio.classList.remove('appliance-picking','pick-from-run');
       if(previous.run&&runEd){studio.classList.add('run-on');editor.hidden=false;}
       setLibTab(previous.tab);openLib(previous.open);aside.scrollTop=previous.top;
       const side=aside.querySelector('.lib-side');if(side)side.scrollTop=previous.side;
       resolve(skus?[...skus]:null);
     };});
-    studio.classList.remove('run-on');studio.classList.add('appliance-picking');editor.hidden=true;
+    studio.classList.remove('run-on');studio.classList.add('appliance-picking');studio.classList.toggle('pick-from-run',previous.run);editor.hidden=true; // 편집기에서 가전을 바꾸면 고르는 목록도 편집기가 있던 오른쪽에 (지예 12-09: 갑자기 왼쪽에 뜨지 않게)
     setLibTab('lg');openLib(true);renderDesignEntry();renderLib();
     return appliancePickPromise;
   }

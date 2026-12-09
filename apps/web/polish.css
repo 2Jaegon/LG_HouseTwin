@@ -511,4 +511,9 @@ html body .onb .onb-card { border: 1px solid var(--line-soft); box-shadow: 0 1px
   width: 340px; max-width: calc(100% - 120px); max-height: calc(100% - 200px); overflow-y: auto; }
 .studio:not(.app) .act-bar.docked::after { display: none; }
 .studio:not(.app) .act-bar.docked.colouring, .studio:not(.app) .act-bar.docked.sizing { flex-direction: column; align-items: stretch; flex-wrap: wrap; }
-.studio:not(.app) .pd-modal { left: auto; right: 92px; top: 118px; max-height: calc(100% - 180px); }
+.studio:not(.app) .pd-modal { left: auto; right: 92px; top: 118px; max-height: calc(100% - 260px); } /* 아래 구매·설치 알약을 덮지 않게 */
+/* 벽면 맞춤가구 편집기(오른쪽)에서 '가전 변경'을 누르면 가전 고르는 목록도 같은 오른쪽 자리에 */
+@media (min-width: 901px) {
+  .studio:not(.app).appliance-picking.pick-from-run { grid-template-columns: minmax(0, 1fr) 390px; grid-template-areas: "head head" "stage lib"; }
+  .studio:not(.app).appliance-picking.pick-from-run .lib-fold { display: none; }
+}
