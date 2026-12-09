@@ -17,7 +17,7 @@ def main():
  for p in D.rglob('*'):
   if p.is_file() and p.name!='aggregate-package.json':add(p)
  for p in [R/'tools/modeling/integrated_package.py',R/'tools/modeling/integrated_verify_remote.py',R/'tools/modeling/installation/verify_integrated_site.mjs']:add(p)
- out=R.parent/'output/lg-fridge-integrated-panel-20261209';out.mkdir(parents=True,exist_ok=True);target=out/'LG-51-integrated-panel-r160-browser-pending-20261209.zip';assert not target.exists(),'Keep previous ZIPs; choose another revision filename'
+ out=R.parent/'output/lg-fridge-integrated-panel-20261209';out.mkdir(parents=True,exist_ok=True);target=out/'LG-51-integrated-panel-r160-ui-review-20261209-r2.zip';assert not target.exists(),'Keep previous ZIPs; choose another revision filename'
  start='''[51종 통합: 기존 냉장고27+김치냉장고20 + 가구도어 부착형 냉장고2+김치냉장고2]
 기존47종의 모든 원본/GLB 바이너리를 보존했다. 추가는 M272PR34BL/BR 및 RSK221JVPL/PR이다.
 실제 F3D·STEP·BLEND 및 닫힘/열림/가동 GLB, 별도 가구패널 예시 GLB가 들어 있다.

@@ -1970,7 +1970,7 @@
     "cabinet_warning_checks": 32,
     "current_M876_overlap_reproduced": true,
     "actual_Fusion_and_Blender_saved_reopened": true,
-    "actual_r160_browser_QA": "pending",
+    "actual_r160_browser_QA": "M876 cabinet warning and M272 left upper door checked;51 batch running",
     "physical_installation": "needs_verification",
     "production_deployed": false,
     "next": "Actual WebGL r160 individual controls/reset/rotation and cabinet-warning screen review; exact-model hinge law, thermal gaps, ventilation free area and M272 depth datum confirmation",
@@ -1979,6 +1979,7 @@
     "remote_LFS_files_freshly_verified": 65,
     "legacy_regression_cases": 1521,
     "legacy_site_checks": 110,
-    "new_site_checks": 24
+    "new_site_checks": 28,
+    "registry_type_field_fixed_after_actual_browser_QA": true
   }
 }

@@ -59,7 +59,12 @@
         }
       ],
       "contract": "models/lg/refrigerators/M272PR34BL/metadata/installation-layout.json",
-      "contract_sha256": "314d00e3aa4ff5af0afbc02929af0c6429b40fe1b177ef0b4600e8ad66b34ae4"
+      "contract_sha256": "314d00e3aa4ff5af0afbc02929af0c6429b40fe1b177ef0b4600e8ad66b34ae4",
+      "type": {
+        "category": "fully_integrated",
+        "official_label": "가구도어 부착형",
+        "source_url": "https://www.lge.co.kr/kr/business/product/builtin/cooling-list/lg-M272PR34BL-R"
+      }
     },
     {
       "sku": "M272PR34BR",
@@ -120,7 +125,12 @@
         }
       ],
       "contract": "models/lg/refrigerators/M272PR34BR/metadata/installation-layout.json",
-      "contract_sha256": "6fdcf8530e2c492250bdb76768ef26818e80143df0ed1900e2205f3b359b6c19"
+      "contract_sha256": "6fdcf8530e2c492250bdb76768ef26818e80143df0ed1900e2205f3b359b6c19",
+      "type": {
+        "category": "fully_integrated",
+        "official_label": "가구도어 부착형",
+        "source_url": "https://www.lge.co.kr/kr/business/product/builtin/cooling-list/lg-M272PR34BL-R"
+      }
     },
     {
       "sku": "RSK221JVPL",
@@ -181,7 +191,12 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/RSK221JVPL/metadata/installation-layout.json",
-      "contract_sha256": "49d4d2ccf73f0c1b4da501abcc8ec0e569d1102126df8c814f73ca2c65d695f2"
+      "contract_sha256": "49d4d2ccf73f0c1b4da501abcc8ec0e569d1102126df8c814f73ca2c65d695f2",
+      "type": {
+        "category": "fully_integrated",
+        "official_label": "가구도어 부착형",
+        "source_url": "https://www.lge.co.kr/kr/business/product/builtin/cooling-list/lg-RSK221JVPL-R"
+      }
     },
     {
       "sku": "RSK221JVPR",
@@ -242,7 +257,12 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/RSK221JVPR/metadata/installation-layout.json",
-      "contract_sha256": "83a62d84a30bf3b4909b5932c8582e268663118d9c9a1a58f76b22a411b0559f"
+      "contract_sha256": "83a62d84a30bf3b4909b5932c8582e268663118d9c9a1a58f76b22a411b0559f",
+      "type": {
+        "category": "fully_integrated",
+        "official_label": "가구도어 부착형",
+        "source_url": "https://www.lge.co.kr/kr/business/product/builtin/cooling-list/lg-RSK221JVPL-R"
+      }
     }
   ]
 }
