@@ -537,10 +537,11 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
   mid.divideScalar(nWalls || 1);
   for (const o of openings) {
     const look = openingLook(o);
-    const plain = plainOpening(o, trim); // 모델이 오기 전, 또는 못 받았을 때
+    const plain = plainOpening(o, trim); // 모델이 오기 전, 또는 못 받았을 때. 고정창·통창은 이것 그대로 (유리 한 장 + 틀)
     plain.forEach((m) => model.add(m));
     extra.push(...plain);
     o.userData.drawn = [...plain]; // 이 문·창을 그린 것들: 새 문으로 바뀌면 cutWalls가 숨긴다
+    if (!look) continue;
     furnitureTemplate(look).then((t) => {
       if (!t || !isCurrent() || !o.parent) return;
       const made = fittedOpening(o, t, mid, house, model.userData.doors);
@@ -556,12 +557,16 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
   return extra;
 }
 
-/** 스캔한 문·창 자리에 맞는 모델 종류: 바닥까지 내려오는 큰 창은 베란다 유리문, 넓으면 네 짝 */
+/** 스캔한 문·창 자리에 맞는 모델 종류: 바닥까지 내려오는 큰 창은 베란다 유리문, 넓으면 네 짝.
+ *  편집기에서 고른 창 종류(glb extras style)가 있으면 그것을 따른다: 고정창·통창은 null(모델 없이 유리 + 틀), 미닫이는 2짝·4짝 */
 export function openingLook(o) {
-  const s = o.scale, low = o.position.y - s.y / 2;
+  const s = o.scale, low = o.position.y - s.y / 2, style = o.userData.style;
   if (o.userData.kind === "door") return "door";
-  if (low < 0.4 && s.y >= 1.7) return s.x >= WIDE_DOOR_M ? "glassdoor4" : "glassdoor";
-  return s.x >= WIDE_WINDOW_M ? "window4" : "window";
+  if (style === "fixed") return null;
+  const floor = low < 0.4 && s.y >= 1.7;
+  const four = style ? style === "sliding4" : s.x >= (floor ? WIDE_DOOR_M : WIDE_WINDOW_M);
+  if (floor) return four ? "glassdoor4" : "glassdoor";
+  return four ? "window4" : "window";
 }
 export const WIDE_DOOR_M = 3.2, WIDE_WINDOW_M = 2.4;
 const SLIDE_OPEN = 0.92; // 미닫이 문짝이 다 열렸을 때 제 폭의 이만큼 비켜난다 (손잡이 쪽 끝은 문틀에 남는다)

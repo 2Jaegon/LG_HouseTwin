@@ -2265,8 +2265,9 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         self._save_project(p)
         return self._rebuild(pid)
 
-    def set_opening_size(self, pid: str, opening_id: str, width_m: float | None = None, height_m: float | None = None) -> dict:
-        """스캔·도면에서 읽은 문·창의 폭(과 높이)을 바꾼다. 가운데는 그대로, 옆 문·창이나 벽 끝에 걸리면 조금 비켜난다."""
+    def set_opening_size(self, pid: str, opening_id: str, width_m: float | None = None, height_m: float | None = None,
+                         sill_m: float | None = None, style: str | None = None) -> dict:
+        """스캔·도면에서 읽은 문·창의 폭(과 높이, 창 아래 높이, 창 종류)을 바꾼다. 가운데는 그대로, 옆 문·창이나 벽 끝에 걸리면 조금 비켜난다."""
         from worker.tidy import MAX_W_M, MIN_W_M, NoRoom, resize_opening
 
         p = self.get_project(pid)
@@ -2276,7 +2277,7 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
             raise NotFound(f"문·창 없음: {opening_id}")
         name = "창" if op.type == "window" else "문"
         try:
-            fixed = resize_opening(room, opening_id, width_m, height_m)
+            fixed = resize_opening(room, opening_id, width_m, height_m, sill_m, style)
         except NoRoom:
             raise Invalid(f"그 폭으로는 벽에 자리가 모자라요. 옆 {'문·창' if len(room.openings) > 1 else '벽'}에 닿지 않게 줄여 주세요")
         except ValueError as e:
