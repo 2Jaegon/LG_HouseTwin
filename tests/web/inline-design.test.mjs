@@ -38,7 +38,7 @@ test('미선택 설계 진입은 별도 picker나 자동 SKU 추가를 실행하
 test('기존 서버 인원·공간 추천을 LG 선택 카드에 표시해도 모델·수량은 자동 변경하지 않는다',()=>{
   const state={skus:[],saving:false,editing:false},recommendation={sku:'F',reasons:['3인 가구 용량 비교']};
   const html=entry.inlineApplianceCardHtml(products.F,state,{recommendations:[recommendation],planning_context:{household:{people_count:3,confirmed_count:true}}});
-  assert.match(html,/인원수 기반 추천/);assert.match(html,/3인 가구 용량 비교/);assert.deepEqual(state.skus,[]);
+  assert.match(html,/인원수 기반 추천/);assert.doesNotMatch(html,/3인 가구 용량 비교/);assert.deepEqual(state.skus,[]);
   const unknown=entry.inlineApplianceCardHtml(products.F,state,{recommendations:[recommendation],planning_context:{household:{confirmed_count:false}}});assert.match(unknown,/공간 기준 추천/);assert.doesNotMatch(unknown,/인원수 기반 추천/);
 });
 

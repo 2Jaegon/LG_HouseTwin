@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 import * as brief from '../../apps/web/js/comparisonbrief.js';
+import {newFlow,setScope,setZone} from '../../apps/web/js/planflow.js';
 import { rankedFamilies } from '../../apps/web/js/kitchenrecommendations.js';
 import { inlineApplianceCardHtml, plannedApplianceProfile } from '../../apps/web/js/applianceentry.js';
 
@@ -55,4 +57,72 @@ test('실제 목록 핸들러는 짧은 영역 흐름과 선택 영역 추천·�
   assert.match(src,/openComparisonBrief\(/);assert.match(src,/comparisonSummaryHtml\(/);assert.match(src,/rankedFamilies\(/);
   assert.match(src,/comparison_zone_id/);assert.match(src,/comparisonRequest\(/);
   assert.match(src,/initialZone:/);assert.match(src,/markKitchenArea:/);
+});
+
+// 실제 DOM 이벤트 등록을 실행한다. SVG 좌표·끌기는 기존 kitchenarea.test에서 검증한다.
+function fakeDocument(){
+  const doc={activeElement:{focus(){doc.restored=true;}},restored:false,body:{append(box){doc.box=box;}}};
+  doc.createElement=()=>({nodes:[],listeners:{},removed:false,setAttribute(){},remove(){this.removed=true;},addEventListener(k,fn){this.listeners[k]=fn;},
+    set innerHTML(html){this.html=html;this.nodes=[...html.matchAll(/<(button|input)\b([^>]*)>/g)].map(([,tag,attrs])=>{
+      const dataset=Object.fromEntries([...attrs.matchAll(/data-([\w-]+)(?:="([^"]*)")?/g)].map(([,key,value])=>[key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),value||'']));
+      return {tag,dataset,attrs,value:attrs.match(/\bvalue="([^"]*)"/)?.[1]||'',disabled:/\bdisabled\b/.test(attrs),listeners:{},addEventListener(k,fn){this.listeners[k]=fn;},focus(){doc.activeElement=this;},async click(){if(!this.disabled)return this.listeners.click?.({target:this});},input(value){this.value=value;this.listeners.input?.({target:this});}};
+    });},
+    querySelectorAll(selector){if(selector.startsWith('button:'))return this.nodes.filter(n=>!n.disabled);const match=selector.match(/^\[data-([\w-]+)\]$/);return match?this.nodes.filter(n=>Object.hasOwn(n.dataset,match[1].replace(/-([a-z])/g,(_,c)=>c.toUpperCase()))):[];},querySelector(selector){return this.querySelectorAll(selector)[0]||null;}});
+  return doc;
+}
+const flush=()=>new Promise(resolve=>setImmediate(resolve));
+test('실제 세 단계 클릭 핸들러는 저장 전까지 가전·영역을 보존하고 확정 뒤 같은 페이지로 닫는다',async()=>{
+  const document=fakeDocument(),marks=[],writes=[],done=[];let release;
+  const controller=brief.openComparisonBrief({profile:{},zones,room,document,markKitchenArea:p=>marks.push(p),save:p=>{writes.push(p);return new Promise(resolve=>release=resolve);},onDone:r=>done.push(r)});
+  const q=s=>document.box.querySelector(s);
+  await q('[data-comparison-next]').click();assert.match(document.box.html,/가구원 수를 입력/);assert.equal(controller.state.step,0);
+  q('[data-comparison-people]').input('5.5');await q('[data-comparison-next]').click();assert.equal(controller.state.step,0);
+  q('[data-comparison-people]').input('6');await q('[data-comparison-next]').click();assert.equal(controller.state.step,1);
+  await q('[data-comparison-next]').click();assert.match(document.box.html,/공간을 골라/);
+  await document.box.querySelectorAll('[data-comparison-space]').find(n=>n.dataset.comparisonSpace==='living').click();
+  await q('[data-comparison-next]').click();await q('[data-comparison-zone]').click();
+  assert.equal(writes.length,0);assert.deepEqual(marks.at(-1),zones[2].polygon_m);
+  const task=q('[data-ka-ok]').click();await flush();assert.equal(writes.length,1);assert.equal(writes[0].people_count,6);assert.equal(writes[0].zone_id,'l');
+  document.box.listeners.keydown({key:'Escape',preventDefault(){}});assert.equal(document.box.removed,false);
+  release({ok:true});await task;assert.equal(document.box.removed,true);assert.deepEqual(done,[{ok:true}]);assert.equal(marks.at(-1),null);assert.equal(document.restored,true);
+});
+
+test('영역 새로 그리기·뒤로가기·취소는 저장하지 않고 저장 실패는 같은 초안을 재시도한다',async()=>{
+  const document=fakeDocument();let saves=0,closed=0;const draft=brief.openComparisonBrief({profile,zones,room,document,onClose:()=>closed++,save:async()=>{saves++;throw Error('연결 오류');}});
+  const q=s=>document.box.querySelector(s);
+  await q('[data-comparison-next]').click();await q('[data-comparison-next]').click();
+  await q('[data-comparison-new]').click();assert.equal(draft.state.zone_id,null);
+  await q('[data-comparison-prev]').click();await q('[data-comparison-prev]').click();assert.equal(draft.state.step,0);
+  await q('[data-comparison-next]').click();await q('[data-comparison-next]').click();
+  await q('[data-ka-ok]').click();assert.equal(saves,1);assert.match(document.box.html,/연결 오류/);assert.equal(document.box.removed,false);
+  await q('[data-ka-ok]').click();assert.equal(saves,2);
+  document.box.listeners.keydown({key:'Escape',preventDefault(){}});assert.equal(closed,1);assert.equal(document.box.removed,true);assert.equal(profile.comparison_zone_id,'b');
+});
+
+test('선택한 영역 추천 request는 주방/일반 공간을 구분하고 다른 영역을 합치지 않는다',()=>{
+  assert.deepEqual(brief.comparisonRequest(profile,zones),{scope:'kitchen',zone_id:'b'});
+  assert.deepEqual(brief.comparisonRequest({comparison_space:'living',comparison_zone_id:'l'},zones),{scope:'space',space:'living',zone_id:'l'});
+  assert.deepEqual(brief.comparisonRequest({comparison_space:'living',comparison_zone_id:'a'},zones),{before_area:true});
+  const d=brief.createComparisonDraft({profile:{},zones,room});assert.equal(d.setSpace('nope'),false);assert.equal(d.next(),false);assert.throws(()=>brief.comparisonPayload(d.state));
+  for(const value of ['','0','13','-1','abc'])assert.equal(d.setPeople(value),false);
+});
+
+test('실제 설계 생성 핸들러는 이미 선택한 주방 영역을 그대로 복제하고 시작 벽을 요구하지 않는다',()=>{
+  const source=fs.readFileSync(new URL('../../apps/web/js/wallrun.js',import.meta.url),'utf8').replace(/\r\n/g,'\n');
+  const start=source.indexOf('const newSelectedFlow = '),end=source.indexOf('\n  };',start);
+  const create=vm.runInNewContext('('+source.slice(start+'const newSelectedFlow = '.length,end+4).trim().replace(/;$/,'')+')',{newFlow,setScope,setZone,ctx:{planned:()=>({skus:['F','F']}),initialZone:()=>zones[1]},externalAppliances:true,selectedSkus:['F','F']});
+  const flow=create();assert.equal(flow.scope,'kitchen');assert.equal(flow.wall_id,null);assert.equal(flow.zone.zone_id,'b');assert.deepEqual([...flow.skus],['F','F']);
+  flow.zone.polygon_m[0][0]=99;assert.equal(zones[1].polygon_m[0][0],4);
+});
+
+test('실제 저장 핸들러는 프로필 실패 시 영역을 복원하고 선택 모델을 전송하지 않는다',async()=>{
+  const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8').replace(/\r\n/g,'\n');
+  const start=source.indexOf('function openComparison(){'),end=source.indexOf('\n  function renderDesignEntry()',start);
+  for(const existing of [true,false]){
+    let options;const calls=[],scope={comparisonDialog:null,homeInfo:{profile},room,zones,studio:{querySelector:()=>({})},capturePanelState:()=>({}),restorePanelState(){},comparisonSummaryHtml:brief.comparisonSummaryHtml,PURPOSE:brief.COMPARISON_SPACES,viewer:{markKitchenArea(){}},openComparisonBrief:opts=>{options=opts;return {};},post:async(path,body)=>{calls.push(['POST',path,body]);return {zone_id:'new',...body};},put:async(path,body)=>{calls.push(['PUT',path,body]);throw Error('프로필 저장 실패');},api:async(path,opt)=>{calls.push([opt.method,path,opt.body&&JSON.parse(opt.body)]);return {...zones[0],polygon_m:[[0,0],[2,0],[2,2],[0,2]]};},pid:'p'};
+    vm.runInNewContext('('+source.slice(start,end)+')',scope)();
+    await assert.rejects(()=>options.save({people_count:6,people:'4인 이상',purpose:'kitchen',zone_id:existing?'a':null,polygon_m:[[0,0],[2,0],[2,2],[0,2]]}),/프로필 저장 실패/);
+    const update=calls.find(c=>c[0]==='PUT')[2];assert.deepEqual(Object.keys(update).sort(),['comparison_space','comparison_zone_id','people','people_count']);
+    assert.equal(calls.at(-1)[0],existing?'PATCH':'DELETE');if(existing)assert.deepEqual(calls.at(-1)[2].polygon_m,zones[0].polygon_m);
+  }
 });
