@@ -15,6 +15,7 @@ LAUNDRY = "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
 LAUNDRY_GENERAL = "https://www.lge.co.kr/story/user-guide/washing-machines-and-dryers-install-guide"
 DISH = "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide"
 PAGE = "https://www.lge.co.kr"  # 제품 페이지 (2026-12-09 확인)
+MANUAL = "https://gscs-b2c.lge.com/open/downloadFile?fileId="  # LG 매뉴얼 페이지가 모델에 연결한 사용설명서 PDF
 
 # (모델들, 옆(한쪽), 위, 뒤, 필요 공간 w·h·d, 설명)
 RULES = [
@@ -66,6 +67,26 @@ RULES = [
       "DUE1BGLE", "DUE5BGL2E", "DUE5MBL2E", "DUE6GLE", "DUE5BGHE", "DUE5BGE", "DUE6BGLE", "DUE6GLHE", "DUE6PFL3E",
       "DEE6BGE", "DEE6EWE", "DUB61TBE"], None, None, None, (598, 815, 567),
      f"빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 {DISH}"),
+    # 제품 사용설명서 (2026-12-09): LG 매뉴얼 페이지가 모델에 연결한 PDF의 '설치하기' 그림 표.
+    # 세탁기 단독 설치: A(뒤) 10cm, B(양옆) 2cm, C(위) 0.5cm
+    (["FG19VNR", "FG19WNR", "FG21GNR", "FG21KNR", "FG21VNR"], 20, 5, 100, None,
+     f"드럼 세탁기 단독 설치: 뒤 10cm·양옆 2cm·위 0.5cm: 제품 사용설명서 (FG19*N*/FG21*N*) 33쪽 {MANUAL}u5wCkEr3mrG8aaEDzmoSSA",
+     {"checked": PAGE_CHECKED}),
+    (["F21VDSKR", "F19WDWPR"], 20, 5, 100, None,
+     f"드럼 세탁기 단독 설치: 뒤 10cm·양옆 2cm·위 0.5cm: 제품 사용설명서 (F19*D*P/F21*D*K) 34쪽 {MANUAL}zbrMvou3sCFtH9PEdsFwHQ",
+     {"checked": PAGE_CHECKED}),
+    # 워시타워: 수도꼭지가 옆면이면 뒤 A 10cm·수도꼭지 쪽 B 15cm·반대쪽 C 5cm (뒷면이면 A 20·B 30·C 5), 제품 높이 H 189·필요 높이 H' 200 → 위 11cm.
+    # 수도꼭지 위치를 모르므로 가장 작은 쪽(옆면)을 넣는다: 양옆 각 5cm 이상, 두 쪽 합 20cm, 뒤 10cm
+    *[(skus, 50, 110, 100, (None, 2000, None),
+       f"워시타워 사용설명서 ({hdr}) 설치하기: 수도꼭지 옆면일 때 뒤 10cm·수도꼭지 쪽 15cm·반대쪽 5cm, 뒷면일 때 뒤 20cm·수도꼭지 쪽 30cm·반대쪽 5cm, 필요 높이 200cm: {MANUAL}{fid}",
+       {"side_total": 200, "checked": PAGE_CHECKED})
+      for skus, hdr, fid in (
+          (["W2421EEAMR", "W2421EGAMR", "W2421GEAMR", "W2421GGAMR", "W2421WAMR"], "FX24*J***+RD21*J***", "aLkxr5DDeI2DEh115pXZ1A"),
+          (["W2420WDR", "W2420EGZR"], "W2420****", "NrcgOse8yFPXw3zrBxAQ"),
+          (["W2320WANR"], "FX23WXNWR+RD20WXNW 연결 설명서", "U11YcQs3Na8HSQB3Z5CrYg"),
+          (["WA2323EGZNR"], "WA2323***N", "4zKhH2Si3HKodIDwrtxaw"),
+          (["WL2521EGNR"], "FL25*JNR*+RL21*JNR", "yo0M1ybkGiwKvk2SMvNQ"),
+          (["WL2522EGZUR"], "FL25*JU*R+RL22*JU*R", "U2mwu7Ti86xW5p4FLx6Ebw"))],
 ]
 
 
@@ -74,15 +95,18 @@ def main(root: Path) -> None:
     raw = json.loads(path.read_text(encoding="utf-8"))
     by = {p["sku"]: p for p in raw["products"]}
     n = 0
-    for skus, side, top, back, space, note in RULES:
+    for skus, side, top, back, space, note, *more in RULES:
+        extra = more[0] if more else {}
         for sku in skus:
             p = by[sku]  # 목록 모델이 카탈로그에 없으면 여기서 멈춘다
             cl = dict(p.get("clearance_mm") or {})
             cl.update({"side": side, "top": top, "back": back})
+            if "side_total" in extra:
+                cl["side_total"] = extra["side_total"]
             p["clearance_mm"] = cl
             if space:
                 p["required_space_mm"] = dict(zip(("w", "h", "d"), space))
-            p["spec_notes"] = [s for s in p.get("spec_notes", []) if "설치가이드 https" not in s and "이격은 제품 페이지에 없음" not in s and "이격은 이 모델 자료에서 확인하지 못해" not in s and not s.startswith(note)] + [f"{note} ({PAGE_CHECKED if PAGE in note.split(': ')[-1] and '설치가이드' not in note else CHECKED} 확인)"]
+            p["spec_notes"] = [s for s in p.get("spec_notes", []) if "설치가이드 https" not in s and "이격은 제품 페이지에 없음" not in s and "이격은 이 모델 자료에서 확인하지 못해" not in s and not s.startswith(note)] + [f"{note} ({extra.get('checked') or (PAGE_CHECKED if PAGE in note.split(': ')[-1] and '설치가이드' not in note else CHECKED)} 확인)"]
             n += 1
     path.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(n, "개")
