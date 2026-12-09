@@ -76,6 +76,7 @@ const GLAZED = new Set(["decor:window", "decor:glassdoor"]); // 벽에 다는 �
 // 넓게 늘린 창은 네 짝짜리 모델로 그린다 (두 짝을 늘리면 한 짝이 너무 넓어진다)
 const modelKey = (p) => (p.sku === "decor:glassdoor" && p.size_m?.[0] >= WIDE_DOOR_M ? "decor:glassdoor4"
   : p.sku === "decor:window" && p.size_m?.[0] >= WIDE_WINDOW_M ? "decor:window4" : p.sku);
+const BLOCK_SKUS = new Set(["decor:wall", "decor:partition"]); // 세운 벽: 그 자리 원래 문·창을 벽으로 바꾼다
 const WALL_SKU = "decor:wall", DOOR_SKU = "decor:door", DOOR_JAMB_M = 0.036, DOOR_FACE_M = 0.018, DOOR_OPEN_RAD = (78 * Math.PI) / 180; // 문짝 왼쪽 끝과 앞면 자리: build_furniture.py door와 같게
 
 // 제품 모델: 한 번 받아 두고 배치마다 복제한다 (화면을 바꿔도 다시 받지 않는다)
@@ -599,6 +600,7 @@ export function makeViewer(el, handlers = {}) {
   const swingDoors = (dt, on) => {
     doorsBusy = false;
     for (const d of model?.userData.doors || []) {
+      if (d.opening?.userData.replaced) continue; // 새로 단 문으로 바뀐 원래 문: 안 그리니 열지도 않는다
       const far = Math.hypot(cam.position.x - d.mid[0], cam.position.z - d.mid[1]);
       d.want = !on ? 0 : far < DOOR_NEAR_M ? 1 : far > DOOR_FAR_M ? 0 : d.want ?? 0;
       if (dt != null && Math.abs(d.want - d.open) < 1e-3) { if (d.open === d.want) continue; d.open = d.want; }
@@ -804,9 +806,13 @@ export function makeViewer(el, handlers = {}) {
   // ---------- 해 ----------
   // realSun: null이면 보기 좋은 기본 해(카메라 왼쪽 위). 있으면 {direction:[x,y,z](해 쪽), color, intensity(0~1), up}
   let realSun = null, shell = null, roomR = 8;
-  // 새로 단 창·유리문 자리: 벽을 뚫고, 볕도 그리로 든다
-  const glazedSpots = (list) => (list || []).filter((p) => (GLAZED.has(p.sku) || p.sku === DOOR_SKU) && p.size_m)
-    .map((p) => ({ x: p.center_xz[0], y: (p.base_m || 0) + p.size_m[1] / 2, z: p.center_xz[1], w: p.size_m[0], h: p.size_m[1], door: p.sku === DOOR_SKU }));
+  // 새로 단 창·유리문 자리: 벽을 뚫고, 볕도 그리로 든다. 세운 벽(block)은 뚫지 않고 그 자리 원래 문·창만 없앤다 (room3d.js cutWalls)
+  const glazedSpots = (list) => (list || []).filter((p) => (GLAZED.has(p.sku) || p.sku === DOOR_SKU || BLOCK_SKUS.has(p.sku)) && p.size_m && p.center_xz)
+    .map((p) => {
+      const a = (p.yaw_rad ?? Math.PI / 2) - Math.PI / 2;
+      return { x: p.center_xz[0], y: (p.base_m || 0) + p.size_m[1] / 2, z: p.center_xz[1], w: p.size_m[0], h: p.size_m[1], door: p.sku === DOOR_SKU,
+        ...(BLOCK_SKUS.has(p.sku) ? { block: true } : {}), along: [+Math.cos(a).toFixed(4), +Math.sin(a).toFixed(4)] };
+    });
   let spotKey = "";
   const openWalls = (list, force = false) => {
     if (!model) return;
@@ -815,7 +821,7 @@ export function makeViewer(el, handlers = {}) {
     spotKey = key;
     cutWalls(model, spots);
     if (shell) { model.remove(shell); shell.traverse((o) => o.geometry?.dispose()); }
-    shell = shadowShell({ traverse: (visit) => model.traverse((node) => { if (!isSceneNodeHidden(node)) visit(node); }) }, spots.filter((s) => !s.door));
+    shell = shadowShell({ traverse: (visit) => model.traverse((node) => { if (!isSceneNodeHidden(node)) visit(node); }) }, spots.filter((s) => !s.door && !s.block));
     shell.visible = !!realSun;
     model.add(shell);
     refreshCeilings();
@@ -1254,7 +1260,7 @@ export function makeViewer(el, handlers = {}) {
     if (routerG.visible) targets.push(routerG);
     if (model) model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object" && o.visible) targets.push(o); });
     // 스캔한 문·창도 눌러서 고른다 (폭 바꾸기). 원래 상자는 안 보이지만 고르는 데 쓴다
-    if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && (o.userData?.kind === "door" || o.userData?.kind === "window")) targets.push(o); });
+    if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && (o.userData?.kind === "door" || o.userData?.kind === "window")) targets.push(o); });
     if (wallPick && model) {
       // 벽 철거 고르기: 벽만 맞힌다
       const walls = [];
@@ -1283,7 +1289,7 @@ export function makeViewer(el, handlers = {}) {
   const hoverHit = (e) => {
     setNdc(e);
     const targets = [];
-    model?.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && (o.userData?.kind === "object" || o.userData?.kind === "window")) targets.push(o); });
+    model?.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && (o.userData?.kind === "object" || o.userData?.kind === "window")) targets.push(o); });
     products.traverse((o) => { if (o.isMesh && o.visible && o.userData.placementId) targets.push(o); }); // 놓은 가구도 (치울 수 있는지는 화면이 정한다)
     const o = ray.intersectObjects(targets, false)[0]?.object;
     if (o?.userData.placementId) return { type: "placement", id: o.userData.placementId };
