@@ -155,10 +155,10 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   const onKey = (e) => { if (e.key === "Escape" && el.isConnected) { if (placing || tool !== "select") { placing = null; tool = "select"; draft = []; render(); } else close(first ? "skip" : "done"); } };
   document.addEventListener("keydown", onKey);
   // 막 만든 집은 링크 토큰을 직접 붙여 보낸다 (makeflow.js)
-  const call = (path, opt = {}) => api(path, token ? { ...opt, headers: { ...(opt.headers || {}), "x-share-token": token } } : opt);
-  const post = (path, body) => call(path, { method: "POST", body: JSON.stringify(body) });
+  const withTok = (opt = {}) => (token ? { ...opt, headers: { ...(opt.headers || {}), "x-share-token": token } } : opt);
+  const post = (path, body) => api(path, withTok({ method: "POST", body: JSON.stringify(body) }));
   const load = async () => {
-    [home, zones] = await Promise.all([call(`/api/projects/${pid}/home`), call(`/api/projects/${pid}/zones`)]);
+    [home, zones] = await Promise.all([api(`/api/projects/${pid}/home`, withTok()), api(`/api/projects/${pid}/zones`, withTok())]);
     if (first && !zones.length && !filled) { // 처음엔 도면 방 이름(주방·거실·발코니…)으로 영역을 먼저 채워 둔다
       filled = true;
       const r = await post(`/api/projects/${pid}/zones/from-rooms`, {}).catch(() => null);
@@ -360,7 +360,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const sPin = s.pins.filter((c) => !home.pins.some((p) => p.kind === c.kind && Math.hypot(p.xz[0] - c.xz[0], p.xz[1] - c.xz[1]) < 0.5));
     el.querySelectorAll("[data-sugg-own]").forEach((b) => (b.onclick = guard(async () => {
       const c = sOwn[+b.dataset.suggOwn], o = home.owned.find((q) => !q.place && q.category === c.category);
-      await call(`/api/projects/${pid}/owned/${o.id}`, { method: "PATCH", body: JSON.stringify({ place: { center_xz: c.center_xz, yaw_rad: c.yaw_rad, precision: "exact", source: "scan" } }) });
+      await api(`/api/projects/${pid}/owned/${o.id}`, withTok({ method: "PATCH", body: JSON.stringify({ place: { center_xz: c.center_xz, yaw_rad: c.yaw_rad, precision: "exact", source: "scan" } }) }));
       sel = { type: "owned", id: o.id };
       await changed();
     })));
@@ -373,9 +373,9 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     wirePlan(svg, pv);
   };
 
-  const patchOwned = (id, body) => call(`/api/projects/${pid}/owned/${id}`, { method: "PATCH", body: JSON.stringify(body) });
-  const patchPin = (id, body) => call(`/api/projects/${pid}/pins/${id}`, { method: "PATCH", body: JSON.stringify(body) });
-  const patchZone = (id, body) => call(`/api/projects/${pid}/zones/${id}`, { method: "PATCH", body: JSON.stringify(body) });
+  const patchOwned = (id, body) => api(`/api/projects/${pid}/owned/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
+  const patchPin = (id, body) => api(`/api/projects/${pid}/pins/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
+  const patchZone = (id, body) => api(`/api/projects/${pid}/zones/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
   const wireDetail = () => {
     const q = (id) => el.querySelector(id);
     if (sel?.type === "zone") {
@@ -384,7 +384,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       const kind = q("#hpZPurpose"), nm = q("#hpZName");
       kind.onchange = guard(async () => { await patchZone(z.zone_id, { purpose: kind.value, ...(nm.value.trim() ? {} : { name: kind.value }) }); await changed(); });
       nm.onchange = guard(async () => { await patchZone(z.zone_id, { name: nm.value.trim() || z.purpose }); await changed(); });
-      q("#hpZDel").onclick = guard(async () => { await call(`/api/projects/${pid}/zones/${z.zone_id}`, { method: "DELETE" }); sel = null; await changed(); });
+      q("#hpZDel").onclick = guard(async () => { await api(`/api/projects/${pid}/zones/${z.zone_id}`, withTok({ method: "DELETE" })); sel = null; await changed(); });
       return;
     }
     if (sel?.type === "owned") {
@@ -412,7 +412,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const c = q("#hpConn");
     if (c) c.onchange = guard(async () => { await patchPin(p.pin_id, { conn_checked: c.checked }); await changed(); });
     q("#hpRelocate")?.addEventListener("click", () => { tool = p.kind; newStatus = "candidate"; sel = { type: "relocate", from: p.pin_id, id: p.pin_id }; render(); toast("옮길 자리를 도면에서 눌러 주세요. 원래 자리는 그대로 남아요"); });
-    q("#hpDel")?.addEventListener("click", guard(async () => { await call(`/api/projects/${pid}/pins/${p.pin_id}`, { method: "DELETE" }); sel = null; await changed(); }));
+    q("#hpDel")?.addEventListener("click", guard(async () => { await api(`/api/projects/${pid}/pins/${p.pin_id}`, withTok({ method: "DELETE" })); sel = null; await changed(); }));
   };
 
   const wirePlan = (svg, pv) => {
