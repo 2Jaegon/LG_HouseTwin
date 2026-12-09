@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from core.models import Room
-from recommender.curtain import CurtainTargetError, frame_from_opening, frame_from_placement
+from recommender.curtain import CurtainTargetError, WindowFrame, frame_from_opening, frame_from_placement, solve
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = json.loads((ROOT / "data/curtains/double_wave.json").read_text(encoding="utf-8"))
@@ -69,3 +69,71 @@ def test_hidden_opening_or_wall_is_missing():
         with pytest.raises(CurtainTargetError) as e:
             frame_from_opening(room(), "o1", **kw)
         assert e.value.code == "window_missing"
+
+
+def tiny_frame(w):
+    return WindowFrame("opening", "t", "w1", (3.0, 0.1), (0.0, 1.0), (1.0, 0.0), w, 0.4, 1.8, 3.0, 3.0)
+
+
+def side(s):
+    return "left" if s == "L" else "right"
+
+
+def test_rail_clears_glass_when_room_allows():
+    r = solve(SPEC, frame_from_opening(room(), "o1"), {"mount": "ceiling"}, C)
+    assert r["geometry_state"] == "ok" and r["rail"]["y_mm"] == 2600 and r["installation_state"] == "unverified"
+    for layer in ("inner", "outer"):
+        for s in "LR":
+            assert r["panels"][layer][s]["stack_mm"] <= r["rail"][f"extend_{side(s)}_mm"]
+    assert r["coverage_open_mm"]["outer"] == {"L": 0, "R": 0}
+    assert r["rail"]["length_mm"] == 2000 + r["rail"]["extend_left_mm"] + r["rail"]["extend_right_mm"]
+    assert r["drop_mm"] == 2600 - 30 - 10 and r["rail"]["brackets"] == []
+
+
+def test_no_side_room_limits_both_sides():
+    r = solve(SPEC, frame_from_opening(room(full=True), "o1"), {"mount": "ceiling"}, C)
+    assert r["geometry_state"] == "limited" and r["open_limited"]
+    assert r["coverage_open_mm"]["outer"]["L"] > 0 and r["coverage_open_mm"]["outer"]["R"] > 0
+    assert r["rail"]["extend_left_mm"] == 0 and r["rail"]["extend_right_mm"] == 0
+    assert "완전 개방 어려움" in next(i["label"] for i in r["issues"] if i["code"] == "open_limited")
+
+
+def test_unknown_ceiling_is_not_drawn():
+    r = solve(SPEC, frame_from_opening(room(), "o1"), {"mount": "ceiling"}, {"mm": None, "ok": False, "confirmed": False, "src": None})
+    assert r["geometry_state"] == "need_ceiling" and r["rail"] is None and r["panels"] is None
+
+
+def test_wall_top_sits_above_window_with_brackets():
+    r = solve(SPEC, frame_from_opening(room(), "o1"), {"mount": "wall_top"}, C)
+    assert r["rail"]["y_mm"] == 2350 and 2 <= len(r["rail"]["brackets"]) <= 8
+
+
+def test_too_narrow_and_too_long_are_blocked():
+    narrow = solve(SPEC, tiny_frame(0.2), {"mount": "ceiling"}, C)
+    assert narrow["geometry_state"] == "blocked" and narrow["issues"][0]["code"] == "too_narrow"
+    wide = solve(SPEC, tiny_frame(6.5), {"mount": "ceiling"}, C)
+    assert wide["geometry_state"] == "blocked" and wide["issues"][0]["code"] == "too_long"
+
+
+def test_open_lead_leaves_fabric_bundle():
+    r = solve(SPEC, frame_from_opening(room(), "o1"), {"mount": "ceiling"}, C)
+    p = r["panels"]["outer"]["L"]
+    assert p["lead_open_mm"] - p["fixed_mm"] == p["count"] * SPEC["layers"]["outer"]["pitch_stack_mm"] > 0
+    q = r["panels"]["outer"]["R"]
+    assert q["fixed_mm"] - q["lead_open_mm"] == q["count"] * SPEC["layers"]["outer"]["pitch_stack_mm"] > 0
+    assert p["lead_closed_mm"] > q["lead_closed_mm"]  # 가운데서 겹친다
+
+
+def test_origin_shifts_toward_longer_extension():
+    f = frame_from_opening(room(door=True), "o1")  # 오른쪽은 문 앞에서 멈춤 (0.6 m)
+    r = solve(SPEC, f, {"mount": "ceiling"}, C)
+    ex = r["rail"]
+    assert ex["extend_right_mm"] <= 600
+    assert r["rail"]["origin_xz"][0] == pytest.approx(3.0 + (ex["extend_right_mm"] - ex["extend_left_mm"]) / 2000)
+    assert r["rail"]["normal_xz"] == pytest.approx([0, 1])
+
+
+def test_scan_ceiling_adds_check():
+    r = solve(SPEC, frame_from_opening(room(), "o1"), {"mount": "ceiling"}, {**C, "confirmed": False, "src": "scan"})
+    assert any(i["code"] == "ceiling_unconfirmed" for i in r["issues"])
+    assert {"sash_unknown", "fixing_unknown"} <= {i["code"] for i in r["issues"]}

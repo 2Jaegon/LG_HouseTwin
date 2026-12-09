@@ -150,3 +150,111 @@ def frame_from_placement(room: Room, placement: dict, hidden_walls: Iterable[str
         center = (c[0] + n[0] * d_m / 2, c[1] + n[1] * d_m / 2)
     return WindowFrame("placement", placement["placement_id"], wall.wall_id if wall is not None else wall_id,
                        center, n, u, w_m, sill, h_m, left, right)
+
+
+# ---------- 레일·패널 ----------
+STATE_ORDER = ("blocked", "need_ceiling", "conflict", "limited", "ok")
+LAYERS = ("inner", "outer")
+
+
+def _issue(code: str, label: str, level: str = "check") -> dict:
+    return {"code": code, "level": level, "label": label}
+
+
+def _count(spec: dict, layer: str, W: float) -> int:
+    L = spec["layers"][layer]
+    return max(2, min(L["modules_max"], round(W / L["pitch_closed_mm"])))
+
+
+def _panel_width(spec: dict, ext: float, width_mm: float) -> float:
+    return ext + width_mm / 2 + spec["overlap_mm"] / 2 - spec["rail"]["cap_mm"]
+
+
+def _wanted_extend(spec: dict, width_mm: float) -> int:
+    """다 열었을 때 천 뭉치가 유리를 안 가리는 가장 짧은 확장 (10 mm 단위)."""
+    for ext in range(0, 6001, 10):
+        W = _panel_width(spec, ext, width_mm)
+        if all(_count(spec, k, W) * spec["layers"][k]["pitch_stack_mm"] <= ext for k in LAYERS):
+            return ext
+    return 6000
+
+
+def _r(v: float) -> float:
+    return round(float(v), 1)
+
+
+def solve(spec: dict, frame: WindowFrame, setup: dict, ceiling: dict, obstacles: Iterable[dict] = ()) -> dict:
+    """창 틀 + 천장 → 레일·패널·열림 가림·간섭. 판정 값이며 시공 승인이 아니다 (installation_state는 늘 unverified)."""
+    rail_s = spec["rail"]
+    mount = setup.get("mount") or "ceiling"
+    ceil_mm = ceiling.get("mm") if ceiling.get("ok") else None
+    issues: list[dict] = []
+    out = {"geometry_state": "ok", "installation_state": "unverified", "open_limited": False, "issues": issues,
+           "rail": None, "panels": None, "drop_mm": None, "coverage_open_mm": None, "ceiling": dict(ceiling)}
+
+    def done(state: str) -> dict:
+        out["geometry_state"] = state
+        return out
+
+    width_mm = frame.width_m * 1000
+    top_mm = (frame.sill_m + frame.height_m) * 1000
+    if mount == "ceiling":
+        if ceil_mm is None:
+            issues.append(_issue("need_ceiling", "천장 높이를 입력해 주세요. 천장형 레일 높이를 정할 수 없어요", "no"))
+            return done("need_ceiling")
+        y_mm = round(ceil_mm)
+    else:
+        y_mm = round(top_mm + rail_s["wall_top_above_window_mm"])
+        if ceil_mm is not None:
+            y_mm = min(y_mm, round(ceil_mm - rail_s["ceiling_margin_mm"]))
+        else:
+            issues.append(_issue("ceiling_unknown", "천장 높이를 몰라 벽 상단 레일이 천장 아래인지 확인하지 못했어요"))
+
+    want = _wanted_extend(spec, width_mm)
+    ext = {"L": min(want, math.floor(frame.free_left_m * 1000)), "R": min(want, math.floor(frame.free_right_m * 1000))}
+    length = width_mm + ext["L"] + ext["R"]
+    if length < rail_s["len_min_mm"]:
+        issues.insert(0, _issue("too_narrow", "창이 좁아 커튼을 달 수 없어요", "no"))
+        return done("blocked")
+    Ws = {s: _panel_width(spec, ext[s], width_mm) for s in "LR"}
+    if length > rail_s["len_max_mm"] or any(W / spec["layers"][k]["pitch_closed_mm"] > spec["layers"][k]["modules_max"] + 0.5
+                                            for W in Ws.values() for k in LAYERS):
+        issues.insert(0, _issue("too_long", "6 m 넘는 레일은 아직 지원하지 않아요", "no"))
+        return done("blocked")
+
+    cap, ov = rail_s["cap_mm"], spec["overlap_mm"]
+    x_w = (ext["L"] - ext["R"]) / 2
+    panels, cover = {}, {}
+    for k in LAYERS:
+        pitch_s = spec["layers"][k]["pitch_stack_mm"]
+        panels[k], cover[k] = {}, {}
+        for s, sign in (("L", -1), ("R", 1)):
+            n = _count(spec, k, Ws[s])
+            stack = n * pitch_s
+            fixed = sign * (length / 2 - cap)
+            panels[k][s] = {"count": n, "fixed_mm": _r(fixed), "lead_closed_mm": _r(x_w - sign * ov / 2),
+                            "lead_open_mm": _r(fixed - sign * stack), "stack_mm": stack}
+            cover[k][s] = max(0, stack - ext[s])
+    offset = (ext["R"] - ext["L"]) / 2000
+    origin = [frame.center[0] + frame.u[0] * offset, frame.center[1] + frame.u[1] * offset]
+    brackets = []
+    if mount == "wall_top":
+        nb = min(rail_s["brackets_max"], math.ceil(length / 1000) + 1)
+        a, b = -length / 2 + 100, length / 2 - 100
+        brackets = [_r(a + (b - a) * i / (nb - 1)) for i in range(nb)]
+    out.update(rail={"y_mm": y_mm, "length_mm": _r(length), "extend_left_mm": ext["L"], "extend_right_mm": ext["R"],
+                     "origin_xz": [round(origin[0], 4), round(origin[1], 4)], "normal_xz": [round(frame.n[0], 6), round(frame.n[1], 6)],
+                     "inner_z_mm": rail_s["inner_z_mm"], "outer_z_mm": rail_s["outer_z_mm"], "brackets": brackets, "mount": mount},
+               panels=panels, coverage_open_mm=cover,
+               drop_mm=y_mm - rail_s["panel_top_below_rail_mm"] - spec["floor_gap_mm"])
+    state = "ok"
+    worst = {s: max(cover[k][s] for k in LAYERS) for s in "LR"}
+    if max(worst.values()) > 5:
+        out["open_limited"] = True
+        state = "limited"
+        issues.append(_issue("open_limited", f"완전 개방 어려움: 열어도 왼쪽 {worst['L']} mm·오른쪽 {worst['R']} mm를 가려요"))
+    issues.append(_issue("sash_unknown", "창짝 여는 방향·손잡이 위치 확인 필요"))
+    issues.append(_issue("fixing_unknown", "레일 고정 바탕(천장 보강·석고) 현장 확인 필요"))
+    if ceil_mm is not None and not ceiling.get("confirmed"):
+        issues.append(_issue("ceiling_unconfirmed", "천장 높이 확인 필요(스캔값)"))
+    return done(state)
