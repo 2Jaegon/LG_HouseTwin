@@ -16,7 +16,7 @@
 - `applianceentry.js`, `kitchenrecommendations.js`, `homeinfo.js`, `wallrun.js`: 추천 우선 정렬·짧은 카드·가전 모델과 수량/정확 인원·설계 초기 영역 보존.
 - `services/api/api/main.py`, `services/core/core/service_home.py`, `service_plans.py`, `kitchen_context.py`: 엄격한 입력·부분 저장·영역 소유/목적 검증·규칙 기반 추천.
 - `tools/catalog/import_laundry_r7.py`, `data/models/laundry-r7-2026-12-09.json`: 검증 가능한 자료 전용 이관·구형 자산 보관·재실행 보존.
-- `apps/web/sw.js`: v221. 최신 jaegon의 주방 마감 레퍼런스·팔레트·걸어 보기 변경을 통합했다.
+- `apps/web/sw.js`: v222. 최신 jaegon의 주방 마감 레퍼런스·팔레트·걸어 보기 변경을 통합했다.
 
 ## 실제 검증
 

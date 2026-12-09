@@ -667,6 +667,11 @@ def create_zone(pid: str, body: ZoneIn, s: Service = S):
     return s.create_zone(pid, body.purpose, body.polygon_m, body.wall_ids, body.name)
 
 
+@app.post("/api/projects/{pid}/zones/from-rooms")
+def zones_from_rooms(pid: str, s: Service = S):
+    return {"zones": s.zones_from_rooms(pid)}
+
+
 @app.patch("/api/projects/{pid}/zones/{zid}")
 def patch_zone(pid: str, zid: str, body: ZonePatch, s: Service = S):
     return s.update_zone(pid, zid, **body.model_dump())

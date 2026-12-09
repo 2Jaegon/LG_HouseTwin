@@ -1151,6 +1151,28 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         self._save_project(self.get_project(pid))
         return self.get_zone(pid, zid)
 
+    def zones_from_rooms(self, pid: str) -> list[dict]:
+        """영역이 하나도 없을 때 벽으로 닫힌 방 이름(도면 글자 등)으로 영역을 미리 만든다. 용도를 모르는 방·한 칸짜리 집은 건너뛴다."""
+        from recommender.areas import purposes_of_name
+        if self.list_zones(pid):
+            return []
+        try:
+            rooms = self.rooms(pid)["rooms"]
+        except Exception:  # 벽이 열린 스캔 등은 방을 못 나눈다
+            return []
+        if len(rooms) < 2:
+            return []
+        out = []
+        for r in rooms:
+            kinds = purposes_of_name(r["name"])
+            if not kinds or len(r["polygon"]) < 3:
+                continue
+            try:
+                out.append(self.create_zone(pid, kinds[0], r["polygon"], name=r["name"]))
+            except Invalid:  # 주방 검사에 걸린 칸은 직접 그리게 둔다
+                continue
+        return out
+
     def _apply_project_style_to_new_zone(self, pid: str, zid: str) -> None:
         st = self.get_project(pid)["style"]
         z = self.db.get("zone", zid)
@@ -1806,7 +1828,7 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         x["verdict"], x["reasons"] = r.verdict.value, r.reasons
         x["base_m"], x["on"] = round(r.base_m, 3), r.on
 
-    def _on_top(self, room: Room, p: dict, prod: Product, exclude: str | None = None):
+    def _on_top(self, room: Room, p: dict, prod: Product, exclude: str | None = None, where=None):
         """올려 두는 가전: 놓여 있는 가구 윗면에서 빈자리를 찾는다 (넓은 윗면부터, 가운데에서 가까운 곳). 없으면 None."""
         if not can_sit(prod):
             return None
@@ -1815,6 +1837,8 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
             n = max(0, int(s["w"] / 2 / 0.1))
             for i in sorted(range(-n, n + 1), key=abs):
                 c = (s["center_xz"][0] + ux * i * 0.1, s["center_xz"][1] + uz * i * 0.1)
+                if where is not None and not where(c):
+                    continue
                 for yaw in (s["yaw_rad"] + math.pi / 2, s["yaw_rad"] - math.pi / 2):
                     r = self._judge(room, p, prod, Pose(c, yaw), exclude)
                     if r.on and r.verdict.value != "no_fit":
@@ -1983,16 +2007,17 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
             out["slot_changes"] = changes
         return out
 
-    def _spot(self, room: Room, p: dict, prod: Product, exclude: str | None = None, step_m: float = 0.1):
+    def _spot(self, room: Room, p: dict, prod: Product, exclude: str | None = None, step_m: float = 0.1, where=None):
         if is_flat(prod.sku):
             return None
         near = self._counters(room, p) if prod.category == "dishwasher" and prod.install_type == "built_in" else ()
         visual, shift = model_review_product(prod)
         result = find_spot(room, visual, self.fit_cfg, others=self._others(p, exclude), hidden=self._blocked_off(p), step_m=step_m,
-                           near=near, window_walls={o.wall_id for o in room.openings if o.type == "window" and o.wall_id} or None)
+                           near=near, window_walls={o.wall_id for o in room.openings if o.type == "window" and o.wall_id} or None,
+                           where=where)
         return self._model_pose_result(prod, result, shift) if result is not None else None
 
-    def _middle(self, room: Room, p: dict, prod: Product, exclude: str | None = None):
+    def _middle(self, room: Room, p: dict, prod: Product, exclude: str | None = None, where=None):
         """벽을 따라 자리가 없을 때(러그·큰 가구): 방 가운데 근처 빈자리. 못 찾으면 None."""
         from recommender.pose import inside_room
         xs = [c for w in room.walls for c in (w.start[0], w.end[0])]
@@ -2001,14 +2026,14 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         cands = sorted(((cx + i * 0.25, cz + j * 0.25) for i in range(-12, 13) for j in range(-12, 13)),
                        key=lambda q: (q[0] - cx) ** 2 + (q[1] - cz) ** 2)
         for c in cands:
-            if not inside_room(room, c):
+            if not inside_room(room, c) or (where is not None and not where(c)):
                 continue
             r = self._judge(room, p, prod, Pose(c, 0.0), exclude)
             if r.verdict.value != "no_fit":
                 return r
         return None
 
-    def _bay(self, room: Room, p: dict, prod: Product):
+    def _bay(self, room: Room, p: dict, prod: Product, where=None):
         """빌트인이 들어갈 장 칸: 넓은 장부터 양 끝을 내어 보고 들어가는 첫 자리. 없으면 None."""
         if is_decor(prod.sku) or not slotable(prod) or product_size(prod) is None:
             return None
@@ -2019,6 +2044,8 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
                 continue
             for u in (half, -half):
                 pose = Pose((cab["center_xz"][0] + math.cos(a) * u, cab["center_xz"][1] + math.sin(a) * u), cab["yaw_rad"])
+                if where is not None and not where(pose.center_xz):
+                    continue
                 bay = self._slot(room, p, prod, pose)
                 if bay is None:
                     continue
@@ -2031,13 +2058,45 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
 
     def _auto_spot(self, room: Room, p: dict, prod: Product):
         """auto_place가 놓을 자리 (판정 결과). 어디에도 안 들어가면 None."""
+        return self._auto_spot_in(room, p, prod)[0]
+
+    def _areas(self, room: Room, p: dict) -> list:
+        """자리 찾기에 쓰는 영역: 그려 둔 영역이 있으면 그것, 없으면 벽으로 닫힌 방을 이름(도면 글자 등)으로 (recommender.areas)."""
+        from recommender.areas import PURPOSES, Area, purposes_of_name
+        pid = p["project_id"]
+        zones = self.db.list("zone", parent=pid)
+        if zones:
+            def label(z):  # 이름을 안 붙이면 서버가 용도 키(kitchen)를 이름으로 넣어 둔다
+                n = z.get("name")
+                return PURPOSES.get(z["purpose"], z["purpose"]) if not n or n == z["purpose"] else n
+            return [Area(z["zone_id"], label(z),
+                         {z["purpose"], *purposes_of_name(z.get("name"))}, z.get("polygon_m") or []) for z in zones]
+        try:
+            rooms = self.rooms(pid)["rooms"]
+        except Exception:  # 방을 못 나누는 집(벽이 열린 스캔 등)은 영역 없이
+            return []
+        if len(rooms) < 2:  # 방이 하나뿐이면 가를 것이 없다
+            return []
+        return [Area(None, r["name"], set(purposes_of_name(r["name"])), r["polygon"]) for r in rooms if purposes_of_name(r["name"])]
+
+    def _auto_spot_in(self, room: Room, p: dict, prod: Product):
+        """(판정 결과, 찾은 범위, 처음 찾아본 범위). 맞는 영역 → 다른 용도 영역 피하기 → 베란다·현관만 피하기 → 어디든 차례로 찾는다."""
+        from recommender.areas import search_order, wanted
+        order = search_order(self._areas(room, p), wanted(prod.category, prod.zone_fit))
+        for region in order:
+            r = self._auto_spot_where(room, p, prod, None if region.kind == "any" else region.ok)
+            if r is not None:
+                return r, region, order[0]
+        return None, order[-1], order[0]
+
+    def _auto_spot_where(self, room: Room, p: dict, prod: Product, where=None):
         sku = prod.sku
         floor_first = prod.category in FLOOR_FIRST  # 미니 와인셀러·냉장고: 바닥 자리가 없을 때만 가구 위
-        r = (self._spot(room, p, prod) if floor_first else None) or self._on_top(room, p, prod)
+        r = (self._spot(room, p, prod, where=where) if floor_first else None) or self._on_top(room, p, prod, where=where)
         if r is None and needs_counter(prod):  # 조리대가 없으면 하부장 자리를 찾아 그 위에 (place_at이 하부장을 같이 놓는다)
-            r = self._spot(room, p, decor_product("decor:basecab", self.SINK_CABINET_M))
-        r = r or self._spot(room, p, prod) or (self._middle(room, p, prod) if is_decor(sku) else None)
-        if (r is None or self._slot(room, p, prod, r.pose) is None) and (bay := self._bay(room, p, prod)):
+            r = self._spot(room, p, decor_product("decor:basecab", self.SINK_CABINET_M), where=where)
+        r = r or self._spot(room, p, prod, where=where) or (self._middle(room, p, prod, where=where) if is_decor(sku) else None)
+        if (r is None or self._slot(room, p, prod, r.pose) is None) and (bay := self._bay(room, p, prod, where=where)):
             r = bay  # 장 줄 옆에 빈자리가 없으면 장 한 칸을 내어 그 안에
         return r
 
@@ -2048,11 +2107,14 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
             cook = self._hoodless(p)
             if cook is not None:
                 return self.hood_add(pid, cook["placement_id"])
-        r = self._auto_spot(room, p, prod)
+        r, region, first = self._auto_spot_in(room, p, prod)
         if r is None:
             raise Invalid("이 집에서 들어가는 자리를 못 찾았어요. 가구를 치우거나 다른 크기를 골라 보세요")
-        return self.place_at(pid, sku, list(r.pose.center_xz), r.pose.yaw_rad, snap=False, color=color,
-                             wall_id=r.pose.wall_id, size_m=size_m)
+        out = self.place_at(pid, sku, list(r.pose.center_xz), r.pose.yaw_rad, snap=False, color=color,
+                            wall_id=r.pose.wall_id, size_m=size_m)
+        missed = first.name if first.kind == "in" and region.kind != "in" else None  # 맞는 영역은 있었는데 자리가 없었다
+        out["area"] = {"kind": region.kind, "name": region.name, "missed": missed}  # 화면이 'OO에 놓았어요'·'OO 영역에 자리가 없어…'를 고른다
+        return out
 
     def copy_placement(self, pid: str, placement_id: str) -> dict:
         """복사: 같은 것(크기·색 그대로)을 옆 빈자리에 하나 더 놓는다."""

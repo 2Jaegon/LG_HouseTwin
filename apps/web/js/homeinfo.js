@@ -3,6 +3,7 @@
 import { CATEGORY, CATEGORY_GROUP, api, esc, post, put, toast, guard, currentUser } from "./core.js";
 import { plannedFor } from "./prefs.js";
 import { planView, svgText } from "./plan.js";
+import { PURPOSE, centroid, closesAt, zoneName } from "./areas.js";
 
 export const PIN_KIND = { power: "콘센트", water: "급수", drain: "배수" };
 export const homePeoplePatch=(people,touched)=>!touched?{}:{people_count:/^[123]인$/.test(people||'')?Number(people[0]):null};
@@ -118,7 +119,7 @@ export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
       const answers = { people: st.people, ...homePeoplePatch(st.people,st.people_touched), remodel: st.remodel, owned: st.owned, planned: st.planned, spaces,...area };
       if (save) await save(answers); else await put(`/api/projects/${pid}/home/profile`, answers);
       close();
-      if (!save) toast("우리 집 정보를 저장했어요. 기존 가전과 설비 위치는 '설비·기존 가전'에서 표시할 수 있어요");
+      if (!save) toast("우리 집 정보를 저장했어요. 기존 가전과 설비 위치는 '영역·설비'에서 표시할 수 있어요");
       onDone?.(true);
     });
     box.querySelector("#onbNext").focus({ preventScroll: true });
@@ -138,18 +139,33 @@ export function homeMarks(home) {
 }
 
 // ---------------- 2D: 보유 가전·설비 위치 표시 ----------------
-/** 큰 평면도 창. 콘센트·급수·배수 핀을 찍고 옮기고 지운다. 보유 가전을 벽에 놓고 옮기고 돌린다. 3D는 onChange로 다시 그린다. */
-export function openHomePanel({ pid, room, placements, onChange }) {
+/** 큰 평면도 창. 영역(주방·거실…)을 점으로 그리고, 콘센트·급수·배수 핀을 찍고 옮기고 지운다. 보유 가전을 벽에 놓고 옮기고 돌린다.
+ *  3D는 onChange로 다시 그린다. first = 처음 집을 만들 때(건너뛰기·다 했어요, 영역을 도면 방 이름으로 미리 채움).
+ *  token = 막 만든 집이라 브라우저가 아직 모르는 집 링크 토큰. done은 창이 닫히면 "done"·"skip"으로 풀린다 */
+export function openHomePanel({ pid, room, placements, onChange, first = false, token = null }) {
   const el = document.createElement("section");
-  el.className = "hp";
+  el.className = first ? "hp hp-first" : "hp";
   el.setAttribute("role", "dialog");
-  el.setAttribute("aria-label", "설비 위치·기존 가전");
+  el.setAttribute("aria-label", "영역·설비·기존 가전");
   document.body.append(el);
-  let home = null, tool = "select", newStatus = "existing", sel = null, placing = null, drag = null;
-  const close = () => { el.remove(); document.removeEventListener("keydown", onKey); };
-  const onKey = (e) => { if (e.key === "Escape" && el.isConnected) { if (placing || tool !== "select") { placing = null; tool = "select"; render(); } else close(); } };
+  let home = null, zones = [], tool = "select", newStatus = "existing", sel = null, placing = null, drag = null;
+  let draft = [], newPurpose = "kitchen", filled = false;
+  let finish;
+  const done = new Promise((r) => (finish = r));
+  const close = (how = "done") => { el.remove(); document.removeEventListener("keydown", onKey); finish(how); };
+  const onKey = (e) => { if (e.key === "Escape" && el.isConnected) { if (placing || tool !== "select") { placing = null; tool = "select"; draft = []; render(); } else close(first ? "skip" : "done"); } };
   document.addEventListener("keydown", onKey);
-  const load = async () => { home = await api(`/api/projects/${pid}/home`); };
+  // 막 만든 집은 링크 토큰을 직접 붙여 보낸다 (makeflow.js)
+  const withTok = (opt = {}) => (token ? { ...opt, headers: { ...(opt.headers || {}), "x-share-token": token } } : opt);
+  const post = (path, body) => api(path, withTok({ method: "POST", body: JSON.stringify(body) }));
+  const load = async () => {
+    [home, zones] = await Promise.all([api(`/api/projects/${pid}/home`, withTok()), api(`/api/projects/${pid}/zones`, withTok())]);
+    if (first && !zones.length && !filled) { // 처음엔 도면 방 이름(주방·거실·발코니…)으로 영역을 먼저 채워 둔다
+      filled = true;
+      const r = await post(`/api/projects/${pid}/zones/from-rooms`, {}).catch(() => null);
+      if (r?.zones?.length) zones = r.zones;
+    }
+  };
   const changed = async () => { await load(); render(); onChange?.(); };
 
   // 벽에 붙여 놓기: 가장 가까운 벽, 안쪽을 보게, 몸통 절반만큼 띄워서
@@ -208,6 +224,11 @@ export function openHomePanel({ pid, room, placements, onChange }) {
 
   const overlay = (sw) => {
     let h = "";
+    if (draft.length) { // 그리는 중인 영역
+      const pts = draft.map((p) => p.join(",")).join(" ");
+      h += `<polyline class="hp-draft" points="${pts}" style="stroke-width:${sw(2)}px;stroke-dasharray:${sw(6)} ${sw(4)}"/>`;
+      h += draft.map((p, i) => `<circle class="hp-draft-pt${i === 0 && draft.length >= 3 ? " close" : ""}" cx="${p[0]}" cy="${p[1]}" r="${sw(i === 0 ? 7 : 5)}"/>`).join("");
+    }
     for (const o of home.owned.filter((q) => q.place)) {
       const [w, , d] = o.size_m, [x, y] = o.place.center_xz, deg = ((o.place.yaw_rad - Math.PI / 2) * 180) / Math.PI;
       const on = sel?.type === "owned" && sel.id === o.id;
@@ -236,8 +257,21 @@ export function openHomePanel({ pid, room, placements, onChange }) {
       ${o.place ? "" : `<button type="button" class="small" data-place-own="${esc(o.id)}">${placing === o.id ? "도면을 눌러 놓기…" : "도면에 놓기"}</button>`}</li>`;
   };
 
+  const purposeOpts = (cur) => Object.entries(PURPOSE).map(([k, l]) => `<option value="${k}"${k === cur ? " selected" : ""}>${l}</option>`).join("");
+  const zoneList = () => `<h3>영역 <span class="count">${zones.length}</span></h3>
+    ${zones.length ? `<ul class="hp-zones">${zones.map((z) => `<li><button type="button" class="hp-zone-btn${sel?.type === "zone" && sel.id === z.zone_id ? " on" : ""}" data-pick-zone="${esc(z.zone_id)}"><i class="zc ${esc(z.purpose)}"></i>${esc(zoneName(z))}${zoneName(z) === PURPOSE[z.purpose] ? "" : `<small>${esc(PURPOSE[z.purpose] || z.purpose)}</small>`}</button></li>`).join("")}</ul>`
+      : `<p class="hint-sm">'영역' 도구로 도면을 눌러 꼭짓점을 찍고, 첫 점을 다시 누르면 영역이 돼요.</p>
+         ${first ? "" : `<button type="button" class="small ghost" id="hpFill">도면 방 이름으로 채우기</button>`}`}`;
   const detail = () => {
-    if (!sel) return `<p class="hint-sm">핀이나 기존 가전을 누르면 여기서 고쳐요. 끌어서 옮길 수 있어요.</p>`;
+    if (!sel) return `<p class="hint-sm">영역·핀·기존 가전을 누르면 여기서 고쳐요.</p>`;
+    if (sel.type === "zone") {
+      const z = zones.find((q) => q.zone_id === sel.id);
+      if (!z) return "";
+      return `<h4>영역 · ${esc(zoneName(z))}</h4>
+        <label>용도<select id="hpZPurpose">${purposeOpts(z.purpose)}</select></label>
+        <label>이름 <span class="muted">(선택)</span><input id="hpZName" maxlength="30" value="${esc(z.name && z.name !== z.purpose ? z.name : "")}" placeholder="${esc(PURPOSE[z.purpose] || "")}"></label>
+        <div class="row"><button type="button" class="small ghost danger" id="hpZDel">영역 지우기</button></div>`;
+    }
     if (sel.type === "owned") {
       const o = home.owned.find((q) => q.id === sel.id);
       if (!o) return "";
@@ -277,29 +311,47 @@ export function openHomePanel({ pid, room, placements, onChange }) {
   const render = () => {
     const unl = home.owned.filter((o) => !o.place);
     el.innerHTML = `<div class="hp-card">
-      <header class="hp-head"><div><h2>설비 위치·기존 가전</h2><p class="sub">도면에 콘센트·급수·배수와 지금 쓰는 가전 자리를 표시해요. 가전은 벽이나 놓은 가구 칸 안에 놓을 수 있어요. 모르는 곳은 비워 둬도 돼요.</p></div>
-        <button type="button" class="ghost small" id="hpClose">닫기</button></header>
+      <header class="hp-head">${first
+        ? `<div><h2>영역과 설비 표시</h2><p class="sub">주방·거실 영역과 콘센트·급수·배수를 찍어 두면 가전을 어울리는 곳에 놓아요.</p></div>
+        <div class="row"><button type="button" class="ghost" id="hpSkip">건너뛰기</button><button type="button" class="primary" id="hpDone">다 했어요</button></div>`
+        : `<div><h2>영역·설비·기존 가전</h2><p class="sub">영역과 콘센트·급수·배수, 지금 쓰는 가전 자리를 표시해요. 모르는 곳은 비워 둬도 돼요.</p></div>
+        <button type="button" class="ghost small" id="hpClose">닫기</button>`}</header>
       <div class="hp-tools" role="toolbar" aria-label="표시할 것">
         <button type="button" class="${tool === "select" ? "on" : ""}" data-tool="select">고르기·옮기기</button>
+        <button type="button" class="${tool === "zone" ? "on" : ""}" data-tool="zone"><i class="zc ${newPurpose}"></i>영역</button>
+        <select id="hpZoneKind" aria-label="새로 그릴 영역 용도"${tool === "zone" ? "" : " hidden"}>${purposeOpts(newPurpose)}</select>
+        ${tool === "zone" ? `<span class="hp-tip">${draft.length >= 3 ? "첫 점을 누르면 영역이 닫혀요" : "꼭짓점을 차례로 눌러 주세요"}</span>${draft.length ? `<button type="button" class="small ghost" id="hpUndo">점 하나 지우기</button>` : ""}` : ""}
         ${Object.entries(PIN_KIND).map(([k, l]) => `<button type="button" class="${tool === k ? "on" : ""}" data-tool="${k}">${iconSvg(k)}${l}</button>`).join("")}
         <select id="hpStatus" aria-label="새로 찍을 핀 상태"${tool === "select" ? " hidden" : ""}>${Object.entries(PIN_STATUS).map(([k, l]) => `<option value="${k}"${k === newStatus ? " selected" : ""}>${l}</option>`).join("")}</select>
       </div>
       <div class="hp-main"><svg class="plan hp-plan" id="hpPlan" aria-label="평면도"></svg>
         <aside class="hp-side">
-          <h3>지금 쓰는 가전 <span class="count">${home.owned.length}</span></h3>
-          ${home.owned.length ? `<ul class="hp-owned">${home.owned.map(ownedRow).join("")}</ul>` : `<p class="hint-sm">'우리 집 정보'에서 쓰고 있는 가전을 고르면 여기에 나와요.</p>`}
+          ${zoneList()}
+          ${first && !home.owned.length ? "" : `<h3>지금 쓰는 가전 <span class="count">${home.owned.length}</span></h3>
+          ${home.owned.length ? `<ul class="hp-owned">${home.owned.map(ownedRow).join("")}</ul>` : `<p class="hint-sm">'우리 집 정보'에서 쓰고 있는 가전을 고르면 여기에 나와요.</p>`}`}
           ${unl.length ? `<p class="hp-warn">기존 가전 위치 확인 필요: ${unl.map((o) => esc(catKo(o.category))).join(", ")}. 자리를 몰라 다른 배치와 겹치는지 아직 못 봐요 (자동으로 놓지 않아요).</p>` : ""}
           ${sugg()}
           <div class="hp-detail">${detail()}</div>
           <p class="hp-legend"><span class="lg s-existing">기존 위치 확인</span><span class="lg s-estimated">기존 위치 추정</span><span class="lg s-candidate">신설·이설 후보</span></p>
         </aside></div></div>`;
     const svg = el.querySelector("#hpPlan");
-    const pv = planView(svg, room, { placements, overlay: "" });
+    const pv = planView(svg, room, { placements, overlay: "", zones: zones.map((z) => ({ ...z, name: zoneName(z) })) });
     // 핀·보유 가전은 놓은 제품 위에 그린다 (밑에 깔리면 누를 수 없다)
     svg.insertAdjacentHTML("beforeend", `<g class="hp-top">${overlay(pv.sw)}</g>`);
     svg.classList.toggle("placing", !!placing || tool !== "select");
-    el.querySelector("#hpClose").onclick = close;
-    el.querySelectorAll("[data-tool]").forEach((b) => (b.onclick = () => { tool = b.dataset.tool; placing = null; render(); }));
+    el.querySelector("#hpClose")?.addEventListener("click", () => close("done"));
+    el.querySelector("#hpSkip")?.addEventListener("click", () => close("skip"));
+    el.querySelector("#hpDone")?.addEventListener("click", () => close("done"));
+    el.querySelectorAll("[data-tool]").forEach((b) => (b.onclick = () => { tool = b.dataset.tool; placing = null; draft = []; render(); }));
+    const zk = el.querySelector("#hpZoneKind");
+    if (zk) zk.onchange = () => { newPurpose = zk.value; render(); };
+    el.querySelector("#hpUndo")?.addEventListener("click", () => { draft.pop(); render(); });
+    el.querySelector("#hpFill")?.addEventListener("click", guard(async () => {
+      const r = await post(`/api/projects/${pid}/zones/from-rooms`, {});
+      toast(r.zones.length ? `영역 ${r.zones.length}개를 도면 방 이름으로 만들었어요` : "이름으로 알 수 있는 방이 없어요. 직접 그려 주세요");
+      await changed();
+    }));
+    el.querySelectorAll("[data-pick-zone]").forEach((b) => (b.onclick = () => { sel = { type: "zone", id: b.dataset.pickZone }; render(); }));
     const ss = el.querySelector("#hpStatus");
     if (ss) ss.onchange = () => { newStatus = ss.value; };
     el.querySelectorAll("[data-pick-own]").forEach((b) => (b.onclick = () => { sel = { type: "owned", id: b.dataset.pickOwn }; render(); }));
@@ -309,7 +361,7 @@ export function openHomePanel({ pid, room, placements, onChange }) {
     const sPin = s.pins.filter((c) => !home.pins.some((p) => p.kind === c.kind && Math.hypot(p.xz[0] - c.xz[0], p.xz[1] - c.xz[1]) < 0.5));
     el.querySelectorAll("[data-sugg-own]").forEach((b) => (b.onclick = guard(async () => {
       const c = sOwn[+b.dataset.suggOwn], o = home.owned.find((q) => !q.place && q.category === c.category);
-      await api(`/api/projects/${pid}/owned/${o.id}`, { method: "PATCH", body: JSON.stringify({ place: { center_xz: c.center_xz, yaw_rad: c.yaw_rad, precision: "exact", source: "scan" } }) });
+      await api(`/api/projects/${pid}/owned/${o.id}`, withTok({ method: "PATCH", body: JSON.stringify({ place: { center_xz: c.center_xz, yaw_rad: c.yaw_rad, precision: "exact", source: "scan" } }) }));
       sel = { type: "owned", id: o.id };
       await changed();
     })));
@@ -322,10 +374,20 @@ export function openHomePanel({ pid, room, placements, onChange }) {
     wirePlan(svg, pv);
   };
 
-  const patchOwned = (id, body) => api(`/api/projects/${pid}/owned/${id}`, { method: "PATCH", body: JSON.stringify(body) });
-  const patchPin = (id, body) => api(`/api/projects/${pid}/pins/${id}`, { method: "PATCH", body: JSON.stringify(body) });
+  const patchOwned = (id, body) => api(`/api/projects/${pid}/owned/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
+  const patchPin = (id, body) => api(`/api/projects/${pid}/pins/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
+  const patchZone = (id, body) => api(`/api/projects/${pid}/zones/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
   const wireDetail = () => {
     const q = (id) => el.querySelector(id);
+    if (sel?.type === "zone") {
+      const z = zones.find((x) => x.zone_id === sel.id);
+      if (!z) return;
+      const kind = q("#hpZPurpose"), nm = q("#hpZName");
+      kind.onchange = guard(async () => { await patchZone(z.zone_id, { purpose: kind.value, ...(nm.value.trim() ? {} : { name: kind.value }) }); await changed(); });
+      nm.onchange = guard(async () => { await patchZone(z.zone_id, { name: nm.value.trim() || z.purpose }); await changed(); });
+      q("#hpZDel").onclick = guard(async () => { await api(`/api/projects/${pid}/zones/${z.zone_id}`, withTok({ method: "DELETE" })); sel = null; await changed(); });
+      return;
+    }
     if (sel?.type === "owned") {
       const o = home.owned.find((x) => x.id === sel.id);
       el.querySelectorAll("[data-keep]").forEach((b) => (b.onclick = guard(async () => { await patchOwned(o.id, { keep: b.dataset.keep === "1" }); await changed(); })));
@@ -351,12 +413,14 @@ export function openHomePanel({ pid, room, placements, onChange }) {
     const c = q("#hpConn");
     if (c) c.onchange = guard(async () => { await patchPin(p.pin_id, { conn_checked: c.checked }); await changed(); });
     q("#hpRelocate")?.addEventListener("click", () => { tool = p.kind; newStatus = "candidate"; sel = { type: "relocate", from: p.pin_id, id: p.pin_id }; render(); toast("옮길 자리를 도면에서 눌러 주세요. 원래 자리는 그대로 남아요"); });
-    q("#hpDel")?.addEventListener("click", guard(async () => { await api(`/api/projects/${pid}/pins/${p.pin_id}`, { method: "DELETE" }); sel = null; await changed(); }));
+    q("#hpDel")?.addEventListener("click", guard(async () => { await api(`/api/projects/${pid}/pins/${p.pin_id}`, withTok({ method: "DELETE" })); sel = null; await changed(); }));
   };
 
   const wirePlan = (svg, pv) => {
     svg.onpointerdown = (e) => {
       const g = e.target.closest("[data-pin],[data-own]");
+      const zg = !g && tool === "select" && !placing && e.target.closest("[data-zone]");
+      if (zg) { sel = { type: "zone", id: zg.dataset.zone }; return; } // 누르고 떼면(onpointerup) 다시 그린다
       if (tool === "select" && !placing && g) {
         sel = g.dataset.pin ? { type: "pin", id: g.dataset.pin } : { type: "owned", id: g.dataset.own };
         drag = { ...sel, start: pv.toWorld(e), moved: false };
@@ -383,6 +447,17 @@ export function openHomePanel({ pid, room, placements, onChange }) {
         return;
       }
       const at = pv.toWorld(e);
+      if (tool === "zone") {
+        if (!closesAt(draft, at, Math.max(0.25, pv.sw(14)))) { draft.push([+at[0].toFixed(3), +at[1].toFixed(3)]); render(); return; }
+        const r = await post(`/api/projects/${pid}/zones`, { purpose: newPurpose, polygon_m: draft });
+        draft = [];
+        tool = "select";
+        sel = { type: "zone", id: r.zone_id };
+        toast(`${PURPOSE[newPurpose]} 영역을 만들었어요. 오른쪽에서 이름·용도를 고칠 수 있어요`);
+        await changed();
+        return;
+      }
+      if (sel?.type === "zone" && tool === "select") { render(); return; }
       if (placing) {
         const o = home.owned.find((x) => x.id === placing);
         await patchOwned(o.id, { place: placeBody(spot(at, o), { precision: "exact", source: "user" }) });
@@ -401,7 +476,7 @@ export function openHomePanel({ pid, room, placements, onChange }) {
   };
 
   guard(async () => { await load(); render(); })();
-  return { close };
+  return { close, done };
 }
 
 // ---------------- 구매 모달: 제품별 판정 ----------------

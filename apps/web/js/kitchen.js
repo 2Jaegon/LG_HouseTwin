@@ -160,15 +160,14 @@ function verdictHtml(chk, kind) {
     ["w", "h", "d"].map((k) => { const o = chk.outline[k]; return `<tr class="v-${o.fits === false ? "no_fit" : "unknown"}"><th scope="row">${{ w: "폭", h: "높이", d: "깊이" }[k]}</th><td>${mm(o.product_mm)}</td><td>${mm(o.have_mm)}</td><td>${o.fits === false ? "<b>작음</b>" : o.fits ? "들어감" : "?"}</td></tr>`; }).join("")}</tbody></table>` : "";
   const front = chk.front ? `<p class="cab-front">정면: ${chk.front.state === "flush" ? "장 앞면과 <b>맞아요</b>"
     : chk.front.state === "protrudes" ? `장 앞면보다 <b>${mm(chk.front.offset_mm)} mm 돌출</b>돼요` : `장 앞면보다 <b>${mm(-chk.front.offset_mm)} mm 들어가요</b>`}</p>` : "";
-  const checks = chk.checks.length ? `<ul class="cab-checks">${chk.checks.map((c) => `<li class="s-${c.status}"><span>${esc(c.label)}<small>${esc(c.detail)}</small></span><b>${CHECK_KO[c.status]}</b></li>`).join("")}</ul>` : "";
+  const checks = chk.checks.length ? `<ul class="cab-checks">${chk.checks.map((c) => c.status === "ok" ? `<li class="s-ok" title="${esc(c.detail)}"><span>${esc(c.label)}</span><b>${CHECK_KO.ok}</b></li>` : `<li class="s-${c.status}"><span>${esc(c.label)}<small>${esc(c.detail)}</small></span><b>${CHECK_KO[c.status]}</b></li>`).join("")}</ul>` : "";
   const basis = chk.axes.length ? `<details class="cab-basis"><summary>근거</summary><ul>${chk.axes.map((a) => `<li><b>${esc(a.label)}</b> ${esc(a.basis)}${a.note ? ` · ${esc(a.note)}` : ""}</li>`).join("")}</ul>
       <p><a href="${esc(chk.source_url)}" target="_blank" rel="noopener">${esc(chk.source_title)} ↗</a> <span class="muted">${esc(chk.checked_at || "")} 확인</span></p></details>` : "";
-  return `<section class="cab-verdict v-${v}" aria-label="LG 공식 설치 기준 판정">
+  return `<section class="cab-verdict v-${v}" aria-label="LG 공식 설치 기준 판정" title="${esc(chk.scope)}. ‘적합’은 검사한 범위 기준이에요.">
     <header><span class="mark" aria-hidden="true">${MARK[v]}</span><div><h3>LG 공식 기준 · ${VERDICT_KO[v]}</h3><p>${esc(chk.summary)}</p></div></header>
     ${front}
     ${chk.axes.length ? `<table class="cab-tbl"><thead><tr><th></th><th>필요</th><th>확보</th><th>부족</th></tr></thead><tbody>${rows}</tbody></table>` : outline}
     ${checks}
-    <p class="cab-scope">${esc(chk.scope)}. ‘적합’은 검사한 범위 기준이에요.</p>
     ${basis}
   </section>`;
 }
@@ -176,11 +175,10 @@ function verdictHtml(chk, kind) {
 function doorHtml(r) {
   if (!r) return "";
   const what = r.hits.map((h) => `<li><span>${esc(h.label)}</span><b>${h.fromDeg}°부터</b></li>`).join("");
-  return `<section class="cab-door ${r.clear ? "ok" : "bad"}" aria-label="3D 문 열림 근사 검사">
+  const why = `문을 ${r.openDeg}°까지 ${r.stepDeg}°마다 열어 봤어요. 문짝을 두께 60 mm 판으로 본 3D 근사예요. LG 공식 판정과 따로 봐요${r.assumed ? ". 문 밑 높이는 기준이 없어 150 mm로 봤어요" : ""}`;
+  return `<section class="cab-door ${r.clear ? "ok" : "bad"}" aria-label="3D 문 열림 근사 검사" title="${esc(why)}">
     <h3>3D 문 열림 근사 검사 <span>${r.clear ? "걸림 없음" : "걸림"}</span></h3>
-    <p>${r.clear ? `문을 ${r.openDeg}°까지 ${r.stepDeg}°마다 열어 봤는데 걸리는 것이 없어요` : `문을 ${r.stepDeg}°마다 열어 보면 이것에 걸려요`}</p>
     ${what ? `<ul>${what}</ul>` : ""}
-    <small>문짝을 두께 60 mm 판으로 본 3D 근사예요. LG 공식 판정과 따로 봐요${r.assumed ? ". 문 밑 높이는 기준이 없어 150 mm로 봤어요" : ""}</small>
   </section>`;
 }
 
@@ -209,8 +207,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
   return `<div class="cab-panel">
     <div class="cab-head"><div><span class="cab-kicker">빌트인 주방 · 맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
       <button class="ghost small" id="inspClose" aria-label="선택 풀기">닫기</button></div>
-    ${host ? `<div class="seg2 cab-mode" role="group" aria-label="만드는 방법"><button data-mode="new" aria-pressed="${!existing}" class="${existing ? "" : "on"}">새 장 설계</button><button data-mode="existing" aria-pressed="${existing}" class="${existing ? "on" : ""}">기존 장에 넣기</button></div>
-      <p class="hint-sm cab-modehint">${existing ? "줄자로 잰 장 안쪽 치수를 그대로 써요. 가전을 바꿔도 장 크기는 그대로예요" : "공식 기준이 있는 가전은 안쪽 권장 치수로 장을 맞춰요. 숫자는 설계값이에요"}</p>
+    ${host ? `<div class="seg2 cab-mode" role="group" aria-label="만드는 방법" title="${existing ? "줄자로 잰 장 안쪽 치수를 그대로 써요. 가전을 바꿔도 장 크기는 그대로예요" : "공식 기준이 있는 가전은 안쪽 권장 치수로 장을 맞춰요. 숫자는 설계값이에요"}"><button data-mode="new" aria-pressed="${!existing}" class="${existing ? "" : "on"}">새 장 설계</button><button data-mode="existing" aria-pressed="${existing}" class="${existing ? "on" : ""}">기존 장에 넣기</button></div>
       ${appRow}${picker}` : ""}
     ${x.cab_check ? verdictHtml(x.cab_check, c.kind) : ""}
     ${doorHtml(report)}
@@ -225,7 +222,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
       ${toggles.map(([k, l]) => `<label class="cab-tog"><input type="checkbox" data-t-${k} ${c.parts[k] ? "checked" : ""}><span>${l}</span></label>`).join("")}
       ${"base_mm" in c && c.kind !== "counter" ? `<div class="cab-grid">${numIn("base", c.base_mm, "바닥에서 밑면까지")}</div>` : ""}
     </details>
-    <details class="cab-sec" open><summary>색상·마감</summary>${fin}${many}<p class="hint-sm">미리보기 색이에요. LG 가전 색은 제품 색 그대로예요</p></details>
+    <details class="cab-sec" open><summary title="미리보기 색이에요. LG 가전 색은 제품 색 그대로예요">색상·마감</summary>${fin}${many}</details>
   </div>`;
 }
 

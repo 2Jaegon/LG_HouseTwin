@@ -1,9 +1,9 @@
-// '3D로 만들기'를 누른 뒤의 흐름: 올리기 → (도면이 있으면) 벽 확인(wallcheck.js) → 우리 집 설문.
+// '3D로 만들기'를 누른 뒤의 흐름: 올리기 → (도면이 있으면) 벽 확인(wallcheck.js) → 영역·설비 찍기(건너뛸 수 있음) → 우리 집 설문.
 // 집이 생기면 3D 화면을 이 화면 밑에 먼저 열어 그려 두고, 설문은 위에서 한다. 3D가 다 그려지고 설문이 끝나면 바로 보인다.
 // 게이지는 실제 신호만 따라간다: 올리기는 보낸 바이트, 그다음은 서버 단계(/api/progress). 한 단계 안에서는
 // 천천히 차오르되 다음 단계 경계를 넘지 않는다. 진행값을 지어내지 않는다.
 import { api, apiUrl, authToken, esc } from "./core.js";
-import { openOnboarding } from "./homeinfo.js";
+import { openHomePanel, openOnboarding } from "./homeinfo.js";
 import { createScene, ISO_CSS } from "./makescene.js";
 import { stepGauge } from "./makegauge.js";
 import { openWallCheck } from "./wallcheck.js";
@@ -155,7 +155,7 @@ export async function makeHome({ scan, plan, extra = null, open }) {
       });
     }).catch(() => resolve()); // 설문을 못 띄워도 집은 만든다 (본 화면에서 다시 묻는다)
   }).then(() => el.classList.remove("mk-asking"));
-  let survey = drawing ? null : ask(); // 스캔만 올렸으면 올리는 동안 바로 묻는다
+  let survey = null; // 설문은 영역·설비 찍기 다음에
 
   // ---- 올리기와 서버 단계 따라가기 ----
   const fd = new FormData();
@@ -186,6 +186,9 @@ export async function makeHome({ scan, plan, extra = null, open }) {
   }
   const pid = p.project_id;
   if (drawing && (await openWallCheck({ pid, token: p.share_token })) === "left") { close(); return p; }
+  // 벽 확인 다음: 영역(주방·거실…)과 콘센트·급수·배수를 한 화면에서 찍는다. 모르면 건너뛴다 (편집기에서 다시 열 수 있다)
+  const room = await api(`/api/projects/${pid}/room`).catch(() => null);
+  if (room?.walls?.length) await openHomePanel({ pid, room, placements: [], first: true, token: p.share_token }).done;
 
   // ---- 3D 화면을 밑에 먼저 열어 받고 그려 둔다. 설문은 그 위에서 ----
   go("draw");
