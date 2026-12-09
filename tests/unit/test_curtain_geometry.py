@@ -1,3 +1,4 @@
+import math
 """이중 커튼 계산: 창 틀(스캔 창·사용자 창), 레일·패널, 완전 개방 어려움, 닫힘·열림 간섭."""
 import json
 from pathlib import Path
@@ -45,11 +46,27 @@ def test_user_window_on_scan_wall_uses_wall_normal():
     assert f.width_m == 1.2 and f.sill_m == 0.9 and f.free_left_m == pytest.approx(2.4 - 0.12)
 
 
+def test_user_window_saved_without_wall_id_still_uses_the_scan_wall_it_sits_on():
+    # 편집기에서 벽 가까이 눌러 단 창은 wall_id 없이 저장된다 (2026-12-09 편집기 검수): 벽에 걸친 창이면 그 벽 기준으로 옆 여유를 잰다
+    pl = {"placement_id": "pl3", "sku": "decor:window", "center_xz": [5.95, 2.5], "yaw_rad": math.pi,
+          "size_m": [1.2, 1.2, 0.14], "base_m": 0.9, "wall_id": None}
+    f, g = frame_from_placement(room(), pl), frame_from_placement(room(), {**pl, "wall_id": "w2"})
+    assert f.wall_id == "w2" and f.n == pytest.approx((-1, 0)) and f.center == pytest.approx(g.center)
+    assert f.free_left_m == pytest.approx(g.free_left_m) and f.free_right_m == pytest.approx(g.free_right_m)
+    assert f.free_left_m > 1.5 and f.free_right_m > 1.5
+    assert frame_from_placement(room(), {**pl, "center_xz": [5.0, 2.5]}).free_left_m == 0  # 벽에서 떨어져 선 창(가벽)
+    assert frame_from_placement(room(), pl, hidden_walls=["w2"]).free_left_m == 0  # 허문 벽에는 안 붙는다
+
+
 def test_user_window_on_partition_faces_its_front():
     pl = {"placement_id": "pl2", "sku": "decor:window", "center_xz": [3, 2], "yaw_rad": 0.0,
           "size_m": [1.0, 1.2, 0.14], "base_m": 0.9, "wall_id": None}
     f = frame_from_placement(room(), pl)
+    # yaw = 정면 방향 (pose.py 첫 줄, 뷰어 rotation.y = -(yaw - 90°)): yaw 0이면 +x, 90°면 +z를 본다
     assert f.n == pytest.approx((1, 0)) and f.free_left_m == 0 and f.free_right_m == 0
+    assert f.center == pytest.approx((3.07, 2))  # 창 앞면
+    f = frame_from_placement(room(), {**pl, "yaw_rad": math.pi / 2})
+    assert f.n == pytest.approx((0, 1)) and f.u == pytest.approx((1, 0))  # 폭 축 = yaw - 90° (pose.py)
 
 
 def test_door_and_unknown_are_rejected():
@@ -162,6 +179,14 @@ def test_cabinet_beside_window_hits_only_when_open():
     codes = [i["code"] for i in r["issues"]]
     assert "open_hit" in codes and "closed_hit" not in codes and r["geometry_state"] == "conflict"
     assert "오른쪽" in next(i["label"] for i in r["issues"] if i["code"] == "open_hit")
+
+
+def test_cabinet_against_wall_beside_window_says_it_blocks_both_closed_and_open():
+    # 벽에 붙은 옆 장은 닫힌 천(레일 끝까지)에도, 모인 천에도 닿는다: 한 줄로 둘 다 알린다 (2026-12-09 편집기 검수 ④)
+    r = solve(SPEC, frame_from_opening(room(), "o1"), {"mount": "ceiling"}, C, [box("벽 수납장", [4.25, 0.1 + 0.175], 0.5, 0.35, 0, 2200)])
+    hits = [i for i in r["issues"] if i["code"] in ("closed_hit", "open_hit")]
+    assert len(hits) == 1 and hits[0]["code"] == "closed_hit" and hits[0]["side"] == "R"
+    assert hits[0]["label"] == "닫아도 열어도 오른쪽 벽 수납장에 닿아요"
 
 
 def test_sofa_against_window_hits_when_closed():

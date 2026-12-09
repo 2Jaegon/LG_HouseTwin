@@ -174,6 +174,14 @@ export function createCurtainLayer(scene, {loadModel, wake = () => {}, onError =
       };
       return id ? one(id) : [...items.keys()].map(one);
     },
+    node(id, name) {  // 읽기 전용: 편집기 검수·e2e가 GLB 노드가 실제로 움직였는지 본다
+      const o = items.get(id)?.root.getObjectByName(name);
+      if (!o) return null;
+      let visible = true;
+      for (let p = o; p; p = p.parent) if (!p.visible) { visible = false; break; }
+      const stack = o.morphTargetInfluences ? o.morphTargetInfluences[o.morphTargetDictionary?.stack ?? 0] : null;
+      return {x: o.position.x, y: o.position.y, z: o.position.z, visible, stack};
+    },
     dispose() {
       if (disposed) return;
       disposed = true; ++generation; clearHighlight();

@@ -123,6 +123,23 @@ def frame_from_opening(room: Room, opening_id: str, hidden_walls: Iterable[str] 
                        op.width_m, op.sill_m, op.height_m, left, right)
 
 
+def _wall_under(room: Room, center: tuple[float, float], front: tuple[float, float], depth: float, hidden_walls: set):
+    """wall_id 없이 저장된 창(편집기에서 벽 가까이 눌러 단 창)이 걸친 스캔 벽: 창 정면이 벽과 수직이고 창 두께가 벽에 닿는 것."""
+    best = None
+    for w in room.walls:
+        L = math.dist(w.start, w.end)
+        if w.wall_id in hidden_walls or L < 1e-9:
+            continue
+        d = ((w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L)
+        if abs(_dot(d, front)) > 0.1:
+            continue
+        rx, rz = center[0] - w.start[0], center[1] - w.start[1]
+        t, gap = rx * d[0] + rz * d[1], abs(rx * d[1] - rz * d[0])
+        if 0 <= t <= L and gap <= _thick(w) / 2 + depth / 2 + 1e-6 and (best is None or gap < best[0]):
+            best = (gap, w)
+    return best[1] if best else None
+
+
 def frame_from_placement(room: Room, placement: dict, hidden_walls: Iterable[str] = ()) -> WindowFrame:
     hidden_walls = set(hidden_walls)
     if placement.get("sku") != "decor:window":
@@ -134,6 +151,9 @@ def frame_from_placement(room: Room, placement: dict, hidden_walls: Iterable[str
     c = tuple(float(v) for v in placement["center_xz"])
     sill = float(placement.get("base_m") or 0.0)
     wall = _scan_wall(room, wall_id, hidden_walls)
+    if wall is None and not wall_id:
+        yaw = float(placement.get("yaw_rad") or 0.0)
+        wall = _wall_under(room, c, (math.cos(yaw), math.sin(yaw)), d_m, hidden_walls)
     if wall is not None:  # 스캔 벽에 단 창: 그 벽의 실내 면 기준 (창 깊이는 벽보다 얇다)
         fr = _inward(room, wall)
         n, d = fr.v_axis, fr.u_axis
@@ -143,7 +163,7 @@ def frame_from_placement(room: Room, placement: dict, hidden_walls: Iterable[str
         left, right = _free(room, wall.wall_id, mid, w_m, u, hidden_walls, set(), None)
         h = _thick(wall) / 2
         center = (mid[0] + n[0] * h, mid[1] + n[1] * h)
-    else:  # 가벽·벽 없이 둔 창: 창 앞(yaw) 방향이 실내, 옆 여유는 모른다
+    else:  # 가벽·벽 없이 둔 창: 창 앞(yaw) 방향이 실내, 옆 여유는 모른다 (yaw = 정면 방향, pose.py와 뷰어 규칙)
         yaw = float(placement.get("yaw_rad") or 0.0)
         n = (math.cos(yaw), math.sin(yaw))
         u = (n[1], -n[0])
@@ -228,16 +248,18 @@ def _hits(spec: dict, frame: WindowFrame, out: dict, obstacles: Iterable[dict]) 
         stack = max(panels[k][s]["stack_mm"] for k in LAYERS)
         end = fixed + stack if s == "L" else fixed - stack
         opened[s] = _zone(frame, rail["origin_xz"], fixed, end, rail["outer_z_mm"] + outer["amp_stack_mm"], y0, y1)
-    issues, shut = [], set()
-    obs = [(b, _obstacle(b)) for b in obstacles]
-    for b, o in obs:
-        if penetration(closed, o)[0] > HIT_M:
-            shut.add(b.get("id"))
-            issues.append({**_issue("closed_hit", f"닫으면 {b.get('label') or '가구'}에 닿아요"), "ref": b.get("id")})
-    for s, name in (("L", "왼쪽"), ("R", "오른쪽")):
-        for b, o in obs:
-            if b.get("id") not in shut and penetration(opened[s], o)[0] > HIT_M:
-                issues.append({**_issue("open_hit", f"열면 {name} {b.get('label') or '가구'}에 걸려요"), "ref": b.get("id"), "side": s})
+    issues = []
+    sides = (("L", "왼쪽"), ("R", "오른쪽"))
+    for b in obstacles:
+        o, label = _obstacle(b), b.get("label") or "가구"
+        shut = penetration(closed, o)[0] > HIT_M
+        side = next(((s, name) for s, name in sides if penetration(opened[s], o)[0] > HIT_M), None)
+        if shut and side:  # 레일 끝 옆 장: 닫힌 천에도, 모인 천에도 닿는다
+            issues.append({**_issue("closed_hit", f"닫아도 열어도 {side[1]} {label}에 닿아요"), "ref": b.get("id"), "side": side[0]})
+        elif shut:
+            issues.append({**_issue("closed_hit", f"닫으면 {label}에 닿아요"), "ref": b.get("id")})
+        elif side:
+            issues.append({**_issue("open_hit", f"열면 {side[1]} {label}에 걸려요"), "ref": b.get("id"), "side": side[0]})
     return issues
 
 

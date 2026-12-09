@@ -989,6 +989,8 @@ button.busy:disabled { opacity: 1; cursor: progress; }
 /* 이중 커튼 패널 (curtain.js): 창 고르기 카드, 속·겉 여닫기, 겉 색 견본, 상태 배지 */
 .ct-panel { display: grid; gap: 8px; padding: 10px 0; border-top: 1px solid #eee; }
 .ct-panel h3 { margin: 0; font-size: 14px; }
+.ct-attn { display: grid; gap: 6px; }
+.ct-attn .btn { text-align: left; }
 .ct-panel label { display: grid; gap: 2px; font-size: 12px; }
 .ct-card { display: grid; gap: 2px; text-align: left; padding: 10px; border: 1px solid #ddd; border-radius: 12px; background: #fff; cursor: pointer; }
 .ct-card.on { border-color: #a50034; box-shadow: 0 0 0 2px rgba(165, 0, 52, .15); }

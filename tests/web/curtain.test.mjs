@@ -48,6 +48,13 @@ test('library lists windows only and marks ones that already have a curtain; rep
   assert.match(ask, /data-ct-replace="yes"[^>]*>교체</); assert.match(ask, /data-ct-replace="no"[^>]*>그대로 두기</);
 });
 
+test('issueLines folds the same sentence from several objects into one line with a count', async () => {
+  const {issueLines} = await ui();
+  const hit = (ref) => ({code: 'closed_hit', level: 'check', label: '닫으면 수납장에 닿아요', ref});
+  assert.deepEqual(issueLines({issues: [hit('obj:o2'), hit('obj:o3'), {level: 'check', label: 'B'}, hit('obj:o4'), {level: 'no', label: '닫으면 수납장에 닿아요'}]}),
+    [{level: 'check', text: '닫으면 수납장에 닿아요 (3곳)'}, {level: 'check', text: 'B'}, {level: 'no', text: '닫으면 수납장에 닿아요'}]);
+});
+
 test('issueLines separates check from no', async () => {
   const {issueLines} = await ui();
   assert.deepEqual(issueLines({issues: [{level: 'no', label: 'A'}, {level: 'check', label: 'B'}, {level: 'warn', label: 'C'}]}),
@@ -136,4 +143,23 @@ test('busy while a curtain change is on its way, so the 2 s reload does not show
   assert.equal(panel.busy(), false);
   assert.equal(h.scenes[0].busy, false, 'the answer is applied after busy clears, so the editor reload is not skipped');
   assert.deepEqual(h.opens, [['ct_a', {outer: 0.5}]]);
+});
+
+test('curtains that are not drawn (relink, need_ceiling) stay reachable from the empty panel', async () => {
+  const {curtainPanelHtml} = await ui();
+  const lost = curtain({curtain_id: 'ct_b', geometry_state: 'relink', target: {kind: 'placement', id: 'gone'}, rail: null, panels: null});
+  const html = curtainPanelHtml({model: spec, windows, attention: [lost, curtain({curtain_id: 'ct_c', geometry_state: 'need_ceiling', target: {kind: 'opening', id: 'o2'}})]});
+  assert.match(html, /data-ct-pick="ct_b"[^>]*>[^<]*연결한 창 없음[^<]*다시 연결 필요/);
+  assert.match(html, /data-ct-pick="ct_c"[^>]*>[^<]*창 1\.2 m[^<]*천장 높이 입력 필요/);
+  assert.doesNotMatch(curtainPanelHtml({model: spec, windows}), /data-ct-pick/);
+});
+
+test('picking a hidden curtain from the list opens its relink controls', async () => {
+  const {mountCurtains} = await ui(), host = new Host(), h = harness();
+  h.ctx.getScene = () => ({curtains: [curtain(), curtain({curtain_id: 'ct_b', geometry_state: 'relink', target: {kind: 'placement', id: 'gone'}, rail: null, panels: null})]});
+  const panel = mountCurtains(host, h.ctx); await panel.ready;
+  assert.equal(host.querySelectorAll('[data-ct-pick]').length, 1);  // 그려지는 ct_a는 3D에서 누르면 되니 목록에 없다
+  host.querySelector('[data-ct-pick="ct_b"]').handlers.click();
+  assert.equal(panel.selected(), 'ct_b');
+  assert.match(host.innerHTML, /다시 연결할 창/); assert.ok(host.querySelector('[data-ct-relink]'));
 });

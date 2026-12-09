@@ -1078,6 +1078,9 @@ export async function customer(pid) {
   window.__lgbDoorNode = (id,part) => viewer.doorNode(id,part);
   window.__lgbLights = () => project?.scene_state.ceiling_lights || [];
   window.__lgbLightInfo = id => viewer.lightInfo(id);
+  window.__lgbCurtains = () => project?.scene_state.curtains || [];
+  window.__lgbCurtainInfo = id => viewer.curtainInfo(id);
+  window.__lgbCurtainNode = (id, name) => viewer.curtainNode(id, name);
   window.__lgbDoors = id => viewer.doorsOf(id);
   window.__lgbWallSpot = (id) => viewer.wallSpot(id);
   window.__lgbRunPick = (wid) => { if (runEd?.picking()) runEd.pickWall(wid); }; // 3D 벽 클릭과 같은 경로
@@ -4317,6 +4320,7 @@ export async function customer(pid) {
     refreshDesignRecommendations();
     inlineAppliances?.sync(applianceSelection(homeInfo?.profile,project.scene_state?.kitchen_assembly));
     lighting?.refreshContext();
+    curtains?.refresh(); // 창 목록(커튼 있음·크기)과 고른 커튼 상태(열림·이슈)를 새 장면으로 다시 그린다
     if(!appliancePickPromise)renderDecorLib();
     viewer.setTurn(viewTurnDeg(project, room)); // 스캔 + 도면 집: 3D 첫 시점도 올린 도면 방향으로
     viewer.setHomeMarks(homeMarks(homeInfo));

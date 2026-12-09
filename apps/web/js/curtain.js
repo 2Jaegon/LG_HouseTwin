@@ -13,14 +13,25 @@ const NOTE = '<p class="ct-note"><span class="ct-badge check">시공 확인 전<
 const key = (t) => (t ? `${t.kind}:${t.id}` : '');
 const parse = (v) => { const i = String(v || '').indexOf(':'); return i > 0 ? {kind: v.slice(0, i), id: v.slice(i + 1)} : null; };
 
-export function issueLines(curtain) {
-  return (curtain?.issues || []).map((i) => ({level: i.level === 'no' ? 'no' : 'check', text: i.label}));
+export function issueLines(curtain) {  // 같은 문장(다른 물건)은 한 줄로 묶고 몇 곳인지 붙인다
+  const seen = new Map();
+  for (const i of curtain?.issues || []) {
+    const level = i.level === 'no' ? 'no' : 'check', k = level + '|' + i.label;
+    if (seen.has(k)) seen.get(k).n++; else seen.set(k, {level, label: i.label, n: 1});
+  }
+  return [...seen.values()].map((x) => ({level: x.level, text: x.n > 1 ? `${x.label} (${x.n}곳)` : x.label}));
 }
 
 const windowOptions = (windows, current, mark = true) => windows.map((w) =>
   `<option value="${esc(key(w))}"${key(w) === current ? ' selected' : ''}>${esc(w.label)}${mark && w.curtain_id ? ' (커튼 있음)' : ''}</option>`).join('');
 
-export function curtainPanelHtml({curtain = null, model = null, windows = [], pending = null, armed = false, error = null} = {}) {
+// 3D에 안 그려지는 커튼(창이 없어짐·천장 높이 모름·달 수 없음)은 눌러 고를 수 없으니 빈 패널에 목록으로 남긴다
+const attentionHtml = (list, windows) => list.length ? `<div class="ct-attn"><p class="hint-sm">손볼 커튼</p>${list.map((c) => {
+  const w = windows.find((x) => key(x) === key(c.target));
+  return `<button class="btn ghost" data-ct-pick="${esc(c.curtain_id)}">이중 커튼 · ${esc(w?.label || '연결한 창 없음')} — ${esc(STATE[c.geometry_state] || c.geometry_state)}</button>`;
+}).join('')}</div>` : '';
+
+export function curtainPanelHtml({curtain = null, model = null, windows = [], pending = null, armed = false, error = null, attention = []} = {}) {
   const err = error ? `<p class="ct-issue no">${esc(error)}</p>` : '';
   if (pending) {
     const w = windows.find((x) => key(x) === key(pending.target));
@@ -34,7 +45,7 @@ export function curtainPanelHtml({curtain = null, model = null, windows = [], pe
       ${armed ? '<p class="hint-sm">커튼을 달 창을 눌러 주세요. 벽·문·빈 곳에는 달 수 없어요. <button class="btn ghost" data-ct-cancel>그만</button></p>' : ''}
       ${windows.length ? `<label>창 목록에서 고르기<select data-ct-window><option value="">창을 골라 주세요</option>${windowOptions(windows, '')}</select></label>
       <button class="btn" data-ct-place>이 창에 달기</button>` : '<p class="hint-sm">이 집에는 커튼을 달 창이 없어요. 꾸미기에서 창을 넣으면 거기에도 달 수 있어요.</p>'}
-      ${NOTE}${err}</section>`;
+      ${attentionHtml(attention, windows)}${NOTE}${err}</section>`;
   }
   const st = curtain.geometry_state, drawable = !HIDDEN.has(st), off = drawable ? '' : ' disabled';
   const w = windows.find((x) => key(x) === key(curtain.target));
@@ -121,6 +132,7 @@ export function mountCurtains(host, ctx) {
       try { const r = await req(`/curtains/${encodeURIComponent(id)}`, 'DELETE'); selected = null; ctx.viewer?.selectCurtain?.(null); await apply(r); await loadWindows(); }
       catch (e) { fail(e); }
     });
+    on('[data-ct-pick]', 'click', (el) => { selected = el.dataset.ctPick; pending = null; stopArm(); ctx.viewer?.selectCurtain?.(selected); render(); });
     on('[data-ct-close]', 'click', () => { selected = null; ctx.viewer?.selectCurtain?.(null); render(); });
     on('[data-ct-ceiling-save]', 'click', async () => {
       const mm = Number(host.querySelector('[data-ct-ceiling]')?.value);
@@ -132,7 +144,8 @@ export function mountCurtains(host, ctx) {
   function render() {
     if (disposed) return;
     const state = capturePanelState(host, memory);
-    host.innerHTML = curtainPanelHtml({curtain: pending ? null : current(), model: model(), windows, pending, armed, error});
+    host.innerHTML = curtainPanelHtml({curtain: pending ? null : current(), model: model(), windows, pending, armed, error,
+      attention: curtains().filter((c) => HIDDEN.has(c.geometry_state))});
     restorePanelState(host, state);
     wire();
   }

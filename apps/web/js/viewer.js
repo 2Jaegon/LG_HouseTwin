@@ -2104,6 +2104,7 @@ export function makeViewer(el, handlers = {}) {
     setCurtainOpen(id, v) { curtainLayer.setOpen(id, v); },
     selectCurtain(id) { curtainLayer.select(id); },
     curtainInfo(id) { return curtainLayer.info(id); },
+    curtainNode(id, name) { return curtainLayer.node(id, name); },
     /** 커튼 달 창 고르기: 스캔 창과 직접 넣은 창(decor:window)에 옅은 상자를 씌운다. 끄면 지운다 */
     setWindowPick(on) {
       windowPickG.children.forEach((c) => c.geometry.dispose());

@@ -137,3 +137,16 @@ test('panelPose matches the shared fixture (same numbers as Python panel_pose)',
     assert.deepEqual(p.modules.map((m) => r3(m.x_mm)), c.expect.modules_x_mm, c.name);
   }
 });
+
+test('node probe reports the real GLB node pose (editor QA and e2e read it)', async () => {
+  const {createCurtainLayer} = await mod(), layer = createCurtainLayer(new THREE.Scene(), {loadModel: async () => fakeGlb()});
+  await layer.set([record('a')], models);
+  const shut = layer.node('a', 'Inner_L_M00'), outer = layer.node('a', 'Outer_L_M00');
+  layer.setOpen('a', {inner: 1}); for (let i = 0; i < 20; i++) layer.update(0.1);
+  const open = layer.node('a', 'Inner_L_M00');
+  assert.ok(open.x < shut.x - 0.5, `${shut.x} -> ${open.x}`);  // 왼쪽 칸은 고정 끝(왼쪽)으로 모인다
+  assert.ok(open.stack > shut.stack);
+  assert.equal(open.y, shut.y); assert.equal(open.z, shut.z); assert.equal(open.visible, true);
+  assert.deepEqual(layer.node('a', 'Outer_L_M00'), outer);  // 속만 열면 겉 노드는 그대로
+  assert.equal(layer.node('a', 'Nope'), null); assert.equal(layer.node('zz', 'Inner_L_M00'), null);
+});
