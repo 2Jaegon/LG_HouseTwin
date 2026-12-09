@@ -2469,6 +2469,20 @@ export function makeViewer(el, handlers = {}) {
       return { furniture, products: products.children.length };
     },
     /** 평면 좌표 [x, z] 쪽으로 시점을 부드럽게 옮긴다 (보는 각도·거리는 그대로) */
+    /** 누른 자리에서 처음 맞는 것이 (흐려지지 않은) 벽이면 그 벽 id. 바닥이나 흐린 벽 너머면 null.
+     *  평소 클릭은 벽을 고르지 않는다(가구 고르기용). 빈 곳을 눌렀을 때 벽 고치기 카드를 열려고 따로 본다 */
+    wallAt(e) {
+      if (!model || walk) return null;
+      setNdc(e);
+      // 흐린 벽(카메라 쪽)은 내려다볼 때는 그 너머를 누른 것으로 치고, 눈높이로 볼 때는 그 벽을 누른 것으로 친다
+      toCam.copy(cam.position).sub(ctl.target);
+      const level = Math.atan2(toCam.y, Math.hypot(toCam.x, toCam.z)) < THREE.MathUtils.degToRad(25);
+      const solid = (o) => level || [].concat(o.material).every((m) => (m.opacity ?? 1) > 0.5);
+      const hits = [];
+      model.traverse((o) => { if (o.isMesh && o.visible && (o.userData?.kind === "floor" || (o.userData?.kind === "wall" && solid(o)))) hits.push(o); });
+      const h = ray.intersectObjects(hits, false)[0];
+      return h && h.object.userData?.kind === "wall" ? h.object.name : null;
+    },
     /** 벽 고르기 켜기/끄기. tint: true = 모든 벽을 붉게(철거), false = 그대로(길이 재기), "hover" = 커서가 올라간 벽만 옅게(맞춤가구 벽 고르기).
      *  켜면 클릭이 벽({type:"wall", id})을 맞히고, 벽 위에서 커서가 바뀐다 */
     setWallPick(on, tint = true) {

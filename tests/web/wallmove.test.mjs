@@ -42,3 +42,22 @@ test("옮긴 벽 자리", () => {
   const s = movedSeg(w3, 1, walls);
   assert.deepEqual(s, { start: [4, 4], end: [0, 4] });
 });
+
+test("창 추천 묶음: 통창은 바닥부터 벽 위 50 mm 아래까지, 일반 창은 벽이 낮으면 줄인다 (편집기·벽 확인 화면 같이 씀)", async () => {
+  const { WIN_PRESETS, presetMm, wallTopMm } = await import("../../apps/web/js/wallmove.js");
+  const top = wallTopMm({ height_m: 2.4 });
+  assert.equal(top, 2350);
+  assert.equal(wallTopMm({ scanned: { height_m: 2.6 }, measured: { height_m: 2.5 } }), 2450);
+  const big = WIN_PRESETS.find((x) => x.label === "거실 통창");
+  assert.deepEqual(presetMm(big, top), { sill: 0, h: 2350 });
+  const usual = WIN_PRESETS.find((x) => x.label === "일반 창");
+  assert.deepEqual(presetMm(usual, 1500), { sill: 900, h: 600 });
+});
+
+test("옮기기 안내: 합치기·맞닿기·집 밖으로 내밀기", async () => {
+  const { moveNote } = await import("../../apps/web/js/wallmove.js");
+  assert.equal(moveNote(w3, 0, null, walls), "");
+  assert.match(moveNote(w3, 1.5, { kind: "line" }, walls), /바깥쪽으로 1,500 mm · 나란한 벽과 겹쳐 하나로 합쳐요/);
+  assert.match(moveNote(w3, -0.3, null, walls), /^안쪽으로 300 mm$/);
+  assert.match(moveNote(walls[6], 0.5, null, walls), /집 밖으로 내미는 것은 실제로는 할 수 없어요/);
+});
