@@ -35,7 +35,8 @@ export function startEditorViewer(factory, element, handlers = {}, options = {})
   try { return factory(element, handlers); }
   catch (error) {
     if (!/webgl|gl context|gpu context/i.test(String(error?.message || error))) throw error;
-    element.replaceChildren();
+    // HUD 등 편집기가 뒤에서 갱신할 DOM은 남기고 실패한 렌더러만 정리한다.
+    element.querySelectorAll('canvas').forEach(canvas => canvas.remove());
     (options.report || (e => console.warn('3D를 시작하지 못해 평면 편집기로 전환했어요', e)))(error);
     return planViewer(options);
   }
