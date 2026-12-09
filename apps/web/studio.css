@@ -1869,7 +1869,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .pfl-site-question small { color: var(--graphite); font-size: 11px; }
 .pfl-island { display: flex; align-items: center; gap: 7px; padding: 4px 0; }
 .pfl-island input { width: auto; margin: 0; }
-.pfl-recommendations { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; margin: 8px 0; background: #f5f9fa; }
+.pfl-recommendations { border-top: 1px solid var(--line-soft); padding: 10px 0 0; margin: 10px 0 0; }
 .pfl-recommendations p { margin: 5px 0; }
 .pfl-recommendations small { color: var(--graphite); }
 .pfl-list .kit-tag { display: inline-block; align-self: flex-start; margin: 3px 0; }

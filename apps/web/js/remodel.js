@@ -4428,10 +4428,10 @@ const BOT_SVG = `<svg viewBox="0 0 64 64" aria-hidden="true" class="bot-art">
 function botHtml() {
   return `<div class="bot" id="bot">
     <section class="bot-panel" id="botPanel" role="dialog" aria-label="LG 봇 하우니" hidden>
-      <header class="bot-head">${BOT_SVG}<div><b>하우니</b><span>LG 봇 · 말로 꾸미기</span></div>
+      <header class="bot-head">${BOT_SVG}<div><b>하우니</b><span>말로 꾸미기</span></div>
         <button class="bot-x" id="botClose" aria-label="닫기">×</button></header>
       <div class="bot-log" id="botLog" aria-live="polite">
-        <div class="msg hb"><p>안녕하세요, 하우니예요! 어떻게 살고 싶은지 말해 주면 이 집에 맞춘 배치를 1·2·3번으로 보여 드려요. 마음에 드는 번호를 고르면 가구·LG 가전·벽지까지 한 번에 놓여요. 방 사진을 붙여도 돼요.</p></div>
+        <div class="msg hb"><p>어떻게 살고 싶은지 말해 주세요. 이 집에 맞는 배치 세 가지를 보여 드려요.<br>번호를 고르면 가구와 LG 가전, 벽지까지 한 번에 놓아요.<br>방 사진을 붙여도 돼요.</p></div>
       </div>
       <div class="chips bot-ex" id="botEx"></div>
       <div class="bot-photo-prev" id="botPhotoPrev" hidden></div>
