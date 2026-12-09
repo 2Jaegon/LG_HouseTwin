@@ -135,7 +135,7 @@
 .hp-plan .zone { cursor: pointer; }
 .hp-zones { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .hp-zone-btn { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; padding: 6px 4px; border: 0; border-radius: 6px; background: none; font: inherit; text-align: left; cursor: pointer; }
-.hp-zone-btn small { margin-left: auto; color: var(--graphite); }
+.hp-zone-btn small { margin-left: auto; font-size: 12px; color: var(--graphite); }
 .hp-zone-btn.on { background: var(--drafting); font-weight: 600; }
 .zc { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #5d8a3a; }
 .zc.kitchen { background: var(--lg); } .zc.living { background: var(--wifi); } .zc.bedroom { background: #8a6bb8; }

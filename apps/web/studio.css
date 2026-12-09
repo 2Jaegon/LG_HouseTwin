@@ -2080,3 +2080,32 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .studio.app .design-entry h3 { font-size: 13.5px; }
 /* 빈 구매·설치 창은 글 높이만큼만 (3D를 반이나 가리지 않게) */
 .order-sheet:has(.order-empty) { bottom: auto; }
+
+/* 읽기·누르기 점검(12px 아래 글, 24px 아래 누를 자리, 흰 바탕에 흐린 글)에서 걸린 것 */
+.design-recs summary small, .pfl-recommendations small { font-size: 12px; }
+.studio .lib .prod .model, .lib .color-row .vk, .card-foot .more-dots, .card-foot .one-color, .won-in i, .budget-io label { font-size: 12px; }
+.won-in input { min-height: 24px; }
+.more-filter.fsec > summary { min-height: 32px; }
+.lib .fact .linklike { padding: 4px 0; }
+.lib-fold { width: 24px; margin-left: -20px; }
+.studio .minimap :is(.mini-grow, .pip-swap), .sugg-head #askBot { font-size: 12px; }
+.sugg-head #askBot { min-height: 28px; }
+.wt-line button { min-width: 24px; color: var(--graphite); }
+.vbtn { font-size: 12px; }
+
+/* 손가락으로 쓰는 화면: 누를 자리는 36~40px 이상, 입력 칸 글은 16px(아이폰이 확대하지 않게) */
+@media (pointer: coarse) {
+  .studio :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), textarea, select) { font-size: 16px; }
+  .brand { min-height: 40px; }
+  .install, .studio .lib-tabs button { min-height: 40px; }
+  .studio.app .fbtn { height: 40px; }
+  .studio .icon-btn, .studio.app .toolbar :is(#undo, #redo) { width: 40px; min-width: 40px; height: 40px; }
+  .studio.app .file-bar .fbtn.icon-only { width: 40px; }
+  .studio.app .stage .toolbar .icon-btn[data-l] { height: 40px; }
+  .brand { min-width: 40px; }
+  .design-recs summary { min-height: 40px; display: flex; align-items: center; }
+  .studio .lib :is(.ghost, .small) { min-height: 36px; }
+  .studio .stage > .diff-bar button { min-height: 36px; }
+  .lib .vsw { position: relative; }
+  .lib .vsw::after { content: ""; position: absolute; inset: -7px; }
+}

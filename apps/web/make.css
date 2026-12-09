@@ -139,7 +139,7 @@ body:has(.mk, .wc) { overflow: hidden; }
   .mk { padding: 10px; }
   .mk-card { padding: 18px 16px 16px; border-radius: 16px; }
   .mk-title { font-size: 20px; }
-  .mk-steps { font-size: 11px; }
+  .mk-steps { font-size: 12px; }
   .mk-steps li::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
