@@ -105,19 +105,20 @@ def nearest_wall(room: Room, at) -> Optional[Wall]:
 
 
 def behind_wall(room: Room, at, yaw: float) -> Optional[Wall]:
-    """가전 뒤쪽(앞 방향 yaw의 반대)으로 처음 닿는 벽. 벽감이 깊어도 옆벽이 아니라 뒷벽을 고른다. 없으면 가장 가까운 벽."""
+    """가전 뒤쪽(앞 방향 yaw의 반대)으로 처음 닿는 벽. 벽감이 깊어도 옆벽이 아니라 뒷벽을 고른다. 없으면 None
+    (가까운 아무 벽이나 고르면 가전이 기대지 않은 벽을 옮기게 된다)."""
     b = (-math.cos(yaw), -math.sin(yaw))
     best, hit = None, math.inf
     for w in room.walls:
         d, L = _unit(w)
-        if abs(d[0] * b[0] + d[1] * b[1]) > 0.5:  # 뒤로 가는 길과 나란한 벽(옆벽)은 뒷벽이 아니다
-            continue
         den = b[0] * d[1] - b[1] * d[0]
+        if L < MIN_SIZE_M or abs(d[0] * b[0] + d[1] * b[1]) > 0.5 or abs(den) < 1e-9:  # 점 같은 벽, 옆벽은 뒷벽이 아니다
+            continue
         ax, ay = w.start[0] - at[0], w.start[1] - at[1]
         t, s = (ax * d[1] - ay * d[0]) / den, (ax * b[1] - ay * b[0]) / den
         if t > 0 and -_t(w) / 2 <= s <= L + _t(w) / 2 and t < hit:
             best, hit = w, t
-    return best or nearest_wall(room, at)
+    return best
 
 
 def find_site(room: Room, at, wall_id: Optional[str] = None, yaw: Optional[float] = None) -> Optional[Site]:

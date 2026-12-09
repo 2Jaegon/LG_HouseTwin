@@ -141,6 +141,13 @@ def test_deep_niche_still_picks_the_back_wall_behind_the_fridge():
     assert (s.back, s.niche) == ("nb", True) and s.w_m == pytest.approx(1.15) and s.d_m == pytest.approx(0.95)
 
 
+def test_no_wall_behind_and_point_walls_give_no_site():
+    room = niche_room()
+    dot = room.model_copy(update={"walls": [*room.walls, W("dot", (1.5, -0.7), (1.5, -0.7))]})
+    assert find_site(dot, FRIDGE, yaw=math.pi / 2).back == "nb"  # 길이 0인 벽에 걸려 넘어지지 않는다
+    assert find_site(room, (2.0, 5.0), yaw=-math.pi / 2) is None  # 뒤쪽에 벽이 없으면 아무 벽이나 고르지 않는다
+
+
 def test_measured_site_is_found_at_a_point_inside_it():
     room = niche_room()
     e = entry(room, w_mm=950)
