@@ -3,7 +3,7 @@
 import { CATEGORY, CATEGORY_GROUP, api, esc, post, put, toast, guard, currentUser } from "./core.js";
 import { plannedFor } from "./prefs.js";
 import { planView, svgText } from "./plan.js";
-import { PURPOSE, centroid, closesAt, snapZonePoint, zoneName } from "./areas.js";
+import { PURPOSE, centroid, closesAt, pickAgain, snapZonePoint, zoneName } from "./areas.js";
 import { zoomBox } from "./walledit.js";
 import { IC } from "./wallcheck.js";
 
@@ -169,13 +169,17 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   document.body.append(el);
   let home = null, zones = [], tool = "select", newStatus = "existing", sel = null, placing = null, drag = null;
   let draft = [], newPurpose = "kitchen", filled = false;
-  let hist = [], zv = null; // 이 창에서 한 일(되돌리기용), 확대한 평면 viewBox (다시 그려도 유지)
+  let hist = [], zv = null, press = null; // 이 창에서 한 일(되돌리기용), 확대한 평면 viewBox (다시 그려도 유지)
   let finish;
   const done = new Promise((r) => (finish = r));
   const close = (how = "done") => { el.remove(); document.removeEventListener("keydown", onKey); finish(how); };
   const onKey = (e) => {
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && el.isConnected && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); undo(); return; }
-    if (e.key === "Escape" && el.isConnected) { if (placing || tool !== "select") { placing = null; tool = "select"; draft = []; render(); } else close(first ? "skip" : "done"); } };
+    if (e.key === "Escape" && el.isConnected) {
+      if (placing || tool !== "select") { placing = null; tool = "select"; draft = []; render(); }
+      else if (sel) { e.target.closest?.("input,select,textarea")?.blur(); sel = null; render(); } // 고른 것부터 풀고, 다시 누르면 닫는다 (쓰던 이름은 blur로 저장)
+      else close(first ? "skip" : "done");
+    } };
   document.addEventListener("keydown", onKey);
   // 막 만든 집은 링크 토큰을 직접 붙여 보낸다 (makeflow.js)
   const withTok = (opt = {}) => (token ? { ...opt, headers: { ...(opt.headers || {}), "x-share-token": token } } : opt);
@@ -368,6 +372,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const pv = planView(svg, room, { placements, overlay: "", zones: zones.map((z) => ({ ...z, name: zoneName(z) })) });
     // 핀·보유 가전은 놓은 제품 위에 그린다 (밑에 깔리면 누를 수 없다)
     svg.insertAdjacentHTML("beforeend", `<g class="hp-top">${overlay(pv.sw)}</g>`);
+    if (sel?.type === "zone") svg.querySelector(`[data-zone="${CSS.escape(sel.id)}"]`)?.classList.add("sel");
     svg.classList.toggle("placing", !!placing || tool !== "select");
     el.querySelector("#hpClose")?.addEventListener("click", () => close("done"));
     el.querySelector("#hpSkip")?.addEventListener("click", () => close("skip"));
@@ -381,7 +386,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       toast(r.zones.length ? `영역 ${r.zones.length}개를 도면 방 이름으로 만들었어요` : "이름으로 알 수 있는 방이 없어요. 직접 그려 주세요");
       await changed();
     }));
-    el.querySelectorAll("[data-pick-zone]").forEach((b) => (b.onclick = () => { sel = { type: "zone", id: b.dataset.pickZone }; render(); }));
+    el.querySelectorAll("[data-pick-zone]").forEach((b) => (b.onclick = () => { pickZone(b.dataset.pickZone); render(); }));
     const ss = el.querySelector("#hpStatus");
     if (ss) ss.onchange = () => { newStatus = ss.value; };
     el.querySelectorAll("[data-pick-own]").forEach((b) => (b.onclick = () => { sel = { type: "owned", id: b.dataset.pickOwn }; render(); }));
@@ -436,6 +441,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     await changed();
   });
   const patchPin = (id, body) => api(`/api/projects/${pid}/pins/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
+  // 영역을 누르면 고르고, 고른 영역을 다시 누르거나 빈 곳(id 없음)을 누르면 푼다
+  const pickZone = (id) => { const z = pickAgain(sel?.type === "zone" ? sel.id : null, id); sel = z ? { type: "zone", id: z } : null; };
   const patchZone = (id, body) => api(`/api/projects/${pid}/zones/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
   // 고치고 지우는 일도 되돌리기에 남긴다 (요청이 성공한 뒤에만, 값이 그대로인 것은 빼고)
   const record = (type, id, body, back) => { if (!sameValues(body, back)) hist.push({ type, id, back }); };
@@ -548,7 +555,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     svg.onpointerdown = (e) => {
       const g = e.target.closest("[data-pin],[data-own]");
       const zg = !g && tool === "select" && !placing && e.target.closest("[data-zone]");
-      if (zg) { sel = { type: "zone", id: zg.dataset.zone }; return; } // 누르고 떼면(onpointerup) 다시 그린다
+      press = !g && tool === "select" && !placing ? { zone: zg ? zg.dataset.zone : null } : null; // 영역·빈 곳: 끌지 않고 떼면(onpointerup) 고르거나 푼다
+      if (press) return;
       if (tool === "select" && !placing && g) {
         sel = g.dataset.pin ? { type: "pin", id: g.dataset.pin } : { type: "owned", id: g.dataset.own };
         drag = { ...sel, start: pv.toWorld(e), moved: false };
@@ -566,7 +574,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     };
     svg.onpointerup = guard(async (e) => {
       lift(e);
-      if (panned) { panned = false; drag = null; if (sel?.type === "zone") render(); return; } // 끌어서 옮겨 본 것: 찍지 않는다
+      if (panned) { panned = false; drag = null; press = null; return; } // 끌어서 옮겨 본 것: 찍지도 풀지도 않는다
       const d = drag;
       drag = null;
       if (d) {
@@ -594,7 +602,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         await changed();
         return;
       }
-      if (sel?.type === "zone" && tool === "select") { render(); return; }
+      if (press) { pickZone(press.zone); press = null; render(); return; }
       if (placing) {
         const o = home.owned.find((x) => x.id === placing);
         await editOwned(o, { place: placeBody(spot(at, o), { precision: "exact", source: "user" }) });
