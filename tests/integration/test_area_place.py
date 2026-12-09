@@ -1,0 +1,85 @@
+"""'배치하기'(auto-place)는 그 물건에 어울리는 영역 안에 놓는다. 베란다·현관에는 맞는 것만 (docs/specs/areas.md)."""
+import pytest
+from api import main
+from core import config
+from core.models import RoomLabel, Wall
+from core.service import Service
+from fastapi.testclient import TestClient
+from recommender.areas import _inside
+
+APT = config.ROOT / "data" / "samples" / "apt_living_kitchen.usdz"  # 7.8 × 4.6 m 한 칸
+KITCHEN = [[0, 0], [3, 0], [3, 4.6], [0, 4.6]]
+VERANDA = [[5.8, 0], [7.8, 0], [7.8, 4.6], [5.8, 4.6]]
+
+
+@pytest.fixture
+def c(tmp_path):
+    s = Service(storage=tmp_path / "st")
+    main.app.dependency_overrides[main.get_service] = lambda: s
+    yield TestClient(main.app), s
+    main.app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def pid(c):
+    cl, _ = c
+    with open(APT, "rb") as f:
+        pid = cl.post("/api/projects", files={"file": ("a.usdz", f)}, data={"scanned_by": "customer"}).json()["project_id"]
+    cl.put(f"/api/projects/{pid}/objects/hidden", json={"hidden": True})  # 빈 집
+    return pid
+
+
+def place(cl, pid, sku):
+    r = cl.post(f"/api/projects/{pid}/auto-place", json={"sku": sku})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def zone(cl, pid, purpose, poly, name=None):
+    r = cl.post(f"/api/projects/{pid}/zones", json={"purpose": purpose, "polygon_m": poly, **({"name": name} if name else {})})
+    assert r.status_code == 200, r.text
+
+
+def test_fridge_goes_into_the_kitchen_zone_not_the_veranda(c, pid):
+    cl, _ = c
+    zone(cl, pid, "kitchen", KITCHEN)
+    zone(cl, pid, "veranda", VERANDA)
+    out = place(cl, pid, "DEMO-RF-01")
+    assert _inside(out["placement"]["center_xz"], KITCHEN)
+    assert out["area"] == {"kind": "in", "name": "주방"}
+
+
+def test_without_a_kitchen_zone_the_fridge_still_skips_the_veranda(c, pid):
+    cl, _ = c
+    zone(cl, pid, "veranda", VERANDA)
+    out = place(cl, pid, "DEMO-RF-01")
+    assert not _inside(out["placement"]["center_xz"], VERANDA)
+    assert out["area"]["kind"] == "avoid"
+
+
+def test_washer_may_go_on_the_veranda(c, pid):
+    cl, s = c
+    washer = next(p for p in s.catalog.all() if p.category == "washer")
+    zone(cl, pid, "kitchen", KITCHEN)
+    zone(cl, pid, "veranda", VERANDA)
+    out = place(cl, pid, washer.sku)
+    assert _inside(out["placement"]["center_xz"], VERANDA)
+
+
+def test_sofa_goes_to_the_living_zone(c, pid):
+    cl, _ = c
+    zone(cl, pid, "kitchen", KITCHEN)
+    zone(cl, pid, "living", [[3, 0], [5.8, 0], [5.8, 4.6], [3, 4.6]])
+    out = place(cl, pid, "decor:sofa")
+    assert 3 <= out["placement"]["center_xz"][0] <= 5.8
+
+
+def test_plan_room_named_balcony_is_avoided_even_without_drawn_zones(c, pid):
+    """영역을 안 그린 예전 집도: 도면에 '발코니'라고 적힌 칸에는 냉장고를 놓지 않는다."""
+    cl, s = c
+    room = s.get_room(pid)
+    room.walls.append(Wall(wall_id="wsplit", start=(5.8, 0.0), end=(5.8, 4.6), height_m=2.4, thickness_m=0.1))
+    room.labels = [RoomLabel(text="발코니", at=(6.8, 2.3)), RoomLabel(text="거실", at=(2.0, 2.3))]
+    s._save_room(pid, room)
+    out = place(cl, pid, "DEMO-RF-01")
+    assert out["placement"]["center_xz"][0] < 5.8
