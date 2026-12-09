@@ -208,3 +208,44 @@ def test_delete_curtain(s):
     assert s.delete_curtain("p", cid)["scene_state"]["curtains"] == []
     with pytest.raises(Invalid):
         s.delete_curtain("p", cid)
+
+
+YAW_W1 = 1.5707963267948966  # w1(아래 벽)에 붙은 배치의 yaw
+
+
+def test_door_swing_beside_window_is_checked(s):
+    # 오른쪽 옆 벽(w2) 모서리 가까이 문: 문 열림 공간이 모인 천·닫힌 천 자리와 겹친다
+    walls = make_room().model_dump()["walls"]
+    s.room = Room.model_validate({"walls": walls, "floor": [list(p) for p in PTS], "objects": [], "openings": [
+        {"opening_id": "o1", "type": "window", "wall_id": "w1", "offset_m": 4.3, "width_m": 1.2, "height_m": 1.8, "sill_m": 0.4},
+        {"opening_id": "d2", "type": "door", "wall_id": "w2", "offset_m": 0.05, "width_m": 0.8, "height_m": 2.1}]})
+    c = place(s)["curtain"]
+    assert any(i["code"] in ("closed_hit", "open_hit") and "문 열림" in i["label"] for i in c["issues"]), c["issues"]
+
+
+def test_wall_built_over_curtained_window_needs_relink(s):
+    cid = place(s)["curtain"]["curtain_id"]
+    p = s.get_project("p")
+    p["scene_state"]["placements"].append({"placement_id": "pw", "sku": "decor:wall", "center_xz": [3.0, 0.0], "yaw_rad": YAW_W1,
+                                           "size_m": [2.2, 2.6, 0.1], "base_m": 0.0})
+    s._save_project(p)
+    assert saved(s, cid)["geometry_state"] == "relink"
+    assert "o1" not in [w["id"] for w in s.curtain_windows("p")["windows"]]
+
+
+def test_user_window_over_scan_window_is_listed_once(s):
+    p = s.get_project("p")
+    p["scene_state"]["placements"].append({**USER_WINDOW, "placement_id": "pl9", "center_xz": [3.0, 0.0], "size_m": [2.0, 1.8, 0.14], "base_m": 0.4})
+    s._save_project(p)
+    ids = [w["id"] for w in s.curtain_windows("p")["windows"]]
+    assert "pl9" in ids and "o1" not in ids
+
+
+def test_user_door_beside_window_stops_the_rail(s):
+    # 직접 단 문(1.2~1.9 m)이 창(2.0~4.0 m) 왼쪽에 붙어 있으면 레일이 문 앞으로 넘어가지 않는다
+    p = s.get_project("p")
+    p["scene_state"]["placements"].append({"placement_id": "pd", "sku": "decor:door", "center_xz": [1.55, 0.0], "yaw_rad": YAW_W1,
+                                           "size_m": [0.7, 2.1, 0.14], "base_m": 0.0, "wall_id": "w1"})
+    s._save_project(p)
+    c = place(s)["curtain"]
+    assert c["rail"]["extend_left_mm"] <= 100 and c["open_limited"], c["rail"]

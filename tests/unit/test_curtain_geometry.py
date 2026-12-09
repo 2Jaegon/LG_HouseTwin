@@ -132,6 +132,15 @@ def test_too_narrow_and_too_long_are_blocked():
     assert wide["geometry_state"] == "blocked" and wide["issues"][0]["code"] == "too_long"
 
 
+def test_wide_window_with_side_room_shortens_extensions_instead_of_blocking():
+    # 4.5 m 창, 양옆 3 m 여유: 확장을 줄여 레일 6 m 안에 두고, 모자란 만큼은 완전 개방 어려움으로 알린다
+    r = solve(SPEC, tiny_frame(4.5), {"mount": "ceiling"}, C)
+    assert r["geometry_state"] == "limited" and r["open_limited"]
+    assert r["rail"]["length_mm"] <= SPEC["rail"]["len_max_mm"]
+    assert r["rail"]["extend_left_mm"] > 0 and r["rail"]["extend_right_mm"] > 0
+    assert r["coverage_open_mm"]["outer"]["L"] > 0 and r["coverage_open_mm"]["outer"]["R"] > 0
+
+
 def test_open_lead_leaves_fabric_bundle():
     r = solve(SPEC, frame_from_opening(room(), "o1"), {"mount": "ceiling"}, C)
     p = r["panels"]["outer"]["L"]

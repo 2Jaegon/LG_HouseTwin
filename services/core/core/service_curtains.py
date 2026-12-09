@@ -12,6 +12,7 @@ import secrets
 from functools import lru_cache
 
 from recommender.curtain import CurtainTargetError, frame_from_opening, frame_from_placement, solve
+from recommender.pose import replaced_openings
 
 from . import config
 from .kitchen_area import near_or_in
@@ -58,23 +59,31 @@ class CurtainMixin:
         return {"models": copy.deepcopy(list(curtain_specs()))}
 
     # ---------- 창 ----------
+    @staticmethod
+    def _gone_openings(scene, room):
+        """화면에 없는 스캔 창: 숨긴 창, 허문 벽의 창, 새로 단 문·창·세운 벽이 차지한 창 (웹·3D와 같은 replaced_openings 규칙)"""
+        hw = set(scene.get("hidden_walls") or [])
+        return (set(scene.get("hidden_openings") or []) | {o.opening_id for o in room.openings if o.wall_id in hw}
+                | replaced_openings(room, scene.get("placements") or []))
+
     def _curtain_frame(self, p, room, target):
         scene = p["scene_state"]
         hidden_walls = scene.get("hidden_walls") or []
         if target["kind"] == "opening":
-            return frame_from_opening(room, target["id"], hidden_walls, scene.get("hidden_openings") or [])
+            return frame_from_opening(room, target["id"], hidden_walls, self._gone_openings(scene, room), scene.get("placements") or [])
         pl = next((x for x in scene.get("placements") or [] if x.get("placement_id") == target["id"]), None)
         if pl is None:
             raise CurtainTargetError("window_missing", "연결한 창이 없어졌어요. 다시 연결해 주세요")
-        return frame_from_placement(room, pl, hidden_walls)
+        return frame_from_placement(room, pl, hidden_walls, scene.get("placements") or [])
 
     def curtain_windows(self, pid):
         p = self.get_project(pid)
         room = self._standing(self._load_room(pid), p)
         on = {(c["target"]["kind"], c["target"]["id"]): c["curtain_id"] for c in p["scene_state"].get("curtains") or []}
+        gone = self._gone_openings(p["scene_state"], room)
         rows = [{"kind": "opening", "id": o.opening_id, "label": f"창 {o.width_m:.1f} m", "width_mm": round(o.width_m * 1000),
                  "wall_id": o.wall_id, "curtain_id": on.get(("opening", o.opening_id))}
-                for o in room.openings if o.type == "window"]
+                for o in room.openings if o.type == "window" and o.opening_id not in gone]
         rows += [{"kind": "placement", "id": x["placement_id"], "label": f"직접 넣은 창 {x['size_m'][0]:.1f} m",
                   "width_mm": round(x["size_m"][0] * 1000), "wall_id": x.get("wall_id"),
                   "curtain_id": on.get(("placement", x["placement_id"]))}
@@ -99,8 +108,9 @@ class CurtainMixin:
                               "detail": e.code}])
             return
         probe = (frame.center[0] + frame.n[0] * 0.1, frame.center[1] + frame.n[1] * 0.1)  # 벽 면 바로 앞 천장
+        env = self._light_env(p, room)  # 가구·보·조명 상자와 문 열림 공간(스캔 문, 가전 문 앞)
         res = solve(_spec(C["model"]), frame, {"mount": C["mount"]}, self._curtain_ceiling(p, room, probe),
-                    self._light_env(p, room)["boxes"])
+                    env["boxes"] + env.get("door_sweeps", []))
         C.update(res)
 
     def _sync_curtains(self, p):

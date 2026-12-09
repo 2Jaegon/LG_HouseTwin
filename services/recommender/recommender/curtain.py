@@ -13,7 +13,7 @@ from typing import Iterable
 from core.models import Room
 
 from .collide import penetration
-from .pose import _inward, _thick
+from .pose import MOUNT_SKUS, SWAP_GAP_M, _inward, _thick
 from .wallspan import wall_chains
 
 CORNER_M = 0.35      # 벽 끝점이 이만큼 안이면 이어진 옆 벽으로 본다 (service_runs와 같은 값)
@@ -50,8 +50,8 @@ def _dot(a, b) -> float:
 
 
 def _free(room: Room, wall_id: str, mid: tuple[float, float], width: float, u: tuple[float, float],
-          hidden_walls: set, hidden_openings: set, skip: str | None) -> tuple[float, float]:
-    """창 양옆 여유 (−u, +u): 같은 줄로 이어진 벽 끝(옆 벽 두께만큼 뺌) 또는 그 사이 다른 개구부 가장자리까지."""
+          hidden_walls: set, hidden_openings: set, skip: str | None, placements: Iterable[dict] = ()) -> tuple[float, float]:
+    """창 양옆 여유 (−u, +u): 같은 줄로 이어진 벽 끝(옆 벽 두께만큼 뺌) 또는 그 사이 다른 개구부(직접 단 문·창 포함) 가장자리까지."""
     walls = [w.model_dump() for w in room.walls if w.wall_id not in hidden_walls]
     span = next((s for s in wall_chains(walls) if wall_id in s["wall_ids"]), None)
     if span is None:
@@ -75,6 +75,7 @@ def _free(room: Room, wall_id: str, mid: tuple[float, float], width: float, u: t
     lo, hi = inset(a, 1), L - inset(b, -1)
     s_mid = (mid[0] - a[0]) * ax[0] + (mid[1] - a[1]) * ax[1]
     s_lo, s_hi = s_mid - width / 2, s_mid + width / 2
+    spans = []
     for o in room.openings:
         if o.opening_id == skip or o.opening_id in hidden_openings or o.wall_id not in span["wall_ids"]:
             continue
@@ -83,7 +84,19 @@ def _free(room: Room, wall_id: str, mid: tuple[float, float], width: float, u: t
         d = ((w.end[0] - w.start[0]) / wl, (w.end[1] - w.start[1]) / wl)
         ends = [(w.start[0] + d[0] * t - a[0]) * ax[0] + (w.start[1] + d[1] * t - a[1]) * ax[1]
                 for t in (o.offset_m, o.offset_m + o.width_m)]
-        e0, e1 = min(ends), max(ends)
+        spans.append((min(ends), max(ends)))
+    for x in placements:  # 직접 단 문·창: 이 벽 줄 위(SWAP_GAP_M 안)에 나란히 놓인 것만
+        if x.get("placement_id") == skip or x.get("sku") not in MOUNT_SKUS or not x.get("size_m") or not x.get("center_xz"):
+            continue
+        ang = float(x.get("yaw_rad") or 0.0) - math.pi / 2
+        if abs(math.cos(ang) * ax[0] + math.sin(ang) * ax[1]) < 0.9:
+            continue
+        rx, rz = x["center_xz"][0] - a[0], x["center_xz"][1] - a[1]
+        if abs(-rx * ax[1] + rz * ax[0]) > SWAP_GAP_M:
+            continue
+        sc, hw = rx * ax[0] + rz * ax[1], float(x["size_m"][0]) / 2
+        spans.append((sc - hw, sc + hw))
+    for e0, e1 in spans:
         if e1 <= s_lo + 1e-6:
             lo = max(lo, e1)
         elif e0 >= s_hi - 1e-6:
@@ -102,7 +115,7 @@ def _scan_wall(room: Room, wall_id: str | None, hidden_walls: set):
 
 
 def frame_from_opening(room: Room, opening_id: str, hidden_walls: Iterable[str] = (),
-                       hidden_openings: Iterable[str] = ()) -> WindowFrame:
+                       hidden_openings: Iterable[str] = (), placements: Iterable[dict] = ()) -> WindowFrame:
     hidden_walls, hidden_openings = set(hidden_walls), set(hidden_openings)
     op = next((o for o in room.openings if o.opening_id == opening_id), None)
     if op is None or op.opening_id in hidden_openings:
@@ -117,7 +130,7 @@ def frame_from_opening(room: Room, opening_id: str, hidden_walls: Iterable[str] 
     t = op.offset_m + op.width_m / 2
     mid = (wall.start[0] + d[0] * t, wall.start[1] + d[1] * t)
     u = (n[1], -n[0])
-    left, right = _free(room, wall.wall_id, mid, op.width_m, u, hidden_walls, hidden_openings, op.opening_id)
+    left, right = _free(room, wall.wall_id, mid, op.width_m, u, hidden_walls, hidden_openings, op.opening_id, placements)
     h = _thick(wall) / 2
     return WindowFrame("opening", op.opening_id, wall.wall_id, (mid[0] + n[0] * h, mid[1] + n[1] * h), n, u,
                        op.width_m, op.sill_m, op.height_m, left, right)
@@ -140,7 +153,8 @@ def _wall_under(room: Room, center: tuple[float, float], front: tuple[float, flo
     return best[1] if best else None
 
 
-def frame_from_placement(room: Room, placement: dict, hidden_walls: Iterable[str] = ()) -> WindowFrame:
+def frame_from_placement(room: Room, placement: dict, hidden_walls: Iterable[str] = (),
+                         placements: Iterable[dict] = ()) -> WindowFrame:
     hidden_walls = set(hidden_walls)
     if placement.get("sku") != "decor:window":
         raise CurtainTargetError(*NOT_WINDOW)
@@ -160,7 +174,7 @@ def frame_from_placement(room: Room, placement: dict, hidden_walls: Iterable[str
         t = (c[0] - wall.start[0]) * d[0] + (c[1] - wall.start[1]) * d[1]
         mid = (wall.start[0] + d[0] * t, wall.start[1] + d[1] * t)
         u = (n[1], -n[0])
-        left, right = _free(room, wall.wall_id, mid, w_m, u, hidden_walls, set(), None)
+        left, right = _free(room, wall.wall_id, mid, w_m, u, hidden_walls, set(), placement.get("placement_id"), placements)
         h = _thick(wall) / 2
         center = (mid[0] + n[0] * h, mid[1] + n[1] * h)
     else:  # 가벽·벽 없이 둔 창: 창 앞(yaw) 방향이 실내, 옆 여유는 모른다 (yaw = 정면 방향, pose.py와 뷰어 규칙)
@@ -292,6 +306,12 @@ def solve(spec: dict, frame: WindowFrame, setup: dict, ceiling: dict, obstacles:
 
     want = _wanted_extend(spec, width_mm)
     ext = {"L": min(want, math.floor(frame.free_left_m * 1000)), "R": min(want, math.floor(frame.free_right_m * 1000))}
+    over = width_mm + ext["L"] + ext["R"] - rail_s["len_max_mm"]
+    if over > 0 and width_mm <= rail_s["len_max_mm"]:  # 넓은 창: 확장을 줄여 최대 레일에 맞추고, 모자란 만큼은 완전 개방 어려움으로 알린다
+        cut = min(ext["L"], ext["R"], math.ceil(over / 2))
+        ext = {s: ext[s] - cut for s in "LR"}
+        big = "L" if ext["L"] >= ext["R"] else "R"
+        ext[big] -= max(0, math.ceil(over - 2 * cut))
     length = width_mm + ext["L"] + ext["R"]
     if length < rail_s["len_min_mm"]:
         issues.insert(0, _issue("too_narrow", "창이 좁아 커튼을 달 수 없어요", "no"))
