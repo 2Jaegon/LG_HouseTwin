@@ -426,6 +426,25 @@ class RequestIn(BaseModel):
     note: Optional[str] = Field(default=None, max_length=500)
 
 
+class VisitIn(BaseModel):
+    """방문 스캔 신청. 필수: 이름·연락처·주소·희망 날짜·개인정보 동의. 선택: 시간대·스캔 범위·메모."""
+    name: str = Field(min_length=1, max_length=50)
+    contact: str = Field(min_length=1, max_length=50)
+    address: str = Field(min_length=1, max_length=200)
+    preferred_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    preferred_slot: Optional[Literal["am", "pm"]] = None
+    scope: Optional[str] = Field(default=None, max_length=40)
+    note: Optional[str] = Field(default=None, max_length=500)
+    agree: Literal[True]
+
+
+class VisitPatchIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    technician_id: Optional[str] = Field(default=None, max_length=64)
+    visit_at: Optional[str] = Field(default=None, max_length=16)
+    status: Optional[Literal["canceled"]] = None
+
+
 class MeasureIn(BaseModel):
     length_m: Optional[float] = None
     height_m: Optional[float] = None
@@ -552,15 +571,32 @@ def health(s: Service = S):
 
 
 @app.post("/api/requests", status_code=201)
-def create_request(body: RequestIn, u: Optional[dict] = ME_OPT, s: Service = S):
-    return s.create_request(body.name, body.contact, body.address, body.preferred_at,
-                            scope=body.scope, note=body.note, user=u)
+def create_request(body: VisitIn, u: Optional[dict] = ME_OPT, s: Service = S):
+    return s.create_request(body.name, body.contact, body.address, body.preferred_date, body.preferred_slot,
+                            scope=body.scope, note=body.note, agree=body.agree, user=u)
 
 
 @app.get("/api/requests")
-def list_requests(_: dict = TECH, s: Service = S):
-    """고객 이름·연락처·주소가 있어서 승인된 기사와 관리자만 본다."""
-    return s.list_requests()
+def list_requests(u: dict = TECH, s: Service = S):
+    """고객 이름·연락처·주소가 있어서 승인된 기사와 관리자만 본다. 기사는 내 배정과 안 맡은 신청만."""
+    return s.list_requests(u)
+
+
+@app.get("/api/requests/{rid}")
+def get_visit_request(rid: str, k: Optional[str] = None, u: Optional[dict] = ME_OPT, s: Service = S):
+    """신청한 사람만: 신청 때 받은 토큰(k)이나 신청한 계정 로그인."""
+    return s.customer_request(rid, key=k, user=u)
+
+
+@app.post("/api/requests/{rid}/cancel")
+def cancel_visit_request(rid: str, k: Optional[str] = None, u: Optional[dict] = ME_OPT, s: Service = S):
+    return s.cancel_request(rid, key=k, user=u)
+
+
+@app.patch("/api/requests/{rid}")
+def update_visit_request(rid: str, body: VisitPatchIn, u: dict = TECH, s: Service = S):
+    """배정·방문 시간·취소. 관리자는 아무 기사나, 기사는 안 맡은 신청 맡기와 내 배정 시간 확정."""
+    return s.update_request(rid, u, body.model_dump(exclude_unset=True))
 
 
 @app.post("/api/projects", status_code=201)

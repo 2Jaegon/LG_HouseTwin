@@ -62,6 +62,7 @@ from .service_laundry import LaundryMixin
 from .service_photoreal import PhotorealMixin
 from .service_runs import RunMixin
 from .service_walls import WallMixin
+from .service_visits import VisitMixin
 from .store import Store
 
 KST = timezone(timedelta(hours=9))
@@ -179,7 +180,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 
 class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
-              AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin):
+              AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -204,24 +205,7 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
             raise Invalid("올바르지 않은 프로젝트 ID")
         return target
 
-    # ---- F1 방문 스캔 상담 요청 ----
-    def create_request(self, name: str, contact: str, address: str, preferred_at: str | None,
-                       scope: str | None = None, note: str | None = None, user: dict | None = None) -> dict:
-        rid = self.db.next_id("r")
-        req = {
-            "request_id": rid,
-            "customer": {"name": name.strip(), "contact": contact.strip()},
-            "address": address.strip(),
-            "preferred_at": preferred_at,
-            "scope": (scope or "").strip() or None,
-            "note": (note or "").strip() or None,
-            "user_id": user["user_id"] if user else None,
-            "customer_user_id": user["user_id"] if user and user.get("role") == "customer" else None,
-            "status": "requested",
-            "created_at": now(),
-        }
-        return self.db.put("request", rid, req)
-
+    # ---- F1 방문 스캔 신청·배정은 service_visits.VisitMixin ----
     def create_install_request(self, pid: str, name: str, contact: str, address: str, preferred_at: str | None) -> dict:
         """놓아 본 제품 그대로 방문 설치 상담을 신청한다. 기사가 미리 볼 수 있게 제품과 설치 전 확인 결과를 같이 남긴다."""
         p, check = self.get_project(pid), self.install_check(pid)
@@ -253,9 +237,6 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
             room_to_glb(self._load_room(pid), out, {"materials": {}, "finish": None, "placements": []})
         return out
 
-    def list_requests(self) -> list[dict]:
-        return self.db.list("request")
-
     def my_requests(self, user: dict) -> list[dict]:
         """로그인한 사용자가 신청한 방문 스캔 요청 목록. 스캔이 끝났으면 3D 집 링크 토큰을 같이 돌려준다."""
         uid = user["user_id"]
@@ -263,7 +244,7 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         for r in self.db.list("request"):
             if r.get("user_id") != uid:
                 continue
-            item = dict(r)
+            item = self._visit_view(r)
             pid = item.get("project_id")
             if pid:
                 p = self.db.get("project", pid)
@@ -278,15 +259,17 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
             raise NotFound(rid)
         return r
 
-    def _set_request_status(self, rid: str | None, status: str, project_id: str | None = None) -> None:
+    def _set_request_status(self, rid: str | None, status: str, project_id: str | None = None,
+                            technician_id: str | None = None) -> None:
         if not rid:
             return
         r = self.db.get("request", rid)
         if r:
-            r["status"] = status
             if project_id:
                 r["project_id"] = project_id
-            self.db.put("request", rid, r)
+            if technician_id and not r.get("technician_id"):
+                r["technician_id"] = technician_id  # 안 맡은 신청은 스캔을 올린 기사가 맡는다
+            self._move(r, status)
 
     # ---- F2·F4 스캔 등록 ----
     def create_project_from_usdz(self, data: bytes, filename: str = "room.usdz", request_id: str | None = None,
@@ -295,6 +278,7 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         from worker.runner import process_scan  # 지연 import: pxr 로딩 비용
 
         req = self.get_request(request_id) if request_id else None
+        self.check_scan_request(req, user)
         if scanned_by not in ("technician", "customer"):
             raise Invalid("scanned_by는 technician 또는 customer")
         name = (name or "").strip()
@@ -324,7 +308,8 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         scan = {"source": "ugscan_roomplan_usdz", "usdz": str(usdz.relative_to(self.root)),
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": scanned_by}
         self.db.put("project", pid, self._new_project(pid, name, scan, user, request_id, req=req))
-        self._set_request_status(request_id, "scanned", project_id=pid)
+        tech = user["user_id"] if user and user.get("role") == "technician" and is_approved_tech(user) else None
+        self._set_request_status(request_id, "scanned", project_id=pid, technician_id=tech)
         stage("scene")
         self._rebuild(pid)
         return self.get_project(pid)
