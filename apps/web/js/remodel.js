@@ -4,6 +4,7 @@ import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, CLEARANCE_OPEN, cle
   rememberHome, forgetHome, uiState, saveUiState, saveHomeThumb, currentUser } from "./core.js";
 import { wants } from "./prefs.js";
 import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
+import { startEditorViewer, planFallbackHtml } from "./viewerstart.js";
 import { setCabinetKinds } from "./cabinet3d.js";
 import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
@@ -377,11 +378,12 @@ export async function customer(pid) {
   const onFull = () => { fullBtn.classList.toggle("on", !!document.fullscreenElement); viewer?.reframe(true); };
   document.addEventListener("fullscreenchange", onFull);
   cleanup.push(() => document.removeEventListener("fullscreenchange", onFull));
-  const setView = (v, keepCamera = false) => {
+  const setView = (v, keepCamera = false, remember = true) => {
+    if (viewer.planOnly) { v = "plan"; remember = false; }
     if (v === "plan" && walking) setWalking(false); // 평면만 볼 때는 둘러보기를 끝낸다
     studio.dataset.view = v;
     placePanes(v);
-    saveUiState(pid, { view: v });
+    if (remember) saveUiState(pid, { view: v });
     studio.querySelectorAll(".toolbar [data-view]").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
     viewer?.reframe(keepCamera);
   };
@@ -556,7 +558,7 @@ export async function customer(pid) {
     const x = project.scene_state.placements.find((q) => q.placement_id === hit.id);
     return x?.in_cab ? { ...hit, id: x.in_cab } : hit;
   };
-  const viewer = makeViewer(document.getElementById("viewer"), {
+  const viewer = startEditorViewer(makeViewer, document.getElementById("viewer"), {
     onWalkStop: () => setTouring(false), // 직접 걷거나 화면을 누르면 이어 보기를 멈춘다
     canDrag: (id) => !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && id === selPl && !isLocked(id) && !hungId(id),
     // 고른 물건만 누른 채 끌면 잡힌다 (IKEA·Planner 5D처럼 먼저 눌러 고르고 옮긴다). 안 고른 물건 위에서 끌면 화면이 돈다
@@ -706,11 +708,24 @@ export async function customer(pid) {
     },
     onStretchEnd: (base, r, axis = "w") => stretchSave(base, r, axis),
     onRingEnd: (it) => { drag3d = null; markTurned(it); savePose(it); },
-  });
-  const saveCamera = () => { try { saveUiState(pid, { cam: viewer.camera() }); } catch { /* 이미 닫힌 화면 */ } };
+  }, { viewTurn: () => project && room ? viewTurnDeg(project, room) : 0 });
+  if (viewer.planOnly) {
+    studio.dataset.renderer = "plan";
+    canvasEl.insertAdjacentHTML("afterbegin", planFallbackHtml());
+    studio.querySelector("[data-viewer-retry]").onclick = () => location.reload();
+    studio.querySelector("[data-viewer-copy]").onclick = async () => {
+      try { await navigator.clipboard.writeText(location.href); toast("집 주소를 복사했어요. Edge나 Chrome에서 열어 주세요."); }
+      catch { toast("주소창의 전체 주소를 복사해 주세요.", true); }
+    };
+    studio.querySelectorAll('#walk,#beforeBtn,#realBtn,[data-view="3d"],[data-swap="3d"],[data-mode="photo"]').forEach(button => {
+      button.disabled = true; button.title = "3D를 지원하는 브라우저에서 사용할 수 있어요";
+    });
+    setView("plan", false, false);
+  }
+  const saveCamera = () => { if (viewer.planOnly) return; try { saveUiState(pid, { cam: viewer.camera() }); } catch { /* 이미 닫힌 화면 */ } };
   // 첫 화면 ‘최근에 만든 집’ 카드에 쓸 미리보기. 3D가 다 뜬 뒤와 화면을 떠날 때 찍는다
   let thumbT = 0;
-  const saveThumb = () => { try { if (project && room && !viewer.walking()) saveHomeThumb(pid, viewer.thumb()); } catch { /* 미리보기는 없어도 된다 */ } };
+  const saveThumb = () => { if (viewer.planOnly) return; try { if (project && room && !viewer.walking()) saveHomeThumb(pid, viewer.thumb()); } catch { /* 미리보기는 없어도 된다 */ } };
   const thumbSoon = () => { clearTimeout(thumbT); thumbT = setTimeout(saveThumb, 4000); };
   cleanup.push(() => clearTimeout(thumbT), saveThumb, saveCamera, () => viewer.dispose()); // 화면을 떠나기 전에 미리보기와 카메라부터 적어 둔다
   window.addEventListener("pagehide", saveCamera);
@@ -2999,7 +3014,7 @@ export async function customer(pid) {
     const q = project?.scene_state.placements.find((z) => z.placement_id === id);
     return { category: q && prodOf(q.sku)?.category, report: (q?.in_cab && doorReports.get(q.in_cab)) || null, generic: !!(q && f2Of(q.sku)) };
   };
-  const doorRowHtml = (id) => (id ? doorPanelHtml({ ...doorCtx(id), doors: viewer.doorsOf(id) }) : "");
+  const doorRowHtml = (id) => (!viewer.planOnly && id ? doorPanelHtml({ ...doorCtx(id), doors: viewer.doorsOf(id) }) : "");
   const wireDoorRow = (box, id) => wireDoorPanel(box, id, viewer, { ...doorCtx(id), after: renderAct });
   // 3D 위 메뉴의 '문 열기': 메뉴 자리에 문·서랍별 단추를 띄운다 (색 바꾸기와 같은 방식). 완료를 누르면 메뉴로 돌아간다
   const doorBar = (x) => {

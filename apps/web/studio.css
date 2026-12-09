@@ -2157,3 +2157,11 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
   .lib .vsw { position: relative; }
   .lib .vsw::after { content: ""; position: absolute; inset: -7px; }
 }
+
+/* 그래픽 초기화 실패 시 기존 평면 편집기를 화면 전체에 유지한다. */
+.studio[data-renderer="plan"] .minimap { display:none !important; }
+.studio[data-renderer="plan"] .canvas > .plan-pane { inset:88px 0 0; }
+.viewer-fallback { position:absolute;z-index:12;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;line-height:1.5;font-size:13px; }
+.viewer-fallback b { display:block; }
+.viewer-fallback > div { display:flex;gap:6px;flex-shrink:0; }
+@media(max-width:700px) { .viewer-fallback { flex-wrap:wrap;gap:6px; } .studio[data-renderer="plan"] .canvas > .plan-pane { top:126px; } }
