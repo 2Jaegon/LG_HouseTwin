@@ -51,7 +51,7 @@ import { bodiesFrom, body as colBody, moveThrough, wallLines, sweep, floorsFrom,
 import { slotPose, DOOR_BACK_M } from "./slot.js";
 import { stretchTo, handlesFor } from "./stretch.js";
 import { hangAtRay, hangNear, defaultBase, clampBase } from "./wallmount.js";
-import { partsOf, partOfMaterial, partColours, lookOfObject, ceilingOf, runOf } from "./furncolors.js";
+import { partsOf, partOfMaterial, partColours, lookOfObject, objectLooks, ceilingOf, runOf } from "./furncolors.js";
 import { ensureF2, f2Of, categoriesOf, variantsOf, dimsText, SIZE_LABEL } from "./furniture2.js";
 import { straighten, snapStart } from "./wallsnap.js";
 import { comboPopHtml, comboCardsHtml, bindComboCards, mountComboPop } from "./combos.js";
@@ -2840,7 +2840,7 @@ export async function customer(pid) {
   // 색 고르기: 3D 메뉴가 색 점 줄로 바뀐다. 누르면 바로 입혀진다 (놓은 가구도, 스캔한 가구도)
   let colouring = null;
   let dooring = null; // 문 열어 보기 막대를 띄운 배치 id (3D 위 메뉴의 '문 열기')
-  const paintOf = (x, o) => (x ? x.sku.slice(x.sku.indexOf(":") + 1) : o ? lookOfObject(o, ceilingOf(room)) : null);
+  const paintOf = (x, o) => (x ? x.sku.slice(x.sku.indexOf(":") + 1) : o ? lookOfObject(o, ceilingOf(room), ROOMS.bath_sinks || []) : null);
   // 설치한 LG 가전의 색: 그 모델에 실제로 있는 색만 (같은 사양에서 색만 다른 모델로 바꾼다)
   const lgColours = (x) => {
     const f = x && !isDecor(x.sku) && familyOf(x.sku);
@@ -4472,9 +4472,9 @@ export async function customer(pid) {
     renderMeasured();
     renderPlanDiff(document.getElementById("diffBar"), { pid, project, room, viewer, put, refresh: () => refresh(true), toast });
     // glb(벽·가구·색)는 바뀌었을 때만 다시 받는다. 놓은 제품은 화면에서 직접 그린다.
-    const sceneKey = JSON.stringify([project.scene_state.materials, project.scene_state.finish, project.scene_state.finish_ids, project.scene_state.room_finishes, ROOMS.sides, FIN.length, project.scene_state.hidden_objects, project.scene_state.hidden_walls, project.scene_state.hidden_openings, project.scene_state.object_colors, project.scene_state.object_part_colors, project.scene_state.object_poses, room.walls.map((w) => [w.measured, w.start, w.end]), room.openings]); // 도면으로 벽선·문·창만 바뀌어도 3D를 다시 그린다
+    const sceneKey = JSON.stringify([project.scene_state.materials, project.scene_state.finish, project.scene_state.finish_ids, project.scene_state.room_finishes, ROOMS.sides, FIN.length, project.scene_state.hidden_objects, project.scene_state.hidden_walls, project.scene_state.hidden_openings, project.scene_state.object_colors, project.scene_state.object_part_colors, project.scene_state.object_poses, ROOMS.bath_sinks, room.walls.map((w) => [w.measured, w.start, w.end]), room.openings]); // 도면으로 벽선·문·창만 바뀌어도 3D를 다시 그린다
     thumbSoon();
-    if (sceneKey !== lastSceneKey) { lastSceneKey = sceneKey; viewer.setObjects(room.objects, project.scene_state.object_colors, project.scene_state.object_part_colors); viewer.setFinishes(finishSet()); viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`)); }
+    if (sceneKey !== lastSceneKey) { lastSceneKey = sceneKey; viewer.setObjects(room.objects, project.scene_state.object_colors, project.scene_state.object_part_colors, objectLooks(room.objects, ROOMS.bath_sinks)); viewer.setFinishes(finishSet()); viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`)); }
     document.getElementById("hud").textContent = `빈 곳 끌기 회전 · 휠 확대 · 휠 누르고 끌기 이동 · 누르면 고르기 · WASD 카메라 · ${project.scene.engine === "blender" ? "Blender 장면" : "스캔 치수 장면"}`;
   };
   setHint();
