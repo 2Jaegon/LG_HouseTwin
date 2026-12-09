@@ -1,4 +1,4 @@
-// 도면 벽 확인 화면: 3D를 만들기 전에 잘못 읽힌 벽은 눌러 지우고, 빠진 벽은 두 점을 찍어 그린다.
+// 도면 벽 확인 화면: 3D를 만들기 전에 잘못 읽힌 벽·문·창은 '제거하기'로 눌러 빼고, 빠진 벽은 두 점을 찍어 그린다.
 // 밑에 올린 도면을 깔아 견줘 본다. 계산(고르기·스냅·되돌리기)은 walledit.js, 저장은 PUT /api/projects/{pid}/walls.
 import { api, apiUrl, esc, toast } from "./core.js";
 import { snapPoint, createEdit, viewBox, zoomBox, hitWall, hitOpening, openingEnds } from "./walledit.js";
@@ -7,11 +7,11 @@ const TAP_PX = 8;    // 이보다 많이 움직이면 누르기가 아니라 끌
 const REACH_PX = 16; // 손가락·마우스가 벽에 닿았다고 보는 거리 (화면 px)
 const LOW_M = 1.8;   // 이보다 낮으면 난간·턱
 const HINT = {
-  erase: "지울 벽을 누르세요. 지운 벽을 다시 누르면 살아나요.",
+  erase: "뺄 벽이나 문·창을 누르세요. 뺀 것을 다시 누르면 살아나요.",
   draw: "벽이 시작하는 곳과 끝나는 곳을 차례로 누르세요. 벽 끝과 직각에 맞춰 붙어요.",
   second: "끝나는 곳을 누르세요. 그만두려면 Esc를 누르거나 시작점을 다시 누르세요.",
-  door: "문을 넣을 벽 자리를 누르세요 (폭 900 mm). 문을 다시 누르면 빠져요. 크기는 3D에서 바꿀 수 있어요.",
-  window: "창을 넣을 벽 자리를 누르세요 (폭 1,200 mm). 창을 다시 누르면 빠져요. 크기는 3D에서 바꿀 수 있어요.",
+  door: "문을 넣을 벽 자리를 누르세요 (폭 900 mm). 창 자리에 넣으면 창이 문으로 바뀌고, 문을 다시 누르면 빠져요. 크기는 3D에서 바꿀 수 있어요.",
+  window: "창을 넣을 벽 자리를 누르세요 (폭 1,200 mm). 문 자리에 넣으면 문이 창으로 바뀌고, 창을 다시 누르면 빠져요. 크기는 3D에서 바꿀 수 있어요.",
 };
 const PUT = { door: "문", window: "창" };
 // 도구 라인 아이콘 (24 칸, 선 1.6). 벽 그리기는 두 점 잇기, 문·창은 평면도 기호 그대로
@@ -60,7 +60,7 @@ function mount(pid, token, data, resolve, again) {
     </header>
     <div class="wc-bar" role="toolbar" aria-label="벽 고치기">
       <div class="seg" role="group" aria-label="하는 일">
-        <button type="button" data-mode="erase">${IC.erase}<span>지우기</span></button><button type="button" data-mode="draw">${IC.draw}<span>벽 그리기</span></button><button type="button" data-mode="door">${IC.door}<span>문 넣기</span></button><button type="button" data-mode="window">${IC.window}<span>창 넣기</span></button>
+        <button type="button" data-mode="erase">${IC.erase}<span>제거하기</span></button><button type="button" data-mode="draw">${IC.draw}<span>벽 그리기</span></button><button type="button" data-mode="door">${IC.door}<span>문 넣기</span></button><button type="button" data-mode="window">${IC.window}<span>창 넣기</span></button>
       </div>
       <button type="button" class="ghost" id="wcUndo" title="되돌리기 (Ctrl+Z)">${IC.undo}<span>되돌리기</span></button>
       <span class="wc-count" id="wcCount" aria-live="polite"></span>
@@ -149,18 +149,21 @@ function mount(pid, token, data, resolve, again) {
   const tap = (e) => {
     if (saving) return;
     const p = toPlan(e), tol = REACH_PX / scale();
-    if (mode === "erase") {
+    const ops = () => hitOpening(p, [...edit.openings(), ...read.filter((x) => x.id)], edit.standing(), tol);
+    if (mode === "erase") { // 문·창을 누르면 그 문·창만, 아니면 벽을 뺀다
+      const o = ops();
+      if (o) { edit.toggleOpening(o.id); render(); return; }
       const w = hitWall(p, [...edit.added(), ...data.walls], tol);
       if (w) toggle(w.id);
       return;
     }
     if (PUT[mode]) {
       const standing = edit.standing();
-      const o = hitOpening(p, [...edit.openings(), ...read.filter((x) => x.id)], standing, tol);
-      if (o) { edit.toggleOpening(o.id); render(); return; }
+      const o = ops();
+      if (o && o.type === mode) { edit.toggleOpening(o.id); render(); return; } // 같은 것을 다시 누르면 빠진다. 다른 것이면 새로 넣는 것으로 바꾼다
       const w = hitWall(p, standing, tol);
       if (!w) return;
-      if (!edit.putOpening(w, mode, p)) toast(`이 벽은 짧아서 ${PUT[mode]}이 들어가지 않아요`, true);
+      if (!edit.putOpening(w, mode, p, read)) toast(`이 벽은 짧아서 ${PUT[mode]}이 들어가지 않아요`, true);
       render();
       return;
     }

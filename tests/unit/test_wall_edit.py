@@ -199,3 +199,29 @@ def test_removing_an_inner_wall_leaves_the_floor_to_the_walls():
     room = house(wall("w5", (2, 0), (2, 3), t=0.1))
     after, _ = edit_walls(room, {"w5"}, [])
     assert not after.floor and not after.floors
+
+
+def window(oid, wid, offset=1.0, width=1.2):
+    return Opening(opening_id=oid, type="window", wall_id=wid, offset_m=offset, width_m=width, height_m=1.2, sill_m=0.9)
+
+
+def test_new_door_takes_the_place_of_a_window_it_was_put_on():
+    """이미 창이 있던 자리에 문을 넣으면 새 문이 그 자리를 차지한다 (지예, 2026-12-09). 예전에는 둘이 겹쳐 남았다."""
+    room = house(openings=[window("win1", "w1", 1.0), door("d9", "w3", 0.5)])
+    after, [oid] = edit_openings(room, put=[("w1", "door", 1.1, 0.9)])
+    assert {o.opening_id for o in after.openings} == {oid, "d9"}
+    d = next(o for o in after.openings if o.opening_id == oid)
+    assert (d.type, d.offset_m) == ("door", 1.1)  # 누른 자리 그대로
+
+
+def test_new_door_replaces_the_door_already_there():
+    """같은 자리 문에 문을 넣어도 예전에는 같은 문을 두 번 읽은 것으로 보고 새 문을 버려 '자리가 없다'가 났다."""
+    room = house(openings=[Opening(opening_id="d1", type="door", wall_id="w1", offset_m=1.0, width_m=1.0, height_m=2.1)])
+    after, [oid] = edit_openings(room, put=[("w1", "door", 1.05, 0.9)])
+    assert [o.opening_id for o in after.openings] == [oid]
+
+
+def test_new_window_replaces_a_door_and_neighbours_stay():
+    room = house(openings=[door("d1", "w1", 1.0), window("win2", "w1", 2.6, 1.0)])
+    after, [oid] = edit_openings(room, put=[("w1", "window", 0.9, 1.2)])
+    assert {o.opening_id for o in after.openings} == {oid, "win2"}  # 겹친 문만 바뀌고 옆 창은 그대로

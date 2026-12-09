@@ -252,17 +252,24 @@ const SHADOW_ONLY = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite:
 
 /** 벽 하나(단위 상자 × scale)에서 창·문 구멍을 뺀 조각들 [u0, u1, v0, v1] (벽 가운데 기준, m) */
 export function wallPieces(L, H, holes) {
-  const out = [], hs = [...holes].sort((a, b) => a[0] - b[0]);
-  let cur = -L / 2;
-  for (const [ua, ub, va, vb] of hs) {
-    const a = Math.max(cur, Math.max(-L / 2, ua)), b = Math.min(L / 2, ub);
-    if (b <= a) continue;
-    if (a > cur + 1e-3) out.push([cur, a, -H / 2, H / 2]);
-    if (va > -H / 2 + 1e-3) out.push([a, b, -H / 2, Math.min(va, H / 2)]);
-    if (vb < H / 2 - 1e-3) out.push([a, b, Math.max(vb, -H / 2), H / 2]);
-    cur = b;
+  // 구멍 가장자리마다 벽을 세로로 자르고, 칸마다 그 칸에 걸친 구멍들의 높이를 합친 나머지만 벽으로 둔다.
+  // 구멍이 겹쳐도(창 자리에 단 문) 한 구멍의 창턱 밑 벽이 다른 구멍을 메우지 않는다
+  const hs = holes.map(([a, b, c, d]) => [Math.max(-L / 2, a), Math.min(L / 2, b), Math.max(-H / 2, c), Math.min(H / 2, d)])
+    .filter(([a, b, c, d]) => b - a > 1e-6 && d - c > 1e-6);
+  const xs = [...new Set([-L / 2, L / 2, ...hs.flatMap(([a, b]) => [a, b])])].sort((a, b) => a - b), out = [];
+  for (let i = 0; i + 1 < xs.length; i++) {
+    const a = xs[i], b = xs[i + 1];
+    if (b - a < 1e-6) continue;
+    const spans = hs.filter((h) => h[0] < b - 1e-6 && h[1] > a + 1e-6).map((h) => [h[2], h[3]]).sort((p, q) => p[0] - q[0]);
+    let v = -H / 2;
+    const solid = [];
+    for (const [c, d] of spans) { if (c > v + 1e-3) solid.push([v, c]); v = Math.max(v, d); }
+    if (v < H / 2 - 1e-3) solid.push([v, H / 2]);
+    for (const [c, d] of solid) { // 바로 왼쪽 조각과 높이가 같으면 이어 붙인다 (조각 수를 예전처럼 적게)
+      const last = out.find((p) => Math.abs(p[1] - a) < 1e-9 && Math.abs(p[2] - c) < 1e-9 && Math.abs(p[3] - d) < 1e-9);
+      if (last) last[1] = b; else out.push([a, b, c, d]);
+    }
   }
-  if (cur < L / 2 - 1e-3) out.push([cur, L / 2, -H / 2, H / 2]);
   return out;
 }
 
@@ -320,6 +327,7 @@ function holesOn(w, spots, inv, p) {
   return holes;
 }
 const ONE = new THREE.Vector3(1, 1, 1);
+const REPLACE_MIN_M = 0.05; // 새 문이 원래 문·창과 이만큼은 겹쳐야 바꾼 것으로 본다 (walk.js replacedOpenings와 같다)
 const spotsOf = (meshes) => meshes.map((o) => ({ x: o.position.x, y: o.position.y, z: o.position.z, w: o.scale.x, h: o.scale.y }));
 
 
@@ -345,7 +353,8 @@ export function glassLook(m) {
 }
 
 /** 창·문이 있는 자리의 벽을 뚫는다. 유리 너머에는 그림을 두지 않는다: 맑은 유리로 바깥이 그대로 보인다.
- *  extra = 새로 단 창·유리문 자리 (바뀔 때마다 다시 부른다) */
+ *  extra = 새로 단 문·창·유리문 자리 (바뀔 때마다 다시 부른다). block = 세운 벽 자리: 뚫지 않고 그 자리 원래 문·창만 없앤다.
+ *  along = 단 것의 벽 방향 [x, z] (주면 나란한 벽의 문·창만 바꾼다) */
 export function cutWalls(model, extra = []) {
   const walls = [], wins = [], doors = [];
   model.traverse((o) => {
@@ -357,9 +366,24 @@ export function cutWalls(model, extra = []) {
   // 예전에 붙이던 창밖 그림(하늘·구름·먼 동네)이 남아 있으면 치운다
   const old = model.getObjectByName("outside");
   if (old) { old.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); model.remove(old); }
+  // 원래 문·창 자리에 새로 단 문·창·세운 벽(block): 새로 놓은 것이 그 자리를 차지한다 (지예, 2026-12-09).
+  // 원래 문·창은 구멍도 모델도 없애고, 새 문·창 구멍만 뚫는다. 떼거나 되돌리면 원래 것이 돌아온다
+  const inv = new THREE.Matrix4(), p = new THREE.Vector3(), ax = new THREE.Vector3();
+  for (const o of [...wins, ...doors]) {
+    inv.compose(o.position, o.quaternion, ONE).invert();
+    ax.set(1, 0, 0).applyQuaternion(o.quaternion);
+    const r = extra.some((s) => {
+      if (s.along && Math.abs(s.along[0] * ax.x + s.along[1] * ax.z) < 0.9) return false; // 그 벽에 나란히 단 것만
+      p.set(s.x, s.y, s.z).applyMatrix4(inv);
+      return Math.abs(p.z) < o.scale.z / 2 + 0.2 && (o.scale.x + s.w) / 2 - Math.abs(p.x) > REPLACE_MIN_M && (o.scale.y + s.h) / 2 - Math.abs(p.y) > REPLACE_MIN_M;
+    });
+    o.userData.replaced = r;
+    for (const m of o.userData.drawn || []) m.visible = !r && !m.userData.gone;
+    if (o.userData.drawn) o.material.visible = !r && !o.userData.fitted; // 모델이 오기 전 상자 (plainOpening)
+  }
+  const kept = (list) => spotsOf(list.filter((o) => !o.userData.replaced)), cuts = extra.filter((s) => !s.block);
   // 문 자리도 벽을 뚫는다 (문짝이 그 자리를 채운다)
-  const spots = [...spotsOf(wins), ...extra.filter((s) => !s.door)], inv = new THREE.Matrix4(), p = new THREE.Vector3();
-  const doorSpots = [...spotsOf(doors), ...extra.filter((s) => s.door)];
+  const spots = [...kept(wins), ...cuts.filter((s) => !s.door)], doorSpots = [...kept(doors), ...cuts.filter((s) => s.door)];
   walls.forEach((w) => {
     const holes = [...holesOn(w, spots, inv, p), ...holesOn(w, doorSpots, inv, p)];
     const key = holes.map((h) => h.map((v) => v.toFixed(3)).join(",")).join("|");
@@ -383,7 +407,7 @@ export function shadowShell(model, extra = []) {
     const k = o.userData?.kind;
     if (!o.isMesh) return;
     if (k === "wall") walls.push(o);
-    else if (k === "window" || k === "door" || k === "opening") ops.push(o);
+    else if ((k === "window" || k === "door" || k === "opening") && !o.userData.replaced) ops.push(o); // 새로 단 것으로 바뀐 문·창은 빼고
     else if (k === "floor") floor = o;
   });
   const inv = new THREE.Matrix4(), p = new THREE.Vector3();
@@ -516,12 +540,16 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
     const plain = plainOpening(o, trim); // 모델이 오기 전, 또는 못 받았을 때. 고정창·통창은 이것 그대로 (유리 한 장 + 틀)
     plain.forEach((m) => model.add(m));
     extra.push(...plain);
+    o.userData.drawn = [...plain]; // 이 문·창을 그린 것들: 새 문으로 바뀌면 cutWalls가 숨긴다
     if (!look) continue;
     furnitureTemplate(look).then((t) => {
       if (!t || !isCurrent() || !o.parent) return;
       const made = fittedOpening(o, t, mid, house, model.userData.doors);
       plain.forEach((m) => { m.visible = false; m.userData.gone = true; });
       o.material.visible = false;
+      o.userData.fitted = true;
+      o.userData.drawn.push(...made);
+      if (o.userData.replaced) made.forEach((m) => { m.visible = false; });
       new Set(made.map((m) => m.userData.root || m)).forEach((m) => model.add(m));
       later(made);
     });
@@ -621,7 +649,7 @@ function fittedOpening(o, t, roomMid, house, doors) {
     if (i === 1) { hold = new THREE.Group(); hold.scale.x = -1; hold.add(pivot); }
     root.add(hold);
     const at = i === 1 ? far : hinge;
-    doors.push({ pivot, hinge: [at.x, at.z], mid: [o.position.x, o.position.z], open: 0, ...(sliding ? { slide: slideReach(o.userData, (i === 0) === !atEnd ? "start" : "end", full * k * SLIDE_OPEN), x0: pivot.position.x } : {}) });
+    doors.push({ pivot, opening: o, hinge: [at.x, at.z], mid: [o.position.x, o.position.z], open: 0, ...(sliding ? { slide: slideReach(o.userData, (i === 0) === !atEnd ? "start" : "end", full * k * SLIDE_OPEN), x0: pivot.position.x } : {}) });
   });
   root.add(...out);
   const all = [...out, ...leaves.flat()];

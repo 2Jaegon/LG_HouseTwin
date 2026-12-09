@@ -104,11 +104,15 @@ def _new_id(taken: set[str]) -> str:
     return f"c{n}"
 
 
+REPLACE_M = 0.05  # 새로 넣은 문·창과 벽 따라 이만큼 넘게 겹친 원래 문·창은 바꾼다 (웹 walk.js replacedOpenings와 같은 값)
+
+
 def edit_openings(room: Room, put: list[tuple] = (), take: set[str] = frozenset()) -> tuple[Room, list[str]]:
     """고객이 벽 확인에서 넣은 문·창을 세우고(put), 잘못 읽힌 문·창을 뺀다(take). (고친 집, 새 문·창 id).
 
-    put: [(벽 id, "door" | "window", 벽 start에서 m, 폭 m)]. 벽 끝을 넘으면 안으로 들이고, 닿는 벽·옆 문을 비켜
-    가까운 빈자리로 조금 옮긴다(tidy). 들어갈 자리가 없으면 NoRoom, 없는 벽이면 KeyError."""
+    put: [(벽 id, "door" | "window", 벽 start에서 m, 폭 m)]. 벽 끝을 넘으면 안으로 들이고, 닿는 벽은 비켜
+    가까운 빈자리로 조금 옮긴다(tidy). 같은 벽에서 REPLACE_M 넘게 겹친 원래 문·창은 새 것으로 바꾼다.
+    들어갈 자리가 없으면 NoRoom, 없는 벽이면 KeyError."""
     walls = {w.wall_id: w for w in room.walls}
     openings = [o for o in room.openings if o.opening_id not in take]
     taken = {o.opening_id for o in room.openings}
@@ -131,6 +135,9 @@ def edit_openings(room: Room, put: list[tuple] = (), take: set[str] = frozenset(
         new.append(Opening(opening_id=oid, type=kind, wall_id=wid, offset_m=round(min(max(float(offset), 0.0), L - width), 3),
                            width_m=round(width, 3), height_m=round(height, 3), sill_m=round(sill, 3),
                            hinge=None, swing=None))  # 여는 쪽은 모른다: 3D·평면도가 집 가운데 쪽으로 연다 (walk.js doorHang)
+    # 이미 문·창이 있던 자리에 넣으면 새로 넣은 것이 그 자리를 차지한다 (지예, 2026-12-09): 벽 따라 겹친 원래 것은 뺀다
+    openings = [o for o in openings if not any(n.wall_id == o.wall_id and min(n.offset_m + n.width_m, o.offset_m + o.width_m)
+                                                   - max(n.offset_m, o.offset_m) > REPLACE_M for n in new)]
     fixed = tidy_openings(room.model_copy(update={"openings": openings + new}))
     left = {o.opening_id for o in fixed.openings}
     if any(o.opening_id not in left for o in new):

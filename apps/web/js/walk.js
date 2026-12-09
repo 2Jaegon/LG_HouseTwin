@@ -57,6 +57,28 @@ function mountedHole(p, walls) {
   return best && [best.id, best.u - w / 2, best.u + w / 2];
 }
 
+const REPLACE_MIN_M = 0.05; // 단 문이 원래 문·창과 벽 따라 이만큼은 겹쳐야 바꾼 것으로 본다 (room3d.js cutWalls와 같다)
+
+const REPLACERS = new Set(["decor:door", "decor:glassdoor", "decor:window", "decor:wall", "decor:partition"]); // 벽 줄에 다는 것·세우는 벽
+
+/** 원래 문·창 자리에 새로 단 문·창·세운 벽이 있으면 새로 놓은 것이 그 자리를 차지한다: 원래 문·창은 바뀐 것이다 (지예, 2026-12-09).
+ *  같은 벽에서 벽 따라·높이로 둘 다 REPLACE_MIN_M 넘게 겹치면 바꾼 것. 원래 것은 구멍도 문짝·유리도 없다 (새 문은 제 구멍을 낸다).
+ *  떼거나 되돌리면 다시 생긴다. 반환: 바뀐 opening_id들 (서버 recommender/pose.py replaced_openings와 같은 규칙) */
+export function replacedOpenings(room, placements = [], hiddenWalls = []) {
+  const noWall = new Set(hiddenWalls || []), walls = (room.walls || []).filter((w) => !noWall.has(w.wall_id)), out = new Set();
+  for (const p of placements || []) {
+    if (!REPLACERS.has(p.sku) || !p.size_m || !p.center_xz) continue;
+    const h = mountedHole(p, walls), base = p.base_m || 0, top = base + p.size_m[1];
+    if (!h) continue;
+    for (const o of room.openings || []) {
+      const lo = o.sill_m || 0, hi = lo + (o.height_m || 0);
+      if (o.wall_id !== h[0] || Math.min(top, hi) - Math.max(base, lo) <= REPLACE_MIN_M) continue;
+      if (Math.min(h[2], o.offset_m + o.width_m) - Math.max(h[1], o.offset_m) > REPLACE_MIN_M) out.add(o.opening_id);
+    }
+  }
+  return out;
+}
+
 export const LEAF_T_M = 0.04; // 문짝 두께
 
 /** 문짝 다는 법 하나 (평면도 plan.js 문 기호와 같은 규칙. 걸어 보기 충돌과 3D room3d.js가 같이 쓴다).
@@ -148,8 +170,9 @@ export function buildWorld(room, placements = [], hidden = [], ss = {}) {
   });
   const allWalls = [...standing, ...built];
   const holes = new Map(allWalls.map((w) => [w.wall_id, []]));
+  const swapped = replacedOpenings(room, placements, ss.hidden_walls); // 새로 단 문·창·벽으로 바뀐 원래 문: 구멍도 문짝도 없다
   for (const o of room.openings || []) {
-    if (!o.wall_id || shut.has(o.opening_id) || !passable(o) || !holes.has(o.wall_id)) continue;
+    if (!o.wall_id || shut.has(o.opening_id) || swapped.has(o.opening_id) || !passable(o) || !holes.has(o.wall_id)) continue;
     holes.get(o.wall_id).push([o.offset_m, o.offset_m + o.width_m]);
   }
   const boxes = [];
@@ -171,7 +194,7 @@ export function buildWorld(room, placements = [], hidden = [], ss = {}) {
   }
   const walls = allWalls.flatMap((w) => cutWall(w.start, w.end, w.thickness_m || 0.1, holes.get(w.wall_id)));
   // 걸어 가면 문이 열린다: 열린 문짝도 얇은 벽처럼 부딪힌다 (문 뒤로는 못 지나간다)
-  for (const d of doorLeaves(room, ss.hidden_openings, ss.hidden_walls)) walls.push({ a: d.hinge, b: d.tip, t: LEAF_T_M, leaf: d.id });
+  for (const d of doorLeaves(room, [...(ss.hidden_openings || []), ...swapped], ss.hidden_walls)) walls.push({ a: d.hinge, b: d.tip, t: LEAF_T_M, leaf: d.id });
   const xs = standing.flatMap((w) => [w.start[0], w.end[0]]), ys = standing.flatMap((w) => [w.start[1], w.end[1]]);
   const bounds = xs.length ? [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] : [-5, -5, 5, 5];
   // 방이 여러 개여도 바깥벽을 한 바퀴 돈 외곽으로 집 밖에 나가지 않게 한다 (평면도·와이파이와 같은 규칙)
