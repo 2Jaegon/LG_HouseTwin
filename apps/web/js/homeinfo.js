@@ -6,6 +6,7 @@ import { planView, svgText } from "./plan.js";
 import { PURPOSE, centroid, closesAt, zoneName } from "./areas.js";
 
 export const PIN_KIND = { power: "콘센트", water: "급수", drain: "배수" };
+export const homePeoplePatch=(people,touched)=>!touched?{}:{people_count:/^[123]인$/.test(people||'')?Number(people[0]):null};
 export const PIN_STATUS = { existing: "기존 위치 확인", estimated: "기존 위치 추정", candidate: "신설·이설 후보" };
 const PIN_SHORT = { existing: "기존", estimated: "추정", candidate: "신설 후보" };
 const SOURCE = { user: "직접 표시", user_confirmed: "직접 확인", measured: "실측", floorplan: "도면", scan: "스캔", estimate: "앱 추정" };
@@ -43,7 +44,7 @@ export function homeAreaPatch(value,touched) {
 export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
   const prof = home.profile;
   const st = {
-    people: prof.people, remodel: prof.remodel,area_m2:prof.area_m2??'',area_touched:false,
+    people: prof.people,people_touched:false, remodel: prof.remodel,area_m2:prof.area_m2??'',area_touched:false,
     owned: home.owned.map((o) => ({ category: o.category, sku: o.sku || null })),
     planned: plannedFor(prof.planned, home.pending, currentUser()?.prefs), // 가입 때 고른 관심 가전은 미리 골라 둔다
     spaces: JSON.parse(JSON.stringify(prof.spaces)),
@@ -97,7 +98,7 @@ export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
       const i = st[key].findIndex((x) => x.category === c);
       st[key] = i >= 0 ? st[key].filter((_, j) => j !== i) : [...st[key], { category: c, sku: null }];
     };
-    box.querySelectorAll("[data-people]").forEach((b) => (b.onclick = () => { st.people = st.people === b.dataset.people ? "unknown" : b.dataset.people; render(); }));
+    box.querySelectorAll("[data-people]").forEach((b) => (b.onclick = () => { st.people = st.people === b.dataset.people ? "unknown" : b.dataset.people;st.people_touched=true; render(); }));
     box.querySelector('[data-home-area]')?.addEventListener('input',e=>{st.area_m2=e.target.value;st.area_touched=true;});
     box.querySelectorAll("[data-remodel]").forEach((b) => (b.onclick = () => { st.remodel = st.remodel === b.dataset.remodel ? "unknown" : b.dataset.remodel; render(); }));
     box.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { toggleCat(STEPS[step], b.dataset.cat); render(); }));
@@ -115,7 +116,7 @@ export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
       if(!area){toast('집 전용면적을 0보다 큰 ㎡ 숫자로 입력하거나 비워 주세요',true);return;}
       if (step < STEPS.length - 1) { step++; render(); return; }
       const spaces = Object.fromEntries(Object.entries(st.spaces).map(([s, r]) => [s, s === "kitchen" ? r : { on: r.on, utility: r.utility }]));
-      const answers = { people: st.people, remodel: st.remodel, owned: st.owned, planned: st.planned, spaces,...area };
+      const answers = { people: st.people, ...homePeoplePatch(st.people,st.people_touched), remodel: st.remodel, owned: st.owned, planned: st.planned, spaces,...area };
       if (save) await save(answers); else await put(`/api/projects/${pid}/home/profile`, answers);
       close();
       if (!save) toast("우리 집 정보를 저장했어요. 기존 가전과 설비 위치는 '영역·설비'에서 표시할 수 있어요");

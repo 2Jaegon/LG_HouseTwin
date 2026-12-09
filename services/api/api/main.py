@@ -1309,7 +1309,8 @@ class PlansIn(BaseModel):
 class RecommendationsIn(BaseModel):
     model_config = {"extra":"forbid"}
     before_area: bool = Field(False,strict=True)
-    scope: Literal["kitchen","wall"] = "kitchen"
+    scope: Literal["kitchen","wall","space"] = "kitchen"
+    space: Optional[Literal["kitchen","living","bedroom","utility","other"]] = None
     zone_id: Optional[str] = Field(None,max_length=40)
     wall_id: Optional[str] = Field(None,max_length=40)
     wall_range_mm: Optional[list[float]] = Field(None,min_length=2,max_length=2)
@@ -1940,6 +1941,9 @@ class SpacesIn(_Strict):
 
 class HomeProfileIn(_Strict):
     people: Literal["1인", "2인", "3인", "4인 이상", "unknown"] = "unknown"
+    people_count: Optional[int] = Field(None,strict=True,ge=1,le=12)
+    comparison_space: Optional[Literal["kitchen","living","bedroom","utility","other"]] = None
+    comparison_zone_id: Optional[str] = Field(None,min_length=1,max_length=40)
     owned: Optional[list[ApplianceIn]] = Field(default=None, max_length=30)
     planned: list[ApplianceIn] = Field(default_factory=list, max_length=30)
     remodel: Literal["none", "partial", "full", "unknown"] = "unknown"
@@ -2015,9 +2019,10 @@ def home_get(pid: str, s: Service = S):
 
 @app.put("/api/projects/{pid}/home/profile")
 def home_profile(pid: str, body: HomeProfileIn, s: Service = S):
-    data=body.model_dump(exclude_none=True)
-    if "area_m2" in body.model_fields_set:
-        data["area_m2"]=body.area_m2
+    data=body.model_dump(exclude_unset=True)
+    # An omitted choice is preserved; owned:null retains the original contract.
+    if data.get("owned",False) is None:
+        data.pop("owned")
     return s.put_home_profile(pid,data)
 
 

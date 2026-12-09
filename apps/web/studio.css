@@ -1919,6 +1919,14 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .pfl-recommendations { border-top: 1px solid var(--line-soft); padding: 10px 0 0; margin: 10px 0 0; }
 .pfl-recommendations p { margin: 5px 0; }
 .pfl-recommendations small { color: var(--graphite); }
+.comparison-summary { background: #fff; }
+.comparison-summary .comparison-facts { display: flex; flex-wrap: wrap; gap: 5px 12px; margin: 8px 0 4px; }
+.comparison-summary .comparison-facts span { white-space: nowrap; }
+.comparison-summary > button { margin-top: 8px; }
+.comparison-brief .onb-card { width: min(640px, calc(100vw - 24px)); }
+.comparison-brief .ka-plan { max-height: 38vh; }
+.comparison-brief .onb-model input { width: 100px; }
+.design-install-status { display: block; }
 .pfl-list .kit-tag { display: inline-block; align-self: flex-start; margin: 3px 0; }
 .pfl-site .re-chips { flex-wrap: wrap; }
 .dining-hint { pointer-events: none; }

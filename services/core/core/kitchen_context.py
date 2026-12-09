@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import re
 
-from .kitchen_area import poly_area
+from .kitchen_area import poly_area, polygon_inside
 
 M2_PER_PYEONG = 3.305785124
 GUIDES = ["https://bestshop.lge.co.kr/story/insight/benefit/IN10025001",
@@ -19,6 +19,9 @@ def planning_context(room, project, selected):
     profile = ((project.get("scene_state") or {}).get("home") or {}).get("profile") or {}
     label = profile.get("people") or "unknown"
     exact = {"1인": 1, "2인": 2, "3인": 3}.get(label)
+    entered = profile.get("people_count")
+    if type(entered) is int and 1 <= entered <= 12:
+        exact, label = entered, f"{entered}인"
     minimum = 4 if label == "4인 이상" else exact
     manual = profile.get("area_m2")
     # A scanned room may cover only part of the home. Keep its provenance and
@@ -29,7 +32,7 @@ def planning_context(room, project, selected):
     house_area = float(manual) if _positive(manual) else inferred
     polygon = (selected or {}).get("polygon_m") or []
     area = poly_area(polygon) if len(polygon) >= 3 else None
-    return {
+    context = {
         "house": {"area_m2": round(house_area, 3) if house_area else None,
                   "pyeong": round(house_area / M2_PER_PYEONG, 2) if house_area else None,
                   "source": "user" if _positive(manual) else "room_floor" if inferred else "unknown",
@@ -44,6 +47,9 @@ def planning_context(room, project, selected):
                       "confirmed_count": exact is not None, "source": "profile" if minimum else "unknown"},
         "warnings": ["집 면적보다 주방 영역이 커요. 집 면적과 선택 범위를 확인해 주세요"] if area and house_area and area > house_area else [],
     }
+    context["selected_space"] = {**context["kitchen"], "purpose": (selected or {}).get("purpose") or "kitchen",
+                                 "polygon_m": polygon}
+    return context
 
 
 def _capacity(product):
@@ -108,4 +114,82 @@ def recommend_appliances(products, context, walls):
         cat = item["category"]
         counts[cat] = counts.get(cat, 0) + 1
         item["rank"] = counts[cat]
+    return out
+
+
+SPACE_CATEGORIES = {
+    "utility": {"washer", "dryer", "wash_tower", "washer_dryer", "styler"},
+    "living": {"tv", "portable_tv", "air_purifier", "air_conditioner", "dehumidifier", "humidifier"},
+    "bedroom": {"portable_tv", "air_purifier", "air_conditioner", "styler", "dehumidifier", "humidifier"},
+}
+
+
+def _comparison_fits(product, polygon):
+    """Compare catalog envelopes to one polygon; this is not an installation approval."""
+    if len(polygon) < 3:
+        return False
+    d, need, clear = product.product_dims_mm, product.required_space_mm, product.clearance_mm
+    w = max(d.w, need.w or 0, d.w + 2*(clear.side or 0) + (clear.side_total or 0))/1000
+    depth = (max(d.d, need.d or 0) + (clear.back or 0))/1000
+    x0, x1 = min(p[0] for p in polygon), max(p[0] for p in polygon)
+    z0, z1 = min(p[1] for p in polygon), max(p[1] for p in polygon)
+    for a,b in ((w,depth),(depth,w)):
+        if a > x1-x0 or b > z1-z0:
+            continue
+        # Checking complete edges rejects concave gaps even when every corner fits.
+        for i in range(5):
+            for j in range(5):
+                x = x0+(x1-x0-a)*i/4
+                z = z0+(z1-z0-b)*j/4
+                if polygon_inside([(x,z),(x+a,z),(x+a,z+b),(x,z+b)],polygon,tol=1e-8):
+                    return True
+    return False
+
+
+def recommend_space_appliances(products, context):
+    """Relative catalog capacity ordering, with unknown site conditions kept unknown.
+
+    Capacity percentiles are comparison preferences, never people-to-kg installation
+    limits or manufacturer recommendations. No model, quantity or scene is changed.
+    """
+    selected = context.get("selected_space") or {}
+    allowed = SPACE_CATEGORIES.get(selected.get("purpose"))
+    household = context["household"]
+    people = household.get("minimum_people")
+    candidates = []
+    for product in products:
+        if product.demo_only or not product.on_sale or allowed is not None and product.category not in allowed:
+            continue
+        if not all(_positive(getattr(product.product_dims_mm,k)) for k in "whd"):
+            continue
+        if not _comparison_fits(product,selected.get("polygon_m") or []):
+            continue
+        key = "dry_kg" if product.category == "dryer" else "wash_kg"
+        capacity = product.options.get(key) if product.category in {"washer","dryer","wash_tower","washer_dryer"} else None
+        candidates.append((product,float(capacity) if _positive(capacity) else None))
+    capacities = {}
+    for product,capacity in candidates:
+        if capacity is not None:
+            capacities.setdefault(product.category,set()).add(capacity)
+    capacities = {cat:sorted(values) for cat,values in capacities.items()}
+    target = .2 if people and people <= 2 else .5 if people == 3 else .8 if people else .5
+    out = []
+    for product,capacity in candidates:
+        values = capacities.get(product.category,[])
+        percentile = values.index(capacity)/(len(values)-1) if capacity is not None and len(values)>1 else .5
+        based_on_people = bool(people and capacity is not None)
+        label = "인원수 기반 참고 추천" if based_on_people else "선택 공간 비교"
+        if based_on_people and not household.get("confirmed_count") and people >= 4:
+            label = "4명 이상 가구 참고 추천"
+        d = product.product_dims_mm
+        out.append({"sku":product.sku,"category":product.category,"label":label,"status":"check",
+                    "capacity_kg":capacity,"basis":"catalog_capacity_comparison" if based_on_people else "space_dimensions",
+                    "source_urls":[product.source_url] if product.source_url else [],"reasons":[],
+                    "_key":(product.category,abs(percentile-target) if based_on_people else 0,d.w*d.d,product.sku)})
+    out.sort(key=lambda row:row["_key"])
+    counts = {}
+    for row in out:
+        row.pop("_key")
+        counts[row["category"]] = counts.get(row["category"],0)+1
+        row["rank"] = counts[row["category"]]
     return out

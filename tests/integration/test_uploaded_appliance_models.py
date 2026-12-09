@@ -90,12 +90,14 @@ def test_separate_water_purifier_faucets_keep_their_real_files_and_offsets():
 def test_unrelated_products_and_shared_files_are_preserved_and_replaced_files_are_recoverable():
     baseline=FIXTURE['baseline']
     laundry=read(ROOT/'data/models/laundry-r6-2026-12-08.json')
+    r7=read(ROOT/'data/models/laundry-r7-2026-12-09.json')
     # 원래80모델 이관의 보존 해시는 그대로 둔다. 이후 명시 교체된 R6 행만 해당 직전 행으로 복원해 대조한다.
     def before_laundry(kind,rows):
         result=dict(rows)
-        for sku,old in laundry['previous_metadata'].get(kind,{}).items():
-            if old is None:result.pop(sku,None)
-            else:result[sku]=old
+        for revision in (r7,laundry):
+            for sku,old in revision['previous_metadata'].get(kind,{}).items():
+                if old is None:result.pop(sku,None)
+                else:result[sku]=old
         return result
     for key,path in (('index',MODELS/'index.json'),('lineup',ROOT/'data/catalog/lineup.json'),('companions',MODELS/'companions.json')):
         assert canonical({k:v for k,v in before_laundry(key,read(path)['models']).items() if k not in TARGET})==baseline[f'{key}_untargeted_sha256']

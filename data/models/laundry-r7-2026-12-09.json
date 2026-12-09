@@ -1,0 +1,2107 @@
+{
+ "revision": "LG-Laundry-R7-56-Web",
+ "baseline": "cc272656",
+ "archive_sha256": "b83fdb06f622c4148a91e6e7a03da51869e64aeb5d18bc19c15602c113b81fb3",
+ "source_archive": "LG-Laundry-R7-56-Web.zip",
+ "archive": "archive/laundry-r6-replaced-2026-12-09",
+ "archived_files": [
+  {
+   "file": "F17NTPR-interactive-980518.glb",
+   "sha256": "980518b44a66aebf8c9b41534462e2e0111e25e9eb60cc5688e87af648d8eaa6",
+   "bytes": 764624
+  },
+  {
+   "file": "F19WDWPR-interactive-969a12.glb",
+   "sha256": "969a126345ae0a4e95c50b914c4850cc30be3f47be9422bbd0bfb2716f477c41",
+   "bytes": 1074364
+  },
+  {
+   "file": "F21VDSKR-interactive-034cb1.glb",
+   "sha256": "034cb12975cab3103a029571e9261d2436549bb1184f1f8d3974655346d95051",
+   "bytes": 956512
+  },
+  {
+   "file": "F24VDSPR-interactive-6f07b0.glb",
+   "sha256": "6f07b0b67033b5e64274b53e581f43bdb1bed80b22e56474f84d3ebafc6e6697",
+   "bytes": 956144
+  },
+  {
+   "file": "F24WDLPR-interactive-a3ddd3.glb",
+   "sha256": "a3ddd36801f9dfb31645d165d9a08c74a9b6f77b5d6bd320274cc42c0f1abc32",
+   "bytes": 956144
+  },
+  {
+   "file": "F24WDWPR-interactive-d8b6e6.glb",
+   "sha256": "d8b6e6cc52ba6e4808c7baf5434e97664e7103b2a11fdd48761dd811c807f68f",
+   "bytes": 956148
+  },
+  {
+   "file": "FG19VNR-interactive-a44bc3.glb",
+   "sha256": "a44bc3e0df57fd51f2218dad9453217eda04e1f8b2fa69ac9c49cfc94a3e7d8d",
+   "bytes": 803088
+  },
+  {
+   "file": "FG19WNR-interactive-7a7c99.glb",
+   "sha256": "7a7c995edc1cb8deda70746377a02f63d98c63762bd1a91b452078fd43d265d5",
+   "bytes": 803080
+  },
+  {
+   "file": "FG21GNR-interactive-0e1cd7.glb",
+   "sha256": "0e1cd72d196deb839c0d30b293e3fcbf349c4fba065cfb0aadf6aec62c0f8386",
+   "bytes": 803100
+  },
+  {
+   "file": "FG21KNR-interactive-0b045e.glb",
+   "sha256": "0b045eda5bf9e7adf0dd4650b8f612ea4b4cb16718fd08df61c89b9ea830bcbf",
+   "bytes": 803088
+  },
+  {
+   "file": "FG21VNR-interactive-4478de.glb",
+   "sha256": "4478dea8f738281453fae58f11508636095236ab4476490390c6f2c01eee8e45",
+   "bytes": 803072
+  },
+  {
+   "file": "FG24EN-interactive-53a394.glb",
+   "sha256": "53a3949d85013f3f8dca9f43aa14728351e1345f6618f1445964d51ded73b4db",
+   "bytes": 1033876
+  },
+  {
+   "file": "FX23GNGR-interactive-ac6bfe.glb",
+   "sha256": "ac6bfeeb3cf62f789c2ba2af503801dd82e3f5010699a7be59f98f81fb25b64b",
+   "bytes": 817444
+  },
+  {
+   "file": "FX23WNAR-interactive-ac99ff.glb",
+   "sha256": "ac99ffcbcbff17c2a5d09c2f740c688342f2578fc75137fe52e3427b6053eed9",
+   "bytes": 817420
+  },
+  {
+   "file": "FX25EAR-interactive-4db2a8.glb",
+   "sha256": "4db2a8bce153048312fcd3bdcf0c7957ea043b9fc830807d39aa2d5b460c92be",
+   "bytes": 1229644
+  },
+  {
+   "file": "FX25GAR-interactive-b85c3f.glb",
+   "sha256": "b85c3f68d994ccaad17894a053defc6b5f2e19a70b56a73cc881e3acf57b6632",
+   "bytes": 1229652
+  },
+  {
+   "file": "RD20ENER-interactive-51873f.glb",
+   "sha256": "51873f7daa4d68e950ca281eca3b6a9215f22354e57132e0e2db763a9124c924",
+   "bytes": 843372
+  },
+  {
+   "file": "RD20GNGR-interactive-35e117.glb",
+   "sha256": "35e1176a42410ac454b3caf34f55731839db620254502165462a55489e037e96",
+   "bytes": 863084
+  },
+  {
+   "file": "RD20KNR-interactive-c79c2e.glb",
+   "sha256": "c79c2ef18443222ac7cfd0a98fc1664ec31190a2a88667518af2992f41330627",
+   "bytes": 863080
+  },
+  {
+   "file": "RD20KNTR-interactive-b73975.glb",
+   "sha256": "b7397501d2bed40cddba5bb879c80d3866180f2eff2e9b2ed8a16361b36e5dd4",
+   "bytes": 843932
+  },
+  {
+   "file": "RD20VNR-interactive-37709a.glb",
+   "sha256": "37709aee0437133181801fd22b1eabf6e1db3a7018de8f3eaf00ac39450641e6",
+   "bytes": 843932
+  },
+  {
+   "file": "RD20WNR-interactive-77e08c.glb",
+   "sha256": "77e08c3cdea41e174390a4608899e780aa42578f0cced6644bf167444c8ca906",
+   "bytes": 869516
+  },
+  {
+   "file": "RD20WSQR-interactive-ef295f.glb",
+   "sha256": "ef295f245c77460edf2bda641f52dfbf7e9f70af718ac780c82bc2f5c3265a3a",
+   "bytes": 859956
+  },
+  {
+   "file": "RD21ESER-interactive-c761f0.glb",
+   "sha256": "c761f0680de4e9c6c7caade4c3f4870977cd95eedeb75698e00d83c35c723522",
+   "bytes": 859960
+  },
+  {
+   "file": "RD21GSGR-interactive-aa20f0.glb",
+   "sha256": "aa20f0513e650da7f4490373601cec5a8450db8f0c8674b270e929d061857a7b",
+   "bytes": 879100
+  },
+  {
+   "file": "RD25ASR-interactive-f38716.glb",
+   "sha256": "f38716c62c55dabf5cedfbfce10083e00455bd4397fc2a2b0ccfd3025623d0e9",
+   "bytes": 885012
+  },
+  {
+   "file": "RD25ESER-interactive-329fbe.glb",
+   "sha256": "329fbee7e83b300bf8681d729a2a1e34e258f3330a5edfcbb3e8ddd2b68b03ea",
+   "bytes": 885012
+  },
+  {
+   "file": "RD25GSGR-interactive-12fbf8.glb",
+   "sha256": "12fbf8bd26bb0113095cad34aa2162cd6a9fda40abdce7304da08b64dde3c987",
+   "bytes": 885012
+  },
+  {
+   "file": "RD25IS-interactive-aeaf03.glb",
+   "sha256": "aeaf0318e5ed95009433366c46a30f37375146db42d021a7f882d7215058ad13",
+   "bytes": 885008
+  },
+  {
+   "file": "RD25ISR-interactive-272aae.glb",
+   "sha256": "272aae0c7c7d77c1fe6ce3a59a5074461799d18fd67adcc8bb8a94e0468184c4",
+   "bytes": 885004
+  },
+  {
+   "file": "RD25TSR-interactive-1d2a99.glb",
+   "sha256": "1d2a99b3919b3e611e1951c4c1f5a67377421ee35180664f15f14eaa1d683e0c",
+   "bytes": 885012
+  },
+  {
+   "file": "RD25VSR-interactive-354876.glb",
+   "sha256": "354876fc98a6bb944088a3ab72e9173cf7e2c95406966a3fa5731b5daa85e0fe",
+   "bytes": 885008
+  },
+  {
+   "file": "RG20GN-interactive-1c3658.glb",
+   "sha256": "1c36585f799e4b63c68c0ce23b13f1b35d8d953f8f3a6ee0f07a10909de58c95",
+   "bytes": 725492
+  },
+  {
+   "file": "RH10VTA-interactive-66a6e3.glb",
+   "sha256": "66a6e3c7fa2f056378d64e0a8cbf36f9c91e941e50f8ef3437cf590c506b7abf",
+   "bytes": 783124
+  },
+  {
+   "file": "RH10WTA-interactive-96be6c.glb",
+   "sha256": "96be6c7b9d406b8457aec660ee7fc35133c1bdae0e243508045ccaf91b237cf2",
+   "bytes": 783140
+  },
+  {
+   "file": "RH10WTW-interactive-4b0391.glb",
+   "sha256": "4b0391110e47469c9b57824195d716851dc76f4823c7f39e193e6325fe61d7b0",
+   "bytes": 783128
+  }
+ ],
+ "changed_models": 36,
+ "reused_models": 20,
+ "retired_from_new_selection": [
+  "F17CTPR",
+  "F17HTPR",
+  "F17ITPR",
+  "F19WDLPR",
+  "F21WDLPR",
+  "F24VDLPR",
+  "FX23ENER",
+  "FX24ENER",
+  "FX24GNGR",
+  "FX24KNTR",
+  "FX24WNR",
+  "FX24WSR",
+  "FX25ENR",
+  "FX25GNR",
+  "FX25WSQR",
+  "RD21ENR",
+  "T18DX7",
+  "T18MX7",
+  "T18MX7A",
+  "T18PZ7",
+  "T19DX7",
+  "T19DX8",
+  "T19MX7",
+  "T19MX7A",
+  "T19MX8A",
+  "T19OZ0",
+  "T21GZ9",
+  "T21MX9A",
+  "T23PX9",
+  "T23PX9A",
+  "T25OZ0",
+  "T25PX9A",
+  "TR10MV4",
+  "TR10WV4",
+  "TR13MV4",
+  "TR13WV4",
+  "TR15DV5",
+  "TR15MV5",
+  "TR15WV5",
+  "TR16DV6",
+  "TR16MV6",
+  "TR16WV6",
+  "WL21EGZU",
+  "WL21WDU"
+ ],
+ "previous_metadata": {
+  "index": {
+   "F17NTPR": {
+    "file": "F17NTPR-interactive-980518.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 651,
+     "h": 950,
+     "d": 780
+    },
+    "rig": "rigs/F17NTPR.json",
+    "asset_sha256": "980518b44a66aebf8c9b41534462e2e0111e25e9eb60cc5688e87af648d8eaa6"
+   },
+   "F19WDWPR": {
+    "file": "F19WDWPR-interactive-969a12.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 770
+    },
+    "rig": "rigs/F19WDWPR.json",
+    "asset_sha256": "969a126345ae0a4e95c50b914c4850cc30be3f47be9422bbd0bfb2716f477c41"
+   },
+   "F21VDSKR": {
+    "file": "F21VDSKR-interactive-034cb1.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 770
+    },
+    "rig": "rigs/F21VDSKR.json",
+    "asset_sha256": "034cb12975cab3103a029571e9261d2436549bb1184f1f8d3974655346d95051"
+   },
+   "F24VDSPR": {
+    "file": "F24VDSPR-interactive-6f07b0.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 830
+    },
+    "rig": "rigs/F24VDSPR.json",
+    "asset_sha256": "6f07b0b67033b5e64274b53e581f43bdb1bed80b22e56474f84d3ebafc6e6697"
+   },
+   "F24WDLPR": {
+    "file": "F24WDLPR-interactive-a3ddd3.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 830
+    },
+    "rig": "rigs/F24WDLPR.json",
+    "asset_sha256": "a3ddd36801f9dfb31645d165d9a08c74a9b6f77b5d6bd320274cc42c0f1abc32"
+   },
+   "F24WDWPR": {
+    "file": "F24WDWPR-interactive-d8b6e6.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 830
+    },
+    "rig": "rigs/F24WDWPR.json",
+    "asset_sha256": "d8b6e6cc52ba6e4808c7baf5434e97664e7103b2a11fdd48761dd811c807f68f"
+   },
+   "FG19VNR": {
+    "file": "FG19VNR-interactive-a44bc3.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 770
+    },
+    "rig": "rigs/FG19VNR.json",
+    "asset_sha256": "a44bc3e0df57fd51f2218dad9453217eda04e1f8b2fa69ac9c49cfc94a3e7d8d"
+   },
+   "FG19WNR": {
+    "file": "FG19WNR-interactive-7a7c99.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 770
+    },
+    "rig": "rigs/FG19WNR.json",
+    "asset_sha256": "7a7c995edc1cb8deda70746377a02f63d98c63762bd1a91b452078fd43d265d5"
+   },
+   "FG21GNR": {
+    "file": "FG21GNR-interactive-0e1cd7.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 770
+    },
+    "rig": "rigs/FG21GNR.json",
+    "asset_sha256": "0e1cd72d196deb839c0d30b293e3fcbf349c4fba065cfb0aadf6aec62c0f8386"
+   },
+   "FG21KNR": {
+    "file": "FG21KNR-interactive-0b045e.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 770
+    },
+    "rig": "rigs/FG21KNR.json",
+    "asset_sha256": "0b045eda5bf9e7adf0dd4650b8f612ea4b4cb16718fd08df61c89b9ea830bcbf"
+   },
+   "FG21VNR": {
+    "file": "FG21VNR-interactive-4478de.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 770
+    },
+    "rig": "rigs/FG21VNR.json",
+    "asset_sha256": "4478dea8f738281453fae58f11508636095236ab4476490390c6f2c01eee8e45"
+   },
+   "FG24EN": {
+    "file": "FG24EN-interactive-53a394.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 830
+    },
+    "rig": "rigs/FG24EN.json",
+    "asset_sha256": "53a3949d85013f3f8dca9f43aa14728351e1345f6618f1445964d51ded73b4db"
+   },
+   "FX23GNGR": {
+    "file": "FX23GNGR-interactive-ac6bfe.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 830
+    },
+    "rig": "rigs/FX23GNGR.json",
+    "asset_sha256": "ac6bfeeb3cf62f789c2ba2af503801dd82e3f5010699a7be59f98f81fb25b64b"
+   },
+   "FX23WNAR": {
+    "file": "FX23WNAR-interactive-ac99ff.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 830
+    },
+    "rig": "rigs/FX23WNAR.json",
+    "asset_sha256": "ac99ffcbcbff17c2a5d09c2f740c688342f2578fc75137fe52e3427b6053eed9"
+   },
+   "FX25EAR": {
+    "file": "FX25EAR-interactive-4db2a8.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 830
+    },
+    "rig": "rigs/FX25EAR.json",
+    "asset_sha256": "4db2a8bce153048312fcd3bdcf0c7957ea043b9fc830807d39aa2d5b460c92be"
+   },
+   "FX25GAR": {
+    "file": "FX25GAR-interactive-b85c3f.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 830
+    },
+    "rig": "rigs/FX25GAR.json",
+    "asset_sha256": "b85c3f68d994ccaad17894a053defc6b5f2e19a70b56a73cc881e3acf57b6632"
+   },
+   "RD20ENER": {
+    "file": "RD20ENER-interactive-51873f.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD20ENER.json",
+    "asset_sha256": "51873f7daa4d68e950ca281eca3b6a9215f22354e57132e0e2db763a9124c924"
+   },
+   "RD20GNGR": {
+    "file": "RD20GNGR-interactive-35e117.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD20GNGR.json",
+    "asset_sha256": "35e1176a42410ac454b3caf34f55731839db620254502165462a55489e037e96"
+   },
+   "RD20KNR": {
+    "file": "RD20KNR-interactive-c79c2e.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD20KNR.json",
+    "asset_sha256": "c79c2ef18443222ac7cfd0a98fc1664ec31190a2a88667518af2992f41330627"
+   },
+   "RD20KNTR": {
+    "file": "RD20KNTR-interactive-b73975.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD20KNTR.json",
+    "asset_sha256": "b7397501d2bed40cddba5bb879c80d3866180f2eff2e9b2ed8a16361b36e5dd4"
+   },
+   "RD20VNR": {
+    "file": "RD20VNR-interactive-37709a.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD20VNR.json",
+    "asset_sha256": "37709aee0437133181801fd22b1eabf6e1db3a7018de8f3eaf00ac39450641e6"
+   },
+   "RD20WNR": {
+    "file": "RD20WNR-interactive-77e08c.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD20WNR.json",
+    "asset_sha256": "77e08c3cdea41e174390a4608899e780aa42578f0cced6644bf167444c8ca906"
+   },
+   "RD20WSQR": {
+    "file": "RD20WSQR-interactive-ef295f.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD20WSQR.json",
+    "asset_sha256": "ef295f245c77460edf2bda641f52dfbf7e9f70af718ac780c82bc2f5c3265a3a"
+   },
+   "RD21ESER": {
+    "file": "RD21ESER-interactive-c761f0.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD21ESER.json",
+    "asset_sha256": "c761f0680de4e9c6c7caade4c3f4870977cd95eedeb75698e00d83c35c723522"
+   },
+   "RD21GSGR": {
+    "file": "RD21GSGR-interactive-aa20f0.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD21GSGR.json",
+    "asset_sha256": "aa20f0513e650da7f4490373601cec5a8450db8f0c8674b270e929d061857a7b"
+   },
+   "RD25ASR": {
+    "file": "RD25ASR-interactive-f38716.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD25ASR.json",
+    "asset_sha256": "f38716c62c55dabf5cedfbfce10083e00455bd4397fc2a2b0ccfd3025623d0e9"
+   },
+   "RD25ESER": {
+    "file": "RD25ESER-interactive-329fbe.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD25ESER.json",
+    "asset_sha256": "329fbee7e83b300bf8681d729a2a1e34e258f3330a5edfcbb3e8ddd2b68b03ea"
+   },
+   "RD25GSGR": {
+    "file": "RD25GSGR-interactive-12fbf8.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD25GSGR.json",
+    "asset_sha256": "12fbf8bd26bb0113095cad34aa2162cd6a9fda40abdce7304da08b64dde3c987"
+   },
+   "RD25IS": {
+    "file": "RD25IS-interactive-aeaf03.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD25IS.json",
+    "asset_sha256": "aeaf0318e5ed95009433366c46a30f37375146db42d021a7f882d7215058ad13"
+   },
+   "RD25ISR": {
+    "file": "RD25ISR-interactive-272aae.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD25ISR.json",
+    "asset_sha256": "272aae0c7c7d77c1fe6ce3a59a5074461799d18fd67adcc8bb8a94e0468184c4"
+   },
+   "RD25TSR": {
+    "file": "RD25TSR-interactive-1d2a99.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD25TSR.json",
+    "asset_sha256": "1d2a99b3919b3e611e1951c4c1f5a67377421ee35180664f15f14eaa1d683e0c"
+   },
+   "RD25VSR": {
+    "file": "RD25VSR-interactive-354876.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 990,
+     "d": 824
+    },
+    "rig": "rigs/RD25VSR.json",
+    "asset_sha256": "354876fc98a6bb944088a3ab72e9173cf7e2c95406966a3fa5731b5daa85e0fe"
+   },
+   "RG20GN": {
+    "file": "RG20GN-interactive-1c3658.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 700,
+     "h": 990,
+     "d": 820
+    },
+    "rig": "rigs/RG20GN.json",
+    "asset_sha256": "1c36585f799e4b63c68c0ce23b13f1b35d8d953f8f3a6ee0f07a10909de58c95"
+   },
+   "RH10VTA": {
+    "file": "RH10VTA-interactive-66a6e3.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 601,
+     "h": 850,
+     "d": 660
+    },
+    "rig": "rigs/RH10VTA.json",
+    "asset_sha256": "66a6e3c7fa2f056378d64e0a8cbf36f9c91e941e50f8ef3437cf590c506b7abf"
+   },
+   "RH10WTA": {
+    "file": "RH10WTA-interactive-96be6c.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 601,
+     "h": 850,
+     "d": 660
+    },
+    "rig": "rigs/RH10WTA.json",
+    "asset_sha256": "96be6c7b9d406b8457aec660ee7fc35133c1bdae0e243508045ccaf91b237cf2"
+   },
+   "RH10WTW": {
+    "file": "RH10WTW-interactive-4b0391.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 601,
+     "h": 850,
+     "d": 660
+    },
+    "rig": "rigs/RH10WTW.json",
+    "asset_sha256": "4b0391110e47469c9b57824195d716851dc76f4823c7f39e193e6325fe61d7b0"
+   },
+   "W2320WANR": {
+    "file": "W2320WANR-interactive-b65365.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/W2320WANR.json",
+    "asset_sha256": "b65365edf7638c5d946eec51dbc3ead92f6cecc74d4a3f9b583f063a741aec0a"
+   },
+   "W2321EEAM": {
+    "file": "W2321EEAM-interactive-4a15dd.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/W2321EEAM.json",
+    "asset_sha256": "4a15dd2ad1571a8581ce32db2c4155c8a00ff135af5097f7b8850a97b2f7a411"
+   },
+   "W2420EGZR": {
+    "file": "W2420EGZR-interactive-d26950.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/W2420EGZR.json",
+    "asset_sha256": "d26950fdb13d72c945c516ccf0d104203de4beb0177f26884219ce80f09c9cbc"
+   },
+   "W2420WDR": {
+    "file": "W2420WDR-interactive-3b16ee.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/W2420WDR.json",
+    "asset_sha256": "3b16ee8ffb9d0c4c186016fc533aa3d52cd9874b49a7c02f0fcbc2b1cb97d73a"
+   },
+   "W2421EEAMR": {
+    "file": "W2421EEAMR-interactive-050e7e.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/W2421EEAMR.json",
+    "asset_sha256": "050e7e57d77e470b3b03ab2fa85592233b5cbde88be9ebe2c1ec3af11411ad69"
+   },
+   "W2421EGAMR": {
+    "file": "W2421EGAMR-interactive-2cee45.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/W2421EGAMR.json",
+    "asset_sha256": "2cee45842b672532f08ab824ff10736deadd5a93ff108266f233bd8d78e95407"
+   },
+   "W2421GEAMR": {
+    "file": "W2421GEAMR-interactive-20eb79.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/W2421GEAMR.json",
+    "asset_sha256": "20eb79bfb3529570726eb0843a3fe728eba8ca4488cb8fd3832ad11f040d14d0"
+   },
+   "W2421GGAMR": {
+    "file": "W2421GGAMR-interactive-2bb7d4.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/W2421GGAMR.json",
+    "asset_sha256": "2bb7d411bf335f065ead7eba7234cb663bfd3d2149945c32bd8236117439ce5c"
+   },
+   "W2421WAMR": {
+    "file": "W2421WAMR-interactive-d66a16.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/W2421WAMR.json",
+    "asset_sha256": "d66a16f5fe032886164e11ec5bdba2abdf7d661ffa6248deafe29be0832a4224"
+   },
+   "W2520WZNM": {
+    "file": "W2520WZNM-interactive-bb8370.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/W2520WZNM.json",
+    "asset_sha256": "bb83708a1e2e7404303a3f708f537942a29bd07c88a0da81b71018473ea17020"
+   },
+   "WA2323EGZNR": {
+    "file": "WA2323EGZNR-interactive-b9a03d.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/WA2323EGZNR.json",
+    "asset_sha256": "b9a03dc226861ca2d104e4b4ed34c1213f7c26acb9c7b9c726e5b272de99e074"
+   },
+   "WA2525EGP6R": {
+    "file": "WA2525EGP6R-interactive-7f7172.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/WA2525EGP6R.json",
+    "asset_sha256": "7f7172c7afe81b874bec0ec00c7a931a6ff72949c4cebd562523d0ba78504099"
+   },
+   "WA2525TAP6R": {
+    "file": "WA2525TAP6R-interactive-1e17a1.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/WA2525TAP6R.json",
+    "asset_sha256": "1e17a108e22399a710c029672972c00243f0adb7a02d031d4bf2030c3312fd52"
+   },
+   "WA2525TTP6R": {
+    "file": "WA2525TTP6R-interactive-521e9c.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/WA2525TTP6R.json",
+    "asset_sha256": "521e9c7914722a5ba9250b34c558838df03a807845dbe933a426cbc1aa7cb5f7"
+   },
+   "WA2525UUP6R": {
+    "file": "WA2525UUP6R-interactive-0b0ca3.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/WA2525UUP6R.json",
+    "asset_sha256": "0b0ca36793f67ba280a3a74630ef7ab8ac81446f8a809a12a463748b32084f49"
+   },
+   "WA2525YMP6R": {
+    "file": "WA2525YMP6R-interactive-e7a290.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/WA2525YMP6R.json",
+    "asset_sha256": "e7a290ecc0855d63e72ea351ec0173f29bf74e306422a6e186af0c89f77dbb85"
+   },
+   "WL2521EGNR": {
+    "file": "WL2521EGNR-interactive-48f2cb.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/WL2521EGNR.json",
+    "asset_sha256": "48f2cb2895e7361686bc0d623d880616f0f5d8902d0477d9e29b4fb2025d1e30"
+   },
+   "WL2521EGZUR": {
+    "file": "WL2521EGZUR-interactive-ef1324.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/WL2521EGZUR.json",
+    "asset_sha256": "ef1324e862e959acb09266644dbef3dcea1e5bafa886d0e89118842b5fe03e75"
+   },
+   "WL2521WDUR": {
+    "file": "WL2521WDUR-interactive-44e042.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/WL2521WDUR.json",
+    "asset_sha256": "44e042356c3495efe11a3f0d253b33fc94ecb9b2c36d1d5816e31f74f07659cb"
+   },
+   "WL2522EGZUR": {
+    "file": "WL2522EGZUR-interactive-f6dbe7.glb",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 701,
+     "h": 1890,
+     "d": 830
+    },
+    "rig": "rigs/WL2522EGZUR.json",
+    "asset_sha256": "f6dbe723375428c103c9d9dc7ae555e9430c66b1bebaf1b7cf012b89ec070c7f"
+   }
+  },
+  "handoff": {
+   "F17NTPR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-F17-650-780-r6",
+    "handoff_sku": "F17NTPR.AKOR1",
+    "color": "네이처 에센스 블랙",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-F17-650-780-r6",
+    "raw_sha256": "844e6c9286b4e4c0f1f1d9c766dfc06b0fc8de5c91c5886ac4079c890975beee",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/f17ntpr?modelId=MD10732863&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "F19WDWPR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-F19-WhiteDoor-770-r6",
+    "handoff_sku": "F19WDWPR.AKOR2",
+    "color": "화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-F19-WhiteDoor-770-r6",
+    "raw_sha256": "f73f14dd27047b1d32343e1e63878ff33b50e063021c8eb0eeb9c572dafc7c76",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/f19wdwpr?modelId=MD10732861&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "F21VDSKR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-F21-Traditional-770-r6",
+    "handoff_sku": "F21VDSKR.AKOR2",
+    "color": "스테인리스 실버",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-F21-Traditional-770-r6",
+    "raw_sha256": "a85765d16bb475acb8a8a945cd113c3697ae401279c1284c74aafef87d0ff0e1",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/f21vdskr?modelId=MD10732857&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "F24VDSPR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-F24-Traditional-830-r6",
+    "handoff_sku": "F24VDSPR.AKOR2",
+    "color": "스테인리스 실버",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-F24-Traditional-830-r6",
+    "raw_sha256": "d9dc02009dc37738e035470e96e13f6f3dcbf0a9f43849aa64e1ab3b36723171",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/f24vdspr?modelId=MD10732853&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "F24WDLPR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-F24-Traditional-830-r6",
+    "handoff_sku": "F24WDLPR.AKOR2",
+    "color": "화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-F24-Traditional-830-r6",
+    "raw_sha256": "5577e5d7aa74026a566a333f9bd3611e44668be7104b54e1041635cb7ccef6b5",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "F24WDWPR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-F24-Traditional-830-r6",
+    "handoff_sku": "F24WDWPR.AKOR2",
+    "color": "화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-F24-Traditional-830-r6",
+    "raw_sha256": "33ff3b63c7be59ec74d8562ae0884574f7aa34d3edb2530d687364a5531aa0f9",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/f24wdwpr?modelId=MD10732856&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "FG19VNR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-FG19-21-770-r6",
+    "handoff_sku": "FG19VNR.AKOR2",
+    "color": "모던 스테인리스",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-FG19-21-770-r6",
+    "raw_sha256": "52525ca4ce0258d9b1b5ede262209260cceedfe0b0a7513f17920c5b2a5876a0",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/fg19vnr?modelId=MD10732850&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "FG19WNR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-FG19-21-770-r6",
+    "handoff_sku": "FG19WNR.AKOR2",
+    "color": "릴리 화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-FG19-21-770-r6",
+    "raw_sha256": "38d5b70ad9cd02dbbcfc84b28d49d961f192dcff2a9fbbbff9a688f9f07d9bd2",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/fg19wnr?modelId=MD10732851&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "FG21GNR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-FG19-21-770-r6",
+    "handoff_sku": "FG21GNR.AKOR2",
+    "color": "네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-FG19-21-770-r6",
+    "raw_sha256": "35b2d8d4ea02b3cf028f1043ba6271f96f96af4e4b68256d88c503ff54613f47",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/fg21gnr?modelId=MD10732844&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "FG21KNR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-FG19-21-770-r6",
+    "handoff_sku": "FG21KNR.AKOR2",
+    "color": "스페이스 블랙",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-FG19-21-770-r6",
+    "raw_sha256": "16a87aeaa4d732092aeca4e331f90e71db142784cc59dc8a2672690934aab4f6",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/fg21knr?modelId=MD10732845&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "FG21VNR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-FG19-21-770-r6",
+    "handoff_sku": "FG21VNR.AKOR2",
+    "color": "모던 스테인리스",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-FG19-21-770-r6",
+    "raw_sha256": "40cb704e39e645f5134371bd45082bbd75c521f0f4bbe2c9c9ebf790499556af",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/fg21vnr?modelId=MD10732846&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "FG24EN": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-FG24EN",
+    "handoff_sku": "FG24EN.AKOR2",
+    "color": "네이처 베이지",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-FG24EN",
+    "raw_sha256": "7f2fd83748e1a0ffb09ca6d4286c8b384d2f13b4e9a86273d0e00a07d196b496",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "FX23GNGR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-FX25",
+    "handoff_sku": "FX23GNGR.AKOR2",
+    "color": "네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-FX25",
+    "raw_sha256": "73cd592f953a8f5474118f12b929ac798b01289099386b42b07a6f5fd6769e5b",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/fx23gngr?modelId=MD10732841&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "FX23WNAR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-FX25",
+    "handoff_sku": "FX23WNAR.AKOR2",
+    "color": "화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-FX25",
+    "raw_sha256": "ccd8ee2641a8800d8abe07a48b0eae53911f1b53b6fcf5b3a4c7317e713cc52d",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/fx23wnar?modelId=MD10732840&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "FX25EAR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-FX25",
+    "handoff_sku": "FX25EAR.AKOR2",
+    "color": "네이처 베이지",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-FX25",
+    "raw_sha256": "99a870560a1938b538bc54e74c4bb5838607bd523cb525d459b584f559568d62",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "FX25GAR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LW-FX25",
+    "handoff_sku": "FX25GAR.AKOR2",
+    "color": "네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LW-FX25",
+    "raw_sha256": "bc45aa1d181baeb7536dee1f0ab3d12fe0f8b2a993f8084ccaf974d4d69edd13",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/washing-machines/fx25gar-akor2",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "RD20ENER": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD20ENER-824",
+    "handoff_sku": "RD20ENER.AKOR",
+    "color": "네이처 베이지",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD20ENER-824",
+    "raw_sha256": "9c310e9fc262d74d5244a016aed64f5d244d9f7e86393b61bf0b821a91f1d191",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd20ener?modelId=MD10908830&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "RD20GNGR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD20ENER-824",
+    "handoff_sku": "RD20GNGR.AKOR",
+    "color": "네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD20ENER-824",
+    "raw_sha256": "1a48665cb5d2c59b3cb5c607a940630c18435361043bc73fd485e284549470d3",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "RD20KNR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD20ENER-824",
+    "handoff_sku": "RD20KNR.AKOR",
+    "color": "스페이스 블랙",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD20ENER-824",
+    "raw_sha256": "776b2ffc5f07a1d821964c52cf8466b0d873ffdfba8b70cb90e230f41e61feef",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd20knr?modelId=MD10908832&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RD20KNTR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD20ENER-824",
+    "handoff_sku": "RD20KNTR.AKOR",
+    "color": "스페이스 블랙",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD20ENER-824",
+    "raw_sha256": "fa925f6c23a1b5a572994a1c5096c5aba9bba13fc3f07b6e1141f7f1978d1959",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd20kntr?modelId=MD10908833&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "RD20VNR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD20ENER-824",
+    "handoff_sku": "RD20VNR.AKOR",
+    "color": "모던 스테인리스",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD20ENER-824",
+    "raw_sha256": "90e040009f4bc559432234f05e054940bc3cc9fe5476a7a51698db80f162545f",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RD20WNR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD20ENER-824",
+    "handoff_sku": "RD20WNR.AKOR",
+    "color": "릴리 화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD20ENER-824",
+    "raw_sha256": "e76f22437cc20fb3632b2d2978df53d0682fe2dc9b24642e1e5cb4a6ae0f8b69",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd20wnr?modelId=MD10908835&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "RD20WSQR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD20-Steam-824-r6",
+    "handoff_sku": "RD20WSQR.AKOR",
+    "color": "릴리 화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD20-Steam-824-r6",
+    "raw_sha256": "c7bd9a1dce5edb5f5501c2ee54624d1c9d9d19cabd839cba9c2fefa76c044b5e",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RD21ESER": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD20-Steam-824-r6",
+    "handoff_sku": "RD21ESER.AKOR",
+    "color": "네이처 베이지",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD20-Steam-824-r6",
+    "raw_sha256": "19a5798dbf007ae09090b56331b1bc9c792c836a5dba676f8213669815114f82",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "RD21GSGR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD20-Steam-824-r6",
+    "handoff_sku": "RD21GSGR.AKOR",
+    "color": "네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD20-Steam-824-r6",
+    "raw_sha256": "14dc4851c693da91c21b6aa717443717f2f3eaf070f7d63d46f58588b2e733c5",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd21gsgr?modelId=MD10908829&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "preserved_existing"
+   },
+   "RD25ASR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25ASR.AKOR",
+    "color": "아몬드",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD25-Steam-824-r6",
+    "raw_sha256": "e1cfd13e5a6b076e682f5746a3e00d2c5a8cf4de4630435a8b74ca247ff538c9",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd25asr?modelId=MD10905835&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RD25ESER": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25ESER.AKOR",
+    "color": "네이처 베이지",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD25-Steam-824-r6",
+    "raw_sha256": "664e650d1f1391f931543a0054abf1e1710f64f4b7a1033b10324954f8fc9861",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd25eser?modelId=MD10907839&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RD25GSGR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25GSGR.AKOR",
+    "color": "네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD25-Steam-824-r6",
+    "raw_sha256": "3f5dd49276c211fdbdf65db8d687a880b8a265b898f217357016abe58b7e9643",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd25gsgr?modelId=MD10907841&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RD25IS": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25IS.AKOR",
+    "color": "네이처 에센스 화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD25-Steam-824-r6",
+    "raw_sha256": "ef52280e92525c0043012d53dc0b375f226a341d4b51291937e70c897f8e9641",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd25is?modelId=MD10597912&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RD25ISR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25ISR.AKOR",
+    "color": "네이처 에센스 화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD25-Steam-824-r6",
+    "raw_sha256": "79709336063feac0294f5330cacee88e0c456e7e7f182ad6aa0bd8dd9e178f09",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RD25TSR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25TSR.AKOR",
+    "color": "토프",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD25-Steam-824-r6",
+    "raw_sha256": "5e81d3ee973a577e67c29687441542ec720370f8bbe3f28b16640af73ff76797",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd25tsr?modelId=MD10907844&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RD25VSR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25VSR.AKOR",
+    "color": "모던 스테인리스",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RD25-Steam-824-r6",
+    "raw_sha256": "12d189af54e898375d2cf5ebdd63646e0a2cc65fc8286c4eb0edc81a28dbe52f",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rd25vsr?modelId=MD10907845&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RG20GN": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RG20GN-820",
+    "handoff_sku": "RG20GN.AKOR",
+    "color": "네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RG20GN-820",
+    "raw_sha256": "95f049ccbbd150166a8e08e3e7196b40883b25e474741bfd212aed5e29da161d",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rg20gn",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RH10VTA": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RH10-600-660-r6",
+    "handoff_sku": "RH10VTA.AKOR",
+    "color": "모던 스테인리스",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RH10-600-660-r6",
+    "raw_sha256": "9b8d37ba54e8791269034151db67ba2464b9ad262f98f3f38ebd25ea4893bf3a",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rh10vta-akor?modelId=MD10834844&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RH10WTA": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RH10-600-660-r6",
+    "handoff_sku": "RH10WTA.AKOR",
+    "color": "화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RH10-600-660-r6",
+    "raw_sha256": "32699d6760981eb8c6c2d37303bea02ef539b81591fc69c10b20fe759a3f067d",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "RH10WTW": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LD-RH10-600-660-r6",
+    "handoff_sku": "RH10WTW.AKOR",
+    "color": "화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LD-RH10-600-660-r6",
+    "raw_sha256": "c5a5f4add3506032d0df093ba2479942c8d8ae6db0a4cf00aba601fff81c0035",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/dryers/rh10wtw-akor?modelId=MD10241826&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "W2320WANR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-W-Classic-D20-830-r6",
+    "handoff_sku": "W2320WANR.AKOR1",
+    "color": "릴리 화이트 / 릴리 화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-W-Classic-D20-830-r6",
+    "raw_sha256": "4eb10c63206aecad8c4d3c174eee98a0c50ed385b734b852426b04c301bfa483",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "W2321EEAM": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-W-Classic-830-r6",
+    "handoff_sku": "W2321EEAM.AKOR1",
+    "color": "네이처 베이지 / 네이처 베이지",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-W-Classic-830-r6",
+    "raw_sha256": "bd5e65969cad16b347f6c7180e289000ad8013ac2e1ce99b9fddac6ed0d02ae5",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "W2420EGZR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-W-Classic-D20-830-r6",
+    "handoff_sku": "W2420EGZR.AKOR1",
+    "color": "네이처 베이지 / 네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-W-Classic-D20-830-r6",
+    "raw_sha256": "a9936ed8c31c5fce7a32aea012c0f086a6f99160604ad0a88d0ca8d6a96a6700",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1?modelId=MD10888833&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "W2420WDR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-W-Classic-D20-830-r6",
+    "handoff_sku": "W2420WDR.AKOR1",
+    "color": "릴리 화이트 / 릴리 화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-W-Classic-D20-830-r6",
+    "raw_sha256": "a04599afe0154a2bcded89f69253124871be153df3a7cf4cacd48df1cfbca857",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420wdr-akor1?modelId=MD10888841&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "W2421EEAMR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-W-Classic-830-r6",
+    "handoff_sku": "W2421EEAMR.AKOR1",
+    "color": "네이처 베이지 / 네이처 베이지",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-W-Classic-830-r6",
+    "raw_sha256": "39c3868107c3769bc5ff2b0db0aa57f6ba311dbcabf4470f5d067afc0d08b976",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421eeamr-akor1?modelId=MD10888837&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "W2421EGAMR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-W-Classic-830-r6",
+    "handoff_sku": "W2421EGAMR.AKOR1",
+    "color": "네이처 베이지 / 네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-W-Classic-830-r6",
+    "raw_sha256": "bf210fd09df8750c862c7ed3b98e7dbcc020131537bb18dd71c98d53c266b6ec",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "W2421GEAMR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-W-Classic-830-r6",
+    "handoff_sku": "W2421GEAMR.AKOR1",
+    "color": "네이처 그린 / 네이처 베이지",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-W-Classic-830-r6",
+    "raw_sha256": "94a1fa1145108e0243b646a8cf0cf42cf0ba5ed3ac5e1a9e8137b311e3ca12b6",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "W2421GGAMR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-W-Classic-830-r6",
+    "handoff_sku": "W2421GGAMR.AKOR1",
+    "color": "네이처 그린 / 네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-W-Classic-830-r6",
+    "raw_sha256": "70d481276aa62a7dd1d0bed9425e59ba8044c1cbc4f4fb7eb3189fbb51f99cb0",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "W2421WAMR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-W-Classic-830-r6",
+    "handoff_sku": "W2421WAMR.AKOR1",
+    "color": "릴리 화이트 / 릴리 화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-W-Classic-830-r6",
+    "raw_sha256": "5cd093b935a2ad6e7223c5121c98c106e7580713980bbf95c9d6ca5106c12847",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "W2520WZNM": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-W-Classic-D20-830-r6",
+    "handoff_sku": "W2520WZNM.AKOR3",
+    "color": "릴리 화이트 / 릴리 화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-W-Classic-D20-830-r6",
+    "raw_sha256": "f10ed265503a0e7ca8d6e1f5837b58beedee5ddb700e1831462aa6c906a3e499",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2520wznm-akor3?modelId=MD10906834&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "WA2323EGZNR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-WA-LCD-Recessed-830-r6",
+    "handoff_sku": "WA2323EGZNR.AKOR",
+    "color": "네이처 베이지 / 네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-WA-LCD-Recessed-830-r6",
+    "raw_sha256": "3fee4eec241ef25aaeb470356a93d62c3aa08d1f27595640fa90b17872b7f004",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "WA2525EGP6R": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-WA-LCD-Flush-830-r6",
+    "handoff_sku": "WA2525EGP6R.AKOR",
+    "color": "네이처 베이지 / 네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-WA-LCD-Flush-830-r6",
+    "raw_sha256": "f18cf8d30e1c73c95f2442e3e735d1d9de495746a70e70000188976b5a017170",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "WA2525TAP6R": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-WA-LCD-Flush-830-r6",
+    "handoff_sku": "WA2525TAP6R.AKOR",
+    "color": "토프 / 아몬드",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-WA-LCD-Flush-830-r6",
+    "raw_sha256": "31b108ea98984a13b5178cc1b647671feb393877af07929d1c667ae614dff587",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "WA2525TTP6R": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-WA-LCD-Flush-830-r6",
+    "handoff_sku": "WA2525TTP6R.AKOR",
+    "color": "토프 / 토프",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-WA-LCD-Flush-830-r6",
+    "raw_sha256": "5832dda3d9cb8cc935039b8e37f93b3f7016457e3b22967c40027ba0941bdb8b",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "WA2525UUP6R": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-WA-LCD-Flush-830-r6",
+    "handoff_sku": "WA2525UUP6R.AKOR",
+    "color": "럭스 실버 / 럭스 실버",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-WA-LCD-Flush-830-r6",
+    "raw_sha256": "68807ca5770c976d95a3a436c33cabcf97dd0d1d0caa26d6acf1bcbcf5c34e26",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "WA2525YMP6R": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-WA-LCD-Flush-830-r6",
+    "handoff_sku": "WA2525YMP6R.AKOR",
+    "color": "네이처 네이비 / 네이처 크림 그레이",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-WA-LCD-Flush-830-r6",
+    "raw_sha256": "ff23520f1fc55a563032385eb0cde978e06cec4233ca762f9e615b632e07f30f",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "WL2521EGNR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-WL-LCD-Recessed-830-r6",
+    "handoff_sku": "WL2521EGNR.AKOR",
+    "color": "네이처 베이지 / 네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-WL-LCD-Recessed-830-r6",
+    "raw_sha256": "a4fadb8adb934585a81c17b1df7bd04b48c20f50bd4cc5c094e05b2c67b81ea0",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "WL2521EGZUR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-WL-LCD-Recessed-830-r6",
+    "handoff_sku": "WL2521EGZUR.AKOR",
+    "color": "네이처 베이지 / 네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-WL-LCD-Recessed-830-r6",
+    "raw_sha256": "664431ddf6d40eeec160a0c103950e3702e9b64fd327b5162a23f12bc5a3ef7f",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "WL2521WDUR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-WL-LCD-Recessed-830-r6",
+    "handoff_sku": "WL2521WDUR.AKOR",
+    "color": "릴리 화이트 / 릴리 화이트",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-WL-LCD-Recessed-830-r6",
+    "raw_sha256": "99b8240699157bf6c3f367c5319d4271fe3f03a62c0ce43f096f1472f5d57b17",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   },
+   "WL2522EGZUR": {
+    "package_id": "LG-Laundry-R6-56-Web",
+    "family_id": "LT-WL-LCD-Recessed-830-r6",
+    "handoff_sku": "WL2522EGZUR.AKOR",
+    "color": "네이처 베이지 / 네이처 그린",
+    "datum": "floor_center",
+    "y0_mm": 0,
+    "revision": "LG-Laundry-R6-56-Web LT-WL-LCD-Recessed-830-r6",
+    "raw_sha256": "c05ee57295a11b2e4f55b8b240931c0098f95630e8115e8343ae981f99731a1b",
+    "archive_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+    "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
+    "source_checked_at": "2026-12-08",
+    "thumbnail_source": "interactive_glb_render"
+   }
+  },
+  "lineup": {
+   "F17CTPR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F17-TPR-b63",
+    "handoff_sku": "F17CTPR.AKOR1",
+    "note": null
+   },
+   "F17HTPR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F17-TPR-b63",
+    "handoff_sku": "F17HTPR.AKOR1",
+    "note": null
+   },
+   "F17ITPR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F17-TPR-b63",
+    "handoff_sku": "F17ITPR.AKOR1",
+    "note": null
+   },
+   "F17NTPR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-F17-650-780-r6",
+    "handoff_sku": "F17NTPR.AKOR1",
+    "note": null
+   },
+   "F19WDLPR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F19-21-D-glass-b63",
+    "handoff_sku": "F19WDLPR.AKOR2",
+    "note": null
+   },
+   "F19WDWPR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-F19-WhiteDoor-770-r6",
+    "handoff_sku": "F19WDWPR.AKOR2",
+    "note": null
+   },
+   "F21VDSKR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-F21-Traditional-770-r6",
+    "handoff_sku": "F21VDSKR.AKOR2",
+    "note": null
+   },
+   "F21WDLPR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F19-21-D-glass-b63",
+    "handoff_sku": "F21WDLPR.AKOR2",
+    "note": null
+   },
+   "F24VDLPR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b64:F24-D-glass-b64",
+    "handoff_sku": "F24VDLPR.AKOR2",
+    "note": null
+   },
+   "F24VDSPR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-F24-Traditional-830-r6",
+    "handoff_sku": "F24VDSPR.AKOR2",
+    "note": null
+   },
+   "F24WDLPR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-F24-Traditional-830-r6",
+    "handoff_sku": "F24WDLPR.AKOR2",
+    "note": null
+   },
+   "F24WDWPR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-F24-Traditional-830-r6",
+    "handoff_sku": "F24WDWPR.AKOR2",
+    "note": null
+   },
+   "FG19VNR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-FG19-21-770-r6",
+    "handoff_sku": "FG19VNR.AKOR2"
+   },
+   "FG19WNR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-FG19-21-770-r6",
+    "handoff_sku": "FG19WNR.AKOR2"
+   },
+   "FG21GNR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-FG19-21-770-r6",
+    "handoff_sku": "FG21GNR.AKOR2"
+   },
+   "FG21KNR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-FG19-21-770-r6",
+    "handoff_sku": "FG21KNR.AKOR2"
+   },
+   "FG21VNR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-FG19-21-770-r6",
+    "handoff_sku": "FG21VNR.AKOR2"
+   },
+   "FG24EN": {
+    "note": null,
+    "family_id": "LG-Laundry-R6-56-Web:LW-FG24EN",
+    "handoff_sku": "FG24EN.AKOR2"
+   },
+   "FX23ENER": {
+    "family_id": "handoffs/LG-CONTINUATION-20261124-b26-r1:FX23-b26",
+    "handoff_sku": "FX23ENER.AKOR2",
+    "note": null
+   },
+   "FX23GNGR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-FX25",
+    "handoff_sku": "FX23GNGR.AKOR2",
+    "note": null
+   },
+   "FX23WNAR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-FX25",
+    "handoff_sku": "FX23WNAR.AKOR2",
+    "note": null
+   },
+   "FX24ENER": {
+    "family_id": "handoffs/LG-CONTINUATION-20261124-b23:FX24-reuse-r1",
+    "handoff_sku": "FX24ENER.AKOR2",
+    "note": null
+   },
+   "FX24GNGR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261124-b23:FX24-reuse-r1",
+    "handoff_sku": "FX24GNGR.AKOR2",
+    "note": null
+   },
+   "FX24KNTR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261124-b23:FX24-reuse-r1",
+    "handoff_sku": "FX24KNTR.AKOR2",
+    "note": null
+   },
+   "FX24WNR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261124-b23:FX24-reuse-r1",
+    "handoff_sku": "FX24WNR.AKOR2",
+    "note": null
+   },
+   "FX24WSR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261124-b23:FX24-reuse-r1",
+    "handoff_sku": "FX24WSR.AKOR2",
+    "note": null
+   },
+   "FX25EAR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-FX25",
+    "handoff_sku": "FX25EAR.AKOR2",
+    "note": null
+   },
+   "FX25ENR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261124-b27:FX25-b27",
+    "handoff_sku": "FX25ENR.AKOR2",
+    "note": null
+   },
+   "FX25GAR": {
+    "family_id": "LG-Laundry-R6-56-Web:LW-FX25",
+    "handoff_sku": "FX25GAR.AKOR2",
+    "note": null
+   },
+   "FX25GNR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261124-b27:FX25-b27",
+    "handoff_sku": "FX25GNR.AKOR2",
+    "note": null
+   },
+   "FX25WSQR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261124-b27:FX25-b27",
+    "handoff_sku": "FX25WSQR.AKOR2",
+    "note": null
+   },
+   "RD20ENER": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD20ENER-824",
+    "handoff_sku": "RD20ENER.AKOR",
+    "note": null
+   },
+   "RD20GNGR": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD20ENER-824",
+    "handoff_sku": "RD20GNGR.AKOR",
+    "note": null
+   },
+   "RD20KNR": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD20ENER-824",
+    "handoff_sku": "RD20KNR.AKOR"
+   },
+   "RD20KNTR": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD20ENER-824",
+    "handoff_sku": "RD20KNTR.AKOR",
+    "note": null
+   },
+   "RD20VNR": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD20ENER-824",
+    "handoff_sku": "RD20VNR.AKOR"
+   },
+   "RD20WNR": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD20ENER-824",
+    "handoff_sku": "RD20WNR.AKOR",
+    "note": null
+   },
+   "RD20WSQR": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD20-Steam-824-r6",
+    "handoff_sku": "RD20WSQR.AKOR"
+   },
+   "RD21ENR": {
+    "family_id": "handoffs/LG-CONTINUATION-20261124-b23:RD21ENR-b23",
+    "handoff_sku": "RD21ENR.AKOR",
+    "note": null
+   },
+   "RD21ESER": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD20-Steam-824-r6",
+    "handoff_sku": "RD21ESER.AKOR",
+    "note": null
+   },
+   "RD21GSGR": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD20-Steam-824-r6",
+    "handoff_sku": "RD21GSGR.AKOR",
+    "note": null
+   },
+   "RD25ASR": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25ASR.AKOR"
+   },
+   "RD25ESER": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25ESER.AKOR"
+   },
+   "RD25GSGR": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25GSGR.AKOR"
+   },
+   "RD25IS": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25IS.AKOR"
+   },
+   "RD25ISR": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25ISR.AKOR"
+   },
+   "RD25TSR": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25TSR.AKOR"
+   },
+   "RD25VSR": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RD25-Steam-824-r6",
+    "handoff_sku": "RD25VSR.AKOR"
+   },
+   "RG20GN": null,
+   "RH10VTA": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RH10-600-660-r6",
+    "handoff_sku": "RH10VTA.AKOR"
+   },
+   "RH10WTA": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RH10-600-660-r6",
+    "handoff_sku": "RH10WTA.AKOR"
+   },
+   "RH10WTW": {
+    "family_id": "LG-Laundry-R6-56-Web:LD-RH10-600-660-r6",
+    "handoff_sku": "RH10WTW.AKOR"
+   },
+   "T18DX7": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b59:T18-b59",
+    "handoff_sku": "T18DX7.AKOR",
+    "note": null
+   },
+   "T18MX7": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b59:T18-b59",
+    "handoff_sku": "T18MX7.AKOR",
+    "note": null
+   },
+   "T18MX7A": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b59:T18-b59",
+    "handoff_sku": "T18MX7A.AKOR",
+    "note": null
+   },
+   "T18PZ7": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b62:T18PZ7-b62",
+    "handoff_sku": "T18PZ7.AKOR",
+    "note": null
+   },
+   "T19DX7": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b60:T19-X-b60",
+    "handoff_sku": "T19DX7.AKOR",
+    "note": null
+   },
+   "T19DX8": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b60:T19-X-b60",
+    "handoff_sku": "T19DX8.AKOR",
+    "note": null
+   },
+   "T19MX7": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b60:T19-X-b60",
+    "handoff_sku": "T19MX7.AKOR",
+    "note": null
+   },
+   "T19MX7A": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b60:T19-X-b60",
+    "handoff_sku": "T19MX7A.AKOR",
+    "note": null
+   },
+   "T19MX8A": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b60:T19-X-b60",
+    "handoff_sku": "T19MX8A.AKOR",
+    "note": null
+   },
+   "T19OZ0": {
+    "family_id": "handoffs/LG-CORRECTION-20261125-b60-oz-r2:T19-OZ-b60",
+    "handoff_sku": "T19OZ0.AKOR",
+    "note": null
+   },
+   "T21GZ9": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b61:T21-22-Z9-b61",
+    "handoff_sku": "T21GZ9.AKOR",
+    "note": null
+   },
+   "T21MX9A": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b61:T21-25-X-b61",
+    "handoff_sku": "T21MX9A.AKOR",
+    "note": null
+   },
+   "T23PX9": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b61:T21-25-X-b61",
+    "handoff_sku": "T23PX9.AKOR",
+    "note": null
+   },
+   "T23PX9A": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b61:T21-25-X-b61",
+    "handoff_sku": "T23PX9A.AKOR",
+    "note": null
+   },
+   "T25OZ0": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b61:T25-OZ0-b61",
+    "handoff_sku": "T25OZ0.AKOR",
+    "note": null
+   },
+   "T25PX9A": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b61:T21-25-X-b61",
+    "handoff_sku": "T25PX9A.AKOR",
+    "note": null
+   },
+   "TR10MV4": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b58:TR10-13-b58",
+    "handoff_sku": "TR10MV4.AKOR2",
+    "note": null
+   },
+   "TR10WV4": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b58:TR10-13-b58",
+    "handoff_sku": "TR10WV4.AKOR2",
+    "note": null
+   },
+   "TR13MV4": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b58:TR10-13-b58",
+    "handoff_sku": "TR13MV4.AKOR2",
+    "note": null
+   },
+   "TR13WV4": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b58:TR10-13-b58",
+    "handoff_sku": "TR13WV4.AKOR2",
+    "note": null
+   },
+   "TR15DV5": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b62:TR15-16-b58",
+    "handoff_sku": "TR15DV5.AKOR",
+    "note": null
+   },
+   "TR15MV5": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b62:TR15-16-b58",
+    "handoff_sku": "TR15MV5.AKOR",
+    "note": null
+   },
+   "TR15WV5": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b62:TR15-16-b58",
+    "handoff_sku": "TR15WV5.AKOR",
+    "note": null
+   },
+   "TR16DV6": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b62:TR15-16-b58",
+    "handoff_sku": "TR16DV6.AKOR",
+    "note": null
+   },
+   "TR16MV6": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b62:TR15-16-b58",
+    "handoff_sku": "TR16MV6.AKOR",
+    "note": null
+   },
+   "TR16WV6": {
+    "family_id": "handoffs/LG-CONTINUATION-20261125-b62:TR15-16-b58",
+    "handoff_sku": "TR16WV6.AKOR",
+    "note": null
+   },
+   "W2320WANR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-W-Classic-D20-830-r6",
+    "handoff_sku": "W2320WANR.AKOR1"
+   },
+   "W2321EEAM": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-W-Classic-830-r6",
+    "handoff_sku": "W2321EEAM.AKOR1"
+   },
+   "W2420EGZR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-W-Classic-D20-830-r6",
+    "handoff_sku": "W2420EGZR.AKOR1"
+   },
+   "W2420WDR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-W-Classic-D20-830-r6",
+    "handoff_sku": "W2420WDR.AKOR1"
+   },
+   "W2421EEAMR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-W-Classic-830-r6",
+    "handoff_sku": "W2421EEAMR.AKOR1"
+   },
+   "W2421EGAMR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-W-Classic-830-r6",
+    "handoff_sku": "W2421EGAMR.AKOR1"
+   },
+   "W2421GEAMR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-W-Classic-830-r6",
+    "handoff_sku": "W2421GEAMR.AKOR1"
+   },
+   "W2421GGAMR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-W-Classic-830-r6",
+    "handoff_sku": "W2421GGAMR.AKOR1"
+   },
+   "W2421WAMR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-W-Classic-830-r6",
+    "handoff_sku": "W2421WAMR.AKOR1"
+   },
+   "W2520WZNM": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-W-Classic-D20-830-r6",
+    "handoff_sku": "W2520WZNM.AKOR3"
+   },
+   "WA2323EGZNR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-WA-LCD-Recessed-830-r6",
+    "handoff_sku": "WA2323EGZNR.AKOR"
+   },
+   "WA2525EGP6R": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-WA-LCD-Flush-830-r6",
+    "handoff_sku": "WA2525EGP6R.AKOR"
+   },
+   "WA2525TAP6R": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-WA-LCD-Flush-830-r6",
+    "handoff_sku": "WA2525TAP6R.AKOR"
+   },
+   "WA2525TTP6R": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-WA-LCD-Flush-830-r6",
+    "handoff_sku": "WA2525TTP6R.AKOR"
+   },
+   "WA2525UUP6R": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-WA-LCD-Flush-830-r6",
+    "handoff_sku": "WA2525UUP6R.AKOR"
+   },
+   "WA2525YMP6R": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-WA-LCD-Flush-830-r6",
+    "handoff_sku": "WA2525YMP6R.AKOR"
+   },
+   "WL21EGZU": {
+    "family_id": "handoffs/LG-team-reuse-20261124-r1:WL21-reuse-r1",
+    "handoff_sku": "WL21EGZU.AKOR",
+    "note": null
+   },
+   "WL21WDU": {
+    "family_id": "handoffs/LG-team-reuse-20261124-r1:WL21-reuse-r1",
+    "handoff_sku": "WL21WDU.AKOR",
+    "note": null
+   },
+   "WL2521EGNR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-WL-LCD-Recessed-830-r6",
+    "handoff_sku": "WL2521EGNR.AKOR"
+   },
+   "WL2521EGZUR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-WL-LCD-Recessed-830-r6",
+    "handoff_sku": "WL2521EGZUR.AKOR"
+   },
+   "WL2521WDUR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-WL-LCD-Recessed-830-r6",
+    "handoff_sku": "WL2521WDUR.AKOR"
+   },
+   "WL2522EGZUR": {
+    "family_id": "LG-Laundry-R6-56-Web:LT-WL-LCD-Recessed-830-r6",
+    "handoff_sku": "WL2522EGZUR.AKOR"
+   }
+  }
+ },
+ "budget": {
+  "active_bytes": 272898588,
+  "maximum_active_bytes": 275000000
+ }
+}

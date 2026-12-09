@@ -108,7 +108,8 @@ def test_before_area_does_not_filter_by_unselected_real_wall_width(home):
 
 def test_unknown_profile_remains_unknown_and_recommendations_remain_unconfirmed(home):
     client, svc, pid, room = home
-    client.put(f"/api/projects/{pid}/home/profile", json={"area_m2": None})
+    # Partial profile updates preserve unrelated fields. Clear household explicitly.
+    client.put(f"/api/projects/{pid}/home/profile", json={"area_m2": None,"people":"unknown","people_count":None})
     svc._save_room(pid, room.model_copy(update={"floor": [], "floors": []}))
     response = recommend(client, pid, before_area=True)
     assert response.status_code == 200, response.text
