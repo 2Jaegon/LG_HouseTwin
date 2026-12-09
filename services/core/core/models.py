@@ -87,6 +87,17 @@ class RoomObject(_Strict):
     yaw_rad: float = 0.0
     scan_depth_m: Optional[float] = None  # 스캔이 깊이를 못 재 벽까지 늘린 장이면 스캔이 적은 깊이 (worker/orient.seat_on_wall)
 
+    def posed(self, q: Optional[dict]) -> "RoomObject":
+        """scene_state.object_poses의 한 항목(옮긴 자리·돌린 방향·바꾼 크기)을 씌운 모습. 크기를 바꿔도 바닥 높이는 그대로"""
+        if not q:
+            return self
+        x, y, z = self.position
+        bbox = self.bbox_m
+        if q.get("size_m"):
+            w, h, d = q["size_m"]
+            y, bbox = y - bbox.h / 2 + h / 2, BBox(w=w, h=h, d=d)
+        return self.model_copy(update={"position": (q["center_xz"][0], y, q["center_xz"][1]), "yaw_rad": q["yaw_rad"], "bbox_m": bbox})
+
 
 class RoomLabel(_Strict):
     """도면에 적힌 방 이름과 그 글자가 있는 칸 안의 한 점 (평면 좌표, m)"""
