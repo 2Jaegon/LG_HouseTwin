@@ -183,3 +183,7 @@ products: {
 `POST /assembly/plans` 응답에 `work_plans`(기본 추천에서 뺀 공사 필요 안)와 `blocked_by_owned`가 더해졌다.
 
 `POST /api/projects/{pid}/assembly/recommendations`의 선택적 `before_area: true`는 가전 선선택 화면용이다. `scope`는 `kitchen`이며 `zone_id`, `wall_id`, `wall_range_mm`를 같이 보내면 422다. 집 전용면적·가구원 정보로 모델을 비교하되 주방 영역·벽을 자동 지정하지 않는다. 주방 치수는 미확인, 추천 상태는 확인 필요로 유지한다. 생략하면 기존 영역 기반 모드다. 선택 모델·수량은 `PUT home/profile`의 `planned[{category,sku}, ...]` 반복 레코드로 저장한다.
+
+가전 비교의 짧은 입력은 `PUT home/profile`에 `people_count`(엄격한 정수1~12 또는null), `comparison_space`(`kitchen/living/bedroom/utility/other` 또는null), `comparison_zone_id`(이 집의 같은 목적 영역id 또는null)를 저장한다. 생략한 프로필 값과 `planned`·`owned`는 보존한다. `planned:[]`는 명시적 선택 해제다. `area_m2:null`·`people_count:null`·비교 선택의null은 해당 값 초기화다. 정확 인원이 있으면 기존 `people` 구간과 일치해야 하며, 예전 구간 칩만 변경하면 이전 정확 인원은 해제한다.
+
+주방 이외 공간의 비교는 `{scope:"space",space:"utility",zone_id:"..."}`를 보낸다. 목적이 다른 영역·다른 집의 영역·방 밖 영역·`before_area`나 벽 구간과의 혼용은 거절한다. `planning_context.selected_space`에 단일 영역의 목적·실면적·평수·다각형을 반환한다. 공식 치수/용량의 참고 순위는 코드로 계산하며 설치 확인 필요를 적합으로 올리지 않는다. 이 조회는 영역·모델·수량을 바꾸지 않는다.

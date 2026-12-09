@@ -80,6 +80,22 @@ const safe=e=>String(e).replaceAll(token||'\0','[redacted]');
     assert.equal(new Set(qty.map(r=>r[0])).size,qty.length);
     if(process.env.COMPARISON_SHOT)await page.screenshot({path:process.env.COMPARISON_SHOT,fullPage:false});
     console.log('PASS 편집 취소·스크롤 보존 / 새로고침 복원 / 사용자 서버 쓰기0 / 브라우저 예외0');
+    let held,arrived;
+    const waiting=new Promise(resolve=>arrived=resolve);
+    await context.route('**/api/projects/p_001/home/profile',route=>{
+      if(route.request().method()==='PUT'){held=route;arrived();}else return route.continue();
+    });
+    await page.locator('[data-comparison-edit]').click();await page.locator('[data-comparison-people]').fill('7');
+    await page.locator('[data-comparison-next]').click();await page.locator('[data-comparison-next]').click();
+    await page.locator('[data-ka-ok]').click();await waiting;
+    await page.evaluate(()=>{location.hash='#/new';});
+    await page.locator('.comparison-brief').waitFor({state:'detached'});
+    const late=page.waitForResponse(r=>r.url().endsWith('/home/profile')&&r.request().method()==='PUT');
+    await held.continue();assert((await late).ok());
+    assert.equal(new URL(page.url()).hash,'#/new');assert.equal(await page.locator('.comparison-brief').count(),0);
+    assert.equal(errors.length,0,errors.join('\n'));assert.equal(unsafe.length,0);
+    await request('/home/profile','PUT',{people_count:6});
+    console.log('PASS 저장 중 화면 이동 정리 / 늦은 응답이 새 화면을 덮지 않음');
   }catch(error){
     if(page)console.error(safe(await page.locator('.comparison-brief,#designEntry,#lib .prod:first-child').allInnerTexts().catch(()=>[])));
     throw Error(safe(error.stack||error));
