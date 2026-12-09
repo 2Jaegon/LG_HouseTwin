@@ -29,7 +29,7 @@ PART_RANGE: dict[str, tuple] = {
     "shelves": (0, 8), "drawers": (0, 6), "doors": (0, 4),
     "kick_across": (False, True),              # 식기세척기 자리 앞까지 걸레받이를 이어 붙임
     "bowl": (False, True),                     # 싱크볼·수전
-    "style": (ENUM, ("door", "drawer", "open", "pullout", "flap", "homecafe", "niche")),  # 문짝·서랍 유형
+    "style": (ENUM, ("door", "drawer", "open", "pullout", "flap", "homecafe", "niche", "hanger", "hanger2", "shoe", "rail", "rail2")),  # 문짝·서랍 유형 (옷봉·신발 선반·열린 옷봉 포함)
     "hinge": (ENUM, ("l", "r")),               # 한 짝 문이 열리는 쪽 (경첩 쪽)
     "niche_y": (0, 2000), "niche_h": (0, 1500),  # 키큰장 가운데 열린 칸·가전 칸 (밑면 높이, 높이)
     "niche_dividers": (0, 4),                  # 상부장 하단 니치의 얇은 세로 구획 수
@@ -51,7 +51,7 @@ PART_RANGE: dict[str, tuple] = {
 }
 # 종류마다 고를 수 있는 문짝·서랍 유형
 STYLES = {"base": ("door", "drawer", "open", "pullout"), "wall": ("door", "flap", "open", "niche"),
-          "tall": ("door", "pullout", "open", "homecafe"), "low": ("door", "drawer", "open"), "low_wall": ("door", "drawer", "open")}
+          "tall": ("door", "pullout", "open", "homecafe", "hanger", "hanger2", "shoe", "rail", "rail2"), "low": ("door", "drawer", "open"), "low_wall": ("door", "drawer", "open")}
 FRAME = {"side_l": 18, "side_r": 18, "back": 0, "filler_l": 0, "filler_r": 0, "end_l": 0, "end_r": 0}
 BASE = {**FRAME, "counter": 30, "toe_kick": 150, "toe_recess": 50}
 # 벽면 맞춤가구 하부: 몸체 800 + 다리(걸레받이) 80 + 상판 30 (IKEA METOD 몸체·다리 구성을 시작값으로)
@@ -93,6 +93,9 @@ KINDS: dict[str, dict] = {
     "tvwall": {"label": "TV월", "stage": 1, "band": "tall", "shape": "tvwall", "host": ("tv",), "outer": (3000, 2400, 400),
                "parts": {**FRAME, "back": 9, "toe_kick": 0, "side_w": 600, "media_h": 450, "upper_h": 400, "cable": True, "vent": 50,
                          "shelves": 4, "doors": 1}},
+    # 세탁기·워시타워·스타일러·슈케어 칸: 냉장고장과 같은 열린 칸 + 위 수납장. 이 가전들은 LG 빌트인 공식 기준이 없어 칸 크기는 몸체 + 설치가이드 여유로만 잡는다
+    "appliance_tall": {"label": "가전 키큰장", "stage": 1, "host": ("wash_tower", "washer", "dryer", "washer_dryer", "styler", "shoe_care"), "band": "tall",
+                       "outer": (800, 2300, 900), "parts": {**FRAME, "back": 9, "upper_h": 400, "doors": 2}},
     "oven_tall": {"label": "오븐·전자레인지 키큰장", "stage": 1, "band": "tall", "host": ("oven", "microwave"), "outer": (600, 2280, 600),
                   "parts": {**FRAME, "back": 0, "toe_kick": 80, "toe_recess": 50, "niche_y": 850, "niche_h": 600, "drawers": 2, "doors": 1}},
     "cooktop_base": {"label": "인덕션 하부장", "stage": 1, "band": "base", "host": ("cooktop",), "outer": (800, 910, 600),
@@ -104,6 +107,7 @@ KINDS: dict[str, dict] = {
 }
 # 가전을 넣는 장의 빈 공간 (부재 계산식이 다른 것)
 HOSTS = {k for k, v in KINDS.items() if v.get("host")}
+UPPER_BAYS = ("fridge", "appliance_tall")  # 바닥부터 열린 가전 칸 + 위 수납장(upper_h)
 
 # 본체 밖 부재 (apps/web/js/cabinet.js layout과 같은 값, tests/unit/test_cabinet_envelope.py가 견준다).
 # 손잡이는 문 앞면에서 30 mm(HANDLE_OUT). 상판이 있는 하부장은 문 앞면이 상판 끝에서 20 mm(OVERHANG) 들어가 있어 10 mm 나온다
@@ -222,6 +226,11 @@ def normalize(cfg: dict) -> dict:
             for a, v in out[key].items():
                 if v is not None and not 1 <= v <= OUTER_RANGE[a][1]:
                     raise ValueError(f"{ko} {a}가 너무 작거나 커요")
+        # 3D도 잰 장 크기로: 외경 = 실측 안쪽 + 판재 (_designed의 거꾸로). 안 잰 축·되짚을 수 없는 칸은 그대로
+        for a, v in out["measured_mm"].items():
+            extra = _panels(kind, parts, a)
+            if v is not None and extra is not None and OUTER_RANGE[a][0] <= v + extra <= OUTER_RANGE[a][1]:
+                outer[a] = _int_if(v + extra)
     finish = {**DEFAULT_FINISH}
     for k, v in (cfg.get("finish") or {}).items():
         if k not in FINISH_PARTS:
@@ -274,11 +283,26 @@ def _side_total(p: dict) -> float:
     return sum(p.get(k, 0) for k in ("side_l", "side_r", "filler_l", "filler_r", "end_l", "end_r"))
 
 
+def _panels(kind: str, p: dict, axis: str) -> float | None:
+    """안쪽 → 외경에 더할 판재 (_designed와 짝). 칸 높이처럼 외경으로 되짚을 수 없으면 None."""
+    if axis == "w":
+        return None if kind in ("tvwall", "cooktop_base") else _side_total(p)
+    if axis == "d":
+        return None if kind == "cooktop_base" else p.get("back", 0)
+    if kind in UPPER_BAYS:
+        return p.get("upper_h", 0)
+    if kind == "dishwasher":
+        return p.get("counter", 0)
+    if kind in ("oven_tall", "tvwall", "cooktop_base"):
+        return None
+    return p.get("counter", 0) + p.get("toe_kick", 0)
+
+
 def _designed(c: dict) -> dict:
     o, p, kind = c["outer_mm"], c["parts"], c["kind"]
     w = o["w"] - _side_total(p)
     d = o["d"] - p.get("back", 0)
-    if kind == "fridge":
+    if kind in UPPER_BAYS:
         h = o["h"] - p.get("upper_h", 0)
     elif kind == "dishwasher":
         h = o["h"] - p.get("counter", 0)
@@ -329,7 +353,7 @@ def suggest(kind: str, rule: dict | None, base: dict | None = None) -> dict | No
     p = cfg["parts"]
     cfg["outer_mm"] = {
         "w": _int_if(want["w"] + _side_total(p)),
-        "h": _int_if(want["h"] + (p.get("upper_h", 0) if kind == "fridge" else p.get("counter", 0))),
+        "h": _int_if(want["h"] + (p.get("upper_h", 0) if kind in UPPER_BAYS else p.get("counter", 0))),
         "d": _int_if(want["d"] + p.get("back", 0)),
     }
     return normalize(cfg)

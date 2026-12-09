@@ -1,4 +1,6 @@
 """로그인·회원가입(고객/기사), 기사 관리, 리모델링 저장(자동·수동)과 되돌리기."""
+from datetime import date, timedelta
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -96,7 +98,7 @@ def test_technician_signup_needs_admin_approval(client):
     assert t["user"]["role"] == "technician" and t["user"]["status"] == "pending"
     assert t["user"]["center"] == "강남 서비스센터"
     # 기사 전용 정보(상담 요청 목록)는 승인 전엔 못 본다
-    c.post("/api/requests", json={"name": "고객", "contact": "010", "address": "주소"})
+    c.post("/api/requests", json={"name": "고객", "contact": "010", "address": "주소", "preferred_date": (date.today() + timedelta(days=1)).isoformat(), "agree": True})
     assert c.get("/api/requests").status_code == 401
     assert c.get("/api/requests", headers=bearer(t["token"])).status_code == 403
     cust = signup(c, "cust@example.com")
@@ -255,7 +257,7 @@ def test_customer_visit_request_links_to_technician_scan_in_me_requests(client):
     req = c.post(
         "/api/requests",
         json={"name": "김고객", "contact": "010-1234-5678", "address": "서울시 강남구 테헤란로 123",
-              "scope": "kitchen", "note": "공동현관 1234"},
+              "scope": "kitchen", "note": "공동현관 1234", "preferred_date": (date.today() + timedelta(days=1)).isoformat(), "agree": True},
         headers=bearer(cust["token"]),
     )
     assert req.status_code == 201, req.text

@@ -2,7 +2,7 @@
 import { esc, OBJ, PURPOSE } from "./core.js";
 import { furnitureSymbol, hasSymbol, roomOutline } from "./symbols.js";
 import { lookOf } from "./furncolors.js";
-import { doorHang, isSliding, slidePanels } from "./walk.js";
+import { doorHang, isSliding, replacedOpenings, slidePanels } from "./walk.js";
 import { isMainWall, roomNames, wallLength, wallNames, wallTitle } from "./wallnames.js";
 
 const WALL_MIN_PX = 5;   // 멀리서 봐도 벽이 이보다 가늘어지지 않게
@@ -97,12 +97,13 @@ export function planView(svg, room, opts = {}) {
   const walls = Object.fromEntries(room.walls.map((w) => [w.wall_id, w]));
   const lines = room.walls.map((w) => ({ a: V(w.start), b: V(w.end), half: Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX)) / 2 })); // 이름표가 피할 선
   let doors = "";
+  const swapped = replacedOpenings(room, opts.placements, opts.hiddenWalls); // 새로 단 문·창·벽으로 바뀐 문·창은 안 그린다 (새 것은 놓은 제품으로 그린다)
   for (const o of room.openings) {
     const w = walls[o.wall_id];
     if (!w) continue;
     const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
     const a = o.offset_m / L, b = (o.offset_m + o.width_m) / L;
-    if ((opts.hiddenOpenings || []).includes(o.opening_id)) continue;
+    if ((opts.hiddenOpenings || []).includes(o.opening_id) || swapped.has(o.opening_id)) continue;
     const p1 = [w.start[0] + dx * a, w.start[1] + dy * a], p2 = [w.start[0] + dx * b, w.start[1] + dy * b];
     const thick = Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX)) + sw(1);
     doors += `<line class="${o.type === "window" ? "window" : o.type === "opening" ? "door opening" : "door"}" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" style="stroke-width:${thick}px"/>`;
@@ -128,6 +129,13 @@ export function planView(svg, room, opts = {}) {
     const [w, , d] = c.size_m, [x, y] = c.center_xz, deg = ((c.yaw_rad - Math.PI / 2) * 180) / Math.PI;
     html += `<g class="hood-cand" data-cand="${esc(c.id)}"><rect transform="rotate(${deg} ${x} ${y})" x="${x - w / 2}" y="${y - d / 2}" width="${w}" height="${d}" rx="0.02" style="stroke-width:${sw(1.5)}px;stroke-dasharray:${sw(5)} ${sw(4)}"/>
       ${T(x, y - Math.max(w, d) / 2 - sw(5), sw(10), "후드 후보 · 미확정", `text-anchor="middle"`)}</g>`;
+  }
+  // 설비 핀(콘센트·급수·배수): 놓은 가전 위에 그려 가려지지 않게. 고치기는 영역·설비 창에서 한다 (여기선 누름을 막지 않는다)
+  for (const p of opts.pins || []) {
+    const [x, y] = p.xz, r = sw(7);
+    html += `<g class="hp-pin k-${esc(p.kind)} s-${esc(p.status)}" data-pin="${esc(p.pin_id)}" style="pointer-events:none">
+      <circle cx="${x}" cy="${y}" r="${r}" style="stroke-width:${sw(1.5)}px${p.status === "candidate" ? `;stroke-dasharray:${sw(3)} ${sw(2)}` : ""}"/>
+      ${T(x, y, sw(8), { power: "콘", water: "급", drain: "배" }[p.kind] || "", `text-anchor="middle" dominant-baseline="central"`)}</g>`;
   }
   let corner = ""; // 나침반·축척: 화면 모서리에 똑바로
   if (opts.northDeg != null) {  // 나침반: 평면도 오른쪽 위 (북쪽은 집 좌표 각도라 화면을 돌린 만큼 같이 돈다)

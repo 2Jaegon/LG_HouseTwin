@@ -97,3 +97,20 @@ def test_seen_span_marks_what_the_scan_actually_saw():
     a, b = w["f1"].seen_m                                       # 아래 바깥벽: 왼쪽 방 부분만
     assert a == pytest.approx(0.1, abs=0.01) and b == pytest.approx(4.9, abs=0.01)
     assert w["f5"].seen_m is not None and w["f5"].seen_m[1] - w["f5"].seen_m[0] > 3.5
+
+
+def test_plan_opening_wider_than_the_scanned_floor_is_not_narrowed():
+    """우리 집 드레스룸 붙박이장 앞(fw32, 길이 1.938): 도면 트인 곳 1.582 m 가운데 스캔 바닥이 닿은 0.745 m만 남고
+    나머지 0.864 m가 벽으로 막혀 장 절반을 가렸다 (2026-12-09)."""
+    plan = plan_house(extra=[wall("f6", (2.5, 0), (2.5, 1.938), 0.1)])
+    closet = Opening(opening_id="fop1", type="opening", wall_id="f6", offset_m=0.178, width_m=1.582, height_m=2.2)
+    r = run(scan_room(y1=0.9), plan=plan, openings=[closet])   # 스캔은 아래 0.9 m까지만 찍혔다
+    assert r.openings == [closet]
+
+
+def test_door_in_a_partly_opened_stretch_stays_open_over_its_whole_width():
+    plan = plan_house(extra=[wall("f6", (2.5, 0), (2.5, 4), 0.1)])
+    door = Opening(opening_id="fd", type="door", wall_id="f6", offset_m=1.0, width_m=0.9, height_m=2.1)
+    [o] = run(scan_room(y1=1.5), plan=plan, openings=[door]).openings   # 스캔 바닥은 문 폭 중간(1.5)에서 끝난다
+    assert o.type == "opening" and o.offset_m == pytest.approx(0.18, abs=0.04)
+    assert o.offset_m + o.width_m == pytest.approx(1.9)   # 문이 열려 있던 1.9까지는 벽으로 막지 않는다

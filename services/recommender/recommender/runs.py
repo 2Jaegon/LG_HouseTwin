@@ -363,6 +363,104 @@ def fit_spots(lay: dict, band_: str, w: float, step: float = 50) -> list[float]:
     return res
 
 
+CEIL_GAP_MM = 10  # 키 큰 옷장 프레임을 세워 조립하려면 천장이 몸체보다 이만큼은 높아야 한다 (IKEA PAX 201 → 천장 202)
+
+
+def sets_for(room: str | None) -> list[dict]:
+    """그 방의 기본 세트 (cabinet_presets.json starters, 앞의 것이 기본)."""
+    return [s for s in presets()["starters"] if s["room"] == room and room != "kitchen"]
+
+
+def _outer_h(pr: dict, h_body: float) -> float:
+    p = {**KINDS[pr["kind"]]["parts"], **pr.get("parts", {})}
+    return h_body + p.get("toe_kick", 0) + p.get("counter", 0)
+
+
+def _pick_h(pr: dict, ceiling_mm: float | None) -> float:
+    """몸체 높이 옵션 중 천장 아래(CEIL_GAP_MM)에 드는 가장 큰 것. 천장을 모르면 가장 낮은 것."""
+    if not pr.get("body_mm"):
+        return pr["outer_mm"]["h"]
+    hs = sorted(pr.get("options", {}).get("h") or [pr["body_mm"]["h"]])
+    ok = [h for h in hs if ceiling_mm and _outer_h(pr, h) + CEIL_GAP_MM <= ceiling_mm]
+    return _outer_h(pr, ok[-1] if ok else hs[0])
+
+
+def _widths(pr: dict) -> list[int]:
+    w = (pr.get("body_mm") or pr.get("outer_mm"))["w"]
+    return sorted(set(pr.get("options", {}).get("w") or [w]))
+
+
+def _fill(length: float, opts: list[int], most: int = 12) -> list[int]:
+    """폭 옵션을 더해 length를 가장 적게 남기는 조합 (같으면 적은 개수). 큰 폭부터."""
+    best = {0: []}  # 합 → 그 합을 만드는 가장 적은 조합
+    for _ in range(most):
+        nxt = dict(best)
+        for s, combo in best.items():
+            for w in opts:
+                t = s + w
+                if t <= length + 0.5 and (t not in nxt or len(combo) + 1 < len(nxt[t])):
+                    nxt[t] = combo + [w]
+        if nxt == best:
+            break
+        best = nxt
+    return sorted(best[max(best)], reverse=True)
+
+
+BAY_UPPER_MIN_MM = 100   # 가전 칸 위 수납장을 이보다 얇게는 줄이지 않는다
+
+
+def _bay_under(pr: dict, ceiling_mm: float | None) -> dict:
+    """천장이 낮으면 가전 칸 위 수납장(upper_h)만 줄여 천장 아래(CEIL_GAP_MM)에 맞춘다. 가전 자리 높이는 그대로.
+    못 줄이면(위 수납장이 BAY_UPPER_MIN_MM보다 얇아짐) 그대로 둔다 (미리보기가 천장 문제로 알린다)."""
+    if not (pr.get("bay") and ceiling_mm):
+        return {}
+    h, up = pr["outer_mm"]["h"], (pr.get("parts") or {}).get("upper_h", 0)
+    over = math.ceil((h + CEIL_GAP_MM - ceiling_mm) / 10) * 10
+    if over <= 0 or up - over < BAY_UPPER_MIN_MM:
+        return {}
+    return {"outer_mm": {"w": pr["outer_mm"]["w"], "h": h - over}, "parts": {"upper_h": up - over}}
+
+
+def fit_set(lay: dict, set_id: str, ceiling_mm: float | None) -> dict:
+    """빈 벽(layout 결과, 세트 밖 물건은 usage.free에서 이미 뺀 것)에 방 세트를 채운다.
+    고정 모듈은 제 크기로, 늘림(stretch) 칸은 남은 폭을 똑같이 나눠 폭 옵션 조합으로 채운다.
+    문·창·가구를 피한 가장 긴 빈 구간 하나만 쓴다. 남는 폭이 틈막이판(100 mm)보다 크면 가운데 둔다.
+    돌려줌: {rows: {base: [{preset, s_mm, outer_mm: {w, h}}], wall: []}, span: [a, b] | None, reason: str | None}."""
+    st = next((s for s in presets()["starters"] if s["id"] == set_id), None)
+    if st is None:
+        raise ValueError(f"없는 세트: {set_id}")
+    by = presets()["by_id"]
+    items = [it if isinstance(it, dict) else {"fixed": it} for it in st["items"]]
+    tall = any(band(preset_cfg(p)) == "tall" for it in items for p in it.get("stretch") or [it["fixed"]])
+    gaps = _gaps(lay, "tall" if tall else "base")
+    empty = {"rows": {"base": [], "wall": []}, "span": None}
+    if not gaps:
+        return {**empty, "reason": "이 벽에는 문·창·가구를 피해 장을 둘 빈 자리가 없어요"}
+    a, b = max(gaps, key=lambda g: g[1] - g[0])
+    fixed_w = sum((by[it["fixed"]].get("body_mm") or by[it["fixed"]]["outer_mm"])["w"] for it in items if "fixed" in it)
+    slots = [it for it in items if "stretch" in it]
+    share = (b - a - fixed_w) / len(slots) if slots else 0
+    if fixed_w > b - a + 0.5 or (slots and not fixed_w and share < min(_widths(by[slots[0]["stretch"][0]])) - 0.5):
+        return {**empty, "reason": f"빈 벽이 {round(b - a):,} mm로 짧아 {st['label']} 세트를 둘 수 없어요"}
+    mods = []
+    for it in items:
+        if "fixed" in it:
+            pr = by[it["fixed"]]
+            w = (pr.get("body_mm") or pr["outer_mm"])["w"]
+            mods.append({"preset": pr["id"], "outer_mm": {"w": w, "h": _pick_h(pr, ceiling_mm)}, **_bay_under(pr, ceiling_mm)})
+            continue
+        for i, w in enumerate(_fill(max(0.0, share), _widths(by[it["stretch"][0]]))):
+            pr = by[it["stretch"][i % len(it["stretch"])]]
+            mods.append({"preset": pr["id"], "outer_mm": {"w": w, "h": _pick_h(pr, ceiling_mm)}})
+    left = (b - a) - sum(m["outer_mm"]["w"] for m in mods)
+    s = a + (left / 2 if left > FILLER_MAX_MM else 0)
+    s = round(s / 10) * 10 if left > FILLER_MAX_MM else s
+    for m in mods:
+        m["s_mm"] = round(s, 1)
+        s += m["outer_mm"]["w"]
+    return {"rows": {"base": mods, "wall": []}, "span": [round(a), round(b)], "reason": None}
+
+
 def first_fit(lay: dict, band_: str, w: float) -> float | None:
     """새 모듈을 처음 보여 줄 자리: 그 높이 구간에서 비어 있고 문·통로(상부는 창도)를 피한 가장 왼쪽. 없으면 None (자리를 지어내지 않는다)."""
     spots = fit_spots(lay, band_, w)

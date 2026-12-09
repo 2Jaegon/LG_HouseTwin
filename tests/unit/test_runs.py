@@ -43,14 +43,10 @@ def test_body_height_gets_legs_and_counter_added():
     assert w["outer_mm"] == {"w": 600, "h": 600, "d": 370} and w["base_mm"] == 1500
 
 
-def test_starters_only_use_known_presets():
+def test_starters_are_room_sets():
     data = presets()
     ids = {s["id"] for s in data["starters"]}
-    assert ids == {"empty", "kitchen", "tvwall", "storage"}
-    for s in data["starters"]:
-        for tier in ("base", "wall"):
-            for x in s["rows"][tier]:
-                assert (x if isinstance(x, str) else x["preset"]) in data["by_id"]
+    assert ids == {"wardrobe", "wardrobe_styler", "dressroom", "shoes", "shoes_care", "laundry", "tvwall", "storage"}
 
 
 def test_modules_stack_left_to_right_on_the_wall_face():

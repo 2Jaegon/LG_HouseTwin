@@ -112,7 +112,7 @@ def _open_spans(w, walls, scan_walls, scan_floors, seen):
 def reconcile(scan_walls, walls, openings, scan_floors) -> Result:
     """walls·openings: 도면 기준 구조(스캔 좌표). scan_walls: 스캔이 잰 방 쪽 면. scan_floors: 스캔 바닥 테두리들.
 
-    벽은 그대로 두고 seen_m만 적는다. 스캔 바닥이 지나가는 도면 벽 구간은 트인 곳으로 내고, 그 구간에 걸친 도면 문·창은 뺀다."""
+    벽은 그대로 두고 seen_m만 적는다. 스캔 바닥이 지나가는 도면 벽 구간은 트인 곳으로 내고, 그 구간에 걸친 도면 문·창은 그 트인 곳에 합친다."""
     from core.models import Opening
 
     xs = [q for w in scan_walls for q in (w.start, w.end)] or [(0.0, 0.0)]
@@ -125,7 +125,7 @@ def reconcile(scan_walls, walls, openings, scan_floors) -> Result:
         if w is not None:
             seen.setdefault(w.wall_id, []).append(sw)
 
-    walls_out, cuts = [], []
+    walls_out, cuts, gone = [], [], set()
     for w in walls:
         L = math.dist(w.start, w.end)
         u = _dir(w.start, w.end)
@@ -134,10 +134,15 @@ def reconcile(scan_walls, walls, openings, scan_floors) -> Result:
         if ts:
             span = (round(max(0.0, min(ts)), 3), round(min(L, max(ts)), 3))
         walls_out.append(w.model_copy(update={"seen_m": span}))
+        mine = [o for o in openings if o.wall_id == w.wall_id]
         for k, (a, b) in enumerate(_open_spans(w, walls, scan_walls, scan_floors or [], seen.get(w.wall_id, []))):
+            hit = [o for o in mine if min(b, o.offset_m + o.width_m) - max(a, o.offset_m) > 0]
+            if any(o.type == "opening" and o.offset_m - a < MIN_OPEN_M and b - o.offset_m - o.width_m < MIN_OPEN_M for o in hit):
+                continue  # 도면이 이미 터 둔 곳 (밖으로 나간 만큼은 따로 낼 길이가 못 된다): 스캔이 본 만큼으로 좁히지 않는다
+            # 걸친 도면 문·창·트인 곳은 이 트인 곳이 된다. 도면에서 열려 있던 폭은 그대로 열어 둔다
+            a = min([a] + [o.offset_m for o in hit])
+            b = max([b] + [o.offset_m + o.width_m for o in hit])
+            gone.update(o.opening_id for o in hit)
             cuts.append(Opening(opening_id=f"so{w.wall_id}_{k}", type="opening", wall_id=w.wall_id, offset_m=round(a, 4),
                                 width_m=round(b - a, 4), height_m=w.scanned.height_m))
-    ops = [o for o in openings
-           if not any(c.wall_id == o.wall_id and min(c.offset_m + c.width_m, o.offset_m + o.width_m) - max(c.offset_m, o.offset_m) > 0
-                      for c in cuts)]
-    return Result(walls_out, ops + cuts)
+    return Result(walls_out, [o for o in openings if o.opening_id not in gone] + cuts)

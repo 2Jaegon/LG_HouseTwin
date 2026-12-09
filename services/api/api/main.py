@@ -426,12 +426,42 @@ class RequestIn(BaseModel):
     note: Optional[str] = Field(default=None, max_length=500)
 
 
+class VisitIn(BaseModel):
+    """방문 스캔 신청. 필수: 이름·연락처·주소·희망 날짜·개인정보 동의. 선택: 시간대·스캔 범위·메모."""
+    name: str = Field(min_length=1, max_length=50)
+    contact: str = Field(min_length=1, max_length=50)
+    address: str = Field(min_length=1, max_length=200)
+    preferred_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    preferred_slot: Optional[Literal["am", "pm"]] = None
+    scope: Optional[str] = Field(default=None, max_length=40)
+    note: Optional[str] = Field(default=None, max_length=500)
+    agree: Literal[True]
+
+
+class VisitPatchIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    technician_id: Optional[str] = Field(default=None, max_length=64)
+    visit_at: Optional[str] = Field(default=None, max_length=16)
+    status: Optional[Literal["canceled"]] = None
+
+
 class MeasureIn(BaseModel):
     length_m: Optional[float] = None
     height_m: Optional[float] = None
     depth_m: Optional[float] = None
     by: str = "technician"
     confirm: bool = False  # 스캔과 30% 넘게 다를 때 '이 벽이 맞다'고 한 번 더 누른 것
+
+
+class SiteMeasureIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    w_mm: Optional[float] = Field(None, ge=50, le=30000, description="가전 자리 안쪽 폭 (줄자, mm)")
+    h_mm: Optional[float] = Field(None, ge=50, le=30000, description="가전 자리 높이 (줄자, mm)")
+    d_mm: Optional[float] = Field(None, ge=50, le=30000, description="벽감 깊이 (줄자, mm)")
+
+
+class WallSiteIn(SiteMeasureIn):
+    at: list[float] = Field(min_length=2, max_length=2, description="벽 앞 방 쪽 한 점 [x, z] (m)")
 
 
 class ZoneIn(BaseModel):
@@ -534,6 +564,7 @@ class ObjectPoseIn(BaseModel):
     model_config = {"extra": "forbid"}
     center_xz: list[float] = Field(..., min_length=2, max_length=2)
     yaw_rad: float = 0.0
+    size_m: list[float] | None = Field(None, min_length=3, max_length=3, description="[폭, 높이, 깊이] m. 없으면 전에 바꾼 크기 그대로")
 
 
 class HiddenManyIn(BaseModel):
@@ -552,15 +583,32 @@ def health(s: Service = S):
 
 
 @app.post("/api/requests", status_code=201)
-def create_request(body: RequestIn, u: Optional[dict] = ME_OPT, s: Service = S):
-    return s.create_request(body.name, body.contact, body.address, body.preferred_at,
-                            scope=body.scope, note=body.note, user=u)
+def create_request(body: VisitIn, u: Optional[dict] = ME_OPT, s: Service = S):
+    return s.create_request(body.name, body.contact, body.address, body.preferred_date, body.preferred_slot,
+                            scope=body.scope, note=body.note, agree=body.agree, user=u)
 
 
 @app.get("/api/requests")
-def list_requests(_: dict = TECH, s: Service = S):
-    """고객 이름·연락처·주소가 있어서 승인된 기사와 관리자만 본다."""
-    return s.list_requests()
+def list_requests(u: dict = TECH, s: Service = S):
+    """고객 이름·연락처·주소가 있어서 승인된 기사와 관리자만 본다. 기사는 내 배정과 안 맡은 신청만."""
+    return s.list_requests(u)
+
+
+@app.get("/api/requests/{rid}")
+def get_visit_request(rid: str, k: Optional[str] = None, u: Optional[dict] = ME_OPT, s: Service = S):
+    """신청한 사람만: 신청 때 받은 토큰(k)이나 신청한 계정 로그인."""
+    return s.customer_request(rid, key=k, user=u)
+
+
+@app.post("/api/requests/{rid}/cancel")
+def cancel_visit_request(rid: str, k: Optional[str] = None, u: Optional[dict] = ME_OPT, s: Service = S):
+    return s.cancel_request(rid, key=k, user=u)
+
+
+@app.patch("/api/requests/{rid}")
+def update_visit_request(rid: str, body: VisitPatchIn, u: dict = TECH, s: Service = S):
+    """배정·방문 시간·취소. 관리자는 아무 기사나, 기사는 안 맡은 신청 맡기와 내 배정 시간 확정."""
+    return s.update_request(rid, u, body.model_dump(exclude_unset=True))
 
 
 @app.post("/api/projects", status_code=201)
@@ -657,6 +705,39 @@ def clear_measured(pid: str, wid: str, s: Service = S):
     return s.clear_measurement(pid, wid)
 
 
+@app.get("/api/projects/{pid}/placements/{plid}/site")
+def get_site(pid: str, plid: str, s: Service = S):
+    """놓은 가전 자리(벽감·벽 구간)의 지금 폭·높이·깊이와 잰 값"""
+    return s.site_info(pid, plid)
+
+
+@app.put("/api/projects/{pid}/placements/{plid}/site")
+def set_site(pid: str, plid: str, body: SiteMeasureIn, s: Service = S):
+    """줄자로 잰 자리 치수: 그 자리 벽만 옮기고 판정을 실측 기준으로 다시 한다"""
+    return s.set_site_measure(pid, plid, body.w_mm, body.h_mm, body.d_mm)
+
+
+@app.delete("/api/projects/{pid}/placements/{plid}/site")
+def clear_site(pid: str, plid: str, s: Service = S):
+    return s.clear_site_measure(pid, plid)
+
+
+# 가전 없이 벽으로 고른 자리 (빈 벽감·벽 구간). x, y는 벽 앞 방 쪽 한 점 (어느 쪽이 방인지 정한다)
+@app.get("/api/projects/{pid}/walls/{wid}/site")
+def get_wall_site(pid: str, wid: str, x: float, y: float, s: Service = S):
+    return s.site_info(pid, wall_id=wid, at=(x, y))
+
+
+@app.put("/api/projects/{pid}/walls/{wid}/site")
+def set_wall_site(pid: str, wid: str, body: WallSiteIn, s: Service = S):
+    return s.set_site_measure(pid, None, body.w_mm, body.h_mm, body.d_mm, wall_id=wid, at=body.at)
+
+
+@app.delete("/api/projects/{pid}/walls/{wid}/site")
+def clear_wall_site(pid: str, wid: str, x: float, y: float, s: Service = S):
+    return s.clear_site_measure(pid, wall_id=wid, at=(x, y))
+
+
 @app.get("/api/projects/{pid}/zones")
 def list_zones(pid: str, s: Service = S):
     return s.list_zones(pid)
@@ -680,6 +761,11 @@ def patch_zone(pid: str, zid: str, body: ZonePatch, s: Service = S):
 @app.delete("/api/projects/{pid}/zones/{zid}", status_code=204)
 def delete_zone(pid: str, zid: str, s: Service = S):
     s.delete_zone(pid, zid)
+
+
+@app.post("/api/projects/{pid}/zones/{zid}/restore")
+def restore_zone(pid: str, zid: str, s: Service = S):
+    return s.restore_zone(pid, zid)
 
 
 @app.put("/api/projects/{pid}/style")
@@ -814,7 +900,7 @@ def decor_list():
 
 
 # ---- 빌트인 주방 맞춤장 (docs/specs/builtin-kitchen.md) ----
-CabKind = Literal["fridge", "dishwasher", "sink", "drawer", "base", "wall", "pantry", "tall", "glass_wall", "glass_tall", "low", "low_wall",
+CabKind = Literal["fridge", "appliance_tall", "dishwasher", "sink", "drawer", "base", "wall", "pantry", "tall", "glass_wall", "glass_tall", "low", "low_wall",
                   "corner", "island_storage", "tvwall", "oven_tall", "cooktop_base", "hood_cab", "counter", "filler", "end_panel"]
 Mm = Annotated[float, Field(ge=0, le=4000)]
 
@@ -1068,7 +1154,8 @@ class RunIn(BaseModel):
     model_config = {"extra": "forbid"}
     run_id: Optional[str] = Field(None, max_length=40)
     wall_id: str = Field(max_length=40)
-    room: Optional[Literal["kitchen", "living", "storage"]] = None
+    room: Optional[Literal["kitchen", "living", "storage", "bedroom", "entrance", "utility"]] = None
+    inward_xz: Optional[tuple[Annotated[float, Field(ge=-1000, le=1000, allow_inf_nan=False)], Annotated[float, Field(ge=-1000, le=1000, allow_inf_nan=False)]]] = Field(None, description="장 정면 쪽 점 (방 세트가 영역에서 정함, 세트에 저장)")
     start_mm: RunStart = Field(default_factory=RunStart)
     rows: RunRows = Field(default_factory=RunRows)
     align: bool = Field(False, description="하부 장 상판 높이를 다리 높이로 맞추기 (가전 매입부는 그대로)")
@@ -1093,6 +1180,17 @@ def _run_spec(body: RunIn) -> dict:
 @app.get("/api/cabinet/presets")
 def cabinet_presets(s: Service = S):
     return s.cabinet_presets()
+
+
+class RunSetIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    wall_id: str = Field(max_length=40)
+    set_id: Optional[str] = Field(None, max_length=40, description="cabinet_presets.json starters id. 없으면 그 방 기본 세트")
+
+
+@app.post("/api/projects/{pid}/runs/set")
+def run_set(pid: str, body: RunSetIn, s: Service = S):
+    return s.run_set(pid, body.wall_id, body.set_id)
 
 
 @app.post("/api/projects/{pid}/runs/preview")
@@ -1273,7 +1371,8 @@ class PlansIn(BaseModel):
 class RecommendationsIn(BaseModel):
     model_config = {"extra":"forbid"}
     before_area: bool = Field(False,strict=True)
-    scope: Literal["kitchen","wall"] = "kitchen"
+    scope: Literal["kitchen","wall","space"] = "kitchen"
+    space: Optional[Literal["kitchen","living","bedroom","utility","other"]] = None
     zone_id: Optional[str] = Field(None,max_length=40)
     wall_id: Optional[str] = Field(None,max_length=40)
     wall_range_mm: Optional[list[float]] = Field(None,min_length=2,max_length=2)
@@ -1486,15 +1585,62 @@ def hide_opening(pid: str, oid: str, body: HiddenIn, s: Service = S):
     return s.set_opening_hidden(pid, oid, body.hidden)
 
 
+WindowStyle = Literal["auto", "fixed", "sliding2", "sliding4"]
+
+
 class OpeningSizeIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     width_m: Optional[float] = Field(None, gt=0, le=10, description="폭 (m)")
     height_m: Optional[float] = Field(None, gt=0, le=5, description="높이 (m)")
+    sill_m: Optional[float] = Field(None, ge=0, le=4, description="바닥에서 창 아래까지 (m)")
+    style: Optional[WindowStyle] = Field(None, description="창 종류: auto(크기로) · fixed 고정창 · sliding2·sliding4 미닫이")
 
 
 @app.put("/api/projects/{pid}/openings/{oid}/size")
 def size_opening(pid: str, oid: str, body: OpeningSizeIn, s: Service = S):
-    return s.set_opening_size(pid, oid, body.width_m, body.height_m)
+    return s.set_opening_size(pid, oid, body.width_m, body.height_m, body.sill_m, body.style)
+
+
+class WallMoveIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    distance_m: float = Field(ge=-6, le=6, description="벽에 수직으로 옮길 거리 (m). + = 집 바깥쪽")
+
+
+class WallHeightIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    height_m: float = Field(ge=0.1, le=5)
+
+
+class WallOpeningAddIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    type: Literal["door", "window"]
+    width_m: float = Field(ge=0.4, le=6)
+    height_m: Optional[float] = Field(None, ge=0.3, le=5)
+    sill_m: Optional[float] = Field(None, ge=0, le=4)
+    offset_m: Optional[float] = Field(None, ge=0, le=100)
+    style: Optional[WindowStyle] = None
+
+
+@app.post("/api/projects/{pid}/walls/{wid}/move")
+async def move_wall(pid: str, wid: str, body: WallMoveIn, s: Service = S):
+    """발코니 확장: 벽을 수직으로 옮긴다. 닿은 벽은 늘고 줄고, 나란한 벽(새시)까지 밀면 합친다. 3D를 다시 만든다"""
+    return await run_in_threadpool(s.move_wall, pid, wid, body.distance_m)
+
+
+@app.put("/api/projects/{pid}/walls/{wid}/height")
+async def wall_height(pid: str, wid: str, body: WallHeightIn, s: Service = S):
+    return await run_in_threadpool(s.set_wall_height, pid, wid, body.height_m)
+
+
+@app.post("/api/projects/{pid}/walls/{wid}/openings")
+async def add_wall_opening(pid: str, wid: str, body: WallOpeningAddIn, s: Service = S):
+    return await run_in_threadpool(s.add_wall_opening, pid, wid, body.type, body.width_m, body.height_m, body.sill_m, body.style, body.offset_m)
+
+
+@app.post("/api/projects/{pid}/walls/undo")
+async def undo_wall_change(pid: str, s: Service = S):
+    """가장 최근의 벽 옮기기·벽 높이·벽에 창 넣기를 되돌린다"""
+    return await run_in_threadpool(s.undo_wall_change, pid)
 
 
 class OpeningHangIn(BaseModel):
@@ -1518,6 +1664,23 @@ def fit_gap(pid: str, plid: str, s: Service = S):
     return s.fit_gap(pid, plid)
 
 
+@app.get("/api/projects/{pid}/placements/{plid}/alternatives")
+def alternatives(pid: str, plid: str, limit: int = Query(3, ge=1, le=10), s: Service = S):
+    """놓은 제품이 불가·조건부일 때 같은 자리에 들어가는 같은 종류 제품 (저장하지 않음)."""
+    return s.alternatives(pid, plid, limit)
+
+
+class AlternativeApplyIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    sku: str = Field(min_length=1, max_length=40)
+
+
+@app.post("/api/projects/{pid}/placements/{plid}/alternatives/apply")
+def apply_alternative(pid: str, plid: str, body: AlternativeApplyIn, s: Service = S):
+    """추천한 제품으로 바꿔 같은 자리에 놓는다 (자리는 서버가 다시 계산)."""
+    return s.apply_alternative(pid, plid, body.sku)
+
+
 class SuggestIn(BaseModel):
     model_config = {"extra": "forbid"}
     skus: list[str] = Field(max_length=60)
@@ -1532,6 +1695,19 @@ def suggest(pid: str, body: SuggestIn, s: Service = S):
 @app.post("/api/projects/{pid}/pose-check")
 def pose_check(pid: str, body: PoseIn, s: Service = S):
     return s.pose_check(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.placement_id, body.size_m, body.base_m, body.slot)
+
+
+class InstallAnswerIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    condition_type: str = Field(min_length=1, max_length=80)
+    value: Optional[float] = None
+    confirmed: Optional[bool] = None
+    photo: Optional[str] = Field(None, max_length=3000000, pattern=r"^data:image/(jpeg|png|webp);base64,")
+
+
+@app.put("/api/projects/{pid}/placements/{plid}/install-answer")
+def install_answer(pid: str, plid: str, body: InstallAnswerIn, s: Service = S):
+    return s.save_install_answer(pid, plid, body.condition_type, body.value, body.confirmed, body.photo)
 
 
 @app.patch("/api/projects/{pid}/placements/{plid}")
@@ -1729,7 +1905,7 @@ def hide_objects(pid: str, body: HiddenManyIn, s: Service = S):
 
 @app.put("/api/projects/{pid}/objects/{oid}/pose")
 def move_object(pid: str, oid: str, body: ObjectPoseIn, s: Service = S):
-    return s.move_object(pid, oid, body.center_xz, body.yaw_rad)
+    return s.move_object(pid, oid, body.center_xz, body.yaw_rad, body.size_m)
 
 
 @app.delete("/api/projects/{pid}/objects/{oid}/pose")
@@ -1874,6 +2050,9 @@ class SpacesIn(_Strict):
 
 class HomeProfileIn(_Strict):
     people: Literal["1인", "2인", "3인", "4인 이상", "unknown"] = "unknown"
+    people_count: Optional[int] = Field(None,strict=True,ge=1,le=12)
+    comparison_space: Optional[Literal["kitchen","living","bedroom","utility","other"]] = None
+    comparison_zone_id: Optional[str] = Field(None,min_length=1,max_length=40)
     owned: Optional[list[ApplianceIn]] = Field(default=None, max_length=30)
     planned: list[ApplianceIn] = Field(default_factory=list, max_length=30)
     remodel: Literal["none", "partial", "full", "unknown"] = "unknown"
@@ -1949,9 +2128,10 @@ def home_get(pid: str, s: Service = S):
 
 @app.put("/api/projects/{pid}/home/profile")
 def home_profile(pid: str, body: HomeProfileIn, s: Service = S):
-    data=body.model_dump(exclude_none=True)
-    if "area_m2" in body.model_fields_set:
-        data["area_m2"]=body.area_m2
+    data=body.model_dump(exclude_unset=True)
+    # An omitted choice is preserved; owned:null retains the original contract.
+    if data.get("owned",False) is None:
+        data.pop("owned")
     return s.put_home_profile(pid,data)
 
 

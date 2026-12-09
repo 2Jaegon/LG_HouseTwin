@@ -93,3 +93,32 @@ def test_same_plan_name_gets_numbers_and_unlabelled_room_stays_plain():
     labels = [W(text="침실", at=(1, 1)), W(text="침실", at=(4, 1))]
     named = sorted(r["name"] for r in name_rooms(rooms, [], labels))
     assert named == ["방", "침실 1", "침실 2"]
+
+
+# ---- 욕실 개수대는 세면대 (스캔·도면 모두 종류가 "sink" 하나라 자리로 가린다) ----
+from worker.rooms import bath_sinks  # noqa: E402
+
+TWO = [{"room_id": "r1", "name": "욕실 1", "polygon": [(0, 0), (3, 0), (3, 5), (0, 5)], "area_m2": 15},
+       {"room_id": "r2", "name": "주방", "polygon": [(3, 0), (8, 0), (8, 5), (3, 5)], "area_m2": 25}]
+
+
+def test_sink_in_a_room_named_bathroom_is_a_basin():
+    assert bath_sinks([("s1", (1, 1)), ("s2", (6, 1))], TWO, [], []) == {"s1"}
+
+
+def test_kitchen_zone_wins_over_room_name():
+    z = [{"purpose": "kitchen", "name": None, "polygon_m": [(0, 0), (2, 0), (2, 2), (0, 2)]}]
+    assert bath_sinks([("s1", (1, 1))], TWO, z, []) == set()
+
+
+def test_zone_named_bathroom_makes_a_basin():
+    z = [{"purpose": "other", "name": "화장실", "polygon_m": [(5, 0), (7, 0), (7, 2), (5, 2)]}]
+    assert bath_sinks([("s2", (6, 1))], TWO, z, []) == {"s2"}
+
+
+def test_without_closed_room_a_nearby_toilet_decides():
+    near = [("toilet", (1.2, 0)), ("stove", (5, 0))]
+    assert bath_sinks([("s1", (0, 0))], [], [], near) == {"s1"}
+    kitchen = [("toilet", (1.8, 0)), ("stove", (0.8, 0))]  # 주방 가전이 더 가깝다
+    assert bath_sinks([("s1", (0, 0))], [], [], kitchen) == set()
+    assert bath_sinks([("s1", (0, 0))], [], [], [("toilet", (4, 0))]) == set()  # 너무 멀다

@@ -168,11 +168,32 @@ def product_size(p: Product) -> Optional[tuple[float, float, float]]:
     return d.w / 1000, d.h / 1000, d.d / 1000
 
 
-def _clear(p: Product) -> tuple[float, float, float, bool]:
-    c = p.clearance_mm
+def _clear(p: Product) -> tuple[float, float, float, tuple[str, ...]]:
+    """옆·뒤·위 이격(m)과 값이 없는 쪽 이름들. 없는 쪽은 0으로 보고 판정한다 (빈 튜플이면 다 있음).
+
+    가이드가 이격 대신 필요 공간(장 안쪽 폭·높이·깊이, '깊이 700 이상(제품+후면 여유)')으로 적은 쪽은
+    필요 공간 - 제품 크기를 그쪽 여유로 본다 (옆은 반씩, 0 아래로는 내려가지 않음). 둘 다 있으면 큰 값.
+    """
+    c, req, dims = p.clearance_mm, p.required_space_mm, p.product_dims_mm
+
+    def from_space(need, body, halves=1):
+        return None if need is None or body is None else max(0.0, (need - body) / halves)
+
+    def pick(stated, derived):
+        return derived if stated is None else stated if derived is None else max(stated, derived)
+
     # side_total(한쪽에만 두면 되는 옆 여유)은 어느 쪽에 둘지 몰라 사각형에는 넣지 않는다
-    unknown = (c.side is None and c.side_total is None) or c.back is None or c.top is None
-    return (c.side or 0) / 1000, (c.back or 0) / 1000, (c.top or 0) / 1000, unknown
+    side = pick(c.side, from_space(req.w, dims.w, 2))
+    top = pick(c.top, from_space(req.h, dims.h))
+    back = pick(c.back, from_space(req.d, dims.d))
+    missing = tuple(name for name, v in (("옆", side if side is not None else c.side_total), ("위", top), ("뒤", back))
+                    if v is None)
+    return (side or 0) / 1000, (back or 0) / 1000, (top or 0) / 1000, missing
+
+
+def clearance_unknown_label(missing: tuple[str, ...]) -> str:
+    """'뒤 여유 정보 없음 (제품 크기만으로 판단)': 빠진 쪽만 말한다."""
+    return f"{'·'.join(missing)} 여유 정보 없음 (제품 크기만으로 판단)"
 
 
 # ---------- 가구 위에 올려 두기 ----------
@@ -331,6 +352,40 @@ DOOR_BLOCKED_LABEL = "문을 열 공간이 부족해요"
 WINDOW_OFF_WALL_LABEL = "창은 벽이나 가벽에 달아 주세요"
 NO_WINDOW_WALL_LABEL = "창은 원래 창이 있던 벽에만 달 수 있어요"
 GLAZED = frozenset({"decor_window", "decor_glassdoor"})
+SWAP_SKUS = MOUNT_SKUS | WALL_LIKE  # 원래 문·창 자리에 달거나 세우면 그 문·창을 바꾼다 (웹 walk.js replacedOpenings)
+SWAP_MIN_M = 0.05   # 벽 따라 이만큼은 겹쳐야 바꾼 것
+SWAP_GAP_M = 0.35   # 단 문이 벽 줄에서 이만큼 안에 있어야 그 벽의 문 (walk.js MOUNT_GAP_M)
+
+
+def replaced_openings(room: Room, placements: Iterable[dict]) -> set[str]:
+    """원래 문·창 자리에 새로 단 문·창·세운 벽이 있으면 새로 놓은 것이 그 자리를 차지한다 (웹 walk.js replacedOpenings와 같은 규칙).
+    같은 벽에서 벽 따라·높이로 둘 다 SWAP_MIN_M 넘게 겹치면 바꾼 것. 원래 문·창은 구멍도 문짝·유리도 없다. 반환: 바뀐 opening_id들"""
+    out: set[str] = set()
+    for p in placements or ():
+        if p.get("sku") not in SWAP_SKUS or not p.get("size_m") or not p.get("center_xz"):
+            continue
+        ang, w = (p.get("yaw_rad") or 0.0) - math.pi / 2, p["size_m"][0]
+        base = p.get("base_m") or 0.0
+        top = base + p["size_m"][1]
+        best = None
+        for v in room.walls:
+            dx, dz = v.end[0] - v.start[0], v.end[1] - v.start[1]
+            L = math.hypot(dx, dz) or 1.0
+            if abs(math.cos(ang) * dx / L + math.sin(ang) * dz / L) < 0.9:
+                continue
+            rx, rz = p["center_xz"][0] - v.start[0], p["center_xz"][1] - v.start[1]
+            u, off = (rx * dx + rz * dz) / L, abs((-rx * dz + rz * dx) / L)
+            if -0.1 <= u <= L + 0.1 and off <= SWAP_GAP_M and (best is None or off < best[2]):
+                best = (v.wall_id, u, off)
+        if best is None:
+            continue
+        for o in room.openings:
+            lo = o.sill_m or 0.0
+            if o.wall_id != best[0] or min(top, lo + o.height_m) - max(base, lo) <= SWAP_MIN_M:
+                continue
+            if min(best[1] + w / 2, o.offset_m + o.width_m) - max(best[1] - w / 2, o.offset_m) > SWAP_MIN_M:
+                out.add(o.opening_id)
+    return out
 
 
 def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = None,
@@ -493,7 +548,7 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
                 outer = [f.to_world(a2, -t), f.to_world(b2, -t), f.to_world(b2, -t - dep), f.to_world(a2, -t - dep)]
                 if overlaps(F, inner) or overlaps(F, outer):
                     add("door_blocked", Verdict.NO_FIT, op.opening_id)
-        elif op.type == "window" and base + h_m > op.sill_m + EPS:
+        elif op.type == "window" and not mounted and base + h_m > op.sill_m + EPS:  # 창 자리에 단 문·창은 창을 바꾼 것 (replaced_openings)
             band = [f.to_world(a, t), f.to_world(b, t), f.to_world(b, t + cfg.snap_m), f.to_world(a, t + cfg.snap_m)]
             if overlaps(R, band):
                 add("covers_window", Verdict.CONDITIONAL, op.opening_id)
@@ -525,7 +580,7 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
             break
 
     if clear_unknown:
-        add("clearance_unknown", Verdict.CONDITIONAL)
+        add("clearance_unknown", Verdict.CONDITIONAL, label=clearance_unknown_label(clear_unknown))
     if cfg.scanned_max_conditional:
         add("scan_based", Verdict.CONDITIONAL)
     v = worst(verdicts) if verdicts else Verdict.FIT

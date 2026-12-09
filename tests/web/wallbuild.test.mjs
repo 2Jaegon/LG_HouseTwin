@@ -60,9 +60,31 @@ test("swapKinds: 키큰장은 키큰장끼리, 하부장은 하부장끼리, 가
     { id: "tall_pantry", kind: "tall" }, { id: "tall_glass", kind: "glass_tall" }, { id: "living_glass", kind: "glass_tall" },
     { id: "base_door", kind: "base" }, { id: "base_drawer3", kind: "drawer" }, { id: "wall_glass", kind: "glass_wall" },
     { id: "wall_door", kind: "wall" }, { id: "bay_fridge", kind: "fridge", bay: true },
+    { id: "wardrobe_hang", kind: "tall", room: "bedroom" }, { id: "shoe_tall", kind: "tall", room: "entrance" },
   ];
   const ids = (cab) => swapKinds(presets, kinds, cab).map((p) => p.id);
   assert.deepEqual(ids({ type: "tall", tier: "base", preset: "tall_pantry" }), ["tall_glass"]);
   assert.deepEqual(ids({ type: "storage", tier: "base", preset: "base_door" }), ["base_drawer3"]);
   assert.deepEqual(ids({ type: "upper", tier: "wall", preset: "wall_door" }), ["wall_glass"]);
+});
+
+test("setRows: 방 세트 응답을 저장 안 한 장 줄로 (자리·폭·높이는 서버 값 그대로)", async () => {
+  const { setRows } = await import("../../apps/web/js/wallbuild.js");
+  let n = 0;
+  const res = { rows: { base: [{ preset: "wardrobe_hang", outer_mm: { w: 1000, h: 2360 }, s_mm: 120 },
+                               { preset: "wardrobe_shelf", outer_mm: { w: 750, h: 2360 }, s_mm: 1120 }], wall: [] } };
+  const rows = setRows(res, () => `u${++n}`);
+  assert.deepEqual(rows.base, [
+    { uid: "u1", preset: "wardrobe_hang", outer_mm: { w: 1000, h: 2360 }, s_mm: 120, fill: true },
+    { uid: "u2", preset: "wardrobe_shelf", outer_mm: { w: 750, h: 2360 }, s_mm: 1120, fill: true },
+  ]);
+  assert.deepEqual(rows.wall, []);
+  assert.deepEqual(setRows({ rows: { base: [], wall: [] } }, () => "x"), { base: [], wall: [] });
+  assert.deepEqual(setRows(null, () => "x"), { base: [], wall: [] });
+});
+
+test("setRows: 천장이 낮아 줄인 가전 칸 위 수납장(parts)도 그대로 넘긴다", async () => {
+  const { setRows } = await import("../../apps/web/js/wallbuild.js");
+  const res = { rows: { base: [{ preset: "bay_laundry", outer_mm: { w: 800, h: 2240 }, parts: { upper_h: 290 }, s_mm: 0 }], wall: [] } };
+  assert.deepEqual(setRows(res, () => "u").base[0], { uid: "u", preset: "bay_laundry", outer_mm: { w: 800, h: 2240 }, parts: { upper_h: 290 }, s_mm: 0, fill: true });
 });

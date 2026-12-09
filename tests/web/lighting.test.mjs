@@ -113,6 +113,18 @@ test('controller previews before apply, invalidates edited input, restores cance
   await x.host.querySelector('[data-light-delete]').handlers.click();assert.deepEqual(x.scene.ceiling_lights,[]);
   handle.dispose();assert.ok(x.restores>=3);
 });
+test('after applying a light the panel offers one more of the same model instead of only moving it',async()=>{
+  const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="floor1"]').handlers.click();x.arm([2,2]);await new Promise(r=>setTimeout(r,0));
+  await x.host.querySelector('[data-light-apply]').handlers.click();
+  assert.match(x.host.innerHTML,/<button data-light-arm>이 조명 옮기기</);
+  const more=x.host.querySelector('[data-light-another]');assert.ok(more,'같은 조명 하나 더 놓기 버튼');
+  more.handlers.click();x.arm([3,1]);await new Promise(r=>setTimeout(r,0));
+  const last=x.requests.at(-1);
+  assert.equal(last.method,'POST');assert.equal(last.path,'/api/projects/p/ceiling-lights');
+  assert.equal(last.body.model,'floor1');assert.deepEqual(last.body.center_xz,[3,1]);assert.equal(last.body.dry_run,true);
+  handle.dispose();
+});
 test('saving ceiling information preserves the already loaded real mounting surfaces',async()=>{
   const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
   x.host.querySelector('[data-light-model="table1"]').handlers.click();assert.match(x.host.innerHTML,/실제 식탁/);
@@ -127,4 +139,41 @@ test('an in-flight apply keeps its generation when stale model, field and cancel
   const applying=x.host.querySelector('[data-light-apply]').handlers.click();
   modelClick();input.value='30';input.handlers.change();cancel();handle.select('some-other-light');
   finish();await applying;assert.equal(x.scene.ceiling_lights[0]?.model,'floor1');assert.equal(x.scene.ceiling_lights[0]?.light_id,'saved');handle.dispose();
+});
+
+const pointLights=scene=>{const out=[];scene.traverse(o=>{if(o.isLight)out.push(o);});return out;};
+test('lit lights cast real light at each lamp; off lights and empty houses add none',async()=>{
+  const {createLightLayer}=await policy(),scene=new THREE.Scene(),m=model('dome3');
+  const layer=createLightLayer(scene,{loadModel:async()=>fakeModel(m)});
+  await layer.set([],catalog);assert.equal(pointLights(scene).length,0); // 조명 없는 집은 빛 계산을 안 늘린다
+  const lamps=Array.from({length:m.lamps},(_,i)=>({anchor_xz:[3+i*.6,2],anchor_y_mm:2600,cord_mm:500}));
+  await layer.set([{light_id:'p',model:'dome3',center_xz:[3.6,2],row_rad:0,on:true,lamps}],catalog);
+  const pool=pointLights(scene).length,glow=layer.glow();
+  assert.equal(glow.length,m.lamps);
+  for(const g of glow){assert.ok(g.intensity>0);assert.ok(g.position[1]<2.6 && g.position[1]>(2600-m.fixed_mm-500)/1000-.01);}
+  await layer.set([{light_id:'p',model:'dome3',center_xz:[3.6,2],row_rad:0,on:false,lamps}],catalog);
+  assert.equal(layer.glow().length,0);
+  assert.equal(pointLights(scene).length,pool); // 켜고 끌 때 빛 개수는 그대로 (재질 다시 컴파일 없음)
+  layer.dispose();assert.equal(pointLights(scene).length,0);
+});
+test('with more lit lights than the light pool, the ones nearest the eye shine and the pool size stays fixed',async()=>{
+  const {createLightLayer}=await policy(),scene=new THREE.Scene();
+  const layer=createLightLayer(scene,{loadModel:async()=>fakeModel(model('downlight1'))});
+  const row=Array.from({length:20},(_,i)=>({light_id:'d'+i,model:'downlight1',center_xz:[i,0],position_y_mm:2400}));
+  await layer.set(row,catalog);
+  const pool=pointLights(scene).length,lit=()=>layer.glow().map(g=>Math.round(g.position[0])).sort((a,b)=>a-b);
+  const n=lit().length;assert.ok(n>=8 && n<20,`비추는 매입등 ${n}개`);
+  layer.follow([19,1.6,0]);
+  assert.deepEqual(lit(),Array.from({length:n},(_,i)=>20-n+i)); // 눈 가까운 쪽부터
+  layer.follow([0,1.6,0]);
+  assert.deepEqual(lit(),Array.from({length:n},(_,i)=>i));
+  assert.equal(pointLights(scene).length,pool);
+  layer.dispose();
+});
+test('recessed downlight shines from just below the ceiling face',async()=>{
+  const {createLightLayer}=await policy(),scene=new THREE.Scene();
+  const layer=createLightLayer(scene,{loadModel:async()=>fakeModel(model('downlight1'))});
+  await layer.set([{light_id:'d',model:'downlight1',center_xz:[1,2],position_y_mm:2400}],catalog);
+  const [g]=layer.glow();assert.ok(g.position[1]<2.4 && g.position[1]>2.3);assert.ok(Math.abs(g.position[0]-1)<.06&&Math.abs(g.position[2]-2)<.06);
+  layer.dispose();
 });

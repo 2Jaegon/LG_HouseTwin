@@ -11,6 +11,7 @@ from recommender import pendant as P
 from recommender.pose import _thick, _inward
 from recommender.fit import DOOR_CATEGORIES, FitConfig, front_space
 from recommender.door_clearance import door_front_requirement
+from recommender.planfit import LOW_WALL_GAP_M
 from . import config
 from .kitchen_area import polygon_inside, room_outlines
 from .decor import DECOR
@@ -46,6 +47,7 @@ class LightMixin:
             measured=[w.measured.height_m for w in walls if w.measured and w.measured.height_m]
             scan=[(w.measured.height_m if w.measured and w.measured.height_m else w.scanned.height_m) for w in walls if (w.measured and w.measured.height_m) or w.scanned.height_m]
             confirmed=bool(walls and len(measured)==len(walls));values=measured if confirmed else scan
+            if values:values=[v for v in values if v>=max(values)-LOW_WALL_GAP_M-1e-6]  # 난간·허리벽은 천장이 아니다 (3D 천장 walk.js ceilingHeight와 같은 규칙)
             mm=round(min(values)*1000) if values else None
             data['base']={'mm':mm,'ok':bool(mm),'confirmed':confirmed,'src':'measured' if confirmed else 'mixed' if measured else 'scan' if mm else 'unknown'}
         data.setdefault('zones',[])
@@ -110,9 +112,9 @@ class LightMixin:
         poses=scene.get('object_poses') or {}
         for o in room.objects:
             if o.object_id in hidden:continue
-            pose=poses.get(o.object_id) or {}
-            candidates.append({'placement_id':'obj:'+o.object_id,'sku':'scan:'+o.category,'center_xz':pose.get('center_xz') or [o.position[0],o.position[2]],
-                               'yaw_rad':pose.get('yaw_rad',o.yaw_rad)+math.pi/2,'size_m':[o.bbox_m.w,o.bbox_m.h,o.bbox_m.d],
+            o=o.posed(poses.get(o.object_id))  # 옮긴 자리·바꾼 크기
+            candidates.append({'placement_id':'obj:'+o.object_id,'sku':'scan:'+o.category,'center_xz':[o.position[0],o.position[2]],
+                               'yaw_rad':o.yaw_rad+math.pi/2,'size_m':[o.bbox_m.w,o.bbox_m.h,o.bbox_m.d],
                                'base_m':o.position[1]-o.bbox_m.h/2})
         for x in candidates:
             w,h,d=x['size_m'];row=(x.get('yaw_rad') or 0)-math.pi/2;base=(x.get('base_m') or 0)*1000

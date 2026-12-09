@@ -1,4 +1,6 @@
 """시연 시나리오 1~10 (기획 §4) 통합 테스트 — 가상 카탈로그 사용."""
+from datetime import date, timedelta
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -23,7 +25,7 @@ def test_full_demo_flow(client):
     c = client
     # 1 상담 요청
     r = c.post("/api/requests", json={"name": "시연 고객", "contact": "010-0000-0000", "address": "시연 주소",
-                                      "preferred_at": "2026-12-01T10:00:00+09:00"})
+                                      "preferred_date": (date.today() + timedelta(days=1)).isoformat(), "agree": True})
     assert r.status_code == 201
     rid = r.json()["request_id"]
 

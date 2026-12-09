@@ -59,6 +59,8 @@ class Opening(_Strict):
     swing: Optional[Literal["left", "right"]] = None
     # 문 여는 방식: 여닫이(swing), 미닫이(sliding = 도면에 열리는 호 없이 문짝만 그린 문). 이 칸이 없던 예전 집은 여닫이
     operation: Literal["swing", "sliding"] = "swing"
+    # 창 종류 (편집기에서 고른 것): fixed 고정창·통창, sliding2 미닫이 2짝, sliding4 미닫이 4짝. None이면 크기로 고른다 (room3d.js openingLook)
+    style: Optional[Literal["fixed", "sliding2", "sliding4"]] = None
 
 
 class Beam(_Strict):
@@ -84,6 +86,17 @@ class RoomObject(_Strict):
     position: tuple[float, float, float]  # (x, y=높이 중심, z) — 평면 좌표는 (x, z)
     yaw_rad: float = 0.0
     scan_depth_m: Optional[float] = None  # 스캔이 깊이를 못 재 벽까지 늘린 장이면 스캔이 적은 깊이 (worker/orient.seat_on_wall)
+
+    def posed(self, q: Optional[dict]) -> "RoomObject":
+        """scene_state.object_poses의 한 항목(옮긴 자리·돌린 방향·바꾼 크기)을 씌운 모습. 크기를 바꿔도 바닥 높이는 그대로"""
+        if not q:
+            return self
+        x, y, z = self.position
+        bbox = self.bbox_m
+        if q.get("size_m"):
+            w, h, d = q["size_m"]
+            y, bbox = y - bbox.h / 2 + h / 2, BBox(w=w, h=h, d=d)
+        return self.model_copy(update={"position": (q["center_xz"][0], y, q["center_xz"][1]), "yaw_rad": q["yaw_rad"], "bbox_m": bbox})
 
 
 class RoomLabel(_Strict):

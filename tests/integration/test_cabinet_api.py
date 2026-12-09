@@ -82,7 +82,8 @@ def test_existing_cabinet_keeps_size_when_swapping_appliance(c, pid):
     assert cab["cab_check"]["verdict"] == "no_fit" and cab["cab_check"]["axes"][0]["source"] == "measured"
     r = c.put(f"/api/projects/{pid}/cabinets/{cab['placement_id']}/appliance", json={"sku": "Z386GBB281", "resize": True})
     swapped = r.json()["placement"]
-    assert swapped["cab"]["outer_mm"] == {"w": 760, "h": 2300, "d": 720} and swapped["cab"]["measured_mm"]["w"] == 708
+    # 외경은 잰 안쪽 + 측판(708 + 36)으로 따라가고, 가전을 바꿔도 그대로
+    assert cab["cab"]["outer_mm"] == swapped["cab"]["outer_mm"] == {"w": 744, "h": 2300, "d": 720} and swapped["cab"]["measured_mm"]["w"] == 708
     assert swapped["cab_check"]["verdict"] == "fit" and swapped["cab_check"]["sku"] == "Z386GBB281"
     assert sum(1 for x in pls(c, pid) if x.get("in_cab") == cab["placement_id"]) == 1
 

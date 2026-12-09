@@ -3,6 +3,7 @@
   "sources": {
     "ikea_metod": {"label": "IKEA METOD 주방 모듈 공개 치수", "url": "https://www.ikea.com/kr/ko/files/pdf/13/c8/13c80b37/2026-kitchen-brochure.pdf", "checked_at": null},
     "ikea_besta": {"label": "IKEA BESTÅ TV장 공개 치수", "url": "https://www.ikea.com/kr/ko/p/besta-tv-bench-white-90294526/", "checked_at": null},
+    "ikea_pax": {"label": "IKEA PAX 옷장프레임 공개 치수 (폭 50·75·100, 깊이 58·35, 높이 201 cm, 236 cm는 영국 판매품)", "url": "https://www.ikea.com/kr/ko/cat/pax-system-19086/", "checked_at": "2026-12-09"},
     "housetwin": {"label": "HouseTwin 시안용 시작값 (제작·시공 규격 아님)", "url": null, "checked_at": null}
   },
   "presets": [
@@ -44,15 +45,27 @@
     {"id": "sideboard", "label": "사이드보드", "room": "living", "group": "낮은 수납", "kind": "low", "body_mm": {"w": 1200, "d": 400, "h": 750}, "options": {"w": [800, 1200, 1600]}, "parts": {"style": "door", "doors": 2, "toe_kick": 80, "shelves": 1}, "source": "housetwin"},
     {"id": "bench", "label": "창가 벤치 수납장", "room": "living", "group": "낮은 수납", "kind": "low", "body_mm": {"w": 1200, "d": 450, "h": 450}, "options": {"w": [800, 1200, 1600]}, "parts": {"style": "drawer", "drawers": 1}, "bench": true, "source": "housetwin"},
     {"id": "living_upper", "label": "거실 상부장", "room": "living", "group": "상부·선반", "kind": "wall", "body_mm": {"w": 600, "d": 300, "h": 400}, "options": {"w": [400, 600, 800]}, "parts": {"style": "door", "doors": 1, "shelves": 1}, "base_mm": 1600, "source": "housetwin"},
-    {"id": "living_shelf", "label": "오픈 선반", "room": "living", "group": "상부·선반", "kind": "wall", "body_mm": {"w": 600, "d": 300, "h": 400}, "options": {"w": [400, 600, 800]}, "parts": {"style": "open", "shelves": 1, "back": 0}, "base_mm": 1600, "source": "housetwin"}
+    {"id": "living_shelf", "label": "오픈 선반", "room": "living", "group": "상부·선반", "kind": "wall", "body_mm": {"w": 600, "d": 300, "h": 400}, "options": {"w": [400, 600, 800]}, "parts": {"style": "open", "shelves": 1, "back": 0}, "base_mm": 1600, "source": "housetwin"},
+    {"id": "wardrobe_hang", "label": "옷봉 옷장", "room": "bedroom", "group": "붙박이장", "kind": "tall", "body_mm": {"w": 1000, "d": 580, "h": 2010}, "options": {"w": [500, 750, 1000], "h": [2010, 2360]}, "parts": {"style": "hanger", "toe_kick": 0, "doors": 0, "shelves": 1}, "source": "ikea_pax"},
+    {"id": "wardrobe_double", "label": "2단 옷봉 옷장", "room": "bedroom", "group": "붙박이장", "kind": "tall", "body_mm": {"w": 1000, "d": 580, "h": 2010}, "options": {"w": [500, 750, 1000], "h": [2010, 2360]}, "parts": {"style": "hanger2", "toe_kick": 0, "doors": 0, "shelves": 1}, "source": "ikea_pax"},
+    {"id": "wardrobe_shelf", "label": "선반 옷장", "room": "bedroom", "group": "붙박이장", "kind": "tall", "body_mm": {"w": 1000, "d": 580, "h": 2010}, "options": {"w": [500, 750, 1000], "h": [2010, 2360]}, "parts": {"style": "door", "toe_kick": 0, "doors": 0, "shelves": 5}, "source": "ikea_pax"},
+    {"id": "dress_rail", "label": "열린 옷봉", "room": "bedroom", "group": "드레스룸", "kind": "tall", "body_mm": {"w": 1000, "d": 580, "h": 2010}, "options": {"w": [500, 750, 1000], "h": [2010, 2360]}, "parts": {"style": "rail", "toe_kick": 0, "shelves": 1}, "source": "ikea_pax"},
+    {"id": "dress_rail2", "label": "열린 2단 옷봉", "room": "bedroom", "group": "드레스룸", "kind": "tall", "body_mm": {"w": 1000, "d": 580, "h": 2010}, "options": {"w": [500, 750, 1000], "h": [2010, 2360]}, "parts": {"style": "rail2", "toe_kick": 0, "shelves": 1}, "source": "ikea_pax"},
+    {"id": "dress_shelf", "label": "열린 선반장", "room": "bedroom", "group": "드레스룸", "kind": "tall", "body_mm": {"w": 1000, "d": 580, "h": 2010}, "options": {"w": [500, 750, 1000], "h": [2010, 2360]}, "parts": {"style": "open", "toe_kick": 0, "shelves": 5}, "source": "ikea_pax"},
+    {"id": "bay_styler", "label": "스타일러 칸", "room": "bedroom", "group": "가전 매입부", "kind": "appliance_tall", "bay": true, "outer_mm": {"w": 700, "d": 700, "h": 2300}, "parts": {"upper_h": 300}, "source": "housetwin"},
+    {"id": "shoe_tall", "label": "신발장", "room": "entrance", "group": "신발장", "kind": "tall", "body_mm": {"w": 750, "d": 350, "h": 2010}, "options": {"w": [750, 1000], "h": [2010, 2360]}, "parts": {"style": "shoe", "toe_kick": 0, "doors": 0, "shelves": 7}, "source": "ikea_pax"},
+    {"id": "bay_shoecare", "label": "슈케어 칸", "room": "entrance", "group": "가전 매입부", "kind": "appliance_tall", "bay": true, "outer_mm": {"w": 450, "d": 450, "h": 2010}, "parts": {"upper_h": 900}, "source": "housetwin"},
+    {"id": "bay_laundry", "label": "워시타워·세탁기 칸", "room": "utility", "group": "가전 매입부", "kind": "appliance_tall", "bay": true, "outer_mm": {"w": 800, "d": 900, "h": 2300}, "parts": {"upper_h": 350}, "source": "housetwin"},
+    {"id": "laundry_tall", "label": "세탁실 키큰장", "room": "utility", "group": "수납", "kind": "tall", "body_mm": {"w": 600, "d": 600, "h": 2000}, "options": {"w": [400, 600], "h": [2000, 2200]}, "parts": {"style": "door", "shelves": 4}, "source": "ikea_metod"}
   ],
   "starters": [
-    {"id": "empty", "label": "빈 벽에서 시작", "room": null, "rows": {"base": [], "wall": []}},
-    {"id": "kitchen", "label": "주방 벽면", "room": "kitchen",
-     "rows": {"base": ["tall_pantry", "bay_fridge", "base_drawer3", "sink_800", "bay_dishwasher", "base_door"], "wall": [{"preset": "wall_door", "gap": 2400}, "wall_glass", "wall_door"]}},
-    {"id": "tvwall", "label": "거실 TV월", "room": "living",
-     "rows": {"base": ["living_tall_door", "tv_base_1800", "living_tall_door"], "wall": [{"preset": "living_shelf", "gap": 600}, "living_shelf", "living_shelf"]}},
-    {"id": "storage", "label": "수납 벽면", "room": "living",
-     "rows": {"base": ["living_tall_door", "living_bookshelf", "living_glass", "living_bookshelf", "living_tall_door"], "wall": []}}
+    {"id": "wardrobe", "label": "붙박이장", "room": "bedroom", "items": [{"stretch": ["wardrobe_hang", "wardrobe_double", "wardrobe_shelf"]}]},
+    {"id": "wardrobe_styler", "label": "붙박이장 + 스타일러", "room": "bedroom", "items": ["bay_styler", {"stretch": ["wardrobe_hang", "wardrobe_double", "wardrobe_shelf"]}]},
+    {"id": "dressroom", "label": "드레스룸", "room": "bedroom", "items": [{"stretch": ["dress_rail", "dress_rail2", "dress_shelf"]}]},
+    {"id": "shoes", "label": "신발장", "room": "entrance", "items": [{"stretch": ["shoe_tall"]}]},
+    {"id": "shoes_care", "label": "신발장 + 슈케어", "room": "entrance", "items": ["bay_shoecare", {"stretch": ["shoe_tall"]}]},
+    {"id": "laundry", "label": "워시타워 + 수납장", "room": "utility", "items": ["bay_laundry", {"stretch": ["laundry_tall"]}]},
+    {"id": "tvwall", "label": "TV월", "room": "living", "items": [{"stretch": ["living_tall_door"]}, "tv_base_1800", {"stretch": ["living_tall_door"]}]},
+    {"id": "storage", "label": "수납 벽면", "room": "living", "items": [{"stretch": ["living_tall_door", "living_bookshelf", "living_glass"]}]}
   ]
 }

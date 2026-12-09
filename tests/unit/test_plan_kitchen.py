@@ -44,13 +44,38 @@ def test_cooktop_and_sink_sit_in_the_counter_top_where_the_plan_drew_them():
     by = {o.category: o for o in room.objects if o.category in ("stove", "sink")}
     stove, sink = by["stove"], by["sink"]
     assert (round(stove.position[0], 2), round(stove.position[2], 2)) == (7.65, 2.0)
-    assert (round(sink.position[0], 2), round(sink.position[2], 2)) == (7.65, 3.85)
+    assert (round(sink.position[0], 2), round(sink.position[2], 2)) == (7.6, 4.15)   # 개수대(z 3.85)가 든 하부장 칸 자리
     assert abs(stove.bbox_m.w - 0.8) < 1e-6 and abs(stove.bbox_m.d - 0.4) < 1e-6   # 폭은 벽을 따라
     assert stove.bbox_m.h <= 0.06 and abs(stove.position[1] - stove.bbox_m.h / 2 - COUNTER_H_M) < 1e-6   # 상판 위 얇은 판
     assert abs(sink.position[1] + sink.bbox_m.h / 2 - COUNTER_H_M) < 1e-6                              # 개수대 위는 상판 높이
     for o in (stove, sink):
         assert front(o)[0] < -0.99
-    assert sum(o.category == "storage" for o in room.objects) == 5
+    assert sum(o.category == "storage" for o in room.objects) == 4                                      # 개수대 칸은 싱크대가 된다
+
+
+def _box(o):
+    """바닥에서 본 상자 (x0, z0, x1, z1)와 높이 (y0, y1). 주방 줄은 벽을 따라 놓여 돌림이 0 또는 90도"""
+    along_z = abs(math.sin(o.yaw_rad)) > 0.5
+    hx, hz = (o.bbox_m.d, o.bbox_m.w) if along_z else (o.bbox_m.w, o.bbox_m.d)
+    x, y, z = o.position
+    return (x - hx / 2, z - hz / 2, x + hx / 2, z + hz / 2), (y - o.bbox_m.h / 2, y + o.bbox_m.h / 2)
+
+
+def test_sink_is_its_own_base_unit_not_buried_in_a_cabinet():
+    """지예(2026-12-09): 도면으로 만든 집은 싱크대가 하부장 안에 묻혀 수전만 보였다.
+    개수대 칸 하부장이 싱크대 자체(상판 높이까지, 그 칸 폭·깊이)가 되고, 다른 장과 겹치지 않는다"""
+    room = kitchen([COUNTER, STOVE, SINK])
+    sink = next(o for o in room.objects if o.category == "sink")
+    assert sink.bbox_m.h == COUNTER_H_M and sink.position[1] == COUNTER_H_M / 2
+    assert abs(sink.bbox_m.w - 0.9) < 1e-6 and abs(sink.bbox_m.d - 0.6) < 1e-6
+    (sx0, sz0, sx1, sz1), _ = _box(sink)
+    assert sz0 <= 3.85 <= sz1                                                    # 도면에 그린 개수대 자리를 품는다
+    for o in room.objects:
+        if o is sink or o.category not in ("storage", "stove"):
+            continue
+        (x0, z0, x1, z1), (y0, y1) = _box(o)
+        across = min(x1, sx1) - max(x0, sx0) > 1e-6 and min(z1, sz1) - max(z0, sz0) > 1e-6
+        assert not (across and min(y1, COUNTER_H_M) - max(y0, 0) > 1e-6), o.object_id
 
 
 def test_symbols_without_a_counter_are_not_kitchen_things():

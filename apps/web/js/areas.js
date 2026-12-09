@@ -13,6 +13,9 @@ export function placedText(what, area) {
   return `${what} 공간에 놓았어요. ${tail}`;
 }
 
+/** 방·영역을 눌렀을 때 고를 것. 다른 것은 그것, 이미 고른 것이나 빈 곳(id 없음)은 풀기(null) */
+export const pickAgain = (cur, id) => (id && id !== cur ? id : null);
+
 /** 다각형 가운데(꼭짓점 평균). 이름표 자리 */
 export function centroid(poly) {
   const n = poly.length || 1;
@@ -21,3 +24,39 @@ export function centroid(poly) {
 
 /** 점을 찍는 중인 영역: 첫 점 가까이(tol m)를 누르면 닫는다. 꼭짓점 3개 이상일 때만 */
 export const closesAt = (pts, at, tol = 0.3) => pts.length >= 3 && Math.hypot(at[0] - pts[0][0], at[1] - pts[0][1]) <= tol;
+
+/** 영역 꼭짓점 찍기 도움. p = 누른 자리 [x, y] m. 먼저 맞는 것 하나:
+ *  벽 끝·다른 영역 꼭짓점(end) > 앞 점·첫 점과 수평·수직(align, 안내선 guides) > 벽 위(line) > 10 cm 격자(grid).
+ *  free(Alt를 누른 채)면 그대로. tol = 붙는 거리(m) */
+export function snapZonePoint(p, { walls = [], zones = [], draft = [], tol = 0.2, free = false, step = 0.1 } = {}) {
+  const r3 = (v) => +v.toFixed(3), grid = (v) => r3(Math.round(v / step) * step);
+  if (free) return { point: p, kind: "free", guides: [] };
+  const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  let end = null;
+  for (const e of [...walls.flatMap((w) => [w.start, w.end]), ...zones.flatMap((z) => z.polygon_m || [])]) {
+    if (d(p, e) <= tol && (!end || d(p, e) < d(p, end))) end = e;
+  }
+  if (end) return { point: [end[0], end[1]], kind: "end", guides: [] };
+  const refs = draft.length ? [draft[draft.length - 1], draft[0]] : [];
+  const guides = [];
+  const lock = (i, axis) => {
+    let best = null;
+    for (const r of refs) if (Math.abs(p[i] - r[i]) <= tol && (!best || Math.abs(p[i] - r[i]) < Math.abs(p[i] - best[i]))) best = r;
+    if (best) guides.push({ axis, value: best[i], from: best });
+    return best ? best[i] : null;
+  };
+  const x = lock(0, "x"), y = lock(1, "y");
+  if (x !== null || y !== null) return { point: [x ?? grid(p[0]), y ?? grid(p[1])], kind: "align", guides };
+  let wall = null, foot = null;
+  for (const w of walls) {
+    const ex = w.end[0] - w.start[0], ez = w.end[1] - w.start[1], l2 = ex * ex + ez * ez || 1;
+    const t = Math.max(0, Math.min(1, ((p[0] - w.start[0]) * ex + (p[1] - w.start[1]) * ez) / l2));
+    const q = [w.start[0] + ex * t, w.start[1] + ez * t];
+    if (d(p, q) <= tol && (!foot || d(p, q) < d(p, foot))) { wall = w; foot = q; }
+  }
+  if (wall) {
+    const flat = Math.abs(wall.end[1] - wall.start[1]) < 1e-6, upright = Math.abs(wall.end[0] - wall.start[0]) < 1e-6;
+    return { point: [flat ? grid(foot[0]) : r3(foot[0]), upright ? grid(foot[1]) : r3(foot[1])], kind: "line", guides: [] };
+  }
+  return { point: [grid(p[0]), grid(p[1])], kind: "grid", guides: [] };
+}

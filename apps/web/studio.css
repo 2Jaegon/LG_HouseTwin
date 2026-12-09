@@ -48,6 +48,24 @@
 .fit-card li + li { border-top: 1px solid var(--line-soft); }
 .fit-card li .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--fit); }
 .fit-card li small { display: block; font-size: 12px; color: var(--graphite); margin-top: 1px; text-wrap: pretty; }
+/* 대안 추천 (alternatives.js): 불가·조건부일 때 같은 자리에 들어가는 같은 종류 제품 */
+.alt-box { margin: -4px 0 14px; }
+.alt-box .alt-open { width: 100%; }
+.alt-panel { margin-top: 10px; }
+.alt-msg { margin: 0 0 8px; font-size: 13px; text-wrap: pretty; }
+.alt-left-h { margin: 8px 0 2px; font-size: 12px; font-weight: 700; color: var(--graphite); }
+.alt-left, .alt-why { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.5; text-wrap: pretty; }
+.alt-left { color: var(--cond); }
+.alt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.alt-card { border: 1px solid var(--line-soft); border-left: 4px solid var(--fit); border-radius: 12px; padding: 10px 12px; background: var(--sheet); }
+.alt-card.v-conditional { border-left-color: var(--cond); }
+.alt-top { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; }
+.alt-top img, .alt-noimg { width: 56px; height: 56px; object-fit: contain; border-radius: 8px; background: var(--drafting); }
+.alt-name b { display: block; font-size: 13px; line-height: 1.3; }
+.alt-name small { display: block; font-size: 11px; color: var(--graphite); margin: 2px 0 4px; }
+.alt-facts { margin: 8px 0 2px; font-size: 12px; font-weight: 600; }
+.alt-diff { margin: 0 0 6px; font-size: 12px; }
+.alt-card .alt-apply { width: 100%; margin-top: 8px; }
 .fit-card li b { font-size: 12.5px; color: var(--fit); white-space: nowrap; }
 .fit-card li.v-conditional .dot { background: var(--cond); } .fit-card li.v-conditional b { color: var(--cond); }
 .fit-card li.v-no_fit .dot { background: var(--nofit); } .fit-card li.v-no_fit b { color: var(--nofit); }
@@ -106,6 +124,10 @@
 .benefit-multi .bc-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 .benefit-multi .bc-amt { margin-left: auto; font-weight: 600; font-size: 12px; color: var(--fit); }
 .benefit-multi .bc-meta { display: flex; gap: 4px 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--graphite); margin-top: 2px; }
+/* 유민 님 설치 조건 확인 목록: 구매·설치 창에서는 접어 둔다 */
+.order-ic { margin: 12px 0; border-top: 1px solid var(--line-soft); padding-top: 10px; }
+.order-ic > summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.order-ic[open] > summary { margin-bottom: 8px; }
 .order-benefits :is(a, button, select, summary, input):focus-visible,
 #lib .prod:focus-visible,
 #pls li[data-sel]:focus-visible { outline: var(--ax-focus-ring, 2px solid var(--lg)); outline-offset: 2px; }
@@ -294,6 +316,13 @@
 #insp .dims-basis, .cab-panel .dims-basis, .pd-modal .dims-basis { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: var(--paper, #f6f6f4); font-size: 13px; font-variant-numeric: tabular-nums; }
 .dims-basis p { margin: 0; }
 .dims-basis .hint-sm { margin-top: 4px; }
+#insp .site-measure { margin: 0 0 14px; }
+#insp .site-head { margin: 0 0 6px; font-size: 13px; }
+#insp .site-act { display: flex; gap: 6px; }
+#insp .site-measure .cab-num em { font-style: normal; opacity: .75; }
+#insp .site-err { margin: -2px 0 8px; font-size: 12px; color: var(--nofit); }
+#insp .site-err:empty { display: none; }
+#insp .site-measure input[aria-invalid="true"] { outline: 2px solid var(--nofit); outline-offset: -1px; }
 #insp .insp-dims { margin: 2px 0 14px; font-size: 13px; font-variant-numeric: tabular-nums; }
 #insp .swatches { margin: 0 0 12px; }
 .door-row { display: flex; gap: 6px; margin: 0 0 10px; }
@@ -1421,6 +1450,17 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .studio:not(.app).laundry-sel .side .side-body { display: flex; pointer-events: auto; width: 340px; margin-left: -40px; max-height: calc(100vh - 300px); min-height: 0; overflow-y: auto;
   overscroll-behavior: contain; scrollbar-width: thin; margin-bottom: 10px; padding: 14px; border-radius: 16px; background: var(--sheet); box-shadow: var(--shadow-float); }
 .studio:not(.app).laundry-sel .side :is(#mapSlot, #suggSlot, .order-bar) { display: none; }
+/* 대안 추천(유민 님): 넓은 화면에서 불가·조건부 제품을 고르면 제품 이름과 대안 추천 칸만 합계 카드 위에 띄운다 */
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) .side { margin-right: 92px; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) .side .side-body { display: flex; pointer-events: auto; width: 340px; margin-left: -40px; max-height: calc(100vh - 480px); min-height: 0; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: thin; margin-bottom: 10px; padding: 14px; border-radius: 16px; background: var(--sheet); box-shadow: var(--shadow-float); }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) .side :is(#mapSlot, #suggSlot) { display: none; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > :not(.insp-photo, .insp-name, .alt-box) { display: none; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-photo { background: none !important; min-height: 0; height: auto; aspect-ratio: auto; padding: 0; display: flex; justify-content: flex-end; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-photo img { display: none; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-close { position: static; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-name { margin: 0 0 10px; font-size: 14px; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .alt-box { margin: 0; }
 .cab-num select { width: 100%; padding: 7px 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--sheet); font: inherit; font-size: 13px; color: var(--ink); }
 
 /* ---------- 벽면 맞춤가구 편집기 (wallrun.js) ----------
@@ -1491,6 +1531,11 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .re-chip { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); font-size: 12.5px; color: var(--ink); cursor: pointer; white-space: nowrap; }
 .re-chip:hover { border-color: var(--lg); color: var(--lg); }
 .re-chip small { color: var(--graphite); margin-left: 3px; }
+.re-set { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 8px; }
+.re-set-h { font-size: 12.5px; font-weight: 700; color: var(--graphite); }
+.re-set-c { display: flex; flex-wrap: wrap; gap: 6px; }
+.re-set .re-chip.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+.re-set .hint-sm { margin: 0; }
 .re-body { display: flex; flex-direction: column; gap: 12px; min-height: 0; flex: 1 1 auto; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
 .re-main, .re-side { flex: none; }
 .re-usage { margin: 0 0 4px; font-size: 12.5px; color: var(--graphite); font-variant-numeric: tabular-nums; }
@@ -1517,7 +1562,8 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .re-start-in { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin: 8px 0; }
 .re-start-in .cab-num { width: 116px; }
 .re-pal { display: flex; flex-direction: column; gap: 6px; }
-.re-palroom { align-self: flex-start; }
+.re-palroom { align-self: flex-start; grid-template-columns: repeat(5, auto); }
+.re-palroom button { padding: 8px 10px; }
 .re-pgrp { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; align-items: start; }
 .re-pgrp > span { padding-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--graphite); }
 .re-pgrp > div { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -1886,6 +1932,14 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .pfl-recommendations { border-top: 1px solid var(--line-soft); padding: 10px 0 0; margin: 10px 0 0; }
 .pfl-recommendations p { margin: 5px 0; }
 .pfl-recommendations small { color: var(--graphite); }
+.comparison-summary { background: #fff; }
+.comparison-summary .comparison-facts { display: flex; flex-wrap: wrap; gap: 5px 12px; margin: 8px 0 4px; }
+.comparison-summary .comparison-facts span { white-space: nowrap; }
+.comparison-summary > button { margin-top: 8px; }
+.comparison-brief .onb-card { width: min(640px, calc(100vw - 24px)); }
+.comparison-brief .ka-plan { max-height: 38vh; }
+.comparison-brief .onb-model input { width: 100px; }
+.design-install-status { display: block; }
 .pfl-list .kit-tag { display: inline-block; align-self: flex-start; margin: 3px 0; }
 .pfl-site .re-chips { flex-wrap: wrap; }
 .dining-hint { pointer-events: none; }
@@ -2058,3 +2112,89 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 @media (max-width: 420px) { .ka-dims { grid-template-columns: 1fr; } }
 
 .studio.scene-preview .act-bar { display: none !important; }
+
+/* 맞춤가구 설계 칸: 추천 기준은 접어서 제품 목록이 밀려 내려가지 않게 (2026-12-09) */
+.design-recs { margin-top: 10px; border-top: 1px solid var(--line-soft); padding-top: 8px; }
+.design-recs summary { cursor: pointer; font-size: 13px; font-weight: 600; padding: 4px 0; }
+.design-recs summary small { margin-left: 6px; font-weight: 400; color: var(--graphite); }
+.design-recs .pfl-recommendations { border-top: 0; margin: 0; padding: 4px 0 0; }
+/* 제품 카드 아래: 색상·배치하기 한 줄, 설계 담기·수량 한 줄 */
+.card-foot { flex-wrap: wrap; }
+.card-foot .design-model { order: 3; flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.card-foot .design-model > small { flex-basis: 100%; }
+.card-foot .design-model label { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12px; color: var(--graphite); }
+.card-foot .design-model input { width: 56px; padding: 4px 6px; }
+/* 폰: 도면과 다른 벽 알림은 두 줄로 납작하게, 하우니 단추 자리는 비운다 */
+.studio.app .diff-bar { padding: 6px 64px 6px 10px; gap: 6px; font-size: 12.5px; }
+.studio.app .diff-bar p :is(span, small) { display: none; }
+.studio.app .diff-bar button { padding: 5px 10px; font-size: 12px; }
+/* 폰: 아래 서랍을 조금 낮춰 3D 높이를 지킨다. 서랍 안은 스크롤 */
+@media (max-width: 699px) { .studio.app:not(.lib-open) .lib { max-height: 34dvh; overflow-y: auto; overscroll-behavior: contain; } }
+.studio.app .design-entry { padding: 10px; }
+.studio.app .design-entry h3 { font-size: 13.5px; }
+/* 빈 구매·설치 창은 글 높이만큼만 (3D를 반이나 가리지 않게) */
+.order-sheet:has(.order-empty) { bottom: auto; }
+
+/* 읽기·누르기 점검(12px 아래 글, 24px 아래 누를 자리, 흰 바탕에 흐린 글)에서 걸린 것 */
+.design-recs summary small, .pfl-recommendations small { font-size: 12px; }
+.studio .lib .prod .model, .lib .color-row .vk, .card-foot .more-dots, .card-foot .one-color, .won-in i, .budget-io label { font-size: 12px; }
+.won-in input { min-height: 24px; }
+.more-filter.fsec > summary { min-height: 32px; }
+.lib .fact .linklike { padding: 4px 0; }
+.lib-fold { width: 24px; margin-left: -20px; }
+.studio .minimap :is(.mini-grow, .pip-swap), .sugg-head #askBot { font-size: 12px; }
+.sugg-head #askBot { min-height: 28px; }
+.wt-line button { min-width: 24px; color: var(--graphite); }
+.vbtn { font-size: 12px; }
+
+/* 손가락으로 쓰는 화면: 누를 자리는 36~40px 이상, 입력 칸 글은 16px(아이폰이 확대하지 않게) */
+@media (pointer: coarse) {
+  .studio :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), textarea, select) { font-size: 16px; }
+  .brand { min-height: 40px; }
+  .install, .studio .lib-tabs button { min-height: 40px; }
+  .studio.app .fbtn { height: 40px; }
+  .studio .icon-btn, .studio.app .toolbar :is(#undo, #redo) { width: 40px; min-width: 40px; height: 40px; }
+  .studio.app .file-bar .fbtn.icon-only { width: 40px; }
+  .studio.app .stage .toolbar .icon-btn[data-l] { height: 40px; }
+  .brand { min-width: 40px; }
+  .design-recs summary { min-height: 40px; display: flex; align-items: center; }
+  .studio .lib :is(.ghost, .small) { min-height: 36px; }
+  .studio .stage > .diff-bar button { min-height: 36px; }
+  .lib .vsw { position: relative; }
+  .lib .vsw::after { content: ""; position: absolute; inset: -7px; }
+}
+
+/* 그래픽 초기화 실패 시 기존 평면 편집기를 화면 전체에 유지한다. */
+.studio[data-renderer="plan"] .minimap { display:none !important; }
+.studio[data-renderer="plan"] #actDoor { display:none; }
+.studio[data-renderer="plan"] .canvas > .plan-pane { inset:88px 0 0; }
+.viewer-fallback { position:absolute;z-index:12;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;line-height:1.5;font-size:13px; }
+.viewer-fallback b { display:block; }
+.viewer-fallback > div { display:flex;gap:6px;flex-shrink:0; }
+@media(max-width:700px) { .viewer-fallback { flex-wrap:wrap;gap:6px; } .studio[data-renderer="plan"] .canvas > .plan-pane { top:126px; } }
+
+/* 확장 (발코니 확장): 오른쪽 벽 카드. 옮기기 · 높이 · 창 넣기, 아래 공사 전 확인 문구 */
+.wm-ic svg { width: 56%; height: 56%; color: var(--ink); }
+.wm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wm-meta { margin: 0 0 12px; font-size: 13px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.wm-sec { padding: 12px 0; border-top: 1px solid var(--line); }
+.wm-sec h3 { margin: 0 0 6px; font-size: 14px; }
+.wm-sec .hint-sm { margin: 0 0 8px; }
+.wm .sz-row { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 8px; }
+.wm .sz-f { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; font-weight: 600; color: var(--graphite); }
+.wm .sz-f input { width: 96px; margin: 0; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font-size: 14px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.wm .sz-f input:focus { outline: 2px solid var(--lg); outline-offset: 1px; border-color: transparent; }
+.wm .sz-unit { padding-bottom: 9px; font-size: 12px; color: var(--graphite); }
+.wm .sz-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.wm .sz-presets .chip { min-height: 32px; padding: 5px 11px; font-size: 12.5px; background: var(--warm-grey); border-color: transparent; }
+.wm-note { min-height: 1.4em; margin: 8px 0 0; font-size: 12.5px; color: var(--ink); }
+.wm-warn { margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.5; color: var(--graphite); }
+.plan .wm-ghost, svg .wm-ghost { stroke: var(--lg); stroke-opacity: .55; stroke-dasharray: .12 .08; }
+/* 확장(벽 옮기기): 넓은 화면은 오른쪽 패널이 없으니 고른 벽 카드를 세탁 가전 카드와 같은 자리에 띄운다 */
+.studio:not(.app).wall-sel .side { margin-right: 92px; }
+.studio:not(.app).wall-sel .side .side-body { display: flex; pointer-events: auto; width: 340px; margin-left: -40px; max-height: calc(100vh - 300px); min-height: 0; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: thin; margin-bottom: 10px; padding: 14px; border-radius: 16px; background: var(--sheet); box-shadow: var(--shadow-float); }
+.studio:not(.app).wall-sel .side :is(#mapSlot, #suggSlot, .order-bar) { display: none; }
+/* 3D 오른쪽에 붙인 문·창 크기 막대: 폭 340px 안에서 줄을 바꿔 '완료'가 잘리지 않게 */
+.studio:not(.app) .act-bar.docked.sizing .sz-row { flex-wrap: wrap; }
+.studio:not(.app) .act-bar.docked.sizing .sz-presets { justify-content: flex-start; max-width: none; }

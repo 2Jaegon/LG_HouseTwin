@@ -202,6 +202,21 @@ def test_install_request_carries_products_and_checks(c, pid, monkeypatch):
     assert [x["request_id"] for x in svc.list_requests() if x.get("kind") == "install"] == [req["request_id"]]
 
 
+def test_install_answer_rejudges_and_reaches_consultation(c, pid):
+    pl = c.post(f"/api/projects/{pid}/placements", json={"sku": SKU, "center_xz": [-2.0, 0.0], "yaw_rad": 0, "snap": False}).json()["placement"]
+    path = f"/api/projects/{pid}/placements/{pl['placement_id']}/install-answer"
+    response = c.put(path, json={"condition_type": "power", "confirmed": True,
+                                 "photo": "data:image/png;base64,aGVsbG8="})
+    assert response.status_code == 200, response.text
+    assert response.json()["verdict"] in {"확인 필요", "부적격"}
+    check = c.get(f"/api/projects/{pid}/install-check").json()["items"][0]["feasibility"]
+    assert check["final_approval"] is False
+    req = c.post(f"/api/projects/{pid}/install-request", json=FORM).json()["products"][0]
+    assert req["answers"]["power"]["confirmed"] is True
+    assert req["pose"]["center_xz"] == pl["center_xz"]
+    assert req["feasibility"]["verdict"] == check["verdict"]
+
+
 def test_before_scene_ignores_later_changes(c, pid):
     first = c.get(f"/api/projects/{pid}/files/scene.glb").content
     c.put(f"/api/projects/{pid}/objects/hidden", json={"hidden": True})

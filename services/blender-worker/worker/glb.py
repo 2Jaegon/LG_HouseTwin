@@ -111,10 +111,11 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
                       "size": [o.width_m, o.height_m, (w.thickness_m or 0.1) + 0.02], "yaw": math.atan2(dz, dx),
                       "color": colors.get(o.type, colors["opening"]),
                       **({"extras": extras} if (extras := _door_extras(o, L, room.openings)) else {})})
+    basins = set(state.get("bath_sinks") or ())  # 욕실 개수대는 세면대 모양으로 (worker/rooms.py bath_sinks)
     for ob in room.objects:
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],
-                      "category": ob.category})
+                      "category": "basin" if ob.object_id in basins else ob.category})
     for pl in state.get("placements") or []:
         w_, h_, d_ = pl["size_m"]
         body = cabinet_layout(pl["cab"]) if pl.get("cab") else None
@@ -170,7 +171,7 @@ def _cabinet_material(cab, role):
                 "metallic":0, "emissive":"#FFD6A0"}}
     if role == "frame" and (cab.get("parts") or {}).get("display"):
         f = {"hex":"#1F1F1F", "kind":"metal", "id":"black"}
-    elif role in {"bowl", "faucet"}:
+    elif role in {"bowl", "faucet", "rod"}:
         f = {"hex": "#C9CBCC", "kind": "metal", "id": "steel"}
     elif role in {"gap", "cable"}:
         f = {"hex": "#2B2A28", "kind": "matte"}
@@ -378,6 +379,8 @@ def _door_extras(o, wall_len: float, openings) -> dict:
     """웹 3D가 문짝을 다는 데 쓰는 값: 경첩·열리는 쪽(도면에서 읽은 문), 미닫이면 여는 방식과
     문짝이 비켜날 수 있는 길이(slide_room = 벽 시작 쪽·끝 쪽에 남은 벽. 벽 끝이나 같은 벽의 다음 문·창까지)"""
     out = {k: v for k, v in (("hinge", o.hinge), ("swing", o.swing)) if v} if o.hinge else {}
+    if o.style:
+        out["style"] = o.style
     if o.operation != "sliding":
         return out
     a, b = o.offset_m, o.offset_m + o.width_m
