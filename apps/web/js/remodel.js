@@ -1390,7 +1390,9 @@ export async function customer(pid) {
   const isRec = (f) => f.variants.some((v) => recSkus.has(v.sku));
   const SUGG_POOL = 30, SUGG_WAIT_MS = 1200; // 연달아 놓는 동안에는 기다렸다가 한 번만
   const renderSugg = () => {
+    if (!studio.isConnected) return;
     const box = document.getElementById("sugg");
+    if (!box) return;
     box.hidden = !suggReady;
     // 들어가는 제품이 없으면 "없어요"로 끝내지 않고 다음에 볼 종류를 바로 고르게 한다
     const nextCats = catsFor("").filter((c) => c !== cat).slice(0, 3);
@@ -1412,7 +1414,7 @@ export async function customer(pid) {
     box.querySelector("#askBot")?.addEventListener("click", () => openBot(true));
   };
   const scheduleSuggest = () => {
-    if (!project) return;
+    if (!studio.isConnected || !project) return;
     // 추천은 LG 가전 자리만 본다. 가구·가벽을 놓거나 옮길 때마다 다시 계산하면 서버가 몇 초씩 막혀 버벅인다
     const key = JSON.stringify([suggPool, lgOnly(project.scene_state.placements).map((x) => x.placement_id), project.scene_state.hidden_objects]);
     if (key === suggKey) return;
@@ -1422,7 +1424,7 @@ export async function customer(pid) {
       let got = [];
       try { got = suggPool.length ? (await post(`/api/projects/${pid}/suggest`, { skus: suggPool, limit: 3 })).items : []; }
       catch { got = []; } // 옛 API 서버면 줄을 숨긴다
-      if (suggKey !== key) return;
+      if (!studio.isConnected || suggKey !== key) return;
       suggItems = got; suggReady = true;
       const next = new Set(got.map((x) => x.sku)), changed = next.size !== recSkus.size || [...next].some((x) => !recSkus.has(x));
       recSkus = next;
