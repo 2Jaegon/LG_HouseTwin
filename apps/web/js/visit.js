@@ -1,4 +1,4 @@
-// 기사 방문 스캔 신청 화면 도우미 (전화번호 형식, 빠른 일정 칩, 입력 검사, 내 신청 저장)
+// 기사 방문 스캔 신청 화면 도우미 (전화번호 형식, 희망 날짜, 입력 검사, 상태, 내 신청 저장)
 const STORAGE_KEY = "lgb.visitRequests";
 const DAY_KO = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -16,10 +16,32 @@ export const VISIT_NOTE_PRESETS = [
 ];
 
 export const VISIT_STATUS = {
-  requested: { label: "접수 대기", tone: "conditional" },
-  scanned: { label: "스캔 완료", tone: "fit" },
+  requested: { label: "접수", tone: "open" },
+  assigned: { label: "기사 배정", tone: "src" },
+  scheduled: { label: "방문 예정", tone: "fit" },
+  scanned: { label: "완료", tone: "unknown" },
+  designed: { label: "완료", tone: "unknown" },
+  canceled: { label: "취소", tone: "no_fit" },
 };
 
+/** 진행 막대 단계 이름. visitStep(status)가 이 안의 번호, 취소는 -1 */
+export const VISIT_STEPS = ["접수", "기사 배정", "방문 예정", "완료"];
+export function visitStep(status) {
+  return { requested: 0, assigned: 1, scheduled: 2, scanned: 3, designed: 3 }[status] ?? -1;
+}
+
+/** 진행 막대 HTML. step = visitStep 값(0~3) */
+export function stepBar(step) {
+  return `<ol class="visit-bar" aria-label="진행 ${step + 1}/${VISIT_STEPS.length}단계">${VISIT_STEPS.map((s, i) =>
+    `<li class="${i < step ? "done" : i === step ? "now" : ""}"${i === step ? ' aria-current="step"' : ""}>${s}</li>`).join("")}</ol>`;
+}
+
+export const VISIT_SLOTS = [
+  { id: "", label: "아무 때나" },
+  { id: "am", label: "오전 9~12시" },
+  { id: "pm", label: "오후 1~6시" },
+];
+const SLOT_WORD = { am: "오전", pm: "오후" };
 export function scopeLabel(id) {
   return VISIT_SCOPES.find((s) => s.id === id)?.label || "";
 }
@@ -45,29 +67,22 @@ export function formatKoPhone(raw) {
 }
 
 const pad2 = (n) => String(n).padStart(2, "0");
+const ymd = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 
-export function toLocalDateTimeValue(d) {
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+/** 희망 날짜 고르기: 내일부터 7일 */
+export function buildVisitDays(now = new Date()) {
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1 + i);
+    return { value: ymd(d), day: String(d.getDate()), dow: DAY_KO[d.getDay()], month: d.getMonth() + 1 };
+  });
 }
 
-export function minDateTimeLocal(now = new Date()) {
-  return toLocalDateTimeValue(now);
-}
-
-/** 오늘 기준 빠른 방문 희망 일시 칩 목록 */
-export function buildVisitSlots(now = new Date()) {
-  const at = (daysAhead, hour, minute) => {
-    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysAhead, hour, minute, 0, 0);
-    return toLocalDateTimeValue(d);
-  };
-  const dow = now.getDay();
-  const satOffset = dow === 6 ? 7 : 6 - dow;
-  return [
-    { id: "any", label: "일정 상관없음", value: "" },
-    { id: "tmrw_am", label: "내일 오전 10시", value: at(1, 10, 0) },
-    { id: "tmrw_pm", label: "내일 오후 2시", value: at(1, 14, 0) },
-    { id: "weekend", label: "주말 오전 11시", value: at(satOffset, 11, 0) },
-  ];
+/** 신청의 희망 일정 한 줄. 예전 신청은 preferred_at(일시) */
+export function formatPreferred(r) {
+  const m = String(r?.preferred_date || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return formatVisitTime(r?.preferred_at);
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return `${Number(m[2])}월 ${Number(m[3])}일 (${DAY_KO[d.getDay()]}) ${SLOT_WORD[r.preferred_slot] || "아무 때나"}`;
 }
 
 /** "2026-12-08T10:00" 또는 ISO 문자열을 사람이 읽기 쉬운 한국어 시각으로 바꾼다 */
@@ -82,13 +97,6 @@ export function formatVisitTime(iso) {
   const ap = hh < 12 ? "오전" : "오후";
   const h12 = hh % 12 || 12;
   return `${Number(m[2])}월 ${Number(m[3])}일 (${DAY_KO[dt.getDay()]}) ${ap} ${h12}:${m[5]}`;
-}
-
-function parseLocalDateTime(val) {
-  const m = String(val || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
-  if (!m) return null;
-  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]));
-  return Number.isNaN(d.getTime()) ? null : d;
 }
 
 /** 보내기 전 방문 스캔 신청 입력 검사. 처음 걸리는 {field, msg}, 없으면 null */
@@ -106,13 +114,11 @@ export function checkVisitRequest(values, now = new Date()) {
     return { field: "address", msg: "방문하실 주소를 자세히 입력해 주세요 (동·호수 포함)" };
   }
 
-  const pref = String(values?.preferred_at || "").trim();
-  if (pref) {
-    const dt = parseLocalDateTime(pref);
-    if (!dt || dt.getTime() < now.getTime() - 60 * 60 * 1000) {
-      return { field: "preferred_at", msg: "희망 방문 일시는 현재 시각 이후로 골라 주세요" };
-    }
+  const day = String(values?.preferred_date || "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day < ymd(now)) {
+    return { field: "preferred_date", msg: "희망 날짜를 골라 주세요" };
   }
+  if (!values?.agree) return { field: "agree", msg: "개인정보 수집·이용에 동의해야 신청할 수 있어요" };
   return null;
 }
 
@@ -122,16 +128,16 @@ export function toRequestPayload(values) {
     name: String(values?.name || "").trim(),
     contact: formatKoPhone(values?.contact || "") || String(values?.contact || "").trim(),
     address: String(values?.address || "").trim(),
+    preferred_date: String(values?.preferred_date || ""),
   };
-  const pref = String(values?.preferred_at || "").trim();
-  if (pref) out.preferred_at = pref.length === 16 ? `${pref}:00+09:00` : pref;
+  if (values?.preferred_slot) out.preferred_slot = values.preferred_slot;
   const scope = String(values?.scope || "").trim();
   if (scope) out.scope = scope;
   const note = String(values?.note || "").trim();
   if (note) out.note = note;
+  out.agree = true;
   return out;
 }
-
 export function readLocalVisits() {
   try {
     const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -141,10 +147,12 @@ export function readLocalVisits() {
   }
 }
 
-export function saveLocalVisit(receipt) {
+/** 이 기기에 신청 기록을 남긴다. 확인 토큰도 여기에만 있다. front=false면 순서는 두고 값만 바꾼다 */
+export function saveLocalVisit(receipt, front = true) {
   try {
     const prev = readLocalVisits().filter((x) => x && x.request_id !== receipt.request_id);
-    const next = [receipt, ...prev].slice(0, 10);
+    const at = front ? 0 : Math.max(0, readLocalVisits().findIndex((x) => x?.request_id === receipt.request_id));
+    const next = [...prev.slice(0, at), receipt, ...prev.slice(at)].slice(0, 10);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     return next;
   } catch {

@@ -2,7 +2,8 @@
 import { $app, cleanup, esc, mm, api, apiUrl, post, put, toast, guard, localHomes, forgetHome, sampleHome, rememberSample, currentUser, homeThumb, onAuth, lastHome, homeHref } from "./core.js";
 import {
   VISIT_SCOPES, VISIT_NOTE_PRESETS, VISIT_STATUS, scopeLabel,
-  formatKoPhone, minDateTimeLocal, buildVisitSlots, formatVisitTime,
+  VISIT_SLOTS, visitStep, stepBar, formatPreferred,
+  formatKoPhone, buildVisitDays, formatVisitTime,
   checkVisitRequest, toRequestPayload, readLocalVisits, saveLocalVisit,
 } from "./visit.js";
 import { makeViewer } from "./viewer.js";
@@ -269,19 +270,38 @@ function slotHtml(kind, icon, title, need, hint, accept) {
 const isApprovedTech = (u) => !!u && (u.role === "admin" || (u.role === "technician" && u.status === "approved"));
 
 // ---------- 화면: 방문 스캔 신청 (#/r) ----------
+/** 고객이 보는 신청 한 줄: 진행 막대, 담당 기사·확정 시간, 3D 링크나 취소 */
+function visitCard(r) {
+  const st = VISIT_STATUS[r.status] || VISIT_STATUS.requested;
+  const step = visitStep(r.status);
+  const scp = scopeLabel(r.scope);
+  const who = r.technician ? `${r.technician.center ? `${r.technician.center} ` : ""}${r.technician.name} 기사` : "";
+  const when = r.visit_at ? `${formatVisitTime(r.visit_at)} 방문` : `희망 ${formatPreferred(r)}`;
+  const open = r.project_id && step === 3;
+  const canCancel = step >= 0 && step < 3 && (r.access_token || (r.user_id && r.user_id === currentUser()?.user_id));
+  return `<li class="visit-item" data-rid="${esc(r.request_id)}">
+    <div class="visit-item-top"><b>${esc(r.request_id)} · ${esc(r.customer?.name || "")}</b><span class="badge ${st.tone}">${st.label}</span></div>
+    ${step >= 0 ? stepBar(step) : ""}
+    <p class="visit-when">${esc(when)}${who ? ` · ${esc(who)}` : ""}</p>
+    <p class="muted">${esc(r.address || "")}${scp ? ` · ${esc(scp)}` : ""}</p>
+    ${r.note ? `<p class="visit-item-note">${esc(r.note)}</p>` : ""}
+    ${open ? `<div class="row"><a class="btn primary small" href="#/c/${esc(r.project_id)}${r.share_token ? `?t=${encodeURIComponent(r.share_token)}` : ""}">3D 우리 집 열기</a></div>` : ""}
+    ${canCancel ? `<div class="row"><button type="button" class="ghost small" data-cancel="${esc(r.request_id)}">신청 취소</button></div>` : ""}
+  </li>`;
+}
+
 export async function home() {
   const user = currentUser();
   const tech = isApprovedTech(user);
-  const localVisits = readLocalVisits();
-  const latest = localVisits[0] || null;
+  const latest = readLocalVisits()[0] || null;
   const last = lastHome();
-  const slots = buildVisitSlots();
-  const minDt = minDateTimeLocal();
+  const days = buildVisitDays();
 
-  const defName = latest?.customer?.name || latest?.name || user?.name || "";
-  const defContact = latest?.customer?.contact || latest?.contact || user?.phone || "";
+  const defName = latest?.customer?.name || user?.name || "";
+  const defContact = latest?.customer?.contact || user?.phone || "";
   const defAddress = latest?.address || "";
-  const defScope = "kitchen";
+  const chip = (name, value, on, inner, cls = "sm") => `
+    <label class="visit-chip ${cls}${on ? " on" : ""}"><input type="radio" name="${name}" value="${esc(value)}"${on ? " checked" : ""}>${inner}</label>`;
 
   $app.innerHTML = `
     <div class="visit-page">
@@ -291,20 +311,20 @@ export async function home() {
           ${last ? `<a class="visit-back alt" href="${esc(homeHref(last))}">꾸미던 집으로 돌아가기</a>` : ""}
         </div>
         <h1>기사 방문 스캔 신청</h1>
-        <p class="sub">아이폰 LiDAR 장비가 없어도 서비스센터 전문 기사가 방문해 정밀 스캔·실측하고, 같은 3D 리모델링 링크를 보내 드려요.</p>
+        <p class="sub">스캔이 어렵다면 서비스센터 기사가 찾아가 스캔과 줄자 실측을 해 드려요. 끝나면 같은 3D 집 링크로 이어서 꾸밀 수 있어요.</p>
       </div>
 
       <div class="visit-grid">
         <form class="panel visit-form" id="req" novalidate>
           <div class="visit-form-head">
-            <h2>방문 정보 입력</h2>
-            <span class="badge src">약 20~30분 · 시연용 접수</span>
+            <h2>방문 정보</h2>
+            <span class="muted visit-legend"><em>필수</em> 표시만 채우면 신청돼요</span>
           </div>
 
           <div class="visit-row2">
             <div class="visit-field">
               <label for="vName">이름 <em>필수</em></label>
-              <input id="vName" name="name" required maxlength="50" autocomplete="name" placeholder="예: 홍길동" value="${esc(defName)}">
+              <input id="vName" name="name" required maxlength="50" autocomplete="name" value="${esc(defName)}">
               <p class="visit-err" id="err-name" hidden></p>
             </div>
             <div class="visit-field">
@@ -316,44 +336,47 @@ export async function home() {
 
           <div class="visit-field">
             <label for="vAddress">방문 주소 <em>필수</em></label>
-            <input id="vAddress" name="address" required maxlength="200" autocomplete="street-address" placeholder="예: 서울시 강남구 테헤란로 123, 101동 1201호" value="${esc(defAddress)}">
+            <input id="vAddress" name="address" required maxlength="200" autocomplete="street-address" placeholder="동·호수까지 적어 주세요" value="${esc(defAddress)}">
             <p class="visit-err" id="err-address" hidden></p>
           </div>
 
-          <div class="visit-field">
-            <label>어디를 스캔할까요?</label>
-            <div class="visit-chips" id="vScopes" role="radiogroup" aria-label="스캔 범위">
-              ${VISIT_SCOPES.map((s) => `
-                <label class="visit-chip${s.id === defScope ? " on" : ""}">
-                  <input type="radio" name="scope" value="${esc(s.id)}"${s.id === defScope ? " checked" : ""}>
-                  <b>${esc(s.label)}</b>
-                  <small>${esc(s.desc)}</small>
-                </label>`).join("")}
+          <fieldset class="visit-field" id="vDays" aria-describedby="err-preferred_date">
+            <legend>희망 날짜 <em>필수</em> <span class="muted visit-month">${[...new Set(days.map((d) => `${d.month}월`))].join("~")}</span></legend>
+            <div class="visit-days">
+              ${days.map((d, i) => chip("preferred_date", d.value, i === 0,
+                `<small>${esc(d.dow)}</small><b>${esc(d.day)}</b>`, "day")).join("")}
             </div>
-          </div>
+            <p class="visit-err" id="err-preferred_date" hidden></p>
+          </fieldset>
+
+          <fieldset class="visit-field">
+            <legend>시간대 <span class="muted">(선택)</span></legend>
+            <div class="visit-chips compact three">
+              ${VISIT_SLOTS.map((s, i) => chip("preferred_slot", s.id, i === 0, `<span>${esc(s.label)}</span>`)).join("")}
+            </div>
+            <p class="hint-sm">정확한 시간은 담당 기사가 전화로 정해요.</p>
+          </fieldset>
+
+          <fieldset class="visit-field">
+            <legend>스캔 범위 <span class="muted">(선택)</span></legend>
+            <div class="visit-chips">
+              ${VISIT_SCOPES.map((s, i) => chip("scope", s.id, i === 0, `<b>${esc(s.label)}</b><small>${esc(s.desc)}</small>`, "")).join("")}
+            </div>
+          </fieldset>
 
           <div class="visit-field">
-            <label for="vWhen">희망 방문 일시 <span class="muted">(선택)</span></label>
-            <div class="visit-chips compact" id="vSlots" role="radiogroup" aria-label="빠른 희망 일시">
-              ${slots.map((s, idx) => `
-                <label class="visit-chip sm${idx === 0 ? " on" : ""}">
-                  <input type="radio" name="slot_pick" value="${esc(s.value)}"${idx === 0 ? " checked" : ""}>
-                  <span>${esc(s.label)}</span>
-                </label>`).join("")}
-            </div>
-            <div class="visit-dt-wrap">
-              <input id="vWhen" name="preferred_at" type="datetime-local" min="${esc(minDt)}">
-              <span class="visit-dt-preview" id="vWhenText">시간을 고르지 않으면 해피콜에서 편한 시간으로 맞춰 드려요.</span>
-            </div>
-            <p class="visit-err" id="err-preferred_at" hidden></p>
-          </div>
-
-          <div class="visit-field">
-            <label for="vNote">기사님께 전할 메모 <span class="muted">(선택)</span></label>
-            <textarea id="vNote" name="note" rows="2" maxlength="500" placeholder="공동현관 출입 방법, 도면 보유 여부, 바꾸고 싶은 가전을 적어 주세요"></textarea>
+            <label for="vNote">기사님께 메모 <span class="muted">(선택)</span></label>
+            <textarea id="vNote" name="note" rows="2" maxlength="500" placeholder="공동현관 출입 방법, 바꾸고 싶은 가전"></textarea>
             <div class="visit-note-tags" id="vNoteTags">
-              ${VISIT_NOTE_PRESETS.map((t) => `<span class="visit-tag" role="button" tabindex="0" data-tag="${esc(t)}">+ ${esc(t)}</span>`).join("")}
+              ${VISIT_NOTE_PRESETS.map((t) => `<button type="button" class="visit-tag" data-tag="${esc(t)}">+ ${esc(t)}</button>`).join("")}
             </div>
+          </div>
+
+          <div class="visit-field visit-agree">
+            <label class="visit-check"><input type="checkbox" name="agree" id="vAgree"> 개인정보 수집·이용에 동의해요 <em>필수</em></label>
+            <details class="visit-agree-more"><summary>무엇을 받나요</summary>
+              <p>이름·연락처·주소를 방문 일정 안내와 스캔에만 써요. 담당 기사와 관리자만 봐요.</p></details>
+            <p class="visit-err" id="err-agree" hidden></p>
           </div>
 
           <p class="visit-err form" id="reqErr" role="alert" hidden></p>
@@ -364,26 +387,25 @@ export async function home() {
         </form>
 
         <aside class="visit-side">
-          <section class="panel visit-guide">
-            <h2>방문 스캔 진행 안내</h2>
-            <ol class="visit-steps">
-              <li><b>일정 조율</b><span>남겨 주신 연락처로 방문 가능한 시간과 출입 안내를 확인해요.</span></li>
-              <li><b>방문 LiDAR 스캔 · 실측</b><span>아이폰 Pro LiDAR 스캔과 빌트인 가전 자리 줄자 실측을 진행해요 (약 20~30분).</span></li>
-              <li><b>3D 링크 전달 · 가전 배치</b><span>스캔이 끝나면 3D 집 링크를 보내 드려요. 냉장고·식기세척기 크기와 문 열림을 바로 확인해 보세요.</span></li>
-            </ol>
-            <div class="visit-tip">
-              <b>도면 이미지·PDF가 있으신가요?</b>
-              <p>방문 신청 전이라도 첫 화면에서 도면을 올리면 지금 바로 우리 집 구조로 가전 배치를 먼저 볼 수 있어요.</p>
-              <a class="btn ghost small" href="#/new">도면으로 먼저 시작하기</a>
-            </div>
-          </section>
-
           <section class="panel visit-status" id="reqStatusBox">
             <div class="visit-status-head">
-              <h2>${tech ? "방문 대기 · 최근 프로젝트" : "내 방문 신청 현황"}</h2>
-              ${!user ? `<a class="quiet" href="#" id="vLoginLink">로그인하고 이어보기</a>` : ""}
+              <h2>${tech ? "기다리는 신청 · 최근 집" : "내 신청"}</h2>
+              ${!user ? `<a class="quiet" href="#" id="vLoginLink">로그인</a>` : ""}
             </div>
             <div id="reqList"><p class="muted">불러오는 중…</p></div>
+          </section>
+          <section class="panel visit-guide">
+            <h2>신청한 뒤에는</h2>
+            <ol class="visit-steps">
+              <li><b>기사 배정</b><span>가까운 서비스센터 기사가 정해지면 이 화면에 이름이 보여요.</span></li>
+              <li><b>방문 시간 확정</b><span>담당 기사가 전화로 시간을 맞추고, 확정된 시간이 여기에 떠요.</span></li>
+              <li><b>스캔 · 3D 집 링크</b><span>스캔과 실측은 20~30분쯤 걸려요. 끝나면 '3D 우리 집 열기'가 생겨요.</span></li>
+            </ol>
+            <div class="visit-tip">
+              <b>도면이 있다면 지금 바로 볼 수 있어요</b>
+              <p>도면 그림이나 PDF를 올리면 기사 방문 전에도 우리 집 구조로 가전을 놓아 볼 수 있어요.</p>
+              <a class="btn ghost small" href="#/new">도면으로 시작하기</a>
+            </div>
           </section>
         </aside>
       </div>
@@ -391,8 +413,6 @@ export async function home() {
 
   const form = document.getElementById("req");
   const contactEl = document.getElementById("vContact");
-  const whenEl = document.getElementById("vWhen");
-  const whenText = document.getElementById("vWhenText");
   const noteEl = document.getElementById("vNote");
   const doneEl = document.getElementById("reqDone");
   const errBanner = document.getElementById("reqErr");
@@ -401,78 +421,36 @@ export async function home() {
   const clearErrors = () => {
     errBanner.hidden = true;
     errBanner.textContent = "";
-    form.querySelectorAll("[aria-invalid]").forEach((el) => {
-      el.removeAttribute("aria-invalid");
-      el.removeAttribute("aria-describedby");
-    });
+    form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
     form.querySelectorAll(".visit-err[id^='err-']").forEach((p) => { p.hidden = true; p.textContent = ""; });
   };
   const showFieldError = (field, msg) => {
-    const inp = form.elements[field];
     const errEl = document.getElementById(`err-${field}`);
     if (errEl) { errEl.textContent = msg; errEl.hidden = false; }
-    if (inp) {
-      inp.setAttribute("aria-invalid", "true");
-      if (errEl) inp.setAttribute("aria-describedby", errEl.id);
-      inp.focus();
-    } else {
-      errBanner.textContent = msg;
-      errBanner.hidden = false;
-    }
+    const inp = form.querySelector(`[name="${field}"]`);
+    if (!inp) { errBanner.textContent = msg; errBanner.hidden = false; return; }
+    inp.setAttribute("aria-invalid", "true");
+    if (errEl && inp.type !== "radio") inp.setAttribute("aria-describedby", errEl.id);
+    inp.focus();
   };
-  form.querySelectorAll("input, textarea").forEach((el) => {
-    el.addEventListener("input", () => {
-      if (el.getAttribute("aria-invalid") === "true") clearErrors();
-    });
+  form.addEventListener("input", (e) => { if (e.target.getAttribute?.("aria-invalid") === "true") clearErrors(); });
+  form.addEventListener("change", (e) => {
+    const g = e.target.closest(".visit-chip")?.parentElement;
+    g?.querySelectorAll(".visit-chip").forEach((l) => l.classList.toggle("on", !!l.querySelector("input")?.checked));
+    if (e.target.name === "agree" || e.target.name === "preferred_date") clearErrors();
   });
-
   contactEl.addEventListener("input", () => {
     const formatted = formatKoPhone(contactEl.value);
     if (formatted !== contactEl.value) contactEl.value = formatted;
   });
-
-  const syncChipGroup = (container, inputName) => {
-    container?.addEventListener("change", () => {
-      container.querySelectorAll(".visit-chip").forEach((lbl) => {
-        const inp = lbl.querySelector(`input[name="${inputName}"]`);
-        lbl.classList.toggle("on", !!inp?.checked);
-      });
-    });
-  };
-  syncChipGroup(document.getElementById("vScopes"), "scope");
-
-  const updateWhenPreview = (val) => {
-    const nice = formatVisitTime(val);
-    whenText.textContent = nice ? `선택한 희망 일시: ${nice}` : "시간을 고르지 않으면 해피콜에서 편한 시간으로 맞춰 드려요.";
-    document.querySelectorAll('#vSlots input[name="slot_pick"]').forEach((r) => {
-      const match = r.value === val;
-      r.checked = match;
-      r.closest(".visit-chip")?.classList.toggle("on", match);
-    });
-  };
-  document.getElementById("vSlots")?.addEventListener("change", (e) => {
-    const val = e.target?.value ?? "";
-    whenEl.value = val;
-    updateWhenPreview(val);
-    clearErrors();
-  });
-  whenEl.addEventListener("input", () => updateWhenPreview(whenEl.value));
-
-  const addTag = (txt) => {
-    const cur = noteEl.value.trim();
-    if (cur.includes(txt)) return;
-    noteEl.value = cur ? `${cur}, ${txt}` : txt;
+  document.querySelectorAll("#vNoteTags [data-tag]").forEach((tag) => (tag.onclick = () => {
+    const cur = noteEl.value.trim(), txt = tag.dataset.tag;
+    if (!cur.includes(txt)) noteEl.value = cur ? `${cur}, ${txt}` : txt;
     noteEl.focus();
-  };
-  document.querySelectorAll("#vNoteTags [data-tag]").forEach((tag) => {
-    tag.onclick = () => addTag(tag.dataset.tag);
-    tag.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); addTag(tag.dataset.tag); } };
-  });
-
+  }));
   document.getElementById("vLoginLink")?.addEventListener("click", (e) => {
     e.preventDefault();
-    openLogin({ reason: "로그인하면 내 방문 스캔 진행 상태와 3D 결과를 이어서 볼 수 있어요." })
-      .then((u) => { if (u) home(); });
+    openLogin({ reason: "로그인하면 다른 기기에서도 신청 진행을 볼 수 있어요." }).then((u) => { if (u) home(); });
   });
 
   const renderStatus = async () => {
@@ -481,19 +459,19 @@ export async function home() {
     if (tech) {
       try {
         const [reqs, ps] = await Promise.all([api("/api/requests"), api("/api/projects")]);
-        const pending = reqs.filter((r) => r.kind !== "install" && r.status === "requested").reverse().slice(0, 5);
+        const pending = reqs.filter((r) => r.kind !== "install" && ["requested", "assigned", "scheduled"].includes(r.status)).reverse().slice(0, 5);
         const pHtml = ps.length ? ps.slice().reverse().slice(0, 6).map((p) => `
           <li class="visit-item">
             <div class="visit-item-top"><b>${esc(p.name || p.project_id)}</b><span class="badge src">${esc(p.project_id)}</span></div>
             <p class="muted">${esc(p.scan?.scanned_by === "customer" ? "고객 스캔" : "기사 스캔")} · ${esc(p.style?.prompt || "스타일 미정")}</p>
             <div class="row"><a class="btn ghost small" href="#/t/${esc(p.project_id)}">기사 화면</a><a class="btn small" href="#/c/${esc(p.project_id)}?t=${esc(p.share_token)}">고객 결과</a></div>
-          </li>`).join("") : `<li class="muted">등록된 프로젝트가 아직 없어요.</li>`;
-        const qHtml = pending.length ? pending.map((r) => `
+          </li>`).join("") : `<li class="muted">등록된 집이 아직 없어요.</li>`;
+        const qHtml = pending.map((r) => `
           <li class="visit-item">
-            <div class="visit-item-top"><b>${esc(r.customer.name)}</b><span class="badge conditional">대기 · ${esc(r.request_id)}</span></div>
-            <p class="muted">${esc(r.address)}${r.preferred_at ? ` · ${esc(formatVisitTime(r.preferred_at) || r.preferred_at)}` : ""}</p>
-            <div class="row"><a class="btn primary small" href="#/t?rid=${esc(r.request_id)}">스캔 등록하기</a></div>
-          </li>`).join("") : "";
+            <div class="visit-item-top"><b>${esc(r.customer.name)}</b><span class="badge ${VISIT_STATUS[r.status].tone}">${VISIT_STATUS[r.status].label} · ${esc(r.request_id)}</span></div>
+            <p class="muted">${esc(r.address)} · ${esc(r.visit_at ? formatVisitTime(r.visit_at) : formatPreferred(r))}</p>
+            <div class="row"><a class="btn primary small" href="#/t?rid=${esc(r.request_id)}">기사 화면에서 보기</a></div>
+          </li>`).join("");
         box.innerHTML = `<ul class="visit-status-list">${qHtml}${pHtml}</ul>`;
       } catch (e) {
         box.innerHTML = `<p class="muted">목록을 불러오지 못했어요: ${esc(e.message)}</p>`;
@@ -501,30 +479,35 @@ export async function home() {
       return;
     }
 
-    let items = readLocalVisits();
+    // 이 기기에 남은 신청은 접수 때 받은 확인 토큰으로, 로그인했으면 내 계정 신청까지 새로 읽는다
+    const local = readLocalVisits().filter((r) => r.kind !== "install");
+    const fresh = await Promise.all(local.map(async (r) => {
+      if (!r.access_token) return r;
+      try { return { ...(await api(`/api/requests/${encodeURIComponent(r.request_id)}?k=${encodeURIComponent(r.access_token)}`)), access_token: r.access_token }; }
+      catch { return r; }
+    }));
+    fresh.forEach((r) => r.access_token && saveLocalVisit(r, false));
+    let items = fresh;
     if (user) {
       try {
-        const mine = await api("/api/me/requests");
+        const mine = (await api("/api/me/requests")).filter((r) => r.kind !== "install");
         const seen = new Set(mine.map((x) => x.request_id));
-        items = [...mine.slice().reverse(), ...items.filter((x) => !seen.has(x.request_id))];
-      } catch { /* 로컬 내역으로 이어 간다 */ }
+        items = [...mine.slice().reverse(), ...fresh.filter((x) => !seen.has(x.request_id))];
+      } catch { /* 이 기기 내역으로 이어 간다 */ }
     }
-    const visits = items.filter((r) => r.kind !== "install");
-    if (!visits.length) {
-      box.innerHTML = `<p class="muted">${user ? "아직 신청한 방문 스캔이 없어요. 왼쪽에서 신청해 보세요." : "아직 이 기기에서 신청한 내역이 없어요. 방문 스캔을 신청하면 여기에서 접수 번호를 바로 확인할 수 있어요."}</p>`;
+    if (!items.length) {
+      box.innerHTML = `<p class="muted">아직 신청한 방문 스캔이 없어요. 신청하면 진행 상황이 여기에 보여요.</p>`;
       return;
     }
-    box.innerHTML = `<ul class="visit-status-list">${visits.slice(0, 5).map((r) => {
-      const st = VISIT_STATUS[r.status] || VISIT_STATUS.requested;
-      const when = r.preferred_at ? formatVisitTime(r.preferred_at) : "";
-      const scp = scopeLabel(r.scope);
-      return `<li class="visit-item">
-        <div class="visit-item-top"><b>${esc(r.request_id)} · ${esc(r.customer?.name || r.name || "")}</b><span class="badge ${st.tone}">${st.label}</span></div>
-        <p class="muted">${esc(r.address || "")}${when ? ` · ${esc(when)}` : ""}${scp ? ` · ${esc(scp)}` : ""}</p>
-        ${r.note ? `<p class="visit-item-note">${esc(r.note)}</p>` : ""}
-        ${r.status === "scanned" && r.project_id ? `<div class="row"><a class="btn primary small" href="#/c/${esc(r.project_id)}${r.share_token ? `?t=${encodeURIComponent(r.share_token)}` : ""}">3D 우리 집 열기</a></div>` : ""}
-      </li>`;
-    }).join("")}</ul>`;
+    box.innerHTML = `<ul class="visit-status-list">${items.slice(0, 5).map(visitCard).join("")}</ul>`;
+    box.querySelectorAll("[data-cancel]").forEach((b) => (b.onclick = guard(async () => {
+      const rid = b.dataset.cancel;
+      const k = items.find((x) => x.request_id === rid)?.access_token;
+      const r = await post(`/api/requests/${encodeURIComponent(rid)}/cancel${k ? `?k=${encodeURIComponent(k)}` : ""}`, {});
+      if (k) saveLocalVisit({ ...r, access_token: k }, false);
+      toast("방문 신청을 취소했어요");
+      await renderStatus();
+    })));
   };
 
   form.onsubmit = async (e) => {
@@ -536,37 +519,24 @@ export async function home() {
 
     submitBtn.disabled = true;
     submitBtn.classList.add("busy");
-    submitBtn.innerHTML = `<i class="spin" aria-hidden="true"></i>접수 중…`;
+    submitBtn.innerHTML = `<i class="spin" aria-hidden="true"></i>신청하는 중…`;
     try {
-      const payload = toRequestPayload(raw);
-      const r = await post("/api/requests", payload);
+      const r = await post("/api/requests", toRequestPayload(raw));
       saveLocalVisit(r);
-      const when = r.preferred_at ? formatVisitTime(r.preferred_at) : "해피콜에서 일정 조율";
-      const scp = scopeLabel(r.scope);
       doneEl.hidden = false;
       doneEl.innerHTML = `
-        <div class="visit-done-top"><span class="badge fit">접수 완료</span><b>요청 번호 ${esc(r.request_id)}</b></div>
-        <p>방문 스캔 신청이 접수됐어요. ${esc(r.customer?.contact || payload.contact)}로 확인 연락을 드리고, 스캔이 끝나면 3D 집 링크를 보내 드려요.</p>
+        <div class="visit-done-top"><span class="badge fit">신청 완료</span><b>요청 번호 ${esc(r.request_id)}</b></div>
+        <p>기사가 정해지면 ${esc(r.customer.contact)}로 연락해 방문 시간을 맞춰요. 진행 상황은 오른쪽 '내 신청'에서 볼 수 있어요.</p>
         <ul class="visit-done-meta">
           <li><span>주소</span><b>${esc(r.address)}</b></li>
-          <li><span>희망 일시</span><b>${esc(when)}</b></li>
-          ${scp ? `<li><span>스캔 범위</span><b>${esc(scp)}</b></li>` : ""}
-        </ul>
-        <div class="row" style="margin-top:12px">
-          <a class="btn primary small" href="#/new">도면 먼저 올려보기</a>
-          <a class="btn ghost small" href="#" id="reqAgain">다른 집 추가 신청</a>
-          ${tech ? `<a class="btn ghost small" href="#/t?rid=${esc(r.request_id)}">기사 화면에서 스캔 등록</a>` : ""}
-        </div>`;
-      doneEl.querySelector("#reqAgain")?.addEventListener("click", (ev) => {
-        ev.preventDefault();
-        doneEl.hidden = true;
-        noteEl.value = "";
-        form.elements.address.focus();
-      });
-      toast(`방문 스캔이 접수됐어요 (${r.request_id})`);
+          <li><span>희망</span><b>${esc(formatPreferred(r))}</b></li>
+        </ul>`;
+      doneEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      toast(`방문 스캔을 신청했어요 (${r.request_id})`);
+      noteEl.value = "";
       await renderStatus();
     } catch (err) {
-      errBanner.textContent = err.message || "신청을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요";
+      errBanner.textContent = err.message || "신청을 보내지 못했어요. 잠시 뒤 다시 눌러 주세요";
       errBanner.hidden = false;
     } finally {
       submitBtn.disabled = false;
@@ -718,31 +688,90 @@ export function floorplanBox(el, pid, project, onChange) {
 // ---------- 화면: 기사 ----------
 export async function technicianHome() {
   const reqs = await api("/api/requests");
+  const me = currentUser();
   const ridParam = new URLSearchParams(location.hash.split("?")[1] || "").get("rid") || "";
-  const visitPending = reqs.filter((r) => r.kind !== "install" && r.status === "requested").reverse();
+  const visits = reqs.filter((r) => r.kind !== "install");
+  const open = visits.filter((r) => ["requested", "assigned", "scheduled"].includes(r.status));
+  const mine = open.filter((r) => r.technician_id && r.technician_id === me?.user_id)
+    .sort((a, b) => String(a.visit_at || a.preferred_date || "").localeCompare(String(b.visit_at || b.preferred_date || "")));
+  const isAdmin = me?.role === "admin";
+  const free = open.filter((r) => !r.technician_id).reverse();
   const installs = reqs.filter((r) => r.kind === "install").reverse();
-  const reqStatusKo = (s) => ({ requested: "접수 대기", scanned: "스캔 완료" }[s] || s);
+  const now = new Date();
+  const minDt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}T00:00`;
+
+  const who = (r) => `<p><b>${esc(r.customer.name)}</b> · <a href="tel:${esc(r.customer.contact)}">${esc(r.customer.contact)}</a></p>
+    <p class="muted">${esc(r.address)} · <a href="https://map.naver.com/p/search/${encodeURIComponent(r.address)}" target="_blank" rel="noopener">지도</a></p>
+    ${r.scope ? `<p class="muted">${esc(scopeLabel(r.scope))}</p>` : ""}
+    ${r.note ? `<p class="tech-req-note">${esc(r.note)}</p>` : ""}`;
+  const mineHtml = mine.map((r) => `
+    <li class="tech-req" data-rid="${esc(r.request_id)}">
+      <div class="tech-req-top"><span class="badge ${VISIT_STATUS[r.status].tone}">${VISIT_STATUS[r.status].label}</span>
+        <b>${esc(r.visit_at ? formatVisitTime(r.visit_at) : `희망 ${formatPreferred(r)}`)}</b><span class="muted">${esc(r.request_id)}</span></div>
+      ${who(r)}
+      <div class="row tech-req-act">
+        <label class="sr-only" for="at-${esc(r.request_id)}">방문 시간</label>
+        <input type="datetime-local" id="at-${esc(r.request_id)}" min="${minDt}" value="${esc(r.visit_at || "")}">
+        <button type="button" class="small" data-at="${esc(r.request_id)}">${r.visit_at ? "시간 바꾸기" : "시간 확정"}</button>
+        <span class="spacer"></span>
+        <button type="button" class="primary small" data-pick-rid="${esc(r.request_id)}">스캔 등록</button>
+      </div>
+    </li>`).join("");
+  const freeHtml = free.map((r) => `
+    <li class="tech-req">
+      <div class="tech-req-top"><b>희망 ${esc(formatPreferred(r))}</b><span class="muted">${esc(r.request_id)}</span></div>
+      ${who(r)}
+      ${isAdmin ? "" : `<div class="row"><button type="button" class="small" data-take="${esc(r.request_id)}">내가 맡기</button></div>`}
+    </li>`).join("");
 
   $app.innerHTML = `
-    <h1>기사 화면 · 스캔 등록</h1>
-    <p class="sub">UGScan RoomPlan 모드로 내보낸 USDZ 파일을 올리면 3D 공간과 벽 치수가 만들어집니다.</p>
-    <div class="panel" style="max-width:640px">
-      <label for="rid">방문 스캔 요청</label>
-      <select id="rid"><option value="">(요청 없이 등록)</option>${reqs.filter((r) => r.kind !== "install").slice().reverse().map((r) => `<option value="${esc(r.request_id)}"${r.request_id === ridParam ? " selected" : ""}>${esc(r.request_id)} · ${esc(r.customer.name)} · ${esc(r.address || "")} (${esc(reqStatusKo(r.status))})</option>`).join("")}</select>
-      <label for="by">스캔 주체</label>
-      <select id="by"><option value="technician">서비스센터 기사</option><option value="customer">고객 셀프 스캔 (L1)</option></select>
-      <label>USDZ 파일</label>
-      <div class="drop" id="drop">파일을 끌어다 놓거나 <u>선택</u>하세요<input type="file" id="file" accept=".usdz,.usd,.usda,.usdc" hidden></div>
-      <label for="fp">도면 (선택) — 같이 올리면 스캔한 벽 길이를 도면 치수로 맞춥니다</label>
-      <input type="file" id="fp" accept="${PLAN_ACCEPT}">
-      <div class="row" style="margin-top:12px">
-        <a class="muted" href="${apiUrl("/api/samples/synthetic_room.usdz")}">합성 샘플 USDZ 받기</a>
-        <span class="spacer"></span>
-        <button class="ghost" id="useSample">합성 샘플로 등록</button>
-      </div>
+    <h1>기사 화면</h1>
+    <div class="tech-home">
+      <section class="panel">
+        <h2>내 배정 <span class="badge ${mine.length ? "fit" : "src"}">${mine.length}건</span></h2>
+        ${mine.length ? `<ul class="tech-reqs">${mineHtml}</ul>` : `<p class="muted">맡은 방문이 없어요. 관리자가 배정하거나 아래에서 직접 맡을 수 있어요.</p>`}
+      </section>
+      ${free.length ? `<section class="panel">
+        <h2>맡을 사람이 없는 신청 <span class="badge conditional">${free.length}건</span></h2>
+        <ul class="tech-reqs">${freeHtml}</ul></section>` : ""}
+      <section class="panel" id="scanBox">
+        <h2>스캔 등록</h2>
+        <p class="sub">UGScan RoomPlan 모드로 내보낸 USDZ 파일을 올리면 3D 공간과 벽 치수가 만들어져요.</p>
+        <label for="rid">방문 신청</label>
+        <select id="rid"><option value="">(신청 없이 등록)</option>${(isAdmin ? open : [...mine, ...free]).map((r) => `<option value="${esc(r.request_id)}"${r.request_id === ridParam ? " selected" : ""}>${esc(r.request_id)} · ${esc(r.customer.name)} · ${esc(r.address || "")}</option>`).join("")}</select>
+        <label for="by">스캔한 사람</label>
+        <select id="by"><option value="technician">서비스센터 기사</option><option value="customer">고객 셀프 스캔 (L1)</option></select>
+        <label>USDZ 파일</label>
+        <div class="drop" id="drop">파일을 끌어다 놓거나 <u>선택</u>하세요<input type="file" id="file" accept=".usdz,.usd,.usda,.usdc" hidden></div>
+        <label for="fp">도면 (선택) — 같이 올리면 스캔한 벽 길이를 도면 치수로 맞춥니다</label>
+        <input type="file" id="fp" accept="${PLAN_ACCEPT}">
+        <div class="row" style="margin-top:12px">
+          <a class="muted" href="${apiUrl("/api/samples/synthetic_room.usdz")}">합성 샘플 USDZ 받기</a>
+          <span class="spacer"></span>
+          <button class="ghost" id="useSample">합성 샘플로 등록</button>
+        </div>
+      </section>
     </div>`;
   const ridEl = document.getElementById("rid");
   if (ridParam && [...ridEl.options].some((o) => o.value === ridParam)) ridEl.value = ridParam;
+  const patch = (rid, body) => api(`/api/requests/${encodeURIComponent(rid)}`, { method: "PATCH", body: JSON.stringify(body) });
+  document.querySelectorAll("[data-take]").forEach((b) => (b.onclick = guard(async () => {
+    b.disabled = true;
+    try { await patch(b.dataset.take, { technician_id: me.user_id }); toast(`${b.dataset.take} 신청을 맡았어요. 고객에게 전화해 시간을 정해 주세요`); }
+    finally { technicianHome(); }
+  })));
+  document.querySelectorAll("[data-at]").forEach((b) => (b.onclick = guard(async () => {
+    const v = document.getElementById(`at-${b.dataset.at}`).value;
+    if (!v) { toast("방문 시간을 먼저 골라 주세요", true); return; }
+    const r = await patch(b.dataset.at, { visit_at: v });
+    toast(`방문 시간을 정했어요: ${formatVisitTime(r.visit_at)}`);
+    technicianHome();
+  })));
+  document.querySelectorAll("[data-pick-rid]").forEach((btn) => (btn.onclick = () => {
+    ridEl.value = btn.dataset.pickRid;
+    document.getElementById("scanBox").scrollIntoView({ behavior: "smooth", block: "start" });
+    toast(`${btn.dataset.pickRid} 신청을 골랐어요. USDZ 파일을 올려 주세요`);
+  }));
   const drop = document.getElementById("drop"), file = document.getElementById("file");
   const send = guard(async (blob, name) => {
     drop.textContent = "변환 중… (USDZ → room.json → 3D)";
@@ -759,7 +788,6 @@ export async function technicianHome() {
     } catch (e) { drop.textContent = "다시 시도하세요"; throw e; }
   });
   drop.onclick = () => file.click();
-  document.getElementById("pick")?.addEventListener("click", () => file.click());
   file.onchange = () => file.files[0] && send(file.files[0], file.files[0].name);
   drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
   drop.ondragleave = () => drop.classList.remove("over");
@@ -768,28 +796,6 @@ export async function technicianHome() {
     const b = await (await fetch(apiUrl("/api/samples/synthetic_room.usdz"))).blob();
     send(b, "synthetic_room.usdz");
   });
-  if (visitPending.length) {
-    $app.insertAdjacentHTML("beforeend", `
-      <div class="panel" style="max-width:640px;margin-top:16px">
-        <h2>방문 스캔 대기 요청 <span class="badge conditional">${visitPending.length}건</span></h2>
-        <ul class="tech-reqs">${visitPending.map((r) => `
-          <li class="tech-req">
-            <div class="tech-req-top">
-              <b>${esc(r.request_id)} · ${esc(r.customer.name)}</b>
-              ${r.scope ? `<span class="badge src">${esc(scopeLabel(r.scope))}</span>` : ""}
-              ${r.preferred_at ? `<span class="muted">${esc(formatVisitTime(r.preferred_at) || r.preferred_at)}</span>` : ""}
-            </div>
-            <p class="muted">${esc(r.address)} · <a href="tel:${esc(r.customer.contact)}">${esc(r.customer.contact)}</a></p>
-            ${r.note ? `<p class="tech-req-note">${esc(r.note)}</p>` : ""}
-            <div class="row"><button type="button" class="small" data-pick-rid="${esc(r.request_id)}">이 요청 선택해 스캔 등록</button></div>
-          </li>`).join("")}</ul>
-      </div>`);
-    document.querySelectorAll("[data-pick-rid]").forEach((btn) => (btn.onclick = () => {
-      ridEl.value = btn.dataset.pickRid;
-      drop.scrollIntoView({ behavior: "smooth", block: "center" });
-      toast(`${btn.dataset.pickRid} 요청을 골랐어요. USDZ 파일을 올려 주세요`);
-    }));
-  }
   // 고객이 놓아 본 제품으로 넣은 방문 설치 신청: 눌러서 그 집의 설치 전 확인으로 간다
   if (installs.length) $app.insertAdjacentHTML("beforeend", `
     <div class="panel" style="max-width:640px;margin-top:16px"><h2>방문 설치 신청</h2>
