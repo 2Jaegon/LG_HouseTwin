@@ -18,6 +18,8 @@ export const pinBody = (p) => ({
   height_m: p.height_m ?? null, route: p.route ?? null, conn_checked: !!p.conn_checked,
   ...(p.from_pin ? { from_pin: p.from_pin } : {}), ...(p.for_id ? { for_id: p.for_id } : {}), ...(p.space && !p.zone_id ? { space: p.space } : {}),
 });
+/** 고친 값이 전과 같으면(같은 값으로 두 번 저장 등) 되돌릴 것이 없다 */
+export const sameValues = (body, back) => Object.keys(body).every((k) => k === "confirm" || JSON.stringify(body[k] ?? null) === JSON.stringify(back[k] ?? null));
 /** 다시 만들어 번호가 바뀐 것: 남은 기록(그 핀을 고친 일, 그 핀에서 옮길 후보)도 새 번호로 */
 export const remapHist = (history, type, from, to) => history.forEach((t) => {
   if (t.type === type && t.id === from) t.id = to;
@@ -432,12 +434,13 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   });
   const patchPin = (id, body) => api(`/api/projects/${pid}/pins/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
   const patchZone = (id, body) => api(`/api/projects/${pid}/zones/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
-  // 고치고 지우는 일도 되돌리기에 남긴다 (요청이 성공한 뒤에만)
-  const editPin = async (p, body) => { await patchPin(p.pin_id, body); hist.push({ type: "pin", id: p.pin_id, back: pinBack(p, body) }); };
-  const editZone = async (z, body) => { await patchZone(z.zone_id, body); hist.push({ type: "zone", id: z.zone_id, back: { purpose: z.purpose, name: z.name ?? null } }); };
+  // 고치고 지우는 일도 되돌리기에 남긴다 (요청이 성공한 뒤에만, 값이 그대로인 것은 빼고)
+  const record = (type, id, body, back) => { if (!sameValues(body, back)) hist.push({ type, id, back }); };
+  const editPin = async (p, body) => { await patchPin(p.pin_id, body); record("pin", p.pin_id, body, pinBack(p, body)); };
+  const editZone = async (z, body) => { await patchZone(z.zone_id, body); record("zone", z.zone_id, body, { purpose: z.purpose, name: z.name ?? null }); };
   const editOwned = async (o, body) => {
     await patchOwned(o.id, body);
-    hist.push({ type: "owned", id: o.id, back: "keep" in body ? { keep: !!o.keep } : { place: o.place ? placeBody(o.place, {}) : null } });
+    record("owned", o.id, body, "keep" in body ? { keep: !!o.keep } : { place: o.place ? placeBody(o.place, {}) : null });
   };
   const wireDetail = () => {
     const q = (id) => el.querySelector(id);

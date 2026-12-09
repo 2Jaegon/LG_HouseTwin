@@ -121,3 +121,11 @@ test("다시 만들어 번호가 바뀌면 남은 되돌리기 기록도 새 번
   assert.deepEqual(h.map((t) => t.id), ["p9", "p2", "p1"]);
   assert.equal(h[1].make.from_pin, "p9");
 });
+
+test("같은 값으로 다시 저장한 것은 되돌리기에 남기지 않는다", async () => {
+  const { sameValues } = await import("../../apps/web/js/homeinfo.js");
+  assert.equal(sameValues({ height_m: 0.9 }, { height_m: 0.9 }), true);
+  assert.equal(sameValues({ height_m: 0.9 }, { height_m: null }), false);
+  assert.equal(sameValues({ name: "창고" }, { purpose: "other", name: "창고" }), true);
+  assert.equal(sameValues({ place: null }, { place: null }), true);
+});
