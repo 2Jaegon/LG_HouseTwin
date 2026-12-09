@@ -252,6 +252,14 @@ def move_product(placement_id: Annotated[str, Field(description="list_placements
 
 @mcp.tool()
 @_wrap
+def suggest_alternatives(placement_id: Annotated[str, Field(description="list_placements의 배치 ID (예: pl_001)")],
+                         project_id: PID = None) -> dict:
+    """놓은 제품이 불가·조건부일 때 같은 자리에 들어가는 같은 종류 제품 상위 3개. 판정·차이·이유는 코드가 계산한 값만 전달할 것."""
+    return svc().alternatives(_pid(project_id), placement_id)
+
+
+@mcp.tool()
+@_wrap
 def list_placements(project_id: PID = None) -> list[dict]:
     """지금 놓여 있는 제품 목록(위치, 방향, 색, 판정, 이유)."""
     return svc().get_project(_pid(project_id))["scene_state"]["placements"]
