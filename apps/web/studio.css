@@ -1443,6 +1443,14 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .studio:not(.app).laundry-sel .side .side-body { display: flex; pointer-events: auto; width: 340px; margin-left: -40px; max-height: calc(100vh - 300px); min-height: 0; overflow-y: auto;
   overscroll-behavior: contain; scrollbar-width: thin; margin-bottom: 10px; padding: 14px; border-radius: 16px; background: var(--sheet); box-shadow: var(--shadow-float); }
 .studio:not(.app).laundry-sel .side :is(#mapSlot, #suggSlot, .order-bar) { display: none; }
+/* 대안 추천(유민 님): 넓은 화면에서 불가·조건부 제품을 고르면 제품 이름과 대안 추천 칸만 합계 카드 위에 띄운다 */
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) .side { margin-right: 92px; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) .side .side-body { display: flex; pointer-events: auto; width: 340px; margin-left: -40px; max-height: calc(100vh - 480px); min-height: 0; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: thin; margin-bottom: 10px; padding: 14px; border-radius: 16px; background: var(--sheet); box-shadow: var(--shadow-float); }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) .side :is(#mapSlot, #suggSlot) { display: none; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > :not(.insp-name, .alt-box) { display: none; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-name { margin: 0 0 10px; font-size: 14px; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .alt-box { margin: 0; }
 .cab-num select { width: 100%; padding: 7px 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--sheet); font: inherit; font-size: 13px; color: var(--ink); }
 
 /* ---------- 벽면 맞춤가구 편집기 (wallrun.js) ----------

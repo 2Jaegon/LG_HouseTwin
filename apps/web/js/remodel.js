@@ -37,7 +37,7 @@ import { openWallCheck } from "./wallcheck.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
-import { altButtonHtml, altPanelHtml } from "./alternatives.js";
+import { altButtonHtml, altPanelHtml, wantsAlternatives } from "./alternatives.js";
 import { cabExtras, dimsBasis, dimsHtml } from "./dimsbasis.js";
 import { hoodCardHtml, wireHoodCard } from "./hoodcard.js";
 import { optionSteps, priceScale } from "./options.js";
@@ -3043,6 +3043,8 @@ export async function customer(pid) {
     // 지예: 가구·가벽을 골라도 오른쪽은 그대로. 조절은 3D 위 메뉴에서만 (이동·회전·크기·복사·삭제)
     const x = sel0 && !isDecor(sel0.sku) ? sel0 : null;
     studio.classList.toggle('laundry-sel',!!x&&['washer','dryer','washer_dryer','wash_tower'].includes(prodOf(x.sku)?.category));
+    // 넓은 화면은 오른쪽 패널이 없어서, 불가·조건부 제품을 고르면 대안 추천 칸만 카드로 띄운다
+    studio.classList.toggle("alt-sel", !!x && wantsAlternatives(x));
     document.getElementById("plBox").hidden = !!(x || selObj);
     document.getElementById("chkBox").hidden = !!(x || selObj);
     studio.classList.toggle("has-sel", !!(x || selObj));
