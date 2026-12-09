@@ -376,9 +376,12 @@ export function openRunEditor(mount, ctx, start = {}) {
     return `${top.length ? `<ul class="re-issues">${top.map(li).join("")}</ul>` : ""}
       ${more.length || soft.length ? `<details class="re-more"><summary>${more.length ? `문제 ${more.length}개 더` : ""}${more.length && soft.length ? " · " : ""}${soft.length ? `안내 ${soft.length}개` : ""}</summary><ul class="re-issues">${[...more, ...soft].map(li).join("")}</ul></details>` : ""}`;
   };
+  /** 주방이 아닌 방(침실·현관·세탁실·거실) 벽: 주방용 필수 구성·자동 채우기를 보이지 않는다 */
+  const roomWall = () => !!(st.room && st.room !== "kitchen");
   const usageText = (rep) => {
     const u = rep.usage, L = rep.wall.length_mm;
     if (!rep.modules.length) return `벽 ${n0(L)} mm · 아직 놓은 장이 없어요`;
+    if (roomWall()) return `벽 ${n0(L)} mm 중 ${n0(u.base.used_mm)} mm 사용`; // 방 세트는 키큰장 한 줄이라 하부·상부로 나누지 않는다
     const one = (t) => `${TIER_KO[t]} ${n0(u[t].used_mm)} mm 사용`;
     return `벽 ${n0(L)} mm 중 ${one("base")}${u.wall.used_mm ? ` · ${one("wall")}` : ""}`;
   };
@@ -1020,16 +1023,16 @@ export function openRunEditor(mount, ctx, start = {}) {
         <button class="ghost small" id="reCancel">닫기</button>
         ${st.wall_id && !st.flow ? `<button class="primary small" id="reOk" ${!st.dirty || st.pending || st.busy || saveErrors().length ? "disabled" : ""}>변경 저장</button>` : ""}</div></div>
       ${leaveHtml()}
+      ${!st.flow && st.wall_id ? setHtml() : ""}
       ${!st.flow ? selectedSummary() : ""}
       ${st.note && !rep?.modules.length ? `<p class="re-note">${esc(st.note)}</p>` : ""}
       ${st.flow ? flowHtml(st.flow, flowH) : !st.wall_id ? wallStep() : `
-      ${rep ? (st.room && st.room !== "kitchen" ? "" : reqHtml(rep)) + ceilHtml(rep) : ""}
+      ${rep ? (roomWall() ? "" : reqHtml(rep)) + ceilHtml(rep) : ""}
       <div class="re-body">
         ${rep ? targetHtml(rep) : ""}
         <div class="re-main">
           ${st.auto ? autoHtml() : asmHtml()}
-          ${setHtml()}
-          <div class="re-tools">${rep ? `<p class="re-usage">${usageText(rep)}</p>` : ""}${st.auto || st.swap ? "" : `<button class="${empty ? "primary" : "ghost"} small" id="reAuto" ${st.busy ? "disabled" : ""}>이 벽 자동 채우기</button>`}<button class="${empty ? "primary" : "ghost"} small" id="reAddBtn" aria-expanded="${st.adding}">+ 가구 추가</button></div>
+          <div class="re-tools">${rep ? `<p class="re-usage">${usageText(rep)}</p>` : ""}${st.auto || st.swap || roomWall() ? "" : `<button class="${empty ? "primary" : "ghost"} small" id="reAuto" ${st.busy ? "disabled" : ""}>이 벽 자동 채우기</button>`}<button class="${empty ? "primary" : "ghost"} small" id="reAddBtn" aria-expanded="${st.adding}">+ 가구 추가</button></div>
           ${pendHtml()}
           <div class="re-el">${rep ? elevationSvg(rep, st, st.cabs, ctx.finishes, H(), ceil) : `<p class="re-wait">불러오는 중…</p>`}
             ${empty && !st.adding && !rep.fridges?.length ? `<div class="re-empty"><p>넣을 장을 하나씩 골라요</p><button class="primary" id="reAddBig">+ 가구 추가</button></div>` : ""}</div>
