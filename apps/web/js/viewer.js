@@ -2230,6 +2230,22 @@ export function makeViewer(el, handlers = {}) {
       rotRing.getObjectByName("arm").rotation.y = rotY(info.kind, info.yaw);
     },
     ringDragging: () => !!ringDrag,
+    /** 스캔 가구 크기를 끄는 동안 바로 보여 준다 (놓으면 서버가 3D를 새로 만든다). xz 가운데, size [폭, 높이, 깊이] m.
+     *  고르기용 상자는 크기를 그대로, 그 위에 씌운 가구 모델은 처음 크기에서 늘어난 비율만큼 늘린다. 바닥 높이는 그대로 */
+    sizeObject(id, xz, size) {
+      const nodes = heldNodes({ kind: "object", id }), box = nodes.find((o) => o.isMesh && !o.userData.objectId);
+      if (!box) return;
+      const b0 = (box.userData.size0 ||= { s: box.scale.clone(), y: box.position.y });
+      box.scale.set(size[0], size[1], size[2]);
+      box.position.set(xz[0], b0.y - b0.s.y / 2 + size[1] / 2, xz[1]);
+      for (const o of nodes) {
+        if (o === box) continue;
+        const f0 = (o.userData.size0 ||= o.scale.clone());
+        o.scale.set((f0.x * size[0]) / b0.s.x, (f0.y * size[1]) / b0.s.y, (f0.z * size[2]) / b0.s.z);
+        o.position.x = xz[0]; o.position.z = xz[1];
+      }
+      renderer.shadowMap.needsUpdate = true;
+    },
     /** 장 끝 손잡이 {id, xz, yaw, w, d, y, deep}. null이면 숨긴다. deep이면 앞뒤 손잡이도 낸다 */
     setStretch(info) {
       if (stretchDrag) return; // 늘리는 중에는 그대로

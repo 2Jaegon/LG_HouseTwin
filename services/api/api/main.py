@@ -564,6 +564,7 @@ class ObjectPoseIn(BaseModel):
     model_config = {"extra": "forbid"}
     center_xz: list[float] = Field(..., min_length=2, max_length=2)
     yaw_rad: float = 0.0
+    size_m: list[float] | None = Field(None, min_length=3, max_length=3, description="[폭, 높이, 깊이] m. 없으면 전에 바꾼 크기 그대로")
 
 
 class HiddenManyIn(BaseModel):
@@ -1904,7 +1905,7 @@ def hide_objects(pid: str, body: HiddenManyIn, s: Service = S):
 
 @app.put("/api/projects/{pid}/objects/{oid}/pose")
 def move_object(pid: str, oid: str, body: ObjectPoseIn, s: Service = S):
-    return s.move_object(pid, oid, body.center_xz, body.yaw_rad)
+    return s.move_object(pid, oid, body.center_xz, body.yaw_rad, body.size_m)
 
 
 @app.delete("/api/projects/{pid}/objects/{oid}/pose")

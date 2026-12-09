@@ -63,3 +63,18 @@ test("늘릴 수 있는 가구에는 손잡이가 나오고, 책상·의자·소
   for (const [sku, group] of [["decor:desk", "furniture"], ["decor:chair", "furniture"], ["decor:lamp", "decor"], ["decor:plant", "decor"], ["decor:door", "structure"], ["decor:window", "structure"], ["decor:hood", "storage"], ["S834MEE111", undefined]])
     assert.equal(handlesFor(sku, group), null, sku);
 });
+
+test("스캔 가구: 수납장은 양옆, 식탁은 앞뒤도, 가전은 손잡이 없음", async () => {
+  const { objectHandles } = await import("../../apps/web/js/stretch.js");
+  assert.deepEqual(objectHandles("storage"), { deep: false });
+  assert.deepEqual(objectHandles("table"), { deep: true });
+  assert.equal(objectHandles("refrigerator"), null);
+});
+
+test("스캔 가구는 yaw가 90° 달라도 폭 축(glb 상자의 x)을 따라 늘어난다", async () => {
+  const { objectItem } = await import("../../apps/web/js/stretch.js");
+  // 스캔 가구 yaw 0 = 상자 폭이 평면 +x를 따라 놓인다 (glb.py: 상자 yaw = 스캔 yaw)
+  const o = { position: [1, 0.4, 2], yaw_rad: 0, bbox_m: { w: 1.0, h: 0.8, d: 0.5 } };
+  const r = stretchTo(objectItem(o), 1, 1.5);
+  near(r.w, 1.5); near(r.xz[1], 2); near(r.xz[0] - r.w / 2, 0.5); // 왼쪽 끝(x=0.5)은 그대로
+});
