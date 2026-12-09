@@ -48,6 +48,24 @@
 .fit-card li + li { border-top: 1px solid var(--line-soft); }
 .fit-card li .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--fit); }
 .fit-card li small { display: block; font-size: 12px; color: var(--graphite); margin-top: 1px; text-wrap: pretty; }
+/* 대안 추천 (alternatives.js): 불가·조건부일 때 같은 자리에 들어가는 같은 종류 제품 */
+.alt-box { margin: -4px 0 14px; }
+.alt-box .alt-open { width: 100%; }
+.alt-panel { margin-top: 10px; }
+.alt-msg { margin: 0 0 8px; font-size: 13px; text-wrap: pretty; }
+.alt-left-h { margin: 8px 0 2px; font-size: 12px; font-weight: 700; color: var(--graphite); }
+.alt-left, .alt-why { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.5; text-wrap: pretty; }
+.alt-left { color: var(--cond); }
+.alt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.alt-card { border: 1px solid var(--line-soft); border-left: 4px solid var(--fit); border-radius: 12px; padding: 10px 12px; background: var(--sheet); }
+.alt-card.v-conditional { border-left-color: var(--cond); }
+.alt-top { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; }
+.alt-top img, .alt-noimg { width: 56px; height: 56px; object-fit: contain; border-radius: 8px; background: var(--drafting); }
+.alt-name b { display: block; font-size: 13px; line-height: 1.3; }
+.alt-name small { display: block; font-size: 11px; color: var(--graphite); margin: 2px 0 4px; }
+.alt-facts { margin: 8px 0 2px; font-size: 12px; font-weight: 600; }
+.alt-diff { margin: 0 0 6px; font-size: 12px; }
+.alt-card .alt-apply { width: 100%; margin-top: 8px; }
 .fit-card li b { font-size: 12.5px; color: var(--fit); white-space: nowrap; }
 .fit-card li.v-conditional .dot { background: var(--cond); } .fit-card li.v-conditional b { color: var(--cond); }
 .fit-card li.v-no_fit .dot { background: var(--nofit); } .fit-card li.v-no_fit b { color: var(--nofit); }
@@ -106,6 +124,10 @@
 .benefit-multi .bc-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 .benefit-multi .bc-amt { margin-left: auto; font-weight: 600; font-size: 12px; color: var(--fit); }
 .benefit-multi .bc-meta { display: flex; gap: 4px 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--graphite); margin-top: 2px; }
+/* 유민 님 설치 조건 확인 목록: 구매·설치 창에서는 접어 둔다 */
+.order-ic { margin: 12px 0; border-top: 1px solid var(--line-soft); padding-top: 10px; }
+.order-ic > summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.order-ic[open] > summary { margin-bottom: 8px; }
 .order-benefits :is(a, button, select, summary, input):focus-visible,
 #lib .prod:focus-visible,
 #pls li[data-sel]:focus-visible { outline: var(--ax-focus-ring, 2px solid var(--lg)); outline-offset: 2px; }
@@ -1421,6 +1443,17 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .studio:not(.app).laundry-sel .side .side-body { display: flex; pointer-events: auto; width: 340px; margin-left: -40px; max-height: calc(100vh - 300px); min-height: 0; overflow-y: auto;
   overscroll-behavior: contain; scrollbar-width: thin; margin-bottom: 10px; padding: 14px; border-radius: 16px; background: var(--sheet); box-shadow: var(--shadow-float); }
 .studio:not(.app).laundry-sel .side :is(#mapSlot, #suggSlot, .order-bar) { display: none; }
+/* 대안 추천(유민 님): 넓은 화면에서 불가·조건부 제품을 고르면 제품 이름과 대안 추천 칸만 합계 카드 위에 띄운다 */
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) .side { margin-right: 92px; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) .side .side-body { display: flex; pointer-events: auto; width: 340px; margin-left: -40px; max-height: calc(100vh - 480px); min-height: 0; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: thin; margin-bottom: 10px; padding: 14px; border-radius: 16px; background: var(--sheet); box-shadow: var(--shadow-float); }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) .side :is(#mapSlot, #suggSlot) { display: none; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > :not(.insp-photo, .insp-name, .alt-box) { display: none; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-photo { background: none !important; min-height: 0; height: auto; aspect-ratio: auto; padding: 0; display: flex; justify-content: flex-end; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-photo img { display: none; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-close { position: static; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-name { margin: 0 0 10px; font-size: 14px; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .alt-box { margin: 0; }
 .cab-num select { width: 100%; padding: 7px 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--sheet); font: inherit; font-size: 13px; color: var(--ink); }
 
 /* ---------- 벽면 맞춤가구 편집기 (wallrun.js) ----------

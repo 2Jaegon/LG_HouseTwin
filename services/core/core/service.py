@@ -21,6 +21,7 @@ from recommender.benefits import LgbClient, estimate_benefits as calc_benefits
 from recommender.finishes import TEXTURE_KO, load_finishes, rank_finishes
 from recommender.fit import FitConfig, Verdict, check_fit
 from recommender.install import install_checklist
+from recommender.feasibility import assess
 from recommender.gaps import fill_width, measure as measure_gaps
 from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
 from sim.regions import REGIONS
@@ -44,6 +45,7 @@ from recommender.cabinet import cavity_floor_mm, envelope_mm as cab_envelope_mm
 from .models import MeasuredDims, Product, Room, Zone
 from .progress import Progress
 from .service_addons import AddonMixin
+from .service_alternatives import AlternativesMixin
 from .service_assembly import AssemblyMixin
 from .service_layouts import LayoutMixin
 from .service_plans import PlanMixin
@@ -180,7 +182,8 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 
 class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
-              AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin):
+              AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
+              AlternativesMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -214,7 +217,11 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         products = []
         for it in check["items"]:
             prod = self.catalog.get(it["sku"])
+            placement = next(x for x in p["scene_state"]["placements"] if x["placement_id"] == it["placement_id"])
             products.append({"placement_id": it["placement_id"], "sku": it["sku"], "name": it["name"], "status": it["status"],
+                             "pose": {k: placement.get(k) for k in ("center_xz", "yaw_rad", "wall_id")},
+                             "feasibility": it["feasibility"], "answers": p.get("install_answers", {}).get(it["placement_id"], {}),
+                             "measurements": self.get_room(pid).model_dump().get("walls", []),
                              "open": [c["label"] for c in it["checks"] if c["status"] in ("check", "blocked")],
                              "source_url": prod.source_url})
         rid = self.db.next_id("r")
@@ -3014,7 +3021,23 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         p, room = self.get_project(pid), self.get_room(pid)
         # 꾸미기 가구는 사는 물건이 아니라 빼고 LG 제품만 본다
         pls = [x for x in p["scene_state"]["placements"] if not is_decor(x.get("sku"))]
-        return install_checklist(room, pls, self.catalog.get)
+        result = install_checklist(room, pls, self.catalog.get)
+        by_id = {x["placement_id"]: x for x in pls}
+        for item in result["items"]:
+            item["feasibility"] = assess(by_id[item["placement_id"]], self.catalog.get(item["sku"]), item,
+                                         p.get("install_answers", {}).get(item["placement_id"]))
+        return result
+
+    def save_install_answer(self, pid: str, placement_id: str, condition_type: str, value=None,
+                            confirmed=None, photo: str | None = None) -> dict:
+        p = self.get_project(pid)
+        if not any(x["placement_id"] == placement_id for x in p["scene_state"]["placements"]):
+            raise NotFound(placement_id)
+        answers = p.setdefault("install_answers", {}).setdefault(placement_id, {})
+        answers[condition_type] = {"value": value, "confirmed": confirmed, "photo": photo,
+                                   "verified_by": "customer", "updated_at": now()}
+        self._save_project(p)
+        return next(x for x in self.install_check(pid)["items"] if x["placement_id"] == placement_id)["feasibility"]
 
     def estimate_benefits(self, pid: str, models: list[str] | None = None,
                           preferred_channel: str | None = "LGE.COM",

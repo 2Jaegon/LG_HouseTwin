@@ -39,6 +39,7 @@
 | `move_product` | `placement_id`, `center_xz?`, `yaw_rad?`, `snap`, `color?` | 옮기기·돌리기·색 바꾸기 후 다시 판정 |
 | `list_placements` | - | 놓인 제품 목록 |
 | `hide_object` | `object_id`, `hidden` | 기존 가구 치우기/되돌리기 |
+| `suggest_alternatives` | `placement_id` | 놓은 제품이 불가·조건부일 때 같은 자리에 들어가는 같은 종류 제품 상위 3개 (판정·차이·이유는 코드가 계산) |
 
 ## 살아 보기 도구 (2026-11-19)
 | 도구 | 입력 | 하는 일 |
