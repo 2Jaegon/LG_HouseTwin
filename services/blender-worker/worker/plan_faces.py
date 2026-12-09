@@ -78,3 +78,37 @@ def face_widths(img: Image.Image, walls: list[PxWall]) -> list[list[tuple[float,
                 parts.append((a, b, vals))
         out.append([(a, b, _typical(vals)) for a, b, vals in parts])
     return out
+
+
+KIND_GAP_PX = 1.2   # 두 종류의 가운데 폭이 이만큼(그리고 얇은 쪽의 KIND_GAP만큼)은 달라야 다른 종류다. 그 안은 그림의 흔들림
+KIND_GAP = 0.2
+MAX_KINDS = 3
+
+
+def _median(rows: list[tuple[float, float]]) -> float:
+    """길이로 무게를 준 가운데 값. rows = [(폭 px, 길이 px)] (폭 차례)"""
+    half, run = sum(n for _, n in rows) / 2, 0.0
+    for v, n in rows:
+        run += n
+        if run >= half:
+            return v
+    return rows[-1][0]
+
+
+def width_classes(parts: list[tuple[float, float]]) -> list[float]:
+    """잰 폭들 [(폭 px, 그 구간 길이 px)] → 그림이 그린 벽 종류마다 가운데 폭 (얇은 것부터).
+    같은 종류 벽도 잰 폭이 ±0.5 px 흔들린다. 또렷이 갈리는 만큼만 종류를 나눈다"""
+    rows = sorted((v, n) for v, n in parts if n > 0)
+    if not rows:
+        return []
+    for k in range(MAX_KINDS, 1, -1):
+        cuts = [_median(rows[len(rows) * i // k: len(rows) * (i + 1) // k] or rows) for i in range(k)]
+        for _ in range(20):  # 가까운 가운데 폭으로 모으고 가운데를 다시 잡기를 되풀이
+            groups = [[r for r in rows if min(range(k), key=lambda j: abs(r[0] - cuts[j])) == i] for i in range(k)]
+            new = [_median(g) if g else c for g, c in zip(groups, cuts)]
+            if new == cuts:
+                break
+            cuts = new
+        if all(groups) and all(b - a >= max(KIND_GAP_PX, KIND_GAP * a) for a, b in zip(cuts, cuts[1:])):
+            return cuts
+    return [_median(rows)]
