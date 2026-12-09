@@ -2,7 +2,7 @@
 import pytest
 from api import main
 from core import config
-from core.models import RoomLabel, Wall
+from core.models import RoomLabel, ScannedDims, Wall
 from core.service import Service
 from fastapi.testclient import TestClient
 from recommender.areas import _inside
@@ -37,7 +37,7 @@ def place(cl, pid, sku):
 
 def zone(cl, pid, purpose, poly, name=None):
     r = cl.post(f"/api/projects/{pid}/zones", json={"purpose": purpose, "polygon_m": poly, **({"name": name} if name else {})})
-    assert r.status_code == 200, r.text
+    assert r.status_code == 201, r.text
 
 
 def test_fridge_goes_into_the_kitchen_zone_not_the_veranda(c, pid):
@@ -59,7 +59,7 @@ def test_without_a_kitchen_zone_the_fridge_still_skips_the_veranda(c, pid):
 
 def test_washer_may_go_on_the_veranda(c, pid):
     cl, s = c
-    washer = next(p for p in s.catalog.all() if p.category == "washer")
+    washer = next(p for p in s.catalog.products if p.category == "washer")
     zone(cl, pid, "kitchen", KITCHEN)
     zone(cl, pid, "veranda", VERANDA)
     out = place(cl, pid, washer.sku)
@@ -78,7 +78,8 @@ def test_plan_room_named_balcony_is_avoided_even_without_drawn_zones(c, pid):
     """영역을 안 그린 예전 집도: 도면에 '발코니'라고 적힌 칸에는 냉장고를 놓지 않는다."""
     cl, s = c
     room = s.get_room(pid)
-    room.walls.append(Wall(wall_id="wsplit", start=(5.8, 0.0), end=(5.8, 4.6), height_m=2.4, thickness_m=0.1))
+    room.walls.append(Wall(wall_id="wsplit", start=(5.8, 0.0), end=(5.8, 4.6), thickness_m=0.1,
+                           scanned=ScannedDims(length_m=4.6, height_m=2.4)))
     room.labels = [RoomLabel(text="발코니", at=(6.8, 2.3)), RoomLabel(text="거실", at=(2.0, 2.3))]
     s._save_room(pid, room)
     out = place(cl, pid, "DEMO-RF-01")

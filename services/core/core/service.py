@@ -2044,7 +2044,10 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         pid = p["project_id"]
         zones = self.db.list("zone", parent=pid)
         if zones:
-            return [Area(z["zone_id"], z.get("name") or PURPOSES.get(z["purpose"], z["purpose"]),
+            def label(z):  # 이름을 안 붙이면 서버가 용도 키(kitchen)를 이름으로 넣어 둔다
+                n = z.get("name")
+                return PURPOSES.get(z["purpose"], z["purpose"]) if not n or n == z["purpose"] else n
+            return [Area(z["zone_id"], label(z),
                          {z["purpose"], *purposes_of_name(z.get("name"))}, z.get("polygon_m") or []) for z in zones]
         try:
             rooms = self.rooms(pid)["rooms"]
