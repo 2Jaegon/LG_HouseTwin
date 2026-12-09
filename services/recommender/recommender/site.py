@@ -296,3 +296,23 @@ def site_at(room: Room, entries: list[dict], at) -> Optional[dict]:
         if inside:
             return e
     return None
+
+
+def settle(room: Room, e: dict, at, half_w: Optional[float] = None) -> tuple[float, float]:
+    """잰 자리에 맞춰 옮긴 가전 가운데. 벽감은 가운데로, 벽 구간은 옆벽이 파고든 만큼만 안으로 (half_w: 가전 폭 절반 m).
+    자리를 못 찾으면 그대로."""
+    s = find_site(room, at, e.get("back"))
+    if s is None or (s.left, s.right) != (e.get("left"), e.get("right")):
+        return tuple(at)
+    back = room.wall(s.back)
+    u, _, _ = _frame(back, at)
+    uc = (at[0] - back.start[0]) * u[0] + (at[1] - back.start[1]) * u[1]
+    if s.niche:
+        to = (s.u0 + s.u1) / 2
+    elif half_w:
+        lo = -math.inf if s.u0 is None else s.u0 + half_w
+        hi = math.inf if s.u1 is None else s.u1 - half_w
+        to = (s.u0 + s.u1) / 2 if lo > hi else min(max(uc, lo), hi)
+    else:
+        return tuple(at)
+    return (at[0] + u[0] * (to - uc), at[1] + u[1] * (to - uc))

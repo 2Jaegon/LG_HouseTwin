@@ -33,7 +33,7 @@ import { placedText } from "./areas.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
-import { mountSiteMeasure } from "./sitemeasure.js";
+import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView } from "./measureview.js";
 import { openWallCheck } from "./wallcheck.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
@@ -1889,11 +1889,13 @@ export async function customer(pid) {
       return x && { kind: "add", id, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) }, ...(isDecor(x.sku) && x.hex ? { hex: x.hex } : {}), ...(isDecor(x.sku) && x.part_colors ? { parts: { ...x.part_colors } } : {}), ...(x.top_hex ? { top_hex: x.top_hex } : {}) };
     }
     if (step.kind === "site") { // 자리 실측: 그때 잰 값으로 (없었으면 지우기)
-      const site = (opt) => api(`/api/projects/${pid}/placements/${id}/site`, opt), cur = (await site()).measured;
+      const site = (opt) => (step.wall ? api(`/api/projects/${pid}/walls/${step.wall}/site?x=${step.at[0]}&y=${step.at[1]}`, opt)
+        : api(`/api/projects/${pid}/placements/${id}/site`, opt));
+      const cur = (await site()).measured;
       const body = step.vals && Object.fromEntries(Object.entries(step.vals).filter(([, v]) => v != null));
-      await site(body && Object.keys(body).length ? { method: "PUT", body: JSON.stringify(body) } : { method: "DELETE" });
+      await site(body && Object.keys(body).length ? { method: "PUT", body: JSON.stringify(siteBody({ plid: id, at: step.at }, body)) } : { method: "DELETE" });
       needKey = "";
-      return { kind: "site", id, vals: cur };
+      return { ...step, vals: cur };
     }
     if (step.kind === "pose") {
       const x = project.scene_state.placements.find((q) => q.placement_id === id);
@@ -2508,7 +2510,7 @@ export async function customer(pid) {
       if (studio.dataset.view === "plan") setView("3d");
       selPl = null; selObj = null; armed = null; ghost(null); renderInspector(); showExtra(false); setHint(MEASURE_HINT);
       document.getElementById("measureAsk").textContent = MEASURE_ASK();
-    } else setHint();
+    } else { setHint(); if (project) renderInspector(); }
   };
   let measureAsked = null; // 30% 넘게 달라 한 번 물어본 '벽:길이'
   measureWall = (wid) => {
@@ -2525,6 +2527,7 @@ export async function customer(pid) {
     trackMeasure();
     setHint("줄자로 잰 길이를 넣어 주세요 · 다른 벽을 눌러 바꿀 수 있어요 · Esc 취소");
     measureMm.focus({ preventScroll: true });
+    renderInspector();
   };
   const trackMeasure = () => {
     if (!measuring?.wall) return;
@@ -3100,7 +3103,7 @@ export async function customer(pid) {
     renderAct(); // 카드 클래스를 정한 뒤에 메뉴 자리를 잡는다 (카드 밑에 깔리지 않게)
     document.getElementById("plBox").hidden = !!(x || selObj);
     document.getElementById("chkBox").hidden = !!(x || selObj);
-    studio.classList.toggle("has-sel", !!(x || selObj));
+    studio.classList.toggle("has-sel", !!(x || selObj || measuring?.wall));
     if (sel0?.cab) { renderCabPanel(box, sel0); return; }
     if (sel0 && !x) { box.innerHTML = ""; return; }
     if (x) {
@@ -3170,6 +3173,14 @@ export async function customer(pid) {
       box.querySelector("#orl")?.addEventListener("click", () => rotate(-ROT_STEP));
       box.querySelector("#orr")?.addEventListener("click", () => rotate(ROT_STEP));
       box.querySelector("#oreset")?.addEventListener("click", guard(async () => { await api(`/api/projects/${pid}/objects/${o.object_id}/pose`, { method: "DELETE" }); await refresh(true); }));
+      return;
+    }
+    const mw = measuring?.wall && room.walls.find((q) => q.wall_id === measuring.wall);
+    if (mw) { // 벽 재기에서 고른 벽: 가전 없이도 그 벽 앞 자리(빈 벽감·벽 구간)를 잰다. 방 쪽은 카메라가 있는 쪽
+      const eye = viewer.camera().pos;
+      box.innerHTML = `<div id="siteBox"></div>`;
+      mountSiteMeasure(box.firstChild, { api, pid, wall: mw.wall_id, at: wallSpot(mw, [eye[0], eye[2]]), toast, remember,
+        changed: () => { needKey = ""; return refresh(true); } });
       return;
     }
     box.innerHTML = "";

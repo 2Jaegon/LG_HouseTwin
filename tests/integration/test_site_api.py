@@ -99,3 +99,37 @@ def test_a_value_that_cannot_be_this_spot_is_refused(home):
     assert r.status_code == 422
     r = c.put(f"/api/projects/{pid}/placements/{plid}/site", json={})
     assert r.status_code == 422
+
+
+def test_an_empty_niche_can_be_measured_from_its_back_wall(home):
+    c, svc, pid, plid = home
+    c.delete(f"/api/projects/{pid}/placements/{plid}")
+    r = c.get(f"/api/projects/{pid}/walls/nb/site", params={"x": 1.5, "y": -0.3})
+    assert r.status_code == 200, r.text
+    s = r.json()
+    assert s["wall_id"] == "nb" and s["niche"] is True and (s["now"]["w_mm"], s["now"]["d_mm"]) == (900, 700)
+    r = c.put(f"/api/projects/{pid}/walls/nb/site", json={"at": [1.5, -0.3], "w_mm": 950})
+    assert r.status_code == 200, r.text
+    assert r.json()["now"]["w_mm"] == 950
+    walls = {w["wall_id"]: w for w in c.get(f"/api/projects/{pid}/room").json()["walls"]}
+    assert walls["nr"]["start"][0] == pytest.approx(2.025)
+    r = c.delete(f"/api/projects/{pid}/walls/nb/site", params={"x": 1.5, "y": -0.3})
+    assert r.status_code == 200 and r.json()["measured"] is None
+    assert not svc.get_project(pid)["scene_state"].get("site_measures")
+
+
+def test_a_wall_point_without_a_spot_is_refused(home):
+    c, _, pid, _ = home
+    r = c.get(f"/api/projects/{pid}/walls/zz/site", params={"x": 1.5, "y": 1.0})
+    assert r.status_code == 404 and r.json()["detail"] != "Not Found"  # 라우트가 없는 404가 아니라 벽이 없다는 404
+
+
+def test_widening_the_niche_moves_the_fridge_to_its_middle(home):
+    c, svc, pid, plid = home
+    p = svc.get_project(pid)
+    svc._find_placement(p, plid)["center_xz"] = [1.47, -0.24]  # 벽감 가운데에서 3 cm 비켜 놓였다
+    svc._save_project(p)
+    c.put(f"/api/projects/{pid}/placements/{plid}/site", json={"w_mm": 940})
+    x = next(x for x in svc.get_project(pid)["scene_state"]["placements"] if x["placement_id"] == plid)
+    assert x["center_xz"] == [pytest.approx(1.5), pytest.approx(-0.24)]
+    assert verdict(c, pid, plid)[0] == "fit"
