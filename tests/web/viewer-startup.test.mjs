@@ -11,9 +11,11 @@ test('3D 초기화가 성공하면 원래 뷰어와 핸들러를 그대로 사�
 test('WebGL 시작 실패는 편집 화면 전체의 초기화를 중단하지 않는다', () => {
   const error=new Error('Error creating WebGL context.');
   let cleared=0,reported;
-  const element={replaceChildren(){cleared++;}};
+  const hud={textContent:''},canvas={remove(){cleared++;}};
+  const element={children:[hud,canvas],replaceChildren(){this.children=[];},querySelectorAll(selector){assert.equal(selector,'canvas');return [canvas];}};
   const actual=startEditorViewer(()=>{throw error;},element,{}, {report:e=>reported=e});
   assert.equal(actual.planOnly,true);assert.equal(cleared,1);assert.equal(reported,error);
+  assert(element.children.includes(hud),'집 로딩이 계속 사용하는 HUD는 보존해야 한다');
   assert.doesNotThrow(()=>actual.setPlacements(Object.freeze([{sku:'example',size_m:Object.freeze([.6,.85,.6])}])));
 });
 test('WebGL과 관계없는 프로그램 오류는 숨기지 않는다', () => {

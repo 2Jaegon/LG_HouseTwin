@@ -24,11 +24,13 @@ const safe=e=>String(e).replaceAll(token,'[redacted]');
    const before=await get(''),home=await get('/home');
    const page=await context.newPage();page.setDefaultTimeout(45000);
    page.on('pageerror',e=>{errors.push(safe(e.stack||e.message));console.log('PAGE_ERROR',safe(e.stack||e.message));});
+   page.on('console',m=>{if(m.type()==='error'&&/다시 읽기 실패|TypeError|ReferenceError/.test(m.text()))errors.push(safe(m.text()));});
    await page.goto(url.href,{waitUntil:'domcontentloaded'});
    await page.locator('#lib .prod').first().waitFor();
    await page.waitForFunction(n=>document.querySelectorAll('#plan [data-pl]').length===n,before.scene_state.placements.length);
    if(failedWebGL){
     await page.locator('.viewer-fallback').waitFor();
+    assert.equal(await page.locator('#hud').count(),1,'실패한 canvas만 제거하고 편집기 HUD는 유지해야 한다');
     assert.equal(await page.locator('.studio').getAttribute('data-view'),'plan');
     assert(await page.locator('#walk').isDisabled());
     assert.equal(await page.locator('#viewer canvas').count(),0);
