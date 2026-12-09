@@ -453,6 +453,13 @@ class MeasureIn(BaseModel):
     confirm: bool = False  # 스캔과 30% 넘게 다를 때 '이 벽이 맞다'고 한 번 더 누른 것
 
 
+class SiteMeasureIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    w_mm: Optional[float] = Field(None, ge=50, le=30000, description="가전 자리 안쪽 폭 (줄자, mm)")
+    h_mm: Optional[float] = Field(None, ge=50, le=30000, description="가전 자리 높이 (줄자, mm)")
+    d_mm: Optional[float] = Field(None, ge=50, le=30000, description="벽감 깊이 (줄자, mm)")
+
+
 class ZoneIn(BaseModel):
     purpose: str = Field(pattern=r"^[a-z_]{2,30}$")
     polygon_m: list[tuple[float, float]] = Field(min_length=3, max_length=64)
@@ -691,6 +698,23 @@ def set_measured(pid: str, wid: str, body: MeasureIn, u: Optional[dict] = ME_OPT
 @app.delete("/api/projects/{pid}/walls/{wid}/measured")
 def clear_measured(pid: str, wid: str, s: Service = S):
     return s.clear_measurement(pid, wid)
+
+
+@app.get("/api/projects/{pid}/placements/{plid}/site")
+def get_site(pid: str, plid: str, s: Service = S):
+    """놓은 가전 자리(벽감·벽 구간)의 지금 폭·높이·깊이와 잰 값"""
+    return s.site_info(pid, plid)
+
+
+@app.put("/api/projects/{pid}/placements/{plid}/site")
+def set_site(pid: str, plid: str, body: SiteMeasureIn, s: Service = S):
+    """줄자로 잰 자리 치수: 그 자리 벽만 옮기고 판정을 실측 기준으로 다시 한다"""
+    return s.set_site_measure(pid, plid, body.w_mm, body.h_mm, body.d_mm)
+
+
+@app.delete("/api/projects/{pid}/placements/{plid}/site")
+def clear_site(pid: str, plid: str, s: Service = S):
+    return s.clear_site_measure(pid, plid)
 
 
 @app.get("/api/projects/{pid}/zones")

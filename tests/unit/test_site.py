@@ -1,0 +1,140 @@
+"""가전 자리 실측 (docs/superpowers/specs/2026-12-09-site-measure-design.md): 잰 자리만 벽이 움직이고, 나머지는 그대로."""
+import math
+
+import pytest
+
+from core.models import Opening, Room, ScannedDims, Wall
+from recommender.site import SiteError, apply_site, apply_sites, find_site, site_at
+
+
+def W(wid, a, b, h=2.4):
+    return Wall(wall_id=wid, start=a, end=b, thickness_m=0.1, scanned=ScannedDims(length_m=round(math.dist(a, b), 3), height_m=h))
+
+
+def niche_room(openings=()):
+    """4 x 3 m 방(y > 0이 방 안). 아래 벽 x 1~2 사이에 깊이 0.7 m 벽감(냉장고 자리)이 파여 있다."""
+    return Room(walls=[
+        W("a", (0, 0), (1, 0)),
+        W("nl", (1, 0), (1, -0.7)),
+        W("nb", (1, -0.7), (2, -0.7)),
+        W("nr", (2, -0.7), (2, 0)),
+        W("b", (2, 0), (4, 0)),
+        W("c", (4, 0), (4, 3)),
+        W("d", (4, 3), (0, 3)),
+        W("e", (0, 3), (0, 0)),
+    ], openings=list(openings))
+
+
+FRIDGE = (1.5, -0.3)
+
+
+def entry(room, at=FRIDGE, **mm):
+    s = find_site(room, at)
+    return {"back": s.back, "left": s.left, "right": s.right, "center": list(at), **mm}
+
+
+def same(a: Wall, b: Wall) -> bool:
+    return a.model_dump() == b.model_dump()
+
+
+def test_finds_the_niche_with_its_inside_width_depth_and_height():
+    s = find_site(niche_room(), FRIDGE)
+    assert (s.back, s.left, s.right, s.niche) == ("nb", "nl", "nr", True)
+    assert s.w_m == pytest.approx(0.9)   # 측벽 안쪽 면 사이
+    assert s.d_m == pytest.approx(0.7)   # 뒷벽 면 ~ 방 쪽 벽면
+    assert s.h_m == pytest.approx(2.4)
+
+
+def test_plain_wall_span_runs_corner_to_corner_and_has_no_depth():
+    s = find_site(niche_room(), (3.6, 1.5))
+    assert (s.back, s.left, s.right, s.niche) == ("c", "b", "d", False)
+    assert s.w_m == pytest.approx(2.9)
+    assert s.d_m is None
+
+
+def test_niche_width_moves_both_sides_half_and_keeps_walls_joined():
+    room = niche_room()
+    out = apply_site(room, entry(room, w_mm=950))
+    s = find_site(out, FRIDGE)
+    assert s.w_m == pytest.approx(0.95)
+    assert s.d_m == pytest.approx(0.7)
+    before, after = {w.wall_id: w for w in room.walls}, {w.wall_id: w for w in out.walls}
+    for wid in ("c", "d", "e"):
+        assert same(before[wid], after[wid]), wid
+    assert after["nl"].start[0] == pytest.approx(0.975) and after["nr"].start[0] == pytest.approx(2.025)  # 가운데는 그대로
+    # 옮긴 측벽 양끝에 붙어 있던 벽은 제 줄을 따라 늘거나 줄었을 뿐 틈이 없다
+    assert after["a"].end == pytest.approx(after["nl"].start)
+    assert after["nl"].end == pytest.approx(after["nb"].start)
+    assert after["nb"].end == pytest.approx(after["nr"].start)
+    assert after["nr"].end == pytest.approx(after["b"].start)
+    assert after["a"].start == before["a"].start and after["b"].end == before["b"].end
+
+
+def test_wall_span_width_moves_one_side_only():
+    room = niche_room()
+    out = apply_site(room, entry(room, at=(3.6, 1.5), w_mm=2950))
+    moved = [w.wall_id for w in out.walls if not same(w, room.wall(w.wall_id))]
+    assert "b" in moved and "d" not in moved  # 짧은 쪽(b) 한쪽만
+
+
+def test_depth_moves_the_back_wall_and_the_sides_follow():
+    room = niche_room()
+    out = apply_site(room, entry(room, d_mm=750))
+    s = find_site(out, FRIDGE)
+    assert s.d_m == pytest.approx(0.75)
+    assert s.w_m == pytest.approx(0.9)
+    after = {w.wall_id: w for w in out.walls}
+    assert after["nb"].start[1] == pytest.approx(-0.75)
+    assert after["nl"].end == pytest.approx(after["nb"].start)
+    assert after["nr"].start == pytest.approx(after["nb"].end)
+
+
+def test_height_changes_only_the_niche_walls():
+    room = niche_room()
+    out = apply_site(room, entry(room, h_mm=2300))
+    hs = {w.wall_id: (w.measured.height_m if w.measured else None) for w in out.walls}
+    assert hs["nb"] == hs["nl"] == hs["nr"] == pytest.approx(2.3)
+    assert hs["a"] is None and hs["c"] is None
+    assert find_site(out, FRIDGE).h_m == pytest.approx(2.3)
+
+
+def test_door_on_a_wall_that_slides_stays_where_it_is():
+    room = niche_room([Opening(opening_id="o1", type="door", wall_id="b", offset_m=1.0, width_m=0.8, height_m=2.0)])
+    out = apply_site(room, entry(room, w_mm=950))
+    b = next(w for w in out.walls if w.wall_id == "b")
+    door = out.openings[0]
+    assert b.start[0] == pytest.approx(2.025)
+    assert b.start[0] + door.offset_m == pytest.approx(3.0)  # 문 왼쪽 끝은 그대로 x = 3
+
+
+def test_room_corner_span_can_be_measured_too():
+    room = niche_room()
+    out = apply_site(room, entry(room, at=(3.6, 1.5), w_mm=2950))
+    assert find_site(out, (3.6, 1.5)).w_m == pytest.approx(2.95)
+
+
+def test_depth_is_refused_where_there_is_no_niche():
+    room = niche_room()
+    with pytest.raises(SiteError):
+        apply_site(room, entry(room, at=(3.6, 1.5), d_mm=800))
+
+
+def test_values_far_from_the_drawing_are_refused():
+    room = niche_room()
+    with pytest.raises(SiteError):
+        apply_site(room, entry(room, w_mm=3000))  # 0.9 m 자리를 3 m라고 하면 다른 벽을 뚫는다
+
+
+def test_sites_whose_walls_are_gone_are_skipped_and_reported():
+    room = niche_room()
+    e = {**entry(room, w_mm=950), "right": "gone"}
+    out, stale = apply_sites(room, [e])
+    assert out == room and stale == [e]
+
+
+def test_measured_site_is_found_at_a_point_inside_it():
+    room = niche_room()
+    e = entry(room, w_mm=950)
+    out, _ = apply_sites(room, [e])
+    assert site_at(out, [e], (1.5, -0.3)) is e
+    assert site_at(out, [e], (3.0, 1.5)) is None
