@@ -1765,7 +1765,7 @@ export function makeViewer(el, handlers = {}) {
       for (const it of items) {
         const [w, h, d] = it.box.size_m;
         const cab = { kind: it.kind, outer_mm: { w: w * 1000, h: h * 1000, d: d * 1000 }, parts: it.holes?.length ? { holes: it.holes } : {},
-          finish: it.kind === "counter" ? { top: it.finish.top } : { body: it.finish.body } };
+          finish: it.kind === "counter" ? { top: it.finish.top } : { body: it.finish.accent || it.finish.body } }; // 걸레받이: 포인트 마감(accent) 우선
         const m = buildCabinet(cab);
         const g = new THREE.Group();
         g.add(m);

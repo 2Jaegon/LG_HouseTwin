@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_k01_marble_island",
+  "title": "K1 웜화이트 + 대리석 아일랜드 · 오크 홈",
+  "analyzed_by": {
+    "source": "사용자 제공 사진 직접 관찰 (주방 묶음 사진 1·2)",
+    "photo_checked": true,
+    "prompt_version": "manual-2026-12-08",
+    "model": null,
+    "image": "/img/kitchen-references/ref_k01_marble_island.webp",
+    "sha256": "16d259a863b849e62de2d005b26fa57ef9e0becd1ba8f1dbbad815fd79dbe05f",
+    "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
+    "photo_sha256": ["d876cc565e8de1183e390aa24972ca1ded2244c289f66d03b730a73a780191fc", "5a2d9772d6e58381d624edac163c419726a24ce368a9e08344a4a15e81aef5fa"],
+    "photo_ids": [1, 2],
+    "evidence": [
+      "뒤 벽: 빌트인 오븐 키큰장 → 창 위 상부장과 하부장 → 키큰장",
+      "오른쪽 벽: 천장까지 닿는 키큰장, 문 옆 세로 J 홈 손잡이",
+      "아일랜드는 뒤 벽과 평행, 싱크·정수기 수전과 오른쪽 끝 인덕션",
+      "아일랜드 도어·끝 판은 흰 바탕 회색 결 대리석, 서랍 줄 사이와 걸레받이는 오크",
+      "상·하부·키큰장은 손잡이 없는 웜화이트 무광, 백스플래시는 대리석 판"
+    ]
+  },
+  "layoutPreferences": {"primary": "island", "alternatives": ["straight"], "confidence": 0.8},
+  "wallFill": {"to_ceiling": true, "continuous_front": true, "appliances_integrated": true},
+  "tallUnitPreferences": {"block": true, "contents": ["oven", "pantry", "storage"], "position": "run_end"},
+  "cabinetRules": {"upper": "unknown", "lower": "mixed", "door_style": "flat", "handle": "groove"},
+  "appliancePreferences": ["oven", "cooktop", "sink"],
+  "functionalZonePreferences": {"sink_at_window": false, "cooktop_own_wall": false, "island_role": "sink"},
+  "counter": {"continuous": true, "corner_joined": null},
+  "materialPreferences": {
+    "upper": "#f3efe7",
+    "lower": "#f3efe7",
+    "tall": "#f3efe7",
+    "counter": "#eeede9",
+    "backsplash": "#cbc2ba",
+    "floor": null,
+    "upper_kind": "matte",
+    "lower_kind": "matte",
+    "tall_kind": "matte",
+    "counter_kind": "stone",
+    "island": "#e6e2dc",
+    "island_kind": "stone"
+  },
+  "colorPalette": ["#f3efe7", "#e6e2dc", "#a8845e"],
+  "finishPreferences": {
+    "matte": true,
+    "indirect_light": null,
+    "notes": [
+      "색은 사진 미리보기 근삿값이며 조명·그림자를 뺀 원색이 아니다",
+      "아일랜드 상판이 석재인지 스테인리스인지 사진으로 판별할 수 없다",
+      "고른 가전과 설치 판정이 사진 선호보다 우선한다"
+    ]
+  },
+  "detailPreferences": {
+    "upper_niche": false,
+    "appliance_niche": true,
+    "backsplash_pattern": "unknown",
+    "floor_kind": "unknown",
+    "end_panel": "panel",
+    "accent_band": true
+  },
+  "adaptationRules": [
+    "고른 가전 모델과 공식 이격을 먼저 지키고 남은 길이를 수납장·틈막이판으로 채운다",
+    "아일랜드 둘레 통로가 모자라면 아일랜드를 넣지 않고 이유를 적는다",
+    "싱크·인덕션을 아일랜드에 둘 수 없는 집은 벽 쪽 줄에 두고 바뀐 것에 적는다"
+  ],
+  "confidence": 0.7,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "ceiling_height",
+    "island_counter_material",
+    "hood_installation",
+    "left_wall"
+  ],
+  "paletteId": "pal_k01_marble_oak",
+  "featured": 1,
+  "presetRules": {
+    "wallSequences": [
+      {"wall": "뒤 벽", "photo_ids": [1], "visible": "벽 전체, 왼쪽 끝 키큰장은 일부만", "modules": ["bay_oven", "wall_door", "base_door", "tall_pantry"]},
+      {"wall": "오른쪽 벽", "photo_ids": [1, 2], "visible": "천장까지 닿는 키큰장 면만", "modules": ["tall_pantry"]},
+      {"wall": "아일랜드", "photo_ids": [1, 2], "visible": "앞면과 오른쪽 끝 판", "modules": ["island", "sink_800", "bay_cooktop", "appliance:water_purifier"]}
+    ],
+    "relations": [
+      {"text": "아일랜드는 뒤 벽과 평행하게 놓였다", "kind": "observed"},
+      {"text": "싱크와 인덕션이 아일랜드에 함께 있다 (인덕션은 오른쪽 끝)", "kind": "observed"},
+      {"text": "키큰장은 뒤 벽 끝과 오른쪽 벽에 모여 있다", "kind": "observed"},
+      {"text": "싱크 옆에 식기세척기를 둔다 (사진에서 보이지 않음)", "kind": "recommended"},
+      {"text": "싱크와 조리기기 사이에 손질 작업대를 둔다", "kind": "recommended"},
+      {"text": "고른 냉장고·조리기기의 공식 치수와 이격을 먼저 지킨다", "kind": "required"},
+      {"text": "아일랜드 둘레 통로를 확보하지 못하면 아일랜드를 넣지 않는다", "kind": "required"}
+    ],
+    "requiredModules": ["sink_600|sink_800", "bay_cooktop|appliance:cooktop", "bay_fridge|appliance:refrigerator"],
+    "optionalModules": ["island", "bay_oven", "tall_pantry|tall_pullout", "wall_door", "base_drawer3", "bay_dishwasher"],
+    "checks": [
+      "천장 높이를 모르면 키큰장·상부장 높이는 확인 필요",
+      "아일랜드 싱크·인덕션 배관·전기는 현장 확인 필요",
+      "인덕션 위 후드 방식(천장형·하향식)은 사진에서 확인 불가",
+      "아일랜드 상판 재질(석재·스테인리스) 확인 필요",
+      "사진에 왼쪽 벽은 보이지 않아 추측하지 않음"
+    ]
+  }
+}

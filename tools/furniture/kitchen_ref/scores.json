@@ -1,0 +1,82 @@
+[
+ {
+  "palette_id": "pal_k01_marble_oak",
+  "reference_id": "ref_k01_marble_island",
+  "appearance": {"score": 74, "why": "상부장·세로 J홈 키큰장·오븐 키큰장·섬 싱크·인덕션의 구성과 문 나눔이 사진과 같다. 사진 섬은 큰 서랍 2줄인데 모듈은 3단(맨 위 얕은 서랍)이라 줄 수가 다르다. 섬 끝 오크 니치는 보류. 목표 80 미달"},
+  "material": {"score": 76, "why": "대리석 결이 사진처럼 한쪽으로 길게 흐른다(고쳐서 다시 렌더: 처음엔 결이 고리로 말려 70 미만). 사진보다 결이 적고 굵으며 회색 번짐이 약하다. 오크 홈·오크 걸레받이·웜화이트 무광은 맞다. 목표 80 미달"},
+  "compared": ["p1_island", "p1_sink", "p1_cooktop", "p1_upper", "p1_oven", "p1_tall", "p1_base", "p2_island", "p2_tall", "p2_upper", "p2_sink", "p2_marble"],
+  "not_judgeable": ["p1_backsplash 대리석 벽(마감만, 보류)", "p2_end_niche 섬 끝 오크 니치(보류)", "서랍 안쪽 구성(사진에 안 보임)"]
+ },
+ {
+  "palette_id": "pal_k02_greige_wenge",
+  "reference_id": "ref_k02_greige_wenge",
+  "appearance": {"score": 76, "why": "웬지 섬 2줄 서랍·검은 가로 홈·이어진 상판, 키큰장 줄의 오븐 칸·냉장고 칸 구성이 맞다. 사진 니치는 한 칸 열린 벽감인데 모듈은 칸막이로 나뉜 2칸이다. 냉장고 위 장은 사진 3짝, 모듈은 폭 규칙대로 2짝. 목표 80 미달"},
+  "material": {"score": 76, "why": "고쳐서 다시 렌더: 벽장을 그레이지 무광(#CFC6B8)에서 토프 그레이지(#8A8074, 같은 사진 안 미장 벽 대비 0.56배 밝기로 추정)로, 상판을 굵은 결·얼룩 대리석으로 바꿨다(처음엔 벽장이 밝은 베이지, 상판 결이 드물어 70 미만). 웬지 가로 결·검은 홈은 맞다. 상판 얼룩은 사진보다 회색 번짐이 많다. 목표 80 미달"},
+  "compared": ["p3_island", "p3_top", "p3_niche", "p3_oven", "p3_fridge", "p3_over_fridge", "p3_cooktop", "p3_sink"],
+  "not_judgeable": ["니치 석재 뒷판(마감 목록에 벽 마감이 없어 몸통 마감으로 나옴)", "냉장고 본체(사용자 가전)"]
+ },
+ {
+  "palette_id": "pal_k03_charcoal_wood",
+  "reference_id": "ref_k03_charcoal_wood",
+  "appearance": {"score": 72, "why": "키큰장·상부장·하부장·카페장 칸 구성은 맞다. 사진 섬은 옆판이 바닥까지 내려오고 무릎 공간이 있는데 모듈은 닫힌 하부장이다. 목표 80 미달"},
+  "material": {"score": 72, "why": "차콜 오크 키큰장의 결·무광, 다크 세라믹 상판은 맞다. 사진 카페 칸(키큰장 가운데)은 밝은 회색인데 마감 조합은 키큰장 묶음을 한 마감으로만 칠해 차콜로 나온다. 목표 80 미달"},
+  "compared": ["p4_island", "p4_tall", "p4_cafe", "p4_upper", "p4_base"],
+  "not_judgeable": ["p4_base 하부장 원색(크롭이 작고 상판 그늘 속이라 흰색인지 밝은 회색인지 모름)", "하부장 안쪽 구성(사진에 안 보임)", "바닥 타일(가구 밖)"]
+ },
+ {
+  "palette_id": "pal_k04_plaster_greige",
+  "reference_id": "ref_k04_plaster_greige",
+  "appearance": {"score": 78, "why": "미장 키큰장·가운데 열린 칸·냉장고 칸·냉장고 위 장 구성이 맞다. 냉장고 위 장에 검은 막대가 붙는데 사진은 손잡이가 안 보인다. 가운데 막대 방향이 사진과 다르다. 목표 80 미달"},
+  "material": {"score": 84, "why": "미장 그레이지의 옅은 얼룩·무광·톤이 사진과 잘 맞는다. 사진 픽셀(#A19784)은 그늘이 든 값이라 그대로 쓰지 않았다"},
+  "compared": ["p5_tall", "p5_mid", "p5_fridge", "p5_over_fridge", "p6_mid", "p6_fridge", "p6_wall"],
+  "not_judgeable": ["p6_curve 곡선 끝장(보류)", "냉장고 본체(사용자 가전)"]
+ },
+ {
+  "palette_id": "pal_k05_smoked_oak_travertine",
+  "reference_id": "ref_k05_smoked_oak_travertine",
+  "appearance": {"score": 76, "why": "세로 막대 키큰장·오븐 칸·냉장고 칸·냉장고 위 장 구성이 맞다(냉장고 위 장 막대는 사진대로 빼고 다시 렌더). 반도 끝의 트래버틴 옆판(바닥까지 내려오는 상판)이 모듈에 없다. 목표 80 미달"},
+  "material": {"score": 74, "why": "스모크 오크 톤은 같은 사진의 반도 옆면(#7C6E61)과 맞고 결 방향(세로)·무광도 같다. 사진 키큰장은 그늘이라 더 짙어 보인다(판단). 사진은 결 대비가 더 강하다. 트래버틴 상판 톤은 맞다. 목표 80 미달"},
+  "compared": ["p7_tall", "p7_oven", "p7_fridge", "p7_over_fridge", "p7_peninsula", "p7_travertine"],
+  "not_judgeable": ["p7_window_base 창가 하부장(멀리서 일부만, 보류)", "p7_hood 아일랜드 후드(보류)", "흰 유리 냉장고 문(사용자 가전)"]
+ },
+ {
+  "palette_id": "pal_k06_white_smoked_oak",
+  "reference_id": "ref_k06_white_smoked_oak",
+  "appearance": {"score": 76, "why": "섬 2줄 서랍·검은 가로 홈·싱크·인덕션, 화이트 키큰장 막대 구성이 맞다. 사진 키큰장 홈은 가로로 여러 줄인데 모듈은 세로 홈이다. 검은 유리 키큰 칸은 보류. 목표 80 미달"},
+  "material": {"score": 80, "why": "고쳐서 다시 렌더: 섬을 K5와 같은 스모크 오크에서 다크 스모크 오크(#4B3B2D)로 바꿨다. 사진 섬은 역광이라 픽셀(#160D04)이 원색보다 훨씬 어둡고, 그것을 감안해도 K5 키큰장보다 짙은 갈색 나무다(처음엔 70 미만). 화이트 무광 키큰장·흰 석재 상판은 맞다"},
+  "compared": ["p8_tall_groove", "p8_tall_bar", "p8_island", "p8_sink", "p8_cooktop"],
+  "not_judgeable": ["p8_black_glass 검은 유리 키큰 칸(가전인지 장인지 모름, 보류)", "p8_hood 아일랜드 후드(보류)", "벽 하부장(사진에 안 보임)"]
+ },
+ {
+  "palette_id": "pal_k07_warmwhite_greige",
+  "reference_id": "ref_k07_warmwhite_l",
+  "appearance": {"score": 76, "why": "2단 서랍·하부장·인덕션 서랍·식기세척기 칸·코너·싱크·상부장 구성이 맞다. 사진은 서랍 사이와 문 위에 몸통색 홈(J홈)이 깊게 보이는데 렌더는 손잡이 없음(push)이라 줄만 보인다. 목표 80 미달"},
+  "material": {"score": 76, "why": "웜화이트 무광은 LED가 닿은 상부장 아랫면 색과 맞다. 그늘 쪽 그레이지 톤(#8D8571)은 조명 탓으로 보고 따르지 않았다(판단). 라이트그레이지 상판은 맞다. 목표 80 미달"},
+  "compared": ["p9_drawer", "p9_door", "p9_cooktop", "p9_dishwasher", "p9_corner", "p9_sink", "p9_upper"],
+  "not_judgeable": ["p9_hood 벽걸이 후드(보류)", "p9_tile 큰 판 타일 벽(마감만, 보류)", "식기세척기 본체(사용자 가전)"]
+ },
+ {
+  "palette_id": "pal_k08_white_alu",
+  "reference_id": "ref_k08_white_alu",
+  "appearance": {"score": 76, "why": "긴 섬의 서랍 2줄과 금속 가로 홈이 사진과 맞다. 사진 후드장은 좁고 높아 보이는데 모듈은 넓고 낮다. 키큰장·상부장·뒤 벽 하부장 크롭은 작아 문 나눔만 비교했다. 목표 80 미달"},
+  "material": {"score": 80, "why": "화이트 무광 + 알루미늄 홈, 라이트그레이지 상판 조합이 맞다. 사진 앞판 픽셀(#877F6A 등)은 그늘 값이라 따르지 않았다"},
+  "compared": ["p10_tall", "p10_hood", "p10_upper", "p10_base", "p10_island"],
+  "not_judgeable": ["p10_column 석재 기둥(보류)", "작은 크롭(p10_tall·p10_hood·p10_base)의 세부 비율"]
+ },
+ {
+  "palette_id": "pal_k09_cream_brass",
+  "reference_id": "ref_k09_cream_brass",
+  "appearance": {"score": 74, "why": "섬 도어 위 골드 홈·인덕션 서랍·뒤 벽 하부장·상부장·천장까지 숨은 문 키큰장 구성이 맞다. 섬 끝 석재 측판(바닥까지)이 모듈에 없다. 목표 80 미달"},
+  "material": {"score": 74, "why": "크림 무광 + 골드 홈 + 옅은 결 대리석 상판 조합이다. 사진 도어는 같은 사진의 석재 측판보다 황갈색이 짙은데, 오른쪽 벽등의 따뜻한 빛을 받는 면이라 조명 탓인지 원색인지 가릴 수 없어 크림을 유지했다. 목표 80 미달"},
+  "compared": ["p11_cooktop", "p11_waterfall", "p11_doors", "p11_back", "p11_upper", "p11_tall"],
+  "not_judgeable": ["p11_hood 아일랜드 후드(보류)", "도어 원색(벽등 빛과 섞임)"]
+ },
+ {
+  "palette_id": "pal_k10_plaster_lightgreige",
+  "reference_id": "ref_k10_plaster_lightgreige",
+  "appearance": {"score": 76, "why": "왼쪽 키큰장·니치 위 플랩·니치 인덕션·오른쪽 키큰장 4짝(1짝 모듈을 이어 붙임)·섬 싱크 구성이 맞다. 사진 니치는 키큰장 사이 한 칸 벽감(석재 뒷판, 안에 상판·인덕션)인데 모듈은 칸막이로 나뉜 열린 칸 2개다. 목표 80 미달"},
+  "material": {"score": 84, "why": "미장 라이트그레이지의 얼룩·톤·무광이 사진과 잘 맞는다. 라이트그레이지 상판도 맞다. 니치 석재 뒷판은 마감 목록에 벽 마감이 없어 몸통 마감으로 나온다"},
+  "compared": ["p12_tall_l", "p12_flap", "p12_niche", "p12_niche_cooktop", "p12_tall_r", "p12_sink", "p12_island"],
+  "not_judgeable": ["보조 싱크 위치(사진 한 장, 치수 모름)"]
+ }
+]

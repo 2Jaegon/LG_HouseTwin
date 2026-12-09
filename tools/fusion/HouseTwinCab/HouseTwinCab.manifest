@@ -1,0 +1,13 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "addin",
+  "id": "0ca8de8e-c125-4f53-bcfb-bd81346e626d",
+  "author": "HouseTwin",
+  "description": {
+    "": "HouseTwin 맞춤장 치수 기준: 작업 폴더의 장 부재 JSON을 바디로 만들고 겹침·치수를 재서 f3d·STEP으로 저장한다"
+  },
+  "version": "1.0.0",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

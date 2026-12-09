@@ -1,0 +1,1192 @@
+{
+ "1": {
+  "file": "1.webp",
+  "sha256": "d876cc565e8de1183e390aa24972ca1ded2244c289f66d03b730a73a780191fc",
+  "kitchen": "K1",
+  "crops": [
+   {
+    "crop_id": "p1_island",
+    "box_px": [
+     220,
+     700,
+     960,
+     1200
+    ],
+    "name": "아일랜드 3단 서랍(대리석·오크 홈)",
+    "shape": "수납형 아일랜드, 서랍 3줄, 줄 사이 들인 오크 띠, 오크 걸레받이",
+    "target": "km_base_drawer3_island_groove_oak",
+    "status": "new",
+    "evidence": "서랍 줄 사이 가로 띠와 걸레받이가 나무색. 기존 손잡이로 안 돼 홈 손잡이(오크 마감)를 새로 만듦"
+   },
+   {
+    "crop_id": "p1_sink",
+    "box_px": [
+     430,
+     540,
+     560,
+     720
+    ],
+    "name": "아일랜드 싱크·정수기 수전",
+    "shape": "언더싱크 하부장 + 꺾인 수전",
+    "target": "km_sink_800_island",
+    "status": "new",
+    "evidence": "아일랜드 가운데 싱크와 긴 수전, 옆에 정수기 수전"
+   },
+   {
+    "crop_id": "p1_cooktop",
+    "box_px": [
+     760,
+     670,
+     960,
+     720
+    ],
+    "name": "아일랜드 인덕션",
+    "shape": "인덕션 하부장(아일랜드 오른쪽 끝)",
+    "target": "km_bay_cooktop_island",
+    "status": "new",
+    "evidence": "상판 오른쪽 끝 검은 유리판. 모델·후드 방식은 확인 불가"
+   },
+   {
+    "crop_id": "p1_upper",
+    "box_px": [
+     250,
+     300,
+     580,
+     500
+    ],
+    "name": "창 위 상부장",
+    "shape": "여닫이 상부장 3짝, 손잡이 없음",
+    "target": "km_wall_door",
+    "status": "reuse",
+    "evidence": "창 위 흰 무광 상부장, 손잡이가 안 보임(푸시)"
+   },
+   {
+    "crop_id": "p1_oven",
+    "box_px": [
+     90,
+     250,
+     250,
+     700
+    ],
+    "name": "빌트인 오븐 키큰장",
+    "shape": "키큰장 + 오븐 칸",
+    "target": "km_bay_oven_groove",
+    "status": "new",
+    "evidence": "뒤 벽 왼쪽 오븐이 든 키큰장, 문 옆 세로 홈"
+   },
+   {
+    "crop_id": "p1_tall",
+    "box_px": [
+     700,
+     300,
+     960,
+     700
+    ],
+    "name": "천장까지 키큰장(세로 J 홈)",
+    "shape": "키큰장, 문 옆 세로 홈 손잡이",
+    "target": "km_tall_pantry_groove",
+    "status": "new",
+    "evidence": "오른쪽 벽 천장까지 닿는 장, 문 사이 세로 홈"
+   },
+   {
+    "crop_id": "p1_base",
+    "box_px": [
+     90,
+     690,
+     230,
+     940
+    ],
+    "name": "뒤 벽 하부장",
+    "shape": "여닫이 하부장, 손잡이 없음",
+    "target": "km_base_door",
+    "status": "reuse",
+    "evidence": "오븐장 아래 흰 무광 하부장, 아일랜드에 가려 일부만 보임"
+   },
+   {
+    "crop_id": "p1_backsplash",
+    "box_px": [
+     250,
+     490,
+     550,
+     670
+    ],
+    "name": "대리석 백스플래시",
+    "shape": "벽 슬랩",
+    "target": "finish:backsplash.surface",
+    "status": "hold",
+    "evidence": "벽 마감이라 장으로 만들지 않고 색·결만 팔레트 관찰값에 기록"
+   }
+  ]
+ },
+ "2": {
+  "file": "2.webp",
+  "sha256": "5a2d9772d6e58381d624edac163c419726a24ce368a9e08344a4a15e81aef5fa",
+  "kitchen": "K1",
+  "crops": [
+   {
+    "crop_id": "p2_island",
+    "box_px": [
+     0,
+     550,
+     960,
+     1240
+    ],
+    "name": "아일랜드 대리석 도어·오크 홈",
+    "shape": "서랍 도어 확대, 들인 오크 띠",
+    "target": "km_base_drawer3_island_groove_oak",
+    "status": "new",
+    "evidence": "대리석 도어 사이 가로 홈이 오크로 마감됨"
+   },
+   {
+    "crop_id": "p2_end_niche",
+    "box_px": [
+     0,
+     550,
+     240,
+     940
+    ],
+    "name": "아일랜드 끝 오크 테 니치",
+    "shape": "아일랜드 끝 열린 칸(오크 테두리)",
+    "target": "hold",
+    "status": "hold",
+    "evidence": "한 장뿐이라 깊이·용도 확인 불가. 사진 추가 필요"
+   },
+   {
+    "crop_id": "p2_tall",
+    "box_px": [
+     870,
+     80,
+     960,
+     390
+    ],
+    "name": "오른쪽 키큰장(세로 홈)",
+    "shape": "키큰장, 문 옆 세로 홈",
+    "target": "km_tall_pantry_groove",
+    "status": "new",
+    "evidence": "사진 1 오른쪽 벽 키큰장의 끝, 세로 홈이 보임"
+   },
+   {
+    "crop_id": "p2_upper",
+    "box_px": [
+     85,
+     100,
+     555,
+     345
+    ],
+    "name": "상부장",
+    "shape": "여닫이 상부장, 손잡이 없음",
+    "target": "km_wall_door",
+    "status": "reuse",
+    "evidence": "뒤 벽 상부장, 푸시"
+   },
+   {
+    "crop_id": "p2_sink",
+    "box_px": [
+     300,
+     300,
+     460,
+     560
+    ],
+    "name": "아일랜드 싱크 수전",
+    "shape": "꺾인 수전",
+    "target": "km_sink_800_island",
+    "status": "new",
+    "evidence": "사진 1과 같은 수전"
+   },
+   {
+    "crop_id": "p2_marble",
+    "box_px": [
+     300,
+     560,
+     960,
+     900
+    ],
+    "name": "대리석 도어 결",
+    "shape": "흰 바탕 회색 결",
+    "target": "finish:island.front",
+    "status": "new",
+    "evidence": "결이 비스듬히 흐름. marble_white_panel로 기록"
+   }
+  ]
+ },
+ "3": {
+  "file": "3.webp",
+  "sha256": "062e4fd07c844858bf9ec6eb499c741e19696d240c6f64e2c857ba14aea712ba",
+  "kitchen": "K2",
+  "crops": [
+   {
+    "crop_id": "p3_island",
+    "box_px": [
+     114,
+     457,
+     847,
+     643
+    ],
+    "name": "아일랜드 2단 서랍(웬지·검은 홈)",
+    "shape": "수납형 아일랜드, 서랍 2줄 × 4칸, 줄 사이 검은 홈",
+    "target": "km_base_drawer2_island_groove",
+    "status": "modify",
+    "evidence": "기존 2단 서랍장에 홈 손잡이(검정 마감)를 단 것"
+   },
+   {
+    "crop_id": "p3_top",
+    "box_px": [
+     108,
+     405,
+     847,
+     460
+    ],
+    "name": "짙은 결 대리석 상판",
+    "shape": "두꺼운 상판",
+    "target": "finish:island_counter.top",
+    "status": "new",
+    "evidence": "흰 바탕에 보라·검정 결이 굵음. 앞 두께는 약 60으로 보이나 상판 높이는 기존 값 유지"
+   },
+   {
+    "crop_id": "p3_niche",
+    "box_px": [
+     300,
+     230,
+     420,
+     405
+    ],
+    "name": "석재 뒷판 니치 + 상부장",
+    "shape": "상부장 아래 열린 니치",
+    "target": "km_wall_niche",
+    "status": "reuse",
+    "evidence": "기둥 오른쪽 상부장 아래 대리석 뒷판이 보이는 열린 칸"
+   },
+   {
+    "crop_id": "p3_oven",
+    "box_px": [
+     450,
+     230,
+     535,
+     410
+    ],
+    "name": "빌트인 오븐 키큰장",
+    "shape": "키큰장 + 오븐 칸",
+    "target": "km_bay_oven",
+    "status": "reuse",
+    "evidence": "오븐 칸이 있는 그레이지 키큰장, 손잡이 안 보임"
+   },
+   {
+    "crop_id": "p3_fridge",
+    "box_px": [
+     570,
+     285,
+     780,
+     410
+    ],
+    "name": "빌트인 냉장고 3도어 칸",
+    "shape": "냉장고장",
+    "target": "km_bay_fridge",
+    "status": "reuse",
+    "evidence": "스테인리스 3도어 냉장고. 칸 치수는 고른 냉장고 공식 기준"
+   },
+   {
+    "crop_id": "p3_over_fridge",
+    "box_px": [
+     570,
+     230,
+     780,
+     290
+    ],
+    "name": "냉장고 위 수납장",
+    "shape": "여닫이 2짝",
+    "target": "km_over_fridge",
+    "status": "reuse",
+    "evidence": "냉장고 위 그레이지 장"
+   },
+   {
+    "crop_id": "p3_cooktop",
+    "box_px": [
+     250,
+     400,
+     430,
+     430
+    ],
+    "name": "아일랜드 인덕션",
+    "shape": "인덕션 하부장",
+    "target": "km_bay_cooktop_island",
+    "status": "reuse",
+    "evidence": "아일랜드 왼쪽 인덕션. 모양은 K1과 같고 마감만 다름"
+   },
+   {
+    "crop_id": "p3_sink",
+    "box_px": [
+     520,
+     370,
+     690,
+     430
+    ],
+    "name": "아일랜드 싱크",
+    "shape": "싱크 하부장 + 수전",
+    "target": "km_sink_800_island",
+    "status": "reuse",
+    "evidence": "아일랜드 오른쪽 싱크. 모양은 K1과 같고 마감만 다름"
+   }
+  ]
+ },
+ "4": {
+  "file": "4.png",
+  "sha256": "43d6bc471d37c16a88e8b06ec7e400b7ff9a421e9c331c587302ca7e5300603e",
+  "kitchen": "K3",
+  "crops": [
+   {
+    "crop_id": "p4_island",
+    "box_px": [
+     160,
+     280,
+     530,
+     425
+    ],
+    "name": "차콜 아일랜드(측판 바닥까지)",
+    "shape": "수납형 아일랜드, 같은 색 측판",
+    "target": "km_base_door_island",
+    "status": "reuse",
+    "evidence": "아일랜드 끝 판이 바닥까지 내려옴(설계안 섬 모양 waterfall). 섬은 하부장을 섬 표시로 모아 만든다"
+   },
+   {
+    "crop_id": "p4_tall",
+    "box_px": [
+     55,
+     60,
+     185,
+     370
+    ],
+    "name": "차콜 우드 키큰장",
+    "shape": "키큰장",
+    "target": "km_tall_pantry",
+    "status": "reuse",
+    "evidence": "세로 결 짙은 나무 키큰장, 손잡이 안 보임"
+   },
+   {
+    "crop_id": "p4_cafe",
+    "box_px": [
+     180,
+     60,
+     250,
+     370
+    ],
+    "name": "커피머신·오븐 키큰장",
+    "shape": "가전 니치 키큰장",
+    "target": "km_tall_cafe",
+    "status": "reuse",
+    "evidence": "커피머신과 오븐이 든 키큰장"
+   },
+   {
+    "crop_id": "p4_upper",
+    "box_px": [
+     243,
+     70,
+     600,
+     205
+    ],
+    "name": "라이트그레이 상부장",
+    "shape": "여닫이 상부장(아래 LED)",
+    "target": "km_wall_door",
+    "status": "reuse",
+    "evidence": "상부장 아래 간접등. 조명은 장 부재가 아니라 관찰만"
+   },
+   {
+    "crop_id": "p4_base",
+    "box_px": [
+     525,
+     280,
+     610,
+     360
+    ],
+    "name": "화이트 하부장",
+    "shape": "여닫이 하부장",
+    "target": "km_base_door",
+    "status": "reuse",
+    "evidence": "아일랜드 뒤 흰 하부장 일부"
+   }
+  ]
+ },
+ "5": {
+  "file": "5.webp",
+  "sha256": "7d3af7a15a4a07aa1927b5afdc1b54f0a8227705014aa13f44b689dc079a6ae2",
+  "kitchen": "K4",
+  "crops": [
+   {
+    "crop_id": "p5_tall",
+    "box_px": [
+     295,
+     245,
+     415,
+     1279
+    ],
+    "name": "키큰장(세로 막대 손잡이)",
+    "shape": "키큰장 + 짙은 금속 막대 손잡이",
+    "target": "km_tall_pantry_bar",
+    "status": "reuse",
+    "evidence": "문 오른쪽 세로 막대 손잡이, 짙은 금속"
+   },
+   {
+    "crop_id": "p5_mid",
+    "box_px": [
+     410,
+     195,
+     630,
+     1279
+    ],
+    "name": "가운데 칸(가로 막대 + 인출 선반)",
+    "shape": "가전 니치 키큰장 + 가로 막대 손잡이",
+    "target": "km_tall_cafe_bar",
+    "status": "reuse",
+    "evidence": "아래 문에 가로 막대, 그 위 인출 선반 칸"
+   },
+   {
+    "crop_id": "p5_fridge",
+    "box_px": [
+     620,
+     390,
+     870,
+     1279
+    ],
+    "name": "빌트인 냉장고(검은 테두리)",
+    "shape": "냉장고장",
+    "target": "km_bay_fridge",
+    "status": "reuse",
+    "evidence": "매끈한 그레이 패널 둘레에 검은 테두리. 테두리는 선택 부재로 보류"
+   },
+   {
+    "crop_id": "p5_over_fridge",
+    "box_px": [
+     620,
+     140,
+     960,
+     400
+    ],
+    "name": "냉장고 위 수납장",
+    "shape": "여닫이 2짝",
+    "target": "km_over_fridge",
+    "status": "reuse",
+    "evidence": "미장 질감 장"
+   }
+  ]
+ },
+ "6": {
+  "file": "6.png",
+  "sha256": "745379c1b61d3dcc141803291ef74213814d39f85d3f5b578934f35da0571e47",
+  "kitchen": "K4",
+  "crops": [
+   {
+    "crop_id": "p6_curve",
+    "box_px": [
+     0,
+     800,
+     90,
+     985
+    ],
+    "name": "곡선 끝 우드 하부장",
+    "shape": "끝이 둥근 하부장",
+    "target": "hold",
+    "status": "hold",
+    "evidence": "왼쪽 아래 일부만 보임. 전체 사진 1장 필요"
+   },
+   {
+    "crop_id": "p6_mid",
+    "box_px": [
+     380,
+     600,
+     520,
+     900
+    ],
+    "name": "가운데 칸 가로 막대",
+    "shape": "가로 막대 손잡이",
+    "target": "km_tall_cafe_bar",
+    "status": "reuse",
+    "evidence": "사진 5와 같은 칸을 멀리서 봄"
+   },
+   {
+    "crop_id": "p6_fridge",
+    "box_px": [
+     515,
+     545,
+     920,
+     935
+    ],
+    "name": "냉장고 검은 테두리 패널",
+    "shape": "냉장고장",
+    "target": "km_bay_fridge",
+    "status": "reuse",
+    "evidence": "검은 테두리 3도어 패널"
+   },
+   {
+    "crop_id": "p6_wall",
+    "box_px": [
+     270,
+     450,
+     515,
+     935
+    ],
+    "name": "미장 그레이지 키큰장 면",
+    "shape": "키큰장 면",
+    "target": "finish:tall.front",
+    "status": "new",
+    "evidence": "미장·콘크리트 질감, plaster_greige로 기록"
+   }
+  ]
+ },
+ "7": {
+  "file": "7.webp",
+  "sha256": "d7f5a51d2b9800d3fd54912ec71f279cad74d7beb9ad00cd59b5f688512255a1",
+  "kitchen": "K5",
+  "crops": [
+   {
+    "crop_id": "p7_tall",
+    "box_px": [
+     40,
+     335,
+     175,
+     925
+    ],
+    "name": "스모크 오크 키큰장(세로 막대)",
+    "shape": "키큰장 + 세로 막대",
+    "target": "km_tall_pantry_bar",
+    "status": "reuse",
+    "evidence": "문 오른쪽 짧은 세로 막대 손잡이"
+   },
+   {
+    "crop_id": "p7_oven",
+    "box_px": [
+     170,
+     560,
+     300,
+     700
+    ],
+    "name": "빌트인 오븐 칸",
+    "shape": "키큰장 + 오븐 칸",
+    "target": "km_bay_oven",
+    "status": "reuse",
+    "evidence": "오븐 칸, 손잡이 없음"
+   },
+   {
+    "crop_id": "p7_fridge",
+    "box_px": [
+     300,
+     480,
+     535,
+     745
+    ],
+    "name": "빌트인 냉장고 흰 유리문",
+    "shape": "냉장고장",
+    "target": "km_bay_fridge",
+    "status": "reuse",
+    "evidence": "흰 유리문 3도어. 문은 가전 것이라 장 마감이 아님"
+   },
+   {
+    "crop_id": "p7_over_fridge",
+    "box_px": [
+     300,
+     335,
+     535,
+     490
+    ],
+    "name": "냉장고 위 우드 장",
+    "shape": "여닫이",
+    "target": "km_over_fridge",
+    "status": "reuse",
+    "evidence": "냉장고 위 스모크 오크"
+   },
+   {
+    "crop_id": "p7_peninsula",
+    "box_px": [
+     545,
+     650,
+     900,
+     955
+    ],
+    "name": "트래버틴 상판·측판 + 우드 측면",
+    "shape": "반도형/아일랜드(판별 불가)",
+    "target": "km_base_door_island",
+    "status": "reuse",
+    "evidence": "끝 판이 트래버틴으로 바닥까지(waterfall), 긴 옆면은 우드"
+   },
+   {
+    "crop_id": "p7_window_base",
+    "box_px": [
+     600,
+     495,
+     800,
+     670
+    ],
+    "name": "뒤쪽 창가 하부장",
+    "shape": "창가 하부장",
+    "target": "hold",
+    "status": "hold",
+    "evidence": "멀리 일부만 보임. 정면 사진 1장 필요"
+   },
+   {
+    "crop_id": "p7_hood",
+    "box_px": [
+     705,
+     430,
+     785,
+     580
+    ],
+    "name": "아일랜드 후드",
+    "shape": "천장형 후드",
+    "target": "hold",
+    "status": "hold",
+    "evidence": "가전이라 모델링하지 않음. 모델이 정해지면 LG 모델·공식 기준으로 판정"
+   },
+   {
+    "crop_id": "p7_travertine",
+    "box_px": [
+     545,
+     650,
+     770,
+     700
+    ],
+    "name": "트래버틴 결",
+    "shape": "가로 띠 결",
+    "target": "finish:counter.top",
+    "status": "new",
+    "evidence": "가로 띠 결 트래버틴, travertine_beige로 기록"
+   }
+  ]
+ },
+ "8": {
+  "file": "8.webp",
+  "sha256": "06493ae0fc0bceb7497ffe054df9073f22d3ca749830d3c6cebd7b766d474a7e",
+  "kitchen": "K6",
+  "crops": [
+   {
+    "crop_id": "p8_tall_groove",
+    "box_px": [
+     0,
+     0,
+     235,
+     1279
+    ],
+    "name": "화이트 키큰장(가로 홈)",
+    "shape": "키큰장 + 가로 홈",
+    "target": "km_tall_pantry_groove",
+    "status": "reuse",
+    "evidence": "문 사이 가로 홈. 모양은 K1 홈과 같음"
+   },
+   {
+    "crop_id": "p8_black_glass",
+    "box_px": [
+     230,
+     175,
+     290,
+     1155
+    ],
+    "name": "검은 유리 키큰 칸",
+    "shape": "검은 유리 문 키큰 칸(디스펜서)",
+    "target": "hold",
+    "status": "hold",
+    "evidence": "가전으로 보이나 모델 확인 불가. 가전 모델과 정면 사진 필요"
+   },
+   {
+    "crop_id": "p8_tall_bar",
+    "box_px": [
+     285,
+     265,
+     360,
+     1180
+    ],
+    "name": "키큰장(작은 세로 손잡이)",
+    "shape": "키큰장 + 짧은 세로 막대",
+    "target": "km_tall_pantry_bar",
+    "status": "reuse",
+    "evidence": "문 오른쪽 짧은 세로 손잡이"
+   },
+   {
+    "crop_id": "p8_island",
+    "box_px": [
+     520,
+     680,
+     960,
+     1279
+    ],
+    "name": "스모크 오크 아일랜드(가로 홈)",
+    "shape": "아일랜드 서랍 2줄 + 가로 홈",
+    "target": "km_base_drawer2_island_groove",
+    "status": "reuse",
+    "evidence": "세로 결 스모크 오크, 줄 사이 검은 가로 홈"
+   },
+   {
+    "crop_id": "p8_sink",
+    "box_px": [
+     580,
+     630,
+     760,
+     740
+    ],
+    "name": "아일랜드 싱크·정수기 수전",
+    "shape": "싱크 하부장",
+    "target": "km_sink_800_island",
+    "status": "reuse",
+    "evidence": "아일랜드 싱크, 정수기 수전"
+   },
+   {
+    "crop_id": "p8_cooktop",
+    "box_px": [
+     540,
+     670,
+     660,
+     710
+    ],
+    "name": "아일랜드 인덕션",
+    "shape": "인덕션 하부장",
+    "target": "km_bay_cooktop_island",
+    "status": "reuse",
+    "evidence": "싱크 앞쪽 인덕션"
+   },
+   {
+    "crop_id": "p8_hood",
+    "box_px": [
+     565,
+     450,
+     645,
+     585
+    ],
+    "name": "아일랜드 후드",
+    "shape": "천장형 후드",
+    "target": "hold",
+    "status": "hold",
+    "evidence": "가전이라 모델링하지 않음"
+   }
+  ]
+ },
+ "9": {
+  "file": "9.webp",
+  "sha256": "889921ccf5dbdb5b867506d9316bcd39e00a770a894d7fcd06f8135144417671",
+  "kitchen": "K7",
+  "crops": [
+   {
+    "crop_id": "p9_drawer",
+    "box_px": [
+     0,
+     790,
+     165,
+     1060
+    ],
+    "name": "서랍장 2단",
+    "shape": "2단 서랍, 손잡이 없음",
+    "target": "km_base_drawer2",
+    "status": "reuse",
+    "evidence": "줄 사이 그림자 홈, 손잡이 없음"
+   },
+   {
+    "crop_id": "p9_door",
+    "box_px": [
+     160,
+     790,
+     260,
+     1060
+    ],
+    "name": "하부장",
+    "shape": "여닫이, 손잡이 없음",
+    "target": "km_base_door",
+    "status": "reuse",
+    "evidence": "서랍장 사이 여닫이"
+   },
+   {
+    "crop_id": "p9_cooktop",
+    "box_px": [
+     255,
+     740,
+     500,
+     1060
+    ],
+    "name": "인덕션 + 서랍 2단",
+    "shape": "인덕션 하부장",
+    "target": "km_bay_cooktop",
+    "status": "reuse",
+    "evidence": "상판 인덕션 아래 2단 서랍"
+   },
+   {
+    "crop_id": "p9_dishwasher",
+    "box_px": [
+     500,
+     800,
+     712,
+     1090
+    ],
+    "name": "식기세척기 자리(프리스탠딩)",
+    "shape": "식세기 칸",
+    "target": "km_bay_dishwasher",
+    "status": "reuse",
+    "evidence": "스테인리스 프리스탠딩 식세기. 칸 치수는 고른 모델 공식 기준"
+   },
+   {
+    "crop_id": "p9_corner",
+    "box_px": [
+     705,
+     780,
+     820,
+     1150
+    ],
+    "name": "코너장",
+    "shape": "ㄱ자 코너 하부장",
+    "target": "preset:corner",
+    "status": "reuse",
+    "evidence": "두 벽이 만나는 코너. 편집기 코너장(corner 프리셋)을 그대로 쓰고, Python 부재 규칙이 없어 모듈 GLB는 만들지 않음"
+   },
+   {
+    "crop_id": "p9_sink",
+    "box_px": [
+     720,
+     770,
+     960,
+     1279
+    ],
+    "name": "오른쪽 벽 싱크",
+    "shape": "싱크 하부장",
+    "target": "km_sink_800",
+    "status": "reuse",
+    "evidence": "오른쪽 벽 싱크·수전"
+   },
+   {
+    "crop_id": "p9_upper",
+    "box_px": [
+     760,
+     200,
+     960,
+     565
+    ],
+    "name": "상부장(아래 LED)",
+    "shape": "여닫이 상부장",
+    "target": "km_wall_door",
+    "status": "reuse",
+    "evidence": "손잡이 없음, 아래 간접등(관찰만)"
+   },
+   {
+    "crop_id": "p9_hood",
+    "box_px": [
+     320,
+     335,
+     465,
+     570
+    ],
+    "name": "벽걸이 후드",
+    "shape": "벽걸이 후드",
+    "target": "hold",
+    "status": "hold",
+    "evidence": "가전이라 모델링하지 않음"
+   },
+   {
+    "crop_id": "p9_tile",
+    "box_px": [
+     100,
+     450,
+     320,
+     700
+    ],
+    "name": "큰 판 타일 벽",
+    "shape": "벽 타일",
+    "target": "finish:backsplash.surface",
+    "status": "hold",
+    "evidence": "벽 마감, 관찰값만 기록"
+   }
+  ]
+ },
+ "10": {
+  "file": "10.webp",
+  "sha256": "86cb7b3742ff9174f0c41f547ddfadd2680d075ffe4a0f5d716a51f6f8912f84",
+  "kitchen": "K8",
+  "crops": [
+   {
+    "crop_id": "p10_tall",
+    "box_px": [
+     555,
+     245,
+     655,
+     330
+    ],
+    "name": "키큰장",
+    "shape": "키큰장, 손잡이 없음",
+    "target": "km_tall_pantry",
+    "status": "reuse",
+    "evidence": "뒤 벽 왼쪽 키큰장"
+   },
+   {
+    "crop_id": "p10_hood",
+    "box_px": [
+     650,
+     260,
+     705,
+     330
+    ],
+    "name": "후드장",
+    "shape": "숨김 후드장",
+    "target": "km_bay_hood",
+    "status": "reuse",
+    "evidence": "상부장 줄 안의 후드장"
+   },
+   {
+    "crop_id": "p10_upper",
+    "box_px": [
+     700,
+     260,
+     905,
+     335
+    ],
+    "name": "상부장 4짝(아래 LED)",
+    "shape": "여닫이 상부장",
+    "target": "km_wall_door",
+    "status": "reuse",
+    "evidence": "손잡이 없음, 아래 간접등(관찰만)"
+   },
+   {
+    "crop_id": "p10_base",
+    "box_px": [
+     700,
+     360,
+     905,
+     395
+    ],
+    "name": "뒤 벽 하부장",
+    "shape": "여닫이 하부장",
+    "target": "km_base_door",
+    "status": "reuse",
+    "evidence": "아일랜드 뒤 하부장 일부"
+   },
+   {
+    "crop_id": "p10_island",
+    "box_px": [
+     360,
+     395,
+     745,
+     600
+    ],
+    "name": "긴 아일랜드 서랍 2줄(금속 홈)",
+    "shape": "아일랜드 서랍 2줄 + 금속 홈",
+    "target": "km_base_drawer2_island_groove",
+    "status": "reuse",
+    "evidence": "서랍 줄 사이 금속색 홈"
+   },
+   {
+    "crop_id": "p10_column",
+    "box_px": [
+     150,
+     100,
+     290,
+     650
+    ],
+    "name": "석재 기둥",
+    "shape": "건축 기둥",
+    "target": "hold",
+    "status": "hold",
+    "evidence": "건축 마감이라 장이 아님"
+   }
+  ]
+ },
+ "11": {
+  "file": "11.webp",
+  "sha256": "11346a0f86026699cd7739e280fa9420f98e3f06157a09117e75dca05a4cf894",
+  "kitchen": "K9",
+  "crops": [
+   {
+    "crop_id": "p11_cooktop",
+    "box_px": [
+     30,
+     415,
+     300,
+     470
+    ],
+    "name": "아일랜드 인덕션",
+    "shape": "인덕션 하부장",
+    "target": "km_bay_cooktop_island",
+    "status": "reuse",
+    "evidence": "아일랜드 상판 인덕션"
+   },
+   {
+    "crop_id": "p11_waterfall",
+    "box_px": [
+     0,
+     500,
+     296,
+     721
+    ],
+    "name": "석재 측판(바닥까지)",
+    "shape": "아일랜드 끝 석재 판",
+    "target": "finish:island_counter.top",
+    "status": "new",
+    "evidence": "상판 석재가 끝을 덮고 바닥까지. 설계안 섬 모양 waterfall, 마감 marble_white"
+   },
+   {
+    "crop_id": "p11_doors",
+    "box_px": [
+     295,
+     500,
+     435,
+     721
+    ],
+    "name": "크림 도어(골드 홈)",
+    "shape": "아일랜드 여닫이 + 얇은 골드 홈",
+    "target": "km_base_door_island_groove",
+    "status": "modify",
+    "evidence": "기존 여닫이 하부장에 홈 손잡이(골드 마감)"
+   },
+   {
+    "crop_id": "p11_back",
+    "box_px": [
+     0,
+     290,
+     170,
+     430
+    ],
+    "name": "뒤 벽 하부장",
+    "shape": "여닫이 하부장",
+    "target": "km_base_door",
+    "status": "reuse",
+    "evidence": "뒤 벽 왼쪽 하부장 줄 일부. 싱크는 이 사진에서 확인 불가"
+   },
+   {
+    "crop_id": "p11_upper",
+    "box_px": [
+     0,
+     120,
+     140,
+     300
+    ],
+    "name": "뒤 벽 상부장",
+    "shape": "여닫이 상부장",
+    "target": "km_wall_door",
+    "status": "reuse",
+    "evidence": "아래 간접등, 일부만 보임"
+   },
+   {
+    "crop_id": "p11_tall",
+    "box_px": [
+     870,
+     60,
+     960,
+     721
+    ],
+    "name": "천장까지 판(숨은 문)",
+    "shape": "키큰장",
+    "target": "km_tall_pantry",
+    "status": "reuse",
+    "evidence": "오른쪽 벽 천장까지 판, 숨은 문으로 보임"
+   },
+   {
+    "crop_id": "p11_hood",
+    "box_px": [
+     95,
+     0,
+     280,
+     245
+    ],
+    "name": "아일랜드 후드",
+    "shape": "천장형 후드",
+    "target": "hold",
+    "status": "hold",
+    "evidence": "가전이라 모델링하지 않음"
+   }
+  ]
+ },
+ "12": {
+  "file": "12.png",
+  "sha256": "b19b90dfd89eedc22d6537dfca980b69c47aaab74713d0db339fafe5e893e09e",
+  "kitchen": "K10",
+  "crops": [
+   {
+    "crop_id": "p12_tall_l",
+    "box_px": [
+     175,
+     200,
+     285,
+     570
+    ],
+    "name": "왼쪽 키큰장",
+    "shape": "키큰장, 손잡이 없음",
+    "target": "km_tall_pantry",
+    "status": "reuse",
+    "evidence": "니치 왼쪽 키큰장"
+   },
+   {
+    "crop_id": "p12_flap",
+    "box_px": [
+     280,
+     205,
+     485,
+     300
+    ],
+    "name": "니치 위 상부장·플랩",
+    "shape": "플랩 상부장",
+    "target": "km_wall_flap",
+    "status": "reuse",
+    "evidence": "니치 위 위로 여는 문"
+   },
+   {
+    "crop_id": "p12_niche",
+    "box_px": [
+     280,
+     300,
+     485,
+     470
+    ],
+    "name": "석재 뒷판 니치(안에 상판·인덕션)",
+    "shape": "열린 니치",
+    "target": "km_wall_niche",
+    "status": "reuse",
+    "evidence": "키큰장 사이 열린 칸, 석재 뒷판"
+   },
+   {
+    "crop_id": "p12_niche_cooktop",
+    "box_px": [
+     300,
+     430,
+     470,
+     470
+    ],
+    "name": "니치 안 인덕션",
+    "shape": "인덕션 하부장",
+    "target": "km_bay_cooktop",
+    "status": "reuse",
+    "evidence": "니치 안 상판의 인덕션"
+   },
+   {
+    "crop_id": "p12_tall_r",
+    "box_px": [
+     480,
+     200,
+     905,
+     570
+    ],
+    "name": "오른쪽 키큰장 4짝",
+    "shape": "키큰장",
+    "target": "km_tall_pantry",
+    "status": "reuse",
+    "evidence": "손잡이 없는 키큰장 4짝"
+   },
+   {
+    "crop_id": "p12_sink",
+    "box_px": [
+     200,
+     395,
+     570,
+     510
+    ],
+    "name": "아일랜드 큰 싱크 + 보조 싱크",
+    "shape": "아일랜드 싱크, 손잡이 없음",
+    "target": "km_sink_800_island_push",
+    "status": "reuse",
+    "evidence": "큰 싱크·보조 싱크·정수기 수전. 문 손잡이 안 보임"
+   },
+   {
+    "crop_id": "p12_island",
+    "box_px": [
+     0,
+     540,
+     960,
+     721
+    ],
+    "name": "미장 아일랜드 앞면",
+    "shape": "아일랜드 면",
+    "target": "finish:island.front",
+    "status": "new",
+    "evidence": "미장 질감 라이트그레이지, plaster_lightgreige로 기록"
+   }
+  ]
+ }
+}
