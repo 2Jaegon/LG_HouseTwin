@@ -1,7 +1,7 @@
 // 맞춤가구 진입 전의 가전 선택 초안. 확정 콜백 전에는 저장하거나 실물을 배치하지 않는다.
 import { APP_CATS } from './planflow.js';
 import { capturePanelState, restorePanelState } from './panelstate.js';
-import { rankedProducts, recommendationBadge } from './kitchenrecommendations.js';
+import { householdText, rankedProducts, recommendationBadge } from './kitchenrecommendations.js';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dimensions=p=>p?.product_dims_mm;
@@ -65,7 +65,7 @@ export function mountAppliancePicker(mount,ctx,start={}) {
     const context=st.planning_context,h=context?.household,house=context?.house;
     const reasons=st.recommendationError?`<p class="pfl-err">${esc(st.recommendationError)}</p><button type="button" class="ghost small" data-ap-retry${st.busy?' disabled':''}>추천 다시 읽기</button>`:'';
     if(!context&&!st.recommendationsLoading&&!reasons)return '';
-    return `<div class="pfl-recommendations" data-panel-section="picker-recommendations">${st.recommendationsLoading?'<p>추천 모델을 읽는 중…</p>':''}${h?`<p>${esc(h.label||'가구원 수 모름')}${h.confirmed_count===true?'':h.minimum_people>=4?' · 정확 인원수 미확인':' · 가구원 수 입력 필요'}</p>`:''}${house?`<p>집 전용면적 ${number(house.area_m2)}㎡${Number.isFinite(house.pyeong)?` · ${number(house.pyeong)}평`:''} · ${house.confirmed===true?'직접 확인한 면적':'추정 · 확인 필요'}</p>`:''}<p class="hint-sm">추천은 용량·공간 비교용이에요. 모델을 자동으로 바꾸지 않으며, 선택한 제품의 설치 조건은 배치안에서 따로 확인해요.</p>${reasons}</div>`;
+    return `<div class="pfl-recommendations" data-panel-section="picker-recommendations">${st.recommendationsLoading?'<p>추천 모델을 읽는 중…</p>':''}${h?`<p>${esc(householdText(h))}</p>`:''}${house?`<p>집 ${Number.isFinite(house.area_m2)?`${number(house.area_m2)}㎡${Number.isFinite(house.pyeong)?` · ${number(house.pyeong)}평`:''} <small>${house.confirmed===true?'직접 입력':'바닥 면적으로 추정'}</small>`:'면적 확인 필요'}</p>`:''}${reasons}</div>`;
   };
   function render() {
     if(disposed)return;
