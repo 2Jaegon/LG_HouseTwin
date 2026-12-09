@@ -84,3 +84,31 @@ def test_plan_room_named_balcony_is_avoided_even_without_drawn_zones(c, pid):
     s._save_room(pid, room)
     out = place(cl, pid, "DEMO-RF-01")
     assert out["placement"]["center_xz"][0] < 5.8
+
+
+def split_house(s, pid):
+    room = s.get_room(pid)
+    room.walls.append(Wall(wall_id="wsplit", start=(5.8, 0.0), end=(5.8, 4.6), thickness_m=0.1,
+                           scanned=ScannedDims(length_m=4.6, height_m=2.4)))
+    room.labels = [RoomLabel(text="발코니", at=(6.8, 2.3)), RoomLabel(text="거실·주방", at=(2.0, 2.3))]
+    s._save_room(pid, room)
+
+
+def test_zones_are_prefilled_from_plan_room_names(c, pid):
+    """도면에 적힌 방 이름으로 영역을 미리 만든다. 이름이 여러 용도면 앞의 것을 용도로, 이름은 그대로."""
+    cl, s = c
+    split_house(s, pid)
+    r = cl.post(f"/api/projects/{pid}/zones/from-rooms")
+    assert r.status_code == 200, r.text
+    got = {z["name"]: z["purpose"] for z in r.json()["zones"]}
+    assert got == {"발코니": "veranda", "거실·주방": "living"}
+    assert len(cl.get(f"/api/projects/{pid}/zones").json()) == 2
+
+
+def test_prefill_does_nothing_when_zones_exist(c, pid):
+    cl, s = c
+    split_house(s, pid)
+    zone(cl, pid, "kitchen", KITCHEN)
+    r = cl.post(f"/api/projects/{pid}/zones/from-rooms")
+    assert r.status_code == 200 and r.json()["zones"] == []
+    assert len(cl.get(f"/api/projects/{pid}/zones").json()) == 1

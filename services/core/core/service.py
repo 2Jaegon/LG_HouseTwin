@@ -1151,6 +1151,28 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         self._save_project(self.get_project(pid))
         return self.get_zone(pid, zid)
 
+    def zones_from_rooms(self, pid: str) -> list[dict]:
+        """영역이 하나도 없을 때 벽으로 닫힌 방 이름(도면 글자 등)으로 영역을 미리 만든다. 용도를 모르는 방·한 칸짜리 집은 건너뛴다."""
+        from recommender.areas import purposes_of_name
+        if self.list_zones(pid):
+            return []
+        try:
+            rooms = self.rooms(pid)["rooms"]
+        except Exception:  # 벽이 열린 스캔 등은 방을 못 나눈다
+            return []
+        if len(rooms) < 2:
+            return []
+        out = []
+        for r in rooms:
+            kinds = purposes_of_name(r["name"])
+            if not kinds or len(r["polygon"]) < 3:
+                continue
+            try:
+                out.append(self.create_zone(pid, kinds[0], r["polygon"], name=r["name"]))
+            except Invalid:  # 주방 검사에 걸린 칸은 직접 그리게 둔다
+                continue
+        return out
+
     def _apply_project_style_to_new_zone(self, pid: str, zid: str) -> None:
         st = self.get_project(pid)["style"]
         z = self.db.get("zone", zid)
