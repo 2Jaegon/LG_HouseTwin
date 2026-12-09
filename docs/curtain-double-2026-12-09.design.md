@@ -85,10 +85,11 @@ CurtainSet
 ### 처음 값 (모두 추정, Fusion·Blender에서 확인 후 사양 파일에 기록)
 | 항목 | 값 | 근거 |
 |---|---|---|
-| 속 레일 중심 – 벽 실내 면 | 65 mm | 추정(일반 이중 레일) |
-| 속·겉 레일 간격 | 120 mm | 추정. 모인 두 겹이 서로 닿지 않을 최소값을 Fusion에서 다시 잼 |
-| 겉 물결 간격 닫힘 / 모임 | 120 / 45 mm | 사진 2의 물결 수와 일반 웨이브 테이프 |
-| 속 물결 간격 닫힘 / 모임 | 100 / 35 mm | 사진 1 |
+| 속 레일 중심 – 벽 실내 면 | 모인 속 물결 반폭 + 15 mm (처음 계산 약 70 mm) | 계산값(모여도 벽에 안 닿게) |
+| 속·겉 레일 간격 | 모인 두 물결 반폭 합 + 10 mm (처음 계산 약 125 mm) | 계산값. 모인 두 겹이 서로 닿지 않는지 Fusion에서 다시 잼 |
+| 겉 물결 간격 닫힘 / 모임 | 120 / 32 mm | 사진 2의 물결 수. 모인 간격은 일반 웨이브 테이프의 글라이더 2개 폭 |
+| 속 물결 간격 닫힘 / 모임 | 100 / 28 mm | 사진 1. 시어는 더 얇게 모임 |
+| 원단 배수(원단 폭 / 레일 폭) | 겉 2.0, 속 2.2 | 추정(일반 웨이브 커튼) |
 | 패널 밑단 – 바닥 | 10 mm | 사진 1·2(바닥에 거의 닿음) |
 | 가운데 겹침 | 20 mm | 추정 |
 | 벽 상단형 레일 높이 | 창 위 + 150 mm (천장 − 30 mm 넘지 않음) | 추정 |
@@ -105,7 +106,7 @@ CurtainSet
 ### 창 틀 계산 (`recommender/curtain.py`, 순수 Python)
 - 스캔 창: 벽 가운데 줄 + 두께/2 × 실내 쪽 법선(`pose._inward`) = 벽 실내 면. 창 가운데 = 벽 start + (offset + width/2) × 벽 방향.
 - 사용자 창: `center_xz`, `yaw_rad`, `size_m`, `base_m`. 앞(실내) 방향 = (cos yaw, sin yaw), 면 = 가운데 + 앞 × 깊이/2. 가벽에 단 창도 같은 식.
-- 옆 여유: 창 양 끝에서 같은 줄로 이어진 벽 끝(모서리)까지. 그 사이에 있는 문·다른 창도 함께 기록한다.
+- 옆 여유: 창 양 끝에서 같은 줄로 이어진 벽 끝(모서리, 옆 벽 두께만큼 뺌)까지. 그 사이에 문·다른 개구부가 있으면 그 가장자리에서 멈춘다(천이 문 앞에 모이지 않게).
 
 ### 레일·패널 계산
 - 레일 높이: 천장형은 레일 윗면 = 그 자리 천장(조명 기능의 `_ceiling_data`를 그대로 씀: 입력값 → 실측 → 스캔, 확인 여부 보존). 벽 상단형은 위 표의 값.
@@ -120,7 +121,7 @@ CurtainSet
 - 검사 대상: 가구·가전·맞춤장·상부장 상자, 스캔 가구, 보, 문 열림 공간(조명 기능의 `_light_env`가 모으는 것과 같은 목록), 옆 벽.
 - 열렸을 때만 걸리는 경우를 따로 표시한다("열면 오른쪽 상부장에 걸려요").
 - 창짝 여는 방향·손잡이·레일 고정 바탕(천장 보강)은 데이터가 없으므로 늘 `check`(확인 필요)로 둔다.
-- 결과는 둘로 나눈다. `geometry_state`(웹에 놓을 수 있는지: ok / limited / blocked / need_ceiling / relink)와 `installation_state`(실제 시공 가능 여부: 현장 확인 전에는 늘 unverified).
+- 결과는 둘로 나눈다. `geometry_state`(웹에 놓을 수 있는지: ok / limited(완전 개방 어려움) / conflict(그리되 간섭 표시) / blocked(못 놓음) / need_ceiling / relink)와 `installation_state`(실제 시공 가능 여부: 현장 확인 전에는 늘 unverified).
 
 ### 저장 (`scene_state.curtains[]`)
 ```
@@ -132,7 +133,7 @@ CurtainSet
 ```
 - 집을 저장할 때마다 다시 계산한다(`_save_project` → `_sync_curtains`, 조명과 같은 자리). 창을 옮기거나 크기를 바꾸면 레일·칸 수·간섭이 다시 나온다.
 - 창이 지워지거나 숨겨지면(`set_opening_hidden`) `geometry_state = relink`. 기록은 남기되 3D에 그리지 않고, 패널에 "창 다시 연결"과 창 목록을 보여 준다.
-- API: `GET /api/curtains/models`, `POST /api/projects/{pid}/curtains`, `PATCH /api/projects/{pid}/curtains/{cid}`, `DELETE ...`. 쓰기는 기존 문지기(gate) 그대로.
+- API: `GET /api/curtains/models`, `GET /api/projects/{pid}/curtains/windows`(고를 수 있는 창 목록), `POST /api/projects/{pid}/curtains`, `PATCH /api/projects/{pid}/curtains/{cid}`, `DELETE ...`. 쓰기는 기존 문지기(gate) 그대로.
 
 ## 7. 웹
 
