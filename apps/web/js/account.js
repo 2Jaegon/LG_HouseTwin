@@ -431,6 +431,7 @@ const UNDO_MS = 5000; // 지운 저장본을 되돌릴 수 있는 시간
  */
 export function mountSaveBar(el, pid, shareToken) {
   let can = false, lastAuto = null, busy = false, lastAt = null, why = "", failed = false, dirty = false;
+  let changes = 0; // 화면에서 바꾼 횟수. 저장하는 동안 또 바꿨으면 저장이 끝나도 '저장 안 된 변경'으로 남긴다
   let shown = "";
   let opened = null; // 지금 열어 둔 저장본 {save_id, label}. 저장을 누르면 여기에 덮어쓴다
   // 같은 PC를 여럿이 쓰니 사람마다 따로 기억한다
@@ -486,8 +487,9 @@ export function mountSaveBar(el, pid, shareToken) {
         if (v === lastAuto) { dirty = false; draw(); return; }
       }
       busy = !keepalive; draw();
+      const seen = changes;
       const s = await api(`/api/projects/${pid}/saves`, { method: "POST", body: JSON.stringify({ kind: "auto" }), keepalive });
-      lastAuto = s.project_version; lastAt = s.saved_at; failed = false; dirty = false;
+      lastAuto = s.project_version; lastAt = s.saved_at; failed = false; dirty = changes !== seen;
     } catch { failed = true; /* 다음 차례에 다시 */ }
     finally { busy = false; draw(); }
   };
@@ -500,15 +502,18 @@ export function mountSaveBar(el, pid, shareToken) {
     return true;
   };
   // saveId가 있으면 그 저장본에 덮어쓰고, 없으면 새로 만든다. 만든·덮어쓴 저장본이 '열어 둔 저장본'이 된다
+  // 저장본에는 지금 상태가 그대로 들어가니, 저장하는 동안 더 바꾸지 않았으면 '저장 안 된 변경'을 지운다
   const write = async (body) => {
     busy = true; draw();
+    let s;
     try {
-      const s = await post(`/api/projects/${pid}/saves`, { kind: "manual", ...body });
-      lastAt = s.saved_at;
+      const seen = changes;
+      s = await post(`/api/projects/${pid}/saves`, { kind: "manual", ...body });
+      lastAt = s.saved_at; failed = false; dirty = changes !== seen;
       setOpened(s);
-      await autoSave();
-      return s;
     } finally { busy = false; draw(); }
+    await autoSave(); // 자동 저장 칸도 맞춰 둔다 (busy인 채로 부르면 그냥 돌아와서, 다음 자동 저장까지 표시가 남았다)
+    return s;
   };
   const save = guard(async () => {
     if (saving || !(await ready())) return;
@@ -626,7 +631,7 @@ export function mountSaveBar(el, pid, shareToken) {
     e.shiftKey ? saveAs() : save();
   };
   const onHide = () => { if (document.visibilityState === "hidden") autoSave(true); };
-  const onChange = () => { if (can && !busy) { dirty = true; draw(); } }; // 화면에서 무언가 바꾸면 다음 자동 저장 전까지 '저장 안 된 변경'
+  const onChange = () => { changes++; if (can && !busy) { dirty = true; draw(); } }; // 화면에서 무언가 바꾸면 다음 자동 저장 전까지 '저장 안 된 변경'
   document.addEventListener("keydown", onKey);
   document.addEventListener("visibilitychange", onHide);
   document.addEventListener("lgb:changed", onChange);
