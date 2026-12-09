@@ -41,12 +41,16 @@ node --test tests/web/comparison-brief.test.mjs tests/web/inline-design.test.mjs
 node --test --experimental-test-coverage --test-coverage-include=apps/web/js/comparisonbrief.js tests/web/comparison-brief.test.mjs tests/web/inline-design.test.mjs tests/web/kitchen-v2.test.mjs tests/web/appliance-entry.test.mjs
 ```
 
-결과: 42 PASS. 새 모듈의 줄 커버리지 **100%**, 분기 **94.81%**, 함수 **95.45%**.
+최종 결과: **45 PASS**. 새 모듈의 줄 커버리지 **100%**, 분기 **95.62%**, 함수 **95.56%**. 저장 중 이동과 늦은 응답 정리 회귀까지 포함한다.
 
 `GRAPHIFY_BACKEND=none`으로 `graphify update .`를 실행해 코드를 갱신했다. API 키나 LLM은 사용하지 않았다.
 
 ## 검증 범위
 
-이 작업 디렉토리는 모델 자산 없는 sparse checkout이다. 전체 모델 테스트와 실제 브라우저 통합 검증은 통합 작업 디렉토리에서 수행한다. 여기의 DOM fixture 테스트는 실제 모달의 이벤트 등록·확정·실패·취소 콜백을 실행하며, SVG 좌표와 끌기는 기존 `kitchenarea` 테스트를 함께 실행했다. 실제 프로젝트 저장 데이터나 공개 공유 페이지에는 쓰지 않았다.
+초기 UI 작업은 모델 자산 없는 sparse checkout에서 수행했고, 통합 작업 디렉토리에서 전체 모델 계약과 실제 Chrome을 추가 검증했다. DOM fixture 테스트는 실제 모달의 이벤트 등록·확정·실패·취소 콜백을 실행하며, SVG 좌표와 끌기는 기존 `kitchenarea` 테스트를 함께 실행했다. 실제 프로젝트 저장 데이터나 공개 공유 페이지에는 쓰지 않았다.
+
+격리8014/p_001의 실제 Chrome에서 초기 제목·버튼만 표시, 4명 이상 추천 상단, 6명→다용도실→4×3m 영역 확정→동일 목록 복귀, 모델·수량 보존, 취소·스크롤·새로고침 복원을 통과했다. 프로필 저장 응답을 지연시킨 상태에서 다른 화면으로 이동해 입력창 제거와 늦은 응답 차단까지 확인했다. 브라우저 예외0·사용자 서버/공개 프로젝트 쓰기0.
+
+최신 jaegon `c3408329` 통합 후 웹 전수 **953 PASS**. 서버는 자원 부족 때문에 완료된 `--all` 파일 묶음과 최신 변경 영향 검사82개를 대조했다. 최종 수집5,240개 중 **5,236 PASS / 1 SKIP / 3 XFAIL**, 누락0·미해결 실패0. 반복 실행을 중복 집계하지 않았다. 자세한 자산 계약·초기 I/O 실패·보존 절차는 [통합 인수인계](../handoff/2026-12-09-r7-comparison.md)에 기록했다.
 
 설치 판정은 서버 결과를 그대로 표시한다. 가구원 수와 면적에 따른 참고 추천을 설치 적합 판정으로 바꾸지 않는다.
