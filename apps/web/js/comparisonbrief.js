@@ -53,7 +53,8 @@ export function openComparisonBrief({profile,zones,room,save,onDone=()=>{},onClo
   const draft=createComparisonDraft({profile,zones,room}),st=draft.state,previous=doc.activeElement;
   const box=doc.createElement('section');box.className='onb comparison-brief';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','가구원과 리모델링 영역');doc.body.append(box);
   let closed=false;
-  const close=()=>{if(st.busy||closed)return;closed=true;box.remove();markKitchenArea(null);onClose();previous?.focus?.({preventScroll:true});};
+  const dispose=()=>{if(closed)return;closed=true;box.remove();markKitchenArea(null);};
+  const close=()=>{if(st.busy||closed)return;dispose();onClose();previous?.focus?.({preventScroll:true});};
   const preview=()=>markKitchenArea(st.step===2&&st.editor?editPolygon(st.editor):null);
   async function submit(){
     if(st.busy)return;
@@ -76,5 +77,5 @@ export function openComparisonBrief({profile,zones,room,save,onDone=()=>{},onClo
   }
   box.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close();}if(event.key==='Tab'){const nodes=[...box.querySelectorAll('button:not([disabled]),input:not([disabled])')];const first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&doc.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&doc.activeElement===last){event.preventDefault();first?.focus();}}});
   render();box.querySelector('[data-comparison-people]')?.focus({preventScroll:true});
-  return {close,state:st};
+  return {close,dispose,state:st};
 }
