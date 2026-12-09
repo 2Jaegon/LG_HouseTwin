@@ -1,7 +1,7 @@
 {
   "sku": "M876GBB582.AKOR",
-  "asset_sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
-  "contract_sha256": "b37eff2d00de6256d66682f5184d99a6e50fd61cd023ab005bbc3be64a4a5e46",
+  "asset_sha256": "581e4b1db6cd02cc166787ec8801e4e39ff5f72c365c64a6cc53758511a11bf1",
+  "contract_sha256": "5ac1bdde05b9c61beb1712bfd326a52829693a768cad41edf4e5218c25c8ea2f",
   "category": "refrigerators",
   "type": "freestanding",
   "default_profile": "manual_general",

@@ -126,5 +126,6 @@
     "minimum_extraction_mm": null,
     "source": null
   },
-  "physical_installation": "needs_verification"
+  "physical_installation": "needs_verification",
+  "junction_revision": "photo-junctions-20261209-v5"
 }

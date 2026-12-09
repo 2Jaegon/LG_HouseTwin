@@ -1,6 +1,6 @@
 {
   "sku": "P606GBB092.CKOR",
-  "revision": "inspection-v1",
+  "revision": "photo-junctions-20261209-v5",
   "product_type": "fit_max",
   "full_sku_identity_verified": true,
   "source_product": "references/inspection-v1/official-product.json",
@@ -8,17 +8,17 @@
   "controller_factory": "createP606Controller",
   "controller_sha256": "9a4c4fbdf0ecf0e4027ed203b7fcaa00fa5cdb28ca533112eb62330ddced4160",
   "motion_path": "metadata/parts-motion.json",
-  "motion_sha256": "2af1d35392aa2cca762afa2495dc0ac6d9caf0a9d4e8cdf4882efc3d117aa84c",
-  "asset": "web/P606GBB092-inspection-v4r2.glb",
-  "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
+  "motion_sha256": "90a90d9b6f90990bb3423308be800a4d30547aad353eafee5e3b82ff579b069a",
+  "asset": "web/P606GBB092-inspection-v5.glb",
+  "asset_sha256": "697da74f96cbe4f0124bc9e8b5162678f4c08918fd37732e92ae6a034c9e3bfc",
   "shapes_path": "metadata/inspection-shapes.json",
-  "shapes_sha256": "d0c20ff9890550240f5a50172621715de0465220aebed5a6985e05bfbde3cd8c",
+  "shapes_sha256": "771912ff995ad80e8e81651422eea22e63fb618855dfa4fe3bd15022a1c0348c",
   "policy_path": "metadata/installation-policy.json",
-  "policy_sha256": "cc2cd234b9ad5803692773d17d6bce72e24a8c08c2bb90114cdb1a2c959f2e24",
+  "policy_sha256": "c59c3786a4d3086159f8b538d46b4c6ea457ab4609c3fc286f58c2980a153654",
   "controller_code_sha256_LF": "9a4c4fbdf0ecf0e4027ed203b7fcaa00fa5cdb28ca533112eb62330ddced4160",
-  "motion_semantic_sha256": "cc8cfbb1ce886eaa74ca9158f7ce6ab00005d0bc406be847f9742dde5f7d3878",
-  "shapes_semantic_sha256": "971b7aac7cede2ebead92391897e38c1b6528198ea8c462de9a65ea0ea2bc98f",
-  "policy_semantic_sha256": "1fbede0e70d6aa0765aa09f8ff1453a2611b557326a5f9d756c796070a25c5a1",
+  "motion_semantic_sha256": "8ace867f91382e00eb006b5f3daf48005b8caf68f05c39e9b51998c186549c18",
+  "shapes_semantic_sha256": "9701d4729c78f762dd67224510ae6ca00545ebf9a8bd2c60e35fcff2ac4d52ca",
+  "policy_semantic_sha256": "3603ca6ed7c4f2cb05fe5c718cf46c44244679e0caf7ddcd049533e69a212a0a",
   "nominal_whd_mm": [
     914,
     1863,
@@ -150,12 +150,14 @@
       ],
       "superseded_attempt": "P606-render-attempt-v4r1.json",
       "reason": "Actual r160 layer-isolation showed coincident Body cavity and side liner faces; display separation1mm, no door/drawer geometry or motion change."
-    }
+    },
+    "all_objects_and_materials_preserved": true,
+    "junction_revision": "photo-junctions-20261209-v5"
   },
   "editable_sources": {
     "CAD": "source/v3/P606GBB092-v3.f3d",
     "STEP": "source/v3/P606GBB092-v3.step",
-    "BLEND": "source/v4r2/P606GBB092-v4r2.blend"
+    "BLEND": "source/v5/P606GBB092-v5.blend"
   },
   "invalidates_on": [
     "asset/motion/shapes/policy/controller hash",
@@ -169,13 +171,13 @@
   "editable_source_sha256": {
     "source/v3/P606GBB092-v3.f3d": "bccbbfa371a6e1ea0b2d171cfcd6e5b5f876745ab60c855d8313275f3b898ab4",
     "source/v3/P606GBB092-v3.step": "7d5166ca5bf787b05293f86b25eda469828e82cf86de96004c04c63eac43638b",
-    "source/v4r2/P606GBB092-v4r2.blend": "bbbfc1b2c93cb952e1cea1bfe4fd798d4a00dd13406303346bc91c38596d95a3"
+    "source/v5/P606GBB092-v5.blend": "2ddc5c555b6fefb4e6b8e9a64fcb97e89a02cd3c4b1442edbe5477cd48aa7d9e"
   },
   "inspection_values": "metadata/inspection-values.json",
-  "inspection_values_sha256": "ee9ec71091621fa9664008ba0a718c24754ae1ae0013c6572c8f3d611fe9a5f4",
+  "inspection_values_sha256": "da9b69025ded0792d52115621df67f2cc8d759a5e595cae8bf6bfe99ef0a40a7",
   "space_input_schema": "docs/modeling/space-input.schema.json",
   "inspection_engine": "tools/modeling/viewer/inspection-engine.mjs",
   "inspection_engine_sha256_LF": "e1896cbfc5a19d780159f0a97607d2a1fac03c7d4bdaaa80a18f45e5170e5f1f",
-  "delivery_state": "motion_v4_source_clip_and_runtime_checked_physical_unverified",
+  "delivery_state": "v5_source_clips_and_runtime_checked_physical_unverified",
   "physical_kinematics": "needs_verification"
 }

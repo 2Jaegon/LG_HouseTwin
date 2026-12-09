@@ -383,5 +383,7 @@
     "scan",
     "field_confirmed",
     "unknown"
-  ]
+  ],
+  "junction_revision": "photo-junctions-20261209-v5",
+  "junction_geometry_category": "visualization_estimate; no new factory value or measurement"
 }

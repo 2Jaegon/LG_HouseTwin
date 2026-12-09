@@ -1,0 +1,45 @@
+{
+  "actual_tool": "Blender 5.3.0",
+  "models": [
+    {
+      "sku": "G646GBB341.AKOR",
+      "source": "models/lg/refrigerators/G646GBB341.AKOR/source/v5/G646GBB341-v5.blend",
+      "source_sha256": "4612cc3a0c6cb5346a1ba8f0f176574b66abd2fe724d25392fabf3ed9c245fcc",
+      "asset_sha256": "468f5f50318b1eb336730ae977474566cd65cd44ccda5c1d3f2783b64e73a158",
+      "actually_reopened_source_and_GLB": true,
+      "vertex_edit_and_revert_without_saving": true,
+      "matched_source_meshes": 368,
+      "maximum_closed_world_bounds_delta_mm": 5.9604644775390625e-05,
+      "source_actions": 15,
+      "passed": true,
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "source": "models/lg/refrigerators/M876GBB582.AKOR/source/v5/M876GBB582-v5.blend",
+      "source_sha256": "6b1be9103c068d69ee8d5065b921cd292ebbe700d93f172ccd092bc836337ac4",
+      "asset_sha256": "581e4b1db6cd02cc166787ec8801e4e39ff5f72c365c64a6cc53758511a11bf1",
+      "actually_reopened_source_and_GLB": true,
+      "vertex_edit_and_revert_without_saving": true,
+      "matched_source_meshes": 447,
+      "maximum_closed_world_bounds_delta_mm": 0.00011920928955078125,
+      "source_actions": 16,
+      "passed": true,
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "source": "models/lg/refrigerators/P606GBB092.CKOR/source/v5/P606GBB092-v5.blend",
+      "source_sha256": "2ddc5c555b6fefb4e6b8e9a64fcb97e89a02cd3c4b1442edbe5477cd48aa7d9e",
+      "asset_sha256": "697da74f96cbe4f0124bc9e8b5162678f4c08918fd37732e92ae6a034c9e3bfc",
+      "actually_reopened_source_and_GLB": true,
+      "vertex_edit_and_revert_without_saving": true,
+      "matched_source_meshes": 271,
+      "maximum_closed_world_bounds_delta_mm": 5.9604644775390625e-05,
+      "source_actions": 11,
+      "passed": true,
+      "physical_installation": "needs_verification"
+    }
+  ],
+  "passed": true
+}

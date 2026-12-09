@@ -1,7 +1,7 @@
 {
   "sku": "P606GBB092.CKOR",
   "revision": "drawer-contact-20261208-v1",
-  "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
+  "asset_sha256": "697da74f96cbe4f0124bc9e8b5162678f4c08918fd37732e92ae6a034c9e3bfc",
   "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
   "guard_module": "tools/modeling/installation/self-collision.mjs",
   "unguarded_clip_playback_is_not_the_supported_drawer_interaction": true,
@@ -25,5 +25,7 @@
   "geometry_and_original_native_controllers_preserved": false,
   "model_physical_kinematics": "unverified; the runtime stop does not correct an undocumented real mechanism",
   "previous_versions_preserved": true,
-  "active_graphics_change": "four side liners separated1mm inward for rendering; nominal envelope and motion unchanged"
+  "active_graphics_change": "four side liners separated1mm inward for rendering; nominal envelope and motion unchanged",
+  "junction_revision": "photo-junctions-20261209-v5",
+  "previous_source_and_controller_versions_preserved": true
 }

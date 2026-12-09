@@ -290,8 +290,8 @@
     },
     {
       "sku": "G646GBB341.AKOR",
-      "asset_sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043",
-      "contract_sha256": "0d892c47259bb59f25e3c739b8cbc6872a7f77fc49f97e2db788b3641e01c915",
+      "asset_sha256": "468f5f50318b1eb336730ae977474566cd65cd44ccda5c1d3f2783b64e73a158",
+      "contract_sha256": "aa90e78497f72d0a74a1b53f0d2cd589ef84d478f21dbe21416ec2b38928df13",
       "category": "refrigerators",
       "type": "kitchen_fit",
       "default_profile": "guide_single",
@@ -455,8 +455,8 @@
     },
     {
       "sku": "M876GBB582.AKOR",
-      "asset_sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
-      "contract_sha256": "b37eff2d00de6256d66682f5184d99a6e50fd61cd023ab005bbc3be64a4a5e46",
+      "asset_sha256": "581e4b1db6cd02cc166787ec8801e4e39ff5f72c365c64a6cc53758511a11bf1",
+      "contract_sha256": "5ac1bdde05b9c61beb1712bfd326a52829693a768cad41edf4e5218c25c8ea2f",
       "category": "refrigerators",
       "type": "freestanding",
       "default_profile": "manual_general",
@@ -483,8 +483,8 @@
     },
     {
       "sku": "P606GBB092.CKOR",
-      "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
-      "contract_sha256": "8be27651ccb258769d01f69590d6ac6fa2bb0210b45e5bd6fd2019c1f65ebf36",
+      "asset_sha256": "697da74f96cbe4f0124bc9e8b5162678f4c08918fd37732e92ae6a034c9e3bfc",
+      "contract_sha256": "a537d291265e92c8344e93bf6de7a0555c0ad05aec4dfd2ec800062b1d8fb376",
       "category": "refrigerators",
       "type": "kitchen_fit",
       "default_profile": "manual_general",

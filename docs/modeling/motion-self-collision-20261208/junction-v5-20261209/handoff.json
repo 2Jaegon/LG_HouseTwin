@@ -1,0 +1,61 @@
+{
+  "revision": "photo-junctions-20261209-v5",
+  "date": "2026-12-09",
+  "status": "WIP_r160_browser_review_pending",
+  "model_count": 47,
+  "newly_revised_models": [
+    "G646GBB341.AKOR",
+    "M876GBB582.AKOR",
+    "P606GBB092.CKOR"
+  ],
+  "source_motion_modified_models": [
+    "D646GBB041.CKOR",
+    "D646MEE021.CKOR",
+    "D646SLL041.CKOR",
+    "G646GBB021.AKOR",
+    "G646GBB031.AKOR",
+    "G646GBB341.AKOR",
+    "G646MEE021.AKOR",
+    "H876GBB011.CKOR",
+    "H876GBB111.CKOR",
+    "M616GBB0M1.AKOR",
+    "M876GBB231.AKOR",
+    "M876GBB582.AKOR",
+    "P606GBB092.CKOR",
+    "S834MEE111.CKOR",
+    "S836MDS002.CKOR",
+    "S836MEE022.CKOR",
+    "T873MEE111.CKOR",
+    "T876MEE012.CKOR",
+    "T876MEE1H1.CKOR",
+    "T876MQQ1H1.CKOR"
+  ],
+  "source_and_GLB_saved_models": 3,
+  "actual_blender_reopen_passed_models": 3,
+  "actual_saved_GLB_body_surface_crossings": 0,
+  "actual_saved_GLB_drawer_door_crossings": 0,
+  "configured_full_extension_blocked_models": [],
+  "magic_parent_grid_samples": 888,
+  "magic_parent_grid_body_crossings": 0,
+  "source_clip_and_coupled_mullion_checks_passed": true,
+  "all_previous_binaries_preserved": true,
+  "official_angle_limits_and_existing_temporary_caps_preserved": true,
+  "drawer_dimensions_and_travel_preserved": true,
+  "physical_kinematics_verified_models": 0,
+  "verification_complete": false,
+  "verification_run_complete": false,
+  "actual_r160_current_asset_review_complete": false,
+  "r160_pending_skus": [
+    "G646GBB341.AKOR",
+    "M876GBB582.AKOR",
+    "P606GBB092.CKOR"
+  ],
+  "browser_block": "Windows computer/browser control stopped because it could not determine the current browser URL with sufficient confidence. IAB WebGL context initialization was unavailable. No further UI control attempted.",
+  "production_deployed": false,
+  "physical_installation": "needs_verification",
+  "next_required_evidence": [
+    "Finish actual r160 current-asset opening/closing/rotation review in a browser with WebGL and permitted browser control",
+    "Exact-SKU liner/mullion/header cross-section and gasket compression dimensions",
+    "Exact-SKU complete main/freezer/MagicSpace hinge paths and body-referenced maximum protrusion, plus full rail travel"
+  ]
+}

@@ -97,7 +97,8 @@
           "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/10_medium10.jpg",
           "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/11_g646gbb341.akor_2p.jpg"
         ],
-        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified",
+        "junction_revision": "photo-junctions-20261209-v5"
       },
       "closed_position_glb_m": [
         -0.4555000364780426,
@@ -202,7 +203,8 @@
           "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/10_medium10.jpg",
           "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/11_g646gbb341.akor_2p.jpg"
         ],
-        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified",
+        "junction_revision": "photo-junctions-20261209-v5"
       },
       "closed_position_glb_m": [
         0.4555000364780426,
@@ -306,7 +308,8 @@
           "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/10_medium10.jpg",
           "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/11_g646gbb341.akor_2p.jpg"
         ],
-        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified",
+        "junction_revision": "photo-junctions-20261209-v5"
       },
       "closed_position_glb_m": [
         -0.4555000364780426,
@@ -410,7 +413,8 @@
           "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/10_medium10.jpg",
           "models/lg/refrigerators/G646GBB341.AKOR/references/gallery/11_g646gbb341.akor_2p.jpg"
         ],
-        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified",
+        "junction_revision": "photo-junctions-20261209-v5"
       },
       "closed_position_glb_m": [
         0.4555000364780426,
@@ -5776,18 +5780,19 @@
     {
       "id": "door_upper_left_liner",
       "lo": [
-        -440,
-        -288,
-        878
+        -413.00006103515625,
+        -288.0000915527344,
+        886.0001831054688
       ],
       "hi": [
-        -18,
-        -278,
-        1830
+        -17.999977111816406,
+        -278.0000915527344,
+        1807.0001220703125
       ],
       "material": "liner",
       "parent": "door_upper_left",
-      "bevel_mm": 0.8
+      "bevel_mm": 0.8,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "door_upper_left_gasket_left",
@@ -6683,66 +6688,70 @@
     {
       "id": "door_upper_right_liner_left",
       "lo": [
-        18,
-        -288,
-        878
+        17.99997329711914,
+        -288.0000915527344,
+        886.0001831054688
       ],
       "hi": [
-        84,
-        -278,
-        1830
+        83.9999771118164,
+        -278.0000915527344,
+        1807.0001220703125
       ],
       "material": "liner",
       "parent": "door_upper_right",
-      "bevel_mm": 0.8
+      "bevel_mm": 0.8,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "door_upper_right_liner_right",
       "lo": [
-        376,
-        -288,
-        878
+        376.0000305175781,
+        -288.0000915527344,
+        886.0001831054688
       ],
       "hi": [
-        440,
-        -278,
-        1830
+        413.00006103515625,
+        -278.0000915527344,
+        1807.0001220703125
       ],
       "material": "liner",
       "parent": "door_upper_right",
-      "bevel_mm": 0.8
+      "bevel_mm": 0.8,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "door_upper_right_liner_bottom",
       "lo": [
-        84,
-        -288,
-        878
+        84.00000762939453,
+        -288.0000915527344,
+        886.0000610351562
       ],
       "hi": [
-        376,
-        -278,
-        989
+        376.0000305175781,
+        -278.0000915527344,
+        989.0000610351562
       ],
       "material": "liner",
       "parent": "door_upper_right",
-      "bevel_mm": 0.8
+      "bevel_mm": 0.8,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "door_upper_right_liner_top",
       "lo": [
-        84,
-        -288,
-        1732
+        84.00000762939453,
+        -288.0000915527344,
+        1732.000244140625
       ],
       "hi": [
-        376,
-        -278,
-        1830
+        376.0000305175781,
+        -278.0000915527344,
+        1807.0
       ],
       "material": "liner",
       "parent": "door_upper_right",
-      "bevel_mm": 0.8
+      "bevel_mm": 0.8,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "door_upper_right_gasket_left",
@@ -7638,18 +7647,19 @@
     {
       "id": "door_lower_left_liner",
       "lo": [
-        -440,
-        -288,
-        44
+        -413.0000305175781,
+        -288.00006103515625,
+        66.00004577636719
       ],
       "hi": [
-        -18,
-        -278,
-        795
+        -24.999977111816406,
+        -278.00006103515625,
+        795.0
       ],
       "material": "liner",
       "parent": "door_lower_left",
-      "bevel_mm": 0.8
+      "bevel_mm": 0.8,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "door_lower_left_gasket_left",
@@ -7718,66 +7728,70 @@
     {
       "id": "door_lower_left_rib_0",
       "lo": [
-        -425,
-        -278,
-        250
+        -399.2085266113281,
+        -278.0000915527344,
+        265.96539306640625
       ],
       "hi": [
-        -33,
-        -272,
-        258
+        -38.79143142700195,
+        -272.0,
+        273.7310485839844
       ],
       "material": "liner",
       "parent": "door_lower_left",
-      "bevel_mm": 3
+      "bevel_mm": 3,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "door_lower_left_rib_1",
       "lo": [
-        -425,
-        -278,
-        450
+        -399.2085266113281,
+        -278.0000915527344,
+        460.1065673828125
       ],
       "hi": [
-        -33,
-        -272,
-        458
+        -38.79143142700195,
+        -272.0,
+        467.8721923828125
       ],
       "material": "liner",
       "parent": "door_lower_left",
-      "bevel_mm": 3
+      "bevel_mm": 3,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "door_lower_left_rib_2",
       "lo": [
-        -425,
-        -278,
-        650
+        -399.2085266113281,
+        -278.0000915527344,
+        654.2477416992188
       ],
       "hi": [
-        -33,
-        -272,
-        658
+        -38.79143142700195,
+        -272.0,
+        662.013427734375
       ],
       "material": "liner",
       "parent": "door_lower_left",
-      "bevel_mm": 3
+      "bevel_mm": 3,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "door_lower_right_liner",
       "lo": [
-        18,
-        -288,
-        44
+        24.999990463256836,
+        -288.0000915527344,
+        66.00004577636719
       ],
       "hi": [
-        440,
-        -278,
-        795
+        413.0000305175781,
+        -278.0000915527344,
+        795.0
       ],
       "material": "liner",
       "parent": "door_lower_right",
-      "bevel_mm": 0.8
+      "bevel_mm": 0.8,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "door_lower_right_gasket_left",
@@ -7846,66 +7860,70 @@
     {
       "id": "door_lower_right_rib_0",
       "lo": [
-        33,
-        -278,
-        250
+        38.791446685791016,
+        -278.0000915527344,
+        265.9654235839844
       ],
       "hi": [
-        425,
-        -272,
-        258
+        399.2085266113281,
+        -272.00006103515625,
+        273.7310791015625
       ],
       "material": "liner",
       "parent": "door_lower_right",
-      "bevel_mm": 3
+      "bevel_mm": 3,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "door_lower_right_rib_1",
       "lo": [
-        33,
-        -278,
-        450
+        38.791446685791016,
+        -278.0000915527344,
+        460.1065673828125
       ],
       "hi": [
-        425,
-        -272,
-        458
+        399.2085266113281,
+        -272.00006103515625,
+        467.8721923828125
       ],
       "material": "liner",
       "parent": "door_lower_right",
-      "bevel_mm": 3
+      "bevel_mm": 3,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "door_lower_right_rib_2",
       "lo": [
-        33,
-        -278,
-        650
+        38.791446685791016,
+        -278.0000915527344,
+        654.247802734375
       ],
       "hi": [
-        425,
-        -272,
-        658
+        399.2085266113281,
+        -272.00006103515625,
+        662.0134887695312
       ],
       "material": "liner",
       "parent": "door_lower_right",
-      "bevel_mm": 3
+      "bevel_mm": 3,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "cold_air_mullion",
       "lo": [
-        -9,
-        -291,
-        887
+        -8.999882698059082,
+        -290.99993896484375,
+        887.0001831054688
       ],
       "hi": [
-        7,
-        -265,
-        1818
+        7.000121116638184,
+        -264.9999694824219,
+        1807.0001220703125
       ],
       "material": "gasket",
       "parent": "mullion_fold",
-      "bevel_mm": 2
+      "bevel_mm": 2,
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "mullion_face",
@@ -11130,10 +11148,40 @@
     "numeric_factory_linkage_verified": false
   },
   "motion_usage": {
-    "revision": "remaining14-photo-20261208-v4",
-    "purpose": "photo-guided display reconstruction; not factory kinematics",
+    "revision": "photo-junctions-20261209-v5",
+    "purpose": "photo-guided junction visualization; not factory hinge or installation evidence",
     "installation_eligible": false,
-    "source_geometry_unchanged": true,
+    "source_geometry_unchanged": false,
     "active_path": "hinge.reference_pose; prior formula retained only for preserved original controller"
+  },
+  "graphics_revision": {
+    "revision": "photo-junctions-20261209-v5",
+    "previous": null,
+    "modified_meshes": [
+      "door_upper_left_liner",
+      "door_upper_right_liner_bottom",
+      "door_upper_right_liner_left",
+      "door_upper_right_liner_right",
+      "door_upper_right_liner_top",
+      "door_lower_left_liner",
+      "door_lower_left_rib_0",
+      "door_lower_left_rib_1",
+      "door_lower_left_rib_2",
+      "door_lower_right_liner",
+      "door_lower_right_rib_0",
+      "door_lower_right_rib_1",
+      "door_lower_right_rib_2",
+      "cold_air_mullion"
+    ],
+    "factory_internal_dimensions_verified": false
+  },
+  "junction_revision": {
+    "revision": "photo-junctions-20261209-v5",
+    "plan": "docs/modeling/motion-self-collision-20261208/junction-v5-20261209/revision-plan.json",
+    "source_proof": "docs/modeling/motion-self-collision-20261208/junction-v5-20261209/G646GBB341.AKOR-blend.json",
+    "reparent": {
+      "cold_air_mullion": "mullion_fold"
+    },
+    "physical_installation": "needs_verification"
   }
 }

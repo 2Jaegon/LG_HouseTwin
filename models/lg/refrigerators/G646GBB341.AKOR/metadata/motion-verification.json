@@ -1,6 +1,6 @@
 {
   "revision": "motion-evidence-20261208-v2",
-  "asset_sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043",
+  "asset_sha256": "468f5f50318b1eb336730ae977474566cd65cd44ccda5c1d3f2783b64e73a158",
   "configured_full_extension": "configured_request_reached",
   "missing_controls": [],
   "limited_drawers": [],
@@ -13,7 +13,7 @@
   "original_angle_limits_preserved": true,
   "official_angle_limits_preserved": true,
   "drawer_dimensions_and_travel_preserved": true,
-  "source_motion_revision": "remaining14-photo-20261208-v4",
+  "source_motion_revision": "photo-junctions-20261209-v5",
   "continuous_linear_contact_guard": "tools/modeling/installation/self-collision.mjs",
   "native_full_pose_surface_crossings": 0,
   "door_change_retracts_drawers": true

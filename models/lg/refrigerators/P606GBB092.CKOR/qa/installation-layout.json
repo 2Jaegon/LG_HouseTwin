@@ -1,7 +1,7 @@
 {
   "sku": "P606GBB092.CKOR",
-  "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
-  "contract_sha256": "8be27651ccb258769d01f69590d6ac6fa2bb0210b45e5bd6fd2019c1f65ebf36",
+  "asset_sha256": "697da74f96cbe4f0124bc9e8b5162678f4c08918fd37732e92ae6a034c9e3bfc",
+  "contract_sha256": "a537d291265e92c8344e93bf6de7a0555c0ad05aec4dfd2ec800062b1d8fb376",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     914.0000194311142,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 8
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

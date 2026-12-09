@@ -156,3 +156,4 @@ models/lg/refrigerators/**/metadata/inspection-shapes.json -text
 models/lg/refrigerators/**/metadata/inspection-values.json -text
 models/lg/refrigerators/**/metadata/installation-policy.json -text
 models/lg/refrigerators/**/integration/motion-v4-controller.mjs text eol=lf
+models/lg/refrigerators/**/metadata/motion-v5.json -text

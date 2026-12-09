@@ -15,10 +15,10 @@
   "asset_geometry_preserved": false,
   "original_native_controllers_preserved": true,
   "GLB_clips_unmodified": false,
-  "actual_r160_models_passed": 47,
+  "actual_r160_models_passed": null,
   "actual_r160_review": "docs/modeling/installation-20261204/r160-live-review.json",
   "scope": "20 cumulative photo-guided door source/GLB revisions. Fixed-door continuous linear drawer contact check; one-degree external-body samples for new14. Not continuous rotational certification or real hinge/rail/installation approval.",
-  "status": "all_configured_preview_travel_reached_physical_unverified",
+  "status": "WIP_r160_browser_review_pending",
   "physical_installation": "needs_verification",
   "appearance_accuracy_rescored": false,
   "production_deployed": false,
@@ -28,19 +28,8 @@
   "verification_report": "docs/modeling/motion-self-collision-20261208/geometry-v4/verification.json",
   "newly_revised_models": [
     "G646GBB341.AKOR",
-    "H876GBB011.CKOR",
-    "H876GBB111.CKOR",
-    "M616GBB0M1.AKOR",
-    "M876GBB231.AKOR",
     "M876GBB582.AKOR",
-    "P606GBB092.CKOR",
-    "S834MEE111.CKOR",
-    "S836MDS002.CKOR",
-    "S836MEE022.CKOR",
-    "T873MEE111.CKOR",
-    "T876MEE012.CKOR",
-    "T876MEE1H1.CKOR",
-    "T876MQQ1H1.CKOR"
+    "P606GBB092.CKOR"
   ],
   "source_motion_modified_models": [
     "D646GBB041.CKOR",
@@ -66,21 +55,23 @@
   ],
   "previous_original_CAD_BLEND_GLBs_preserved": true,
   "canonical_GLBS_replaced_by_versioned_v4_assets": 20,
-  "actual_r160_runtime_checked_models": 47,
+  "actual_r160_runtime_checked_models": null,
   "runtime_module_sha256": {
     "viewer.mjs": "8fcb3dee1f7223d5fb4a8def4eadb0a48d851c8fa7480761cf19a2e6358ed701",
     "rig-adapter.mjs": "37d2da41b7dd7e27d232df6bfb82537d2587311b05b819a435be55fe720bbc58",
     "self-collision.mjs": "43fdbf426a5a7bfcc90ba518bb3f7f038345286ae3b8cdceb7a270cab13c13b8",
     "motion-verification.mjs": "90878508a79e2030fd398360be0b7ff4c8abf78fc6ee24edfb648183212efcfb",
-    "reconstruct_g646_pose.mjs": "acc7aacc5828ce8ab1844a5646ccb535c3e96f07ca4d221980a246680f798120",
-    "reference-pose.mjs": "f3fedc8f6f8130930d1c20298118ee2a5004a1bcc56d648b07aef9b471ee3486"
+    "reference-pose.mjs": "bca45a63b50b6bbdd2bda062e246be1b48b8293c0e3378f99ea13bb8a6c6eff3"
   },
   "closed_mesh_geometry_preserved": false,
   "closed_nominal_envelope_preserved": true,
   "P606_graphics_only_liner_offset": true,
-  "additional_body_contact_models": [
+  "additional_body_contact_models": [],
+  "body_contact_scope": "Three revised models: rigid rendered surfaces sampled at1 degree plus0.25 degree in initial15 degrees; flexible seal contact excluded; not continuous physical certification",
+  "r160_pending_skus": [
     "G646GBB341.AKOR",
     "M876GBB582.AKOR",
     "P606GBB092.CKOR"
-  ]
+  ],
+  "current_revision": "docs/modeling/motion-self-collision-20261208/junction-v5-20261209/handoff.json"
 }

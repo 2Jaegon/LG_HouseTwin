@@ -677,8 +677,8 @@
       "model": "G646GBB341",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/G646GBB341.AKOR",
-      "asset": "web/G646GBB341-inspection-v4.glb",
-      "asset_sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043",
+      "asset": "web/G646GBB341-inspection-v5.glb",
+      "asset_sha256": "468f5f50318b1eb336730ae977474566cd65cd44ccda5c1d3f2783b64e73a158",
       "nominal_whd_mm": [
         914,
         1860,
@@ -731,10 +731,26 @@
         {
           "path": "web/G646GBB341-inspection-v4.glb",
           "sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043"
+        },
+        {
+          "path": "source/v5/G646GBB341-v5.blend",
+          "sha256": "4612cc3a0c6cb5346a1ba8f0f176574b66abd2fe724d25392fabf3ed9c245fcc"
+        },
+        {
+          "path": "web/G646GBB341-closed-v5.glb",
+          "sha256": "bf39e1e494762196bc958c7e107c3df5ae324682beb671b762566b61983bc5f6"
+        },
+        {
+          "path": "web/G646GBB341-open-v5.glb",
+          "sha256": "a50fd31329bb045b7cf638054f201abb4f9869b399b0d39d7754322d890b5cd1"
+        },
+        {
+          "path": "web/G646GBB341-inspection-v5.glb",
+          "sha256": "468f5f50318b1eb336730ae977474566cd65cd44ccda5c1d3f2783b64e73a158"
         }
       ],
       "contract": "models/lg/refrigerators/G646GBB341.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "0d892c47259bb59f25e3c739b8cbc6872a7f77fc49f97e2db788b3641e01c915",
+      "contract_sha256": "aa90e78497f72d0a74a1b53f0d2cd589ef84d478f21dbe21416ec2b38928df13",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -744,7 +760,7 @@
         "fully_integrated_panel_evidence": null
       },
       "default_profile": "guide_single",
-      "motion_revision": "remaining14-photo-20261208-v4"
+      "motion_revision": "photo-junctions-20261209-v5"
     },
     {
       "sku": "G646MEE021.AKOR",
@@ -1149,8 +1165,8 @@
       "model": "M876GBB582",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/M876GBB582.AKOR",
-      "asset": "web/M876GBB582-inspection-v4.glb",
-      "asset_sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
+      "asset": "web/M876GBB582-inspection-v5.glb",
+      "asset_sha256": "581e4b1db6cd02cc166787ec8801e4e39ff5f72c365c64a6cc53758511a11bf1",
       "nominal_whd_mm": [
         914,
         1860,
@@ -1203,10 +1219,26 @@
         {
           "path": "web/M876GBB582-inspection-v4.glb",
           "sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4"
+        },
+        {
+          "path": "source/v5/M876GBB582-v5.blend",
+          "sha256": "6b1be9103c068d69ee8d5065b921cd292ebbe700d93f172ccd092bc836337ac4"
+        },
+        {
+          "path": "web/M876GBB582-closed-v5.glb",
+          "sha256": "3df251be1fef42862e8957f871fbfae652c8d0a73e6d250007bef5f8998b8ee6"
+        },
+        {
+          "path": "web/M876GBB582-open-v5.glb",
+          "sha256": "ef58085e498d7ad3e9be48f35bd7b17e18d5b786a464cbfdfd153aa83ed6946e"
+        },
+        {
+          "path": "web/M876GBB582-inspection-v5.glb",
+          "sha256": "581e4b1db6cd02cc166787ec8801e4e39ff5f72c365c64a6cc53758511a11bf1"
         }
       ],
       "contract": "models/lg/refrigerators/M876GBB582.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "b37eff2d00de6256d66682f5184d99a6e50fd61cd023ab005bbc3be64a4a5e46",
+      "contract_sha256": "5ac1bdde05b9c61beb1712bfd326a52829693a768cad41edf4e5218c25c8ea2f",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1216,15 +1248,15 @@
         "fully_integrated_panel_evidence": null
       },
       "default_profile": "manual_general",
-      "motion_revision": "remaining14-photo-20261208-v4"
+      "motion_revision": "photo-junctions-20261209-v5"
     },
     {
       "sku": "P606GBB092.CKOR",
       "model": "P606GBB092",
       "category": "refrigerators",
       "model_path": "models/lg/refrigerators/P606GBB092.CKOR",
-      "asset": "web/P606GBB092-inspection-v4r2.glb",
-      "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
+      "asset": "web/P606GBB092-inspection-v5.glb",
+      "asset_sha256": "697da74f96cbe4f0124bc9e8b5162678f4c08918fd37732e92ae6a034c9e3bfc",
       "nominal_whd_mm": [
         914,
         1863,
@@ -1313,10 +1345,26 @@
         {
           "path": "web/P606GBB092-inspection-v4r2.glb",
           "sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a"
+        },
+        {
+          "path": "source/v5/P606GBB092-v5.blend",
+          "sha256": "2ddc5c555b6fefb4e6b8e9a64fcb97e89a02cd3c4b1442edbe5477cd48aa7d9e"
+        },
+        {
+          "path": "web/P606GBB092-closed-v5.glb",
+          "sha256": "16ccdb4e33cdb646de2f875ff4d40184da69036db384999db0ae8cb650114594"
+        },
+        {
+          "path": "web/P606GBB092-open-v5.glb",
+          "sha256": "e9fafb8ebe57921314473b8c7795c3b94f106a027794ecbf67d41dd64700d7d5"
+        },
+        {
+          "path": "web/P606GBB092-inspection-v5.glb",
+          "sha256": "697da74f96cbe4f0124bc9e8b5162678f4c08918fd37732e92ae6a034c9e3bfc"
         }
       ],
       "contract": "models/lg/refrigerators/P606GBB092.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "8be27651ccb258769d01f69590d6ac6fa2bb0210b45e5bd6fd2019c1f65ebf36",
+      "contract_sha256": "a537d291265e92c8344e93bf6de7a0555c0ad05aec4dfd2ec800062b1d8fb376",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -1326,7 +1374,7 @@
         "fully_integrated_panel_evidence": null
       },
       "default_profile": "manual_general",
-      "motion_revision": "remaining14-photo-20261208-v4"
+      "motion_revision": "photo-junctions-20261209-v5"
     },
     {
       "sku": "Q405MEE131.AKOR",
@@ -3072,5 +3120,5 @@
   "fully_integrated_inventory_count": 0,
   "fully_integrated_not_inferred_from_builtin_style": true,
   "unknown_type_reason": "Missing exact product spec requires independent official exact-SKU classification evidence; otherwise keep unknown.",
-  "motion_last_updated": "2026-12-08"
+  "motion_last_updated": "2026-12-09"
 }

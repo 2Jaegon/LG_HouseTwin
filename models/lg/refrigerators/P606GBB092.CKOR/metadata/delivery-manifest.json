@@ -1,39 +1,39 @@
 {
   "sku": "P606GBB092.CKOR",
-  "revision": "remaining14-photo-20261208-v4",
-  "date": "2026-12-08",
-  "latest_source_revision": "v4-motion (CAD solids v3 retained)",
-  "interactive_asset": "web/P606GBB092-inspection-v4r2.glb",
+  "revision": "photo-junctions-20261209-v5",
+  "date": "2026-12-09",
+  "latest_source_revision": "v5 junction BLEND; historical v3 CAD fixed envelope retained",
+  "interactive_asset": "web/P606GBB092-inspection-v5.glb",
   "final_files": [
     {
       "path": "source/v3/P606GBB092-v3.f3d",
-      "bytes": 1707887,
-      "sha256": "bccbbfa371a6e1ea0b2d171cfcd6e5b5f876745ab60c855d8313275f3b898ab4"
+      "sha256": "bccbbfa371a6e1ea0b2d171cfcd6e5b5f876745ab60c855d8313275f3b898ab4",
+      "bytes": 1707887
     },
     {
       "path": "source/v3/P606GBB092-v3.step",
-      "bytes": 2845084,
-      "sha256": "7d5166ca5bf787b05293f86b25eda469828e82cf86de96004c04c63eac43638b"
+      "sha256": "7d5166ca5bf787b05293f86b25eda469828e82cf86de96004c04c63eac43638b",
+      "bytes": 2845084
     },
     {
-      "path": "source/v4r2/P606GBB092-v4r2.blend",
-      "bytes": 312934,
-      "sha256": "bbbfc1b2c93cb952e1cea1bfe4fd798d4a00dd13406303346bc91c38596d95a3"
+      "path": "source/v5/P606GBB092-v5.blend",
+      "sha256": "2ddc5c555b6fefb4e6b8e9a64fcb97e89a02cd3c4b1442edbe5477cd48aa7d9e",
+      "bytes": 315100
     },
     {
-      "path": "web/P606GBB092-closed-v4r2.glb",
-      "sha256": "aa62a5571945d11ce62052fdca74e7aac43ea1db86bb4fdd79ad32d56f7126c6",
-      "bytes": 3436752
+      "path": "web/P606GBB092-closed-v5.glb",
+      "sha256": "16ccdb4e33cdb646de2f875ff4d40184da69036db384999db0ae8cb650114594",
+      "bytes": 3438008
     },
     {
-      "path": "web/P606GBB092-open-v4r2.glb",
-      "sha256": "74dac73c4e3bcb75c829d1d5fc19729e3687b642f5045edfe65b616b4753e8da",
-      "bytes": 3436852
+      "path": "web/P606GBB092-open-v5.glb",
+      "sha256": "e9fafb8ebe57921314473b8c7795c3b94f106a027794ecbf67d41dd64700d7d5",
+      "bytes": 3438168
     },
     {
-      "path": "web/P606GBB092-inspection-v4r2.glb",
-      "sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
-      "bytes": 3448380
+      "path": "web/P606GBB092-inspection-v5.glb",
+      "sha256": "697da74f96cbe4f0124bc9e8b5162678f4c08918fd37732e92ae6a034c9e3bfc",
+      "bytes": 3449588
     }
   ],
   "inspection_contract": "metadata/inspection-contract.json",
@@ -61,11 +61,11 @@
     "revision": "site-assessment-20261204-v2",
     "contract": {
       "path": "metadata/installation-layout.json",
-      "sha256": "8be27651ccb258769d01f69590d6ac6fa2bb0210b45e5bd6fd2019c1f65ebf36"
+      "sha256": "a537d291265e92c8344e93bf6de7a0555c0ad05aec4dfd2ec800062b1d8fb376"
     },
     "site_requirements": {
       "path": "metadata/site-requirements.json",
-      "sha256": "2ba750f80a80a869c0f67521d216de5eebe3abd00c3ea43d4fff45b47b3b2066"
+      "sha256": "9528af1eec3cc33f4dabd2881f30d034ff0653a68554776547248d2fd22ccb59"
     },
     "assessment": "tools/modeling/installation/site-assessment.mjs",
     "normalized_type": "kitchen_fit",
@@ -85,62 +85,31 @@
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
-    "sha256": "226e80da6d656cafe5ef18a708af8b41729a519830ba9e1ca2b6c71540ddf15b",
+    "sha256": "9f069a78a4d19be1aaf9da1bd9cc51d93e40b402c7f73d53748613491d5fa4c5",
     "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
     "source_scope": "software self-contact guard; not manufacturer full extraction limit",
     "QA": "qa/motion-self-collision.json"
   },
   "motion_verification": {
     "path": "metadata/motion-verification.json",
-    "sha256": "37c7ac2e14056d704ebd223f20d7ef6c82033f5ce3adc8fc33049a754b25b025",
+    "sha256": "6c95cf91bc38dd8937b7ed6c4ed08ba149941ed4c7c4f42765c9b2ca86c394b9",
     "configured_full_extension": "configured_request_reached",
     "physical_kinematics": "needs_verification",
     "verification_complete": false
   },
   "clearance_coverage": {
     "path": "metadata/clearance-coverage.json",
-    "sha256": "1a180ff556114814368c9973ff8673ee3432189c4ccd3b5f6208fb974ae2d9dc",
+    "sha256": "6ee86b60fc00405faaf36e798002230a4c46455825e0a85714adedac0e469361",
     "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
   },
   "motion_revision": {
-    "plan": "docs/modeling/motion-self-collision-20261208/geometry-v4/revision-plan.json",
+    "plan": "docs/modeling/motion-self-collision-20261208/junction-v5-20261209/revision-plan.json",
     "controller": "models/lg/refrigerators/P606GBB092.CKOR/integration/motion-v4-controller.mjs",
-    "source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4r2/P606GBB092-v4r2.blend",
+    "source": "models/lg/refrigerators/P606GBB092.CKOR/source/v5/P606GBB092-v5.blend",
     "closed_geometry_preserved": false,
     "closed_nominal_envelope_preserved": true,
-    "graphics_revision": {
-      "mesh_offsets_x_mm": {
-        "upper_left_wall": 1,
-        "upper_right_wall": -1,
-        "freezer_case_side_420": -1,
-        "freezer_case_side_-426": 1
-      },
-      "official_dimension": false,
-      "rear_metal_panel_position_restored": true,
-      "previous_source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4/P606GBB092-v4.blend",
-      "previous_source_sha256": "199272d4b27e4aeca0b15a2b3dabad7ee6580cc38d6f1ba599a3dd4988ba4f77",
-      "previous_exports": [
-        {
-          "path": "web/P606GBB092-closed-v4.glb",
-          "sha256": "e0bc0120b6e7da4dae6c2b87a2b2697d39b5e23b4b326d8d458d2e38517f2ee2",
-          "bytes": 3436056
-        },
-        {
-          "path": "web/P606GBB092-open-v4.glb",
-          "sha256": "c1bb01f5a77bc3051ce3a782edbce612d160e45123e5d1efc025a6cdbe6782a7",
-          "bytes": 3436156
-        },
-        {
-          "path": "web/P606GBB092-inspection-v4.glb",
-          "sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
-          "bytes": 3447684
-        }
-      ],
-      "superseded_attempt": "P606-render-attempt-v4r1.json",
-      "reason": "Actual r160 layer-isolation showed coincident Body cavity and side liner faces; display separation1mm, no door/drawer geometry or motion change."
-    },
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened, exported clips/runtime matched; actual r160 checked"
+    "QA": "Numerical/source reopening checks passed; actual r160 browser QA pending"
   },
   "previous_final_files_preserved": [
     {
@@ -222,6 +191,31 @@
       "path": "web/P606GBB092-inspection-v4r1.glb",
       "sha256": "c04b66df69de0389750db50eb913962b0b0adfed57921018f8fef2daeb98d00e",
       "bytes": 3447888
+    },
+    {
+      "path": "source/v4r2/P606GBB092-v4r2.blend",
+      "bytes": 312934,
+      "sha256": "bbbfc1b2c93cb952e1cea1bfe4fd798d4a00dd13406303346bc91c38596d95a3"
+    },
+    {
+      "path": "web/P606GBB092-closed-v4r2.glb",
+      "sha256": "aa62a5571945d11ce62052fdca74e7aac43ea1db86bb4fdd79ad32d56f7126c6",
+      "bytes": 3436752
+    },
+    {
+      "path": "web/P606GBB092-open-v4r2.glb",
+      "sha256": "74dac73c4e3bcb75c829d1d5fc19729e3687b642f5045edfe65b616b4753e8da",
+      "bytes": 3436852
+    },
+    {
+      "path": "web/P606GBB092-inspection-v4r2.glb",
+      "sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
+      "bytes": 3448380
     }
-  ]
+  ],
+  "current_UI_QA": {
+    "status": "pending",
+    "reason": "Windows computer/browser control stopped because it could not determine the current browser URL with sufficient confidence. IAB WebGL context initialization was unavailable. No further UI control attempted.",
+    "previous_UI_QA_is_historical": true
+  }
 }

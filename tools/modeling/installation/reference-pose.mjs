@@ -11,5 +11,5 @@ export function createReferencePoseController(root,spec,original){
  const native=original(root,spec),api={...native};
  function sync(){const state=native.snapshot();for(const[id,h]of Object.entries(spec.hinges)){if(!h.reference_pose)continue;const pose=referencePose(h,state.doors[id]??0),n=root.getObjectByName(id);n.position.set(...pose.position);n.rotation.set(0,pose.yaw,0);}root.updateMatrixWorld(true);}
  for(const name of ['setDoor','update','reset','openAll','closeAll','openMagic'])if(native[name])api[name]=(...args)=>{const v=native[name](...args);sync();return v;};
- api.snapshot=()=>({...native.snapshot(),motion_revision:'remaining14-photo-20261208-v4',physical_kinematics:'needs_verification'});sync();return api;
+ api.snapshot=()=>({...native.snapshot(),motion_revision:spec.motion_usage?.revision||'remaining14-photo-20261208-v4',physical_kinematics:'needs_verification'});sync();return api;
 }

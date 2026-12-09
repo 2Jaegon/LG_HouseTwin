@@ -1,0 +1,7 @@
+{
+  "status": "not_completed",
+  "IAB": "WebGL context could not be created",
+  "native_Windows": "Computer Use stopped because current browser URL could not be determined with sufficient confidence",
+  "no_further_browser_control_attempted": true,
+  "physical_installation": "needs_verification"
+}

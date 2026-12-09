@@ -90,7 +90,8 @@
           "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/11_medium11.jpg",
           "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/12_p616gbb092.akor_2p.jpg"
         ],
-        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified",
+        "junction_revision": "photo-junctions-20261209-v5"
       },
       "pose_deg": 110,
       "photo_pose_deg": 110,
@@ -174,7 +175,8 @@
           "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/11_medium11.jpg",
           "models/lg/refrigerators/P606GBB092.CKOR/references/gallery/12_p616gbb092.akor_2p.jpg"
         ],
-        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified"
+        "interpolation_status": "Smooth display interpolation; neither intermediate manufacturer linkage nor a physical maximum is certified",
+        "junction_revision": "photo-junctions-20261209-v5"
       },
       "pose_deg": 110,
       "photo_pose_deg": 110,
@@ -7632,36 +7634,38 @@
     {
       "id": "mullion_face",
       "lo": [
-        -10,
-        -290,
-        886
+        -10.000001907348633,
+        -290.0001220703125,
+        886.0001831054688
       ],
       "hi": [
-        -1,
-        -274,
-        1835
+        -1.0000001192092896,
+        -274.0000915527344,
+        1808.0001220703125
       ],
       "material": "liner",
       "parent": "mullion_fold",
       "bevel_mm": 0.7,
-      "scope": "interior"
+      "scope": "interior",
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "mullion_seal",
       "lo": [
-        -13,
-        -292,
-        886
+        -13.0,
+        -292.0000915527344,
+        886.0001831054688
       ],
       "hi": [
-        -10,
-        -272,
-        1835
+        -10.00000286102295,
+        -272.00006103515625,
+        1808.0001220703125
       ],
       "material": "gasket",
       "parent": "mullion_fold",
       "bevel_mm": 0.7,
-      "scope": "interior"
+      "scope": "interior",
+      "junction_geometry_status": "visualization estimate from existing source aperture; not manufacturer dimensions"
     },
     {
       "id": "uv_module",
@@ -8672,41 +8676,56 @@
   "opening_width_reference_mm": 1155,
   "opening_width_source": "Exact P606 manual32 / online topic49 I dimension; both upper doors110, reconstructed endpoint calibration. Not factory linkage or site clearance.",
   "graphics_revision": {
-    "mesh_offsets_x_mm": {
-      "upper_left_wall": 1,
-      "upper_right_wall": -1,
-      "freezer_case_side_420": -1,
-      "freezer_case_side_-426": 1
+    "revision": "photo-junctions-20261209-v5",
+    "previous": {
+      "mesh_offsets_x_mm": {
+        "upper_left_wall": 1,
+        "upper_right_wall": -1,
+        "freezer_case_side_420": -1,
+        "freezer_case_side_-426": 1
+      },
+      "official_dimension": false,
+      "rear_metal_panel_position_restored": true,
+      "previous_source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4/P606GBB092-v4.blend",
+      "previous_source_sha256": "199272d4b27e4aeca0b15a2b3dabad7ee6580cc38d6f1ba599a3dd4988ba4f77",
+      "previous_exports": [
+        {
+          "path": "web/P606GBB092-closed-v4.glb",
+          "sha256": "e0bc0120b6e7da4dae6c2b87a2b2697d39b5e23b4b326d8d458d2e38517f2ee2",
+          "bytes": 3436056
+        },
+        {
+          "path": "web/P606GBB092-open-v4.glb",
+          "sha256": "c1bb01f5a77bc3051ce3a782edbce612d160e45123e5d1efc025a6cdbe6782a7",
+          "bytes": 3436156
+        },
+        {
+          "path": "web/P606GBB092-inspection-v4.glb",
+          "sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
+          "bytes": 3447684
+        }
+      ],
+      "superseded_attempt": "P606-render-attempt-v4r1.json",
+      "reason": "Actual r160 layer-isolation showed coincident Body cavity and side liner faces; display separation1mm, no door/drawer geometry or motion change."
     },
-    "official_dimension": false,
-    "rear_metal_panel_position_restored": true,
-    "previous_source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4/P606GBB092-v4.blend",
-    "previous_source_sha256": "199272d4b27e4aeca0b15a2b3dabad7ee6580cc38d6f1ba599a3dd4988ba4f77",
-    "previous_exports": [
-      {
-        "path": "web/P606GBB092-closed-v4.glb",
-        "sha256": "e0bc0120b6e7da4dae6c2b87a2b2697d39b5e23b4b326d8d458d2e38517f2ee2",
-        "bytes": 3436056
-      },
-      {
-        "path": "web/P606GBB092-open-v4.glb",
-        "sha256": "c1bb01f5a77bc3051ce3a782edbce612d160e45123e5d1efc025a6cdbe6782a7",
-        "bytes": 3436156
-      },
-      {
-        "path": "web/P606GBB092-inspection-v4.glb",
-        "sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc",
-        "bytes": 3447684
-      }
+    "modified_meshes": [
+      "mullion_face",
+      "mullion_seal"
     ],
-    "superseded_attempt": "P606-render-attempt-v4r1.json",
-    "reason": "Actual r160 layer-isolation showed coincident Body cavity and side liner faces; display separation1mm, no door/drawer geometry or motion change."
+    "factory_internal_dimensions_verified": false
   },
   "motion_usage": {
-    "revision": "remaining14-photo-20261208-v4",
-    "purpose": "photo-guided display reconstruction; not factory kinematics",
+    "revision": "photo-junctions-20261209-v5",
+    "purpose": "photo-guided junction visualization; not factory hinge or installation evidence",
     "installation_eligible": false,
     "source_geometry_unchanged": false,
     "active_path": "hinge.reference_pose; prior formula retained only for preserved original controller"
+  },
+  "junction_revision": {
+    "revision": "photo-junctions-20261209-v5",
+    "plan": "docs/modeling/motion-self-collision-20261208/junction-v5-20261209/revision-plan.json",
+    "source_proof": "docs/modeling/motion-self-collision-20261208/junction-v5-20261209/P606GBB092.CKOR-blend.json",
+    "reparent": {},
+    "physical_installation": "needs_verification"
   }
 }

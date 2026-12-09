@@ -17,7 +17,7 @@
     1860,
     918
   ],
-  "asset_sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
+  "asset_sha256": "581e4b1db6cd02cc166787ec8801e4e39ff5f72c365c64a6cc53758511a11bf1",
   "profiles": [
     {
       "id": "manual_general",
@@ -464,5 +464,5 @@
     },
     "physical_installation": "needs_verification"
   },
-  "motion_geometry_revision": "remaining14-photo-20261208-v4"
+  "motion_geometry_revision": "photo-junctions-20261209-v5"
 }

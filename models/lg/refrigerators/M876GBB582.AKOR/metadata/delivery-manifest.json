@@ -1,39 +1,39 @@
 {
   "sku": "M876GBB582.AKOR",
-  "revision": "remaining14-photo-20261208-v4",
-  "date": "2026-12-08",
-  "latest_source_revision": "v4-motion (CAD solids v3 retained)",
-  "interactive_asset": "web/M876GBB582-inspection-v4.glb",
+  "revision": "photo-junctions-20261209-v5",
+  "date": "2026-12-09",
+  "latest_source_revision": "v5 junction BLEND; historical v3 CAD fixed envelope retained",
+  "interactive_asset": "web/M876GBB582-inspection-v5.glb",
   "final_files": [
     {
       "path": "source/v3/M876GBB582-v3.f3d",
-      "bytes": 3244687,
-      "sha256": "d997548e4f474d5242c241740d0e097280612f055c564b3c2181f2c01995cdda"
+      "sha256": "d997548e4f474d5242c241740d0e097280612f055c564b3c2181f2c01995cdda",
+      "bytes": 3244687
     },
     {
       "path": "source/v3/M876GBB582-v3.step",
-      "bytes": 5701333,
-      "sha256": "7b8786f34816e8f4b936b9f9615b092f089e7c5c387f23e2c389e5a353a9eaa3"
+      "sha256": "7b8786f34816e8f4b936b9f9615b092f089e7c5c387f23e2c389e5a353a9eaa3",
+      "bytes": 5701333
     },
     {
-      "path": "source/v4/M876GBB582-v4.blend",
-      "bytes": 1622643,
-      "sha256": "3ff67167f40c5616884421ff4851b813d045a5673a91988c3f9c9fa182e5bb30"
+      "path": "source/v5/M876GBB582-v5.blend",
+      "sha256": "6b1be9103c068d69ee8d5065b921cd292ebbe700d93f172ccd092bc836337ac4",
+      "bytes": 1625320
     },
     {
-      "path": "web/M876GBB582-closed-v4.glb",
-      "sha256": "158652fbe4517cc687311db761c09a12bbafbfe0e0b8ead9cb9ed8ec126190b6",
-      "bytes": 6919052
+      "path": "web/M876GBB582-closed-v5.glb",
+      "sha256": "3df251be1fef42862e8957f871fbfae652c8d0a73e6d250007bef5f8998b8ee6",
+      "bytes": 6924380
     },
     {
-      "path": "web/M876GBB582-open-v4.glb",
-      "sha256": "02eb618fb54f63bbaff18186d04a82a9da91ca010d7528b9cbdf5ef61c1b065e",
-      "bytes": 6919284
+      "path": "web/M876GBB582-open-v5.glb",
+      "sha256": "ef58085e498d7ad3e9be48f35bd7b17e18d5b786a464cbfdfd153aa83ed6946e",
+      "bytes": 6924580
     },
     {
-      "path": "web/M876GBB582-inspection-v4.glb",
-      "sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
-      "bytes": 6934284
+      "path": "web/M876GBB582-inspection-v5.glb",
+      "sha256": "581e4b1db6cd02cc166787ec8801e4e39ff5f72c365c64a6cc53758511a11bf1",
+      "bytes": 6939564
     }
   ],
   "inspection_contract": "metadata/inspection-contract.json",
@@ -61,11 +61,11 @@
     "revision": "site-assessment-20261204-v2",
     "contract": {
       "path": "metadata/installation-layout.json",
-      "sha256": "b37eff2d00de6256d66682f5184d99a6e50fd61cd023ab005bbc3be64a4a5e46"
+      "sha256": "5ac1bdde05b9c61beb1712bfd326a52829693a768cad41edf4e5218c25c8ea2f"
     },
     "site_requirements": {
       "path": "metadata/site-requirements.json",
-      "sha256": "d7180176a3799c69190c2a3917912b7e7550e3dbfee38c77d527255807d17734"
+      "sha256": "4f3d1ffef56b868492e73b866c312aff0be5837b39398f719846b27e9e3a778d"
     },
     "assessment": "tools/modeling/installation/site-assessment.mjs",
     "normalized_type": "freestanding",
@@ -85,32 +85,31 @@
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
-    "sha256": "b27bca2ab44116f8be79e44d7476101883cc132dfc6f7e42cfee5e0e8abb3dd5",
+    "sha256": "4c6c28001b2ac9c2b175ad5ba2ee4e1149f4e8011eb2cfc5d9130d9baa3f7bdc",
     "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
     "source_scope": "software self-contact guard; not manufacturer full extraction limit",
     "QA": "qa/motion-self-collision.json"
   },
   "motion_verification": {
     "path": "metadata/motion-verification.json",
-    "sha256": "9dbbf8436e20c2451f6383408c44ed7be3facd64903e97ba6d2fce61c7f278bb",
+    "sha256": "13949ef4c56e8479ce7aa1c4833b76113d8b6d8403cd5ecd0debdfc46d184eb1",
     "configured_full_extension": "configured_request_reached",
     "physical_kinematics": "needs_verification",
     "verification_complete": false
   },
   "clearance_coverage": {
     "path": "metadata/clearance-coverage.json",
-    "sha256": "08ab3eab1ee56b059e48e3a1590c85e737e37825ed631e444ac9628060f22832",
+    "sha256": "171000f315f0e6ad699799ff4be58cd53ab41f5918d3f860d7ac4c2f515ee71a",
     "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
   },
   "motion_revision": {
-    "plan": "docs/modeling/motion-self-collision-20261208/geometry-v4/revision-plan.json",
+    "plan": "docs/modeling/motion-self-collision-20261208/junction-v5-20261209/revision-plan.json",
     "controller": "models/lg/refrigerators/M876GBB582.AKOR/integration/motion-v4-controller.mjs",
-    "source": "models/lg/refrigerators/M876GBB582.AKOR/source/v4/M876GBB582-v4.blend",
-    "closed_geometry_preserved": true,
+    "source": "models/lg/refrigerators/M876GBB582.AKOR/source/v5/M876GBB582-v5.blend",
+    "closed_geometry_preserved": false,
     "closed_nominal_envelope_preserved": true,
-    "graphics_revision": null,
     "physical_kinematics": "needs_verification",
-    "QA": "source reopened, exported clips/runtime matched; actual r160 checked"
+    "QA": "Numerical/source reopening checks passed; actual r160 browser QA pending"
   },
   "previous_final_files_preserved": [
     {
@@ -168,5 +167,10 @@
       "sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
       "bytes": 6934284
     }
-  ]
+  ],
+  "current_UI_QA": {
+    "status": "pending",
+    "reason": "Windows computer/browser control stopped because it could not determine the current browser URL with sufficient confidence. IAB WebGL context initialization was unavailable. No further UI control attempted.",
+    "previous_UI_QA_is_historical": true
+  }
 }

@@ -3,7 +3,7 @@ import {assessMotionEvidence} from './motion-verification.mjs';
 import '../kimchi/viewer/node-image-metadata.mjs';import * as T from '../viewer/node_modules/three/build/three.module.js';import {GLTFLoader} from '../viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js';import {attachRig} from './rig-adapter.mjs';
 globalThis.ProgressEvent??=class{constructor(t,p={}){Object.assign(this,p)}};
 const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..'),revisionDir=process.env.MOTION_EVIDENCE_DIR||'geometry-v2',D=path.join(R,'docs/modeling/motion-self-collision-20261208',revisionDir);
-if(!/^geometry-v[234]$/.test(revisionDir))throw Error('Unsupported review revision directory');
+if(!/^(geometry-v[234]|junction-v5-20261209)$/.test(revisionDir))throw Error('Unsupported review revision directory');
 const read=p=>JSON.parse(fs.readFileSync(p)),registry=read(path.join(R,'docs/modeling/installation-20261204/registry.json')),audit=read(path.join(R,'docs/modeling/motion-self-collision-20261208/audit.json')),reports=[],graphicsChanges=[];
 for(const row of registry.models){
  const bytes=fs.readFileSync(path.join(R,row.model_path,row.asset));if(crypto.createHash('sha256').update(bytes).digest('hex')!==row.asset_sha256)throw Error('Stale GLB '+row.sku);

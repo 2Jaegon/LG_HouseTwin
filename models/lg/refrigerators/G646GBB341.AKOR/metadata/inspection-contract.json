@@ -1,6 +1,6 @@
 {
   "sku": "G646GBB341.AKOR",
-  "revision": "inspection-v1",
+  "revision": "photo-junctions-20261209-v5",
   "product_type": "fit_max",
   "full_sku_identity_verified": true,
   "source_product": "references/inspection-v1/official-product.json",
@@ -8,17 +8,17 @@
   "controller_factory": "createG646Controller",
   "controller_sha256": "163093a0e1137d109df93f8d468386460f9d317bbb1ffb0e7b0dea3b1ff8464c",
   "motion_path": "metadata/parts-motion.json",
-  "motion_sha256": "93e376c698829cb5157986e9c7d97bf55cee669f5e60f7f76535b9294ea08812",
-  "asset": "web/G646GBB341-inspection-v4.glb",
-  "asset_sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043",
+  "motion_sha256": "e529fdf984fc8b3b7dadb946017d09db3d378be9453ece40a5b98d1312f86107",
+  "asset": "web/G646GBB341-inspection-v5.glb",
+  "asset_sha256": "468f5f50318b1eb336730ae977474566cd65cd44ccda5c1d3f2783b64e73a158",
   "shapes_path": "metadata/inspection-shapes.json",
-  "shapes_sha256": "f03c919bad95921facf3ce8849ac7d28d9b1d1f86397e13e4c9e6d62d4dfca2d",
+  "shapes_sha256": "353d045ba678947ac2a128b9d0ae2ae2e664e2b82ae1e6b158b441372701132b",
   "policy_path": "metadata/installation-policy.json",
-  "policy_sha256": "2d5880a93e43b4f5c571d96b3230cbe0f5919705ab5877656c085beb8bca3d19",
+  "policy_sha256": "7a84a253cd4611199046ae5bc0b1b8554e0c5612801dc4eedcee00526f31a0a2",
   "controller_code_sha256_LF": "163093a0e1137d109df93f8d468386460f9d317bbb1ffb0e7b0dea3b1ff8464c",
-  "motion_semantic_sha256": "25a78bd3c0ff57501f2ac8fb1b6a74120095c64a19eb1ff11c6f73a4e45a7d7b",
-  "shapes_semantic_sha256": "f5e4c22e67e7eea38cdca9f0fe03ec735538cd6d6690f5d32551ad9133f3bf39",
-  "policy_semantic_sha256": "58e793e502f03b94f028635519f1d4358ffa164dd5145996b6ddce3d515e9d68",
+  "motion_semantic_sha256": "d4fc0555493470b16a903fd811dba590a35613307c7a6c1983b69393f149dc43",
+  "shapes_semantic_sha256": "9eb5ace1ac98760b88df79c72350668debab7f2d962ed4c13a6e612ea9f4b60c",
+  "policy_semantic_sha256": "0eaa376c5f931cfbe228be76290e45ba296604dfc08660d2d4b4bc29c4fb6748",
   "nominal_whd_mm": [
     914,
     1860,
@@ -160,16 +160,18 @@
     "original_interactive_glb": "web/G646GBB341-interactive.glb",
     "original_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
     "preserved_node_count": 386,
-    "closed_geometry_and_materials_preserved": true,
+    "closed_geometry_and_materials_preserved": false,
     "door_animation_change": "remaining14-photo-20261208-v4",
     "previous_source_and_assets_preserved": true,
     "closed_nominal_envelope_preserved": true,
-    "graphics_revision": null
+    "graphics_revision": null,
+    "all_objects_and_materials_preserved": true,
+    "junction_revision": "photo-junctions-20261209-v5"
   },
   "editable_sources": {
     "CAD": "source/v3/G646GBB341-v3.f3d",
     "STEP": "source/v3/G646GBB341-v3.step",
-    "BLEND": "source/v4/G646GBB341-v4.blend"
+    "BLEND": "source/v5/G646GBB341-v5.blend"
   },
   "invalidates_on": [
     "asset/motion/shapes/policy/controller hash",
@@ -183,13 +185,13 @@
   "editable_source_sha256": {
     "source/v3/G646GBB341-v3.f3d": "831c7bcf58750bdeeb0a50faea6ae6a14fc4145f58a6693116c08ddd24695871",
     "source/v3/G646GBB341-v3.step": "51456c3769dfb3297424230b354331f19ec9a3b104165ac9015df312e44f36f3",
-    "source/v4/G646GBB341-v4.blend": "df6776c1948161ef7d395974aa4345fdf970123ebfe7c725c2d8bf5d7efbc405"
+    "source/v5/G646GBB341-v5.blend": "4612cc3a0c6cb5346a1ba8f0f176574b66abd2fe724d25392fabf3ed9c245fcc"
   },
   "inspection_values": "metadata/inspection-values.json",
-  "inspection_values_sha256": "f079677b36af8cede3b9e41360dfee061cd031439f6b214ec321860e8b5d269e",
+  "inspection_values_sha256": "6ff0e12c27296e03b6a1f4024050bc2aad21e9c99a3e4544ad82028b2be92d54",
   "space_input_schema": "docs/modeling/space-input.schema.json",
   "inspection_engine": "tools/modeling/viewer/inspection-engine.mjs",
   "inspection_engine_sha256_LF": "e1896cbfc5a19d780159f0a97607d2a1fac03c7d4bdaaa80a18f45e5170e5f1f",
-  "delivery_state": "motion_v4_source_clip_and_runtime_checked_physical_unverified",
+  "delivery_state": "v5_source_clips_and_runtime_checked_physical_unverified",
   "physical_kinematics": "needs_verification"
 }

@@ -1,7 +1,7 @@
 {
   "sku": "G646GBB341.AKOR",
   "revision": "drawer-contact-20261208-v1",
-  "asset_sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043",
+  "asset_sha256": "468f5f50318b1eb336730ae977474566cd65cd44ccda5c1d3f2783b64e73a158",
   "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
   "guard_module": "tools/modeling/installation/self-collision.mjs",
   "unguarded_clip_playback_is_not_the_supported_drawer_interaction": true,
@@ -28,6 +28,8 @@
   "raw_full_extension_surface_crossings": 0,
   "guarded_surface_crossings": 0,
   "physical_installation": "needs_verification",
-  "geometry_and_original_native_controllers_preserved": true,
-  "model_physical_kinematics": "unverified; the runtime stop does not correct an undocumented real mechanism"
+  "geometry_and_original_native_controllers_preserved": false,
+  "model_physical_kinematics": "unverified; the runtime stop does not correct an undocumented real mechanism",
+  "junction_revision": "photo-junctions-20261209-v5",
+  "previous_source_and_controller_versions_preserved": true
 }

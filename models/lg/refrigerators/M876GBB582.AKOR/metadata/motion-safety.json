@@ -1,7 +1,7 @@
 {
   "sku": "M876GBB582.AKOR",
   "revision": "drawer-contact-20261208-v1",
-  "asset_sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
+  "asset_sha256": "581e4b1db6cd02cc166787ec8801e4e39ff5f72c365c64a6cc53758511a11bf1",
   "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
   "guard_module": "tools/modeling/installation/self-collision.mjs",
   "unguarded_clip_playback_is_not_the_supported_drawer_interaction": true,
@@ -29,6 +29,8 @@
   "raw_full_extension_surface_crossings": 0,
   "guarded_surface_crossings": 0,
   "physical_installation": "needs_verification",
-  "geometry_and_original_native_controllers_preserved": true,
-  "model_physical_kinematics": "unverified; the runtime stop does not correct an undocumented real mechanism"
+  "geometry_and_original_native_controllers_preserved": false,
+  "model_physical_kinematics": "unverified; the runtime stop does not correct an undocumented real mechanism",
+  "junction_revision": "photo-junctions-20261209-v5",
+  "previous_source_and_controller_versions_preserved": true
 }
