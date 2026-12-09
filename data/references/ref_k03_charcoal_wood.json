@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_k03_charcoal_wood",
+  "title": "K3 차콜 우드 키큰장 + 차콜 아일랜드 (참고용)",
+  "analyzed_by": {
+    "source": "사용자 제공 사진 직접 관찰 (주방 묶음 사진 4)",
+    "photo_checked": true,
+    "prompt_version": "manual-2026-12-08",
+    "model": null,
+    "image": "/img/kitchen-references/ref_k03_charcoal_wood.webp",
+    "sha256": "ba9691402a434d1643687e11f0572962786880eb29da15143f598922b4d32937",
+    "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
+    "photo_sha256": ["43d6bc471d37c16a88e8b06ec7e400b7ff9a421e9c331c587302ca7e5300603e"],
+    "photo_ids": [
+      4
+    ],
+    "evidence": [
+      "뒤 벽: 차콜 우드 키큰장 → 커피머신·오븐 키큰장 → 라이트그레이 상부장 줄(아래 LED)과 흰 하부장",
+      "아일랜드는 차콜 무광, 같은 색 끝 판이 바닥까지",
+      "상판은 차콜, 아일랜드에 의자 두 개"
+    ],
+    "note": "생성 렌더로 보임, 참고용 (대표로 쓰지 않음)"
+  },
+  "layoutPreferences": {
+    "primary": "island",
+    "alternatives": [
+      "straight"
+    ],
+    "confidence": 0.6
+  },
+  "wallFill": {
+    "to_ceiling": true,
+    "continuous_front": true,
+    "appliances_integrated": true
+  },
+  "tallUnitPreferences": {
+    "block": true,
+    "contents": [
+      "oven",
+      "pantry"
+    ],
+    "position": "run_end"
+  },
+  "cabinetRules": {
+    "upper": "standard",
+    "lower": "doors",
+    "door_style": "flat",
+    "handle": "handleless"
+  },
+  "appliancePreferences": [
+    "oven",
+    "cooktop",
+    "sink"
+  ],
+  "functionalZonePreferences": {
+    "sink_at_window": false,
+    "cooktop_own_wall": true,
+    "island_role": "dining"
+  },
+  "counter": {
+    "continuous": true,
+    "corner_joined": null
+  },
+  "materialPreferences": {
+    "upper": "#b9bbbd",
+    "lower": "#f3efe7",
+    "tall": "#35332f",
+    "counter": "#3b3936",
+    "backsplash": null,
+    "floor": null,
+    "upper_kind": "matte",
+    "lower_kind": "matte",
+    "tall_kind": "wood",
+    "counter_kind": "stone",
+    "island": "#3f3e3c",
+    "island_kind": "matte"
+  },
+  "colorPalette": [
+    "#35332f",
+    "#3f3e3c",
+    "#3b3936"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "indirect_light": null,
+    "notes": [
+      "색은 사진 미리보기 근삿값이며 조명·그림자를 뺀 원색이 아니다",
+      "고른 가전과 설치 판정이 사진 선호보다 우선한다"
+    ]
+  },
+  "detailPreferences": {
+    "upper_niche": false,
+    "appliance_niche": true,
+    "backsplash_pattern": "solid",
+    "floor_kind": "tile",
+    "end_panel": "waterfall",
+    "accent_band": false
+  },
+  "adaptationRules": [
+    "고른 가전 모델과 공식 이격을 먼저 지키고 남은 길이를 수납장·틈막이판으로 채운다"
+  ],
+  "confidence": 0.6,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "ceiling_height",
+    "counter_material"
+  ],
+  "paletteId": "pal_k03_charcoal_wood",
+  "presetRules": {
+    "wallSequences": [
+      {
+        "wall": "뒤 벽",
+        "photo_ids": [
+          4
+        ],
+        "visible": "벽 전체",
+        "modules": [
+          "tall_pantry",
+          "tall_cafe",
+          "wall_door",
+          "base_door",
+          "sink_800",
+          "bay_cooktop"
+        ]
+      },
+      {
+        "wall": "아일랜드",
+        "photo_ids": [
+          4
+        ],
+        "visible": "앞면과 왼쪽 끝 판",
+        "modules": [
+          "island"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "text": "아일랜드는 뒤 벽과 평행하고 의자를 둔 식사 자리다",
+        "kind": "observed"
+      },
+      {
+        "text": "키큰장이 뒤 벽 왼쪽 끝에 모여 있다",
+        "kind": "observed"
+      },
+      {
+        "text": "싱크와 조리기기 사이에 손질 작업대를 둔다",
+        "kind": "recommended"
+      },
+      {
+        "text": "고른 냉장고·조리기기의 공식 치수와 이격을 먼저 지킨다",
+        "kind": "required"
+      },
+      {
+        "text": "문·창을 막는 장은 넣지 않고 이유를 적는다",
+        "kind": "required"
+      },
+      {
+        "text": "아일랜드 둘레 통로를 확보하지 못하면 아일랜드를 넣지 않는다",
+        "kind": "required"
+      }
+    ],
+    "requiredModules": [
+      "sink_600|sink_800",
+      "bay_cooktop|appliance:cooktop",
+      "bay_fridge|appliance:refrigerator"
+    ],
+    "optionalModules": [
+      "island",
+      "tall_pantry",
+      "tall_cafe",
+      "wall_door",
+      "base_door"
+    ],
+    "checks": [
+      "생성 렌더로 보여 실제 시공 사례인지 확인 불가, 참고용",
+      "커피머신·오븐 모델 확인 불가",
+      "상판 재질(세라믹·석재) 확인 필요"
+    ]
+  }
+}

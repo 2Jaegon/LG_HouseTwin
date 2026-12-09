@@ -30,7 +30,8 @@ def env(tmp_path_factory):
 def test_reference_list_and_analyzer_status(env):
     c, _ = env
     r = c.get("/api/references").json()
-    assert len(r["references"]) == 9
+    from recommender import style_ref
+    assert len(r["references"]) == len(style_ref.builtin())
     assert {f"ref_{i}" for i in range(1,6)} <= {x["id"] for x in r["references"]}
     assert r["analyzer"]["chat_can_see_images"] is False
     assert "available" in r["analyzer"] and "key" not in str(r["analyzer"]).lower()

@@ -320,6 +320,18 @@ class LayoutMixin:
                 chosen=style_ref.nearest_finish(color,pal.get("panel",[]),getattr(ref.materialPreferences,field+"_kind"))
                 ids={x["placement_id"] for x in owned if (x.get("cab") or {}).get("kind") in kinds}
                 if chosen and ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=ids)
+            # 아일랜드를 따로 칠한 사진이면 섬 장에만 (예: 대리석 섬)
+            isl=asm.get("island") or {}
+            isl_ids=set(isl.get("placement_ids") or ([isl["placement_id"]] if isl.get("placement_id") else []))&owned_ids
+            chosen=style_ref.nearest_finish(ref.materialPreferences.island,pal.get("panel",[]),ref.materialPreferences.island_kind)
+            if chosen and isl_ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=isl_ids)
+            # 레퍼런스의 기본 마감 조합: 부위별 마감을 이 설계안이 만든 장에만 입힌다 (배치·치수는 그대로)
+            palette_label=None
+            if ref.paletteId:
+                from recommender import kitchen_palette
+                kp=kitchen_palette.get(ref.paletteId)
+                self._asm_apply_palette(q,kp,placement_ids=owned_ids)
+                palette_label=kp["label"]
             walls={w["wall_id"]:self._wall_info(room,w["wall_id"],q) for w in spec["walls"]}
             reference_design=build_interior(room,q["scene_state"],spec,ref,walls)
             report=reference_design["report"]
@@ -327,6 +339,7 @@ class LayoutMixin:
             for key in ("applied","unknown","changed"):report[key].extend(actual_cabinets[key])
             if owned_ids and fin:report["applied"].append("선택 영역 가구의 색·재질 마감")
             if owned_ids and fin.get("handle")=="push":report["applied"].append("무손잡이 플랫 도어 (푸시 마감)")
+            if owned_ids and palette_label:report["applied"].append(f"마감 조합: {palette_label}")
             for _,plan in plans:
                 composition=plan.get("composition") or {}
                 report["applied"].extend(a["reason"] for a in composition.get("applied") or [] if a.get("reason"))
@@ -341,6 +354,8 @@ class LayoutMixin:
             report["furniture"]=[{"placement_id":x["placement_id"],"kind":x["cab"]["kind"],"preset":x["cab"].get("preset"),
                                   "outer_mm":copy.deepcopy(x["cab"]["outer_mm"]),"parts":copy.deepcopy(x["cab"]["parts"]),
                                   "finish":copy.deepcopy(x["cab"]["finish"])} for x in owned if x.get("cab")]
+            preset=style_ref.preset_report(ref,owned,self._category_of())
+            if preset is not None:report["preset"]=preset  # 사진 프리셋 규칙과 비교. 빠진 필수 모듈은 넣지 않고 이유만
             reference={"id":ref.referenceId,"title":ref.title,"report":report,"source":ref.analyzed_by.get("source"),
                        "photo_checked":bool(ref.analyzed_by.get("photo_checked"))}
             replace_reference_state(asm,spec,reference_design,reference)

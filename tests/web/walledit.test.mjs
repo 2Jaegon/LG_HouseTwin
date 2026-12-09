@@ -1,7 +1,7 @@
 // 도면 벽 확인 화면의 계산: 스냅, 지우기·그리기·되돌리기, 화면 맞춤 (apps/web/js/walledit.js)
 import test from "node:test";
 import assert from "node:assert/strict";
-import { snapPoint, createEdit, viewBox, hitWall } from "../../apps/web/js/walledit.js";
+import { snapPoint, createEdit, viewBox, hitWall, hitOpening } from "../../apps/web/js/walledit.js";
 
 const wall = (id, start, end) => ({ id, start, end, thickness_m: 0.2, height_m: 2.4 });
 // 4 × 3 m 방
@@ -117,4 +117,69 @@ test("대각선으로 크게 벗어난 모서리를 누르면 그 모서리로 �
   const s = snapPoint([3.9, 2.9], ROOM, { from: [0, 0] });
   assert.equal(s.kind, "end");
   near(s.point, [4, 3]);
+});
+
+
+// ── 문·창 넣기 ──
+test("벽을 누른 자리를 가운데로 문이 들어가고, 벽 끝을 넘으면 안으로 들어온다", () => {
+  const e = createEdit(ROOM);
+  const id = e.putOpening(ROOM[0], "door", [1.5, 0.05]);
+  const [o] = e.openings();
+  assert.equal(o.id, id);
+  assert.deepEqual([o.wall, o.type, o.offset_m, o.width_m], ["w1", "door", 1.05, 0.9]);
+  e.putOpening(ROOM[1], "window", [4, 2.9]); // w2 길이 3 m, 끝 가까이
+  const win = e.openings()[1];
+  assert.equal(win.width_m, 1.2);
+  assert.ok(Math.abs(win.offset_m - 1.8) < 1e-9);
+});
+
+test("벽이 문보다 짧으면 넣지 않는다", () => {
+  const e = createEdit([...ROOM, wall("w5", [1, 1], [1.5, 1])]);
+  assert.equal(e.putOpening({ id: "w5", start: [1, 1], end: [1.5, 1] }, "door", [1.2, 1]), null);
+  assert.equal(e.openings().length, 0);
+});
+
+test("새로 그린 벽에 넣은 문은 그 벽과 같이 보내고, 벽을 지우면 같이 없어진다", () => {
+  const e = createEdit(ROOM);
+  const wid = e.add([2, 0], [2, 3]);
+  e.putOpening(e.added()[0], "door", [2, 1.5]);
+  e.putOpening(ROOM[2], "window", [1, 3]);
+  const body = e.payload();
+  assert.deepEqual(body.add[0].openings, [{ type: "door", offset_m: 1.05, width_m: 0.9 }]);
+  assert.deepEqual(body.openings, [{ wall_id: "w3", type: "window", offset_m: 2.4, width_m: 1.2 }]);
+  e.toggle(wid); // 새 벽 지우기
+  assert.equal(e.openings().length, 1);
+  e.undo();
+  assert.equal(e.openings().length, 2);
+});
+
+test("원래 벽을 지우면 거기 넣은 문은 보내지 않는다", () => {
+  const e = createEdit(ROOM);
+  e.putOpening(ROOM[0], "door", [1.5, 0]);
+  e.toggle("w1");
+  assert.equal(e.payload().openings, undefined);
+  assert.equal(e.openings().length, 0);
+});
+
+test("읽힌 문을 누르면 빼고 다시 누르면 살린다. 넣은 문은 누르면 없어진다. 모두 되돌릴 수 있다", () => {
+  const e = createEdit(ROOM);
+  assert.equal(e.dirty(), false);
+  e.toggleOpening("d1");
+  assert.deepEqual(e.payload().remove_openings, ["d1"]);
+  assert.equal(e.dirty(), true);
+  e.toggleOpening("d1");
+  assert.equal(e.payload().remove_openings, undefined);
+  const id = e.putOpening(ROOM[0], "door", [1.5, 0]);
+  e.toggleOpening(id);
+  assert.equal(e.openings().length, 0);
+  e.undo();
+  assert.equal(e.openings().length, 1);
+  e.undo();
+  assert.equal(e.openings().length, 0);
+});
+
+test("누른 자리에 가장 가까운 문·창을 고른다", () => {
+  const ops = [{ id: "a", wall: "w1", offset_m: 0.5, width_m: 0.9 }, { id: "b", wall: "w1", offset_m: 2.5, width_m: 0.9 }];
+  assert.equal(hitOpening([2.9, 0.05], ops, ROOM, 0.2)?.id, "b");
+  assert.equal(hitOpening([2.0, 1.5], ops, ROOM, 0.2), null);
 });

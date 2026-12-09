@@ -2,8 +2,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { doorPanelHtml, interferenceText } from "../../apps/web/js/doorpanel.js";
-import { rigParts } from "../../apps/web/js/rigs/parts.js";
+import { doorPanelHtml, interferenceText, wireDoorPanel } from "../../apps/web/js/doorpanel.js";
+import { driveRig, rigParts } from "../../apps/web/js/rigs/parts.js";
 
 const spec = (sku) => JSON.parse(fs.readFileSync(new URL(`../../apps/web/models/products/rigs/${sku}.json`, import.meta.url), "utf8"));
 const doorsFor = (sku, state = {}) => {
@@ -21,20 +21,19 @@ test("문이 있는데 데이터가 없는 모델은 '준비 중'이라고만 �
   assert.doesNotMatch(h, /<button/);
 });
 
-test("냉장고: 문마다 닫힘·중간·완전 열림 버튼, 지금 상태가 눌려 있다", () => {
-  const h = doorPanelHtml({ category: "refrigerator", doors: doorsFor("G646GBB021", { door_upper_left: 55 }) });
-  for (const name of ["왼쪽 위 문", "오른쪽 위 문", "왼쪽 아래 문", "오른쪽 아래 문"]) assert.match(h, new RegExp(name));
-  assert.match(h, /data-part="door_upper_left" data-v="55" aria-pressed="true"/);
-  assert.match(h, /data-part="door_upper_left" data-v="0" aria-pressed="false"/);
-  assert.match(h, /55°/);
-  assert.match(h, /서랍 10개/);
+test("여러 문·서랍도 모두 열기와 모두 닫기 두 버튼만 표시하고 공식 최대각 안내는 유지한다", () => {
+  const h = doorPanelHtml({ category: "refrigerator", doors: {...doorsFor("G646GBB021", { door_upper_left: 55 }),knock:true} });
+  assert.equal((h.match(/<button\b/g)||[]).length,2);
+  assert.match(h, /id="doorOpen"[^>]*>모두 열기/);assert.match(h, /id="doorClose"[^>]*>모두 닫기/);
+  assert.doesNotMatch(h, /data-part=|dp-stop|dp-more|<details|노크온|중간|완전 열림/);
+  assert.match(h,/공식 최대/);assert.match(h,/110°/);
 });
 
-test("공식 근거 없는 문은 미리보기, 식기세척기는 자동문열림 단계가 따로 있다", () => {
+test("공식 근거 없는 식기세척기는 미리보기로 남기며 자동문열림·래크 개별 조작은 숨긴다", () => {
   const h = doorPanelHtml({ category: "dishwasher", doors: doorsFor("DUE6BGE") });
-  assert.match(h, /자동문열림/);
   assert.match(h, /미리보기/);
-  assert.match(h, /아래 래크/);
+  assert.equal((h.match(/<button\b/g)||[]).length,2);
+  assert.doesNotMatch(h,/data-part=|자동문열림|dp-more|아래 래크/);
 });
 
 test("문 간섭: 맞춤장 근사 검사 결과가 있으면 걸린 각도를, 없으면 확인 필요", () => {
@@ -48,13 +47,56 @@ test("문 상태와 판정은 따로라는 안내가 있다", () => {
   assert.match(h, /설치 판정은 바뀌지 않아요/);
 });
 
-test("v2 가구(generic): 문 버튼은 같고, 가전 맞춤장 간섭 문구 대신 가구 안내를 단다", async () => {
+test("v2 가구(generic): 모두 열기·닫기 두 버튼은 같고, 가전 공식 각도·맞춤장 간섭 문구 대신 가구 안내를 단다", async () => {
   const { f2Parts } = await import("../../apps/web/js/rigs/furniture2.js");
   const parts = f2Parts([{ node: "Door_00", type: "hinge", axis: "Y", closed: 0, open: -Math.PI / 2 }]);
   const doors = { open: false, knock: false, parts, state: { Door_00: 0 } };
   const h = doorPanelHtml({ category: undefined, doors, generic: true });
-  assert.match(h, /문 1/);
-  assert.match(h, /data-part="Door_00"/);
-  assert.doesNotMatch(h, /맞춤장|LGE\.COM/);
+  assert.equal((h.match(/<button\b/g) || []).length, 2);
+  assert.match(h, /id="doorOpen"[^>]*>모두 열기/);
+  assert.match(h, /id="doorClose"[^>]*>모두 닫기/);
+  assert.doesNotMatch(h, /맞춤장|LGE\.COM|공식 최대|문 간섭/);
   assert.match(h, /사진 참고 가구/);
 });
+
+test("v2 가구(generic): 다시 그려도 가구 안내를 유지한다", () => {
+  const doors = { open: false, knock: false, parts: [], state: {} };
+  const box = new Box(), calls = [];
+  const viewer = { doorsOf: () => doors, setDoorsOpen: (id, v) => calls.push([id, v]) };
+  box.render(doorPanelHtml({ category: undefined, doors, generic: true }));
+  wireDoorPanel(box, "pl_1", viewer, { generic: true });
+  box.click("doorOpen");
+  assert.deepEqual(calls, [["pl_1", true]]);
+  assert.match(box.html, /사진 참고 가구/);
+  assert.doesNotMatch(box.html, /문 간섭/);
+});
+
+test('한 문만 열린 상태에서도 모두 열기는 나머지 문·서랍을 열고 닫기는 전부 닫는다',()=>{
+  const parts=rigParts(spec('G646GBB021')),calls=[];
+  const controller={setDoor:(id,value)=>{calls.push(['door',id,value]);return value;},setDrawer:(id,value)=>{calls.push(['drawer',id,value]);return value;},update(){}};
+  const driver=driveRig(controller,parts);driver.set('door_upper_left',55);
+  const viewer={doorsOf:id=>({parts,state:driver.state(),open:driver.anyOpen(),knock:true}),setDoorsOpen:(id,value)=>{calls.push(['all',id,value]);driver.setAll(value);},setDoorPart(){throw Error('개별 조작 금지');}};
+  const box=new Box(),after=[];box.render(doorPanelHtml({category:'refrigerator',doors:viewer.doorsOf('selected')}));
+  wireDoorPanel(box,'selected',viewer,{category:'refrigerator',after:()=>after.push(true)});
+  box.click('doorOpen');
+  assert.deepEqual(calls.find(c=>c[0]==='all'),['all','selected',true]);
+  for(const p of parts)assert.equal(driver.state()[p.id],p.max,p.id);
+  box.click('doorClose');for(const value of Object.values(driver.state()))assert.equal(value,0);
+  assert.equal(after.length,2);assert.equal(parts.filter(p=>p.kind==='drawer').length,10);
+});
+
+test('wire는 없는 패널과 준비 중인 세탁·건조 모델에서 조작하지 않는다',()=>{
+  const box=new Box(),viewer={setDoorsOpen(){throw Error('준비 중 모델 조작 금지');}};
+  assert.doesNotThrow(()=>wireDoorPanel(box,'p',viewer));
+  for(const category of ['washer','dryer','wash_tower','washer_dryer']){
+    box.render(doorPanelHtml({category,doors:null}));assert.doesNotThrow(()=>wireDoorPanel(box,'p',viewer,{category}));
+    assert.match(box.html,/준비 중/);assert.equal(box.buttons.size,0);
+  }
+});
+
+class Box {
+  html='';buttons=new Map();
+  render(html){this.html=html;this.buttons.clear();for(const m of html.matchAll(/<button\b[^>]*id="([^"]+)"[^>]*>/g))this.buttons.set(m[1],{addEventListener(type,fn){this[type]=fn;}});const box=this;this.section={classList:{contains:name=>name==='pending'&&html.includes('door-panel pending')},querySelector:s=>box.buttons.get(s.slice(1))||null,querySelectorAll:()=>[]};Object.defineProperty(this.section,'outerHTML',{set:value=>this.render(value)});}
+  querySelector(selector){return selector==='#doorPanel'&&this.html?this.section:null;}
+  click(id){const button=this.buttons.get(id);assert.ok(button,id);button.click();}
+}

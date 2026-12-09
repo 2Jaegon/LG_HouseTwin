@@ -1,6 +1,9 @@
 """도면 벽 확인: 잘못 읽은 벽을 지우고 빠진 벽을 그린다 (worker/wall_edit.py)."""
+import pytest
+
 from core.models import Opening, Room, ScannedDims, Wall
-from worker.wall_edit import edit_walls, log_edit, replay
+from worker.tidy import NoRoom
+from worker.wall_edit import edit_openings, edit_walls, log_edit, log_hang, replay
 
 
 def wall(wid, a, b, t=0.2, h=2.4):
@@ -78,7 +81,104 @@ def test_replay_removes_the_same_wall_even_when_it_was_rebuilt_in_pieces():
     assert after.wall(added[0]).start == (1.0, 0.0)
 
 
+def test_door_goes_where_the_customer_tapped_with_a_usual_size():
+    room = house()
+    after, [oid] = edit_openings(room, put=[("w1", "door", 1.0, 0.9)])
+    d = next(o for o in after.openings if o.opening_id == oid)
+    assert (d.type, d.wall_id, d.offset_m, d.width_m, d.sill_m) == ("door", "w1", 1.0, 0.9, 0.0)
+    assert d.height_m == 2.1 and d.operation == "swing" and d.hinge is None and d.swing is None  # 집 가운데 쪽으로 열린다
+
+
+def test_window_sits_on_a_sill_and_stays_under_the_ceiling():
+    room = house()
+    room.walls[1].scanned.height_m = 2.2
+    after, [oid] = edit_openings(room, put=[("w2", "window", 1.0, 1.2)])
+    win = next(o for o in after.openings if o.opening_id == oid)
+    assert win.sill_m == 0.9 and win.sill_m + win.height_m <= 2.2 - 0.05
+
+
+def test_opening_past_the_wall_end_slides_back_inside():
+    after, [oid] = edit_openings(house(), put=[("w2", "door", 2.8, 0.9)])  # w2 길이 3 m
+    d = next(o for o in after.openings if o.opening_id == oid)
+    assert d.offset_m + d.width_m <= 3.0
+
+
+def test_new_opening_ids_never_clash():
+    room = house(openings=[door("c1", "w1", 0.3)])
+    after, [oid] = edit_openings(room, put=[("w3", "window", 1.0, 1.2)])
+    assert oid != "c1" and len({o.opening_id for o in after.openings}) == 2
+
+
+def test_wrongly_read_opening_can_be_taken_out():
+    room = house(openings=[door("d1", "w1", 0.5), door("d2", "w3", 0.5)])
+    after, added = edit_openings(room, take={"d1"})
+    assert [o.opening_id for o in after.openings] == ["d2"] and added == []
+
+
+def test_opening_that_does_not_fit_is_refused():
+    room = house(wall("w5", (0, 1), (0.6, 1), t=0.1))
+    with pytest.raises(NoRoom):
+        edit_openings(room, put=[("w5", "door", 0.0, 0.9)])
+
+
+def test_unknown_wall_or_type_is_refused():
+    with pytest.raises(KeyError):
+        edit_openings(house(), put=[("w99", "door", 0.0, 0.9)])
+    with pytest.raises(ValueError):
+        edit_openings(house(), put=[("w1", "gate", 0.0, 0.9)])
+
+
+def test_log_keeps_doors_put_and_taken_out_as_drawing_spans():
+    log = log_edit(None, [], [], put=[((1, 0), (1.9, 0), "door")], take=[((0, 3.5), (0, 2.6))])
+    assert log["doors"] == [[[1, 0], [1.9, 0], "door"]] and log["no_doors"] == [[[0, 3.5], [0, 2.6]]]
+    # 직접 넣은 문을 다시 빼면 '넣은 것'에서만 빠진다
+    log = log_edit(log, [], [], take=[((1, 0), (1.9, 0))])
+    assert log["doors"] == [] and log["no_doors"] == [[[0, 3.5], [0, 2.6]]]
+
+
+def test_replay_puts_the_doors_back_on_the_rebuilt_walls():
+    room = house(openings=[door("d1", "w3", 1.0)])  # 위 벽 w3: (4,3)→(0,3), x 3.0 ~ 2.1
+    log = {"removed": [], "added": [[[2, 0], [2, 3]]], "doors": [[[2, 1.0], [2, 1.9], "door"], [[0.5, 0], [1.7, 0], "window"]],
+           "no_doors": [[[3.0, 3], [2.1, 3]]]}
+    after, _, [wid] = replay(room, log, lambda p: p)
+    ops = {(o.wall_id, o.type): o for o in after.openings}
+    assert "d1" not in {o.opening_id for o in after.openings}
+    assert ops[(wid, "door")].offset_m == 1.0 and ops[(wid, "door")].width_m == 0.9
+    assert ops[("w1", "window")].offset_m == 0.5 and ops[("w1", "window")].width_m == 1.2
+
+
+def test_replay_skips_a_door_whose_wall_is_gone():
+    log = {"removed": [], "added": [], "doors": [[[9, 9], [9.9, 9], "door"]]}
+    after, _, _ = replay(house(), log, lambda p: p)
+    assert after.openings == []
+
+
 def test_replay_moves_the_log_to_where_the_drawing_now_sits():
     log = {"removed": [], "added": [[[1, 0], [1, 3]]]}
     after, _, [wid] = replay(house(), log, lambda p: (p[0] + 0.5, p[1]))
     assert after.wall(wid).start == (1.5, 0.0) and after.wall(wid).end == (1.5, 3.0)
+
+
+# ── 문 여는 쪽 ──
+def test_hang_log_keeps_the_last_choice_per_door():
+    log = log_hang(None, ((1, 0), (1.9, 0)), "start", "left")
+    log = log_hang(log, ((1, 0), (1.9, 0)), "end", "right")
+    assert log["hangs"] == [[[1, 0], [1.9, 0], "b", "right"]]  # 경첩이 벽 end 쪽 = 적어 둔 둘째 끝
+
+
+def test_replay_turns_the_door_the_way_the_customer_set_it():
+    room = house(openings=[door("d1", "w1", 1.0)])  # w1: (0,0)→(4,0), 문 x 1.0 ~ 1.9
+    log = log_hang(None, ((1, 0), (1.9, 0)), "end", "right")
+    after, _, _ = replay(room, log, lambda p: p)
+    d = after.openings[0]
+    assert (d.hinge, d.swing) == ("end", "right")
+
+
+def test_replay_keeps_the_hang_when_the_rebuilt_wall_runs_the_other_way():
+    flipped = house()
+    flipped.walls[0] = wall("w1", (4, 0), (0, 0))  # 같은 벽을 거꾸로 다시 만듦
+    room = flipped.model_copy(update={"openings": [door("d1", "w1", 2.1)]})  # x 1.9 ~ 1.0
+    log = log_hang(None, ((1, 0), (1.9, 0)), "end", "right")  # 처음엔 (0,0)→(4,0) 벽에서 x 1.9 쪽 경첩, 오른쪽
+    after, _, _ = replay(room, log, lambda p: p)
+    d = after.openings[0]
+    assert (d.hinge, d.swing) == ("start", "left")

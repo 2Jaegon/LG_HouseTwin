@@ -198,6 +198,7 @@
 /* 3D 위 도구 줄 */
 .stage .toolbar { gap: 6px; padding: 10px 12px; }
 .stage .toolbar .furn-btn { margin-left: 0; }
+.stage .toolbar .furn-btn[hidden] { display: none; } /* 벽 고치기: 도면으로 만든 벽이 있는 집에만 */
 .icon-row { display: flex; gap: 4px; }
 .icon-btn { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); }
 .icon-btn:hover:not(:disabled) { border-color: var(--ink); }
@@ -1415,6 +1416,11 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .studio:not(.app).cab-sel .side #mapSlot, .studio:not(.app).cab-sel .side #suggSlot { display: none; }
 /* 장을 고치는 동안은 합계 카드를 접어 패널이 3D 위쪽 스위치를 가리지 않게 한다 (닫으면 돌아온다) */
 .studio:not(.app).cab-sel .side .order-bar { display: none; }
+/* 적층은 선택한 실제 세탁 가전의 기존 속성 카드에서 조작한다. */
+.studio:not(.app).laundry-sel .side { margin-right: 92px; }
+.studio:not(.app).laundry-sel .side .side-body { display: flex; pointer-events: auto; width: 340px; margin-left: -40px; max-height: calc(100vh - 300px); min-height: 0; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: thin; margin-bottom: 10px; padding: 14px; border-radius: 16px; background: var(--sheet); box-shadow: var(--shadow-float); }
+.studio:not(.app).laundry-sel .side :is(#mapSlot, #suggSlot, .order-bar) { display: none; }
 .cab-num select { width: 100%; padding: 7px 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--sheet); font: inherit; font-size: 13px; color: var(--ink); }
 
 /* ---------- 벽면 맞춤가구 편집기 (wallrun.js) ----------
@@ -1431,6 +1437,24 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 /* 편집하는 동안 제품 목록은 접어 두고 3D를 넓게 (닫으면 원래대로) */
 .studio.run-on { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto minmax(0, 1fr) !important; grid-template-areas: "head" "stage" !important; }
 .studio.run-on .lib, .studio.run-on .lib-fold { display: none !important; }
+/* 가전 선택은 맞춤가구 편집 밖의 이전 라이브러리 화면에서 진행한다. */
+.lib.appliance-picking .lib-side > :not(#designAppliances), .lib.appliance-picking > #lib { display: none !important; }
+.lib.appliance-picking .lib-side { flex: 1 1 auto; min-height: 0; overflow-y: auto; border: 0; }
+#designAppliances[hidden] { display: none; }
+.design-entry { padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.design-entry h3 { margin: 0 0 6px; font-size: 14px; }
+.design-entry p { font-size: 12px; overflow-wrap: anywhere; }
+.design-entry > button { margin: 4px 4px 0 0; }
+.appliance-picker header h2 { margin: 0 0 8px; font-size: 20px; }
+.appliance-picker header p, .appliance-picker .hint-sm { font-size: 12px; color: var(--muted); }
+.appliance-picker .pfl-list { max-height: 360px; overflow-y: auto; overscroll-behavior: contain; }
+.appliance-picker .pfl-list li { gap: 8px; }
+.appliance-picker [data-ap-add] { flex-shrink: 0; white-space: nowrap; }
+.appliance-picker .pfl-picked li { flex-wrap: wrap; }
+.appliance-picker .pfl-picked li > span { flex-basis: 100%; }
+@media (min-width: 901px) { .studio:not(.app).appliance-picking { grid-template-columns: 390px minmax(0, 1fr); } }
+.appliance-picker .pfl-picked input { width: 62px; }
+.appliance-picker > .re-acts { position: sticky; bottom: 0; padding: 12px 0 2px; background: var(--sheet); border-top: 1px solid var(--line); }
 /* 3D 오른쪽에 붙인 패널 (3D를 덮지 않고 3D 폭만 줄인다): 고른 벽이 왼쪽 3D 가운데에 온다. 접으면 얇은 띠만 남는다 */
 .studio.run-on .stage { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); }
 .studio.run-on .stage > .toolbar { grid-column: 1 / -1; grid-row: 1; }
@@ -1875,6 +1899,28 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .rg-card b { padding: 7px 8px; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
 .rg-media { display: block; position: relative; width: 100%; aspect-ratio: 16 / 10; background: #f5f0e9; }
 .rg-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rg-badge { position: absolute; left: 6px; top: 6px; z-index: 1; padding: 1px 7px; border-radius: 999px; background: var(--lg, #a50034); color: #fff; font-size: 11px; font-weight: 700; }
+/* 마감 조합 카드: 견본은 마감 항목 미리보기 근사색, 관찰 상태는 데이터 그대로 */
+.pal-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.pal-card { border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); overflow: hidden; }
+.pal-card.on { border-color: var(--lg, #a50034); box-shadow: inset 0 0 0 1px var(--lg, #a50034); }
+.pal-pick { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 8px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: none; }
+.pal-pick b { font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.pal-sws { display: flex; gap: 3px; }
+.pal-sw { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); }
+.pal-sw i { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--sw); }
+.pal-sw.k-wood i { background: repeating-linear-gradient(100deg, rgba(70, 45, 25, .18) 0 1px, transparent 1px 4px), var(--sw); }
+.pal-sw.k-stone_veined i { background: linear-gradient(140deg, transparent 45%, rgba(90, 85, 80, .35) 47%, transparent 50%), var(--sw); }
+.pal-more { padding: 0 8px 8px; font-size: 11px; }
+.pal-more summary { cursor: pointer; color: var(--sub, #666); }
+.pal-obs, .pal-why { margin: 4px 0 0; padding: 0; list-style: none; }
+.pal-obs li { display: flex; justify-content: space-between; gap: 6px; padding: 1px 0; }
+.pal-why li { padding: 2px 0; line-height: 1.4; }
+.pal-st { font-style: normal; padding: 0 5px; border-radius: 4px; background: #eee; white-space: nowrap; }
+.pal-st.st-photo { background: #e3f0e6; }
+.pal-st.st-estimate { background: #f5ecd9; }
+.pal-st.st-unknown { background: #eee; color: #777; }
+.pal-st.st-interp { background: #e8e6f3; }
 .rg-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; color: var(--graphite); font-size: 11px; }
 .rg-media img[hidden], .rg-fallback[hidden] { display: none; }
 .rg-summary { padding: 9px 10px; border-radius: 10px; background: #fbf7f2; font-size: 12px; }
@@ -2010,3 +2056,5 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
   .ka .re-acts button, .ka-sum button { min-height: 44px; }
 }
 @media (max-width: 420px) { .ka-dims { grid-template-columns: 1fr; } }
+
+.studio.scene-preview .act-bar { display: none !important; }

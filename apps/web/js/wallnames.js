@@ -11,6 +11,8 @@ const END_REACH = 0.08;           // 벽 끝이 다른 벽 면에서 이만큼 �
 
 export const wallLength = (w) => w.measured?.length_m ?? w.scanned.length_m;
 export const wallTitle = (name, m) => `${name} (${fmtMm(m)})`;
+/** 벽 이름 정보(wallNames의 한 칸) → "A부터 B까지". 끝에 만나는 벽이 없으면 열린 끝 */
+export const wallSpan = ({ ends }) => `${ends[0] ?? "열린 끝"}부터 ${ends[1] ?? "열린 끝"}까지`;
 /** 평면도에 처음부터 이름을 보이는 벽: 1.2 m 넘는 바깥벽과 3 m 넘는 긴 벽. 나머지는 올리거나 누를 때만 */
 export const isMainWall = (exterior, lengthM) => (exterior && lengthM >= 1.2) || lengthM >= 3;
 

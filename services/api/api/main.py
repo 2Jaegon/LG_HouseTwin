@@ -18,7 +18,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 from core import config
 from core.decor import decor_items
@@ -1267,6 +1267,7 @@ class PlansIn(BaseModel):
 
 class RecommendationsIn(BaseModel):
     model_config = {"extra":"forbid"}
+    before_area: bool = Field(False,strict=True)
     scope: Literal["kitchen","wall"] = "kitchen"
     zone_id: Optional[str] = Field(None,max_length=40)
     wall_id: Optional[str] = Field(None,max_length=40)
@@ -1347,6 +1348,11 @@ class AsmFinishIn(BaseModel):
     handle: Optional[str] = Field(None, max_length=40)
 
 
+class AsmPaletteIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    palette_id: str = Field(max_length=60)
+
+
 class RefApplyIn(BaseModel):
     model_config = {"extra": "forbid"}
     reference_id: Optional[str] = Field(None, max_length=40)
@@ -1414,6 +1420,16 @@ def asm_finish(pid: str, body: AsmFinishIn, s: Service = S):
     return s.assembly_finish(pid, body.model_dump(exclude_none=True))
 
 
+@app.get("/api/kitchen-palettes")
+def list_kitchen_palettes(s: Service = S):
+    return s.kitchen_palettes()
+
+
+@app.post("/api/projects/{pid}/assembly/palette")
+def asm_palette(pid: str, body: AsmPaletteIn, s: Service = S):
+    return s.assembly_palette(pid, body.palette_id)
+
+
 @app.post("/api/projects/{pid}/assembly/undo")
 def asm_undo(pid: str, s: Service = S):
     return s.assembly_undo(pid)
@@ -1474,6 +1490,17 @@ class OpeningSizeIn(BaseModel):
 @app.put("/api/projects/{pid}/openings/{oid}/size")
 def size_opening(pid: str, oid: str, body: OpeningSizeIn, s: Service = S):
     return s.set_opening_size(pid, oid, body.width_m, body.height_m)
+
+
+class OpeningHangIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    hinge: Literal["start", "end", "both"] = Field(..., description="경첩 쪽: 벽 start 쪽 끝, end 쪽 끝, 양쪽(양여닫이)")
+    swing: Literal["left", "right"] = Field(..., description="열리는 쪽: 벽 start→end 방향의 왼쪽·오른쪽")
+
+
+@app.put("/api/projects/{pid}/openings/{oid}/hang")
+def hang_opening(pid: str, oid: str, body: OpeningHangIn, s: Service = S):
+    return s.set_opening_hang(pid, oid, body.hinge, body.swing)
 
 
 @app.post("/api/projects/{pid}/placements/{plid}/auto-align")
@@ -2011,14 +2038,27 @@ def get_floorplan_compare(pid: str, s: Service = S):
     return s.floorplan_compare(pid)
 
 
+class NewOpeningIn(_Strict):
+    type: Literal["door", "window"]
+    offset_m: float = Field(ge=0, le=100)  # 벽 start에서
+    width_m: float = Field(ge=0.4, le=6)
+
+
+class WallOpeningIn(NewOpeningIn):
+    wall_id: str = Field(min_length=1, max_length=40)
+
+
 class NewWallIn(_Strict):
     start: XZ
     end: XZ
+    openings: list[NewOpeningIn] = Field(default_factory=list, max_length=10)
 
 
 class WallsIn(_Strict):
     remove: list[Annotated[str, Field(min_length=1, max_length=40)]] = Field(default_factory=list, max_length=300)
     add: list[NewWallIn] = Field(default_factory=list, max_length=100)
+    openings: list[WallOpeningIn] = Field(default_factory=list, max_length=100)  # 남은 벽에 넣을 문·창
+    remove_openings: list[Annotated[str, Field(min_length=1, max_length=40)]] = Field(default_factory=list, max_length=300)
 
 
 @app.get("/api/projects/{pid}/walls/check")
@@ -2029,8 +2069,10 @@ def get_wall_check(pid: str, s: Service = S):
 
 @app.put("/api/projects/{pid}/walls")
 async def put_walls(pid: str, body: WallsIn, s: Service = S):
-    """벽 확인 결과를 한 번에 저장: 지울 벽과 새로 그린 벽 (m). 3D를 다시 만든다"""
-    return await run_in_threadpool(s.edit_walls, pid, body.remove, [(w.start, w.end) for w in body.add])
+    """벽 확인 결과를 한 번에 저장: 지울 벽, 새로 그린 벽 (m), 넣고 뺄 문·창. 3D를 다시 만든다"""
+    put = [(i, o.type, o.offset_m, o.width_m) for i, w in enumerate(body.add) for o in w.openings]
+    put += [(o.wall_id, o.type, o.offset_m, o.width_m) for o in body.openings]
+    return await run_in_threadpool(s.edit_walls, pid, body.remove, [(w.start, w.end) for w in body.add], put, body.remove_openings)
 
 
 @app.get("/api/projects/{pid}/floorplan/place")
@@ -2146,6 +2188,113 @@ def sample_scan(name: str):
     if name not in SAMPLES:
         raise HTTPException(404)
     return FileResponse(config.ROOT / "data" / "samples" / name, filename=name)
+
+
+# ---- 업로드 조명과 세탁 적층: 미리보기·저장은 같은 Service 판정 사용 ----
+PointXZ = Annotated[list[FiniteFloat], Field(min_length=2, max_length=2)]
+
+
+class CeilingZoneIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: str = Field(min_length=1, max_length=80)
+    kind: Literal["ceiling", "beam", "opening"]
+    polygon_m: list[PointXZ] = Field(min_length=3, max_length=128)
+    height_mm: Optional[FiniteFloat] = Field(None, ge=100, le=20000)
+    source: Optional[str] = Field(None, max_length=80)
+    confirmed: bool = Field(False, strict=True)
+
+
+class CeilingIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    base_mm: Optional[FiniteFloat] = Field(None, ge=100, le=20000)
+    base_source: Optional[str] = Field(None, max_length=80)
+    base_confirmed: Optional[bool] = Field(None, strict=True)
+    zones: Optional[list[CeilingZoneIn]] = Field(None, max_length=80)
+
+
+class LightSiteChecksIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    power: Optional[bool] = Field(None, strict=True)
+    support: Optional[bool] = Field(None, strict=True)
+    manufacturer_installation: Optional[bool] = Field(None, strict=True)
+
+
+class LightPoseIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    table_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    support_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    wall_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    center_xz: Optional[list[FiniteFloat]] = Field(None, min_length=2, max_length=2)
+    gap_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    bottom_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    height_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    ceiling_void_mm: Optional[FiniteFloat] = Field(None, ge=0, le=2000)
+    length_mm: Optional[FiniteFloat] = Field(None, gt=0, le=20000)
+    spacing_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    row_rad: Optional[FiniteFloat] = None
+    follow: Optional[bool] = Field(None, strict=True)
+    on: Optional[bool] = Field(None, strict=True)
+    site_checks: Optional[LightSiteChecksIn] = None
+    dry_run: bool = Field(True, strict=True)
+
+
+class LightPlaceIn(LightPoseIn):
+    model: str = Field(min_length=1, max_length=80)
+
+
+class LightPatchIn(LightPoseIn):
+    snap_table: Optional[bool] = Field(None, strict=True)
+
+
+@app.get("/api/ceiling-lights/models")
+def light_models(s: Service = S):
+    return s.light_models()
+
+
+@app.get("/api/projects/{pid}/ceiling")
+def ceiling_info(pid: str, s: Service = S):
+    return s.ceiling_info(pid)
+
+
+@app.put("/api/projects/{pid}/ceiling")
+def set_ceiling(pid: str, body: CeilingIn, s: Service = S):
+    return {**s.set_ceiling(pid, body.model_dump(exclude_unset=True)), "applied": True}
+
+
+@app.post("/api/projects/{pid}/ceiling-lights")
+def place_light(pid: str, body: LightPlaceIn, s: Service = S):
+    return s.place_light(pid, body.model_dump(exclude_none=True))
+
+
+@app.patch("/api/projects/{pid}/ceiling-lights/{light_id}")
+def update_light(pid: str, light_id: str, body: LightPatchIn, s: Service = S):
+    return s.update_light(pid, light_id, body.model_dump(exclude_none=True))
+
+
+@app.delete("/api/projects/{pid}/ceiling-lights/{light_id}")
+def delete_light(pid: str, light_id: str, s: Service = S):
+    return s.delete_light(pid, light_id)
+
+
+class LaundryStackIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    lower_id: str = Field(min_length=1, max_length=80)
+    upper_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    upper_sku: Optional[str] = Field(None, min_length=1, max_length=40)
+    kit_sku: Optional[str] = Field(None, min_length=1, max_length=40)
+    dry_run: bool = Field(True, strict=True)
+
+
+@app.get("/api/projects/{pid}/placements/{placement_id}/laundry")
+def laundry_options(pid: str, placement_id: str, s: Service = S):
+    return s.laundry_options(pid, placement_id)
+
+
+@app.post("/api/projects/{pid}/laundry-stacks")
+def stack_laundry(pid: str, body: LaundryStackIn, s: Service = S):
+    if (body.upper_id is None) == (body.upper_sku is None):
+        raise HTTPException(422, "놓은 건조기 또는 선택한 건조기 모델을 하나만 지정해 주세요")
+    return s.laundry_stack(pid, **body.model_dump(exclude_none=True))
 
 
 if WEB_DIR.exists():

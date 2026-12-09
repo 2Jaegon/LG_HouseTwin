@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image
 
 from worker.plan_doors import balcony, closet_back, closet_leaves, door_swing, end_closets, end_doors, ink_mask, is_door, split_at_walls
+from worker.plan_faces import face_widths
 from worker.plan_pixels import PxWall, dark_mask, find_walls, straighten
 from worker.plan_room import PlanOpening, PlanRead, PlanSymbol, PlanWall
 from worker.plan_symbols import counter_parts, drop_counter_lines, find_counters, find_symbols
@@ -29,6 +30,7 @@ FIT_TOL_PX = 3
 MAX_MISS = 0.34      # 줄의 눈금 중 이만큼 넘게 못 찾으면 그 줄과는 짝이 아니다
 SHARE_PX = 2.5       # 다른 줄의 눈금과 이만큼 안이면 같은 보조선
 SAME_MM = 10
+MISCLOSE = 0.05      # 나눠 적은 합과 전체가 이만큼 안에서 다르면 같은 구간을 잰 것이다 (차이를 칸마다 나눈다)
 END_PX = 1.0         # 벽 끝이 만나는 벽 면에서 이만큼 벗어나 있어도 그 벽에 닿은 것
 ONE_LINE_PX = 1.0    # 위·아래(왼쪽·오른쪽) 눈금이 그림에서 이 안이면 같은 벽을 가리킨다
 TICK_TO_WALL = 0.75  # 벽 두께의 이만큼(최소 3 px) 안에 눈금이 있으면 그 벽의 치수다
@@ -44,6 +46,9 @@ UNIT_CM_BELOW = 2500  # 이보다 작으면 cm로 적은 도면 (mm라면 2.5 m�
 REVERSED = 0.3       # 거꾸로 읽은 차례로 맞출 때 더하는 값 (바로 읽은 쪽을 조금 더 믿는다)
 
 SIDE_AXIS = {"top": "x", "bottom": "x", "left": "y", "right": "y"}
+LO_SIDES, HI_SIDES = ("top", "left"), ("bottom", "right")
+SIDE_LINE_MIN = 3    # 한 변의 눈금이 이만큼은 있어야 그 변 눈금만으로 사이를 늘이고 줄인다 (전체 치수 한 줄뿐이면 두 변을 같이 쓴다)
+SAME_LINE = 0.5      # 끝을 맞대고 이어 그린 두 벽이 두꺼운 쪽 두께의 이만큼 안에서 비껴 있으면 한 줄이다
 
 
 @dataclass
@@ -59,6 +64,7 @@ class Vectorized:
     plan: PlanRead
     warnings: list[str] = field(default_factory=list)
     knots: dict[str, list[Knot]] = field(default_factory=dict)
+    axes: dict[str, "_Axis"] = field(default_factory=dict)  # 벽 줄에 맞춘 줄자 (그림 px ↔ mm, 점검·겹쳐 보기용)
 
 
 def _mm(v: float) -> str:
@@ -144,7 +150,20 @@ def _axis(rows, warn: list[str]) -> list[Knot]:
         rel = np.concatenate(([0.0], np.cumsum(vals)))
         span = rel[-1]
         offset = None
-        if knots:
+        ends = [min((k for k in knots if k.side == side and abs(k.px - t) <= SHARE_PX), key=lambda k: abs(k.px - t), default=None)
+                for t in (ticks[0], ticks[-1])]
+        whole = ends[1].mm - ends[0].mm if ends[0] is not None and ends[1] is not None else 0.0
+        if len(vals) > 1 and SAME_MM < abs(whole - span) < MISCLOSE * span:
+            # 같은 두 끝을 재는 전체 치수와 나눠 적은 합이 다르다. 어느 칸이 틀렸는지 알 수 없으니 전체는 지키고
+            # 차이를 한 칸에 몰지 않고 칸 길이에 비례해 나눈다 (우리 집 오른쪽 15,200 / 15,290: 칸마다 5 ~ 26 mm)
+            rel = rel * (whole / span)
+            worst = max(abs(v * (whole / span - 1)) for v in vals)
+            warn.append(f"{_side_ko(side)} 치수가 서로 맞지 않아요: 나눠 적은 치수를 더하면 {_mm(span)}인데 전체는 {_mm(whole)}이에요. "
+                        f"전체 치수에 맞추고 차이 {_mm(abs(whole - span))}는 칸 길이에 비례해 나눴어요 (가장 많이 바뀐 칸 {_mm(worst)})")
+            offset = ends[0].mm - rel[0]
+        if offset is not None:
+            pass
+        elif knots:
             shared = [(abs(k.px - t), k.mm - rel[j]) for j, t in enumerate(ticks) for k in knots if abs(k.px - t) <= SHARE_PX]
             if shared:
                 # 겹치는 눈금 여럿이 말하는 자리 중 가장 많이 맞는 것 (70 mm 떨어진 다른 보조선 하나에 끌려가지 않게).
@@ -211,23 +230,123 @@ def _interp(knots: list[Knot], px: float, scale: float | None = None) -> float:
 class _Axis:
     def __init__(self, knots: list[Knot], scale: float):
         self.knots, self.line, self.scale = knots, _monotone(knots), scale
+        # 변마다 따로: 위·아래(왼쪽·오른쪽) 줄은 서로 다른 벽을 잰다. 한 줄로 섞으면 두 줄의 눈금 사이 몇 px 구간이
+        # 엉뚱한 배율이 되어(우리 집 32 ~ 73 mm/px, 실제 41) 눈금 없는 벽과 문 폭이 늘거나 준다
+        self.settle({})
 
-    def free(self, px: float) -> float:
-        return _interp(self.line, px, self.scale)
+    def settle(self, at: dict[int, float]) -> None:
+        """눈금 사이를 늘이고 줄이는 줄자를 다시 맞춘다. at = {눈금 차례: 그 눈금이 가리키는 벽 줄 px}.
+        눈금은 벽 가운데에서 몇 px 비껴 그려지므로, 치수를 받은 벽은 눈금 자리가 아니라 벽 줄이 그 숫자다"""
+        moved = [Knot(at.get(i, k.px), k.mm, k.side, k.span) for i, k in enumerate(self.knots)]
+        self.line = _monotone(moved)
+        self.sides = {lo: _monotone([k for k in moved if (k.side in LO_SIDES) == lo]) for lo in (True, False)}
+
+    def free(self, px: float, near_lo: bool | None = None) -> float:
+        """눈금이 닿지 않는 자리의 mm. near_lo를 주면 그쪽 변의 눈금만으로 (그 변에 나눠 적은 치수가 있을 때)"""
+        line = self.sides[near_lo] if near_lo is not None else self.line
+        if len(line) < SIDE_LINE_MIN:
+            line = self.line
+        return _interp(line, px, self.scale)
+
+    def reach(self, thick: float) -> float:
+        return max(TICK_TO_WALL_PX, TICK_TO_WALL * thick, TICK_TO_WALL_MM / self.scale)
 
     def hits(self, px: float, thick: float) -> list[Knot]:
-        reach = max(TICK_TO_WALL_PX, TICK_TO_WALL * thick, TICK_TO_WALL_MM / self.scale)
+        reach = self.reach(thick)
         return [k for k in self.knots if abs(k.px - px) <= reach]
 
-    def wall(self, px: float, thick: float, near_lo: bool) -> float:
-        """벽 중심선 자리. 눈금이 닿으면 그 숫자, 아니면 그림 비율"""
-        hits = self.hits(px, thick)
-        if not hits:
-            return self.free(px)
-        lo_sides, hi_sides = ("top", "left"), ("bottom", "right")
-        prefer = lo_sides if near_lo else hi_sides
-        hits.sort(key=lambda k: (k.side not in prefer, abs(k.px - px)))
-        return hits[0].mm
+
+def _near_lo(w: PxWall, box) -> bool:
+    """벽이 위·왼쪽 치수 줄에 더 가까운지 (가로벽은 왼쪽·오른쪽, 세로벽은 위·아래를 견준다)"""
+    lo, hi = (box[0], box[2]) if w.horiz else (box[1], box[3])
+    return (w.a - lo) <= (hi - w.b)
+
+
+def wall_lines(walls: list[PxWall], ax: _Axis, ay: _Axis, box) -> list[float]:
+    """벽마다 가운데 줄이 서는 자리(mm). 가로벽은 y, 세로벽은 x.
+
+    눈금 하나는 제 변에서 들어가며 처음 만나는 벽(과 같은 줄 벽)의 치수다. 가까이 있다고 집 건너편 벽까지 그 숫자를 받지 않는다.
+    눈금을 못 받은 벽은 가까운 변의 눈금 사이 비율로 선다. 긴 벽 끝에 이어 그린 짧은 벽은 긴 벽과 한 줄이다.
+    """
+    pos: list[float] = [0.0] * len(walls)
+    for horiz in (True, False):
+        axis = ay if horiz else ax
+        idx = [i for i, w in enumerate(walls) if w.horiz == horiz]
+        bound: dict[int, list[Knot]] = {}
+        at: dict[int, float] = {}
+        for n, k in enumerate(axis.knots):
+            cands = [i for i in idx if abs(walls[i].pos - k.px) <= axis.reach(walls[i].thick)]
+            if not cands:
+                continue
+            lo = k.side in LO_SIDES
+            first = min(cands, key=lambda i: (walls[i].a if lo else -walls[i].b, abs(walls[i].pos - k.px)))
+            at[n] = walls[first].pos
+            for i in cands:
+                if i == first or abs(walls[i].pos - walls[first].pos) <= ONE_LINE_PX:
+                    bound.setdefault(i, []).append(k)
+        axis.settle(at)
+        for i in idx:
+            w, near = walls[i], _near_lo(walls[i], box)
+            hits = bound.get(i)
+            if hits:
+                prefer = LO_SIDES if near else HI_SIDES
+                pos[i] = min(hits, key=lambda k: (k.side not in prefer, abs(k.px - w.pos))).mm
+            else:
+                pos[i] = axis.free(w.pos, near)
+        for i in sorted(idx, key=lambda i: walls[i].b - walls[i].a):  # 짧은 벽부터: 끝을 맞댄 더 긴 벽의 줄에 선다
+            w = walls[i]
+            joined = [j for j in idx if j != i and walls[j].b - walls[j].a > w.b - w.a
+                      and abs(walls[j].pos - w.pos) <= SAME_LINE * max(walls[j].thick, w.thick)
+                      and min(abs(walls[j].b - w.a), abs(walls[j].a - w.b)) <= END_PX]
+            if joined:
+                pos[i] = pos[max(joined, key=lambda j: walls[j].b - walls[j].a)]
+    return pos
+
+
+THICK_MM = (80.0, 350.0)  # 벽 두께로 볼 수 있는 범위. 벗어나면 이 끝값으로
+THICK_STEP_MM = 10.0      # 잰 두께를 이 단위로
+
+
+def wall_faces(img, walls: list[PxWall], ax: _Axis, ay: _Axis, box, ext: float) -> list[list[tuple[float, float, float]]]:
+    """벽마다 [(시작 px, 끝 px, 두께 mm)]: 그림에서 잰 두 면 사이(worker/plan_faces.py)를 그 벽 쪽 치수 줄의 비율로 mm로.
+    중심선은 그대로 두고 두께만 정한다. 두 면이 또렷하지 않은 구간은 같은 종류(바깥벽·안벽) 벽들이 잰 값의 가운데 값,
+    그것도 없으면 그림에서 찾은 띠 두께"""
+    got = []
+    for w, parts in zip(walls, face_widths(img, walls)):
+        axis, near = (ay if w.horiz else ax), _near_lo(w, box)
+        row = []
+        for p0, p1, px in parts:
+            mm = None if px is None else axis.free(w.pos + px / 2, near) - axis.free(w.pos - px / 2, near)
+            row.append((p0, p1, None if mm is None else min(max(round(mm / THICK_STEP_MM) * THICK_STEP_MM, THICK_MM[0]), THICK_MM[1])))
+        got.append(row)
+    out = []
+    for w, row in zip(walls, got):
+        same = sorted(th for q, r in zip(walls, got) for p0, p1, th in r if th is not None and (q.thick >= ext) == (w.thick >= ext)
+                      for _ in range(max(1, round(p1 - p0))))  # 긴 벽이 더 많이 센다
+        typical = same[len(same) // 2] if same else None
+        axis = ay if w.horiz else ax
+        out.append([(p0, p1, th if th is not None else typical if typical is not None
+                     else min(max(round(w.thick * axis.scale / THICK_STEP_MM) * THICK_STEP_MM, THICK_MM[0]), THICK_MM[1]))
+                    for p0, p1, th in row])
+    return out
+
+
+def along_wall(anchors: list[tuple[float, float]], px: float, scale: float) -> float:
+    """벽을 따라 px 자리의 mm. anchors = 그 벽의 두 끝과 닿는 벽들의 (px, 선 자리 mm).
+    문·창은 양옆 벽 사이에서 그림에 그린 비율 그대로 선다. 맨 끝 밖은 전체 축척으로"""
+    pts = [anchors[0]] if anchors else []
+    for a in anchors[1:]:
+        if a[0] > pts[-1][0] and a[1] > pts[-1][1]:
+            pts.append(a)
+    if not pts:
+        return px * scale
+    if len(pts) == 1 or px <= pts[0][0]:
+        return pts[0][1] + (px - pts[0][0]) * scale
+    if px >= pts[-1][0]:
+        return pts[-1][1] + (px - pts[-1][0]) * scale
+    i = next(i for i in range(1, len(pts)) if px <= pts[i][0])
+    (p0, m0), (p1, m1) = pts[i - 1], pts[i]
+    return m0 + (px - p0) * (m1 - m0) / (p1 - p0)
 
 
 def _split_conflicts(walls: list[PxWall], ax: _Axis, ay: _Axis, warn: list[str] | None = None) -> list[PxWall]:
@@ -361,37 +480,48 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
     end_closets(ink, walls, (sx + sy) / 2, dark_mask(img))
     split_at_walls(walls)
 
-    # 벽 중심선 mm. 가로벽은 y, 세로벽은 x. 눈금은 그 벽에 가까운 쪽 변의 치수를 쓴다
-    pos_mm = []
-    for w in walls:
-        if w.horiz:
-            near_lo = (w.a - box[0]) <= (box[2] - w.b)  # 왼쪽 치수가 더 가깝다
-            pos_mm.append(ay.wall(w.pos, w.thick, near_lo))
-        else:
-            near_lo = (w.a - box[1]) <= (box[3] - w.b)  # 위 치수가 더 가깝다
-            pos_mm.append(ax.wall(w.pos, w.thick, near_lo))
+    pos_mm = wall_lines(walls, ax, ay, box)
 
     def end_mm(w: PxWall, e: float) -> float:
         # 끝이 다른 벽 중심선에 붙어 있으면 그 벽의 mm를 그대로 쓴다 (모서리가 정확히 만난다)
         p = met_wall(w, e, walls)
         if p is not None:
             return next(m for q, m in zip(walls, pos_mm) if q is p)
-        return (ax if w.horiz else ay).free(e)
+        return (ax if w.horiz else ay).free(e, (w.pos - (box[1] if w.horiz else box[0])) <= ((box[3] if w.horiz else box[2]) - w.pos))
+
+    def anchors(w: PxWall, a: float, b: float) -> list[tuple[float, float]]:
+        """벽 w를 따라 자리를 아는 점들: 두 끝과, 이 벽에 닿거나 가로지르는 벽들의 줄"""
+        reach = lambda q: max(q.thick, w.thick) / 2 + 2  # noqa: E731
+        mid = [(q.pos, m) for q, m in zip(walls, pos_mm)
+               if q.horiz != w.horiz and w.a < q.pos < w.b and q.a - reach(q) <= w.pos <= q.b + reach(q)]
+        return sorted([(w.a, a), *mid, (w.b, b)])
 
     ext = _exterior(walls)
     out: list[PlanWall] = []
     openings: list[PlanOpening] = []
     closets: list[PlanSymbol] = []
     mmpx = (sx + sy) / 2
-    for w, m in zip(walls, pos_mm):
+    faces = wall_faces(img, walls, ax, ay, box, ext)
+
+    def half(w: PxWall, t: float) -> float:
+        """벽 w의 t(px) 자리에서 중심선부터 면까지 (mm)"""
+        parts = faces[next(i for i, q in enumerate(walls) if q is w)]
+        return next((th for p0, p1, th in parts if p0 <= t <= p1), parts[-1][2]) / 2
+
+    for w, m, parts in zip(walls, pos_mm, faces):
         a, b = end_mm(w, w.a), end_mm(w, w.b)
         exterior = w.thick >= ext
-        pw = PlanWall(x1=a, y1=m, x2=b, y2=m, exterior=exterior) if w.horiz else PlanWall(x1=m, y1=a, x2=m, y2=b, exterior=exterior)
-        idx = len(out)
-        out.append(pw)
-        conv = ax if w.horiz else ay
+        known = anchors(w, a, b)
+        first = len(out)
+        for p0, p1, th in parts:  # 그린 두께가 바뀌는 줄은 구간마다 벽 하나 (끝은 그 자리에서 만나는 벽 줄)
+            c0, c1 = (a if p0 == w.a else along_wall(known, p0, mmpx)), (b if p1 == w.b else along_wall(known, p1, mmpx))
+            out.append(PlanWall(x1=c0, y1=m, x2=c1, y2=m, exterior=exterior, thickness_mm=th) if w.horiz
+                       else PlanWall(x1=m, y1=c0, x2=m, y2=c1, exterior=exterior, thickness_mm=th))
         for g0, g1, glazed in w.gaps:
-            s, e = conv.free(g0), conv.free(g1)
+            s, e = along_wall(known, g0, mmpx), along_wall(known, g1, mmpx)
+            part = next((i for i, p in enumerate(parts) if p[0] <= (g0 + g1) / 2 <= p[1]), 0)
+            idx = first + part
+            a = out[idx].x1 if w.horiz else out[idx].y1
             width = e - s
             back = None
             if glazed and not is_door(ink, w, g0, g1, mmpx):
@@ -402,7 +532,7 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
             if back is not None:  # 붙박이장 문: 뒤 칸을 수납장 상자로 (벽 면 사이, 끊긴 자리 폭)
                 side = 1 if back.pos > w.pos else -1
                 far = next(v for q, v in zip(walls, pos_mm) if q is back)  # 깊이는 3D에 서는 두 벽 자리(mm)에서 잰다
-                c0, c1 = sorted((m + side * w.thick / 2 * mmpx, far - side * back.thick / 2 * mmpx))
+                c0, c1 = sorted((m + side * half(w, (g0 + g1) / 2), far - side * half(back, (g0 + g1) / 2)))
                 (bx0, bx1), (by0, by1) = ((s, e), (c0, c1)) if w.horiz else ((c0, c1), (s, e))
                 closets.append(PlanSymbol(kind="closet", x1=bx0, y1=by0, x2=bx1, y2=by1))
             how = door_swing(ink, w, g0, g1, (sx + sy) / 2) if kind == "door" else None
@@ -425,7 +555,13 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
         openings[i] = openings[i].model_copy(update={"type": kind})
     out = _jogs(out)
     # 욕조·변기·세면대 기호 (욕실 칸에 놓는 일은 worker/plan_fixtures.py)
-    symbols = [PlanSymbol(kind=s.kind, x1=ax.free(s.x0), y1=ay.free(s.y0), x2=ax.free(s.x1), y2=ay.free(s.y1))
+    mid_x, mid_y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+
+    def sym_mm(s) -> dict:  # 기호도 가까운 변의 눈금으로 (옆에 선 벽과 같은 비율)
+        top, left = (s.y0 + s.y1) / 2 <= mid_y, (s.x0 + s.x1) / 2 <= mid_x
+        return {"x1": ax.free(s.x0, top), "y1": ay.free(s.y0, left), "x2": ax.free(s.x1, top), "y2": ay.free(s.y1, left)}
+
+    symbols = [PlanSymbol(kind=s.kind, **sym_mm(s))
                for s in find_symbols(img, walls, mmpx) + counters + counter_parts(img, counters, mmpx)] + closets  # 주방 상판과 그 안 가스레인지·개수대도
     plan = PlanRead(readable=True, scale_from="dimensions", walls=out, openings=openings, exact=True, symbols=symbols)
-    return Vectorized(plan, warn, {"x": kx, "y": ky})
+    return Vectorized(plan, warn, {"x": kx, "y": ky}, {"x": ax, "y": ay})

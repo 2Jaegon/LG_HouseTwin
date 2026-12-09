@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 
 globalThis.document = { getElementById: () => null };
 globalThis.window = globalThis;
-const { compareHtml, spanMarks, endText, tapeHint, savedText } = await import("../../apps/web/js/measureview.js");
+const { compareHtml, spanMarks, endText, tapeHint, savedText, dimChainSvg } = await import("../../apps/web/js/measureview.js");
 
 const wall = (id, s, e) => ({ wall_id: id, start: s, end: e, thickness_m: 0.1 });
 const room = { walls: [wall("l", [0, 0], [0, 9]), wall("entry", [14.52, 1], [14.52, 7]), wall("top", [0, 0], [19.86, 0]), wall("r", [19.86, 0], [19.86, 9])] };
@@ -30,10 +30,17 @@ test("대조표는 도면 숫자와 집 길이, 차이, OK·확인 필요를 나
   assert.match(t, /30 mm/);
 });
 
+test("구간 밑 누적 거리는 어느 벽부터 더한 값인지 적는다 (바깥선·치수선 같은 말 대신 벽 이름)", () => {
+  const second = row({ index: 1, from_wall: "entry", to_wall: "r", sum_mm: 19860 });
+  const t = text(compareHtml({ ...result, rows: [row({}), second], conflicts: [], notes: [] }, names));
+  assert.match(t, /거실 왼쪽 바깥벽부터 더하면 19,860/);
+  assert.doesNotMatch(t, /바깥선에서/);
+});
+
 test("14,520은 벽 길이가 아니라 왼쪽 바깥선에서 그 벽까지 거리라고 한 줄로 알린다", () => {
   const t = text(compareHtml(result, names));
-  assert.match(t, /왼쪽 바깥선에서 현관·침실 3 옆 세로줄까지: 위 치수줄 14,520, 아래 치수줄 14,700\..*집은 14,520에 맞췄어요/);
-  assert.match(t, /벽 길이가 아니라/);
+  assert.match(t, /현관·침실 3 옆 세로줄 자리: 거실 왼쪽 바깥벽에서 위 치수줄로는 14,520, 아래 치수줄로는 14,700이에요\./);
+  assert.match(t, /벽 길이가 아니라 거실 왼쪽 바깥벽에서 그 줄까지 거리예요\. 두 숫자가 달라서 집은 14,520에 맞췄어요/);
   assert.match(t, /오른쪽 치수가 서로 맞지 않아요/);
 });
 
@@ -81,7 +88,25 @@ test("줄이 방 여럿을 지나면 문이 난 방으로 짧게 부른다 (방 
   const many = Object.fromEntries(rooms.map((r, i) => [`s${i}`, { name: `${r} 오른쪽 벽`, rooms: [r] }]));
   const house = { walls: rooms.map((_, i) => wall(`s${i}`, [14.52, i], [14.52, i + 1])), openings: [{ opening_id: "d1", type: "door", wall_id: "s3" }, { opening_id: "w1", type: "window", wall_id: "s0" }] };
   const out = { ...result, conflicts: [{ ...result.conflicts[0], wall_id: "s0", line_walls: Object.keys(many) }] };
-  assert.match(text(compareHtml(out, { ...names, ...many }, house)), /왼쪽 바깥선에서 현관 옆 세로줄까지/);
+  assert.match(text(compareHtml(out, { ...names, ...many }, house)), /현관 옆 세로줄 자리: 거실 왼쪽 바깥벽에서/);
   const shut = text(compareHtml(out, { ...names, ...many }, { ...house, openings: [] }));
-  assert.match(shut, /왼쪽 바깥선에서 발코니 1·침실 1 옆 세로줄까지/, "문이 없으면 긴 벽부터 두 방까지만");
+  assert.match(shut, /발코니 1·침실 1 옆 세로줄 자리/, "문이 없으면 긴 벽부터 두 방까지만");
+});
+
+test("평면도 치수줄: 도면처럼 구간마다 집 치수를 적고, 도면과 다르면 도면 숫자를 같이 붉게 적는다", () => {
+  const pv = { sw: (px) => px * 0.01 };
+  const svg = dimChainSvg(pv, room, result, 0);
+  const labels = [...svg.matchAll(/<text[^>]*class="([^"]*)"[^>]*>([^<]*)<\/text>/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(labels.map((l) => l[1]), ["3,550", "3,620 (도면 3,800)"]); // 벽이 없는 구간은 그을 자리가 없어 빠진다
+  assert.ok(!labels[0][0].includes("warn") && labels[1][0].includes("warn"));
+  assert.match(svg, /class="dim-chain"/);
+  assert.equal(dimChainSvg(pv, room, { available: false, rows: [] }, 0), "");
+});
+
+test("평면도 치수줄은 줄마다 바깥으로 한 칸씩 물러나 겹치지 않는다 (나눈 줄 안쪽, 전체 줄 바깥)", () => {
+  const pv = { sw: (px) => px * 0.01 };
+  const two = { ...result, rows: [row({}), row({ row: 1, total: true, drawing_mm: 19860, built_mm: 19860, to_wall: "r" })] };
+  const ys = [...dimChainSvg(pv, room, two, 0).matchAll(/<line class="dim-line dim-main"[^>]*y1="([-\d.]+)"/g)].map((m) => +m[1]);
+  assert.equal(ys.length, 2);
+  assert.ok(ys[1] < ys[0], "전체 줄이 더 위(바깥)");
 });

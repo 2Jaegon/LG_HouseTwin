@@ -1,7 +1,7 @@
 // 도면 벽 확인 화면: 3D를 만들기 전에 잘못 읽힌 벽은 눌러 지우고, 빠진 벽은 두 점을 찍어 그린다.
 // 밑에 올린 도면을 깔아 견줘 본다. 계산(고르기·스냅·되돌리기)은 walledit.js, 저장은 PUT /api/projects/{pid}/walls.
 import { api, apiUrl, esc, toast } from "./core.js";
-import { snapPoint, createEdit, viewBox, hitWall } from "./walledit.js";
+import { snapPoint, createEdit, viewBox, hitWall, hitOpening, openingEnds } from "./walledit.js";
 
 const TAP_PX = 8;    // 이보다 많이 움직이면 누르기가 아니라 끌기
 const REACH_PX = 16; // 손가락·마우스가 벽에 닿았다고 보는 거리 (화면 px)
@@ -10,19 +10,37 @@ const HINT = {
   erase: "지울 벽을 누르세요. 지운 벽을 다시 누르면 살아나요.",
   draw: "벽이 시작하는 곳과 끝나는 곳을 차례로 누르세요. 벽 끝과 직각에 맞춰 붙어요.",
   second: "끝나는 곳을 누르세요. 그만두려면 Esc를 누르거나 시작점을 다시 누르세요.",
+  door: "문을 넣을 벽 자리를 누르세요 (폭 900 mm). 문을 다시 누르면 빠져요. 크기는 3D에서 바꿀 수 있어요.",
+  window: "창을 넣을 벽 자리를 누르세요 (폭 1,200 mm). 창을 다시 누르면 빠져요. 크기는 3D에서 바꿀 수 있어요.",
+};
+const PUT = { door: "문", window: "창" };
+// 도구 라인 아이콘 (24 칸, 선 1.6). 벽 그리기는 두 점 잇기, 문·창은 평면도 기호 그대로
+const icon = (d) => `<svg class="wc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC = {
+  erase: icon('<path d="M14.5 4.5l5 5-8.5 8.5H6l-2-2a1.5 1.5 0 0 1 0-2.1z"/><path d="M9 10l5 5"/><path d="M13 20h7"/>'),
+  draw: icon('<circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="5.5" r="2"/><path d="M7 17l10-10"/>'),
+  door: icon('<path d="M4 20h16"/><path d="M6 20V6"/><path d="M6 6a14 14 0 0 1 14 14"/>'),
+  window: icon('<rect x="3" y="9" width="18" height="6" rx="1"/><path d="M3 12h18"/>'),
+  undo: icon('<path d="M9 5L4 10l5 5"/><path d="M4 10h10a5 5 0 0 1 0 10h-3"/>'),
+  plus: icon('<path d="M12 5v14M5 12h14"/>'),
+  minus: icon('<path d="M5 12h14"/>'),
+  fit: icon('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
 };
 const mmText = (a, b) => `${Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) * 1000).toLocaleString("ko-KR")} mm`;
 
 /** 벽이 도면에서 온 집이면 확인 화면을 열고, '이대로 만들기'까지 기다린다.
- *  → "done"(확인함) | "skip"(볼 벽이 없음) | "left"(다른 화면으로 나감) */
-export async function openWallCheck({ pid, token }) {
+ *  again: 집을 만든 뒤 편집기에서 다시 여는 것 (닫기가 있고 저장하면 3D를 다시 그린다).
+ *  → "done"(확인함) | "saved"(고쳐서 저장함) | "skip"(볼 벽이 없음) | "left"(다른 화면으로 나감) | "closed"(닫음) */
+export async function openWallCheck({ pid, token, again = false }) {
   const data = await api(`/api/projects/${pid}/walls/check`).catch(() => null); // 서버가 아직 예전이면 건너뛴다
   if (!data?.needed || !data.walls.length) return "skip";
-  return new Promise((resolve) => mount(pid, token, data, resolve));
+  return new Promise((resolve) => mount(pid, token, data, resolve, again));
 }
 
-function mount(pid, token, data, resolve) {
+function mount(pid, token, data, resolve, again) {
   const edit = createEdit(data.walls);
+  // 읽힌 문·창 (id가 없는 예전 서버는 빼기만 못 한다)
+  const read = data.openings.map((o) => ({ ...o, wall: o.wall_id }));
   const deg = data.turn_deg || 0;
   const home = viewBox(data.walls, deg);
   let view = [...home], mode = "erase", from = null, hover = null, saving = false;
@@ -34,28 +52,31 @@ function mount(pid, token, data, resolve) {
   el.setAttribute("aria-labelledby", "wcTitle");
   el.innerHTML = `
     <header class="wc-head">
-      <div><h2 id="wcTitle">벽을 확인해 주세요</h2><p>도면과 다른 곳만 고치면 돼요. 맞으면 바로 만드세요.</p></div>
-      <button type="button" class="primary" id="wcDone">이대로 만들기</button>
+      ${again
+        ? `<div><h2 id="wcTitle">벽·문·창 고치기</h2><p>도면과 다른 곳을 고치고 저장하면 3D를 다시 그려요.</p></div>
+      <div class="wc-acts"><button type="button" class="ghost" id="wcClose">닫기</button><button type="button" class="primary" id="wcDone">저장</button></div>`
+        : `<div><h2 id="wcTitle">벽을 확인해 주세요</h2><p>도면과 다른 곳만 고치면 돼요. 맞으면 바로 만드세요.</p></div>
+      <button type="button" class="primary" id="wcDone">이대로 만들기</button>`}
     </header>
     <div class="wc-bar" role="toolbar" aria-label="벽 고치기">
       <div class="seg" role="group" aria-label="하는 일">
-        <button type="button" data-mode="erase">지우기</button><button type="button" data-mode="draw">벽 그리기</button>
+        <button type="button" data-mode="erase">${IC.erase}<span>지우기</span></button><button type="button" data-mode="draw">${IC.draw}<span>벽 그리기</span></button><button type="button" data-mode="door">${IC.door}<span>문 넣기</span></button><button type="button" data-mode="window">${IC.window}<span>창 넣기</span></button>
       </div>
-      <button type="button" class="ghost" id="wcUndo" title="되돌리기 (Ctrl+Z)">되돌리기</button>
+      <button type="button" class="ghost" id="wcUndo" title="되돌리기 (Ctrl+Z)">${IC.undo}<span>되돌리기</span></button>
       <span class="wc-count" id="wcCount" aria-live="polite"></span>
       <span class="spacer"></span>
       ${data.image ? `<label class="wc-under"><input type="checkbox" id="wcImg" checked> 도면 같이 보기</label>` : ""}
-      <div class="wc-zoom" role="group" aria-label="크게·작게">
-        <button type="button" class="ghost" data-zoom="0.8" aria-label="크게 보기">+</button>
-        <button type="button" class="ghost" data-zoom="1.25" aria-label="작게 보기">−</button>
-        <button type="button" class="ghost" data-zoom="fit">전체</button>
-      </div>
     </div>
     <div class="wc-stage"><svg id="wcSvg" preserveAspectRatio="xMidYMid meet" aria-label="우리 집 평면">
       <g id="wcPlan" transform="rotate(${deg})">
         ${data.image ? `<image id="wcImage" href="${esc(apiUrl(`/api/projects/${pid}/files/floorplan`))}" width="${data.image.w}" height="${data.image.h}" transform="matrix(${data.image.matrix.join(" ")})" preserveAspectRatio="none"/>` : ""}
         <g id="wcWalls"></g><g id="wcOpenings"></g><g id="wcLabels"></g><g id="wcDraft"></g>
-      </g></svg></div>
+      </g></svg>
+      <div class="wc-zoom" role="group" aria-label="크게·작게">
+        <button type="button" data-zoom="0.8" aria-label="크게 보기" title="크게 보기">${IC.plus}</button>
+        <button type="button" data-zoom="1.25" aria-label="작게 보기" title="작게 보기">${IC.minus}</button>
+        <button type="button" data-zoom="fit" aria-label="집 전체 보기" title="집 전체 보기">${IC.fit}</button>
+      </div></div>
     <p class="wc-hint" id="wcHint" aria-live="polite"></p>`;
   document.body.append(el);
   const $ = (id) => el.querySelector(`#${id}`);
@@ -74,15 +95,17 @@ function mount(pid, token, data, resolve) {
       return line(w.start, w.end, cls, gone ? 0.05 : Math.max(w.thickness_m || 0.1, 0.07),
         ` data-wall="${esc(w.id)}" tabindex="0" role="button" aria-label="${esc(label)}"`);
     }).join("");
-    // 문·창 자리 (벽을 지우면 같이 없어진다)
-    const byId = Object.fromEntries(data.walls.map((w) => [w.id, w]));
-    $("wcOpenings").innerHTML = data.openings.map((o) => {
-      const w = byId[o.wall_id];
-      if (!w || edit.removed.has(w.id)) return "";
-      const len = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) || 1;
-      const at = (t) => [w.start[0] + ((w.end[0] - w.start[0]) * t) / len, w.start[1] + ((w.end[1] - w.start[1]) * t) / len];
-      return line(at(o.offset_m), at(o.offset_m + o.width_m), `wc-op ${o.type}`, (w.thickness_m || 0.1) * 0.7);
-    }).join("");
+    // 문·창 자리 (벽을 지우면 같이 없어진다). 뺀 것은 흐리게 남겨 다시 누르면 살린다
+    const byId = Object.fromEntries(edit.standing().map((w) => [w.id, w]));
+    const mark = (o, cls) => {
+      const w = byId[o.wall];
+      if (!w) return "";
+      const [a, b] = openingEnds(o, w), name = o.type === "window" ? "창" : "문";
+      const label = `${name} ${Math.round(o.width_m * 1000).toLocaleString("ko-KR")} mm`;
+      return line(a, b, `wc-op ${o.type}${cls}`, (w.thickness_m || 0.1) * 0.7, ` role="img" aria-label="${esc(label)}"`);
+    };
+    $("wcOpenings").innerHTML = [...read.map((o) => mark(o, edit.gone.has(o.id) ? " gone" : "")),
+      ...edit.openings().map((o) => mark(o, " new"))].join("");
   };
 
   $("wcLabels").innerHTML = data.labels.map((x) => text(x.at, x.text, "wc-label", 0.26)).join("");
@@ -109,8 +132,8 @@ function mount(pid, token, data, resolve) {
     el.dataset.mode = mode;
     $("wcUndo").disabled = !edit.canUndo() || saving;
     $("wcDone").disabled = saving;
-    const n = edit.removed.size, m = edit.added().length;
-    $("wcCount").textContent = n || m ? [n && `지운 벽 ${n}`, m && `새 벽 ${m}`].filter(Boolean).join(" · ") : "";
+    const n = edit.removed.size, m = edit.added().length, k = edit.openings().length, g = edit.gone.size;
+    $("wcCount").textContent = [n && `지운 벽 ${n}`, m && `새 벽 ${m}`, k && `넣은 문·창 ${k}`, g && `뺀 문·창 ${g}`].filter(Boolean).join(" · ");
     $("wcHint").textContent = HINT[mode === "draw" && from ? "second" : mode];
   };
 
@@ -134,6 +157,16 @@ function mount(pid, token, data, resolve) {
     if (mode === "erase") {
       const w = hitWall(p, [...edit.added(), ...data.walls], tol);
       if (w) toggle(w.id);
+      return;
+    }
+    if (PUT[mode]) {
+      const standing = edit.standing();
+      const o = hitOpening(p, [...edit.openings(), ...read.filter((x) => x.id)], standing, tol);
+      if (o) { edit.toggleOpening(o.id); render(); return; }
+      const w = hitWall(p, standing, tol);
+      if (!w) return;
+      if (!edit.putOpening(w, mode, p)) toast(`이 벽은 짧아서 ${PUT[mode]}이 들어가지 않아요`, true);
+      render();
       return;
     }
     const s = snapPoint(p, edit.standing(), { from, tol: Math.max(tol, 0.2) });
@@ -203,6 +236,7 @@ function mount(pid, token, data, resolve) {
   const onKey = (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undo(); }
     else if (e.key === "Escape" && from) { from = null; hover = null; render(); }
+    else if (e.key === "Escape" && again && !saving) close("closed");
   };
   const close = (result) => {
     document.removeEventListener("keydown", onKey);
@@ -214,18 +248,21 @@ function mount(pid, token, data, resolve) {
   document.addEventListener("keydown", onKey);
   window.addEventListener("hashchange", onLeave);
 
+  if (again) $("wcClose").onclick = () => close("closed");
+  const label = again ? "저장" : "이대로 만들기";
   $("wcDone").onclick = async () => {
-    if (!edit.dirty()) return close("done");
+    if (!edit.dirty()) return close(again ? "closed" : "done");
     saving = true;
     from = null;
-    $("wcDone").textContent = "고친 벽으로 만드는 중…";
+    $("wcDone").textContent = again ? "3D 다시 그리는 중…" : "고친 벽으로 만드는 중…";
     render();
     try {
-      await api(`/api/projects/${pid}/walls`, { method: "PUT", body: JSON.stringify(edit.payload()), headers: { "x-share-token": token } });
-      close("done");
+      const headers = token ? { "x-share-token": token } : {};
+      await api(`/api/projects/${pid}/walls`, { method: "PUT", body: JSON.stringify(edit.payload()), headers });
+      close(again ? "saved" : "done");
     } catch (e) {
       saving = false;
-      $("wcDone").textContent = "이대로 만들기";
+      $("wcDone").textContent = label;
       render();
       toast(e.message, true);
     }

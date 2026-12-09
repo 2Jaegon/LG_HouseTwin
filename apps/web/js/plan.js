@@ -21,6 +21,7 @@ const textW = (text, size) => [...text].reduce((a, c) => a + (KO.test(c) ? 1 : C
 
 /** opts.viewDeg(°): 집 좌표를 그만큼 돌려서 그린다 (화면 = R(viewDeg)·집). 스캔 + 도면 집을 올린 도면 방향으로 보여 줄 때 쓴다.
  *  room.json은 그대로이고 그림만 돈다: 글자·격자·나침반·축척은 똑바로, 누른 자리(toWorld)는 집 좌표로 돌아온다.
+ *  opts.edgePx: 바깥 여백(화면 px). 치수줄을 덧그릴 때 넓힌다.
  *  돌렸을 때는 집 좌표로 그리는 것들이 <g id="planLayer"> 안에 있다. 뒤에 덧그릴 것은 반환한 layer에 넣는다 */
 export function planView(svg, room, opts = {}) {
   const deg = opts.viewDeg || 0, rad = (deg * Math.PI) / 180, cs = Math.cos(rad), sn = Math.sin(rad);
@@ -29,7 +30,7 @@ export function planView(svg, room, opts = {}) {
   const box = (ps) => [Math.min(...ps.map((p) => p[0])), Math.min(...ps.map((p) => p[1])), Math.max(...ps.map((p) => p[0])), Math.max(...ps.map((p) => p[1]))];
   const ends = room.walls.flatMap((w) => [w.start, w.end]);
   const [minX, minY, maxX, maxY] = box(ends.map(V)), [wx0, wy0, wx1, wy1] = box(ends);
-  const pad = Math.max(0.5, (EDGE_PX * (maxX - minX)) / 600); // 큰 집은 화면 1px이 길어서 여백도 넓혀야 바깥 이름표가 들어간다
+  const pad = Math.max(0.5, ((opts.edgePx || EDGE_PX) * (maxX - minX)) / 600); // 큰 집은 화면 1px이 길어서 여백도 넓혀야 바깥 이름표가 들어간다
   const view = [minX - pad, minY - pad, maxX + pad, maxY + pad];
   svg.setAttribute("viewBox", `${view[0]} ${view[1]} ${view[2] - view[0]} ${view[3] - view[1]}`);
   const across = maxX - minX + 2 * pad, down = maxY - minY + 2 * pad;
@@ -82,7 +83,8 @@ export function planView(svg, room, opts = {}) {
   }
   for (const w of room.walls) {
     const sel = opts.selectedWall === w.wall_id ? " sel" : "";
-    html += `<line class="wall${w.measured ? " measured" : ""}${sel}" data-wall="${w.wall_id}" x1="${w.start[0]}" y1="${w.start[1]}" x2="${w.end[0]}" y2="${w.end[1]}" style="stroke-width:${Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX))}px;cursor:pointer"/>`;
+    const [a, b] = wallSpan(w, room.walls);
+    html += `<line class="wall${w.measured ? " measured" : ""}${sel}" data-wall="${w.wall_id}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke-width:${Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX))}px;stroke-linecap:butt;cursor:pointer"/>`;
   }
   for (const b of room.beams || []) { // 보: 천장 밑에 있는 것이라 벽 선이 아니라 양쪽 면 점선 두 줄 (밑은 통로)
     const dx = b.end[0] - b.start[0], dy = b.end[1] - b.start[1], L = Math.hypot(dx, dy) || 1, h = b.thickness_m / 2;
@@ -171,6 +173,17 @@ function wireWallTip(svg, tip, selected) {
   svg.addEventListener("pointerover", (e) => { const id = e.target?.dataset?.wall; if (id) show(id); });
   svg.addEventListener("pointerdown", (e) => show(e.target?.dataset?.wall ?? null));
   svg.addEventListener("pointerout", (e) => { if (e.target?.dataset?.wall && e.pointerType !== "touch") show(null); });
+}
+
+/** 벽 선을 그릴 양 끝. 3D 벽 상자와 같다 (worker/wall_gaps.corner_fill): 벽은 잰 끝에서 끝나고,
+ *  다른 벽과 가운데 줄 끝이 한 점에서 만나는 모서리(도면 벽)만 상대 벽 두께 반만큼 늘여 귀퉁이를 채운다 */
+const MEET_M = 0.005;
+function wallSpan(w, walls) {
+  const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
+  const grow = (p) => Math.max(0, ...walls.filter((o) => o !== w && [o.start, o.end].some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < MEET_M))
+    .map((o) => (o.thickness_m || 0.1) / 2));
+  const g0 = grow(w.start), g1 = grow(w.end), r = (v) => +v.toFixed(4);
+  return [[r(w.start[0] - (dx / L) * g0), r(w.start[1] - (dy / L) * g0)], [r(w.end[0] + (dx / L) * g1), r(w.end[1] + (dy / L) * g1)]];
 }
 
 /** 벽 끝 눈금: 벽을 가로지르는 짧은 선 (집 좌표). reach = 벽 두께 밖으로 더 나가는 길이 */

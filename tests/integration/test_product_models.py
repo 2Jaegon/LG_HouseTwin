@@ -73,6 +73,8 @@ LINEUP = json.loads((ROOT / "data/catalog/lineup.json").read_text(encoding="utf-
 SHOWN = [p for p in CATALOG if p["sku"] in LINEUP]  # 화면에 내놓는 모델. 직접 만든 모델은 archive/own-models-2026-11-24에 따로 둔다
 MAX_TOTAL_MB = 210  # 묶음 원본은 1.5 GB다. 저장소에는 줄인 것만 둔다. 문 열리는 냉장고 27개(약 55 MB)·식기세척기 21개(약 22 MB)·김치냉장고 20개(약 33 MB)·광파오븐 14개(약 27 MB)는 부품을 합치지 않아 크다
 MAX_UPLOADED_MB = 10  # 첨부 80 SKU/50 GLB를 형상·색상·재질 축소 없이 추가한 별도 예산
+MAX_LAUNDRY_MB = 55  # R6의 실제 56모델·두 문 구조를 유지한 추가 스트리밍 자산
+OWNED_ONLY = {'RG20GN'}  # LGE.COM 정보전용, 보유품 모델은 쓰되 구매 라인업에는 넣지 않는다
 
 
 @pytest.fixture(scope="module")
@@ -90,7 +92,9 @@ def companions() -> dict:
 
 
 def test_index_lists_exactly_the_lineup(index):
-    assert set(index["models"]) == set(LINEUP) == {p["sku"] for p in SHOWN}
+    assert set(index["models"]) == set(LINEUP) | OWNED_ONLY
+    assert set(LINEUP) == {p["sku"] for p in SHOWN}
+    assert all(p['options'].get('purchase_eligible') == 'false' for p in CATALOG if p['sku'] in OWNED_ONLY)
     used = {e["file"] for e in index["models"].values()} | {c["file"] for c in companions().values()}
     assert {f.name for f in MODELS.glob("*.glb")} == used
     assert all(e["layout"] == "handoff" for e in index["models"].values())
@@ -98,12 +102,17 @@ def test_index_lists_exactly_the_lineup(index):
     added = {f["output_file"] for f in manifest["files"]}
     total = sum(f.stat().st_size for f in MODELS.glob("*.glb"))
     incoming = sum((MODELS / f).stat().st_size for f in added)
-    assert total - incoming < MAX_TOTAL_MB * 1e6
+    laundry = json.loads((ROOT / 'data/models/laundry-r6-2026-12-08.json').read_text(encoding='utf-8'))
+    new_laundry = sum((MODELS / x['file']).stat().st_size for x in laundry['added_files'])
+    archived = sum((ROOT / laundry['archive'] / x['file']).stat().st_size for x in laundry['archived_files'])
+    assert total - incoming - new_laundry < MAX_TOTAL_MB * 1e6
     assert incoming < MAX_UPLOADED_MB * 1e6
-    assert total < (MAX_TOTAL_MB + MAX_UPLOADED_MB) * 1e6
+    assert new_laundry < MAX_LAUNDRY_MB * 1e6
+    assert total < (MAX_TOTAL_MB + MAX_UPLOADED_MB + MAX_LAUNDRY_MB) * 1e6
     assert incoming == manifest["budget"]["new_files_bytes"]
-    assert total - incoming == manifest["budget"]["retained_bytes"]
-    assert total == manifest["budget"]["active_bytes"]
+    assert total + archived - new_laundry - incoming == manifest["budget"]["retained_bytes"]
+    assert total + archived - new_laundry == manifest["budget"]["active_bytes"]
+    assert total == laundry['budget']['active_bytes']
 
 
 def test_lineup_is_only_what_lge_sells_now():
@@ -126,10 +135,10 @@ def test_colours_of_one_model_share_a_file(index):
         for sku in skus:
             variant = index["models"][sku].get("variant")
             if variant:
-                assert variant == LINEUP[sku]["handoff_sku"] and variant in names, sku
+                assert variant == (LINEUP[sku]["handoff_sku"] if sku in LINEUP else sku) and variant in names, sku
         # 새 전달본으로 옮겨 간 모델의 색은 옛 파일에 남아 있어도 된다 (그 모델은 새 파일을 쓴다)
-        moved = {LINEUP[s]["handoff_sku"] for s, e in index["models"].items() if e["file"] != file}
-        assert set(names) <= {LINEUP[s]["handoff_sku"] for s in skus} | moved, f"{file}: 내놓지 않는 색이 남아 있다"
+        moved = {LINEUP[s]["handoff_sku"] if s in LINEUP else s for s, e in index["models"].items() if e["file"] != file}
+        assert set(names) <= {LINEUP[s]["handoff_sku"] if s in LINEUP else s for s in skus} | moved, f"{file}: 내놓지 않는 색이 남아 있다"
         if len({index["models"][s].get("variant") for s in skus}) == 1:
             assert len(skus) == 1 or not names, f"{file}: 색 구분이 없다"
 
@@ -154,7 +163,7 @@ def test_model_matches_catalog_dims(prod, index):
 def test_handoff_models_keep_their_datum_and_colour():
     """전달본 모델: 빌트인 인덕션은 상판에 닿는 면이 0이라 몸통이 상판 아래로 들어간다. 나머지는 바닥(놓는 면)이 0이다."""
     models = handoff()
-    assert set(models) == set(LINEUP)
+    assert set(models) == set(LINEUP) | OWNED_ONLY
     by_sku = {p["sku"]: p for p in CATALOG}
     noted = [s for s, info in models.items() if "size_note" in info and not info.get("model_review")]
     assert len(noted) <= 10, noted
@@ -201,7 +210,7 @@ def test_rigged_models_keep_their_moving_parts(index):
     """문이 열리는 모델(index.json의 rig): 경첩·서랍·노크온 부품 이름이 GLB에 그대로 있고, 닫힌 모습이 카탈로그 치수다.
     문 각도 상한은 전달본 값 그대로다 (공식 110°·135°, 공식 값이 없는 문은 임시 상한). 자세한 확인은 test_fridge_induction_handoff.py"""
     rigged = {sku: e for sku, e in index["models"].items() if e.get("rig")}
-    assert "G646GBB341" in rigged and "DUE6BGE" in rigged and "FX25GAR" in rigged and len(rigged) == 86  # 냉장고 27 + 식기세척기 21 + 김치냉장고 20 + 광파오븐 14 + 세탁기·건조기 4
+    assert "G646GBB341" in rigged and "DUE6BGE" in rigged and "FX25GAR" in rigged and len(rigged) == 138  # 기존 가전82 + 세탁R6 실제56모델
     for sku, e in rigged.items():
         spec = json.loads((MODELS / e["rig"]).read_text(encoding="utf-8"))
         names = {n.get("name") for n in read_glb(MODELS / e["file"])["nodes"]}

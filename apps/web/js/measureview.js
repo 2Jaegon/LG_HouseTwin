@@ -7,7 +7,7 @@ import { viewTurnDeg } from "./planmath.js";
 import { wallLength, wallNames, wallTitle } from "./wallnames.js";
 
 const SIDE_KO = { top: "위", bottom: "아래", left: "왼쪽", right: "오른쪽" };
-const START_KO = { x: "왼쪽 바깥선에서", y: "맨 위 치수선 시작에서" };
+const START_KO = { x: "도면 왼쪽 끝", y: "도면 맨 위" }; // 시작 벽을 모를 때
 const mm = (v) => Math.round(v).toLocaleString("ko-KR");
 const signed = (v) => (v > 0 ? `+${mm(v)}` : v < 0 ? `−${mm(-v)}` : "0");
 const nameOf = (names, id) => names[id]?.name ?? "벽 없음";
@@ -27,7 +27,11 @@ export const endText = (s, names) => (s.kind === "free" || !names[s.wall_id] ? "
 /** '도면과 비교' 칸의 내용. 구간 줄(data-row)과 서로 다른 숫자(data-conflict)를 누르면 평면도에 그 구간을 긋는다 */
 export function compareHtml(out, names, house = null) {
   if (!out.available) return `<p class="mv-empty">${esc(out.reason)}</p>`;
-  const conflicts = out.conflicts.map((c, i) => `<button type="button" class="mv-note warn" data-conflict="${i}">${START_KO[c.axis]} ${esc(lineName(names, c, house))}까지: ${SIDE_KO[c.a.side]} 치수줄 ${mm(c.a.mm)}, ${SIDE_KO[c.b.side]} 치수줄 ${mm(c.b.mm)}. 도면 숫자가 서로 달라서 집은 ${mm(c.built_mm)}에 맞췄어요 (벽 길이가 아니라 그 벽이 선 자리예요)</button>`).join("");
+  const from = (id, axis) => names[id]?.name ?? START_KO[axis];
+  const conflicts = out.conflicts.map((c, i) => { const f = esc(from(c.from_wall, c.axis));
+    return `<button type="button" class="mv-note warn" data-conflict="${i}">${esc(lineName(names, c, house))} 자리: ${f}에서 ${SIDE_KO[c.a.side]} 치수줄로는 ${mm(c.a.mm)}, ${SIDE_KO[c.b.side]} 치수줄로는 ${mm(c.b.mm)}이에요. 벽 길이가 아니라 ${f}에서 그 줄까지 거리예요. 두 숫자가 달라서 집은 ${mm(c.built_mm)}에 맞췄어요</button>`; }).join("");
+  const firstWall = {}; // 치수줄마다 처음 벽: 누적 거리를 어디부터 더했는지 적는다
+  for (const r of out.rows) if (r.index === 0) firstWall[`${r.side}:${r.row}`] = r.from_wall;
   const gone = out.rows.some((r) => r.status === "no_wall") ? ["'벽 없음'은 만든 집에 그 자리 벽이 없는 곳이에요. 계단·엘리베이터처럼 집에 넣지 않은 자리일 수 있어요"] : [];
   const notes = [...out.notes, ...gone].map((n) => `<p class="mv-note">${esc(n)}</p>`).join("");
   const groups = ["top", "bottom", "left", "right"].map((side) => {
@@ -37,7 +41,7 @@ export function compareHtml(out, names, house = null) {
       const bad = r.status !== "ok", state = r.status === "ok" ? "OK" : r.status === "no_wall" ? "벽 없음 · 확인 필요" : "확인 필요";
       return `<tr data-row="${i}"${bad ? ' class="bad"' : ""}>
         <td><button type="button" class="mv-span">${r.total ? "<b>전체</b> " : ""}${esc(nameOf(names, r.from_wall))} → ${esc(nameOf(names, r.to_wall))}</button>
-          ${r.total || !r.index ? "" : `<small>${START_KO[side === "top" || side === "bottom" ? "x" : "y"]} ${mm(r.sum_mm)}</small>`}</td>
+          ${r.total || !r.index ? "" : `<small>${esc(from(firstWall[`${side}:${r.row}`], side === "top" || side === "bottom" ? "x" : "y"))}부터 더하면 ${mm(r.sum_mm)}</small>`}</td>
         <td class="n">${mm(r.drawing_mm)}</td><td class="n">${r.built_mm == null ? "—" : mm(r.built_mm)}</td>
         <td class="n">${r.diff_mm == null ? "—" : signed(r.diff_mm)}<small class="mv-state">${state}</small></td></tr>`;
     }).join("")}</tbody>`;
@@ -69,6 +73,29 @@ export function spanMarks(room, side, fromId, toId, viewDeg, margin) {
 }
 
 const line = (a, b, cls, width) => `<line class="${cls}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke-width:${width}px"/>`;
+
+export const DIM_BASE_PX = 46, DIM_STEP_PX = 24; // 첫 치수줄은 바깥벽 이름표 밖에, 다음 줄은 한 칸씩 더 바깥에
+export const DIM_EDGE_PX = DIM_BASE_PX + DIM_STEP_PX + 26; // 치수줄 두 줄과 글자가 들어갈 평면도 여백
+
+/** 평면도 치수줄: 원래 도면처럼 네 변 밖에 치수 줄을 긋고 구간마다 만든 집의 길이를 적는다.
+ *  도면 숫자와 30 mm 넘게 다르면 "집 (도면 숫자)"를 붉게. 줄(row)마다 바깥으로 한 칸씩 물러난다. out = GET floorplan/compare */
+export function dimChainSvg(pv, room, out, deg) {
+  if (!out?.available) return "";
+  const f = pv.sw(11), parts = [];
+  for (const r of out.rows) {
+    const m = spanMarks(room, r.side, r.from_wall, r.to_wall, deg, pv.sw(DIM_BASE_PX + r.row * DIM_STEP_PX));
+    if (!m || r.built_mm == null) continue;
+    const bad = r.status !== "ok";
+    const dx = m.b[0] - m.a[0], dy = m.b[1] - m.a[1], L = Math.hypot(dx, dy) || 1, n = [(-dy / L) * pv.sw(4), (dx / L) * pv.sw(4)];
+    const tick = (p) => line([p[0] - n[0], p[1] - n[1]], [p[0] + n[0], p[1] + n[1]], "dim-line", pv.sw(1.2));
+    const label = bad ? `${mm(r.built_mm)} (도면 ${mm(r.drawing_mm)})` : mm(r.built_mm);
+    const at = [(m.a[0] + m.b[0]) / 2 + m.out[0] * pv.sw(8), (m.a[1] + m.b[1]) / 2 + m.out[1] * pv.sw(8)];
+    parts.push(line(m.a, m.b, "dim-line dim-main", pv.sw(1)) + tick(m.a) + tick(m.b)
+      + (r.row === 0 ? m.ext.map(([p, q]) => line(p, q, "dim-ext", pv.sw(0.6))).join("") : "")
+      + svgText(at[0], at[1], f, esc(label), `class="dim-len${bad ? " warn" : ""}" text-anchor="middle" dominant-baseline="middle"`, `stroke-width:${f * 250}px`, -deg));
+  }
+  return parts.length ? `<g class="dim-chain">${parts.join("")}</g>` : "";
+}
 
 /** 재는 선: 양 끝 눈금과 거리 글자 (평면도를 그린 pv에 덧그린다). toward = 글자를 쓸 쪽 */
 function ruler(pv, deg, a, b, label, toward = null) {
@@ -121,17 +148,17 @@ export async function openMeasureView(pid, onChange) {
     }
     if (tab === "compare" && picked) {
       const m = spanMarks(room, picked.side, picked.from, picked.to, deg, pv.sw(34));
-      if (!m) return "";
+      if (!m) return dimChainSvg(pv, room, out, deg);
       const lit = room.walls.filter((w) => picked.line?.includes(w.wall_id)).map((w) => line(w.start, w.end, "mv-line", pv.sw(4))).join("");
-      return lit + m.ext.map(([p, q]) => line(p, q, "mv-ext", pv.sw(1))).join("") + ruler(pv, deg, m.a, m.b, picked.label, m.out);
+      return dimChainSvg(pv, room, out, deg) + lit + m.ext.map(([p, q]) => line(p, q, "mv-ext", pv.sw(1))).join("") + ruler(pv, deg, m.a, m.b, picked.label, m.out);
     }
-    return "";
+    return tab === "compare" ? dimChainSvg(pv, room, out, deg) : "";
   };
   const drawMarks = () => { const g = svg.querySelector("#mvMarks"); if (g) g.innerHTML = marks(); };
   const draw = () => {
     const box = svg.getBoundingClientRect();
     pv = planView(svg, room, { viewDeg: deg, hidden: project.scene_state.hidden_objects, hiddenOpenings: project.scene_state.hidden_openings,
-      selectedWall: tab === "wall" ? wall : undefined, tips: tab !== "points", size: box.width && box.height ? [box.width, box.height] : undefined });
+      selectedWall: tab === "wall" ? wall : undefined, tips: tab !== "points", edgePx: out?.available ? DIM_EDGE_PX : undefined, size: box.width && box.height ? [box.width, box.height] : undefined });
     pv.layer.insertAdjacentHTML("beforeend", `<g id="mvMarks"></g>`);
     drawMarks();
   };

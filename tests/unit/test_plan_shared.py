@@ -114,3 +114,45 @@ def test_unnamed_niche_behind_solid_wall_next_to_stairs_stays_in_home():
     # 계단실(6~9m)만 빠지고 신발장 칸(5~6m, y 0~2m)의 위벽·오른쪽벽은 남아야 한다
     top_niche = [w for w in room.walls if w.start[1] == w.end[1] == 0.0 and max(w.start[0], w.end[0]) == 6.0 and min(w.start[0], w.end[0]) == 5.0]
     assert len(top_niche) == 1
+
+
+# 현관이 제 칸인 집 (지예 집도면): 거실 6 × 4 m, 그 위 오른쪽에 현관 3 × 2 m, 현관 오른쪽에 공용 로비 3 × 2 m, 로비 아래 계단실.
+# 거실 ↔ 현관 중문(벽 3), 현관 ↔ 로비 현관문(벽 9), 로비 ↔ 계단실 문(벽 7). 벽 줄은 위 LINES 그대로
+ENTRY_DOORS = [PlanOpening(type="door", wall=3, offset_mm=1000, width_mm=1000), PlanOpening(type="door", wall=9, offset_mm=500, width_mm=1000),
+               PlanOpening(type="door", wall=7, offset_mm=1000, width_mm=1000)]
+
+
+def entry_house(spaces):
+    return room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=WALLS, openings=ENTRY_DOORS, exact=True, spaces=spaces))
+
+
+def has_entry_cell(room):
+    lines = {(w.start, w.end) for w in room.walls} | {(w.end, w.start) for w in room.walls}
+    front = [o for o in room.openings if {w.start[0] for w in room.walls if w.wall_id == o.wall_id} == {6.0}]
+    return ((3.0, 4.0), (3.0, 6.0)) in lines and ((3.0, 6.0), (6.0, 6.0)) in lines and len(front) == 1 and len(room.openings) == 2
+
+
+def test_entrance_read_into_the_living_room_name_still_keeps_its_own_cell_and_front_door():
+    # 2026-12-06 읽기: 방 이름을 읽는 AI가 흐리게 한 옆 칸의 '현관' 글자까지 거실 칸 이름으로 적었다 (주방 및 식당·거실·현관).
+    # 현관 칸은 이름 없는 칸이 되어 계단실에 붙은 공용 로비로 같이 빠지고, 현관문도 없어졌다
+    room = entry_house([PlanSpace(names=["거실", "현관"], x_mm=1500, y_mm=2000), PlanSpace(names=["계단실"], x_mm=7500, y_mm=2000)])
+    assert has_entry_cell(room)
+    at = {l.text: l.at for l in room.labels}
+    assert at["거실"] == (1.5, 2.0)
+    assert 3.0 < at["현관"][0] < 6.0 and 4.0 < at["현관"][1] < 6.0
+    assert max(p[0] for w in room.walls for p in (w.start, w.end)) == 6.0  # 로비·계단실은 그대로 빠진다
+
+
+def test_entrance_whose_name_was_not_read_at_all_is_still_the_entrance():
+    # 이름이 없어도: 공용부에서 문을 지나 들어와 다시 문을 지나야 집인 칸은 현관이다 (로비는 현관문 밖까지)
+    room = entry_house([PlanSpace(names=["거실"], x_mm=1500, y_mm=2000), PlanSpace(names=["계단실"], x_mm=7500, y_mm=2000)])
+    assert has_entry_cell(room)
+    at = {l.text: l.at for l in room.labels}
+    assert 3.0 < at["현관"][0] < 6.0 and 4.0 < at["현관"][1] < 6.0
+
+
+def test_entrance_read_in_its_own_cell_is_left_alone():
+    room = entry_house([PlanSpace(names=["거실"], x_mm=1500, y_mm=2000), PlanSpace(names=["현관"], x_mm=4500, y_mm=5000),
+                        PlanSpace(names=["계단실"], x_mm=7500, y_mm=2000)])
+    assert has_entry_cell(room)
+    assert [l.at for l in room.labels if l.text == "현관"] == [(4.5, 5.0)]
