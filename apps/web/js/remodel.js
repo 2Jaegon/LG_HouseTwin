@@ -1954,7 +1954,7 @@ export async function customer(pid) {
       return { kind: "wallRedo", op: step.op };
     }
     if (step.kind === "wallRedo") {
-      await api(step.op.url, { method: step.op.method, body: JSON.stringify(step.op.body) });
+      await api(`/api/projects/${pid}/walls/${step.op.path}`, { method: step.op.method, body: JSON.stringify(step.op.body) });
       return { kind: "wallUndo", op: step.op };
     }
     if (step.kind === "opHang") {
@@ -2684,9 +2684,9 @@ export async function customer(pid) {
   const MOVE_HINT = "옮기거나 높이를 바꿀 벽을 3D나 평면에서 누르세요 · Esc 그만";
   const wallById = (id) => room.walls.find((w) => w.wall_id === id);
   const moveSeg = (w, d) => movedSeg(w, d, room.walls);
-  const wallOp = async (url, body, method = "POST") => {
-    const r = await api(url, { method, body: JSON.stringify(body) });
-    remember({ kind: "wallUndo", op: { url, method, body } });
+  const wallOp = async (path, body, method = "POST") => { // path: '{벽 id}/move' 같은 벽 주소 뒤쪽
+    const r = await api(`/api/projects/${pid}/walls/${path}`, { method, body: JSON.stringify(body) });
+    remember({ kind: "wallUndo", op: { path, method, body } });
     return r;
   };
   const showMove = () => {
@@ -2714,7 +2714,7 @@ export async function customer(pid) {
     if (!w) return;
     d = Math.round(d * 1000) / 1000;
     if (Math.abs(d) < 0.001) { toast("옮길 거리를 mm로 적어 주세요", true); return; }
-    const r = await wallOp(`/api/projects/${pid}/walls/${w.wall_id}/move`, { distance_m: d });
+    const r = await wallOp(`${w.wall_id}/move`, { distance_m: d });
     wallMove.d = 0; wallMove.stop = null;
     if (r.removed?.includes(w.wall_id)) wallMove.id = null;
     toast(r.merged ? "벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 문·창은 없앴어요"
@@ -2739,7 +2739,7 @@ export async function customer(pid) {
     },
     pick: (id) => {
       if (!wallMove || !wallById(id)) return;
-      wallMove.id = id; wallMove.d = 0; wallMove.stop = null;
+      wallMove.id = id; wallMove.d = 0; wallMove.stop = null; selOp = null; // 방금 넣은 창 막대는 닫는다
       setHint("벽을 누른 채 끌어 옮기거나 오른쪽에 mm로 적으세요 · 나란한 벽 가까이 가면 붙어요 (Alt 누르면 안 붙음) · Esc 그만");
       renderInspector(); draw();
     },
@@ -2783,7 +2783,7 @@ export async function customer(pid) {
       $("wmSash")?.addEventListener("click", () => moveTo(sash));
       const setH = guard(async (h) => {
         if (!Number.isFinite(h) || h < 100 || h > 5000) { toast("벽 높이는 100 ~ 5,000 mm로 적어 주세요", true); return; }
-        const r = await wallOp(`/api/projects/${pid}/walls/${w.wall_id}/height`, { height_m: h / 1000 }, "PUT");
+        const r = await wallOp(`${w.wall_id}/height`, { height_m: h / 1000 }, "PUT");
         toast(`벽 높이를 ${mm(h)} mm로 바꿨어요${r.openings_removed?.length ? ` · 들어갈 자리가 없는 문·창 ${r.openings_removed.length}개는 뺐어요` : ""}`);
         await refresh(true);
       });
@@ -2794,7 +2794,7 @@ export async function customer(pid) {
       box.querySelectorAll("[data-wm-win]").forEach((b) => (b.onclick = guard(async () => {
         const x = WIN_PRESETS[+b.dataset.wmWin], v = presetMm(x, wallTopMm(w)), width = Math.min(x.w, Math.floor((L - 0.3) * 100) * 10);
         if (width < OP_MIN.w || v.h < OP_MIN.h) { toast("이 벽에는 창이 들어갈 자리가 모자라요", true); return; }
-        const r = await wallOp(`/api/projects/${pid}/walls/${w.wall_id}/openings`, { type: "window", width_m: width / 1000, height_m: v.h / 1000, sill_m: v.sill / 1000, style: x.style });
+        const r = await wallOp(`${w.wall_id}/openings`, { type: "window", width_m: width / 1000, height_m: v.h / 1000, sill_m: v.sill / 1000, style: x.style });
         toast(`${x.label}을 넣었어요 (폭 ${mm(width)} mm). 창을 누르면 크기를 바꿀 수 있어요`);
         await refresh(true);
         selOp = r.opening_id; renderAct();
@@ -2918,7 +2918,7 @@ export async function customer(pid) {
     const [sx, sy] = viewer.toScreen(xz, top + base), r = canvasEl.getBoundingClientRect();
     const w = actBar.offsetWidth, h = actBar.offsetHeight;
     // 오른쪽에 맞춤장 패널이 떠 있으면 그 패널 밑으로 들어가지 않게 패널 왼쪽까지만
-    const sideBody = studio.matches(".cab-sel, .alt-sel, .laundry-sel") && studio.querySelector(".side .side-body");
+    const sideBody = studio.matches(".cab-sel, .alt-sel, .laundry-sel, .wall-sel") && studio.querySelector(".side .side-body");
     const rightEdge = sideBody ? Math.min(r.width, sideBody.getBoundingClientRect().left - r.left) : r.width;
     const left = Math.min(Math.max(sx - r.left, w / 2 + 8), rightEdge - w / 2 - 8);
     // 위에 자리가 없으면(물건이 화면 위쪽에 있을 때) 물건을 덮지 않게 발밑으로 내린다
@@ -3300,6 +3300,7 @@ export async function customer(pid) {
     studio.classList.toggle('laundry-sel',!!x&&['washer','dryer','washer_dryer','wash_tower'].includes(prodOf(x.sku)?.category));
     // 넓은 화면은 오른쪽 패널이 없어서, 불가·조건부 제품을 고르면 대안 추천 칸만 카드로 띄운다
     studio.classList.toggle("alt-sel", !!x && wantsAlternatives(x));
+    studio.classList.toggle("wall-sel", !!(wallMove?.id && !x && !selObj)); // 넓은 화면엔 오른쪽 패널이 없어 확장 카드를 3D 오른쪽에 띄운다
     renderAct(); // 카드 클래스를 정한 뒤에 메뉴 자리를 잡는다 (카드 밑에 깔리지 않게)
     document.getElementById("plBox").hidden = !!(x || selObj || wallMove?.id);
     document.getElementById("chkBox").hidden = !!(x || selObj || wallMove?.id);
