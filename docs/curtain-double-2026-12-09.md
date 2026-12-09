@@ -87,6 +87,34 @@
 - **Fusion 레일 간격 확인: 미실행.** HouseTwinCab 애드인이 꺼져 있다. Python 상자 겹침 검사만 통과했다(Task 6).
 - 60 fps에서 눈으로 본 움직임: 위 '한계' 참고.
 
+## 전달 ZIP
+
+`tools/furniture/curtain_ref/package.py`로 만들었고, 저장소 밖 `HouseTwinCurtainRef/zip/`에 있다.
+
+- 참고 사진·비교 시트·다른 렌더는 넣지 않았다.
+- `--refs`로 참고 사진 세 장의 내용(sha256)도 대조했고, 같은 파일은 없었다.
+
+`HouseTwin_Curtain_DoubleWave_web_20261209.zip` (약 1.1 MB)
+
+| 파일 | 크기 | 내용 |
+|---|---|---|
+| double_wave.glb | 952,836 B | 커튼 GLB (저장소 `apps/web/models/curtains/`와 같은 파일) |
+| double_wave.png | 271,594 B | 썸네일 (Blender 렌더) |
+| colors.json | 632 B | 겉 색 6가지와 기본색 |
+| mount-spec.json | 약 2.6 KB | 장착 기준: 원점, 레일 깊이, 높이 규칙, 확장 규칙, 노드 이름, 모양 키 순서 |
+| catalog-entry.json | 3,044 B | 사양 파일 `data/curtains/double_wave.json` 그대로 |
+| README.md | 약 5 KB | 적용 안내 (`tools/furniture/curtain_ref/README.md`) |
+| QA.md | 약 13 KB | GLB 검수, Fusion 상태, 점수, 이 기록 |
+
+`HouseTwin_Curtain_DoubleWave_source_20261209.zip` (약 0.9 MB)
+
+| 파일 | 크기 | 내용 |
+|---|---|---|
+| double_wave.blend | 143,706 B | Blender 원본 |
+| fusion/job.json, fusion/STATUS.txt | 1,564 B, 104 B | Fusion 작업 파일과 "미검수(애드인 꺼짐)" 상태. f3d·STEP은 아직 없다. |
+| textures/inner_weave.png, outer_weave.png, outer_normal.png | 212,273 B, 135,796 B, 402,119 B | 노이즈로 만든 직조 텍스처 (사진 픽셀 안 씀) |
+| REBUILD.md | 약 1.5 KB | 다시 만드는 순서와 명령 (README의 '다시 만들기') |
+
 ## 검수하다 고친 것
 
 | 문제 | 고친 내용 | 테스트 |
