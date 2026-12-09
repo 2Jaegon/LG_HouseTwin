@@ -71,6 +71,22 @@ function fakeDocument(){
   return doc;
 }
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
+test('저장 중 화면 정리는 창을 강제로 제거하고 늦은 성공·실패가 이전 화면을 다시 그리지 않는다',async()=>{
+  for(const fail of [false,true]){
+    const document=fakeDocument(),done=[],marks=[];let resolve,reject;
+    const controller=brief.openComparisonBrief({profile,zones,room,document,markKitchenArea:p=>marks.push(p),save:()=>new Promise((a,b)=>{resolve=a;reject=b;}),onDone:r=>done.push(r)});
+    const q=s=>document.box.querySelector(s);
+    await q('[data-comparison-next]').click();await q('[data-comparison-next]').click();
+    const saving=q('[data-ka-ok]').click();await flush();
+    controller.close();assert.equal(document.box.removed,false,'사용자 취소는 저장 중 차단');
+    assert.equal(typeof controller.dispose,'function');controller.dispose();
+    const html=document.box.html;assert.equal(document.box.removed,true);assert.equal(marks.at(-1),null);
+    if(fail)reject(Error('늦은 오류'));else resolve({ok:true});
+    await saving;assert.equal(document.box.html,html);assert.deepEqual(done,[]);
+  }
+  const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
+  assert.match(source,/cleanup\.push\([^\n]*comparisonDialog\?\.dispose\(\)/);
+});
 test('실제 세 단계 클릭 핸들러는 저장 전까지 가전·영역을 보존하고 확정 뒤 같은 페이지로 닫는다',async()=>{
   const document=fakeDocument(),marks=[],writes=[],done=[];let release;
   const controller=brief.openComparisonBrief({profile:{},zones,room,document,markKitchenArea:p=>marks.push(p),save:p=>{writes.push(p);return new Promise(resolve=>release=resolve);},onDone:r=>done.push(r)});
