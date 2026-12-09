@@ -81,6 +81,23 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   const dark = ms.find((s) => s.label === "다크 주방 2안"), one = ms.find((s) => s.save_id === first.save_id);
   check("Ctrl+S도 열린 저장본에 덮어쓰기", ms.length === 2 && dark.saved_at > one.saved_at);
 
+  // 화면에서 바꾼 뒤 저장하면 '저장 안 된 변경 있음'이 바로 사라진다 (다음 자동 저장까지 남아 있던 문제)
+  for (const [name, how] of [["Ctrl+S로", "key"], ["저장 버튼으로", "button"]]) {
+    await page.waitForFunction(() => !document.querySelector(".save-state.busy"), null, { timeout: 15000 });
+    const after = await page.evaluate(async (how) => {
+      const bar = document.getElementById("savebar");
+      const toast0 = document.getElementById("toast"); if (toast0) toast0.textContent = "";
+      document.dispatchEvent(new Event("lgb:changed")); // 3D에서 무언가 바꾼 것과 같다
+      if (how === "key") document.dispatchEvent(new KeyboardEvent("keydown", { key: "s", code: "KeyS", ctrlKey: true, bubbles: true }));
+      else document.getElementById("saveBtn").click();
+      const t0 = performance.now(), toastEl = document.getElementById("toast");
+      // 저장이 끝나면 '…에 저장했어요' 알림이 뜬다. 10초마다 도는 자동 저장과 헷갈리지 않게 그 알림을 기다린다
+      while (!toastEl?.textContent.includes("저장했어요") && performance.now() - t0 < 15000) await new Promise((r) => setTimeout(r, 20));
+      return bar.innerText;
+    }, how);
+    check(`${name} 저장하면 '저장 안 된 변경' 표시가 바로 사라진다`, !after.includes("저장 안 된"), after.replace(/\n/g, " "));
+  }
+
   // 불러오기: 한 번에 불러오고, 불러온 저장본이 열린 저장본이 된다
   await page.click("#fileMore"); await page.click("#loadBtn");
   await page.waitForSelector("dialog.saves[open] [data-restore]");
