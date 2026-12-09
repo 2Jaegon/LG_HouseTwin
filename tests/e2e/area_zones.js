@@ -50,11 +50,20 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.locator("#hpZName").dispatchEvent("change");
   await page.waitForFunction(() => [...document.querySelectorAll(".hp-zone-btn")].some((b) => b.textContent.includes("창고")), null, { timeout: 10000 });
   // 주방 벽에 콘센트·급수
+  // 같은 도구로 이어서 찍는다: 콘센트 두 개를 도구를 다시 고르지 않고 연달아
   await page.click('[data-tool="power"]');
   await clickAt(page, 7.0, 0.12);
+  await page.waitForFunction(() => document.querySelectorAll(".hp-pin").length === 1, null, { timeout: 10000 });
+  if (!(await page.locator('[data-tool="power"].on').count())) fail("핀 하나를 찍은 뒤에도 콘센트 도구가 그대로여야 한다");
+  await clickAt(page, 7.6, 0.12);
+  await page.waitForFunction(() => document.querySelectorAll(".hp-pin").length === 2, null, { timeout: 10000 });
   await page.click('[data-tool="water"]');
   await clickAt(page, 6.0, 0.12);
-  await page.waitForFunction(() => document.querySelectorAll(".hp-pin").length === 2, null, { timeout: 10000 });
+  await page.waitForFunction(() => document.querySelectorAll(".hp-pin").length === 3, null, { timeout: 10000 });
+  // Esc로 찍기를 끝내면 고르기·옮기기로 돌아간다 (창은 닫히지 않는다)
+  await page.keyboard.press("Escape");
+  await page.waitForSelector('[data-tool="select"].on', { timeout: 5000 });
+  if (!(await page.locator(".hp-first").count())) fail("Esc 한 번은 도구만 끝내고 창은 그대로여야 한다");
   await page.screenshot({ path: path.join(SHOTS, "area_3_pins.png") });
   await page.click("#hpDone");
 

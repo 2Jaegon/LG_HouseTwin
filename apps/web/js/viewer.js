@@ -248,8 +248,8 @@ export function makeViewer(el, handlers = {}) {
   composer.addPass(gtao);
   composer.addPass(new OutputPass());
   const ctl = new OrbitControls(cam, renderer.domElement);
-  ctl.enableDamping = true;
-  ctl.dampingFactor = 0.14; // 손을 떼면 금방 선다 (기본 0.05는 미끄러지듯 오래 흘러서 붕 뜬 느낌)
+  // 관성 없음: 끈 만큼만 바로 돌고 손을 떼면 그 자리에 선다. 켜 두면(0.14) 장면마다 조금씩 따라가서 손을 뗀 뒤에도 0.5초쯤 더 돌아 느리게 따라오는 느낌이 났다
+  ctl.enableDamping = false;
   ctl.maxPolarAngle = Math.PI * 0.49; // 바닥 아래로는 못 내려가게
   ctl.minDistance = 1.2;                // 가구 속으로 파고들지 않게
   // 휠을 누른 채 끌면 화면 중심을 옮긴다 (CAD·Blender처럼). 확대는 휠 굴리기, 오른쪽 끌기도 이동
