@@ -1976,13 +1976,17 @@
     "next": "Exact-model hinge opening plan/top video, maximum protrusion, ventilation free area, M272 depth datum; whole physical installation remains pending",
     "zip_manifest": "docs/modeling/integrated-panel-20261209/aggregate-package.json",
     "source_commit": "e84817d9b0ad72c42a04d96ae8891902521bd85f",
-    "remote_LFS_files_freshly_verified": 65,
+    "remote_LFS_files_freshly_verified": 67,
     "legacy_regression_cases": 1521,
     "legacy_site_checks": 110,
     "new_site_checks": 28,
     "registry_type_field_fixed_after_actual_browser_QA": true,
     "actual_browser_runtime_models": 51,
-    "actual_browser_report": "docs/modeling/integrated-panel-20261209/live-browser-summary.json"
+    "actual_browser_report": "docs/modeling/integrated-panel-20261209/live-browser-summary.json",
+    "zip_local_only": true,
+    "zip_model_count": 51,
+    "zip_sha256": "70849974fa5ee3ef4170605f69dc1ec24578cf17d280ef26574fd5cf120844f2",
+    "zip_bytes": 1281287060
   },
   "browser_runtime_followup_20261209": {
     "models": 51,

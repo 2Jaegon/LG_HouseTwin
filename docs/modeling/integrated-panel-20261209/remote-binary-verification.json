@@ -1,11 +1,21 @@
 {
-  "binary_verification_commit": "e84817d9b0ad72c42a04d96ae8891902521bd85f",
+  "binary_verification_commit": "57852d6a9256881eb242fc64bf36c0d148cc202f",
   "remote_head_matched": true,
   "remote_branch": "origin/jiyeonson",
   "fresh_separate_LFS_store": true,
-  "files_checked": 65,
+  "files_checked": 67,
   "source_and_GLB_files": 32,
   "files": [
+    {
+      "path": "docs/modeling/integrated-panel-20261209/actual-browser/M876GBB582-open-overlap-r160.png",
+      "sha256": "d7afe9933164ba9fbc07b0e15666f812a1f83bb873c3d6c35afff59415359c54",
+      "bytes": 271999
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/actual-browser/RSK221JVPR-closed-r160.png",
+      "sha256": "bf1c9ab193601594320dccf2172a4819171252702599785de1d3680304686684",
+      "bytes": 28797
+    },
     {
       "path": "docs/modeling/integrated-panel-20261209/references/M272PR34/LG_DIOS_200408_1586305311856_1593043545230_1644914489400_1702342841293_1720758132974.jpg",
       "sha256": "7ab30234b2c042f0f92ae4abc6cdad9a77e6801932d242a2f9a1da9ba6e645a9",
@@ -332,7 +342,7 @@
       "bytes": 1578696
     }
   ],
-  "actual_browser_QA": "pending",
+  "actual_browser_QA": "runtime_controls_passed_51",
   "physical_installation": "needs_verification",
   "production_deployed": false
 }

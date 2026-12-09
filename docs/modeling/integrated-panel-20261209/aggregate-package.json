@@ -3,12 +3,12 @@
   "model_count": 51,
   "refrigerators": 29,
   "kimchi_refrigerators": 22,
-  "status": "sources_and_r160_file_tests_saved_browser_QA_pending",
+  "status": "actual_r160_runtime_passed_physical_installation_unverified",
   "combined_51": {
-    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-integrated-panel-20261209\\LG-51-integrated-panel-r160-browser-pending-20261209.zip",
-    "bytes": 1280950226,
-    "sha256": "69386f79c1eeff3cae27b17be377a68a28f6c640d722487a74865d2327d0c2ab",
-    "entries": 6009,
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-integrated-panel-20261209\\LG-51-integrated-panel-r160-ui-review-20261209-r2.zip",
+    "bytes": 1281287060,
+    "sha256": "70849974fa5ee3ef4170605f69dc1ec24578cf17d280ef26574fd5cf120844f2",
+    "entries": 6017,
     "crc_test": true
   },
   "previous_combined_47_preserved": {
@@ -21,9 +21,16 @@
   "previous_model_binary_files_preserved": 429,
   "new_model_binary_files": 32,
   "all_51_registry_asset_contract_and_preserved_asset_hashes_verified": true,
-  "actual_browser_QA": "pending",
+  "actual_browser_QA": "runtime_passed_51_manual_visual_subset",
   "physical_installation": "needs_verification",
   "production_deployed": false,
   "zip_local_only": true,
-  "implementation_commit": "e84817d9b0ad72c42a04d96ae8891902521bd85f"
+  "superseded_first_51": {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-integrated-panel-20261209\\LG-51-integrated-panel-r160-browser-pending-20261209.zip",
+    "bytes": 1280950226,
+    "sha256": "69386f79c1eeff3cae27b17be377a68a28f6c640d722487a74865d2327d0c2ab",
+    "entries": 6009,
+    "crc_test": true
+  },
+  "implementation_commit": "57852d6a9256881eb242fc64bf36c0d148cc202f"
 }
