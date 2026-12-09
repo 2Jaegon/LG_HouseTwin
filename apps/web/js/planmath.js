@@ -41,3 +41,19 @@ function hull(pts) {
   for (const q of p.reverse()) { while (up.length >= 2 && cross(up.at(-2), up.at(-1), q) <= 0) up.pop(); up.push(q); }
   return [...lo.slice(0, -1), ...up.slice(0, -1)];
 }
+
+/** 평면도·작은 도면·3D 첫 시점을 돌릴 각도(°). 스캔한 집에 도면을 붙여 자리를 찾았으면 집은 스캔 좌표 그대로라
+ *  올린 도면에서 돌아가 보인다 → 도면을 놓은 각도만큼 화면만 돌린다 (화면 = R(deg)·집, room.json은 그대로).
+ *  도면으로 만든 집은 이미 도면 방향이고, 자리를 못 찾았으면 돌리지 않는다 */
+export function viewTurnDeg(project, room) {
+  const pl = project?.floorplan?.place;
+  if (!pl?.found || !Number.isFinite(pl.rot_deg) || room?.source === "floorplan_image") return 0;
+  return pl.rot_deg % 360;
+}
+
+/** 돌린 화면에서 본 방향 [x, z] → 집 좌표 방향 (R(-deg)) */
+export function viewToWorld([x, z], deg) {
+  if (!deg) return [x, z];
+  const r = (deg * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
+  return [c * x + s * z, -s * x + c * z];
+}

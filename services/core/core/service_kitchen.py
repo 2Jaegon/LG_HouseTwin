@@ -131,12 +131,12 @@ class KitchenMixin:
         for w in room.walls:
             if w.wall_id in (p["scene_state"].get("hidden_walls") or []):
                 continue
-            info = self._wall_info(room, w.wall_id)
+            info = self._wall_info(room, w.wall_id, p)
             L = math.dist(info["start"], info["end"]) - info["inset_start_m"] - info["inset_end_m"]
-            if L >= 2.0:
-                walls.append({"wall_id": w.wall_id, "length_m": round(L, 2), "source": info["source"]})
+            if L >= 2.0 and not any(x["wall_id"] == info["wall_id"] for x in walls):
+                walls.append({"wall_id": info["wall_id"], "length_m": round(L, 2), "source": info["source"]})
         walls.sort(key=lambda x: -x["length_m"])
-        sinks = [o.object_id for o in room.objects if o.category == "sink" and o.object_id not in self._blocked_off(p)]
+        sinks = [o.object_id for o in self._kitchen_sinks(p.get("project_id"), room) if o.object_id not in self._blocked_off(p)]
         return {"walls": walls[:4], "sinks": sinks}
 
     def _kitchen_view(self, room, p: dict) -> dict:
@@ -282,7 +282,7 @@ class KitchenMixin:
             return [0.0]
         left = info["inset_end_m"] if flip else info["inset_start_m"]
         cands = [0.0, Lmm - total_mm, 150.0, Lmm - total_mm - 150]  # 모서리에 붙인 키큰장 문이 옆 벽에 걸리면 한 뼘 띄운 자리도
-        for o in openings_on_wall(info["openings"], wall_id, L, flip):
+        for o in openings_on_wall(info["openings"], info["wall_id"], L, flip):
             if o["type"] == "window" and o["y0"] >= 2300:
                 continue
             cands += [o["s1"] - left * 1000 + 50, o["s0"] - left * 1000 - 50 - total_mm]
@@ -360,7 +360,7 @@ class KitchenMixin:
         if kinds.get("sink"):
             stops.append(front(kinds["sink"][0])[0])
         else:
-            o = next((o for o in room.objects if o.category == "sink" and o.object_id not in self._blocked_off(q)), None)
+            o = next((o for o in self._kitchen_sinks(q.get("project_id"), room) if o.object_id not in self._blocked_off(q)), None)
             if o:
                 v = (math.cos(o.yaw_rad + math.pi / 2), math.sin(o.yaw_rad + math.pi / 2))
                 stops.append((o.position[0] + v[0] * (o.bbox_m.d / 2 + STAND_M), o.position[2] + v[1] * (o.bbox_m.d / 2 + STAND_M)))

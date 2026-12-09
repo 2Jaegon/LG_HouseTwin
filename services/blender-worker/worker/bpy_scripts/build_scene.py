@@ -330,6 +330,9 @@ def build(job):
                 box(f"{n}_top", top_c, (w_, 0.004, t_), b["yaw"], wall_top(b["color"]), coll)
         wall_obs[n] = ob
 
+    for b in (b for b in boxes if b["kind"] == "beam"):  # 보: 천장 밑에 뜬 상자 (밑은 통로)
+        box(b["name"], gl_to_bl(b["center"]), b["size"], b["yaw"], paint(b["color"]), coll)
+
     def host_wall(o):
         oc = gl_to_bl(o["center"])
         best, bd = None, 1e9
@@ -396,7 +399,12 @@ def build(job):
 
     # 놓은 제품
     mdir = job.get("models_dir")
+    cabinet_fallbacks = {b.get("extras",{}).get("placement_id") for b in boxes
+                         if b.get("extras",{}).get("cabinet_fallback")}
     for pl in state.get("placements") or []:
+        # 일반 맞춤장은 web/GLB 공통 부재로 그린다. 속을 막는 제품 상자는 만들지 않는다.
+        if pl.get("cab") and pl.get("placement_id") not in cabinet_fallbacks:
+            continue
         w_, h_, d_ = pl["size_m"]
         x, z = pl["center_xz"]
         base = pl.get("base_m") or 0.0  # 가구 위에 올려 둔 높이
@@ -422,10 +430,44 @@ def build(job):
             bevel(box(f"product_{pl['sku']}", Vector((x, -z, base + h_ / 2)), (w_, h_, d_), yaw, mat, coll), 0.01)
 
     # 장 칸에 끼운 빌트인 위로 이어지는 상판과 뒤 막음판 (glb.cover_boxes)
-    for o in (b for b in boxes if b["name"].startswith("cover:")):
+    for o in (b for b in boxes if b["name"].startswith(("cover:", "ceiling:", "worktop:", "rear:", "cabinet:", "assembly:"))):
         top = o.get("part") == "top"
-        mat = principled(f"cover_{o['color']}_{int(top)}", lin(o["color"]), rough=0.35 if top else 0.5)
-        bevel(box(o["name"], gl_to_bl(o["center"]), o["size"], o["yaw"], mat, coll), 0.003)
+        props = o.get("material") or {}
+        color = (*lin(o["color"])[:3],props.get("opacity",1))
+        glass = props.get("glass",False)
+        mat = principled(f"cabinet_{o['color']}_{o.get('part')}_{props.get('roughness')}", color,
+                         rough=props.get("roughness",0.35 if top else 0.5), metal=props.get("metallic",0),
+                         **({"Transmission Weight":1-color[3],"Alpha":color[3],"IOR":1.45} if glass else {}))
+        if props.get("emissive"):
+            shader=mat.node_tree.nodes.get("Principled BSDF")
+            shader.inputs["Emission Color"].default_value=lin(props["emissive"])
+            shader.inputs["Emission Strength"].default_value=.65
+        obj = box(o["name"], gl_to_bl(o["center"]), o["size"], o["yaw"], mat, coll)
+        if glass:
+            obj.visible_shadow = False
+            if hasattr(mat,"surface_render_method"):
+                mat.surface_render_method = "DITHERED"
+        bevel(obj,0.0005 if glass else 0.003)
+
+    # 사진 마감은 웹/GLB와 같은 서버 부재 좌표를 쓴다. 조명은 설치 미확인 시안이다.
+    for part in (b for b in boxes if b.get("extras",{}).get("reference_part")):
+        props=part.get("material") or {}
+        material=principled(part["name"]+"_material",lin(part["color"]),rough=props.get("roughness",.7))
+        if props.get("emissive"):
+            shader=material.node_tree.nodes.get("Principled BSDF")
+            shader.inputs["Emission Color"].default_value=lin(props["emissive"])
+            shader.inputs["Emission Strength"].default_value=.65
+        surface=part.get("extras",{}).get("reference_surface")
+        if surface:
+            mesh=bpy.data.meshes.new(part["name"])
+            vertices=[(x,-z,surface["height_m"]) for x,z in surface["polygon_m"]]
+            mesh.from_pydata(vertices,[],[list(reversed(t)) for t in surface["triangles"]])
+            mesh.update()
+            obj=bpy.data.objects.new(part["name"],mesh)
+            coll.objects.link(obj)
+            obj.data.materials.append(material)
+        else:
+            box(part["name"],gl_to_bl(part["center"]),part["size"],part["yaw"],material,coll)
 
     # 천장: 카메라에는 안 보이고 그림자만 낸다. 해는 창으로만 들어온다
     if floor:
@@ -434,6 +476,33 @@ def build(job):
                    paint("#F4F3EF") if inside else None, coll)
         if not inside:
             ceil.visible_camera = ceil.visible_glossy = ceil.visible_transmission = False
+        sf = next((b.get("extras", {}).get("ceiling_surface") for b in boxes if b["kind"] == "ceiling"), None)
+        if sf:
+            # 전체 천장에서 선택 영역만 뺀 뒤 해당 영역의 확인/스캔 높이에 같은 삼각형 면을 둔다.
+            ring = sf["polygon_m"]
+            n = len(ring)
+            vertices = [(x,-z,ceiling_h-.2) for x,z in ring] + [(x,-z,ceiling_h+.3) for x,z in ring]
+            order = list(range(n))
+            if sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(ring,ring[1:]+ring[:1])) > 0:
+                order.reverse()  # Blender xy 평면에서 위를 보는 순서
+            sides = [[a,b,b+n,a+n] for a,b in zip(order,order[1:]+order[:1])]
+            mesh = bpy.data.meshes.new("kitchen_ceiling_cut")
+            mesh.from_pydata(vertices, [], [list(reversed(order)), [i+n for i in order]]+sides)
+            mesh.update()
+            cutter = bpy.data.objects.new("kitchen_ceiling_cut",mesh)
+            coll.objects.link(cutter)
+            cutter.hide_render = True
+            cutter.display_type = "WIRE"
+            mod = ceil.modifiers.new("selected_kitchen_ceiling", "BOOLEAN")
+            mod.operation, mod.object, mod.solver = "DIFFERENCE", cutter, "EXACT"
+            local = bpy.data.meshes.new("kitchen_ceiling")
+            local.from_pydata([(x,-z,sf["height_m"]) for x,z in ring], [], sf["triangles"])
+            local.update()
+            patch = bpy.data.objects.new("kitchen_ceiling",local)
+            coll.objects.link(patch)
+            patch.data.materials.append(paint("#F6F6F3"))
+            if not inside:
+                patch.visible_camera = patch.visible_glossy = patch.visible_transmission = False
 
     return center, floor, ceiling_h, inside
 
@@ -574,9 +643,73 @@ def render_settings(engine):
     sc.render.image_settings.file_format = "PNG"
 
 
+LAMP_W = {"pendant": 30.0, "ceiling_recessed": 25.0, "floor": 25.0, "wall": 15.0, "surface": 15.0, "under_cabinet": 8.0}  # 화면 연출 밝기, 제품 광량 아님
+
+
+def add_lights(lights):
+    """웹에 단 조명(js/pendant3d.js applyLightPose와 같은 자세)과 발광부 자리의 점광원. 웹 (x, y, z) = Blender (x, -z, y)"""
+    coll = bpy.context.scene.collection
+    for i, it in enumerate(lights or []):
+        L, m = it["light"], it["model"]
+        wrap = bpy.data.objects.new(f"light_{i}", None)
+        coll.objects.link(wrap)
+        wrap.location, wrap.rotation_euler = (L["center_xz"][0], -L["center_xz"][1], 0), (0, 0, -(L.get("row_rad") or 0))
+        objs = import_glb(it["glb"])
+        for ob in objs:
+            if ob.parent is None:
+                ob.parent = wrap
+        node = {ob.name.split(".")[0]: ob for ob in objs}.get  # 같은 모델을 또 넣으면 이름 뒤에 .001이 붙는다
+        tops = [ob for ob in objs if ob.parent is wrap]
+        glow = []
+        if m["place"] == "pendant":
+            c, s_ = math.cos(L.get("row_rad") or 0), math.sin(L.get("row_rad") or 0)
+            for k, names in enumerate(m["lamp_nodes"]):
+                lp = (L.get("lamps") or [])[k] if k < len(L.get("lamps") or []) else None
+                lamps = [node(names["lamp"])] if names.get("lamp") else tops
+                if not lp or lp.get("cord_mm") is None:
+                    for ob in lamps:
+                        ob.hide_render = True
+                        for ch in ob.children_recursive:
+                            ch.hide_render = True
+                    continue
+                dx, dz = lp["anchor_xz"][0] - L["center_xz"][0], lp["anchor_xz"][1] - L["center_xz"][1]
+                for ob in lamps:
+                    ob.location = (dx * c + dz * s_, -(-dx * s_ + dz * c), lp["anchor_y_mm"] / 1000)
+                node(names["cord"]).scale[2] = lp["cord_mm"] / m["cord"]["ref_mm"]
+                node(names["shade_assembly"]).location[2] = -(m["above_cord_mm"] + lp["cord_mm"]) / 1000
+                glow.append(node(names["emitter"]) or node(names["bottom"]))
+        else:
+            for ob in tops:
+                ob.location[2] = (L.get("position_y_mm") or 0) / 1000
+            if m["place"] == "under_cabinet":
+                length, ref, cap = L.get("length_mm") or m["stretch"]["length_ref_mm"], m["stretch"]["length_ref_mm"], m["stretch"]["cap_t_mm"]
+                for name in ("Profile", "Emitter"):
+                    if node(name):
+                        node(name).scale[0] = (length - 2 * cap) / (ref - 2 * cap)
+                for k, name in enumerate(("EndCap_1", "EndCap_2")):
+                    if node(name):
+                        node(name).location[0] = (1 if k else -1) * (length - cap) / 2000
+            glow.append(node("Emitter") or (tops[0] if tops else None))
+        if L.get("on") is False:
+            continue
+        bpy.context.view_layer.update()
+        for k, e in enumerate(g for g in glow if g):
+            p = e.matrix_world.translation.copy()
+            if m["place"] == "ceiling_recessed":
+                p.z = min(p.z, (L.get("position_y_mm") or 0) / 1000 - 0.03)  # 발광부는 천장 속: 천장 아래에서 비춘다
+            spot = m["place"] == "ceiling_recessed"  # 매입등은 아래로만 (천장면을 밝히지 않는다). 스폿은 기본으로 -Z(아래)를 본다
+            lamp = bpy.data.objects.new(f"LGT-lamp_{i}_{k}", bpy.data.lights.new(f"LGT-lamp_{i}_{k}", "SPOT" if spot else "POINT"))
+            if spot:
+                lamp.data.spot_size, lamp.data.spot_blend = math.radians(110), 0.5
+            lamp.data.energy, lamp.data.color, lamp.data.shadow_soft_size = LAMP_W.get(m["place"], 15.0), (1.0, 0.86, 0.69), 0.03
+            lamp.location = p
+            coll.objects.link(lamp)
+
+
 def main():
     job = args()
     center, floor, ceiling_h, inside = build(job)
+    add_lights(job.get("lights"))
     light_and_camera(center, floor, ceiling_h, job.get("sun"), job.get("camera"), inside)
     render_settings(job.get("engine"))
     if job.get("camera") and not inside:

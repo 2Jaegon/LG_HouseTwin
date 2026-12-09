@@ -23,8 +23,9 @@ from pxr import Gf, Usd, UsdGeom
 
 from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims, Wall
 
-from .orient import orient_objects
-from .tidy import GAP_M, tidy_openings
+from .ceiling import level_ceiling
+from .orient import clear_side_walls, fix_wall_facing_fixtures, orient_objects, seat_on_wall
+from .tidy import GAP_M, _thick, _touches, tidy_openings
 
 CLASSIFY_RULES: list[tuple[str, str]] = [
     # (정규식, 종류) — 위에서부터 먼저 맞는 규칙 사용
@@ -207,6 +208,7 @@ SINGLE_DOOR_M = 1.3  # 이보다 넓은 문은 한 짝으로 세우면 큰 문 �
 GLASS_DOOR_M = 2.4   # 이보다 넓은 '문'은 양개문도 아니다: 바닥까지 내려오는 유리문(창)으로 둔다 (도면 읽기 plan_doors.DOUBLE_MM과 같은 기준)
 HOLE_MIN_M = 0.3      # 이보다 좁거나 낮은 벽 메시 구멍은 보지 않는다
 HOLE_SHARE = 0.5      # 문·창이 구멍 폭의 이만큼 넘게 차지하면 그 문·창의 구멍이다
+PASS_SILL_M = 0.15    # 바닥에서 이보다 높이 시작하는 구멍은 걸어서 지나는 통로가 아니다: 턱 있는 구멍(창)으로 둔다 (planfit.SILL_OPEN_M과 같은 기준)
 
 
 def _wall_holes(prim, scale: float, up: str) -> list[tuple[np.ndarray, np.ndarray, float, float]]:
@@ -244,7 +246,9 @@ def _wall_holes(prim, scale: float, up: str) -> list[tuple[np.ndarray, np.ndarra
                 return True
         return False
 
-    # 칸마다 비었는지 → 세로로 이어진 빈 칸 묶음 → 옆 칸과 같은 묶음이면 합친다
+    # 칸마다 비었는지 → 세로로 이어진 빈 칸 묶음 → 옆 칸과 세로 범위가 이어지면(아치·사선 포함) 하나로 합친다
+    norms = np.linalg.norm(m := np.array(xf.ComputeLocalToWorldTransform(Usd.TimeCode.Default()))[:3, :3], axis=1)
+    sill_tol = 0.35 / max(norms[1] * scale, 1e-6)
     runs_by_col = []
     for i in range(len(xs) - 1):
         cx, runs, j = (xs[i] + xs[i + 1]) / 2, [], 0
@@ -257,28 +261,45 @@ def _wall_holes(prim, scale: float, up: str) -> list[tuple[np.ndarray, np.ndarra
                 j += 1
             runs.append((ys[j0], ys[j]))
         runs_by_col.append(runs)
-    rects, open_ = [], {}
+    rects, active = [], []  # [x0, min_y0, max_y1, prev_y0, prev_y1]
     for i, runs in enumerate(runs_by_col + [[]]):
-        for r in list(open_):
-            if r not in runs:
-                rects.append((open_.pop(r), xs[i], *r))
-        for r in runs:
-            open_.setdefault(r, xs[i])
-    m = np.array(xf.ComputeLocalToWorldTransform(Usd.TimeCode.Default()))
+        used = set()
+        still = []
+        for a in active:
+            x0, y0_min, y1_max, py0, py1 = a
+            match = None
+            for idx_r, (ry0, ry1) in enumerate(runs):
+                if idx_r in used:
+                    continue
+                ov = min(py1, ry1) - max(py0, ry0)
+                if ov >= 0.5 * min(py1 - py0, ry1 - ry0) and abs(ry0 - py0) <= sill_tol:
+                    match = idx_r
+                    break
+            if match is not None:
+                used.add(match)
+                ry0, ry1 = runs[match]
+                still.append([x0, min(y0_min, ry0), max(y1_max, ry1), ry0, ry1])
+            else:
+                rects.append((x0, xs[i], y0_min, y1_max))
+        for idx_r, (ry0, ry1) in enumerate(runs):
+            if idx_r not in used:
+                still.append([xs[i], ry0, ry1, ry0, ry1])
+        active = still
+    m4 = np.array(xf.ComputeLocalToWorldTransform(Usd.TimeCode.Default()))
     out = []
     for x0, x1, y0, y1 in rects:
-        norms = np.linalg.norm(m[:3, :3], axis=1)
         if (x1 - x0) * norms[0] * scale < HOLE_MIN_M or (y1 - y0) * norms[1] * scale < HOLE_MIN_M:
             continue
-        p0, p1 = (np.array([x0, y0, 0.0, 1.0]) @ m)[:3] * scale, (np.array([x1, y1, 0.0, 1.0]) @ m)[:3] * scale
+        p0, p1 = (np.array([x0, y0, 0.0, 1.0]) @ m4)[:3] * scale, (np.array([x1, y1, 0.0, 1.0]) @ m4)[:3] * scale
         out.append((p0[[0, 2]], p1[[0, 2]], float(min(p0[1], p1[1])), float(max(p0[1], p1[1]))))
     return out
 
 
 def _hole_openings(walls_raw, walls: list[Wall], openings: list[Opening], floor_y: float) -> list[Opening]:
-    """문·창 요소가 차지하지 않은 벽 메시 구멍 = 트인 곳 (벽 일부만 트인 거실·주방 사이 같은 곳)"""
+    """문·창 요소가 차지하지 않은 벽 메시 구멍. 바닥부터 뚫렸으면 트인 곳(벽 일부만 트인 거실·주방 사이 같은 곳), 높이 뚫렸으면 창.
+    구멍은 스캔이 잰 자리 그대로 둔다: 닿는 벽 몸통에 걸친 만큼만 빼고, 옆 문·창과 5 cm 틈만 둔다"""
     out: list[Opening] = []
-    n = sum(1 for o in openings if o.type == "opening")
+    count = {t: sum(1 for o in openings if o.type == t) for t in ("opening", "window")}
     for (_, _, _, _, holes, _), w in zip(walls_raw, walls):
         a, b = np.array(w.start), np.array(w.end)
         L = float(np.linalg.norm(b - a))
@@ -286,11 +307,17 @@ def _hole_openings(walls_raw, walls: list[Wall], openings: list[Opening], floor_
             continue
         u = (b - a) / L
         mine = [(o.offset_m, o.offset_m + o.width_m) for o in openings if o.wall_id == w.wall_id]
+        bodies = [(t - _thick(o) / 2, t + _thick(o) / 2) for o in walls if o.wall_id != w.wall_id for t in _touches(w, o)]
         for p0, p1, y0, y1 in holes:
             lo, hi = sorted((float((p0 - a) @ u), float((p1 - a) @ u)))
             lo, hi = max(lo, 0.0), min(hi, L)
             if any(min(hi, e) - max(lo, s) > HOLE_SHARE * min(hi - lo, e - s) for s, e in mine):
                 continue
+            for s_, e_ in bodies:  # 구멍 끝이 닿는 벽 몸통 안이면 그 벽 면까지만
+                if s_ <= lo < e_:
+                    lo = e_
+                if s_ < hi <= e_:
+                    hi = s_
             for s_, e_ in mine:  # 바로 옆 문·창과는 틈을 둔다: 스캔한 문·창을 밀어내지 않고 구멍 쪽을 줄인다
                 if -1e-6 <= lo - e_ < GAP_M:
                     lo = e_ + GAP_M
@@ -298,9 +325,11 @@ def _hole_openings(walls_raw, walls: list[Wall], openings: list[Opening], floor_
                     hi = s_ - GAP_M
             if hi - lo < HOLE_MIN_M:
                 continue
-            n += 1
-            out.append(Opening(opening_id=f"op{n}", type="opening", wall_id=w.wall_id, offset_m=_r(lo), width_m=_r(hi - lo),
-                               height_m=_r(y1 - y0), sill_m=_r(max(0.0, y0 - floor_y))))
+            sill = max(0.0, y0 - floor_y)
+            kind = "opening" if sill <= PASS_SILL_M else "window"
+            count[kind] += 1
+            out.append(Opening(opening_id=f"{'op' if kind == 'opening' else 'win'}{count[kind]}", type=kind, wall_id=w.wall_id,
+                               offset_m=_r(lo), width_m=_r(hi - lo), height_m=_r(y1 - y0), sill_m=_r(sill)))
     return out
 
 
@@ -404,10 +433,15 @@ def convert_stage(stage: Usd.Stage) -> Room:
             ))
     floors = _floors(stage, scale, up)
     guessed = {o.object_id: o for o in orient_objects(objects, walls)}
-    objects = [o if o.object_id in known else guessed[o.object_id] for o in objects]
+    objects = fix_wall_facing_fixtures([o if o.object_id in known else guessed[o.object_id] for o in objects], walls)
+    objects = seat_on_wall(objects, walls)  # 스캔이 못 본 벽 앞에 떠 있는 붙박이 장·가전은 벽에 댄다
+    aside = {o.object_id: o for o in clear_side_walls(objects, walls)}  # 옆 벽에 묻힌 줄은 빼낸다: 벽 면을 잰 RoomPlan 스캔만 (벽을 가운데 줄로 그린 파일은 그대로)
+    objects = [aside[o.object_id] if o.object_id in known else o for o in objects]
+    openings = tidy_openings(Room(walls=walls, openings=openings)).openings  # 문·창 요소만 바로잡는다. 벽 메시 구멍은 잰 자리 그대로
     openings += _hole_openings(walls_raw, walls, openings, floor_y)
-    return tidy_openings(square_up(Room(walls=walls, openings=openings, objects=objects, labels=_sections(stage, scale, up),
-                                        floor=floors[0] if floors else None, floors=floors or None)))
+    room = Room(walls=walls, openings=openings, objects=objects, labels=_sections(stage, scale, up),
+                floor=floors[0] if floors else None, floors=floors or None)
+    return square_up(level_ceiling(room))  # 천장까지 선 벽은 스캔 최대 높이로 (worker/ceiling.py)
 
 
 # ---------- 비스듬한 스캔 ----------
@@ -463,7 +497,21 @@ def _nearest_wall(walls: list[Wall], pt) -> tuple[Wall | None, float]:
 
 
 def convert_usdz(path: str | Path) -> Room:
-    stage = Usd.Stage.Open(str(path))
+    p = Path(path).resolve()
+    try:
+        stage = Usd.Stage.Open(str(p))
+    except Exception:
+        stage = None
+    if stage is None and not str(p).isascii():
+        import shutil
+        import tempfile
+
+        with tempfile.TemporaryDirectory(prefix="lgb_usd_") as td:
+            tmp = Path(td) / f"scan{p.suffix or '.usdz'}"
+            shutil.copy2(p, tmp)
+            stage = Usd.Stage.Open(str(tmp))
+            if stage is not None:
+                return convert_stage(stage)
     if stage is None:
         raise ValueError(f"USD 파일을 열 수 없음: {path}")
     return convert_stage(stage)

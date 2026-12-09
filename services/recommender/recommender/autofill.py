@@ -127,6 +127,9 @@ def _plan_side(c: dict, z: dict, a: float, b: float, side: str, ends: dict) -> d
     seq += storage(tail)
     if tail_fill:
         seq.append(_mod(f"fl_base_{far}", "base", "filler", None, "filler", fw, BASE_H, 20))
+    if not any(m["role"]!="filler" for m in seq):
+        return {"ok":False,"issues":issues+[{"code":"no_room","level":"no",
+            "label":f"이 구간({round(b-a):,} mm)은 수납장 최소 폭 {round(smin):,} mm를 확보할 수 없어요"}]}
     if side == "r":
         seq.reverse()
     for i, m in enumerate(seq):  # 틈막이판은 옆 장 앞면까지 (앞선이 한 줄로)
@@ -176,7 +179,7 @@ def _uppers(c: dict, z: dict, base: list[dict], ends: dict, issues: list) -> lis
     if cook:
         hs = cook["s0"] + (cook["w"] - HOOD_W) / 2
         if _inside(z["wall"], hs, hs + HOOD_W):
-            out.append({**_mod("hood", "wall", "hood", "bay_hood", "hood_cab", HOOD_W, HOOD_H, 350), "s0": round(hs, 1), "base_mm": HOOD_BASE})
+            out.append({**_mod("hood", "wall", "hood", "bay_hood", "hood_cab", HOOD_W, HOOD_H, 350, fill=True), "s0": round(hs, 1), "base_mm": HOOD_BASE})
             holes.append((hs, hs + HOOD_W))
         else:
             issues.append({"code": "hood_window", "level": "check", "label": "조리기기 위가 창이라 후드장을 두지 않았어요. 후드 자리를 따로 정해 주세요"})
@@ -225,7 +228,7 @@ def _rate(mods: list[dict], a: float, b: float) -> dict:
             "wall": round(min(1.0, cov["wall"] / target), 4) if target else 0.0}
 
 
-def fill_wall(c: dict) -> dict:
+def _fill_wall(c: dict) -> dict:
     z = zones(c)
     L = float(c["length_mm"])
     ceil = c.get("ceiling") or {}
@@ -264,3 +267,21 @@ def fill_wall(c: dict) -> dict:
         m["counter"] = m["tier"] == "base" and m["role"] in COUNTER_ROLES
     return {"ok": True, "tall_side": best["tall_side"], "span": [a, b], "ends": ends, "modules": mods, "issues": issues,
             "ceiling": cstate, "finishes": finishes(mods), "fill_rate": best["fill_rate"]}
+
+
+def fill_wall(c: dict) -> dict:
+    """필수 배치를 먼저 해결한 뒤 명시된 가구 구성을 적용한다. 미지정이면 legacy와 동일하다."""
+    from .kitchen_composition import compose, normalize_composition, pantry_request
+    if normalize_composition(c.get("composition")) is None:
+        return _fill_wall(c)
+    base = _fill_wall(c)
+    item,why = pantry_request(c)
+    if base["ok"] and item:
+        trial = _fill_wall({**c,"tall":[*(c.get("tall") or []),item]})
+        if trial["ok"]:
+            base = trial
+        else:
+            details = " ".join(i["label"] for i in trial["issues"] if i.get("label"))
+            feature = "가전 니치" if (c.get("composition") or {}).get("appliance_niche")=="prefer" else "팬트리"
+            why = f"선택 가전·필수 작업대·창을 유지하면 추가 {feature}를 둘 수 없어 생략했어요. " + details
+    return compose(base,c,pantry_reason=why)

@@ -57,6 +57,18 @@ class Opening(_Strict):
     # 문: 경첩이 벽 start·end 어느 쪽인지(both = 양개문), 벽 start→end를 따라 서서 어느 쪽으로 열리는지. 도면에서만 안다
     hinge: Optional[Literal["start", "end", "both"]] = None
     swing: Optional[Literal["left", "right"]] = None
+    # 문 여는 방식: 여닫이(swing), 미닫이(sliding = 도면에 열리는 호 없이 문짝만 그린 문). 이 칸이 없던 예전 집은 여닫이
+    operation: Literal["swing", "sliding"] = "swing"
+
+
+class Beam(_Strict):
+    """보: 통로 위에 천장에서 내려온 벽. 스캔이 잰 것을 도면 집에 얹을 때만 쓴다 (도면은 보를 그리지 않는다). 밑으로 지나다닌다"""
+    beam_id: str
+    start: Point2
+    end: Point2
+    thickness_m: float
+    bottom_m: float  # 바닥에서 보 밑면까지
+    top_m: float     # 바닥에서 보 윗면(천장)까지
 
 
 class BBox(_Strict):
@@ -71,6 +83,7 @@ class RoomObject(_Strict):
     bbox_m: BBox
     position: tuple[float, float, float]  # (x, y=높이 중심, z) — 평면 좌표는 (x, z)
     yaw_rad: float = 0.0
+    scan_depth_m: Optional[float] = None  # 스캔이 깊이를 못 재 벽까지 늘린 장이면 스캔이 적은 깊이 (worker/orient.seat_on_wall)
 
 
 class RoomLabel(_Strict):
@@ -88,6 +101,7 @@ class Room(_Strict):
     labels: list[RoomLabel] = Field(default_factory=list)  # 방 이름 글자: 도면에 적힌 이름, 스캔 구역 이름
     floor: Optional[list[Point2]] = None  # 스캔 바닥 테두리 (m). 바닥이 여럿이면 가장 넓은 것
     floors: Optional[list[list[Point2]]] = None  # 방마다 따로인 스캔 바닥 테두리 전부 (m). 바닥은 이 모양들을 따른다
+    beams: Optional[list[Beam]] = None  # 스캔이 잰 보 (도면과 합친 집에서 도면 통로 위에 단다). 벽이 아니다
     turned_deg: Optional[float] = None  # 스캔을 벽 방향에 맞추려고 집 전체를 돌린 각도(°, 평면 x→y 쪽이 +). 안 돌렸으면 없음
 
     def wall(self, wall_id: str) -> Wall:
@@ -172,6 +186,10 @@ class Product(_Strict):
     lineup_note: Optional[str] = None  # 색이 같은데 구성이 다른 모델을 가르는 말 (예: 상단 글라이드 레일 있음)
 
     @property
+    def purchase_eligible(self) -> bool:
+        return self.options.get("purchase_eligible") not in ("false", "0", 0, False)
+
+    @property
     def on_sale(self) -> bool:
         """목록·추천에 나와도 되는 제품: 내놓는 모델이고 LGE.COM에서 지금 파는 것 (가상 데이터는 늘 나온다)."""
-        return self.demo_only or (self.listed and self.sale_status in ("ACTIVE", "SOLD_OUT"))
+        return self.purchase_eligible and (self.demo_only or (self.listed and self.sale_status in ("ACTIVE", "SOLD_OUT")))

@@ -9,10 +9,13 @@
 from __future__ import annotations
 
 import copy
+from collections import Counter
 
+from recommender import kitchen_palette
 from recommender.assembly import doors_for, rule
 from recommender.cabinet import KINDS
 from recommender.runs import TIERS, layout, presets
+from recommender.autofill import UPPER_PRESET_H
 
 HIST_MAX = 10
 STATE_KEYS = ("placements", "cab_runs", "kitchen_assembly", "kitchen")
@@ -61,21 +64,35 @@ class AsmEditMixin:
         asm = self._asm(p)
         if not asm or not asm.get("runs"):
             raise self._invalid("저장된 설계안이 없어요")
+        zone_id = asm.get("zone_id") or next(((r.get("fill_spec") or {}).get("zone_id") for r in asm["runs"]
+                                              if (r.get("fill_spec") or {}).get("zone_id")), None)
+        selected = self._selected_kitchen_zone(p, zone_id) if zone_id else None
+        if selected and any((r.get("fill_spec") or {}).get("zone_id") not in (None,zone_id) for r in asm["runs"]):
+            raise self._invalid("설계안의 주방 영역이 서로 달라요. 사용할 한 영역으로 배치안을 다시 생성해 주세요")
         changed, kept = [], []
         for old in copy.deepcopy(asm["runs"]):
             keep = {"wall_id": old["wall_id"], "run_id": old["run_id"]}
             if any(c.get("locked") for c in old["cabinets"]):
                 kept.append({**keep, "reason": "고정한 장이 있어 그대로 뒀어요"})
                 continue
-            out = self._asm_fill(room, p, old["wall_id"], old.get("apps"), old.get("tall_side"), commit, old.get("fill_spec"))
+            trial = copy.deepcopy(p)
+            out = self._asm_fill(room, trial, old["wall_id"], old.get("apps"), old.get("tall_side"), commit, old.get("fill_spec"))
             if not out["ok"]:
-                why = [i["label"] for i in out["plan"].get("issues", []) if i.get("label")]
-                kept.append({**keep, "reason": ", ".join(why) or "지금 규칙으로 다시 채울 수 없어요"})
+                issues = out["plan"].get("issues", [])
+            else:
+                issues = self._refit_issues(room,p,trial,old,selected,out)
+            if not out["ok"] or issues:
+                why = [i["label"] for i in issues if i.get("label")]
+                kept.append({**keep, "reason": ", ".join(why) or "지금 규칙으로 다시 채울 수 없어요", "issues":copy.deepcopy(issues)})
                 continue
+            p = trial  # 검증을 통과한 사본만 다음 벽과 저장 결과에 반영한다.
             new = next(r for r in self._asm(p)["runs"] if r["wall_id"] == old["wall_id"])
             what = self._refit_notes(old, new)
             if what:
                 changed.append({"wall_id": old["wall_id"], "what": what})
+        if selected:
+            self._asm(p)["zone_id"] = selected["zone_id"]
+            self._asm(p)["zone_polygon_m"] = copy.deepcopy(selected["polygon_m"])
         res = {"ok": True, "preview": not commit, "changed": changed, "kept": kept}
         if not commit:
             return {**res, "scene_state": p["scene_state"]}
@@ -83,6 +100,33 @@ class AsmEditMixin:
         p0["scene_state"] = p["scene_state"]
         self._save_project(p0)
         return {**self._rebuild(pid), **res}
+
+    def _refit_issues(self, room, before: dict, after: dict, old: dict, selected: dict | None, out: dict) -> list[dict]:
+        """다시 채운 벽과 그 설계의 아일랜드만 현재 영역·설비로 판정한다. 다른 영역의 가구는 소유 대상이 아니다."""
+        spec = {"zone_id":selected["zone_id"] if selected else None,"walls":[{"wall_id":old["wall_id"]}]}
+        def owned_in(project):
+            island = (self._asm(project) or {}).get("island") or {}
+            ids = {i for i in island.get("placement_ids") or [island.get("placement_id")] if i}
+            ids.update(x["placement_id"] for x in project["scene_state"]["placements"]
+                       if ((x.get("cab") or {}).get("run") or {}).get("id") == old["run_id"])
+            return [x for x in project["scene_state"]["placements"] if x["placement_id"] in ids or x.get("in_cab") in ids]
+        owned = owned_in(after)
+        issues = [i for i in out.get("run",{}).get("issues",[]) if i.get("level") == "no"]
+        issues += [{"code":"cabinet_fit","level":"no","id":f.get("id"),"rule_id":f.get("rule_id"),
+                    "label":f"{f['label']}: {f['summary']}"}
+                   for f in out.get("run",{}).get("fit",[]) if f.get("verdict") == "no_fit"]
+        if selected:
+            from .kitchen_area import foot_inside
+            if any(not foot_inside(x,[selected["polygon_m"]],required_front_m=(.6 if (x.get("base_m") or 0)<1.4 and not x.get("in_cab") else 0))
+                   for x in owned if x.get("size_m") and x.get("center_xz")):
+                issues.append({"code":"out_of_area","level":"no","label":"지금 주방 영역 안에 장·가전 본체와 필수 앞 사용 공간을 모두 확보할 수 없어요"})
+        was = Counter(x["sku"] for x in owned_in(before) if not x.get("cab"))
+        now = Counter(x["sku"] for x in owned if not x.get("cab"))
+        if was != now:
+            issues.append({"code":"selection_mismatch","level":"no","label":"선택한 가전 모델과 수량을 유지할 수 없어 기존 배치를 그대로 뒀어요"})
+        review = self._kitchen_install_review(room,after,spec,placements=owned)
+        issues += [{"code":"installation_blocked","level":"no","label":reason} for reason in review["blocked_reasons"]]
+        return issues
 
     @staticmethod
     def _refit_notes(old: dict, new: dict) -> list[str]:
@@ -258,17 +302,18 @@ class AsmEditMixin:
         asm = self._asm(p)
         if not asm:
             return
-        ceil = (p["scene_state"].get("kitchen") or {}).get("ceiling_mm")
-        if not ceil:
-            return
         by = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
         for ar in asm["runs"]:
+            members = next(((x.get("cab") or {}).get("run", {}).get("wall_ids") for x in by.values()
+                            if (x.get("cab") or {}).get("run", {}).get("id") == ar.get("run_id")), None)
+            ceiling = self._ceiling(room, p, ar["wall_id"], members)
+            ceil = ceiling.get("mm") if ceiling.get("ok") else None
             for cb in ar["cabinets"]:
                 x = by.get(cb.get("placement_id"))
                 if not x or cb.get("type") != "upper" or cb.get("locked") or not x.get("cab"):
                     continue
                 base = x["cab"].get("base_mm") or rule("upper_base_mm")
-                h = min(rule("upper_h_max"), ceil - base)
+                h = min(rule("upper_h_max"), ceil - base) if ceil else UPPER_PRESET_H
                 if h < rule("storage_min_w") or abs(h - x["cab"]["outer_mm"]["h"]) < 0.5:
                     continue
                 cur = {**x["cab"], "outer_mm": {**x["cab"]["outer_mm"], "h": h}}
@@ -288,26 +333,85 @@ class AsmEditMixin:
         n = self._asm_set_finish(p, finish)
         return self._asm_commit(pid, room, p0, p, self._asm(p), True, [f"장 {n}개 마감을 바꿨어요"])
 
-    def _asm_set_finish(self, p: dict, finish: dict) -> int:
-        """설계안 장 전부(아일랜드 포함)에 마감을 입힌다. 돌려줌: 바꾼 장 수."""
+    # ---- 마감 조합(팔레트) ----
+    @staticmethod
+    def kitchen_palettes() -> dict:
+        """마감 조합 목록 (사진에서 본 부위별 마감·관찰 상태·배색 해석). 배치 레퍼런스와 따로 고른다."""
+        return {"palettes": copy.deepcopy(kitchen_palette.palettes())}
+
+    def assembly_palette(self, pid: str, palette_id: str) -> dict:
+        """마감 조합을 설계안에 한 번에 입힌다. 장 위치·치수·부재·판정은 그대로, 마감만 바뀐다 (되돌리기 가능)."""
+        try:
+            pal = kitchen_palette.get(palette_id)
+        except ValueError as e:
+            raise self._invalid(str(e)) from None
+        room, p0 = self.get_room(pid), self.get_project(pid)
+        p = copy.deepcopy(p0)
+        counts = self._asm_apply_palette(p, pal)
+        out = self._asm_commit(pid, room, p0, p, self._asm(p), True, [f"마감 조합 '{pal['label']}'을 입혔어요"])
+        out["palette_counts"] = counts
+        return out
+
+    def _asm_apply_palette(self, p: dict, pal: dict, placement_ids=None) -> dict[str, int]:
+        """그룹별로 마감을 입힌다: 상부·하부·키큰장은 설계안 줄의 장, 섬은 asm.island 장. 그룹에 장이 없으면 0으로 건너뛴다.
+        counter는 하부장 상판, island_counter는 섬 상판으로 간다. 팔레트에 없는 accent는 지운다.
+        placement_ids: 이 장들만 (레퍼런스가 벽 하나만 다시 만들 때). 돌려줌: 그룹별 바꾼 장 수."""
+        asm = self._asm(p)
+        if not asm:
+            raise self._invalid("빌트인 설계안이 없어요")
+        by = {x["placement_id"]: x for x in p["scene_state"]["placements"] if x.get("cab")}
+        island = set(asm["island"].get("placement_ids") or [asm["island"]["placement_id"]]) if asm.get("island") else set()
+        members = {g: [] for g in kitchen_palette.CAB_GROUPS}
+        members["island"] = [i for i in island if i in by]
+        for r in asm["runs"]:
+            for cb in r["cabinets"]:
+                i = cb.get("placement_id")
+                if i in by and i not in island:
+                    cab = by[i]["cab"]
+                    members[kitchen_palette.group_of(cab["kind"], cb.get("tier"), cab["outer_mm"]["h"])].append(i)
+        if placement_ids is not None:
+            members = {g: [i for i in ids if i in placement_ids] for g, ids in members.items()}
+        groups = pal["groups"]
+        tops = {"lower": groups.get("counter"), "island": groups.get("island_counter")}
+        counts = {}
+        for g in kitchen_palette.CAB_GROUPS:
+            fin = {**(groups.get(g) or {}), **(tops.get(g) or {})}
+            counts[g] = self._asm_set_finish(p, fin, members[g], drop=("accent",)) if fin and members[g] else 0
+        glass = (groups.get("glass") or {}).get("glass")
+        counts["glass"] = 0
+        if glass:
+            ids = {i for g in members.values() for i in g}
+            for i in ids:
+                if "glass" in by[i]["cab"]:
+                    by[i]["cab"]["glass"] = glass
+                    counts["glass"] += 1
+        asm["palette_id"] = pal["palette_id"]
+        return counts
+
+    def _asm_set_finish(self, p: dict, finish: dict, placement_ids=None, drop: tuple = ()) -> int:
+        """설계안 장 전부(아일랜드 포함)에 마감을 입힌다. drop: 입히기 전에 지울 마감 부위(예: accent). 돌려줌: 바꾼 장 수."""
         asm = self._asm(p)
         if not asm:
             raise self._invalid("빌트인 설계안이 없어요")
         ids = {c["placement_id"] for r in asm["runs"] for c in r["cabinets"] if c.get("placement_id")}
         if asm.get("island"):
-            ids.add(asm["island"]["placement_id"])
+            ids.update(asm["island"].get("placement_ids") or [asm["island"]["placement_id"]])
+        if placement_ids is not None:
+            ids.intersection_update(placement_ids)
         n = 0
         for x in p["scene_state"]["placements"]:
             if x["placement_id"] in ids and x.get("cab"):
-                cur = {**x["cab"], "finish": {**x["cab"]["finish"], **finish}}
+                kept = {k: v for k, v in x["cab"]["finish"].items() if k not in drop}
+                cur = {**x["cab"], "finish": {**kept, **finish}}
                 try:
                     cfg = self._cab_cfg(cur)
                 except Exception as e:
                     raise self._invalid(str(e)) from None
-                for k in ("run", "asm", "top_fill_mm", "preset", "over", "dims_by"):
+                for k in ("run", "asm", "top_fill_mm", "ceiling_finish", "preset", "over", "dims_by"):
                     if k in x["cab"]:
                         cfg[k] = x["cab"][k]
                 x["cab"] = cfg
                 n += 1
-        asm["style"] = {**(asm.get("style") or {}), **finish}
+        if placement_ids is None:
+            asm["style"] = {**(asm.get("style") or {}), **finish}
         return n

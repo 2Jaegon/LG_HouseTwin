@@ -192,3 +192,35 @@ def name_rooms(rooms, things, labels=()):
             n = f"{n} {seen[n]}"
         out.append({**r, "name": n})
     return sorted(out, key=lambda r: (_rank(got[r["room_id"]]), r["name"]))  # 고를 때 보기 좋은 차례
+
+
+BATH_WORDS = ("욕실", "화장실")
+BATH_FIXTURES = {"toilet", "bathtub", "bidet"}
+KITCHEN_THINGS = {"refrigerator", "stove", "oven", "dishwasher", "cooktop", "range", "hood"}
+BATH_NEAR_M = 2.0  # 닫힌 방으로 못 가릴 때: 변기·욕조가 이 안에 있고 주방 가전보다 가까우면 세면대
+
+
+def bath_sinks(sinks, rooms, zones, things) -> set[str]:
+    """개수대(종류 "sink") 가운데 욕실 세면대인 것의 id. 스캔·도면 둘 다 주방 싱크대와 같은 종류로 들어온다.
+    sinks = [(id, (x, y))], rooms = name_rooms 결과, zones = 영역(purpose, name, polygon_m), things = [(종류, (x, y))].
+    정하는 차례: 영역(주방 용도면 싱크대, 이름에 욕실·화장실이면 세면대) > 들어 있는 가장 작은 방 이름 > 가까운 변기·욕조."""
+    out = set()
+    for sid, p in sinks:
+        z = next((z for z in zones if len(z.get("polygon_m") or []) >= 3 and _inside(p, z["polygon_m"])), None)
+        if z and z.get("purpose") == "kitchen":
+            continue
+        if z and any(w in (z.get("name") or "") for w in BATH_WORDS):
+            out.add(sid)
+            continue
+        hit = [r for r in rooms if _inside(p, r["polygon"])]
+        name = min(hit, key=lambda r: r["area_m2"])["name"] if hit else ""
+        if any(w in name for w in BATH_WORDS):
+            out.add(sid)
+            continue
+        if hit and name != "방" and not name.startswith("방 "):
+            continue  # 이름이 붙은 다른 방(주방·거실…)이면 그대로 싱크대
+        near = lambda keys: min((math.dist(p, q) for c, q in things if c in keys), default=math.inf)  # noqa: E731
+        bath = near(BATH_FIXTURES)
+        if bath <= BATH_NEAR_M and bath < near(KITCHEN_THINGS):
+            out.add(sid)
+    return out

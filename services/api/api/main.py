@@ -18,7 +18,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 from core import config
 from core.decor import decor_items
@@ -376,6 +376,11 @@ def my_projects(u: dict = ME, s: Service = S):
     return s.my_projects(u)
 
 
+@app.get("/api/me/requests")
+def my_requests(u: dict = ME, s: Service = S):
+    return s.my_requests(u)
+
+
 @app.get("/api/admin/technicians")
 def admin_technicians(_: dict = ADMIN, s: Service = S):
     return s.accounts.technicians()
@@ -417,6 +422,27 @@ class RequestIn(BaseModel):
     contact: str = Field(min_length=1, max_length=50)
     address: str = Field(min_length=1, max_length=200)
     preferred_at: Optional[str] = None
+    scope: Optional[str] = Field(default=None, max_length=40)
+    note: Optional[str] = Field(default=None, max_length=500)
+
+
+class VisitIn(BaseModel):
+    """방문 스캔 신청. 필수: 이름·연락처·주소·희망 날짜·개인정보 동의. 선택: 시간대·스캔 범위·메모."""
+    name: str = Field(min_length=1, max_length=50)
+    contact: str = Field(min_length=1, max_length=50)
+    address: str = Field(min_length=1, max_length=200)
+    preferred_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    preferred_slot: Optional[Literal["am", "pm"]] = None
+    scope: Optional[str] = Field(default=None, max_length=40)
+    note: Optional[str] = Field(default=None, max_length=500)
+    agree: Literal[True]
+
+
+class VisitPatchIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    technician_id: Optional[str] = Field(default=None, max_length=64)
+    visit_at: Optional[str] = Field(default=None, max_length=16)
+    status: Optional[Literal["canceled"]] = None
 
 
 class MeasureIn(BaseModel):
@@ -425,6 +451,17 @@ class MeasureIn(BaseModel):
     depth_m: Optional[float] = None
     by: str = "technician"
     confirm: bool = False  # 스캔과 30% 넘게 다를 때 '이 벽이 맞다'고 한 번 더 누른 것
+
+
+class SiteMeasureIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    w_mm: Optional[float] = Field(None, ge=50, le=30000, description="가전 자리 안쪽 폭 (줄자, mm)")
+    h_mm: Optional[float] = Field(None, ge=50, le=30000, description="가전 자리 높이 (줄자, mm)")
+    d_mm: Optional[float] = Field(None, ge=50, le=30000, description="벽감 깊이 (줄자, mm)")
+
+
+class WallSiteIn(SiteMeasureIn):
+    at: list[float] = Field(min_length=2, max_length=2, description="벽 앞 방 쪽 한 점 [x, z] (m)")
 
 
 class ZoneIn(BaseModel):
@@ -545,14 +582,32 @@ def health(s: Service = S):
 
 
 @app.post("/api/requests", status_code=201)
-def create_request(body: RequestIn, s: Service = S):
-    return s.create_request(body.name, body.contact, body.address, body.preferred_at)
+def create_request(body: VisitIn, u: Optional[dict] = ME_OPT, s: Service = S):
+    return s.create_request(body.name, body.contact, body.address, body.preferred_date, body.preferred_slot,
+                            scope=body.scope, note=body.note, agree=body.agree, user=u)
 
 
 @app.get("/api/requests")
-def list_requests(_: dict = TECH, s: Service = S):
-    """고객 이름·연락처·주소가 있어서 승인된 기사와 관리자만 본다."""
-    return s.list_requests()
+def list_requests(u: dict = TECH, s: Service = S):
+    """고객 이름·연락처·주소가 있어서 승인된 기사와 관리자만 본다. 기사는 내 배정과 안 맡은 신청만."""
+    return s.list_requests(u)
+
+
+@app.get("/api/requests/{rid}")
+def get_visit_request(rid: str, k: Optional[str] = None, u: Optional[dict] = ME_OPT, s: Service = S):
+    """신청한 사람만: 신청 때 받은 토큰(k)이나 신청한 계정 로그인."""
+    return s.customer_request(rid, key=k, user=u)
+
+
+@app.post("/api/requests/{rid}/cancel")
+def cancel_visit_request(rid: str, k: Optional[str] = None, u: Optional[dict] = ME_OPT, s: Service = S):
+    return s.cancel_request(rid, key=k, user=u)
+
+
+@app.patch("/api/requests/{rid}")
+def update_visit_request(rid: str, body: VisitPatchIn, u: dict = TECH, s: Service = S):
+    """배정·방문 시간·취소. 관리자는 아무 기사나, 기사는 안 맡은 신청 맡기와 내 배정 시간 확정."""
+    return s.update_request(rid, u, body.model_dump(exclude_unset=True))
 
 
 @app.post("/api/projects", status_code=201)
@@ -649,6 +704,39 @@ def clear_measured(pid: str, wid: str, s: Service = S):
     return s.clear_measurement(pid, wid)
 
 
+@app.get("/api/projects/{pid}/placements/{plid}/site")
+def get_site(pid: str, plid: str, s: Service = S):
+    """놓은 가전 자리(벽감·벽 구간)의 지금 폭·높이·깊이와 잰 값"""
+    return s.site_info(pid, plid)
+
+
+@app.put("/api/projects/{pid}/placements/{plid}/site")
+def set_site(pid: str, plid: str, body: SiteMeasureIn, s: Service = S):
+    """줄자로 잰 자리 치수: 그 자리 벽만 옮기고 판정을 실측 기준으로 다시 한다"""
+    return s.set_site_measure(pid, plid, body.w_mm, body.h_mm, body.d_mm)
+
+
+@app.delete("/api/projects/{pid}/placements/{plid}/site")
+def clear_site(pid: str, plid: str, s: Service = S):
+    return s.clear_site_measure(pid, plid)
+
+
+# 가전 없이 벽으로 고른 자리 (빈 벽감·벽 구간). x, y는 벽 앞 방 쪽 한 점 (어느 쪽이 방인지 정한다)
+@app.get("/api/projects/{pid}/walls/{wid}/site")
+def get_wall_site(pid: str, wid: str, x: float, y: float, s: Service = S):
+    return s.site_info(pid, wall_id=wid, at=(x, y))
+
+
+@app.put("/api/projects/{pid}/walls/{wid}/site")
+def set_wall_site(pid: str, wid: str, body: WallSiteIn, s: Service = S):
+    return s.set_site_measure(pid, None, body.w_mm, body.h_mm, body.d_mm, wall_id=wid, at=body.at)
+
+
+@app.delete("/api/projects/{pid}/walls/{wid}/site")
+def clear_wall_site(pid: str, wid: str, x: float, y: float, s: Service = S):
+    return s.clear_site_measure(pid, wall_id=wid, at=(x, y))
+
+
 @app.get("/api/projects/{pid}/zones")
 def list_zones(pid: str, s: Service = S):
     return s.list_zones(pid)
@@ -659,6 +747,11 @@ def create_zone(pid: str, body: ZoneIn, s: Service = S):
     return s.create_zone(pid, body.purpose, body.polygon_m, body.wall_ids, body.name)
 
 
+@app.post("/api/projects/{pid}/zones/from-rooms")
+def zones_from_rooms(pid: str, s: Service = S):
+    return {"zones": s.zones_from_rooms(pid)}
+
+
 @app.patch("/api/projects/{pid}/zones/{zid}")
 def patch_zone(pid: str, zid: str, body: ZonePatch, s: Service = S):
     return s.update_zone(pid, zid, **body.model_dump())
@@ -667,6 +760,11 @@ def patch_zone(pid: str, zid: str, body: ZonePatch, s: Service = S):
 @app.delete("/api/projects/{pid}/zones/{zid}", status_code=204)
 def delete_zone(pid: str, zid: str, s: Service = S):
     s.delete_zone(pid, zid)
+
+
+@app.post("/api/projects/{pid}/zones/{zid}/restore")
+def restore_zone(pid: str, zid: str, s: Service = S):
+    return s.restore_zone(pid, zid)
 
 
 @app.put("/api/projects/{pid}/style")
@@ -801,7 +899,7 @@ def decor_list():
 
 
 # ---- 빌트인 주방 맞춤장 (docs/specs/builtin-kitchen.md) ----
-CabKind = Literal["fridge", "dishwasher", "sink", "drawer", "base", "wall", "pantry", "tall", "glass_wall", "glass_tall", "low", "low_wall",
+CabKind = Literal["fridge", "appliance_tall", "dishwasher", "sink", "drawer", "base", "wall", "pantry", "tall", "glass_wall", "glass_tall", "low", "low_wall",
                   "corner", "island_storage", "tvwall", "oven_tall", "cooktop_base", "hood_cab", "counter", "filler", "end_panel"]
 Mm = Annotated[float, Field(ge=0, le=4000)]
 
@@ -1042,7 +1140,7 @@ class RunKitchen(BaseModel):
     model_config = {"extra": "forbid"}
     scope: Optional[Literal["full", "edit", "fridge"]] = Field(None, description="설계 범위: 주방 전체 / 기존 주방 수정 / 냉장고장만")
     keep_sink: Optional[bool] = Field(None, description="기존 주방 수정: 다른 곳 싱크대를 그대로 둠")
-    ceiling_mm: Optional[float] = Field(None, ge=1800, le=4000, description="확인한 천장 높이")
+    ceiling_mm: Optional[float] = Field(None, gt=0, le=10000, description="확인한 천장 높이; null은 미확인으로 해제")
 
 
 class RunMove(BaseModel):
@@ -1055,7 +1153,8 @@ class RunIn(BaseModel):
     model_config = {"extra": "forbid"}
     run_id: Optional[str] = Field(None, max_length=40)
     wall_id: str = Field(max_length=40)
-    room: Optional[Literal["kitchen", "living", "storage"]] = None
+    room: Optional[Literal["kitchen", "living", "storage", "bedroom", "entrance", "utility"]] = None
+    inward_xz: Optional[tuple[Annotated[float, Field(ge=-1000, le=1000, allow_inf_nan=False)], Annotated[float, Field(ge=-1000, le=1000, allow_inf_nan=False)]]] = Field(None, description="장 정면 쪽 점 (방 세트가 영역에서 정함, 세트에 저장)")
     start_mm: RunStart = Field(default_factory=RunStart)
     rows: RunRows = Field(default_factory=RunRows)
     align: bool = Field(False, description="하부 장 상판 높이를 다리 높이로 맞추기 (가전 매입부는 그대로)")
@@ -1068,6 +1167,8 @@ class RunIn(BaseModel):
 
 def _run_spec(body: RunIn) -> dict:
     d = body.model_dump(exclude_none=True)
+    if body.kitchen and "ceiling_mm" in body.kitchen.model_fields_set:
+        d.setdefault("kitchen", {})["ceiling_mm"] = body.kitchen.ceiling_mm
     for t in ("base", "wall"):  # app을 빼는 요청(null)은 그대로 넘긴다
         for m, src in zip(d["rows"][t], getattr(body.rows, t)):
             if "app" in src.model_fields_set and src.app is None:
@@ -1078,6 +1179,17 @@ def _run_spec(body: RunIn) -> dict:
 @app.get("/api/cabinet/presets")
 def cabinet_presets(s: Service = S):
     return s.cabinet_presets()
+
+
+class RunSetIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    wall_id: str = Field(max_length=40)
+    set_id: Optional[str] = Field(None, max_length=40, description="cabinet_presets.json starters id. 없으면 그 방 기본 세트")
+
+
+@app.post("/api/projects/{pid}/runs/set")
+def run_set(pid: str, body: RunSetIn, s: Service = S):
+    return s.run_set(pid, body.wall_id, body.set_id)
 
 
 @app.post("/api/projects/{pid}/runs/preview")
@@ -1109,7 +1221,7 @@ class AsmAppIn(BaseModel):
 
 class AsmAppsIn(BaseModel):
     model_config = {"extra": "forbid"}
-    fridges: list[AsmAppIn] = Field(default_factory=list, max_length=3)
+    fridges: list[AsmAppIn] = Field(default_factory=list, max_length=12)
     dishwasher: Optional[AsmAppIn] = None
     cooktop: Optional[AsmAppIn] = None
 
@@ -1159,6 +1271,34 @@ class PeninsulaIn(BaseModel):
     len: float = Field(ge=600, le=3000)
 
 
+class CompositionIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    lower: Literal["mixed", "drawers", "doors"] = "mixed"
+    upper: Literal["closed", "glass_mixed", "niche_mixed", "open", "none"] = "glass_mixed"
+    pantry: Literal["off", "prefer"] = "prefer"
+    reference_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    appliance_niche: Optional[Literal["off","prefer"]] = None
+    display_tall: Optional[Literal["off","prefer"]] = None
+    hood_style: Optional[Literal["hidden","chimney"]] = None
+
+
+class PlanningOptionsIn(BaseModel):
+    model_config = {"extra":"forbid"}
+    scope: Optional[Literal["kitchen","wall"]] = None
+    zone_id: Optional[str] = Field(None,max_length=40)
+    wall_id: Optional[str] = Field(None,max_length=40)
+    wall_range_mm: Optional[list[float]] = Field(None,min_length=2,max_length=2)
+    skus: Optional[list[str]] = Field(None,max_length=12)
+    clear: Optional[list[str]] = Field(None,max_length=100)
+    island_shapes: Optional[list[Literal["rectangle","waterfall","l_return","dining_recess","peninsula"]]] = Field(None,max_length=5)
+    island_functions: Optional[list[Literal["storage","sink","cooktop","mixed"]]] = Field(None,max_length=4)
+    island_seating: Optional[int] = Field(None,ge=0,le=6)
+    dining_mode: Optional[Literal["separate","island","none"]] = None
+    dining_seats: Optional[int] = Field(None,ge=1,le=6)
+    display_tall: Optional[Literal["off","prefer"]] = None
+    hood_style: Optional[Literal["hidden","chimney"]] = None
+
+
 class CandSpecIn(BaseModel):
     model_config = {"extra": "forbid"}
     layout: Literal["straight", "l", "u", "galley", "island", "peninsula"]
@@ -1166,13 +1306,29 @@ class CandSpecIn(BaseModel):
     island: bool = False
     peninsula: Optional[PeninsulaIn] = None
     pantry: bool = False
+    composition: Optional[CompositionIn] = None
     dropped: list[Literal["dishwasher"]] = Field(default_factory=list)
     aisle_mm: Optional[float] = None
     scope: Optional[Literal["kitchen", "wall"]] = None  # 범위 → 벽 → 가전 흐름: 쓰는 벽의 세트만 바꾸고 범위를 같이 저장
     reference: Optional[dict] = None
+    reference_id: Optional[str] = Field(None, min_length=1, max_length=40)
+    reference_revision: Optional[str] = Field(None, min_length=1, max_length=64)
     clear_objects: list[str] = Field(default_factory=list, max_length=100)  # 적용할 때 숨길 스캔 가구 (주방 영역 '치우기')
     # 주방 영역 (배치안 카드가 그대로 돌려보냄). 서버는 이 값을 믿지 않고 저장된 주방 영역으로 다시 계산한다
     area: Optional[list[list[list[float]]]] = Field(default=None, max_length=8)
+    zone_id: Optional[str] = Field(None, max_length=40)
+    requested_skus: list[str] = Field(default_factory=list, max_length=12)
+    conditions_revision: Optional[str] = Field(None, max_length=64)
+    wall_range_mm: Optional[list[float]] = Field(None, min_length=2, max_length=2)
+    island_function: Optional[Literal["storage", "sink", "cooktop", "mixed"]] = None
+    island_seating: int = Field(0, ge=0, le=6)
+    island_shape: Optional[Literal["rectangle","waterfall","l_return","dining_recess","peninsula"]] = None
+    island_variant: Optional[Literal["compact","standard","generous"]] = None
+    island_size_mm: Optional[list[Annotated[float, Field(gt=0, le=10000, allow_inf_nan=False)]]] = Field(None,min_length=2,max_length=2)
+    dining_mode: Optional[Literal["separate","island","none"]] = None
+    dining_seats: Optional[int] = Field(None,ge=1,le=6)
+    dining_hint_id: Optional[str] = Field(None,max_length=40)
+    planning_options: Optional[PlanningOptionsIn] = None
 
 
 class CandApplyIn(BaseModel):
@@ -1184,31 +1340,87 @@ class CandApplyIn(BaseModel):
 class CandsIn(BaseModel):
     model_config = {"extra": "forbid"}
     apps: Optional[AsmAppsIn] = None
+    skus: list[str] = Field(default_factory=list, max_length=12)  # 고객이 고른 가전 (apps보다 먼저 본다)
 
 
 @app.post("/api/projects/{pid}/assembly/candidates")
 def assembly_candidates(pid: str, body: CandsIn, s: Service = S):
-    return s.assembly_candidates(pid, body.apps.model_dump() if body.apps else None)
+    return s.assembly_candidates(pid, body.apps.model_dump() if body.apps else None, body.skus)
 
 
 class PlansIn(BaseModel):
     model_config = {"extra": "forbid"}
     scope: Literal["kitchen", "wall"]
-    wall_id: str = Field(max_length=40)
+    wall_id: Optional[str] = Field(None, max_length=40)
+    zone_id: Optional[str] = Field(None, max_length=40)
+    wall_range_mm: Optional[list[float]] = Field(None, min_length=2, max_length=2)
+    island_functions: list[Literal["storage", "sink", "cooktop", "mixed"]] = Field(default_factory=lambda: ["storage", "sink", "cooktop", "mixed"], max_length=4)
+    island_seating: int = Field(0, ge=0, le=6)
     skus: list[str] = Field(default_factory=list, max_length=12)
     walls: Optional[list[str]] = Field(None, max_length=40)  # 주방 전체에서 쓸 벽 (없으면 자동)
     clear: list[str] = Field(default_factory=list, max_length=100)  # 치우고 계산할 스캔 가구
+    reference_id: Optional[str] = Field(None, min_length=1, max_length=40)
+    island_shapes: Optional[list[Literal["rectangle","waterfall","l_return","dining_recess","peninsula"]]] = Field(None,max_length=5)
+    dining_mode: Optional[Literal["separate","island","none"]] = None
+    dining_seats: Optional[int] = Field(None,ge=1,le=6)
+    display_tall: Optional[Literal["off","prefer"]] = None
+    hood_style: Optional[Literal["hidden","chimney"]] = None
+
+
+class RecommendationsIn(BaseModel):
+    model_config = {"extra":"forbid"}
+    before_area: bool = Field(False,strict=True)
+    scope: Literal["kitchen","wall","space"] = "kitchen"
+    space: Optional[Literal["kitchen","living","bedroom","utility","other"]] = None
+    zone_id: Optional[str] = Field(None,max_length=40)
+    wall_id: Optional[str] = Field(None,max_length=40)
+    wall_range_mm: Optional[list[float]] = Field(None,min_length=2,max_length=2)
+
+
+@app.post("/api/projects/{pid}/assembly/recommendations")
+def assembly_recommendations(pid: str, body: RecommendationsIn, s: Service = S):
+    return s.assembly_recommendations(pid,**body.model_dump())
 
 
 @app.post("/api/projects/{pid}/assembly/plans")
 def assembly_plans(pid: str, body: PlansIn, s: Service = S):
     """범위·벽·고른 가전으로 배치안 (저장 안 함). 미리보기·적용은 candidates/preview·apply에 카드의 spec·apps를 그대로."""
     try:
-        return s.assembly_plans(pid, body.scope, body.wall_id, body.skus, body.walls, body.clear)
+        return s.assembly_plans(pid, body.scope, body.wall_id, body.skus, body.walls, body.clear,
+                                zone_id=body.zone_id, wall_range_mm=body.wall_range_mm,
+                                island_functions=body.island_functions, island_seating=body.island_seating,reference_id=body.reference_id,
+                                island_shapes=body.island_shapes,dining_mode=body.dining_mode,dining_seats=body.dining_seats,
+                                display_tall=body.display_tall,hood_style=body.hood_style)
     except NotFound:
         raise
     except KeyError:
         raise HTTPException(404, f"벽 없음: {body.wall_id}")
+
+
+class SiteCheckIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    state: Literal["ok", "bad", "unknown"] = "unknown"
+    origin: Literal["measured", "reported", "scan"] = "reported"
+    source: Optional[str] = Field(None, max_length=500)
+
+
+class KitchenSiteIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    site_checks: dict[Literal["hood_support", "beam_clearance", "exhaust_route", "exhaust_exit", "hood_power", "cooktop_power", "compatibility", "sink_supply", "sink_drain", "dishwasher_connections"], SiteCheckIn] = Field(default_factory=dict)
+    hood_model: Optional[str] = Field(None, max_length=80)
+    hood_mount: Literal["ceiling", "wall", "unknown"] = "unknown"
+    hood_height_mm: Optional[float] = Field(None, gt=0, le=10000)
+    hood_height_origin: Literal["measured", "reported", "scan"] = "reported"
+
+
+@app.get("/api/projects/{pid}/assembly/context")
+def kitchen_context(pid: str, s: Service = S):
+    return s.kitchen_planning_context(pid)
+
+
+@app.patch("/api/projects/{pid}/assembly/context")
+def kitchen_context_update(pid: str, body: KitchenSiteIn, s: Service = S):
+    return s.update_kitchen_planning_context(pid, body.model_dump(exclude_unset=True))
 
 
 @app.post("/api/projects/{pid}/assembly/candidates/preview")
@@ -1239,10 +1451,30 @@ class AsmFinishIn(BaseModel):
     handle: Optional[str] = Field(None, max_length=40)
 
 
+class AsmPaletteIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    palette_id: str = Field(max_length=60)
+
+
 class RefApplyIn(BaseModel):
     model_config = {"extra": "forbid"}
     reference_id: Optional[str] = Field(None, max_length=40)
     analysis: Optional[dict] = None
+    zone_id: Optional[str] = Field(None,max_length=40)
+    conditions_revision: Optional[str] = Field(None,max_length=64)
+    reference_revision: Optional[str] = Field(None,max_length=64)
+    skus: Optional[list[str]] = Field(None,max_length=12)
+    scope: Literal["kitchen","wall"] = "kitchen"
+    wall_id: Optional[str] = Field(None,max_length=40)
+    wall_range_mm: Optional[list[float]] = Field(None,min_length=2,max_length=2)
+    clear: list[str] = Field(default_factory=list,max_length=100)
+    island_shapes: Optional[list[Literal["rectangle","waterfall","l_return","dining_recess","peninsula"]]] = Field(None,max_length=5)
+    island_functions: Optional[list[Literal["storage","sink","cooktop","mixed"]]] = Field(None,max_length=4)
+    island_seating: int = Field(0,ge=0,le=6)
+    dining_mode: Optional[Literal["separate","island","none"]] = None
+    dining_seats: Optional[int] = Field(None,ge=1,le=6)
+    display_tall: Optional[Literal["off","prefer"]] = None
+    hood_style: Optional[Literal["hidden","chimney"]] = None
 
 
 @app.get("/api/references")
@@ -1261,12 +1493,19 @@ async def analyze_reference(file: UploadFile = File(...), s: Service = S):
 
 @app.post("/api/projects/{pid}/assembly/reference/preview")
 def preview_reference(pid: str, body: RefApplyIn, s: Service = S):
-    return s.assembly_reference(pid, body.reference_id, body.analysis, commit=False)
+    return s.assembly_reference(pid, body.reference_id, body.analysis, commit=False,zone_id=body.zone_id,
+        skus=body.skus,scope=body.scope,wall_id=body.wall_id,wall_range_mm=body.wall_range_mm,clear=body.clear,
+        conditions_revision=body.conditions_revision,reference_revision=body.reference_revision,
+        island_shapes=body.island_shapes,dining_mode=body.dining_mode,dining_seats=body.dining_seats,
+        display_tall=body.display_tall,hood_style=body.hood_style,island_functions=body.island_functions,island_seating=body.island_seating)
 
 
 @app.post("/api/projects/{pid}/assembly/reference")
 def apply_reference(pid: str, body: RefApplyIn, s: Service = S):
-    return s.assembly_reference(pid, body.reference_id, body.analysis, commit=True)
+    return s.assembly_reference(pid, body.reference_id, body.analysis, commit=True,zone_id=body.zone_id,conditions_revision=body.conditions_revision,
+        skus=body.skus,scope=body.scope,wall_id=body.wall_id,wall_range_mm=body.wall_range_mm,clear=body.clear,reference_revision=body.reference_revision,
+        island_shapes=body.island_shapes,dining_mode=body.dining_mode,dining_seats=body.dining_seats,
+        display_tall=body.display_tall,hood_style=body.hood_style,island_functions=body.island_functions,island_seating=body.island_seating)
 
 
 @app.post("/api/projects/{pid}/assembly/module/preview")
@@ -1282,6 +1521,16 @@ def apply_asm_module(pid: str, body: AsmModuleIn, s: Service = S):
 @app.post("/api/projects/{pid}/assembly/finish")
 def asm_finish(pid: str, body: AsmFinishIn, s: Service = S):
     return s.assembly_finish(pid, body.model_dump(exclude_none=True))
+
+
+@app.get("/api/kitchen-palettes")
+def list_kitchen_palettes(s: Service = S):
+    return s.kitchen_palettes()
+
+
+@app.post("/api/projects/{pid}/assembly/palette")
+def asm_palette(pid: str, body: AsmPaletteIn, s: Service = S):
+    return s.assembly_palette(pid, body.palette_id)
 
 
 @app.post("/api/projects/{pid}/assembly/undo")
@@ -1344,6 +1593,17 @@ class OpeningSizeIn(BaseModel):
 @app.put("/api/projects/{pid}/openings/{oid}/size")
 def size_opening(pid: str, oid: str, body: OpeningSizeIn, s: Service = S):
     return s.set_opening_size(pid, oid, body.width_m, body.height_m)
+
+
+class OpeningHangIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    hinge: Literal["start", "end", "both"] = Field(..., description="경첩 쪽: 벽 start 쪽 끝, end 쪽 끝, 양쪽(양여닫이)")
+    swing: Literal["left", "right"] = Field(..., description="열리는 쪽: 벽 start→end 방향의 왼쪽·오른쪽")
+
+
+@app.put("/api/projects/{pid}/openings/{oid}/hang")
+def hang_opening(pid: str, oid: str, body: OpeningHangIn, s: Service = S):
+    return s.set_opening_hang(pid, oid, body.hinge, body.swing)
 
 
 @app.post("/api/projects/{pid}/placements/{plid}/auto-align")
@@ -1742,10 +2002,14 @@ class SpacesIn(_Strict):
 
 class HomeProfileIn(_Strict):
     people: Literal["1인", "2인", "3인", "4인 이상", "unknown"] = "unknown"
+    people_count: Optional[int] = Field(None,strict=True,ge=1,le=12)
+    comparison_space: Optional[Literal["kitchen","living","bedroom","utility","other"]] = None
+    comparison_zone_id: Optional[str] = Field(None,min_length=1,max_length=40)
     owned: Optional[list[ApplianceIn]] = Field(default=None, max_length=30)
     planned: list[ApplianceIn] = Field(default_factory=list, max_length=30)
     remodel: Literal["none", "partial", "full", "unknown"] = "unknown"
     spaces: SpacesIn = Field(default_factory=SpacesIn)
+    area_m2: Optional[float] = Field(None,strict=True,gt=0,le=2000,allow_inf_nan=False)
 
 
 XZ = Annotated[list[float], Field(min_length=2, max_length=2)]
@@ -1816,7 +2080,11 @@ def home_get(pid: str, s: Service = S):
 
 @app.put("/api/projects/{pid}/home/profile")
 def home_profile(pid: str, body: HomeProfileIn, s: Service = S):
-    return s.put_home_profile(pid, body.model_dump(exclude_none=True))
+    data=body.model_dump(exclude_unset=True)
+    # An omitted choice is preserved; owned:null retains the original contract.
+    if data.get("owned",False) is None:
+        data.pop("owned")
+    return s.put_home_profile(pid,data)
 
 
 @app.post("/api/projects/{pid}/home/skip")
@@ -1899,6 +2167,49 @@ class PlanPlaceIn(BaseModel):
     scale: float | None = None
     tx: float | None = None
     ty: float | None = None
+
+
+@app.get("/api/projects/{pid}/floorplan/compare")
+def get_floorplan_compare(pid: str, s: Service = S):
+    """도면에 적힌 치수와 만든 집의 같은 구간 길이 비교"""
+    return s.floorplan_compare(pid)
+
+
+class NewOpeningIn(_Strict):
+    type: Literal["door", "window"]
+    offset_m: float = Field(ge=0, le=100)  # 벽 start에서
+    width_m: float = Field(ge=0.4, le=6)
+
+
+class WallOpeningIn(NewOpeningIn):
+    wall_id: str = Field(min_length=1, max_length=40)
+
+
+class NewWallIn(_Strict):
+    start: XZ
+    end: XZ
+    openings: list[NewOpeningIn] = Field(default_factory=list, max_length=10)
+
+
+class WallsIn(_Strict):
+    remove: list[Annotated[str, Field(min_length=1, max_length=40)]] = Field(default_factory=list, max_length=300)
+    add: list[NewWallIn] = Field(default_factory=list, max_length=100)
+    openings: list[WallOpeningIn] = Field(default_factory=list, max_length=100)  # 남은 벽에 넣을 문·창
+    remove_openings: list[Annotated[str, Field(min_length=1, max_length=40)]] = Field(default_factory=list, max_length=300)
+
+
+@app.get("/api/projects/{pid}/walls/check")
+def get_wall_check(pid: str, s: Service = S):
+    """도면 벽 확인 화면: 벽·문·창과 밑에 깔 도면 그림 자리. 도면에서 온 벽이 아니면 needed=false"""
+    return s.wall_check(pid)
+
+
+@app.put("/api/projects/{pid}/walls")
+async def put_walls(pid: str, body: WallsIn, s: Service = S):
+    """벽 확인 결과를 한 번에 저장: 지울 벽, 새로 그린 벽 (m), 넣고 뺄 문·창. 3D를 다시 만든다"""
+    put = [(i, o.type, o.offset_m, o.width_m) for i, w in enumerate(body.add) for o in w.openings]
+    put += [(o.wall_id, o.type, o.offset_m, o.width_m) for o in body.openings]
+    return await run_in_threadpool(s.edit_walls, pid, body.remove, [(w.start, w.end) for w in body.add], put, body.remove_openings)
 
 
 @app.get("/api/projects/{pid}/floorplan/place")
@@ -2014,6 +2325,113 @@ def sample_scan(name: str):
     if name not in SAMPLES:
         raise HTTPException(404)
     return FileResponse(config.ROOT / "data" / "samples" / name, filename=name)
+
+
+# ---- 업로드 조명과 세탁 적층: 미리보기·저장은 같은 Service 판정 사용 ----
+PointXZ = Annotated[list[FiniteFloat], Field(min_length=2, max_length=2)]
+
+
+class CeilingZoneIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: str = Field(min_length=1, max_length=80)
+    kind: Literal["ceiling", "beam", "opening"]
+    polygon_m: list[PointXZ] = Field(min_length=3, max_length=128)
+    height_mm: Optional[FiniteFloat] = Field(None, ge=100, le=20000)
+    source: Optional[str] = Field(None, max_length=80)
+    confirmed: bool = Field(False, strict=True)
+
+
+class CeilingIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    base_mm: Optional[FiniteFloat] = Field(None, ge=100, le=20000)
+    base_source: Optional[str] = Field(None, max_length=80)
+    base_confirmed: Optional[bool] = Field(None, strict=True)
+    zones: Optional[list[CeilingZoneIn]] = Field(None, max_length=80)
+
+
+class LightSiteChecksIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    power: Optional[bool] = Field(None, strict=True)
+    support: Optional[bool] = Field(None, strict=True)
+    manufacturer_installation: Optional[bool] = Field(None, strict=True)
+
+
+class LightPoseIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    table_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    support_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    wall_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    center_xz: Optional[list[FiniteFloat]] = Field(None, min_length=2, max_length=2)
+    gap_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    bottom_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    height_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    ceiling_void_mm: Optional[FiniteFloat] = Field(None, ge=0, le=2000)
+    length_mm: Optional[FiniteFloat] = Field(None, gt=0, le=20000)
+    spacing_mm: Optional[FiniteFloat] = Field(None, ge=0, le=20000)
+    row_rad: Optional[FiniteFloat] = None
+    follow: Optional[bool] = Field(None, strict=True)
+    on: Optional[bool] = Field(None, strict=True)
+    site_checks: Optional[LightSiteChecksIn] = None
+    dry_run: bool = Field(True, strict=True)
+
+
+class LightPlaceIn(LightPoseIn):
+    model: str = Field(min_length=1, max_length=80)
+
+
+class LightPatchIn(LightPoseIn):
+    snap_table: Optional[bool] = Field(None, strict=True)
+
+
+@app.get("/api/ceiling-lights/models")
+def light_models(s: Service = S):
+    return s.light_models()
+
+
+@app.get("/api/projects/{pid}/ceiling")
+def ceiling_info(pid: str, s: Service = S):
+    return s.ceiling_info(pid)
+
+
+@app.put("/api/projects/{pid}/ceiling")
+def set_ceiling(pid: str, body: CeilingIn, s: Service = S):
+    return {**s.set_ceiling(pid, body.model_dump(exclude_unset=True)), "applied": True}
+
+
+@app.post("/api/projects/{pid}/ceiling-lights")
+def place_light(pid: str, body: LightPlaceIn, s: Service = S):
+    return s.place_light(pid, body.model_dump(exclude_none=True))
+
+
+@app.patch("/api/projects/{pid}/ceiling-lights/{light_id}")
+def update_light(pid: str, light_id: str, body: LightPatchIn, s: Service = S):
+    return s.update_light(pid, light_id, body.model_dump(exclude_none=True))
+
+
+@app.delete("/api/projects/{pid}/ceiling-lights/{light_id}")
+def delete_light(pid: str, light_id: str, s: Service = S):
+    return s.delete_light(pid, light_id)
+
+
+class LaundryStackIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    lower_id: str = Field(min_length=1, max_length=80)
+    upper_id: Optional[str] = Field(None, min_length=1, max_length=80)
+    upper_sku: Optional[str] = Field(None, min_length=1, max_length=40)
+    kit_sku: Optional[str] = Field(None, min_length=1, max_length=40)
+    dry_run: bool = Field(True, strict=True)
+
+
+@app.get("/api/projects/{pid}/placements/{placement_id}/laundry")
+def laundry_options(pid: str, placement_id: str, s: Service = S):
+    return s.laundry_options(pid, placement_id)
+
+
+@app.post("/api/projects/{pid}/laundry-stacks")
+def stack_laundry(pid: str, body: LaundryStackIn, s: Service = S):
+    if (body.upper_id is None) == (body.upper_sku is None):
+        raise HTTPException(422, "놓은 건조기 또는 선택한 건조기 모델을 하나만 지정해 주세요")
+    return s.laundry_stack(pid, **body.model_dump(exclude_none=True))
 
 
 if WEB_DIR.exists():

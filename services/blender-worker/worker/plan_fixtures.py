@@ -21,7 +21,7 @@ from worker.plan_spaces import _names_by_cell
 from worker.rooms import _inside, find_rooms
 
 BATH_WORDS = ("욕실", "화장실")
-INSET_M = 0.06            # 벽 가운데 줄에서 벽 안쪽 면까지 (안쪽 벽 두께 반 + 여유)
+FACE_GAP_M = 0.01         # 벽 면에서 설비 등까지 여유
 DOOR_CLEAR_M = 0.85       # 문짝이 열리는 줄이면 문이 난 끝에서 이만큼은 비운다
 DOOR_HALF_M = 0.4         # 문 폭 반
 SIDE_M = 0.05             # 작은 욕실에서 변기를 옆 벽에서 띄우는 거리
@@ -48,9 +48,8 @@ def _obj(n: int, cat: str, size, x: float, y: float, back) -> RoomObject:
                       position=(round(x, 3), round(h / 2, 3), round(y, 3)), yaw_rad=round(yaw, 4))
 
 
-def _bath(poly, doors, n0: int) -> list[RoomObject]:
-    xs, ys = [p[0] for p in poly], [p[1] for p in poly]
-    x0, x1, y0, y1 = min(xs) + INSET_M, max(xs) - INSET_M, min(ys) + INSET_M, max(ys) - INSET_M
+def _bath(faces, doors, n0: int) -> list[RoomObject]:
+    x0, y0, x1, y1 = faces
     along_x = (x1 - x0) >= (y1 - y0)
     # 긴 축 u, 짧은 축 v 로 계산하고 평면 (x, y)로 돌려놓는다
     (u0, u1), (v0, v1) = ((x0, x1), (y0, y1)) if along_x else ((y0, y1), (x0, x1))
@@ -92,9 +91,15 @@ def _bath(poly, doors, n0: int) -> list[RoomObject]:
     return out
 
 
-def _faces(poly) -> tuple[float, float, float, float]:
+def _faces(poly, walls) -> tuple[float, float, float, float]:
+    """욕실 칸 네 변의 벽 안쪽 면 (x0, y0, x1, y1). 칸 테두리는 벽 가운데 줄이라 그 변에 선 벽의 두께 반만큼 들어온다.
+    (전에는 어느 벽이든 0.1 m 두께로 보고 0.06 m만 들여, 0.2 m 벽에 붙은 설비가 벽 속으로 40 mm 들어갔다)"""
     xs, ys = [p[0] for p in poly], [p[1] for p in poly]
-    return min(xs) + INSET_M, min(ys) + INSET_M, max(xs) - INSET_M, max(ys) - INSET_M
+
+    def inset(axis: int, at: float) -> float:
+        on = [w.thickness_m or 0.1 for w in walls if abs(w.start[axis] - at) < 1e-3 and abs(w.end[axis] - at) < 1e-3]
+        return max(on, default=0.1) / 2 + FACE_GAP_M
+    return (min(xs) + inset(0, min(xs)), min(ys) + inset(1, min(ys)), max(xs) - inset(0, max(xs)), max(ys) - inset(1, max(ys)))
 
 
 def _clear(box, axis: int, sign: int, face: float, others) -> bool:
@@ -105,9 +110,9 @@ def _clear(box, axis: int, sign: int, face: float, others) -> bool:
                    for q in others if q is not box)
 
 
-def _from_symbols(poly, syms, n0: int) -> list[RoomObject]:
-    """syms: [(kind, x0, y0, x1, y1)] m. 기호 자리에 설비를 놓는다"""
-    fx0, fy0, fx1, fy1 = _faces(poly)
+def _from_symbols(faces, syms, n0: int) -> list[RoomObject]:
+    """syms: [(kind, x0, y0, x1, y1)] m. 기호 자리에 설비를 놓는다. faces = 칸 네 변의 벽 안쪽 면"""
+    fx0, fy0, fx1, fy1 = faces
     face = {(0, -1): fx0, (0, 1): fx1, (1, -1): fy0, (1, 1): fy1}
     boxes = [s[1:] for s in syms]
     out: list[RoomObject] = []
@@ -162,5 +167,6 @@ def bath_fixtures(room: Room, symbols=()) -> Room:
             u = o.offset_m + o.width_m / 2
             doors.append((w.start[0] + (w.end[0] - w.start[0]) * u / L, w.start[1] + (w.end[1] - w.start[1]) * u / L))
         mine = [s for s in symbols if _inside(((s[1] + s[3]) / 2, (s[2] + s[4]) / 2), c["polygon"])]
-        objects += _from_symbols(c["polygon"], mine, len(objects) + 1) if mine else _bath(c["polygon"], doors, len(objects) + 1)
+        faces = _faces(c["polygon"], [by_id[i] for i in c["wall_ids"] if i in by_id])
+        objects += _from_symbols(faces, mine, len(objects) + 1) if mine else _bath(faces, doors, len(objects) + 1)
     return room.model_copy(update={"objects": objects}) if len(objects) != len(room.objects) else room

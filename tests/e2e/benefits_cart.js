@@ -27,8 +27,11 @@ const SKUS = ["X326GB7", "Z326GB7", "BEF3AMB4E"]; // 냉장고+김치냉장고(�
   await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 60000 });
   const pid = page.url().split("#/c/")[1].split("?")[0];
   await page.waitForSelector("#libTabs", { state: "attached", timeout: 60000 });
+  await api(`/api/projects/${pid}/home/skip`, {}); // 몇 인 가구 설문이 화면을 덮지 않게
   for (const sku of SKUS) await api(`/api/projects/${pid}/auto-place`, { sku });
   await page.reload();
+  await page.waitForFunction(() => /LG 가전/.test(document.getElementById("orderFoldText")?.textContent || ""), null, { timeout: 60000 });
+  if (await page.$("#orderBar.folded")) await page.click("#orderFold"); // 구매·설치 카드는 접혀 있다 (지예 12-09)
   await page.waitForSelector("#orderTotal:not([hidden])", { timeout: 60000 });
 
   const side = await page.textContent("#orderTotal");

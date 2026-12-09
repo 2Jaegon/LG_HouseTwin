@@ -12,7 +12,7 @@ export const FRIDGES = new Set(["refrigerator", "kimchi_refrigerator", "freezer"
 const PAIR_MIN_W = 800;
 
 export const KIND_LABEL = {
-  fridge: "냉장고장", dishwasher: "식기세척기 자리", sink: "싱크 하부장", drawer: "서랍형 하부장", wall: "상부장",
+  fridge: "냉장고장", appliance_tall: "가전 키큰장", dishwasher: "식기세척기 자리", sink: "싱크 하부장", drawer: "서랍형 하부장", wall: "상부장",
   pantry: "키큰 팬트리장", glass_wall: "유리 상부장", counter: "연속 상판", filler: "틈막이판", end_panel: "측면 마감판",
   base: "하부장", tall: "키큰장", glass_tall: "유리 키큰장", low: "낮은 수납장", low_wall: "벽걸이 하부장", corner: "코너장",
   island_storage: "수납형 아일랜드", tvwall: "TV월", oven_tall: "오븐·전자레인지 키큰장", cooktop_base: "인덕션 하부장", hood_cab: "후드 상부장",
@@ -40,8 +40,30 @@ function frame(cab, out, y0, y1, zBack, zFront) {
   return [xl, xr];
 }
 
+// 홈 손잡이 높이(폭)·문 앞면에서 들어간 깊이. 기획 추정 (사진 비례), 폭을 바꿔도 그대로
+const GROOVE = 30, GROOVE_RECESS = 15;
+const isGroove = (cab) => String(cab.finish?.handle || "").startsWith("groove_");
+const r1 = (v) => Math.round(v * 10) / 10;
+// 홈 손잡이: 앞판 한 모서리를 GROOVE만큼 줄이고 그 자리에 들어간 프로파일. 앞판이 1200보다 높으면 손잡이 쪽 세로 모서리(J 홈),
+// 아니면 손잡이에 가까운 가로 모서리. 유리문은 홈 없음 (worker cabinet_parts._groove와 같다)
+function groove(out, name, x, y) {
+  const front = name.slice(0, -"_handle".length);
+  const f = [...out].reverse().find((q) => q.name === front && q.role === "front");
+  if (!f) return;
+  const [x0, y0, z0, x1, y1, z1] = f.box;
+  const [za, zb] = (f.dir ?? 1) > 0 ? [z0, z1 - GROOVE_RECESS] : [z0 + GROOVE_RECESS, z1];
+  let box;
+  if (y1 - y0 > 1200) {
+    if (x >= (x0 + x1) / 2) { f.box[3] = r1(x1 - GROOVE); box = [x1 - GROOVE, y0, za, x1, y1, zb]; }
+    else { f.box[0] = r1(x0 + GROOVE); box = [x0, y0, za, x0 + GROOVE, y1, zb]; }
+  } else if (y >= (y0 + y1) / 2) { f.box[4] = r1(y1 - GROOVE); box = [x0, y1 - GROOVE, za, x1, y1, zb]; }
+  else { f.box[1] = r1(y0 + GROOVE); box = [x0, y0, za, x1, y0 + GROOVE, zb]; }
+  out.push(bx(`${front}_groove`, "handle", box));
+}
+
 function handle(cab, out, name, x, y, z, vertical) {
   if (cab.finish?.handle === "push") return;
+  if (isGroove(cab)) return groove(out, name, x, y);
   const L = 160, T = 12;
   out.push(bx(name, "handle", vertical ? [x - T / 2, y - L / 2, z, x + T / 2, y + L / 2, z + HANDLE_OUT]
     : [x - L / 2, y - T / 2, z, x + L / 2, y + T / 2, z + HANDLE_OUT]));
@@ -55,7 +77,7 @@ function doors(cab, out, n, x0, x1, y0, y1, zf, { handleLow = false, glass = fal
     const a = x0 + i * wEach + GAP / 2, b = x0 + (i + 1) * wEach - GAP / 2;
     const name = `door${i + 1}`;
     if (glass) { // 유리문: 프레임 네 변 + 가운데 유리판 (유리만 비친다)
-      const R = 22;
+      const R = cab.parts?.frame_w ?? 22;
       out.push(bx(`${name}_frame_l`, "frame", [a, y0, zf - DOOR, a + R, y1, zf], { door: true }));
       out.push(bx(`${name}_frame_r`, "frame", [b - R, y0, zf - DOOR, b, y1, zf], { door: true }));
       out.push(bx(`${name}_frame_b`, "frame", [a + R, y0, zf - DOOR, b - R, y0 + R, zf], { door: true }));
@@ -84,16 +106,41 @@ function shelves(cab, out, n, x0, x1, y0, y1, zb, zf) {
  *        · glass(유리판) · shelf(선반) · kick(걸레받이) · bowl(싱크볼) · faucet(수전) */
 export function layout(cab) {
   const res = layoutBody(cab);
+  if (cab.kind === "hood_cab" && cab.installation_voids_mm?.length) {
+    res.parts=res.parts.flatMap(p=>{
+      let pieces=[p.box];
+      for(const v of cab.installation_voids_mm) pieces=pieces.flatMap(b=>subtractBox(b,v));
+      return pieces.map((b,i)=>({...p,name:pieces.length===1?p.name:`${p.name}_void${i}`,box:b}));
+    });
+  }
   // 빌트인 설계안에 묶인 장: 상판·걸레받이는 벽면 전체를 잇는 한 장으로 따로 그린다 (viewer.setAssembly). 장 치수는 그대로
   if (cab.asm?.counter) res.parts = res.parts.filter((p) => p.role !== "top");
   if (cab.asm?.plinth) res.parts = res.parts.filter((p) => p.role !== "kick");
-  // 천장까지 마감: 몸체 위에 따로 붙는 마감판 (수납 아님). 높이는 서버가 확인된 천장으로 계산한 값
+  // 서버의 공통 부재를 웹·GLB·렌더에서 그대로 사용한다. 빈 배열도 최신 미확인/창 간섭 결과다.
   const fill = cab.top_fill_mm || 0;
-  if (fill > 0) {
+  const island = cab.parts?.island || cab.island || cab.kind === "island_storage";
+  if (!island && cab.ceiling_finish) {
+    res.parts.push(...cab.ceiling_finish.parts.map((p) => ({ ...p, box: [...p.box], ceiling_finish: true })));
+  } else if (!island && fill > 0) {
     const { w: W, h: H, d: D } = cab.outer_mm;
     res.parts.push(bx("top_fill", "front", [-W / 2, H, D / 2 - 18, W / 2, H + fill, D / 2]));
   }
+  // 좌석용 돌출 상판은 본체 상판/타공과 별개다. 연속 상판이 본체 top을 숨겨도 유지한다.
+  res.parts.push(...(cab.worktop_extension_parts || []).map(p=>({ ...p, role:"top", box:[...p.box], worktop_extension:true })));
+  res.parts.push(...(cab.rear_finish?.parts || []).map(p=>({ ...p, box:[...p.box], rear_finish:true })));
   return res;
+}
+
+function subtractBox(box,voidBox) {
+  const lo=[0,1,2].map(i=>Math.max(box[i],voidBox[i])),hi=[0,1,2].map(i=>Math.min(box[i+3],voidBox[i+3]));
+  if([0,1,2].some(i=>hi[i]<=lo[i])) return [box];
+  const inner=[...box],out=[];
+  for(let i=0;i<3;i++) {
+    if(inner[i]<lo[i]) {const a=[...inner];a[i+3]=lo[i];out.push(a);}
+    if(inner[i+3]>hi[i]) {const a=[...inner];a[i]=hi[i];out.push(a);}
+    inner[i]=lo[i];inner[i+3]=hi[i];
+  }
+  return out;
 }
 
 function layoutBody(cab) {
@@ -103,7 +150,7 @@ function layoutBody(cab) {
   const kind = cab.kind;
   if (kind === "counter") return { parts: slabPieces(W, H, D, cab.parts?.holes), cavity: null };
   if (kind === "filler" || kind === "end_panel") return { parts: [bx(kind, "body", [-W / 2, 0, zb, W / 2, H, D / 2])], cavity: null };
-  if (kind === "fridge") {
+  if (kind === "fridge" || kind === "appliance_tall") { // 바닥부터 열린 가전 칸 + 위 수납장
     const uh = P(cab, "upper_h");
     const [xl, xr] = frame(cab, out, 0, H, zb, D / 2);
     const back = P(cab, "back");
@@ -241,10 +288,13 @@ const NEW_KINDS = new Set(["base", "wall", "tall", "glass_tall", "low", "low_wal
   "cooktop_base", "hood_cab"]);
 const COUNTER_KINDS = new Set(["base", "cooktop_base", "corner"]);
 const HANG_KINDS = new Set(["wall", "hood_cab", "low_wall"]);
+// 옷장 안: 모자 선반은 천판 아래 300, 옷봉은 선반 아래 60 (지름 24). 시안 값이며 제작 규격이 아니다 (worker cabinet_parts와 같다)
+const RAILS = new Set(["hanger", "hanger2", "rail", "rail2"]), HAT_MM = 300, ROD_DROP = 60, ROD = 24;
 
 // 손잡이: 문 앞면(z)에서 앞으로 나온다. dir = -1이면 뒤쪽 면(아일랜드 뒤 수납)
 function grip(cab, out, name, x, y, z, vertical, dir = 1) {
   if (cab.finish?.handle === "push") return;
+  if (isGroove(cab)) return groove(out, name, x, y);
   const L = 160, T = 12, z0 = dir > 0 ? z : z - HANDLE_OUT, z1 = dir > 0 ? z + HANDLE_OUT : z;
   out.push(bx(name, "handle", vertical ? [x - T / 2, y - L / 2, z0, x + T / 2, y + L / 2, z1] : [x - L / 2, y - T / 2, z0, x + L / 2, y + T / 2, z1]));
 }
@@ -263,7 +313,7 @@ function carcass(out, pre, x0, x1, y0, y1, zb, zf, { back = 9, sides = true, top
 }
 
 // 앞면 구성: door(여닫이) · drawer(서랍) · open(문 없음) · pullout(인출 한 판) · flap(위로 여는 한 판)
-function fronts(cab, out, style, x0, x1, y0, y1, zf, { pre = "", n = 1, drawers = 3, handleLow = false, glass = false, dir = 1 } = {}) {
+function fronts(cab, out, style, x0, x1, y0, y1, zf, { pre = "", n = 1, drawers = 3, handleLow = false, glass = false, dir = 1, horizontalHandle = false } = {}) {
   const zA = dir > 0 ? zf - DOOR : zf, zB = dir > 0 ? zf : zf + DOOR, zH = dir > 0 ? zf : zf + DOOR;
   if (style === "open") return;
   if (style === "drawer") {
@@ -290,7 +340,7 @@ function fronts(cab, out, style, x0, x1, y0, y1, zf, { pre = "", n = 1, drawers 
     const side = k === 1 ? (hinge === "l" ? "l" : "r") : i < k / 2 ? "l" : "r";
     const meta = { door: true, open: "door", hinge: side, dir };
     if (glass) {
-      const R = 22;
+      const R = cab.parts?.frame_w ?? 22;
       out.push(bx(`${name}_frame_l`, "frame", [a, y0, zA, a + R, y1, zB], meta));
       out.push(bx(`${name}_frame_r`, "frame", [b - R, y0, zA, b, y1, zB], meta));
       out.push(bx(`${name}_frame_b`, "frame", [a + R, y0, zA, b - R, y0 + R, zB], meta));
@@ -299,9 +349,9 @@ function fronts(cab, out, style, x0, x1, y0, y1, zf, { pre = "", n = 1, drawers 
     } else {
       out.push(bx(name, "front", [a, y0, zA, b, y1, zB], meta));
     }
-    const hx = side === "l" ? b - 40 : a + 40;
-    const hy = handleLow ? y0 + 120 : y1 - y0 > 1200 ? y0 + Math.min(1000, (y1 - y0) / 2) : y1 - 120;
-    grip(cab, out, `${name}_handle`, hx, hy, zH, true, dir);
+    const hx = horizontalHandle ? (a + b) / 2 : side === "l" ? b - 40 : a + 40;
+    const hy = horizontalHandle ? y0 + Math.min(50, (y1 - y0) / 2) : handleLow ? y0 + 120 : y1 - y0 > 1200 ? y0 + Math.min(1000, (y1 - y0) / 2) : y1 - 120;
+    grip(cab, out, `${name}_handle`, hx, hy, zH, !horizontalHandle, dir);
   }
 }
 
@@ -323,11 +373,34 @@ function mirrorX(parts) {
   return parts;
 }
 
+function hoodParts(cab) {
+  // 모델 미지정 후드 시안. 필터/중공 덕트 커버의 도형은 설치 증거가 아니다.
+  const {w:W,h:H,d:D}=cab.outer_mm, out=[], p=cab.parts||{}, zb=-D/2,zf=D/2;
+  const chimney=p.hood_style==="chimney", half=Math.min(128,W/3), depth=Math.min(238,D-18);
+  for(const [name,b] of [["l",[-half,32,zb,-half+8,H,zb+depth]],["r",[half-8,32,zb,half,H,zb+depth]],
+                         ["front",[-half+8,32,zb+depth-8,half-8,H,zb+depth]]]) out.push(bx(`hood_duct_${name}`,"handle",b));
+  out.push(bx("hood_canopy","handle",[-W/2,10,zb,W/2,32,zf]));
+  for(let i=0;i<6;i++) {
+    const z=zb+15+(D-30)*i/6;
+    out.push(bx(`hood_filter${i}`,"gap",[-W/2+20,0,z,W/2-20,10,z+Math.min(18,(D-30)/8)]));
+  }
+  if(!chimney) {
+    out.push(bx("side_l","body",[-W/2,32,zb,-W/2+18,H,zf-18]),bx("side_r","body",[W/2-18,32,zb,W/2,H,zf-18]));
+    for(const [name,b] of [["l",[-W/2+18,H-18,zb,-half,H,zf-18]],["r",[half,H-18,zb,W/2-18,H,zf-18]],
+                           ["front",[-half,H-18,zb+depth,half,H,zf-18]]]) {
+      if([0,1,2].every(i=>b[i+3]>b[i])) out.push(bx(`hood_top_${name}`,"body",b));
+    }
+    fronts(cab,out,"door",-W/2+1,W/2-1,34,H-2,zf,{n:p.doors||1,handleLow:true});
+  }
+  return {parts:out,cavity:[-half+8,32,zb,half-8,H,zb+depth-8]};
+}
+
 function layoutMore(cab) {
   const { w: W, h: H, d: D } = cab.outer_mm;
   const kind = cab.kind, out = [], zb = -D / 2;
   const style = cab.parts?.style || (kind === "low_wall" ? "drawer" : "door");
   const back = P(cab, "back");
+  if (kind === "hood_cab") return hoodParts(cab);
   if (kind === "corner") {
     // ㄱ자: 이 벽(A)을 따라 폭 W, 꺾인 쪽(B)은 앞으로 leg_b. 겹치지 않게 A는 B 몸통 앞에서 끝난다 (오른쪽 꺾임 기준으로 그린 뒤 왼쪽이면 뒤집는다)
     const LB = Math.max(P(cab, "leg_b"), D + 100), ct = P(cab, "counter"), tk = P(cab, "toe_kick"), top = H - ct;
@@ -347,7 +420,7 @@ function layoutMore(cab) {
     if (cab.parts?.door_leg === "b") {
       // 꺾인 쪽 문: 왼쪽(-x)을 보는 면
       out.push(bx("door1", "front", [xB - DOOR, fy0, D / 2 + GAP, xB, fy1, zEndF], { door: true, open: "door", face: "x-", hinge: "r" }));
-      if (cab.finish?.handle !== "push") out.push(bx("door1_handle", "handle", [xB - DOOR - HANDLE_OUT, fy1 - 200, zEndF - 52, xB - DOOR, fy1 - 40, zEndF - 40]));
+      if (cab.finish?.handle !== "push" && !isGroove(cab)) out.push(bx("door1_handle", "handle", [xB - DOOR - HANDLE_OUT, fy1 - 200, zEndF - 52, xB - DOOR, fy1 - 40, zEndF - 40]));
     } else {
       fronts(cab, out, "door", -W / 2 + 1, xB - 1, fy0, fy1, zf, { n: doorCount(cab, W - D) });
     }
@@ -406,7 +479,18 @@ function layoutMore(cab) {
   const fy0 = tk + GAP, fy1 = top - GAP, inZ = zf - DOOR - 4;
   const glass = kind === "glass_tall";
   let cavity = null;
-  if (kind === "oven_tall" || (kind === "tall" && style === "homecafe")) {
+  if (kind === "wall" && style === "niche" && P(cab, "niche_h") > 0 && top - P(cab, "niche_h") - 54 >= 120) {
+    // 하단은 열린 칸, 위는 닫힌 수납. 외경·천판·천장 마감은 그대로 유지한다.
+    const ny = PANEL + P(cab, "niche_h"), split = P(cab, "niche_dividers");
+    out.push(bx("niche_separator", "body", [xl, ny, zb + back, xr, ny + PANEL, zf - DOOR]));
+    for (let i = 1; i <= split; i++) {
+      const x = xl + (xr - xl) * i / (split + 1);
+      out.push(bx(`niche_divider${i}`, "body", [x - PANEL / 2, PANEL, zb + back, x + PANEL / 2, ny, zf - DOOR]));
+    }
+    shelfRow(out, "upper_", P(cab, "shelves"), xl, xr, ny + PANEL, top - PANEL, zb + back, inZ);
+    fronts(cab, out, "door", fx0, fx1, ny + PANEL + GAP, fy1, zf, { pre: "upper_", n: doorCount(cab, fx1 - fx0), horizontalHandle: true });
+    cavity = [xl, PANEL, zb + back, xr, ny, zf - DOOR];
+  } else if (kind === "oven_tall" || (kind === "tall" && style === "homecafe")) {
     // 가운데 칸: 오븐장은 가전 자리(뒷판 없음), 홈카페장은 열린 칸. 아래·위는 문이나 서랍
     const ny = Math.max(tk + PANEL, P(cab, "niche_y")), nh = Math.min(P(cab, "niche_h"), top - PANEL - ny);
     out.push(bx("niche_bottom", "body", [xl, ny - PANEL, zb + back, xr, ny, zf - DOOR]));
@@ -423,6 +507,15 @@ function layoutMore(cab) {
     if (kind === "oven_tall") cavity = [xl, ny, zb + back, xr, ny + nh, zf];
   } else if (kind === "cooktop_base") {
     fronts(cab, out, "drawer", fx0, fx1, fy0, fy1, zf, { drawers: P(cab, "drawers") || 2 });
+  } else if (kind === "tall" && RAILS.has(style)) {
+    // 옷장: 위 선반(모자 선반) 아래 옷봉. 2단은 아래 옷봉을 하나 더. rail·rail2는 문 없는 드레스룸
+    const zb2 = zb + back, y0 = tk + PANEL, y1 = top - PANEL;
+    const hat = P(cab, "shelves") > 0 ? y1 - HAT_MM : y1;
+    if (hat < y1) out.push(bx("shelf1", "shelf", [xl, hat - PANEL / 2, zb2, xr, hat + PANEL / 2, inZ]));
+    const zc = (zb2 + inZ) / 2, two = style === "hanger2" || style === "rail2";
+    const ys = two ? [hat - ROD_DROP, y0 + (hat - y0) / 2 - ROD_DROP] : [hat - ROD_DROP];
+    ys.forEach((y, i) => out.push(bx(`rod${i + 1}`, "rod", [xl, y - ROD / 2, zc - ROD / 2, xr, y + ROD / 2, zc + ROD / 2])));
+    fronts(cab, out, style.startsWith("rail") ? "open" : "door", fx0, fx1, fy0, fy1, zf, { n: doorCount(cab, fx1 - fx0) });
   } else {
     const st = kind === "glass_tall" || kind === "hood_cab" ? "door" : style;
     const handleLow = kind === "wall" || kind === "hood_cab";
@@ -431,6 +524,9 @@ function layoutMore(cab) {
       shelfRow(out, "", nS, xl, xr, tk + PANEL, top - PANEL, zb + back, inZ);
     }
     fronts(cab, out, st, fx0, fx1, fy0, fy1, zf, { n: doorCount(cab, fx1 - fx0), drawers: P(cab, "drawers") || 3, handleLow, glass });
+    if (kind === "glass_tall" && cab.parts?.display && cab.parts?.internal_light) {
+      for(const [side,x] of [["l",xl+5],["r",xr-11]]) out.push(bx(`display_light_${side}`,"light",[x,tk+30,zf-55,x+6,top-30,zf-49]));
+    }
   }
   if (ct > 0) {
     const cw = P(cab, "cutout_w"), cd = P(cab, "cutout_d");

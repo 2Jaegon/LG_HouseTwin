@@ -20,6 +20,7 @@ SCRIPT = Path(__file__).parent / "bpy_scripts" / "build_scene.py"
 # 웹과 같은 제품·가구 모델을 렌더에도 쓴다 (build_products.py, build_furniture.py 결과)
 MODELS_DIR = Path(__file__).resolve().parents[3] / "apps" / "web" / "models" / "products"
 FURNITURE_DIR = MODELS_DIR.parent / "furniture"
+WEB_DIR = MODELS_DIR.parents[1]  # apps/web (조명 모델 경로 models/lights/*.glb의 기준)
 _BLENDER_LOCK = threading.Lock()  # 작은 서버라 Blender는 한 번에 하나만 돈다
 
 
@@ -96,6 +97,19 @@ def _run_blender(exe: str, job: dict, out_dir: Path, png: Path) -> bool:
     return ok
 
 
+def light_jobs(state: dict) -> list[dict]:
+    """웹에 단 조명 → Blender가 읽을 [{light, model, glb}]. 모르는 모델·안 보이는 조명(높이 미정)은 뺀다"""
+    from recommender.light_policy import load_catalog
+    models = {m["key"]: m for m in load_catalog(WEB_DIR.parents[1] / "data" / "lights")["models"]}
+    out = []
+    for L in state.get("ceiling_lights") or []:
+        m = models.get(L.get("model"))
+        seen = m and (L.get("lamps") if m["place"] == "pendant" else L.get("position_y_mm") is not None)
+        if seen and (WEB_DIR / m["glb"]).exists():
+            out.append({"light": L, "model": m, "glb": str(WEB_DIR / m["glb"])})
+    return out
+
+
 def _job(room: Room, state: dict, out_dir: Path, png: Path) -> dict:
     state_p = out_dir / "scene_state.json"
     state_p.write_text(json.dumps(state), encoding="utf-8")
@@ -103,7 +117,7 @@ def _job(room: Room, state: dict, out_dir: Path, png: Path) -> dict:
             "models_dir": str(MODELS_DIR) if MODELS_DIR.exists() else None,
             "furniture_dir": str(FURNITURE_DIR) if FURNITURE_DIR.exists() else None,
             "engine": os.getenv("BLENDER_ENGINE") or None, "title": state.get("title"),
-            "sun": state.get("sun")}  # 채광과 같은 해 (sim.daylight.sun_light), 없으면 기본 해
+            "sun": state.get("sun"), "lights": light_jobs(state)}  # 채광과 같은 해 (sim.daylight.sun_light), 없으면 기본 해
 
 
 def render_view(room: Room, state: dict, out_dir: Path, camera: dict) -> bytes | None:

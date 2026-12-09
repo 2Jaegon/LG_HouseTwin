@@ -23,7 +23,7 @@ const obb = (c, w, d, a) => ({ c, hw: w / 2, hd: d / 2, u: [Math.cos(a), Math.si
 
 // 걸어서 지나갈 수 있는 구멍: 문, 문짝 없이 뚫린 곳, 바닥까지 내려온 유리문(베란다). 허리 높이 창은 못 넘는다
 const PASS_SILL_M = 0.1, PASS_H_M = 1.8;
-const passable = (o) => o.type !== "window" || ((o.sill_m || 0) <= PASS_SILL_M && o.height_m >= PASS_H_M);
+export const passable = (o) => o.type !== "window" || ((o.sill_m || 0) <= PASS_SILL_M && o.height_m >= PASS_H_M);
 const PASS_SKUS = new Set(["decor:door", "decor:glassdoor"]); // 꾸미기로 단 문: 벽에 길을 낸다
 const FLAT_M = 0.05, BUILT_WALL = "decor:wall";
 const MOUNT_GAP_M = 0.35; // 단 문이 벽에서 이만큼 안에 있어야 그 벽의 문으로 본다 (wifi/scene.js와 같다)
@@ -59,28 +59,77 @@ function mountedHole(p, walls) {
 
 export const LEAF_T_M = 0.04; // 문짝 두께
 
-/** 방문 문짝이 열린 자리 (평면도 plan.js 문 기호와 같은 규칙). 도면에서 읽은 문은 경첩 끝(hinge)·열리는 쪽(swing:
- *  벽 start→end를 따라 서서 left·right) 그대로, 모르면(스캔한 문) 문 시작 쪽이 경첩이고 집 가운데 쪽으로 90° 연다.
- *  양개문(hinge both)은 반 폭 문짝 두 장. 반환: [{id, hinge, tip, width}] (평면 좌표). 3D에서 걸어 갈 때 문을 이 자리로 연다 */
-export function doorLeaves(room, hiddenOpenings = [], hiddenWalls = []) {
-  const shut = new Set(hiddenOpenings || []), noWall = new Set(hiddenWalls || []);
-  const walls = Object.fromEntries((room.walls || []).filter((w) => !noWall.has(w.wall_id)).map((w) => [w.wall_id, w]));
+/** 문짝 다는 법 하나 (평면도 plan.js 문 기호와 같은 규칙. 걸어 보기 충돌과 3D room3d.js가 같이 쓴다).
+ *  o = { hinge, swing }, p1·p2 = 문 양 끝 (벽 start→end 순서, 평면 좌표), centre = 집 가운데.
+ *  경첩 끝(hinge start·end·both)은 아는 대로, 모르면 문 시작 쪽. 열리는 쪽(swing: 벽 start→end를 따라 서서 left·right)은
+ *  아는 대로, 모르면(스캔한 문, 도면에서 못 읽은 문) 집 가운데 쪽. 양개문(both)은 양 끝 경첩에 반 폭 두 짝.
+ *  반환 { ends: ["start"] | ["end"] | ["start", "end"], n: 열리는 쪽 단위 벡터 } */
+export function doorHang(o, p1, p2, centre) {
+  const dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.hypot(dx, dy) || 1;
+  let nx = -dy / L, ny = dx / L; // 벽 왼쪽
+  const away = () => (p1[0] + nx - centre[0]) ** 2 + (p1[1] + ny - centre[1]) ** 2 > (p1[0] - centre[0]) ** 2 + (p1[1] - centre[1]) ** 2;
+  if (o.swing ? o.swing === "right" : away()) { nx = -nx; ny = -ny; }
+  return { ends: o.hinge === "both" ? ["start", "end"] : [o.hinge === "end" ? "end" : "start"], n: [nx + 0, ny + 0] };
+}
+
+/** 벽들의 가운데 (평면 좌표, 벽 끝점 테두리 상자의 가운데). 문이 모르면 이쪽으로 열린다 */
+function wallsCentre(room) {
   const pts = (room.walls || []).flatMap((w) => [w.start, w.end]);
   const cx = (Math.min(...pts.map((p) => p[0])) + Math.max(...pts.map((p) => p[0]))) / 2;
   const cy = (Math.min(...pts.map((p) => p[1])) + Math.max(...pts.map((p) => p[1]))) / 2;
+  return [cx, cy];
+}
+
+/** 문이 지금 달린 모양 { hinge, swing }. 정해 두지 않은 값은 화면이 그리는 기본값(doorHang)으로 채운다. 벽이 없으면 null */
+export function hangOf(room, o) {
+  const w = (room.walls || []).find((v) => v.wall_id === o.wall_id);
+  if (!w) return null;
+  const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
+  const at = (m) => [w.start[0] + (dx * m) / L, w.start[1] + (dy * m) / L];
+  const { n } = doorHang(o, at(o.offset_m), at(o.offset_m + o.width_m), wallsCentre(room));
+  const left = n[0] * -dy + n[1] * dx > 0;
+  return { hinge: o.hinge || "start", swing: left ? "left" : "right" };
+}
+
+/** 안팎 바꾸기(what = "swing")·경첩 바꾸기("hinge"). 양여닫이는 경첩이 양쪽이라 경첩 바꾸기가 그대로다 */
+export function flipHang(h, what) {
+  if (what === "swing") return { ...h, swing: h.swing === "left" ? "right" : "left" };
+  return { ...h, hinge: h.hinge === "both" ? "both" : h.hinge === "end" ? "start" : "end" };
+}
+
+/** 미닫이문: 도면에 열리는 호 없이 문짝만 그린 문 (room.json operation). 문짝이 벽 줄 안에서 옆으로 비켜나 방으로 열리는 자리가 없다 */
+export const isSliding = (o) => o?.operation === "sliding";
+/** 미닫이 문짝 한 장이 비켜나는 길이: 바라는 만큼(want), 그러나 그쪽(side = 벽 "start"·"end")에 남은 벽(glb.py slide_room)까지만.
+ *  옆 벽보다 더 가면 문짝이 벽 끝을 지나 옆 벽 밖으로 나온다. 옆 벽 길이를 모르는 예전 집은 바라는 만큼 */
+export const slideReach = (o, side, want) => Math.min(want, o?.slide_room?.[side === "end" ? 1 : 0] ?? want);
+export const SLIDE_LAP_M = 0.04, SLIDE_TRACK_M = 0.02; // 닫힌 두 장이 가운데에서 겹치는 길이, 벽 가운데 줄에서 레일까지
+
+/** 닫힌 미닫이 문짝 두 장 (평면 좌표 선분 [[시작, 끝], [시작, 끝]]). 문 양 끝에서 가운데를 조금 넘어 서로 겹치고,
+ *  벽 가운데 줄 양쪽 레일에 한 장씩 놓인다. 평면도(plan.js)가 그리고 3D(room3d.js)가 같은 겹침·레일로 단다 */
+export function slidePanels(p1, p2) {
+  const dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+  const half = Math.min(L, (L + SLIDE_LAP_M) / 2), tx = -uy * SLIDE_TRACK_M, ty = ux * SLIDE_TRACK_M;
+  return [
+    [[p1[0] + tx, p1[1] + ty], [p1[0] + ux * half + tx, p1[1] + uy * half + ty]],
+    [[p2[0] - ux * half - tx, p2[1] - uy * half - ty], [p2[0] - tx, p2[1] - ty]],
+  ];
+}
+
+/** 방문 문짝이 열린 자리 (doorHang 규칙으로 90° 연 자리). 양개문은 반 폭 문짝 두 장. 미닫이문은 열린 문짝이 없다.
+ *  반환: [{id, hinge, tip, width}] (평면 좌표). 3D에서 걸어 갈 때 문을 이 자리로 연다 */
+export function doorLeaves(room, hiddenOpenings = [], hiddenWalls = []) {
+  const shut = new Set(hiddenOpenings || []), noWall = new Set(hiddenWalls || []);
+  const walls = Object.fromEntries((room.walls || []).filter((w) => !noWall.has(w.wall_id)).map((w) => [w.wall_id, w]));
+  const [cx, cy] = wallsCentre(room);
   const out = [];
   for (const o of room.openings || []) {
     const w = walls[o.wall_id];
-    if (!w || o.type !== "door" || shut.has(o.opening_id)) continue;
+    if (!w || o.type !== "door" || shut.has(o.opening_id) || isSliding(o)) continue;
     const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
     const at = (m) => [w.start[0] + (dx * m) / L, w.start[1] + (dy * m) / L];
     const p1 = at(o.offset_m), p2 = at(o.offset_m + o.width_m);
-    let nx = -dy / L, ny = dx / L;
-    if (o.swing) { if (o.swing === "right") { nx = -nx; ny = -ny; } }
-    else if ((p1[0] + nx - cx) ** 2 + (p1[1] + ny - cy) ** 2 > (p1[0] - cx) ** 2 + (p1[1] - cy) ** 2) { nx = -nx; ny = -ny; }
-    const leaf = (h, r) => ({ id: o.opening_id, hinge: h, tip: [h[0] + nx * r, h[1] + ny * r], width: r });
-    if (o.hinge === "both") out.push(leaf(p1, o.width_m / 2), leaf(p2, o.width_m / 2));
-    else out.push(leaf(o.hinge === "end" ? p2 : p1, o.width_m));
+    const { ends, n } = doorHang(o, p1, p2, [cx, cy]), r = o.width_m / ends.length;
+    for (const e of ends) { const h = e === "end" ? p2 : p1; out.push({ id: o.opening_id, hinge: h, tip: [h[0] + n[0] * r, h[1] + n[1] * r], width: r }); }
   }
   return out;
 }
@@ -126,7 +175,9 @@ export function buildWorld(room, placements = [], hidden = [], ss = {}) {
   const xs = standing.flatMap((w) => [w.start[0], w.end[0]]), ys = standing.flatMap((w) => [w.start[1], w.end[1]]);
   const bounds = xs.length ? [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] : [-5, -5, 5, 5];
   // 방이 여러 개여도 바깥벽을 한 바퀴 돈 외곽으로 집 밖에 나가지 않게 한다 (평면도·와이파이와 같은 규칙)
-  return { walls, boxes, bounds, poly: roomOutline(standing) };
+  // 스캔 바닥이 깔린 곳도 집 안이다: 벽을 다 못 찍어 테두리가 닫히지 않은 방(트인 통로 너머 거실)도 걸어 들어간다
+  const floors = (room.floors?.length ? room.floors : room.floor ? [room.floor] : []).filter((r) => r?.length >= 3);
+  return { walls, boxes, bounds, poly: roomOutline(standing), floors };
 }
 
 function insidePoly([x, y], poly) {
@@ -138,10 +189,12 @@ function insidePoly([x, y], poly) {
   return c;
 }
 
-const segDist = ([px, py], [ax, ay], [bx, by]) => {
-  const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy || 1e-9;
-  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L));
-  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+/** 벽(a → b, 두께 t)은 상자다: 옆면은 중심선에서 t/2, 끝은 a·b에서 끝난다 (문틀 면. 끝을 둥글게 치면 두꺼운 벽일수록 문이 좁아진다).
+ *  점에서 벽 상자까지: [끝을 지나친 거리(벽 줄 방향, 부호 있음), 옆면까지 거리(벽 안이면 0), 중심선에서 옆으로(부호 있음), 벽 방향] */
+const wallGap = ([px, py], w) => {
+  const dx = w.b[0] - w.a[0], dy = w.b[1] - w.a[1], L = Math.hypot(dx, dy) || 1e-9, ux = dx / L, uy = dy / L;
+  const u = (px - w.a[0]) * ux + (py - w.a[1]) * uy, v = -(px - w.a[0]) * uy + (py - w.a[1]) * ux;
+  return [u < 0 ? u : Math.max(0, u - L), Math.max(0, Math.abs(v) - w.t / 2), v, [ux, uy]];
 };
 
 /** 상자 가장자리까지 거리 (안이면 0) */
@@ -157,8 +210,8 @@ const boxDist = ([px, py], b) => {
 export function isBlocked(p, world, r = RADIUS, minH = 0) {
   const [x0, y0, x1, y1] = world.bounds;
   if (p[0] < x0 || p[0] > x1 || p[1] < y0 || p[1] > y1) return true;
-  if (world.poly && !insidePoly(p, world.poly)) return true;
-  for (const w of world.walls) if (segDist(p, w.a, w.b) < w.t / 2 + r) return true;
+  if (world.poly && !insidePoly(p, world.poly) && !(world.floors || []).some((r) => insidePoly(p, r))) return true;
+  for (const w of world.walls) { const [past, side] = wallGap(p, w); if (Math.hypot(past, side) < r) return true; }
   for (const b of world.boxes) if ((b.h ?? Infinity) >= minH && boxDist(p, b) < r) return true;
   return false;
 }
@@ -181,9 +234,13 @@ function pushOut(p, world) {
   for (let k = 0; k < 4; k++) {
     let moved = false;
     for (const w of world.walls) {
-      const dx = w.b[0] - w.a[0], dy = w.b[1] - w.a[1], L = dx * dx + dy * dy || 1e-9;
-      const t = Math.max(0, Math.min(1, ((x - w.a[0]) * dx + (y - w.a[1]) * dy) / L));
-      const nx = x - (w.a[0] + t * dx), ny = y - (w.a[1] + t * dy), dist = Math.hypot(nx, ny), need = w.t / 2 + RADIUS;
+      const [past, side, v, [ux, uy]] = wallGap([x, y], w), sv = Math.sign(v);
+      let nx, ny, dist, need;
+      if (past) { // 벽 끝(문틀) 너머: 끝 면·모서리에서 몸 반지름
+        nx = past * ux - sv * side * uy; ny = past * uy + sv * side * ux; dist = Math.hypot(past, side); need = RADIUS;
+      } else { // 벽 옆: 중심선에서 두께 반 + 몸 반지름
+        nx = -v * uy; ny = v * ux; dist = Math.abs(v); need = w.t / 2 + RADIUS;
+      }
       if (dist >= need) continue;
       if (dist < 1e-6) return null;
       x += (nx / dist) * (need - dist + 1e-4); y += (ny / dist) * (need - dist + 1e-4); moved = true;
@@ -255,3 +312,15 @@ export function spawnPoint(world) {
 export const LOOK_RATIO = 0.4;
 /** 둘러보기에서 화면을 끌 때 1픽셀에 도는 각도(rad). 화면 크기에 맞춰 정해서 큰 화면에서도 휙 돌지 않는다. */
 export const lookRadPerPx = (fovDeg, heightPx) => (LOOK_RATIO * fovDeg * Math.PI) / 180 / Math.max(1, heightPx);
+
+/** 화면을 누르고 뗀 사이 이만큼(px) 안에서만 움직였으면 끌기가 아니라 누르기로 본다 */
+export const CLICK_PX = 5;
+export const isClick = (down, up) => !!down && !!up && Math.hypot(up.x - down.x, up.y - down.y) <= CLICK_PX;
+/** 마우스로 누른 것만 다시 고정한다. 터치 노트북에서 손가락으로 톡 눌러 고정되면 Esc 없이는 못 푼다 */
+export const clickLocks = (down, up, pointerType) => pointerType === "mouse" && isClick(down, up);
+
+/** 걸어 보기 위쪽 안내 글 (짧게). locked = 마우스가 화면에 고정돼 움직이는 대로 둘러보는 중 */
+export function walkHint({ touch = false, locked = false } = {}) {
+  if (touch) return "화면을 끌어서 둘러봐요";
+  return locked ? "<b>W A S D</b> 걷기 · <b>Esc</b> 마우스 풀기" : "<b>화면 누르기</b> 마우스로 둘러보기 · <b>W A S D</b> 걷기";
+}

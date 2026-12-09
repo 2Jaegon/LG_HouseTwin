@@ -146,14 +146,38 @@ def test_existing_run_on_other_wall_gives_keep_and_replace_options(env):
 
 
 def test_keep_plan_does_not_block_the_tall_cabinet_in_the_corner(env):
-    """옆 벽(w2) 모서리에 김치냉장고장이 있으면, 그 벽을 안 쓰는 안은 w1 끝 식기세척기장이 김치냉장고장 문 바로 앞을 막았다.
-    예전에는 손잡이를 겹침 검사에 안 넣어 본체끼리 맞닿기만 해서 통과했다 (⑥ Q1 이후 손잡이 30 mm에 걸려 빠진다)"""
+    """순위와 무관하게 실제 코너에 기존 장을 두고, 유지안이 손잡이 외곽까지 피하는지 검사한다."""
+    from recommender.collide import body, penetration, EPS_M
     c, home = env
     pid = home("mid")
-    apply(c, pid, plans(c, pid, "wall", "w2", [KIMCHI])["candidates"][0])
+    corner = next(x for x in plans(c, pid, "wall", "w2", [KIMCHI])["candidates"]
+                  if x["spec"]["walls"][0]["tall_side"] == "l")
+    apply(c, pid, corner)
+    before, state = by_wall(c, pid)
+    old_app = next(p for p in state["placements"] if p["sku"] == KIMCHI)
+    old_host = next(p for p in state["placements"] if p["placement_id"] == old_app["in_cab"])
+    assert old_app["center_xz"][1] < 1, "첫 추천 순서가 바뀌어도 실제 아래 코너에 두어야 한다"
+    assert old_host["env_m"]["front"] >= .03, "냉장고장 손잡이 30 mm도 검사한다"
+    old_ids = {p["placement_id"] for p in state["placements"]}
     r = plans(c, pid, "kitchen", "w1", [FRIDGE, DW, COOK])
-    assert r["candidates"] and all(x["replaces"] and x["replaces"][0]["wall_id"] == "w2" for x in r["candidates"])
-    assert any(e["layout"] == "galley" and "겹침" in e["why"] for e in r["excluded"])
+    assert r["candidates"] and any(x["replaces"] and x["replaces"][0]["wall_id"] == "w2" for x in r["candidates"])
+    keeps = [x for x in r["candidates"] if not x["replaces"]]
+    assert keeps, "실제 코너를 피해 끝내는 유효 유지안도 검토한다"
+    for cand in keeps:
+        pv = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": cand["spec"], "apps": cand["apps"]}).json()
+        assert pv["ok"], pv
+        ps = pv["scene_state"]["placements"]
+        kept_app = next(p for p in ps if p["placement_id"] == old_app["placement_id"])
+        kept_host = next(p for p in ps if p["placement_id"] == old_host["placement_id"])
+        for key in ("sku", "center_xz", "size_m", "yaw_rad", "in_cab"):
+            assert kept_app.get(key) == old_app.get(key)
+        for p in ps:
+            if p["placement_id"] not in old_ids and not p.get("in_cab"):
+                assert penetration(body(kept_host), body(p))[0] <= EPS_M, (cand["layout"], p)
+        assert kept_app["verdict"] != "no_fit" and kept_host["verdict"] != "no_fit"
+    saved = apply(c, pid, keeps[0])
+    assert saved["assembly_result"]["ok"]
+    assert by_wall(c, pid)[0]["w2"] == before["w2"]
 
 
 def test_empty_template_search_still_tries_the_selected_wall(env, monkeypatch):
@@ -170,7 +194,8 @@ def test_impossible_single_appliance_gets_an_explicit_adjustment_without_saving(
     c, home = env
     room = _mod.rect(2800, 1800, [])
     room.walls[0] = _mod.PlanWall(x1=0, y1=0, x2=500, y2=0, exterior=True)
-    room.walls.insert(1, _mod.PlanWall(x1=500, y1=0, x2=2800, y2=0, exterior=True))
+    # A genuine gap keeps this 500 mm wall separate; a source-only seam now joins.
+    room.walls.insert(1, _mod.PlanWall(x1=650, y1=0, x2=2800, y2=0, exterior=True))
     monkeypatch.setitem(SPACES, "closet", room)
     pid = home("closet")
     before = c.get(f"/api/projects/{pid}").json()["scene_state"]
@@ -182,6 +207,21 @@ def test_impossible_single_appliance_gets_an_explicit_adjustment_without_saving(
     assert draft["blocking"] and draft["actions"]
     assert draft["can_apply"] is False and draft["can_preview"] is False
     assert draft["spec"] is None
+    assert c.get(f"/api/projects/{pid}").json()["scene_state"] == before
+
+
+def test_short_source_segments_form_one_usable_wall_face(env, monkeypatch):
+    c, home = env
+    room = _mod.rect(2800, 1800, [])
+    room.walls[0] = _mod.PlanWall(x1=0, y1=0, x2=500, y2=0, exterior=True)
+    room.walls.insert(1, _mod.PlanWall(x1=500, y1=0, x2=2800, y2=0, exterior=True))
+    monkeypatch.setitem(SPACES, "split", room)
+    pid = home("split")
+    before = c.get(f"/api/projects/{pid}").json()["scene_state"]
+    result = plans(c, pid, "wall", "w2", [FRIDGE])
+    assert result["wall_id"] == "w1"
+    assert result["candidates"], result
+    assert all(p["walls"][0]["wall_id"] == "w1" for p in result["candidates"])
     assert c.get(f"/api/projects/{pid}").json()["scene_state"] == before
 
 

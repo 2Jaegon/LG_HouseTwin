@@ -13,17 +13,17 @@
    "note": null
   },
   "BEI3ANHLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3AN-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3AN-E:인덕션",
    "handoff_sku": "BEI3ANHLE.AKOR",
    "note": null
   },
   "BEI3ANBLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3AN-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3AN-E:인덕션",
    "handoff_sku": "BEI3ANBLE.AKOR",
    "note": null
   },
   "BEI3ANPLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3AN-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3AN-E:인덕션",
    "handoff_sku": "BEI3ANPLE.AKOR",
    "note": null
   },
@@ -123,17 +123,17 @@
    "note": null
   },
   "BEI3HKHLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3HK-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3HK-E:인덕션",
    "handoff_sku": "BEI3HKHLE.AKOR",
    "note": null
   },
   "BEI3HKBLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3HK-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3HK-E:인덕션",
    "handoff_sku": "BEI3HKBLE.AKOR",
    "note": null
   },
   "BEI3HKSLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3HK-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3HK-E:인덕션",
    "handoff_sku": "BEI3HKSLE.AKOR",
    "note": null
   },
@@ -153,12 +153,12 @@
    "note": null
   },
   "BEI3HRBLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3QH-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3QH-E:인덕션",
    "handoff_sku": "BEI3HRBLE.AKOR",
    "note": null
   },
   "BEI3HSBLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3QH-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3QH-E:인덕션",
    "handoff_sku": "BEI3HSBLE.AKOR",
    "note": null
   },
@@ -308,27 +308,27 @@
    "note": null
   },
   "BEI3QKBLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3QK-OE",
+   "family_id": "uploaded-20261207:cooktop:BEI3QK-OE:인덕션",
    "handoff_sku": "BEI3QKBLOE.AKOR",
    "note": null
   },
   "BEF3AMB4E": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEF3AMB4-E",
+   "family_id": "uploaded-20261207:cooktop:BEF3AMB4-E:인덕션",
    "handoff_sku": "BEF3AMB4E.AKOR",
    "note": null
   },
   "BEF3ASMLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEF3ASML-E",
+   "family_id": "uploaded-20261207:cooktop:BEF3ASML-E:인덕션",
    "handoff_sku": "BEF3ASMLE.AKOR",
    "note": null
   },
   "WU523AWB": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:WU523-reuse-r1",
+   "family_id": "uploaded-20261207:water_purifier:BUILTIN-WU523-body:냉온정수기",
    "handoff_sku": "WU523AWB.AKOR",
    "note": null
   },
   "WU523ACB": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:WU523-reuse-r1",
+   "family_id": "uploaded-20261207:water_purifier:BUILTIN-WU523-body:냉온정수기",
    "handoff_sku": "WU523ACB.AKOR",
    "note": null
   },
@@ -340,16 +340,6 @@
   "W1212GB": {
    "family_id": "handoffs/LG-team-reuse-20261124-r1:W121-reuse-r1",
    "handoff_sku": "W1212GB.AKOR",
-   "note": null
-  },
-  "FX24KNTR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b23:FX24-reuse-r1",
-   "handoff_sku": "FX24KNTR.AKOR2",
-   "note": null
-  },
-  "FX24ENER": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b23:FX24-reuse-r1",
-   "handoff_sku": "FX24ENER.AKOR2",
    "note": null
   },
   "SC5GMR80S": {
@@ -375,16 +365,6 @@
   "SS4RWS60E": {
    "family_id": "handoffs/LG-team-reuse-20261124-r1:SS4R-reuse-r1",
    "handoff_sku": "SS4RWS60E.AKOR",
-   "note": null
-  },
-  "WL21WDU": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:WL21-reuse-r1",
-   "handoff_sku": "WL21WDU.AKOR",
-   "note": null
-  },
-  "WL21EGZU": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:WL21-reuse-r1",
-   "handoff_sku": "WL21EGZU.AKOR",
    "note": null
   },
   "DUE6EWL2E": {
@@ -433,12 +413,12 @@
    "note": null
   },
   "RD20KNTR": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:RD20KNTR-reuse-r1",
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD20ENER-824",
    "handoff_sku": "RD20KNTR.AKOR",
    "note": null
   },
   "RD21ESER": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b23:RD21ESER-reuse-r1",
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD20-Steam-824-r6",
    "handoff_sku": "RD21ESER.AKOR",
    "note": null
   },
@@ -448,9 +428,9 @@
    "note": null
   },
   "65QNED65BBA": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:65QNED65BBA-reuse-r1",
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-65-stand:QNED",
    "handoff_sku": "65QNED65BBS.AKRG",
-   "note": null
+   "note": "판매 코드 65QNED65BBS"
   },
   "OLED77B6BNA": {
    "family_id": "handoffs/LG-team-reuse-20261124-r1:OLED77B6BNA-reuse-r1",
@@ -468,17 +448,17 @@
    "note": null
   },
   "AS305DWWL": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:AS305DWWL-reuse-r1",
+   "family_id": "uploaded-20261207:air_purifier:PLUS-2T-floor:360˚ 공기청정기",
    "handoff_sku": "AS305DWWL.AKOR",
    "note": null
   },
   "AS356NSMA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b20:AS356NSMA-reuse-r1",
+   "family_id": "uploaded-20261207:air_purifier:OBJET-M-2T-floor:360˚ 공기청정기",
    "handoff_sku": "AS356NSMA.AKOR",
    "note": null
   },
   "AS186HWWL": {
-   "family_id": "handoffs/LG-team-reuse-20261124-r1:AS186HWWL-reuse-r1",
+   "family_id": "uploaded-20261207:air_purifier:HIT-360-floor:360˚ 공기청정기",
    "handoff_sku": "AS186HWWL.AKOR",
    "note": null
   },
@@ -508,7 +488,7 @@
    "note": null
   },
   "BEI3AMB4E": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3AMB4-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3AMB4-E:인덕션",
    "handoff_sku": "BEI3AMB4E.AKOR",
    "note": null
   },
@@ -563,7 +543,7 @@
    "note": null
   },
   "BEI3AMBLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3AMBL-OE",
+   "family_id": "uploaded-20261207:cooktop:BEI3AMBL-OE:인덕션",
    "handoff_sku": "BEI3AMBLOE.AKOR",
    "note": null
   },
@@ -598,7 +578,7 @@
    "note": null
   },
   "BEI3QKHLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3QK-OE",
+   "family_id": "uploaded-20261207:cooktop:BEI3QK-OE:인덕션",
    "handoff_sku": "BEI3QKHLOE.AKOR",
    "note": null
   },
@@ -623,33 +603,13 @@
    "note": null
   },
   "BEI3ASMLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3ASML-OE",
+   "family_id": "uploaded-20261207:cooktop:BEI3ASML-OE:인덕션",
    "handoff_sku": "BEI3ASMLOE.AKOR",
    "note": null
   },
-  "FX24GNGR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b23:FX24-reuse-r1",
-   "handoff_sku": "FX24GNGR.AKOR2",
-   "note": null
-  },
-  "FX24WNR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b23:FX24-reuse-r1",
-   "handoff_sku": "FX24WNR.AKOR2",
-   "note": null
-  },
-  "FX24WSR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b23:FX24-reuse-r1",
-   "handoff_sku": "FX24WSR.AKOR2",
-   "note": null
-  },
   "RD21GSGR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b23:RD21ESER-reuse-r1",
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD20-Steam-824-r6",
    "handoff_sku": "RD21GSGR.AKOR",
-   "note": null
-  },
-  "RD21ENR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b23:RD21ENR-b23",
-   "handoff_sku": "RD21ENR.AKOR",
    "note": null
   },
   "HY706RSUAB": {
@@ -658,7 +618,7 @@
    "note": null
   },
   "BEF3ANHLE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEF3ANHL-E",
+   "family_id": "uploaded-20261207:cooktop:BEF3ANHL-E:인덕션",
    "handoff_sku": "BEF3ANHLE.AKOR",
    "note": null
   },
@@ -698,22 +658,22 @@
    "note": null
   },
   "AS186HWWA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b24:AS186-A-b24",
+   "family_id": "uploaded-20261207:air_purifier:HIT-360-floor:360˚ 공기청정기",
    "handoff_sku": "AS186HWWA.AKOR",
    "note": null
   },
   "AS305DWWA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b24:AS305-A-b24",
+   "family_id": "uploaded-20261207:air_purifier:PLUS-2T-floor:360˚ 공기청정기",
    "handoff_sku": "AS305DWWA.AKOR",
    "note": null
   },
   "BEF3ANHLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEF3ANHL-E",
+   "family_id": "uploaded-20261207:cooktop:BEF3ANHL-E:인덕션",
    "handoff_sku": "BEF3ANHLOE.AKOR",
    "note": null
   },
   "BEF3ASMLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEF3ASML-E",
+   "family_id": "uploaded-20261207:cooktop:BEF3ASML-E:인덕션",
    "handoff_sku": "BEF3ASMLOE.AKOR",
    "note": null
   },
@@ -738,52 +698,47 @@
    "note": null
   },
   "AS156HWWC": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b25:AS156-b25",
+   "family_id": "uploaded-20261207:air_purifier:HIT-360-floor:360˚ 공기청정기",
    "handoff_sku": "AS156HWWC.AKOR",
    "note": null
   },
   "AS156HWWL": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b25:AS156-b25",
+   "family_id": "uploaded-20261207:air_purifier:HIT-360-floor:360˚ 공기청정기",
    "handoff_sku": "AS156HWWL.AKOR",
    "note": null
   },
   "BEI3QEBLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3QH-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3QH-E:인덕션",
    "handoff_sku": "BEI3QEBLOE.AKOR",
    "note": null
   },
   "BEI3QMBLOE": {
-   "family_id": "HouseTwin-LG-Induction-v01:BEI3QH-E",
+   "family_id": "uploaded-20261207:cooktop:BEI3QH-E:인덕션",
    "handoff_sku": "BEI3QMBLOE.AKOR",
    "note": null
   },
-  "FX23ENER": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b26-r1:FX23-b26",
-   "handoff_sku": "FX23ENER.AKOR2",
-   "note": null
-  },
   "FX23GNGR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b26-r1:FX23-b26",
+   "family_id": "LG-Laundry-R7-56-Web:LW-FX25",
    "handoff_sku": "FX23GNGR.AKOR2",
    "note": null
   },
   "FX23WNAR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b26-r1:FX23-b26",
+   "family_id": "LG-Laundry-R7-56-Web:LW-FX25",
    "handoff_sku": "FX23WNAR.AKOR2",
    "note": null
   },
   "RD20ENER": {
-   "family_id": "HouseTwin-LG-laundry-web-20261203:LD-RD20ENER-824",
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD20ENER-824",
    "handoff_sku": "RD20ENER.AKOR",
    "note": null
   },
   "RD20GNGR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b26-r1:RD20-b26",
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD20ENER-824",
    "handoff_sku": "RD20GNGR.AKOR",
    "note": null
   },
   "RD20WNR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b26-r1:RD20-b26",
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD20ENER-824",
    "handoff_sku": "RD20WNR.AKOR",
    "note": null
   },
@@ -807,28 +762,13 @@
    "handoff_sku": "BEI3QRBLE.AKOR",
    "note": null
   },
-  "FX25ENR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b27:FX25-b27",
-   "handoff_sku": "FX25ENR.AKOR2",
-   "note": null
-  },
-  "FX25GNR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b27:FX25-b27",
-   "handoff_sku": "FX25GNR.AKOR2",
-   "note": null
-  },
-  "FX25WSQR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b27:FX25-b27",
-   "handoff_sku": "FX25WSQR.AKOR2",
-   "note": null
-  },
   "FX25EAR": {
-   "family_id": "HouseTwin-LG-laundry-web-20261203:LW-FX25",
+   "family_id": "LG-Laundry-R7-56-Web:LW-FX25",
    "handoff_sku": "FX25EAR.AKOR2",
    "note": null
   },
   "FX25GAR": {
-   "family_id": "HouseTwin-LG-laundry-web-20261203:LW-FX25",
+   "family_id": "LG-Laundry-R7-56-Web:LW-FX25",
    "handoff_sku": "FX25GAR.AKOR2",
    "note": null
   },
@@ -958,7 +898,7 @@
    "note": null
   },
   "AS195DWWA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b30:AS185-195-b30",
+   "family_id": "uploaded-20261207:air_purifier:PLUS-1T-floor:360˚ 공기청정기",
    "handoff_sku": "AS195DWWA.AKOR",
    "note": null
   },
@@ -993,7 +933,7 @@
    "note": null
   },
   "AS235DWSA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b31:AS235-285-b31",
+   "family_id": "uploaded-20261207:air_purifier:PLUS-2T-floor:360˚ 공기청정기",
    "handoff_sku": "AS235DWSA.AKOR",
    "note": null
   },
@@ -1013,22 +953,22 @@
    "note": null
   },
   "AS185LGAA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b32:WallFit-LG-b32",
+   "family_id": "uploaded-20261207:air_purifier:WALLFIT-S-slat-stand:스탠드 공기청정기",
    "handoff_sku": "AS185LGAA.AKOR",
    "note": null
   },
   "AS186LSAA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b32:WallFit-LS-b32",
+   "family_id": "uploaded-20261207:air_purifier:WALLFIT-S-perf-stand:스탠드 공기청정기",
    "handoff_sku": "AS186LSAA.AKOR",
    "note": null
   },
   "AS206NSHA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b32:AS206-b32",
+   "family_id": "uploaded-20261207:air_purifier:OBJET-M5-1T-floor:360˚ 공기청정기",
    "handoff_sku": "AS206NSHA.AKOR",
    "note": null
   },
   "AS356NSLL": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b32:AS356-LL-b32",
+   "family_id": "uploaded-20261207:air_purifier:OBJET-M-2T-floor:360˚ 공기청정기",
    "handoff_sku": "AS356NSLL.AKOR",
    "note": null
   },
@@ -1738,17 +1678,17 @@
    "note": null
   },
   "AS105GWJC": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b54:AS105-b54",
+   "family_id": "uploaded-20261207:air_purifier:AERO-HIT-floor:에어로시리즈",
    "handoff_sku": "AS105GWJC.AKOR",
    "note": null
   },
   "AS155GWDL": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b54:AS155-b54",
+   "family_id": "uploaded-20261207:air_purifier:AERO-BOOSTER-floor:에어로시리즈",
    "handoff_sku": "AS155GWDL.AKOR",
    "note": null
   },
   "AS076MWHC": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b55:AS076-b55",
+   "family_id": "uploaded-20261207:air_purifier:AERO-MINI-floor:에어로시리즈",
    "handoff_sku": "AS076MWHC.AKOR",
    "note": null
   },
@@ -1782,208 +1722,48 @@
    "handoff_sku": "AS720WA.CKOR",
    "note": null
   },
-  "TR10MV4": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b58:TR10-13-b58",
-   "handoff_sku": "TR10MV4.AKOR2",
-   "note": null
-  },
-  "TR10WV4": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b58:TR10-13-b58",
-   "handoff_sku": "TR10WV4.AKOR2",
-   "note": null
-  },
-  "TR13MV4": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b58:TR10-13-b58",
-   "handoff_sku": "TR13MV4.AKOR2",
-   "note": null
-  },
-  "TR13WV4": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b58:TR10-13-b58",
-   "handoff_sku": "TR13WV4.AKOR2",
-   "note": null
-  },
-  "TR15DV5": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b62:TR15-16-b58",
-   "handoff_sku": "TR15DV5.AKOR",
-   "note": null
-  },
-  "TR15MV5": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b62:TR15-16-b58",
-   "handoff_sku": "TR15MV5.AKOR",
-   "note": null
-  },
-  "TR15WV5": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b62:TR15-16-b58",
-   "handoff_sku": "TR15WV5.AKOR",
-   "note": null
-  },
-  "TR16DV6": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b62:TR15-16-b58",
-   "handoff_sku": "TR16DV6.AKOR",
-   "note": null
-  },
-  "TR16MV6": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b62:TR15-16-b58",
-   "handoff_sku": "TR16MV6.AKOR",
-   "note": null
-  },
-  "TR16WV6": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b62:TR15-16-b58",
-   "handoff_sku": "TR16WV6.AKOR",
-   "note": null
-  },
-  "T18DX7": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b59:T18-b59",
-   "handoff_sku": "T18DX7.AKOR",
-   "note": null
-  },
-  "T18MX7": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b59:T18-b59",
-   "handoff_sku": "T18MX7.AKOR",
-   "note": null
-  },
-  "T18MX7A": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b59:T18-b59",
-   "handoff_sku": "T18MX7A.AKOR",
-   "note": null
-  },
-  "T19DX7": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b60:T19-X-b60",
-   "handoff_sku": "T19DX7.AKOR",
-   "note": null
-  },
-  "T19DX8": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b60:T19-X-b60",
-   "handoff_sku": "T19DX8.AKOR",
-   "note": null
-  },
-  "T19MX7": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b60:T19-X-b60",
-   "handoff_sku": "T19MX7.AKOR",
-   "note": null
-  },
-  "T19MX7A": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b60:T19-X-b60",
-   "handoff_sku": "T19MX7A.AKOR",
-   "note": null
-  },
-  "T19MX8A": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b60:T19-X-b60",
-   "handoff_sku": "T19MX8A.AKOR",
-   "note": null
-  },
-  "T19OZ0": {
-   "family_id": "handoffs/LG-CORRECTION-20261125-b60-oz-r2:T19-OZ-b60",
-   "handoff_sku": "T19OZ0.AKOR",
-   "note": null
-  },
-  "T21MX9A": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b61:T21-25-X-b61",
-   "handoff_sku": "T21MX9A.AKOR",
-   "note": null
-  },
-  "T23PX9": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b61:T21-25-X-b61",
-   "handoff_sku": "T23PX9.AKOR",
-   "note": null
-  },
-  "T23PX9A": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b61:T21-25-X-b61",
-   "handoff_sku": "T23PX9A.AKOR",
-   "note": null
-  },
-  "T25PX9A": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b61:T21-25-X-b61",
-   "handoff_sku": "T25PX9A.AKOR",
-   "note": null
-  },
-  "T21GZ9": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b61:T21-22-Z9-b61",
-   "handoff_sku": "T21GZ9.AKOR",
-   "note": null
-  },
-  "T25OZ0": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b61:T25-OZ0-b61",
-   "handoff_sku": "T25OZ0.AKOR",
-   "note": null
-  },
-  "T18PZ7": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b62:T18PZ7-b62",
-   "handoff_sku": "T18PZ7.AKOR",
-   "note": null
-  },
-  "F17CTPR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F17-TPR-b63",
-   "handoff_sku": "F17CTPR.AKOR1",
-   "note": null
-  },
-  "F17HTPR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F17-TPR-b63",
-   "handoff_sku": "F17HTPR.AKOR1",
-   "note": null
-  },
-  "F17ITPR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F17-TPR-b63",
-   "handoff_sku": "F17ITPR.AKOR1",
-   "note": null
-  },
   "F17NTPR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F17-TPR-b63",
+   "family_id": "LG-Laundry-R7-56-Web:LW-F17-650-780-r6",
    "handoff_sku": "F17NTPR.AKOR1",
    "note": null
   },
-  "F19WDLPR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F19-21-D-glass-b63",
-   "handoff_sku": "F19WDLPR.AKOR2",
-   "note": null
-  },
   "F21VDSKR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F19-21-D-glass-b63",
+   "family_id": "LG-Laundry-R7-56-Web:LW-F21-Traditional-770-r6",
    "handoff_sku": "F21VDSKR.AKOR2",
    "note": null
   },
-  "F21WDLPR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F19-21-D-glass-b63",
-   "handoff_sku": "F21WDLPR.AKOR2",
-   "note": null
-  },
   "F19WDWPR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b63:F19-WDW-round-b63",
+   "family_id": "LG-Laundry-R7-56-Web:LW-F19-WhiteDoor-770-r6",
    "handoff_sku": "F19WDWPR.AKOR2",
    "note": null
   },
-  "F24VDLPR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b64:F24-D-glass-b64",
-   "handoff_sku": "F24VDLPR.AKOR2",
-   "note": null
-  },
   "F24VDSPR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b64:F24-D-glass-b64",
+   "family_id": "LG-Laundry-R7-56-Web:LW-F24-Traditional-830-r6",
    "handoff_sku": "F24VDSPR.AKOR2",
    "note": null
   },
   "F24WDLPR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b64:F24-D-glass-b64",
+   "family_id": "LG-Laundry-R7-56-Web:LW-F24-Traditional-830-r6",
    "handoff_sku": "F24WDLPR.AKOR2",
    "note": null
   },
   "F24WDWPR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b64:F24-D-glass-b64",
+   "family_id": "LG-Laundry-R7-56-Web:LW-F24-Traditional-830-r6",
    "handoff_sku": "F24WDWPR.AKOR2",
    "note": null
   },
   "WU823AS": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b66:WU823",
+   "family_id": "uploaded-20261207:water_purifier:BUILTIN-DUAL-WU9X3-body:냉정수기",
    "handoff_sku": "WU823AS.AKOR",
    "note": null
   },
   "WU923ACB": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b66:WU923",
+   "family_id": "uploaded-20261207:water_purifier:BUILTIN-DUAL-WU9X3-body:냉온정수기",
    "handoff_sku": "WU923ACB.AKOR",
    "note": null
   },
   "WU923AS": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b66:WU923",
+   "family_id": "uploaded-20261207:water_purifier:BUILTIN-DUAL-WU9X3-body:냉온정수기",
    "handoff_sku": "WU923AS.AKOR",
    "note": null
   },
@@ -2179,8 +1959,350 @@
   },
   "FG24EN": {
    "note": null,
-   "family_id": "HouseTwin-LG-laundry-web-20261203:LW-FG24EN",
+   "family_id": "LG-Laundry-R7-56-Web:LW-FG24EN",
    "handoff_sku": "FG24EN.AKOR2"
+  },
+  "115QNED90BS": {
+   "family_id": "uploaded-20261207:tv:115QNED90-stand:mini LED",
+   "handoff_sku": "115QNED90BS.AKRQ",
+   "note": null
+  },
+  "115QNED90BW": {
+   "family_id": "uploaded-20261207:tv:115QNED90-wall:mini LED",
+   "handoff_sku": "115QNED90BW.AKRQ",
+   "note": null
+  },
+  "32LB650BENA": {
+   "family_id": "uploaded-20261207:tv:32LB650-stand:일반 LED",
+   "handoff_sku": "32LB650BES.AKRG",
+   "note": "판매 코드 32LB650BES"
+  },
+  "86MRGB83BEA": {
+   "family_id": "uploaded-20261207:tv:86MRGB83-stand:Mini RGB evo",
+   "handoff_sku": "86MRGB83BES.AKRG",
+   "note": "판매 코드 86MRGB83BES"
+  },
+  "86MRGB83BEW": {
+   "family_id": "uploaded-20261207:tv:86MRGB83-wall:Mini RGB",
+   "handoff_sku": "86MRGB83BEW.AKRG",
+   "note": null
+  },
+  "55NU850BENA": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-55-stand:NANO 4K UHD",
+   "handoff_sku": "55NU850BES.AKRG",
+   "note": "판매 코드 55NU850BES"
+  },
+  "65NU850BENA": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-65-stand:NANO 4K UHD",
+   "handoff_sku": "65NU850BES.AKRG",
+   "note": "판매 코드 65NU850BES"
+  },
+  "65QNED8MBEA": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-65-stand:QNED",
+   "handoff_sku": "65QNED8MBES.AKRG",
+   "note": "판매 코드 65QNED8MBES"
+  },
+  "65NU850BEW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-65-wall:LED",
+   "handoff_sku": "65NU850BEW.AKRG",
+   "note": null
+  },
+  "65QNED8MBEW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-65-wall:mini LED",
+   "handoff_sku": "65QNED8MBEW.AKRG",
+   "note": null
+  },
+  "85QNED8MBEA": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-85-stand:QNED",
+   "handoff_sku": "85QNED8MBES.AKRG",
+   "note": "판매 코드 85QNED8MBES"
+  },
+  "85NU850BEW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-85-wall:LED",
+   "handoff_sku": "85NU850BEW.AKRG",
+   "note": null
+  },
+  "85QNED8MBEW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-55-65-85-85-wall:mini LED",
+   "handoff_sku": "85QNED8MBEW.AKRG",
+   "note": null
+  },
+  "75NU850BENA": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-75-stand:NANO 4K UHD",
+   "handoff_sku": "75NU850BES.AKRG",
+   "note": "판매 코드 75NU850BES"
+  },
+  "75QNED8MBEA": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-75-stand:QNED",
+   "handoff_sku": "75QNED8MBES.AKRG",
+   "note": "판매 코드 75QNED8MBES"
+  },
+  "75NU850BEW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-75-wall:LED",
+   "handoff_sku": "75NU850BEW.AKRG",
+   "note": null
+  },
+  "75QNED8MBEW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-75-wall:mini LED",
+   "handoff_sku": "75QNED8MBEW.AKRG",
+   "note": null
+  },
+  "75QNED65BBW": {
+   "family_id": "uploaded-20261207:tv:LCD-STD-75-wall:mini LED",
+   "handoff_sku": "75QNED65BBW.AKRG",
+   "note": null
+  },
+  "OLED77C6QW": {
+   "family_id": "uploaded-20261207:tv:OLED77C6-wall:올레드",
+   "handoff_sku": "OLED77C6QW.AKRG",
+   "note": null
+  },
+  "AS065CWHA": {
+   "family_id": "uploaded-20261207:air_purifier:AERO-CATTOWER-floor:에어로시리즈",
+   "handoff_sku": "AS065CWHA.AKOR",
+   "note": null
+  },
+  "AS065PWHA": {
+   "family_id": "uploaded-20261207:air_purifier:AERO-FURNITURE-floor:에어로시리즈",
+   "handoff_sku": "AS065PWHA.AKOR",
+   "note": null
+  },
+  "FS065PSKA": {
+   "family_id": "uploaded-20261207:air_purifier:AERO-TOWER-floor:에어로시리즈",
+   "handoff_sku": "FS065PSKA.AKOR",
+   "note": null
+  },
+  "AS356LSAA": {
+   "family_id": "uploaded-20261207:air_purifier:WALLFIT-L-stand:스탠드 공기청정기",
+   "handoff_sku": "AS356LSAA.AKOR",
+   "note": null
+  },
+  "WD520VHT": {
+   "family_id": "uploaded-20261207:water_purifier:DESK-168-desk:냉온정수기",
+   "handoff_sku": "WD520VHT.AKOR",
+   "note": null
+  },
+  "WD523VCT": {
+   "family_id": "uploaded-20261207:water_purifier:DESK-168-desk:냉온정수기",
+   "handoff_sku": "WD523VCT.AKOR",
+   "note": null
+  },
+  "WD520AWB": {
+   "family_id": "uploaded-20261207:water_purifier:DESK-168-desk:냉온정수기",
+   "handoff_sku": "WD520AWB.AKOR",
+   "note": null
+  },
+  "WD524VHMT": {
+   "family_id": "uploaded-20261207:water_purifier:DESK-168-desk:냉온정수기",
+   "handoff_sku": "WD524VHMT.AKOR",
+   "note": null
+  },
+  "WD323ACB": {
+   "family_id": "uploaded-20261207:water_purifier:DESK-168-desk:냉정수기",
+   "handoff_sku": "WD323ACB.AKOR",
+   "note": null
+  },
+  "WD723RH": {
+   "family_id": "uploaded-20261207:water_purifier:ICE-WD72X-nocover:냉동얼음정수기",
+   "handoff_sku": "WD723RH.AKOR",
+   "note": null
+  },
+  "WD724RE": {
+   "family_id": "uploaded-20261207:water_purifier:ICE-WD72X-cover:냉동얼음정수기",
+   "handoff_sku": "WD724RE.AKOR",
+   "note": null
+  },
+  "WD721RE": {
+   "family_id": "uploaded-20261207:water_purifier:ICE-WD72X-cover:냉동얼음정수기",
+   "handoff_sku": "WD721RE.AKOR",
+   "note": null
+  },
+  "WD520MH": {
+   "family_id": "uploaded-20261207:water_purifier:LIGHTON-CH-desk:냉온정수기",
+   "handoff_sku": "WD520MH.AKOR",
+   "note": null
+  },
+  "WD121MCB": {
+   "family_id": "uploaded-20261207:water_purifier:LIGHTON-S-desk:정수전용",
+   "handoff_sku": "WD121MCB.AKOR",
+   "note": null
+  },
+  "WD221MCB": {
+   "family_id": "uploaded-20261207:water_purifier:LIGHTON-S-desk:온정수기",
+   "handoff_sku": "WD221MCB.AKOR",
+   "note": null
+  },
+  "WD522MH": {
+   "family_id": "uploaded-20261207:water_purifier:SLIM-WD522-desk:냉온정수기",
+   "handoff_sku": "WD522MH.AKOR",
+   "note": null
+  },
+  "WS511SH": {
+   "family_id": "uploaded-20261207:water_purifier:STAND-SLIM-WS511-stand:냉온정수기",
+   "handoff_sku": "WS511SH.AKOR",
+   "note": null
+  },
+  "WS513SH": {
+   "family_id": "uploaded-20261207:water_purifier:STAND-WS513-stand:냉온정수기",
+   "handoff_sku": "WS513SH.AKOR",
+   "note": null
+  },
+  "WD525ACB": {
+   "family_id": "uploaded-20261207:water_purifier:WD525-MOVING-desk:냉온정수기",
+   "handoff_sku": "WD525ACB.AKOR",
+   "note": null
+  },
+  "W2320WANR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-D20-830-r6",
+   "handoff_sku": "W2320WANR.AKOR1"
+  },
+  "WL2521WDUR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WL-LCD-Recessed-830-r6",
+   "handoff_sku": "WL2521WDUR.AKOR"
+  },
+  "WL2521EGZUR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WL-LCD-Recessed-830-r6",
+   "handoff_sku": "WL2521EGZUR.AKOR"
+  },
+  "WL2522EGZUR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WL-LCD-Recessed-830-r6",
+   "handoff_sku": "WL2522EGZUR.AKOR"
+  },
+  "W2520WZNM": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-D20-830-r6",
+   "handoff_sku": "W2520WZNM.AKOR3"
+  },
+  "W2321EEAM": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-830-r6",
+   "handoff_sku": "W2321EEAM.AKOR1"
+  },
+  "W2420WDR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-D20-830-r6",
+   "handoff_sku": "W2420WDR.AKOR1"
+  },
+  "W2421EEAMR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-830-r6",
+   "handoff_sku": "W2421EEAMR.AKOR1"
+  },
+  "W2421EGAMR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-830-r6",
+   "handoff_sku": "W2421EGAMR.AKOR1"
+  },
+  "W2421GEAMR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-830-r6",
+   "handoff_sku": "W2421GEAMR.AKOR1"
+  },
+  "W2421GGAMR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-830-r6",
+   "handoff_sku": "W2421GGAMR.AKOR1"
+  },
+  "W2421WAMR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-830-r6",
+   "handoff_sku": "W2421WAMR.AKOR1"
+  },
+  "WA2323EGZNR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Recessed-830-r6",
+   "handoff_sku": "WA2323EGZNR.AKOR"
+  },
+  "WL2521EGNR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WL-LCD-Recessed-830-r6",
+   "handoff_sku": "WL2521EGNR.AKOR"
+  },
+  "RD20WSQR": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD20-Steam-824-r6",
+   "handoff_sku": "RD20WSQR.AKOR"
+  },
+  "WA2525YMP6R": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525YMP6R.AKOR"
+  },
+  "RD20VNR": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD20ENER-824",
+   "handoff_sku": "RD20VNR.AKOR"
+  },
+  "RD25VSR": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25VSR.AKOR"
+  },
+  "WA2525TTP6R": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525TTP6R.AKOR"
+  },
+  "RD25ESER": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25ESER.AKOR"
+  },
+  "RD25TSR": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25TSR.AKOR"
+  },
+  "WA2525UUP6R": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525UUP6R.AKOR"
+  },
+  "W2420EGZR": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-D20-830-r6",
+   "handoff_sku": "W2420EGZR.AKOR1"
+  },
+  "WA2525TAP6R": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525TAP6R.AKOR"
+  },
+  "WA2525EGP6R": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525EGP6R.AKOR"
+  },
+  "RD25GSGR": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25GSGR.AKOR"
+  },
+  "RD20KNR": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD20ENER-824",
+   "handoff_sku": "RD20KNR.AKOR"
+  },
+  "RD25ASR": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25ASR.AKOR"
+  },
+  "RD25ISR": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25ISR.AKOR"
+  },
+  "RH10VTA": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RH10-600-660-r6",
+   "handoff_sku": "RH10VTA.AKOR"
+  },
+  "RH10WTW": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RH10-600-660-r6",
+   "handoff_sku": "RH10WTW.AKOR"
+  },
+  "RH10WTA": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RH10-600-660-r6",
+   "handoff_sku": "RH10WTA.AKOR"
+  },
+  "FG19VNR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-FG19-21-770-r6",
+   "handoff_sku": "FG19VNR.AKOR2"
+  },
+  "FG19WNR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-FG19-21-770-r6",
+   "handoff_sku": "FG19WNR.AKOR2"
+  },
+  "FG21GNR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-FG19-21-770-r6",
+   "handoff_sku": "FG21GNR.AKOR2"
+  },
+  "FG21KNR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-FG19-21-770-r6",
+   "handoff_sku": "FG21KNR.AKOR2"
+  },
+  "FG21VNR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-FG19-21-770-r6",
+   "handoff_sku": "FG21VNR.AKOR2"
+  },
+  "RD25IS": {
+   "family_id": "LG-Laundry-R7-56-Web:LD-RD25-Steam-824-r6",
+   "handoff_sku": "RD25IS.AKOR"
   }
  }
 }

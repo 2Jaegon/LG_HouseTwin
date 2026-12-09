@@ -224,6 +224,8 @@ LG 제품 카탈로그가 아니라 장 시작 치수다. 제품 정보처럼 �
 |---|---|---|
 | `ikea_metod` | 여닫이 하부장, 2·3단 서랍장, 싱크 하부장 600·800, 여닫이 상부장, 선반형 팬트리 | [IKEA METOD 주방 브로슈어](https://www.ikea.com/kr/ko/files/pdf/13/c8/13c80b37/2026-kitchen-brochure.pdf)의 몸체 치수(하부 60×60×80, 상부 60×37×60, 키큰 60×60×200/220). 지예 요청서에 적힌 값이고 이 작업에서는 페이지를 다시 열지 못했다 (`checked_at` 비움) |
 | `ikea_besta` | TV 하부장 1200·1800 | [IKEA BESTÅ TV장](https://www.ikea.com/kr/ko/p/besta-tv-bench-white-90294526/) 120/180×40×38. 위와 같이 요청서 값 |
+| `ikea_pax` | 붙박이장(행거·2단 행거·선반), 드레스룸(문 없는 행거·선반), 신발장 | [IKEA PAX/KOMPLEMENT 구매 가이드](https://www.ikea.com/kr/ko/files/pdf/d5/e8/d5e8c8bb/pax_komplement_buying_guide_2306-june.pdf)와 위 PAX 옷장프레임 제품 페이지 치수(폭 50·75·100, 깊이 58, 신발장 깊이 35, 높이 201·236 cm). 2026-12-09 방 세트 추가. 가이드 PDF는 이 작업에서 다시 열지 못해 `checked_at` 비움 |
+| `ikea_metod` (세탁실 수납장) | 세탁실 키큰 수납장 40·60 폭 | 위 METOD 키큰장 60×60×200/220 |
 | `housetwin` | 나머지 (아일랜드·TV월·코너장·사이드보드·창가 벤치·거실 상부장·양념·분리수거·유리장·홈카페장·가전 매입부) | HouseTwin 시안용 시작값. 제작·시공 규격이 아니다. 가전 매입부는 모델별 LG 공식 기준(install_rules.json)이 있을 때만 그 치수를 제안한다 |
 
 마감색 베이지 무광(#E3D5BF)·그레이 무광(#B9BBBD)은 미리보기 색이다 (data/finishes/cabinet_finishes.json, LG 가전 색과 섞지 않음).
@@ -317,6 +319,50 @@ uv run python scripts/import_benefits.py   # .env의 BENEFITS_SHEET_ID 시트를
 - 시트 판매가(`base_price_krw`)가 `products.json` 판매가와 다르면 그 모델 할인은 넣지 않고 '할인 확인 필요'로 보인다(시트가 구독 페이지 값을 잡은 경우 등). 판매가는 시트 값으로 바꾸지 않았다.
 - 화면에는 기준 시각과 '최종 혜택은 결제 시점의 LGE.COM·카드사 안내가 우선' 문구를 같이 보인다.
 - 시트 → 파일: `services/recommender/recommender/discounts.py` (저장본). 실시간 계산은 `benefits.py`(n8n·구글 시트 LgbClient). 여러 제품 합계·번들·결제 수단 계산과 표시: `apps/web/js/benefit.js`.
+
+## 2026-12-07 추가: 업로드 TV 20종의 공식 PDP 대조
+
+공식 `fetch_lgecom_pages.mjs` 조회 결과의 제품명·LD 판매 코드·본체 모델·판매 상태·가격·에너지와 스펙 표를 대조했다. 첨부 metadata는 매핑 입력이며 설치 승인이나 제품 규격의 근거로 쓰지 않는다.
+
+- 같은 공식 URL에서 `/product/`, 대소문자, query만 정규화해 유일한 기존 제품 9종에 연결했다. stand/wall URL은 서로 다른 설치 형태로 유지한다. 신규 판매 SKU 11종만 추가했다.
+- 전 20종에 `options.sales_code`(공식 LD SKU의 dot 앞 원문), `options.model_code`(공식 PDP 본체 모델), `install_form`(stand/wall)을 기록했다. `install_type`은 기존 스키마의 freestanding이다.
+- 기존 9종의 스탠드 포함 치수는 현재 공식 값과 모두 일치했다. SKU·치수·기존 판매가와 가격 확인일은 할인 기준 보존을 위해 유지했다. 표의 가격도 이 원칙을 따른다.
+- 신규 11종은 현재 공식 판매가·ACTIVE·에너지 등급만 기록했다. 에너지 비대상인 115형과 86형은 등급 null이다. 없는 색상·설치 공간·이격·타공·전원/구조지지·브래킷 포함 깊이는 추정하지 않는다.
+- 115QNED90BS의 공식 스탠드 높이는 1524 / 1554mm 두 단계다. 시각 모델에 대응하는 공식 낮은 단계 1524mm를 선택했다. GLB bbox를 제조사 사양으로 대체하지 않았으며 높은 단계나 현장 설치 조건을 승인한 것이 아니다.
+- 벽걸이형 치수는 스탠드 제외 본체다. 브래킷 포함 돌출 깊이·벽 구조 지지·고정·전원·방열·정비는 별도 공식 설치 자료와 현장 확인이 필요하다. 첨부 설치 판정/QA 문구를 적합으로 승격하지 않았다.
+
+| 카탈로그 SKU | 공식 판매 코드 | 본체 모델 | 형태·공식 본체 W×H×D mm | 카탈로그 가격(원) | 공식 PDP |
+|---|---|---|---|---:|---|
+| 115QNED90BS | 115QNED90BS | 115QNED90BK | stand 2565×1524×465 | 29,000,000 | https://www.lge.co.kr/tvs/115qned90bk-stand |
+| 115QNED90BW | 115QNED90BW | 115QNED90BK | wall 2565×1469×58.9 | 29,000,000 | https://www.lge.co.kr/tvs/115qned90bk-wall |
+| 32LB650BENA | 32LB650BES | 32LB650BENA | stand 719×456×180 | 310,000 (기존 유지) | https://www.lge.co.kr/tvs/32lb650bena-stand |
+| 86MRGB83BEA | 86MRGB83BES | 86MRGB83BEA | stand 1929×1174×359 | 4,590,000 (기존 유지) | https://www.lge.co.kr/tvs/86mrgb83bea-stand |
+| 86MRGB83BEW | 86MRGB83BEW | 86MRGB83BEA | wall 1929×1108×51.9 | 4,590,000 | https://www.lge.co.kr/tvs/86mrgb83bea-wall |
+| 55NU850BENA | 55NU850BES | 55NU850BENA | stand 1228×776×230 | 850,000 (기존 유지) | https://www.lge.co.kr/tvs/55nu850bena-stand |
+| 65NU850BENA | 65NU850BES | 65NU850BENA | stand 1447×901×269 | 1,060,000 (기존 유지) | https://www.lge.co.kr/tvs/65nu850bena-stand |
+| 65QNED8MBEA | 65QNED8MBES | 65QNED8MBEA | stand 1447×901×269 | 1,740,000 (기존 유지) | https://www.lge.co.kr/tvs/65qned8mbea-stand |
+| 65QNED65BBA | 65QNED65BBS | 65QNED65BBA | stand 1447×901×269 | 1,280,000 (기존 유지) | https://www.lge.co.kr/tvs/65qned65bba-stand |
+| 65NU850BEW | 65NU850BEW | 65NU850BENA | wall 1447×838×70.8 | 1,120,000 | https://www.lge.co.kr/tvs/65nu850bena-wall |
+| 65QNED8MBEW | 65QNED8MBEW | 65QNED8MBEA | wall 1447×838×70.8 | 1,690,000 | https://www.lge.co.kr/tvs/65qned8mbea-wall |
+| 85QNED8MBEA | 85QNED8MBES | 85QNED8MBEA | stand 1890×1148×362 | 2,990,000 (기존 유지) | https://www.lge.co.kr/tvs/85qned8mbea-stand |
+| 85NU850BEW | 85NU850BEW | 85NU850BENA | wall 1890×1088×72.4 | 1,890,000 | https://www.lge.co.kr/tvs/85nu850bena-wall |
+| 85QNED8MBEW | 85QNED8MBEW | 85QNED8MBEA | wall 1890×1088×72.4 | 2,990,000 | https://www.lge.co.kr/tvs/85qned8mbea-wall |
+| 75NU850BENA | 75NU850BES | 75NU850BENA | stand 1669×1026×361 | 1,280,000 (기존 유지) | https://www.lge.co.kr/tvs/75nu850bena-stand |
+| 75QNED8MBEA | 75QNED8MBES | 75QNED8MBEA | stand 1669×1026×361 | 2,190,000 (기존 유지) | https://www.lge.co.kr/tvs/75qned8mbea-stand |
+| 75NU850BEW | 75NU850BEW | 75NU850BENA | wall 1669×963×72.1 | 1,340,000 | https://www.lge.co.kr/tvs/75nu850bena-wall |
+| 75QNED8MBEW | 75QNED8MBEW | 75QNED8MBEA | wall 1669×963×72.1 | 2,090,000 | https://www.lge.co.kr/tvs/75qned8mbea-wall |
+| 75QNED65BBW | 75QNED65BBW | 75QNED65BBA | wall 1669×963×72.1 | 1,680,000 | https://www.lge.co.kr/tvs/75qned65bba-wall |
+| OLED77C6QW | OLED77C6QW | OLED77C6QNA | wall 1711×982×47.1 | 6,190,000 | https://www.lge.co.kr/tvs/oled77c6qna-wall |
+
+재현은 검증한 공식 캐시와 canonical import-plan JSON을 명시적으로 주입한다. 외부 Python/JS·첨부 스크립트는 실행하지 않는다. `--output`이 없으면 보고만 출력한다.
+
+```powershell
+python tools/catalog/add_uploaded_tvs.py --catalog data/catalog/products.json --official ../uploaded-tv-official.json --plan ../uploaded-appliance-import-plan.json --checked-at 2026-12-07 --output data/catalog/products.json
+```
+
+TDD: `4ebc705`에서 실제 등록 21실패·importer 미구현 10오류를 확인했다. 판매/본체 코드 일대일 대응, 중복 URL 거부, 기존 가격·다른 제품 보존, 반복 실행, 불일치 치수의 보고, 미확인 조건 유지와 CLI 명시 저장을 검증한다.
+
+GREEN: TV 단위 테스트 33 passed. 새 importer 121 statements, 98% line coverage. 실제 공식 캐시를 별도로 직접 대조해 20종의 판매/본체 코드와 신규 제품명·가격·판매 상태를 확인했고, 기존 9종 가격·치수와 무관한 제품 불변 및 카탈로그 재생성 완전 일치를 확인했다.
 
 ## 설치가이드 이격 (2026-12-08)
 LGE.COM 설치가이드에서 모델(또는 '동일 적용 모델'·'추가 적용 모델'·모델명 앞글자)이 직접 적힌 경우만 옆(한쪽)·위·뒤 여유와 필요 공간을 넣었다. 넣는 스크립트 `tools/catalog/add_setup_guide_clearance.py` (83개). 단위 mm.

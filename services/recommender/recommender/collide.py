@@ -8,6 +8,7 @@
 - 맞닿음(겹친 깊이 ≤ EPS_M)은 겹침이 아니다. 높이가 겹치지 않으면(상부장 ↔ 하부장) 평면에서 겹쳐도 괜찮다.
 - 처음부터 겹쳐 있던 것(예전에 저장된 자리)은 빼낼 수는 있고 더 깊이 넣을 수는 없다.
 - 막히면 그 자리에서 맞닿은 면을 따라 남은 만큼 미끄러진다 (한 번).
+- 문·트인 곳은 벽이 아니다 (그 위 윗벽만 막는다). 벽 너머로 넘기는 것(moveThrough)은 화면에만 있다: 서버는 도착 자리만 본다.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ STEP_M = 0.01      # 경로를 이 간격으로 본다 (가장 얇은 벽·장�
 MAX_STEPS = 4000
 BISECT = 40
 WALL_H_M = 100.0   # 벽은 높이 제한 없이 막는다
+PASS_SILL_M, PASS_H_M = 0.1, 1.8  # 바닥까지 내려온 이만큼 높은 유리문은 지나다닌다 (화면 walk.js passable과 같다)
 
 
 def _axes(yaw: float):
@@ -55,14 +57,37 @@ def body(x: dict, kind: str = "placement") -> dict:
             "w": float(w) + e["left"] + e["right"], "d": float(d) + e["front"], "y0": y0, "y1": y1}
 
 
-def _wall(wl: dict) -> dict | None:
+def _passable(o: dict) -> bool:
+    return o.get("type") != "window" or (float(o.get("sill_m") or 0.0) <= PASS_SILL_M and o["height_m"] >= PASS_H_M)
+
+
+def _walls(wl: dict, openings) -> list[dict]:
+    """벽 → 막는 상자들. 지나다니는 문 자리는 비우고 그 위 윗벽만 남긴다. 같은 벽 토막은 key로 가린다."""
     (sx, sy), (ex, ey) = wl["start"], wl["end"]
     dx, dy = ex - sx, ey - sy
     L = math.hypot(dx, dy)
     if L < 1e-6:
-        return None
-    return {"id": wl["wall_id"], "xz": [(sx + ex) / 2, (sy + ey) / 2], "yaw": math.atan2(dy, dx) + math.pi / 2,
-            "w": L, "d": float(wl.get("thickness_m") or 0.1), "y0": 0.0, "y1": WALL_H_M}
+        return []
+    out: list[dict] = []
+
+    def piece(u0, u1, y0):
+        if u1 - u0 <= EPS_M:
+            return
+        m = (u0 + u1) / 2 / L
+        out.append({"id": wl["wall_id"], "key": f"{wl['wall_id']}#{len(out)}", "xz": [sx + dx * m, sy + dy * m],
+                    "yaw": math.atan2(dy, dx) + math.pi / 2, "w": u1 - u0, "d": float(wl.get("thickness_m") or 0.1),
+                    "y0": y0, "y1": WALL_H_M})
+
+    u = 0.0
+    for o in sorted((o for o in openings if o.get("wall_id") == wl["wall_id"] and _passable(o)), key=lambda o: o["offset_m"]):
+        u0, u1 = max(u, float(o["offset_m"])), min(L, float(o["offset_m"]) + float(o["width_m"]))
+        if u1 - u0 <= EPS_M:
+            continue
+        piece(u, u0, 0.0)
+        piece(u0, u1, float(o.get("sill_m") or 0.0) + float(o["height_m"]))
+        u = u1
+    piece(u, L, 0.0)
+    return out
 
 
 def _object(o: dict) -> dict:
@@ -73,7 +98,7 @@ def _object(o: dict) -> dict:
 
 
 def bodies_from(placements: list[dict], walls: list[dict], objects: list[dict], movers: list[str], *,
-                flat=(), hidden=(), slot_hosts=(), scan_hosts=()) -> list[dict]:
+                flat=(), hidden=(), slot_hosts=(), scan_hosts=(), openings=()) -> list[dict]:
     """끄는 것(movers)이 부딪힐 수 있는 상자들.
 
     빼는 것: 끄는 것 자신(그룹이면 구성원 모두), 같이 움직이는 것(위에 올린 가전·장 속 가전·같이 놓은 하부장),
@@ -100,11 +125,8 @@ def bodies_from(placements: list[dict], walls: list[dict], objects: list[dict], 
             continue
         out.append(body(x))
     for wl in walls:
-        if wl.get("wall_id") in gone:
-            continue
-        w = _wall(wl)
-        if w:
-            out.append(w)
+        if wl.get("wall_id") not in gone:
+            out += _walls(wl, openings)
     for o in objects:
         if o.get("object_id") in gone or (hosts and o.get("object_id") in scans):
             continue
@@ -154,7 +176,7 @@ def _first_hit(movers, base, obstacles, dx, dy, tol=EPS_M):
     for m in movers:
         for o in obstacles:
             pen, _ = penetration(_at(m, dx, dy), o)
-            if pen > base[(m["id"], o["id"])] + tol:
+            if pen > base[(m["id"], o.get("key") or o["id"])] + tol:
                 return m, o
     return None
 
@@ -193,7 +215,7 @@ def fits(movers: list[dict], delta, obstacles: list[dict]) -> bool:
     return True
 
 
-def sweep(movers: list[dict], delta, obstacles: list[dict]) -> dict:
+def _obstacle_sweep(movers: list[dict], delta, obstacles: list[dict]) -> dict:
     """movers(같이 움직이는 상자들)를 delta만큼 옮길 때 실제로 갈 수 있는 이동.
 
     돌려주는 것: {delta: [dx, dy], hit: 막은 것 id 또는 None, by: 부딪힌 구성원 id, normal: 빼내는 쪽}
@@ -203,7 +225,7 @@ def sweep(movers: list[dict], delta, obstacles: list[dict]) -> dict:
     base = {}
     for m in movers:
         for o in obs:
-            base[(m["id"], o["id"])] = max(0.0, penetration(m, o)[0])
+            base[(m["id"], o.get("key") or o["id"])] = max(0.0, penetration(m, o)[0])
     (dx, dy), hit = _run(movers, delta, obs, base)
     if not hit:
         return {"delta": [_r(dx), _r(dy)], "hit": None, "by": None, "normal": None}
@@ -220,3 +242,157 @@ def sweep(movers: list[dict], delta, obstacles: list[dict]) -> dict:
             (sx, sy), _ = _run(moved, (tx, ty), obs, base)
             dx, dy = dx + sx, dy + sy
     return {"delta": [_r(dx), _r(dy)], "hit": o["id"], "by": m["id"], "normal": [_r(n[0]), _r(n[1])] if n else None}
+
+
+def floors_from(room) -> list:
+    """집 전체 바닥. 선택한 주방 영역이나 벽의 감싸는 사각형을 쓰지 않는다."""
+    get = room.get if isinstance(room, dict) else lambda k, default=None: getattr(room, k, default)
+    floors = [f for f in (get("floors") or []) if len(f) >= 3]
+    if floors:
+        return floors
+    if get("floor") and len(get("floor")) >= 3:
+        return [get("floor")]
+    from worker.outline import floor_outline
+    from types import SimpleNamespace
+    walls = [SimpleNamespace(**w) if isinstance(w, dict) else w for w in (get("walls") or [])]
+    outline = floor_outline(walls, tol=EPS_M) or floor_outline(walls)
+    return [outline] if outline else []
+
+
+def _cross(a, b):
+    return a[0]*b[1]-a[1]*b[0]
+
+
+def _cuts(a, b, c, d):
+    u, v, ca = (b[0]-a[0],b[1]-a[1]), (d[0]-c[0],d[1]-c[1]), (c[0]-a[0],c[1]-a[1])
+    den = _cross(u,v)
+    if abs(den) < 1e-12:
+        if abs(_cross(ca,u)) > 1e-10:
+            return []
+        n = u[0]**2+u[1]**2 or 1e-12
+        lo, hi = sorted(((p[0]-a[0])*u[0]+(p[1]-a[1])*u[1])/n for p in (c,d))
+        return [max(0.,lo), min(1.,hi)] if max(0.,lo) <= min(1.,hi) else []
+    t, s = _cross(ca,v)/den, _cross(ca,u)/den
+    return [max(0.,min(1.,t))] if -1e-10 <= t <= 1+1e-10 and -1e-10 <= s <= 1+1e-10 else []
+
+
+def _edges(poly):
+    return list(zip(poly, poly[1:]+poly[:1]))
+
+
+def _inside(p, poly, tol=EPS_M):
+    inside = False
+    for a,b in _edges(poly):
+        dx,dy=b[0]-a[0],b[1]-a[1]
+        t=max(0.,min(1.,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy or 1e-12)))
+        if math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy) <= tol:
+            return True
+        if (a[1]>p[1]) != (b[1]>p[1]) and p[0] < a[0]+dx*(p[1]-a[1])/dy:
+            inside = not inside
+    return inside
+
+
+def _pieces(a,b,edges):
+    ts=sorted(set([0.,1.]+[t for c,d in edges for t in _cuts(a,b,c,d)]))
+    for lo,hi in zip(ts,ts[1:]):
+        if hi-lo > 1e-12:
+            t=(lo+hi)/2
+            yield (a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)
+
+
+def _in_floors(poly, floors):
+    if not floors:
+        return True  # 측정 바닥도 닫힌 외곽도 없으면 기존 충돌 판정을 보존한다.
+    covered=lambda p:any(_inside(p,f) for f in floors)
+    # 대부분의 이동은 바닥 하나 안에서 끝난다. 이 경우 합집합의 내부 구멍은 없다.
+    for f in floors:
+        if all(_inside(p,f) for p in poly) and all(_inside(p,f) for a,b in _edges(poly) for p in _pieces(a,b,_edges(f))):
+            return True
+    edges=[e for f in floors for e in _edges(f)]
+    if not all(covered(p) for p in poly):
+        return False
+    if any(not covered(p) for a,b in _edges(poly) for p in _pieces(a,b,edges)):
+        return False
+    # 외곽이 모두 안이어도 여러 바닥 사이의 빈 구멍을 가구가 덮으면 안 된다.
+    # 합집합 내부의 맞닿는 이음새는 양쪽이 모두 covered라 허용한다.
+    for a,b in edges:
+        if (max(a[0],b[0]) < min(p[0] for p in poly)-EPS_M or min(a[0],b[0]) > max(p[0] for p in poly)+EPS_M
+                or max(a[1],b[1]) < min(p[1] for p in poly)-EPS_M or min(a[1],b[1]) > max(p[1] for p in poly)+EPS_M):
+            continue
+        dx,dy=b[0]-a[0],b[1]-a[1]
+        length=math.hypot(dx,dy)
+        if length < 1e-12:
+            continue
+        for p in _pieces(a,b,edges+_edges(poly)):
+            for sign in (-1,1):
+                q=(p[0]-dy/length*EPS_M*4*sign,p[1]+dx/length*EPS_M*4*sign)
+                if _inside(q,poly,0.) and not covered(q):
+                    return False
+    return True
+
+
+def _corners(m):
+    u,v=_axes(m['yaw'])
+    return [(m['xz'][0]+u[0]*m['w']/2*a+v[0]*m['d']/2*b,
+             m['xz'][1]+u[1]*m['w']/2*a+v[1]*m['d']/2*b) for a,b in ((-1,-1),(1,-1),(1,1),(-1,1))]
+
+
+def fits_floor(movers, delta, floors) -> bool:
+    """회전한 표시 외곽 전체가 집 바닥 합집합 안인지. 높이·카테고리로 우회하지 않는다."""
+    return all(_in_floors(_corners(_at(m,*delta)),floors) for m in movers)
+
+
+def _hull(points):
+    pts=sorted(set(points))
+    def half(seq):
+        out=[]
+        for p in seq:
+            while len(out)>1 and _cross((out[-1][0]-out[-2][0],out[-1][1]-out[-2][1]),(p[0]-out[-1][0],p[1]-out[-1][1])) <= 0:
+                out.pop()
+            out.append(p)
+        return out
+    return half(pts)[:-1]+half(reversed(pts))[:-1]
+
+
+def _floor_sweep(movers, delta, floors):
+    """평행이동으로 쓸고 간 볼록 외곽을 검사해 1cm보다 좁은 바깥 틈도 건너지 않는다."""
+    if not floors:
+        return None
+    for m in movers:
+        if not fits_floor([m],[0,0],floors) and not fits_floor([m],delta,floors):
+            return {'delta':[0.,0.], 'hit':'__floor__','by':m['id'],'normal':None}
+    starts=[]
+    edges=[e for f in floors for e in _edges(f)]
+    for m in movers:
+        entry=0.
+        if not fits_floor([m],[0,0],floors):
+            corners=_corners(m)
+            # 위상이 달라지는 모든 꼭짓점/변 교차 시각에서 나눠 최초 복귀점을 찾는다.
+            ts=sorted(set([0.,1.]+[t for p in corners for a,b in edges for t in _cuts(p,(p[0]+delta[0],p[1]+delta[1]),a,b)]
+                +[t for f in floors for p in f for a,b in _edges(corners) for t in _cuts(p,(p[0]-delta[0],p[1]-delta[1]),a,b)]))
+            entry=next((lo for lo,hi in zip(ts,ts[1:]) if fits_floor([m],[delta[0]*(lo+hi)/2,delta[1]*(lo+hi)/2],floors)),1.)
+        starts.append((m,entry))
+    def member_valid(m,entry,t):
+        return t < entry or _in_floors(_hull(_corners(_at(m,delta[0]*entry,delta[1]*entry))+_corners(_at(m,delta[0]*t,delta[1]*t))),floors)
+    def valid(t):
+        return all(member_valid(m,entry,t) for m,entry in starts)
+    if valid(1.):
+        return None
+    lo,hi=0.,1.
+    for _ in range(BISECT):
+        mid=(lo+hi)/2
+        if valid(mid):lo=mid
+        else:hi=mid
+    t=max(0.,lo-GAP_M/max(math.hypot(*delta),GAP_M))
+    failed=next((m for m,entry in starts if not member_valid(m,entry,hi)),starts[0][0])
+    return {'delta':[_r(delta[0]*t),_r(delta[1]*t)],'hit':'__floor__','by':failed['id'],'normal':None}
+
+
+def sweep(movers: list[dict], delta, obstacles: list[dict], *, floors=()) -> dict:
+    """기존 벽·물체 충돌과 전체 집 바닥 경계 중 먼저 닿는 곳에서 멈춘다."""
+    boundary=_floor_sweep(movers,delta,floors)
+    limited=boundary['delta'] if boundary else delta
+    result=_obstacle_sweep(movers,limited,obstacles)
+    # 벽을 따라 미끄러지는 2차 경로도 바닥 밖으로 나가지 않는다.
+    clipped=_floor_sweep(movers,result['delta'],floors)
+    return clipped or (boundary if boundary and result['hit'] is None else result)

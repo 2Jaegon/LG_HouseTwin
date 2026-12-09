@@ -28,7 +28,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await page.goto(BASE + "/#/");
   await page.setInputFiles("#file", path.join(ROOT, "data/samples/synthetic_room.usdz"));
   await page.click("#go");
-  await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 60000 });
+  await require("./pass_making.js")(page);
   const pid = page.url().split("#/c/")[1].split("?")[0];
   await page.waitForSelector("#libTabs", { state: "attached", timeout: 60000 });
   await page.waitForTimeout(3000);

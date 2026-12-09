@@ -31,12 +31,14 @@ def placed(c):
 def test_families_endpoint_groups_real_products(c):
     fams = c.get("/api/catalog/families").json()
     real = [f for f in fams if not f["demo_only"]]
-    assert len(real) == 310  # 1,243개 제품
+    assert len(real) == 319  # R6 신규3개 포함 1,258개 제품(보유 전용 제품도 조회 가능)
+    assert len({v["sku"] for f in real for v in f["variants"]}) == 1258
     fr = next(f for f in real if f["family_id"] == "G646GBB031")
     assert [v["sku"] for v in fr["variants"]][:3] == ["G646GBB031", "G646MEE021", "G646SVV031"]
     # 색마다 그 색으로 렌더한 제품 사진이 있다 (카드에서 사진을 눌러 고른다)
     shown = json.loads((Path(__file__).resolve().parents[2] / "data/catalog/lineup.json").read_text(encoding="utf-8"))["models"]
-    assert all(v["thumb"] == (f"img/products/{v['sku']}.webp" if v["sku"] in shown else None) for f in real for v in f["variants"])
+    legacy=set(json.loads((Path(__file__).resolve().parents[2]/'data/models/laundry-r7-2026-12-09.json').read_text(encoding='utf-8'))['retired_from_new_selection'])
+    assert all(v["thumb"] == (f"img/products/{v['sku']}.webp" if v["sku"] in set(shown)|{'RG20GN'}|legacy else None) for f in real for v in f["variants"])
 
 
 def test_switch_to_sibling_variant_changes_sku_and_color(c, placed):

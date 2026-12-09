@@ -13,7 +13,7 @@ export const shownVerdict = (v, reasons = null) => {
 export const CLEARANCE_OPEN = { head: "몸체는 들어가요", why: "설치 여유는 확인 필요" };
 export const clearanceOpen = (reasons) => (Array.isArray(reasons) ? reasons.find((r) => r?.code === "clearance_unknown") || null : null);
 export const LABEL = { fit: "적합", conditional: "현장 점검", no_fit: "부적합", unknown: "판정 불가" };
-export const PURPOSE = { kitchen: "주방", living: "거실", bedroom: "침실", utility: "다용도실", other: "기타" };
+export const PURPOSE = { kitchen: "주방", living: "거실", bedroom: "침실", utility: "다용도실", entrance: "현관", veranda: "베란다", other: "기타" };
 export const CATEGORY = {
   refrigerator: "냉장고", freezer: "냉동고", kimchi_refrigerator: "김치냉장고", wine_cellar: "와인셀러", dishwasher: "식기세척기",
   oven: "광파오븐", microwave: "전자레인지", cooktop: "인덕션", water_purifier: "정수기",

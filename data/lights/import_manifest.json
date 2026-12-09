@@ -1,0 +1,157 @@
+{
+  "archive_sha256": "b7666a5fc3f171742c8064da019b27c5c98fb45ab7ee66e290a5f80fe728bae8",
+  "archive": "HouseTwin_Pendants_web.zip",
+  "note": "원본 GLB와 썸네일의 바이트를 보존했다. 사진 추정 모델이며 제조사 설치 자료가 아니다.",
+  "models": [
+    {
+      "thumbnail_sha256": "298be36ff424ddd63cdc887d2a453b2000736ecb851f37c2155fb2db54d27302",
+      "key": "dome1",
+      "thumbnail": "apps/web/img/lights/dome1.webp",
+      "source_file": "models/lights/PendantDome1.glb",
+      "file": "apps/web/models/lights/PendantDome1.glb",
+      "sha256": "bf0e3a78cc4019b97a27ce295c751ed946a4e908d2d03d92f540ba897fd2777a",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "1764e8dabf6a0df989f39adf6018132592b27b9814611840bc9b818c758e13b0",
+      "key": "dome3",
+      "thumbnail": "apps/web/img/lights/dome3.webp",
+      "source_file": "models/lights/PendantDome3.glb",
+      "file": "apps/web/models/lights/PendantDome3.glb",
+      "sha256": "f636e44bab988a83710858318b15036e242144217188112d9c871df95033a566",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "cf55e2847e28ee77f3bf5e89cf16eb78248e5901b4104ba552a6e3601061faf0",
+      "key": "wave1",
+      "thumbnail": "apps/web/img/lights/wave1.webp",
+      "source_file": "models/lights/PendantWave1.glb",
+      "file": "apps/web/models/lights/PendantWave1.glb",
+      "sha256": "fac66d4b47cec8667b775803bdb9027f81202409825b516bc26f01f5b474e26f",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "a3d67f1e22ea3e9b54cc6b67f137eb226eeeb8ea88bf1467878dd43910d15247",
+      "key": "bell2",
+      "thumbnail": "apps/web/img/lights/bell2.webp",
+      "source_file": "models/lights/PendantBell2.glb",
+      "file": "apps/web/models/lights/PendantBell2.glb",
+      "sha256": "a11871d7d7d80fb911ecee63303d4245edf554cf42de94a857f73cf35f5c15c7",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "bc9c157835315c328129e2a08cf0bd29766fde2ae0ba32128318707e2c6dae70",
+      "key": "saucer1",
+      "thumbnail": "apps/web/img/lights/saucer1.webp",
+      "source_file": "models/lights/PendantSaucer1.glb",
+      "file": "apps/web/models/lights/PendantSaucer1.glb",
+      "sha256": "89720d776d1d84f858fbe1a8862a9451e03e681e74def6f0363d2ab42a2d864e",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "f000ad03e81fa140d29096048cbf070e0d10af14faf32eb82f27dc275ae14966",
+      "key": "globe1",
+      "thumbnail": "apps/web/img/lights/globe1.webp",
+      "source_file": "models/lights/PendantGlobe1.glb",
+      "file": "apps/web/models/lights/PendantGlobe1.glb",
+      "sha256": "dc42b513de2cdfd7c0a05dcf47170de333216858c56c87852d3809cc03d4cec3",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "3181a026ec47a43b204841d3e83aef8920a8a1818eab4550750cb126b15ea510",
+      "key": "pebble6",
+      "thumbnail": "apps/web/img/lights/pebble6.webp",
+      "source_file": "models/lights/PendantPebble6.glb",
+      "file": "apps/web/models/lights/PendantPebble6.glb",
+      "sha256": "48af82964fd00bce6afdc8a3d445894c21b0949907ad0278971446c6884c4f18",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "ab1d8d970da56631bf71415e212e5066a078b85c78ecdf15680c9a0c048b3509",
+      "key": "ribbon2",
+      "thumbnail": "apps/web/img/lights/ribbon2.webp",
+      "source_file": "models/lights/PendantRibbon2.glb",
+      "file": "apps/web/models/lights/PendantRibbon2.glb",
+      "sha256": "cac8433541fbe26f4861d02637898e82996a2a1d24ef3ed8829522559b49f034",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "abe6bc63cb03307a3f76a7200443a986139fdddf07ede4ab478a7b941bd804a5",
+      "key": "loop1",
+      "thumbnail": "apps/web/img/lights/loop1.webp",
+      "source_file": "models/lights/PendantLoop1.glb",
+      "file": "apps/web/models/lights/PendantLoop1.glb",
+      "sha256": "ce8538ecff22ba2036eb3c0acddff8517c966497001d41293a2d475845dd3d0b",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "e49553a3d41a4dd9dd3e2d785243a1e54fb359e31407986f8b14442784e3b839",
+      "key": "linear1",
+      "thumbnail": "apps/web/img/lights/linear1.webp",
+      "source_file": "models/lights/PendantLinear1.glb",
+      "file": "apps/web/models/lights/PendantLinear1.glb",
+      "sha256": "fa57f32e761dbd01494da68d6c0ec1890b7bfe7a32d504f51afada2a42e35721",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "d950a775be6725426c8df2913610ed7ae53a64b61f9454da9b107a86cfd21f28",
+      "key": "floor1",
+      "thumbnail": "apps/web/img/lights/floor1.webp",
+      "source_file": "models/lights/FloorLampDrum1.glb",
+      "file": "apps/web/models/lights/FloorLampDrum1.glb",
+      "sha256": "2776c3486ad69feedefd7b7373fc2b23ad3614838e5c8760e868f4b2ddf0094e",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "0fc74449acb6156d8dbe1efda8392c43d56c372caa84c74ec5966e86d863ad06",
+      "key": "sconce1",
+      "thumbnail": "apps/web/img/lights/sconce1.webp",
+      "source_file": "models/lights/WallSconceUpDown1.glb",
+      "file": "apps/web/models/lights/WallSconceUpDown1.glb",
+      "sha256": "5405b5c85672e5a00ba84155e5c83699fdf5b17d7d1c416a43467b405c3d4121",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "90ab59e0df02b493f26567e140e82cb326a2f44a359c5867cd7f3b8879db35dc",
+      "key": "table1",
+      "thumbnail": "apps/web/img/lights/table1.webp",
+      "source_file": "models/lights/TableLampCeramic1.glb",
+      "file": "apps/web/models/lights/TableLampCeramic1.glb",
+      "sha256": "af5e2e2420aa31a6241af2a152516ea440a7ad1400331a9377e799b749d8f8df",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "398e2b24ae005160b2ba0586c069ad379677235e35aa7eb615d558da7a076b8b",
+      "key": "downlight1",
+      "thumbnail": "apps/web/img/lights/downlight1.webp",
+      "source_file": "models/lights/RecessedDownlight1.glb",
+      "file": "apps/web/models/lights/RecessedDownlight1.glb",
+      "sha256": "5df3a1c1a24747b1a27498df4e13cc5a40f48bb29c440d5718580c3ce6d5ca7a",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    },
+    {
+      "thumbnail_sha256": "1ec7c39ae73fe83836b13add78b8e501323aadac3903d6a2ee86a485d2480ba2",
+      "key": "undercab1",
+      "thumbnail": "apps/web/img/lights/undercab1.webp",
+      "source_file": "models/lights/UnderCabinetLED1.glb",
+      "file": "apps/web/models/lights/UnderCabinetLED1.glb",
+      "sha256": "94f706ac5ab45eaef53b49abb2fdda920026775202fdd56da89e0d7f53303d2a",
+      "basis": "photo_estimate_demo",
+      "installation_verified": false
+    }
+  ]
+}

@@ -220,6 +220,86 @@ test("양개문(경첩 양쪽)은 반 폭 문짝 두 장, 양 끝 경첩에서 �
   assert.deepEqual(leaves, [{ hinge: [3, 1], tip: [2.2, 1], width: 0.8 }, { hinge: [3, 2.6], tip: [2.2, 2.6], width: 0.8 }]);
 });
 
+// 2026-12-07 운영: 경첩이 양쪽(hinge both)인데 열리는 쪽(swing)을 모르는 문(스캔 양개문 d2·d3)이
+// 평면도에는 두 짝, 3D에는 넓은 한 짝으로 보였다. 3D(room3d.js)가 swing이 있어야만 hinge를 읽었다.
+// 문짝 다는 법은 doorHang 하나로 정하고 평면도 규칙·걸어 보기 충돌·3D가 같이 쓴다.
+test("문짝 다는 법: 열리는 쪽을 모르는 양개문도 두 짝, 집 가운데 쪽으로", async () => {
+  const { doorHang } = await import("../../apps/web/js/walk.js");
+  // 문은 (3,1)→(3,2.6), 집 가운데는 왼쪽(x−)
+  const scan = doorHang({ hinge: "both" }, [3, 1], [3, 2.6], [1, 1.5]);
+  assert.deepEqual(scan.ends, ["start", "end"]);
+  assert.deepEqual(scan.n.map((v) => +v.toFixed(6)), [-1, 0]);
+  assert.deepEqual(doorHang({ hinge: "both" }, [3, 1], [3, 2.6], [5, 1.5]).n.map((v) => +v.toFixed(6)), [1, 0], "가운데가 반대쪽이면 반대로");
+  // 도면에서 읽은 문은 그린 대로 (가운데가 어디든)
+  const drawn = doorHang({ hinge: "both", swing: "right" }, [3, 1], [3, 2.6], [1, 1.5]);
+  assert.deepEqual([drawn.ends, drawn.n.map((v) => +v.toFixed(6))], [["start", "end"], [1, 0]]);
+  assert.deepEqual(doorHang({ hinge: "end", swing: "left" }, [3, 1], [3, 2.6], [5, 1.5]), { ends: ["end"], n: [-1, 0] });
+  assert.deepEqual(doorHang({}, [3, 1], [3, 2.6], [1, 1.5]).ends, ["start"], "아무것도 모르는 스캔 문은 문 시작 쪽 경첩 한 짝");
+});
+
+test("운영 집의 swing 없는 양개문은 걸어 보기에서 반 폭 두 짝이고, 3D도 같은 doorHang으로 단다", async () => {
+  const { doorLeaves } = await import("../../apps/web/js/walk.js");
+  const fs = await import("node:fs");
+  const load = (n) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${n}.json`, import.meta.url)));
+  for (const [name, ids] of [["house-scan", ["d2", "d3"]]]) {
+    const room = load(name), leaves = doorLeaves(room);
+    for (const id of ids) {
+      const o = room.openings.find((x) => x.opening_id === id), mine = leaves.filter((l) => l.id === id);
+      assert.equal(o.hinge, "both"); assert.ok(!o.swing);
+      assert.equal(mine.length, 2, `${name} ${id}`);
+      for (const l of mine) assert.ok(Math.abs(l.width - o.width_m / 2) < 1e-9);
+    }
+  }
+  const src = fs.readFileSync(new URL("../../apps/web/js/room3d.js", import.meta.url), "utf8");
+  assert.ok(/import \{[^}]*\bdoorHang\b[^}]*\} from "\.\/walk\.js"/.test(src), "room3d.js가 doorHang을 쓴다");
+  assert.ok(!/userData\.swing \? o\.userData : null/.test(src), "swing이 있어야만 경첩을 읽던 줄");
+});
+
+// 2026-12-08 지예: 도면에 열리는 호 없이 문짝만 그린 문(전실 d5, 드레스룸 d14)은 미닫이다.
+// 문짝이 벽 줄 안에서 옆으로 비켜나니 열린 문짝이 길을 막지 않고, 문 폭 전체로 지나간다.
+test("미닫이문은 열리는 자리 없이 문 폭 그대로 지나간다", async () => {
+  const { doorLeaves, slidePanels } = await import("../../apps/web/js/walk.js");
+  const slide = { ...TWO, openings: [{ ...TWO.openings[0], operation: "sliding" }] };
+  assert.equal(doorLeaves(slide).length, 0, "방으로 열리는 문짝이 없다");
+  const w = buildWorld(slide, [], []);
+  assert.ok(!w.walls.some((x) => x.leaf), "문짝 벽도 없다");
+  for (const side of [-1, 1]) for (const y of [1.3, 1.45, 1.6]) assert.equal(isBlocked([3 + side * 0.5, y], w), false, `문 앞뒤 ${side} ${y}`);
+  assert.equal(isBlocked([3, 1.45], w), false, "문 자리");
+  assert.equal(isBlocked([3, 0.5], w), true, "문 옆 벽은 그대로");
+  // 닫힌 문짝 두 장: 문 양 끝에서 가운데를 조금 넘어 겹치고, 벽 가운데 줄 양쪽으로 한 장씩
+  const [a, b] = slidePanels([3, 1], [3, 1.9]);
+  assert.ok(Math.abs(a[0][1] - 1) < 1e-9 && Math.abs(b[1][1] - 1.9) < 1e-9);
+  assert.ok(a[1][1] > 1.45 && b[0][1] < 1.45);
+  assert.ok((a[0][0] - 3) * (b[0][0] - 3) < 0 && Math.abs(a[0][0] - 3) < 0.05);
+});
+
+// 2026-12-08: 전실 미닫이(d5)는 옆 벽이 0.36 m뿐인데 문짝이 0.48 m 비켜나 벽 끝을 지나 옆 벽 밖으로 나왔다.
+test("미닫이 문짝은 옆에 벽이 있는 만큼만 비켜난다", async () => {
+  const { slideReach } = await import("../../apps/web/js/walk.js");
+  assert.equal(slideReach({ operation: "sliding", slide_room: [0.36, 0.32] }, "start", 0.48), 0.36);
+  assert.equal(slideReach({ operation: "sliding", slide_room: [0.36, 0.32] }, "end", 0.48), 0.32);
+  assert.equal(slideReach({ operation: "sliding", slide_room: [2, 2] }, "start", 0.48), 0.48, "벽이 넉넉하면 다 열린다");
+  assert.equal(slideReach({ operation: "sliding" }, "end", 0.48), 0.48, "옆 벽 길이를 모르는 예전 집은 그대로");
+  const src = (await import("node:fs")).readFileSync(new URL("../../apps/web/js/room3d.js", import.meta.url), "utf8");
+  assert.ok(/slideReach\(/.test(src), "3D(room3d.js)가 그 길이로 문짝을 민다");
+});
+
+test("우리 집 전실(d5)·드레스룸(d14) 입구는 미닫이라 걸어 보기에 열린 문짝이 없다", async () => {
+  const { doorLeaves } = await import("../../apps/web/js/walk.js");
+  const fs = await import("node:fs");
+  const load = (n) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${n}.json`, import.meta.url)));
+  for (const [name, ids] of [["house-plan", ["d5", "d14"]], ["house-merged", ["fd5", "fd14"]]]) {
+    const room = load(name), leaves = doorLeaves(room);
+    for (const id of ids) {
+      const o = room.openings.find((x) => x.opening_id === id);
+      assert.equal(o.operation, "sliding", `${name} ${id}`);
+      assert.equal(leaves.filter((l) => l.id === id).length, 0, `${name} ${id}`);
+    }
+  }
+  const src = fs.readFileSync(new URL("../../apps/web/js/room3d.js", import.meta.url), "utf8");
+  assert.ok(/operation === "sliding"|isSliding\(/.test(src), "3D(room3d.js)도 미닫이를 따로 단다");
+});
+
 // 조작감: 비스듬한 벽 미끄러짐, 러그, 부드러운 가속
 const wallOf = (id, a, b, t = 0.1) => ({ wall_id: id, start: a, end: b, thickness_m: t });
 
@@ -259,4 +339,74 @@ test("세운 벽은 벽처럼 막고, 거기에 단 문으로는 지나간다", 
   const w = buildWorld(room, [built, door], []);
   assert.ok(step([1, 1.5], [2, 0], w)[0] > 3, "문을 지나 건너편으로");
   for (const y of [1.25, 1.75]) assert.ok(step([1, y], [2, 0], w)[0] > 2.5, `문에 조금 비껴도 문틀을 타고 지나간다 (y=${y})`);
+});
+
+test("스캔 바닥이 깔린 곳은 벽이 한 바퀴 닫지 못해도 걸어 들어간다 (우리 집: 주방에서 트인 통로를 지나 벽을 다 못 찍은 거실로)", () => {
+  // 주방(x 4 ~ 8)은 벽이 한 바퀴 닫혔고, 거실(x 0 ~ 4)은 벽 둘만 찍혔다. 사이 벽 w4는 y 0 ~ 2가 통로. 스캔 바닥은 둘 다 덮는다
+  const wall = (id, s, e) => ({ wall_id: id, start: s, end: e, thickness_m: 0.1 });
+  const home = {
+    walls: [wall("w1", [4, 0], [8, 0]), wall("w2", [8, 0], [8, 4]), wall("w3", [8, 4], [4, 4]), wall("w4", [4, 4], [4, 0]),
+      wall("w5", [0, 4], [4, 4]), wall("w6", [0, 4], [0, 1])],
+    openings: [{ opening_id: "op1", type: "opening", wall_id: "w4", offset_m: 2, width_m: 2, height_m: 2.12, sill_m: 0 }],
+    objects: [],
+    floors: [[[0, 0], [8, 0], [8, 4], [0, 4]]],
+  };
+  const world = buildWorld(home);
+  assert.equal(isBlocked([6, 1], world), false); // 주방
+  assert.equal(isBlocked([4, 1], world), false); // 통로 한가운데
+  assert.equal(isBlocked([2, 1], world), false); // 거실: 벽 테두리 밖이지만 스캔 바닥 안
+  assert.equal(isBlocked([4, 3], world), true);  // 통로 옆 막힌 벽
+  assert.equal(isBlocked([2, -1], world), true); // 스캔 바닥 밖
+  assert.equal(isBlocked([2, 1], buildWorld({ ...home, floors: null })), true); // 스캔 바닥이 없으면 전처럼 벽 테두리 안만
+});
+
+// 2026-12-08: 도면 벽을 그린 두께(안벽 0.2, 바깥벽 0.3 m)로 세우니 문마다 길이 좁아졌다. 벽 끝을 둥글게(벽 두께 반만큼
+// 문 자리로 튀어나오게) 쳐서, 0.85 m 문에 몸 중심이 설 자리가 0.16 m뿐이었다. 벽은 상자다: 문틀 면에서 끝난다
+test("두꺼운 벽의 문도 문 폭 그대로 지나간다 (벽 끝이 문 자리로 튀어나오지 않는다)", () => {
+  const thick = { ...TWO, walls: TWO.walls.map((w) => (w.wall_id === "w5" ? { ...w, thickness_m: 0.3 } : w)),
+    openings: [{ ...TWO.openings[0], type: "opening", width_m: 0.8 }] }; // 문 y 1.0 ~ 1.8, 벽 x 2.85 ~ 3.15
+  const w = buildWorld(thick, [], []);
+  assert.equal(isBlocked([3, 1.4], w), false, "문 한가운데");
+  assert.equal(isBlocked([3, 1.0 + RADIUS + 0.02], w), false, "문틀에서 몸 반지름만큼");
+  assert.equal(isBlocked([3, 1.0 + RADIUS - 0.03], w), true, "문틀에 몸이 걸린다");
+  assert.equal(isBlocked([3.15 + RADIUS - 0.03, 0.5], w), true, "벽 면에 몸이 걸린다");
+  assert.equal(isBlocked([3.15 + RADIUS + 0.02, 0.5], w), false, "벽 면에서 몸 반지름만큼");
+  assert.equal(isBlocked([3.15 + 0.15, 1.0 + 0.15], w), true, "문틀 모서리 (모서리에서 0.21 m)");
+  let p = [1.5, 1.4];
+  p = walkTo(p, [4.5, 1.4], w);
+  assert.ok(p[0] > 4, `문을 지나 옆 방으로 ${p}`);
+});
+
+// 걸어 보기 마우스 고정 (지예 2026-12-09): 들어가면 마우스를 고정해 움직이는 대로 둘러보고, Esc면 풀려 끌기로 돌아간다.
+// 풀린 뒤에는 화면을 한 번 누르면 다시 고정, 누른 채 끌면 그동안은 예전처럼 끌어서 둘러본다.
+test("화면을 눌렀다 뗀 것(조금 흔들려도)은 누르기, 끌었으면 끌기", async () => {
+  const { isClick, CLICK_PX } = await import("../../apps/web/js/walk.js");
+  assert.ok(CLICK_PX >= 3 && CLICK_PX <= 8);
+  assert.equal(isClick({ x: 100, y: 100 }, { x: 100, y: 100 }), true);
+  assert.equal(isClick({ x: 100, y: 100 }, { x: 103, y: 102 }), true);
+  assert.equal(isClick({ x: 100, y: 100 }, { x: 140, y: 100 }), false);
+  assert.equal(isClick(null, { x: 1, y: 1 }), false);
+});
+
+test("마우스로 누른 것만 다시 고정한다: 손가락·펜으로 톡 누르면 고정하지 않는다 (터치 노트북)", async () => {
+  const { clickLocks } = await import("../../apps/web/js/walk.js");
+  const a = { x: 100, y: 100 }, b = { x: 101, y: 100 };
+  assert.equal(clickLocks(a, b, "mouse"), true);
+  assert.equal(clickLocks(a, b, "touch"), false);
+  assert.equal(clickLocks(a, b, "pen"), false);
+  assert.equal(clickLocks(a, { x: 160, y: 100 }, "mouse"), false);
+});
+
+test("안내 글: 고정 전에는 누르면 고정, 고정 중에는 Esc로 풀기, 손 화면은 끌기만", async () => {
+  const { walkHint } = await import("../../apps/web/js/walk.js");
+  const free = walkHint({ touch: false, locked: false });
+  assert.match(free, /누르/);
+  assert.match(free, /W A S D/);
+  assert.doesNotMatch(free, /Esc/);
+  const locked = walkHint({ touch: false, locked: true });
+  assert.match(locked, /Esc/);
+  assert.match(locked, /W A S D/);
+  const touch = walkHint({ touch: true, locked: false });
+  assert.match(touch, /끌어서/);
+  assert.doesNotMatch(touch, /Esc|W A S D/);
 });

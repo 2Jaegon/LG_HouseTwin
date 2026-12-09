@@ -191,3 +191,75 @@ def test_plan_fixtures_outside_the_scan_are_added_once_and_leave_with_the_plan(c
     assert _room(client, pid)["objects"] == after["objects"]
     client.delete(f"/api/projects/{pid}/floorplan")
     assert _room(client, pid)["objects"] == before["objects"]
+
+
+def test_merged_plan_uses_whole_house_floor_and_restores_scan_floor_on_delete(client):
+    """스캔 바닥이 일부만 덮더라도 도면을 합치면 부분 바닥을 비워 집 전체 바닥을 쓰고, 도면을 빼면 스캔 바닥으로 돌아간다"""
+    pid = _project(client)
+    before_floor = _room(client, pid)["floor"]
+    _reader(client, _whole_plan())
+    client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")})
+    after = _room(client, pid)
+    assert after["floor"] is None and after["floors"] is None
+    client.delete(f"/api/projects/{pid}/floorplan")
+    back = _room(client, pid)
+    assert back["floor"] == before_floor
+
+
+def test_cabinet_deepened_to_an_unseen_wall_keeps_its_scanned_front_when_the_plan_moves_that_wall(client, tmp_path):
+    """천장까지 닿는 장(스캔 깊이 0.6)은 스캔만으로는 스캔 벽 면까지 깊어져 있다. 도면에서 그 벽 안쪽 면이 0.2 m 더 안쪽이면
+    합친 집에서 장 등은 도면 벽 면에 닿고, 스캔이 잰 앞면은 제자리라 아일랜드까지 통로 1.16 m가 그대로다. 통째로 0.2 m 밀리지 않는다"""
+    sys.path.insert(0, str(Path(__file__).parents[1] / "unit"))
+    from test_scan_truth import _roomplan_like
+    from worker.orient import _gap_behind, front_of
+    from worker.plan_room import PlanRead, PlanWall
+
+    _roomplan_like(tmp_path, [("Storage0", 1.543, 2.312, 0.6, 2.0, 0.941, 0.0),               # 앞면 z = 1.241, 등 틈 0.641
+                              ("Storage1", 2.4, 0.908, 1.0, 2.0, 1.241 + 1.16 + 0.5, 180.0)])  # 아일랜드
+    with open(tmp_path / "rp.usdz", "rb") as f:
+        pid = client.post("/api/projects", data={"name": "장 줄"}, files={"file": ("rp.usdz", f, "model/vnd.usdz+zip")}).json()["project_id"]
+
+    def gaps(room):
+        from core.models import Room
+        objs = sorted(Room.model_validate(room).objects, key=lambda o: o.bbox_m.h)
+        island, row = objs[0], objs[-1]
+        f = front_of(row.yaw_rad)
+        front = tuple(row.position[i] + f[k] * row.bbox_m.d / 2 for k, i in enumerate((0, 2)))
+        edge = tuple(island.position[i] - f[k] * island.bbox_m.d / 2 for k, i in enumerate((0, 2)))
+        return row, _gap_behind(row, Room.model_validate(room).walls), (edge[0] - front[0]) * f[0] + (edge[1] - front[1]) * f[1]
+
+    row, back, aisle = gaps(_room(client, pid))
+    assert abs(back) < 0.002 and aisle == pytest.approx(1.16, abs=0.002) and row.bbox_m.d == pytest.approx(1.241, abs=0.002)
+
+    # 도면: 안쪽 면 x 0 ~ 4, z 0.2 ~ 4 (장 뒤 벽 면이 스캔과 다른 자리), 오른쪽에 방 하나 더. 벽 두께 0.2
+    mm = lambda v: round(v * 1000)
+    lines = [((-0.1, 0.1), (7.1, 0.1), True), ((7.1, 0.1), (7.1, 4.1), True), ((7.1, 4.1), (-0.1, 4.1), True),
+             ((-0.1, 4.1), (-0.1, 0.1), True), ((4.1, 0.1), (4.1, 4.1), False)]
+    plan = PlanRead(readable=True, scale_from="dimensions",
+                    walls=[PlanWall(x1=mm(a[0]), y1=mm(a[1]), x2=mm(b[0]), y2=mm(b[1]), exterior=e) for a, b, e in lines], openings=[])
+    _reader(client, plan)
+    r = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")})
+    assert r.status_code == 201 and r.json()["floorplan"]["applied"]["by"] == "plan", r.text
+
+    row, back, aisle = gaps(_room(client, pid))
+    assert abs(back) < 0.005, back                     # 등은 도면 벽 면
+    assert aisle == pytest.approx(1.16, abs=0.005)     # 잰 앞면은 제자리
+    assert row.bbox_m.d > 0.9 and row.scan_depth_m == pytest.approx(0.6, abs=0.002)  # 옮기지 않고 깊이로 메웠다
+
+
+def _store_scan_heights(pid, heights):
+    """천장 맞추기 전에 만든 집: room.json에 벽마다 잰 높이가 그대로 남아 있다"""
+    svc = main.app.dependency_overrides[main.get_service]()
+    room = svc._load_room(pid)
+    for w, h in zip(room.walls, heights):
+        w.scanned.height_m = h
+    svc._save_room(pid, room)
+
+
+@pytest.mark.parametrize("scanned, ceiling", [((2.30, 2.45, 2.31, 2.30), 2.45), ((2.30, 3.50, 2.31, 2.30), 2.4)])
+def test_merged_walls_stand_at_the_tallest_scanned_wall_unless_it_is_an_outlier(client, scanned, ceiling):
+    pid = _project(client)
+    _store_scan_heights(pid, scanned)
+    _reader(client, _whole_plan())
+    client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")})
+    assert {w["scanned"]["height_m"] for w in _room(client, pid)["walls"]} == {ceiling}

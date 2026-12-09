@@ -3,10 +3,15 @@
 // 자리·사용 폭·문제·판정·필수 구성은 서버가 계산한다. 여기서는 그리고, 고친 값을 모아 보낸다.
 import { bayCardHtml } from "./baycard.js";
 import { esc } from "./core.js";
-import { kitchenZone, openEdit, rectPoly, wireEditor } from "./kitchenarea.js";
-import { addSku, dropSku, findPlan, flowHtml, newFlow, planRequest, productStatus, samePlanRequest, setScope, setWall, toggleClear, toggleWall } from "./planflow.js";
+import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
+import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
+import { capturePanelState, restorePanelState } from "./panelstate.js";
+import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
+import { wireReferenceGallery } from "./referencegallery.js";
+import { paletteCardsHtml, wirePalettePicker } from "./palettepicker.js";
+import { siteAnswer } from "./kitchensite.js";
 import { requestPlans } from "./planclient.js";
-import { josa, nextState, placeable, placementErrors, snapS, swapKinds } from "./wallbuild.js";
+import { josa, nextState, placeable, placementErrors, setRows, snapS, swapKinds } from "./wallbuild.js";
 
 const TIERS = ["base", "wall"];
 const TIER_KO = { base: "하부·키큰장", wall: "상부장" };
@@ -14,12 +19,18 @@ const LEVEL_MARK = { no: "✕", check: "!", info: "i" };
 const VERDICT_KO = { fit: "적합", conditional: "조건부", no_fit: "불가", unknown: "확인 필요" };
 const STATUS_KO = { ok: "맞음", check: "확인 필요", site: "현장 확인", blocked: "불가", none: "공식 자료 없음" };
 const STYLE_KO = { door: "여닫이", drawer: "서랍", open: "오픈", pullout: "인출", flap: "플랩", homecafe: "홈카페 칸" };
-const ROOM_KO = { kitchen: "주방", living: "거실" };
+const ROOM_KO = { kitchen: "주방", living: "거실", bedroom: "침실", entrance: "현관", utility: "세탁실" };
 const n0 = (v) => Math.round(v).toLocaleString("ko-KR");
 let uidSeq = 0;
 const uid = () => `m${++uidSeq}`;
 
 /** 정면도 왼쪽 끝 기준 s(mm) ↔ 세계 좌표. 서버 runs.wall_axes와 같은 규칙 */
+// 고른 장 지우기: asmMod가 st.sel로 지울 장을 찾으므로 보낸 다음에 선택을 푼다
+export function deleteSelectedCab(st, asmMod, mode) {
+  asmMod("delete", { mode });
+  st.sel = null;
+}
+
 export function wallAxes(w, center) {
   const dx = w.end[0] - w.start[0], dz = w.end[1] - w.start[1], L = Math.hypot(dx, dz) || 1e-9;
   const u = [dx / L, dz / L];
@@ -68,6 +79,21 @@ export function moduleFrom(preset, over = {}) {
 
 // ---------- 정면도 ----------
 const WALL_GAP = 5; // 장 등과 벽 면 사이 (서버 runs.WALL_GAP_MM)
+/** 공통 천장 마감 부재를 정면도로 투영한다. 통풍을 위한 부재 사이 빈 공간을 보존한다. */
+export function ceilingFinishSvg(m, color, bodyTop, ceiling) {
+  if (m.ceiling_finish) {
+    return (m.ceiling_finish.parts || []).map(p => {
+      const b=p.box;
+      if (!Array.isArray(b) || b.length !== 6 || !b.every(Number.isFinite) || b[3] <= b[0] || b[4] <= b[1]) return "";
+      const x=m.s0+(m.s1-m.s0)/2+b[0], y=-(m.y0+b[4]), w=b[3]-b[0], h=b[4]-b[1];
+      const attrs=`x="${x}" y="${y}" width="${w}" height="${h}"`;
+      return m.ceiling_finish.ceiling?.confirmed === false ? `<rect class="el-fill-wait" ${attrs}/>`
+        : `<rect class="el-fill" ${attrs} style="fill:${esc(color)}"/><rect class="el-fill-hatch" ${attrs}/>`;
+    }).join("");
+  }
+  return m.top_fill_mm > 0 ? `<rect class="el-fill" x="${m.s0}" y="${-bodyTop-m.top_fill_mm}" width="${m.s1-m.s0}" height="${m.top_fill_mm}" style="fill:${esc(color)}"/><rect class="el-fill-hatch" x="${m.s0}" y="${-bodyTop-m.top_fill_mm}" width="${m.s1-m.s0}" height="${m.top_fill_mm}"/>`
+    : m.fill_state === "need_ceiling" && ceiling > bodyTop ? `<rect class="el-fill-wait" x="${m.s0}" y="${-ceiling}" width="${m.s1-m.s0}" height="${ceiling-bodyTop}"/>` : "";
+}
 function elevationSvg(rep, st, cabs, palette, H, ceil) {
   const L = rep.wall.length_mm, pad = 120;
   const fs = Math.round(Math.max(80, L / 58)); // 글자 크기 (정면도 mm 단위). 긴 벽도 읽히게
@@ -93,11 +119,11 @@ function elevationSvg(rep, st, cabs, palette, H, ceil) {
     const open = c.parts?.style === "open";
     const name = m.label.replace(/ (\d+)$/, "");
     const txt = w > (name.length * 0.95 + 0.6) * fs ? `<text x="${m.s0 + w / 2}" y="${y + Math.min(h / 2, 260)}">${esc(name)}</text>` : "";
-    const cav = m.kind === "fridge" || m.kind === "dishwasher" ? `<rect class="el-cav" x="${m.s0 + 24}" y="${y + (m.kind === "fridge" ? (c.parts.upper_h || 0) : (c.parts.counter || 0))}" width="${w - 48}" height="${h - (m.kind === "fridge" ? (c.parts.upper_h || 0) : (c.parts.counter || 0))}"/>` : "";
+    const top = m.kind === "dishwasher" ? (c.parts.counter || 0) : (c.parts.upper_h || 0);
+    const cav = ["fridge", "dishwasher", "appliance_tall"].includes(m.kind) ? `<rect class="el-cav" x="${m.s0 + 24}" y="${y + top}" width="${w - 48}" height="${h - top}"/>` : "";
     const tvCav = m.kind === "tvwall" ? `<rect class="el-cav" x="${m.s0 + c.parts.side_w}" y="${y + c.parts.upper_h}" width="${w - 2 * c.parts.side_w}" height="${h - c.parts.upper_h - c.parts.media_h}"/>` : "";
     // 천장 마감판: 몸체와 따로, 결이 다른 판으로. 천장을 확인하기 전에는 점선으로 자리만
-    const fill = m.top_fill_mm > 0 ? `<rect class="el-fill" x="${m.s0}" y="${y - m.top_fill_mm}" width="${w}" height="${m.top_fill_mm}" style="fill:${hexOf(c.finish?.front)}"/><rect class="el-fill-hatch" x="${m.s0}" y="${y - m.top_fill_mm}" width="${w}" height="${m.top_fill_mm}"/>`
-      : m.fill_state === "need_ceiling" && ceil > -y ? `<rect class="el-fill-wait" x="${m.s0}" y="${-ceil}" width="${w}" height="${ceil + y}"/>` : "";
+    const fill = ceilingFinishSvg(m,hexOf(c.finish?.front),-y,ceil);
     const cls = `${m.id === selMod ? " on" : ""}${m.id === pend ? " pend" : ""}${bad.has(m.id) ? " bad" : ""}`;
     return `<g class="el-mod${cls}" data-mid="${esc(m.id)}" tabindex="0" role="button" aria-label="${esc(m.label)}">
       ${fill}<rect class="el-body" x="${m.s0}" y="${y}" width="${w}" height="${h}" rx="6" style="fill:${isGlass ? "#dfeaf0" : open ? "#f7f4ee" : hexOf(c.finish?.front)}"/>${cav}${tvCav}${txt}</g>`;
@@ -129,15 +155,28 @@ function elevationSvg(rep, st, cabs, palette, H, ceil) {
  */
 export function openRunEditor(mount, ctx, start = {}) {
   const P = ctx.presets, byId = Object.fromEntries(P.presets.map((p) => [p.id, p]));
+  const externalAppliances = typeof ctx.selectedSkus === "function" && typeof ctx.changeAppliances === "function";
+  let selectedSkus = externalAppliances ? [...ctx.selectedSkus()] : null;
+  const newSelectedFlow = () => {
+    const flow=newFlow({ ...ctx.planned?.(), ...(externalAppliances ? {skus:[...selectedSkus],externalAppliances:true} : {}) });
+    const zone=ctx.initialZone?.();
+    if(zone?.purpose==='kitchen'&&zone.zone_id&&zone.polygon_m?.length>=3){setScope(flow,'kitchen');setZone(flow,zone);}
+    return flow;
+  };
+  let previewEpoch = 0, selectionChange = null, lastPreviewScene = null;
+  const showPreview = scene => { lastPreviewScene = scene; ctx.preview(scene); };
+  const currentPreview = epoch => !closed && !selectionChange && epoch === previewEpoch;
   const st = {
     run_id: null, wall_id: null, room: start.room || start.run?.room || null, rows: { base: [], wall: [] },
     pending: null, sel: null, moves: {}, kitchen: {}, rep: null, cabs: {}, busy: false, seq: 0, picking: false,
-    adding: false, palRoom: start.room === "living" ? "living" : "kitchen", note: start.note || "", dirty: false, savedAny: false,
+    adding: false, palRoom: ROOM_KO[start.room] ? start.room : "kitchen", set: null, inward: null, note: start.note || "", dirty: false, savedAny: false,
     leaving: false, ceilOk: false, folded: false, targetId: null, checking: false, previewError: null,
     // 범위 → 벽 → 가전 → 배치안 (planflow.js). 패널을 그냥 열면 여기서 시작한다. 특정 벽·장으로 열면(제품 상세 '맞춤장 만들기' 등) 바로 편집기
-    flow: start.wall_id || start.run || start.rows ? null : newFlow(ctx.planned?.()), flowKeep: null,
+    flow: start.wall_id || start.run || start.rows ? null : newSelectedFlow(), flowKeep: null,
+    writing:false, selectionNeedsRecheck:false, loadingWall:false,
   };
   let first = start.rows ? TIERS.flatMap((t) => (start.rows[t] || []).map((m) => ({ t, m }))) : [];
+  const panelMemory={};
   const all = () => TIERS.flatMap((t) => st.rows[t].map((m, i) => ({ m, t, i })));
   const find = (u) => all().find((q) => q.m.uid === u);
   const modOf = (mid) => all().find((q) => q.m.id === mid || q.m._pid === mid);
@@ -150,21 +189,28 @@ export function openRunEditor(mount, ctx, start = {}) {
   const labelOf = (m) => byId[m.preset || st.cabs[m._pid]?.preset]?.label || ctx.kinds[st.cabs[m._pid]?.kind]?.label || "장";
   const spec = () => ({
     ...(st.run_id ? { run_id: st.run_id } : {}), wall_id: st.wall_id, absolute: true, ...(st.room ? { room: st.room } : {}),
+    ...(st.inward && !st.run_id ? { inward_xz: st.inward } : {}), // 방 세트: 장 정면은 영역 쪽 (저장하면 세트에 남는다)
     ...(Object.keys(st.kitchen).length ? { kitchen: st.kitchen } : {}),
     moves: Object.entries(st.moves).map(([id, s]) => ({ id, s_mm: s })),
     rows: Object.fromEntries(TIERS.map((t) => [t, st.rows[t].map(({ uid: _u, _pid, ...m }) => m)])),
   });
 
   // 미리보기: 고칠 때마다 (0.15초 모아서)
-  let timer = null;
-  const refresh = () => { clearTimeout(timer); ++st.seq; st.checking = !!st.wall_id; st.previewError = null; timer = setTimeout(run, 150); };
+  let timer = null, lookPending = null;
+  const refresh = () => { clearTimeout(timer); ++st.seq; st.checking = !!st.wall_id; st.previewError = null; if (!selectionChange) timer = setTimeout(run, 150); };
   const run = async () => {
+    if (selectionChange || closed) return;
     if (!st.wall_id) { st.rep = null; st.checking = false; ctx.restore(); render(); return; }
-    const seq = st.seq;
+    const seq = st.seq, epoch = previewEpoch;
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/runs/preview`, { method: "POST", body: JSON.stringify(spec()) });
-      if (seq !== st.seq) return;
+      if (seq !== st.seq || !currentPreview(epoch)) return;
       st.rep = r;
+      if (lookPending === st.wall_id) {
+        lookPending = null;
+        if (r.wall.start && r.wall.end && ctx.look) ctx.look([(r.wall.start[0] + r.wall.end[0]) / 2, (r.wall.start[1] + r.wall.end[1]) / 2]);
+        else ctx.lookWall?.(st.wall_id);
+      }
       if (!st.targetId && r.fridges?.length === 1) st.targetId = r.fridges[0].id;
       if (st.targetId && !st.sel && r.fridges?.some((f) => f.id === st.targetId)) st.sel = { type: "fridge", id: st.targetId };
       for (const t of TIERS) st.rows[t].forEach((m, i) => {
@@ -175,11 +221,15 @@ export function openRunEditor(mount, ctx, start = {}) {
       });
       st.cabs = Object.fromEntries(r.scene_state.placements.filter((x) => x.cab).map((x) => [x.placement_id, x.cab]));
       st.ceilOk = !!r.kitchen?.ceiling?.ok;
-      ctx.preview(r.scene_state);
+      showPreview(r.scene_state);
       st.doors = ctx.doors(r.scene_state) || [];
       st.checking = false;
+      if (externalAppliances && st.selectionNeedsRecheck) {
+        const actual = r.modules.map(m=>m.app?.sku).filter(Boolean).sort();
+        st.selectionNeedsRecheck = JSON.stringify(actual) !== JSON.stringify([...selectedSkus].sort());
+      }
     } catch (e) {
-      if (seq !== st.seq) return;
+      if (seq !== st.seq || !currentPreview(epoch)) return;
       st.checking = false; st.previewError = e.message || "미리보기를 다시 확인해 주세요";
       ctx.toast(e.message || "미리보기를 못 했어요", true);
       if (st.pending) { dropPending(); return; } // 놓을 수 없는 모듈(냉장고 위 공간 부족 등)은 넣지 않는다
@@ -222,6 +272,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     st.moves = o.moves || {}; st.kitchen = o.kitchen || {};
     st.pending = null; st.sel = null; st.adding = false; st.leaving = false;
     st.dirty = core(o) !== hist.saved;
+    if (st.set && !all().length) st.set.id = null; // 되돌려 빈 벽이 되면 '빈 벽' 칩이 눌린다
     refresh(); render(); histSync();
   };
   const travel = (from, to, msg) => {
@@ -244,6 +295,17 @@ export function openRunEditor(mount, ctx, start = {}) {
     const p = byId[pid];
     if (!p) return;
     if (st.pending) dropPending(false);
+    if (externalAppliances && ctx.kinds[p.kind]?.host?.length) {
+      const remaining=[...selectedSkus];
+      for (const {m} of all()) {
+        const sku=m.app?.sku || ctx.placed().find(x=>x.placement_id===m.app?.id)?.sku || st.rep?.modules.find(x=>x.id===m._pid)?.app?.sku;
+        const i=remaining.indexOf(sku);if(i>=0)remaining.splice(i,1);
+      }
+      const explicit=extra.app?.sku || ctx.placed().find(x=>x.placement_id===extra.app?.id)?.sku;
+      if (extra.app && (!explicit || !remaining.includes(explicit))) {ctx.toast("선택한 모델과 수량 안에서만 장에 넣을 수 있어요. 가전 선택 화면에서 변경해 주세요",true);return;}
+      const matches=remaining.filter(s=>ctx.kinds[p.kind].host.includes(ctx.category(s)));
+      if (!extra.app && new Set(matches).size===1) extra={...extra,app:{sku:matches[0]}};
+    }
     const m = { uid: uid(), preset: p.id, s_mm: null, fill: true, ...extra };
     st.rows[tierOf(p)].push(m);
     st.pending = m.uid; st.sel = { type: "mod", uid: m.uid }; st.adding = false;
@@ -259,14 +321,14 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const patch = (u, fn) => change(() => { const q = find(u); if (q) fn(q.m, q); });
   const cfgOf = (m) => st.cabs[m._pid] || null;
-  const saveErrors = () => st.checking ? ["치수와 설치 조건을 확인하고 있어요"] : st.previewError ? [st.previewError] : placementErrors(st.rep, st.cabs);
+  const saveErrors = () => selectionChange ? ["가전을 선택하는 중이에요"] : st.selectionNeedsRecheck ? ["가전 선택이 바뀌었어요. 선택한 모델과 수량을 모두 배치하고 다시 검증해 주세요"] : st.checking ? ["치수와 설치 조건을 확인하고 있어요"] : st.previewError ? [st.previewError] : placementErrors(st.rep, st.cabs);
 
   // ---------- 저장 ----------
   const save = async (msg) => {
     if (st.busy || !st.wall_id) return null;
     const errors = saveErrors();
     if (errors.length) { ctx.toast(errors[0], true); return null; }
-    st.busy = true; render();
+    st.busy = true; st.writing = true; render();
     const placing = st.pending && find(st.pending);
     const before = snap();
     try {
@@ -287,7 +349,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (msg) ctx.toast(msg);
       return r;
     } catch (e) { ctx.toast(e.message, true); return null; }
-    finally { st.busy = false; refresh(); render(); }
+    finally { st.busy = false; st.writing = false; refresh(); render(); }
   };
 
   // ---------- 그리기 ----------
@@ -473,6 +535,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       <button class="ghost small" data-selfr="${esc(mod.app.id)}">안의 냉장고만 옮기기</button></div>`;
   };
   const appPicker = (m, c, k) => {
+    if (externalAppliances) return `<div class="re-app"><span>선택한 가전</span><b>${esc(st.rep?.modules.find(q=>q.id===m._pid)?.app?.sku ? ctx.nameOf(st.rep.modules.find(q=>q.id===m._pid).app.sku) : "아직 배정되지 않은 가전장")}</b><small>모델·수량은 외부 가전 선택 화면에서 변경해요</small><button class="ghost small" data-pf-change-appliances>선택 변경</button></div>`;
     const placed = ctx.placed().filter((x) => !x.cab && !String(x.sku).startsWith("decor:") && k.host.includes(ctx.category(x.sku)));
     const cand = ctx.candidates(c.kind);
     const curId = m.app?.id, curSku = m.app?.sku;
@@ -486,8 +549,8 @@ export function openRunEditor(mount, ctx, start = {}) {
         <optgroup label="공식 기준 없음 · 판정 불가">${cand.filter((q) => !q.rule).map((q) => `<option value="sku:${esc(q.sku)}" ${curSku === q.sku ? "selected" : ""}>${esc(q.name)} · ${esc(q.sku)}</option>`).join("")}</optgroup>
         ${label ? `<option value="none">가전 빼기</option>` : ""}</select></div>`;
   };
-  // 벽은 3D에서 누른다 (커서를 올린 벽이 옅게 물든다). 벽을 눌러도 장은 생기지 않는다
-  const wallStep = () => `<div class="re-step"><h3>어느 벽을 직접 고칠까요?</h3><p>3D에서 벽을 누르면 그 벽을 편집해요. 장은 생기지 않고, 이미 놓은 장과 냉장고는 그대로 불러와요.</p>
+  // 벽은 3D에서 누른다 (커서를 올린 벽이 옅게 물든다). 영역이 있는 빈 벽은 방 세트를 미리 놓는다 (저장 전까지 저장 안 됨)
+  const wallStep = () => `<div class="re-step"><h3>어느 벽을 직접 고칠까요?</h3><p>3D에서 벽을 누르면 그 벽을 편집해요. 침실·현관·세탁실·거실 영역의 빈 벽에는 그 방 세트를 먼저 놓아 보고, 저장하기 전까지는 바뀌지 않아요.</p>
     <p class="pfl-manual"><button class="link" id="reToPlans">가전을 골라 배치안부터 볼래요</button></p></div>`;
   // ---------- 범위 → 벽 → 가전 → 배치안 (planflow.js) ----------
   const flowH = {
@@ -501,9 +564,11 @@ export function openRunEditor(mount, ctx, start = {}) {
     }).filter(Boolean),
   };
   const flowOff = () => { if (st.flow) st.flow.status = null; if (st.flow?.previewId) { st.flow.previewId = null; ctx.restore(); } };
+  const markArea = () => ctx.markKitchenArea?.(st.flow?.scope === "kitchen"
+    ? st.flow.ka ? editPolygon(st.flow.ka) : st.flow.zone?.polygon_m || null : null);
   const flowRun = async () => {
     const fs = st.flow;
-    if (!fs?.skus.length || !fs.scope || !fs.wall_id || fs.busy) return;
+    if (!fs || !planReady(fs) || fs.busy) return;
     flowOff();
     const seq = fs.requestSeq = (fs.requestSeq || 0) + 1;
     fs.busy = true; fs.error = null; render();
@@ -512,6 +577,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       const r = await requestPlans(ctx.api, ctx.pid, req, { product: sku => ({ ...flowH.product(sku), category: ctx.category(sku) }) });
       if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)) return;
       fs.plans = r;
+      fs.area = { auto: r.walls_auto || r.walls_allowed || [], allowed: r.walls_allowed || [], items: r.items || [] };
       console.info("[배치안]", req, `전체 ${r.candidates.length}개 · 일부 ${r.partial.length}개 · 시도 ${r.tried}개`, r.excluded); // 개발 로그: 막힌 까닭
     } catch (e) {
       if (st.flow === fs && fs.requestSeq === seq) fs.error = [401, 403].includes(e.status)
@@ -523,50 +589,112 @@ export function openRunEditor(mount, ctx, start = {}) {
     const fs = st.flow, c = findPlan(fs, id);
     if (!c || fs.busy || c.can_preview === false) return;
     if (fs.previewId === id) return;
-    const seq = fs.requestSeq, req = planRequest(fs);
+    const seq = ++fs.requestSeq, req = planRequest(fs);
+    flowOff();
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/preview`, { method: "POST", body: JSON.stringify({ spec: c.spec, apps: c.apps }) });
       if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)) return;
-      if (!r.ok) { ctx.toast((r.issues || [])[0]?.label || "이 배치안은 지금 미리 볼 수 없어요", true); return; }
-      fs.previewId = id; ctx.preview(r.scene_state);
+      if (!r.ok) { flowOff(); invalidateFlow(fs); fs.error = (r.issues || [])[0]?.label || "조건이 바뀌었어요. 배치안을 다시 만들어 주세요"; render(); return; }
+      fs.previewId = id; showPreview(r.scene_state);
       flowStatus(fs, id, c, r.scene_state.placements);
-    } catch (e) { ctx.toast(e.message, true); }
+    } catch (e) { if(st.flow === fs && fs.requestSeq === seq){flowOff();invalidateFlow(fs);fs.error=e.message || "미리보기를 다시 확인해 주세요";render();} }
   };
   // 고른 가전마다: 장면에 자리가 있는지(위치 계산) → 3D 모델을 실제로 그렸는지 (못 불러오면 치수 상자)
-  const flowStatus = (fs, id, c, placements) => {
+  const flowStatus = (fs, id, c, placements, previous = []) => {
+    const epoch = previewEpoch, seq = fs.requestSeq;
     const missing = Object.fromEntries([...(fs.plans?.not_placed || []), ...(c.unplaced || [])].map((u) => [u.sku, u.why]));
-    const models = {};
-    const show = () => { if (st.flow === fs && fs.previewId === id) { fs.status = productStatus(fs.skus, placements, missing, models); render(); } };
+    const models = Object.fromEntries(previous.filter(x=>["shown","box"].includes(x.state)).map(x=>[x.sku,x.state === "shown" ? "ok" : "fail"]));
+    const show = () => { if (currentPreview(epoch) && st.flow === fs && fs.requestSeq === seq && fs.previewId === id) { fs.status = productStatus(fs.skus, placements, missing, models); render(); } };
     show();
     fs.skus.filter((sku) => placements.some((p) => p.sku === sku && !p.cab))
       .forEach((sku) => ctx.modelShown?.(sku).then((m) => { models[sku] = m; show(); }));
   };
   // ---------- 주방 영역 (kitchenarea.js): 그리기·고치기 → 서버 저장(서버도 방 밖·너무 좁음 검사) → 배치안 다시 계산 ----------
   const zoneLoad = async (fs) => {
-    if (fs.zone !== undefined || fs.zoneLoading) return;
+    if (fs.zones !== undefined || fs.zoneLoading) return;
     fs.zoneLoading = true; fs.zoneError = null;
     // 못 읽었을 때 '영역 없음'으로 보면 새로 그린 영역을 또 만든다 (영역 두 개). 까닭을 보이고 다시 읽게 한다
-    try { fs.zone = kitchenZone(await ctx.api(`/api/projects/${ctx.pid}/zones`)); } catch (e) { fs.zoneError = e.message || "연결을 확인해 주세요"; }
+    try { fs.zones = (await ctx.api(`/api/projects/${ctx.pid}/zones`)).filter(z=>z.purpose === "kitchen" && z.polygon_m?.length >= 3); fs.zone ??= null; } catch (e) { fs.zoneError = e.message || "연결을 확인해 주세요"; }
     finally { fs.zoneLoading = false; }
     if (st.flow === fs) render();
+  };
+  const siteLoad = async fs => {
+    if (fs.site !== undefined || fs.siteLoading) return;
+    fs.siteLoading = true; fs.siteError = null;
+    try {
+      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/context`);
+      if (st.flow !== fs) return;
+      setSite(fs,r); fs.wallOptions = r.wall_options || fs.wallOptions;
+    } catch(e) { fs.siteError = e.message || "연결을 확인해 주세요"; }
+    finally { fs.siteLoading = false; if (st.flow === fs) render(); }
+  };
+  const referenceLoad = async fs => {
+    if (fs.references !== undefined || fs.referencesLoading) return;
+    fs.referencesLoading = true; fs.referenceError = null;
+    try {
+      const r = await ctx.api('/api/references');
+      if (st.flow === fs) fs.references = Array.isArray(r.references) ? r.references : [];
+    } catch(e) { if (st.flow === fs) fs.referenceError = e.message || '사진 목록을 읽지 못했어요'; }
+    finally { fs.referencesLoading = false; if (st.flow === fs) render(); }
+  };
+  const siteSave = async fs => {
+    if (!fs.siteDirty || fs.siteSaving) return;
+    flowOff(); invalidateFlow(fs); fs.siteSaving = true; fs.siteError = null; render();
+    const submitted = JSON.stringify(fs.site);
+    try {
+      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/context`, {method:"PATCH",body:submitted});
+      if (st.flow !== fs || JSON.stringify(fs.site) !== submitted) return;
+      setSite(fs,r); fs.siteDirty = false; fs.contextKey = null;
+      document.dispatchEvent(new Event("lgb:changed"));
+      ctx.toast("설비 정보를 저장했어요. 최신 조건으로 배치안을 다시 만들어 주세요");
+    } catch(e) { fs.siteError = e.message || "설비 정보를 저장하지 못했어요"; }
+    finally { fs.siteSaving = false; if (st.flow === fs) render(); }
+  };
+  const contextLoad = async fs => {
+    if (fs.scope !== "kitchen" || !fs.zone?.zone_id || fs.contextLoading || fs.siteDirty || fs.siteLoading) return;
+    const snapshot = planRequest(fs), key = JSON.stringify([snapshot.zone_id,fs.zone.polygon_m,fs.site]);
+    if (fs.contextKey === key) return;
+    fs.contextLoading = true; fs.contextKey = key;
+    try {
+      const r = await requestPlans(ctx.api, ctx.pid, {...snapshot,skus:[]});
+      if (st.flow !== fs || !samePlanRequest(fs,snapshot)) { fs.contextKey = null; return; }
+      fs.area = {auto:r.walls_auto || r.walls_allowed || [],allowed:r.walls_allowed || [],items:r.items || []};
+      fs.wallOptions = r.wall_options || fs.wallOptions;
+    } catch(e) { fs.contextError = e.message || "기존 가구 정보를 읽지 못했어요"; }
+    finally { fs.contextLoading = false; if (st.flow === fs) render(); }
+  };
+  const wallRangeLoad = async fs => {
+    if (fs.scope !== "wall" || !fs.wall_id || fs.wall_range_mm || fs.wallRangeLoading) return;
+    const wid = fs.wall_id; fs.wallRangeLoading = true; fs.wallRangeError = null;
+    try {
+      let option = fs.wallOptions.find(w=>w.wall_id === wid);
+      if (!option) {
+        const r = await ctx.api(`/api/projects/${ctx.pid}/runs/preview`, {method:"POST",body:JSON.stringify({wall_id:wid,absolute:true,rows:{base:[],wall:[]}})});
+        option = {wall_id:wid,length_mm:r.wall.length_mm,ranges_mm:r.usage?.base?.free || []};
+      }
+      if(st.flow !== fs || fs.wall_id !== wid || fs.scope !== "wall")return;
+      fs.wallOptions = [...fs.wallOptions.filter(w=>w.wall_id !== wid),option];
+      if(!Number.isFinite(option.length_mm) || option.length_mm <= 0)throw Error("벽 길이를 확인하지 못했어요");
+      setWallRange(fs,[0,option.length_mm]);
+    } catch(e) {fs.wallRangeError=e.message || "벽 구간을 읽지 못했어요";}
+    finally {fs.wallRangeLoading=false;if(st.flow===fs)render();}
   };
   const zoneSave = async (fs) => {
     const ka = fs.ka;
     if (!ka || ka.saving) return;
     ka.saving = true; ka.error = null; render();
-    const polygon_m = rectPoly(ka.rect);
+    const polygon_m = editPolygon(ka);
     try {
       const z = ka.zone_id
         ? await ctx.api(`/api/projects/${ctx.pid}/zones/${ka.zone_id}`, { method: "PATCH", body: JSON.stringify({ polygon_m }) })
         : await ctx.api(`/api/projects/${ctx.pid}/zones`, { method: "POST", body: JSON.stringify({ purpose: "kitchen", polygon_m, name: "주방" }) });
       if (st.flow !== fs) return;
-      fs.zone = z;
+      fs.zones = [...(fs.zones || []).filter(x=>x.zone_id !== z.zone_id),z];
       if (fs.ka !== ka || fs.scope !== "kitchen") { render(); return; } // 저장하는 동안 벽·범위를 바꿨으면 다시 계산하지 않는다
-      fs.ka = null;
-      flowOff(); fs.plans = null; fs.status = null; fs.requestSeq = (fs.requestSeq || 0) + 1; // 예전 영역으로 만든 배치안·미리보기는 버린다
+      flowOff(); setZone(fs,z); fs.contextKey = null;
       document.dispatchEvent(new Event("lgb:changed"));
       ctx.toast("주방 영역을 저장했어요. 이 영역으로 배치안을 다시 만들어요");
-      if (fs.skus.length) await flowRun(); else render();
+      render();
     } catch (e) {
       if (fs.ka === ka) { ka.saving = false; ka.error = e.message || "영역을 저장하지 못했어요"; render(); }
     }
@@ -574,28 +702,72 @@ export function openRunEditor(mount, ctx, start = {}) {
   const flowApply = async (id) => {
     const fs = st.flow, c = findPlan(fs, id);
     if (!c || c.can_apply === false || fs.busy || fs.previewId !== id) return;
-    st.busy = true;
+    const seq = fs.requestSeq, req = planRequest(fs);
+    st.busy = true; st.writing = true; render();
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/apply`, { method: "POST", body: JSON.stringify({ spec: c.spec, apps: c.apps }) });
-      ctx.saved(r); st.savedAny = true;
+      if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs,req)) { ctx.restore(); return; }
+      if (r.ok === false) { flowOff(); invalidateFlow(fs); fs.error=(r.issues || [])[0]?.label || "조건이 바뀌었어요. 배치안을 다시 만들어 주세요"; return; }
+      ctx.saved(r); st.savedAny = true; st.selectionNeedsRecheck=false;
       fs.previewId = null; fs.plans = null;
       st.flowKeep = fs; st.flow = null; ctx.markWall?.(null);
       ctx.toast(`${c.layout_ko} 배치안을 적용했어요. 이제 장·가전을 하나씩 고칠 수 있어요`);
+      if (fs.scope === "kitchen") { close(); return; }
       await loadWall(fs.wall_id);
-    } catch (e) { ctx.toast(e.message, true); }
-    finally { st.busy = false; render(); }
+    } catch (e) { flowOff(); invalidateFlow(fs); fs.error=e.message || "최신 조건으로 배치안을 다시 만들어 주세요"; ctx.toast(fs.error,true); }
+    finally { st.busy = false; st.writing=false; if (!closed) render(); }
   };
   const flowWire = () => {
     const fs = st.flow;
-    if (fs.scope === "kitchen" && fs.wall_id && !fs.zoneError) zoneLoad(fs);
+    if (st.busy) return;
+    mount.querySelector("#reCancel")?.addEventListener("click",close);
+    mount.querySelector("#reFold")?.addEventListener("click",e=>{e.stopPropagation();st.folded=true;render();ctx.resized?.();});
+    if (fs.scope === "kitchen" && !fs.zoneError) zoneLoad(fs);
+    if (fs.scope && !fs.siteError) siteLoad(fs);
+    if (fs.scope === "wall" && fs.wall_id && !fs.wallRangeError) wallRangeLoad(fs);
+    if (fs.scope === "kitchen" && fs.zone?.zone_id && !fs.contextError) contextLoad(fs);
+    if (locationReady(fs) && !fs.referenceError) referenceLoad(fs);
+    if(locationReady(fs))loadRecommendations(fs,ctx.api,ctx.pid,{
+      profile:ctx.homeProfile?.(),current:()=>st.flow===fs&&!closed&&fs.recommendation_key===recommendationKey(fs,ctx.homeProfile?.()),
+      context:value=>{const preview=!!fs.previewId;if(applyHouseholdContext(fs,value)&&preview)ctx.restore();},
+      changed:()=>{if(st.flow===fs)render();},
+    });
+    mount.querySelector('[data-pf-recommendations-retry]')?.addEventListener('click',()=>{fs.recommendation_key=null;render();});
+    mount.querySelector('[data-pf-household-edit]')?.addEventListener('click',()=>ctx.editHome?.());
+    wireReferenceGallery(mount,{
+      select:id=>{if(id===fs.reference_id || !id && !fs.reference_id)return;flowOff();setReference(fs,id);render();},
+      imageFailed:id=>{if(!fs.referenceImageFailures.includes(id))fs.referenceImageFailures.push(id);},
+      retry:()=>{fs.referenceError=null;referenceLoad(fs);},
+    });
     mount.querySelector("[data-ka-retry]")?.addEventListener("click", () => { fs.zoneError = null; zoneLoad(fs); });
     mount.querySelector("[data-ka-open]")?.addEventListener("click", () => {
       if (fs.busy) return;
-      flowOff(); fs.ka = openEdit(ctx.room, fs.zone ? [fs.zone] : [], fs.wall_id); render();
+      flowOff(); invalidateFlow(fs); fs.ka = openEdit(ctx.room, fs.zone ? [fs.zone] : [], null, fs.zone?.zone_id); render();
     });
+    mount.querySelector("[data-ka-new]")?.addEventListener("click",()=>{if(fs.busy)return;flowOff();invalidateFlow(fs);fs.ka=openEdit(ctx.room,[],null);render();});
+    mount.querySelectorAll("[data-pf-zone]").forEach(b=>b.addEventListener("click",()=>{const z=fs.zones?.find(z=>z.zone_id===b.dataset.pfZone);if(z){flowOff();setZone(fs,z);fs.contextKey=null;fs.contextError=null;render();}}));
+    mount.querySelectorAll("[data-pf-range]").forEach(i=>i.addEventListener("change",()=>{const range=[...(fs.wall_range_mm || [0,0])];range[Number(i.dataset.pfRange)]=Number(i.value);flowOff();if(!setWallRange(fs,range)){invalidateFlow(fs);fs.wall_range_mm=null;fs.wallRangeError="시작보다 큰 끝 위치를 입력해 주세요";}render();}));
+    mount.querySelector("[data-pf-range-retry]")?.addEventListener("click",()=>{fs.wallRangeError=null;wallRangeLoad(fs);});
+    mount.querySelector("[data-pf-site-retry]")?.addEventListener("click",()=>{fs.siteError=null;siteLoad(fs);});
+    mount.querySelector("[data-pf-site-save]")?.addEventListener("click",()=>siteSave(fs));
+    mount.querySelector("[data-pf-context-retry]")?.addEventListener("click",()=>{fs.contextError=null;fs.contextKey=null;contextLoad(fs);});
+    mount.querySelectorAll("[data-pf-site]").forEach(i=>i.addEventListener("change",()=>{flowOff();setSite(fs,siteAnswer(fs.site,i.dataset.pfSite,i.value));fs.siteDirty=true;render();}));
+    mount.querySelectorAll("[data-pf-site-field]").forEach(i=>i.addEventListener("change",()=>{
+      flowOff(); const key=i.dataset.pfSiteField; const value=key === "hood_height_mm" ? i.value.trim() === "" ? null : Number(i.value) : i.value;
+      setSite(fs,{...fs.site,[key]:value,...(key === "hood_height_mm" ? {hood_height_origin:"reported"} : {})});fs.siteDirty=true;render();
+    }));
+    mount.querySelectorAll("[data-pf-island]").forEach(i=>i.addEventListener("change",()=>{flowOff();const funcs=fs.island_functions.filter(x=>x!==i.dataset.pfIsland);if(i.checked)funcs.push(i.dataset.pfIsland);setIsland(fs,funcs,fs.island_seating);render();}));
+    mount.querySelector("[data-pf-seating]")?.addEventListener("change",e=>{flowOff();setIsland(fs,fs.island_functions,e.target.value);render();});
+    mount.querySelectorAll('[data-pf-shape]').forEach(i=>i.addEventListener('change',()=>{flowOff();const shapes=planRequest(fs).island_shapes.filter(x=>x!==i.dataset.pfShape);if(i.checked)shapes.push(i.dataset.pfShape);setIslandShapes(fs,shapes);render();}));
+    mount.querySelector('[data-pf-shapes-auto]')?.addEventListener('click',()=>{flowOff();setIslandShapes(fs,null);render();});
+    mount.querySelectorAll('[data-pf-dining-mode]').forEach(b=>b.addEventListener('click',()=>{flowOff();setDining(fs,b.dataset.pfDiningMode,fs.dining_seats,false);render();}));
+    mount.querySelector('[data-pf-dining-seats]')?.addEventListener('input',()=>{fs.dining_seats_edited=true;fs.dining_seats_source='user';});
+    mount.querySelector('[data-pf-dining-seats]')?.addEventListener('change',e=>{flowOff();setDining(fs,fs.dining_mode,e.target.value);e.target.value=String(fs.dining_seats);render();});
+    mount.querySelector('[data-pf-display-tall]')?.addEventListener('change',e=>{flowOff();setFurniturePreferences(fs,{display_tall:e.target.checked?'prefer':'off'});render();});
+    mount.querySelector('[data-pf-hood-style]')?.addEventListener('change',e=>{flowOff();setFurniturePreferences(fs,{hood_style:e.target.value});render();});
     const ka = mount.querySelector(".ka");
     if (ka && fs.ka) {
-      wireEditor(ka, fs.ka, ctx.room);
+      wireEditor(ka, fs.ka, ctx.room, { changed: markArea });
       ka.querySelector("[data-ka-cancel]")?.addEventListener("click", () => { fs.ka = null; render(); });
       ka.querySelector("[data-ka-ok]")?.addEventListener("click", () => zoneSave(fs));
     }
@@ -613,8 +785,9 @@ export function openRunEditor(mount, ctx, start = {}) {
       render();
       const el = mount.querySelector("#pfQ"); el?.focus(); el?.setSelectionRange(pos, pos);
     });
-    mount.querySelectorAll("[data-pf-add]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (addSku(fs, b.dataset.pfAdd)) render(); }));
-    mount.querySelectorAll("[data-pf-drop]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (dropSku(fs, b.dataset.pfDrop)) render(); }));
+    mount.querySelectorAll("[data-pf-add]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (addSku(fs, b.dataset.pfAdd)) { ctx.picked?.(fs.skus); render(); } }));
+    mount.querySelectorAll("[data-pf-drop]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (dropSku(fs, b.dataset.pfDrop)) { ctx.picked?.(fs.skus); render(); } }));
+    mount.querySelectorAll("[data-pf-change-appliances]").forEach(b=>b.addEventListener("click",changeAppliances));
     mount.querySelector("[data-pf-run]")?.addEventListener("click", flowRun);
     // 주방 전체: 쓸 벽·벽 앞 가구를 바꾸면 바로 다시 계산한다 (치우기는 적용할 때 숨기기로 저장)
     mount.querySelectorAll("[data-pf-wall-toggle]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (toggleWall(fs, b.dataset.pfWallToggle)) flowRun(); }));
@@ -633,21 +806,48 @@ export function openRunEditor(mount, ctx, start = {}) {
   // ---------- 이 벽 자동 채우기 (빌트인 설계안, docs/builtin-layout/PLAN.md) ----------
   // 미리보기(저장 안 함) → 적용하면 그 벽 세트를 설계안대로 바꾼다. 가전은 고른 게 없으면 카탈로그 후보(추천 표시)
   const asmRun = () => (ctx.assembly?.()?.runs || []).find((r) => r.run_id === st.run_id && r.wall_id === st.wall_id) || null;
+  const selectedPlans = () => {
+    st.flow = st.flow || st.flowKeep || newSelectedFlow(); st.flowKeep = null;
+    if (externalAppliances) replaceAppliances(st.flow,selectedSkus);
+    if (!st.flow.scope && st.wall_id) {
+      setScope(st.flow,"wall");setWall(st.flow,st.wall_id);
+      if (st.rep?.wall.length_mm>0) setWallRange(st.flow,[0,st.rep.wall.length_mm]);
+    }
+  };
+  const selectedApps = () => {
+    const apps={fridges:[],dishwasher:null,cooktop:null};
+    if (!selectedSkus.length) return null;
+    for (const sku of selectedSkus) {
+      const cat=ctx.category(sku);
+      if (["refrigerator","kimchi_refrigerator","freezer"].includes(cat)) apps.fridges.push({sku});
+      else if (cat==="dishwasher" && !apps.dishwasher) apps.dishwasher={sku};
+      else if (cat==="cooktop" && !apps.cooktop) apps.cooktop={sku};
+      else return null;
+    }
+    return apps;
+  };
   const autoPreview = async (body) => {
     if (st.busy) return;
     if (st.dirty) { ctx.toast("저장하지 않은 변경이 있어요. 저장하거나 되돌린 뒤 자동 채우기를 해 주세요", true); return; }
+    if (externalAppliances) {
+      const apps=selectedApps();
+      if (!apps) {ctx.toast("선택한 종류·수량을 자동 채우기로 모두 표현할 수 없어요. 모델을 빼지 않고 배치안에서 수량을 검토해 주세요",true);selectedPlans();render();return;}
+      body={...body,apps};
+    }
+    const epoch=previewEpoch;
     st.busy = true; render();
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/autofill/preview`, { method: "POST", body: JSON.stringify({ wall_id: st.wall_id, ...body }) });
+      if (!currentPreview(epoch)) return;
       if (!r.ok) { ctx.toast((r.plan.issues[0] || {}).label || "이 벽은 자동으로 채울 수 없어요", true); return; }
       st.auto = { body: { ...body, tall_side: r.plan.tall_side, apps: r.apps }, res: r };
       st.swap = null; st.sel = null; st.adding = false;
-      ctx.preview(r.scene_state);
-    } catch (e) { ctx.toast(e.message, true); }
-    finally { st.busy = false; render(); }
+      showPreview(r.scene_state);
+    } catch (e) { if(currentPreview(epoch))ctx.toast(e.message, true); }
+    finally { if(currentPreview(epoch)){st.busy = false; render();} }
   };
   const afterSave = async (r, msg) => {
-    st.auto = null; st.swap = null; st.savedAny = true;
+    st.auto = null; st.swap = null; st.savedAny = true; st.selectionNeedsRecheck=false;
     ctx.saved(r);
     ctx.toast(msg);
     st.busy = false;
@@ -655,38 +855,40 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const autoApply = async () => {
     if (!st.auto || st.busy) return;
-    st.busy = true; render();
+    st.busy = true; st.writing=true; render();
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/autofill`, { method: "POST", body: JSON.stringify({ wall_id: st.wall_id, ...st.auto.body }) });
       await afterSave(r, "이 벽을 빌트인 조합으로 채웠어요");
     } catch (e) { ctx.toast(e.message, true); }
-    finally { st.busy = false; render(); }
+    finally { st.busy = false; st.writing=false; render(); }
   };
   const autoCancel = () => { st.auto = null; st.swap = null; ctx.restore(); refresh(); render(); };
   const swapPreview = async (slot, sku) => {
     const ar = asmRun();
     if (!ar || st.busy) return;
+    const epoch=previewEpoch;
     st.busy = true; render();
     try {
       const body = { run_id: ar.run_id, slot_id: slot, sku };
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/swap/preview`, { method: "POST", body: JSON.stringify(body) });
+      if (!currentPreview(epoch)) return;
       if (!r.ok) {
         ctx.toast(`${(r.plan.issues[0] || {}).label || "이 모델로는 지금 조합을 맞출 수 없어요"}${r.alternative ? " · 키큰장을 반대쪽에 두면 들어가요" : ""}. 지금 설계는 그대로 둬요`, true);
         return;
       }
       st.swap = { body, res: r };
-      ctx.preview(r.scene_state);
-    } catch (e) { ctx.toast(e.message, true); }
-    finally { st.busy = false; render(); }
+      showPreview(r.scene_state);
+    } catch (e) { if(currentPreview(epoch))ctx.toast(e.message, true); }
+    finally { if(currentPreview(epoch)){st.busy = false; render();} }
   };
   const swapApply = async () => {
     if (!st.swap || st.busy) return;
-    st.busy = true; render();
+    st.busy = true; st.writing=true; render();
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/swap`, { method: "POST", body: JSON.stringify(st.swap.body) });
       await afterSave(r, "가전을 바꾸고 옆 장과 상판을 다시 맞췄어요");
     } catch (e) { ctx.toast(e.message, true); }
-    finally { st.busy = false; render(); }
+    finally { st.busy = false; st.writing=false; render(); }
   };
   const ROLE_KO = { tall: "키큰장", storage: "수납장", prep: "손질 작업대", sink: "싱크", dishwasher: "식기세척기", cooktop: "인덕션",
     upper: "상부장", hood: "후드장", filler: "틈막이판" };
@@ -725,6 +927,7 @@ export function openRunEditor(mount, ctx, start = {}) {
         <div class="re-acts"><button class="primary small" id="reSwapOk" ${st.busy ? "disabled" : ""}>적용</button><button class="ghost small" id="reAutoCancel">취소</button></div></div>`;
     }
     const rows = ar.slots.map((s) => {
+      if (externalAppliances) return `<li><span>${esc(SLOT_KO[s.appliance] || s.appliance)}</span><b>${esc(ctx.nameOf(s.sku))}</b></li>`;
       const cand = ctx.candidates(s.appliance) || [];
       return `<li><span>${esc(SLOT_KO[s.appliance] || s.appliance)}</span>
         <select data-swap="${esc(s.slot_id)}" aria-label="${esc(SLOT_KO[s.appliance] || "가전")} 바꾸기"><option value="">${s.sku ? esc(ctx.nameOf(s.sku)) : "모델 고르기"}</option>
@@ -740,10 +943,11 @@ export function openRunEditor(mount, ctx, start = {}) {
       <label class="re-sel"><span>종류</span><select id="reAsmKind" ${cab.locked ? "disabled" : ""}><option value="">바꿀 종류 고르기</option>${kinds.filter((p) => p.id !== cab.preset).map((p) => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join("")}</select></label>
       <div class="re-acts" role="group" aria-label="장 지우기"><span class="hint-sm">지우기:</span><button class="ghost small" data-asm-del="gap" ${cab.locked ? "disabled" : ""}>비워 두기</button><button class="ghost small" data-asm-del="expand" ${cab.locked ? "disabled" : ""}>옆 장 넓히기</button><button class="ghost small" data-asm-del="storage" ${cab.locked ? "disabled" : ""}>수납장으로</button></div>`}
       <button class="ghost small" id="reAsmLock">${cab.locked ? "잠금 풀기" : "이 장 잠그기"}</button></div>`;
-    const fin = `<div class="re-asm-fin"><h4>설계안 전체 색 <small>장 하나씩 고르지 않아도 돼요</small></h4>
+    const pals = ctx.palettes || [];
+    const fin = `${pals.length ? `<div class="re-asm-pal"><h4>마감 조합 <small>사진에서 본 부위별 마감을 한 번에</small></h4>${paletteCardsHtml(pals, ctx.assembly?.()?.palette_id, ctx.finishes)}</div>` : ""}<div class="re-asm-fin"><h4>설계안 전체 색 <small>장 하나씩 고르지 않아도 돼요</small></h4>
       <div class="cab-sws" role="radiogroup" aria-label="전체 도어 색">${(ctx.finishes.panel || []).map((f) => `<button class="cab-sw k-${esc(f.kind)}" data-asm-fin="front" data-fin="${esc(f.id)}" title="도어 ${esc(f.label)}" aria-label="도어 ${esc(f.label)}" style="--sw:${esc(f.hex)}"><i></i></button>`).join("")}</div>
       <label class="re-sel"><span>상판</span><select id="reAsmTop"><option value="">상판 재질 고르기</option>${(ctx.finishes.top || []).map((f) => `<option value="${esc(f.id)}">${esc(f.label)}</option>`).join("")}</select></label></div>`;
-    return `<div class="re-asm"><h4>빌트인 조합 가전 <small>바꾸면 옆 장·상판을 다시 맞춰요</small></h4><ul>${rows}</ul>
+    return `<div class="re-asm"><h4>빌트인 조합 가전 <small>바꾸면 옆 장·상판을 다시 맞춰요</small></h4><ul>${rows}</ul>${externalAppliances?'<button class="ghost small" data-pf-change-appliances>가전 선택 변경</button>':""}
       ${mod}${fin}
       <div class="re-acts"><button class="ghost small" id="reRefit" ${st.busy ? "disabled" : ""} title="천장 마감·식기세척기 다리 같은 지금 규칙으로 저장한 설계안을 다시 맞춰요">새 규칙으로 다시 맞추기</button><button class="ghost small" id="reAsmUndo" ${st.busy ? "disabled" : ""}>설계안 되돌리기</button><button class="ghost small" id="reAsmRedo" ${st.busy ? "disabled" : ""}>다시 하기</button></div></div>`;
   };
@@ -751,34 +955,35 @@ export function openRunEditor(mount, ctx, start = {}) {
   const refitPreview = async () => {
     if (st.busy) return;
     st.busy = true; render();
-    const wid = st.wall_id;
+    const wid = st.wall_id, epoch=previewEpoch;
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/refit/preview`, { method: "POST", body: "{}" });
-      if (st.wall_id !== wid) return; // 기다리는 동안 다른 벽으로 옮겼으면 늦은 미리보기는 버린다
-      st.refit = r; ctx.preview(r.scene_state);
-    } catch (e) { ctx.toast(e.message, true); }
-    finally { st.busy = false; render(); }
+      if (st.wall_id !== wid || !currentPreview(epoch)) return;
+      st.refit = r; showPreview(r.scene_state);
+    } catch (e) { if(currentPreview(epoch))ctx.toast(e.message, true); }
+    finally { if(currentPreview(epoch)){st.busy = false; render();} }
   };
   const refitCancel = () => { st.refit = null; ctx.restore(); render(); };
   const refitApply = async () => {
-    if (!st.refit || st.busy) return;
-    st.busy = true; render();
+    if (!st.refit || st.busy || st.selectionNeedsRecheck) return;
+    st.busy = true; st.writing=true; render();
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/refit/apply`, { method: "POST", body: "{}" });
       st.refit = null;
       await afterSave(r, `새 규칙으로 벽 ${r.changed.length}곳을 다시 맞췄어요${r.kept.length ? ` (그대로 둔 벽 ${r.kept.length}곳)` : ""}`);
     } catch (e) { ctx.toast(e.message, true); }
-    finally { st.busy = false; render(); }
+    finally { st.busy = false; st.writing=false; render(); }
   };
   const asmPost = async (path, body, msg) => {
     if (st.busy) return;
-    st.busy = true; render();
+    if(st.selectionNeedsRecheck){ctx.toast("가전 선택이 바뀌었어요. 배치안을 다시 검증한 뒤 저장해 주세요",true);return;}
+    st.busy = true; st.writing=true; render();
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/${path}`, { method: "POST", body: JSON.stringify(body || {}) });
       if (r.ok === false) { ctx.toast((r.issues || [])[0] || "바꾸지 못했어요", true); return; }
       await afterSave(r, (r.assembly_result?.notes || [])[0] || msg);
     } catch (e) { ctx.toast(e.message, true); }
-    finally { st.busy = false; render(); }
+    finally { st.busy = false; st.writing=false; render(); }
   };
   const asmMod = (action, extra = {}) => {
     const ar = asmRun(), q = st.sel?.type === "mod" && find(st.sel.uid);
@@ -787,12 +992,17 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
 
   const FOLD_IC = (open) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${open ? "m9 6 6 6-6 6" : "m15 6-6 6 6 6"}"/></svg>`;
+  const selectedSummary = () => externalAppliances ? `<section class="re-app" aria-label="선택한 가전 요약"><b>선택한 가전 ${selectedSkus.length}대</b><ul>${[...new Set(selectedSkus)].map(s=>`<li>${esc(ctx.nameOf(s))} · ${esc(s)} · ${selectedSkus.filter(x=>x===s).length}대</li>`).join("")}</ul><button class="ghost small" data-pf-change-appliances>가전 선택 변경</button></section>` : "";
   const render = () => {
+    if (closed) return;
+    if (selectionChange) {mount.hidden=true;return;}
+    const panelState=capturePanelState(mount,panelMemory);
+    markArea();
     const rep = st.rep;
     mount.hidden = false;
     mount.classList.toggle("compact", !st.wall_id && !st.flow);
     mount.classList.toggle("folded", !!st.folded);
-    const pickOn = st.flow ? !!st.flow.scope : !st.wall_id; // 배치안 흐름: 범위를 고른 뒤에만 벽을 고른다
+    const pickOn = st.flow ? st.flow.scope === "wall" : !st.wall_id;
     if (pickOn !== st.picking) { st.picking = pickOn; ctx.wallPick(pickOn); }
     const wn = st.wall_id ? ctx.room.walls.findIndex((w) => w.wall_id === st.wall_id) + 1 : 0;
     if (st.folded) { // 접은 패널: 3D를 넓게 보고, 띠를 누르면 다시 펼친다
@@ -810,19 +1020,21 @@ export function openRunEditor(mount, ctx, start = {}) {
         <button class="ghost small" id="reCancel">닫기</button>
         ${st.wall_id && !st.flow ? `<button class="primary small" id="reOk" ${!st.dirty || st.pending || st.busy || saveErrors().length ? "disabled" : ""}>변경 저장</button>` : ""}</div></div>
       ${leaveHtml()}
+      ${!st.flow ? selectedSummary() : ""}
       ${st.note && !rep?.modules.length ? `<p class="re-note">${esc(st.note)}</p>` : ""}
       ${st.flow ? flowHtml(st.flow, flowH) : !st.wall_id ? wallStep() : `
-      ${rep ? reqHtml(rep) + ceilHtml(rep) : ""}
+      ${rep ? (st.room && st.room !== "kitchen" ? "" : reqHtml(rep)) + ceilHtml(rep) : ""}
       <div class="re-body">
         ${rep ? targetHtml(rep) : ""}
         <div class="re-main">
           ${st.auto ? autoHtml() : asmHtml()}
+          ${setHtml()}
           <div class="re-tools">${rep ? `<p class="re-usage">${usageText(rep)}</p>` : ""}${st.auto || st.swap ? "" : `<button class="${empty ? "primary" : "ghost"} small" id="reAuto" ${st.busy ? "disabled" : ""}>이 벽 자동 채우기</button>`}<button class="${empty ? "primary" : "ghost"} small" id="reAddBtn" aria-expanded="${st.adding}">+ 가구 추가</button></div>
           ${pendHtml()}
           <div class="re-el">${rep ? elevationSvg(rep, st, st.cabs, ctx.finishes, H(), ceil) : `<p class="re-wait">불러오는 중…</p>`}
             ${empty && !st.adding && !rep.fridges?.length ? `<div class="re-empty"><p>넣을 장을 하나씩 골라요</p><button class="primary" id="reAddBig">+ 가구 추가</button></div>` : ""}</div>
         </div>
-        <div class="re-side">
+        <div class="re-side" data-panel-scroll="manual-properties">
           ${propsHtml()}${fridgeHtml()}
           ${st.adding ? palette() : ""}
           ${rep ? issueHtml(rep.issues, rep.notes || []) + sourceText(rep) + `<details class="re-checks"><summary>설치 조건 자세히 확인</summary>${resultHtml(rep)}</details>` : ""}
@@ -830,6 +1042,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       </div>`}`;
     if (st.busy) mount.querySelectorAll("input, select, button").forEach((el) => { el.disabled = true; });
     wire();
+    restorePanelState(mount,panelState);
   };
   const H = () => 2400;
 
@@ -838,6 +1051,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const $ = (s) => mount.querySelector(s);
     const num = (el) => (el.value === "" ? null : Number(el.value));
     if (st.flow) { flowWire(); return; }
+    mount.querySelectorAll("[data-pf-change-appliances]").forEach(b=>b.addEventListener("click",changeAppliances));
     $("#reTarget")?.addEventListener("change", (e) => {
       if (st.pending) { ctx.toast("미리보는 장을 적용하거나 취소한 뒤 기준 제품을 바꿔 주세요"); render(); return; }
       st.targetId = e.target.value || null; st.sel = st.targetId ? { type: "fridge", id: st.targetId } : null; st.adding = false; render();
@@ -845,11 +1059,11 @@ export function openRunEditor(mount, ctx, start = {}) {
     $("#reTargetInspect")?.addEventListener("click", () => { st.sel = { type: "fridge", id: st.targetId }; st.adding = false; render(); });
     $("#reTargetOver")?.addEventListener("click", () => startAdd("over_fridge", { over: st.targetId }));
     $("#reTargetCab")?.addEventListener("click", () => { const p = P.presets.find((x) => x.kind === "fridge"); if (p && fridgeOf(st.targetId) && !st.pending) startAdd(p.id, { app: { id: st.targetId } }); });
-    $("#reToPlans")?.addEventListener("click", () => { st.flow = st.flowKeep || newFlow(); st.flowKeep = null; if (st.flow.wall_id) ctx.markWall?.(st.flow.wall_id); render(); });
+    $("#reToPlans")?.addEventListener("click", () => { selectedPlans(); if (st.flow.wall_id) ctx.markWall?.(st.flow.wall_id); render(); });
     $("#rePlans")?.addEventListener("click", async () => {
       if (st.pending) dropPending(false);
-      if (st.dirty && !(await save("변경을 저장했어요"))) return;
-      st.flow = st.flowKeep || newFlow(); st.flowKeep = null;
+      if (st.dirty && !onlyProposal() && !st.selectionNeedsRecheck && !(await save("변경을 저장했어요"))) return;
+      selectedPlans();
       st.wall_id = null; st.run_id = null; st.rows = { base: [], wall: [] }; st.sel = null; st.rep = null; st.adding = false;
       if (st.flow.wall_id) ctx.markWall?.(st.flow.wall_id);
       ctx.restore(); render();
@@ -862,9 +1076,10 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelectorAll("[data-swap]").forEach((s) => s.addEventListener("change", (e) => { if (e.target.value) swapPreview(s.dataset.swap, e.target.value); }));
     $("#reAsmWOk")?.addEventListener("click", () => { const v = Number($("#reAsmW").value); if (v) asmMod("resize", { w: v }); });
     $("#reAsmKind")?.addEventListener("change", (e) => { if (e.target.value) asmMod("replace", { preset: e.target.value }); });
-    mount.querySelectorAll("[data-asm-del]").forEach((b) => b.addEventListener("click", () => { st.sel = null; asmMod("delete", { mode: b.dataset.asmDel }); }));
+    mount.querySelectorAll("[data-asm-del]").forEach((b) => b.addEventListener("click", () => deleteSelectedCab(st, asmMod, b.dataset.asmDel)));
     $("#reAsmLock")?.addEventListener("click", () => { const ar = asmRun(), q = st.sel?.type === "mod" && find(st.sel.uid); const c = ar && q && ar.cabinets.find((x) => x.placement_id === q.m._pid); if (c) asmMod(c.locked ? "unlock" : "lock"); });
     mount.querySelectorAll("[data-asm-fin]").forEach((b) => b.addEventListener("click", () => asmPost("finish", { [b.dataset.asmFin]: b.dataset.fin }, "설계안 전체 색을 바꿨어요")));
+    wirePalettePicker(mount, { apply: (id) => asmPost("palette", { palette_id: id }, "마감 조합을 바꿨어요") });
     $("#reAsmTop")?.addEventListener("change", (e) => { if (e.target.value) asmPost("finish", { top: e.target.value }, "상판 재질을 바꿨어요"); });
     $("#reAsmUndo")?.addEventListener("click", () => asmPost("undo", {}, "설계안을 되돌렸어요"));
     $("#reRefit")?.addEventListener("click", refitPreview);
@@ -872,14 +1087,14 @@ export function openRunEditor(mount, ctx, start = {}) {
     $("#reRefitCancel")?.addEventListener("click", refitCancel);
     $("#reAsmRedo")?.addEventListener("click", () => asmPost("redo", {}, "다시 했어요"));
     $("#reFold")?.addEventListener("click", (e) => { e.stopPropagation(); st.folded = true; render(); ctx.resized?.(); });
-    $("#reCancel")?.addEventListener("click", () => (st.dirty || st.pending ? (st.pending && !st.dirty ? (dropPending(false), close()) : (st.leaving = true, render())) : close()));
+    $("#reCancel")?.addEventListener("click", () => (onlyProposal() ? close() : st.dirty || st.pending ? (st.pending && !st.dirty ? (dropPending(false), close()) : (st.leaving = true, render())) : close()));
     $("#reLeaveSave")?.addEventListener("click", async () => { if (st.pending) dropPending(false); if (await save()) close(); });
     $("#reLeaveDrop")?.addEventListener("click", () => close());
     $("#reLeaveBack")?.addEventListener("click", () => { st.leaving = false; render(); });
     $("#reOk")?.addEventListener("click", () => save("저장했어요"));
     $("#reWall")?.addEventListener("click", async () => {
       if (st.pending) dropPending(false);
-      if (st.dirty && !(await save(`벽 ${ctx.room.walls.findIndex((w) => w.wall_id === st.wall_id) + 1} 변경을 저장했어요`))) return;
+      if (st.dirty && !onlyProposal() && !(await save(`벽 ${ctx.room.walls.findIndex((w) => w.wall_id === st.wall_id) + 1} 변경을 저장했어요`))) return;
       st.wall_id = null; st.run_id = null; st.rows = { base: [], wall: [] }; st.sel = null; st.rep = null; st.adding = false;
       ctx.restore(); render();
     });
@@ -893,6 +1108,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     $("#reAddBtn")?.addEventListener("click", toggleAdd);
     $("#reAddBig")?.addEventListener("click", toggleAdd);
     $("#rePalClose")?.addEventListener("click", () => { st.adding = false; render(); });
+    mount.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", async () => { if (st.busy) return; await roomSet(b.dataset.set); refresh(); render(); }));
     mount.querySelectorAll("[data-palroom]").forEach((b) => b.addEventListener("click", () => { st.palRoom = b.dataset.palroom; render(); }));
     mount.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => startAdd(b.dataset.add)));
     $("#rePlace")?.addEventListener("click", () => { const q = find(st.pending); save(q ? `${josa(labelOf(q.m), "을를")} 놓았어요` : ""); });
@@ -1030,8 +1246,10 @@ export function openRunEditor(mount, ctx, start = {}) {
   // '앞면 맞추기'(가전 장 검토 카드): 서버가 옆 장 깊이를 가전 장에 맞춘 값을 미리 받아 모듈 값으로 옮긴다 (저장 전까지 미리보기)
   const alignFront = async () => {
     remember();
+    const epoch=previewEpoch;
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/runs/preview`, { method: "POST", body: JSON.stringify({ ...spec(), align_front: true }) });
+      if(!currentPreview(epoch))return;
       for (const m of r.modules) {
         const q = all().find((x) => x.t === m.tier && x.i === m.idx);
         const cab = r.scene_state.placements.find((x) => x.placement_id === m.id)?.cab;
@@ -1043,15 +1261,18 @@ export function openRunEditor(mount, ctx, start = {}) {
       const msg = (r.notes || []).filter((n) => /깊이/.test(n));
       ctx.toast(msg.length ? msg.join(" · ") : "앞면을 맞출 옆 장이 없어요");
       st.dirty = true; refresh();
-    } catch (e) { ctx.toast(e.message, true); }
+    } catch (e) { if(currentPreview(epoch))ctx.toast(e.message, true); }
   };
 
   /** 벽 고르기: 그 벽만 정한다. 저장된 장·냉장고는 그대로 불러오고, 새 장은 만들지 않는다 */
   const loadWall = async (wid, targetId = null) => {
+    const epoch=previewEpoch;st.loadingWall=true;
     st.wall_id = wid; st.folded = false; st.sel = null; st.pending = null; st.moves = {}; st.adding = false; st.rep = null; st.dirty = false;
-    st.targetId = targetId; st.kitchen = {};
+    st.targetId = targetId; st.kitchen = {}; st.set = null; st.inward = null;
     if (st.refit) { st.refit = null; ctx.restore(); } // 다시 맞추기 미리보기 장면을 저장된 장면으로 되돌린다
     const saved = (ctx.runs() || []).find((r) => r.wall_id === wid);
+    st.room = saved?.room || start.room || null;
+    const fresh = !saved && !first.length && !targetId && (ctx.zones?.() || []).some((z) => z.purpose !== "kitchen");
     if (targetId && !saved) st.kitchen.scope = "fridge";
     st.run_id = saved?.run_id || null;
     st.rows = { base: [], wall: [] };
@@ -1059,6 +1280,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       let s0 = null;
       if (TIERS.some((t) => saved.rows[t].some((r) => r.s_mm == null))) { // 예전 세트(줄+틈): 지금 자리를 그대로 절대값으로
         try { s0 = Object.fromEntries((await ctx.api(`/api/projects/${ctx.pid}/runs/${saved.run_id}`)).modules.map((m) => [m.id, m.s0])); } catch { s0 = {}; }
+        if(!currentPreview(epoch))return;
       }
       for (const t of TIERS) st.rows[t] = saved.rows[t].map((r) => ({ uid: uid(), id: r.id, s_mm: r.s_mm ?? s0?.[r.id] ?? 0, fill: r.fill ?? false }));
     }
@@ -1069,12 +1291,43 @@ export function openRunEditor(mount, ctx, start = {}) {
       st.pending = pm.uid; st.sel = { type: "mod", uid: pm.uid };
       first = [];
     }
-    ctx.lookWall?.(wid);
+    st.loadingWall=false;
+    lookPending = wid; // 서버가 계산한 전체 벽면 가운데를 본다 (첫 짧은 원본 구간으로 치우치지 않게)
     histReset();
+    if (fresh) await roomSet(null); // 침실·현관·세탁실·거실 영역 벽: 그 방 기본 세트를 저장 안 한 채로 놓아 본다
     refresh(); render();
   };
+  /** 방 세트 놓아 보기. setId: null=그 방 기본, ""=빈 벽. 영역이 없는 벽·주방은 아무것도 놓지 않는다 */
+  const roomSet = async (setId) => {
+    const wid = st.wall_id, epoch = previewEpoch;
+    let r = { room: st.set?.room, zone: st.set?.zone, sets: st.set?.sets || [], set_id: null, rows: null, reason: null, inward_xz: st.inward };
+    if (setId !== "") {
+      try { r = await ctx.api(`/api/projects/${ctx.pid}/runs/set`, { method: "POST", body: JSON.stringify({ wall_id: wid, ...(setId ? { set_id: setId } : {}) }) }); }
+      catch (e) { if (setId) ctx.toast(e.message, true); return; }
+      if (!currentPreview(epoch) || st.wall_id !== wid) return;
+    }
+    if (!r.room || !r.sets?.length) return; // 주방·영역 없는 벽은 예전 그대로
+    st.set = { room: r.room, zone: r.zone, sets: r.sets, id: r.set_id, reason: r.reason };
+    st.room = r.room; st.inward = r.inward_xz; st.palRoom = r.room;
+    if (st.pending) dropPending(false);
+    const rows = setRows(r, uid);
+    if (all().length || rows.base.length || rows.wall.length) remember();
+    st.rows = rows; st.sel = null; st.adding = false;
+    st.dirty = core(JSON.parse(snap())) !== hist.saved;
+    st.set.snap = snap(); // 손대지 않은 제안인지 ('다른 벽'으로 넘어갈 때 저장하지 않고 버린다)
+  };
+  /** 방 세트 제안을 보기만 하고 손대지 않았다: 다른 벽·배치안·닫기로 나가면 저장하지 않고 버린다 */
+  const onlyProposal = () => !!(st.set && !st.run_id && st.set.snap === snap());
+  const setHtml = () => {
+    const s = st.set;
+    if (!s || st.run_id) return "";
+    const chip = (id, label) => `<button class="re-chip${(s.id || "") === id ? " on" : ""}" data-set="${esc(id)}" aria-pressed="${(s.id || "") === id}">${esc(label)}</button>`;
+    return `<div class="re-set" role="group" aria-label="방 세트"><span class="re-set-h">${esc(s.zone?.name || ROOM_KO[s.room])} 세트</span>
+      <div class="re-set-c">${s.sets.map((x) => chip(x.id, x.label)).join("")}${chip("", "빈 벽")}</div>
+      ${s.reason ? `<p class="hint-sm">${esc(s.reason)}</p>` : ""}</div>`;
+  };
   const pickWall = (wid) => {
-    if (!ctx.room.walls.some((w) => w.wall_id === wid) || st.busy) return;
+    if (closed || selectionChange || !ctx.room.walls.some((w) => w.wall_id === wid) || st.busy) return;
     if (st.flow) { // 배치안 흐름: 벽만 정하고 표시한다. 장을 만들거나 옮기지 않는다
       flowOff();
       if (setWall(st.flow, wid)) { ctx.markWall?.(wid); render(); }
@@ -1084,9 +1337,54 @@ export function openRunEditor(mount, ctx, start = {}) {
     loadWall(wid);
   };
   let closed = false;
+  const beginApplianceChange = () => {
+    if (!externalAppliances || closed || selectionChange || st.writing || [st.flow,st.flowKeep].some(fs=>fs?.siteSaving || fs?.ka?.saving)) return null;
+    const token=Object.freeze({}), panel=capturePanelState(mount,panelMemory), reloadWall=st.loadingWall;
+    const flows=[...new Set([st.flow,st.flowKeep])].filter(Boolean).map(fs=>({fs,plans:fs.plans,previewId:fs.previewId,status:fs.status,error:fs.error}));
+    const manual=!st.flow && !st.checking && !st.previewError ? {rep:st.rep,auto:st.auto,swap:st.swap,refit:st.refit} : null;
+    const completed=st.flow?.previewId || manual && (manual.rep || manual.auto || manual.swap || manual.refit);
+    const scene=completed ? structuredClone(ctx.currentScene?.() || lastPreviewScene || st.rep?.scene_state || null) : null;
+    ++previewEpoch;clearTimeout(timer);++st.seq;
+    flowOff();for(const fs of new Set([st.flow,st.flowKeep]))if(fs)invalidateFlow(fs);
+    st.auto=null;st.swap=null;st.refit=null;st.rep=null;st.checking=false;st.busy=false;st.loadingWall=false;
+    ctx.restore();ctx.wallPick(false);st.picking=false;selectionChange={token,panel,reloadWall,flows,manual,scene};mount.hidden=true;
+    return token;
+  };
+  const finishApplianceChange = (token,{confirmed=false,skus=null}={}) => {
+    if(closed || !selectionChange || selectionChange.token!==token)return false;
+    if(confirmed && (!Array.isArray(skus)||skus.length<1||skus.length>12||skus.some(s=>typeof s!=="string"||!s.trim()||s.length>40)))return false;
+    const {panel,reloadWall,flows,manual,scene}=selectionChange;selectionChange=null;
+    if(!confirmed){
+      // 완료된 결과만 복원한다. 요청 세대는 유지해 선택 화면을 열기 전의 늦은 응답을 버린다.
+      for(const {fs,plans,previewId,status,error} of flows)Object.assign(fs,{plans,previewId,status,error,busy:false});
+      if(manual)Object.assign(st,manual);
+      if(scene){showPreview(scene);st.doors=ctx.doors(scene) || [];
+        const fs=st.flow,c=fs?.previewId && findPlan(fs,fs.previewId);
+        if(c)flowStatus(fs,fs.previewId,c,scene.placements || [],fs.status || []);
+      }
+    }
+    if(confirmed && JSON.stringify(skus)!==JSON.stringify(selectedSkus)){
+      selectedSkus=[...skus];st.selectionNeedsRecheck=true;ctx.picked?.([...selectedSkus]);selectedPlans();
+    }
+    render();restorePanelState(mount,panel);
+    const epoch=previewEpoch;
+    globalThis.requestAnimationFrame?.(()=>{if(currentPreview(epoch))restorePanelState(mount,panel);});
+    if(!st.flow && st.wall_id && (confirmed || !manual?.rep)){if(reloadWall)loadWall(st.wall_id);else refresh();}
+    return true;
+  };
+  const changeAppliances = async () => {
+    const token=beginApplianceChange();
+    if(!token){if(st.writing || [st.flow,st.flowKeep].some(fs=>fs?.siteSaving || fs?.ka?.saving))ctx.toast("적용·저장을 마친 뒤 가전 선택을 변경해 주세요",true);return false;}
+    try {const skus=await ctx.changeAppliances();if(!finishApplianceChange(token,{confirmed:skus!==null,skus}))finishApplianceChange(token);}
+    catch(e){finishApplianceChange(token);if(!closed)ctx.toast(e.message||"가전 선택을 완료하지 못했어요",true);}
+    return true;
+  };
   const close = () => {
     if (closed) return;
     closed = true;
+    ++previewEpoch;selectionChange=null;
+    if (st.flow) { invalidateFlow(st.flow); st.flow = null; }
+    ctx.markKitchenArea?.(null);
     clearTimeout(timer);
     st.seq++;
     ctx.wallPick(false);
@@ -1101,13 +1399,17 @@ export function openRunEditor(mount, ctx, start = {}) {
   render();
   if (wid0) loadWall(wid0);
   return {
+    changeAppliances,beginApplianceChange,finishApplianceChange,
     pickWall,
     select: (pid) => {
+      if(closed || selectionChange)return;
       const q = modOf(pid);
       if (q) { st.sel = { type: "mod", uid: q.m.uid }; st.adding = false; render(); return; }
       if (fridgeOf(pid)) selectFridge(pid);
     },
     picking: () => st.picking,
+    planningRequest: () => st.flow ? planRequest(st.flow) : null,
+    refreshPlanningContext:()=>{if(st.flow){flowOff();invalidateFlow(st.flow);st.flow.recommendation_key=null;render();}},
     has: (pid) => !!modOf(pid) || !!fridgeOf(pid),
     cancel: () => close(),
     redraw: () => { if (st.rep) { st.doors = ctx.doors(st.rep.scene_state) || []; render(); } },

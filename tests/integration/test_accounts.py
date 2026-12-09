@@ -1,4 +1,6 @@
 """로그인·회원가입(고객/기사), 기사 관리, 리모델링 저장(자동·수동)과 되돌리기."""
+from datetime import date, timedelta
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -96,7 +98,7 @@ def test_technician_signup_needs_admin_approval(client):
     assert t["user"]["role"] == "technician" and t["user"]["status"] == "pending"
     assert t["user"]["center"] == "강남 서비스센터"
     # 기사 전용 정보(상담 요청 목록)는 승인 전엔 못 본다
-    c.post("/api/requests", json={"name": "고객", "contact": "010", "address": "주소"})
+    c.post("/api/requests", json={"name": "고객", "contact": "010", "address": "주소", "preferred_date": (date.today() + timedelta(days=1)).isoformat(), "agree": True})
     assert c.get("/api/requests").status_code == 401
     assert c.get("/api/requests", headers=bearer(t["token"])).status_code == 403
     cust = signup(c, "cust@example.com")
@@ -241,3 +243,35 @@ def test_save_overwrites_open_save_and_save_as_makes_new(client):
     assert c.post(f"/api/projects/{pid}/saves", json={"kind": "manual", "save_id": auto["save_id"]}, headers=h).status_code == 422
     assert c.post(f"/api/projects/{pid}/saves", json={"kind": "manual", "save_id": first["save_id"]},
                   headers=bearer(b["token"])).status_code == 403
+
+
+def test_customer_visit_request_links_to_technician_scan_in_me_requests(client):
+    """로그인한 고객이 방문 스캔을 신청하면 본인만 신청 내역을 보고, 기사가 스캔을 등록하면 내 집·3D 링크로 바로 이어진다."""
+    c = client
+    adm = login(c, *ADMIN).json()
+    t = signup(c, "tech@example.com", role="technician", phone="010-2222-3333", center="강남", employee_no="T-7")
+    c.patch(f"/api/admin/technicians/{t['user']['user_id']}", json={"status": "approved"}, headers=bearer(adm["token"]))
+    cust, other = signup(c, "cust@example.com"), signup(c, "other@example.com")
+
+    assert c.get("/api/me/requests").status_code == 401
+    req = c.post(
+        "/api/requests",
+        json={"name": "김고객", "contact": "010-1234-5678", "address": "서울시 강남구 테헤란로 123",
+              "scope": "kitchen", "note": "공동현관 1234", "preferred_date": (date.today() + timedelta(days=1)).isoformat(), "agree": True},
+        headers=bearer(cust["token"]),
+    )
+    assert req.status_code == 201, req.text
+    rid = req.json()["request_id"]
+    assert [r["request_id"] for r in c.get("/api/me/requests", headers=bearer(cust["token"])).json()] == [rid]
+    assert c.get("/api/me/requests", headers=bearer(other["token"])).json() == []
+
+    # 기사가 해당 요청으로 스캔을 등록하면 status=scanned, project_id·share_token이 고객에게 이어진다
+    with open(SAMPLE, "rb") as f:
+        p = c.post("/api/projects", files={"file": ("visit.usdz", f, "model/vnd.usdz+zip")},
+                   data={"request_id": rid, "scanned_by": "technician"}, headers=bearer(t["token"])).json()
+    assert p["owner_id"] == cust["user"]["user_id"] and p["technician_id"] == t["user"]["user_id"]
+    [mine] = c.get("/api/me/requests", headers=bearer(cust["token"])).json()
+    assert mine["status"] == "scanned" and mine["project_id"] == p["project_id"] and mine["share_token"] == p["share_token"]
+    assert mine["scope"] == "kitchen" and mine["note"] == "공동현관 1234"
+    assert [x["project_id"] for x in c.get("/api/me/projects", headers=bearer(cust["token"])).json()] == [p["project_id"]]
+    assert c.get("/api/me/requests", headers=bearer(other["token"])).json() == []

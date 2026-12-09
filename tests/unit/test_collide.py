@@ -242,3 +242,37 @@ def test_stop_against_slanted_wall_is_not_a_wall_hit_for_fit_check():
     c = (me["xz"][0] + r["delta"][0], me["xz"][1] + r["delta"][1])
     w = Wall.model_validate({**wl, "scanned": {"length_m": 10.87, "height_m": 2.4}})
     assert not overlaps(rect(c, UP - math.pi / 2, 0.6, 0.6), wall_rect(w))
+
+
+# ---- 문 자리는 벽이 아니다 (지예, 2026-12-08) ----
+WALL = [{"wall_id": "w1", "start": [2.0, -1.0], "end": [2.0, 3.0], "thickness_m": 0.1}]
+OPENINGS = [{"opening_id": "d1", "type": "door", "wall_id": "w1", "offset_m": 0.8, "width_m": 1.0, "height_m": 2.1, "sill_m": 0.0},
+            {"opening_id": "win1", "type": "window", "wall_id": "w1", "offset_m": 2.4, "width_m": 1.0, "height_m": 1.2, "sill_m": 0.9}]
+
+
+def test_furniture_goes_through_a_door_but_not_through_a_window_or_the_lintel():
+    obs = bodies_from([], WALL, [], [], openings=OPENINGS)
+    through = sweep([b("a", 0.0, y=0.35)], (3.0, 0.0), obs)  # 문 자리 y = -0.2 .. 0.8
+    assert through["hit"] is None
+    tall = sweep([b("a", 0.0, y=0.35, y1=2.2)], (3.0, 0.0), obs)
+    assert tall["hit"] == "w1"
+    assert sweep([b("a", 0.0, y=1.9)], (3.0, 0.0), obs)["hit"] == "w1"  # 창 자리 y = 1.4 .. 2.4
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node가 없어요")
+def test_js_and_python_cut_the_same_doorways(tmp_path):
+    cases = [{"movers": [b("a", 0.0, y=y, y1=y1)], "delta": [3.0, dy]}
+             for y, y1, dy in ((0.35, 0.85, 0.0), (0.35, 2.2, 0.0), (1.9, 0.85, 0.0), (0.35, 0.85, 1.0), (-0.2, 0.85, 0.1))]
+    js = tmp_path / "d.mjs"
+    js.write_text("""
+import { bodiesFrom, sweep } from "%s";
+const [walls, openings, cases] = JSON.parse(process.argv[2]);
+const obs = bodiesFrom([], walls, [], [], { openings });
+console.log(JSON.stringify(cases.map((c) => sweep(c.movers, c.delta, obs))));
+""" % (ROOT / "apps/web/js/collide.js").as_uri(), encoding="utf-8")
+    run = subprocess.run(["node", str(js), json.dumps([WALL, OPENINGS, cases])], capture_output=True, text=True, check=True)
+    obs = bodies_from([], WALL, [], [], openings=OPENINGS)
+    for c, g in zip(cases, json.loads(run.stdout)):
+        mine = sweep(c["movers"], tuple(c["delta"]), obs)
+        assert g["hit"] == mine["hit"]
+        assert g["delta"] == pytest.approx(mine["delta"], abs=1e-6)

@@ -21,7 +21,7 @@ def _turn(x, z, deg):
     return x * math.cos(a) - z * math.sin(a), x * math.sin(a) + z * math.cos(a)
 
 
-def _scan(tmp_path, *, turn=0.0, divider_door=False, divider_holes=(), sections=True, chair=None, stub=None, front_door=None):
+def _scan(tmp_path, *, turn=0.0, divider_door=False, divider_holes=(), sections=True, chair=None, stub=None, front_door=None, divider_len=4.0):
     """8 × 4 m 집을 가운데 벽으로 거실(왼쪽)·주방(오른쪽)으로 나눈 RoomPlan 스캔. 바닥은 하나, 전체를 turn°만큼 돌린다"""
     usdc = tmp_path / "rp.usdc"
     st = Usd.Stage.CreateNew(str(usdc))
@@ -63,7 +63,7 @@ def _scan(tmp_path, *, turn=0.0, divider_door=False, divider_holes=(), sections=
         r = Gf.Matrix4d().SetRotate(Gf.Rotation(Gf.Vec3d(0, 1, 0), yaw_deg - turn))
         m.AddTransformOp().Set(r * Gf.Matrix4d().SetTranslate(Gf.Vec3d(tx, H / 2, tz)))
 
-    walls = [(4, 0, 8, 0), (8, 2, 4, 90), (4, 4, 8, 0), (0, 2, 4, 90), (4, 2, 4, 90)]  # (x, z, 길이, 각°) 마지막이 가운데 벽
+    walls = [(4, 0, 8, 0), (8, 2, 4, 90), (4, 4, 8, 0), (0, 2, 4, 90), (4, 2, divider_len, 90)]  # (x, z, 길이, 각°) 마지막이 가운데 벽
     for i, (x, z, L, a) in enumerate(walls):
         holes = divider_holes if i == 4 else ()
         wall(f"/RoomPlan/Mesh_grp/Arch_grp/Wall_{i}_grp/Wall{i}", L, 2.4, x, z, a, holes)
@@ -188,3 +188,85 @@ def test_scanned_door_wider_than_one_leaf_opens_both_ways(tmp_path):
 def test_scanned_single_door_keeps_hinge_unknown(tmp_path):
     o, = [o for o in _scan(tmp_path, front_door=0.9).openings if o.wall_id == "w1"]
     assert o.type == "door" and o.hinge is None
+
+
+def test_arched_hole_in_scanned_wall_becomes_an_opening(tmp_path):
+    """구멍 윗부분이 호(아치)를 그려 세로 칸마다 윗높이가 조금씩 달라도 막힌 벽이 아니라 하나의 트인 곳으로 읽는다"""
+    slices = []
+    n = 12
+    x0, x1 = -0.9, 0.9
+    for i in range(n):
+        xa, xb = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
+        xm = (xa + xb) / 2
+        # 호: 양 끝 1.65 m(y=0.45)에서 한가운데 2.15 m(y=0.95)로 둥글게 올라간다 (칸 폭 0.15 m < HOLE_MIN_M 0.3 m)
+        top = 0.45 + 0.50 * math.sqrt(max(0.0, 1.0 - (xm / 0.9) ** 2))
+        slices.append((round(xa, 4), round(xb, 4), -1.2, round(top, 4)))
+    r = _scan(tmp_path, divider_holes=slices)
+    op, = r.openings
+    assert op.type == "opening"
+    assert op.width_m == pytest.approx(1.8, abs=0.03)
+    assert op.sill_m == pytest.approx(0.0, abs=0.01)
+    assert op.height_m == pytest.approx(2.15, abs=0.03)
+
+
+def test_convert_usdz_opens_non_ascii_korean_path(tmp_path, monkeypatch):
+    """Windows에서 '문서' 같은 한글 폴더 아래 USDZ도 상대·절대 경로 모두 오류 없이 연다"""
+    _scan(tmp_path)
+    ko_dir = tmp_path / "우리집_문서"
+    ko_dir.mkdir()
+    ko_usdz = ko_dir / "거실스캔.usdz"
+    ko_usdz.write_bytes((tmp_path / "rp.usdz").read_bytes())
+    monkeypatch.chdir(ko_dir)
+    assert len(convert_usdz("거실스캔.usdz").walls) == 5
+    assert len(convert_usdz(ko_usdz).walls) == 5
+
+
+def test_passage_at_the_end_of_a_scanned_wall_keeps_its_wall_and_the_header_above_it(tmp_path):
+    """우리 집 거실·주방 사이 (12-08): 벽 한쪽 끝까지 뚫린 통로와 그 위에 남은 벽(실제 보).
+    스캔만으로 만든 집은 벽을 그대로 세우고, 통로는 잰 폭·높이대로 뚫고, 그 위 윗벽은 벽 높이까지 남긴다"""
+    r = _scan(tmp_path, divider_holes=[(-2.0, 0.8, -1.2, 0.92)])   # 로컬 x -2.0(벽 끝) ~ 0.8: 폭 2.8 m, 바닥부터 2.12 m
+    assert len(r.walls) == 5
+    op, = r.openings
+    w = r.wall(op.wall_id)
+    assert _len(w) == pytest.approx(4.0, abs=0.005) and w.scanned.height_m == pytest.approx(2.4, abs=0.005)
+    assert op.type == "opening" and op.sill_m == pytest.approx(0.0, abs=0.005)
+    assert op.width_m == pytest.approx(2.8 - T, abs=0.005) and op.height_m == pytest.approx(2.12, abs=0.005)
+    # 통로는 닿은 바깥벽 면까지 뚫려 있고 (벽 끝에 걸친 바깥벽 몸통 16 cm만 뺀다), 반대쪽 문설주는 스캔이 잰 자리(벽 끝에서 2.8 m) 그대로다
+    ends = sorted((op.offset_m, _len(w) - op.offset_m - op.width_m))
+    assert ends == pytest.approx([T, 4.0 - 2.8], abs=0.005)
+    boxes = {b["name"]: b for b in boxes_for_room(r)}
+    wb, ob = boxes[w.wall_id], boxes[op.opening_id]
+    assert wb["size"][1] == pytest.approx(2.4, abs=0.005)            # 벽 상자는 천장까지
+    top = ob["center"][1] + ob["size"][1] / 2
+    assert top == pytest.approx(2.12, abs=0.005)                      # 뚫린 곳은 2.12 m까지: 그 위 28 cm가 윗벽
+    assert wb["size"][1] - top == pytest.approx(0.28, abs=0.01)
+
+
+def test_passage_reaching_the_end_of_a_wall_that_stops_at_the_outer_wall_face_is_not_moved(tmp_path):
+    """RoomPlan 벽은 닿는 벽 면에서 끝난다 (우리 집 거실·주방 사이 벽). 벽 끝까지 뚫린 통로는 잰 그대로다:
+    끝에 5 cm 벽 조각을 만들지 않고, 반대쪽 문설주도 옮기지 않는다"""
+    L = 4.0 - T
+    r = _scan(tmp_path, divider_len=L, divider_holes=[(-0.8, L / 2, -1.2, 0.92)])
+    op, = r.openings
+    w = r.wall(op.wall_id)
+    assert _len(w) == pytest.approx(L, abs=0.005)
+    assert op.width_m == pytest.approx(L / 2 + 0.8, abs=0.005)
+    ends = sorted((op.offset_m, _len(w) - op.offset_m - op.width_m))
+    assert ends == pytest.approx([0.0, L / 2 - 0.8], abs=0.005)
+
+
+def test_hole_high_up_in_a_scanned_wall_is_not_a_passage(tmp_path):
+    """강의실 스캔: 머리 위(바닥에서 2.07 m)에만 뚫린 벽 구멍. 걸어서 지나는 통로(opening)가 아니라 턱 있는 구멍(창)으로 둔다"""
+    r = _scan(tmp_path, divider_holes=[(0.2, 1.0, 0.87, 1.2)])
+    op, = r.openings
+    assert op.type == "window"
+    assert op.sill_m == pytest.approx(2.07, abs=0.005) and op.height_m == pytest.approx(0.33, abs=0.005)
+    assert op.width_m == pytest.approx(0.8, abs=0.005)
+
+
+def test_scanned_object_poking_through_the_ceiling_is_cut_at_the_ceiling(tmp_path):
+    """우리 집 상부장: 스캔 상자 윗면이 천장(벽 높이 2.313 m)보다 6 cm 높다. 밑면은 잰 그대로 두고 윗면만 천장에 맞춘다"""
+    r = _scan(tmp_path, chair=(2.0, 2.2, 2.0, 0))   # 높이 0.8 m 상자가 바닥에서 1.8 ~ 2.6 m (천장 2.4 m)
+    o, = r.objects
+    assert o.position[1] - o.bbox_m.h / 2 == pytest.approx(1.8, abs=0.002)
+    assert o.position[1] + o.bbox_m.h / 2 == pytest.approx(2.4, abs=0.002)

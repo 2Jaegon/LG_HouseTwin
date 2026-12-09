@@ -9,10 +9,12 @@
 from __future__ import annotations
 
 import json
+import math
 from functools import lru_cache
 from pathlib import Path
 
 RULES_DIR = Path(__file__).resolve().parents[3] / "data" / "catalog" / "install" / "cooktop"
+HOOD_RULES_DIR = RULES_DIR.parent / "hood"
 FAIL, CHECK, OK, NA, INFO = "fail", "check", "candidate", "na", "info"
 VERDICT_KO = {FAIL: "부적합", CHECK: "확인 필요", OK: "적합 후보", NA: "해당 없음", INFO: "참고"}
 ORIGIN_KO = {"measured": "실측", "scan": "스캔", "design": "설계값", "mock": "모의 입력"}
@@ -37,6 +39,38 @@ def rules_for(sku: str | None) -> dict | None:
 @lru_cache(maxsize=1)
 def sources() -> dict:
     return json.loads((RULES_DIR / "sources.json").read_text(encoding="utf-8"))
+
+
+def valid_hood_rules(rules: dict | None) -> bool:
+    """도형 이름이나 임의 dict는 공식 설치 규칙이 아니다. 서버 관리 규칙의 최소 계약."""
+    if not isinstance(rules, dict) or not rules.get("model"):
+        return False
+    source, height, size = (rules.get(k) or {} for k in ("source", "height_above_cooktop", "size_mm"))
+    mounts, compatible = rules.get("mounts"), rules.get("compatible_cooktops")
+    if not all(isinstance(x, dict) for x in (source, height, size)):
+        return False
+    if not isinstance(mounts, list) or not mounts or not all(isinstance(x, str) for x in mounts):
+        return False
+    if not isinstance(compatible, list) or not compatible or not all(isinstance(x, str) and x for x in compatible):
+        return False
+    def positive(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v > 0
+    return bool(source.get("kind") == "official_installation_manual" and str(source.get("url", "")).startswith("https://")
+                and source.get("title") and set(mounts) <= {"wall", "ceiling", "cabinet"}
+                and height.get("from") in ("glass", "countertop") and positive(height.get("min")) and positive(height.get("max"))
+                and height["min"] <= height["max"] and all(positive(size.get(k)) for k in ("width", "depth", "height_min", "height_max"))
+                and size["height_min"] <= size["height_max"])
+
+
+def hood_rules_for(model: str | None) -> dict | None:
+    """검증된 국내 후드 모델만 명시적으로 추가한다. 선택 문자열 자체는 설치 증거가 아니다."""
+    if not isinstance(model, str) or not model or len(model) > 64 or not model.replace("-", "").replace("_", "").isalnum():
+        return None
+    path = HOOD_RULES_DIR / f"{model}.json"
+    if not path.is_file():
+        return None
+    rules = json.loads(path.read_text(encoding="utf-8"))
+    return rules if valid_hood_rules(rules) and rules["model"] == model else None
 
 
 def glass_above_mm(rules: dict | None) -> float | None:
@@ -198,7 +232,7 @@ def _site_item(code, label, ans, *, unknown, ok, bad, action) -> dict:
 def _hood_items(setup: dict, hood: dict, hood_rules: dict | None) -> list[dict]:
     checks = setup.get("hood_checks") or {}
     out = []
-    if hood_rules:
+    if valid_hood_rules(hood_rules):
         out.append(_item("hood_model", "후드 모델", OK, used={"text": hood_rules.get("model")}, official=(hood_rules.get("source") or {}).get("title")))
     else:
         out.append(_item("hood_model", "후드 모델과 설치 설명서", CHECK, used={"text": hood.get("model")} if hood.get("model") else None,
@@ -220,6 +254,9 @@ def _hood_items(setup: dict, hood: dict, hood_rules: dict | None) -> list[dict]:
     if hood.get("state") == "blocked" or clash.get("over_ceiling") or (hood.get("ceiling_m") and top > hood["ceiling_m"] + 0.002):
         out.append(_item("space", "고정할 공간", FAIL, used=room, reason=hood.get("note") or "후드가 천장보다 높아 들어가지 않아요",
                          action="후드 높이나 자리를 바꿔 주세요"))
+    elif hood.get("ceiling_m") is None:
+        out.append(_item("space", "고정할 공간", CHECK, reason="천장 높이가 없어 후드 설치 공간을 확인할 수 없어요",
+                         action="천장 높이를 실측해 주세요"))
     else:
         out.append(_item("space", "고정할 공간", OK, used=room, surface="후드 밑면 ~ 천장 (스캔한 천장 높이)"))
     cabs = clash.get("cabinets") or []

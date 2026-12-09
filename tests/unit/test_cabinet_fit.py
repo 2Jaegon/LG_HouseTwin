@@ -50,7 +50,7 @@ def test_existing_cabinet_keeps_its_size_when_appliance_changes():
     big = judge(prod("G646GBB031"), c, RULES.get("G646GBB031"))
     assert kimchi["verdict"] == "fit"
     assert big["verdict"] == "no_fit" and axis(big, "w")["short_mm"] == 922 - 705
-    assert axis(big, "w")["source"] == "measured" and c["outer_mm"]["w"] == 760
+    assert axis(big, "w")["source"] == "measured" and c["outer_mm"]["w"] == 705 + 36  # 3D 외경은 잰 안쪽 + 측판
 
 
 def test_missing_measurement_is_never_fit():
@@ -95,7 +95,7 @@ def dw_cab(inner_w=600, h=850, d=600, **parts):
 
 def test_dishwasher_width_bands_follow_the_guide():
     rule = RULES.get("DUE6BGE")
-    assert judge(prod("DUE6BGE"), dw_cab(602), rule)["verdict"] == "fit"
+    assert judge(prod("DUE6BGE"), dw_cab(602), rule, {"front_checked": True, "front": []})["verdict"] == "fit"
     narrow = judge(prod("DUE6BGE"), dw_cab(599), rule)
     assert axis(narrow, "w")["verdict"] == "conditional" and narrow["verdict"] == "conditional"
     tiny = judge(prod("DUE6BGE"), dw_cab(596), rule)

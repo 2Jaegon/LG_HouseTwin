@@ -9,6 +9,8 @@ from __future__ import annotations
 import math
 
 from recommender import cooktop_install as ci
+from recommender import kitchen_install as ki
+from recommender import utility as U
 from recommender.mount import hang
 from recommender.collide import span
 from recommender.pose import HOOD_GAP_M, MOUNT_SKUS, Pose, overlaps, rect
@@ -32,7 +34,7 @@ class CooktopMixin:
         return getattr(service, kind)(msg)
 
     def _is_cooktop(self, x: dict) -> bool:
-        return bool(x.get("size_m")) and x.get("on") and self._inset(x.get("sku")) and not self._undersink(x.get("sku"))
+        return bool(x.get("size_m") and (x.get("on") or x.get("in_cab")) and self._inset(x.get("sku")) and not self._undersink(x.get("sku")))
 
     @staticmethod
     def _cook_setup(x: dict) -> dict:
@@ -56,15 +58,35 @@ class CooktopMixin:
             case = (rules["case_configs"]["freestanding_case"]["models"].get(s.get("case_model")) or {}).get("height_mm", 0)
         return float(x.get("base_m") or 0) + (above + case) / 1000
 
-    def _ceiling_at(self, room, c) -> float:
-        from recommender.pose import _nearest_wall, _wall_height
-        return _wall_height(_nearest_wall(room, c)[0]) if room.walls else 2.4
+    def _ceiling_info(self, room, c, project: dict | None = None) -> dict:
+        from recommender.pose import _nearest_wall
+        # 가구의 _ceiling과 같은 우선순위: 확인 입력 → 벽 실측 → 스캔.
+        kitchen = ((project or {}).get("scene_state") or {}).get("kitchen") or {}
+        supplied = kitchen.get("ceiling_mm")
+        if isinstance(supplied, (int, float)) and not isinstance(supplied, bool) and math.isfinite(supplied) and supplied > 0:
+            return {"height_m": supplied / 1000, "origin": "reported", "source": "입력"}
+        if not room.walls:
+            return {"height_m": None, "origin": None}
+        wall = _nearest_wall(room, c)[0]
+        measured = wall.measured.height_m if wall.measured else None
+        height = measured or wall.scanned.height_m
+        if not isinstance(height, (int, float)) or not math.isfinite(height) or height <= 0:
+            return {"height_m": None, "origin": None}
+        origin = "measured" if measured and wall.measured.by in ("technician", "customer") else "scan"
+        return {"height_m": height, "origin": origin, "wall_id": wall.wall_id}
+
+    def _ceiling_at(self, room, c, project: dict | None = None) -> float | None:
+        return self._ceiling_info(room, c, project)["height_m"]
 
     def _hood_candidate(self, room, p: dict, x: dict) -> dict:
         """이 인덕션 위에 달 후드 후보. 벽부형은 가까운 벽에 맞춰 정렬하고(인덕션 각도를 따라 돌지 않는다),
         걸 벽이 없으면 공중에 띄우지 않고 '방식 변경 필요'로 돌려준다."""
         c, yaw = tuple(x["center_xz"]), x["yaw_rad"]
-        ceiling = self._ceiling_at(room, c)
+        ceiling = self._ceiling_at(room, c, p)
+        if ceiling is None:
+            kind = x.get("hood_kind") if x.get("hood_kind") in HOOD_SKU else "island"
+            return {"state": "needs_change", "kind": kind, "sku": HOOD_SKU[kind],
+                    "note": "천장 높이가 확인되지 않아 후드 설치 공간을 계산할 수 없어요"}
         base = round(self._glass_top(x) + HOOD_GAP_M, 3)
         wide = 0.9 if x["size_m"][0] > self.HOOD_WIDE_OVER_M else 0.6
         faces = self._wall_faces(room, p, set(p["scene_state"].get("hidden_walls") or []))
@@ -118,11 +140,12 @@ class CooktopMixin:
         ux, uz = math.cos(h["yaw_rad"] - math.pi / 2), math.sin(h["yaw_rad"] - math.pi / 2)
         side = abs((x["center_xz"][0] - c[0]) * ux + (x["center_xz"][1] - c[1]) * uz)
         cover = "none" if not overlaps(body, mine) else "full" if side <= max(w - x["size_m"][0], 0) / 2 + 0.05 and off <= self.HOOD_WALL_REACH_M + 0.05 else "partial"
-        ceiling = self._ceiling_at(room, c)
+        ceiling = self._ceiling_at(room, c, p)
         preset = next((q["name"] for q in (h.get("preset"),) if q), None)
         return {"confirmed": confirmed, "state": h.get("state", "ok"), "kind": kind, "mount": "ceiling" if kind == "island" else "wall",
                 "wall_id": h.get("wall_id"), "model": preset, "base_m": base, "size_m": list(h["size_m"]), "ceiling_m": ceiling,
-                "clash": {"cabinets": cabs, "windows": wins, "over_ceiling": base + hh > ceiling + 0.002},
+                "ceiling_origin": self._ceiling_info(room, c, p)["origin"],
+                "clash": {"cabinets": cabs, "windows": wins, "over_ceiling": ceiling is not None and base + hh > ceiling + 0.002},
                 "cover": cover, "offset_mm": round(off * 1000), "note": h.get("note")}
 
     def _label(self, y: dict) -> str:
@@ -171,10 +194,14 @@ class CooktopMixin:
                 continue  # 이 벽 앞에 있지 않다
             d = min(abs((q[0] - a[0]) * nx + (q[1] - a[1]) * nz) for q in body) - t / 2
             gap = d if gap is None else min(gap, d)
-        below = None
+        below, highest = None, -math.inf
         bottom = self._glass_top(x) - x["size_m"][1]
         for y in p["scene_state"]["placements"]:
-            if y is x or is_decor(y.get("sku")) or not y.get("size_m") or float(y.get("base_m") or 0) > 0.05:
+            if y.get("placement_id") == x.get("placement_id") or is_decor(y.get("sku")) or not y.get("size_m"):
+                continue
+            y0 = float(y.get("base_m") or 0)
+            top = y0 + y["size_m"][1]
+            if y0 >= bottom or top <= highest:
                 continue
             if not overlaps(body, rect(tuple(y["center_xz"]), y["yaw_rad"] - math.pi / 2, y["size_m"][0], y["size_m"][2])):
                 continue
@@ -182,11 +209,64 @@ class CooktopMixin:
                 cat = self.catalog.get(y["sku"]).category
             except KeyError:
                 continue
+            if cat == "cooktop":
+                continue
             below = {"kind": BELOW_KIND.get(cat, "other"), "sku": y["sku"], "origin": "design",
-                     "gap_mm": round((bottom - y["size_m"][1]) * 1000, 1)}
-            break
+                     "gap_mm": round((bottom - top) * 1000, 1)}
+            highest = top
         return {"wall_gap_mm": None if gap is None else round(max(gap, 0) * 1000), "wall_gap_origin": "scan",
                 "glass_top_m": round(self._glass_top(x), 4), "below": below}
+
+    def _kitchen_install_review(self, room, project: dict, spec: dict, placements=None) -> dict:
+        """검사할 실제 후보 배치와 저장된 최신 현장 사실만 읽는다. 프로젝트를 바꾸지 않는다."""
+        scene = project.get("scene_state") or {}
+        targets = list(scene.get("placements") or []) if placements is None else list(placements)
+        by_id = {x.get("placement_id"): x for x in [*(scene.get("placements") or []), *targets]}
+        normalized = []
+        for placement in targets:
+            x = dict(placement)
+            sku = x.get("sku") or ""
+            try:
+                product = self.catalog.get(sku)
+                x["category"], x["name"] = product.category, product.name
+            except KeyError:
+                # 사용자 정의 가구의 역할은 서버가 붙인 표식이다. 실제 LG 종류를 덮어쓰지 않는다.
+                x["category"] = x.get("category") or x.get("planning_role")
+                if x.get("cab"):
+                    # 싱크는 가구 자체가 설비다. 가전장은 별도 LG child의 설치를 중복 판정하지 않는다.
+                    x["category"] = "sink" if x["cab"].get("kind") == "sink" else None
+                elif sku == "decor:sink":
+                    x["category"] = "sink"
+            parent = by_id.get(x.get("in_cab") or x.get("on")) or {}
+            parent_island = bool(parent.get("island") or ((parent.get("cab") or {}).get("parts") or {}).get("island")
+                                 or parent.get("sku") == "decor:islandtable")
+            # 재연결 전 child의 예전 표식보다 현재 실제 호스트를 우선한다.
+            x["island"] = parent_island if parent else bool(x.get("island"))
+            normalized.append(x)
+        # 후보의 위치에서 하부 제품 간섭을 검사한다. 이전 배치로 대신 검사하지 않는다.
+        shadow = {**project, "scene_state": {**scene, "placements": list(by_id.values())}}
+        home = scene.get("home") or {}
+        pins = [pin for pin in home.get("pins", []) if not spec.get("zone_id") or not pin.get("zone_id") or pin["zone_id"] == spec["zone_id"]]
+        cook_reviews, utility_reviews = {}, {}
+        for x in normalized:
+            if not x.get("size_m") or not x.get("center_xz"):
+                continue
+            pid, category = x.get("placement_id"), x.get("category")
+            if category == "cooktop":
+                geom = self._cook_geom(room, shadow, x)
+                x["glass_top_m"] = geom["glass_top_m"]
+                cook_reviews[pid] = ci.review(x["sku"], ci.rules_for(x["sku"]), self._cook_setup(x), geom, None)
+            if category == "sink":
+                utility_reviews[pid] = ki.sink_utility(x, pins)
+                old_sinks = self._kitchen_sinks(project.get("project_id"), room)
+                x["utility_moved"] = bool(old_sinks and min(math.dist(x["center_xz"], (o.position[0], o.position[2])) for o in old_sinks) > 0.5)
+            elif category and not is_decor(x.get("sku")):
+                utility_reviews[pid] = U.judge({"sku": x.get("sku"), "category": category, "name": x.get("name", "")}, x, pins)
+        site = ((scene.get("kitchen") or {}).get("planning_site") or {})
+        at = next((x["center_xz"] for x in normalized if x.get("island") and x.get("category") == "cooktop"),
+                  next((x["center_xz"] for x in normalized if x.get("center_xz")), (0, 0)))
+        return ki.review(normalized, site, cooktop_reviews=cook_reviews, utility_reviews=utility_reviews,
+                         hood_rules=ci.hood_rules_for(site.get("hood_model")), ceiling=self._ceiling_info(room, at, project))
 
     def _sync_hoods(self, room, p: dict) -> None:
         """인덕션마다 후보와 판정을 다시 적는다. 놓은 후드는 옮기지도 지우지도 않는다 (인덕션이 빠지면 연결만 푼다)."""

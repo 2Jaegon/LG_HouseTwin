@@ -4,12 +4,14 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "../vendor/meshopt/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { lookRadPerPx } from "./walk.js";
+import { clickLocks, lookRadPerPx, walkHint } from "./walk.js";
 import { wantVelocity, ease, isMoving } from "./camkeys.js";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import { EYE_H, RUN, WALK, easeVel, isBlocked, moveVector, spawnPoint, step } from "./walk.js";
 import { lookYaw } from "./stops.js";
+import { viewToWorld } from "./planmath.js";
 import { wallFade } from "./cutaway.js";
+import { selectableWallChains } from "./wallspan.js";
 import { pointerAngle, turnTo, snapTurn, degLabel } from "./rotring.js";
 import { reachOf, HANDLE_OUT_M } from "./stretch.js";
 import { DOOR_BACK_M } from "./slot.js";
@@ -22,14 +24,27 @@ import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 import { toast } from "./core.js";
+import { announceScene } from "./sceneready.js";
 import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.js";
 import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
 import { counterHoles } from "./cabinet.js";
+import { ceilingSurface, ceilingRings, ceilingGeometry } from "./ceiling.js";
+import { makeKitchenAreaLayer } from "./kitchenarea3d.js";
+import { buildReferenceInterior } from "./referenceinterior3d.js";
+import { makeDiningHintLayer } from "./dininghint3d.js";
+import { createLightLayer } from "./pendant3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
+import { ensureF2, f2Of } from "./furniture2.js";
+import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
+
+// 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
+let assetsLoading = false;
+THREE.DefaultLoadingManager.onStart = () => { assetsLoading = true; };
+THREE.DefaultLoadingManager.onLoad = () => { assetsLoading = false; };
 
 const VERDICT_HEX = { fit: 0x1e7a4f, conditional: 0x1e7a4f, no_fit: 0xb3261e, unknown: 0x5b6370 };
 // 고른 것도 판정 색 그대로 (빨강 = 안 들어감으로 읽히므로 선택·필요 공간에 LG 레드를 쓰지 않는다)
@@ -126,11 +141,19 @@ function loadModel(sku) {
   if (pending.has(sku)) return pending.get(sku);
   if (sku.startsWith("decor:")) {
     // 공간 꾸미기 가구: 기준 크기 모델을 배치 크기에 맞춰 부품별로 늘린다 (room3d.fitFurniture)
-    const job = furnitureTemplate(sku.slice(6)).then((t) => {
-      if (!t) return false;
-      templates.set(sku, { decor: true, scene: t.scene, ref: t.ref });
+    // 기본 가구에 없으면 v2 가구 (furniture2.js): 크기마다 모델 하나, 늘이지 않고 그대로 그린다
+    const job = furnitureTemplate(sku.slice(6)).then(async (t) => {
+      if (t) {
+        templates.set(sku, { decor: true, scene: t.scene, ref: t.ref });
+        return true;
+      }
+      await ensureF2();
+      const f2 = f2Of(sku);
+      if (!f2) return false;
+      const g = await gltf.loadAsync(f2.v2.glb);
+      templates.set(sku, { f2, scene: g.scene });
       return true;
-    });
+    }).catch((e) => { console.warn(`가구 모델을 못 불러와 치수 상자로 그려요: ${sku}`, e); return false; });
     pending.set(sku, job);
     return job;
   }
@@ -225,8 +248,8 @@ export function makeViewer(el, handlers = {}) {
   composer.addPass(gtao);
   composer.addPass(new OutputPass());
   const ctl = new OrbitControls(cam, renderer.domElement);
-  ctl.enableDamping = true;
-  ctl.dampingFactor = 0.14; // 손을 떼면 금방 선다 (기본 0.05는 미끄러지듯 오래 흘러서 붕 뜬 느낌)
+  // 관성 없음: 끈 만큼만 바로 돌고 손을 떼면 그 자리에 선다. 켜 두면(0.14) 장면마다 조금씩 따라가서 손을 뗀 뒤에도 0.5초쯤 더 돌아 느리게 따라오는 느낌이 났다
+  ctl.enableDamping = false;
   ctl.maxPolarAngle = Math.PI * 0.49; // 바닥 아래로는 못 내려가게
   ctl.minDistance = 1.2;                // 가구 속으로 파고들지 않게
   // 휠을 누른 채 끌면 화면 중심을 옮긴다 (CAD·Blender처럼). 확대는 휠 굴리기, 오른쪽 끌기도 이동
@@ -236,9 +259,35 @@ export function makeViewer(el, handlers = {}) {
   ctl.zoomToCursor = true; // 휠로 확대하면 커서가 가리키는 곳으로 다가간다 (Planner 5D·지도처럼)
   let grid = null, held = null; // 집어 든 물건 (건축 모드)
   let objectCats = {};           // 스캔 가구 id → 종류 (room.json)
+  let objectLooks = {};          // 스캔 가구 id → 그릴 모양 (욕실 개수대는 basin)
   let objectColors = {};         // 스캔 가구 id → 고른 색
   let objectPartColors = {};     // 스캔 가구 id → {부위: 색}
   let model = null, framed = false, keepCam = false, alive = true, walls = [], center = new THREE.Vector3();
+  let sceneVisibility = { objects: new Set(), walls: new Set(), openings: new Set() }, sceneVisibilityKey = "";
+  const hiddenVisibility = new WeakMap();
+  const isSceneNodeHidden = (node) => {
+    const kind = node.userData?.kind ?? node.parent?.userData?.kind;
+    if (node.userData?.objectId && sceneVisibility.objects.has(node.userData.objectId)) return true;
+    return kind === "object" ? sceneVisibility.objects.has(node.name)
+      : kind === "wall" ? sceneVisibility.walls.has(node.name)
+      : ["door", "window", "opening"].includes(kind) && sceneVisibility.openings.has(node.name);
+  };
+  const syncRoomVisibility = (root = model) => {
+    if (!root) return false;
+    let changed = false;
+    const attached = new Set();
+    root.traverse((node) => { if (isSceneNodeHidden(node) && node.userData?.baseboard) attached.add(node.userData.baseboard); });
+    root.traverse((node) => {
+      if (isSceneNodeHidden(node) || attached.has(node)) {
+        if (!hiddenVisibility.has(node)) hiddenVisibility.set(node, node.visible);
+        if (node.visible) { node.visible = false; changed = true; }
+      } else if (hiddenVisibility.has(node)) {
+        const visible = hiddenVisibility.get(node); hiddenVisibility.delete(node);
+        if (node.visible !== visible) { node.visible = visible; changed = true; }
+      }
+    });
+    return changed;
+  };
   const tmp = new THREE.Vector3(), toCam = new THREE.Vector3();
 
   // 화면에서 그리는 층: 바닥 오버레이 → 놓은 제품 → 미리 보기
@@ -249,6 +298,10 @@ export function makeViewer(el, handlers = {}) {
   let overlayTurn = 0;
   overlay.renderOrder = 1;
   scene.add(overlay);
+  const kitchenAreaLayer = makeKitchenAreaLayer(THREE);
+  scene.add(kitchenAreaLayer.group);
+  const diningHintLayer=makeDiningHintLayer(THREE,{label:textSprite});
+  scene.add(diningHintLayer.group);
   const wifiLayer = makeWifiLayer(scene); // 와이파이: 연속 히트맵 + 등고선 + 탐침 (wifi/heat3d.js)
   const products = new THREE.Group();
   // 빌트인 설계안의 연속 상판·걸레받이 (고르기 대상이 아니라 products와 따로 둔다)
@@ -430,6 +483,14 @@ export function makeViewer(el, handlers = {}) {
     }
   };
   let wakeAt = 0; // 이때까지는 서 있어도 계속 그린다 (화면 크기가 바뀌었거나 문이 움직일 때)
+  const lightingLayer=createLightLayer(scene,{loadModel:loadAsset,wake:()=>{wakeAt=performance.now()+1000;warmNeeded=true;},onError:()=>toast('조명 3D 모델을 불러오지 못했어요',true)});
+  let lightSetGeneration = 0, lightGeometrySig = "[]";
+  const updateLightOcclusion = (lights) => {
+    const models = new Map((lights || []).map((light) => [light.light_id, light.model]));
+    const sig = JSON.stringify(lightingLayer.info().map((info) => [info.light_id, models.get(info.light_id), info.visible, info.bounds_m, info.lamps])
+      .sort(([a], [b]) => a.localeCompare(b)));
+    if (sig !== lightGeometrySig) { lightGeometrySig = sig; invalidateOcclusion(); }
+  };
   const resize = () => {
     const w = el.clientWidth, h = el.clientHeight;
     if (!w || !h) return;
@@ -445,7 +506,7 @@ export function makeViewer(el, handlers = {}) {
   ro.observe(el);
   resize();
   // ---------- 1인칭 둘러보기 ----------
-  // 눈높이 1.6 m에서 WASD로 걷고, 화면을 끌어서 둘러본다(끄는 동안만 천천히 돈다). 벽·가구·제품은 못 지나간다.
+  // 눈높이 1.6 m에서 WASD로 걷고, 마우스를 고정해 움직이는 대로 둘러본다 (Esc 뒤에는 끌어서). 벽·가구·제품은 못 지나간다.
   const plc = new PointerLockControls(cam, renderer.domElement);
   plc.pointerSpeed = 0.8;
   let camKeys = {}, camVel = [0, 0, 0]; // 키보드로 화면 움직이기 (누르고 있는 동안)
@@ -480,16 +541,31 @@ export function makeViewer(el, handlers = {}) {
     pointerEvents: "none", textAlign: "center", zIndex: 3 });
   // 손으로 쓰는 화면에는 키보드 안내를 보이지 않는다
   const touchOnly = globalThis.matchMedia?.("(hover: none) and (pointer: coarse)").matches;
-  walkHud.innerHTML = touchOnly ? "화면을 끌어서 둘러봐요"
-    : "<b>W A S D</b> 걷기 · <b>방향키</b> 둘러보기 · <b>Shift</b> 빠르게<br>화면을 끌어서 둘러봐도 돼요";
+  walkHud.innerHTML = walkHint({ touch: touchOnly });
+  // 마우스 고정: 걸어 보기에 들어가거나 화면을 한 번 누르면 마우스를 화면에 고정해 움직이는 대로 둘러본다.
+  // Esc를 누르면 브라우저가 풀어 주고, 그때부터는 예전처럼 누른 채 끌어서 둘러본다
+  const canLock = !touchOnly && typeof renderer.domElement.requestPointerLock === "function";
+  const lockPointer = () => {
+    if (!walk || !canLock || plc.isLocked) return;
+    try { renderer.domElement.requestPointerLock()?.catch?.(() => {}); } catch { /* Esc 직후 잠깐은 브라우저가 거절한다: 다시 누르면 된다 */ }
+  };
   const cross = document.createElement("div");
   cross.hidden = true;
   Object.assign(cross.style, { position: "absolute", left: "50%", top: "50%", width: "6px", height: "6px", margin: "-3px 0 0 -3px",
     borderRadius: "50%", background: "rgba(255,255,255,.85)", boxShadow: "0 0 0 1px rgba(0,0,0,.35)", pointerEvents: "none", zIndex: 3 });
   if (getComputedStyle(el).position === "static") el.style.position = "relative";
   el.append(walkHud, cross, ringChip);
-  plc.addEventListener("lock", () => { walkHud.hidden = true; cross.hidden = false; });
-  plc.addEventListener("unlock", () => { if (walk) { walkHud.hidden = false; cross.hidden = true; } walk && (walk.keys = {}); });
+  plc.addEventListener("lock", () => {
+    if (!walk) { plc.unlock(); return; } // 고정 요청이 늦게 와서 이미 걸어 보기를 나온 뒤면 바로 푼다
+    look = null;
+    renderer.domElement.style.cursor = "";
+    walkHud.innerHTML = walkHint({ locked: true });
+    walkHud.hidden = !walk; cross.hidden = false;
+  });
+  plc.addEventListener("unlock", () => {
+    walkHud.innerHTML = walkHint({ touch: touchOnly });
+    if (walk) { walkHud.hidden = false; cross.hidden = true; renderer.domElement.style.cursor = "grab"; walk.keys = {}; }
+  });
   // 들를 곳까지 데려다주기: 길을 따라 걸으면서 가는 쪽을 보고, 다 와서는 그곳에서 볼 방향으로 돈다
   const GLIDE_SPEED = 1.5, GLIDE_TURN = 3.5, GLIDE_AHEAD_M = 0.6, GLIDE_FACE_M = 0.7, GLIDE_PITCH = -0.06;
   // 들를 곳에 잠깐 서 있는 사이(걸음이 없을 때)에 눌러도 이어 보기는 멈춰야 한다
@@ -527,7 +603,8 @@ export function makeViewer(el, handlers = {}) {
       d.want = !on ? 0 : far < DOOR_NEAR_M ? 1 : far > DOOR_FAR_M ? 0 : d.want ?? 0;
       if (dt != null && Math.abs(d.want - d.open) < 1e-3) { if (d.open === d.want) continue; d.open = d.want; }
       else d.open += (d.want - d.open) * (dt == null ? 1 : Math.min(1, dt / DOOR_SWING_S));
-      d.pivot.rotation.y = (-Math.PI / 2) * d.open;
+      if (d.slide) d.pivot.position.x = d.x0 - d.slide * d.open; // 미닫이: 돌지 않고 벽 줄을 따라 제 끝 쪽으로
+      else d.pivot.rotation.y = (-Math.PI / 2) * d.open;
       doorsBusy = true;
     }
   };
@@ -563,13 +640,51 @@ export function makeViewer(el, handlers = {}) {
   ceilingMesh.receiveShadow = true;
   ceilingMesh.visible = false;
   scene.add(ceilingMesh);
+  const kitchenCeiling = new THREE.Mesh(new THREE.BufferGeometry(), ceilingMesh.material);
+  kitchenCeiling.receiveShadow = true;
+  kitchenCeiling.visible = false;
+  scene.add(kitchenCeiling);
+  ceilingMesh.raycast = kitchenCeiling.raycast = () => {}; // 위에서 볼 때 숨은 천장이 누르기를 가로채지 않게
+  let kitchenCeilingSurface = null;
+  const refreshCeilings = () => {
+    const c = shell?.userData.ceiling;
+    if (!c) return;
+    const rings = ceilingRings(c, kitchenCeilingSurface);
+    ceilingMesh.geometry.dispose();
+    ceilingMesh.geometry = ceilingGeometry(THREE, rings.outer, rings.holes);
+    ceilingMesh.rotation.set(0,0,0);
+    ceilingMesh.scale.set(1,1,1);
+    ceilingMesh.position.set(0,c.y,0);
+    ceilingMesh.material.side = THREE.DoubleSide;
+    kitchenCeiling.geometry.dispose();
+    kitchenCeiling.geometry = kitchenCeilingSurface ? ceilingGeometry(THREE,kitchenCeilingSurface.polygon_m) : new THREE.BufferGeometry();
+    kitchenCeiling.position.y = kitchenCeilingSurface?.height_m || 0;
+    kitchenCeiling.visible = !!walk && !!kitchenCeilingSurface;
+    // shadowShell의 전집 천장도 같은 구멍을 둔다. 영역 밖 벽과 천장 높이는 그대로다.
+    const roof = shell.children.find(o=>o.isMesh && (o.userData.ceilingRoof || Math.abs(o.position.y-c.y-.03)<.005));
+    if (roof) {
+      roof.geometry.dispose();
+      roof.geometry = ceilingGeometry(THREE,rings.outer,rings.holes);
+      roof.position.set(0,c.y,0); roof.userData.ceilingRoof = true;
+      roof.material.side = THREE.DoubleSide;
+      const old = shell.children.find(o=>o.userData.kitchenCeilingRoof);
+      if (old) { shell.remove(old); old.geometry.dispose(); }
+      if (kitchenCeilingSurface) {
+        const patch = new THREE.Mesh(ceilingGeometry(THREE,kitchenCeilingSurface.polygon_m),roof.material);
+        patch.position.y = kitchenCeilingSurface.height_m;
+        patch.castShadow = true; patch.raycast = ()=>{};
+        patch.userData.kitchenCeilingRoof = true;
+        shell.add(patch);
+      }
+    }
+  };
   const solidWalls = () => {
     for (const w of walls) {
       setFade(w, 1);
     }
   };
 
-  let down = null, dragging = null;
+  let down = null, dragging = null, lightDrag = null; // lightDrag: 천장 조명을 천장 면을 따라 끌기
   let grabbing = null, rotKey = false; // 누른 채 끌어 잡기, E를 누른 채 돌리기
   const GRAB_PX = 6, SPIN_RAD_PER_PX = 0.012, SNAP_RAD = Math.PI / 4, WHEEL_RAD = Math.PI / 12;
   // 내장 그래픽처럼 느린 PC에서는 곱게 그린 한 장이 오래 걸려 둘러볼 때 뚝뚝 끊긴다.
@@ -580,6 +695,14 @@ export function makeViewer(el, handlers = {}) {
   const QUIET_MS = 500, QUIET_EVERY_MS = 150; // 걷다가 가만히 서 있으면 가끔만 다시 그린다 → 다시 걸을 때 첫 장이 안 밀린다
   let fullMs = 0, lastBusy = 0, liteFrames = 0, forceLite = false;
   let warmNeeded = false, warmSig = "", warmCount = 0, drawnAt = 0, skipped = 0, fullRun = 0;
+  let occlusionDirty = false, occlusionFrames = 0;
+  const invalidateOcclusion = () => {
+    occlusionDirty = true;
+    renderer.shadowMap.needsUpdate = true;
+    roomEnvDirty = true;
+    warmNeeded = true;
+    wakeAt = Math.max(wakeAt, performance.now() + 200);
+  };
   // 처음 화면에 들어오는 물건은 그리는 준비(셰이더·그림 올리기)에 한참 걸려 걷다가 멈칫한다.
   // 걷기 시작할 때 안 보이는 것까지 한 번 그려 두면 돌아볼 때 멈칫하지 않는다.
   const warmUp = () => {
@@ -619,6 +742,12 @@ export function makeViewer(el, handlers = {}) {
     myGloss.forEach((m) => { if (!m.envMap) m.needsUpdate = true; m.envMap = roomEnv.texture; });
   };
   const renderFrame = (now, dtMs) => {
+    if (occlusionDirty) {
+      occlusionDirty = false; occlusionFrames += 1; drawnAt = now; fullRun = 0;
+      renderer.shadowMap.needsUpdate = true;
+      composer.render();
+      return;
+    }
     if (roomEnvDirty && now - lastBusy > ROOM_ENV_REST_MS && now - roomEnvAt > ROOM_ENV_EVERY_MS) bakeRoomEnv(now);
     if (fullRun >= 2) fullMs = fullMs ? fullMs * 0.8 + dtMs * 0.2 : dtMs; // 곱게 그린 장이 이어질 때 다음 장까지 걸린 시간
     const moves = !!held || !!dragging || doorsBusy || (walkers.length > 0 && !walkersPaused);
@@ -668,6 +797,7 @@ export function makeViewer(el, handlers = {}) {
     for (const r of rigs.values()) r.d.update(dt);
     if (starter.visible) starterMixer?.update(dt);
     stepSunFn?.(dt);
+    lightingLayer.follow(cam.position); // 조명이 빛 수보다 많으면 보는 자리 가까운 것부터 비춘다
     renderFrame(now, dt * 1000);
     requestAnimationFrame(loop);
   })();
@@ -685,9 +815,10 @@ export function makeViewer(el, handlers = {}) {
     spotKey = key;
     cutWalls(model, spots);
     if (shell) { model.remove(shell); shell.traverse((o) => o.geometry?.dispose()); }
-    shell = shadowShell(model, spots.filter((s) => !s.door));
+    shell = shadowShell({ traverse: (visit) => model.traverse((node) => { if (!isSceneNodeHidden(node)) visit(node); }) }, spots.filter((s) => !s.door));
     shell.visible = !!realSun;
     model.add(shell);
+    refreshCeilings();
     renderer.shadowMap.needsUpdate = true;
   };
   const roomC = new THREE.Vector3();
@@ -764,13 +895,15 @@ export function makeViewer(el, handlers = {}) {
     const near = box.clone().expandByScalar(1);
     return cam.position.y >= 1.4 && cam.position.distanceTo(ctl.target) >= 2 && near.containsPoint(ctl.target);
   };
+  let viewTurn = 0; // 평면도를 돌려 그리는 각도(°, planmath.viewTurnDeg)
   const frame = (keep = false) => {
     if (!model) return;
     const box = new THREE.Box3().setFromObject(model);
     const c = box.getCenter(new THREE.Vector3());
     const s = box.getSize(new THREE.Vector3()).length() * Math.max(1, 1.2 / cam.aspect);
     if (!keep || !sensibleCam(box)) {
-      cam.position.set(c.x - s * 0.35, c.y + s * 1.05, c.z + s * 0.55);
+      const [ox, oz] = viewToWorld([-0.35, 0.55], viewTurn); // 평면도를 돌려 그리는 집은 그 방향에서 본다
+      cam.position.set(c.x + s * ox, c.y + s * 1.05, c.z + s * oz);
       ctl.target.copy(c);
     }
     // 그림자 범위를 방에 맞춘다
@@ -839,9 +972,9 @@ export function makeViewer(el, handlers = {}) {
   const productTopY = (xz, skipId) => productTops(skipId).reduce((m, t) => (t.top > m && t.has(xz) ? t.top : m), 0);
   const topY = (surface, xz, skipId) => (surface === "router" ? surfaceY(xz) : surface === "product" ? productTopY(xz, skipId) : null);
   // 들고 있는 것(그룹이면 구성원 모두)을 마지막으로 갈 수 있던 자리에서 to까지 옮길 때 실제로 갈 수 있는 자리
-  const blockHeld = (to) => {
+  const blockHeld = (to, want = to) => {
     if (!held || !handlers.block) return to;
-    const at = handlers.block(held, held.valid || held.xz, to, held.yaw);
+    const at = handlers.block(held, held.valid || held.xz, to, held.yaw, want);
     held.valid = [...at];
     return at;
   };
@@ -953,7 +1086,7 @@ export function makeViewer(el, handlers = {}) {
       g.add(m);
     } else if (tmpl) {
       // Blender로 만든 제품 모델 (models/products/<sku>.glb, 바닥 가운데 원점, 정면 +Z). 꾸미기 가구는 크기에 맞춰 늘린다
-      const m = tmpl.decor ? fitFurniture(tmpl.scene, tmpl.ref, new THREE.Vector3(w, h, d)) : tmpl.clone(true);
+      const m = tmpl.decor ? fitFurniture(tmpl.scene, tmpl.ref, new THREE.Vector3(w, h, d)) : tmpl.f2 ? f2Model(tmpl, w, h, d) : tmpl.clone(true);
       m.traverse((o) => {
         if (!o.isMesh) return;
         o.userData.shared = true;
@@ -1025,14 +1158,22 @@ export function makeViewer(el, handlers = {}) {
     Object.assign(g.userData, { placementId: p.placement_id, sku: p.sku, surface: p.hung ? "wall" : p.tabletop ? "product" : null }); // 문 컨트롤러(rig·rigId)는 남긴다
     return g;
   };
+  // v2 가구 (furniture2.js): 모델을 그대로 복제한다. 판정 상자가 카탈로그 치수와 다를 때만(옛 배치 등) 그 상자에 맞춘다
+  const f2Model = (tmpl, w, h, d) => {
+    const m = tmpl.scene.clone(true), s = tmpl.f2.size_mm;
+    m.scale.set(w / (s.w / 1000), h / (s.h / 1000), d / (s.d / 1000));
+    return m;
+  };
   // 문 열리는 모델: 배치마다 컨트롤러 하나. 다시 그려도(고르기·옮기기) 문 상태는 배치 id로 이어진다
+  // LG 가전은 전달본 rig(rigs/handoff.js), v2 가구는 카탈로그 motions(rigs/furniture2.js)
   const bindRig = (m, p, g) => {
     const spec = rigSpecs.get(modelKey(p)), make = RIG_MAKERS[modelKey(p)];
-    if (!spec || !make) return;
+    const motions = f2Of(p.sku)?.v2.motions;
+    if (!(spec && make) && !motions?.length) return;
     try {
-      const c = make(m, spec);
+      const c = spec && make ? make(m, spec) : createF2Controller(m, motions);
       // 문 위치·경첩 궤적은 전달본 컨트롤러가 정한다 (옆판을 파고들지 않게 안쪽으로 비켜 여는 모델도 있다). 판정에는 쓰지 않는다
-      const r = { c, d: driveRig(c, rigParts(spec)) };
+      const r = { c, d: driveRig(c, spec && make ? rigParts(spec) : f2Parts(motions)) };
       if (rigState.has(p.placement_id)) r.d.restore(rigState.get(p.placement_id));
       rigs.set(p.placement_id, r);
       g.userData.rig = r;
@@ -1109,7 +1250,7 @@ export function makeViewer(el, handlers = {}) {
   const pointFor = (e) => { const sf = handlers.onSurface?.(); return sf === "wall" ? wallPoint(e) : sf === "slot" ? cabPoint(e) || floorPoint(e) : sf ? surfacePoint(e, sf === true ? "router" : sf) : floorPoint(e); };
   const pick = (e) => {
     setNdc(e);
-    const targets = [...products.children];
+    const targets = [...products.children,lightingLayer.group];
     if (routerG.visible) targets.push(routerG);
     if (model) model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object" && o.visible) targets.push(o); });
     // 스캔한 문·창도 눌러서 고른다 (폭 바꾸기). 원래 상자는 안 보이지만 고르는 데 쓴다
@@ -1119,12 +1260,17 @@ export function makeViewer(el, handlers = {}) {
       const walls = [];
       model.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible) walls.push(o); });
       const wh = ray.intersectObjects(walls, false)[0];
-      return wh ? { type: "wall", id: wh.object.name } : null;
+      return wh ? { type: "wall", id: wallHoverMode ? wallChainInfo().byId.get(wh.object.name)?.wall_id || wh.object.name : wh.object.name } : null;
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
-    const hit = ray.intersectObjects(targets, true).find((h) => h.object.visible && h.object.isMesh);
+    const hit = ray.intersectObjects(targets, true).find((h) => {
+      if(!h.object.isMesh)return false;
+      for(let node=h.object;node;node=node.parent)if(!node.visible)return false;
+      return true;
+    });
     if (!hit) return null;
     let o = hit.object;
+    if(o.userData.lightId)return {type:'light',id:o.userData.lightId};
     if (o.userData?.kind === "door" || o.userData?.kind === "window") return { type: "opening", id: o.name };
     while (o && !o.userData?.placementId && o.userData?.kind !== "object" && !o.userData?.router) o = o.parent;
     if (!o) return null;
@@ -1180,10 +1326,12 @@ export function makeViewer(el, handlers = {}) {
     const g = ringDrag, now = pointerAngle(g.item.xz, p);
     // 커서가 뒤쪽(±180°)을 넘어가도 이어지게 잡은 각도를 따라 옮긴다
     const a = snapTurn(turnTo({ rot: g.rot, grab: g.grab }, g.grab + wrap(now - g.grab)), { fine: e.shiftKey, free: e.altKey });
+    const yaw = wrap(g.item.kind === "placement" ? Math.PI / 2 - a : -a);
+    if (handlers.canPose?.({ ...g.item, yaw }) === false) return;
     if (Math.abs(wrap(now - g.grab)) > Math.PI * 0.9) { g.rot = g.a; g.grab = now; } // 반 바퀴 넘게 돌리면 기준을 다시 잡는다
     g.a = a;
     g.moved = g.moved || Math.abs(wrap(a - rotY(g.item.kind, g.item.yaw))) > 1e-4;
-    g.yaw = wrap(g.item.kind === "placement" ? Math.PI / 2 - a : -a);
+    g.yaw = yaw;
     for (const n of g.nodes) n.rotation.y = a;
     rotRing.getObjectByName("arm").rotation.y = a;
     const r = el.getBoundingClientRect();
@@ -1298,7 +1446,26 @@ export function makeViewer(el, handlers = {}) {
     if (g.moved && g.now) handlers.onStretchEnd?.(g.base, g.now, g.axis);
   };
   let wallPick = false; // 벽 철거: 벽을 눌러 고르는 중
-  let wallHoverMode = false, hovered = null; // 맞춤가구 벽 고르기: 커서가 올라간 벽만 물들인다
+  let wallHoverMode = false, hovered = []; // 맞춤가구: 이어진 벽면 전체를 한 번에 고른다
+  let chainCache = null;
+  const wallChainInfo = () => {
+    const meshes = [];
+    model?.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible) meshes.push(o); });
+    const runs = [...new Map(last.list.filter((p) => p.cab?.run && p.wall_id).map((p) => [p.cab.run.id,
+      { wall_id: p.wall_id, ...(p.cab.run.wall_ids ? { wall_ids: p.cab.run.wall_ids } : {}) }])).values()];
+    const key = meshes.map((o) => [o.uuid, ...o.position.toArray(), ...o.scale.toArray(), ...o.quaternion.toArray()].join(",")).join(";") + JSON.stringify(runs);
+    if (chainCache?.model === model && chainCache.key === key) return chainCache;
+    const data = meshes.map((o) => {
+      o.updateWorldMatrix(true, false);
+      const a = o.localToWorld(new THREE.Vector3(-.5, 0, 0)), b = o.localToWorld(new THREE.Vector3(.5, 0, 0));
+      const size = o.getWorldScale(new THREE.Vector3());
+      return { wall_id: o.name, start: [a.x, a.z], end: [b.x, b.z], thickness_m: size.z, scanned: { height_m: size.y } };
+    });
+    const chains = selectableWallChains(data, runs), byId = new Map();
+    for (const chain of chains) for (const id of chain.wall_ids) byId.set(id, chain);
+    chainCache = { model, key, meshes, data, byId };
+    return chainCache;
+  };
   // 벽 물들이기: 원래 재질을 두고 복제본에 빛을 넣는다. k = 0이면 원래대로.
   // 철거는 붉게, 맞춤가구 벽 고르기는 경고로 보이지 않게 '놓을 수 있어요'와 같은 초록빛으로
   const wallGlow = (o, k, hex = "#A50034") => {
@@ -1310,19 +1477,23 @@ export function makeViewer(el, handlers = {}) {
     if (!k && o.userData.pickMat) { [].concat(o.material).forEach((m) => m.dispose()); o.material = o.userData.pickMat; delete o.userData.pickMat; }
   };
   const hoverWall = (o) => {
-    if (hovered === o) return;
-    if (hovered) wallGlow(hovered, 0);
-    hovered = o;
-    if (o) wallGlow(o, wallHoverMode ? 0.26 : 0.22, wallHoverMode ? "#4f8a5b" : undefined);
+    const info = o && wallHoverMode ? wallChainInfo() : null;
+    const ids = info?.byId.get(o.name)?.wall_ids || [];
+    const next = info ? info.meshes.filter((m) => ids.includes(m.name)) : o ? [o] : [];
+    if (hovered.length === next.length && hovered.every((m, i) => m === next[i])) return;
+    hovered.forEach((m) => wallGlow(m, 0));
+    hovered = next;
+    hovered.forEach((m) => wallGlow(m, wallHoverMode ? 0.26 : 0.22, wallHoverMode ? "#4f8a5b" : undefined));
   };
-  let look = null; // 둘러보기에서 마우스를 못 잠글 때(터치 등) 끌어서 둘러보기
+  let look = null, lookFrom = null; // 마우스가 풀려 있을 때(Esc 뒤, 터치) 끌어서 둘러보기. lookFrom = 누른 자리
   const onDown = (e) => {
     if (walk) {
       e.stopPropagation(); // 둘러보기에서는 고르기·집어 들기·배치 없음
       stopGlide();
+      if (plc.isLocked) return; // 고정 중에는 마우스를 움직이기만 하면 돈다
       walkHud.hidden = true;
-      // 마우스를 잠그지 않는다: 누른 채 끄는 동안만, 마우스가 가는 쪽으로 천천히 돈다
-      look = { x: e.clientX, y: e.clientY };
+      // 누른 채 끄는 동안 마우스가 가는 쪽으로 천천히 돈다. 끌지 않고 떼면 마우스를 고정한다 (onUp)
+      look = lookFrom = { x: e.clientX, y: e.clientY };
       renderer.domElement.setPointerCapture?.(e.pointerId);
       renderer.domElement.style.cursor = "grabbing";
       return;
@@ -1335,6 +1506,15 @@ export function makeViewer(el, handlers = {}) {
     const hit = pick(e);
     down = { x: e.clientX, y: e.clientY, hit, p: floorPoint(e) };
     if (e.ctrlKey || e.metaKey || e.shiftKey) return; // Ctrl(⌘)·Shift+클릭은 고르기에 더하기·빼기만 (잡거나 끌지 않는다)
+    const lp = hit?.type === "light" && handlers.lightDrag?.(hit.id);
+    if (lp) {
+      // 천장에 단 조명은 천장 높이 평면을 따라온다 (위에 올린 물건과 같은 surfmove 계산). 누른 자리 그대로 잡는다
+      e.preventDefault();
+      ctl.enabled = false;
+      lightDrag = { id: hit.id, plane: lp.plane_m, xz: lp.center_xz, grab: grabOffset(lp.center_xz, planePoint(e, lp.plane_m)), moved: false };
+      renderer.domElement.setPointerCapture?.(e.pointerId);
+      return;
+    }
     if ((hit?.type === "placement" || hit?.type === "object") && handlers.canGrab?.(hit)) {
       // 고른 물건 위에서 누르고 끌면 잡혀서 따라온다 (잡아도 되는지는 canGrab이 정한다). 놓으면 그 자리에 내려놓는다
       e.preventDefault(); // 끄는 동안 화면 글자가 파랗게 잡히지 않게
@@ -1368,6 +1548,12 @@ export function makeViewer(el, handlers = {}) {
     }
     if (stretchDrag) { moveStretch(e); return; }
     if (ringDrag) { moveRing(e); return; }
+    if (lightDrag) {
+      if (!lightDrag.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) lightDrag.moved = true;
+      const q = lightDrag.moved && (planePoint(e, lightDrag.plane) || floorPoint(e, 0.01)); // 천장보다 아래에서 올려다보면 평면이 없다: 바닥으로
+      if (q) { lightDrag.xz = [q[0] + lightDrag.grab[0], q[1] + lightDrag.grab[1]]; lightingLayer.moveTo(lightDrag.id, lightDrag.xz); }
+      return;
+    }
     if (grabbing && !held && Math.hypot(e.clientX - down.x, e.clientY - down.y) > GRAB_PX) {
       const g = grabbing;
       grabbing = null;
@@ -1378,8 +1564,10 @@ export function makeViewer(el, handlers = {}) {
       } else ctl.enabled = true;
     }
     if (held && !held.dropping && rotKey && held.surface !== "wall" && !held.group) { // E를 누른 채 마우스를 좌우로: 잡은 물건이 돈다 (Shift는 45°씩)
-      held.spin = (held.spin ?? held.yaw) + e.movementX * SPIN_RAD_PER_PX;
-      held.yaw = e.shiftKey ? Math.round(held.spin / SNAP_RAD) * SNAP_RAD : held.spin;
+      const spin = (held.spin ?? held.yaw) + e.movementX * SPIN_RAD_PER_PX;
+      const yaw = e.shiftKey ? Math.round(spin / SNAP_RAD) * SNAP_RAD : spin;
+      if (handlers.canPose?.({ ...held, yaw }) === false) return;
+      held.spin = spin; held.yaw = yaw;
       held.turned = true;
       held.freeYaw = undefined;
       handlers.onHoldMove?.(held, held.xz);
@@ -1402,6 +1590,7 @@ export function makeViewer(el, handlers = {}) {
       const q = held.surface ? planePoint(e, held.plane) : floorPoint(e, 0.01);
       if (q) {
         held.xz = [q[0] + held.grab[0], q[1] + held.grab[1]];
+        const want = held.xz; // 포인터가 정한 자리 (붙기 전). 벽 넘어가기는 이 자리로 잰다
         // 벽·가전 옆에 가까이 가면 착 붙는다 (Alt를 누르고 있으면 붙지 않는다)
         // 벽에 붙으면서 돌아간 방향은 벽에서 떼면 원래대로 돌아온다 (지나가다 붙었다고 방향이 바뀐 채 남지 않게)
         // 그룹은 붙이지 않는다 (구성원 간격·방향 그대로 평행 이동)
@@ -1409,7 +1598,7 @@ export function makeViewer(el, handlers = {}) {
         setCarve(sn?.carve || null);
         if (sn) { held.freeYaw ??= held.yaw; held.xz = sn.xz; held.yaw = sn.yaw; }
         else if (held.freeYaw !== undefined) { held.yaw = held.freeYaw; held.freeYaw = undefined; }
-        held.xz = blockHeld(held.xz); // 다른 가구·벽을 지나가지 않게: 처음 닿는 자리에서 멈추고 맞닿은 면을 따라 미끄러진다
+        held.xz = blockHeld(held.xz, want); // 다른 가구·벽을 지나가지 않게: 처음 닿는 자리에서 멈추고 맞닿은 면을 따라 미끄러진다
         handlers.onHoldMove?.(held, held.xz);
       }
       return;
@@ -1423,7 +1612,7 @@ export function makeViewer(el, handlers = {}) {
       if (dragging.moved) {
         const sn = !dragging.surface && !e.altKey && handlers.snap?.({ kind: "placement", id: dragging.id }, c, undefined);
         const at0 = sn ? sn.xz : c;
-        const at = handlers.block ? handlers.block({ kind: "placement", id: dragging.id, surface: dragging.surface }, dragging.valid || dragging.orig, at0, sn ? sn.yaw : undefined) : at0;
+        const at = handlers.block ? handlers.block({ kind: "placement", id: dragging.id, surface: dragging.surface }, dragging.valid || dragging.orig, at0, sn ? sn.yaw : undefined, c) : at0;
         dragging.valid = at;
         setCarve(sn?.carve || null);
         dragging.yaw = sn ? sn.yaw : undefined;
@@ -1438,9 +1627,20 @@ export function makeViewer(el, handlers = {}) {
     if (handlers.wantHoverHit?.()) handlers.onHoverHit?.(hoverHit(e));
   };
   const onUp = (e) => {
-    if (walk) { look = null; renderer.domElement.style.cursor = "grab"; return; }
+    if (walk) {
+      const click = !!look && clickLocks(lookFrom, { x: e.clientX, y: e.clientY }, e.pointerType);
+      look = lookFrom = null;
+      renderer.domElement.style.cursor = "grab";
+      if (click) { renderer.domElement.releasePointerCapture?.(e.pointerId); lockPointer(); }
+      return;
+    }
     if (stretchDrag) { down = null; endStretch(); return; }
     if (ringDrag) { down = null; endRing(); return; }
+    if (lightDrag) {
+      const g = lightDrag;
+      lightDrag = null;
+      if (g.moved) { down = null; ctl.enabled = true; handlers.onLightDrop?.(g.id, g.xz); return; } // 놓은 자리는 미리보기로 검사한 뒤 적용한다
+    }
     const d = down;
     down = null;
     ctl.enabled = true;
@@ -1511,10 +1711,13 @@ export function makeViewer(el, handlers = {}) {
   };
 
   const loader = new GLTFLoader();
+  let sceneLoadGeneration = 0;
   let finishSet = {};
   const api = {
     load(url) {
+      const generation = ++sceneLoadGeneration;
       loader.load(url + (url.includes("?") ? "&" : "?") + "v=" + Date.now(), (g) => {
+        if (!alive || generation !== sceneLoadGeneration) { clear(g.scene); return; }
         if (model) scene.remove(model);
         if (held?.kind === "object") { held = null; if (grid) grid.visible = false; } // 들고 있던 가구는 새 방으로 바뀜
         model = g.scene;
@@ -1527,8 +1730,8 @@ export function makeViewer(el, handlers = {}) {
             o.castShadow = kind === "object";
             o.material.envMapIntensity = 0.25; // 방은 반사를 약하게: 해 그림자가 보이게
           }
-          if (o.isMesh && (kind === "wall" || kind === "door" || kind === "window")) walls.push(o);
-          if (kind === "product") o.visible = false; // 제품은 화면에서 직접 그린다
+          if (o.isMesh && (kind === "wall" || kind === "door" || kind === "window" || kind === "beam")) walls.push(o);
+          if (kind === "product" || kind === "ceiling" || kind?.startsWith("reference_")) o.visible = false; // 상태 기반 미리보기와 이중 표시하지 않는다
         });
         shell = null;
         openWalls(last.list, true); // 창 자리 벽을 뚫고 그림자용 벽을 만든다 (dressRoom이 창 두께를 바꾸기 전에)
@@ -1536,16 +1739,36 @@ export function makeViewer(el, handlers = {}) {
         walls.push(...dressRoom(model, finishSet, () => alive && model === mine, (made) => {
           walls = walls.filter((w) => !w.userData.gone);
           walls.push(...made);
-          roomEnvDirty = true; warmNeeded = true;
+          syncRoomVisibility(mine); invalidateOcclusion();
           if (flagLast[0]) { flagged = null; api.flagWall(...flagLast); } // 벽을 다시 입혔으면 강조도 다시
         }));
-        furnish(model, () => alive && model === mine, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id]);
+        furnish(model, () => {
+          if (!alive || model !== mine) return false;
+          // furnish는 이 확인 직후 동기적으로 메시를 붙인다. 같은 작업의 마이크로태스크에서 다음 그림 전에 숨김 상태를 적용한다.
+          queueMicrotask(() => { if (alive && model === mine) { syncRoomVisibility(mine); invalidateOcclusion(); } });
+          return true;
+        }, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id], (id) => objectLooks[id]);
+        syncRoomVisibility(model);
         scene.add(model);
         new THREE.Box3().setFromObject(model).getCenter(center);
         if (!framed) { frame(keepCam); framed = true; }
         applySun();
+        invalidateOcclusion();
         if (flagLast[0]) { flagged = null; api.flagWall(...flagLast); }
-      }, undefined, () => toast("3D 파일을 불러오지 못했습니다", true));
+        announceScene(url, true, () => assetsLoading); // 만드는 중 화면이 3D가 다 그려지길 기다린다
+      }, undefined, () => { if (!alive || generation !== sceneLoadGeneration) return; announceScene(url, false); toast("3D 파일을 불러오지 못했습니다", true); });
+    },
+    /** 서버 GLB를 기다리지 않고 치운 스캔 가구·벽을 숨긴다. 새 GLB와 늦게 온 가구에도 같은 상태를 적용한다. */
+    setSceneVisibility(state = {}) {
+      const next = { objects: new Set(state.hidden_objects || []), walls: new Set(state.hidden_walls || []), openings: new Set(state.hidden_openings || []) };
+      const key = JSON.stringify(Object.values(next).map((ids) => [...ids].sort()));
+      if (key === sceneVisibilityKey) return false;
+      const wallsChanged = JSON.stringify([...next.walls].sort()) !== JSON.stringify([...sceneVisibility.walls].sort());
+      sceneVisibility = next; sceneVisibilityKey = key;
+      const changed = syncRoomVisibility();
+      if (wallsChanged && model) openWalls(last.list, true);
+      if (changed || wallsChanged) invalidateOcclusion();
+      return changed;
     },
     /** 놓은 제품을 다시 그린다. 끌고 있는 중이면 건너뛴다. */
     setPlacements(list, selectedId) {
@@ -1573,12 +1796,17 @@ export function makeViewer(el, handlers = {}) {
       }
       const stay = new Set(next);
       const gone = products.children.filter((c) => !stay.has(c));
+      const changed = gone.length || next.some((g) => g.parent !== products);
       if (gone.length) { const tmpG = new THREE.Group(); gone.forEach((c) => tmpG.add(c)); clear(tmpG); }
       next.forEach((g) => { if (g.parent !== products) products.add(g); });
+      if (changed) invalidateOcclusion();
     },
     /** 빌트인 설계안(kitchen_assembly)의 연속 상판·걸레받이를 그린다. 장마다 따로 있던 상판·걸레받이는 cabinet.js가 숨긴다.
      *  마감 색은 그 구간 첫 장의 상판·몸통 마감을 따른다. asm이 없으면 지운다. */
     setAssembly(asm, list = []) {
+      diningHintLayer.set(asm?.dining_reservation || null);
+      kitchenCeilingSurface = ceilingSurface(asm,list);
+      refreshCeilings();
       const runs = asm?.runs || [];
       const byId = new Map(list.map((p) => [p.placement_id, p]));
       const items = [];
@@ -1593,14 +1821,14 @@ export function makeViewer(el, handlers = {}) {
         for (const ct of f.countertops || []) if (ct.box) items.push({ kind: "counter", box: ct.box, finish: fin(ct.s0, ct.s1), holes: counterHoles(ct.box, under) });
         for (const pl of f.plinths || []) if (pl.box) items.push({ kind: "filler", box: pl.box, finish: fin(pl.s0, pl.s1) });
       }
-      const sig = JSON.stringify(items);
+      const sig = JSON.stringify({items,reference:asm?.reference_design});
       if (sig === asmSig) return;
       asmSig = sig;
       clear(asmG);
       for (const it of items) {
         const [w, h, d] = it.box.size_m;
         const cab = { kind: it.kind, outer_mm: { w: w * 1000, h: h * 1000, d: d * 1000 }, parts: it.holes?.length ? { holes: it.holes } : {},
-          finish: it.kind === "counter" ? { top: it.finish.top } : { body: it.finish.body } };
+          finish: it.kind === "counter" ? { top: it.finish.top } : { body: it.finish.accent || it.finish.body } }; // 걸레받이: 포인트 마감(accent) 우선
         const m = buildCabinet(cab);
         const g = new THREE.Group();
         g.add(m);
@@ -1609,7 +1837,8 @@ export function makeViewer(el, handlers = {}) {
         g.userData = { asmFinish: it.kind };
         asmG.add(g);
       }
-      roomEnvDirty = true;
+      asmG.add(buildReferenceInterior(asm?.reference_design));
+      invalidateOcclusion();
     },
     /** 고른 제품이 차지하는 공간(본체 + 문 여는 공간 + 이격)을 바닥에 점선으로. null이면 지운다. pts: 평면 좌표 [[x, y], …] */
     setNeed(pts, baseY = 0) {
@@ -1695,7 +1924,14 @@ export function makeViewer(el, handlers = {}) {
         stem.position.y = y / 2;
         const tag = textSprite(p.label, { h: 0.085, bg: p.status === "candidate" ? "rgba(255,255,255,.92)" : "rgba(59,54,51,.88)", fg: p.status === "candidate" ? "#3b3633" : "#fff" });
         tag.position.y = y + 0.11;
-        g.add(ball, stem, tag);
+        // 가전·가구 뒤에 가려도 핀이 보이게: 흐린 공을 깊이 무시하고 한 번 더 그리고, 이름표는 늘 맨 위
+        const ghost = new THREE.Mesh(ball.geometry, new THREE.MeshBasicMaterial({ color: COL[p.kind] || 0x666666, transparent: true, opacity: 0.45, depthTest: false, depthWrite: false }));
+        ghost.position.y = y;
+        ghost.renderOrder = 7;
+        ghost.raycast = () => {};
+        tag.material.depthTest = false;
+        tag.renderOrder = 8;
+        g.add(ball, ghost, stem, tag);
         g.position.set(p.xz[0], 0, p.xz[1]);
         g.userData.pin = p.pin_id;
         homeG.add(g);
@@ -1869,7 +2105,7 @@ export function makeViewer(el, handlers = {}) {
     roomDoors() {
       return (model?.userData.doors || []).map((d) => {
         const at = new THREE.Vector3().setFromMatrixPosition(d.pivot.matrixWorld);
-        return { hinge: d.hinge, pivot: [at.x, at.z], open: d.open };
+        return { hinge: d.hinge, pivot: [at.x, at.z], open: d.open, ...(d.slide ? { slide: d.slide } : {}) };
       });
     },
     shownPlates() { let n = 0; products.traverse((o) => { if (o.userData.verdictPlate && o.visible) n += 1; }); return n; },
@@ -1878,6 +2114,15 @@ export function makeViewer(el, handlers = {}) {
       const r = rigs.get(id);
       return r ? { open: r.d.anyOpen(), knock: typeof r.c.setKnockOn === "function", parts: r.d.parts, state: r.d.state() } : null;
     },
+    setCeilingLights(lights,catalog){
+      const generation = ++lightSetGeneration;
+      const pending = lightingLayer.set(lights,catalog);
+      updateLightOcclusion(lights); // 삭제와 이미 받은 모델의 길이 변경은 같은 작업에서 바로 반영한다.
+      return Promise.resolve(pending).then(() => { if (alive && generation === lightSetGeneration) updateLightOcclusion(lights); });
+    },
+    selectCeilingLight(id){lightingLayer.select(id);},
+    lightInfo(id){return lightingLayer.info(id);},
+    lightGlow(){return lightingLayer.glow();},
     /** 문 모두 열기·닫기 (천천히). 각도는 모델마다 전달본 사양대로 (공식 각도 또는 임시 상한) */
     setDoorsOpen(id, open) {
       const r = rigs.get(id);
@@ -1973,7 +2218,14 @@ export function makeViewer(el, handlers = {}) {
     /** E를 누르고 있는지 (잡은 물건을 마우스로 돌리는 중) */
     spinKey(on) { rotKey = !!on && !!held; },
     moveHeld(dx, dz) { if (held && held.surface !== "wall") { held.xz = blockHeld([held.xz[0] + dx, held.xz[1] + dz]); handlers.onHoldMove?.(held, held.xz); } },
-    rotateHeld(dyaw) { if (held && held.surface !== "wall" && !held.group) { held.yaw += dyaw; held.turned = true; held.freeYaw = undefined; handlers.onHoldMove?.(held, held.xz); } }, // 직접 돌렸으면 벽이 다시 돌려놓지 않는다
+    rotateHeld(dyaw) {
+      if (held && held.surface !== "wall" && !held.group) {
+        const yaw = held.yaw + dyaw;
+        if (handlers.canPose?.({ ...held, yaw }) === false) return;
+        held.yaw = yaw; held.turned = true; held.freeYaw = undefined;
+        handlers.onHoldMove?.(held, held.xz);
+      }
+    }, // 직접 돌렸으면 벽이 다시 돌려놓지 않는다
     /** 내려놓기: 마지막 자리를 돌려준다 (저장은 부르는 쪽이) */
     dropHold() {
       if (!held) return null;
@@ -2033,7 +2285,7 @@ export function makeViewer(el, handlers = {}) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
       const hidden = [];
       const hide = (o) => { if (o?.visible) { o.visible = false; hidden.push(o); } };
-      [overlay, wifiLayer.group, ghost, need, walkersG, starter, grid, rotRing, stretchG, carveG, hoodCandG].forEach(hide); // 채광·와이파이·동선 표시와 고르기 손잡이는 빼고
+      [overlay, kitchenAreaLayer.group, diningHintLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid, rotRing, stretchG, carveG, hoodCandG].forEach(hide); // 채광·와이파이·동선 표시와 고르기 손잡이는 빼고
       products.traverse((o) => { if (o.userData.verdictPlate || o.isLineSegments) hide(o); });
       // 화면에 보이는 그대로(같은 비율·같은 구도)를 찍고, 이미지 AI가 받는 3:2 판 가운데에 둔다. 남는 위아래(또는 양옆)는
       // 바탕색으로 채우고, 서버가 결과를 이 자리(frame)만 잘라 돌려준다
@@ -2056,14 +2308,16 @@ export function makeViewer(el, handlers = {}) {
       renderer.setSize(cw, ch, false); composer.setSize(cw, ch);
       cam.updateProjectionMatrix();
       let image, mask, boxes = [], objects = [];
+      const swapped = [], prevBg = scene.background, prevTm = renderer.toneMapping;
+      let black = null, white = null;
       try {
         composer.render();
         image = onBoard("edge");
         boxes = productBoxes().map((x) => ({ ...x, box: toBoard(x.box) }));
         objects = objectBoxes().map((x) => ({ ...x, box: toBoard(x.box) }));
-        const black = new THREE.MeshBasicMaterial({ color: 0x000000 }), white = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        black = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        white = new THREE.MeshBasicMaterial({ color: 0xffffff });
         const lgOf = (o) => { for (let q = o; q && q !== scene; q = q.parent) if (q.parent === products) return !!q.userData.sku && !q.userData.sku.startsWith("decor:"); return false; };
-        const swapped = [];
         scene.traverse((o) => {
           if (!o.visible) return;
           if (o.isMesh) {
@@ -2073,14 +2327,13 @@ export function makeViewer(el, handlers = {}) {
             swapped.push([o, o.material]); o.material = lgOf(o) ? white : black;
           } else if (o.isLine || o.isPoints || o.isSprite) hide(o);
         });
-        const bg = scene.background, tm = renderer.toneMapping;
         scene.background = new THREE.Color(0x000000); renderer.toneMapping = THREE.NoToneMapping;
         renderer.render(scene, cam);
         mask = onBoard("#000");
-        swapped.forEach(([o, m]) => (o.material = m));
-        scene.background = bg; renderer.toneMapping = tm;
-        black.dispose(); white.dispose();
       } finally {
+        swapped.forEach(([o, m]) => { o.material = m; });
+        scene.background = prevBg; renderer.toneMapping = prevTm;
+        black?.dispose(); white?.dispose();
         hidden.forEach((o) => (o.visible = true));
         renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
         cam.aspect = aspect; cam.updateProjectionMatrix();
@@ -2093,7 +2346,7 @@ export function makeViewer(el, handlers = {}) {
     thumb(W = 480, H = 320) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
       const hidden = [];
-      [overlay, wifiLayer.group, ghost, need, walkersG, starter, grid].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
+      [overlay, kitchenAreaLayer.group, diningHintLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
       renderer.setPixelRatio(1); composer.setPixelRatio(1);
       renderer.setSize(W, H, false); composer.setSize(W, H);
       cam.aspect = W / H; cam.updateProjectionMatrix();
@@ -2126,7 +2379,7 @@ export function makeViewer(el, handlers = {}) {
           g.traverse((o) => { if (o.userData.verdictPlate || o.isLineSegments) o.visible = false; });
           products.add(g); temp.push(g);
         }
-        [overlay, wifiLayer.group, ghost, need, walkersG, starter, grid, routerG, rotRing, stretchG, carveG].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
+        [overlay, kitchenAreaLayer.group, diningHintLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid, routerG, rotRing, stretchG, carveG].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
         model.traverse((o) => {
           const tone = o.isMesh && tones[o.userData?.kind];
           if (!tone || !o.material?.color) return;
@@ -2166,7 +2419,7 @@ export function makeViewer(el, handlers = {}) {
     /** 스캔 가구 종류 (3D 파일에 종류가 없을 때 씀). load 전에 부른다 */
     /** 3D에 입힐 실제 벽지·바닥재 { wall?, floor? }. 다음 load부터 반영 */
     setFinishes(f) { finishSet = f || {}; },
-    setObjects(objects, colors, partColors) { objectCats = Object.fromEntries((objects || []).map((o) => [o.object_id, o.category])); objectColors = colors || {}; objectPartColors = partColors || {}; },
+    setObjects(objects, colors, partColors, looks) { objectCats = Object.fromEntries((objects || []).map((o) => [o.object_id, o.category])); objectColors = colors || {}; objectPartColors = partColors || {}; objectLooks = looks || {}; },
     /** 화면에 그린 것 세기 (E2E 확인용) */
     stats() {
       let furniture = 0;
@@ -2207,6 +2460,11 @@ export function makeViewer(el, handlers = {}) {
       wallMarkG.clear();
       wallMarkG.visible = !!seg;
       if (!seg) return;
+      if (wallHoverMode) {
+        const info = wallChainInfo(), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < .002;
+        const member = info.data.find((w) => (near(w.start, seg.start) && near(w.end, seg.end)) || (near(w.start, seg.end) && near(w.end, seg.start)));
+        seg = member && info.byId.get(member.wall_id) || seg;
+      }
       const [ax, az] = seg.start, [bx, bz] = seg.end, len = Math.hypot(bx - ax, bz - az);
       const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.02, 0.12), wallMarkMat);
       m.renderOrder = 51;
@@ -2233,6 +2491,7 @@ export function makeViewer(el, handlers = {}) {
       flagG.rotation.y = -Math.atan2(bz - az, bx - ax);
     },
     /** 방 테두리 표시. poly = [[x, z], ...] (평면 좌표), 없으면 지운다 */
+    markKitchenArea(poly) { if (kitchenAreaLayer.set(poly)) wakeAt = performance.now() + 200; },
     markRoom(poly) {
       roomMark.children.forEach((c) => c.geometry.dispose());
       roomMark.clear();
@@ -2263,6 +2522,8 @@ export function makeViewer(el, handlers = {}) {
       const target = new THREE.Vector3(x, 0.8, z);
       camGlide = { target, pos: target.clone().add(cam.position.clone().sub(ctl.target)) };
     },
+    /** 방 전체 보기의 방향을 평면도와 맞춘다. 아직 방을 안 잡았으면 처음 잡을 때 쓰고, 이미 잡았는데 각도가 바뀌면 다시 잡는다 */
+    setTurn(deg) { if (deg === viewTurn) return; viewTurn = deg; if (framed && !keepCam && !walk) frame(); },
     reframe(keep = false) { if (!keep) keepCam = false; setTimeout(() => { resize(); if (!walk) frame(keep && keepCam); }, 280); },
     /** 지금 카메라 자리 (다시 왔을 때 같은 눈높이로 보이게 저장용) */
     camera() { const c = walk ? walk.saved : { pos: cam.position, target: ctl.target };
@@ -2284,7 +2545,7 @@ export function makeViewer(el, handlers = {}) {
         if (grid) grid.visible = false;
         solidWalls();
         const c = shell?.userData.ceiling;
-        if (c) { ceilingMesh.scale.set(c.w, c.d, 1); ceilingMesh.position.set(c.x, c.y, c.z); ceilingMesh.visible = true; }
+        if (c) { refreshCeilings(); ceilingMesh.visible = true; kitchenCeiling.visible = !!kitchenCeilingSurface; }
         const s = spawnPoint(world);
         // 가장 멀리 트인 쪽을 보고 선다
         let bestYaw = 0, best = -1;
@@ -2298,8 +2559,11 @@ export function makeViewer(el, handlers = {}) {
         cam.updateProjectionMatrix();
         cam.position.set(s[0], EYE_H, s[1]);
         cam.quaternion.setFromEuler(new THREE.Euler(-0.08, bestYaw, 0, "YXZ"));
+        walkHud.innerHTML = walkHint({ touch: touchOnly });
         walkHud.hidden = false;
+        renderer.domElement.style.cursor = canLock ? "grab" : "";
         warmNeeded = true;
+        lockPointer(); // 걸어 보기 단추를 누른 그 손짓으로 바로 고정한다 (브라우저가 거절하면 화면을 한 번 누르면 된다)
       } else if (world && walk) {
         walk.world = world; // 제품을 옮기거나 가구를 치웠을 때
         if (isBlocked([cam.position.x, cam.position.z], world)) {
@@ -2312,10 +2576,12 @@ export function makeViewer(el, handlers = {}) {
         swingDoors(null, false); // 나오면 문은 다시 닫아 둔다 (위에서 보기·실사는 닫힌 문)
         doorsBusy = false;
         renderer.shadowMap.needsUpdate = true;
-        look = null;
+        look = lookFrom = null;
         if (plc.isLocked) plc.unlock();
+        renderer.domElement.style.cursor = "";
         walkHud.hidden = cross.hidden = true;
         ceilingMesh.visible = false;
+        kitchenCeiling.visible = false;
         cam.fov = sv.fov;
         cam.updateProjectionMatrix();
         cam.position.copy(sv.pos);
@@ -2373,7 +2639,7 @@ export function makeViewer(el, handlers = {}) {
     /** 배치 하나의 화면 외곽 (검사 치수 칸이 견준다). 아직 안 그렸으면 null */
     drawnBox(id) { return api.drawnBoxes().find((b) => b.placement_id === id) || null; },
     /** 그리기 상태 (점검용): 곱게 그린 한 장에 걸리는 시간(ms), 가볍게 그린 장 수 */
-    renderInfo() { return { fullMs: Math.round(fullMs), liteFrames, warmCount, skipped }; },
+    renderInfo() { return { fullMs: Math.round(fullMs), liteFrames, warmCount, skipped, occlusionDirty, occlusionFrames }; },
     /** 느린 PC에서 움직일 때 쓰는 가벼운 그리기를 계속 켜 둔다 (점검용) */
     setLite(on) { forceLite = !!on; },
     walkInfo() {
@@ -2396,7 +2662,7 @@ export function makeViewer(el, handlers = {}) {
       gtao.output = mode === "debug" ? GTAOPass.OUTPUT.Denoise : GTAOPass.OUTPUT.Default;
       return gtao.enabled;
     },
-    dispose() { alive = false; clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
+    dispose() { alive = false; lightingLayer.dispose(); kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
   };
   api.scene = scene; // 점검 스크립트가 부재·재질을 본다
   el.viewer = api;

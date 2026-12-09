@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import copy
 import math
 import statistics
 
@@ -21,6 +22,7 @@ REMODEL = ("none", "partial", "full", "unknown")
 SINK = ("keep", "move", "unknown")
 UTILITY = ("existing", "consider", "unknown")
 SPACES = ("kitchen", "living", "veranda", "other")
+COMPARISON_SPACES = ("kitchen", "living", "bedroom", "utility", "other")
 PIN_KINDS = ("power", "water", "drain")
 PIN_STATUS = ("existing", "estimated", "candidate")
 PIN_SOURCES = ("user", "measured", "floorplan", "scan", "estimate")
@@ -79,7 +81,7 @@ class HomeMixin:
         h = p["scene_state"].get("home") or {"pending": False}
         prof = _blank_profile()
         got = h.get("profile") or {}
-        for k in ("people", "remodel", "planned"):
+        for k in ("people", "remodel", "planned", "area_m2", "people_count", "comparison_space", "comparison_zone_id"):
             if k in got:
                 prof[k] = got[k]
         for s in SPACES:
@@ -112,6 +114,7 @@ class HomeMixin:
         except Exception:
             return {"owned": [], "pins": []}
         owned, pins = [], []
+        basins = self._bath_sinks(pid) if any(o.category == "sink" for o in room.objects) else set()
         for o in room.objects:
             xz = [round(o.position[0], 4), round(o.position[2], 4)]
             cat = SCAN_TO_CAT.get(o.category)
@@ -119,9 +122,10 @@ class HomeMixin:
                 owned.append({"object_id": o.object_id, "category": cat, "center_xz": xz, "yaw_rad": o.yaw_rad,
                               "size_m": [o.bbox_m.w, o.bbox_m.h, o.bbox_m.d], "source": "scan"})
             if o.category == "sink":
+                near, space = ("욕실 세면대", "other") if o.object_id in basins else ("싱크대", "kitchen")
                 for kind in ("water", "drain"):
-                    pins.append({"kind": kind, "status": "estimated", "source": "scan", "xz": xz,
-                                 "why": "스캔한 싱크대 자리라서 급배수가 근처에 있을 것 같아요 (추정)"})
+                    pins.append({"kind": kind, "status": "estimated", "source": "scan", "xz": xz, "near": near, "space": space,
+                                 "why": f"스캔한 {near} 자리라서 급배수가 근처에 있을 것 같아요 (추정)"})
         return {"owned": owned, "pins": pins}
 
     # ---- 온보딩 ----
@@ -162,22 +166,57 @@ class HomeMixin:
     def put_home_profile(self, pid: str, body: dict) -> dict:
         p = self.get_project(pid)
         h = self._home(p)
-        prof = _blank_profile()
-        prof["people"] = body.get("people") or "unknown"
-        prof["remodel"] = body.get("remodel") or "unknown"
+        prof = copy.deepcopy(h["profile"])
+        if "area_m2" in body or "area_m2" in h["profile"]:
+            area = body.get("area_m2") if "area_m2" in body else h["profile"].get("area_m2")
+            if area is not None and (isinstance(area,bool) or not isinstance(area,(int,float)) or not math.isfinite(area) or not 0 < area <= 2000):
+                raise self._bad("집 전용면적은 0보다 큰 2000㎡ 이하 숫자로 입력해 주세요")
+            prof["area_m2"] = area
+        if "people" in body:
+            prof["people"] = body.get("people") or "unknown"
+            if prof["people"] != h["profile"]["people"] and "people_count" not in body:
+                prof["people_count"] = None
+        if "people_count" in body:
+            count = body["people_count"]
+            if count is not None:
+                if type(count) is not int or not 1 <= count <= 12:
+                    raise self._bad("가구원 수는 1~12명으로 입력해 주세요")
+                bucket = f"{count}인" if count < 4 else "4인 이상"
+                if "people" in body and prof["people"] not in (bucket,"unknown"):
+                    raise self._bad("가구원 수와 인원 선택이 달라요")
+                prof["people"] = bucket
+            prof["people_count"] = count
+        for key in ("comparison_space","comparison_zone_id"):
+            if key in body:
+                prof[key] = body[key]
+        if "comparison_space" in body or "comparison_zone_id" in body:
+            space, zid = prof.get("comparison_space"), prof.get("comparison_zone_id")
+            if space is not None and space not in COMPARISON_SPACES:
+                raise self._bad("리모델링할 공간을 선택해 주세요")
+            if zid is not None:
+                if not isinstance(zid,str) or not 1 <= len(zid) <= 40:
+                    raise self._bad("선택 영역이 올바르지 않아요")
+                if self._zone_model(pid,zid).purpose != space:
+                    raise self._bad("선택한 공간과 영역의 용도가 달라요")
+        if "remodel" in body:
+            prof["remodel"] = body.get("remodel") or "unknown"
         if prof["people"] not in PEOPLE or prof["remodel"] not in REMODEL:
             raise self._bad("가구 인원·공사 계획 값이 올바르지 않아요")
-        prof["planned"] = self._check_list(body.get("planned"), "구매 예정 가전")
+        if "planned" in body:
+            prof["planned"] = self._check_list(body.get("planned"), "구매 예정 가전")
         for s, v in (body.get("spaces") or {}).items():
             if s not in SPACES or not isinstance(v, dict):
                 raise self._bad(f"모르는 공간이에요: {s}")
             row = prof["spaces"][s]
-            row["on"] = bool(v.get("on"))
-            row["utility"] = v.get("utility") or "unknown"
+            if "on" in v:
+                row["on"] = bool(v["on"])
+            if "utility" in v:
+                row["utility"] = v["utility"] or "unknown"
             if row["utility"] not in UTILITY:
                 raise self._bad("전원·급배수 사용 계획 값이 올바르지 않아요")
             if s == "kitchen":
-                row["sink"] = v.get("sink") or "unknown"
+                if "sink" in v:
+                    row["sink"] = v["sink"] or "unknown"
                 if row["sink"] not in SINK:
                     raise self._bad("싱크대 위치 계획 값이 올바르지 않아요")
         if "owned" in body:
@@ -452,7 +491,7 @@ class HomeMixin:
         prof = h["profile"]["spaces"]["kitchen"]
         notes, kinds, works, lines, blocked = [], [], [], [], False
         res = c["_res"]
-        sinks = [o for o in room.objects if o.category == "sink"]
+        sinks = self._kitchen_sinks(p.get("project_id"), room)
         for (wid, plan) in res["plans"]:
             fr = frame(self._wall_info(room, wid, p))
             for m in plan["modules"]:

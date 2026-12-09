@@ -1,0 +1,2343 @@
+{
+  "models": [
+    {
+      "incoming_sku": "115QNED90BS",
+      "sku": "115QNED90BS",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-115QNED90-web-v01.zip::web/115QNED90-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": false,
+      "variant": "115QNED90BS.AKRQ",
+      "companion": null
+    },
+    {
+      "incoming_sku": "115QNED90BW",
+      "sku": "115QNED90BW",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-115QNED90-web-v01.zip::web/115QNED90-wall.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": false,
+      "variant": "115QNED90BW.AKRQ",
+      "companion": null
+    },
+    {
+      "incoming_sku": "32LB650BES",
+      "sku": "32LB650BENA",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-32LB650-web-v01.zip::web/32LB650-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "32LB650BES.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "86MRGB83BES",
+      "sku": "86MRGB83BEA",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-86MRGB83-web-v01.zip::web/86MRGB83-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "86MRGB83BES.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "86MRGB83BEW",
+      "sku": "86MRGB83BEW",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-86MRGB83-web-v01.zip::web/86MRGB83-wall.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": false,
+      "variant": "86MRGB83BEW.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "55NU850BES",
+      "sku": "55NU850BENA",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-55-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "55NU850BES.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "65NU850BES",
+      "sku": "65NU850BENA",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-65-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "65NU850BES.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "65QNED8MBES",
+      "sku": "65QNED8MBEA",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-65-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "65QNED8MBES.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "65QNED65BBS",
+      "sku": "65QNED65BBA",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-65-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "65QNED65BBS.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "65NU850BEW",
+      "sku": "65NU850BEW",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-65-wall.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": false,
+      "variant": "65NU850BEW.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "65QNED8MBEW",
+      "sku": "65QNED8MBEW",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-65-wall.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": false,
+      "variant": "65QNED8MBEW.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "85QNED8MBES",
+      "sku": "85QNED8MBEA",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-85-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "85QNED8MBES.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "85NU850BEW",
+      "sku": "85NU850BEW",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-85-wall.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": false,
+      "variant": "85NU850BEW.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "85QNED8MBEW",
+      "sku": "85QNED8MBEW",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-85-wall.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": false,
+      "variant": "85QNED8MBEW.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "75NU850BES",
+      "sku": "75NU850BENA",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-75-web-v01.zip::web/LCD-STD-75-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "75NU850BES.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "75QNED8MBES",
+      "sku": "75QNED8MBEA",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-75-web-v01.zip::web/LCD-STD-75-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "75QNED8MBES.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "75NU850BEW",
+      "sku": "75NU850BEW",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-75-web-v01.zip::web/LCD-STD-75-wall.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": false,
+      "variant": "75NU850BEW.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "75QNED8MBEW",
+      "sku": "75QNED8MBEW",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-75-web-v01.zip::web/LCD-STD-75-wall.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": false,
+      "variant": "75QNED8MBEW.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "75QNED65BBW",
+      "sku": "75QNED65BBW",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-75-web-v01.zip::web/LCD-STD-75-wall.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": false,
+      "variant": "75QNED65BBW.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "OLED77C6QW",
+      "sku": "OLED77C6QW",
+      "category": "tv",
+      "source_key": "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-OLED77C6-WALL-web-v01.zip::web/OLED77C6-wall.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": false,
+      "variant": "OLED77C6QW.AKRG",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS155GWDL",
+      "sku": "AS155GWDL",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-BOOSTER-web-v01.zip::web/AERO-BOOSTER-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS155GWDL.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS065CWHA",
+      "sku": "AS065CWHA",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-CATTOWER-web-v01.zip::web/AERO-CATTOWER-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS065CWHA.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS065PWHA",
+      "sku": "AS065PWHA",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-FURNITURE-web-v01.zip::web/AERO-FURNITURE-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS065PWHA.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS105GWJC",
+      "sku": "AS105GWJC",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-HIT-web-v01.zip::web/AERO-HIT-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS105GWJC.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS076MWHC",
+      "sku": "AS076MWHC",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-MINI-web-v01.zip::web/AERO-MINI-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS076MWHC.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "FS065PSKA",
+      "sku": "FS065PSKA",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-TOWER-web-v01.zip::web/AERO-TOWER-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "FS065PSKA.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS156HWWC",
+      "sku": "AS156HWWC",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip::web/HIT-360-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS156HWWC.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS186HWWL",
+      "sku": "AS186HWWL",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip::web/HIT-360-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS186HWWL.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS186HWWA",
+      "sku": "AS186HWWA",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip::web/HIT-360-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS186HWWA.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS156HWWL",
+      "sku": "AS156HWWL",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip::web/HIT-360-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS156HWWL.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS356NSMA",
+      "sku": "AS356NSMA",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-OBJET-M-2T-web-v01.zip::web/OBJET-M-2T-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS356NSMA.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS356NSLL",
+      "sku": "AS356NSLL",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-OBJET-M-2T-web-v01.zip::web/OBJET-M-2T-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS356NSLL.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS206NSHA",
+      "sku": "AS206NSHA",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-OBJET-M5-1T-web-v01.zip::web/OBJET-M5-1T-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS206NSHA.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS195DWWA",
+      "sku": "AS195DWWA",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-PLUS-1T-web-v01.zip::web/PLUS-1T-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS195DWWA.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS305DWWL",
+      "sku": "AS305DWWL",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip::web/PLUS-2T-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS305DWWL.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS305DWWA",
+      "sku": "AS305DWWA",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip::web/PLUS-2T-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS305DWWA.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS235DWSA",
+      "sku": "AS235DWSA",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip::web/PLUS-2T-floor.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS235DWSA.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS356LSAA",
+      "sku": "AS356LSAA",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-WALLFIT-L-web-v01.zip::web/WALLFIT-L-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS356LSAA.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS186LSAA",
+      "sku": "AS186LSAA",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip::web/WALLFIT-S-perf-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS186LSAA.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "AS185LGAA",
+      "sku": "AS185LGAA",
+      "category": "air_purifier",
+      "source_key": "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip::web/WALLFIT-S-slat-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "AS185LGAA.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WU923AS",
+      "sku": "WU923AS",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip::web/BUILTIN-DUAL-WU9X3-body.glb",
+      "companion_source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip::web/BUILTIN-DUAL-WU9X3-faucet.glb",
+      "existed_in_catalog": true,
+      "variant": "WU923AS.AKOR",
+      "companion": {
+        "file": "BUILTIN-DUAL-WU9X3-faucet.glb",
+        "variant": "WU923AS.AKOR",
+        "offset_m": [
+          0,
+          0.85,
+          -0.03
+        ]
+      }
+    },
+    {
+      "incoming_sku": "WU923ACB",
+      "sku": "WU923ACB",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip::web/BUILTIN-DUAL-WU9X3-body.glb",
+      "companion_source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip::web/BUILTIN-DUAL-WU9X3-faucet.glb",
+      "existed_in_catalog": true,
+      "variant": "WU923ACB.AKOR",
+      "companion": {
+        "file": "BUILTIN-DUAL-WU9X3-faucet.glb",
+        "variant": "WU923ACB.AKOR",
+        "offset_m": [
+          0,
+          0.85,
+          -0.03
+        ]
+      }
+    },
+    {
+      "incoming_sku": "WU823AS",
+      "sku": "WU823AS",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip::web/BUILTIN-DUAL-WU9X3-body.glb",
+      "companion_source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip::web/BUILTIN-DUAL-WU9X3-faucet.glb",
+      "existed_in_catalog": true,
+      "variant": "WU823AS.AKOR",
+      "companion": {
+        "file": "BUILTIN-DUAL-WU9X3-faucet.glb",
+        "variant": "WU823AS.AKOR",
+        "offset_m": [
+          0,
+          0.85,
+          -0.03
+        ]
+      }
+    },
+    {
+      "incoming_sku": "WU523AWB",
+      "sku": "WU523AWB",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip::web/BUILTIN-WU523-body.glb",
+      "companion_source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip::web/BUILTIN-WU523-faucet.glb",
+      "existed_in_catalog": true,
+      "variant": "WU523AWB.AKOR",
+      "companion": {
+        "file": "BUILTIN-WU523-faucet.glb",
+        "variant": "WU523AWB.AKOR",
+        "offset_m": [
+          0,
+          0.85,
+          -0.03
+        ]
+      }
+    },
+    {
+      "incoming_sku": "WU523ACB",
+      "sku": "WU523ACB",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip::web/BUILTIN-WU523-body.glb",
+      "companion_source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip::web/BUILTIN-WU523-faucet.glb",
+      "existed_in_catalog": true,
+      "variant": "WU523ACB.AKOR",
+      "companion": {
+        "file": "BUILTIN-WU523-faucet.glb",
+        "variant": "WU523ACB.AKOR",
+        "offset_m": [
+          0,
+          0.85,
+          -0.03
+        ]
+      }
+    },
+    {
+      "incoming_sku": "WD520VHT",
+      "sku": "WD520VHT",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip::web/DESK-168-desk.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD520VHT.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WD523VCT",
+      "sku": "WD523VCT",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip::web/DESK-168-desk.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD523VCT.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WD520AWB",
+      "sku": "WD520AWB",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip::web/DESK-168-desk.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD520AWB.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WD524VHMT",
+      "sku": "WD524VHMT",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip::web/DESK-168-desk.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD524VHMT.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WD323ACB",
+      "sku": "WD323ACB",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip::web/DESK-168-desk.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD323ACB.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WD723RH",
+      "sku": "WD723RH",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip::web/ICE-WD72X-nocover.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD723RH.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WD724RE",
+      "sku": "WD724RE",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip::web/ICE-WD72X-cover.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD724RE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WD721RE",
+      "sku": "WD721RE",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip::web/ICE-WD72X-cover.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD721RE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WD520MH",
+      "sku": "WD520MH",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-LIGHTON-CH-web-v01.zip::web/LIGHTON-CH-desk.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD520MH.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WD121MCB",
+      "sku": "WD121MCB",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01.zip::web/LIGHTON-S-desk.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD121MCB.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WD221MCB",
+      "sku": "WD221MCB",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01.zip::web/LIGHTON-S-desk.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD221MCB.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WD522MH",
+      "sku": "WD522MH",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-SLIM-WD522-web-v01.zip::web/SLIM-WD522-desk.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD522MH.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WS511SH",
+      "sku": "WS511SH",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-web-v01.zip::web/STAND-SLIM-WS511-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WS511SH.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WS513SH",
+      "sku": "WS513SH",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-STAND-WS513-web-v01.zip::web/STAND-WS513-stand.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WS513SH.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "WD525ACB",
+      "sku": "WD525ACB",
+      "category": "water_purifier",
+      "source_key": "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-WD525-MOVING-web-v01.zip::web/WD525-MOVING-desk.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "WD525ACB.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEF3AMB4E",
+      "sku": "BEF3AMB4E",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEF3AMB4-E-web-v01.zip::web/BEF3AMB4-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEF3AMB4E.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEF3ANHLE",
+      "sku": "BEF3ANHLE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEF3ANHL-E-web-v01.zip::web/BEF3ANHL-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEF3ANHLE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEF3ANHLOE",
+      "sku": "BEF3ANHLOE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEF3ANHL-E-web-v01.zip::web/BEF3ANHL-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEF3ANHLOE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEF3ASMLE",
+      "sku": "BEF3ASMLE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEF3ASML-E-web-v01.zip::web/BEF3ASML-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEF3ASMLE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEF3ASMLOE",
+      "sku": "BEF3ASMLOE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEF3ASML-E-web-v01.zip::web/BEF3ASML-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEF3ASMLOE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3AMB4E",
+      "sku": "BEI3AMB4E",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3AMB4-E-web-v01.zip::web/BEI3AMB4-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3AMB4E.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3AMBLOE",
+      "sku": "BEI3AMBLOE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3AMBL-OE-web-v01.zip::web/BEI3AMBL-OE.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3AMBLOE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3ASMLOE",
+      "sku": "BEI3ASMLOE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3ASML-OE-web-v01.zip::web/BEI3ASML-OE.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3ASMLOE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3HKHLE",
+      "sku": "BEI3HKHLE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip::web/BEI3HK-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3HKHLE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3HKBLE",
+      "sku": "BEI3HKBLE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip::web/BEI3HK-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3HKBLE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3HKSLE",
+      "sku": "BEI3HKSLE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip::web/BEI3HK-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3HKSLE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3QEBLOE",
+      "sku": "BEI3QEBLOE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip::web/BEI3QH-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3QEBLOE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3QMBLOE",
+      "sku": "BEI3QMBLOE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip::web/BEI3QH-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3QMBLOE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3HRBLE",
+      "sku": "BEI3HRBLE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip::web/BEI3QH-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3HRBLE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3HSBLE",
+      "sku": "BEI3HSBLE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip::web/BEI3QH-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3HSBLE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3QKBLOE",
+      "sku": "BEI3QKBLOE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3QK-OE-web-v01.zip::web/BEI3QK-OE.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3QKBLOE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3QKHLOE",
+      "sku": "BEI3QKHLOE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3QK-OE-web-v01.zip::web/BEI3QK-OE.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3QKHLOE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3ANHLE",
+      "sku": "BEI3ANHLE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-web-v01.zip::web/BEI3AN-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3ANHLE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3ANBLE",
+      "sku": "BEI3ANBLE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-web-v01.zip::web/BEI3AN-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3ANBLE.AKOR",
+      "companion": null
+    },
+    {
+      "incoming_sku": "BEI3ANPLE",
+      "sku": "BEI3ANPLE",
+      "category": "cooktop",
+      "source_key": "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-web-v01.zip::web/BEI3AN-E.glb",
+      "companion_source_key": null,
+      "existed_in_catalog": true,
+      "variant": "BEI3ANPLE.AKOR",
+      "companion": null
+    }
+  ],
+  "glbs": {
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-115QNED90-web-v01.zip::web/115QNED90-stand.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-115QNED90-web-v01.zip",
+      "file": "web/115QNED90-stand.glb",
+      "source_sha256": "4dee4533e3c04213dec1e545e3228e53938f40eb6efea89a9e8b334125233ea6",
+      "bbox_mm": {
+        "w": 2565.000057220459,
+        "h": 1524.0000486373901,
+        "d": 465.0000333786011,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Screen",
+        "Stand"
+      ],
+      "primitive_count": 9,
+      "variants": [
+        "115QNED90BS.AKRQ"
+      ]
+    },
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-115QNED90-web-v01.zip::web/115QNED90-wall.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-115QNED90-web-v01.zip",
+      "file": "web/115QNED90-wall.glb",
+      "source_sha256": "d0bb9d2047ddb23f4795de3834e8fe749f275a1e2862dd644bf351de17362e5c",
+      "bbox_mm": {
+        "w": 2565.000057220459,
+        "h": 1469.0001010894775,
+        "d": 58.95000323653221,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.024998560547828674
+      },
+      "node_names": [
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Screen"
+      ],
+      "primitive_count": 8,
+      "variants": [
+        "115QNED90BW.AKRQ"
+      ]
+    },
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-32LB650-web-v01.zip::web/32LB650-stand.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-32LB650-web-v01.zip",
+      "file": "web/32LB650-stand.glb",
+      "source_sha256": "868ce22b044fd7fbdb0a360b25137138c3ab6e4b77094093e9a54612c199de74",
+      "bbox_mm": {
+        "w": 719.0000414848328,
+        "h": 456.00003004074097,
+        "d": 180.00000715255737,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "BottomBand",
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Ribs",
+        "Screen",
+        "Stand"
+      ],
+      "primitive_count": 11,
+      "variants": [
+        "32LB650BES.AKRG"
+      ]
+    },
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-86MRGB83-web-v01.zip::web/86MRGB83-stand.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-86MRGB83-web-v01.zip",
+      "file": "web/86MRGB83-stand.glb",
+      "source_sha256": "b4f031d3a97b38aa6bbafd85b5aa8a87e4da507053f2eab679809ef87ccb79f7",
+      "bbox_mm": {
+        "w": 1929.0001392364502,
+        "h": 1174.0000247955322,
+        "d": 359.000027179718,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Screen",
+        "Stand"
+      ],
+      "primitive_count": 9,
+      "variants": [
+        "86MRGB83BES.AKRG"
+      ]
+    },
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-86MRGB83-web-v01.zip::web/86MRGB83-wall.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-86MRGB83-web-v01.zip",
+      "file": "web/86MRGB83-wall.glb",
+      "source_sha256": "27d4e39d75e965ea9d4cb9d5819ab754a72ec178eba35db8f25211dc7c66e092",
+      "bbox_mm": {
+        "w": 1929.0001392364502,
+        "h": 1108.0000400543213,
+        "d": 51.9500020891428,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.02499949187040329
+      },
+      "node_names": [
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Screen"
+      ],
+      "primitive_count": 8,
+      "variants": [
+        "86MRGB83BEW.AKRG"
+      ]
+    },
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-55-stand.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip",
+      "file": "web/LCD-STD-55-65-85-55-stand.glb",
+      "source_sha256": "4c5d3a6609a1d666b15c60528c9ce2de7cf10c3aaba4b65ffc77f9357ce6ebaf",
+      "bbox_mm": {
+        "w": 1228.0000448226929,
+        "h": 776.0000228881836,
+        "d": 230.00000417232513,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "BottomBand",
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Ribs",
+        "Screen",
+        "Stand"
+      ],
+      "primitive_count": 11,
+      "variants": [
+        "55NU850BES.AKRG"
+      ]
+    },
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-65-stand.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip",
+      "file": "web/LCD-STD-55-65-85-65-stand.glb",
+      "source_sha256": "c6482c426b38224d9a23ea2fe06b6a5e4730e760f89424ac26e8cb29a66e33e2",
+      "bbox_mm": {
+        "w": 1447.0000267028809,
+        "h": 901.0000228881836,
+        "d": 269.00002360343933,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "BottomBand",
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Ribs",
+        "Screen",
+        "Stand"
+      ],
+      "primitive_count": 11,
+      "variants": [
+        "65NU850BES.AKRG",
+        "65QNED8MBES.AKRG",
+        "65QNED65BBS.AKRG"
+      ]
+    },
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-65-wall.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip",
+      "file": "web/LCD-STD-55-65-85-65-wall.glb",
+      "source_sha256": "ac7d66a86844e5aa94ce97105830d79cea8de4b27c17f2a650c39804378bfb16",
+      "bbox_mm": {
+        "w": 1447.0000267028809,
+        "h": 838.0000591278076,
+        "d": 70.85000351071358,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.024998560547828674
+      },
+      "node_names": [
+        "BottomBand",
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Ribs",
+        "Screen"
+      ],
+      "primitive_count": 10,
+      "variants": [
+        "65NU850BEW.AKRG",
+        "65QNED8MBEW.AKRG"
+      ]
+    },
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-85-stand.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip",
+      "file": "web/LCD-STD-55-65-85-85-stand.glb",
+      "source_sha256": "a412a0890cfdc9f8103251c2cc3376f170807c3ab6eefd0814ab1d09df00b887",
+      "bbox_mm": {
+        "w": 1890.0001049041748,
+        "h": 1148.0000019073486,
+        "d": 362.0000183582306,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "BottomBand",
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Ribs",
+        "Screen",
+        "Stand"
+      ],
+      "primitive_count": 11,
+      "variants": [
+        "85QNED8MBES.AKRG"
+      ]
+    },
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip::web/LCD-STD-55-65-85-85-wall.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip",
+      "file": "web/LCD-STD-55-65-85-85-wall.glb",
+      "source_sha256": "ed22e950855d857a67374b8043040f8ff110f2ac2812bf5efbb4edb658e3f5cb",
+      "bbox_mm": {
+        "w": 1890.0001049041748,
+        "h": 1088.0000591278076,
+        "d": 72.45000079274178,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.024998560547828674
+      },
+      "node_names": [
+        "BottomBand",
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Ribs",
+        "Screen"
+      ],
+      "primitive_count": 10,
+      "variants": [
+        "85NU850BEW.AKRG",
+        "85QNED8MBEW.AKRG"
+      ]
+    },
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-75-web-v01.zip::web/LCD-STD-75-stand.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-LCD-STD-75-web-v01.zip",
+      "file": "web/LCD-STD-75-stand.glb",
+      "source_sha256": "4cb5d332c07244d01674ce7c5b49391978d76ba844c94615f7e56d6b27bce0e7",
+      "bbox_mm": {
+        "w": 1669.0000295639038,
+        "h": 1026.0000228881836,
+        "d": 361.00003123283386,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "BottomBand",
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Ribs",
+        "Screen",
+        "Stand"
+      ],
+      "primitive_count": 11,
+      "variants": [
+        "75NU850BES.AKRG",
+        "75QNED8MBES.AKRG"
+      ]
+    },
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-LCD-STD-75-web-v01.zip::web/LCD-STD-75-wall.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-LCD-STD-75-web-v01.zip",
+      "file": "web/LCD-STD-75-wall.glb",
+      "source_sha256": "6e3f6490300201aa6491ef7273ffd036ee16867ba473be20bf37f320639de3bb",
+      "bbox_mm": {
+        "w": 1669.0000295639038,
+        "h": 963.0000591278076,
+        "d": 72.14999943971634,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.025000423192977905
+      },
+      "node_names": [
+        "BottomBand",
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Ribs",
+        "Screen"
+      ],
+      "primitive_count": 10,
+      "variants": [
+        "75NU850BEW.AKRG",
+        "75QNED8MBEW.AKRG",
+        "75QNED65BBW.AKRG"
+      ]
+    },
+    "TV_20종 1.zip::TV_20종/HouseTwin-LG-TV-OLED77C6-WALL-web-v01.zip::web/OLED77C6-wall.glb": {
+      "archive": "TV_20종 1.zip",
+      "pack": "TV_20종/HouseTwin-LG-TV-OLED77C6-WALL-web-v01.zip",
+      "file": "web/OLED77C6-wall.glb",
+      "source_sha256": "469befed369a3b52d770ec5baae5bfd51b4106808c50995f9b612a8681359fa2",
+      "bbox_mm": {
+        "w": 1711.0000848770142,
+        "h": 982.0000529289246,
+        "d": 47.15000092983246,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.025000423192977905
+      },
+      "node_names": [
+        "Chin",
+        "FrontFrame",
+        "Housing",
+        "Joystick",
+        "Logo",
+        "PortPanel",
+        "RearPlate",
+        "Screen"
+      ],
+      "primitive_count": 8,
+      "variants": [
+        "OLED77C6QW.AKRG"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-BOOSTER-web-v01.zip::web/AERO-BOOSTER-floor.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-BOOSTER-web-v01.zip",
+      "file": "web/AERO-BOOSTER-floor.glb",
+      "source_sha256": "b5f350633074868d0a915458d72994ffc408ea63eda714e9957e2abb81d0fd83",
+      "bbox_mm": {
+        "w": 266.00000262260437,
+        "h": 997.0000982284546,
+        "d": 265.96036553382874,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Body",
+        "Collar",
+        "CollarGrille",
+        "Face",
+        "FacePrint",
+        "Head",
+        "LedRing",
+        "Logo",
+        "Neck",
+        "Plate",
+        "Stem"
+      ],
+      "primitive_count": 11,
+      "variants": [
+        "AS155GWDL.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-CATTOWER-web-v01.zip::web/AERO-CATTOWER-floor.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-CATTOWER-web-v01.zip",
+      "file": "web/AERO-CATTOWER-floor.glb",
+      "source_sha256": "691908043c3a166add7f8995671beb745bc28035a673998516780f35e0ba028b",
+      "bbox_mm": {
+        "w": 421.9900965690613,
+        "h": 799.9914288520813,
+        "d": 709.9950909614563,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": -0.0025033950805664062
+      },
+      "node_names": [
+        "Base",
+        "BaseRing",
+        "Body",
+        "Cushion",
+        "Dome",
+        "Felt",
+        "Grille",
+        "Icons",
+        "Leds",
+        "Logo",
+        "SeatRing",
+        "StoolPole",
+        "StoolTop",
+        "Upper"
+      ],
+      "primitive_count": 14,
+      "variants": [
+        "AS065CWHA.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-FURNITURE-web-v01.zip::web/AERO-FURNITURE-floor.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-FURNITURE-web-v01.zip",
+      "file": "web/AERO-FURNITURE-floor.glb",
+      "source_sha256": "ad013b901f99de1a036c2eaa48f5b050f70e0987a406da4abc700b547a9606d6",
+      "bbox_mm": {
+        "w": 409.98002886772156,
+        "h": 561.0000491142273,
+        "d": 409.9900424480438,
+        "y0": 0.0,
+        "cx": 0.009998679161071777,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Base",
+        "Body",
+        "Grille",
+        "Logo",
+        "Table",
+        "TablePrint",
+        "Upper"
+      ],
+      "primitive_count": 7,
+      "variants": [
+        "AS065PWHA.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-HIT-web-v01.zip::web/AERO-HIT-floor.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-HIT-web-v01.zip",
+      "file": "web/AERO-HIT-floor.glb",
+      "source_sha256": "267351ac9bd1db8bd172c760de5b1e12cbfa1f910a87e16902ee3b4f46bc0ebf",
+      "bbox_mm": {
+        "w": 239.98022824525833,
+        "h": 499.94999170303345,
+        "d": 240.0350645184517,
+        "y0": 0.0,
+        "cx": 0.009890645742416382,
+        "cz": 0.022467225790023804
+      },
+      "node_names": [
+        "Body",
+        "Display",
+        "DisplayPrint",
+        "Logo",
+        "Neck",
+        "Plate",
+        "TopGrille"
+      ],
+      "primitive_count": 7,
+      "variants": [
+        "AS105GWJC.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-MINI-web-v01.zip::web/AERO-MINI-floor.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-MINI-web-v01.zip",
+      "file": "web/AERO-MINI-floor.glb",
+      "source_sha256": "0eafb2ea0a3b88cd8f67ddde1011b594f614d6bdda26c48854a4584a124ba3ed",
+      "bbox_mm": {
+        "w": 250.0,
+        "h": 360.00001430511475,
+        "d": 250.0,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Body",
+        "ButtonPrint",
+        "Foot",
+        "Logo",
+        "TopGrille"
+      ],
+      "primitive_count": 5,
+      "variants": [
+        "AS076MWHC.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-TOWER-web-v01.zip::web/AERO-TOWER-floor.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-AERO-TOWER-web-v01.zip",
+      "file": "web/AERO-TOWER-floor.glb",
+      "source_sha256": "6f5273b33759e7245f5cb6b29e1eb7faaf19e7c826b402d3087196f4f13fd8ee",
+      "bbox_mm": {
+        "w": 353.98001968860626,
+        "h": 1140.0001049041748,
+        "d": 353.99001836776733,
+        "y0": 0.0,
+        "cx": 0.009991228580474854,
+        "cz": 0.0
+      },
+      "node_names": [
+        "BaseRing",
+        "Lower",
+        "Plate",
+        "PlateRing",
+        "TopCap",
+        "Upper"
+      ],
+      "primitive_count": 6,
+      "variants": [
+        "FS065PSKA.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip::web/HIT-360-floor.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip",
+      "file": "web/HIT-360-floor.glb",
+      "source_sha256": "9c11614b4c4f342b575ead65914facb811a9a8ac0b85b8fa32260ae1f0624219",
+      "bbox_mm": {
+        "w": 315.0000274181366,
+        "h": 510.9500288963318,
+        "d": 315.0201737880707,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.029906630516052246
+      },
+      "node_names": [
+        "Body",
+        "Display",
+        "DisplayPrint",
+        "Logo",
+        "Neck",
+        "Plate",
+        "TopGrille"
+      ],
+      "primitive_count": 7,
+      "variants": [
+        "AS156HWWC.AKOR",
+        "AS186HWWL.AKOR",
+        "AS186HWWA.AKOR",
+        "AS156HWWL.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-OBJET-M-2T-web-v01.zip::web/OBJET-M-2T-floor.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-OBJET-M-2T-web-v01.zip",
+      "file": "web/OBJET-M-2T-floor.glb",
+      "source_sha256": "d2ac72d26d714b76d252a09eb6d5919968903cb17314cadf2850cc7ea2bd484b",
+      "bbox_mm": {
+        "w": 377.00000405311584,
+        "h": 1100.000023841858,
+        "d": 377.00000405311584,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Band",
+        "BandLed",
+        "Base",
+        "Booster",
+        "BoosterGrille",
+        "Display",
+        "DisplayPrint",
+        "LowerBody",
+        "Seam",
+        "UpperBody"
+      ],
+      "primitive_count": 10,
+      "variants": [
+        "AS356NSMA.AKOR",
+        "AS356NSLL.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-OBJET-M5-1T-web-v01.zip::web/OBJET-M5-1T-floor.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-OBJET-M5-1T-web-v01.zip",
+      "file": "web/OBJET-M5-1T-floor.glb",
+      "source_sha256": "0ea46ef6fb22347fd99dde5d5261478e047943141c5ca453ef2c25021ee6927a",
+      "bbox_mm": {
+        "w": 346.9800353050232,
+        "h": 612.000048160553,
+        "d": 346.99004888534546,
+        "y0": 0.0,
+        "cx": 0.00998377799987793,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Band",
+        "BandLed",
+        "Base",
+        "Body",
+        "Booster",
+        "BoosterGrille",
+        "Display",
+        "DisplayPrint"
+      ],
+      "primitive_count": 8,
+      "variants": [
+        "AS206NSHA.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-PLUS-1T-web-v01.zip::web/PLUS-1T-floor.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-PLUS-1T-web-v01.zip",
+      "file": "web/PLUS-1T-floor.glb",
+      "source_sha256": "7c10cc8652cce270f51a70b17e5bfac3a335f31af020d669da131ad4b4f8e37e",
+      "bbox_mm": {
+        "w": 343.00002455711365,
+        "h": 587.0000123977661,
+        "d": 342.9601192474365,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Base",
+        "Body",
+        "Booster",
+        "BoosterGrille",
+        "Display",
+        "DisplayPrint",
+        "LogoUpper",
+        "Neck",
+        "Seam"
+      ],
+      "primitive_count": 9,
+      "variants": [
+        "AS195DWWA.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip::web/PLUS-2T-floor.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip",
+      "file": "web/PLUS-2T-floor.glb",
+      "source_sha256": "d938e47b9c2656d5c8bef493a8efa3b30a73e9491189eb89bd0cb9e1b6448ea0",
+      "bbox_mm": {
+        "w": 376.0000169277191,
+        "h": 1073.0000734329224,
+        "d": 376.0000169277191,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Band",
+        "Base",
+        "Booster",
+        "BoosterGrille",
+        "Display",
+        "DisplayPrint",
+        "LogoUpper",
+        "LowerBody",
+        "Seam",
+        "UpperBody"
+      ],
+      "primitive_count": 10,
+      "variants": [
+        "AS305DWWL.AKOR",
+        "AS305DWWA.AKOR",
+        "AS235DWSA.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-WALLFIT-L-web-v01.zip::web/WALLFIT-L-stand.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-WALLFIT-L-web-v01.zip",
+      "file": "web/WALLFIT-L-stand.glb",
+      "source_sha256": "389d81ab4082ca99803e78aff961fbe864c271f54c21563757ac93ade65fa0a0",
+      "bbox_mm": {
+        "w": 1011.0000371932983,
+        "h": 624.0000128746033,
+        "d": 180.00000715255737,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Back",
+        "Band",
+        "Cover",
+        "Grille",
+        "LegL",
+        "LegR",
+        "Logo",
+        "PillPrint",
+        "Vane"
+      ],
+      "primitive_count": 9,
+      "variants": [
+        "AS356LSAA.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip::web/WALLFIT-S-perf-stand.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip",
+      "file": "web/WALLFIT-S-perf-stand.glb",
+      "source_sha256": "2303f086348258260aac13b07168f8b0da1de798b05fa5cbe6bfbaba2655db22",
+      "bbox_mm": {
+        "w": 560.0000023841858,
+        "h": 624.0000128746033,
+        "d": 180.00000715255737,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Back",
+        "Band",
+        "Cover",
+        "Grille",
+        "LegL",
+        "LegR",
+        "Logo",
+        "PillPrint",
+        "Vane"
+      ],
+      "primitive_count": 9,
+      "variants": [
+        "AS186LSAA.AKOR"
+      ]
+    },
+    "공기청정기_20종.zip::공기청정기_20종/HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip::web/WALLFIT-S-slat-stand.glb": {
+      "archive": "공기청정기_20종.zip",
+      "pack": "공기청정기_20종/HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip",
+      "file": "web/WALLFIT-S-slat-stand.glb",
+      "source_sha256": "64616eb0d8fa8af8974704818e33376a6e9295e107363989a307a1abfdc12c7b",
+      "bbox_mm": {
+        "w": 560.0000023841858,
+        "h": 624.0000128746033,
+        "d": 180.00000715255737,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Back",
+        "Band",
+        "Cover",
+        "Grille",
+        "LegL",
+        "LegR",
+        "Logo",
+        "PillPrint",
+        "Vane"
+      ],
+      "primitive_count": 9,
+      "variants": [
+        "AS185LGAA.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip::web/BUILTIN-DUAL-WU9X3-body.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip",
+      "file": "web/BUILTIN-DUAL-WU9X3-body.glb",
+      "source_sha256": "04c4bf54cb86e2e8beaf3b95ac11be7f213e157bfae63de5ce944b5ebe8ccbba",
+      "bbox_mm": {
+        "w": 170.00000178813934,
+        "h": 420.00001668930054,
+        "d": 410.0000262260437,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "BodyLG",
+        "Cap",
+        "Plinth",
+        "Shell"
+      ],
+      "primitive_count": 4,
+      "variants": [
+        "WU923AS.AKOR",
+        "WU923ACB.AKOR",
+        "WU823AS.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip::web/BUILTIN-DUAL-WU9X3-faucet.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip",
+      "file": "web/BUILTIN-DUAL-WU9X3-faucet.glb",
+      "source_sha256": "2387b694333ba289854717313ec790157c915df113e2d59d8cc5d0f7a5d5d505",
+      "bbox_mm": {
+        "w": 48.00000041723251,
+        "h": 263.9999985694885,
+        "d": 188.00000846385956,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Column",
+        "Head",
+        "Nozzle",
+        "SwingArm",
+        "SwingNozzle",
+        "SwingPrint",
+        "ThinQPrint",
+        "TopPrint"
+      ],
+      "primitive_count": 8,
+      "variants": [
+        "WU923AS.AKOR",
+        "WU923ACB.AKOR",
+        "WU823AS.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip::web/BUILTIN-WU523-body.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip",
+      "file": "web/BUILTIN-WU523-body.glb",
+      "source_sha256": "9f70dc84bffe45ee715b009651018f17cb4b1d9cd022ec047dc8d81e59fcea94",
+      "bbox_mm": {
+        "w": 170.00000178813934,
+        "h": 420.00001668930054,
+        "d": 410.0000262260437,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "BodyLG",
+        "Cap",
+        "Plinth",
+        "Shell"
+      ],
+      "primitive_count": 4,
+      "variants": [
+        "WU523AWB.AKOR",
+        "WU523ACB.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip::web/BUILTIN-WU523-faucet.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip",
+      "file": "web/BUILTIN-WU523-faucet.glb",
+      "source_sha256": "b3d38a5072a56a7855cf72fef3ac707bd6a441f14287c7b897be90f258d83545",
+      "bbox_mm": {
+        "w": 48.00000041723251,
+        "h": 263.9999985694885,
+        "d": 188.00000846385956,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Column",
+        "Head",
+        "Nozzle",
+        "ThinQPrint",
+        "TopPrint"
+      ],
+      "primitive_count": 5,
+      "variants": [
+        "WU523AWB.AKOR",
+        "WU523ACB.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip::web/DESK-168-desk.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+      "file": "web/DESK-168-desk.glb",
+      "source_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760",
+      "bbox_mm": {
+        "w": 168.0000126361847,
+        "h": 418.0000126361847,
+        "d": 485.00001430511475,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Base",
+        "Body",
+        "Fascia",
+        "Feet",
+        "Head",
+        "HeadPanel",
+        "Nozzle",
+        "Outlet",
+        "PanelPrint",
+        "SidePanels"
+      ],
+      "primitive_count": 10,
+      "variants": [
+        "WD520VHT.AKOR",
+        "WD523VCT.AKOR",
+        "WD520AWB.AKOR",
+        "WD524VHMT.AKOR",
+        "WD323ACB.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip::web/ICE-WD72X-nocover.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip",
+      "file": "web/ICE-WD72X-nocover.glb",
+      "source_sha256": "afeb578b6439181ccfdc7fa4f15563f58f12a341b81a4fed193f74be0811887d",
+      "bbox_mm": {
+        "w": 240.00000953674316,
+        "h": 465.0000333786011,
+        "d": 497.0000088214874,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Body",
+        "Feet",
+        "FrontPrint",
+        "PanelRibs",
+        "RecessPanel",
+        "Ring",
+        "Spout",
+        "Tray",
+        "TrayHole",
+        "VentsL",
+        "VentsR"
+      ],
+      "primitive_count": 11,
+      "variants": [
+        "WD723RH.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip::web/ICE-WD72X-cover.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip",
+      "file": "web/ICE-WD72X-cover.glb",
+      "source_sha256": "0d2bfec3a0bd0416698f95194c570253c9ad54c16a7f09887f0a12b0e34f0451",
+      "bbox_mm": {
+        "w": 240.00000953674316,
+        "h": 465.0000333786011,
+        "d": 497.0000088214874,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Body",
+        "Cover",
+        "Feet",
+        "FrontPrint",
+        "PanelRibs",
+        "RecessPanel",
+        "Ring",
+        "Spout",
+        "Tray",
+        "TrayHole",
+        "VentsL",
+        "VentsR"
+      ],
+      "primitive_count": 12,
+      "variants": [
+        "WD724RE.AKOR",
+        "WD721RE.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-LIGHTON-CH-web-v01.zip::web/LIGHTON-CH-desk.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-LIGHTON-CH-web-v01.zip",
+      "file": "web/LIGHTON-CH-desk.glb",
+      "source_sha256": "4227c870a7a674c8c94dd3feffd99088282be2050445e5e1322f2bced1796f13",
+      "bbox_mm": {
+        "w": 131.99999928474426,
+        "h": 363.0000054836273,
+        "d": 425.00001192092896,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Body",
+        "Feet",
+        "FrontLogo",
+        "Nozzle",
+        "Outlet",
+        "Plinth",
+        "TopPrint"
+      ],
+      "primitive_count": 7,
+      "variants": [
+        "WD520MH.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01.zip::web/LIGHTON-S-desk.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01.zip",
+      "file": "web/LIGHTON-S-desk.glb",
+      "source_sha256": "3201e52b668c41b781077306f5023342e03e2bcf450bc3508207e4c8e0b097c0",
+      "bbox_mm": {
+        "w": 131.99999928474426,
+        "h": 358.0000102519989,
+        "d": 292.00002551078796,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Base",
+        "Body",
+        "FrontLogo",
+        "FrontPanel",
+        "Nozzle",
+        "Outlet",
+        "TopPrint"
+      ],
+      "primitive_count": 7,
+      "variants": [
+        "WD121MCB.AKOR",
+        "WD221MCB.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-SLIM-WD522-web-v01.zip::web/SLIM-WD522-desk.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-SLIM-WD522-web-v01.zip",
+      "file": "web/SLIM-WD522-desk.glb",
+      "source_sha256": "1961b0bee98134875e0645b12bbe8e31e54fa57e708cccbfed1dbbba434677b6",
+      "bbox_mm": {
+        "w": 132.00001418590546,
+        "h": 363.0000054836273,
+        "d": 451.00001990795135,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": -7.450580596923828e-06
+      },
+      "node_names": [
+        "Body",
+        "Feet",
+        "Nozzle",
+        "Outlet",
+        "Panel",
+        "PanelPrint",
+        "Ribs",
+        "StripIcon",
+        "Tray",
+        "TrayHole",
+        "VentsL",
+        "VentsR"
+      ],
+      "primitive_count": 12,
+      "variants": [
+        "WD522MH.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-web-v01.zip::web/STAND-SLIM-WS511-stand.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-web-v01.zip",
+      "file": "web/STAND-SLIM-WS511-stand.glb",
+      "source_sha256": "01bd98ce107a1b12e3d00b3385b4f284cddd565c90cbaea7e27cdd109a04d94e",
+      "bbox_mm": {
+        "w": 260.0000202655792,
+        "h": 1158.000111579895,
+        "d": 467.00000762939453,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "BackPanel",
+        "Body",
+        "Faucets",
+        "FaucetWinL",
+        "FaucetWinR",
+        "HeadPrint",
+        "PanelRibs",
+        "Plinth",
+        "ShelfGrille",
+        "Spouts"
+      ],
+      "primitive_count": 10,
+      "variants": [
+        "WS511SH.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-STAND-WS513-web-v01.zip::web/STAND-WS513-stand.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-STAND-WS513-web-v01.zip",
+      "file": "web/STAND-WS513-stand.glb",
+      "source_sha256": "984b20684f752cd89e6029c86f84b16c615fb508e62117db1ee51df75bafd1ce",
+      "bbox_mm": {
+        "w": 360.00001430511475,
+        "h": 1257.0000886917114,
+        "d": 462.0000123977661,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "BackPanel",
+        "Body",
+        "Faucets",
+        "FaucetWinL",
+        "FaucetWinR",
+        "HeadPrint",
+        "PanelRibs",
+        "Plinth",
+        "ShelfGrille",
+        "Spouts"
+      ],
+      "primitive_count": 10,
+      "variants": [
+        "WS513SH.AKOR"
+      ]
+    },
+    "정수기_20종 1.zip::정수기_20종/HouseTwin-LG-WaterPurifier-WD525-MOVING-web-v01.zip::web/WD525-MOVING-desk.glb": {
+      "archive": "정수기_20종 1.zip",
+      "pack": "정수기_20종/HouseTwin-LG-WaterPurifier-WD525-MOVING-web-v01.zip",
+      "file": "web/WD525-MOVING-desk.glb",
+      "source_sha256": "304efde32ad4511a88aa7d4326a4be85bd2cbf9c0bb5c12fcd2e466fd163ac04",
+      "bbox_mm": {
+        "w": 170.00000178813934,
+        "h": 460.00000834465027,
+        "d": 550.000011920929,
+        "y0": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "Band",
+        "Base",
+        "Body",
+        "Cap",
+        "CapPrint",
+        "Column",
+        "DisplayPrint",
+        "Feet",
+        "HeadPanel",
+        "Nozzle",
+        "SeamFL",
+        "SeamFR",
+        "SeamRL",
+        "SeamRR",
+        "Tray",
+        "TrayPrint",
+        "Trim"
+      ],
+      "primitive_count": 17,
+      "variants": [
+        "WD525ACB.AKOR"
+      ]
+    },
+    "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEF3AMB4-E-web-v01.zip::web/BEF3AMB4-E.glb": {
+      "archive": "인덕션_20종 2.zip",
+      "pack": "인덕션_20종/HouseTwin-LG-Induction-BEF3AMB4-E-web-v01.zip",
+      "file": "web/BEF3AMB4-E.glb",
+      "source_sha256": "4c964250ad5f9db45926ba704726b744e51305780e783cc5a6069adfdd341b1f",
+      "bbox_mm": {
+        "w": 575.0000476837158,
+        "h": 59.05000353232026,
+        "d": 515.00004529953,
+        "y0": -55.000003427267075,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "CeramicGlass",
+        "FrontClips",
+        "GlassFrame",
+        "GlassPrint",
+        "LowerBody",
+        "Screws"
+      ],
+      "primitive_count": 6,
+      "variants": [
+        "BEF3AMB4E.AKOR"
+      ]
+    },
+    "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEF3ANHL-E-web-v01.zip::web/BEF3ANHL-E.glb": {
+      "archive": "인덕션_20종 2.zip",
+      "pack": "인덕션_20종/HouseTwin-LG-Induction-BEF3ANHL-E-web-v01.zip",
+      "file": "web/BEF3ANHL-E.glb",
+      "source_sha256": "8cd0a288709a27d122ddb18a315f7a9da81da63720c1e5a22c6f2c680521e2f8",
+      "bbox_mm": {
+        "w": 580.0000429153442,
+        "h": 59.05000353232026,
+        "d": 520.0000405311584,
+        "y0": -55.000003427267075,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "CeramicGlass",
+        "ControlGlass",
+        "ControlSeam",
+        "FrontClips",
+        "GlassPrint",
+        "LowerBody",
+        "Screws"
+      ],
+      "primitive_count": 7,
+      "variants": [
+        "BEF3ANHLE.AKOR",
+        "BEF3ANHLOE.AKOR"
+      ]
+    },
+    "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEF3ASML-E-web-v01.zip::web/BEF3ASML-E.glb": {
+      "archive": "인덕션_20종 2.zip",
+      "pack": "인덕션_20종/HouseTwin-LG-Induction-BEF3ASML-E-web-v01.zip",
+      "file": "web/BEF3ASML-E.glb",
+      "source_sha256": "7360011c5b8c1b00d44693be96cb17c972856d527ec8a361269e1e93d43703d8",
+      "bbox_mm": {
+        "w": 575.0000476837158,
+        "h": 59.05000353232026,
+        "d": 515.00004529953,
+        "y0": -55.000003427267075,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "CeramicGlass",
+        "FrontClips",
+        "GlassPrint",
+        "LowerBody",
+        "Screws"
+      ],
+      "primitive_count": 5,
+      "variants": [
+        "BEF3ASMLE.AKOR",
+        "BEF3ASMLOE.AKOR"
+      ]
+    },
+    "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3AMB4-E-web-v01.zip::web/BEI3AMB4-E.glb": {
+      "archive": "인덕션_20종 2.zip",
+      "pack": "인덕션_20종/HouseTwin-LG-Induction-BEI3AMB4-E-web-v01.zip",
+      "file": "web/BEI3AMB4-E.glb",
+      "source_sha256": "b95005d85908a16e6390973558dfaecaeb96dc4755c0686023586a313d99196c",
+      "bbox_mm": {
+        "w": 575.0000476837158,
+        "h": 59.05000353232026,
+        "d": 515.00004529953,
+        "y0": -55.000003427267075,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "CeramicGlass",
+        "FrontClips",
+        "GlassFrame",
+        "GlassPrint",
+        "LowerBody",
+        "Screws"
+      ],
+      "primitive_count": 6,
+      "variants": [
+        "BEI3AMB4E.AKOR"
+      ]
+    },
+    "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3AMBL-OE-web-v01.zip::web/BEI3AMBL-OE.glb": {
+      "archive": "인덕션_20종 2.zip",
+      "pack": "인덕션_20종/HouseTwin-LG-Induction-BEI3AMBL-OE-web-v01.zip",
+      "file": "web/BEI3AMBL-OE.glb",
+      "source_sha256": "07d83d20aa7190076df1f1563784117c659888835acf09f9e63d7f7244395ff2",
+      "bbox_mm": {
+        "w": 575.0000476837158,
+        "h": 59.05000353232026,
+        "d": 515.00004529953,
+        "y0": -55.000003427267075,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "CeramicGlass",
+        "FrontClips",
+        "GlassPrint",
+        "LowerBody",
+        "Screws"
+      ],
+      "primitive_count": 5,
+      "variants": [
+        "BEI3AMBLOE.AKOR"
+      ]
+    },
+    "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3ASML-OE-web-v01.zip::web/BEI3ASML-OE.glb": {
+      "archive": "인덕션_20종 2.zip",
+      "pack": "인덕션_20종/HouseTwin-LG-Induction-BEI3ASML-OE-web-v01.zip",
+      "file": "web/BEI3ASML-OE.glb",
+      "source_sha256": "b7ca1004a0a1f70d31756dd11de51ad067c73c8f49abbaed7affcc934ce24575",
+      "bbox_mm": {
+        "w": 575.0000476837158,
+        "h": 59.05000353232026,
+        "d": 515.00004529953,
+        "y0": -55.000003427267075,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "CeramicGlass",
+        "FrontClips",
+        "GlassPrint",
+        "LowerBody",
+        "Screws"
+      ],
+      "primitive_count": 5,
+      "variants": [
+        "BEI3ASMLOE.AKOR"
+      ]
+    },
+    "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip::web/BEI3HK-E.glb": {
+      "archive": "인덕션_20종 2.zip",
+      "pack": "인덕션_20종/HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip",
+      "file": "web/BEI3HK-E.glb",
+      "source_sha256": "c74eb67f7d664caa08d187eafc6cc0c0e8237ee57bfec4bf4b1d48f1fa627f50",
+      "bbox_mm": {
+        "w": 580.0000429153442,
+        "h": 59.05000353232026,
+        "d": 520.0000405311584,
+        "y0": -55.000003427267075,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "CeramicGlass",
+        "ControlGlass",
+        "ControlSeam",
+        "FrontClips",
+        "GlassPrint",
+        "LowerBody",
+        "Screws"
+      ],
+      "primitive_count": 7,
+      "variants": [
+        "BEI3HKHLE.AKOR",
+        "BEI3HKBLE.AKOR",
+        "BEI3HKSLE.AKOR"
+      ]
+    },
+    "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip::web/BEI3QH-E.glb": {
+      "archive": "인덕션_20종 2.zip",
+      "pack": "인덕션_20종/HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip",
+      "file": "web/BEI3QH-E.glb",
+      "source_sha256": "2af1b7fe8f754755be16be555aa6bfdca5cf3e687423c7fb257400cd0c5318b1",
+      "bbox_mm": {
+        "w": 575.0000476837158,
+        "h": 59.05000353232026,
+        "d": 515.00004529953,
+        "y0": -55.000003427267075,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "CeramicGlass",
+        "FrontClips",
+        "GlassPrint",
+        "LowerBody",
+        "Screws"
+      ],
+      "primitive_count": 5,
+      "variants": [
+        "BEI3QEBLOE.AKOR",
+        "BEI3QMBLOE.AKOR",
+        "BEI3HRBLE.AKOR",
+        "BEI3HSBLE.AKOR"
+      ]
+    },
+    "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-BEI3QK-OE-web-v01.zip::web/BEI3QK-OE.glb": {
+      "archive": "인덕션_20종 2.zip",
+      "pack": "인덕션_20종/HouseTwin-LG-Induction-BEI3QK-OE-web-v01.zip",
+      "file": "web/BEI3QK-OE.glb",
+      "source_sha256": "d1c3099e081783acafce9373945f14865bbbb42df32b533ce94defc271e14cfe",
+      "bbox_mm": {
+        "w": 580.0000429153442,
+        "h": 59.05000353232026,
+        "d": 520.0000405311584,
+        "y0": -55.000003427267075,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "CeramicGlass",
+        "ControlGlass",
+        "ControlSeam",
+        "FrontClips",
+        "GlassPrint",
+        "LowerBody",
+        "Screws"
+      ],
+      "primitive_count": 7,
+      "variants": [
+        "BEI3QKBLOE.AKOR",
+        "BEI3QKHLOE.AKOR"
+      ]
+    },
+    "인덕션_20종 2.zip::인덕션_20종/HouseTwin-LG-Induction-web-v01.zip::web/BEI3AN-E.glb": {
+      "archive": "인덕션_20종 2.zip",
+      "pack": "인덕션_20종/HouseTwin-LG-Induction-web-v01.zip",
+      "file": "web/BEI3AN-E.glb",
+      "source_sha256": "6df267a65e38a464d7b96deea94cb385977abaf759105de882ba45fc04f420c5",
+      "bbox_mm": {
+        "w": 580.0000429153442,
+        "h": 59.05000353232026,
+        "d": 520.0000405311584,
+        "y0": -55.000003427267075,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "node_names": [
+        "CeramicGlass",
+        "ControlGlass",
+        "ControlSeam",
+        "FrontClips",
+        "GlassPrint",
+        "LowerBody",
+        "Screws"
+      ],
+      "primitive_count": 7,
+      "variants": [
+        "BEI3ANHLE.AKOR",
+        "BEI3ANBLE.AKOR",
+        "BEI3ANPLE.AKOR"
+      ]
+    }
+  },
+  "baseline": {
+    "index_untargeted_sha256": "ea5dd2e4e30fdb6699e2f90a52a5b014309ee7a66f0f339af6b3af7c1960d9f5",
+    "lineup_untargeted_sha256": "42b76615b688596fbf240368dcae71717e6ac1992788449e9020472d937ac687",
+    "companions_untargeted_sha256": "2ca46a8354d11b31eaedd883e35b299201257aab7092dad60fb61d3c33abf4b9",
+    "catalog_untargeted_sha256": "5dce29d5da4052481f171560a0fa71107a26d90927fd745be6a0962f623ab3c5",
+    "catalog_untargeted_without_setup_guide_sha256": "f7524461d6beb2fe2ff07832c0b0e0f81f46ae54fb97f4c3e92661e504fecc5f",
+    "old_models": {
+      "BEI3AN-E-dd2e5e.glb": "dd2e5e2f2c94fa2088e563ef88df502833cc0be41191144a0cdd598afca6b7d6",
+      "BEI3HK-E-717e07.glb": "717e07312e749392e6e70dee65d24d5e6aeea6b2b7a4400bd3bb472f5744402f",
+      "BEI3QH-E-2e14fb.glb": "2e14fb41fdc0ad6f8593e93f62f7a1ea3515cb52e3b6060c56256d62ba4ba54a",
+      "BEI3QK-OE-cd7134.glb": "cd7134be5c7a744f6236c2b28a0bb1b16d0fdc9294b7a431380207da1ff6a3e2",
+      "BEF3AMB4-E-44afce.glb": "44afce41fc274fc07bc94bc293c78db9d639c882abefae0712a7de8069ab4302",
+      "BEF3ASML-E-4e3cb9.glb": "4e3cb9cd493c8b1a08c934b11d08e7aea4c0368a13ab2e48b1b6c2461f28df28",
+      "WU523-reuse-r1-3c87ee.glb": "54ac783af3b46b484463ee6e454c899def9279c715f2bf075d79646dad7b57a7",
+      "65QNED65BBA-reuse-r1-ba5c1c.glb": "34411a70ef15fcf25a7e179a57541169a2e4ea9d1a6cd95a04992ff7d58b9468",
+      "AS305DWWL-reuse-r1-314f02.glb": "e05c4540b3410966a8cf3c7db555a371751f8a2faad7bc7afbe085b142bf03e6",
+      "AS356NSMA-reuse-r1-ef1795.glb": "b543bb23d11a2115b1111c46f4b027e0349638d8cbe427052e9eec50744eb639",
+      "AS186HWWL-reuse-r1-94408d.glb": "bcf4ac638446dce3890e875c857e86254b1764dbaf3e0eaa2b2c188f8b7f7739",
+      "BEI3AMB4-E-823ca2.glb": "823ca2a2ca44e8ccb01fe6012a47a1742b06c28a962179df3648d47a7db4beee",
+      "BEI3AMBL-OE-0d4d76.glb": "0d4d76a68d603c7e1f7bf84246408e90e913075f03be4c2925607a00ad47339f",
+      "BEI3ASML-OE-075c23.glb": "075c23cf3d407c0bb54977de074c8512f0af82ec1ccb62c10717289f2a38f43f",
+      "BEF3ANHL-E-14a78c.glb": "14a78cfa499646aa0a24dc4ff7306adc0dd26dcd6b9558d8bf7f4e6c1fb49020",
+      "AS186-A-b24-c2ac48.glb": "100797c5aaba19bcfdb7d94501c5da5e768cd7882d8526760d152183693c2672",
+      "AS305-A-b24-125b34.glb": "f63b65351a5686119e6c55fbccc5142e09f14e667da356fa483e931c6f582bef",
+      "AS156-b25-50102c.glb": "dd6b61477bc7d1a4363ff14b4a477665877e641d4f27d0c90d25a41dd9b2d086",
+      "AS185-195-b30-3c55af.glb": "9ff8cfff656e04a3db607700199817542b5571e10742258e9d4aa6d67d2a5772",
+      "AS235-285-b31-399545.glb": "40a58b0feaa6faf519b54dab76ac3c8ec55bc45baae142bd1cef728b65e077a3",
+      "WallFit-LG-b32-9cc0a1.glb": "ef0b5d175d1d111b41c81dbef234f773524fb2e0ddf8b54f190e1df94f528261",
+      "WallFit-LS-b32-bdeb23.glb": "273c011873976549a259fb6e7c77fe080240fb7c5c8c24aea74e39470f3873e3",
+      "AS206-b32-eec922.glb": "0645f7dafe4c74e86cd82ba0b80257fb278cbcd0c10f7e7a865079886052727f",
+      "AS356-LL-b32-575ef6.glb": "4acb311205cbfa71717548fd8d3c8fb12c679792c9fcb62d8b12173642133f88",
+      "AS105-b54-818b4a.glb": "0dec2e0fa8665891df1d253bbf0015954a175eefafe3e815ced8d9bd3221adf8",
+      "AS155-b54-c494a2.glb": "f43b8171f49ce4b6fe25418a39377feb8e945e00333762adad0099d37055f854",
+      "AS076-b55-9b9f9d.glb": "5558fbfb64f38626f674a5171faf096e3d2eae86107d15f474a3ef8b9038071c",
+      "WU-dual-body-b66-facec5.glb": "3b1bfda6f9be7efd5572a470261ac4b771f94cfbbe8c4ff6b5265de4de215cd9"
+    }
+  }
+}

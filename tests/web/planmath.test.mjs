@@ -40,3 +40,25 @@ test("잡기 면은 벽 끝점의 볼록 껍질", () => {
   const h = hull([[0, 0], [2, 0], [1, 1], [2, 2], [0, 2], [1, 0.5]]);
   assert.equal(h.length, 4);
 });
+
+// 스캔 + 도면 집 (2026-12-07 운영 p_033): 집은 스캔 좌표로 만들어져 올린 도면에서 돌아가 보였다. 화면만 도면 방향으로 돌린다.
+test("화면을 돌릴 각도: 스캔한 집에 도면을 놓은 자리를 찾았을 때만 그 각도", async () => {
+  const { viewTurnDeg } = await import("../../apps/web/js/planmath.js");
+  const place = { found: true, rot_deg: 270.2, scale: 1, tx: 0, ty: 0 };
+  assert.equal(viewTurnDeg({ floorplan: { place } }, { source: "ugscan_roomplan_usdz" }), 270.2);
+  assert.equal(viewTurnDeg({ floorplan: { place: { ...place, found: false } } }, { source: "ugscan_roomplan_usdz" }), 0, "자리를 못 찾았으면 그대로");
+  assert.equal(viewTurnDeg({ floorplan: { place } }, { source: "floorplan_image" }), 0, "도면으로 만든 집은 이미 도면 방향");
+  assert.equal(viewTurnDeg({ floorplan: null }, { source: "ugscan_roomplan_usdz" }), 0);
+  assert.equal(viewTurnDeg({}, null), 0);
+  assert.equal(viewTurnDeg({ floorplan: { place: { ...place, rot_deg: "x" } } }, {}), 0, "숫자가 아니면 안 돌린다");
+});
+
+test("3D 첫 시점도 같은 만큼: 돌린 화면에서 보면 늘 같은 쪽(아래·왼쪽)에서 본다", async () => {
+  const { viewToWorld } = await import("../../apps/web/js/planmath.js");
+  assert.deepEqual(viewToWorld([-0.35, 0.55], 0), [-0.35, 0.55]);
+  for (const deg of [90, 270.2, 37]) {
+    const [x, z] = viewToWorld([-0.35, 0.55], deg), r = (deg * Math.PI) / 180;
+    const back = [Math.cos(r) * x - Math.sin(r) * z, Math.sin(r) * x + Math.cos(r) * z]; // 화면 = R(deg)·집
+    assert.ok(Math.abs(back[0] + 0.35) < 1e-9 && Math.abs(back[1] - 0.55) < 1e-9, `${deg}: ${back}`);
+  }
+});
