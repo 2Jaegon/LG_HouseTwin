@@ -2002,13 +2002,25 @@
     "production_deployed": false
   },
   "cabinet_motion_guard_20261209": {
-    "status": "WIP_actual_r160_guard_review_pending",
+    "status": "software_guard_51_passed_actual_UI_pending",
     "scope": "Prevent reconstructed door/drawer meshes crossing cabinet, separate existing cabinet and provisional new-design adjustments",
     "GLB_and_CAD_sources_preserved": true,
     "focused_models_passed": 8,
     "focused_checks": 445,
-    "all_51_guard_tests": "running",
+    "all_51_guard_tests": "passed",
     "physical_installation": "needs_verification",
-    "production_deployed": false
+    "production_deployed": false,
+    "models": 51,
+    "checks": 2924,
+    "default_example_limited_models": 42,
+    "unplaced_models_not_cabinet_checked": 4,
+    "actual_r160_guard_UI": "pending_user_active_in_Edge",
+    "legacy_regressions": 1521,
+    "site_regressions": 110,
+    "new_integrated_site_regressions": 28,
+    "software_margin_mm": 1,
+    "margin_is_official": false,
+    "report": "docs/modeling/cabinet-motion-20261209/all-51-regressions.json",
+    "handoff": "docs/modeling/cabinet-motion-20261209/DEVELOPER-HANDOFF.md"
   }
 }
