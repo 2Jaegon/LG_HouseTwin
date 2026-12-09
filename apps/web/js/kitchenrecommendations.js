@@ -32,9 +32,9 @@ export function householdText(h) {
   if(Number.isInteger(h?.minimum_people))return `${h.minimum_people}인 이상`;
   return '가구원 수 모름';
 }
-export function recommendationsHtml(fs) {
+export function recommendationsHtml(fs,{title=true}={}) {
   const c=fs.planning_context,h=c?.household,house=c?.house,kitchen=c?.kitchen;
   if(!c&&!fs.recommendationsLoading&&!fs.recommendationError)return '';
   const area=(o)=>[number(o.area_m2,'㎡'),number(o.pyeong,'평')].filter(Boolean).join(' · ');
-  return `<div class="pfl-recommendations"><b>추천 기준</b>${fs.recommendationsLoading?'<p>추천 모델을 읽는 중…</p>':''}${house?`<p>집 ${house.area_m2?`${area(house)} <small>${house.confirmed?'직접 입력':'바닥 면적으로 추정'}</small>`:'면적 확인 필요'}</p>`:''}${kitchen?`<p>주방 ${kitchen.area_m2?area(kitchen):'면적 확인 필요'}${Number.isFinite(kitchen.width_mm)&&Number.isFinite(kitchen.depth_mm)?` · ${number(kitchen.width_mm,'')} × ${number(kitchen.depth_mm,' mm')}`:''}</p>`:''}<p>${esc(householdText(h))}</p><button class="link" data-pf-household-edit>가구원 수·면적 입력</button>${fs.recommendationError?`<p class="pfl-err">${esc(fs.recommendationError)}</p><button class="ghost small" data-pf-recommendations-retry>추천 다시 읽기</button>`:''}</div>`;
+  return `<div class="pfl-recommendations">${title?'<b>추천 기준</b>':''}${fs.recommendationsLoading?'<p>추천 모델을 읽는 중…</p>':''}${house?`<p>집 ${house.area_m2?`${area(house)} <small>${house.confirmed?'직접 입력':'바닥 면적으로 추정'}</small>`:'면적 확인 필요'}</p>`:''}${kitchen?`<p>주방 ${kitchen.area_m2?area(kitchen):'면적 확인 필요'}${Number.isFinite(kitchen.width_mm)&&Number.isFinite(kitchen.depth_mm)?` · ${number(kitchen.width_mm,'')} × ${number(kitchen.depth_mm,' mm')}`:''}</p>`:''}<p>${esc(householdText(h))}</p><button class="link" data-pf-household-edit>가구원 수·면적 입력</button>${fs.recommendationError?`<p class="pfl-err">${esc(fs.recommendationError)}</p><button class="ghost small" data-pf-recommendations-retry>추천 다시 읽기</button>`:''}</div>`;
 }
