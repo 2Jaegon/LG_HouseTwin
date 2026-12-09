@@ -18,11 +18,13 @@ def main():
   paths.append(proof['source'])
   paths.extend(c['model_path']+'/'+f['path']for f in proof['exports'])
  assert len(paths)==len(set(paths))==12
- storage='tmp/junction-v5-remote-check-20261209'
+ storage='tmp/junction-v5-remote-download-20261209'
+ common=Path(git('rev-parse','--git-common-dir'))
+ if not common.is_absolute():common=R/common
+ assert not (common/storage).exists(),'Separate remote verification store must be fresh'
+ subprocess.run(['git','-c','lfs.storage='+storage,'lfs','fetch','origin',head,'--include='+','.join(paths),'--exclude='],cwd=R,check=True)
  env=git('-c','lfs.storage='+storage,'lfs','env')
  media=Path(next(s.split('=',1)[1]for s in env.splitlines()if s.startswith('LocalMediaDir=')))
- assert not media.exists(),'Separate remote verification store must be fresh'
- subprocess.run(['git','-c','lfs.storage='+storage,'lfs','fetch','origin',head,'--include='+','.join(paths),'--exclude='],cwd=R,check=True)
  checked=[]
  for path in paths:
   pointer=git('show',head+':'+path);match=re.search(r'oid sha256:([a-f0-9]{64})',pointer)

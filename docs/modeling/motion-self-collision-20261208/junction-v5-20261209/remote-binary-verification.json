@@ -1,0 +1,73 @@
+{
+  "binary_verification_commit": "9912bef9ba1d9b6d0bc7b25150b914d4499f15dc",
+  "remote_branch": "origin/jiyeonson",
+  "remote_head_matched": true,
+  "fresh_separate_LFS_store": true,
+  "models": 3,
+  "files_checked": 12,
+  "files": [
+    {
+      "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v5/G646GBB341-v5.blend",
+      "sha256": "4612cc3a0c6cb5346a1ba8f0f176574b66abd2fe724d25392fabf3ed9c245fcc",
+      "bytes": 2708539
+    },
+    {
+      "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-closed-v5.glb",
+      "sha256": "bf39e1e494762196bc958c7e107c3df5ae324682beb671b762566b61983bc5f6",
+      "bytes": 8358440
+    },
+    {
+      "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-open-v5.glb",
+      "sha256": "a50fd31329bb045b7cf638054f201abb4f9869b399b0d39d7754322d890b5cd1",
+      "bytes": 8358692
+    },
+    {
+      "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-inspection-v5.glb",
+      "sha256": "468f5f50318b1eb336730ae977474566cd65cd44ccda5c1d3f2783b64e73a158",
+      "bytes": 8370828
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v5/M876GBB582-v5.blend",
+      "sha256": "6b1be9103c068d69ee8d5065b921cd292ebbe700d93f172ccd092bc836337ac4",
+      "bytes": 1625320
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-closed-v5.glb",
+      "sha256": "3df251be1fef42862e8957f871fbfae652c8d0a73e6d250007bef5f8998b8ee6",
+      "bytes": 6924380
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-open-v5.glb",
+      "sha256": "ef58085e498d7ad3e9be48f35bd7b17e18d5b786a464cbfdfd153aa83ed6946e",
+      "bytes": 6924580
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-inspection-v5.glb",
+      "sha256": "581e4b1db6cd02cc166787ec8801e4e39ff5f72c365c64a6cc53758511a11bf1",
+      "bytes": 6939564
+    },
+    {
+      "path": "models/lg/refrigerators/P606GBB092.CKOR/source/v5/P606GBB092-v5.blend",
+      "sha256": "2ddc5c555b6fefb4e6b8e9a64fcb97e89a02cd3c4b1442edbe5477cd48aa7d9e",
+      "bytes": 315100
+    },
+    {
+      "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-closed-v5.glb",
+      "sha256": "16ccdb4e33cdb646de2f875ff4d40184da69036db384999db0ae8cb650114594",
+      "bytes": 3438008
+    },
+    {
+      "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-open-v5.glb",
+      "sha256": "e9fafb8ebe57921314473b8c7795c3b94f106a027794ecbf67d41dd64700d7d5",
+      "bytes": 3438168
+    },
+    {
+      "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-inspection-v5.glb",
+      "sha256": "697da74f96cbe4f0124bc9e8b5162678f4c08918fd37732e92ae6a034c9e3bfc",
+      "bytes": 3449588
+    }
+  ],
+  "actual_r160_browser_QA": "pending",
+  "physical_installation": "needs_verification",
+  "production_deployed": false
+}
