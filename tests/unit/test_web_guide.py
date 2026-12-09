@@ -96,8 +96,10 @@ def test_simple_layout_from_corrected_mockup():
         assert path in REMODEL, path
     # 지예: 들어가는 건 굳이 표시하지 않고, 안 되는 것만 알린다 ('확인 필요'·'들어가요' 표시 없음)
     # 예외(지예, 2026-12-03): 도면에만 있는 벽 앞은 스캔이 못 본 곳이라 '확인 필요'로 보인다 (plan_only 줄에서만)
+    # 예외(유민, 2026-12-09, 지예 규칙 변경): 설치 이격 자료가 없는 제품은 '몸체는 들어가요 · 설치 여유는 확인 필요' (clearanceOpen 줄에서만)
     lines = [ln for ln in (REMODEL + GUIDE).splitlines() if "확인 필요" in ln and "현장 확인" not in ln]
-    assert 'badge rec' not in REMODEL and all(("onPlanWall" in ln or "planOnly" in ln or "plan_only" in ln or "도면에만" in ln) for ln in lines), lines
+    allowed = ("onPlanWall", "planOnly", "plan_only", "도면에만", "clearanceOpen", "CLEARANCE_OPEN", "설치 여유")
+    assert 'badge rec' not in REMODEL and all(any(k in ln for k in allowed) for ln in lines), lines
     assert "채광" in GUIDE and "와이파이" in GUIDE and "설치 가능합니다!" in GUIDE
 
 

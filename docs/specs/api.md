@@ -91,6 +91,8 @@
 | GET | `/api/samples/{name}` | 샘플 스캔 (`apt_living_kitchen.usdz`, `studio_living.usdz`, `synthetic_room.usdz`, `ugscan_2026-11-18.usdz`) |
 | PUT | `/api/projects/{pid}/openings/{oid}/hidden` | 스캔한 창문 없애기·되돌리기 (`{hidden}`). 문은 안 된다 |
 | PUT | `/api/projects/{pid}/openings/{oid}/hang` | `{hinge: start·end·both, swing: left·right}` 여닫이문 여는 쪽 정하기. 경첩은 벽 start 쪽 끝·end 쪽 끝·양쪽, 열리는 쪽은 벽 start→end 방향의 왼쪽·오른쪽. 창·미닫이문은 422. 도면을 맞춘 스캔 집은 도면 좌표로 적어 두었다가 도면을 다시 맞춰도 그대로 단다. 편집기에서 문을 누르면 나오는 '안팎 바꾸기'·'경첩 바꾸기' |
+| GET | `/api/projects/{pid}/placements/{plid}/alternatives?limit=3` | 불가·조건부 제품의 대안 추천 (저장 안 함). `status`: `recommend`·`not_needed`(적합)·`need_info`(판정 불가). 규칙은 fit-rules.md "대안 추천" |
+| POST | `/api/projects/{pid}/placements/{plid}/alternatives/apply` | `{sku}` 추천한 제품으로 바꿔 같은 자리에 놓기. 자리는 서버가 다시 계산하고, 추천 목록에 없는 제품은 422 |
 
 ## 도면 (선택)
 | 메서드 | 경로 | 설명 |

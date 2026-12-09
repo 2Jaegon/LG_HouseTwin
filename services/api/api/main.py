@@ -1554,6 +1554,23 @@ def fit_gap(pid: str, plid: str, s: Service = S):
     return s.fit_gap(pid, plid)
 
 
+@app.get("/api/projects/{pid}/placements/{plid}/alternatives")
+def alternatives(pid: str, plid: str, limit: int = Query(3, ge=1, le=10), s: Service = S):
+    """놓은 제품이 불가·조건부일 때 같은 자리에 들어가는 같은 종류 제품 (저장하지 않음)."""
+    return s.alternatives(pid, plid, limit)
+
+
+class AlternativeApplyIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    sku: str = Field(min_length=1, max_length=40)
+
+
+@app.post("/api/projects/{pid}/placements/{plid}/alternatives/apply")
+def apply_alternative(pid: str, plid: str, body: AlternativeApplyIn, s: Service = S):
+    """추천한 제품으로 바꿔 같은 자리에 놓는다 (자리는 서버가 다시 계산)."""
+    return s.apply_alternative(pid, plid, body.sku)
+
+
 class SuggestIn(BaseModel):
     model_config = {"extra": "forbid"}
     skus: list[str] = Field(max_length=60)
@@ -1568,6 +1585,19 @@ def suggest(pid: str, body: SuggestIn, s: Service = S):
 @app.post("/api/projects/{pid}/pose-check")
 def pose_check(pid: str, body: PoseIn, s: Service = S):
     return s.pose_check(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.placement_id, body.size_m, body.base_m, body.slot)
+
+
+class InstallAnswerIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    condition_type: str = Field(min_length=1, max_length=80)
+    value: Optional[float] = None
+    confirmed: Optional[bool] = None
+    photo: Optional[str] = Field(None, max_length=3000000, pattern=r"^data:image/(jpeg|png|webp);base64,")
+
+
+@app.put("/api/projects/{pid}/placements/{plid}/install-answer")
+def install_answer(pid: str, plid: str, body: InstallAnswerIn, s: Service = S):
+    return s.save_install_answer(pid, plid, body.condition_type, body.value, body.confirmed, body.photo)
 
 
 @app.patch("/api/projects/{pid}/placements/{plid}")
