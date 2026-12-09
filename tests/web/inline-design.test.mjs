@@ -60,8 +60,15 @@ for(const key of ['drag','drag3d','runEd','lightRealState','laundryRealState'])t
 
 for(const hit of [null,{type:'placement',id:'table'},{type:'object',id:'scanned-table'}])test(`평면 조명 arm은 ${hit?.type||'바닥'} hit를 서버 preview 경로에 먼저 전달하고 drag를 시작하지 않는다`,()=>{
   const begin=source.indexOf('svg.onpointerdown = (e) => {'),end=source.indexOf('\n  svg.onpointermove',begin),calls=[];
-  const scope={pv:{toWorld:()=>[1,2]},lightArm:(p,h)=>calls.push([p,h]),mode:'move',floorAction:()=>false,project:{scene_state:{placements:[{placement_id:'table',sku:'decor:table',center_xz:[1,2]}]}},multi:new Set(),selPl:null,selObj:null,drag:null,armed:null,groupOf:()=>null,moveSet:()=>[],setTab(){},renderInspector(){},draw(){},svg:{setPointerCapture(){}}};
+  const scope={pv:{toWorld:()=>[1,2]},curtainArm:null,lightArm:(p,h)=>calls.push([p,h]),mode:'move',floorAction:()=>false,project:{scene_state:{placements:[{placement_id:'table',sku:'decor:table',center_xz:[1,2]}]}},multi:new Set(),selPl:null,selObj:null,drag:null,armed:null,groupOf:()=>null,moveSet:()=>[],setTab(){},renderInspector(){},draw(){},svg:{setPointerCapture(){}}};
   const fn=vm.runInNewContext('('+source.slice(begin+'svg.onpointerdown = '.length,end).trim().replace(/;$/,'')+')',scope);
   fn({target:{closest:s=>hit?.type==='placement'&&s==='[data-pl]'?{dataset:{pl:hit.id}}:hit?.type==='object'&&s==='[data-obj]'?{dataset:{obj:hit.id}}:null}});
   assert.equal(calls.length,1);assert.deepEqual(JSON.parse(JSON.stringify(calls[0])),[[1,2],hit||{}]);assert.equal(scope.drag,null);
+});
+for(const hit of [null,{type:'placement',id:'win'},{type:'object',id:'scanned-table'}])test(`평면 커튼 arm은 ${hit?.type||'바닥'}을 눌러도 직접 넣은 창(data-pl)만 넘기고 조명·끌기로 가지 않는다`,()=>{
+  const begin=source.indexOf('svg.onpointerdown = (e) => {'),end=source.indexOf('\n  svg.onpointermove',begin),picked=[],lights=[];
+  const scope={pv:{toWorld:()=>[1,2]},curtainArm:(h)=>picked.push(h),lightArm:(p,h)=>lights.push([p,h]),mode:'move',floorAction:()=>false,project:{scene_state:{placements:[]}},multi:new Set(),selPl:null,selObj:null,drag:null,armed:null,groupOf:()=>null,moveSet:()=>[],setTab(){},renderInspector(){},draw(){},svg:{setPointerCapture(){}}};
+  const fn=vm.runInNewContext('('+source.slice(begin+'svg.onpointerdown = '.length,end).trim().replace(/;$/,'')+')',scope);
+  fn({target:{closest:s=>hit?.type==='placement'&&s==='[data-pl]'?{dataset:{pl:hit.id}}:hit?.type==='object'&&s==='[data-obj]'?{dataset:{obj:hit.id}}:null}});
+  assert.deepEqual(JSON.parse(JSON.stringify(picked)),[hit?.type==='placement'?hit:{}]);assert.equal(lights.length,0);assert.equal(scope.drag,null);
 });

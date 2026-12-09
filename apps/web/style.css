@@ -985,3 +985,26 @@ button.busy:disabled { opacity: 1; cursor: progress; }
 .plan .zone.utility { fill: #3f8f8a; stroke: #3f8f8a; }
 .plan .zone.veranda { fill: #8c8a84; stroke: #8c8a84; }
 .plan .zone.entrance { fill: #b07a3a; stroke: #b07a3a; }
+
+/* 이중 커튼 패널 (curtain.js): 창 고르기 카드, 속·겉 여닫기, 겉 색 견본, 상태 배지 */
+.ct-panel { display: grid; gap: 8px; padding: 10px 0; border-top: 1px solid #eee; }
+.ct-panel h3 { margin: 0; font-size: 14px; }
+.ct-panel label { display: grid; gap: 2px; font-size: 12px; }
+.ct-card { display: grid; gap: 2px; text-align: left; padding: 10px; border: 1px solid #ddd; border-radius: 12px; background: #fff; cursor: pointer; }
+.ct-card.on { border-color: #a50034; box-shadow: 0 0 0 2px rgba(165, 0, 52, .15); }
+.ct-card small { color: #666; }
+.ct-open { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.ct-open .btn { padding: 6px 4px; font-size: 12px; }
+.ct-colors { display: flex; flex-wrap: wrap; gap: 6px; }
+.ct-swatch { position: relative; width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .2); background: var(--sw); cursor: pointer; }
+.ct-swatch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ct-swatch[aria-pressed="true"] { outline: 2px solid #a50034; outline-offset: 2px; }
+.ct-badges { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.ct-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #e8f3ec; color: #1d6b3a; }
+.ct-badge.limited, .ct-badge.check { background: #fff4e0; color: #8a5300; }
+.ct-badge.conflict, .ct-badge.relink, .ct-badge.need_ceiling, .ct-badge.blocked { background: #fde8ec; color: #a50034; }
+.ct-issues { margin: 0; padding-left: 18px; font-size: 12px; }
+.ct-issue.no { color: #a50034; }
+.ct-issue.check { color: #8a5300; }
+.ct-note { margin: 0; font-size: 12px; color: #666; }
+.ct-actions { display: flex; flex-wrap: wrap; gap: 6px; }
