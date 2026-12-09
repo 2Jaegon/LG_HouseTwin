@@ -17803,13 +17803,14 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
+        "h": 2000,
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 100,
+        "side_total": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -17820,7 +17821,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 사용설명서 (FL25*JNR*+RL21*JNR) 설치하기: 수도꼭지 옆면일 때 뒤 10cm·수도꼭지 쪽 15cm·반대쪽 5cm, 뒷면일 때 뒤 20cm·수도꼭지 쪽 30cm·반대쪽 5cm, 필요 높이 200cm: https://gscs-b2c.lge.com/open/downloadFile?fileId=yo0M1ybkGiwKvk2SMvNQ (2026-12-09 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -17865,13 +17867,14 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
+        "h": 2000,
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 100,
+        "side_total": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -17882,7 +17885,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 사용설명서 (FX24*J***+RD21*J***) 설치하기: 수도꼭지 옆면일 때 뒤 10cm·수도꼭지 쪽 15cm·반대쪽 5cm, 뒷면일 때 뒤 20cm·수도꼭지 쪽 30cm·반대쪽 5cm, 필요 높이 200cm: https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A (2026-12-09 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -17990,13 +17994,14 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
+        "h": 2000,
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 100,
+        "side_total": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -18007,7 +18012,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 사용설명서 (FX24*J***+RD21*J***) 설치하기: 수도꼭지 옆면일 때 뒤 10cm·수도꼭지 쪽 15cm·반대쪽 5cm, 뒷면일 때 뒤 20cm·수도꼭지 쪽 30cm·반대쪽 5cm, 필요 높이 200cm: https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A (2026-12-09 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -18052,13 +18058,14 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
+        "h": 2000,
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 100,
+        "side_total": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -18069,7 +18076,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 사용설명서 (FX24*J***+RD21*J***) 설치하기: 수도꼭지 옆면일 때 뒤 10cm·수도꼭지 쪽 15cm·반대쪽 5cm, 뒷면일 때 뒤 20cm·수도꼭지 쪽 30cm·반대쪽 5cm, 필요 높이 200cm: https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A (2026-12-09 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -18177,13 +18185,14 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
+        "h": 2000,
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 100,
+        "side_total": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -18194,7 +18203,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 사용설명서 (FX24*J***+RD21*J***) 설치하기: 수도꼭지 옆면일 때 뒤 10cm·수도꼭지 쪽 15cm·반대쪽 5cm, 뒷면일 때 뒤 20cm·수도꼭지 쪽 30cm·반대쪽 5cm, 필요 높이 200cm: https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A (2026-12-09 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -18363,13 +18373,14 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
+        "h": 2000,
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 100,
+        "side_total": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -18380,7 +18391,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 사용설명서 (FX24*J***+RD21*J***) 설치하기: 수도꼭지 옆면일 때 뒤 10cm·수도꼭지 쪽 15cm·반대쪽 5cm, 뒷면일 때 뒤 20cm·수도꼭지 쪽 30cm·반대쪽 5cm, 필요 높이 200cm: https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A (2026-12-09 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -18487,13 +18499,14 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
+        "h": 2000,
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 100,
+        "side_total": 200
       },
       "door_swing_mm": 576.0,
       "cutout_mm": {
@@ -18504,7 +18517,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 576: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,406 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 576: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,406 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 사용설명서 (W2420****) 설치하기: 수도꼭지 옆면일 때 뒤 10cm·수도꼭지 쪽 15cm·반대쪽 5cm, 뒷면일 때 뒤 20cm·수도꼭지 쪽 30cm·반대쪽 5cm, 필요 높이 200cm: https://gscs-b2c.lge.com/open/downloadFile?fileId=NrcgOse8yFPXw3zrBxAQ (2026-12-09 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -18735,13 +18749,14 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
+        "h": 2000,
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 100,
+        "side_total": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -18752,7 +18767,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 사용설명서 (FL25*JU*R+RL22*JU*R) 설치하기: 수도꼭지 옆면일 때 뒤 10cm·수도꼭지 쪽 15cm·반대쪽 5cm, 뒷면일 때 뒤 20cm·수도꼭지 쪽 30cm·반대쪽 5cm, 필요 높이 200cm: https://gscs-b2c.lge.com/open/downloadFile?fileId=U2mwu7Ti86xW5p4FLx6Ebw (2026-12-09 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -19918,13 +19934,14 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
+        "h": 2000,
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 100,
+        "side_total": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -19935,7 +19952,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 사용설명서 (WA2323***N) 설치하기: 수도꼭지 옆면일 때 뒤 10cm·수도꼭지 쪽 15cm·반대쪽 5cm, 뒷면일 때 뒤 20cm·수도꼭지 쪽 30cm·반대쪽 5cm, 필요 높이 200cm: https://gscs-b2c.lge.com/open/downloadFile?fileId=4zKhH2Si3HKodIDwrtxaw (2026-12-09 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -20756,13 +20774,14 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
+        "h": 2000,
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 100,
+        "side_total": 200
       },
       "door_swing_mm": 576.0,
       "cutout_mm": {
@@ -20773,7 +20792,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 576: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,406 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 576: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,406 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 사용설명서 (FX23WXNWR+RD20WXNW 연결 설명서) 설치하기: 수도꼭지 옆면일 때 뒤 10cm·수도꼭지 쪽 15cm·반대쪽 5cm, 뒷면일 때 뒤 20cm·수도꼭지 쪽 30cm·반대쪽 5cm, 필요 높이 200cm: https://gscs-b2c.lge.com/open/downloadFile?fileId=U11YcQs3Na8HSQB3Z5CrYg (2026-12-09 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -20818,13 +20838,14 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
+        "h": 2000,
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 100,
+        "side_total": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -20835,7 +20856,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 사용설명서 (W2420****) 설치하기: 수도꼭지 옆면일 때 뒤 10cm·수도꼭지 쪽 15cm·반대쪽 5cm, 뒷면일 때 뒤 20cm·수도꼭지 쪽 30cm·반대쪽 5cm, 필요 높이 200cm: https://gscs-b2c.lge.com/open/downloadFile?fileId=NrcgOse8yFPXw3zrBxAQ (2026-12-09 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -22300,9 +22322,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 590.0,
       "cutout_mm": {
@@ -22313,7 +22335,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값",
+        "드럼 세탁기 단독 설치: 뒤 10cm·양옆 2cm·위 0.5cm: 제품 사용설명서 (FG19*N*/FG21*N*) 33쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA (2026-12-09 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -22416,9 +22439,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 590.0,
       "cutout_mm": {
@@ -22429,7 +22452,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값",
+        "드럼 세탁기 단독 설치: 뒤 10cm·양옆 2cm·위 0.5cm: 제품 사용설명서 (FG19*N*/FG21*N*) 33쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA (2026-12-09 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -22474,9 +22498,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 590.0,
       "cutout_mm": {
@@ -22487,7 +22511,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값",
+        "드럼 세탁기 단독 설치: 뒤 10cm·양옆 2cm·위 0.5cm: 제품 사용설명서 (FG19*N*/FG21*N*) 33쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA (2026-12-09 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -22532,9 +22557,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 590.0,
       "cutout_mm": {
@@ -22545,7 +22570,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값",
+        "드럼 세탁기 단독 설치: 뒤 10cm·양옆 2cm·위 0.5cm: 제품 사용설명서 (FG19*N*/FG21*N*) 33쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA (2026-12-09 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -22590,9 +22616,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 590.0,
       "cutout_mm": {
@@ -22603,7 +22629,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값",
+        "드럼 세탁기 단독 설치: 뒤 10cm·양옆 2cm·위 0.5cm: 제품 사용설명서 (FG19*N*/FG21*N*) 33쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA (2026-12-09 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -22764,9 +22791,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 590.0,
       "cutout_mm": {
@@ -22777,7 +22804,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값",
+        "드럼 세탁기 단독 설치: 뒤 10cm·양옆 2cm·위 0.5cm: 제품 사용설명서 (F19*D*P/F21*D*K) 34쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ (2026-12-09 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -22822,9 +22850,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 590.0,
       "cutout_mm": {
@@ -22835,7 +22863,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 770: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 590: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,360 의 깊이에서 제품 깊이를 뺀 값",
+        "드럼 세탁기 단독 설치: 뒤 10cm·양옆 2cm·위 0.5cm: 제품 사용설명서 (F19*D*P/F21*D*K) 34쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=zbrMvou3sCFtH9PEdsFwHQ (2026-12-09 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
