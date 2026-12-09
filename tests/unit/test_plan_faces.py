@@ -9,7 +9,7 @@ import pytest
 from PIL import Image, ImageDraw, ImageFilter
 
 from plan_synth import draw_plan
-from worker.plan_faces import face_widths
+from worker.plan_faces import face_widths, width_classes
 from worker.plan_pixels import PxWall
 from worker.plan_room import room_from_plan
 from worker.plan_vector import vectorize
@@ -67,6 +67,7 @@ def test_plan_walls_carry_the_drawn_thickness(name, kw):
     # 합성 도면은 벽 띠를 양 끝 픽셀까지 칠해 한 픽셀(13 mm)쯤 두껍다: 바깥벽 200 → 213, 안벽 100 → 107 ~ 120
     for w in out.plan.walls:
         assert (200 <= w.thickness_mm <= 220) if w.exterior else (100 <= w.thickness_mm <= 120), w
+    assert len({w.thickness_mm for w in out.plan.walls}) == 2  # 종류마다 한 값: 같은 종류 벽이 서로 다른 두께로 서지 않는다
     room = room_from_plan(out.plan)
     assert all(0.2 <= w.thickness_m <= 0.22 or 0.1 <= w.thickness_m <= 0.12 for w in room.walls)
 
@@ -78,3 +79,26 @@ def test_plan_without_measured_thickness_keeps_the_old_default():
         PlanWall(x1=0, y1=3000, x2=0, y2=0), PlanWall(x1=2000, y1=0, x2=2000, y2=3000, exterior=False, thickness_mm=180)])
     room = room_from_plan(plan)
     assert sorted({w.thickness_m for w in room.walls}) == [0.18, 0.2]
+
+
+# ---- 두께 종류: 그림에서 잰 폭은 같은 종류 벽끼리도 ±0.5 px 흔들린다. 종류마다 한 값으로 ----
+
+def test_wobbling_widths_fall_into_the_two_drawn_kinds():
+    thin = [(4.3, 80), (4.5, 300), (4.8, 400), (5.0, 500), (5.3, 400), (5.5, 250)]
+    thick = [(6.0, 45), (6.4, 300), (6.5, 700), (6.8, 500), (7.1, 600), (8.1, 44)]
+    kinds = width_classes(thin + thick)
+    assert len(kinds) == 2
+    assert kinds[0] == pytest.approx(4.9, abs=0.2) and kinds[1] == pytest.approx(6.7, abs=0.2)
+
+
+def test_one_kind_of_wall_is_not_split_by_its_wobble():
+    assert len(width_classes([(4.3, 80), (4.6, 300), (5.0, 500), (5.4, 400), (5.6, 100)])) == 1
+
+
+def test_a_clearly_thinner_partition_is_its_own_kind():
+    kinds = width_classes([(2.4, 200), (2.6, 300), (4.9, 600), (5.1, 500), (7.0, 700), (6.8, 600)])
+    assert [round(k) for k in kinds] == [2, 5, 7] or [round(k, 1) for k in kinds] == pytest.approx([2.5, 5.0, 6.9], abs=0.2)
+
+
+def test_no_measured_width_gives_no_kind():
+    assert width_classes([]) == []
