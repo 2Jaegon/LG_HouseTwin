@@ -1965,21 +1965,36 @@
     ],
     "total_combined_delivery_models": 51,
     "existing_47_registry_preserved": true,
-    "status": "sources_and_r160_file_checks_saved_browser_QA_pending",
+    "status": "web_developer_visualization_delivery_physical_installation_unverified",
     "runtime_assertions": 679,
     "cabinet_warning_checks": 32,
     "current_M876_overlap_reproduced": true,
     "actual_Fusion_and_Blender_saved_reopened": true,
-    "actual_r160_browser_QA": "M876 cabinet warning and M272 left upper door checked;51 batch running",
+    "actual_r160_browser_QA": "runtime_passed_51_manual_visual_subset",
     "physical_installation": "needs_verification",
     "production_deployed": false,
-    "next": "Actual WebGL r160 individual controls/reset/rotation and cabinet-warning screen review; exact-model hinge law, thermal gaps, ventilation free area and M272 depth datum confirmation",
+    "next": "Exact-model hinge opening plan/top video, maximum protrusion, ventilation free area, M272 depth datum; whole physical installation remains pending",
     "zip_manifest": "docs/modeling/integrated-panel-20261209/aggregate-package.json",
     "source_commit": "e84817d9b0ad72c42a04d96ae8891902521bd85f",
     "remote_LFS_files_freshly_verified": 65,
     "legacy_regression_cases": 1521,
     "legacy_site_checks": 110,
     "new_site_checks": 28,
-    "registry_type_field_fixed_after_actual_browser_QA": true
+    "registry_type_field_fixed_after_actual_browser_QA": true,
+    "actual_browser_runtime_models": 51,
+    "actual_browser_report": "docs/modeling/integrated-panel-20261209/live-browser-summary.json"
+  },
+  "browser_runtime_followup_20261209": {
+    "models": 51,
+    "actual_r160_runtime_passed": true,
+    "source_and_asset_hashes_matched": true,
+    "manual_appearance_review_subset_only": true,
+    "earlier_three_latest_asset_runtime_passed": [
+      "G646GBB341.AKOR",
+      "M876GBB582.AKOR",
+      "P606GBB092.CKOR"
+    ],
+    "physical_installation": "needs_verification",
+    "production_deployed": false
   }
 }

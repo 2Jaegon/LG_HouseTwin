@@ -6,7 +6,9 @@
   "native_full_pose_surface_crossings": null,
   "actual_physical_path_verified": false,
   "physical_installation": "needs_verification",
-  "actual_browser_QA": "pending",
+  "actual_browser_QA": "runtime_controls_passed",
   "r160_file_test": "qa/runtime-r160.json",
-  "note": "File clips at five poses, visual drawer guard and clone/rotation checks passed. This is neither continuous physical swept-volume certification nor actual browser QA."
+  "note": "File clips at five poses, visual drawer guard and clone/rotation checks passed. This is neither continuous physical swept-volume certification nor actual browser QA.",
+  "actual_browser_proof": "docs/modeling/integrated-panel-20261209/actual-browser/r160-batch-51-M876-overlap.json",
+  "actual_browser_proof_sha256": "0fee2b128eb833973d3edcc37e97ee9358e19df0032f3f69358f57c1d4311f76"
 }

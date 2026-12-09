@@ -21,5 +21,7 @@
   ],
   "reference_family": "M272PR34",
   "render_proof": "qa/render-review.json",
-  "actual_browser_QA": "pending"
+  "actual_browser_QA": "pending",
+  "actual_browser_runtime_passed": true,
+  "manual_r160_visual_review": "batch_rendered_controls_only; Cycles reference comparison separate"
 }

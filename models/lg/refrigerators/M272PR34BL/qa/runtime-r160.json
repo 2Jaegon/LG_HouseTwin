@@ -8,7 +8,7 @@
     565.0000007748604
   ],
   "clip_samples": 30,
-  "max_file_pose_delta_mm": 0.00001539231526047637,
+  "max_file_pose_delta_mm": 1.539231526047637e-05,
   "configured_full_open_fractions": {
     "door_lower": 1,
     "door_upper": 1,
@@ -23,5 +23,7 @@
   "official_max_deg": null,
   "official_diagram_deg": 115,
   "physical_installation": "needs_verification",
-  "actual_browser_QA": "pending"
+  "actual_browser_QA": "runtime_controls_passed",
+  "actual_browser_proof": "docs/modeling/integrated-panel-20261209/actual-browser/r160-batch-51-M876-overlap.json",
+  "actual_browser_proof_sha256": "0fee2b128eb833973d3edcc37e97ee9358e19df0032f3f69358f57c1d4311f76"
 }

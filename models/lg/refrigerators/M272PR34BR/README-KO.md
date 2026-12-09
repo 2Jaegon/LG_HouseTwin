@@ -1,4 +1,4 @@
-# M272PR34BR — 가구도어 부착형 전달본 WIP
+# M272PR34BR — 가구도어 부착형 시각화 전달본
 
 공식 모델코드와 좌/우 경첩을 기준으로 새로 제작했다. 기존 정확 원본은 저장소에 없었다. 실제 서비스 SKU 접미사는 확인하지 못해 .AKOR 등을 만들지 않았다. 공식 본체 규격은[554, 1775, 565]mm이다. 편집 원본은 source/v1, 실제 닫힘/열림/가동 GLB는 web이다. 별도 furniture-panel-example/installed-example은 고객 제작 패널 예시이며 제품 규격에 합산하지 않는다.
 
@@ -7,3 +7,5 @@
 개별 냉장/냉동문, 서랍 및 김치통/커버는 분리돼 있다. 직접 GLB 클립 재생과 제공 제어기를 동시에 사용하지 않는다. source JSON의 추정 내부 치수/가상 축/임시 이동량을 제조사 실측값으로 쓰지 않는다. 가구 패널은 별도 도어 노드에 부착하며 임의 패널 두께/무게를 허용하지 않는다. 최종 GLB/r160 검수 상태는 qa와 통합 인계문서를 확인한다.
 
 웹 전달 대상: https://lg-housetwin.pages.dev/#/new . 운영 배포는 하지 않았다. 설치 상세와 원문은 docs/modeling/integrated-panel-20261209 .
+
+실제 Edge/r160 개별 제어·복귀·독립 복제·회전 검사 통과. 51종 통합 실행 기록은 docs/modeling/integrated-panel-20261209/live-browser-summary.json과 actual-browser JSON을 따른다. 이는 전체 실물 이동 경로·외관 점수·현장 승인이 아니다.

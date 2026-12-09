@@ -36,7 +36,7 @@
   "cabinet_contact_synthetic_checks": 32,
   "current_M876_cabinet_overlap_reproduced": true,
   "cabinet_warning_scope": "current_rendered_pose_only; not complete physical swept volume",
-  "actual_r160_browser_QA": "pending",
+  "actual_r160_browser_QA": "runtime_passed_51_manual_visual_subset",
   "appearance_accuracy_percent": null,
   "physical_installation": "needs_verification",
   "production_deployed": false,
@@ -47,14 +47,7 @@
     "Exact-model ventilation inlet/outlet free area and full connected route",
     "Actual WebGL r160 current-asset controls/reset/rotation and cabinet-warning screen review"
   ],
-  "current_actual_browser_review": {
-    "browser": "Microsoft Edge",
-    "three_revision": "160",
-    "M876_latest_GLB_closed_open_rotated_reset_and_closed": true,
-    "M876_rendered_cabinet_overlap_warning_observed": true,
-    "M876_physical_full_motion_item_remained_needs_verification": true,
-    "M272PR34BL_closed_and_upper_door_individual_115_temporary_label_observed": true,
-    "registry_type_missing_field_discovered_and_fixed": true,
-    "all_51_actual_browser_batch": "running; not yet reported passed"
-  }
+  "actual_browser_runtime_models": 51,
+  "actual_browser_report": "live-browser-summary.json",
+  "all_51_actual_physical_paths_verified": false
 }

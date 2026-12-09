@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-09",
+  "browser": "Microsoft Edge",
+  "three_revision": "160",
+  "models": 51,
+  "individual_controls": 370,
+  "all_model_runtime_controls_passed": true,
+  "configured_travel_limited_models": 0,
+  "all_model_closed_reset_rotations_and_independent_clone_passed": true,
+  "actual_full_physical_sweep_verified": false,
+  "physical_installation": "needs_verification",
+  "field_approved": false,
+  "appearance_accuracy_percent": null,
+  "manual_visual_cases": {
+    "M876GBB582.AKOR": "closed/open/90degree rotation/reset/closed; cabinet overlap warning appears when open and clears when closed; physical full-motion item pending",
+    "M272PR34BL": "closed body/spec/type plus individual upper door exactly115deg and temporary label",
+    "RSK221JVPR": "closed/all main doors+covers+containers open/90degree rotation/reset/closed; temporary labels"
+  },
+  "proof": "docs/modeling/integrated-panel-20261209/actual-browser/r160-batch-51-M876-overlap.json",
+  "proof_sha256": "0fee2b128eb833973d3edcc37e97ee9358e19df0032f3f69358f57c1d4311f76",
+  "viewer_sha256": "062b99333418eb3256809fca05d48ce4c8b2a54936755a47c3a7f904c13df07d",
+  "earlier_registry_type_failure_fixed": true,
+  "unknown_rear_does_not_claim_placement_or_protrusion": true,
+  "production_deployed": false
+}

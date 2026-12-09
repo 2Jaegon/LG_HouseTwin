@@ -14,7 +14,7 @@
         565.0000007748604
       ],
       "clip_samples": 30,
-      "max_file_pose_delta_mm": 0.00001539231526047637,
+      "max_file_pose_delta_mm": 1.539231526047637e-05,
       "configured_full_open_fractions": {
         "door_lower": 1,
         "door_upper": 1,
@@ -29,7 +29,7 @@
       "official_max_deg": null,
       "official_diagram_deg": 115,
       "physical_installation": "needs_verification",
-      "actual_browser_QA": "pending"
+      "actual_browser_QA": "runtime_controls_passed_see_actual_browser_proof"
     },
     {
       "sku": "M272PR34BR",
@@ -41,7 +41,7 @@
         565.0000007748604
       ],
       "clip_samples": 30,
-      "max_file_pose_delta_mm": 0.00001539231526047637,
+      "max_file_pose_delta_mm": 1.539231526047637e-05,
       "configured_full_open_fractions": {
         "door_lower": 1,
         "door_upper": 1,
@@ -56,7 +56,7 @@
       "official_max_deg": null,
       "official_diagram_deg": 115,
       "physical_installation": "needs_verification",
-      "actual_browser_QA": "pending"
+      "actual_browser_QA": "runtime_controls_passed_see_actual_browser_proof"
     },
     {
       "sku": "RSK221JVPL",
@@ -68,7 +68,7 @@
         544.9999954104424
       ],
       "clip_samples": 100,
-      "max_file_pose_delta_mm": 0.0000878053904340902,
+      "max_file_pose_delta_mm": 8.78053904340902e-05,
       "configured_full_open_fractions": {
         "door_lower": 1,
         "door_upper": 1,
@@ -97,7 +97,7 @@
       "official_max_deg": null,
       "official_diagram_deg": 115,
       "physical_installation": "needs_verification",
-      "actual_browser_QA": "pending"
+      "actual_browser_QA": "runtime_controls_passed_see_actual_browser_proof"
     },
     {
       "sku": "RSK221JVPR",
@@ -109,7 +109,7 @@
         544.9999954104424
       ],
       "clip_samples": 100,
-      "max_file_pose_delta_mm": 0.0000878053904340902,
+      "max_file_pose_delta_mm": 8.78053904340902e-05,
       "configured_full_open_fractions": {
         "door_lower": 1,
         "door_upper": 1,
@@ -138,7 +138,7 @@
       "official_max_deg": null,
       "official_diagram_deg": 115,
       "physical_installation": "needs_verification",
-      "actual_browser_QA": "pending"
+      "actual_browser_QA": "runtime_controls_passed_see_actual_browser_proof"
     }
   ],
   "user_M876_cabinet_overlap_reproduced": {
@@ -365,6 +365,6 @@
     ],
     "status": "rendered_overlap"
   },
-  "actual_browser_QA": "pending",
+  "actual_browser_QA": "separately_verified_runtime_51_see_live_browser_summary",
   "physical_installation": "needs_verification"
 }

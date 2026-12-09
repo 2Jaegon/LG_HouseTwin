@@ -23,7 +23,9 @@
       ],
       "reference_family": "M272PR34",
       "render_proof": "qa/render-review.json",
-      "actual_browser_QA": "pending"
+      "actual_browser_QA": "pending",
+      "actual_browser_runtime_passed": true,
+      "manual_r160_visual_review": "closed_and_individual_upper_open"
     },
     {
       "sku": "M272PR34BR",
@@ -48,7 +50,9 @@
       ],
       "reference_family": "M272PR34",
       "render_proof": "qa/render-review.json",
-      "actual_browser_QA": "pending"
+      "actual_browser_QA": "pending",
+      "actual_browser_runtime_passed": true,
+      "manual_r160_visual_review": "batch_rendered_controls_only; Cycles reference comparison separate"
     },
     {
       "sku": "RSK221JVPL",
@@ -73,7 +77,9 @@
       ],
       "reference_family": "RSK221JVP",
       "render_proof": "qa/render-review.json",
-      "actual_browser_QA": "pending"
+      "actual_browser_QA": "pending",
+      "actual_browser_runtime_passed": true,
+      "manual_r160_visual_review": "batch_rendered_controls_only; Cycles reference comparison separate"
     },
     {
       "sku": "RSK221JVPR",
@@ -98,9 +104,11 @@
       ],
       "reference_family": "RSK221JVP",
       "render_proof": "qa/render-review.json",
-      "actual_browser_QA": "pending"
+      "actual_browser_QA": "pending",
+      "actual_browser_runtime_passed": true,
+      "manual_r160_visual_review": "closed_all_open_rotation_reset_closed"
     }
   ],
-  "actual_browser_QA": "pending",
+  "actual_browser_QA": "runtime_passed_51_manual_visual_subset",
   "physical_installation": "needs_verification"
 }

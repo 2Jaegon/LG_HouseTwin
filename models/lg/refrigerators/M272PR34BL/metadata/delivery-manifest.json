@@ -1,7 +1,7 @@
 {
   "sku": "M272PR34BL",
   "revision": "integrated-panel-20261209-v1",
-  "delivery_status": "sources_and_r160_file_checks_saved_browser_QA_pending",
+  "delivery_status": "web_developer_visualization_delivery_physical_installation_unverified",
   "nominal_whd_mm": [
     554,
     1775,
@@ -120,7 +120,9 @@
   "actual_Fusion_proof": "qa/fusion-source.json",
   "actual_Blender_proof": "qa/blend-source.json",
   "actual_r160_file_checks": "qa/runtime-r160.json",
-  "actual_browser_QA": "pending",
+  "actual_browser_QA": "runtime_controls_passed",
   "visual_review": "qa/visual-review.json",
-  "physical_appearance_accuracy_percent": null
+  "physical_appearance_accuracy_percent": null,
+  "actual_browser_proof": "docs/modeling/integrated-panel-20261209/actual-browser/r160-batch-51-M876-overlap.json",
+  "actual_browser_proof_sha256": "0fee2b128eb833973d3edcc37e97ee9358e19df0032f3f69358f57c1d4311f76"
 }
