@@ -47,9 +47,10 @@ class WallMixin:
             "needed": True,
             "turn_deg": (p["floorplan"]["place"]["rot_deg"] % 360) if scanned else 0,
             "walls": [{"id": w.wall_id, "start": list(w.start), "end": list(w.end), "thickness_m": w.thickness_m or 0.1,
-                       "height_m": w.scanned.height_m} for w in room.walls],
-            "openings": [{"id": o.opening_id, "type": o.type, "wall_id": o.wall_id, "offset_m": o.offset_m, "width_m": o.width_m}
-                         for o in room.openings],
+                       "height_m": (w.measured.height_m if w.measured and w.measured.height_m else None) or w.scanned.height_m}
+                      for w in room.walls],
+            "openings": [{"id": o.opening_id, "type": o.type, "wall_id": o.wall_id, "offset_m": o.offset_m, "width_m": o.width_m,
+                          "height_m": o.height_m, "sill_m": o.sill_m, "style": o.style} for o in room.openings],
             "labels": [{"text": x.text, "at": list(x.at)} for x in room.labels],
             "image": self._underlay(p, room, frame),
         }
