@@ -12,8 +12,8 @@ const HINT = {
   erase: "뺄 벽이나 문·창을 누르세요. 뺀 것을 다시 누르면 살아나요.",
   draw: "벽이 시작하는 곳과 끝나는 곳을 차례로 누르세요. 벽 끝과 직각에 맞춰 붙어요.",
   second: "끝나는 곳을 누르세요. 그만두려면 Esc를 누르거나 시작점을 다시 누르세요.",
-  door: "문을 넣을 벽 자리를 누르세요 (폭 900 mm). 창 자리에 넣으면 창이 문으로 바뀌고, 문을 다시 누르면 빠져요. 크기는 3D에서 바꿀 수 있어요.",
-  window: "창을 넣을 벽 자리를 누르세요 (폭 1,200 mm). 문 자리에 넣으면 문이 창으로 바뀌고, 창을 다시 누르면 빠져요. 크기·종류는 확장·높이에서 바꿀 수 있어요.",
+  door: "문을 넣을 벽 자리를 누르세요 (폭 900 mm). 원래 문·창 자리에 넣으면 새 문으로 바뀌어요. 크기는 3D에서 바꿀 수 있어요.",
+  window: "창을 넣을 벽 자리를 누르세요 (폭 1,200 mm). 원래 문·창 자리에 넣으면 새 창으로 바뀌어요. 크기·종류는 확장·높이에서 바꿀 수 있어요.",
   expand: "옮기거나 높이를 바꿀 벽, 크기·종류를 바꿀 창을 누르세요. 고른 벽은 누른 채 끌어도 돼요 (Alt 누르면 안 붙음).",
 };
 const PUT = { door: "문", window: "창" };
@@ -340,8 +340,7 @@ function mount(pid, token, data, resolve, again) {
     }
     if (PUT[mode]) {
       const standing = edit.standing();
-      const o = ops();
-      if (o && o.type === mode) { edit.toggleOpening(o.id); render(); return; } // 같은 것을 다시 누르면 빠진다. 다른 것이면 새로 넣는 것으로 바꾼다
+      // 원래 문·창(미닫이 포함)을 눌러도 새로 넣는 것이 그 자리를 차지한다. 빼기는 '제거하기'로만 (지예, 2026-12-09)
       const w = hitWall(p, standing, tol);
       if (!w) return;
       if (!edit.putOpening(w, mode, p, read)) toast(`이 벽은 짧아서 ${PUT[mode]}이 들어가지 않아요`, true);
