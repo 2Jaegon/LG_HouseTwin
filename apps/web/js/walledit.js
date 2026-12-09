@@ -61,6 +61,8 @@ export const OPENING_W = { door: 0.9, window: 1.2 }; // 넣을 때 폭 (m). 크�
 const wallLen = (w) => dist(w.start, w.end);
 
 /** 문·창이 벽 위에서 차지하는 두 끝 */
+const REPLACE_M = 0.05; // 새로 넣은 문·창과 이만큼 넘게 겹친 원래 문·창은 바꾼다 (서버 wall_edit.py와 같다)
+
 export function openingEnds(o, w) {
   const L = wallLen(w) || 1, at = (t) => [w.start[0] + ((w.end[0] - w.start[0]) * t) / L, w.start[1] + ((w.end[1] - w.start[1]) * t) / L];
   return [at(o.offset_m), at(o.offset_m + o.width_m)];
@@ -93,15 +95,20 @@ export function createEdit(walls) {
     standing,
     /** 넣은 문·창 가운데 벽이 남아 있는 것 */
     openings: () => { const ids = new Set(standing().map((w) => w.id)); return ops.filter((o) => ids.has(o.wall)); },
-    /** 벽 w의 점 p를 가운데로 문·창을 넣는다. 벽 끝을 넘으면 안으로 들인다. 벽이 짧으면 null */
-    putOpening(w, type, p) {
+    /** 벽 w의 점 p를 가운데로 문·창을 넣는다. 벽 끝을 넘으면 안으로 들인다. 벽이 짧으면 null.
+     *  read(읽힌 문·창)나 넣은 문·창이 그 자리에 있으면 새로 넣은 것이 차지한다: 벽 따라 REPLACE_M 넘게 겹친 것은 뺀다 (지예, 2026-12-09).
+     *  되돌리기 한 번에 원래대로 */
+    putOpening(w, type, p, read = []) {
       const L = wallLen(w), width = OPENING_W[type];
       if (!width || L < width + 0.1) return null;
       const t = ((p[0] - w.start[0]) * (w.end[0] - w.start[0]) + (p[1] - w.start[1]) * (w.end[1] - w.start[1])) / (L || 1);
       const offset_m = Math.round(Math.min(Math.max(t - width / 2, 0), L - width) * 1000) / 1000;
       const o = { id: `op${++opSeq}`, wall: w.id, type, offset_m, width_m: width };
-      ops.push(o);
-      history.push(() => { ops = ops.filter((x) => x !== o); });
+      const hit = (q) => q.wall === w.id && Math.min(q.offset_m + q.width_m, offset_m + width) - Math.max(q.offset_m, offset_m) > REPLACE_M;
+      const was = ops, out = read.filter((q) => q.id && !gone.has(q.id) && hit(q)).map((q) => q.id);
+      ops = [...ops.filter((q) => !hit(q)), o];
+      out.forEach((id) => gone.add(id));
+      history.push(() => { ops = was; out.forEach((id) => gone.delete(id)); });
       return o.id;
     },
     /** 넣은 문·창은 빼고, 읽힌 문·창은 빼기 ↔ 살리기 */
