@@ -685,6 +685,7 @@ export function makeViewer(el, handlers = {}) {
   };
 
   let down = null, dragging = null, lightDrag = null; // lightDrag: 천장 조명을 천장 면을 따라 끌기
+  let wallDrag = null; // 발코니 확장: 고른 벽을 바닥을 따라 수직으로 끌기 ({id, moved})
   let grabbing = null, rotKey = false; // 누른 채 끌어 잡기, E를 누른 채 돌리기
   const GRAB_PX = 6, SPIN_RAD_PER_PX = 0.012, SNAP_RAD = Math.PI / 4, WHEEL_RAD = Math.PI / 12;
   // 내장 그래픽처럼 느린 PC에서는 곱게 그린 한 장이 오래 걸려 둘러볼 때 뚝뚝 끊긴다.
@@ -1506,6 +1507,13 @@ export function makeViewer(el, handlers = {}) {
     const hit = pick(e);
     down = { x: e.clientX, y: e.clientY, hit, p: floorPoint(e) };
     if (e.ctrlKey || e.metaKey || e.shiftKey) return; // Ctrl(⌘)·Shift+클릭은 고르기에 더하기·빼기만 (잡거나 끌지 않는다)
+    if (hit?.type === "wall" && handlers.wallDrag?.(hit.id)) { // 확장: 고른 벽을 누른 채 끌면 그 벽이 따라온다 (놓으면 저장)
+      e.preventDefault();
+      ctl.enabled = false;
+      wallDrag = { id: hit.id, moved: false };
+      renderer.domElement.setPointerCapture?.(e.pointerId);
+      return;
+    }
     const lp = hit?.type === "light" && handlers.lightDrag?.(hit.id);
     if (lp) {
       // 천장에 단 조명은 천장 높이 평면을 따라온다 (위에 올린 물건과 같은 surfmove 계산). 누른 자리 그대로 잡는다
@@ -1603,6 +1611,12 @@ export function makeViewer(el, handlers = {}) {
       }
       return;
     }
+    if (wallDrag) {
+      if (!wallDrag.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) wallDrag.moved = true;
+      const p = wallDrag.moved && floorPoint(e, 0.001);
+      if (p) handlers.onWallDrag?.(wallDrag.id, p, { free: e.altKey });
+      return;
+    }
     const p = floorPoint(e, dragging ? 0.01 : 0.05);
     if (!p) return;
     if (dragging && dragging.start) {
@@ -1636,6 +1650,12 @@ export function makeViewer(el, handlers = {}) {
     }
     if (stretchDrag) { down = null; endStretch(); return; }
     if (ringDrag) { down = null; endRing(); return; }
+    if (wallDrag) {
+      const g = wallDrag;
+      wallDrag = null;
+      ctl.enabled = true;
+      if (g.moved) { down = null; handlers.onWallDrop?.(g.id, floorPoint(e, 0.001), { free: e.altKey }); return; }
+    }
     if (lightDrag) {
       const g = lightDrag;
       lightDrag = null;
