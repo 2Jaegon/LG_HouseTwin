@@ -42,7 +42,7 @@ KITCHEN = {"base": [{"preset": "tall_pantry"}, {"preset": "bay_fridge", "app": {
 
 def test_presets_and_starters_are_listed_with_sources(c):
     r = c.get("/api/cabinet/presets").json()
-    assert {s["id"] for s in r["starters"]} == {"empty", "kitchen", "tvwall", "storage"}
+    assert {s["id"] for s in r["starters"]} == {"wardrobe", "wardrobe_styler", "dressroom", "shoes", "shoes_care", "laundry", "tvwall", "storage"}
     assert r["sources"]["housetwin"]["url"] is None
     assert all(p["source"] in r["sources"] for p in r["presets"])
 
@@ -155,3 +155,87 @@ def test_unknown_preset_is_refused(c, pid):
     w, _ = long_wall(c, pid)
     r = c.post(f"/api/projects/{pid}/runs/preview", json={"wall_id": w["wall_id"], "rows": {"base": [{"preset": "spaceship"}]}})
     assert r.status_code in (400, 422)
+
+
+def _zone_beside(w, room, purpose, name):
+    """벽 안쪽(집 가운데 쪽)에 붙은 직사각형 영역."""
+    (x0, z0), (x1, z1) = w["start"], w["end"]
+    L = math.dist(w["start"], w["end"])
+    nx, nz = -(z1 - z0) / L, (x1 - x0) / L
+    pts = [p for ww in room["walls"] for p in (ww["start"], ww["end"])]
+    cx, cz = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+    if (cx - x0) * nx + (cz - z0) * nz < 0:
+        nx, nz = -nx, -nz
+    poly = [[x0 + nx * 0.05, z0 + nz * 0.05], [x1 + nx * 0.05, z1 + nz * 0.05],
+            [x1 + nx * 1.5, z1 + nz * 1.5], [x0 + nx * 1.5, z0 + nz * 1.5]]
+    return {"purpose": purpose, "polygon_m": poly, "name": name}
+
+
+def test_room_set_previews_wardrobe_on_bedroom_wall_and_keeps_front_side(c, pid):
+    w, room = long_wall(c, pid)
+    assert c.post(f"/api/projects/{pid}/zones", json=_zone_beside(w, room, "bedroom", "안방")).status_code == 201
+    before = pls(c, pid)
+    r = c.post(f"/api/projects/{pid}/runs/set", json={"wall_id": w["wall_id"]})
+    assert r.status_code == 200, r.text
+    st = r.json()
+    assert st["room"] == "bedroom" and st["set_id"] == "wardrobe" and st["inward_xz"]
+    assert "wardrobe" in {s["id"] for s in st["sets"]} and "laundry" not in {s["id"] for s in st["sets"]}
+    assert st["rows"]["base"] and {m["preset"] for m in st["rows"]["base"]} <= {"wardrobe_hang", "wardrobe_double", "wardrobe_shelf"}
+    assert pls(c, pid) == before  # 세트 고르기는 저장하지 않는다
+    rows = {"base": [{"preset": m["preset"], "outer_mm": m["outer_mm"]} for m in st["rows"]["base"]], "wall": []}
+    start = st["rows"]["base"][0]["s_mm"]
+    spec = {"wall_id": w["wall_id"], "room": "bedroom", "inward_xz": st["inward_xz"], "start_mm": {"base": start}, "rows": rows}
+    pv = c.post(f"/api/projects/{pid}/runs/preview", json=spec)
+    assert pv.status_code == 200, pv.text
+    assert len(pv.json()["modules"]) == len(rows["base"])
+    assert c.post(f"/api/projects/{pid}/runs", json=spec).status_code == 200
+    run = c.get(f"/api/projects/{pid}").json()["scene_state"]["cab_runs"][0]
+    assert run["inward_xz"] == pytest.approx(st["inward_xz"], abs=1e-3)
+    again = c.post(f"/api/projects/{pid}/runs/set", json={"wall_id": w["wall_id"]})
+    assert again.status_code in (400, 422)  # 이미 세트가 있는 벽
+
+
+def test_room_set_other_choice_and_unknown_set(c, pid):
+    w, room = long_wall(c, pid)
+    c.post(f"/api/projects/{pid}/zones", json=_zone_beside(w, room, "entrance", "현관"))
+    st = c.post(f"/api/projects/{pid}/runs/set", json={"wall_id": w["wall_id"]}).json()
+    assert st["room"] == "entrance" and st["set_id"] == "shoes"
+    st2 = c.post(f"/api/projects/{pid}/runs/set", json={"wall_id": w["wall_id"], "set_id": "shoes_care"}).json()
+    assert st2["set_id"] == "shoes_care"
+    assert c.post(f"/api/projects/{pid}/runs/set", json={"wall_id": w["wall_id"], "set_id": "nope"}).status_code in (400, 422)
+
+
+def test_room_set_on_wall_without_zone_is_empty(c, pid):
+    w, _ = long_wall(c, pid)
+    st = c.post(f"/api/projects/{pid}/runs/set", json={"wall_id": w["wall_id"]}).json()
+    assert st["room"] is None and st["rows"]["base"] == [] and st["sets"] == []
+
+
+def test_room_set_leaves_out_cabinets_whose_doors_cannot_open(c, pid):
+    """세탁실 벽 끝 장은 옆 벽에 문이 걸린다: 세트 제안에서 빼고, 남은 장은 미리보기에 '안 됨'이 없다."""
+    room = c.get(f"/api/projects/{pid}/room").json()
+    w = next(w for w in room["walls"] if w["wall_id"] == "w2")
+    c.post(f"/api/projects/{pid}/zones", json=_zone_beside(w, room, "utility", "세탁실"))
+    st = c.post(f"/api/projects/{pid}/runs/set", json={"wall_id": "w2"}).json()
+    assert st["room"] == "utility" and st["rows"]["base"]
+    assert st["rows"]["base"][0]["preset"] == "bay_laundry"
+    rows = {"base": [{"preset": m["preset"], "outer_mm": m["outer_mm"], "s_mm": m["s_mm"], "fill": True} for m in st["rows"]["base"]], "wall": []}
+    pv = c.post(f"/api/projects/{pid}/runs/preview", json={"wall_id": "w2", "absolute": True, "room": "utility",
+                                                           "inward_xz": st["inward_xz"], "rows": rows}).json()
+    assert [i["label"] for i in pv["issues"] if i["level"] == "no"] == []
+    assert "뺐어요" in (st["reason"] or "")
+
+
+def test_room_set_on_kitchen_wall_gives_no_set_and_no_front_side(c, pid):
+    w, room = long_wall(c, pid)
+    c.post(f"/api/projects/{pid}/zones", json=_zone_beside(w, room, "kitchen", "주방"))
+    st = c.post(f"/api/projects/{pid}/runs/set", json={"wall_id": w["wall_id"]}).json()
+    assert st["sets"] == [] and st["rows"]["base"] == [] and st["inward_xz"] is None
+
+
+@pytest.mark.parametrize("bad", [[float("nan"), 0], [1e9, 0]])
+def test_run_rejects_bad_front_side_point(c, pid, bad):
+    w, _ = long_wall(c, pid)
+    r = c.post(f"/api/projects/{pid}/runs/preview", content='{"wall_id": "%s", "room": "bedroom", "inward_xz": [%s, %s]}' % (w["wall_id"], "NaN" if bad[0] != bad[0] else bad[0], bad[1]),
+               headers={"Content-Type": "application/json"})
+    assert r.status_code >= 400  # NaN은 FastAPI가 오류 응답을 만들다 500이 되지만, 어느 쪽이든 받지 않는다

@@ -224,6 +224,8 @@ LG 제품 카탈로그가 아니라 장 시작 치수다. 제품 정보처럼 �
 |---|---|---|
 | `ikea_metod` | 여닫이 하부장, 2·3단 서랍장, 싱크 하부장 600·800, 여닫이 상부장, 선반형 팬트리 | [IKEA METOD 주방 브로슈어](https://www.ikea.com/kr/ko/files/pdf/13/c8/13c80b37/2026-kitchen-brochure.pdf)의 몸체 치수(하부 60×60×80, 상부 60×37×60, 키큰 60×60×200/220). 지예 요청서에 적힌 값이고 이 작업에서는 페이지를 다시 열지 못했다 (`checked_at` 비움) |
 | `ikea_besta` | TV 하부장 1200·1800 | [IKEA BESTÅ TV장](https://www.ikea.com/kr/ko/p/besta-tv-bench-white-90294526/) 120/180×40×38. 위와 같이 요청서 값 |
+| `ikea_pax` | 붙박이장(행거·2단 행거·선반), 드레스룸(문 없는 행거·선반), 신발장 | [IKEA PAX/KOMPLEMENT 구매 가이드](https://www.ikea.com/kr/ko/files/pdf/d5/e8/d5e8c8bb/pax_komplement_buying_guide_2306-june.pdf)와 위 PAX 옷장프레임 제품 페이지 치수(폭 50·75·100, 깊이 58, 신발장 깊이 35, 높이 201·236 cm). 2026-12-09 방 세트 추가. 가이드 PDF는 이 작업에서 다시 열지 못해 `checked_at` 비움 |
+| `ikea_metod` (세탁실 수납장) | 세탁실 키큰 수납장 40·60 폭 | 위 METOD 키큰장 60×60×200/220 |
 | `housetwin` | 나머지 (아일랜드·TV월·코너장·사이드보드·창가 벤치·거실 상부장·양념·분리수거·유리장·홈카페장·가전 매입부) | HouseTwin 시안용 시작값. 제작·시공 규격이 아니다. 가전 매입부는 모델별 LG 공식 기준(install_rules.json)이 있을 때만 그 치수를 제안한다 |
 
 마감색 베이지 무광(#E3D5BF)·그레이 무광(#B9BBBD)은 미리보기 색이다 (data/finishes/cabinet_finishes.json, LG 가전 색과 섞지 않음).
