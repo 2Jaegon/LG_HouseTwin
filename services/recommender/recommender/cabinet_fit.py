@@ -102,6 +102,49 @@ def _check(c: dict, cab: dict, rule: dict, nb: dict) -> dict:
 _CHECK_VERDICT = {"blocked": "no_fit", "check": "conditional"}
 
 
+def _need(product: Product) -> tuple[dict, bool]:
+    """몸체 + LG 설치가이드 여유(카탈로그 clearance_mm). 두 번째 값: 여유를 다 알았는지."""
+    from .fit import required_space
+    need, unknown = required_space(product)
+    return {"w": need["width"], "h": need["height"], "d": need["depth"]}, not unknown
+
+
+def size_bay(cab: dict, product: Product) -> dict:
+    """가전 키큰장(appliance_tall)을 그 가전 몸체 + 설치 여유가 들어가게. 위 수납장 높이를 줄이고, 모자라면 장을 키운다.
+    여유를 모르면 몸체만큼만 잡는다 (판정은 '설치 여유 확인 필요')."""
+    from .cabinet import _side_total, normalize
+    need, _ = _need(product)
+    if any(need[a] is None for a in "whd"):
+        return cab
+    p = cab["parts"]
+    o = {"w": need["w"] + _side_total(p), "d": need["d"] + p.get("back", 0), "h": max(cab["outer_mm"]["h"], need["h"])}
+    return normalize({**cab, "outer_mm": o, "parts": {**p, "upper_h": o["h"] - need["h"]}})
+
+
+def _bay_clearance(product: Product, inside: dict) -> dict:
+    """세탁기·워시타워·건조기·스타일러·슈케어 칸. 이 가전들은 LG 빌트인(장 안 매입) 공식 기준이 없다.
+    몸체 + 설치가이드 여유가 안 들어가면 불가, 들어가도 판정 불가(공식 기준 없음)로 둔다."""
+    need, known = _need(product)
+    short = [(a, need[a] - inside[a]) for a in "whd" if need[a] is not None and inside[a] is not None and inside[a] < need[a]]
+    fits = None if any(need[a] is None for a in "whd") else not short
+    out = {"rule_id": None, "axes": [], "checks": [], "source_url": product.source_url,
+           "clearance": {"need_mm": {a: _r(need[a]) for a in "whd"}, "known": known, "fits": fits},
+           "scope": "LG 빌트인 공식 기준이 없는 가전이라 몸체와 설치가이드 여유만 장 안쪽과 견줬어요"}
+    if short:
+        a, mm = short[0]
+        what = "몸체와 설치 여유" if known else "몸체"
+        return {**out, "verdict": "no_fit", "verdict_ko": VERDICT_KO["no_fit"],
+                "summary": f"{what}가 들어가려면 장 안쪽 {AXES[a]}이 {_r(mm):,} mm 부족해요"}
+    if fits is None:
+        return {**out, "verdict": "unknown", "verdict_ko": VERDICT_KO["unknown"],
+                "summary": "가전 치수 공개 정보가 다 없어 장 안에 들어가는지 판정할 수 없어요"}
+    if not known:
+        return {**out, "verdict": "unknown", "verdict_ko": VERDICT_KO["unknown"],
+                "summary": "몸체는 들어가요. LG 설치 여유 값이 없어 설치 여유는 현장에서 확인해 주세요"}
+    return {**out, "verdict": "unknown", "verdict_ko": VERDICT_KO["unknown"],
+            "summary": "LG 설치가이드 여유까지 장 안에 들어가요. 장 안 매입은 공식 기준이 없어 판정 불가예요"}
+
+
 def judge(product: Product, cab: dict, rule: dict | None, neighbours: dict | None = None) -> dict:
     """장(cabinet.normalize 결과) 안에 product를 넣었을 때의 공식 기준 판정.
     neighbours: {"left": 옆에 붙은 장이 있음, "right": …, "sink": 옆에 싱크 하부장} — 좌우 고정면·배관 안내에만 쓴다."""
@@ -117,6 +160,8 @@ def judge(product: Product, cab: dict, rule: dict | None, neighbours: dict | Non
         off = _r(pd["d"] - inside["d"])
         front = {"offset_mm": off, "state": "flush" if abs(off) <= FLUSH_MM else "protrudes" if off > 0 else "recessed"}
     base = {"sku": product.sku, "mode": cab["mode"], "inside_mm": inside, "outline": outline, "front": front}
+    if rule is None and cab["kind"] == "appliance_tall":
+        return {**base, **_bay_clearance(product, inside)}
     if rule is None:
         return {**base, "verdict": "unknown", "verdict_ko": VERDICT_KO["unknown"], "rule_id": None, "axes": [], "checks": [],
                 "source_url": product.source_url, "scope": "LG 공식 설치 기준이 없는 모델이라 제품 외형과 장 안쪽만 견줬어요",

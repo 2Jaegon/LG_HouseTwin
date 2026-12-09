@@ -140,7 +140,7 @@ const SHADOW_GAP = { id: "gap", hex: "#2b2a28", kind: "matte" };
 function matFor(cab, role) {
   if (role === "light") return finishMat({id:"display_light_proposal",hex:"#FFD6A0",kind:"light"},"light");
   if (role === "frame" && cab.parts?.display) return finishMat({id:"black",hex:"#1F1F1F",kind:"metal"},"frame");
-  if (role === "bowl" || role === "faucet") return finishMat(STEEL, "metal");
+  if (role === "bowl" || role === "faucet" || role === "rod") return finishMat(STEEL, "metal");
   if (role === "gap" || role === "cable") return finishMat(SHADOW_GAP, "gap");
   const { group, id } = finishRole(cab, role); // front·top·handle·glass·kick(포인트 마감)·몸통
   const slot = group === "panel" ? (role === "front" ? "front" : role === "kick" ? "kick" : "body") : group;

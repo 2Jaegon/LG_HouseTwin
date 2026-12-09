@@ -9,9 +9,10 @@ from __future__ import annotations
 import math
 
 PANEL, DOOR, GAP, OVERHANG = 18, 18, 2, 20
-SUPPORTED = frozenset({"counter", "filler", "end_panel", "fridge", "dishwasher", "sink", "drawer", "pantry",
+SUPPORTED = frozenset({"counter", "filler", "end_panel", "fridge", "appliance_tall", "dishwasher", "sink", "drawer", "pantry",
                        "glass_wall", "base", "wall", "tall", "glass_tall", "low", "low_wall", "oven_tall",
                        "cooktop_base", "hood_cab"})
+RAILS, HAT_MM, ROD_DROP, ROD = {"hanger", "hanger2", "rail", "rail2"}, 300, 60, 24  # 옷장 안 (시안 값, 제작 규격 아님)
 NEW = frozenset({"base", "wall", "tall", "glass_tall", "low", "low_wall", "oven_tall", "cooktop_base", "hood_cab"})
 
 
@@ -187,8 +188,8 @@ def _body(cab):
         return {"parts": [_bx(kind, "body", [-w / 2, 0, zb, w / 2, h, d / 2])], "cavity": None}
     if kind == "hood_cab":
         return hood_parts(cab)
-    if kind in {"fridge", "dishwasher"}:
-        fridge, uh, ct, back = kind == "fridge", p.get("upper_h", 0), p.get("counter", 0), p.get("back", 0)
+    if kind in {"fridge", "dishwasher", "appliance_tall"}:  # 바닥부터 열린 가전 칸 (냉장고장·가전 키큰장은 위 수납장)
+        fridge, uh, ct, back = kind != "dishwasher", p.get("upper_h", 0), p.get("counter", 0), p.get("back", 0)
         xl, xr = _frame(cab, out, 0, h if fridge else h - ct, zb, d / 2)
         if not fridge and ct > 0:
             out.append(_bx("counter", "top", [-w / 2, h - ct, zb, w / 2, h, d / 2]))
@@ -250,6 +251,17 @@ def _body(cab):
             _shelves(out, 1, xl, xr, ny + nh + PANEL, top - PANEL, zb + back, inz, "up_")
         if kind == "oven_tall":
             cavity = [xl, ny, zb + back, xr, ny + nh, zf]
+    elif new and kind == "tall" and style in RAILS:
+        # 옷장: 모자 선반 아래 옷봉, 2단은 아래 옷봉 하나 더. rail·rail2는 문 없는 드레스룸 (웹 cabinet.js와 같다)
+        zb2, y0, y1 = zb + back, tk + PANEL, top - PANEL
+        hat = y1 - HAT_MM if p.get("shelves", 0) > 0 else y1
+        if hat < y1:
+            out.append(_bx("shelf1", "shelf", [xl, hat - PANEL / 2, zb2, xr, hat + PANEL / 2, inz]))
+        zc = (zb2 + inz) / 2
+        ys = [hat - ROD_DROP, y0 + (hat - y0) / 2 - ROD_DROP] if style in {"hanger2", "rail2"} else [hat - ROD_DROP]
+        for i, y in enumerate(ys):
+            out.append(_bx(f"rod{i + 1}", "rod", [xl, y - ROD / 2, zc - ROD / 2, xr, y + ROD / 2, zc + ROD / 2]))
+        _fronts(cab, out, "open" if style.startswith("rail") else "door", fx0, fx1, fy0, fy1, zf, n=count(fx1 - fx0))
     elif kind == "cooktop_base" or kind == "drawer":
         _fronts(cab, out, "drawer", fx0, fx1, fy0, fy1, zf, drawers=p.get("drawers") or (2 if new else 3), legacy=not new)
     else:
