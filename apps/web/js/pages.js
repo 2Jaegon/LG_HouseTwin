@@ -67,8 +67,8 @@ export async function selfScan() {
           <section class="start-box" aria-labelledby="upH">
             <h2 id="upH">내 집 올리기</h2>
             <div class="slots">
-              ${slotHtml("plan", ICON_PLAN, "도면", "구조 · 치수", "이미지나 PDF · 치수가 적힌 평면도", PLAN_ACCEPT)}
-              ${slotHtml("scan", ICON_SCAN, "스캔 파일", "가구 · 디테일", "USDZ · RoomPlan 방 구조 내보내기", ".usdz,.usd,.usda,.usdc")}
+              ${slotHtml("plan", ICON_PLAN, "도면", "", "치수가 적힌 평면도 이미지나 PDF", PLAN_ACCEPT)}
+              ${slotHtml("scan", ICON_SCAN, "스캔 파일", "", "RoomPlan으로 내보낸 USDZ", ".usdz,.usd,.usda,.usdc")}
             </div>
             <p class="slots-note" id="slotsNote">${SLOT_NOTE.none}</p>
             <div class="start-foot"><a class="quiet" href="#/r">스캔이 어렵다면 기사 방문 신청</a>
@@ -242,10 +242,10 @@ export async function selfScan() {
 
 // 무엇을 올렸는지에 따라 무슨 일이 일어나는지 한 줄로
 const SLOT_NOTE = {
-  none: "둘 중 하나만 올려도 시작할 수 있어요. 함께 올리면 벽 구조·치수는 도면으로, 가구와 디테일은 스캔본으로 정밀 보정해 합쳐요.",
-  scan: "스캔본으로 가구와 방을 만들어요. 도면을 함께 올리면 집 전체 구조와 치수를 도면 기준으로 잡아 줘요.",
-  plan: "도면에서 벽·문·창·욕실 설비를 읽어 집 전체 구조를 정확하게 만들어요.",
-  both: "하이브리드 정밀 보정 · 벽 구조와 사이즈는 도면 기준으로, 가구·창턱·트인 통로는 스캔본으로 채워요.",
+  none: "하나만 올려도 돼요. 둘 다 올리면 벽은 도면, 가구는 스캔으로 맞춰요.",
+  scan: "스캔으로 방과 가구를 만들어요. 도면도 올리면 집 전체 벽을 도면에 맞춰요.",
+  plan: "도면에서 벽·문·창을 읽어 집 전체를 만들어요.",
+  both: "벽은 도면, 가구와 창턱은 스캔으로 맞춰요.",
 };
 
 const ROUGH_SCALE = "도면에 치수가 없어서 방문 폭을 90cm로 보고 크기를 어림했어요";
@@ -555,7 +555,7 @@ export async function home() {
         <div class="row" style="margin-top:12px">
           <a class="btn primary small" href="#/new">도면 먼저 올려보기</a>
           <a class="btn ghost small" href="#" id="reqAgain">다른 집 추가 신청</a>
-          ${tech ? `<a class="btn ghost small" href="#/t?rid=${esc(r.request_id)}">기사 화면에서 스캔 등록 →</a>` : ""}
+          ${tech ? `<a class="btn ghost small" href="#/t?rid=${esc(r.request_id)}">기사 화면에서 스캔 등록</a>` : ""}
         </div>`;
       doneEl.querySelector("#reqAgain")?.addEventListener("click", (ev) => {
         ev.preventDefault();

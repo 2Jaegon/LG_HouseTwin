@@ -33,8 +33,15 @@ export function recommendationBadge(fs) {
   const h=fs.planning_context?.household;
   return h?.confirmed_count===true&&Number.isInteger(h.people_count)?'인원수 기반 추천':Number.isInteger(h?.minimum_people)&&h.minimum_people>=4?`${h.minimum_people}명 이상 가구 참고 추천`:'공간 기준 추천';
 }
-export function recommendationsHtml(fs) {
+/** 가구원 수 한 줄. 서버는 모르면 'unknown'을 보낸다. */
+export function householdText(h) {
+  if(h?.confirmed_count===true&&h.label&&h.label!=='unknown')return h.label;
+  if(Number.isInteger(h?.minimum_people))return `${h.minimum_people}인 이상`;
+  return '가구원 수 모름';
+}
+export function recommendationsHtml(fs,{title=true}={}) {
   const c=fs.planning_context,h=c?.household,house=c?.house,kitchen=c?.kitchen;
   if(!c&&!fs.recommendationsLoading&&!fs.recommendationError)return '';
-  return `<div class="pfl-recommendations"><b>공간·가구원 정보에 맞춘 가전 비교</b>${fs.recommendationsLoading?'<p>추천 모델을 읽는 중…</p>':''}${house?`<p>집 전용면적 ${[number(house.area_m2,'㎡'),number(house.pyeong,'평')].filter(Boolean).join(' · ')||'확인 필요'} <small>${house.confirmed?'직접 확인한 면적':'바닥에서 계산한 추정 · 확인 필요'}</small></p>`:''}${kitchen?`<p>선택 주방 ${[number(kitchen.area_m2,'㎡'),number(kitchen.pyeong,'평')].filter(Boolean).join(' · ')||'확인 필요'}${Number.isFinite(kitchen.width_mm)&&Number.isFinite(kitchen.depth_mm)?` · ${number(kitchen.width_mm,'')} × ${number(kitchen.depth_mm,' mm')}`:''}</p>`:''}<p>${esc(h?.label||'가구원 수 모름')}${h?.confirmed_count===true?'':Number.isInteger(h?.minimum_people)?' · 정확 인원수 미확인':' · 가구원 수 입력 필요'}</p><p class="hint-sm">추천은 용량·공간 비교용이에요. 선택한 모델은 자동으로 바꾸지 않고 설치 조건은 별도로 검사해요.</p><button class="link" data-pf-household-edit>가구원 수·집 면적 입력</button>${fs.recommendationError?`<p class="pfl-err">${esc(fs.recommendationError)}</p><button class="ghost small" data-pf-recommendations-retry>추천 다시 읽기</button>`:''}</div>`;
+  const area=(o)=>[number(o.area_m2,'㎡'),number(o.pyeong,'평')].filter(Boolean).join(' · ');
+  return `<div class="pfl-recommendations">${title?'<b>추천 기준</b>':''}${fs.recommendationsLoading?'<p>추천 모델을 읽는 중…</p>':''}${house?`<p>집 ${house.area_m2?`${area(house)} <small>${house.confirmed?'직접 입력':'바닥 면적으로 추정'}</small>`:'면적 확인 필요'}</p>`:''}${kitchen?`<p>주방 ${kitchen.area_m2?area(kitchen):'면적 확인 필요'}${Number.isFinite(kitchen.width_mm)&&Number.isFinite(kitchen.depth_mm)?` · ${number(kitchen.width_mm,'')} × ${number(kitchen.depth_mm,' mm')}`:''}</p>`:''}<p>${esc(householdText(h))}</p><button class="link" data-pf-household-edit>가구원 수·면적 입력</button>${fs.recommendationError?`<p class="pfl-err">${esc(fs.recommendationError)}</p><button class="ghost small" data-pf-recommendations-retry>추천 다시 읽기</button>`:''}</div>`;
 }

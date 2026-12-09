@@ -37,7 +37,7 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .sample:hover:not(:disabled) .sample-img { box-shadow: 0 0 0 1.5px var(--ink); }
 .sample:hover:not(:disabled) .sample-img img { transform: scale(1.03); }
 .sample b { padding: 0 2px; font-size: 14px; text-align: left; }
-.sample-img em { left: 8px; top: 8px; font-size: 11px; padding: 2px 8px; background: rgba(255, 255, 255, .92); }
+.sample-img em { left: 8px; top: 8px; font-size: 12px; padding: 2px 8px; background: rgba(255, 255, 255, .92); }
 .start-foot .primary { border-radius: 999px; padding: 11px 22px; }
 .hauni-start { border-radius: 999px; }
 
@@ -517,3 +517,6 @@ html body .onb .onb-card { border: 1px solid var(--line-soft); box-shadow: 0 1px
   .studio:not(.app).appliance-picking.pick-from-run { grid-template-columns: minmax(0, 1fr) 390px; grid-template-areas: "head head" "stage lib"; }
   .studio:not(.app).appliance-picking.pick-from-run .lib-fold { display: none; }
 }
+/* ui-ux-pro-max 검토 (12-09): 12px보다 작은 글자 없애기 */
+.studio .door-panel .dp-tag { font-size: 12px; } /* doors.css가 이 파일보다 늦게 읽혀서 한 단계 더 좁힌다 */
+@media (prefers-reduced-motion: reduce) { .studio .order-fold .ic { transition: none; } }

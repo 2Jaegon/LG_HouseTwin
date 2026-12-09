@@ -575,6 +575,20 @@
 .dtile.on { border-color: var(--lg); background: var(--lg-soft); color: var(--lg); font-weight: 600; }
 .dtile .dimg { display: block; width: 100%; aspect-ratio: 1 / .78; border-radius: 11px 11px 0 0; background: linear-gradient(180deg, #fbfaf8, var(--warm-grey)); overflow: hidden; }
 .dtile .dimg img { width: 100%; height: 100%; object-fit: contain; }
+/* v2 가구 (js/furniture2.js): 분류 칩 · 크기 S·M·L · 형태별 타일 (치수·좌석 수 한 줄) */
+.f2sec h3 { display: flex; align-items: center; gap: 6px; }
+.f2-tag { padding: 1px 7px; border-radius: 999px; background: var(--warm-grey); color: var(--graphite); font-size: 11px; font-weight: 500; cursor: help; }
+.f2-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
+.f2-cats { display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto; }
+.f2-chip { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); color: var(--graphite); font-size: 12px; }
+.f2-chip:hover { color: var(--ink); border-color: var(--ink); }
+.f2-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.f2-size { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.f2-size button { min-width: 30px; padding: 4px 8px; border: 0; background: var(--sheet); color: var(--graphite); font-size: 12px; font-weight: 600; }
+.f2-size button[aria-pressed="true"] { background: var(--lg); color: #fff; }
+.f2sec .dgrid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.f2tile > span:not(.dimg) { padding: 0 6px; text-align: center; line-height: 1.3; }
+.f2tile .f2-dim { padding: 0 6px; color: var(--graphite); font-size: 10.5px; text-align: center; line-height: 1.3; }
 .dsec-lg { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--drafting); font-size: 13px; font-weight: 600; color: var(--ink); }
 .dsec-lg:hover { border-color: var(--lg); color: var(--lg); }
 /* 고른 꾸미기 가구: 배치 설정 */
@@ -1869,7 +1883,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .pfl-site-question small { color: var(--graphite); font-size: 11px; }
 .pfl-island { display: flex; align-items: center; gap: 7px; padding: 4px 0; }
 .pfl-island input { width: auto; margin: 0; }
-.pfl-recommendations { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; margin: 8px 0; background: #f5f9fa; }
+.pfl-recommendations { border-top: 1px solid var(--line-soft); padding: 10px 0 0; margin: 10px 0 0; }
 .pfl-recommendations p { margin: 5px 0; }
 .pfl-recommendations small { color: var(--graphite); }
 .comparison-summary { background: #fff; }
@@ -2052,3 +2066,54 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 @media (max-width: 420px) { .ka-dims { grid-template-columns: 1fr; } }
 
 .studio.scene-preview .act-bar { display: none !important; }
+
+/* 맞춤가구 설계 칸: 추천 기준은 접어서 제품 목록이 밀려 내려가지 않게 (2026-12-09) */
+.design-recs { margin-top: 10px; border-top: 1px solid var(--line-soft); padding-top: 8px; }
+.design-recs summary { cursor: pointer; font-size: 13px; font-weight: 600; padding: 4px 0; }
+.design-recs summary small { margin-left: 6px; font-weight: 400; color: var(--graphite); }
+.design-recs .pfl-recommendations { border-top: 0; margin: 0; padding: 4px 0 0; }
+/* 제품 카드 아래: 색상·배치하기 한 줄, 설계 담기·수량 한 줄 */
+.card-foot { flex-wrap: wrap; }
+.card-foot .design-model { order: 3; flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.card-foot .design-model > small { flex-basis: 100%; }
+.card-foot .design-model label { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12px; color: var(--graphite); }
+.card-foot .design-model input { width: 56px; padding: 4px 6px; }
+/* 폰: 도면과 다른 벽 알림은 두 줄로 납작하게, 하우니 단추 자리는 비운다 */
+.studio.app .diff-bar { padding: 6px 64px 6px 10px; gap: 6px; font-size: 12.5px; }
+.studio.app .diff-bar p :is(span, small) { display: none; }
+.studio.app .diff-bar button { padding: 5px 10px; font-size: 12px; }
+/* 폰: 아래 서랍을 조금 낮춰 3D 높이를 지킨다. 서랍 안은 스크롤 */
+@media (max-width: 699px) { .studio.app:not(.lib-open) .lib { max-height: 34dvh; overflow-y: auto; overscroll-behavior: contain; } }
+.studio.app .design-entry { padding: 10px; }
+.studio.app .design-entry h3 { font-size: 13.5px; }
+/* 빈 구매·설치 창은 글 높이만큼만 (3D를 반이나 가리지 않게) */
+.order-sheet:has(.order-empty) { bottom: auto; }
+
+/* 읽기·누르기 점검(12px 아래 글, 24px 아래 누를 자리, 흰 바탕에 흐린 글)에서 걸린 것 */
+.design-recs summary small, .pfl-recommendations small { font-size: 12px; }
+.studio .lib .prod .model, .lib .color-row .vk, .card-foot .more-dots, .card-foot .one-color, .won-in i, .budget-io label { font-size: 12px; }
+.won-in input { min-height: 24px; }
+.more-filter.fsec > summary { min-height: 32px; }
+.lib .fact .linklike { padding: 4px 0; }
+.lib-fold { width: 24px; margin-left: -20px; }
+.studio .minimap :is(.mini-grow, .pip-swap), .sugg-head #askBot { font-size: 12px; }
+.sugg-head #askBot { min-height: 28px; }
+.wt-line button { min-width: 24px; color: var(--graphite); }
+.vbtn { font-size: 12px; }
+
+/* 손가락으로 쓰는 화면: 누를 자리는 36~40px 이상, 입력 칸 글은 16px(아이폰이 확대하지 않게) */
+@media (pointer: coarse) {
+  .studio :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), textarea, select) { font-size: 16px; }
+  .brand { min-height: 40px; }
+  .install, .studio .lib-tabs button { min-height: 40px; }
+  .studio.app .fbtn { height: 40px; }
+  .studio .icon-btn, .studio.app .toolbar :is(#undo, #redo) { width: 40px; min-width: 40px; height: 40px; }
+  .studio.app .file-bar .fbtn.icon-only { width: 40px; }
+  .studio.app .stage .toolbar .icon-btn[data-l] { height: 40px; }
+  .brand { min-width: 40px; }
+  .design-recs summary { min-height: 40px; display: flex; align-items: center; }
+  .studio .lib :is(.ghost, .small) { min-height: 36px; }
+  .studio .stage > .diff-bar button { min-height: 36px; }
+  .lib .vsw { position: relative; }
+  .lib .vsw::after { content: ""; position: absolute; inset: -7px; }
+}

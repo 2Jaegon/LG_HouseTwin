@@ -47,6 +47,30 @@ test("문 상태와 판정은 따로라는 안내가 있다", () => {
   assert.match(h, /설치 판정은 바뀌지 않아요/);
 });
 
+test("v2 가구(generic): 모두 열기·닫기 두 버튼은 같고, 가전 공식 각도·맞춤장 간섭 문구 대신 가구 안내를 단다", async () => {
+  const { f2Parts } = await import("../../apps/web/js/rigs/furniture2.js");
+  const parts = f2Parts([{ node: "Door_00", type: "hinge", axis: "Y", closed: 0, open: -Math.PI / 2 }]);
+  const doors = { open: false, knock: false, parts, state: { Door_00: 0 } };
+  const h = doorPanelHtml({ category: undefined, doors, generic: true });
+  assert.equal((h.match(/<button\b/g) || []).length, 2);
+  assert.match(h, /id="doorOpen"[^>]*>모두 열기/);
+  assert.match(h, /id="doorClose"[^>]*>모두 닫기/);
+  assert.doesNotMatch(h, /맞춤장|LGE\.COM|공식 최대|문 간섭/);
+  assert.match(h, /사진 참고 가구/);
+});
+
+test("v2 가구(generic): 다시 그려도 가구 안내를 유지한다", () => {
+  const doors = { open: false, knock: false, parts: [], state: {} };
+  const box = new Box(), calls = [];
+  const viewer = { doorsOf: () => doors, setDoorsOpen: (id, v) => calls.push([id, v]) };
+  box.render(doorPanelHtml({ category: undefined, doors, generic: true }));
+  wireDoorPanel(box, "pl_1", viewer, { generic: true });
+  box.click("doorOpen");
+  assert.deepEqual(calls, [["pl_1", true]]);
+  assert.match(box.html, /사진 참고 가구/);
+  assert.doesNotMatch(box.html, /문 간섭/);
+});
+
 test('한 문만 열린 상태에서도 모두 열기는 나머지 문·서랍을 열고 닫기는 전부 닫는다',()=>{
   const parts=rigParts(spec('G646GBB021')),calls=[];
   const controller={setDoor:(id,value)=>{calls.push(['door',id,value]);return value;},setDrawer:(id,value)=>{calls.push(['drawer',id,value]);return value;},update(){}};
@@ -78,7 +102,7 @@ class Box {
 }
 
 // 지예 12-09: 요소를 눌렀을 때 뜨는 글이 너무 많다 → 본문에는 버튼·판정만, 긴 안내는 마우스를 올리면(title) 보이게
-const visible = (h) => h.replace(/\stitle="[^"]*"/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const visible = (h) => h.replace(/<span class="sr">[^<]*<\/span>/g, "").replace(/\stitle="[^"]*"/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 test("문 열어 보기 칸 본문은 짧다: 안내 문장은 title로만", () => {
   const h = doorPanelHtml({ category: "dishwasher", doors: doorsFor("DUE6BGE") });
   assert.doesNotMatch(visible(h), /화면 재현 동작|설치 판정은 바뀌지|공식 개방 치수/);
@@ -86,4 +110,9 @@ test("문 열어 보기 칸 본문은 짧다: 안내 문장은 title로만", () 
   const r = doorPanelHtml({ category: "dishwasher", doors: doorsFor("DUE6BGE"), report: { clear: false, hits: [{ label: "스캔한 가구", fromDeg: 51 }], openDeg: 90, stepDeg: 3 } });
   assert.match(visible(r), /스캔한 가구에 51°부터 걸려요/);
   assert.doesNotMatch(visible(r), /근사|간격/);
+});
+
+test("문 간섭 풀이는 마우스 없이도(화면 읽기) 닿는다", () => {
+  const h = doorPanelHtml({ category: "dishwasher", doors: doorsFor("DUE6BGE") });
+  assert.match(h, /<span class="sr">[^<]*공식 개방 치수/);
 });

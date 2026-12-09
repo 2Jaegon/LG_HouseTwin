@@ -362,3 +362,15 @@ def test_order_card_folds_and_remembers():
     assert 'id="orderFold"' in side and 'aria-controls="orderBody"' in side and 'id="orderBody"' in side
     assert side.index('id="orderTotal"') > side.index('id="orderBody"') and side.index('id="orderBtn"') > side.index('id="orderBody"')
     assert "orderOpen" in REMODEL and "saveUiState(pid, { orderOpen" in REMODEL
+
+
+def test_file_menu_is_a_disclosure_not_an_aria_menu():
+    """ui-ux-pro-max 검토: role=menu는 화살표 키 이동을 약속하는데 없다 → 펼침 버튼(disclosure)으로. 포커스가 메뉴 밖으로 나가면 닫는다."""
+    head = REMODEL.split('<header class="studio-head">', 1)[1].split("</header>", 1)[0]
+    assert 'role="menu"' not in head and 'role="menuitem"' not in head and "aria-haspopup" not in head
+    assert '"focusout"' in REMODEL.split('const fileMore = ', 1)[1].split("cleanup.push", 1)[0]
+
+
+def test_docked_panels_keep_keyboard_focus():
+    """ui-ux-pro-max 검토: 문 열기 창을 열고 닫을 때 키보드 포커스가 body로 사라지지 않게."""
+    assert "focusDocked(" in REMODEL and 'focusDocked("#actDoor")' in REMODEL
