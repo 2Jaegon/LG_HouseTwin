@@ -50,7 +50,7 @@ def test_existing_cabinet_keeps_its_size_when_appliance_changes():
     big = judge(prod("G646GBB031"), c, RULES.get("G646GBB031"))
     assert kimchi["verdict"] == "fit"
     assert big["verdict"] == "no_fit" and axis(big, "w")["short_mm"] == 922 - 705
-    assert axis(big, "w")["source"] == "measured" and c["outer_mm"]["w"] == 760
+    assert axis(big, "w")["source"] == "measured" and c["outer_mm"]["w"] == 705 + 36  # 3D 외경은 잰 안쪽 + 측판
 
 
 def test_missing_measurement_is_never_fit():

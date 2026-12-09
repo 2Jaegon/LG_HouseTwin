@@ -33,6 +33,7 @@ import { placedText } from "./areas.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
+import { mountSiteMeasure } from "./sitemeasure.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView } from "./measureview.js";
 import { openWallCheck } from "./wallcheck.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
@@ -1887,6 +1888,13 @@ export async function customer(pid) {
       if (back) return back;
       return x && { kind: "add", id, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) }, ...(isDecor(x.sku) && x.hex ? { hex: x.hex } : {}), ...(isDecor(x.sku) && x.part_colors ? { parts: { ...x.part_colors } } : {}), ...(x.top_hex ? { top_hex: x.top_hex } : {}) };
     }
+    if (step.kind === "site") { // 자리 실측: 그때 잰 값으로 (없었으면 지우기)
+      const site = (opt) => api(`/api/projects/${pid}/placements/${id}/site`, opt), cur = (await site()).measured;
+      const body = step.vals && Object.fromEntries(Object.entries(step.vals).filter(([, v]) => v != null));
+      await site(body && Object.keys(body).length ? { method: "PUT", body: JSON.stringify(body) } : { method: "DELETE" });
+      needKey = "";
+      return { kind: "site", id, vals: cur };
+    }
     if (step.kind === "pose") {
       const x = project.scene_state.placements.find((q) => q.placement_id === id);
       await api(`/api/projects/${pid}/placements/${id}`, { method: "PATCH", body: JSON.stringify(step.body) });
@@ -3108,11 +3116,13 @@ export async function customer(pid) {
         <div class="insp-benefit" id="inspBenefit"></div>
         ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
         ${dimsHtml(dimsBasis(x, p, viewer.drawnBox?.(x.placement_id)))}
+        <div id="siteBox"></div>
         ${doorRowHtml(x.placement_id)}
         ${['washer','dryer','washer_dryer','wash_tower'].includes(p.category)?'<div id="laundryPanel"></div>':''}
         <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${safeHref(p.source_url) && !p.demo_only ? `<a href="${esc(safeHref(p.source_url))}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p>`;
       box.querySelector("#inspDetail").onclick = () => openDetail(x.sku);
       wireDoorRow(box, x.placement_id);
+      if (!x.zone_id) mountSiteMeasure(box.querySelector("#siteBox"), { api, pid, plid: x.placement_id, toast, remember, changed: () => { needKey = ""; return refresh(true); } }); // 잰 뒤 틈 안내도 새로
       const laundryHost=box.querySelector('#laundryPanel');
       if(laundryHost)laundryPanel=mountLaundryPanel(laundryHost,{
         pid,api,toast,nameOf,placements:()=>project.scene_state.placements,
