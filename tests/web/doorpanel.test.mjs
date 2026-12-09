@@ -47,6 +47,30 @@ test("문 상태와 판정은 따로라는 안내가 있다", () => {
   assert.match(h, /설치 판정은 바뀌지 않아요/);
 });
 
+test("v2 가구(generic): 모두 열기·닫기 두 버튼은 같고, 가전 공식 각도·맞춤장 간섭 문구 대신 가구 안내를 단다", async () => {
+  const { f2Parts } = await import("../../apps/web/js/rigs/furniture2.js");
+  const parts = f2Parts([{ node: "Door_00", type: "hinge", axis: "Y", closed: 0, open: -Math.PI / 2 }]);
+  const doors = { open: false, knock: false, parts, state: { Door_00: 0 } };
+  const h = doorPanelHtml({ category: undefined, doors, generic: true });
+  assert.equal((h.match(/<button\b/g) || []).length, 2);
+  assert.match(h, /id="doorOpen"[^>]*>모두 열기/);
+  assert.match(h, /id="doorClose"[^>]*>모두 닫기/);
+  assert.doesNotMatch(h, /맞춤장|LGE\.COM|공식 최대|문 간섭/);
+  assert.match(h, /사진 참고 가구/);
+});
+
+test("v2 가구(generic): 다시 그려도 가구 안내를 유지한다", () => {
+  const doors = { open: false, knock: false, parts: [], state: {} };
+  const box = new Box(), calls = [];
+  const viewer = { doorsOf: () => doors, setDoorsOpen: (id, v) => calls.push([id, v]) };
+  box.render(doorPanelHtml({ category: undefined, doors, generic: true }));
+  wireDoorPanel(box, "pl_1", viewer, { generic: true });
+  box.click("doorOpen");
+  assert.deepEqual(calls, [["pl_1", true]]);
+  assert.match(box.html, /사진 참고 가구/);
+  assert.doesNotMatch(box.html, /문 간섭/);
+});
+
 test('한 문만 열린 상태에서도 모두 열기는 나머지 문·서랍을 열고 닫기는 전부 닫는다',()=>{
   const parts=rigParts(spec('G646GBB021')),calls=[];
   const controller={setDoor:(id,value)=>{calls.push(['door',id,value]);return value;},setDrawer:(id,value)=>{calls.push(['drawer',id,value]);return value;},update(){}};

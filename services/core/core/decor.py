@@ -11,6 +11,7 @@ from collections.abc import Sequence
 
 from recommender.cabinet import KINDS as CAB_KINDS
 
+from . import furniture2
 from .models import Clearance, Dims, Product
 
 PREFIX = "decor:"
@@ -54,6 +55,9 @@ DECOR: dict[str, dict] = {
     "lamp": {"label": "조명", "group": "decor", "model": "lamp", "size_mm": (400, 1600, 400)},
     "plant": {"label": "식물", "group": "decor", "model": "plant", "size_mm": (500, 1200, 500)},
 }
+# v2 가구 (apps/web/models/furniture2/catalog.json, docs/furniture-v2.md): 크기마다 하나씩, sku = "decor:<v2 id>".
+# line="v2"는 모델을 늘이지 않고 그대로 그린다. 목록은 웹이 같은 catalog.json으로 만든다
+DECOR.update({k: v for k, v in furniture2.entries().items() if k not in DECOR})  # 기본 가구 이름을 덮지 않는다
 
 
 IKEA = "https://www.ikea.com/"
@@ -113,7 +117,7 @@ def decor_items() -> list[dict]:
     hang: 벽에 거는 것 · listed=False: 목록에는 안 보이고 다른 것에 딸려 놓이는 것."""
     return [{"sku": PREFIX + k, "label": d["label"], "name": d.get("name", d["label"]), "group": d["group"], "model": d["model"],
              "size_mm": dict(zip("whd", d["size_mm"])), "flat": d.get("flat", False), "presets": PRESETS.get(k, []),
-             "hang": d.get("hang", False), "listed": d.get("listed", True), "cab": d.get("cab")} for k, d in DECOR.items()]
+             "hang": d.get("hang", False), "listed": d.get("listed", True), "cab": d.get("cab")} for k, d in DECOR.items() if d.get("line") != "v2"]
 
 
 def cab_kind(sku: str | None) -> str | None:
