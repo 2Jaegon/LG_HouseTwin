@@ -183,3 +183,14 @@ test("누른 자리에 가장 가까운 문·창을 고른다", () => {
   assert.equal(hitOpening([2.9, 0.05], ops, ROOM, 0.2)?.id, "b");
   assert.equal(hitOpening([2.0, 1.5], ops, ROOM, 0.2), null);
 });
+
+test("zoomBox: 누른 자리는 그대로 두고 크게·작게, 집 전체의 1/8~1.6배 사이로만", async () => {
+  const { zoomBox } = await import("../../apps/web/js/walledit.js");
+  const home = [0, 0, 10, 8];
+  const z = zoomBox(home, home, 0.5, { x: 2, y: 2 });
+  assert.deepEqual(z, [1, 1, 5, 4]); // (2,2)는 화면에서 같은 비율 자리에 남는다
+  assert.equal(zoomBox(home, home, 0.01)[2], 10 / 8); // 아무리 키워도 1/8까지
+  assert.equal(zoomBox(home, home, 100)[2], 16); // 아무리 줄여도 1.6배까지
+  const c = zoomBox(home, home, 0.8); // 자리를 안 주면 가운데 기준
+  assert.deepEqual(c.map((v) => +v.toFixed(3)), [1, 0.8, 8, 6.4]);
+});
