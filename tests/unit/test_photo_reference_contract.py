@@ -58,3 +58,20 @@ def test_handleless_selects_existing_push_finish_and_explanation_is_truthful():
     report = style_ref.explain(ref, chosen, {"finish": finish})
     assert any("무손잡이" in x for x in report["applied"])
     assert not any("기본 손잡이" in x for x in report["changed"])
+
+
+def test_kitchen_references_show_our_render_not_the_photo():
+    """주방 레퍼런스 K1~K10 갤러리 이미지는 우리 모듈 줄 세우기 렌더다. 사진은 배포하지 않고 해시만 남긴다."""
+    import json
+    photo_map = json.loads((ROOT / "tools/furniture/kitchen_ref/photo_map.json").read_text(encoding="utf-8"))
+    photo_hashes = {v["sha256"] for v in photo_map.values()}
+    refs = [r for r in style_ref.builtin() if r.referenceId.startswith("ref_k")]
+    assert len(refs) == 10
+    for ref in refs:
+        a = ref.analyzed_by
+        assert a["image"] == f"/img/kitchen-references/{ref.referenceId}.webp", ref.referenceId
+        digest = hashlib.sha256((ROOT / "apps/web" / a["image"].lstrip("/")).read_bytes()).hexdigest()
+        assert digest == a["sha256"] and digest not in photo_hashes
+        assert "렌더" in a["image_source"] and "사진 미배포" in a["image_source"]
+        assert a["photo_sha256"] == [photo_map[str(p)]["sha256"] for p in a["photo_ids"]]
+        assert a["source"] and a["photo_checked"] is True   # 분석 출처(사진 직접 관찰)는 그대로 둔다

@@ -4,6 +4,7 @@ LiDAR 스캔 기반 LG 빌트인 가전 공간 설계 서비스. **시연 전용
 기획: `기획.md` · 구현 계획: `plan.md` · 구성요소 스펙: `docs/specs/` · 빌트인 자동 설계: `docs/builtin-layout/` (계획·규칙·진행)
 **처음이면 `PROJECT_GUIDE.md`(제품·실행·배포·비밀값·글쓰기 규칙)와 `docs/STATUS.md`(최근 한 일·남은 일)부터 읽는다. 도구·스킬 설치는 `docs/ai-setup.md`, 작업 순서·ECC 스킬은 `docs/workflow.md`.**
 **모든 작업은 맞는 스킬(ECC 먼저)을 실제로 불러 쓰고 보고에 그 이름을 적는다. 스킬 없이 한 작업은 인정하지 않는다.**
+플러그인(`docs/ai-setup.md` 4-2)이 깔려 있으면 같이 쓴다. 라이브러리 API(FastAPI, three.js, Playwright, usd-core 등)는 context7로 최신 문서부터 본다. 코드는 ponytail대로 필요한 만큼만 바꾸되 테스트 먼저 규칙이 앞선다. caveman 말투는 작업 중 터미널 출력에만 쓰고, 사람에게 하는 보고·커밋·문서·PR은 평소 한국어 문장으로 쓴다.
 
 ## 실행 명령
 ```bash

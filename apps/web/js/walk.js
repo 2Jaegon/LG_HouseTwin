@@ -312,3 +312,15 @@ export function spawnPoint(world) {
 export const LOOK_RATIO = 0.4;
 /** 둘러보기에서 화면을 끌 때 1픽셀에 도는 각도(rad). 화면 크기에 맞춰 정해서 큰 화면에서도 휙 돌지 않는다. */
 export const lookRadPerPx = (fovDeg, heightPx) => (LOOK_RATIO * fovDeg * Math.PI) / 180 / Math.max(1, heightPx);
+
+/** 화면을 누르고 뗀 사이 이만큼(px) 안에서만 움직였으면 끌기가 아니라 누르기로 본다 */
+export const CLICK_PX = 5;
+export const isClick = (down, up) => !!down && !!up && Math.hypot(up.x - down.x, up.y - down.y) <= CLICK_PX;
+/** 마우스로 누른 것만 다시 고정한다. 터치 노트북에서 손가락으로 톡 눌러 고정되면 Esc 없이는 못 푼다 */
+export const clickLocks = (down, up, pointerType) => pointerType === "mouse" && isClick(down, up);
+
+/** 걸어 보기 위쪽 안내 글 (짧게). locked = 마우스가 화면에 고정돼 움직이는 대로 둘러보는 중 */
+export function walkHint({ touch = false, locked = false } = {}) {
+  if (touch) return "화면을 끌어서 둘러봐요";
+  return locked ? "<b>W A S D</b> 걷기 · <b>Esc</b> 마우스 풀기" : "<b>화면 누르기</b> 마우스로 둘러보기 · <b>W A S D</b> 걷기";
+}

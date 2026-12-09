@@ -508,7 +508,7 @@ export async function customer(pid) {
     b.setAttribute("aria-pressed", walking);
     const top = document.getElementById("viewTop"); top.classList.toggle("on", !walking); top.setAttribute("aria-pressed", !walking);
     setHint();
-    if (walking) document.getElementById("hint").textContent = "둘러보기: 아래에서 가고 싶은 곳을 누르면 걸어가요 · 직접 걸으려면 W A S D · 둘러보려면 방향키나 화면 끌기";
+    if (walking) document.getElementById("hint").textContent = "둘러보기: 마우스로 둘러보고 W A S D로 걸어요 · Esc를 누르면 아래에서 갈 곳을 고를 수 있어요";
   };
   // 작은 도면을 누르면 그 자리로 걸어간다
   minimap.addEventListener("pointerdown", (e) => {
@@ -970,6 +970,9 @@ export async function customer(pid) {
   const cabInfo = await api("/api/cabinet/kinds").catch(() => ({ kinds: [], finishes: {}, rules: [] }));
   if (!studio.isConnected) return;
   setCabinetKinds(cabInfo);
+  // 마감 조합 (사진에서 본 부위별 마감). 못 읽으면 조합 카드만 빠지고 개별 색 고르기는 그대로다
+  const palInfo = await api("/api/kitchen-palettes").catch(() => ({ palettes: [] }));
+  if (!studio.isConnected) return;
   const ruleSkus = new Set(cabInfo.rules.flatMap((r) => r.skus));
   const cabKind = (k) => cabInfo.kinds.find((q) => q.kind === k);
   // 벽면 맞춤가구: 프리셋(IKEA 공개 치수 / HouseTwin 시작값)과 시작 세트
@@ -1079,7 +1082,7 @@ export async function customer(pid) {
     studio.classList.add("run-on");
     renderInspector();
     runEd = openRunEditor(document.getElementById("runEd"), {
-      pid, room, presets: cabPresets, finishes: cabInfo.finishes, kinds: Object.fromEntries(cabInfo.kinds.map((k) => [k.kind, k])),
+      pid, room, presets: cabPresets, finishes: cabInfo.finishes, palettes: palInfo.palettes || [], kinds: Object.fromEntries(cabInfo.kinds.map((k) => [k.kind, k])),
       api, toast, nameOf, candidates: cabCandidates, category: (sku) => prodOf(sku)?.category,
       homeProfile: () => homeInfo?.profile, editHome: () => openOnb(),
       planned: plannedForFlow, // 온보딩에서 고른 구매 예정 가전을 배치안 가전 목록에 미리 담는다

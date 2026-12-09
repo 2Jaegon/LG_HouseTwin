@@ -11,6 +11,7 @@ from __future__ import annotations
 import copy
 from collections import Counter
 
+from recommender import kitchen_palette
 from recommender.assembly import doors_for, rule
 from recommender.cabinet import KINDS
 from recommender.runs import TIERS, layout, presets
@@ -332,8 +333,63 @@ class AsmEditMixin:
         n = self._asm_set_finish(p, finish)
         return self._asm_commit(pid, room, p0, p, self._asm(p), True, [f"장 {n}개 마감을 바꿨어요"])
 
-    def _asm_set_finish(self, p: dict, finish: dict, placement_ids=None) -> int:
-        """설계안 장 전부(아일랜드 포함)에 마감을 입힌다. 돌려줌: 바꾼 장 수."""
+    # ---- 마감 조합(팔레트) ----
+    @staticmethod
+    def kitchen_palettes() -> dict:
+        """마감 조합 목록 (사진에서 본 부위별 마감·관찰 상태·배색 해석). 배치 레퍼런스와 따로 고른다."""
+        return {"palettes": copy.deepcopy(kitchen_palette.palettes())}
+
+    def assembly_palette(self, pid: str, palette_id: str) -> dict:
+        """마감 조합을 설계안에 한 번에 입힌다. 장 위치·치수·부재·판정은 그대로, 마감만 바뀐다 (되돌리기 가능)."""
+        try:
+            pal = kitchen_palette.get(palette_id)
+        except ValueError as e:
+            raise self._invalid(str(e)) from None
+        room, p0 = self.get_room(pid), self.get_project(pid)
+        p = copy.deepcopy(p0)
+        counts = self._asm_apply_palette(p, pal)
+        out = self._asm_commit(pid, room, p0, p, self._asm(p), True, [f"마감 조합 '{pal['label']}'을 입혔어요"])
+        out["palette_counts"] = counts
+        return out
+
+    def _asm_apply_palette(self, p: dict, pal: dict, placement_ids=None) -> dict[str, int]:
+        """그룹별로 마감을 입힌다: 상부·하부·키큰장은 설계안 줄의 장, 섬은 asm.island 장. 그룹에 장이 없으면 0으로 건너뛴다.
+        counter는 하부장 상판, island_counter는 섬 상판으로 간다. 팔레트에 없는 accent는 지운다.
+        placement_ids: 이 장들만 (레퍼런스가 벽 하나만 다시 만들 때). 돌려줌: 그룹별 바꾼 장 수."""
+        asm = self._asm(p)
+        if not asm:
+            raise self._invalid("빌트인 설계안이 없어요")
+        by = {x["placement_id"]: x for x in p["scene_state"]["placements"] if x.get("cab")}
+        island = set(asm["island"].get("placement_ids") or [asm["island"]["placement_id"]]) if asm.get("island") else set()
+        members = {g: [] for g in kitchen_palette.CAB_GROUPS}
+        members["island"] = [i for i in island if i in by]
+        for r in asm["runs"]:
+            for cb in r["cabinets"]:
+                i = cb.get("placement_id")
+                if i in by and i not in island:
+                    cab = by[i]["cab"]
+                    members[kitchen_palette.group_of(cab["kind"], cb.get("tier"), cab["outer_mm"]["h"])].append(i)
+        if placement_ids is not None:
+            members = {g: [i for i in ids if i in placement_ids] for g, ids in members.items()}
+        groups = pal["groups"]
+        tops = {"lower": groups.get("counter"), "island": groups.get("island_counter")}
+        counts = {}
+        for g in kitchen_palette.CAB_GROUPS:
+            fin = {**(groups.get(g) or {}), **(tops.get(g) or {})}
+            counts[g] = self._asm_set_finish(p, fin, members[g], drop=("accent",)) if fin and members[g] else 0
+        glass = (groups.get("glass") or {}).get("glass")
+        counts["glass"] = 0
+        if glass:
+            ids = {i for g in members.values() for i in g}
+            for i in ids:
+                if "glass" in by[i]["cab"]:
+                    by[i]["cab"]["glass"] = glass
+                    counts["glass"] += 1
+        asm["palette_id"] = pal["palette_id"]
+        return counts
+
+    def _asm_set_finish(self, p: dict, finish: dict, placement_ids=None, drop: tuple = ()) -> int:
+        """설계안 장 전부(아일랜드 포함)에 마감을 입힌다. drop: 입히기 전에 지울 마감 부위(예: accent). 돌려줌: 바꾼 장 수."""
         asm = self._asm(p)
         if not asm:
             raise self._invalid("빌트인 설계안이 없어요")
@@ -345,7 +401,8 @@ class AsmEditMixin:
         n = 0
         for x in p["scene_state"]["placements"]:
             if x["placement_id"] in ids and x.get("cab"):
-                cur = {**x["cab"], "finish": {**x["cab"]["finish"], **finish}}
+                kept = {k: v for k, v in x["cab"]["finish"].items() if k not in drop}
+                cur = {**x["cab"], "finish": {**kept, **finish}}
                 try:
                     cfg = self._cab_cfg(cur)
                 except Exception as e:
