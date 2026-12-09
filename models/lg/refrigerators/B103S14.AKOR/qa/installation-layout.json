@@ -1,7 +1,7 @@
 {
   "sku": "B103S14.AKOR",
   "asset_sha256": "5c7692b3ceef121e7fbec19088fc0f0d86a28cc3c60b5f99b1f4154082a4ef54",
-  "contract_sha256": "1d43ab9663dd9b375bddf834bb24843a9481f37c9ed7e2140cd809f4db7ade27",
+  "contract_sha256": "f700b3f5b4a3e36d5ef89d51fdab405f2518aee38fc29818c40a3cce21c38238",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     462.99999952316284,

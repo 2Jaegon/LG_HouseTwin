@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-09",
+  "status": "blocked_not_passed",
+  "actual_r160_browser_review_complete": false,
+  "attempted_local_url": "http://127.0.0.1:8797/tools/modeling/installation/index.html?sku=G646GBB341.AKOR",
+  "public_HouseTwin_failed_at": "makeViewer WebGLRenderer initialization",
+  "local_r160_failed_at": "viewer.mjs:12 WebGLRenderer initialization",
+  "error": "WebGL context could not be created: GL_VENDOR Disabled; GL_RENDERER Disabled; BindToCurrentSequence failed",
+  "scope": "Renderer initialization failed before model loading and input controls; all three current v5 assets remain unreviewed in browser",
+  "pending_skus": [
+    "G646GBB341.AKOR",
+    "M876GBB582.AKOR",
+    "P606GBB092.CKOR"
+  ],
+  "previous_native_browser_block": "Windows browser control could not determine current URL in preceding turns; no policy bypass attempted",
+  "physical_installation": "needs_verification",
+  "production_deployed": false
+}

@@ -1,0 +1,12 @@
+{
+  "source_url": "https://www.lge.co.kr/support/product-K135LW123",
+  "retrieved": "2026-12-09",
+  "http_status": 200,
+  "source_response_sha256": "2e263bf6f2694cf4a45f4678d404d76d8e980892d203e8378067c847b709639f",
+  "download_links": [
+    "https://gscs-b2c.lge.com/downloadFile?fileId=RakoXGr3MaBjKpKaELnQ",
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ"
+  ],
+  "exact_model": "K135LW123",
+  "scope": "Exact model support link provenance only; no numeric rule extracted from page scripts."
+}

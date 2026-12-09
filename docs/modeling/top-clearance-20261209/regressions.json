@@ -1,0 +1,10 @@
+{
+  "models": 10,
+  "registered_recommendations": 3,
+  "unknown": 7,
+  "checks": 175,
+  "passed": true,
+  "all_47_active_GLBs_unchanged": true,
+  "actual_browser_QA": "not_completed_WebGL_unavailable",
+  "physical_installation": "needs_verification"
+}

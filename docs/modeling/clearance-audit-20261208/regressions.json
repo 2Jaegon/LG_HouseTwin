@@ -1,7 +1,7 @@
 {
   "model_count": 47,
   "profile_count": 75,
-  "checks": 711,
+  "checks": 714,
   "passed": true,
   "scope": "Registered numeric clearances, exact lower boundary failures, unknown-to-pending behavior, separated generic/dedicated contexts and unsupported pair scenario; not a field approval"
 }

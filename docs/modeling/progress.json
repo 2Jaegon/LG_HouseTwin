@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-09",
   "branch": "jiyeonson",
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
@@ -1703,7 +1703,8 @@
     "node_cases": 1521,
     "actual_r160_passed": null,
     "remaining_implementation_WIP": [
-      "actual r160 current-asset browser QA for three changed models"
+      "Actual r160 browser QA of three current v5 assets",
+      "Actual browser label review of three new100mm top recommendations"
     ],
     "site_assessment": {
       "version": "site-assessment-20261204-v2",
@@ -1796,22 +1797,19 @@
     ]
   },
   "installation_clearance_audit": {
-    "revision": "clearance-audit-20261208",
+    "revision": "top-clearance-followup-20261209",
     "model_count": 47,
     "profiles": 75,
     "registered_default_gap_counts": {
       "rear": 47,
       "left": 47,
       "right": 47,
-      "top": 37
+      "top": 40
     },
-    "default_all_four_numeric_models": 37,
+    "default_all_four_numeric_models": 40,
     "remaining_top_unknown_skus": [
       "A202S.AKOR",
       "A202W.AKOR",
-      "B053S14.AKOR",
-      "B053W14.AKOR",
-      "B103S14.AKOR",
       "K135LW123.AKOR",
       "K220S111.AKOR",
       "K225MB131.AKOR",
@@ -1819,20 +1817,21 @@
       "Z225MEE151.AKOR"
     ],
     "official_source_file_page_hash_checks_passed": true,
-    "general_manual_supplement_models": 33,
-    "general_manual_supplement_source_pages": 16,
+    "general_manual_supplement_models": 36,
+    "general_manual_supplement_source_pages": 17,
     "general_manual_and_dedicated_fit_profiles_separate": true,
     "exact_pair_profiles_registered": 0,
     "front_full_sweeps": "needs_verification",
     "ventilation_routes": "needs_verification",
     "physical_installation_verified_models": 0,
     "fully_integrated_selected_models": 0,
-    "node_boundary_and_unknown_checks": 711,
-    "actual_r160_runtime_checked_models": 47,
+    "node_boundary_and_unknown_checks": 714,
+    "actual_r160_runtime_checked_models": null,
     "audit_complete": true,
     "all_installation_clearances_verified": false,
     "production_deployed": false,
-    "csv": "docs/modeling/clearance-audit-20261208/model-clearances.csv"
+    "csv": "docs/modeling/clearance-audit-20261208/model-clearances.csv",
+    "latest_followup": "docs/modeling/top-clearance-20261209/handoff.json"
   },
   "remaining14_motion_revision": {
     "status": "source_runtime_browser_complete",
@@ -1916,5 +1915,45 @@
       "Exact-SKU liner/mullion/header cross-section and gasket compression dimensions",
       "Exact-SKU complete main/freezer/MagicSpace hinge paths and body-referenced maximum protrusion, plus full rail travel"
     ]
+  },
+  "top_clearance_followup": {
+    "date": "2026-12-09",
+    "status": "official_top_supplements_saved_r160_browser_QA_blocked",
+    "reviewed_models": 10,
+    "top_newly_registered_models": [
+      "B053S14.AKOR",
+      "B053W14.AKOR",
+      "B103S14.AKOR"
+    ],
+    "top_known_models": 40,
+    "top_unknown_models": 7,
+    "top_unknown_skus": [
+      "A202S.AKOR",
+      "A202W.AKOR",
+      "K135LW123.AKOR",
+      "K220S111.AKOR",
+      "K225MB131.AKOR",
+      "Z135MEE123.AKOR",
+      "Z225MEE151.AKOR"
+    ],
+    "boundary_unknown_checks": 714,
+    "focused_checks": 175,
+    "all_47_active_GLBs_unchanged": true,
+    "actual_r160_current_three_asset_review_complete": false,
+    "r160_geometry_pending_skus": [
+      "G646GBB341.AKOR",
+      "M876GBB582.AKOR",
+      "P606GBB092.CKOR"
+    ],
+    "r160_new_layout_UI_pending_skus": [
+      "B053S14.AKOR",
+      "B053W14.AKOR",
+      "B103S14.AKOR"
+    ],
+    "physical_installation_verified_models": 0,
+    "physical_installation": "needs_verification",
+    "production_deployed": false,
+    "zip_manifest": "docs/modeling/top-clearance-20261209/aggregate-package.json",
+    "next": "WebGL-capable permitted browser: verify current three v5 assets opening/closing/individual controls/rotation and three new100mm layout labels; obtain exact-SKU top heat clearance for remaining seven"
   }
 }

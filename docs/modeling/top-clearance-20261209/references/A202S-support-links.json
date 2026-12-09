@@ -1,0 +1,12 @@
+{
+  "source_url": "https://www.lge.co.kr/support/product-A202S",
+  "retrieved": "2026-12-09",
+  "http_status": 200,
+  "source_response_sha256": "351964c0077658428d0132de1925b592ba549808db205f37e61f591ea333243b",
+  "download_links": [
+    "https://gscs-b2c.lge.com/downloadFile?fileId=E794v6oUVdki3dfQRf3SzQ",
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA"
+  ],
+  "exact_model": "A202S",
+  "scope": "Exact model support link provenance only; no numeric rule extracted from page scripts."
+}

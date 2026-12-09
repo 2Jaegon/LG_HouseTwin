@@ -1,0 +1,13 @@
+{
+  "source_url": "https://www.lge.co.kr/support/product-B053S14",
+  "retrieved": "2026-12-09",
+  "http_status": 200,
+  "source_response_sha256": "c6e1e46619246de64ada3cea1f12ca46ef1411df584f26a44e10bbff1feb66d7",
+  "download_links": [
+    "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ",
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw"
+  ],
+  "exact_model": "B053S14",
+  "scope": "Exact model support link provenance only; no numeric rule extracted from page scripts."
+}

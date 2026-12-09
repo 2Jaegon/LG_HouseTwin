@@ -1,0 +1,167 @@
+[
+  {
+    "label": "A202S-support",
+    "url": "https://www.lge.co.kr/support/product-A202S",
+    "final_url": "https://www.lge.co.kr/support/product-A202S",
+    "http_status": 200,
+    "file": "docs/modeling/top-clearance-20261209/references/A202S-support-links.json",
+    "sha256": "0a55f9e0d7a27252cfed8ff2ec22db8024f1fd7f03f8f143da21ea130c2b7791",
+    "download_links": [
+      "https://gscs-b2c.lge.com/downloadFile?fileId=E794v6oUVdki3dfQRf3SzQ",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA"
+    ],
+    "retrieved": true,
+    "raw_response_sha256": "351964c0077658428d0132de1925b592ba549808db205f37e61f591ea333243b",
+    "raw_capture_is_temporary": true
+  },
+  {
+    "label": "A202W-support",
+    "url": "https://www.lge.co.kr/support/product-A202W",
+    "final_url": "https://www.lge.co.kr/support/product-A202W",
+    "http_status": 200,
+    "file": "docs/modeling/top-clearance-20261209/references/A202W-support-links.json",
+    "sha256": "6b37af4553c290a7f880f03bc9f0daec401d8d904136b0281e86cadaacfd5b33",
+    "download_links": [
+      "https://gscs-b2c.lge.com/downloadFile?fileId=E794v6oUVdki3dfQRf3SzQ",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA"
+    ],
+    "retrieved": true,
+    "raw_response_sha256": "0b50f8fb5a6598be25bc4a1cb1a1b4de45f2e41f60d6c6b5678f0fb5683895fb",
+    "raw_capture_is_temporary": true
+  },
+  {
+    "label": "B053S14-support",
+    "url": "https://www.lge.co.kr/support/product-B053S14",
+    "final_url": "https://www.lge.co.kr/support/product-B053S14",
+    "http_status": 200,
+    "file": "docs/modeling/top-clearance-20261209/references/B053S14-support-links.json",
+    "sha256": "c37a67422853988323f4f56780177006d35bab5886f9fa63a887147be9bb3c14",
+    "download_links": [
+      "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw"
+    ],
+    "retrieved": true,
+    "raw_response_sha256": "c6e1e46619246de64ada3cea1f12ca46ef1411df584f26a44e10bbff1feb66d7",
+    "raw_capture_is_temporary": true
+  },
+  {
+    "label": "B053W14-support",
+    "url": "https://www.lge.co.kr/support/product-B053W14",
+    "final_url": "https://www.lge.co.kr/support/product-B053W14",
+    "http_status": 200,
+    "file": "docs/modeling/top-clearance-20261209/references/B053W14-support-links.json",
+    "sha256": "42a0778aec926c9975736231e39871768be75676cc8375bf05a4fdbba9180b9e",
+    "download_links": [
+      "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw"
+    ],
+    "retrieved": true,
+    "raw_response_sha256": "c36d86851c97f4d34f50f68681072893484f787eb96e10b21c86727d626d5b0a",
+    "raw_capture_is_temporary": true
+  },
+  {
+    "label": "B103S14-support",
+    "url": "https://www.lge.co.kr/support/product-B103S14",
+    "final_url": "https://www.lge.co.kr/support/product-B103S14",
+    "http_status": 200,
+    "file": "docs/modeling/top-clearance-20261209/references/B103S14-support-links.json",
+    "sha256": "ab45e64f77486578a63c5f2e30374336ae159f805b6f0ebd9a3f6ff18b1d4a58",
+    "download_links": [
+      "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw"
+    ],
+    "retrieved": true,
+    "raw_response_sha256": "06ab56d21ab46c3da3c6f48fac3cb44243e425bdede671defcd18c57ec0c53ed",
+    "raw_capture_is_temporary": true
+  },
+  {
+    "label": "K135LW123-support",
+    "url": "https://www.lge.co.kr/support/product-K135LW123",
+    "final_url": "https://www.lge.co.kr/support/product-K135LW123",
+    "http_status": 200,
+    "file": "docs/modeling/top-clearance-20261209/references/K135LW123-support-links.json",
+    "sha256": "4af80865f5c4173361c9e12b596c7f670839fc06f5f8bf8c9180c35cce974c4b",
+    "download_links": [
+      "https://gscs-b2c.lge.com/downloadFile?fileId=RakoXGr3MaBjKpKaELnQ",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ"
+    ],
+    "retrieved": true,
+    "raw_response_sha256": "2e263bf6f2694cf4a45f4678d404d76d8e980892d203e8378067c847b709639f",
+    "raw_capture_is_temporary": true
+  },
+  {
+    "label": "K220S111-support",
+    "url": "https://www.lge.co.kr/support/product-K220S111",
+    "final_url": "https://www.lge.co.kr/support/product-K220S111",
+    "http_status": 200,
+    "file": "docs/modeling/top-clearance-20261209/references/K220S111-support-links.json",
+    "sha256": "1a4fd71acf6dde4c528cfc3a4ccc67b027e489e891352e3503a470277d1062f1",
+    "download_links": [
+      "https://gscs-b2c.lge.com/downloadFile?fileId=M6RS1JvZBOTYhW7azBmo1g",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ"
+    ],
+    "retrieved": true,
+    "raw_response_sha256": "aa3055b3952d9b24f25d26476e0f19a94f316fa61fb39177009d9d98725c1932",
+    "raw_capture_is_temporary": true
+  },
+  {
+    "label": "K225MB131-support",
+    "url": "https://www.lge.co.kr/support/product-K225MB131",
+    "final_url": "https://www.lge.co.kr/support/product-K225MB131",
+    "http_status": 200,
+    "file": "docs/modeling/top-clearance-20261209/references/K225MB131-support-links.json",
+    "sha256": "04be19806a56780b5ba08a00e539cead84d7ecc98b417538deff448e8d8b1dc2",
+    "download_links": [
+      "https://gscs-b2c.lge.com/downloadFile?fileId=M6RS1JvZBOTYhW7azBmo1g",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ"
+    ],
+    "retrieved": true,
+    "raw_response_sha256": "c1a42232183bf44e4f9350763a37992258553e43f4fc48901dca8d1a6966dd7e",
+    "raw_capture_is_temporary": true
+  },
+  {
+    "label": "Z135MEE123-support",
+    "url": "https://www.lge.co.kr/support/product-Z135MEE123",
+    "final_url": "https://www.lge.co.kr/support/product-Z135MEE123",
+    "http_status": 200,
+    "file": "docs/modeling/top-clearance-20261209/references/Z135MEE123-support-links.json",
+    "sha256": "fc2df1ad66e2c210d32a304a9b58a6e4c04af0d5503fab17032a224db20c9e73",
+    "download_links": [
+      "https://gscs-b2c.lge.com/downloadFile?fileId=RakoXGr3MaBjKpKaELnQ",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ"
+    ],
+    "retrieved": true,
+    "raw_response_sha256": "de23718a02a4a57077be1af976297b7092ad8edb28c21adf1c7626d7437e5fc8",
+    "raw_capture_is_temporary": true
+  },
+  {
+    "label": "Z225MEE151-support",
+    "url": "https://www.lge.co.kr/support/product-Z225MEE151",
+    "final_url": "https://www.lge.co.kr/support/product-Z225MEE151",
+    "http_status": 200,
+    "file": "docs/modeling/top-clearance-20261209/references/Z225MEE151-support-links.json",
+    "sha256": "3909d7224ddd65278da67932d037bf47d432b2f7afe062ac118cdc889f9ce28c",
+    "download_links": [
+      "https://gscs-b2c.lge.com/downloadFile?fileId=M6RS1JvZBOTYhW7azBmo1g",
+      "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ"
+    ],
+    "retrieved": true,
+    "raw_response_sha256": "11307a2ee5367338c72525897681a90964c9ad02661a641dbc77ada3209e0828",
+    "raw_capture_is_temporary": true
+  },
+  {
+    "label": "LG-installation-guide",
+    "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+    "final_url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+    "http_status": 200,
+    "file": "docs/modeling/top-clearance-20261209/references/LG-installation-guide-links.json",
+    "sha256": "3d5c6fbd65065539af403c042ff7fbcd4c945316f6680f8fca6b38a294a91991",
+    "download_links": [],
+    "retrieved": true,
+    "raw_response_sha256": "2db7a8301d486443264309592e65ec34eac199163a14796a8db58a174e3b5354",
+    "raw_capture_is_temporary": true
+  }
+]

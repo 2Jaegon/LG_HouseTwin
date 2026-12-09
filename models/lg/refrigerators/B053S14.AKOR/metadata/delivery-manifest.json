@@ -61,7 +61,7 @@
     "revision": "site-assessment-20261204-v2",
     "contract": {
       "path": "metadata/installation-layout.json",
-      "sha256": "6e695f86d8357ac4d9f17405d0229898592bcc9a2c49303136d5f386d5987bdb"
+      "sha256": "36c94721f74c2e9851f47611e335352b39babe70a15a2efd9612fc2f8185d3ca"
     },
     "site_requirements": {
       "path": "metadata/site-requirements.json",
@@ -79,7 +79,12 @@
     "physical_installation": "needs_verification",
     "ventilation_performance": "needs_verification",
     "source_and_GLB_geometry_unchanged": true,
-    "production_deployed": false
+    "production_deployed": false,
+    "current_UI_QA": {
+      "status": "pending_WebGL_unavailable",
+      "contract_sha256": "36c94721f74c2e9851f47611e335352b39babe70a15a2efd9612fc2f8185d3ca",
+      "scope": "New100mm top recommendation label and cabinet-height UI; historical model appearance review preserved"
+    }
   },
   "motion_safety": {
     "path": "metadata/motion-safety.json",
@@ -97,7 +102,12 @@
   },
   "clearance_coverage": {
     "path": "metadata/clearance-coverage.json",
-    "sha256": "62ac1c183cfae6c8c194a4af83635a43a7095eacb320c67cde522b0fe9f92888",
+    "sha256": "7ca59a5a334daa21f47bffbb40c2799e168f59198faa8b1897c52bad58f7040a",
     "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
+  },
+  "top_clearance_review": {
+    "path": "metadata/top-clearance-review.json",
+    "sha256": "e0fc5d3fc1a91d275502fea0cf371b15722e0fd2884ca960c40e83ff58660846",
+    "status": "official_general_recommendation_registered"
   }
 }

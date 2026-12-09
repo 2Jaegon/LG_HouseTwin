@@ -57,5 +57,6 @@
     "Finish actual r160 current-asset opening/closing/rotation review in a browser with WebGL and permitted browser control",
     "Exact-SKU liner/mullion/header cross-section and gasket compression dimensions",
     "Exact-SKU complete main/freezer/MagicSpace hinge paths and body-referenced maximum protrusion, plus full rail travel"
-  ]
+  ],
+  "latest_browser_retry": "docs/modeling/top-clearance-20261209/r160-retry.json"
 }

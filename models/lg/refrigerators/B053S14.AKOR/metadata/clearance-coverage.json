@@ -1,14 +1,14 @@
 {
   "sku": "B053S14.AKOR",
   "asset_sha256": "f9e0290eb332e246fc85f49ca53f7d34a86873ca88c5b7e95479b4b47ce5d5fb",
-  "contract_sha256": "6e695f86d8357ac4d9f17405d0229898592bcc9a2c49303136d5f386d5987bdb",
+  "contract_sha256": "36c94721f74c2e9851f47611e335352b39babe70a15a2efd9612fc2f8185d3ca",
   "category": "refrigerators",
   "type": "freestanding",
   "default_profile": "manual_general",
   "rear_mm": 100.0,
   "left_mm": 100.0,
   "right_mm": 100.0,
-  "top_mm": null,
+  "top_mm": 100,
   "minimum_cabinet_whd_mm": [
     null,
     null,

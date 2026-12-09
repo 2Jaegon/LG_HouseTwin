@@ -114,5 +114,10 @@
     "path": "metadata/clearance-coverage.json",
     "sha256": "17e148fc3b6746ae3282bbd2e1d24626a9f30ac2604bc17f6356b4a3d973f61f",
     "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
+  },
+  "top_clearance_review": {
+    "path": "metadata/top-clearance-review.json",
+    "sha256": "53db43554b012bb7c8d44d8a3f1460567859e2eb47f30d2932e6f901aeff58d4",
+    "status": "needs_verification"
   }
 }

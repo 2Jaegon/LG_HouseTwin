@@ -1,0 +1,13 @@
+{
+  "source_url": "https://www.lge.co.kr/support/product-B103S14",
+  "retrieved": "2026-12-09",
+  "http_status": 200,
+  "source_response_sha256": "06ab56d21ab46c3da3c6f48fac3cb44243e425bdede671defcd18c57ec0c53ed",
+  "download_links": [
+    "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ",
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw"
+  ],
+  "exact_model": "B103S14",
+  "scope": "Exact model support link provenance only; no numeric rule extracted from page scripts."
+}

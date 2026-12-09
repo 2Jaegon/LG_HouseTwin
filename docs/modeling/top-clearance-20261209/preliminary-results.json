@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-09",
+  "found_models": 3,
+  "still_unknown": 7,
+  "models": [
+    {
+      "sku": "A202S.AKOR",
+      "top_mm": null,
+      "status": "needs_verification",
+      "reason": "No explicit numeric top heat clearance located in reviewed exact-support installation materials",
+      "source_file": null
+    },
+    {
+      "sku": "A202W.AKOR",
+      "top_mm": null,
+      "status": "needs_verification",
+      "reason": "No explicit numeric top heat clearance located in reviewed exact-support installation materials",
+      "source_file": null
+    },
+    {
+      "sku": "B053S14.AKOR",
+      "top_mm": 100,
+      "status": "official_recommendation_found_reviewing_scope",
+      "reason": "Exact support-linked general cooling troubleshooting explicitly names ceiling clearance",
+      "source_file": "docs/modeling/top-clearance-20261209/references/online-Uh1622XSqisK71yA5nyNA/ko-kr/topics/topic_25.html"
+    },
+    {
+      "sku": "B053W14.AKOR",
+      "top_mm": 100,
+      "status": "official_recommendation_found_reviewing_scope",
+      "reason": "Exact support-linked general cooling troubleshooting explicitly names ceiling clearance",
+      "source_file": "docs/modeling/top-clearance-20261209/references/online-Uh1622XSqisK71yA5nyNA/ko-kr/topics/topic_25.html"
+    },
+    {
+      "sku": "B103S14.AKOR",
+      "top_mm": 100,
+      "status": "official_recommendation_found_reviewing_scope",
+      "reason": "Exact support-linked general cooling troubleshooting explicitly names ceiling clearance",
+      "source_file": "docs/modeling/top-clearance-20261209/references/online-Uh1622XSqisK71yA5nyNA/ko-kr/topics/topic_25.html"
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "top_mm": null,
+      "status": "needs_verification",
+      "reason": "No explicit numeric top heat clearance located in reviewed exact-support installation materials",
+      "source_file": null
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "top_mm": null,
+      "status": "needs_verification",
+      "reason": "No explicit numeric top heat clearance located in reviewed exact-support installation materials",
+      "source_file": null
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "top_mm": null,
+      "status": "needs_verification",
+      "reason": "No explicit numeric top heat clearance located in reviewed exact-support installation materials",
+      "source_file": null
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "top_mm": null,
+      "status": "needs_verification",
+      "reason": "No explicit numeric top heat clearance located in reviewed exact-support installation materials",
+      "source_file": null
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "top_mm": null,
+      "status": "needs_verification",
+      "reason": "No explicit numeric top heat clearance located in reviewed exact-support installation materials",
+      "source_file": null
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "sku": "B053W14.AKOR",
+  "revision": "inspection-v1",
+  "date": "2026-12-02",
+  "latest_source_revision": "v3",
+  "interactive_asset": "web/B053W14-inspection.glb",
+  "final_files": [
+    {
+      "path": "source/v3/B053W14-v3.f3d",
+      "bytes": 1479137,
+      "sha256": "2a17130846e3a9b12b10556031903a1cc2a8d87502ab1ac0e1448946b57a5a64"
+    },
+    {
+      "path": "source/v3/B053W14-v3.step",
+      "bytes": 2509442,
+      "sha256": "ef34cc6cca084f118752542e12552a8e22acb2164a4801ea35d72c52ea64e128"
+    },
+    {
+      "path": "source/v3/B053W14-v3.blend",
+      "bytes": 4088584,
+      "sha256": "2684dfd0f28165666a2bf20ac021f735d78c3ee560c14e92a91f0a765b9957c4"
+    },
+    {
+      "path": "web/B053W14-inspection.glb",
+      "bytes": 5372396,
+      "sha256": "13bbde298a933e1adb87a479f0c1e210d6252763ecb72e69095ce93a22b32f97"
+    },
+    {
+      "path": "web/B053W14-closed.glb",
+      "bytes": 5370260,
+      "sha256": "61b4ba417e692f34a0e20f66d0809b8f9d92c2d8ec33a3149f05e0b7c1fa7b1e"
+    },
+    {
+      "path": "web/B053W14-open.glb",
+      "bytes": 5370316,
+      "sha256": "a0cd533a146c519621466ead9d40ba2105c8df284631ea53e1c15a92c389c957"
+    }
+  ],
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
+  "scores": {
+    "closed_score": 91.875,
+    "open_score": 90.0
+  },
+  "physical_accuracy_percent": null,
+  "installation_sweep": "needs_verification",
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/B053W14-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null,
+  "installation_layout": {
+    "revision": "site-assessment-20261204-v2",
+    "contract": {
+      "path": "metadata/installation-layout.json",
+      "sha256": "dbc3c58c2cde4cf6d6844375e7141505d83ea9ad6911bf8a037f398c3badd49c"
+    },
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "a3d92fdaa24fa3f838de24d2a14c38d7e68bc20a67c5de2a7a364510f2900e82"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
+    "normalized_type": "freestanding",
+    "default_profile": "manual_general",
+    "registry": "docs/modeling/installation-20261204/registry.json",
+    "viewer": "tools/modeling/installation/index.html?sku=B053W14.AKOR",
+    "engine": "tools/modeling/installation/layout-engine.mjs",
+    "rig_adapter": "tools/modeling/installation/rig-adapter.mjs",
+    "legacy_policy_scope": "Historical sweep/scene evidence only. Current rear clearance and automatic cabinet planning MUST use installation-layout.json; do not merge profiles.",
+    "qa": "qa/installation-layout.json",
+    "physical_installation": "needs_verification",
+    "ventilation_performance": "needs_verification",
+    "source_and_GLB_geometry_unchanged": true,
+    "production_deployed": false
+  },
+  "motion_safety": {
+    "path": "metadata/motion-safety.json",
+    "sha256": "00aa70127b523606031a73237a42a9a7773daaa2b81d2a9eea36103e274798e7",
+    "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
+    "source_scope": "software self-contact guard; not manufacturer full extraction limit",
+    "QA": "qa/motion-self-collision.json"
+  },
+  "motion_verification": {
+    "path": "metadata/motion-verification.json",
+    "sha256": "1522878d34aa7d2d847b47fdb3f639d64e35dd354572608d999a13e31e1d45b4",
+    "configured_full_extension": "not_applicable",
+    "physical_kinematics": "needs_verification",
+    "verification_complete": false
+  },
+  "clearance_coverage": {
+    "path": "metadata/clearance-coverage.json",
+    "sha256": "195025f2f2126331165bf1022b240d2cd1908afa3798dff18d1dcf254204efc7",
+    "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
+  }
+}

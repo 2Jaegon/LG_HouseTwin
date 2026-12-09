@@ -1,6 +1,6 @@
 {
   "schema": "housetwin.installation-layout/1",
-  "revision": "2026-12-04-v2",
+  "revision": "2026-12-09-top-clearance-supplement",
   "sku": "B053W14.AKOR",
   "model": "B053W14",
   "category": "refrigerators",
@@ -30,7 +30,7 @@
         "rear": 100.0,
         "left": 100.0,
         "right": 100.0,
-        "top": null
+        "top": 100
       },
       "evidence": {
         "rear": {
@@ -59,6 +59,19 @@
           "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
           "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
           "reviewed": "2026-12-04"
+        },
+        "top": {
+          "category": "official_exact_support_linked_manual_general_troubleshooting",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+          "support_url": "https://www.lge.co.kr/support/product-B053W14",
+          "file": "models/lg/refrigerators/B053W14.AKOR/references/manual/MZtKFUFDpyYUOg55iw.pdf",
+          "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+          "page": 17,
+          "render": "docs/modeling/top-clearance-20261209/references/pages/2c60096a62aa-p17.png",
+          "document": "MFL69140220 Rev.06_240623",
+          "locator": "고장 신고 전 확인하기 > 냉장 & 냉동 > 주위 공간",
+          "reviewed": "2026-12-09",
+          "scope": "Ceiling100mm recommendation for general cooling; not whole airflow or physical installation approval"
         }
       },
       "sources": [
@@ -70,6 +83,19 @@
           "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
           "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
           "reviewed": "2026-12-04"
+        },
+        {
+          "category": "official_exact_support_linked_manual_general_troubleshooting",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+          "support_url": "https://www.lge.co.kr/support/product-B053W14",
+          "file": "models/lg/refrigerators/B053W14.AKOR/references/manual/MZtKFUFDpyYUOg55iw.pdf",
+          "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+          "page": 17,
+          "render": "docs/modeling/top-clearance-20261209/references/pages/2c60096a62aa-p17.png",
+          "document": "MFL69140220 Rev.06_240623",
+          "locator": "고장 신고 전 확인하기 > 냉장 & 냉동 > 주위 공간",
+          "reviewed": "2026-12-09",
+          "scope": "Ceiling100mm recommendation for general cooling; not whole airflow or physical installation approval"
         }
       ],
       "official_opening_whd_mm": [
@@ -82,6 +108,10 @@
         {
           "id": "manual_cabinet_application",
           "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        },
+        {
+          "id": "top_general_cooling_recommendation",
+          "label": "상단100mm는 정확 모델 설명서의 일반 냉각 문제 해결 권고값 · 전체 환기/현장 설치 승인은 별도"
         }
       ],
       "unknown": [

@@ -1,0 +1,1124 @@
+{
+  "date": "2026-12-09",
+  "base_commit": "ab433bf5948deb1cee34f741ea0f2235d4d959ac",
+  "models": [
+    {
+      "sku": "A202S.AKOR",
+      "model_path": "models/lg/refrigerators/A202S.AKOR",
+      "contract": "models/lg/refrigerators/A202S.AKOR/metadata/installation-layout.json",
+      "profiles": [
+        {
+          "id": "manual_general",
+          "label": "정확 모델 설명서 · 일반 배치",
+          "context": "manual_general_standalone_conditions",
+          "evidence_status": "official_document_reviewed",
+          "clearances_mm": {
+            "rear": 100.0,
+            "left": 100.0,
+            "right": 100.0,
+            "top": null
+          },
+          "evidence": {
+            "rear": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+              "file": "models/lg/refrigerators/A202S.AKOR/references/manual/A202S-20230912.pdf",
+              "page": 15,
+              "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/7ef57bafa0cd-p15.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "left": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+              "file": "models/lg/refrigerators/A202S.AKOR/references/manual/A202S-20230912.pdf",
+              "page": 15,
+              "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/7ef57bafa0cd-p15.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "right": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+              "file": "models/lg/refrigerators/A202S.AKOR/references/manual/A202S-20230912.pdf",
+              "page": 15,
+              "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/7ef57bafa0cd-p15.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          },
+          "sources": [
+            {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+              "file": "models/lg/refrigerators/A202S.AKOR/references/manual/A202S-20230912.pdf",
+              "page": 15,
+              "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/7ef57bafa0cd-p15.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          ],
+          "official_opening_whd_mm": [
+            null,
+            null,
+            null
+          ],
+          "recommended_depth_mm": null,
+          "conditions": [
+            {
+              "id": "manual_cabinet_application",
+              "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+            }
+          ],
+          "unknown": [
+            "top gap unless ceiling explicitly stated",
+            "vent inlet/outlet area and flow",
+            "model-specific physical door/lid sweep"
+          ]
+        }
+      ],
+      "default_profile": "manual_general",
+      "support": "https://www.lge.co.kr/support/product-A202S",
+      "reference_files": [
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\baseline-metadata.json",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\intake-reference-index.json",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\sources.json",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\inspection-v1\\official-product.json",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\installation-20261204\\product.json",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\installation-20261204\\site-product.json",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\installation-20261204\\type-review.json",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\manual\\A202S-20230912.pdf",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\manual\\online\\topics\\topic_10.html",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\manual\\online\\topics\\topic_13.html",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\manual\\online\\topics\\topic_14.html",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\manual\\online\\topics\\topic_15.html",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\manual\\online\\topics\\topic_2.html",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\manual\\online\\topics\\topic_21.html",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\manual\\online\\topics\\topic_22.html",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\manual\\online\\topics\\topic_25.html",
+        "models\\lg\\refrigerators\\A202S.AKOR\\references\\manual\\online\\topics\\topic_8.html"
+      ]
+    },
+    {
+      "sku": "A202W.AKOR",
+      "model_path": "models/lg/refrigerators/A202W.AKOR",
+      "contract": "models/lg/refrigerators/A202W.AKOR/metadata/installation-layout.json",
+      "profiles": [
+        {
+          "id": "manual_general",
+          "label": "정확 모델 설명서 · 일반 배치",
+          "context": "manual_general_standalone_conditions",
+          "evidence_status": "official_document_reviewed",
+          "clearances_mm": {
+            "rear": 100.0,
+            "left": 100.0,
+            "right": 100.0,
+            "top": null
+          },
+          "evidence": {
+            "rear": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+              "file": "models/lg/refrigerators/A202W.AKOR/references/manual/A202W-20230912.pdf",
+              "page": 15,
+              "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/7ef57bafa0cd-p15.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "left": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+              "file": "models/lg/refrigerators/A202W.AKOR/references/manual/A202W-20230912.pdf",
+              "page": 15,
+              "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/7ef57bafa0cd-p15.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "right": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+              "file": "models/lg/refrigerators/A202W.AKOR/references/manual/A202W-20230912.pdf",
+              "page": 15,
+              "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/7ef57bafa0cd-p15.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          },
+          "sources": [
+            {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+              "file": "models/lg/refrigerators/A202W.AKOR/references/manual/A202W-20230912.pdf",
+              "page": 15,
+              "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/7ef57bafa0cd-p15.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          ],
+          "official_opening_whd_mm": [
+            null,
+            null,
+            null
+          ],
+          "recommended_depth_mm": null,
+          "conditions": [
+            {
+              "id": "manual_cabinet_application",
+              "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+            }
+          ],
+          "unknown": [
+            "top gap unless ceiling explicitly stated",
+            "vent inlet/outlet area and flow",
+            "model-specific physical door/lid sweep"
+          ]
+        }
+      ],
+      "default_profile": "manual_general",
+      "support": "https://www.lge.co.kr/support/product-A202W",
+      "reference_files": [
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\baseline-metadata.json",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\intake-reference-index.json",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\sources.json",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\inspection-v1\\official-product.json",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\installation-20261204\\product.json",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\installation-20261204\\site-product.json",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\installation-20261204\\type-review.json",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\manual\\A202W-20230912.pdf",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\manual\\online\\topics\\topic_10.html",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\manual\\online\\topics\\topic_13.html",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\manual\\online\\topics\\topic_14.html",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\manual\\online\\topics\\topic_15.html",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\manual\\online\\topics\\topic_2.html",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\manual\\online\\topics\\topic_21.html",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\manual\\online\\topics\\topic_22.html",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\manual\\online\\topics\\topic_25.html",
+        "models\\lg\\refrigerators\\A202W.AKOR\\references\\manual\\online\\topics\\topic_8.html"
+      ]
+    },
+    {
+      "sku": "B053S14.AKOR",
+      "model_path": "models/lg/refrigerators/B053S14.AKOR",
+      "contract": "models/lg/refrigerators/B053S14.AKOR/metadata/installation-layout.json",
+      "profiles": [
+        {
+          "id": "manual_general",
+          "label": "정확 모델 설명서 · 일반 배치",
+          "context": "manual_general_standalone_conditions",
+          "evidence_status": "official_document_reviewed",
+          "clearances_mm": {
+            "rear": 100.0,
+            "left": 100.0,
+            "right": 100.0,
+            "top": null
+          },
+          "evidence": {
+            "rear": {
+              "category": "official_exact_support_linked_online_manual",
+              "url": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+              "support_url": "https://www.lge.co.kr/support/product-B053S14",
+              "file": "models/lg/refrigerators/B053S14.AKOR/references/manual/online/topics/topic_22.html",
+              "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+              "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+              "reviewed": "2026-12-04"
+            },
+            "left": {
+              "category": "official_exact_support_linked_online_manual",
+              "url": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+              "support_url": "https://www.lge.co.kr/support/product-B053S14",
+              "file": "models/lg/refrigerators/B053S14.AKOR/references/manual/online/topics/topic_22.html",
+              "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+              "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+              "reviewed": "2026-12-04"
+            },
+            "right": {
+              "category": "official_exact_support_linked_online_manual",
+              "url": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+              "support_url": "https://www.lge.co.kr/support/product-B053S14",
+              "file": "models/lg/refrigerators/B053S14.AKOR/references/manual/online/topics/topic_22.html",
+              "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+              "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+              "reviewed": "2026-12-04"
+            }
+          },
+          "sources": [
+            {
+              "category": "official_exact_support_linked_online_manual",
+              "url": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+              "support_url": "https://www.lge.co.kr/support/product-B053S14",
+              "file": "models/lg/refrigerators/B053S14.AKOR/references/manual/online/topics/topic_22.html",
+              "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+              "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+              "reviewed": "2026-12-04"
+            }
+          ],
+          "official_opening_whd_mm": [
+            null,
+            null,
+            null
+          ],
+          "recommended_depth_mm": null,
+          "conditions": [
+            {
+              "id": "manual_cabinet_application",
+              "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+            }
+          ],
+          "unknown": [
+            "top gap unless ceiling explicitly stated",
+            "vent inlet/outlet area and flow",
+            "model-specific physical door/lid sweep"
+          ]
+        }
+      ],
+      "default_profile": "manual_general",
+      "support": "https://www.lge.co.kr/support/product-B053S14",
+      "reference_files": [
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\baseline-metadata.json",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\intake-reference-index.json",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\sources.json",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\inspection-v1\\official-product.json",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\installation-20261204\\product.json",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\installation-20261204\\site-product.json",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\installation-20261204\\type-review.json",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\manual\\3Ppb5rFuU8tyT5Cj1nLdoQ.pdf",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\manual\\MZtKFUFDpyYUOg55iw.pdf",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\manual\\online\\topics\\topic_10.html",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\manual\\online\\topics\\topic_11.html",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\manual\\online\\topics\\topic_14.html",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\manual\\online\\topics\\topic_15.html",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\manual\\online\\topics\\topic_16.html",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\manual\\online\\topics\\topic_21.html",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\manual\\online\\topics\\topic_22.html",
+        "models\\lg\\refrigerators\\B053S14.AKOR\\references\\manual\\online\\topics\\topic_24.html"
+      ]
+    },
+    {
+      "sku": "B053W14.AKOR",
+      "model_path": "models/lg/refrigerators/B053W14.AKOR",
+      "contract": "models/lg/refrigerators/B053W14.AKOR/metadata/installation-layout.json",
+      "profiles": [
+        {
+          "id": "manual_general",
+          "label": "정확 모델 설명서 · 일반 배치",
+          "context": "manual_general_standalone_conditions",
+          "evidence_status": "official_document_reviewed",
+          "clearances_mm": {
+            "rear": 100.0,
+            "left": 100.0,
+            "right": 100.0,
+            "top": null
+          },
+          "evidence": {
+            "rear": {
+              "category": "official_exact_support_linked_online_manual",
+              "url": "https://www.lge.co.kr/support/product-B053W14",
+              "support_url": "https://www.lge.co.kr/support/product-B053W14",
+              "file": "models/lg/refrigerators/B053W14.AKOR/references/manual/online/topics/topic_22.html",
+              "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+              "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+              "reviewed": "2026-12-04"
+            },
+            "left": {
+              "category": "official_exact_support_linked_online_manual",
+              "url": "https://www.lge.co.kr/support/product-B053W14",
+              "support_url": "https://www.lge.co.kr/support/product-B053W14",
+              "file": "models/lg/refrigerators/B053W14.AKOR/references/manual/online/topics/topic_22.html",
+              "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+              "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+              "reviewed": "2026-12-04"
+            },
+            "right": {
+              "category": "official_exact_support_linked_online_manual",
+              "url": "https://www.lge.co.kr/support/product-B053W14",
+              "support_url": "https://www.lge.co.kr/support/product-B053W14",
+              "file": "models/lg/refrigerators/B053W14.AKOR/references/manual/online/topics/topic_22.html",
+              "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+              "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+              "reviewed": "2026-12-04"
+            }
+          },
+          "sources": [
+            {
+              "category": "official_exact_support_linked_online_manual",
+              "url": "https://www.lge.co.kr/support/product-B053W14",
+              "support_url": "https://www.lge.co.kr/support/product-B053W14",
+              "file": "models/lg/refrigerators/B053W14.AKOR/references/manual/online/topics/topic_22.html",
+              "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+              "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+              "reviewed": "2026-12-04"
+            }
+          ],
+          "official_opening_whd_mm": [
+            null,
+            null,
+            null
+          ],
+          "recommended_depth_mm": null,
+          "conditions": [
+            {
+              "id": "manual_cabinet_application",
+              "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+            }
+          ],
+          "unknown": [
+            "top gap unless ceiling explicitly stated",
+            "vent inlet/outlet area and flow",
+            "model-specific physical door/lid sweep"
+          ]
+        }
+      ],
+      "default_profile": "manual_general",
+      "support": "https://www.lge.co.kr/support/product-B053W14",
+      "reference_files": [
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\baseline-metadata.json",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\intake-reference-index.json",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\sources.json",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\inspection-v1\\official-product.json",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\installation-20261204\\product.json",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\installation-20261204\\site-product.json",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\installation-20261204\\type-review.json",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\manual\\3Ppb5rFuU8tyT5Cj1nLdoQ.pdf",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\manual\\MZtKFUFDpyYUOg55iw.pdf",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\manual\\online\\topics\\topic_10.html",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\manual\\online\\topics\\topic_11.html",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\manual\\online\\topics\\topic_14.html",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\manual\\online\\topics\\topic_15.html",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\manual\\online\\topics\\topic_16.html",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\manual\\online\\topics\\topic_21.html",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\manual\\online\\topics\\topic_22.html",
+        "models\\lg\\refrigerators\\B053W14.AKOR\\references\\manual\\online\\topics\\topic_24.html"
+      ]
+    },
+    {
+      "sku": "B103S14.AKOR",
+      "model_path": "models/lg/refrigerators/B103S14.AKOR",
+      "contract": "models/lg/refrigerators/B103S14.AKOR/metadata/installation-layout.json",
+      "profiles": [
+        {
+          "id": "manual_general",
+          "label": "정확 모델 설명서 · 일반 배치",
+          "context": "manual_general_standalone_conditions",
+          "evidence_status": "official_document_reviewed",
+          "clearances_mm": {
+            "rear": 100.0,
+            "left": 100.0,
+            "right": 100.0,
+            "top": null
+          },
+          "evidence": {
+            "rear": {
+              "category": "official_exact_support_linked_online_manual",
+              "url": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+              "support_url": "https://www.lge.co.kr/support/product-B103S14",
+              "file": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/topics/topic_22.html",
+              "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+              "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+              "reviewed": "2026-12-04"
+            },
+            "left": {
+              "category": "official_exact_support_linked_online_manual",
+              "url": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+              "support_url": "https://www.lge.co.kr/support/product-B103S14",
+              "file": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/topics/topic_22.html",
+              "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+              "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+              "reviewed": "2026-12-04"
+            },
+            "right": {
+              "category": "official_exact_support_linked_online_manual",
+              "url": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+              "support_url": "https://www.lge.co.kr/support/product-B103S14",
+              "file": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/topics/topic_22.html",
+              "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+              "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+              "reviewed": "2026-12-04"
+            }
+          },
+          "sources": [
+            {
+              "category": "official_exact_support_linked_online_manual",
+              "url": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+              "support_url": "https://www.lge.co.kr/support/product-B103S14",
+              "file": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/topics/topic_22.html",
+              "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+              "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+              "reviewed": "2026-12-04"
+            }
+          ],
+          "official_opening_whd_mm": [
+            null,
+            null,
+            null
+          ],
+          "recommended_depth_mm": null,
+          "conditions": [
+            {
+              "id": "manual_cabinet_application",
+              "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+            }
+          ],
+          "unknown": [
+            "top gap unless ceiling explicitly stated",
+            "vent inlet/outlet area and flow",
+            "model-specific physical door/lid sweep"
+          ]
+        }
+      ],
+      "default_profile": "manual_general",
+      "support": "https://www.lge.co.kr/support/product-B103S14",
+      "reference_files": [
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\baseline-metadata.json",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\intake-reference-index.json",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\sources.json",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\inspection-v1\\official-product.json",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\installation-20261204\\product.json",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\installation-20261204\\site-product.json",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\installation-20261204\\type-review.json",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\manual\\3Ppb5rFuU8tyT5Cj1nLdoQ.pdf",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\manual\\MZtKFUFDpyYUOg55iw.pdf",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\manual\\online\\topics\\topic_10.html",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\manual\\online\\topics\\topic_11.html",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\manual\\online\\topics\\topic_14.html",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\manual\\online\\topics\\topic_15.html",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\manual\\online\\topics\\topic_16.html",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\manual\\online\\topics\\topic_21.html",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\manual\\online\\topics\\topic_22.html",
+        "models\\lg\\refrigerators\\B103S14.AKOR\\references\\manual\\online\\topics\\topic_24.html"
+      ]
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "model_path": "models/lg/kimchi-refrigerators/K135LW123.AKOR",
+      "contract": "models/lg/kimchi-refrigerators/K135LW123.AKOR/metadata/installation-layout.json",
+      "profiles": [
+        {
+          "id": "manual_general",
+          "label": "정확 모델 설명서 · 일반 배치",
+          "context": "manual_general_standalone_conditions",
+          "evidence_status": "official_document_reviewed",
+          "clearances_mm": {
+            "rear": 100.0,
+            "left": 100.0,
+            "right": 100.0,
+            "top": null
+          },
+          "evidence": {
+            "rear": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+              "file": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/manual/manual-1.pdf",
+              "page": 17,
+              "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "left": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+              "file": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/manual/manual-1.pdf",
+              "page": 17,
+              "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "right": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+              "file": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/manual/manual-1.pdf",
+              "page": 17,
+              "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          },
+          "sources": [
+            {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+              "file": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/manual/manual-1.pdf",
+              "page": 17,
+              "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          ],
+          "official_opening_whd_mm": [
+            null,
+            null,
+            null
+          ],
+          "recommended_depth_mm": null,
+          "conditions": [
+            {
+              "id": "manual_cabinet_application",
+              "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+            }
+          ],
+          "unknown": [
+            "top gap unless ceiling explicitly stated",
+            "vent inlet/outlet area and flow",
+            "model-specific physical door/lid sweep"
+          ]
+        }
+      ],
+      "default_profile": "manual_general",
+      "support": "https://www.lge.co.kr/support/product-K135LW123",
+      "reference_files": [
+        "models\\lg\\kimchi-refrigerators\\K135LW123.AKOR\\references\\official-product.json",
+        "models\\lg\\kimchi-refrigerators\\K135LW123.AKOR\\references\\prior-metadata.json",
+        "models\\lg\\kimchi-refrigerators\\K135LW123.AKOR\\references\\sources.json",
+        "models\\lg\\kimchi-refrigerators\\K135LW123.AKOR\\references\\details-v2\\evidence.json",
+        "models\\lg\\kimchi-refrigerators\\K135LW123.AKOR\\references\\installation-20261204\\product.json",
+        "models\\lg\\kimchi-refrigerators\\K135LW123.AKOR\\references\\installation-20261204\\site-product.json",
+        "models\\lg\\kimchi-refrigerators\\K135LW123.AKOR\\references\\manual\\manual-1.pdf"
+      ]
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "model_path": "models/lg/kimchi-refrigerators/K220S111.AKOR",
+      "contract": "models/lg/kimchi-refrigerators/K220S111.AKOR/metadata/installation-layout.json",
+      "profiles": [
+        {
+          "id": "manual_general",
+          "label": "정확 모델 설명서 · 일반 배치",
+          "context": "manual_general_standalone_conditions",
+          "evidence_status": "official_document_reviewed",
+          "clearances_mm": {
+            "rear": 100.0,
+            "left": 100.0,
+            "right": 100.0,
+            "top": null
+          },
+          "evidence": {
+            "rear": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+              "file": "models/lg/kimchi-refrigerators/K220S111.AKOR/references/manual/manual-1.pdf",
+              "page": 19,
+              "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "left": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+              "file": "models/lg/kimchi-refrigerators/K220S111.AKOR/references/manual/manual-1.pdf",
+              "page": 19,
+              "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "right": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+              "file": "models/lg/kimchi-refrigerators/K220S111.AKOR/references/manual/manual-1.pdf",
+              "page": 19,
+              "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          },
+          "sources": [
+            {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+              "file": "models/lg/kimchi-refrigerators/K220S111.AKOR/references/manual/manual-1.pdf",
+              "page": 19,
+              "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          ],
+          "official_opening_whd_mm": [
+            null,
+            null,
+            null
+          ],
+          "recommended_depth_mm": null,
+          "conditions": [
+            {
+              "id": "manual_cabinet_application",
+              "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+            }
+          ],
+          "unknown": [
+            "top gap unless ceiling explicitly stated",
+            "vent inlet/outlet area and flow",
+            "model-specific physical door/lid sweep"
+          ]
+        }
+      ],
+      "default_profile": "manual_general",
+      "support": "https://www.lge.co.kr/support/product-K220S111",
+      "reference_files": [
+        "models\\lg\\kimchi-refrigerators\\K220S111.AKOR\\references\\official-product.json",
+        "models\\lg\\kimchi-refrigerators\\K220S111.AKOR\\references\\prior-metadata.json",
+        "models\\lg\\kimchi-refrigerators\\K220S111.AKOR\\references\\sources.json",
+        "models\\lg\\kimchi-refrigerators\\K220S111.AKOR\\references\\details-v2\\evidence.json",
+        "models\\lg\\kimchi-refrigerators\\K220S111.AKOR\\references\\installation-20261204\\product.json",
+        "models\\lg\\kimchi-refrigerators\\K220S111.AKOR\\references\\installation-20261204\\site-product.json",
+        "models\\lg\\kimchi-refrigerators\\K220S111.AKOR\\references\\manual\\manual-1.pdf"
+      ]
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "model_path": "models/lg/kimchi-refrigerators/K225MB131.AKOR",
+      "contract": "models/lg/kimchi-refrigerators/K225MB131.AKOR/metadata/installation-layout.json",
+      "profiles": [
+        {
+          "id": "manual_general",
+          "label": "정확 모델 설명서 · 일반 배치",
+          "context": "manual_general_standalone_conditions",
+          "evidence_status": "official_document_reviewed",
+          "clearances_mm": {
+            "rear": 100.0,
+            "left": 100.0,
+            "right": 100.0,
+            "top": null
+          },
+          "evidence": {
+            "rear": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+              "file": "models/lg/kimchi-refrigerators/K225MB131.AKOR/references/manual/manual-1.pdf",
+              "page": 19,
+              "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "left": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+              "file": "models/lg/kimchi-refrigerators/K225MB131.AKOR/references/manual/manual-1.pdf",
+              "page": 19,
+              "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "right": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+              "file": "models/lg/kimchi-refrigerators/K225MB131.AKOR/references/manual/manual-1.pdf",
+              "page": 19,
+              "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          },
+          "sources": [
+            {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+              "file": "models/lg/kimchi-refrigerators/K225MB131.AKOR/references/manual/manual-1.pdf",
+              "page": 19,
+              "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          ],
+          "official_opening_whd_mm": [
+            null,
+            null,
+            null
+          ],
+          "recommended_depth_mm": null,
+          "conditions": [
+            {
+              "id": "manual_cabinet_application",
+              "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+            }
+          ],
+          "unknown": [
+            "top gap unless ceiling explicitly stated",
+            "vent inlet/outlet area and flow",
+            "model-specific physical door/lid sweep"
+          ]
+        }
+      ],
+      "default_profile": "manual_general",
+      "support": "https://www.lge.co.kr/support/product-K225MB131",
+      "reference_files": [
+        "models\\lg\\kimchi-refrigerators\\K225MB131.AKOR\\references\\official-product.json",
+        "models\\lg\\kimchi-refrigerators\\K225MB131.AKOR\\references\\prior-metadata.json",
+        "models\\lg\\kimchi-refrigerators\\K225MB131.AKOR\\references\\sources.json",
+        "models\\lg\\kimchi-refrigerators\\K225MB131.AKOR\\references\\details-v2\\evidence.json",
+        "models\\lg\\kimchi-refrigerators\\K225MB131.AKOR\\references\\installation-20261204\\product.json",
+        "models\\lg\\kimchi-refrigerators\\K225MB131.AKOR\\references\\installation-20261204\\site-product.json",
+        "models\\lg\\kimchi-refrigerators\\K225MB131.AKOR\\references\\manual\\manual-1.pdf"
+      ]
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "model_path": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR",
+      "contract": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/metadata/installation-layout.json",
+      "profiles": [
+        {
+          "id": "manual_general",
+          "label": "정확 모델 설명서 · 일반 배치",
+          "context": "manual_general_standalone_conditions",
+          "evidence_status": "official_document_reviewed",
+          "clearances_mm": {
+            "rear": 100.0,
+            "left": 100.0,
+            "right": 100.0,
+            "top": null
+          },
+          "evidence": {
+            "rear": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+              "file": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/references/manual/manual-1.pdf",
+              "page": 17,
+              "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "left": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+              "file": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/references/manual/manual-1.pdf",
+              "page": 17,
+              "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "right": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+              "file": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/references/manual/manual-1.pdf",
+              "page": 17,
+              "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          },
+          "sources": [
+            {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+              "file": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/references/manual/manual-1.pdf",
+              "page": 17,
+              "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          ],
+          "official_opening_whd_mm": [
+            null,
+            null,
+            null
+          ],
+          "recommended_depth_mm": null,
+          "conditions": [
+            {
+              "id": "manual_cabinet_application",
+              "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+            }
+          ],
+          "unknown": [
+            "top gap unless ceiling explicitly stated",
+            "vent inlet/outlet area and flow",
+            "model-specific physical door/lid sweep"
+          ]
+        },
+        {
+          "id": "guide_single",
+          "label": "LG 설치가이드 · Z135 단독 배치",
+          "context": "official_family_single_installation",
+          "evidence_status": "official_document_reviewed",
+          "clearances_mm": {
+            "rear": 50,
+            "left": null,
+            "right": null,
+            "top": null
+          },
+          "evidence": {
+            "rear": {
+              "category": "official_family_installation_guide",
+              "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+              "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+              "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+              "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+              "drawings": [
+                {
+                  "family": "Z135",
+                  "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+                  "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z135_01.png",
+                  "path": "docs/modeling/installation-20261204/references/drawings/Z135_01.png",
+                  "sha256": "9b8c54aff5db676ebb1c43035c9d8a02f0ef79be879e19cd8e3629522d10e962",
+                  "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z135) / 제품 수치 정보가 표시된 전면 도면 이미지. 제품 가로 666mm, 전체 높이 900mm임을 나타냄."
+                },
+                {
+                  "family": "Z135",
+                  "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+                  "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z135_02.png",
+                  "path": "docs/modeling/installation-20261204/references/drawings/Z135_02.png",
+                  "sha256": "ed15758afcef2d24fab198ec1158300a21ae19d8e5f7d15cd99a47c1f7268ba2",
+                  "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z135) / 제품 수치 및 설치 필요 공간이 표시된 평면 도면 이미지. 제품 뒷면과 벽면 사이에 50mm의 최소 이격 거리 확보 필요."
+                }
+              ],
+              "reviewed": "2026-12-04",
+              "same_application_alias": null
+            }
+          },
+          "sources": [
+            {
+              "category": "official_family_installation_guide",
+              "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+              "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+              "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+              "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+              "drawings": [
+                {
+                  "family": "Z135",
+                  "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+                  "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z135_01.png",
+                  "path": "docs/modeling/installation-20261204/references/drawings/Z135_01.png",
+                  "sha256": "9b8c54aff5db676ebb1c43035c9d8a02f0ef79be879e19cd8e3629522d10e962",
+                  "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z135) / 제품 수치 정보가 표시된 전면 도면 이미지. 제품 가로 666mm, 전체 높이 900mm임을 나타냄."
+                },
+                {
+                  "family": "Z135",
+                  "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+                  "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z135_02.png",
+                  "path": "docs/modeling/installation-20261204/references/drawings/Z135_02.png",
+                  "sha256": "ed15758afcef2d24fab198ec1158300a21ae19d8e5f7d15cd99a47c1f7268ba2",
+                  "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z135) / 제품 수치 및 설치 필요 공간이 표시된 평면 도면 이미지. 제품 뒷면과 벽면 사이에 50mm의 최소 이격 거리 확보 필요."
+                }
+              ],
+              "reviewed": "2026-12-04",
+              "same_application_alias": null
+            }
+          ],
+          "official_opening_whd_mm": [
+            null,
+            null,
+            null
+          ],
+          "recommended_depth_mm": null,
+          "guide_product_whd_mm": [
+            666,
+            900,
+            612
+          ],
+          "nominal_datum_differs": false,
+          "opening_includes_clearances": true,
+          "conditions": [
+            {
+              "id": "exact_guide_application",
+              "label": "제품 연식·정확 모델과 선택한 설치 도면의 적용 조건 확인"
+            },
+            {
+              "id": "source_to_mesh_datum",
+              "label": "공식 도면의 본체 기준과 보존된 전체 외형의 기준면 확인"
+            }
+          ],
+          "kit": null,
+          "unknown": [
+            "source-to-mesh datum requires confirmation",
+            "physical full door/lid path",
+            "actual site airflow and obstacles"
+          ]
+        }
+      ],
+      "default_profile": "manual_general",
+      "support": "https://www.lge.co.kr/support/product-Z135MEE123",
+      "reference_files": [
+        "models\\lg\\kimchi-refrigerators\\Z135MEE123.AKOR\\references\\official-product.json",
+        "models\\lg\\kimchi-refrigerators\\Z135MEE123.AKOR\\references\\prior-metadata.json",
+        "models\\lg\\kimchi-refrigerators\\Z135MEE123.AKOR\\references\\sources.json",
+        "models\\lg\\kimchi-refrigerators\\Z135MEE123.AKOR\\references\\details-v2\\evidence.json",
+        "models\\lg\\kimchi-refrigerators\\Z135MEE123.AKOR\\references\\installation-20261204\\product.json",
+        "models\\lg\\kimchi-refrigerators\\Z135MEE123.AKOR\\references\\installation-20261204\\site-product.json",
+        "models\\lg\\kimchi-refrigerators\\Z135MEE123.AKOR\\references\\manual\\manual-1.pdf"
+      ]
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "model_path": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR",
+      "contract": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/metadata/installation-layout.json",
+      "profiles": [
+        {
+          "id": "manual_general",
+          "label": "정확 모델 설명서 · 일반 배치",
+          "context": "manual_general_standalone_conditions",
+          "evidence_status": "official_document_reviewed",
+          "clearances_mm": {
+            "rear": 100.0,
+            "left": 100.0,
+            "right": 100.0,
+            "top": null
+          },
+          "evidence": {
+            "rear": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+              "file": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/references/manual/manual-1.pdf",
+              "page": 19,
+              "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "left": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+              "file": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/references/manual/manual-1.pdf",
+              "page": 19,
+              "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            },
+            "right": {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+              "file": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/references/manual/manual-1.pdf",
+              "page": 19,
+              "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          },
+          "sources": [
+            {
+              "category": "official_exact_support_linked_manual",
+              "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+              "file": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/references/manual/manual-1.pdf",
+              "page": 19,
+              "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+              "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+              "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+            }
+          ],
+          "official_opening_whd_mm": [
+            null,
+            null,
+            null
+          ],
+          "recommended_depth_mm": null,
+          "conditions": [
+            {
+              "id": "manual_cabinet_application",
+              "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+            }
+          ],
+          "unknown": [
+            "top gap unless ceiling explicitly stated",
+            "vent inlet/outlet area and flow",
+            "model-specific physical door/lid sweep"
+          ]
+        },
+        {
+          "id": "guide_single",
+          "label": "LG 설치가이드 · Z225 단독 배치",
+          "context": "official_family_single_installation",
+          "evidence_status": "official_document_reviewed",
+          "clearances_mm": {
+            "rear": 50,
+            "left": null,
+            "right": null,
+            "top": null
+          },
+          "evidence": {
+            "rear": {
+              "category": "official_family_installation_guide",
+              "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+              "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+              "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+              "section": "김치냉장고 (뚜껑형)200L (25년형・Z225)",
+              "drawings": [
+                {
+                  "family": "Z225",
+                  "section": "김치냉장고 (뚜껑형)200L (25년형・Z225)",
+                  "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z225_01.png",
+                  "path": "docs/modeling/installation-20261204/references/drawings/Z225_01.png",
+                  "sha256": "a5bd93210f6c43f03d60f8dee3031aac05b04ffba2379bdcfbc2b3672c34443f",
+                  "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z225) / 제품 수치 정보가 표시된 전면 도면 이미지. 제품 가로 920mm, 전체 높이 949mm임을 나타냄."
+                },
+                {
+                  "family": "Z225",
+                  "section": "김치냉장고 (뚜껑형)200L (25년형・Z225)",
+                  "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z225_02.png",
+                  "path": "docs/modeling/installation-20261204/references/drawings/Z225_02.png",
+                  "sha256": "e632e8644fae58902c0087868b798495d1f9147007fda2a2bde2d5f140e0e711",
+                  "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z225) / 제품 수치 및 설치 필요 공간이 표시된 평면 도면 이미지. 제품 뒷면과 벽면 사이에 50mm의 최소 이격 거리 확보 필요."
+                }
+              ],
+              "reviewed": "2026-12-04",
+              "same_application_alias": null
+            }
+          },
+          "sources": [
+            {
+              "category": "official_family_installation_guide",
+              "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+              "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+              "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+              "section": "김치냉장고 (뚜껑형)200L (25년형・Z225)",
+              "drawings": [
+                {
+                  "family": "Z225",
+                  "section": "김치냉장고 (뚜껑형)200L (25년형・Z225)",
+                  "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z225_01.png",
+                  "path": "docs/modeling/installation-20261204/references/drawings/Z225_01.png",
+                  "sha256": "a5bd93210f6c43f03d60f8dee3031aac05b04ffba2379bdcfbc2b3672c34443f",
+                  "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z225) / 제품 수치 정보가 표시된 전면 도면 이미지. 제품 가로 920mm, 전체 높이 949mm임을 나타냄."
+                },
+                {
+                  "family": "Z225",
+                  "section": "김치냉장고 (뚜껑형)200L (25년형・Z225)",
+                  "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z225_02.png",
+                  "path": "docs/modeling/installation-20261204/references/drawings/Z225_02.png",
+                  "sha256": "e632e8644fae58902c0087868b798495d1f9147007fda2a2bde2d5f140e0e711",
+                  "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z225) / 제품 수치 및 설치 필요 공간이 표시된 평면 도면 이미지. 제품 뒷면과 벽면 사이에 50mm의 최소 이격 거리 확보 필요."
+                }
+              ],
+              "reviewed": "2026-12-04",
+              "same_application_alias": null
+            }
+          ],
+          "official_opening_whd_mm": [
+            null,
+            null,
+            null
+          ],
+          "recommended_depth_mm": null,
+          "guide_product_whd_mm": [
+            920,
+            949,
+            691
+          ],
+          "nominal_datum_differs": false,
+          "opening_includes_clearances": true,
+          "conditions": [
+            {
+              "id": "exact_guide_application",
+              "label": "제품 연식·정확 모델과 선택한 설치 도면의 적용 조건 확인"
+            },
+            {
+              "id": "source_to_mesh_datum",
+              "label": "공식 도면의 본체 기준과 보존된 전체 외형의 기준면 확인"
+            }
+          ],
+          "kit": null,
+          "unknown": [
+            "source-to-mesh datum requires confirmation",
+            "physical full door/lid path",
+            "actual site airflow and obstacles"
+          ]
+        }
+      ],
+      "default_profile": "manual_general",
+      "support": "https://www.lge.co.kr/support/product-Z225MEE151",
+      "reference_files": [
+        "models\\lg\\kimchi-refrigerators\\Z225MEE151.AKOR\\references\\official-product.json",
+        "models\\lg\\kimchi-refrigerators\\Z225MEE151.AKOR\\references\\prior-metadata.json",
+        "models\\lg\\kimchi-refrigerators\\Z225MEE151.AKOR\\references\\sources.json",
+        "models\\lg\\kimchi-refrigerators\\Z225MEE151.AKOR\\references\\details-v2\\evidence.json",
+        "models\\lg\\kimchi-refrigerators\\Z225MEE151.AKOR\\references\\installation-20261204\\product.json",
+        "models\\lg\\kimchi-refrigerators\\Z225MEE151.AKOR\\references\\installation-20261204\\site-product.json",
+        "models\\lg\\kimchi-refrigerators\\Z225MEE151.AKOR\\references\\manual\\manual-1.pdf"
+      ]
+    }
+  ]
+}

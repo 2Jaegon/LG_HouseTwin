@@ -1,0 +1,118 @@
+{
+  "sku": "K220S111.AKOR",
+  "revision": "kimchi-v2-details-20261203",
+  "delivery_status": "local_visualization_handoff_reviewed",
+  "physical_installation": "needs_verification",
+  "physical_accuracy_percent": null,
+  "official_product": "https://www.lge.co.kr/product/kimchi-refrigerators/k220s111",
+  "nominal_whd_mm": [
+    920,
+    949,
+    691
+  ],
+  "installation_type": "freestanding",
+  "integrated_furniture_panel_builtin": false,
+  "assets": {
+    "f3d": {
+      "path": "source/v1/K220S111-v1.f3d",
+      "bytes": 1126551,
+      "sha256": "2ccd18aa08bdff839c145874023f6ace845d84bffd9deef0c11a7edc0d7a8ec3"
+    },
+    "step": {
+      "path": "source/v1/K220S111-v1.step",
+      "bytes": 1509916,
+      "sha256": "246c0bd3ae6b95f8036f7dfd98712a55029299468ff6e05724a0be1cd4e1a270"
+    },
+    "blend": {
+      "path": "source/v2/K220S111-v2.blend",
+      "bytes": 2250118,
+      "sha256": "7fb4541a68f24c4f84258eb7bc25040ce0809567d799bf5c832b95a650f4ce80"
+    },
+    "closed": {
+      "path": "web/K220S111-closed.glb",
+      "bytes": 3546140,
+      "sha256": "6798c7c958beabda236a9f830f194812217b1b0072cb8db575c32fe0309c74f3"
+    },
+    "open": {
+      "path": "web/K220S111-open.glb",
+      "bytes": 3546264,
+      "sha256": "44beac254f7fdeb1c7c445ff8d430be4059f49d668f77ed5d78d4754a0a9ef2c"
+    },
+    "interactive": {
+      "path": "web/K220S111-interactive.glb",
+      "bytes": 3547940,
+      "sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4"
+    }
+  },
+  "motion": "metadata/parts-motion.json",
+  "inspection_shapes": {
+    "path": "metadata/inspection-shapes.json",
+    "sha256": "69fac9e710073dca7d737525bbdd3888e23aec89f03b96da1760c0932bdda907"
+  },
+  "installation_policy": {
+    "path": "metadata/installation-policy.json",
+    "sha256": "df5adc3331b294f24840c04cca31f9d1c0a5ba383b493ae24e148639911e24c2"
+  },
+  "controller": {
+    "path": "tools/modeling/kimchi/viewer/kimchi-controller.mjs",
+    "sha256": "63849a489692938d001d77624af826b3099d5d9bc5d199b3f3d6b3936719a1c6"
+  },
+  "review": {
+    "closed": 93.125,
+    "open": 91.25
+  },
+  "production_connected": false,
+  "site_verified": false,
+  "details_v2": {
+    "small_count": 0,
+    "small_is_subset_of_total": true,
+    "surface_prints": 3,
+    "binary_check": "qa/details-v2.json",
+    "closeup_review": "qa/details-closeups.json",
+    "print_dimensions": "photo_estimate",
+    "unknown_limits_preserved": true
+  },
+  "installation_layout": {
+    "revision": "site-assessment-20261204-v2",
+    "contract": {
+      "path": "metadata/installation-layout.json",
+      "sha256": "c655eb9925ebea159e10c1b6d12d9480a37e36d569cbd30d30d6f3cef1318d6f"
+    },
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "7d8933b241490accbae1666aee6fc745027683a1f65164f4b8003ae7e7c79030"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
+    "normalized_type": "freestanding",
+    "default_profile": "manual_general",
+    "registry": "docs/modeling/installation-20261204/registry.json",
+    "viewer": "tools/modeling/installation/index.html?sku=K220S111.AKOR",
+    "engine": "tools/modeling/installation/layout-engine.mjs",
+    "rig_adapter": "tools/modeling/installation/rig-adapter.mjs",
+    "legacy_policy_scope": "Historical sweep/scene evidence only. Current rear clearance and automatic cabinet planning MUST use installation-layout.json; do not merge profiles.",
+    "qa": "qa/installation-layout.json",
+    "physical_installation": "needs_verification",
+    "ventilation_performance": "needs_verification",
+    "source_and_GLB_geometry_unchanged": true,
+    "production_deployed": false
+  },
+  "motion_safety": {
+    "path": "metadata/motion-safety.json",
+    "sha256": "31216ff1d7efd56ad2d222315c3aa8e208cdf69b144e178a16fb9fbbe1711d2b",
+    "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
+    "source_scope": "software self-contact guard; not manufacturer full extraction limit",
+    "QA": "qa/motion-self-collision.json"
+  },
+  "motion_verification": {
+    "path": "metadata/motion-verification.json",
+    "sha256": "ff77d51d3e203d5b3c5d5d9f1a68528651d2382b46d11035357819414b9d7ad6",
+    "configured_full_extension": "not_applicable",
+    "physical_kinematics": "needs_verification",
+    "verification_complete": false
+  },
+  "clearance_coverage": {
+    "path": "metadata/clearance-coverage.json",
+    "sha256": "17e148fc3b6746ae3282bbd2e1d24626a9f30ac2604bc17f6356b4a3d973f61f",
+    "scope": "Closed clearance rules by selected profile; front sweep, ventilation, pairing and site approval remain separate and unverified"
+  }
+}

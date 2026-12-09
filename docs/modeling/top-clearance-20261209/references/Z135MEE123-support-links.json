@@ -1,0 +1,12 @@
+{
+  "source_url": "https://www.lge.co.kr/support/product-Z135MEE123",
+  "retrieved": "2026-12-09",
+  "http_status": 200,
+  "source_response_sha256": "de23718a02a4a57077be1af976297b7092ad8edb28c21adf1c7626d7437e5fc8",
+  "download_links": [
+    "https://gscs-b2c.lge.com/downloadFile?fileId=RakoXGr3MaBjKpKaELnQ",
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ"
+  ],
+  "exact_model": "Z135MEE123",
+  "scope": "Exact model support link provenance only; no numeric rule extracted from page scripts."
+}

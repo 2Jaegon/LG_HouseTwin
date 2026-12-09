@@ -27,7 +27,7 @@
     "site-ui.mjs": "d9b0e14b2f7b0fbd26ba23c20954d3c020290e2e2c90bb673b9069538de8d078",
     "verify_site.mjs": "8e7541dc47ae08d6237344688deeb0aedf942869a1cf37f01e6e3cf3ae046f85"
   },
-  "registry_sha256": "633ca529771375a8e47f214d9b6f638ae20cdb2afd870bb751ca886b54601b85",
+  "registry_sha256": "2580c24caced4729dba7838eb63775a38626d9e558a0392194e0836ded5c4e15",
   "node_regression": {
     "path": "docs/modeling/installation-20261204/regressions.json",
     "cases": 1521,
@@ -37,11 +37,14 @@
     "path": "docs/modeling/installation-20261204/r160-live-review.json",
     "passed_models": null,
     "revision": "160",
-    "status": "historical_record_stale_for_three_v5_assets",
+    "status": "historical_record_stale_for_three_v5_assets_and_three_layout_updates",
     "pending_skus": [
       "G646GBB341.AKOR",
       "M876GBB582.AKOR",
-      "P606GBB092.CKOR"
+      "P606GBB092.CKOR",
+      "B053S14.AKOR",
+      "B053W14.AKOR",
+      "B103S14.AKOR"
     ]
   },
   "current_revision_tool_use": {
@@ -64,9 +67,11 @@
     "appearance_accuracy_validation": false
   },
   "remaining_implementation_WIP": [
-    "actual r160 current-asset browser QA for three changed models"
+    "Actual r160 browser QA of three current v5 assets",
+    "Actual browser label review of three new100mm top recommendations"
   ],
   "physical_installation": "needs_verification",
   "production_deployed": false,
-  "motion_revision": "docs/modeling/motion-self-collision-20261208/junction-v5-20261209/handoff.json"
+  "motion_revision": "docs/modeling/motion-self-collision-20261208/junction-v5-20261209/handoff.json",
+  "top_clearance_followup": "docs/modeling/top-clearance-20261209/handoff.json"
 }

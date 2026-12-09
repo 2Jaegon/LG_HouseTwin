@@ -1,0 +1,12 @@
+{
+  "source_url": "https://www.lge.co.kr/support/product-K220S111",
+  "retrieved": "2026-12-09",
+  "http_status": 200,
+  "source_response_sha256": "aa3055b3952d9b24f25d26476e0f19a94f316fa61fb39177009d9d98725c1932",
+  "download_links": [
+    "https://gscs-b2c.lge.com/downloadFile?fileId=M6RS1JvZBOTYhW7azBmo1g",
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ"
+  ],
+  "exact_model": "K220S111",
+  "scope": "Exact model support link provenance only; no numeric rule extracted from page scripts."
+}

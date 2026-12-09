@@ -1,0 +1,12 @@
+{
+  "source_url": "https://www.lge.co.kr/support/product-A202W",
+  "retrieved": "2026-12-09",
+  "http_status": 200,
+  "source_response_sha256": "0b50f8fb5a6598be25bc4a1cb1a1b4de45f2e41f60d6c6b5678f0fb5683895fb",
+  "download_links": [
+    "https://gscs-b2c.lge.com/downloadFile?fileId=E794v6oUVdki3dfQRf3SzQ",
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA"
+  ],
+  "exact_model": "A202W",
+  "scope": "Exact model support link provenance only; no numeric rule extracted from page scripts."
+}

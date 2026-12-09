@@ -1,0 +1,12 @@
+{
+  "source_url": "https://www.lge.co.kr/support/product-Z225MEE151",
+  "retrieved": "2026-12-09",
+  "http_status": 200,
+  "source_response_sha256": "11307a2ee5367338c72525897681a90964c9ad02661a641dbc77ada3209e0828",
+  "download_links": [
+    "https://gscs-b2c.lge.com/downloadFile?fileId=M6RS1JvZBOTYhW7azBmo1g",
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ"
+  ],
+  "exact_model": "Z225MEE151",
+  "scope": "Exact model support link provenance only; no numeric rule extracted from page scripts."
+}

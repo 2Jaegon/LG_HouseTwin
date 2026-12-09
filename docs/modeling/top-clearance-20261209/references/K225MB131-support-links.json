@@ -1,0 +1,12 @@
+{
+  "source_url": "https://www.lge.co.kr/support/product-K225MB131",
+  "retrieved": "2026-12-09",
+  "http_status": 200,
+  "source_response_sha256": "c1a42232183bf44e4f9350763a37992258553e43f4fc48901dca8d1a6966dd7e",
+  "download_links": [
+    "https://gscs-b2c.lge.com/downloadFile?fileId=M6RS1JvZBOTYhW7azBmo1g",
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ"
+  ],
+  "exact_model": "K225MB131",
+  "scope": "Exact model support link provenance only; no numeric rule extracted from page scripts."
+}
