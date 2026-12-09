@@ -981,3 +981,7 @@ button.busy:disabled { opacity: 1; cursor: progress; }
   .mv-body { grid-template-columns: 1fr; grid-template-rows: 52% 48%; }
   .mv-side-panel { border-left: 0; border-top: 1px solid var(--line); }
 }
+.plan .zone.bedroom { fill: #8a6bb8; stroke: #8a6bb8; }
+.plan .zone.utility { fill: #3f8f8a; stroke: #3f8f8a; }
+.plan .zone.veranda { fill: #8c8a84; stroke: #8c8a84; }
+.plan .zone.entrance { fill: #b07a3a; stroke: #b07a3a; }

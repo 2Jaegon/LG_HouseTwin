@@ -50,7 +50,7 @@ export function planView(svg, room, opts = {}) {
   let html = "";
   const zoneNames = [];
   for (const z of opts.zones || []) {
-    const cls = z.purpose in { kitchen: 1, living: 1 } ? z.purpose : "other";
+    const cls = z.purpose in { kitchen: 1, living: 1, bedroom: 1, utility: 1, veranda: 1, entrance: 1 } ? z.purpose : "other";
     const c = z.polygon_m.reduce((a, p) => [a[0] + p[0] / z.polygon_m.length, a[1] + p[1] / z.polygon_m.length], [0, 0]);
     html += `<polygon class="zone ${cls}" data-zone="${esc(z.zone_id)}" points="${z.polygon_m.map((p) => p.join(",")).join(" ")}" style="stroke-width:${sw(2)}px"/>`;
     const name = z.name || PURPOSE[z.purpose] || z.purpose;
