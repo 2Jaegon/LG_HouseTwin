@@ -258,7 +258,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
 
   const purposeOpts = (cur) => Object.entries(PURPOSE).map(([k, l]) => `<option value="${k}"${k === cur ? " selected" : ""}>${l}</option>`).join("");
   const zoneList = () => `<h3>영역 <span class="count">${zones.length}</span></h3>
-    ${zones.length ? `<ul class="hp-zones">${zones.map((z) => `<li><button type="button" class="hp-zone-btn${sel?.type === "zone" && sel.id === z.zone_id ? " on" : ""}" data-pick-zone="${esc(z.zone_id)}"><i class="zc ${esc(z.purpose)}"></i>${esc(zoneName(z))}<small>${esc(PURPOSE[z.purpose] || z.purpose)}</small></button></li>`).join("")}</ul>`
+    ${zones.length ? `<ul class="hp-zones">${zones.map((z) => `<li><button type="button" class="hp-zone-btn${sel?.type === "zone" && sel.id === z.zone_id ? " on" : ""}" data-pick-zone="${esc(z.zone_id)}"><i class="zc ${esc(z.purpose)}"></i>${esc(zoneName(z))}${zoneName(z) === PURPOSE[z.purpose] ? "" : `<small>${esc(PURPOSE[z.purpose] || z.purpose)}</small>`}</button></li>`).join("")}</ul>`
       : `<p class="hint-sm">'영역' 도구로 도면을 눌러 꼭짓점을 찍고, 첫 점을 다시 누르면 영역이 돼요.</p>
          ${first ? "" : `<button type="button" class="small ghost" id="hpFill">도면 방 이름으로 채우기</button>`}`}`;
   const detail = () => {
