@@ -72,6 +72,7 @@ const PARTS = {
   storage: [P("door", "문", ["white"], DOOR), P("niche", "안쪽 칸", ["niche"], WOOD)],
   wardrobe: [P("door", "문", ["white"], DOOR)], tallcab: [P("door", "문", ["white"], DOOR)],
   basecab: CAB, island: CAB, sink: [...CAB, P("faucet", "수전", ["faucet"], HANDLE)],
+  basin: [P("door", "하부장", ["white"], DOOR), P("faucet", "수전", ["faucet"], HANDLE)],
   islandtable: [P("body", "몸통", ["island_wood"], WOOD), SLAB],
   hood: [P("body", "후드", ["steel"], METAL)], islandhood: [P("body", "후드", ["steel"], METAL)],
   wall: [P("wall", "벽", ["white", "plaster"], PAINT)], window: GLAZED, glassdoor: GLAZED,
@@ -130,6 +131,10 @@ export function lookOf(category, heightM, at = {}) {
   return at.ceiling && base + heightM >= at.ceiling - FULL_GAP_M ? flat : "storage";
 }
 /** 스캔 가구 하나가 그려지는 모델 이름. ceilingM = 천장 높이 (ceilingOf) */
-export const lookOfObject = (o, ceilingM = 0) => lookOf(o.category, o.bbox_m.h, { base: o.position[1] - o.bbox_m.h / 2, ceiling: ceilingM, width: o.bbox_m.w });
+export const lookOfObject = (o, ceilingM = 0, bathSinks = []) => (o.category === "sink" && bathSinks.includes(o.object_id) ? "basin"
+  : lookOf(o.category, o.bbox_m.h, { base: o.position[1] - o.bbox_m.h / 2, ceiling: ceilingM, width: o.bbox_m.w }));
+/** 개수대마다 그릴 모양: 욕실 안(서버 rooms의 bath_sinks)이면 세면대(basin), 아니면 싱크대. {object_id: 모양} */
+export const objectLooks = (objects, bathSinks = []) =>
+  Object.fromEntries((objects || []).filter((o) => o.category === "sink").map((o) => [o.object_id, bathSinks.includes(o.object_id) ? "basin" : "sink"]));
 /** 천장 높이: 가장 높은 벽 (스캔 집은 천장까지 선 벽이 모두 이 높이다) */
 export const ceilingOf = (room) => Math.max(0, ...(room?.walls || []).map((w) => w.measured?.height_m || w.scanned?.height_m || 0));

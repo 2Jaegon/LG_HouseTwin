@@ -121,3 +121,22 @@ def test_full_kitchen_zone_is_reported_as_missed(c, pid):
     out = place(cl, pid, "DEMO-RF-01")
     assert out["area"]["kind"] != "in"
     assert out["area"]["missed"] == "주방"
+
+
+def test_deleted_zone_comes_back_with_the_products_placed_in_it(c, pid):
+    """영역을 지우면 그 안에 놓은 제품도 빠진다. 되돌리기(restore)는 같은 번호로 영역과 그 제품을 함께 살린다."""
+    cl, _ = c
+    zone(cl, pid, "kitchen", KITCHEN, name="우리 주방")
+    zid = cl.get(f"/api/projects/{pid}/zones").json()[0]["zone_id"]
+    r = cl.post(f"/api/projects/{pid}/placements", json={"sku": "DEMO-RF-01", "zone_id": zid})
+    assert r.status_code == 200, r.text
+    placed = [x["placement_id"] for x in cl.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x.get("zone_id") == zid]
+    assert placed
+    assert cl.delete(f"/api/projects/{pid}/zones/{zid}").status_code == 204
+    assert not [x for x in cl.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x["placement_id"] in placed]
+    r = cl.post(f"/api/projects/{pid}/zones/{zid}/restore")
+    assert r.status_code == 200, r.text
+    assert r.json()["zone_id"] == zid and r.json()["name"] == "우리 주방"
+    back = [x["placement_id"] for x in cl.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]]
+    assert set(placed) <= set(back)
+    assert cl.post(f"/api/projects/{pid}/zones/{zid}/restore").status_code == 404  # 한 번만 살린다

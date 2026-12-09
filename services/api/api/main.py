@@ -762,6 +762,11 @@ def delete_zone(pid: str, zid: str, s: Service = S):
     s.delete_zone(pid, zid)
 
 
+@app.post("/api/projects/{pid}/zones/{zid}/restore")
+def restore_zone(pid: str, zid: str, s: Service = S):
+    return s.restore_zone(pid, zid)
+
+
 @app.put("/api/projects/{pid}/style")
 def set_style(pid: str, body: StyleIn, s: Service = S):
     return s.set_style(pid, body.prompt, body.palette, body.materials, body.zone_id)
