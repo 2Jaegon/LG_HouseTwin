@@ -1,0 +1,27 @@
+{
+  "sku": "M272PR34BR",
+  "three_revision": "160",
+  "actual_GLB_loaded": true,
+  "closed_whd_mm": [
+    554.0000200271606,
+    1775.0000953674316,
+    565.0000007748604
+  ],
+  "clip_samples": 30,
+  "max_file_pose_delta_mm": 0.00001539231526047637,
+  "configured_full_open_fractions": {
+    "door_lower": 1,
+    "door_upper": 1,
+    "crisper": 1,
+    "freezer_drawer_1": 1,
+    "freezer_drawer_2": 1,
+    "freezer_drawer_3": 1
+  },
+  "drawer_contact_limits": {},
+  "independent_clone": true,
+  "reset_and_rotation_passed": true,
+  "official_max_deg": null,
+  "official_diagram_deg": 115,
+  "physical_installation": "needs_verification",
+  "actual_browser_QA": "pending"
+}

@@ -1,0 +1,4940 @@
+{
+  "configuration": {
+    "model": "RSK221JVPL",
+    "category": "kimchi-refrigerators",
+    "side": "left",
+    "whd_mm": [
+      554,
+      1775,
+      545
+    ]
+  },
+  "parts": [
+    {
+      "id": "case_left",
+      "lo": [
+        -277.0,
+        -230.5,
+        0
+      ],
+      "hi": [
+        -253,
+        272.5,
+        1775
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "case_right",
+      "lo": [
+        253,
+        -230.5,
+        0
+      ],
+      "hi": [
+        277.0,
+        272.5,
+        1775
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "case_back",
+      "lo": [
+        -253,
+        232.5,
+        0
+      ],
+      "hi": [
+        253,
+        272.5,
+        1775
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "case_floor",
+      "lo": [
+        -253,
+        -230.5,
+        0
+      ],
+      "hi": [
+        253,
+        232.5,
+        38
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "case_roof",
+      "lo": [
+        -253,
+        -230.5,
+        1730
+      ],
+      "hi": [
+        253,
+        232.5,
+        1775
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "compartment_divider",
+      "lo": [
+        -253,
+        -230.5,
+        656
+      ],
+      "hi": [
+        253,
+        232.5,
+        710.5
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_rear_liner",
+      "lo": [
+        -251,
+        229.5,
+        43
+      ],
+      "hi": [
+        251,
+        232.5,
+        651
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_floor",
+      "lo": [
+        -251,
+        -228.5,
+        38
+      ],
+      "hi": [
+        251,
+        229.5,
+        42
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_ceiling",
+      "lo": [
+        -251,
+        -228.5,
+        652
+      ],
+      "hi": [
+        251,
+        229.5,
+        656
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_side_liner_-253",
+      "lo": [
+        -253,
+        -229.5,
+        42
+      ],
+      "hi": [
+        -249,
+        229.5,
+        652
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_side_liner_249",
+      "lo": [
+        249,
+        -229.5,
+        42
+      ],
+      "hi": [
+        253,
+        229.5,
+        652
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "upper_rear_liner",
+      "lo": [
+        -251,
+        229.5,
+        715.5
+      ],
+      "hi": [
+        251,
+        232.5,
+        1725
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "upper_floor",
+      "lo": [
+        -251,
+        -228.5,
+        710.5
+      ],
+      "hi": [
+        251,
+        229.5,
+        714.5
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "upper_ceiling",
+      "lo": [
+        -251,
+        -228.5,
+        1726
+      ],
+      "hi": [
+        251,
+        229.5,
+        1730
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "upper_side_liner_-253",
+      "lo": [
+        -253,
+        -229.5,
+        714.5
+      ],
+      "hi": [
+        -249,
+        229.5,
+        1726
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "upper_side_liner_249",
+      "lo": [
+        249,
+        -229.5,
+        714.5
+      ],
+      "hi": [
+        253,
+        229.5,
+        1726
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_skin",
+      "lo": [
+        -272,
+        -272.5,
+        39
+      ],
+      "hi": [
+        272,
+        -241.5,
+        656
+      ],
+      "material": "white",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 3,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_inner_liner",
+      "lo": [
+        -241,
+        -239.5,
+        54
+      ],
+      "hi": [
+        241,
+        -231.5,
+        641
+      ],
+      "material": "liner",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 4,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_gasket_left",
+      "lo": [
+        -246,
+        -242.5,
+        47
+      ],
+      "hi": [
+        -241,
+        -236.5,
+        648
+      ],
+      "material": "seal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_gasket_right",
+      "lo": [
+        241,
+        -242.5,
+        47
+      ],
+      "hi": [
+        246,
+        -236.5,
+        648
+      ],
+      "material": "seal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_gasket_top",
+      "lo": [
+        -241,
+        -242.5,
+        643
+      ],
+      "hi": [
+        241,
+        -236.5,
+        648
+      ],
+      "material": "seal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_gasket_bottom",
+      "lo": [
+        -241,
+        -242.5,
+        47
+      ],
+      "hi": [
+        241,
+        -236.5,
+        52
+      ],
+      "material": "seal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_hinge_plate_49",
+      "lo": [
+        -272,
+        -271.5,
+        49
+      ],
+      "hi": [
+        -252,
+        -235.5,
+        54
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_hinge_arm_49",
+      "lo": [
+        -259,
+        -264.5,
+        54
+      ],
+      "hi": [
+        -241,
+        -249.5,
+        59
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_hinge_plate_638",
+      "lo": [
+        -272,
+        -271.5,
+        638
+      ],
+      "hi": [
+        -252,
+        -235.5,
+        643
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_hinge_arm_638",
+      "lo": [
+        -259,
+        -264.5,
+        643
+      ],
+      "hi": [
+        -241,
+        -249.5,
+        648
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_example_furniture_panel",
+      "lo": [
+        -297,
+        -290.5,
+        -51
+      ],
+      "hi": [
+        297,
+        -272.5,
+        650
+      ],
+      "material": "panel",
+      "parent": "door_lower",
+      "role": "furniture_panel_example",
+      "bevel_mm": 1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_example_handle",
+      "lo": [
+        256,
+        -314.5,
+        204.5
+      ],
+      "hi": [
+        264,
+        -307.5,
+        394.5
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "furniture_panel_example",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_example_handle_standoff_211.5",
+      "lo": [
+        257,
+        -307.5,
+        211.5
+      ],
+      "hi": [
+        263,
+        -290.5,
+        217.5
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "furniture_panel_example",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_example_handle_standoff_387.5",
+      "lo": [
+        257,
+        -307.5,
+        387.5
+      ],
+      "hi": [
+        263,
+        -290.5,
+        393.5
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "furniture_panel_example",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_skin",
+      "lo": [
+        -272,
+        -272.5,
+        710.5
+      ],
+      "hi": [
+        272,
+        -241.5,
+        1727.5
+      ],
+      "material": "white",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 3,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_inner_liner",
+      "lo": [
+        -241,
+        -239.5,
+        725.5
+      ],
+      "hi": [
+        241,
+        -231.5,
+        1712.5
+      ],
+      "material": "liner",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 4,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_gasket_left",
+      "lo": [
+        -246,
+        -242.5,
+        718.5
+      ],
+      "hi": [
+        -241,
+        -236.5,
+        1719.5
+      ],
+      "material": "seal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_gasket_right",
+      "lo": [
+        241,
+        -242.5,
+        718.5
+      ],
+      "hi": [
+        246,
+        -236.5,
+        1719.5
+      ],
+      "material": "seal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_gasket_top",
+      "lo": [
+        -241,
+        -242.5,
+        1714.5
+      ],
+      "hi": [
+        241,
+        -236.5,
+        1719.5
+      ],
+      "material": "seal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_gasket_bottom",
+      "lo": [
+        -241,
+        -242.5,
+        718.5
+      ],
+      "hi": [
+        241,
+        -236.5,
+        723.5
+      ],
+      "material": "seal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_hinge_plate_720.5",
+      "lo": [
+        -272,
+        -271.5,
+        720.5
+      ],
+      "hi": [
+        -252,
+        -235.5,
+        725.5
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_hinge_arm_720.5",
+      "lo": [
+        -259,
+        -264.5,
+        725.5
+      ],
+      "hi": [
+        -241,
+        -249.5,
+        730.5
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_hinge_plate_1709.5",
+      "lo": [
+        -272,
+        -271.5,
+        1709.5
+      ],
+      "hi": [
+        -252,
+        -235.5,
+        1714.5
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_hinge_arm_1709.5",
+      "lo": [
+        -259,
+        -264.5,
+        1714.5
+      ],
+      "hi": [
+        -241,
+        -249.5,
+        1719.5
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_example_furniture_panel",
+      "lo": [
+        -297,
+        -290.5,
+        655
+      ],
+      "hi": [
+        297,
+        -272.5,
+        1775
+      ],
+      "material": "panel",
+      "parent": "door_upper",
+      "role": "furniture_panel_example",
+      "bevel_mm": 1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_example_handle",
+      "lo": [
+        256,
+        -314.5,
+        1120.0
+      ],
+      "hi": [
+        264,
+        -307.5,
+        1310.0
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "furniture_panel_example",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_example_handle_standoff_1127.0",
+      "lo": [
+        257,
+        -307.5,
+        1127.0
+      ],
+      "hi": [
+        263,
+        -290.5,
+        1133.0
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "furniture_panel_example",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_example_handle_standoff_1303.0",
+      "lo": [
+        257,
+        -307.5,
+        1303.0
+      ],
+      "hi": [
+        263,
+        -290.5,
+        1309.0
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "furniture_panel_example",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_fascia",
+      "lo": [
+        -253,
+        -241.5,
+        1732
+      ],
+      "hi": [
+        253,
+        -229.5,
+        1771
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_display",
+      "lo": [
+        -112,
+        -242.5,
+        1740
+      ],
+      "hi": [
+        110,
+        -241.5,
+        1761
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_0",
+      "lo": [
+        -97,
+        -242.8,
+        1747
+      ],
+      "hi": [
+        -89,
+        -242.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_1",
+      "lo": [
+        -67,
+        -242.8,
+        1747
+      ],
+      "hi": [
+        -59,
+        -242.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_2",
+      "lo": [
+        -37,
+        -242.8,
+        1747
+      ],
+      "hi": [
+        -29,
+        -242.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_3",
+      "lo": [
+        -7,
+        -242.8,
+        1747
+      ],
+      "hi": [
+        1,
+        -242.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_4",
+      "lo": [
+        23,
+        -242.8,
+        1747
+      ],
+      "hi": [
+        31,
+        -242.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_5",
+      "lo": [
+        53,
+        -242.8,
+        1747
+      ],
+      "hi": [
+        61,
+        -242.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_6",
+      "lo": [
+        83,
+        -242.8,
+        1747
+      ],
+      "hi": [
+        91,
+        -242.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "foot_-230_-207.5",
+      "lo": [
+        -230,
+        -207.5,
+        0
+      ],
+      "hi": [
+        -218,
+        -195.5,
+        12
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "foot_-230_207.5",
+      "lo": [
+        -230,
+        207.5,
+        0
+      ],
+      "hi": [
+        -218,
+        219.5,
+        12
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "foot_218_-207.5",
+      "lo": [
+        218,
+        -207.5,
+        0
+      ],
+      "hi": [
+        230,
+        -195.5,
+        12
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "foot_218_207.5",
+      "lo": [
+        218,
+        207.5,
+        0
+      ],
+      "hi": [
+        230,
+        219.5,
+        12
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_0",
+      "lo": [
+        -234,
+        -231.5,
+        9
+      ],
+      "hi": [
+        -223,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_1",
+      "lo": [
+        -210,
+        -231.5,
+        9
+      ],
+      "hi": [
+        -199,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_2",
+      "lo": [
+        -186,
+        -231.5,
+        9
+      ],
+      "hi": [
+        -175,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_3",
+      "lo": [
+        -162,
+        -231.5,
+        9
+      ],
+      "hi": [
+        -151,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_4",
+      "lo": [
+        -138,
+        -231.5,
+        9
+      ],
+      "hi": [
+        -127,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_5",
+      "lo": [
+        -114,
+        -231.5,
+        9
+      ],
+      "hi": [
+        -103,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_6",
+      "lo": [
+        -90,
+        -231.5,
+        9
+      ],
+      "hi": [
+        -79,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_7",
+      "lo": [
+        -66,
+        -231.5,
+        9
+      ],
+      "hi": [
+        -55,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_8",
+      "lo": [
+        -42,
+        -231.5,
+        9
+      ],
+      "hi": [
+        -31,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_9",
+      "lo": [
+        -18,
+        -231.5,
+        9
+      ],
+      "hi": [
+        -7,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_10",
+      "lo": [
+        6,
+        -231.5,
+        9
+      ],
+      "hi": [
+        17,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_11",
+      "lo": [
+        30,
+        -231.5,
+        9
+      ],
+      "hi": [
+        41,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_12",
+      "lo": [
+        54,
+        -231.5,
+        9
+      ],
+      "hi": [
+        65,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_13",
+      "lo": [
+        78,
+        -231.5,
+        9
+      ],
+      "hi": [
+        89,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_14",
+      "lo": [
+        102,
+        -231.5,
+        9
+      ],
+      "hi": [
+        113,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_15",
+      "lo": [
+        126,
+        -231.5,
+        9
+      ],
+      "hi": [
+        137,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_16",
+      "lo": [
+        150,
+        -231.5,
+        9
+      ],
+      "hi": [
+        161,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_17",
+      "lo": [
+        174,
+        -231.5,
+        9
+      ],
+      "hi": [
+        185,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_18",
+      "lo": [
+        198,
+        -231.5,
+        9
+      ],
+      "hi": [
+        209,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_19",
+      "lo": [
+        222,
+        -231.5,
+        9
+      ],
+      "hi": [
+        233,
+        -230.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_746_-160",
+      "lo": [
+        -173,
+        228.5,
+        746
+      ],
+      "hi": [
+        -147,
+        229.0,
+        751
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_746_160",
+      "lo": [
+        147,
+        228.5,
+        746
+      ],
+      "hi": [
+        173,
+        229.0,
+        751
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_980_-160",
+      "lo": [
+        -173,
+        228.5,
+        980
+      ],
+      "hi": [
+        -147,
+        229.0,
+        985
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_980_160",
+      "lo": [
+        147,
+        228.5,
+        980
+      ],
+      "hi": [
+        173,
+        229.0,
+        985
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_1210_-160",
+      "lo": [
+        -173,
+        228.5,
+        1210
+      ],
+      "hi": [
+        -147,
+        229.0,
+        1215
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_1210_160",
+      "lo": [
+        147,
+        228.5,
+        1210
+      ],
+      "hi": [
+        173,
+        229.0,
+        1215
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_1440_-160",
+      "lo": [
+        -173,
+        228.5,
+        1440
+      ],
+      "hi": [
+        -147,
+        229.0,
+        1445
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_1440_160",
+      "lo": [
+        147,
+        228.5,
+        1440
+      ],
+      "hi": [
+        173,
+        229.0,
+        1445
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_1660_-160",
+      "lo": [
+        -173,
+        228.5,
+        1660
+      ],
+      "hi": [
+        -147,
+        229.0,
+        1665
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_1660_160",
+      "lo": [
+        147,
+        228.5,
+        1660
+      ],
+      "hi": [
+        173,
+        229.0,
+        1665
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "container_shelf_0",
+      "lo": [
+        -245,
+        -217.5,
+        1504
+      ],
+      "hi": [
+        245,
+        224.5,
+        1510
+      ],
+      "material": "glass",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "cover_1_clear_cover",
+      "lo": [
+        -239,
+        -225.5,
+        1510
+      ],
+      "hi": [
+        239,
+        -222.5,
+        1665
+      ],
+      "material": "clear",
+      "parent": "cover_1",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "cover_1_lip",
+      "lo": [
+        -235,
+        -229.5,
+        1510
+      ],
+      "hi": [
+        235,
+        -223.5,
+        1516
+      ],
+      "material": "glass_edge",
+      "parent": "cover_1",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_1_floor",
+      "lo": [
+        -229,
+        -207.5,
+        1514.0
+      ],
+      "hi": [
+        -7,
+        216.5,
+        1517.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_1",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_1_front",
+      "lo": [
+        -229,
+        -207.5,
+        1517.0
+      ],
+      "hi": [
+        -7,
+        -204.5,
+        1636.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_1",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_1_back",
+      "lo": [
+        -229,
+        213.5,
+        1517.0
+      ],
+      "hi": [
+        -7,
+        216.5,
+        1636.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_1",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_1_left",
+      "lo": [
+        -229,
+        -204.5,
+        1517.0
+      ],
+      "hi": [
+        -226,
+        213.5,
+        1636.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_1",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_1_right",
+      "lo": [
+        -10,
+        -204.5,
+        1517.0
+      ],
+      "hi": [
+        -7,
+        213.5,
+        1636.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_1",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_1_grip",
+      "lo": [
+        -217,
+        -210.5,
+        1623.0
+      ],
+      "hi": [
+        -19,
+        -203.5,
+        1630.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_1",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_1_lid",
+      "lo": [
+        -230,
+        -208.5,
+        1636.0
+      ],
+      "hi": [
+        -6,
+        217.5,
+        1641.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_1",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_1_lid_grip",
+      "lo": [
+        -162.4,
+        -192.5,
+        1641.0
+      ],
+      "hi": [
+        -73.60000000000002,
+        -184.5,
+        1649.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_1",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_1_clip_-231",
+      "lo": [
+        -231,
+        -9.5,
+        1629.0
+      ],
+      "hi": [
+        -226,
+        18.5,
+        1641.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_1",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_1_clip_-10",
+      "lo": [
+        -10,
+        -9.5,
+        1629.0
+      ],
+      "hi": [
+        -5,
+        18.5,
+        1641.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_1",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_2_floor",
+      "lo": [
+        7,
+        -207.5,
+        1514.0
+      ],
+      "hi": [
+        229,
+        216.5,
+        1517.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_2",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_2_front",
+      "lo": [
+        7,
+        -207.5,
+        1517.0
+      ],
+      "hi": [
+        229,
+        -204.5,
+        1636.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_2",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_2_back",
+      "lo": [
+        7,
+        213.5,
+        1517.0
+      ],
+      "hi": [
+        229,
+        216.5,
+        1636.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_2",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_2_left",
+      "lo": [
+        7,
+        -204.5,
+        1517.0
+      ],
+      "hi": [
+        10,
+        213.5,
+        1636.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_2",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_2_right",
+      "lo": [
+        226,
+        -204.5,
+        1517.0
+      ],
+      "hi": [
+        229,
+        213.5,
+        1636.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_2",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_2_grip",
+      "lo": [
+        19,
+        -210.5,
+        1623.0
+      ],
+      "hi": [
+        217,
+        -203.5,
+        1630.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_2",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_2_lid",
+      "lo": [
+        6,
+        -208.5,
+        1636.0
+      ],
+      "hi": [
+        230,
+        217.5,
+        1641.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_2",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_2_lid_grip",
+      "lo": [
+        73.6,
+        -192.5,
+        1641.0
+      ],
+      "hi": [
+        162.39999999999998,
+        -184.5,
+        1649.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_2",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_2_clip_5",
+      "lo": [
+        5,
+        -9.5,
+        1629.0
+      ],
+      "hi": [
+        10,
+        18.5,
+        1641.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_2",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_2_clip_226",
+      "lo": [
+        226,
+        -9.5,
+        1629.0
+      ],
+      "hi": [
+        231,
+        18.5,
+        1641.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_2",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "container_shelf_1",
+      "lo": [
+        -245,
+        -217.5,
+        1294
+      ],
+      "hi": [
+        245,
+        224.5,
+        1300
+      ],
+      "material": "glass",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "cover_2_clear_cover",
+      "lo": [
+        -239,
+        -225.5,
+        1300
+      ],
+      "hi": [
+        239,
+        -222.5,
+        1480
+      ],
+      "material": "clear",
+      "parent": "cover_2",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "cover_2_lip",
+      "lo": [
+        -235,
+        -229.5,
+        1300
+      ],
+      "hi": [
+        235,
+        -223.5,
+        1306
+      ],
+      "material": "glass_edge",
+      "parent": "cover_2",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_3_floor",
+      "lo": [
+        -229,
+        -207.5,
+        1304.0
+      ],
+      "hi": [
+        -7,
+        216.5,
+        1307.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_3",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_3_front",
+      "lo": [
+        -229,
+        -207.5,
+        1307.0
+      ],
+      "hi": [
+        -7,
+        -204.5,
+        1370.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_3",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_3_back",
+      "lo": [
+        -229,
+        213.5,
+        1307.0
+      ],
+      "hi": [
+        -7,
+        216.5,
+        1370.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_3",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_3_left",
+      "lo": [
+        -229,
+        -204.5,
+        1307.0
+      ],
+      "hi": [
+        -226,
+        213.5,
+        1370.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_3",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_3_right",
+      "lo": [
+        -10,
+        -204.5,
+        1307.0
+      ],
+      "hi": [
+        -7,
+        213.5,
+        1370.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_3",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_3_grip",
+      "lo": [
+        -217,
+        -210.5,
+        1357.0
+      ],
+      "hi": [
+        -19,
+        -203.5,
+        1364.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_3",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_3_lid",
+      "lo": [
+        -230,
+        -208.5,
+        1370.0
+      ],
+      "hi": [
+        -6,
+        217.5,
+        1375.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_3",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_3_lid_grip",
+      "lo": [
+        -162.4,
+        -192.5,
+        1375.0
+      ],
+      "hi": [
+        -73.60000000000002,
+        -184.5,
+        1383.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_3",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_3_clip_-231",
+      "lo": [
+        -231,
+        -9.5,
+        1363.0
+      ],
+      "hi": [
+        -226,
+        18.5,
+        1375.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_3",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_3_clip_-10",
+      "lo": [
+        -10,
+        -9.5,
+        1363.0
+      ],
+      "hi": [
+        -5,
+        18.5,
+        1375.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_3",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_4_floor",
+      "lo": [
+        7,
+        -207.5,
+        1304.0
+      ],
+      "hi": [
+        229,
+        216.5,
+        1307.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_4",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_4_front",
+      "lo": [
+        7,
+        -207.5,
+        1307.0
+      ],
+      "hi": [
+        229,
+        -204.5,
+        1370.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_4",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_4_back",
+      "lo": [
+        7,
+        213.5,
+        1307.0
+      ],
+      "hi": [
+        229,
+        216.5,
+        1370.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_4",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_4_left",
+      "lo": [
+        7,
+        -204.5,
+        1307.0
+      ],
+      "hi": [
+        10,
+        213.5,
+        1370.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_4",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_4_right",
+      "lo": [
+        226,
+        -204.5,
+        1307.0
+      ],
+      "hi": [
+        229,
+        213.5,
+        1370.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_4",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_4_grip",
+      "lo": [
+        19,
+        -210.5,
+        1357.0
+      ],
+      "hi": [
+        217,
+        -203.5,
+        1364.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_4",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_4_lid",
+      "lo": [
+        6,
+        -208.5,
+        1370.0
+      ],
+      "hi": [
+        230,
+        217.5,
+        1375.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_4",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_4_lid_grip",
+      "lo": [
+        73.6,
+        -192.5,
+        1375.0
+      ],
+      "hi": [
+        162.39999999999998,
+        -184.5,
+        1383.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_4",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_4_clip_5",
+      "lo": [
+        5,
+        -9.5,
+        1363.0
+      ],
+      "hi": [
+        10,
+        18.5,
+        1375.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_4",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_4_clip_226",
+      "lo": [
+        226,
+        -9.5,
+        1363.0
+      ],
+      "hi": [
+        231,
+        18.5,
+        1375.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_4",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_5_floor",
+      "lo": [
+        -229,
+        -207.5,
+        1385.0
+      ],
+      "hi": [
+        -7,
+        216.5,
+        1388.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_5",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_5_front",
+      "lo": [
+        -229,
+        -207.5,
+        1388.0
+      ],
+      "hi": [
+        -7,
+        -204.5,
+        1451.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_5",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_5_back",
+      "lo": [
+        -229,
+        213.5,
+        1388.0
+      ],
+      "hi": [
+        -7,
+        216.5,
+        1451.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_5",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_5_left",
+      "lo": [
+        -229,
+        -204.5,
+        1388.0
+      ],
+      "hi": [
+        -226,
+        213.5,
+        1451.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_5",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_5_right",
+      "lo": [
+        -10,
+        -204.5,
+        1388.0
+      ],
+      "hi": [
+        -7,
+        213.5,
+        1451.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_5",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_5_grip",
+      "lo": [
+        -217,
+        -210.5,
+        1438.0
+      ],
+      "hi": [
+        -19,
+        -203.5,
+        1445.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_5",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_5_lid",
+      "lo": [
+        -230,
+        -208.5,
+        1451.0
+      ],
+      "hi": [
+        -6,
+        217.5,
+        1456.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_5",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_5_lid_grip",
+      "lo": [
+        -162.4,
+        -192.5,
+        1456.0
+      ],
+      "hi": [
+        -73.60000000000002,
+        -184.5,
+        1464.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_5",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_5_clip_-231",
+      "lo": [
+        -231,
+        -9.5,
+        1444.0
+      ],
+      "hi": [
+        -226,
+        18.5,
+        1456.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_5",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_5_clip_-10",
+      "lo": [
+        -10,
+        -9.5,
+        1444.0
+      ],
+      "hi": [
+        -5,
+        18.5,
+        1456.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_5",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_6_floor",
+      "lo": [
+        7,
+        -207.5,
+        1385.0
+      ],
+      "hi": [
+        229,
+        216.5,
+        1388.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_6",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_6_front",
+      "lo": [
+        7,
+        -207.5,
+        1388.0
+      ],
+      "hi": [
+        229,
+        -204.5,
+        1451.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_6",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_6_back",
+      "lo": [
+        7,
+        213.5,
+        1388.0
+      ],
+      "hi": [
+        229,
+        216.5,
+        1451.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_6",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_6_left",
+      "lo": [
+        7,
+        -204.5,
+        1388.0
+      ],
+      "hi": [
+        10,
+        213.5,
+        1451.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_6",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_6_right",
+      "lo": [
+        226,
+        -204.5,
+        1388.0
+      ],
+      "hi": [
+        229,
+        213.5,
+        1451.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_6",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_6_grip",
+      "lo": [
+        19,
+        -210.5,
+        1438.0
+      ],
+      "hi": [
+        217,
+        -203.5,
+        1445.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_6",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_6_lid",
+      "lo": [
+        6,
+        -208.5,
+        1451.0
+      ],
+      "hi": [
+        230,
+        217.5,
+        1456.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_6",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_6_lid_grip",
+      "lo": [
+        73.6,
+        -192.5,
+        1456.0
+      ],
+      "hi": [
+        162.39999999999998,
+        -184.5,
+        1464.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_6",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_6_clip_5",
+      "lo": [
+        5,
+        -9.5,
+        1444.0
+      ],
+      "hi": [
+        10,
+        18.5,
+        1456.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_6",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_6_clip_226",
+      "lo": [
+        226,
+        -9.5,
+        1444.0
+      ],
+      "hi": [
+        231,
+        18.5,
+        1456.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_6",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "container_shelf_2",
+      "lo": [
+        -245,
+        -217.5,
+        1044
+      ],
+      "hi": [
+        245,
+        224.5,
+        1050
+      ],
+      "material": "glass",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "cover_3_clear_cover",
+      "lo": [
+        -239,
+        -225.5,
+        1050
+      ],
+      "hi": [
+        239,
+        -222.5,
+        1275
+      ],
+      "material": "clear",
+      "parent": "cover_3",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "cover_3_lip",
+      "lo": [
+        -235,
+        -229.5,
+        1050
+      ],
+      "hi": [
+        235,
+        -223.5,
+        1056
+      ],
+      "material": "glass_edge",
+      "parent": "cover_3",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_7_floor",
+      "lo": [
+        -229,
+        -207.5,
+        1054.0
+      ],
+      "hi": [
+        -7,
+        216.5,
+        1057.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_7",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_7_front",
+      "lo": [
+        -229,
+        -207.5,
+        1057.0
+      ],
+      "hi": [
+        -7,
+        -204.5,
+        1246.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_7",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_7_back",
+      "lo": [
+        -229,
+        213.5,
+        1057.0
+      ],
+      "hi": [
+        -7,
+        216.5,
+        1246.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_7",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_7_left",
+      "lo": [
+        -229,
+        -204.5,
+        1057.0
+      ],
+      "hi": [
+        -226,
+        213.5,
+        1246.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_7",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_7_right",
+      "lo": [
+        -10,
+        -204.5,
+        1057.0
+      ],
+      "hi": [
+        -7,
+        213.5,
+        1246.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_7",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_7_grip",
+      "lo": [
+        -217,
+        -210.5,
+        1233.0
+      ],
+      "hi": [
+        -19,
+        -203.5,
+        1240.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_7",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_7_lid",
+      "lo": [
+        -230,
+        -208.5,
+        1246.0
+      ],
+      "hi": [
+        -6,
+        217.5,
+        1251.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_7",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_7_lid_grip",
+      "lo": [
+        -162.4,
+        -192.5,
+        1251.0
+      ],
+      "hi": [
+        -73.60000000000002,
+        -184.5,
+        1259.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_7",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_7_clip_-231",
+      "lo": [
+        -231,
+        -9.5,
+        1239.0
+      ],
+      "hi": [
+        -226,
+        18.5,
+        1251.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_7",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_7_clip_-10",
+      "lo": [
+        -10,
+        -9.5,
+        1239.0
+      ],
+      "hi": [
+        -5,
+        18.5,
+        1251.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_7",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_8_floor",
+      "lo": [
+        7,
+        -207.5,
+        1054.0
+      ],
+      "hi": [
+        229,
+        216.5,
+        1057.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_8",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_8_front",
+      "lo": [
+        7,
+        -207.5,
+        1057.0
+      ],
+      "hi": [
+        229,
+        -204.5,
+        1246.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_8",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_8_back",
+      "lo": [
+        7,
+        213.5,
+        1057.0
+      ],
+      "hi": [
+        229,
+        216.5,
+        1246.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_8",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_8_left",
+      "lo": [
+        7,
+        -204.5,
+        1057.0
+      ],
+      "hi": [
+        10,
+        213.5,
+        1246.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_8",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_8_right",
+      "lo": [
+        226,
+        -204.5,
+        1057.0
+      ],
+      "hi": [
+        229,
+        213.5,
+        1246.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_8",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_8_grip",
+      "lo": [
+        19,
+        -210.5,
+        1233.0
+      ],
+      "hi": [
+        217,
+        -203.5,
+        1240.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_8",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_8_lid",
+      "lo": [
+        6,
+        -208.5,
+        1246.0
+      ],
+      "hi": [
+        230,
+        217.5,
+        1251.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_8",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_8_lid_grip",
+      "lo": [
+        73.6,
+        -192.5,
+        1251.0
+      ],
+      "hi": [
+        162.39999999999998,
+        -184.5,
+        1259.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_8",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_8_clip_5",
+      "lo": [
+        5,
+        -9.5,
+        1239.0
+      ],
+      "hi": [
+        10,
+        18.5,
+        1251.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_8",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_8_clip_226",
+      "lo": [
+        226,
+        -9.5,
+        1239.0
+      ],
+      "hi": [
+        231,
+        18.5,
+        1251.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_8",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "container_shelf_3",
+      "lo": [
+        -245,
+        -217.5,
+        738
+      ],
+      "hi": [
+        245,
+        224.5,
+        744
+      ],
+      "material": "glass",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "cover_4_clear_cover",
+      "lo": [
+        -239,
+        -225.5,
+        744
+      ],
+      "hi": [
+        239,
+        -222.5,
+        1025
+      ],
+      "material": "clear",
+      "parent": "cover_4",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "cover_4_lip",
+      "lo": [
+        -235,
+        -229.5,
+        744
+      ],
+      "hi": [
+        235,
+        -223.5,
+        750
+      ],
+      "material": "glass_edge",
+      "parent": "cover_4",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_9_floor",
+      "lo": [
+        -229,
+        -207.5,
+        748.0
+      ],
+      "hi": [
+        -7,
+        216.5,
+        751.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_9",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_9_front",
+      "lo": [
+        -229,
+        -207.5,
+        751.0
+      ],
+      "hi": [
+        -7,
+        -204.5,
+        996.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_9",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_9_back",
+      "lo": [
+        -229,
+        213.5,
+        751.0
+      ],
+      "hi": [
+        -7,
+        216.5,
+        996.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_9",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_9_left",
+      "lo": [
+        -229,
+        -204.5,
+        751.0
+      ],
+      "hi": [
+        -226,
+        213.5,
+        996.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_9",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_9_right",
+      "lo": [
+        -10,
+        -204.5,
+        751.0
+      ],
+      "hi": [
+        -7,
+        213.5,
+        996.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_9",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_9_grip",
+      "lo": [
+        -217,
+        -210.5,
+        983.0
+      ],
+      "hi": [
+        -19,
+        -203.5,
+        990.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_9",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_9_lid",
+      "lo": [
+        -230,
+        -208.5,
+        996.0
+      ],
+      "hi": [
+        -6,
+        217.5,
+        1001.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_9",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_9_lid_grip",
+      "lo": [
+        -162.4,
+        -192.5,
+        1001.0
+      ],
+      "hi": [
+        -73.60000000000002,
+        -184.5,
+        1009.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_9",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_9_clip_-231",
+      "lo": [
+        -231,
+        -9.5,
+        989.0
+      ],
+      "hi": [
+        -226,
+        18.5,
+        1001.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_9",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_9_clip_-10",
+      "lo": [
+        -10,
+        -9.5,
+        989.0
+      ],
+      "hi": [
+        -5,
+        18.5,
+        1001.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_9",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_10_floor",
+      "lo": [
+        7,
+        -207.5,
+        748.0
+      ],
+      "hi": [
+        229,
+        216.5,
+        751.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_10",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_10_front",
+      "lo": [
+        7,
+        -207.5,
+        751.0
+      ],
+      "hi": [
+        229,
+        -204.5,
+        996.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_10",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_10_back",
+      "lo": [
+        7,
+        213.5,
+        751.0
+      ],
+      "hi": [
+        229,
+        216.5,
+        996.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_10",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_10_left",
+      "lo": [
+        7,
+        -204.5,
+        751.0
+      ],
+      "hi": [
+        10,
+        213.5,
+        996.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_10",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_10_right",
+      "lo": [
+        226,
+        -204.5,
+        751.0
+      ],
+      "hi": [
+        229,
+        213.5,
+        996.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_10",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_10_grip",
+      "lo": [
+        19,
+        -210.5,
+        983.0
+      ],
+      "hi": [
+        217,
+        -203.5,
+        990.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_10",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_10_lid",
+      "lo": [
+        6,
+        -208.5,
+        996.0
+      ],
+      "hi": [
+        230,
+        217.5,
+        1001.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_10",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_10_lid_grip",
+      "lo": [
+        73.6,
+        -192.5,
+        1001.0
+      ],
+      "hi": [
+        162.39999999999998,
+        -184.5,
+        1009.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_10",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_10_clip_5",
+      "lo": [
+        5,
+        -9.5,
+        989.0
+      ],
+      "hi": [
+        10,
+        18.5,
+        1001.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_10",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_10_clip_226",
+      "lo": [
+        226,
+        -9.5,
+        989.0
+      ],
+      "hi": [
+        231,
+        18.5,
+        1001.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_10",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "container_shelf_4",
+      "lo": [
+        -245,
+        -217.5,
+        432
+      ],
+      "hi": [
+        245,
+        224.5,
+        438
+      ],
+      "material": "glass",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "cover_5_clear_cover",
+      "lo": [
+        -239,
+        -225.5,
+        438
+      ],
+      "hi": [
+        239,
+        -222.5,
+        625
+      ],
+      "material": "clear",
+      "parent": "cover_5",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "cover_5_lip",
+      "lo": [
+        -235,
+        -229.5,
+        438
+      ],
+      "hi": [
+        235,
+        -223.5,
+        444
+      ],
+      "material": "glass_edge",
+      "parent": "cover_5",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_11_floor",
+      "lo": [
+        -229,
+        -207.5,
+        442.0
+      ],
+      "hi": [
+        -7,
+        216.5,
+        445.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_11",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_11_front",
+      "lo": [
+        -229,
+        -207.5,
+        445.0
+      ],
+      "hi": [
+        -7,
+        -204.5,
+        596.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_11",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_11_back",
+      "lo": [
+        -229,
+        213.5,
+        445.0
+      ],
+      "hi": [
+        -7,
+        216.5,
+        596.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_11",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_11_left",
+      "lo": [
+        -229,
+        -204.5,
+        445.0
+      ],
+      "hi": [
+        -226,
+        213.5,
+        596.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_11",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_11_right",
+      "lo": [
+        -10,
+        -204.5,
+        445.0
+      ],
+      "hi": [
+        -7,
+        213.5,
+        596.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_11",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_11_grip",
+      "lo": [
+        -217,
+        -210.5,
+        583.0
+      ],
+      "hi": [
+        -19,
+        -203.5,
+        590.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_11",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_11_lid",
+      "lo": [
+        -230,
+        -208.5,
+        596.0
+      ],
+      "hi": [
+        -6,
+        217.5,
+        601.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_11",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_11_lid_grip",
+      "lo": [
+        -162.4,
+        -192.5,
+        601.0
+      ],
+      "hi": [
+        -73.60000000000002,
+        -184.5,
+        609.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_11",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_11_clip_-231",
+      "lo": [
+        -231,
+        -9.5,
+        589.0
+      ],
+      "hi": [
+        -226,
+        18.5,
+        601.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_11",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_11_clip_-10",
+      "lo": [
+        -10,
+        -9.5,
+        589.0
+      ],
+      "hi": [
+        -5,
+        18.5,
+        601.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_11",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_12_floor",
+      "lo": [
+        7,
+        -207.5,
+        442.0
+      ],
+      "hi": [
+        229,
+        216.5,
+        445.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_12",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_12_front",
+      "lo": [
+        7,
+        -207.5,
+        445.0
+      ],
+      "hi": [
+        229,
+        -204.5,
+        596.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_12",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_12_back",
+      "lo": [
+        7,
+        213.5,
+        445.0
+      ],
+      "hi": [
+        229,
+        216.5,
+        596.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_12",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_12_left",
+      "lo": [
+        7,
+        -204.5,
+        445.0
+      ],
+      "hi": [
+        10,
+        213.5,
+        596.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_12",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_12_right",
+      "lo": [
+        226,
+        -204.5,
+        445.0
+      ],
+      "hi": [
+        229,
+        213.5,
+        596.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_12",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_12_grip",
+      "lo": [
+        19,
+        -210.5,
+        583.0
+      ],
+      "hi": [
+        217,
+        -203.5,
+        590.0
+      ],
+      "material": "bronze_clear",
+      "parent": "kimchi_container_12",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_12_lid",
+      "lo": [
+        6,
+        -208.5,
+        596.0
+      ],
+      "hi": [
+        230,
+        217.5,
+        601.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_12",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_12_lid_grip",
+      "lo": [
+        73.6,
+        -192.5,
+        601.0
+      ],
+      "hi": [
+        162.39999999999998,
+        -184.5,
+        609.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_12",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_12_clip_5",
+      "lo": [
+        5,
+        -9.5,
+        589.0
+      ],
+      "hi": [
+        10,
+        18.5,
+        601.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_12",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "kimchi_container_12_clip_226",
+      "lo": [
+        226,
+        -9.5,
+        589.0
+      ],
+      "hi": [
+        231,
+        18.5,
+        601.0
+      ],
+      "material": "bronze",
+      "parent": "kimchi_container_12",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_storage_drawer_floor",
+      "lo": [
+        -239,
+        -217.5,
+        63
+      ],
+      "hi": [
+        239,
+        219.5,
+        66
+      ],
+      "material": "white",
+      "parent": "lower_storage_drawer",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_storage_drawer_front",
+      "lo": [
+        -239,
+        -217.5,
+        66
+      ],
+      "hi": [
+        239,
+        -214.5,
+        420
+      ],
+      "material": "white",
+      "parent": "lower_storage_drawer",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_storage_drawer_back",
+      "lo": [
+        -239,
+        216.5,
+        66
+      ],
+      "hi": [
+        239,
+        219.5,
+        420
+      ],
+      "material": "white",
+      "parent": "lower_storage_drawer",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_storage_drawer_left",
+      "lo": [
+        -239,
+        -214.5,
+        66
+      ],
+      "hi": [
+        -236,
+        216.5,
+        420
+      ],
+      "material": "white",
+      "parent": "lower_storage_drawer",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_storage_drawer_right",
+      "lo": [
+        236,
+        -214.5,
+        66
+      ],
+      "hi": [
+        239,
+        216.5,
+        420
+      ],
+      "material": "white",
+      "parent": "lower_storage_drawer",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_storage_drawer_grip",
+      "lo": [
+        -227,
+        -220.5,
+        407
+      ],
+      "hi": [
+        227,
+        -213.5,
+        414
+      ],
+      "material": "white",
+      "parent": "lower_storage_drawer",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_storage_drawer_runner_-245",
+      "lo": [
+        -245,
+        -202.5,
+        78
+      ],
+      "hi": [
+        -242,
+        222.5,
+        89
+      ],
+      "material": "metal",
+      "parent": "lower_storage_drawer",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_storage_drawer_runner_242",
+      "lo": [
+        242,
+        -202.5,
+        78
+      ],
+      "hi": [
+        245,
+        222.5,
+        89
+      ],
+      "material": "metal",
+      "parent": "lower_storage_drawer",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_deodorizer",
+      "lo": [
+        -33,
+        -230.5,
+        1030
+      ],
+      "hi": [
+        33,
+        -221.5,
+        1410
+      ],
+      "material": "white",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_filter_vent_0",
+      "lo": [
+        -20,
+        -221.5,
+        1050
+      ],
+      "hi": [
+        20,
+        -221.0,
+        1054
+      ],
+      "material": "dark",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_filter_vent_1",
+      "lo": [
+        -20,
+        -221.5,
+        1074
+      ],
+      "hi": [
+        20,
+        -221.0,
+        1078
+      ],
+      "material": "dark",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_filter_vent_2",
+      "lo": [
+        -20,
+        -221.5,
+        1098
+      ],
+      "hi": [
+        20,
+        -221.0,
+        1102
+      ],
+      "material": "dark",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_filter_vent_3",
+      "lo": [
+        -20,
+        -221.5,
+        1122
+      ],
+      "hi": [
+        20,
+        -221.0,
+        1126
+      ],
+      "material": "dark",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_filter_vent_4",
+      "lo": [
+        -20,
+        -221.5,
+        1146
+      ],
+      "hi": [
+        20,
+        -221.0,
+        1150
+      ],
+      "material": "dark",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_filter_vent_5",
+      "lo": [
+        -20,
+        -221.5,
+        1170
+      ],
+      "hi": [
+        20,
+        -221.0,
+        1174
+      ],
+      "material": "dark",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_filter_vent_6",
+      "lo": [
+        -20,
+        -221.5,
+        1194
+      ],
+      "hi": [
+        20,
+        -221.0,
+        1198
+      ],
+      "material": "dark",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_filter_vent_7",
+      "lo": [
+        -20,
+        -221.5,
+        1218
+      ],
+      "hi": [
+        20,
+        -221.0,
+        1222
+      ],
+      "material": "dark",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_filter_vent_8",
+      "lo": [
+        -20,
+        -221.5,
+        1242
+      ],
+      "hi": [
+        20,
+        -221.0,
+        1246
+      ],
+      "material": "dark",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_filter_vent_9",
+      "lo": [
+        -20,
+        -221.5,
+        1266
+      ],
+      "hi": [
+        20,
+        -221.0,
+        1270
+      ],
+      "material": "dark",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_filter_vent_10",
+      "lo": [
+        -20,
+        -221.5,
+        1290
+      ],
+      "hi": [
+        20,
+        -221.0,
+        1294
+      ],
+      "material": "dark",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_filter_vent_11",
+      "lo": [
+        -20,
+        -221.5,
+        1314
+      ],
+      "hi": [
+        20,
+        -221.0,
+        1318
+      ],
+      "material": "dark",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_deodorizer",
+      "lo": [
+        -33,
+        -230.5,
+        180
+      ],
+      "hi": [
+        33,
+        -221.5,
+        540
+      ],
+      "material": "white",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_filter_vent_0",
+      "lo": [
+        -20,
+        -221.5,
+        200
+      ],
+      "hi": [
+        20,
+        -221.0,
+        204
+      ],
+      "material": "dark",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_filter_vent_1",
+      "lo": [
+        -20,
+        -221.5,
+        224
+      ],
+      "hi": [
+        20,
+        -221.0,
+        228
+      ],
+      "material": "dark",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_filter_vent_2",
+      "lo": [
+        -20,
+        -221.5,
+        248
+      ],
+      "hi": [
+        20,
+        -221.0,
+        252
+      ],
+      "material": "dark",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_filter_vent_3",
+      "lo": [
+        -20,
+        -221.5,
+        272
+      ],
+      "hi": [
+        20,
+        -221.0,
+        276
+      ],
+      "material": "dark",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_filter_vent_4",
+      "lo": [
+        -20,
+        -221.5,
+        296
+      ],
+      "hi": [
+        20,
+        -221.0,
+        300
+      ],
+      "material": "dark",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_filter_vent_5",
+      "lo": [
+        -20,
+        -221.5,
+        320
+      ],
+      "hi": [
+        20,
+        -221.0,
+        324
+      ],
+      "material": "dark",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_filter_vent_6",
+      "lo": [
+        -20,
+        -221.5,
+        344
+      ],
+      "hi": [
+        20,
+        -221.0,
+        348
+      ],
+      "material": "dark",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_filter_vent_7",
+      "lo": [
+        -20,
+        -221.5,
+        368
+      ],
+      "hi": [
+        20,
+        -221.0,
+        372
+      ],
+      "material": "dark",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_filter_vent_8",
+      "lo": [
+        -20,
+        -221.5,
+        392
+      ],
+      "hi": [
+        20,
+        -221.0,
+        396
+      ],
+      "material": "dark",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_filter_vent_9",
+      "lo": [
+        -20,
+        -221.5,
+        416
+      ],
+      "hi": [
+        20,
+        -221.0,
+        420
+      ],
+      "material": "dark",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_filter_vent_10",
+      "lo": [
+        -20,
+        -221.5,
+        440
+      ],
+      "hi": [
+        20,
+        -221.0,
+        444
+      ],
+      "material": "dark",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_filter_vent_11",
+      "lo": [
+        -20,
+        -221.5,
+        464
+      ],
+      "hi": [
+        20,
+        -221.0,
+        468
+      ],
+      "material": "dark",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    }
+  ],
+  "nodes": {
+    "door_lower": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": -1,
+      "anchor_mm": [
+        -272,
+        -260.5,
+        0
+      ],
+      "max_deg": 115,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "software_limit_status": "official_illustrated_pose_used_as_provisional_cap",
+      "path_status": "photo_reconstructed_unverified",
+      "source": "Exact B2B installation image;115degree pose is shown, complete hinge law is not supplied"
+    },
+    "door_upper": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": -1,
+      "anchor_mm": [
+        -272,
+        -260.5,
+        0
+      ],
+      "max_deg": 115,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "software_limit_status": "official_illustrated_pose_used_as_provisional_cap",
+      "path_status": "photo_reconstructed_unverified",
+      "source": "Exact B2B installation image;115degree pose is shown, complete hinge law is not supplied"
+    },
+    "cover_1": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        1669
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "kimchi_container_1": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_1"
+    },
+    "kimchi_container_2": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_1"
+    },
+    "cover_2": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        1484
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "kimchi_container_3": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_2"
+    },
+    "kimchi_container_4": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_2"
+    },
+    "kimchi_container_5": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_2"
+    },
+    "kimchi_container_6": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_2"
+    },
+    "cover_3": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        1279
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "kimchi_container_7": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_3"
+    },
+    "kimchi_container_8": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_3"
+    },
+    "cover_4": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        1029
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "kimchi_container_9": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_4"
+    },
+    "kimchi_container_10": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_4"
+    },
+    "cover_5": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        629
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    },
+    "kimchi_container_11": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_lower",
+      "requires_cover": "cover_5"
+    },
+    "kimchi_container_12": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_lower",
+      "requires_cover": "cover_5"
+    },
+    "lower_storage_drawer": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 230,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    }
+  },
+  "nominal_whd_mm": [
+    554,
+    1775,
+    545
+  ],
+  "furniture_panels": {
+    "material": "example_customer_supplied_anthracite",
+    "width_mm": 594,
+    "side_panel_variant_width_mm": 592,
+    "upper_height_mm": 1120,
+    "lower_height_mm": 701,
+    "gap_mm": 5,
+    "example_thickness_mm": 18,
+    "thickness_status": "visual_example_not_manufacturer_panel_limit",
+    "max_each_panel_kg": 13,
+    "bottom_overhang_mm": 51,
+    "origin": "product_floor_center; example panels extend below body floor. Raised cabinet support and vent toe must be separately designed",
+    "physical_panel_fit": "needs_verification"
+  },
+  "actual_physical_path_verified": false
+}

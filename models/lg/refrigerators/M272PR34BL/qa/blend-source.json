@@ -1,0 +1,40 @@
+{
+  "model": "M272PR34BL",
+  "tool": "Blender 5.3.0",
+  "source": "source/v1/M272PR34BL-v1.blend",
+  "source_sha256": "a13339d433f730984c8948ae4e4d112e5b20be0fa955ae14643c5c0ca31842e8",
+  "actual_saved_and_reopened": true,
+  "vertex_edit_revert": true,
+  "body_mesh_count": 151,
+  "example_panel_mesh_count": 8,
+  "motion_tracks": 6,
+  "exports": [
+    {
+      "path": "web/M272PR34BL-closed.glb",
+      "sha256": "6bb4ba8d434026a13f501e54480bb5ad48e02cf7ca19356fcb80bd1059eef01d",
+      "bytes": 1578548
+    },
+    {
+      "path": "web/M272PR34BL-open.glb",
+      "sha256": "0bb2575c46430d8282be8abbd9c9dea1a1e4d1d00d8ed2f747f80a1712bade56",
+      "bytes": 1578656
+    },
+    {
+      "path": "web/M272PR34BL-interactive.glb",
+      "sha256": "d388a4ddef02fe574a76e49b9106ffba99dd0122804fabae9665ff479c5e7414",
+      "bytes": 1582712
+    },
+    {
+      "path": "web/M272PR34BL-furniture-panel-example.glb",
+      "sha256": "c92abb5ab1cc77d86ca7d8bfc85fadf0eb9a10dbc5d2aa1ad338432ad8423994",
+      "bytes": 94908
+    },
+    {
+      "path": "web/M272PR34BL-installed-example.glb",
+      "sha256": "3f3fed6f07d2cdbc86fbf4c2d6106f2718e40aed97a0bda36f70eaf30eb42823",
+      "bytes": 1672228
+    }
+  ],
+  "physical_installation": "needs_verification",
+  "source_basis": "New exact model source: none existed in repository; shared mesh construction helpers reused, no freestanding body copied"
+}

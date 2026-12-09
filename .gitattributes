@@ -160,3 +160,10 @@ models/lg/refrigerators/**/metadata/motion-v5.json -text
 models/lg/**/metadata/top-clearance-review.json -text
 docs/modeling/top-clearance-20261209/**/*.json -text
 docs/modeling/top-clearance-20261209/references/online-*/**/*.html -text -whitespace
+
+# Integrated-panel evidence and byte-exact bindings
+docs/modeling/integrated-panel-20261209/**/*.json -text
+docs/modeling/integrated-panel-20261209/references/**/*.html -text -whitespace
+docs/modeling/integrated-panel-20261209/references/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/modeling/integrated-panel-20261209/references/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+models/lg/**/metadata/integrated-source.json -text

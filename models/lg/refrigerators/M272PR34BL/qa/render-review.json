@@ -1,0 +1,22 @@
+{
+  "model": "M272PR34BL",
+  "images": [
+    {
+      "path": "qa/GLB-closed.png",
+      "actual_source_glb": "web/M272PR34BL-closed.glb",
+      "source_sha256": "6bb4ba8d434026a13f501e54480bb5ad48e02cf7ca19356fcb80bd1059eef01d",
+      "sha256": "578b0fa67b62b863372ab991a81f40a1db3cfaa603865de461006e6b24e1c83f",
+      "renderer": "Blender Cycles CPU; not r160 browser"
+    },
+    {
+      "path": "qa/GLB-open.png",
+      "actual_source_glb": "web/M272PR34BL-open.glb",
+      "source_sha256": "0bb2575c46430d8282be8abbd9c9dea1a1e4d1d00d8ed2f747f80a1712bade56",
+      "sha256": "650db38585a4278f4b2bfcd6993da396b0f082efe52b9a75c6c3d2227612485a",
+      "renderer": "Blender Cycles CPU; not r160 browser"
+    }
+  ],
+  "actual_fresh_GLB_import": true,
+  "physical_accuracy_percent": null,
+  "actual_browser_QA": false
+}

@@ -1,0 +1,126 @@
+{
+  "sku": "M272PR34BL",
+  "revision": "integrated-panel-20261209-v1",
+  "delivery_status": "sources_and_r160_file_checks_saved_browser_QA_pending",
+  "nominal_whd_mm": [
+    554,
+    1775,
+    565
+  ],
+  "installation_type": "fully_integrated",
+  "service_SKU_suffix": null,
+  "physical_installation": "needs_verification",
+  "files": [
+    {
+      "path": "source/v1/M272PR34BL-v1.blend",
+      "sha256": "a13339d433f730984c8948ae4e4d112e5b20be0fa955ae14643c5c0ca31842e8",
+      "bytes": 182478
+    },
+    {
+      "path": "web/M272PR34BL-closed.glb",
+      "sha256": "6bb4ba8d434026a13f501e54480bb5ad48e02cf7ca19356fcb80bd1059eef01d",
+      "bytes": 1578548
+    },
+    {
+      "path": "web/M272PR34BL-furniture-panel-example.glb",
+      "sha256": "c92abb5ab1cc77d86ca7d8bfc85fadf0eb9a10dbc5d2aa1ad338432ad8423994",
+      "bytes": 94908
+    },
+    {
+      "path": "web/M272PR34BL-installed-example.glb",
+      "sha256": "3f3fed6f07d2cdbc86fbf4c2d6106f2718e40aed97a0bda36f70eaf30eb42823",
+      "bytes": 1672228
+    },
+    {
+      "path": "web/M272PR34BL-interactive.glb",
+      "sha256": "d388a4ddef02fe574a76e49b9106ffba99dd0122804fabae9665ff479c5e7414",
+      "bytes": 1582712
+    },
+    {
+      "path": "web/M272PR34BL-open.glb",
+      "sha256": "0bb2575c46430d8282be8abbd9c9dea1a1e4d1d00d8ed2f747f80a1712bade56",
+      "bytes": 1578656
+    },
+    {
+      "path": "source/v1/M272PR34BL-v1.f3d",
+      "sha256": "bb7ea7cb63631a3df38e9f94d05b1bb574c39ba3d1c01d761793e53207c39fe0",
+      "bytes": 494345
+    },
+    {
+      "path": "source/v1/M272PR34BL-v1.step",
+      "sha256": "acc21039580d369f21acffff8803811ae39b1d289d618ec7c5e0a805c536f827",
+      "bytes": 951369
+    }
+  ],
+  "final_files": [
+    {
+      "path": "source/v1/M272PR34BL-v1.blend",
+      "sha256": "a13339d433f730984c8948ae4e4d112e5b20be0fa955ae14643c5c0ca31842e8",
+      "bytes": 182478
+    },
+    {
+      "path": "web/M272PR34BL-closed.glb",
+      "sha256": "6bb4ba8d434026a13f501e54480bb5ad48e02cf7ca19356fcb80bd1059eef01d",
+      "bytes": 1578548
+    },
+    {
+      "path": "web/M272PR34BL-furniture-panel-example.glb",
+      "sha256": "c92abb5ab1cc77d86ca7d8bfc85fadf0eb9a10dbc5d2aa1ad338432ad8423994",
+      "bytes": 94908
+    },
+    {
+      "path": "web/M272PR34BL-installed-example.glb",
+      "sha256": "3f3fed6f07d2cdbc86fbf4c2d6106f2718e40aed97a0bda36f70eaf30eb42823",
+      "bytes": 1672228
+    },
+    {
+      "path": "web/M272PR34BL-interactive.glb",
+      "sha256": "d388a4ddef02fe574a76e49b9106ffba99dd0122804fabae9665ff479c5e7414",
+      "bytes": 1582712
+    },
+    {
+      "path": "web/M272PR34BL-open.glb",
+      "sha256": "0bb2575c46430d8282be8abbd9c9dea1a1e4d1d00d8ed2f747f80a1712bade56",
+      "bytes": 1578656
+    },
+    {
+      "path": "source/v1/M272PR34BL-v1.f3d",
+      "sha256": "bb7ea7cb63631a3df38e9f94d05b1bb574c39ba3d1c01d761793e53207c39fe0",
+      "bytes": 494345
+    },
+    {
+      "path": "source/v1/M272PR34BL-v1.step",
+      "sha256": "acc21039580d369f21acffff8803811ae39b1d289d618ec7c5e0a805c536f827",
+      "bytes": 951369
+    }
+  ],
+  "body_asset": "web/M272PR34BL-interactive.glb",
+  "optional_installed_example": "web/M272PR34BL-installed-example.glb",
+  "example_panel_geometry_scope": {
+    "material": "example_customer_supplied_anthracite",
+    "width_mm": 594,
+    "side_panel_variant_width_mm": 592,
+    "upper_height_mm": 1120,
+    "lower_height_mm": 701,
+    "gap_mm": 5,
+    "example_thickness_mm": 18,
+    "thickness_status": "visual_example_not_manufacturer_panel_limit",
+    "max_each_panel_kg": 10,
+    "bottom_overhang_mm": 51,
+    "origin": "product_floor_center; example panels extend below body floor. Raised cabinet support and vent toe must be separately designed",
+    "physical_panel_fit": "needs_verification"
+  },
+  "runtime_controller": "tools/modeling/installation/integrated-controller.mjs",
+  "installation_contract": {
+    "path": "metadata/installation-layout.json",
+    "sha256": "314d00e3aa4ff5af0afbc02929af0c6429b40fe1b177ef0b4600e8ad66b34ae4"
+  },
+  "web_destination": "https://lg-housetwin.pages.dev/#/new",
+  "production_deployed": false,
+  "actual_Fusion_proof": "qa/fusion-source.json",
+  "actual_Blender_proof": "qa/blend-source.json",
+  "actual_r160_file_checks": "qa/runtime-r160.json",
+  "actual_browser_QA": "pending",
+  "visual_review": "qa/visual-review.json",
+  "physical_appearance_accuracy_percent": null
+}

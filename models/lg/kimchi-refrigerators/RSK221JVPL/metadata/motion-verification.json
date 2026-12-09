@@ -1,0 +1,12 @@
+{
+  "sku": "RSK221JVPL",
+  "asset_sha256": "e74c7a1bd0f107265bd3d684363c1bbe7627d7ff826c0549b1ca7a2c9c4ffaa4",
+  "configured_full_extension": "configured_visual_travel_reached",
+  "limited_drawers": [],
+  "native_full_pose_surface_crossings": null,
+  "actual_physical_path_verified": false,
+  "physical_installation": "needs_verification",
+  "actual_browser_QA": "pending",
+  "r160_file_test": "qa/runtime-r160.json",
+  "note": "File clips at five poses, visual drawer guard and clone/rotation checks passed. This is neither continuous physical swept-volume certification nor actual browser QA."
+}

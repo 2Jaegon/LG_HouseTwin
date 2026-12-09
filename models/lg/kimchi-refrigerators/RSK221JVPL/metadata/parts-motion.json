@@ -1,0 +1,615 @@
+{
+  "sku": "RSK221JVPL",
+  "model": "RSK221JVPL",
+  "nodes": {
+    "door_lower": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": -1,
+      "anchor_mm": [
+        -272,
+        -260.5,
+        0
+      ],
+      "max_deg": 115,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "software_limit_status": "official_illustrated_pose_used_as_provisional_cap",
+      "path_status": "photo_reconstructed_unverified",
+      "source": "Exact B2B installation image;115degree pose is shown, complete hinge law is not supplied"
+    },
+    "door_upper": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": -1,
+      "anchor_mm": [
+        -272,
+        -260.5,
+        0
+      ],
+      "max_deg": 115,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "software_limit_status": "official_illustrated_pose_used_as_provisional_cap",
+      "path_status": "photo_reconstructed_unverified",
+      "source": "Exact B2B installation image;115degree pose is shown, complete hinge law is not supplied"
+    },
+    "cover_1": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        1669
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "kimchi_container_1": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_1"
+    },
+    "kimchi_container_2": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_1"
+    },
+    "cover_2": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        1484
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "kimchi_container_3": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_2"
+    },
+    "kimchi_container_4": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_2"
+    },
+    "kimchi_container_5": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_2"
+    },
+    "kimchi_container_6": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_2"
+    },
+    "cover_3": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        1279
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "kimchi_container_7": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_3"
+    },
+    "kimchi_container_8": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_3"
+    },
+    "cover_4": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        1029
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "kimchi_container_9": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_4"
+    },
+    "kimchi_container_10": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_4"
+    },
+    "cover_5": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        629
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    },
+    "kimchi_container_11": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_lower",
+      "requires_cover": "cover_5"
+    },
+    "kimchi_container_12": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_lower",
+      "requires_cover": "cover_5"
+    },
+    "lower_storage_drawer": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 230,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    }
+  },
+  "hinges": {
+    "door_lower": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": -1,
+      "anchor_mm": [
+        -272,
+        -260.5,
+        0
+      ],
+      "max_deg": 115,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "software_limit_status": "official_illustrated_pose_used_as_provisional_cap",
+      "path_status": "photo_reconstructed_unverified",
+      "source": "Exact B2B installation image;115degree pose is shown, complete hinge law is not supplied"
+    },
+    "door_upper": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": -1,
+      "anchor_mm": [
+        -272,
+        -260.5,
+        0
+      ],
+      "max_deg": 115,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "software_limit_status": "official_illustrated_pose_used_as_provisional_cap",
+      "path_status": "photo_reconstructed_unverified",
+      "source": "Exact B2B installation image;115degree pose is shown, complete hinge law is not supplied"
+    },
+    "cover_1": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        1669
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "cover_2": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        1484
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "cover_3": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        1279
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "cover_4": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        1029
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "cover_5": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        -223.5,
+        629
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    }
+  },
+  "drawers": {
+    "kimchi_container_1": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_1"
+    },
+    "kimchi_container_2": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_1"
+    },
+    "kimchi_container_3": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_2"
+    },
+    "kimchi_container_4": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_2"
+    },
+    "kimchi_container_5": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_2"
+    },
+    "kimchi_container_6": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_2"
+    },
+    "kimchi_container_7": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_3"
+    },
+    "kimchi_container_8": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_3"
+    },
+    "kimchi_container_9": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_4"
+    },
+    "kimchi_container_10": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_upper",
+      "requires_cover": "cover_4"
+    },
+    "kimchi_container_11": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_lower",
+      "requires_cover": "cover_5"
+    },
+    "kimchi_container_12": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 160,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_removal_demonstration",
+      "requires_door": "door_lower",
+      "requires_cover": "cover_5"
+    },
+    "lower_storage_drawer": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 230,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    }
+  },
+  "units": "m",
+  "up": "Y",
+  "front": "+Z",
+  "parts_coordinate_system": {
+    "units": "mm",
+    "up": "Z",
+    "front": "-Y"
+  },
+  "physical_installation": "needs_verification",
+  "actual_physical_path_verified": false,
+  "official_illustrated_angle_only": 115,
+  "asset": "web/RSK221JVPL-interactive.glb",
+  "asset_sha256": "e74c7a1bd0f107265bd3d684363c1bbe7627d7ff826c0549b1ca7a2c9c4ffaa4"
+}

@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-09",
+  "families": [
+    {
+      "family": "M272PR34",
+      "product_url": "https://www.lge.co.kr/kr/business/product/builtin/cooling-list/lg-M272PR34BL-R",
+      "raw_product_sha256": "c38921357814789091794c0efcd7a0616117b4a3d461ebf0ea26751221faa2dd",
+      "product_text_file": "docs/modeling/integrated-panel-20261209/references/M272PR34/official-product-text.txt",
+      "images": [
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/LG_DIOS_200408_1586305311856_1593043545230_1644914489400_1702342841293_1720758132974.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/M272PR34/LG_DIOS_200408_1586305311856_1593043545230_1644914489400_1702342841293_1720758132974.jpg",
+          "sha256": "7ab30234b2c042f0f92ae4abc6cdad9a77e6801932d242a2f9a1da9ba6e645a9",
+          "bytes": 133985
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/M272PR34BL_1627362259106.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/M272PR34/M272PR34BL_1627362259106.jpg",
+          "sha256": "988308f849ef2233fa504a2be3e48f0a6e11f330a8a720ad970d51a324d40a0f",
+          "bytes": 196728
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/keyvisual_01_sub2_1535506001269.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/M272PR34/keyvisual_01_sub2_1535506001269.jpg",
+          "sha256": "16b7f5baf09da6dc6f8932f8403ccc50e829fc84cbe879d82d4b2459e247bddf",
+          "bytes": 90526
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/m_01_1546825157653.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/M272PR34/m_01_1546825157653.jpg",
+          "sha256": "45362e271d734a1f52cb2654caad361856c437b0856cc6cc22e394adad52ffa2",
+          "bytes": 320694
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/m_LG_DIOS_200408_1586305322295_1593043553130_1644914646452_1702342849352_1720758143208.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/M272PR34/m_LG_DIOS_200408_1586305322295_1593043553130_1644914646452_1702342849352_1720758143208.jpg",
+          "sha256": "359baf84ddc8fda794afeb0142016c2e7ad98c5c61962679b9f5644e69a61c25",
+          "bytes": 113455
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/mo_M272PR34BL_1627362269880.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/M272PR34/mo_M272PR34BL_1627362269880.jpg",
+          "sha256": "03a957bd1913fe4030b66b850177e767453d83beaa12672a944d4e7b0e80e287",
+          "bytes": 201330
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/sub_02_200407_1586304549602.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/M272PR34/sub_02_200407_1586304549602.jpg",
+          "sha256": "a0394105fccec10e525981b812e3a630ee358c3de79d57be39901ec5110d2a84",
+          "bytes": 86902
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/sub_03_1546825287921.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/M272PR34/sub_03_1546825287921.jpg",
+          "sha256": "82bf2a1b79cd4d66fe11395adaef6cc0902b82e664d66c24bc1dd8a4f208bf6e",
+          "bytes": 102112
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/visual_01_1546825148619.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/M272PR34/visual_01_1546825148619.jpg",
+          "sha256": "94b6f73d279adccd676998864175c5262715491e087df261752adc08673fd50d",
+          "bytes": 727394
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/specDem/R-L281MR_2p_1546825652234_1625812816277.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/M272PR34/R-L281MR_2p_1546825652234_1625812816277.jpg",
+          "sha256": "1479500abd48adeea929b995132444525f23e81147b37866ebc6a0b814335a7f",
+          "bytes": 93593
+        }
+      ]
+    },
+    {
+      "family": "RSK221JVP",
+      "product_url": "https://www.lge.co.kr/kr/business/product/builtin/cooling-list/lg-RSK221JVPL-R",
+      "raw_product_sha256": "03bd2517ec57898f4330169174c21b9ae2400ec7742df28c65852af24cc530c6",
+      "product_text_file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/official-product-text.txt",
+      "images": [
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/K221PR14BL1_1627362159098_1721011673929.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/K221PR14BL1_1627362159098_1721011673929.jpg",
+          "sha256": "7a063385a373c2a347a6eadd5b97cae06ca5eddbab43c6322f6b4a341a14e705",
+          "bytes": 186279
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/m_visual_02_20210528_1622189562755.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/m_visual_02_20210528_1622189562755.jpg",
+          "sha256": "c7679dc3b04e93855d36bf27c2cd976037764fc515965d2ad0baf15cbe12f152",
+          "bytes": 188889
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/mo_K221PR14BL1_1627362169156_1721011682338.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/mo_K221PR14BL1_1627362169156_1721011682338.jpg",
+          "sha256": "c506bfce7bf69fefbcb5213fe310d6cd83ba7043c813878486fd5b6ee5aab5bc",
+          "bytes": 201439
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/sub_01_1546826841046.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/sub_01_1546826841046.jpg",
+          "sha256": "b3c3ba974273cc4bf5eaf889f9b88bef8334da587c788f8c6313e0514523f9e4",
+          "bytes": 77707
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/sub_02_1546826871915_1683097223825.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/sub_02_1546826871915_1683097223825.jpg",
+          "sha256": "ffcf79211ca20911c2d496b840204907d7a115b81c4272a59fb7a5b59820c8c5",
+          "bytes": 71828
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/visual_01_1546826760070_1627036521762.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_01_1546826760070_1627036521762.jpg",
+          "sha256": "9cfb4c5394551829d6b0f84c345b96747878addcf77fa7043e0e7dd23614910a",
+          "bytes": 756140
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/visual_01_1546826768120.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_01_1546826768120.jpg",
+          "sha256": "854fb5494c59b05eb23070c8f9ecad556189375a628339115a0b66393f6a2dd1",
+          "bytes": 179945
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/visual_02_20210528_1622189556431_1627036258548.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_02_20210528_1622189556431_1627036258548.jpg",
+          "sha256": "86e1c0a9aef3a9e0622750c98f0d9eb55586759b9823ba1a6d6cb69b8c0599a4",
+          "bytes": 376198
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/visual_03_1546827066185_1644920011659.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_03_1546827066185_1644920011659.jpg",
+          "sha256": "55662ee989dd873becd36d360484bffd3d4a7fac94460227ef275431bab834f3",
+          "bytes": 354369
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/visual_03_1546827074209_1644920018398.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_03_1546827074209_1644920018398.jpg",
+          "sha256": "07c54fe76fdef88d343bd0a73be643d7b0e246c0c14e710203bce0a8e254c7f4",
+          "bytes": 355811
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/visual_04__1546827253168_mo_1642655308921.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_04__1546827253168_mo_1642655308921.jpg",
+          "sha256": "e7bf67636faaea6384a272e029a09ab6d5ef5ac579a8252befc8c54362412ad3",
+          "bytes": 217753
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/visual_04__1546827253168_pc_1642658864124.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_04__1546827253168_pc_1642658864124.jpg",
+          "sha256": "02370200285cc327d7c554a307fe9f97ebb0cb18cbf011233cbb7f942b1612bb",
+          "bytes": 410341
+        },
+        {
+          "url": "https://www.lge.co.kr/kr/business/images/RF/specDem/R-L281ML_2p_1555388082227_1625812707072.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/R-L281ML_2p_1555388082227_1625812707072.jpg",
+          "sha256": "e80e150148842ba7f939b5acb3ae3e3d1020ef9f964537656c1513af571030a5",
+          "bytes": 84492
+        }
+      ]
+    }
+  ],
+  "support": [
+    {
+      "model": "M272PR34BL",
+      "url": "https://www.lge.co.kr/support/product-M272PR34BL",
+      "final_url": "https://www.lge.co.kr/support/product-M272PR34BL",
+      "sha256": "dd2a2738a6acdf820328635a7f19f7985987eec78de6dccb0aa1fa54f23043bd",
+      "download_links": [
+        "https://gscs-b2c.lge.com/downloadFile?fileId=rQQMbohqxQNePyXOR0AzEQ",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ss0k5hE4FK1gjeNiqwcUYg"
+      ],
+      "retrieved": true
+    },
+    {
+      "model": "M272PR34BR",
+      "url": "https://www.lge.co.kr/support/product-M272PR34BR",
+      "final_url": "https://www.lge.co.kr/support/product-M272PR34BR",
+      "sha256": "b15a83da6f8bb4b833a952d1ce24036db033f63164259142a8f28d2361fb1454",
+      "download_links": [
+        "https://gscs-b2c.lge.com/downloadFile?fileId=rQQMbohqxQNePyXOR0AzEQ",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ss0k5hE4FK1gjeNiqwcUYg"
+      ],
+      "retrieved": true
+    },
+    {
+      "model": "RSK221JVPL",
+      "url": "https://www.lge.co.kr/support/product-RSK221JVPL",
+      "final_url": "https://www.lge.co.kr/support/product-RSK221JVPL",
+      "sha256": "281ff7c5fe8fc7830e4818759d749d5b8885f9e6c8c9679285a62f77d5d97e6b",
+      "download_links": [
+        "https://gscs-b2c.lge.com/downloadFile?fileId=L1iRvtAMrmUtA1TEaYcA",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=uQAkBGe9KtRYGBJLI64bJA"
+      ],
+      "retrieved": true
+    },
+    {
+      "model": "RSK221JVPR",
+      "url": "https://www.lge.co.kr/support/product-RSK221JVPR",
+      "final_url": "https://www.lge.co.kr/support/product-RSK221JVPR",
+      "sha256": "572f701199c2e57343a1de823603ba3849d240b280c801c48ffb3832cedfdb66",
+      "download_links": [
+        "https://gscs-b2c.lge.com/downloadFile?fileId=L1iRvtAMrmUtA1TEaYcA",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=uQAkBGe9KtRYGBJLI64bJA"
+      ],
+      "retrieved": true
+    }
+  ],
+  "full_service_SKU_suffix": "not_verified_do_not_invent_AKOR",
+  "physical_installation": "needs_verification"
+}

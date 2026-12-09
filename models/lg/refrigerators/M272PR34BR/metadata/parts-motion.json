@@ -1,0 +1,199 @@
+{
+  "sku": "M272PR34BR",
+  "model": "M272PR34BR",
+  "nodes": {
+    "door_lower": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": 1,
+      "anchor_mm": [
+        272,
+        -270.5,
+        0
+      ],
+      "max_deg": 115,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "software_limit_status": "official_illustrated_pose_used_as_provisional_cap",
+      "path_status": "photo_reconstructed_unverified",
+      "source": "Exact B2B installation image;115degree pose is shown, complete hinge law is not supplied"
+    },
+    "door_upper": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": 1,
+      "anchor_mm": [
+        272,
+        -270.5,
+        0
+      ],
+      "max_deg": 115,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "software_limit_status": "official_illustrated_pose_used_as_provisional_cap",
+      "path_status": "photo_reconstructed_unverified",
+      "source": "Exact B2B installation image;115degree pose is shown, complete hinge law is not supplied"
+    },
+    "crisper": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 220,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "freezer_drawer_1": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    },
+    "freezer_drawer_2": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    },
+    "freezer_drawer_3": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    }
+  },
+  "hinges": {
+    "door_lower": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": 1,
+      "anchor_mm": [
+        272,
+        -270.5,
+        0
+      ],
+      "max_deg": 115,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "software_limit_status": "official_illustrated_pose_used_as_provisional_cap",
+      "path_status": "photo_reconstructed_unverified",
+      "source": "Exact B2B installation image;115degree pose is shown, complete hinge law is not supplied"
+    },
+    "door_upper": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": 1,
+      "anchor_mm": [
+        272,
+        -270.5,
+        0
+      ],
+      "max_deg": 115,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "software_limit_status": "official_illustrated_pose_used_as_provisional_cap",
+      "path_status": "photo_reconstructed_unverified",
+      "source": "Exact B2B installation image;115degree pose is shown, complete hinge law is not supplied"
+    }
+  },
+  "drawers": {
+    "crisper": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 220,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "freezer_drawer_1": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    },
+    "freezer_drawer_2": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    },
+    "freezer_drawer_3": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    }
+  },
+  "units": "m",
+  "up": "Y",
+  "front": "+Z",
+  "parts_coordinate_system": {
+    "units": "mm",
+    "up": "Z",
+    "front": "-Y"
+  },
+  "physical_installation": "needs_verification",
+  "actual_physical_path_verified": false,
+  "official_illustrated_angle_only": 115,
+  "asset": "web/M272PR34BR-interactive.glb",
+  "asset_sha256": "f2325634775ffcd85458408de946251d997bac539f82af0afa3768d1c2ad3d89"
+}

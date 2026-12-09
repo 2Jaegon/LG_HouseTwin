@@ -1,0 +1,19 @@
+{
+  "synthetic_checks": 32,
+  "passed": true,
+  "side_panel_front_cases": [
+    {
+      "side_panel_front_relative_to_closed_front_m": -0.15,
+      "status": "no_overlap_in_current_rendered_pose_only"
+    },
+    {
+      "side_panel_front_relative_to_closed_front_m": 0,
+      "status": "rendered_overlap"
+    },
+    {
+      "side_panel_front_relative_to_closed_front_m": 0.15,
+      "status": "rendered_overlap"
+    }
+  ],
+  "physical_installation": "needs_verification"
+}

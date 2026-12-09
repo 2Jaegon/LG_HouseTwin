@@ -1,0 +1,248 @@
+{
+  "models": [
+    {
+      "sku": "M272PR34BL",
+      "model": "M272PR34BL",
+      "category": "refrigerators",
+      "model_path": "models/lg/refrigerators/M272PR34BL",
+      "asset": "web/M272PR34BL-interactive.glb",
+      "asset_sha256": "d388a4ddef02fe574a76e49b9106ffba99dd0122804fabae9665ff479c5e7414",
+      "nominal_whd_mm": [
+        554,
+        1775,
+        565
+      ],
+      "controller": "tools/modeling/installation/integrated-controller.mjs",
+      "factory": "createIntegratedController",
+      "controller_semantics": "integrated_nodes_v1",
+      "previous_type": "integrated_panel",
+      "preserved_assets": [
+        {
+          "path": "source/v1/M272PR34BL-v1.blend",
+          "sha256": "a13339d433f730984c8948ae4e4d112e5b20be0fa955ae14643c5c0ca31842e8",
+          "bytes": 182478
+        },
+        {
+          "path": "web/M272PR34BL-closed.glb",
+          "sha256": "6bb4ba8d434026a13f501e54480bb5ad48e02cf7ca19356fcb80bd1059eef01d",
+          "bytes": 1578548
+        },
+        {
+          "path": "web/M272PR34BL-furniture-panel-example.glb",
+          "sha256": "c92abb5ab1cc77d86ca7d8bfc85fadf0eb9a10dbc5d2aa1ad338432ad8423994",
+          "bytes": 94908
+        },
+        {
+          "path": "web/M272PR34BL-installed-example.glb",
+          "sha256": "3f3fed6f07d2cdbc86fbf4c2d6106f2718e40aed97a0bda36f70eaf30eb42823",
+          "bytes": 1672228
+        },
+        {
+          "path": "web/M272PR34BL-interactive.glb",
+          "sha256": "d388a4ddef02fe574a76e49b9106ffba99dd0122804fabae9665ff479c5e7414",
+          "bytes": 1582712
+        },
+        {
+          "path": "web/M272PR34BL-open.glb",
+          "sha256": "0bb2575c46430d8282be8abbd9c9dea1a1e4d1d00d8ed2f747f80a1712bade56",
+          "bytes": 1578656
+        },
+        {
+          "path": "source/v1/M272PR34BL-v1.f3d",
+          "sha256": "bb7ea7cb63631a3df38e9f94d05b1bb574c39ba3d1c01d761793e53207c39fe0",
+          "bytes": 494345
+        },
+        {
+          "path": "source/v1/M272PR34BL-v1.step",
+          "sha256": "acc21039580d369f21acffff8803811ae39b1d289d618ec7c5e0a805c536f827",
+          "bytes": 951369
+        }
+      ],
+      "contract": "models/lg/refrigerators/M272PR34BL/metadata/installation-layout.json",
+      "contract_sha256": "314d00e3aa4ff5af0afbc02929af0c6429b40fe1b177ef0b4600e8ad66b34ae4"
+    },
+    {
+      "sku": "M272PR34BR",
+      "model": "M272PR34BR",
+      "category": "refrigerators",
+      "model_path": "models/lg/refrigerators/M272PR34BR",
+      "asset": "web/M272PR34BR-interactive.glb",
+      "asset_sha256": "f2325634775ffcd85458408de946251d997bac539f82af0afa3768d1c2ad3d89",
+      "nominal_whd_mm": [
+        554,
+        1775,
+        565
+      ],
+      "controller": "tools/modeling/installation/integrated-controller.mjs",
+      "factory": "createIntegratedController",
+      "controller_semantics": "integrated_nodes_v1",
+      "previous_type": "integrated_panel",
+      "preserved_assets": [
+        {
+          "path": "source/v1/M272PR34BR-v1.blend",
+          "sha256": "77ed18fb3bdd363c3ad28eeb3238de9c748d3d23819452ffa2f184082c5b5f03",
+          "bytes": 182536
+        },
+        {
+          "path": "web/M272PR34BR-closed.glb",
+          "sha256": "605ab6583201a3e4a9ac717678554671d6b8b6ac7837ba8926ab13e0577e37a5",
+          "bytes": 1578592
+        },
+        {
+          "path": "web/M272PR34BR-furniture-panel-example.glb",
+          "sha256": "feb2a95e62add37301efcacf25a9ec1f17afb389d9d9e075f9a004712c867007",
+          "bytes": 94912
+        },
+        {
+          "path": "web/M272PR34BR-installed-example.glb",
+          "sha256": "c644302cce46371dc9d14302e2d083f04da8a4885cee700bfa662bc91f389db4",
+          "bytes": 1672276
+        },
+        {
+          "path": "web/M272PR34BR-interactive.glb",
+          "sha256": "f2325634775ffcd85458408de946251d997bac539f82af0afa3768d1c2ad3d89",
+          "bytes": 1582756
+        },
+        {
+          "path": "web/M272PR34BR-open.glb",
+          "sha256": "4e9978f9fbc924ac4537827e678bff2ee83d8f47bf3135e6421e10e08f2896b1",
+          "bytes": 1578696
+        },
+        {
+          "path": "source/v1/M272PR34BR-v1.f3d",
+          "sha256": "698653d6b43e20fad1e8aa95336435c6d97feff08464385d0b3013dcd7d4e2cf",
+          "bytes": 495081
+        },
+        {
+          "path": "source/v1/M272PR34BR-v1.step",
+          "sha256": "3eb30f5e498eeb2689c16060fab9284b3340ec6dc35b745addca504c61a0afcf",
+          "bytes": 951161
+        }
+      ],
+      "contract": "models/lg/refrigerators/M272PR34BR/metadata/installation-layout.json",
+      "contract_sha256": "6fdcf8530e2c492250bdb76768ef26818e80143df0ed1900e2205f3b359b6c19"
+    },
+    {
+      "sku": "RSK221JVPL",
+      "model": "RSK221JVPL",
+      "category": "kimchi-refrigerators",
+      "model_path": "models/lg/kimchi-refrigerators/RSK221JVPL",
+      "asset": "web/RSK221JVPL-interactive.glb",
+      "asset_sha256": "e74c7a1bd0f107265bd3d684363c1bbe7627d7ff826c0549b1ca7a2c9c4ffaa4",
+      "nominal_whd_mm": [
+        554,
+        1775,
+        545
+      ],
+      "controller": "tools/modeling/installation/integrated-controller.mjs",
+      "factory": "createIntegratedController",
+      "controller_semantics": "integrated_nodes_v1",
+      "previous_type": "integrated_panel",
+      "preserved_assets": [
+        {
+          "path": "source/v1/RSK221JVPL-v1.blend",
+          "sha256": "3e4134458be69a34261a61bf13b585b390df260709370fbb8bd42fb972d874dc",
+          "bytes": 241910
+        },
+        {
+          "path": "web/RSK221JVPL-closed.glb",
+          "sha256": "eff723679d37e6ac312c8e6d8ed48139d9735fd2fb8b51221503911a8b7bc05b",
+          "bytes": 2594656
+        },
+        {
+          "path": "web/RSK221JVPL-furniture-panel-example.glb",
+          "sha256": "c49c5d5a236bf3976e6b7d3629da3243cc37bce63099ded354449677fd75ffd3",
+          "bytes": 98928
+        },
+        {
+          "path": "web/RSK221JVPL-installed-example.glb",
+          "sha256": "2ffe72d2666acea3da7f6b5f1069fdfb3b2bf764000ad84e66238d5dadbe9beb",
+          "bytes": 2690796
+        },
+        {
+          "path": "web/RSK221JVPL-interactive.glb",
+          "sha256": "e74c7a1bd0f107265bd3d684363c1bbe7627d7ff826c0549b1ca7a2c9c4ffaa4",
+          "bytes": 2602240
+        },
+        {
+          "path": "web/RSK221JVPL-open.glb",
+          "sha256": "92b6d8df3490b4a0197e1f346e3336ca5eeb45933d7bf7385e0f51993b04a1db",
+          "bytes": 2594768
+        },
+        {
+          "path": "source/v1/RSK221JVPL-v1.f3d",
+          "sha256": "d13cf8291e0ad3921358c92602f0fb3148e79539e1360b5fe5e5391c1eeb34b5",
+          "bytes": 800108
+        },
+        {
+          "path": "source/v1/RSK221JVPL-v1.step",
+          "sha256": "5b99e6e08b9d2003d91104b3a59b50f6949a4c9d8529514cc8a9e832e38d6806",
+          "bytes": 1609531
+        }
+      ],
+      "contract": "models/lg/kimchi-refrigerators/RSK221JVPL/metadata/installation-layout.json",
+      "contract_sha256": "49d4d2ccf73f0c1b4da501abcc8ec0e569d1102126df8c814f73ca2c65d695f2"
+    },
+    {
+      "sku": "RSK221JVPR",
+      "model": "RSK221JVPR",
+      "category": "kimchi-refrigerators",
+      "model_path": "models/lg/kimchi-refrigerators/RSK221JVPR",
+      "asset": "web/RSK221JVPR-interactive.glb",
+      "asset_sha256": "44ffa26231503289e5d5f675ad647238302ab7dc60f45b3746e3e62a23f8e784",
+      "nominal_whd_mm": [
+        554,
+        1775,
+        545
+      ],
+      "controller": "tools/modeling/installation/integrated-controller.mjs",
+      "factory": "createIntegratedController",
+      "controller_semantics": "integrated_nodes_v1",
+      "previous_type": "integrated_panel",
+      "preserved_assets": [
+        {
+          "path": "source/v1/RSK221JVPR-v1.blend",
+          "sha256": "0fe626618548b4678ea365ef3c18cbec0cf9994c817c72f6bd77f9dbf92a8bea",
+          "bytes": 241814
+        },
+        {
+          "path": "web/RSK221JVPR-closed.glb",
+          "sha256": "4198df83d9bb7a7346eb85fe0e06af8602271295e3d670a21a024ddb24a51788",
+          "bytes": 2594700
+        },
+        {
+          "path": "web/RSK221JVPR-furniture-panel-example.glb",
+          "sha256": "73656c99f4498c0a10d15aa8de77ac7e623f68bc30206726b6d48cfbaf713ff8",
+          "bytes": 98932
+        },
+        {
+          "path": "web/RSK221JVPR-installed-example.glb",
+          "sha256": "875bd3d0f118c104c78325c8d7f1674852cd7df5ede4fc9e59d610a148305a91",
+          "bytes": 2690848
+        },
+        {
+          "path": "web/RSK221JVPR-interactive.glb",
+          "sha256": "44ffa26231503289e5d5f675ad647238302ab7dc60f45b3746e3e62a23f8e784",
+          "bytes": 2602284
+        },
+        {
+          "path": "web/RSK221JVPR-open.glb",
+          "sha256": "fa9ec86ea4d9c828dbc72110a5174e445ab0e9e35ac5211404dceeb17fca68f4",
+          "bytes": 2594812
+        },
+        {
+          "path": "source/v1/RSK221JVPR-v1.f3d",
+          "sha256": "3d67cdee52d98d1b5ff0c3e45df00f18c89cef5bfc0ebde7a20011af561646bb",
+          "bytes": 800775
+        },
+        {
+          "path": "source/v1/RSK221JVPR-v1.step",
+          "sha256": "d27e962ffe667cb33efbcb1044e6adb1be11846f347ce9f85d41013234c8c329",
+          "bytes": 1609323
+        }
+      ],
+      "contract": "models/lg/kimchi-refrigerators/RSK221JVPR/metadata/installation-layout.json",
+      "contract_sha256": "83a62d84a30bf3b4909b5932c8582e268663118d9c9a1a58f76b22a411b0559f"
+    }
+  ]
+}

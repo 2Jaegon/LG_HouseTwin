@@ -16,7 +16,9 @@ export function attachRig(root,clips,motion,module,row){
    const from=values[id]||0;if(f>from&&contactGuard){const node=root.getObjectByName(id),start=node.getWorldPosition(new T.Vector3());nativeDrawer(id,f);root.updateMatrixWorld(true);const delta=node.getWorldPosition(new T.Vector3()).sub(start);nativeDrawer(id,from);root.updateMatrixWorld(true);const limited=contactGuard.limit(id,from,f,delta);f=limited.fraction;if(limited.limited)motionSafety.by_control[id]=limited;else delete motionSafety.by_control[id];}
    else delete motionSafety.by_control[id];actual=nativeDrawer(id,f);
   }else{if(Math.abs((values[id]||0)-f)>1e-9)retract();if(kimchi)actual=native.set(id,f);else actual=motion.hinges?native.setDoor(id,f*c.max):native.setDoor(f*c.max);}
-  values[id]=typeof actual==='number'?(c.kind==='rotation'&&!kimchi?actual/c.max:actual):f;root.updateMatrixWorld(true);return values[id];}
+  values[id]=typeof actual==='number'?(c.kind==='rotation'&&!kimchi?actual/c.max:actual):f;
+  if(row.controller_semantics==='integrated_nodes_v1'){const snapshot=native.snapshot().values;for(const key of Object.keys(values))values[key]=snapshot[key]??values[key];}
+  root.updateMatrixWorld(true);return values[id];}
  function reset(){native.reset();for(const id of Object.keys(values))values[id]=0;for(const id of Object.keys(motionSafety.by_control))delete motionSafety.by_control[id];root.updateMatrixWorld(true);}
  function all(f){if(f===0){reset();return;}openMain();for(const c of controls.filter(c=>c.kind==='translation'))set(c.id,f);}
  reset();const rest=new T.Box3().setFromObject(root,true);const baseBounds={min:rest.min.toArray(),max:rest.max.toArray()};

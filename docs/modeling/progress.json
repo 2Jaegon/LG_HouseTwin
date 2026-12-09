@@ -1955,5 +1955,24 @@
     "production_deployed": false,
     "zip_manifest": "docs/modeling/top-clearance-20261209/aggregate-package.json",
     "next": "WebGL-capable permitted browser: verify current three v5 assets opening/closing/individual controls/rotation and three new100mm layout labels; obtain exact-SKU top heat clearance for remaining seven"
+  },
+  "integrated_panel_20261209": {
+    "models": [
+      "M272PR34BL",
+      "M272PR34BR",
+      "RSK221JVPL",
+      "RSK221JVPR"
+    ],
+    "total_combined_delivery_models": 51,
+    "existing_47_registry_preserved": true,
+    "status": "sources_and_r160_file_checks_saved_browser_QA_pending",
+    "runtime_assertions": 679,
+    "cabinet_warning_checks": 32,
+    "current_M876_overlap_reproduced": true,
+    "actual_Fusion_and_Blender_saved_reopened": true,
+    "actual_r160_browser_QA": "pending",
+    "physical_installation": "needs_verification",
+    "production_deployed": false,
+    "next": "Actual WebGL r160 individual controls/reset/rotation and cabinet-warning screen review; exact-model hinge law, thermal gaps, ventilation free area and M272 depth datum confirmation"
   }
 }

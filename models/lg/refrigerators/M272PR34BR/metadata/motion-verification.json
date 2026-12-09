@@ -1,0 +1,12 @@
+{
+  "sku": "M272PR34BR",
+  "asset_sha256": "f2325634775ffcd85458408de946251d997bac539f82af0afa3768d1c2ad3d89",
+  "configured_full_extension": "configured_visual_travel_reached",
+  "limited_drawers": [],
+  "native_full_pose_surface_crossings": null,
+  "actual_physical_path_verified": false,
+  "physical_installation": "needs_verification",
+  "actual_browser_QA": "pending",
+  "r160_file_test": "qa/runtime-r160.json",
+  "note": "File clips at five poses, visual drawer guard and clone/rotation checks passed. This is neither continuous physical swept-volume certification nor actual browser QA."
+}

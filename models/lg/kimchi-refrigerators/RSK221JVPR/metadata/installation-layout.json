@@ -1,0 +1,218 @@
+{
+  "schema": "housetwin.installation-layout/1",
+  "revision": "integrated-panel-20261209-v1",
+  "sku": "RSK221JVPR",
+  "model": "RSK221JVPR",
+  "category": "kimchi-refrigerators",
+  "type": {
+    "category": "fully_integrated",
+    "official_label": "가구도어 부착형",
+    "source_url": "https://www.lge.co.kr/kr/business/product/builtin/cooling-list/lg-RSK221JVPL-R"
+  },
+  "nominal_whd_mm": [
+    554,
+    1775,
+    545
+  ],
+  "asset_sha256": "44ffa26231503289e5d5f675ad647238302ab7dc60f45b3746e3e62a23f8e784",
+  "profiles": [
+    {
+      "id": "dedicated_integrated",
+      "label": "가구도어 부착형 · 전용 설치 도해 · 환기/패널/고정 확인 필요",
+      "context": "dedicated fully integrated single appliance",
+      "clearances_mm": {
+        "rear": null,
+        "left": null,
+        "right": null,
+        "top": null
+      },
+      "official_opening_whd_mm": [
+        564,
+        1800,
+        570
+      ],
+      "recommended_depth_mm": null,
+      "evidence": {},
+      "sources": [
+        {
+          "category": "official_B2B_product_spec",
+          "url": "https://www.lge.co.kr/kr/business/product/builtin/cooling-list/lg-RSK221JVPL-R",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/official-product-text.txt",
+          "sha256": "7b55e64a535d999413b8fdf7bb734c2272956c1248c8c7d4c5fb14c7783d3a9a",
+          "section": "기본사양"
+        },
+        {
+          "category": "official_exact_product_linked_installation_image",
+          "url": "https://www.lge.co.kr/kr/business/images/RF/features/K221PR14BL1_1627362159098_1721011673929.jpg",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/K221PR14BL1_1627362159098_1721011673929.jpg",
+          "sha256": "7a063385a373c2a347a6eadd5b97cae06ca5eddbab43c6322f6b4a341a14e705",
+          "section": "가구도어 제품 설치 가이드",
+          "reviewed": "2026-12-09"
+        },
+        {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=uQAkBGe9KtRYGBJLI64bJA",
+          "file": "docs/modeling/integrated-panel-20261209/references/uQAkBGe9KtRYGBJLI64bJA.pdf",
+          "sha256": "070000c07645bc37dfe41f8109cdea90d28a01b61aacf0fe964d2f86efa28c39",
+          "bytes": 1519585,
+          "extracted_HTML": [],
+          "page": 7,
+          "category": "official_exact_support_linked_manual_ventilation_warning"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "cabinet_board18",
+          "label": "전용 설치 도해의18mm 가구장 두께 기준 확인"
+        },
+        {
+          "id": "panel_weight",
+          "label": "가구도어 각 문당13kg 이하 확인"
+        },
+        {
+          "id": "cabinet_level",
+          "label": "가구장 수평·수직 및 내측 기울기0.1도 이내 확인"
+        },
+        {
+          "id": "rear_air_shaft",
+          "label": "도해의 후면 통풍통로50(+5)mm 및 상·하부 개방 연속성 확인 · 제품 후면 이격과 별도"
+        },
+        {
+          "id": "toe_and_vent",
+          "label": "도해의100(+5)mm 받침/하부 구조와400mm이상×50mm이상 구획 등 환기 상세를 전체 도면 기준으로 확인"
+        },
+        {
+          "id": "panel_fixing",
+          "label": "전용 고정 브래킷·경첩·가구도어 부착 및 설치기사 작업 확인"
+        },
+        {
+          "id": "hinge_space",
+          "label": "115도 도해와 좌우 측판형/표준형의237/252mm 인접 공간 표시를 해당 기준면에 맞춰 확인"
+        }
+      ],
+      "integrated_ventilation": {
+        "inlet_area_cm2": null,
+        "outlet_area_cm2": null
+      },
+      "furniture_panel_limits": {
+        "each_panel_max_kg": 13,
+        "board_reference_mm": 18,
+        "panel_material_and_thickness": "needs_verification",
+        "panel_width_standard_mm": 594,
+        "panel_width_side_configuration_mm": 592
+      },
+      "reference_only": {
+        "official_door_diagram_deg": 115,
+        "official_max_deg": null,
+        "posterior_shaft_depth_mm": 50,
+        "shaft_tolerance_plus_mm": 5,
+        "cabinet_inner_wh_tolerance_plus_mm": [
+          2,
+          3
+        ],
+        "residual_space_not_registered_as_heat_gaps": true
+      }
+    }
+  ],
+  "default_profile": "dedicated_integrated",
+  "source_conflicts": [],
+  "physical_installation": "needs_verification",
+  "physical_door_path_verified": false,
+  "no_unknown_value_defaults": true,
+  "model_geometry_preserved": false,
+  "site_requirements": {
+    "schema": "housetwin.site-requirements/1",
+    "sku": "RSK221JVPR",
+    "revision": "integrated-panel-20261209-v1",
+    "ventilation": {
+      "continuous_inlet_outlet_path_required": true,
+      "minimum_inlet_area_cm2": null,
+      "minimum_outlet_area_cm2": null,
+      "area_source": null,
+      "source_note": "Exact B2B shaft/cutout geometry must be checked as a connected route; geometric opening is not grille free area"
+    },
+    "water": {
+      "required": null,
+      "required_for": null,
+      "sources": [
+        {
+          "category": "official_B2B_product_spec",
+          "url": "https://www.lge.co.kr/kr/business/product/builtin/cooling-list/lg-RSK221JVPL-R",
+          "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/official-product-text.txt",
+          "sha256": "7b55e64a535d999413b8fdf7bb734c2272956c1248c8c7d4c5fb14c7783d3a9a",
+          "section": "기본사양",
+          "finding": "Applicability not explicitly established; do not borrow another model water rule"
+        }
+      ],
+      "pressure_kpa": null,
+      "pressure_source": null,
+      "upper_pressure_boundary_warning": false,
+      "maximum_hose_length_mm": null,
+      "minimum_bend_radius_mm": null,
+      "approved_hose_length_source": null,
+      "unknown": [
+        "Exact applicability and route require verification"
+      ]
+    },
+    "electrical": {
+      "voltage_v": null,
+      "frequency_hz": null,
+      "source": null,
+      "grounding_required": null,
+      "grounding_source": null,
+      "dedicated_socket_required": null,
+      "dedicated_socket_source": null,
+      "minimum_circuit_current_a": null,
+      "cord_length_mm": null
+    },
+    "floor": {
+      "adjustable_leg_extension_range_mm": null,
+      "maximum_floor_step_mm": null,
+      "maximum_slope_degrees": null,
+      "source": null,
+      "note": "Cabinet plumb0.1degree is not the adjustable-leg or floor-slope limit"
+    },
+    "motion": {
+      "required_actions": [
+        "door_lower",
+        "door_upper",
+        "cover_1",
+        "kimchi_container_1",
+        "kimchi_container_2",
+        "cover_2",
+        "kimchi_container_3",
+        "kimchi_container_4",
+        "kimchi_container_5",
+        "kimchi_container_6",
+        "cover_3",
+        "kimchi_container_7",
+        "kimchi_container_8",
+        "cover_4",
+        "kimchi_container_9",
+        "kimchi_container_10",
+        "cover_5",
+        "kimchi_container_11",
+        "kimchi_container_12",
+        "lower_storage_drawer"
+      ],
+      "whole_continuous_path_required": true,
+      "physical_model_path_verified": false,
+      "physical_path_source": null,
+      "required_obstacle_categories": [
+        "wall_molding",
+        "furniture_toe_kick",
+        "adjacent_appliance",
+        "adjacent_furniture"
+      ]
+    },
+    "delivery": {
+      "packed_or_disassembled_envelope_whd_mm": null,
+      "source": null,
+      "turns_and_full_route_required": true
+    },
+    "maintenance": {
+      "minimum_extraction_mm": null,
+      "source": null
+    },
+    "physical_installation": "needs_verification"
+  }
+}

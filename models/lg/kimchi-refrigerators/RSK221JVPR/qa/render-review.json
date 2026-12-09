@@ -1,0 +1,22 @@
+{
+  "model": "RSK221JVPR",
+  "images": [
+    {
+      "path": "qa/GLB-closed.png",
+      "actual_source_glb": "web/RSK221JVPR-closed.glb",
+      "source_sha256": "4198df83d9bb7a7346eb85fe0e06af8602271295e3d670a21a024ddb24a51788",
+      "sha256": "7b430df913bf60d4ded1c4974339db73251059a82430fe96675315e409cfaf2a",
+      "renderer": "Blender Cycles CPU; not r160 browser"
+    },
+    {
+      "path": "qa/GLB-open.png",
+      "actual_source_glb": "web/RSK221JVPR-open.glb",
+      "source_sha256": "fa9ec86ea4d9c828dbc72110a5174e445ab0e9e35ac5211404dceeb17fca68f4",
+      "sha256": "274b2dd940cba4ebc413b235b307fbe70db6be13fc2d8eab4b6f52eddeb65b69",
+      "renderer": "Blender Cycles CPU; not r160 browser"
+    }
+  ],
+  "actual_fresh_GLB_import": true,
+  "physical_accuracy_percent": null,
+  "actual_browser_QA": false
+}

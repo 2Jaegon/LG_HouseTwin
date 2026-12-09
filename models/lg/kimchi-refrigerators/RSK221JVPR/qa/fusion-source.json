@@ -1,0 +1,37 @@
+{
+  "model": "RSK221JVPR",
+  "actual_tool": "Autodesk Fusion",
+  "body_count": 248,
+  "new_document_only": true,
+  "existing_documents_not_closed": true,
+  "actual_F3D_export": true,
+  "actual_STEP_export": true,
+  "reopened_F3D": true,
+  "body_edit_revert": true,
+  "reopened_nominal_whd_mm": [
+    554.05,
+    1775.06,
+    545.0500000000001
+  ],
+  "files": [
+    {
+      "path": "source/v1/RSK221JVPR-v1.f3d",
+      "sha256": "3d67cdee52d98d1b5ff0c3e45df00f18c89cef5bfc0ebde7a20011af561646bb",
+      "bytes": 800775
+    },
+    {
+      "path": "source/v1/RSK221JVPR-v1.step",
+      "sha256": "d27e962ffe667cb33efbcb1044e6adb1be11846f347ce9f85d41013234c8c329",
+      "bytes": 1609323
+    }
+  ],
+  "physical_installation": "needs_verification",
+  "scope": "Closed BREP body boxes share the BLEND source specification; fine bevel/PBR/rig and cabinet-panel examples authored in Blender",
+  "STEP_reopened": true,
+  "STEP_reopened_body_count": 248,
+  "STEP_reopened_whd_mm": [
+    554.0500000000002,
+    1775.06,
+    545.0500000000001
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "model_count": 4,
+  "total_delivery_models": 51,
+  "assertions": 679,
+  "passed": true,
+  "models": [
+    {
+      "sku": "M272PR34BL",
+      "three_revision": "160",
+      "actual_GLB_loaded": true,
+      "closed_whd_mm": [
+        554.0000200271606,
+        1775.0000953674316,
+        565.0000007748604
+      ],
+      "clip_samples": 30,
+      "max_file_pose_delta_mm": 0.00001539231526047637,
+      "configured_full_open_fractions": {
+        "door_lower": 1,
+        "door_upper": 1,
+        "crisper": 1,
+        "freezer_drawer_1": 1,
+        "freezer_drawer_2": 1,
+        "freezer_drawer_3": 1
+      },
+      "drawer_contact_limits": {},
+      "independent_clone": true,
+      "reset_and_rotation_passed": true,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "physical_installation": "needs_verification",
+      "actual_browser_QA": "pending"
+    },
+    {
+      "sku": "M272PR34BR",
+      "three_revision": "160",
+      "actual_GLB_loaded": true,
+      "closed_whd_mm": [
+        554.0000200271606,
+        1775.0000953674316,
+        565.0000007748604
+      ],
+      "clip_samples": 30,
+      "max_file_pose_delta_mm": 0.00001539231526047637,
+      "configured_full_open_fractions": {
+        "door_lower": 1,
+        "door_upper": 1,
+        "crisper": 1,
+        "freezer_drawer_1": 1,
+        "freezer_drawer_2": 1,
+        "freezer_drawer_3": 1
+      },
+      "drawer_contact_limits": {},
+      "independent_clone": true,
+      "reset_and_rotation_passed": true,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "physical_installation": "needs_verification",
+      "actual_browser_QA": "pending"
+    },
+    {
+      "sku": "RSK221JVPL",
+      "three_revision": "160",
+      "actual_GLB_loaded": true,
+      "closed_whd_mm": [
+        554.0000200271606,
+        1775.0000953674316,
+        544.9999954104424
+      ],
+      "clip_samples": 100,
+      "max_file_pose_delta_mm": 0.0000878053904340902,
+      "configured_full_open_fractions": {
+        "door_lower": 1,
+        "door_upper": 1,
+        "cover_1": 1,
+        "kimchi_container_1": 1,
+        "kimchi_container_2": 1,
+        "cover_2": 1,
+        "kimchi_container_3": 1,
+        "kimchi_container_4": 1,
+        "kimchi_container_5": 1,
+        "kimchi_container_6": 1,
+        "cover_3": 1,
+        "kimchi_container_7": 1,
+        "kimchi_container_8": 1,
+        "cover_4": 1,
+        "kimchi_container_9": 1,
+        "kimchi_container_10": 1,
+        "cover_5": 1,
+        "kimchi_container_11": 1,
+        "kimchi_container_12": 1,
+        "lower_storage_drawer": 1
+      },
+      "drawer_contact_limits": {},
+      "independent_clone": true,
+      "reset_and_rotation_passed": true,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "physical_installation": "needs_verification",
+      "actual_browser_QA": "pending"
+    },
+    {
+      "sku": "RSK221JVPR",
+      "three_revision": "160",
+      "actual_GLB_loaded": true,
+      "closed_whd_mm": [
+        554.0000200271606,
+        1775.0000953674316,
+        544.9999954104424
+      ],
+      "clip_samples": 100,
+      "max_file_pose_delta_mm": 0.0000878053904340902,
+      "configured_full_open_fractions": {
+        "door_lower": 1,
+        "door_upper": 1,
+        "cover_1": 1,
+        "kimchi_container_1": 1,
+        "kimchi_container_2": 1,
+        "cover_2": 1,
+        "kimchi_container_3": 1,
+        "kimchi_container_4": 1,
+        "kimchi_container_5": 1,
+        "kimchi_container_6": 1,
+        "cover_3": 1,
+        "kimchi_container_7": 1,
+        "kimchi_container_8": 1,
+        "cover_4": 1,
+        "kimchi_container_9": 1,
+        "kimchi_container_10": 1,
+        "cover_5": 1,
+        "kimchi_container_11": 1,
+        "kimchi_container_12": 1,
+        "lower_storage_drawer": 1
+      },
+      "drawer_contact_limits": {},
+      "independent_clone": true,
+      "reset_and_rotation_passed": true,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "physical_installation": "needs_verification",
+      "actual_browser_QA": "pending"
+    }
+  ],
+  "user_M876_cabinet_overlap_reproduced": {
+    "scope": "current_rendered_pose",
+    "continuous_full_sweep_verified": false,
+    "physical_installation": "needs_verification",
+    "real_door_path": "needs_verification",
+    "contacts": [
+      {
+        "control": "door_lower_left",
+        "moving_mesh": "door_lower_left_gasket_bottom",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_lower_left",
+        "moving_mesh": "door_lower_left_gasket_top",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_lower_left",
+        "moving_mesh": "door_lower_left_liner",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_lower_left",
+        "moving_mesh": "Lower-1Frame",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_lower_left",
+        "moving_mesh": "Lower-1Panel",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "basket_upper_left_1_bottom",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "basket_upper_left_1_front",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "basket_upper_left_2_bottom",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "basket_upper_left_2_front",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "basket_upper_left_3_bottom",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "basket_upper_left_3_front",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_magic_left",
+        "moving_mesh": "door_magic_left_back_edge_bottom",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_magic_left",
+        "moving_mesh": "door_magic_left_back_edge_top",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_magic_left",
+        "moving_mesh": "magic_left_cover_inner_skin",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_magic_left",
+        "moving_mesh": "Upper-1Panel",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "door_upper_left_gasket_bottom",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "door_upper_left_gasket_top",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "door_upper_left_white_portal_bottom",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "door_upper_left_white_portal_top",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "magic_left_inner_return_0",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "magic_left_inner_return_1",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "magic_left_inner_return_2",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "magic_left_inner_return_3",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_upper_left",
+        "moving_mesh": "Upper-1Frame",
+        "cabinet_panel": "side_-1"
+      },
+      {
+        "control": "door_lower_right",
+        "moving_mesh": "door_lower_right_gasket_bottom",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_lower_right",
+        "moving_mesh": "door_lower_right_gasket_top",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_lower_right",
+        "moving_mesh": "door_lower_right_liner",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_lower_right",
+        "moving_mesh": "Lower1Frame",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_lower_right",
+        "moving_mesh": "Lower1Panel",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_upper_right",
+        "moving_mesh": "basket_upper_right_1_bottom",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_upper_right",
+        "moving_mesh": "basket_upper_right_1_front",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_upper_right",
+        "moving_mesh": "basket_upper_right_2_bottom",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_upper_right",
+        "moving_mesh": "basket_upper_right_2_front",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_upper_right",
+        "moving_mesh": "basket_upper_right_3_bottom",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_upper_right",
+        "moving_mesh": "basket_upper_right_3_front",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_magic_right",
+        "moving_mesh": "door_magic_right_back_edge_bottom",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_magic_right",
+        "moving_mesh": "door_magic_right_back_edge_top",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_magic_right",
+        "moving_mesh": "Upper1Panel",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_upper_right",
+        "moving_mesh": "door_upper_right_gasket_bottom",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_upper_right",
+        "moving_mesh": "door_upper_right_gasket_top",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_upper_right",
+        "moving_mesh": "door_upper_right_white_portal_bottom",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_upper_right",
+        "moving_mesh": "door_upper_right_white_portal_top",
+        "cabinet_panel": "side_1"
+      },
+      {
+        "control": "door_upper_right",
+        "moving_mesh": "Upper1Frame",
+        "cabinet_panel": "side_1"
+      }
+    ],
+    "status": "rendered_overlap"
+  },
+  "actual_browser_QA": "pending",
+  "physical_installation": "needs_verification"
+}

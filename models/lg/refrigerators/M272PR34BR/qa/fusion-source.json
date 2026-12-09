@@ -1,0 +1,37 @@
+{
+  "model": "M272PR34BR",
+  "actual_tool": "Autodesk Fusion",
+  "body_count": 151,
+  "new_document_only": true,
+  "existing_documents_not_closed": true,
+  "actual_F3D_export": true,
+  "actual_STEP_export": true,
+  "reopened_F3D": true,
+  "body_edit_revert": true,
+  "reopened_nominal_whd_mm": [
+    554.05,
+    1775.06,
+    565.0500000000001
+  ],
+  "files": [
+    {
+      "path": "source/v1/M272PR34BR-v1.f3d",
+      "sha256": "698653d6b43e20fad1e8aa95336435c6d97feff08464385d0b3013dcd7d4e2cf",
+      "bytes": 495081
+    },
+    {
+      "path": "source/v1/M272PR34BR-v1.step",
+      "sha256": "3eb30f5e498eeb2689c16060fab9284b3340ec6dc35b745addca504c61a0afcf",
+      "bytes": 951161
+    }
+  ],
+  "physical_installation": "needs_verification",
+  "scope": "Closed BREP body boxes share the BLEND source specification; fine bevel/PBR/rig and cabinet-panel examples authored in Blender",
+  "STEP_reopened": true,
+  "STEP_reopened_body_count": 151,
+  "STEP_reopened_whd_mm": [
+    554.0500000000002,
+    1775.06,
+    565.0500000000001
+  ]
+}

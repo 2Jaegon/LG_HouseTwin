@@ -1,0 +1,25 @@
+{
+  "sku": "M272PR34BL",
+  "reviewed_date": "2026-12-09",
+  "method": "Actual exported closed/open GLBs freshly imported into Blender Cycles, then visually compared with exact official B2B photographs.",
+  "closed": {
+    "body_dimensions_match_official": true,
+    "separate_customer_panel_example": true,
+    "reviewed": true
+  },
+  "opened": {
+    "main_two_doors_and_shelf_or_container_layout_reviewed": true,
+    "materials_and_glass_reviewed": true,
+    "reviewed": true
+  },
+  "physical_accuracy_percent": null,
+  "ninety_point_claim": false,
+  "limits": [
+    "Internal component dimensions, hinge path, cover/rail travel and fine printing reconstructed from photographs; not measured.",
+    "These renders are not a WebGL r160 screen test.",
+    "Do not equate code checks with appearance score or field approval."
+  ],
+  "reference_family": "M272PR34",
+  "render_proof": "qa/render-review.json",
+  "actual_browser_QA": "pending"
+}

@@ -1,0 +1,40 @@
+{
+  "model": "RSK221JVPR",
+  "tool": "Blender 5.3.0",
+  "source": "source/v1/RSK221JVPR-v1.blend",
+  "source_sha256": "0fe626618548b4678ea365ef3c18cbec0cf9994c817c72f6bd77f9dbf92a8bea",
+  "actual_saved_and_reopened": true,
+  "vertex_edit_revert": true,
+  "body_mesh_count": 248,
+  "example_panel_mesh_count": 8,
+  "motion_tracks": 20,
+  "exports": [
+    {
+      "path": "web/RSK221JVPR-closed.glb",
+      "sha256": "4198df83d9bb7a7346eb85fe0e06af8602271295e3d670a21a024ddb24a51788",
+      "bytes": 2594700
+    },
+    {
+      "path": "web/RSK221JVPR-open.glb",
+      "sha256": "fa9ec86ea4d9c828dbc72110a5174e445ab0e9e35ac5211404dceeb17fca68f4",
+      "bytes": 2594812
+    },
+    {
+      "path": "web/RSK221JVPR-interactive.glb",
+      "sha256": "44ffa26231503289e5d5f675ad647238302ab7dc60f45b3746e3e62a23f8e784",
+      "bytes": 2602284
+    },
+    {
+      "path": "web/RSK221JVPR-furniture-panel-example.glb",
+      "sha256": "73656c99f4498c0a10d15aa8de77ac7e623f68bc30206726b6d48cfbaf713ff8",
+      "bytes": 98932
+    },
+    {
+      "path": "web/RSK221JVPR-installed-example.glb",
+      "sha256": "875bd3d0f118c104c78325c8d7f1674852cd7df5ede4fc9e59d610a148305a91",
+      "bytes": 2690848
+    }
+  ],
+  "physical_installation": "needs_verification",
+  "source_basis": "New exact model source: none existed in repository; shared mesh construction helpers reused, no freestanding body copied"
+}

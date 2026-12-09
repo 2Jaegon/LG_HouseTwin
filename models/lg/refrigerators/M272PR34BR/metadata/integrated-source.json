@@ -1,0 +1,2986 @@
+{
+  "configuration": {
+    "model": "M272PR34BR",
+    "category": "refrigerators",
+    "side": "right",
+    "whd_mm": [
+      554,
+      1775,
+      565
+    ]
+  },
+  "parts": [
+    {
+      "id": "case_left",
+      "lo": [
+        -277.0,
+        -240.5,
+        0
+      ],
+      "hi": [
+        -253,
+        282.5,
+        1775
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "case_right",
+      "lo": [
+        253,
+        -240.5,
+        0
+      ],
+      "hi": [
+        277.0,
+        282.5,
+        1775
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "case_back",
+      "lo": [
+        -253,
+        242.5,
+        0
+      ],
+      "hi": [
+        253,
+        282.5,
+        1775
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "case_floor",
+      "lo": [
+        -253,
+        -240.5,
+        0
+      ],
+      "hi": [
+        253,
+        242.5,
+        38
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "case_roof",
+      "lo": [
+        -253,
+        -240.5,
+        1730
+      ],
+      "hi": [
+        253,
+        242.5,
+        1775
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "compartment_divider",
+      "lo": [
+        -253,
+        -240.5,
+        656
+      ],
+      "hi": [
+        253,
+        242.5,
+        710.5
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_rear_liner",
+      "lo": [
+        -251,
+        239.5,
+        43
+      ],
+      "hi": [
+        251,
+        242.5,
+        651
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_floor",
+      "lo": [
+        -251,
+        -238.5,
+        38
+      ],
+      "hi": [
+        251,
+        239.5,
+        42
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_ceiling",
+      "lo": [
+        -251,
+        -238.5,
+        652
+      ],
+      "hi": [
+        251,
+        239.5,
+        656
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_side_liner_-253",
+      "lo": [
+        -253,
+        -239.5,
+        42
+      ],
+      "hi": [
+        -249,
+        239.5,
+        652
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_side_liner_249",
+      "lo": [
+        249,
+        -239.5,
+        42
+      ],
+      "hi": [
+        253,
+        239.5,
+        652
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "upper_rear_liner",
+      "lo": [
+        -251,
+        239.5,
+        715.5
+      ],
+      "hi": [
+        251,
+        242.5,
+        1725
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "upper_floor",
+      "lo": [
+        -251,
+        -238.5,
+        710.5
+      ],
+      "hi": [
+        251,
+        239.5,
+        714.5
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "upper_ceiling",
+      "lo": [
+        -251,
+        -238.5,
+        1726
+      ],
+      "hi": [
+        251,
+        239.5,
+        1730
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "upper_side_liner_-253",
+      "lo": [
+        -253,
+        -239.5,
+        714.5
+      ],
+      "hi": [
+        -249,
+        239.5,
+        1726
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "upper_side_liner_249",
+      "lo": [
+        249,
+        -239.5,
+        714.5
+      ],
+      "hi": [
+        253,
+        239.5,
+        1726
+      ],
+      "material": "liner",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_skin",
+      "lo": [
+        -272,
+        -282.5,
+        39
+      ],
+      "hi": [
+        272,
+        -251.5,
+        656
+      ],
+      "material": "white",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 3,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_inner_liner",
+      "lo": [
+        -241,
+        -249.5,
+        54
+      ],
+      "hi": [
+        241,
+        -241.5,
+        641
+      ],
+      "material": "liner",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 4,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_gasket_left",
+      "lo": [
+        -246,
+        -252.5,
+        47
+      ],
+      "hi": [
+        -241,
+        -246.5,
+        648
+      ],
+      "material": "seal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_gasket_right",
+      "lo": [
+        241,
+        -252.5,
+        47
+      ],
+      "hi": [
+        246,
+        -246.5,
+        648
+      ],
+      "material": "seal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_gasket_top",
+      "lo": [
+        -241,
+        -252.5,
+        643
+      ],
+      "hi": [
+        241,
+        -246.5,
+        648
+      ],
+      "material": "seal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_gasket_bottom",
+      "lo": [
+        -241,
+        -252.5,
+        47
+      ],
+      "hi": [
+        241,
+        -246.5,
+        52
+      ],
+      "material": "seal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_hinge_plate_49",
+      "lo": [
+        252,
+        -281.5,
+        49
+      ],
+      "hi": [
+        272,
+        -245.5,
+        54
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_hinge_arm_49",
+      "lo": [
+        241,
+        -274.5,
+        54
+      ],
+      "hi": [
+        259,
+        -259.5,
+        59
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_hinge_plate_638",
+      "lo": [
+        252,
+        -281.5,
+        638
+      ],
+      "hi": [
+        272,
+        -245.5,
+        643
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_hinge_arm_638",
+      "lo": [
+        241,
+        -274.5,
+        643
+      ],
+      "hi": [
+        259,
+        -259.5,
+        648
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_example_furniture_panel",
+      "lo": [
+        -297,
+        -300.5,
+        -51
+      ],
+      "hi": [
+        297,
+        -282.5,
+        650
+      ],
+      "material": "panel",
+      "parent": "door_lower",
+      "role": "furniture_panel_example",
+      "bevel_mm": 1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_example_handle",
+      "lo": [
+        -264,
+        -324.5,
+        204.5
+      ],
+      "hi": [
+        -256,
+        -317.5,
+        394.5
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "furniture_panel_example",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_example_handle_standoff_211.5",
+      "lo": [
+        -263,
+        -317.5,
+        211.5
+      ],
+      "hi": [
+        -257,
+        -300.5,
+        217.5
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "furniture_panel_example",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_lower_example_handle_standoff_387.5",
+      "lo": [
+        -263,
+        -317.5,
+        387.5
+      ],
+      "hi": [
+        -257,
+        -300.5,
+        393.5
+      ],
+      "material": "metal",
+      "parent": "door_lower",
+      "role": "furniture_panel_example",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_skin",
+      "lo": [
+        -272,
+        -282.5,
+        710.5
+      ],
+      "hi": [
+        272,
+        -251.5,
+        1727.5
+      ],
+      "material": "white",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 3,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_inner_liner",
+      "lo": [
+        -241,
+        -249.5,
+        725.5
+      ],
+      "hi": [
+        241,
+        -241.5,
+        1712.5
+      ],
+      "material": "liner",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 4,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_gasket_left",
+      "lo": [
+        -246,
+        -252.5,
+        718.5
+      ],
+      "hi": [
+        -241,
+        -246.5,
+        1719.5
+      ],
+      "material": "seal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_gasket_right",
+      "lo": [
+        241,
+        -252.5,
+        718.5
+      ],
+      "hi": [
+        246,
+        -246.5,
+        1719.5
+      ],
+      "material": "seal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_gasket_top",
+      "lo": [
+        -241,
+        -252.5,
+        1714.5
+      ],
+      "hi": [
+        241,
+        -246.5,
+        1719.5
+      ],
+      "material": "seal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_gasket_bottom",
+      "lo": [
+        -241,
+        -252.5,
+        718.5
+      ],
+      "hi": [
+        241,
+        -246.5,
+        723.5
+      ],
+      "material": "seal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_hinge_plate_720.5",
+      "lo": [
+        252,
+        -281.5,
+        720.5
+      ],
+      "hi": [
+        272,
+        -245.5,
+        725.5
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_hinge_arm_720.5",
+      "lo": [
+        241,
+        -274.5,
+        725.5
+      ],
+      "hi": [
+        259,
+        -259.5,
+        730.5
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_hinge_plate_1709.5",
+      "lo": [
+        252,
+        -281.5,
+        1709.5
+      ],
+      "hi": [
+        272,
+        -245.5,
+        1714.5
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_hinge_arm_1709.5",
+      "lo": [
+        241,
+        -274.5,
+        1714.5
+      ],
+      "hi": [
+        259,
+        -259.5,
+        1719.5
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_example_furniture_panel",
+      "lo": [
+        -297,
+        -300.5,
+        655
+      ],
+      "hi": [
+        297,
+        -282.5,
+        1775
+      ],
+      "material": "panel",
+      "parent": "door_upper",
+      "role": "furniture_panel_example",
+      "bevel_mm": 1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_example_handle",
+      "lo": [
+        -264,
+        -324.5,
+        1120.0
+      ],
+      "hi": [
+        -256,
+        -317.5,
+        1310.0
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "furniture_panel_example",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_example_handle_standoff_1127.0",
+      "lo": [
+        -263,
+        -317.5,
+        1127.0
+      ],
+      "hi": [
+        -257,
+        -300.5,
+        1133.0
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "furniture_panel_example",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_upper_example_handle_standoff_1303.0",
+      "lo": [
+        -263,
+        -317.5,
+        1303.0
+      ],
+      "hi": [
+        -257,
+        -300.5,
+        1309.0
+      ],
+      "material": "metal",
+      "parent": "door_upper",
+      "role": "furniture_panel_example",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_fascia",
+      "lo": [
+        -253,
+        -251.5,
+        1732
+      ],
+      "hi": [
+        253,
+        -239.5,
+        1771
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_display",
+      "lo": [
+        -112,
+        -252.5,
+        1740
+      ],
+      "hi": [
+        110,
+        -251.5,
+        1761
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_0",
+      "lo": [
+        -97,
+        -252.8,
+        1747
+      ],
+      "hi": [
+        -89,
+        -252.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_1",
+      "lo": [
+        -67,
+        -252.8,
+        1747
+      ],
+      "hi": [
+        -59,
+        -252.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_2",
+      "lo": [
+        -37,
+        -252.8,
+        1747
+      ],
+      "hi": [
+        -29,
+        -252.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_3",
+      "lo": [
+        -7,
+        -252.8,
+        1747
+      ],
+      "hi": [
+        1,
+        -252.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_4",
+      "lo": [
+        23,
+        -252.8,
+        1747
+      ],
+      "hi": [
+        31,
+        -252.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_5",
+      "lo": [
+        53,
+        -252.8,
+        1747
+      ],
+      "hi": [
+        61,
+        -252.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "control_key_6",
+      "lo": [
+        83,
+        -252.8,
+        1747
+      ],
+      "hi": [
+        91,
+        -252.5,
+        1752
+      ],
+      "material": "silver",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "foot_-230_-217.5",
+      "lo": [
+        -230,
+        -217.5,
+        0
+      ],
+      "hi": [
+        -218,
+        -205.5,
+        12
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "foot_-230_217.5",
+      "lo": [
+        -230,
+        217.5,
+        0
+      ],
+      "hi": [
+        -218,
+        229.5,
+        12
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "foot_218_-217.5",
+      "lo": [
+        218,
+        -217.5,
+        0
+      ],
+      "hi": [
+        230,
+        -205.5,
+        12
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "foot_218_217.5",
+      "lo": [
+        218,
+        217.5,
+        0
+      ],
+      "hi": [
+        230,
+        229.5,
+        12
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_0",
+      "lo": [
+        -234,
+        -241.5,
+        9
+      ],
+      "hi": [
+        -223,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_1",
+      "lo": [
+        -210,
+        -241.5,
+        9
+      ],
+      "hi": [
+        -199,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_2",
+      "lo": [
+        -186,
+        -241.5,
+        9
+      ],
+      "hi": [
+        -175,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_3",
+      "lo": [
+        -162,
+        -241.5,
+        9
+      ],
+      "hi": [
+        -151,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_4",
+      "lo": [
+        -138,
+        -241.5,
+        9
+      ],
+      "hi": [
+        -127,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_5",
+      "lo": [
+        -114,
+        -241.5,
+        9
+      ],
+      "hi": [
+        -103,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_6",
+      "lo": [
+        -90,
+        -241.5,
+        9
+      ],
+      "hi": [
+        -79,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_7",
+      "lo": [
+        -66,
+        -241.5,
+        9
+      ],
+      "hi": [
+        -55,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_8",
+      "lo": [
+        -42,
+        -241.5,
+        9
+      ],
+      "hi": [
+        -31,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_9",
+      "lo": [
+        -18,
+        -241.5,
+        9
+      ],
+      "hi": [
+        -7,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_10",
+      "lo": [
+        6,
+        -241.5,
+        9
+      ],
+      "hi": [
+        17,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_11",
+      "lo": [
+        30,
+        -241.5,
+        9
+      ],
+      "hi": [
+        41,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_12",
+      "lo": [
+        54,
+        -241.5,
+        9
+      ],
+      "hi": [
+        65,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_13",
+      "lo": [
+        78,
+        -241.5,
+        9
+      ],
+      "hi": [
+        89,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_14",
+      "lo": [
+        102,
+        -241.5,
+        9
+      ],
+      "hi": [
+        113,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_15",
+      "lo": [
+        126,
+        -241.5,
+        9
+      ],
+      "hi": [
+        137,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_16",
+      "lo": [
+        150,
+        -241.5,
+        9
+      ],
+      "hi": [
+        161,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_17",
+      "lo": [
+        174,
+        -241.5,
+        9
+      ],
+      "hi": [
+        185,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_18",
+      "lo": [
+        198,
+        -241.5,
+        9
+      ],
+      "hi": [
+        209,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "lower_air_grille_19",
+      "lo": [
+        222,
+        -241.5,
+        9
+      ],
+      "hi": [
+        233,
+        -240.5,
+        27
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_746_-160",
+      "lo": [
+        -173,
+        238.5,
+        746
+      ],
+      "hi": [
+        -147,
+        239.0,
+        751
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_746_160",
+      "lo": [
+        147,
+        238.5,
+        746
+      ],
+      "hi": [
+        173,
+        239.0,
+        751
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_980_-160",
+      "lo": [
+        -173,
+        238.5,
+        980
+      ],
+      "hi": [
+        -147,
+        239.0,
+        985
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_980_160",
+      "lo": [
+        147,
+        238.5,
+        980
+      ],
+      "hi": [
+        173,
+        239.0,
+        985
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_1210_-160",
+      "lo": [
+        -173,
+        238.5,
+        1210
+      ],
+      "hi": [
+        -147,
+        239.0,
+        1215
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_1210_160",
+      "lo": [
+        147,
+        238.5,
+        1210
+      ],
+      "hi": [
+        173,
+        239.0,
+        1215
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_1440_-160",
+      "lo": [
+        -173,
+        238.5,
+        1440
+      ],
+      "hi": [
+        -147,
+        239.0,
+        1445
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_1440_160",
+      "lo": [
+        147,
+        238.5,
+        1440
+      ],
+      "hi": [
+        173,
+        239.0,
+        1445
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_1660_-160",
+      "lo": [
+        -173,
+        238.5,
+        1660
+      ],
+      "hi": [
+        -147,
+        239.0,
+        1665
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "rear_air_vent_1660_160",
+      "lo": [
+        147,
+        238.5,
+        1660
+      ],
+      "hi": [
+        173,
+        239.0,
+        1665
+      ],
+      "material": "dark",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.1,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "glass_shelf_0",
+      "lo": [
+        -242,
+        -147.5,
+        874
+      ],
+      "hi": [
+        242,
+        235.5,
+        879
+      ],
+      "material": "glass",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "glass_shelf_edge_0",
+      "lo": [
+        -242,
+        -150.5,
+        873
+      ],
+      "hi": [
+        242,
+        -144.5,
+        880
+      ],
+      "material": "glass_edge",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "shelf_support_0_-249",
+      "lo": [
+        -249,
+        -132.5,
+        868
+      ],
+      "hi": [
+        -242,
+        227.5,
+        874
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "shelf_support_0_242",
+      "lo": [
+        242,
+        -132.5,
+        868
+      ],
+      "hi": [
+        249,
+        227.5,
+        874
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "glass_shelf_1",
+      "lo": [
+        -242,
+        -147.5,
+        1080
+      ],
+      "hi": [
+        242,
+        235.5,
+        1085
+      ],
+      "material": "glass",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "glass_shelf_edge_1",
+      "lo": [
+        -242,
+        -150.5,
+        1079
+      ],
+      "hi": [
+        242,
+        -144.5,
+        1086
+      ],
+      "material": "glass_edge",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "shelf_support_1_-249",
+      "lo": [
+        -249,
+        -132.5,
+        1074
+      ],
+      "hi": [
+        -242,
+        227.5,
+        1080
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "shelf_support_1_242",
+      "lo": [
+        242,
+        -132.5,
+        1074
+      ],
+      "hi": [
+        249,
+        227.5,
+        1080
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "glass_shelf_2",
+      "lo": [
+        -242,
+        -147.5,
+        1290
+      ],
+      "hi": [
+        242,
+        235.5,
+        1295
+      ],
+      "material": "glass",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "glass_shelf_edge_2",
+      "lo": [
+        -242,
+        -150.5,
+        1289
+      ],
+      "hi": [
+        242,
+        -144.5,
+        1296
+      ],
+      "material": "glass_edge",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "shelf_support_2_-249",
+      "lo": [
+        -249,
+        -132.5,
+        1284
+      ],
+      "hi": [
+        -242,
+        227.5,
+        1290
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "shelf_support_2_242",
+      "lo": [
+        242,
+        -132.5,
+        1284
+      ],
+      "hi": [
+        249,
+        227.5,
+        1290
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "glass_shelf_3",
+      "lo": [
+        -242,
+        -147.5,
+        1500
+      ],
+      "hi": [
+        242,
+        235.5,
+        1505
+      ],
+      "material": "glass",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "glass_shelf_edge_3",
+      "lo": [
+        -242,
+        -150.5,
+        1499
+      ],
+      "hi": [
+        242,
+        -144.5,
+        1506
+      ],
+      "material": "glass_edge",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "shelf_support_3_-249",
+      "lo": [
+        -249,
+        -132.5,
+        1494
+      ],
+      "hi": [
+        -242,
+        227.5,
+        1500
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "shelf_support_3_242",
+      "lo": [
+        242,
+        -132.5,
+        1494
+      ],
+      "hi": [
+        249,
+        227.5,
+        1500
+      ],
+      "material": "white",
+      "parent": null,
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "crisper_floor",
+      "lo": [
+        -239,
+        -229.5,
+        739
+      ],
+      "hi": [
+        239,
+        230.5,
+        742
+      ],
+      "material": "clear",
+      "parent": "crisper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "crisper_front",
+      "lo": [
+        -239,
+        -229.5,
+        742
+      ],
+      "hi": [
+        239,
+        -226.5,
+        865
+      ],
+      "material": "clear",
+      "parent": "crisper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "crisper_back",
+      "lo": [
+        -239,
+        227.5,
+        742
+      ],
+      "hi": [
+        239,
+        230.5,
+        865
+      ],
+      "material": "clear",
+      "parent": "crisper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "crisper_left",
+      "lo": [
+        -239,
+        -226.5,
+        742
+      ],
+      "hi": [
+        -236,
+        227.5,
+        865
+      ],
+      "material": "clear",
+      "parent": "crisper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "crisper_right",
+      "lo": [
+        236,
+        -226.5,
+        742
+      ],
+      "hi": [
+        239,
+        227.5,
+        865
+      ],
+      "material": "clear",
+      "parent": "crisper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "crisper_grip",
+      "lo": [
+        -227,
+        -232.5,
+        852
+      ],
+      "hi": [
+        227,
+        -225.5,
+        859
+      ],
+      "material": "clear",
+      "parent": "crisper",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "crisper_runner_-245",
+      "lo": [
+        -245,
+        -212.5,
+        754
+      ],
+      "hi": [
+        -242,
+        232.5,
+        765
+      ],
+      "material": "metal",
+      "parent": "crisper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "crisper_runner_242",
+      "lo": [
+        242,
+        -212.5,
+        754
+      ],
+      "hi": [
+        245,
+        232.5,
+        765
+      ],
+      "material": "metal",
+      "parent": "crisper",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_0_floor",
+      "lo": [
+        -224,
+        -239.5,
+        900
+      ],
+      "hi": [
+        224,
+        -160.5,
+        903
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_0_front",
+      "lo": [
+        -224,
+        -239.5,
+        903
+      ],
+      "hi": [
+        224,
+        -236.5,
+        990
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_0_back",
+      "lo": [
+        -224,
+        -163.5,
+        903
+      ],
+      "hi": [
+        224,
+        -160.5,
+        990
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_0_left",
+      "lo": [
+        -224,
+        -236.5,
+        903
+      ],
+      "hi": [
+        -221,
+        -163.5,
+        990
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_0_right",
+      "lo": [
+        221,
+        -236.5,
+        903
+      ],
+      "hi": [
+        224,
+        -163.5,
+        990
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_0_grip",
+      "lo": [
+        -212,
+        -242.5,
+        977
+      ],
+      "hi": [
+        212,
+        -235.5,
+        984
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_1_floor",
+      "lo": [
+        -224,
+        -239.5,
+        1120
+      ],
+      "hi": [
+        224,
+        -160.5,
+        1123
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_1_front",
+      "lo": [
+        -224,
+        -239.5,
+        1123
+      ],
+      "hi": [
+        224,
+        -236.5,
+        1210
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_1_back",
+      "lo": [
+        -224,
+        -163.5,
+        1123
+      ],
+      "hi": [
+        224,
+        -160.5,
+        1210
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_1_left",
+      "lo": [
+        -224,
+        -236.5,
+        1123
+      ],
+      "hi": [
+        -221,
+        -163.5,
+        1210
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_1_right",
+      "lo": [
+        221,
+        -236.5,
+        1123
+      ],
+      "hi": [
+        224,
+        -163.5,
+        1210
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_1_grip",
+      "lo": [
+        -212,
+        -242.5,
+        1197
+      ],
+      "hi": [
+        212,
+        -235.5,
+        1204
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_2_floor",
+      "lo": [
+        -224,
+        -239.5,
+        1340
+      ],
+      "hi": [
+        224,
+        -160.5,
+        1343
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_2_front",
+      "lo": [
+        -224,
+        -239.5,
+        1343
+      ],
+      "hi": [
+        224,
+        -236.5,
+        1430
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_2_back",
+      "lo": [
+        -224,
+        -163.5,
+        1343
+      ],
+      "hi": [
+        224,
+        -160.5,
+        1430
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_2_left",
+      "lo": [
+        -224,
+        -236.5,
+        1343
+      ],
+      "hi": [
+        -221,
+        -163.5,
+        1430
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_2_right",
+      "lo": [
+        221,
+        -236.5,
+        1343
+      ],
+      "hi": [
+        224,
+        -163.5,
+        1430
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_2_grip",
+      "lo": [
+        -212,
+        -242.5,
+        1417
+      ],
+      "hi": [
+        212,
+        -235.5,
+        1424
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_3_floor",
+      "lo": [
+        -224,
+        -239.5,
+        1550
+      ],
+      "hi": [
+        224,
+        -160.5,
+        1553
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_3_front",
+      "lo": [
+        -224,
+        -239.5,
+        1553
+      ],
+      "hi": [
+        224,
+        -236.5,
+        1640
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_3_back",
+      "lo": [
+        -224,
+        -163.5,
+        1553
+      ],
+      "hi": [
+        224,
+        -160.5,
+        1640
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_3_left",
+      "lo": [
+        -224,
+        -236.5,
+        1553
+      ],
+      "hi": [
+        -221,
+        -163.5,
+        1640
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_3_right",
+      "lo": [
+        221,
+        -236.5,
+        1553
+      ],
+      "hi": [
+        224,
+        -163.5,
+        1640
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "door_bin_3_grip",
+      "lo": [
+        -212,
+        -242.5,
+        1627
+      ],
+      "hi": [
+        212,
+        -235.5,
+        1634
+      ],
+      "material": "clear",
+      "parent": "door_upper",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_1_floor",
+      "lo": [
+        -239,
+        -227.5,
+        64
+      ],
+      "hi": [
+        239,
+        230.5,
+        67
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_1",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_1_front",
+      "lo": [
+        -239,
+        -227.5,
+        67
+      ],
+      "hi": [
+        239,
+        -224.5,
+        242
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_1",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_1_back",
+      "lo": [
+        -239,
+        227.5,
+        67
+      ],
+      "hi": [
+        239,
+        230.5,
+        242
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_1",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_1_left",
+      "lo": [
+        -239,
+        -224.5,
+        67
+      ],
+      "hi": [
+        -236,
+        227.5,
+        242
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_1",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_1_right",
+      "lo": [
+        236,
+        -224.5,
+        67
+      ],
+      "hi": [
+        239,
+        227.5,
+        242
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_1",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_1_grip",
+      "lo": [
+        -227,
+        -230.5,
+        229
+      ],
+      "hi": [
+        227,
+        -223.5,
+        236
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_1",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_1_runner_-245",
+      "lo": [
+        -245,
+        -212.5,
+        79
+      ],
+      "hi": [
+        -242,
+        232.5,
+        90
+      ],
+      "material": "metal",
+      "parent": "freezer_drawer_1",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_1_runner_242",
+      "lo": [
+        242,
+        -212.5,
+        79
+      ],
+      "hi": [
+        245,
+        232.5,
+        90
+      ],
+      "material": "metal",
+      "parent": "freezer_drawer_1",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_2_floor",
+      "lo": [
+        -239,
+        -227.5,
+        251
+      ],
+      "hi": [
+        239,
+        230.5,
+        254
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_2",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_2_front",
+      "lo": [
+        -239,
+        -227.5,
+        254
+      ],
+      "hi": [
+        239,
+        -224.5,
+        427
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_2",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_2_back",
+      "lo": [
+        -239,
+        227.5,
+        254
+      ],
+      "hi": [
+        239,
+        230.5,
+        427
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_2",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_2_left",
+      "lo": [
+        -239,
+        -224.5,
+        254
+      ],
+      "hi": [
+        -236,
+        227.5,
+        427
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_2",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_2_right",
+      "lo": [
+        236,
+        -224.5,
+        254
+      ],
+      "hi": [
+        239,
+        227.5,
+        427
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_2",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_2_grip",
+      "lo": [
+        -227,
+        -230.5,
+        414
+      ],
+      "hi": [
+        227,
+        -223.5,
+        421
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_2",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_2_runner_-245",
+      "lo": [
+        -245,
+        -212.5,
+        266
+      ],
+      "hi": [
+        -242,
+        232.5,
+        277
+      ],
+      "material": "metal",
+      "parent": "freezer_drawer_2",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_2_runner_242",
+      "lo": [
+        242,
+        -212.5,
+        266
+      ],
+      "hi": [
+        245,
+        232.5,
+        277
+      ],
+      "material": "metal",
+      "parent": "freezer_drawer_2",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_3_floor",
+      "lo": [
+        -239,
+        -227.5,
+        436
+      ],
+      "hi": [
+        239,
+        230.5,
+        439
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_3",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_3_front",
+      "lo": [
+        -239,
+        -227.5,
+        439
+      ],
+      "hi": [
+        239,
+        -224.5,
+        630
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_3",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_3_back",
+      "lo": [
+        -239,
+        227.5,
+        439
+      ],
+      "hi": [
+        239,
+        230.5,
+        630
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_3",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_3_left",
+      "lo": [
+        -239,
+        -224.5,
+        439
+      ],
+      "hi": [
+        -236,
+        227.5,
+        630
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_3",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_3_right",
+      "lo": [
+        236,
+        -224.5,
+        439
+      ],
+      "hi": [
+        239,
+        227.5,
+        630
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_3",
+      "role": "appliance",
+      "bevel_mm": 1.5,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_3_grip",
+      "lo": [
+        -227,
+        -230.5,
+        617
+      ],
+      "hi": [
+        227,
+        -223.5,
+        624
+      ],
+      "material": "clear",
+      "parent": "freezer_drawer_3",
+      "role": "appliance",
+      "bevel_mm": 2,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_3_runner_-245",
+      "lo": [
+        -245,
+        -212.5,
+        451
+      ],
+      "hi": [
+        -242,
+        232.5,
+        462
+      ],
+      "material": "metal",
+      "parent": "freezer_drawer_3",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    },
+    {
+      "id": "freezer_drawer_3_runner_242",
+      "lo": [
+        242,
+        -212.5,
+        451
+      ],
+      "hi": [
+        245,
+        232.5,
+        462
+      ],
+      "material": "metal",
+      "parent": "freezer_drawer_3",
+      "role": "appliance",
+      "bevel_mm": 0.8,
+      "dimensions_status": "photo_reconstruction_except_nominal_envelope"
+    }
+  ],
+  "nodes": {
+    "door_lower": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": 1,
+      "anchor_mm": [
+        272,
+        -270.5,
+        0
+      ],
+      "max_deg": 115,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "software_limit_status": "official_illustrated_pose_used_as_provisional_cap",
+      "path_status": "photo_reconstructed_unverified",
+      "source": "Exact B2B installation image;115degree pose is shown, complete hinge law is not supplied"
+    },
+    "door_upper": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": 1,
+      "anchor_mm": [
+        272,
+        -270.5,
+        0
+      ],
+      "max_deg": 115,
+      "official_max_deg": null,
+      "official_diagram_deg": 115,
+      "software_limit_status": "official_illustrated_pose_used_as_provisional_cap",
+      "path_status": "photo_reconstructed_unverified",
+      "source": "Exact B2B installation image;115degree pose is shown, complete hinge law is not supplied"
+    },
+    "crisper": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 220,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_upper"
+    },
+    "freezer_drawer_1": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    },
+    "freezer_drawer_2": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    },
+    "freezer_drawer_3": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization",
+      "requires_door": "door_lower"
+    }
+  },
+  "nominal_whd_mm": [
+    554,
+    1775,
+    565
+  ],
+  "furniture_panels": {
+    "material": "example_customer_supplied_anthracite",
+    "width_mm": 594,
+    "side_panel_variant_width_mm": 592,
+    "upper_height_mm": 1120,
+    "lower_height_mm": 701,
+    "gap_mm": 5,
+    "example_thickness_mm": 18,
+    "thickness_status": "visual_example_not_manufacturer_panel_limit",
+    "max_each_panel_kg": 10,
+    "bottom_overhang_mm": 51,
+    "origin": "product_floor_center; example panels extend below body floor. Raised cabinet support and vent toe must be separately designed",
+    "physical_panel_fit": "needs_verification"
+  },
+  "actual_physical_path_verified": false
+}

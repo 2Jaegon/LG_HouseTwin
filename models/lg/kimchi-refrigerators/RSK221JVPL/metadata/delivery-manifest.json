@@ -1,0 +1,126 @@
+{
+  "sku": "RSK221JVPL",
+  "revision": "integrated-panel-20261209-v1",
+  "delivery_status": "sources_and_r160_file_checks_saved_browser_QA_pending",
+  "nominal_whd_mm": [
+    554,
+    1775,
+    545
+  ],
+  "installation_type": "fully_integrated",
+  "service_SKU_suffix": null,
+  "physical_installation": "needs_verification",
+  "files": [
+    {
+      "path": "source/v1/RSK221JVPL-v1.blend",
+      "sha256": "3e4134458be69a34261a61bf13b585b390df260709370fbb8bd42fb972d874dc",
+      "bytes": 241910
+    },
+    {
+      "path": "web/RSK221JVPL-closed.glb",
+      "sha256": "eff723679d37e6ac312c8e6d8ed48139d9735fd2fb8b51221503911a8b7bc05b",
+      "bytes": 2594656
+    },
+    {
+      "path": "web/RSK221JVPL-furniture-panel-example.glb",
+      "sha256": "c49c5d5a236bf3976e6b7d3629da3243cc37bce63099ded354449677fd75ffd3",
+      "bytes": 98928
+    },
+    {
+      "path": "web/RSK221JVPL-installed-example.glb",
+      "sha256": "2ffe72d2666acea3da7f6b5f1069fdfb3b2bf764000ad84e66238d5dadbe9beb",
+      "bytes": 2690796
+    },
+    {
+      "path": "web/RSK221JVPL-interactive.glb",
+      "sha256": "e74c7a1bd0f107265bd3d684363c1bbe7627d7ff826c0549b1ca7a2c9c4ffaa4",
+      "bytes": 2602240
+    },
+    {
+      "path": "web/RSK221JVPL-open.glb",
+      "sha256": "92b6d8df3490b4a0197e1f346e3336ca5eeb45933d7bf7385e0f51993b04a1db",
+      "bytes": 2594768
+    },
+    {
+      "path": "source/v1/RSK221JVPL-v1.f3d",
+      "sha256": "d13cf8291e0ad3921358c92602f0fb3148e79539e1360b5fe5e5391c1eeb34b5",
+      "bytes": 800108
+    },
+    {
+      "path": "source/v1/RSK221JVPL-v1.step",
+      "sha256": "5b99e6e08b9d2003d91104b3a59b50f6949a4c9d8529514cc8a9e832e38d6806",
+      "bytes": 1609531
+    }
+  ],
+  "final_files": [
+    {
+      "path": "source/v1/RSK221JVPL-v1.blend",
+      "sha256": "3e4134458be69a34261a61bf13b585b390df260709370fbb8bd42fb972d874dc",
+      "bytes": 241910
+    },
+    {
+      "path": "web/RSK221JVPL-closed.glb",
+      "sha256": "eff723679d37e6ac312c8e6d8ed48139d9735fd2fb8b51221503911a8b7bc05b",
+      "bytes": 2594656
+    },
+    {
+      "path": "web/RSK221JVPL-furniture-panel-example.glb",
+      "sha256": "c49c5d5a236bf3976e6b7d3629da3243cc37bce63099ded354449677fd75ffd3",
+      "bytes": 98928
+    },
+    {
+      "path": "web/RSK221JVPL-installed-example.glb",
+      "sha256": "2ffe72d2666acea3da7f6b5f1069fdfb3b2bf764000ad84e66238d5dadbe9beb",
+      "bytes": 2690796
+    },
+    {
+      "path": "web/RSK221JVPL-interactive.glb",
+      "sha256": "e74c7a1bd0f107265bd3d684363c1bbe7627d7ff826c0549b1ca7a2c9c4ffaa4",
+      "bytes": 2602240
+    },
+    {
+      "path": "web/RSK221JVPL-open.glb",
+      "sha256": "92b6d8df3490b4a0197e1f346e3336ca5eeb45933d7bf7385e0f51993b04a1db",
+      "bytes": 2594768
+    },
+    {
+      "path": "source/v1/RSK221JVPL-v1.f3d",
+      "sha256": "d13cf8291e0ad3921358c92602f0fb3148e79539e1360b5fe5e5391c1eeb34b5",
+      "bytes": 800108
+    },
+    {
+      "path": "source/v1/RSK221JVPL-v1.step",
+      "sha256": "5b99e6e08b9d2003d91104b3a59b50f6949a4c9d8529514cc8a9e832e38d6806",
+      "bytes": 1609531
+    }
+  ],
+  "body_asset": "web/RSK221JVPL-interactive.glb",
+  "optional_installed_example": "web/RSK221JVPL-installed-example.glb",
+  "example_panel_geometry_scope": {
+    "material": "example_customer_supplied_anthracite",
+    "width_mm": 594,
+    "side_panel_variant_width_mm": 592,
+    "upper_height_mm": 1120,
+    "lower_height_mm": 701,
+    "gap_mm": 5,
+    "example_thickness_mm": 18,
+    "thickness_status": "visual_example_not_manufacturer_panel_limit",
+    "max_each_panel_kg": 13,
+    "bottom_overhang_mm": 51,
+    "origin": "product_floor_center; example panels extend below body floor. Raised cabinet support and vent toe must be separately designed",
+    "physical_panel_fit": "needs_verification"
+  },
+  "runtime_controller": "tools/modeling/installation/integrated-controller.mjs",
+  "installation_contract": {
+    "path": "metadata/installation-layout.json",
+    "sha256": "49d4d2ccf73f0c1b4da501abcc8ec0e569d1102126df8c814f73ca2c65d695f2"
+  },
+  "web_destination": "https://lg-housetwin.pages.dev/#/new",
+  "production_deployed": false,
+  "actual_Fusion_proof": "qa/fusion-source.json",
+  "actual_Blender_proof": "qa/blend-source.json",
+  "actual_r160_file_checks": "qa/runtime-r160.json",
+  "actual_browser_QA": "pending",
+  "visual_review": "qa/visual-review.json",
+  "physical_appearance_accuracy_percent": null
+}

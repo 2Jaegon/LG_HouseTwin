@@ -1,0 +1,96 @@
+{
+  "schema": "housetwin.site-requirements/1",
+  "sku": "RSK221JVPR",
+  "revision": "integrated-panel-20261209-v1",
+  "ventilation": {
+    "continuous_inlet_outlet_path_required": true,
+    "minimum_inlet_area_cm2": null,
+    "minimum_outlet_area_cm2": null,
+    "area_source": null,
+    "source_note": "Exact B2B shaft/cutout geometry must be checked as a connected route; geometric opening is not grille free area"
+  },
+  "water": {
+    "required": null,
+    "required_for": null,
+    "sources": [
+      {
+        "category": "official_B2B_product_spec",
+        "url": "https://www.lge.co.kr/kr/business/product/builtin/cooling-list/lg-RSK221JVPL-R",
+        "file": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/official-product-text.txt",
+        "sha256": "7b55e64a535d999413b8fdf7bb734c2272956c1248c8c7d4c5fb14c7783d3a9a",
+        "section": "기본사양",
+        "finding": "Applicability not explicitly established; do not borrow another model water rule"
+      }
+    ],
+    "pressure_kpa": null,
+    "pressure_source": null,
+    "upper_pressure_boundary_warning": false,
+    "maximum_hose_length_mm": null,
+    "minimum_bend_radius_mm": null,
+    "approved_hose_length_source": null,
+    "unknown": [
+      "Exact applicability and route require verification"
+    ]
+  },
+  "electrical": {
+    "voltage_v": null,
+    "frequency_hz": null,
+    "source": null,
+    "grounding_required": null,
+    "grounding_source": null,
+    "dedicated_socket_required": null,
+    "dedicated_socket_source": null,
+    "minimum_circuit_current_a": null,
+    "cord_length_mm": null
+  },
+  "floor": {
+    "adjustable_leg_extension_range_mm": null,
+    "maximum_floor_step_mm": null,
+    "maximum_slope_degrees": null,
+    "source": null,
+    "note": "Cabinet plumb0.1degree is not the adjustable-leg or floor-slope limit"
+  },
+  "motion": {
+    "required_actions": [
+      "door_lower",
+      "door_upper",
+      "cover_1",
+      "kimchi_container_1",
+      "kimchi_container_2",
+      "cover_2",
+      "kimchi_container_3",
+      "kimchi_container_4",
+      "kimchi_container_5",
+      "kimchi_container_6",
+      "cover_3",
+      "kimchi_container_7",
+      "kimchi_container_8",
+      "cover_4",
+      "kimchi_container_9",
+      "kimchi_container_10",
+      "cover_5",
+      "kimchi_container_11",
+      "kimchi_container_12",
+      "lower_storage_drawer"
+    ],
+    "whole_continuous_path_required": true,
+    "physical_model_path_verified": false,
+    "physical_path_source": null,
+    "required_obstacle_categories": [
+      "wall_molding",
+      "furniture_toe_kick",
+      "adjacent_appliance",
+      "adjacent_furniture"
+    ]
+  },
+  "delivery": {
+    "packed_or_disassembled_envelope_whd_mm": null,
+    "source": null,
+    "turns_and_full_route_required": true
+  },
+  "maintenance": {
+    "minimum_extraction_mm": null,
+    "source": null
+  },
+  "physical_installation": "needs_verification"
+}
