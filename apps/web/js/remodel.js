@@ -583,6 +583,19 @@ export async function customer(pid) {
     onLeave: () => { hovering = false; leaveProbe(); },
     // 문 열리는 모델이 늦게 도착했으면, 고른 그 제품(또는 그것을 넣은 장) 패널을 다시 그려 '문 열어 보기'를 띄운다
     onRig: (id) => { if(laundryRealState)return; const x = selPl && project?.scene_state.placements.find((q) => q.placement_id === selPl); if (x && (x.placement_id === id || (x.cab && project.scene_state.placements.some((q) => q.placement_id === id && q.in_cab === x.placement_id)))) renderInspector(); },
+    // 천장에 단 조명(펜던트·매입등)은 끌면 천장 면을 따라 움직인다. 식탁에 맞춘 펜던트는 식탁을 따라가므로 패널에서만 옮긴다
+    lightDrag: (id) => {
+      if (lightArm || laundryRealState || runEd || kitReal || mode !== "move") return null;
+      const L = (project?.scene_state.ceiling_lights || []).find((l) => l.light_id === id), place = lightModels.find((m) => m.key === L?.model)?.place;
+      const plane = place === "pendant" ? L.lamps?.[0]?.anchor_y_mm : place === "ceiling_recessed" ? L.position_y_mm : null;
+      return L?.center_xz && !L.table_id && plane != null ? { plane_m: plane / 1000, center_xz: [...L.center_xz] } : null;
+    },
+    onLightDrop: (id, xz) => {
+      laundryPanel?.dispose(); laundryPanel = null; selPl = null; selObj = null;
+      setLibTab('decor'); openLib(true);
+      if (!lighting?.moveTo(id, xz)) viewer.setCeilingLights(project.scene_state.ceiling_lights || [], lightModels); // 저장 중이면 제자리로
+      renderInspector();
+    },
     onClick: ({ hit, point, event }) => {
       if (!project || !room) return; // 집을 다 받기 전에 누른 것은 넘긴다
       if(lightArm&&point){lightArm(point,hit||{});return;}
@@ -1071,6 +1084,8 @@ export async function customer(pid) {
   window.__lgbDoorNode = (id,part) => viewer.doorNode(id,part);
   window.__lgbLights = () => project?.scene_state.ceiling_lights || [];
   window.__lgbLightInfo = id => viewer.lightInfo(id);
+  window.__lgbLightGlow = () => viewer.lightGlow();
+  window.__lgbWalkAt = (pos, yaw, pitch) => viewer.walkPlace(pos, yaw, pitch);
   window.__lgbDoors = id => viewer.doorsOf(id);
   window.__lgbWallSpot = (id) => viewer.wallSpot(id);
   window.__lgbRunPick = (wid) => { if (runEd?.picking()) runEd.pickWall(wid); }; // 3D 벽 클릭과 같은 경로
@@ -4368,7 +4383,7 @@ export async function customer(pid) {
   if (project) {
     lighting=mountLighting(document.getElementById('lightingLib'),{
       pid,api,toast,getScene:()=>project.scene_state,
-      onModels:rows=>{lightModels=rows;draw();},restore:restoreLightPreview,
+      onModels:rows=>{lightModels=rows;draw();},restore:()=>{restoreLightPreview();viewer.setCeilingLights(project.scene_state.ceiling_lights||[],lightModels);}, // 끌다 놓은 자리가 안 되면 제자리로
       onSelect:id=>{selectedLightId=id;selPl=null;selObj=null;multi=new Set();draw();renderInspector();},
       arm:fn=>{arm(null);viewer.cancelHold();lightArm=fn;setHint('조명을 달 위치 또는 실제 벽·가구 면을 눌러 주세요');},
       disarm:()=>{lightArm=null;setHint();},

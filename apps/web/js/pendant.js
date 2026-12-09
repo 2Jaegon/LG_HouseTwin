@@ -100,6 +100,8 @@ export function mountLighting(host,ctx){
   render();
   return {ready,renderLibrary:render,refreshContext,
     select(id){if(disposed||busy||draft?.light?.light_id===id)return;invalidate();selected=id;const L=lights().find(l=>l.light_id===id);active=L?.model || null;seed(L);ctx.disarm?.();ctx.onSelect?.(id);render();},
+    /** 3D에서 끌어 놓은 자리로 옮겨 미리보기 (적용은 사용자가 누른다). 바쁘면 false */
+    moveTo(id,xz){if(disposed||busy)return false;if(selected!==id)this.select(id);invalidate();fields.center_xz=[...xz];render();preview();return true;},
     dispose(){if(disposed)return;disposed=true;invalidate();ctx.disarm?.();host.innerHTML='';},
   };
 }

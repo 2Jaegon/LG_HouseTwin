@@ -138,3 +138,12 @@ def test_real_mount_names_are_readable_and_keep_sku_for_support_type():
     s.p['scene_state']['placements']=[{'placement_id':'table','sku':'decor:table','center_xz':[3,2],'size_m':[1.8,.8,.9],'base_m':0,'yaw_rad':0}]
     support=s.ceiling_info('p')['mounts']['supports'][0]
     assert support['label']=='식탁' and support['sku']=='decor:table'
+
+
+def test_low_half_wall_does_not_pull_light_ceiling_below_3d_ceiling():
+    # 3D 천장(walk.js ceilingHeight)처럼 천장까지 닿는 벽만 본다. 1 m 허리벽이 천장을 1 m로 끌어내리면 안 된다
+    s=service();wall=s.room.walls[0]
+    low=wall.model_copy(update={'wall_id':'half','scanned':wall.scanned.model_copy(update={'height_m':1.0})})
+    s.room=s.room.model_copy(update={'walls':[wall,low]})
+    c=s.ceiling_info('p')['base']
+    assert c['mm']==2600 and c['src']=='scan'
