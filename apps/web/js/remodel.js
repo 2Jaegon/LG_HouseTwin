@@ -2683,7 +2683,7 @@ export async function customer(pid) {
     const [sx, sy] = viewer.toScreen(xz, top + base), r = canvasEl.getBoundingClientRect();
     const w = actBar.offsetWidth, h = actBar.offsetHeight;
     // 오른쪽에 맞춤장 패널이 떠 있으면 그 패널 밑으로 들어가지 않게 패널 왼쪽까지만
-    const sideBody = studio.classList.contains("cab-sel") && studio.querySelector(".side .side-body");
+    const sideBody = studio.matches(".cab-sel, .alt-sel, .laundry-sel") && studio.querySelector(".side .side-body");
     const rightEdge = sideBody ? Math.min(r.width, sideBody.getBoundingClientRect().left - r.left) : r.width;
     const left = Math.min(Math.max(sx - r.left, w / 2 + 8), rightEdge - w / 2 - 8);
     // 위에 자리가 없으면(물건이 화면 위쪽에 있을 때) 물건을 덮지 않게 발밑으로 내린다
@@ -3013,7 +3013,7 @@ export async function customer(pid) {
         altShown = null;
         // 되돌리기: 새 제품을 지우고 원래 제품을 원래 자리에 다시 놓는다
         remember({ kind: "multi", steps: [{ kind: "remove", id: r.placement.placement_id },
-          { kind: "add", id: x.placement_id, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.color ? { color: x.color } : {}) } }] });
+          { kind: "add", id: x.placement_id, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) } }] });
         selPl = r.placement.placement_id;
         toast(r.placement.verdict === "fit" ? "같은 자리에 바꿔 놓았어요" : "바꿔 놓았어요. 남은 설치 전 확인을 봐 주세요");
         await refresh(true);
@@ -3036,7 +3036,6 @@ export async function customer(pid) {
   };
   const renderInspector = () => {
     laundryPanel?.dispose();laundryPanel=null;
-    renderAct();
     studio.classList.remove("cab-sel"); // 맞춤장 패널을 띄웠을 때만 다시 붙인다
     const box = document.getElementById("insp");
     const sel0 = selPl && project.scene_state.placements.find((q) => q.placement_id === selPl);
@@ -3045,6 +3044,7 @@ export async function customer(pid) {
     studio.classList.toggle('laundry-sel',!!x&&['washer','dryer','washer_dryer','wash_tower'].includes(prodOf(x.sku)?.category));
     // 넓은 화면은 오른쪽 패널이 없어서, 불가·조건부 제품을 고르면 대안 추천 칸만 카드로 띄운다
     studio.classList.toggle("alt-sel", !!x && wantsAlternatives(x));
+    renderAct(); // 카드 클래스를 정한 뒤에 메뉴 자리를 잡는다 (카드 밑에 깔리지 않게)
     document.getElementById("plBox").hidden = !!(x || selObj);
     document.getElementById("chkBox").hidden = !!(x || selObj);
     studio.classList.toggle("has-sel", !!(x || selObj));
