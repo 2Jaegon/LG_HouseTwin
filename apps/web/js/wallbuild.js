@@ -91,6 +91,6 @@ export function placementErrors(rep, cabs = {}) {
 /** 방 세트(/runs/set) 응답 → 편집기 장 줄. 저장 전이라 id 없이, 자리·크기는 서버가 정한 그대로 */
 export function setRows(res, uid) {
   const out = { base: [], wall: [] };
-  for (const t of ["base", "wall"]) for (const m of res?.rows?.[t] || []) out[t].push({ uid: uid(), preset: m.preset, outer_mm: m.outer_mm, s_mm: m.s_mm, fill: true });
+  for (const t of ["base", "wall"]) for (const m of res?.rows?.[t] || []) out[t].push({ uid: uid(), preset: m.preset, outer_mm: m.outer_mm, ...(m.parts ? { parts: m.parts } : {}), s_mm: m.s_mm, fill: true });
   return out;
 }

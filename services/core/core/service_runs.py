@@ -779,7 +779,7 @@ class RunMixin:
         kind = room_for(side["purpose"], side["name"]) if side else None
         sets = sets_for(kind)
         out = {"room": kind, "zone": {k: side[k] for k in ("zone_id", "purpose", "name")} if side else None,
-               "inward_xz": side["inward"] if side and kind else None,
+               "inward_xz": side["inward"] if side and sets else None,  # 주방(세트 없음)은 예전처럼 집 가운데 쪽
                "sets": [{"id": s["id"], "label": s["label"]} for s in sets],
                "set_id": None, "rows": {"base": [], "wall": []}, "span": None, "reason": None}
         if set_id is None:
@@ -802,11 +802,11 @@ class RunMixin:
             spec = {"wall_id": wall["wall_id"], "absolute": True, "room": kind, "inward_xz": out["inward_xz"],
                     "rows": {"base": [{**m, "fill": True} for m in mods], "wall": []}}
             rep = self._run_apply(room, copy.deepcopy(p), spec, commit=False)
-            bad = [i["s_mm"] for i in rep["issues"] if i["level"] == "no" and i.get("tier") == "base" and i.get("s_mm") is not None]
-            keep = [m for m in mods if not any(abs(m["s_mm"] - s) < 1 for s in bad)]
+            bad = [i for i in rep["issues"] if i["level"] == "no" and i.get("tier") == "base" and i.get("s_mm") is not None]
+            keep = [m for m in mods if not any(abs(m["s_mm"] - i["s_mm"]) < 1 for i in bad)]
             if len(keep) < len(mods):
                 res = {**res, "rows": {"base": keep, "wall": []},
-                       "reason": f"문을 열 수 없는 자리 {len(mods) - len(keep)}칸은 뺐어요" + (" (남은 장이 없어요)" if not keep else "")}
+                       "reason": f"놓을 수 없는 장 {len(mods) - len(keep)}칸은 뺐어요 ({bad[0]['label']})" + (". 남은 장이 없어요" if not keep else "")}
         return {**out, "set_id": set_id, **res}
 
     def get_run(self, pid: str, run_id: str) -> dict:

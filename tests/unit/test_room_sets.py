@@ -89,6 +89,19 @@ def test_tall_frame_only_when_the_ceiling_has_room():
     assert fit_set(empty_lay(), "wardrobe", ceiling_mm=2370)["rows"]["base"][0]["outer_mm"]["h"] == 2360
 
 
+def test_low_ceiling_shortens_the_storage_above_an_appliance_bay():
+    """천장이 낮으면 가전 칸 위 수납장을 줄인다 (가전 자리 높이는 그대로)."""
+    bay = fit_set(empty_lay(), "laundry", ceiling_mm=2250)["rows"]["base"][0]
+    assert bay["preset"] == "bay_laundry"
+    assert bay["outer_mm"]["h"] == 2240 and bay["parts"] == {"upper_h": 290}
+    assert "parts" not in fit_set(empty_lay(), "laundry", ceiling_mm=2400)["rows"]["base"][0]
+
+
+def test_bay_that_cannot_shrink_enough_keeps_its_size():
+    bay = fit_set(empty_lay(), "laundry", ceiling_mm=1900)["rows"]["base"][0]
+    assert bay["outer_mm"]["h"] == 2300 and "parts" not in bay
+
+
 def test_set_does_not_cross_a_door_and_takes_the_longer_side():
     wall = {**WALL, "end": (4.0, 0.0), "openings": [{"opening_id": "d1", "type": "door", "wall_id": "w0", "offset_m": 1.0,
                                                     "width_m": 0.9, "height_m": 2.1}]}
@@ -231,3 +244,12 @@ def test_styler_without_clearance_says_to_check_on_site():
     r = judge(st, cab, None)
     assert r["verdict"] == "unknown" and r["clearance"]["known"] is False
     assert "설치 여유" in r["summary"] and "확인" in r["summary"]
+
+
+def test_bay_without_public_dims_does_not_say_it_fits():
+    from recommender.cabinet_fit import judge, size_bay
+    wt = prod("W2520WZNM")
+    wt = wt.model_copy(update={"product_dims_mm": wt.product_dims_mm.model_copy(update={"w": None})})
+    r = judge(wt, size_bay(normalize(preset_cfg("bay_laundry")), prod("W2520WZNM")), None)
+    assert r["verdict"] == "unknown" and r["clearance"]["fits"] is None
+    assert "들어가요" not in r["summary"] and "치수" in r["summary"]

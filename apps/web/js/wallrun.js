@@ -272,6 +272,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     st.moves = o.moves || {}; st.kitchen = o.kitchen || {};
     st.pending = null; st.sel = null; st.adding = false; st.leaving = false;
     st.dirty = core(o) !== hist.saved;
+    if (st.set && !all().length) st.set.id = null; // 되돌려 빈 벽이 되면 '빈 벽' 칩이 눌린다
     refresh(); render(); histSync();
   };
   const travel = (from, to, msg) => {
@@ -1061,7 +1062,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     $("#reToPlans")?.addEventListener("click", () => { selectedPlans(); if (st.flow.wall_id) ctx.markWall?.(st.flow.wall_id); render(); });
     $("#rePlans")?.addEventListener("click", async () => {
       if (st.pending) dropPending(false);
-      if (st.dirty && !st.selectionNeedsRecheck && !(await save("변경을 저장했어요"))) return;
+      if (st.dirty && !onlyProposal() && !st.selectionNeedsRecheck && !(await save("변경을 저장했어요"))) return;
       selectedPlans();
       st.wall_id = null; st.run_id = null; st.rows = { base: [], wall: [] }; st.sel = null; st.rep = null; st.adding = false;
       if (st.flow.wall_id) ctx.markWall?.(st.flow.wall_id);
@@ -1086,15 +1087,14 @@ export function openRunEditor(mount, ctx, start = {}) {
     $("#reRefitCancel")?.addEventListener("click", refitCancel);
     $("#reAsmRedo")?.addEventListener("click", () => asmPost("redo", {}, "다시 했어요"));
     $("#reFold")?.addEventListener("click", (e) => { e.stopPropagation(); st.folded = true; render(); ctx.resized?.(); });
-    $("#reCancel")?.addEventListener("click", () => (st.dirty || st.pending ? (st.pending && !st.dirty ? (dropPending(false), close()) : (st.leaving = true, render())) : close()));
+    $("#reCancel")?.addEventListener("click", () => (onlyProposal() ? close() : st.dirty || st.pending ? (st.pending && !st.dirty ? (dropPending(false), close()) : (st.leaving = true, render())) : close()));
     $("#reLeaveSave")?.addEventListener("click", async () => { if (st.pending) dropPending(false); if (await save()) close(); });
     $("#reLeaveDrop")?.addEventListener("click", () => close());
     $("#reLeaveBack")?.addEventListener("click", () => { st.leaving = false; render(); });
     $("#reOk")?.addEventListener("click", () => save("저장했어요"));
     $("#reWall")?.addEventListener("click", async () => {
       if (st.pending) dropPending(false);
-      const untouchedSet = st.set && !st.run_id && st.set.snap === snap(); // 제안만 보고 넘어가면 저장하지 않는다
-      if (st.dirty && !untouchedSet && !(await save(`벽 ${ctx.room.walls.findIndex((w) => w.wall_id === st.wall_id) + 1} 변경을 저장했어요`))) return;
+      if (st.dirty && !onlyProposal() && !(await save(`벽 ${ctx.room.walls.findIndex((w) => w.wall_id === st.wall_id) + 1} 변경을 저장했어요`))) return;
       st.wall_id = null; st.run_id = null; st.rows = { base: [], wall: [] }; st.sel = null; st.rep = null; st.adding = false;
       ctx.restore(); render();
     });
@@ -1306,7 +1306,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       catch (e) { if (setId) ctx.toast(e.message, true); return; }
       if (!currentPreview(epoch) || st.wall_id !== wid) return;
     }
-    if (!r.room) return;
+    if (!r.room || !r.sets?.length) return; // 주방·영역 없는 벽은 예전 그대로
     st.set = { room: r.room, zone: r.zone, sets: r.sets, id: r.set_id, reason: r.reason };
     st.room = r.room; st.inward = r.inward_xz; st.palRoom = r.room;
     if (st.pending) dropPending(false);
@@ -1316,6 +1316,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     st.dirty = core(JSON.parse(snap())) !== hist.saved;
     st.set.snap = snap(); // 손대지 않은 제안인지 ('다른 벽'으로 넘어갈 때 저장하지 않고 버린다)
   };
+  /** 방 세트 제안을 보기만 하고 손대지 않았다: 다른 벽·배치안·닫기로 나가면 저장하지 않고 버린다 */
+  const onlyProposal = () => !!(st.set && !st.run_id && st.set.snap === snap());
   const setHtml = () => {
     const s = st.set;
     if (!s || st.run_id) return "";

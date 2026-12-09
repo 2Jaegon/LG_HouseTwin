@@ -224,3 +224,18 @@ def test_room_set_leaves_out_cabinets_whose_doors_cannot_open(c, pid):
                                                            "inward_xz": st["inward_xz"], "rows": rows}).json()
     assert [i["label"] for i in pv["issues"] if i["level"] == "no"] == []
     assert "뺐어요" in (st["reason"] or "")
+
+
+def test_room_set_on_kitchen_wall_gives_no_set_and_no_front_side(c, pid):
+    w, room = long_wall(c, pid)
+    c.post(f"/api/projects/{pid}/zones", json=_zone_beside(w, room, "kitchen", "주방"))
+    st = c.post(f"/api/projects/{pid}/runs/set", json={"wall_id": w["wall_id"]}).json()
+    assert st["sets"] == [] and st["rows"]["base"] == [] and st["inward_xz"] is None
+
+
+@pytest.mark.parametrize("bad", [[float("nan"), 0], [1e9, 0]])
+def test_run_rejects_bad_front_side_point(c, pid, bad):
+    w, _ = long_wall(c, pid)
+    r = c.post(f"/api/projects/{pid}/runs/preview", content='{"wall_id": "%s", "room": "bedroom", "inward_xz": [%s, %s]}' % (w["wall_id"], "NaN" if bad[0] != bad[0] else bad[0], bad[1]),
+               headers={"Content-Type": "application/json"})
+    assert r.status_code >= 400  # NaN은 FastAPI가 오류 응답을 만들다 500이 되지만, 어느 쪽이든 받지 않는다

@@ -406,6 +406,21 @@ def _fill(length: float, opts: list[int], most: int = 12) -> list[int]:
     return sorted(best[max(best)], reverse=True)
 
 
+BAY_UPPER_MIN_MM = 100   # 가전 칸 위 수납장을 이보다 얇게는 줄이지 않는다
+
+
+def _bay_under(pr: dict, ceiling_mm: float | None) -> dict:
+    """천장이 낮으면 가전 칸 위 수납장(upper_h)만 줄여 천장 아래(CEIL_GAP_MM)에 맞춘다. 가전 자리 높이는 그대로.
+    못 줄이면(위 수납장이 BAY_UPPER_MIN_MM보다 얇아짐) 그대로 둔다 (미리보기가 천장 문제로 알린다)."""
+    if not (pr.get("bay") and ceiling_mm):
+        return {}
+    h, up = pr["outer_mm"]["h"], (pr.get("parts") or {}).get("upper_h", 0)
+    over = math.ceil((h + CEIL_GAP_MM - ceiling_mm) / 10) * 10
+    if over <= 0 or up - over < BAY_UPPER_MIN_MM:
+        return {}
+    return {"outer_mm": {"w": pr["outer_mm"]["w"], "h": h - over}, "parts": {"upper_h": up - over}}
+
+
 def fit_set(lay: dict, set_id: str, ceiling_mm: float | None) -> dict:
     """빈 벽(layout 결과, 세트 밖 물건은 usage.free에서 이미 뺀 것)에 방 세트를 채운다.
     고정 모듈은 제 크기로, 늘림(stretch) 칸은 남은 폭을 똑같이 나눠 폭 옵션 조합으로 채운다.
@@ -432,7 +447,7 @@ def fit_set(lay: dict, set_id: str, ceiling_mm: float | None) -> dict:
         if "fixed" in it:
             pr = by[it["fixed"]]
             w = (pr.get("body_mm") or pr["outer_mm"])["w"]
-            mods.append({"preset": pr["id"], "outer_mm": {"w": w, "h": _pick_h(pr, ceiling_mm)}})
+            mods.append({"preset": pr["id"], "outer_mm": {"w": w, "h": _pick_h(pr, ceiling_mm)}, **_bay_under(pr, ceiling_mm)})
             continue
         for i, w in enumerate(_fill(max(0.0, share), _widths(by[it["stretch"][0]]))):
             pr = by[it["stretch"][i % len(it["stretch"])]]

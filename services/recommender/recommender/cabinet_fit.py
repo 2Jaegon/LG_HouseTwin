@@ -135,6 +135,9 @@ def _bay_clearance(product: Product, inside: dict) -> dict:
         what = "몸체와 설치 여유" if known else "몸체"
         return {**out, "verdict": "no_fit", "verdict_ko": VERDICT_KO["no_fit"],
                 "summary": f"{what}가 들어가려면 장 안쪽 {AXES[a]}이 {_r(mm):,} mm 부족해요"}
+    if fits is None:
+        return {**out, "verdict": "unknown", "verdict_ko": VERDICT_KO["unknown"],
+                "summary": "가전 치수 공개 정보가 다 없어 장 안에 들어가는지 판정할 수 없어요"}
     if not known:
         return {**out, "verdict": "unknown", "verdict_ko": VERDICT_KO["unknown"],
                 "summary": "몸체는 들어가요. LG 설치 여유 값이 없어 설치 여유는 현장에서 확인해 주세요"}

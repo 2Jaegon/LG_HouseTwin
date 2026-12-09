@@ -82,3 +82,9 @@ test("setRows: 방 세트 응답을 저장 안 한 장 줄로 (자리·폭·높�
   assert.deepEqual(setRows({ rows: { base: [], wall: [] } }, () => "x"), { base: [], wall: [] });
   assert.deepEqual(setRows(null, () => "x"), { base: [], wall: [] });
 });
+
+test("setRows: 천장이 낮아 줄인 가전 칸 위 수납장(parts)도 그대로 넘긴다", async () => {
+  const { setRows } = await import("../../apps/web/js/wallbuild.js");
+  const res = { rows: { base: [{ preset: "bay_laundry", outer_mm: { w: 800, h: 2240 }, parts: { upper_h: 290 }, s_mm: 0 }], wall: [] } };
+  assert.deepEqual(setRows(res, () => "u").base[0], { uid: "u", preset: "bay_laundry", outer_mm: { w: 800, h: 2240 }, parts: { upper_h: 290 }, s_mm: 0, fill: true });
+});
