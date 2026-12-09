@@ -65,7 +65,7 @@ export function mountAppliancePicker(mount,ctx,start={}) {
     const context=st.planning_context,h=context?.household,house=context?.house;
     const reasons=st.recommendationError?`<p class="pfl-err">${esc(st.recommendationError)}</p><button type="button" class="ghost small" data-ap-retry${st.busy?' disabled':''}>추천 다시 읽기</button>`:'';
     if(!context&&!st.recommendationsLoading&&!reasons)return '';
-    return `<div class="pfl-recommendations" data-panel-section="picker-recommendations">${st.recommendationsLoading?'<p>추천 모델을 읽는 중…</p>':''}${h?`<p>${esc(householdText(h))}</p>`:''}${house?`<p>집 ${number(house.area_m2)}㎡${Number.isFinite(house.pyeong)?` · ${number(house.pyeong)}평`:''} <small>${house.confirmed===true?'직접 입력':'바닥 면적으로 추정'}</small></p>`:''}${reasons}</div>`;
+    return `<div class="pfl-recommendations" data-panel-section="picker-recommendations">${st.recommendationsLoading?'<p>추천 모델을 읽는 중…</p>':''}${h?`<p>${esc(householdText(h))}</p>`:''}${house?`<p>집 ${Number.isFinite(house.area_m2)?`${number(house.area_m2)}㎡${Number.isFinite(house.pyeong)?` · ${number(house.pyeong)}평`:''} <small>${house.confirmed===true?'직접 입력':'바닥 면적으로 추정'}</small>`:'면적 확인 필요'}</p>`:''}${reasons}</div>`;
   };
   function render() {
     if(disposed)return;
