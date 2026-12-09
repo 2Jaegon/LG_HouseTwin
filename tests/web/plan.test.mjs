@@ -310,3 +310,13 @@ test("가운데 줄 끝이 한 점에서 만나는 모서리(도면 벽)는 두 
   assert.deepEqual([ls.w0.a, ls.w0.b], [[-0.08, 0], [4.08, 0]]);
   assert.deepEqual([ls.w1.a, ls.w1.b], [[4, -0.08], [4, 3.08]]);
 });
+
+test("설비 핀은 놓은 가전 다음에 그려 가전에 가려지지 않는다 (지예 2026-12-09)", () => {
+  const svg = { setAttribute() {}, innerHTML: "" };
+  const pl = { placement_id: "pl1", sku: "X", category: "refrigerator", center_xz: [2, 1.5], yaw_rad: Math.PI / 2, size_m: [0.9, 1.8, 0.7], base_m: 0 };
+  planView(svg, room, { placements: [pl], pins: [{ pin_id: "pin1", kind: "water", status: "existing", xz: [2, 1.5] }] });
+  const at = svg.innerHTML.indexOf('data-pin="pin1"');
+  assert.ok(at > 0, "핀이 평면도에 있다");
+  assert.ok(at > svg.innerHTML.indexOf('data-pl="pl1"'), "핀이 가전보다 뒤(위)에 그려진다");
+  assert.ok(svg.innerHTML.slice(at).includes("급"), "급수 핀 글자");
+});
