@@ -91,11 +91,11 @@ export async function customer(pid) {
           <span class="save-note" id="savebar" aria-live="polite"></span>
           <button class="fbtn app-only" id="extraBtn2">도면·실측</button>
           <div class="file-more">
-            <button class="fbtn icon-only" id="fileMore" aria-expanded="false" aria-controls="fileMenu" aria-haspopup="menu" aria-label="파일 메뉴" title="새로 만들기 · 불러오기 · 다른 이름으로 저장"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button>
-            <div class="file-menu" id="fileMenu" role="menu" aria-label="파일" hidden>
-              <a class="fbtn" role="menuitem" id="newBtn" href="#/new" title="지금 집은 그대로 두고, 다른 집을 새로 스캔해 올려요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg>새로 만들기</a>
-              <button class="fbtn" role="menuitem" id="loadBtn" title="저장해 둔 집을 불러와요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>불러오기</button>
-              <button class="fbtn" role="menuitem" id="saveAsBtn" title="새 이름으로 따로 저장해요 (Ctrl+Shift+S)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v5M12 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v6h8V3M15 21l1-3 4.5-4.5a1.4 1.4 0 0 1 2 2L18 20z"/></svg>다른 이름으로 저장</button>
+            <button class="fbtn icon-only" id="fileMore" aria-expanded="false" aria-controls="fileMenu" aria-label="파일 메뉴 펼치기" title="새로 만들기 · 불러오기 · 다른 이름으로 저장"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button>
+            <div class="file-menu" id="fileMenu" role="group" aria-label="파일" hidden>
+              <a class="fbtn" id="newBtn" href="#/new" title="지금 집은 그대로 두고, 다른 집을 새로 스캔해 올려요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg>새로 만들기</a>
+              <button class="fbtn" id="loadBtn" title="저장해 둔 집을 불러와요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>불러오기</button>
+              <button class="fbtn" id="saveAsBtn" title="새 이름으로 따로 저장해요 (Ctrl+Shift+S)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v5M12 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v6h8V3M15 21l1-3 4.5-4.5a1.4 1.4 0 0 1 2 2L18 20z"/></svg>다른 이름으로 저장</button>
             </div>
           </div>
           <button class="fbtn primary" id="saveBtn" title="지금 열린 집에 덮어써요 (Ctrl+S)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v6h8V3M7 21v-7h10v7"/></svg>저장</button>
@@ -2784,7 +2784,7 @@ export async function customer(pid) {
     actBar.querySelectorAll("[data-part]").forEach((b) => (b.onclick = () => { colourPart = b.dataset.part; renderAct(); }));
     actBar.querySelectorAll("[data-hex]").forEach((b) => (b.onclick = () => apply(b.dataset.hex)));
     document.getElementById("clReset")?.addEventListener("click", () => apply(null));
-    document.getElementById("clDone").onclick = () => { colouring = null; colourPart = null; renderAct(); };
+    document.getElementById("clDone").onclick = () => { colouring = null; colourPart = null; renderAct(); focusDocked("#actColor"); };
   };
   // 3D에서 누른 면이 어느 부위인지 (의자 등받이, 침대 헤드 등). 색을 고르는 중이면 그 부위로 바로 넘어간다
   const partHit = (hit) => {
@@ -2800,6 +2800,8 @@ export async function customer(pid) {
     toast(`빈틈에 맞췄어요 (폭 ${mm(Math.round(r.placement.size_m[0] * 1000))} mm)`);
     await refresh(true);
   });
+  // 3D 오른쪽에 붙는 창을 열고 닫을 때 키보드 포커스가 body로 사라지지 않게 (ui-ux-pro-max 검토)
+  const focusDocked = (sel) => requestAnimationFrame(() => actBar.querySelector(sel)?.focus({ preventScroll: true }));
   const canFill = (sku) => ["storage", "structure"].includes(decorOf(sku)?.group) && sku !== "decor:island" && sku !== "decor:door" && !HOOD_SKUS.has(sku);
   renderAct = () => {
     if (!project) return;
@@ -2874,10 +2876,10 @@ export async function customer(pid) {
     document.getElementById("actGroup")?.addEventListener("click", () => makeGroup());
     document.getElementById("actUngroup")?.addEventListener("click", () => ungroupSel());
     document.getElementById("actInfo")?.addEventListener("click", () => openDetail(x.sku, x));
-    document.getElementById("actDoor")?.addEventListener("click", () => { dooring = target.id; renderAct(); });
+    document.getElementById("actDoor")?.addEventListener("click", () => { dooring = target.id; renderAct(); focusDocked("#doorOpen, #dpDone"); });
     document.getElementById("actCopy")?.addEventListener("click", () => copyPlacement(x.placement_id));
     document.getElementById("actSize")?.addEventListener("click", () => { sizing = x.placement_id; renderAct(); actBar.querySelector("[data-dim]")?.select(); });
-    document.getElementById("actColor")?.addEventListener("click", () => { colouring = target.id; renderAct(); });
+    document.getElementById("actColor")?.addEventListener("click", () => { colouring = target.id; renderAct(); focusDocked("[data-hex], #clDone"); });
     document.getElementById("actFill")?.addEventListener("click", () => fitGap(x.placement_id));
     if (!locked) document.getElementById("actMove").onclick = () => { const it = poseOf(target); if (it && viewer.hold(it)) setHint(it.surface === "wall" ? HANG_HINT : it.surface === "product" ? "옮길 자리를 누르세요 · 식탁·아일랜드·하부장 위를 가리키면 그 위로 올라가요 · Esc 취소" : "옮길 자리를 누르세요 · Esc 취소"); };
     if (!locked && !hung && !grp) document.getElementById("actRot").onclick = () => rotate(90); // 버튼은 직각으로. 조금씩 돌리는 건 키보드(R)로
@@ -2913,7 +2915,7 @@ export async function customer(pid) {
     actBar.classList.add("dooring");
     actBar.innerHTML = doorRowHtml(id) + `<div class="dp-foot"><span class="spacer"></span><button class="primary small" id="dpDone">완료</button></div>`;
     wireDoorPanel(actBar, id, viewer, { ...doorCtx(id) });
-    document.getElementById("dpDone").onclick = () => { dooring = null; renderAct(); renderInspector(); };
+    document.getElementById("dpDone").onclick = () => { dooring = null; renderAct(); renderInspector(); focusDocked("#actDoor"); };
   };
   const renderCabPanel = (box, x) => {
     document.getElementById("plBox").hidden = true;
@@ -4357,6 +4359,8 @@ export async function customer(pid) {
     const fileMenuOpen = (on) => { fileMenu.hidden = !on; fileMore.setAttribute("aria-expanded", String(on)); };
     fileMore.onclick = (e) => { e.stopPropagation(); fileMenuOpen(fileMenu.hidden); };
     fileMenu.addEventListener("click", () => fileMenuOpen(false));
+    // 키보드로 메뉴 밖으로 나가면(Tab) 닫는다
+    fileMore.parentElement.addEventListener("focusout", (e) => { if (!fileMore.parentElement.contains(e.relatedTarget)) fileMenuOpen(false); });
     const fileMenuAway = (e) => { if (!fileMenu.hidden && !e.target.closest?.(".file-more")) fileMenuOpen(false); };
     const fileMenuEsc = (e) => { if (e.key === "Escape" && !fileMenu.hidden) { fileMenuOpen(false); fileMore.focus(); } };
     document.addEventListener("pointerdown", fileMenuAway); document.addEventListener("keydown", fileMenuEsc);

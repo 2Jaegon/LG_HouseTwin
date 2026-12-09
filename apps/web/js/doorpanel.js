@@ -34,7 +34,7 @@ export function doorPanelHtml({ category, doors, report = null }) {
       <span class="dp-sp"></span><button type="button" class="ghost small" id="doorOpen">모두 열기</button>
       <button type="button" class="ghost small" id="doorClose">모두 닫기</button></header>
     ${official ? `<p class="dp-note">공식 최대 ${esc(official)}</p>` : ""}
-    <p class="dp-check ${report ? (report.clear ? "ok" : "bad") : "unk"}" title="${esc(interferenceWhy(report))}"><b>문 간섭</b> ${esc(interferenceText(report))}</p>
+    <p class="dp-check ${report ? (report.clear ? "ok" : "bad") : "unk"}" title="${esc(interferenceWhy(report))}"><b>문 간섭</b> ${esc(interferenceText(report))}<span class="sr"> · ${esc(interferenceWhy(report))}</span></p>
   </section>`;
 }
 

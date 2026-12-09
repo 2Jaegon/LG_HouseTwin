@@ -34,6 +34,9 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await page.goto(BASE + "/#/");
   await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
   await page.click("#go");
+  // 집을 만들면 영역·설비 찍기가 먼저 뜬다: 이 점검과 상관없으니 건너뛴다
+  await page.waitForFunction(() => location.hash.startsWith("#/c/") || document.getElementById("hpSkip"), null, { timeout: 90000 });
+  if (await page.$("#hpSkip")) await page.click("#hpSkip");
   await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 60000 });
   const pid = page.url().split("#/c/")[1].split("?")[0];
   await page.waitForFunction(() => document.querySelector(".save-state.live"), null, { timeout: 30000 });
