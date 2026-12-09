@@ -222,6 +222,11 @@ def normalize(cfg: dict) -> dict:
             for a, v in out[key].items():
                 if v is not None and not 1 <= v <= OUTER_RANGE[a][1]:
                     raise ValueError(f"{ko} {a}가 너무 작거나 커요")
+        # 3D도 잰 장 크기로: 외경 = 실측 안쪽 + 판재 (_designed의 거꾸로). 안 잰 축·되짚을 수 없는 칸은 그대로
+        for a, v in out["measured_mm"].items():
+            extra = _panels(kind, parts, a)
+            if v is not None and extra is not None and OUTER_RANGE[a][0] <= v + extra <= OUTER_RANGE[a][1]:
+                outer[a] = _int_if(v + extra)
     finish = {**DEFAULT_FINISH}
     for k, v in (cfg.get("finish") or {}).items():
         if k not in FINISH_PARTS:
@@ -272,6 +277,21 @@ def normalize(cfg: dict) -> dict:
 
 def _side_total(p: dict) -> float:
     return sum(p.get(k, 0) for k in ("side_l", "side_r", "filler_l", "filler_r", "end_l", "end_r"))
+
+
+def _panels(kind: str, p: dict, axis: str) -> float | None:
+    """안쪽 → 외경에 더할 판재 (_designed와 짝). 칸 높이처럼 외경으로 되짚을 수 없으면 None."""
+    if axis == "w":
+        return None if kind in ("tvwall", "cooktop_base") else _side_total(p)
+    if axis == "d":
+        return None if kind == "cooktop_base" else p.get("back", 0)
+    if kind == "fridge":
+        return p.get("upper_h", 0)
+    if kind == "dishwasher":
+        return p.get("counter", 0)
+    if kind in ("oven_tall", "tvwall", "cooktop_base"):
+        return None
+    return p.get("counter", 0) + p.get("toe_kick", 0)
 
 
 def _designed(c: dict) -> dict:

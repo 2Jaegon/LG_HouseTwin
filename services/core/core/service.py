@@ -27,6 +27,7 @@ from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST
 from sim.regions import REGIONS
 from recommender.mount import REACH_M as MOUNT_REACH_M, WALL, hang, mount_kind
 from recommender.geometry import point_segment_distance
+from recommender.site import label as site_label, site_at
 from recommender.slot import DOOR_BACK_M as SLOT_HOSTS, cover as slot_cover, slot_in, slotable
 from recommender.finder import Conditions, find_products, _ORDER as FIND_ORDER, _slack as find_slack
 from recommender import reference
@@ -64,6 +65,7 @@ from .service_laundry import LaundryMixin
 from .service_photoreal import PhotorealMixin
 from .service_runs import RunMixin
 from .service_walls import WallMixin
+from .service_sites import SiteMixin
 from .service_visits import VisitMixin
 from .store import Store
 
@@ -183,7 +185,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
-              AlternativesMixin):
+              AlternativesMixin, SiteMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -551,8 +553,9 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         return fixed
 
     def get_room(self, pid: str) -> Room:
-        """지금 집 모습: 스캔 + 옮긴 가구 자리(scene_state.object_poses)."""
-        room, poses = self._load_room(pid), self.get_project(pid)["scene_state"].get("object_poses") or {}
+        """지금 집 모습: 스캔 + 잰 가전 자리(scene_state.site_measures) + 옮긴 가구 자리(scene_state.object_poses)."""
+        p = self.get_project(pid)
+        room, poses = self._with_sites(self._load_room(pid), p), p["scene_state"].get("object_poses") or {}
         if not poses:
             return room
         objs = []
@@ -1682,8 +1685,13 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         host = self._laundry_host(p,exclude) or host
         visual, shift = model_review_product(prod)
         checked_pose = Pose((pose.center_xz[0]+math.cos(pose.yaw_rad)*shift, pose.center_xz[1]+math.sin(pose.yaw_rad)*shift), pose.yaw_rad, pose.wall_id) if shift else pose
-        result = check_pose(room, visual, checked_pose, self.fit_cfg, others=others, hidden=self._blocked_off(p), host=host, base_m=base_m,
+        cfg, site = self.fit_cfg, None
+        if self._site_entries(p) and (site := site_at(room, self._site_entries(p), pose.center_xz)):
+            cfg = replace(cfg, margin_scanned_mm=cfg.margin_measured_mm)  # 줄자로 잰 자리: 실측 여유로 본다
+        result = check_pose(room, visual, checked_pose, cfg, others=others, hidden=self._blocked_off(p), host=host, base_m=base_m,
                             window_walls=window_walls)
+        if site:
+            result.reasons.append({"code": "site_measured", "label": site_label(site), "ref": site.get("back"), "verdict": "fit"})
         return self._floor_result(room,p,prod,self._laundry_cap(p,exclude,self._model_pose_result(prod, result, shift)),exclude)
 
     @staticmethod
