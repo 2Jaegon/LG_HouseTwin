@@ -1,4 +1,4 @@
-"""기존 R2 네 모델의 치수·문·판매값이 R6 이관 후에도 보존되는지 확인한다.
+"""기존 R2 네 모델의 치수·문·판매값이 R7 이관 후에도 보존되는지 확인한다.
 
 R6는 56개 interactive 모델과 명시적 exact-pair 적층을 추가한다.
 RG20GN은 신규 구매에서 제외하되 명시한 보유품 모델로는 제공한다.
@@ -11,7 +11,7 @@ import pytest
 
 from tests.integration.test_product_models import MODELS, ROOT, bbox_mm, read_glb
 
-PACKAGE = "LG-Laundry-R6-56-Web"
+PACKAGE = "LG-Laundry-R7-56-Web"
 # SKU: (전체 판매 코드, 형상 그룹, 문 각도)
 LAUNDRY = {
     "FX25GAR": ("FX25GAR.AKOR2", "LW-FX25", 115),
