@@ -59,6 +59,8 @@ class Opening(_Strict):
     swing: Optional[Literal["left", "right"]] = None
     # 문 여는 방식: 여닫이(swing), 미닫이(sliding = 도면에 열리는 호 없이 문짝만 그린 문). 이 칸이 없던 예전 집은 여닫이
     operation: Literal["swing", "sliding"] = "swing"
+    # 창 종류 (편집기에서 고른 것): fixed 고정창·통창, sliding2 미닫이 2짝, sliding4 미닫이 4짝. None이면 크기로 고른다 (room3d.js openingLook)
+    style: Optional[Literal["fixed", "sliding2", "sliding4"]] = None
 
 
 class Beam(_Strict):

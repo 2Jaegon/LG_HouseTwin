@@ -132,8 +132,9 @@ class NoRoom(ValueError):
     """그 크기로는 벽에 자리가 없다."""
 
 
-def resize_opening(room: Room, opening_id: str, width_m: float | None = None, height_m: float | None = None) -> Room:
-    """문·창 하나의 폭(과 높이)을 바꾼다. 가운데는 그대로 두고, 벽 끝·닿는 벽·옆 문·창에 걸리면
+def resize_opening(room: Room, opening_id: str, width_m: float | None = None, height_m: float | None = None,
+                   sill_m: float | None = None, style: str | None = None) -> Room:
+    """문·창 하나의 폭(과 높이, 창 아래 높이, 창 종류)을 바꾼다. 가운데는 그대로 두고, 벽 끝·닿는 벽·옆 문·창에 걸리면
     같은 벽에서 가까운 빈자리로 조금 옮긴다. 들어갈 자리가 없으면 NoRoom."""
     o = next((q for q in room.openings if q.opening_id == opening_id), None)
     if o is None:
@@ -141,10 +142,11 @@ def resize_opening(room: Room, opening_id: str, width_m: float | None = None, he
     w = next((q for q in room.walls if q.wall_id == o.wall_id), None)
     new_w = o.width_m if width_m is None else float(width_m)
     new_h = o.height_m if height_m is None else float(height_m)
+    sill = o.sill_m if sill_m is None else float(sill_m)
     if not (MIN_W_M - 1e-9 <= new_w <= MAX_W_M + 1e-9):
         raise ValueError("width")
     top = 3.0 if w is None else ((w.measured.height_m if w.measured else None) or w.scanned.height_m or 3.0)
-    if not (MIN_H_M - 1e-9 <= new_h) or o.sill_m + new_h > top + 1e-6:
+    if not (MIN_H_M - 1e-9 <= new_h) or sill < 0 or sill + new_h > top + 1e-6:
         raise ValueError("height")
     off = o.offset_m + (o.width_m - new_w) / 2
     if w is not None:
@@ -164,5 +166,6 @@ def resize_opening(room: Room, opening_id: str, width_m: float | None = None, he
         if fit is None:
             raise NoRoom(opening_id)
         off = fit
-    new = o.model_copy(update={"offset_m": round(off, 3), "width_m": round(new_w, 3), "height_m": round(new_h, 3)})
+    new = o.model_copy(update={"offset_m": round(off, 3), "width_m": round(new_w, 3), "height_m": round(new_h, 3), "sill_m": round(sill, 3),
+                               **({"style": None if style == "auto" else style} if style else {})})
     return room.model_copy(update={"openings": [new if q.opening_id == opening_id else q for q in room.openings]})
