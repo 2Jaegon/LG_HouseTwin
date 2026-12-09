@@ -40,8 +40,30 @@ function frame(cab, out, y0, y1, zBack, zFront) {
   return [xl, xr];
 }
 
+// 홈 손잡이 높이(폭)·문 앞면에서 들어간 깊이. 기획 추정 (사진 비례), 폭을 바꿔도 그대로
+const GROOVE = 30, GROOVE_RECESS = 15;
+const isGroove = (cab) => String(cab.finish?.handle || "").startsWith("groove_");
+const r1 = (v) => Math.round(v * 10) / 10;
+// 홈 손잡이: 앞판 한 모서리를 GROOVE만큼 줄이고 그 자리에 들어간 프로파일. 앞판이 1200보다 높으면 손잡이 쪽 세로 모서리(J 홈),
+// 아니면 손잡이에 가까운 가로 모서리. 유리문은 홈 없음 (worker cabinet_parts._groove와 같다)
+function groove(out, name, x, y) {
+  const front = name.slice(0, -"_handle".length);
+  const f = [...out].reverse().find((q) => q.name === front && q.role === "front");
+  if (!f) return;
+  const [x0, y0, z0, x1, y1, z1] = f.box;
+  const [za, zb] = (f.dir ?? 1) > 0 ? [z0, z1 - GROOVE_RECESS] : [z0 + GROOVE_RECESS, z1];
+  let box;
+  if (y1 - y0 > 1200) {
+    if (x >= (x0 + x1) / 2) { f.box[3] = r1(x1 - GROOVE); box = [x1 - GROOVE, y0, za, x1, y1, zb]; }
+    else { f.box[0] = r1(x0 + GROOVE); box = [x0, y0, za, x0 + GROOVE, y1, zb]; }
+  } else if (y >= (y0 + y1) / 2) { f.box[4] = r1(y1 - GROOVE); box = [x0, y1 - GROOVE, za, x1, y1, zb]; }
+  else { f.box[1] = r1(y0 + GROOVE); box = [x0, y0, za, x1, y0 + GROOVE, zb]; }
+  out.push(bx(`${front}_groove`, "handle", box));
+}
+
 function handle(cab, out, name, x, y, z, vertical) {
   if (cab.finish?.handle === "push") return;
+  if (isGroove(cab)) return groove(out, name, x, y);
   const L = 160, T = 12;
   out.push(bx(name, "handle", vertical ? [x - T / 2, y - L / 2, z, x + T / 2, y + L / 2, z + HANDLE_OUT]
     : [x - L / 2, y - T / 2, z, x + L / 2, y + T / 2, z + HANDLE_OUT]));
@@ -270,6 +292,7 @@ const HANG_KINDS = new Set(["wall", "hood_cab", "low_wall"]);
 // 손잡이: 문 앞면(z)에서 앞으로 나온다. dir = -1이면 뒤쪽 면(아일랜드 뒤 수납)
 function grip(cab, out, name, x, y, z, vertical, dir = 1) {
   if (cab.finish?.handle === "push") return;
+  if (isGroove(cab)) return groove(out, name, x, y);
   const L = 160, T = 12, z0 = dir > 0 ? z : z - HANDLE_OUT, z1 = dir > 0 ? z + HANDLE_OUT : z;
   out.push(bx(name, "handle", vertical ? [x - T / 2, y - L / 2, z0, x + T / 2, y + L / 2, z1] : [x - L / 2, y - T / 2, z0, x + L / 2, y + T / 2, z1]));
 }
@@ -395,7 +418,7 @@ function layoutMore(cab) {
     if (cab.parts?.door_leg === "b") {
       // 꺾인 쪽 문: 왼쪽(-x)을 보는 면
       out.push(bx("door1", "front", [xB - DOOR, fy0, D / 2 + GAP, xB, fy1, zEndF], { door: true, open: "door", face: "x-", hinge: "r" }));
-      if (cab.finish?.handle !== "push") out.push(bx("door1_handle", "handle", [xB - DOOR - HANDLE_OUT, fy1 - 200, zEndF - 52, xB - DOOR, fy1 - 40, zEndF - 40]));
+      if (cab.finish?.handle !== "push" && !isGroove(cab)) out.push(bx("door1_handle", "handle", [xB - DOOR - HANDLE_OUT, fy1 - 200, zEndF - 52, xB - DOOR, fy1 - 40, zEndF - 40]));
     } else {
       fronts(cab, out, "door", -W / 2 + 1, xB - 1, fy0, fy1, zf, { n: doorCount(cab, W - D) });
     }

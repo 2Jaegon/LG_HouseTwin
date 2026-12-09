@@ -36,7 +36,7 @@ def test_kinds_list_has_first_stage_and_next_stage(c):
     r = c.get("/api/cabinet/kinds").json()
     stages = {k["kind"]: k["stage"] for k in r["kinds"]}
     assert stages["fridge"] == 1 and stages["oven_tall"] == 1 and stages["tvwall"] == 1
-    assert {f["id"] for f in r["finishes"]["top"]} == {"stone_white", "stone_warmbeige", "ceramic_dark"}
+    assert {"stone_white", "stone_warmbeige", "ceramic_dark"} <= {f["id"] for f in r["finishes"]["top"]}  # 주방 사진 마감이 더해짐
     assert any("G646GBB031" in x["skus"] for x in r["rules"])
 
 
