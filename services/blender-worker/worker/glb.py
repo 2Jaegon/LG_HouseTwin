@@ -145,6 +145,23 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
 STONE_HEX, CABINET_HEX = "#E8E4DC", "#F2F2F0"
 
 
+def finish_role(cab: dict, role: str) -> tuple[str, str | None]:
+    """부재 역할 → (마감 그룹, 마감 id). 웹 cabinetfinish.js finishRole과 같은 규칙.
+    걸레받이(kick)는 포인트 마감(accent)이 있으면 그것, 없으면 몸통 마감."""
+    fin = cab.get("finish") or {}
+    if role == "glass":
+        return "glass", cab.get("glass", "clear")
+    if role in {"handle", "frame"}:
+        return "handle", "steel" if fin.get("handle") == "push" else fin.get("handle")
+    if role == "top":
+        return "top", fin.get("top")
+    if role == "front":
+        return "panel", fin.get("front")
+    if role == "kick":
+        return "panel", fin.get("accent") or fin.get("body")
+    return "panel", fin.get("body")
+
+
 def _cabinet_material(cab, role):
     """Palette role rules match cabinet3d.matFor; glass stays transparent."""
     fin = cab.get("finish") or {}
@@ -158,15 +175,12 @@ def _cabinet_material(cab, role):
     elif role in {"gap", "cable"}:
         f = {"hex": "#2B2A28", "kind": "matte"}
     else:
-        group = "top" if role == "top" else "handle" if role in {"handle", "frame"} else "glass" if role == "glass" else "panel"
-        selected = cab.get("glass", "clear") if role == "glass" else fin.get("handle") if group == "handle" else fin.get("top" if role == "top" else "front" if role == "front" else "body")
-        if selected == "push":
-            selected = "steel"
+        group, selected = finish_role(cab, role)
         choices = palette()[group]
         f = next((f for f in choices if f["id"] == selected), choices[0])
     kind = f["kind"]
-    rough = {"gloss": .16, "wood": .62, "stone": .5 if f.get("id") == "ceramic_dark" else .28,
-             "metal": .45 if f.get("id") == "black" else .28, "glass": .04, "glass_ribbed": .35}.get(kind, .88)
+    rough = {"gloss": .16, "wood": .62, "stone": .5 if f.get("id") == "ceramic_dark" else .28, "stone_veined": .3,
+             "travertine": .55, "metal": .45 if f.get("id") == "black" else .28, "glass": .04, "glass_ribbed": .35}.get(kind, .88)
     return {"color": f["hex"], "material": {"opacity": f.get("opacity", 1), "roughness": rough,
             "metallic": (.4 if f.get("id") == "black" else .95) if kind == "metal" else 0,
             "glass": role == "glass"}}
@@ -189,6 +203,11 @@ def _cabinet_part_boxes(pl,parts,prefix,extras,*,default_role="top",part=None):
     return out
 
 
+def _plinth_finish(kind, finish):
+    """설계안 연속 걸레받이는 아래 장의 포인트 마감(accent)을 몸통 자리에 쓴다. 상판은 그대로."""
+    return {**finish, "body": finish.get("accent") or finish.get("body")} if kind == "filler" else finish
+
+
 def assembly_finish_boxes(state):
     """viewer.setAssembly: continuous top/plinth, with the same actual holes."""
     by_id = {p.get("placement_id"):p for p in state.get("placements") or []}
@@ -205,7 +224,7 @@ def assembly_finish_boxes(state):
                             by_id.get(q.get("placement_id"),{}).get("cab")),{})
                 cfg = {"kind":kind,"outer_mm":dict(zip("whd",(s*1000 for s in box["size_m"]))),
                        "parts":{"holes":counter_holes(box,under)} if kind=="counter" else {},
-                       "finish":(by_id.get(row.get("placement_id"),{}).get("cab") or {}).get("finish") or {}}
+                       "finish":_plinth_finish(kind,(by_id.get(row.get("placement_id"),{}).get("cab") or {}).get("finish") or {})}
                 proxy = {**box,"yaw_rad":box.get("yaw_rad",math.pi/2),"sku":"assembly",
                          "placement_id":f"{run.get('run_id',index)}:{'counter' if kind=='counter' else 'plinth'}{n}","cab":cfg}
                 result.extend(_cabinet_part_boxes(proxy,cabinet_layout(cfg)["parts"],"assembly",{"assembly_finish":kind}))
