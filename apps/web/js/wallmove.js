@@ -63,3 +63,28 @@ export function movedSeg(w, d, walls) {
   const [nx, nz] = outward(w, walls), r = (v) => Math.round(v * 1000) / 1000;
   return { start: [r(w.start[0] + nx * d), r(w.start[1] + nz * d)], end: [r(w.end[0] + nx * d), r(w.end[1] + nz * d)] };
 }
+
+const mmText = (v) => Math.round(v).toLocaleString("ko-KR");
+
+/** 옮기기 안내 한 줄 (편집기·벽 확인 화면 같이 씀). d m, + 바깥쪽. stop = snapMove가 붙인 자리 */
+export function moveNote(w, d, stop, walls) {
+  if (Math.abs(d) < 0.001) return "";
+  const head = `${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mmText(Math.abs(d) * 1000)} mm`;
+  if (stop?.kind === "line") return `${head} · 나란한 벽과 겹쳐 하나로 합쳐요. 이 벽의 문·창은 없어져요`;
+  if (stop?.kind === "face") return `${head} · 나란한 벽에 맞닿아요`;
+  if (d > 0 && sashDistance(w, walls) == null) return `${head} · 바깥벽을 집 밖으로 내미는 것은 실제로는 할 수 없어요. 미리 보기로 보세요`;
+  return head;
+}
+
+// 창 종류와 추천 묶음 (창 아래·높이 mm, top = 벽 위에서 50 mm 남긴 높이). 크기대로 = 폭·높이로 2짝·4짝을 고른다
+export const WIN_STYLES = [["auto", "크기대로"], ["fixed", "고정·통창"], ["sliding2", "미닫이 2짝"], ["sliding4", "미닫이 4짝"]];
+export const WIN_PRESETS = [
+  { label: "거실 통창", style: "fixed", sill: 0, h: "top", w: 2400 },
+  { label: "발코니 새시", style: "sliding4", sill: 0, h: "top", w: 3000 },
+  { label: "일반 창", style: "sliding2", sill: 900, h: 1200, w: 1500 },
+  { label: "작은 창", style: "sliding2", sill: 1200, h: 600, w: 600 },
+];
+/** 창이 올라갈 수 있는 높이 mm. room.json 벽(measured·scanned)이나 벽 확인 화면 벽(height_m) */
+export const wallTopMm = (w) => Math.round(((w?.measured?.height_m || w?.scanned?.height_m || w?.height_m || 2.4) - 0.05) * 1000);
+export const presetMm = (x, top) => ({ sill: x.sill, h: x.h === "top" ? top - x.sill : Math.min(x.h, top - x.sill) });
+export const presetTitle = (x, top) => { const v = presetMm(x, top); return `창 아래 ${mmText(v.sill)} · 높이 ${mmText(v.h)} mm`; };

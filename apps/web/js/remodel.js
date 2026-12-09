@@ -37,7 +37,7 @@ import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView } from "./measureview.js";
 import { openWallCheck } from "./wallcheck.js";
-import { pullDistance, snapMove, sashDistance, movedSeg } from "./wallmove.js";
+import { pullDistance, snapMove, sashDistance, movedSeg, moveNote as sharedMoveNote, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
@@ -617,7 +617,7 @@ export async function customer(pid) {
       }
       if(!runEd&&(selectedLightId||lightRealState))lighting?.select(null);
       if (measuring) { if (hit?.type === "wall") measureWall(hit.id); return; }
-      if (wallMove) { if (hit?.type === "wall") moveWallHandlers.pick?.(hit.id); return; }
+      if (wallMove) { if (hit?.type === "wall") moveWallHandlers.pick?.(hit.id); else moveWallHandlers.set(false); return; } // 빈 곳을 누르면 벽 고치기를 닫는다
       if (kitReal) return; // 하우니 주방 미리 보기 중: 저장 안 된 장면이라 고치지 않는다 (아래 막대에서 적용·그만 보기)
       if (runEd) { // 벽면 맞춤가구 편집 중: 벽을 누르면 그 벽, 장이나 냉장고(장 안 냉장고도)를 누르면 그것을 고른다
         if (hit?.type === "wall" && runEd.picking()) runEd.pickWall(hit.id);
@@ -651,6 +651,9 @@ export async function customer(pid) {
       if (hit?.type === "placement") { selPl = hit.id; selObj = null; setTab("sel"); }
       else if (hit?.type === "object") { selObj = hit.id; selPl = null; setTab("sel"); }
       else { selPl = null; selObj = null; if (hit?.type === "opening" && mode === "move" && !armed && !furnPick) selOp = hit.id; }
+      // 빈 곳이 아니라 벽을 눌렀으면 그 벽 카드(옮기기·높이·창 넣기)를 바로 연다 (지예: 3D에서 벽·창을 눌러 고치기)
+      const wallHit = !hit && mode === "move" && !armed && !furnPick && !viewer.held() && viewer.wallAt?.(event);
+      if (wallHit && wallById(wallHit)) { moveWallHandlers.set(true); moveWallHandlers.pick(wallHit); return; }
       draw(); renderInspector(); renderPlacements();
       // 누르면 고르기만 한다. 옮기기는 끌거나 아래 '이동' 버튼으로 (키보드 없이도 되게)
     },
@@ -1276,7 +1279,7 @@ export async function customer(pid) {
       <span class="dimg"><img src="img/decor/wall-remove.webp" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></span><span>${wallPicking ? "벽 고르는 중" : "벽 제거"}</span></button>`;
   // 확장: 벽을 골라 옮기고(발코니를 방에 합치기) 높이를 바꾸고 창을 낸다. 그림 대신 평면 기호
   const moveTile = () => `<button class="dtile ${wallMove ? "on" : ""}" id="wallMv" aria-pressed="${!!wallMove}" title="벽을 골라 옮기거나 높이를 바꿔요 (발코니 확장)">
-      <span class="dimg wm-ic"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 14h32M8 34h32" stroke-dasharray="3 4"/><path d="M8 24h32" stroke-width="5"/><path d="M24 30v10M20 36l4 4 4-4"/></svg></span><span>${wallMove ? "벽 고르는 중" : "확장"}</span></button>`;
+      <span class="dimg wm-ic"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 14h32M8 34h32" stroke-dasharray="3 4"/><path d="M8 24h32" stroke-width="5"/><path d="M24 30v10M20 36l4 4 4-4"/></svg></span><span>${wallMove ? "벽 고르는 중" : "확장·높이"}</span></button>`;
   // v2 가구 (furniture2.js): 가구·수납 칸 아래에 분류 칩 · 크기(S·M·L) · 형태별 타일. 타일을 누르면 고른 크기의 모델을 손에 든다
   const F2_TITLE = { furniture: "디자인 가구", storage: "디자인 수납" };
   const f2Pick = { cat: { furniture: "", storage: "" }, size: "m" };
@@ -2734,14 +2737,7 @@ export async function customer(pid) {
     if (inp && document.activeElement !== inp) inp.value = Math.round(d * 1000);
     if (note && w) note.textContent = moveNote(w, d, wallMove.stop);
   };
-  const moveNote = (w, d, stop) => {
-    if (Math.abs(d) < 0.001) return "";
-    const head = `${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mm(Math.abs(d) * 1000)} mm`;
-    if (stop?.kind === "line") return `${head} · 나란한 벽과 겹쳐 하나로 합쳐요. 이 벽의 문·창은 없어져요`;
-    if (stop?.kind === "face") return `${head} · 나란한 벽에 맞닿아요`;
-    if (d > 0 && sashDistance(w, room.walls) == null) return `${head} · 바깥벽을 집 밖으로 내미는 것은 실제로는 할 수 없어요. 미리 보기로 보세요`;
-    return head;
-  };
+  const moveNote = (w, d, stop) => sharedMoveNote(w, d, stop, room.walls);
   const moveTo = guard(async (d) => {
     const w = wallMove?.id && wallById(wallMove.id);
     if (!w) return;
@@ -3003,17 +2999,6 @@ export async function customer(pid) {
   // 스캔·도면에서 읽은 문·창: 눌러 고르면 폭·높이를 mm로 적어 바꾼다 (가운데는 그대로, 옆 문·창에 닿으면 조금 비켜난다)
   const OP_MIN = { w: 400, h: 300 }, OP_MAX = { w: 6000, h: 3000 };
   const opBody = (op) => ({ width_m: op.width_m, height_m: op.height_m, sill_m: op.sill_m || 0, style: op.style || "auto" });
-  // 창 종류와 추천 묶음 (창 아래·높이 mm, top = 벽 위에서 50 mm 남긴 높이). 크기대로 = 폭·높이로 2짝·4짝을 고른다
-  const WIN_STYLES = [["auto", "크기대로"], ["fixed", "고정·통창"], ["sliding2", "미닫이 2짝"], ["sliding4", "미닫이 4짝"]];
-  const WIN_PRESETS = [
-    { label: "거실 통창", style: "fixed", sill: 0, h: "top", w: 2400 },
-    { label: "발코니 새시", style: "sliding4", sill: 0, h: "top", w: 3000 },
-    { label: "일반 창", style: "sliding2", sill: 900, h: 1200, w: 1500 },
-    { label: "작은 창", style: "sliding2", sill: 1200, h: 600, w: 600 },
-  ];
-  const wallTopMm = (w) => Math.round(((w?.measured?.height_m || w?.scanned?.height_m || 2.4) - 0.05) * 1000);
-  const presetMm = (x, top) => ({ sill: x.sill, h: x.h === "top" ? top - x.sill : Math.min(x.h, top - x.sill) });
-  const presetTitle = (x, top) => { const v = presetMm(x, top); return `창 아래 ${mm(v.sill)} · 높이 ${mm(v.h)} mm`; };
   const resizeOpening = guard(async (op, v) => {
     const before = opBody(op);
     await put(`/api/projects/${pid}/openings/${op.opening_id}/size`, { width_m: v.w / 1000, height_m: v.h / 1000, ...(v.sill != null ? { sill_m: v.sill / 1000 } : {}), ...(v.style ? { style: v.style } : {}) });
@@ -3037,7 +3022,8 @@ export async function customer(pid) {
     actBar.innerHTML = `<div class="sz-row"><span class="act-tag">${win ? "창" : "문"}</span>${keys.map((k) => `<label class="sz-f">${names[k]}<input type="number" inputmode="numeric" data-dim="${k}" min="${k === "s" ? 0 : OP_MIN[k]}" max="${k === "s" ? top - OP_MIN.h : OP_MAX[k]}" step="10" value="${cur[k]}" aria-label="${names[k]} (mm)"></label>`).join("")}
         <span class="sz-unit">mm</span><button class="primary small" id="szDone">완료</button></div>${swings ? `<div class="sz-presets"><button class="chip" data-flip="swing">안팎 바꾸기</button>${op.hinge === "both" ? "" : `<button class="chip" data-flip="hinge">경첩 바꾸기</button>`}</div>` : ""}
       ${win ? `<div class="sz-presets" role="group" aria-label="창 종류">${WIN_STYLES.map(([k, t]) => `<button class="chip${k === style ? " on" : ""}" data-style="${k}" aria-pressed="${k === style}">${t}</button>`).join("")}</div>
-      <div class="sz-presets" role="group" aria-label="추천 창">${WIN_PRESETS.map((x, i) => `<button class="chip" data-wpreset="${i}" title="${esc(presetTitle(x, top))}">${x.label}</button>`).join("")}</div>` : ""}`;
+      <div class="sz-presets" role="group" aria-label="추천 창">${WIN_PRESETS.map((x, i) => `<button class="chip" data-wpreset="${i}" title="${esc(presetTitle(x, top))}">${x.label}</button>`).join("")}</div>` : ""}
+      ${w0 ? `<div class="sz-presets"><button class="chip" id="szWall" title="이 문·창이 달린 벽을 옮기거나(발코니 확장) 높이를 바꿔요">이 벽 옮기기·높이</button></div>` : ""}`;
     actBar.querySelectorAll("[data-flip]").forEach((b) => (b.onclick = () => turnDoor(op, b.dataset.flip)));
     actBar.querySelectorAll("[data-style]").forEach((b) => (b.onclick = () => b.dataset.style !== style && resizeOpening(op, { w: cur.w, h: cur.h, style: b.dataset.style })));
     actBar.querySelectorAll("[data-wpreset]").forEach((b) => (b.onclick = () => {
@@ -3055,6 +3041,8 @@ export async function customer(pid) {
       inp.onkeydown = (e) => { e.stopPropagation(); if (e.key === "Enter") inp.blur(); };
     });
     document.getElementById("szDone").onclick = () => { selOp = null; renderAct(); };
+    const toWall = document.getElementById("szWall");
+    if (toWall) toWall.onclick = () => { moveWallHandlers.set(true); moveWallHandlers.pick(op.wall_id); };
   };
   // 색 고르기: 3D 메뉴가 색 점 줄로 바뀐다. 누르면 바로 입혀진다 (놓은 가구도, 스캔한 가구도)
   let colouring = null;
