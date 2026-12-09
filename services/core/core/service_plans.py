@@ -119,6 +119,8 @@ class PlanMixin:
             why = check_zone(room,selected["polygon_m"])
             if why:
                 raise Invalid(why)
+            if selected["purpose"] == "kitchen":
+                return self.assembly_recommendations(pid,scope="kitchen",zone_id=zone_id)
             context = planning_context(room,p,selected)
             rows = [r for r in recommend_space_appliances(self.catalog.products,context) if r["rank"] <= 6]
             data = {"stage":"selected_space","context":context,
