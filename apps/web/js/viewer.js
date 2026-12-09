@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "../vendor/meshopt/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { lookRadPerPx } from "./walk.js";
+import { clickLocks, lookRadPerPx, walkHint } from "./walk.js";
 import { wantVelocity, ease, isMoving } from "./camkeys.js";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import { EYE_H, RUN, WALK, easeVel, isBlocked, moveVector, spawnPoint, step } from "./walk.js";
@@ -505,7 +505,7 @@ export function makeViewer(el, handlers = {}) {
   ro.observe(el);
   resize();
   // ---------- 1인칭 둘러보기 ----------
-  // 눈높이 1.6 m에서 WASD로 걷고, 화면을 끌어서 둘러본다(끄는 동안만 천천히 돈다). 벽·가구·제품은 못 지나간다.
+  // 눈높이 1.6 m에서 WASD로 걷고, 마우스를 고정해 움직이는 대로 둘러본다 (Esc 뒤에는 끌어서). 벽·가구·제품은 못 지나간다.
   const plc = new PointerLockControls(cam, renderer.domElement);
   plc.pointerSpeed = 0.8;
   let camKeys = {}, camVel = [0, 0, 0]; // 키보드로 화면 움직이기 (누르고 있는 동안)
@@ -540,16 +540,31 @@ export function makeViewer(el, handlers = {}) {
     pointerEvents: "none", textAlign: "center", zIndex: 3 });
   // 손으로 쓰는 화면에는 키보드 안내를 보이지 않는다
   const touchOnly = globalThis.matchMedia?.("(hover: none) and (pointer: coarse)").matches;
-  walkHud.innerHTML = touchOnly ? "화면을 끌어서 둘러봐요"
-    : "<b>W A S D</b> 걷기 · <b>방향키</b> 둘러보기 · <b>Shift</b> 빠르게<br>화면을 끌어서 둘러봐도 돼요";
+  walkHud.innerHTML = walkHint({ touch: touchOnly });
+  // 마우스 고정: 걸어 보기에 들어가거나 화면을 한 번 누르면 마우스를 화면에 고정해 움직이는 대로 둘러본다.
+  // Esc를 누르면 브라우저가 풀어 주고, 그때부터는 예전처럼 누른 채 끌어서 둘러본다
+  const canLock = !touchOnly && typeof renderer.domElement.requestPointerLock === "function";
+  const lockPointer = () => {
+    if (!walk || !canLock || plc.isLocked) return;
+    try { renderer.domElement.requestPointerLock()?.catch?.(() => {}); } catch { /* Esc 직후 잠깐은 브라우저가 거절한다: 다시 누르면 된다 */ }
+  };
   const cross = document.createElement("div");
   cross.hidden = true;
   Object.assign(cross.style, { position: "absolute", left: "50%", top: "50%", width: "6px", height: "6px", margin: "-3px 0 0 -3px",
     borderRadius: "50%", background: "rgba(255,255,255,.85)", boxShadow: "0 0 0 1px rgba(0,0,0,.35)", pointerEvents: "none", zIndex: 3 });
   if (getComputedStyle(el).position === "static") el.style.position = "relative";
   el.append(walkHud, cross, ringChip);
-  plc.addEventListener("lock", () => { walkHud.hidden = true; cross.hidden = false; });
-  plc.addEventListener("unlock", () => { if (walk) { walkHud.hidden = false; cross.hidden = true; } walk && (walk.keys = {}); });
+  plc.addEventListener("lock", () => {
+    if (!walk) { plc.unlock(); return; } // 고정 요청이 늦게 와서 이미 걸어 보기를 나온 뒤면 바로 푼다
+    look = null;
+    renderer.domElement.style.cursor = "";
+    walkHud.innerHTML = walkHint({ locked: true });
+    walkHud.hidden = !walk; cross.hidden = false;
+  });
+  plc.addEventListener("unlock", () => {
+    walkHud.innerHTML = walkHint({ touch: touchOnly });
+    if (walk) { walkHud.hidden = false; cross.hidden = true; renderer.domElement.style.cursor = "grab"; walk.keys = {}; }
+  });
   // 들를 곳까지 데려다주기: 길을 따라 걸으면서 가는 쪽을 보고, 다 와서는 그곳에서 볼 방향으로 돈다
   const GLIDE_SPEED = 1.5, GLIDE_TURN = 3.5, GLIDE_AHEAD_M = 0.6, GLIDE_FACE_M = 0.7, GLIDE_PITCH = -0.06;
   // 들를 곳에 잠깐 서 있는 사이(걸음이 없을 때)에 눌러도 이어 보기는 멈춰야 한다
@@ -1467,14 +1482,15 @@ export function makeViewer(el, handlers = {}) {
     hovered = next;
     hovered.forEach((m) => wallGlow(m, wallHoverMode ? 0.26 : 0.22, wallHoverMode ? "#4f8a5b" : undefined));
   };
-  let look = null; // 둘러보기에서 마우스를 못 잠글 때(터치 등) 끌어서 둘러보기
+  let look = null, lookFrom = null; // 마우스가 풀려 있을 때(Esc 뒤, 터치) 끌어서 둘러보기. lookFrom = 누른 자리
   const onDown = (e) => {
     if (walk) {
       e.stopPropagation(); // 둘러보기에서는 고르기·집어 들기·배치 없음
       stopGlide();
+      if (plc.isLocked) return; // 고정 중에는 마우스를 움직이기만 하면 돈다
       walkHud.hidden = true;
-      // 마우스를 잠그지 않는다: 누른 채 끄는 동안만, 마우스가 가는 쪽으로 천천히 돈다
-      look = { x: e.clientX, y: e.clientY };
+      // 누른 채 끄는 동안 마우스가 가는 쪽으로 천천히 돈다. 끌지 않고 떼면 마우스를 고정한다 (onUp)
+      look = lookFrom = { x: e.clientX, y: e.clientY };
       renderer.domElement.setPointerCapture?.(e.pointerId);
       renderer.domElement.style.cursor = "grabbing";
       return;
@@ -1593,7 +1609,13 @@ export function makeViewer(el, handlers = {}) {
     if (handlers.wantHoverHit?.()) handlers.onHoverHit?.(hoverHit(e));
   };
   const onUp = (e) => {
-    if (walk) { look = null; renderer.domElement.style.cursor = "grab"; return; }
+    if (walk) {
+      const click = !!look && clickLocks(lookFrom, { x: e.clientX, y: e.clientY }, e.pointerType);
+      look = lookFrom = null;
+      renderer.domElement.style.cursor = "grab";
+      if (click) { renderer.domElement.releasePointerCapture?.(e.pointerId); lockPointer(); }
+      return;
+    }
     if (stretchDrag) { down = null; endStretch(); return; }
     if (ringDrag) { down = null; endRing(); return; }
     const d = down;
@@ -2506,8 +2528,11 @@ export function makeViewer(el, handlers = {}) {
         cam.updateProjectionMatrix();
         cam.position.set(s[0], EYE_H, s[1]);
         cam.quaternion.setFromEuler(new THREE.Euler(-0.08, bestYaw, 0, "YXZ"));
+        walkHud.innerHTML = walkHint({ touch: touchOnly });
         walkHud.hidden = false;
+        renderer.domElement.style.cursor = canLock ? "grab" : "";
         warmNeeded = true;
+        lockPointer(); // 걸어 보기 단추를 누른 그 손짓으로 바로 고정한다 (브라우저가 거절하면 화면을 한 번 누르면 된다)
       } else if (world && walk) {
         walk.world = world; // 제품을 옮기거나 가구를 치웠을 때
         if (isBlocked([cam.position.x, cam.position.z], world)) {
@@ -2520,8 +2545,9 @@ export function makeViewer(el, handlers = {}) {
         swingDoors(null, false); // 나오면 문은 다시 닫아 둔다 (위에서 보기·실사는 닫힌 문)
         doorsBusy = false;
         renderer.shadowMap.needsUpdate = true;
-        look = null;
+        look = lookFrom = null;
         if (plc.isLocked) plc.unlock();
+        renderer.domElement.style.cursor = "";
         walkHud.hidden = cross.hidden = true;
         ceilingMesh.visible = false;
         kitchenCeiling.visible = false;

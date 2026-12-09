@@ -343,3 +343,22 @@ def test_haeuni_shows_numbered_layouts_with_a_picture_and_speaks_first():
     assert "combo-no" in combos and "번으로 꾸미기" in combos               # 1·2·3번
     assert "/addons" in js and 'id="botHint"' in js                       # 꾸민 뒤 먼저 권한다
     assert "./js/hauni.js" in (WEB / "sw.js").read_text(encoding="utf-8")
+
+
+def test_file_buttons_fold_except_save():
+    """지예 12-09: 머리에는 저장만 보이고, 새로 만들기·불러오기·다른 이름으로 저장은 펼쳐서."""
+    head = REMODEL.split('<header class="studio-head">', 1)[1].split("</header>", 1)[0]
+    menu = head.split('id="fileMenu"', 1)[1].split("</div>", 1)[0]
+    for el in ('id="newBtn"', 'id="loadBtn"', 'id="saveAsBtn"'):
+        assert el in menu, el
+    assert 'id="saveBtn"' not in menu and 'id="saveBtn"' in head
+    assert 'id="fileMore"' in head and 'aria-expanded="false"' in head.split('id="fileMore"', 1)[0].rsplit("<button", 1)[1] + head.split('id="fileMore"', 1)[1].split(">", 1)[0]
+    assert head.split('id="fileMenu"', 1)[1].split(">", 1)[0].rstrip().endswith("hidden")
+
+
+def test_order_card_folds_and_remembers():
+    """지예 12-09: 구매·설치 카드는 접고 펼 수 있고(기본 접힘), 접은 상태를 기억한다."""
+    side = REMODEL.split('<div class="order-bar', 1)[1].split("</aside>", 1)[0]
+    assert 'id="orderFold"' in side and 'aria-controls="orderBody"' in side and 'id="orderBody"' in side
+    assert side.index('id="orderTotal"') > side.index('id="orderBody"') and side.index('id="orderBtn"') > side.index('id="orderBody"')
+    assert "orderOpen" in REMODEL and "saveUiState(pid, { orderOpen" in REMODEL

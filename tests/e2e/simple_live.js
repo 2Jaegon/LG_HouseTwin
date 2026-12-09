@@ -47,7 +47,7 @@ const post = send("POST"), put = send("PUT");
   await page.waitForSelector("dialog[open]");
   check("로그인 없이 저장을 누르면 로그인 안내", (await page.innerText("dialog[open]")).includes("저장하려면 로그인해 주세요"));
   await page.click("dialog[open] .auth-x");
-  await page.click("#loadBtn");
+  await page.click("#fileMore"); await page.click("#loadBtn");
   await page.waitForSelector("dialog[open]");
   check("로그인 없이 불러오기를 누르면 로그인 안내", (await page.innerText("dialog[open]")).includes("불러오려면 로그인해 주세요"));
   await page.click("dialog[open] .auth-x");
