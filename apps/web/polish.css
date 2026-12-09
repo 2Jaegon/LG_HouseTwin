@@ -476,3 +476,39 @@ body:has(.mk) .onb-card {
 
 /* 설문 창: 무거운 그림자 대신 선과 옅은 그림자 */
 html body .onb .onb-card { border: 1px solid var(--line-soft); box-shadow: 0 1px 2px rgba(29, 28, 26, .06), 0 20px 48px -24px rgba(29, 28, 26, .3); }
+
+/* 지예 12-09 ⑧ 파일 버튼: 저장만 늘 보이고, 새로 만들기·불러오기·다른 이름으로 저장은 ⋯를 눌러 펼친다 */
+.file-more { position: relative; display: inline-flex; }
+.fbtn.icon-only { width: 36px; padding: 0; justify-content: center; }
+.fbtn.icon-only .ic { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.studio.app .fbtn.icon-only { width: 34px; padding: 0; }
+.studio.app #fileMore .ic { display: inline-block; }
+.file-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; display: flex; flex-direction: column; gap: 2px; min-width: 200px; padding: 6px;
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(29, 28, 26, .06), 0 16px 32px -18px rgba(29, 28, 26, .3); }
+.file-menu[hidden] { display: none; }
+.file-menu .fbtn, .studio.app .file-menu .fbtn { width: 100%; justify-content: flex-start; height: 38px; padding: 0 12px; border: 0; border-radius: 10px; background: none; font-size: 14px; gap: 8px; }
+.file-menu .fbtn:hover:not(:disabled) { background: var(--warm-grey); border: 0; }
+.studio.app .file-menu .fbtn .ic { display: inline-block; }
+
+/* 지예 12-09 ⑥ 구매·설치 카드 접기: 접으면 합계 알약 하나만 (3D를 덜 가리게). 폰 배치는 아래 서랍이라 그대로 */
+.order-fold { display: none; }
+.studio:not(.app) .side .order-bar { position: relative; }
+.studio:not(.app) .order-fold { display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font-weight: 600; color: var(--ink); }
+.studio:not(.app) .order-fold .ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .16s var(--ease); }
+.studio:not(.app) .order-bar.folded { justify-self: end; width: auto; padding: 0 !important; background: none; box-shadow: none; }
+.studio:not(.app) .order-bar.folded #orderBody { display: none; }
+.studio:not(.app) .order-bar.folded .order-fold { padding: 10px 14px 10px 16px; border-radius: 999px; background: var(--sheet); box-shadow: var(--shadow-float); font-size: 13.5px; }
+.studio:not(.app) .order-bar.folded .order-fold b { font-weight: 700; }
+.studio:not(.app) .order-bar.folded .order-fold .ic { transform: rotate(180deg); }
+.studio:not(.app) .order-bar:not(.folded) .order-fold { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; justify-content: center; border-radius: 8px; background: none; }
+.studio:not(.app) .order-bar:not(.folded) .order-fold:hover { background: var(--warm-grey); }
+.studio:not(.app) .order-bar:not(.folded) .order-fold > span { display: none; }
+.studio:not(.app) .order-bar:not(.folded) .order-total { padding-right: 32px; }
+.studio:not(.app) .side:has(.order-bar.folded) { width: auto; }
+
+/* 지예 12-09 ② 문 열기·색·크기 조절과 제품 상세는 물건 위·3D 가운데가 아니라 3D 오른쪽에 붙여 띄운다 (보기 버튼 줄 왼쪽) */
+.studio:not(.app) .act-bar.docked { left: auto !important; right: 92px; top: 60px !important; bottom: auto; transform: none !important;
+  width: 340px; max-width: calc(100% - 120px); max-height: calc(100% - 200px); overflow-y: auto; }
+.studio:not(.app) .act-bar.docked::after { display: none; }
+.studio:not(.app) .act-bar.docked.colouring, .studio:not(.app) .act-bar.docked.sizing { flex-direction: column; align-items: stretch; flex-wrap: wrap; }
+.studio:not(.app) .pd-modal { left: auto; right: 92px; top: 118px; max-height: calc(100% - 180px); }

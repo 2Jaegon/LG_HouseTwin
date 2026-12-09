@@ -89,9 +89,14 @@ export async function customer(pid) {
         <div class="file-bar" role="toolbar" aria-label="파일">
           <span class="save-note" id="savebar" aria-live="polite"></span>
           <button class="fbtn app-only" id="extraBtn2">도면·실측</button>
-          <a class="fbtn" id="newBtn" href="#/new" title="지금 집은 그대로 두고, 다른 집을 새로 스캔해 올려요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg>새로 만들기</a>
-          <button class="fbtn" id="loadBtn" title="저장해 둔 집을 불러와요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>불러오기</button>
-          <button class="fbtn" id="saveAsBtn" title="새 이름으로 따로 저장해요 (Ctrl+Shift+S)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v5M12 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v6h8V3M15 21l1-3 4.5-4.5a1.4 1.4 0 0 1 2 2L18 20z"/></svg>다른 이름으로 저장</button>
+          <div class="file-more">
+            <button class="fbtn icon-only" id="fileMore" aria-expanded="false" aria-controls="fileMenu" aria-haspopup="menu" aria-label="파일 메뉴" title="새로 만들기 · 불러오기 · 다른 이름으로 저장"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button>
+            <div class="file-menu" id="fileMenu" role="menu" aria-label="파일" hidden>
+              <a class="fbtn" role="menuitem" id="newBtn" href="#/new" title="지금 집은 그대로 두고, 다른 집을 새로 스캔해 올려요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg>새로 만들기</a>
+              <button class="fbtn" role="menuitem" id="loadBtn" title="저장해 둔 집을 불러와요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>불러오기</button>
+              <button class="fbtn" role="menuitem" id="saveAsBtn" title="새 이름으로 따로 저장해요 (Ctrl+Shift+S)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v5M12 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v6h8V3M15 21l1-3 4.5-4.5a1.4 1.4 0 0 1 2 2L18 20z"/></svg>다른 이름으로 저장</button>
+            </div>
+          </div>
           <button class="fbtn primary" id="saveBtn" title="지금 열린 집에 덮어써요 (Ctrl+S)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v6h8V3M7 21v-7h10v7"/></svg>저장</button>
         </div>
       </header>
@@ -254,7 +259,9 @@ export async function customer(pid) {
             <ul class="list" id="pls"></ul>
           </details>
         </div>
-        <div class="order-bar"><p class="order-total" id="orderTotal" hidden></p><button class="primary" id="orderBtn">구매 및 설치 신청 <span aria-hidden="true">›</span></button></div>
+        <div class="order-bar${saved.orderOpen ? "" : " folded"}" id="orderBar">
+          <button class="order-fold" id="orderFold" aria-expanded="${saved.orderOpen ? "true" : "false"}" aria-controls="orderBody" title="구매·설치 신청 접기·펴기"><span id="orderFoldText">구매·설치</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div id="orderBody"><p class="order-total" id="orderTotal" hidden></p><button class="primary" id="orderBtn">구매 및 설치 신청 <span aria-hidden="true">›</span></button></div></div>
       </aside>
       ${botHtml()}
     </div>`;
@@ -2627,7 +2634,10 @@ export async function customer(pid) {
       const cw = canvasEl.getBoundingClientRect().width;
       Object.assign(actBar.style, { width: "max-content", maxWidth: `${Math.max(220, cw - 16)}px`, flexWrap: "wrap", justifyContent: "center", rowGap: "6px" });
     }
-    if (actBar.hidden || armed || studio.classList.contains("app") || studio.dataset.view !== "3d") { unNear(); return; }
+    // 문 열기·색·크기 조절은 물건 위가 아니라 3D 오른쪽에 붙여 띄운다 (지예 12-09: 3D 가운데를 가리지 않게)
+    const dock = !actBar.hidden && !studio.classList.contains("app") && actBar.matches(".dooring, .colouring, .sizing");
+    actBar.classList.toggle("docked", dock);
+    if (dock || actBar.hidden || armed || studio.classList.contains("app") || studio.dataset.view !== "3d") { unNear(); return; }
     const x = selPl && project?.scene_state.placements.find((q) => q.placement_id === selPl);
     const o = !x && selObj && room?.objects.find((q) => q.object_id === selObj);
     const held = viewer.held?.();
@@ -2639,7 +2649,10 @@ export async function customer(pid) {
     const base = held ? (held.kind === "placement" ? held.y : 0) : x ? x.base_m || 0 : 0;
     const [sx, sy] = viewer.toScreen(xz, top + base), r = canvasEl.getBoundingClientRect();
     const w = actBar.offsetWidth, h = actBar.offsetHeight;
-    const left = Math.min(Math.max(sx - r.left, w / 2 + 8), r.width - w / 2 - 8);
+    // 오른쪽에 맞춤장 패널이 떠 있으면 그 패널 밑으로 들어가지 않게 패널 왼쪽까지만
+    const sideBody = studio.classList.contains("cab-sel") && studio.querySelector(".side .side-body");
+    const rightEdge = sideBody ? Math.min(r.width, sideBody.getBoundingClientRect().left - r.left) : r.width;
+    const left = Math.min(Math.max(sx - r.left, w / 2 + 8), rightEdge - w / 2 - 8);
     // 위에 자리가 없으면(물건이 화면 위쪽에 있을 때) 물건을 덮지 않게 발밑으로 내린다
     // 회전 고리도 가리지 않게: 고리의 화면 위·아래 끝을 같이 본다
     const sz = x ? [x.size_m?.[0], x.size_m?.[2]] : o ? [o.bbox_m.w, o.bbox_m.d] : null;
@@ -3211,6 +3224,13 @@ export async function customer(pid) {
     openHomePanel({ pid, room, placements: project.scene_state.placements, onChange: () => refresh(true) });
   };
   document.getElementById("orderMini").onclick = openOrder;
+  // 구매·설치 카드 접기 (지예 12-09): 기본은 접어 둔 합계 알약. 펼친 상태는 집마다 기억한다
+  const orderFold = document.getElementById("orderFold");
+  orderFold.onclick = () => {
+    const open = document.getElementById("orderBar").classList.toggle("folded") === false;
+    orderFold.setAttribute("aria-expanded", String(open));
+    saveUiState(pid, { orderOpen: open });
+  };
 
   // 놓은 제품 하나를 골라 3D 시점을 그 자리로 (목록·체크리스트·도면에서 누를 때)
   const focusPlacement = (id) => {
@@ -3295,6 +3315,8 @@ export async function customer(pid) {
     tot.hidden = !pls.length;
     tot.innerHTML = pls.length ? `<span>LG 가전 ${pls.length}개</span><b>${known.length ? `${known.reduce((a, b) => a + b, 0).toLocaleString("ko-KR")}원` : "가격 정보 없음"}</b>${known.length < pls.length ? `<small>가격 정보가 없는 ${pls.length - known.length}개는 빼고 더했어요</small>` : ""}<span class="order-benefit-sub" id="orderBenefitSub" hidden></span>` : "";
     updateOrderBenefitSub(pls);
+    const sum = known.length ? `${known.reduce((a, b) => a + b, 0).toLocaleString("ko-KR")}원` : "";
+    document.getElementById("orderFoldText").innerHTML = pls.length ? `LG 가전 ${pls.length}개${sum ? ` · <b>${sum}</b>` : ""}` : "구매·설치";
     const ob = document.getElementById("orderBtn");
     ob.classList.toggle("primary", pls.length > 0); ob.classList.toggle("ghost", !pls.length);
     document.getElementById("pls").innerHTML = every.length ? every.map((x) => { const sv = shownVerdict(x.verdict, x.reasons); return `
@@ -4326,6 +4348,15 @@ export async function customer(pid) {
     document.getElementById("saveBtn").onclick = file.save;
     document.getElementById("saveAsBtn").onclick = file.saveAs;
     document.getElementById("loadBtn").onclick = file.open;
+    // 파일 메뉴: 저장만 늘 보이고 나머지는 ⋯를 눌러 펼친다. 고르거나 밖을 누르거나 Esc면 닫힌다
+    const fileMore = document.getElementById("fileMore"), fileMenu = document.getElementById("fileMenu");
+    const fileMenuOpen = (on) => { fileMenu.hidden = !on; fileMore.setAttribute("aria-expanded", String(on)); };
+    fileMore.onclick = (e) => { e.stopPropagation(); fileMenuOpen(fileMenu.hidden); };
+    fileMenu.addEventListener("click", () => fileMenuOpen(false));
+    const fileMenuAway = (e) => { if (!fileMenu.hidden && !e.target.closest?.(".file-more")) fileMenuOpen(false); };
+    const fileMenuEsc = (e) => { if (e.key === "Escape" && !fileMenu.hidden) { fileMenuOpen(false); fileMore.focus(); } };
+    document.addEventListener("pointerdown", fileMenuAway); document.addEventListener("keydown", fileMenuEsc);
+    cleanup.push(() => { document.removeEventListener("pointerdown", fileMenuAway); document.removeEventListener("keydown", fileMenuEsc); });
   }
   (Array.isArray(saved.sims) ? saved.sims : [saved.sim]).filter((k) => SIM_ORDER.includes(k)).forEach((k) => sims.add(k));
   if (sims.size) { setLive(true); showSim(); }
@@ -4362,7 +4393,7 @@ export async function customer(pid) {
       { sel: "#lib", title: "제품 목록", text: "제품을 누르면 상세가 열리고, '넣어 보기'를 누르면 3D에 놓을 수 있어요." },
       { sel: ".canvas", title: "우리 집 3D", text: "바닥을 누르면 제품이 놓여요. 놓은 제품을 누르면 아래에 이동·회전·벽에 붙이기·삭제 버튼이 나와요. 빈 곳을 끌면 시점이 돌아가요." },
       { sel: "#liveBtn", title: "살아 보기", text: "눈높이로 집 안을 걸어 보고, 하루 동안 볕이 어떻게 드는지, 와이파이가 어디까지 닿는지, 동선이 어떤지 봐요." },
-      { sel: "#orderBtn", title: "구매 및 설치 신청", text: "마음에 들면 LGE.COM에서 구매하고, 설치 기사 방문을 바로 신청할 수 있어요." },
+      { sel: "#orderFold", title: "구매 및 설치 신청", text: "마음에 들면 LGE.COM에서 구매하고, 설치 기사 방문을 바로 신청할 수 있어요." },
       { sel: "#botBtn", title: "하우니에게 물어보기", text: "\"밝은 우드에 호텔처럼\", \"600리터 넘는 냉장고\"처럼 말로 물어보면 제가 골라 드려요." },
       outro,
     ];

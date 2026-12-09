@@ -5,13 +5,18 @@ import { doorSupport } from "./rigs/parts.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-/** 문 간섭 한 줄. report = doorReport 결과(맞춤장 안 가전만), 없으면 null */
+/** 문 간섭 한 줄 (짧게). report = doorReport 결과(맞춤장 안 가전만), 없으면 null */
 export function interferenceText(report) {
-  if (!report) return "확인 필요 · 이 자리에서 문이 지나는 길을 검사할 공식 개방 치수가 없어요. 맞춤장에 넣으면 장 기준으로 검사해요";
-  const how = `맞춤장 3D 근사 · ${report.stepDeg}° 간격으로 ${report.openDeg}°까지`;
-  if (report.clear) return `걸리는 곳 없음 (${how})`;
+  if (!report) return "확인 필요";
+  if (report.clear) return "걸리는 곳 없음";
   const h = report.hits[0];
-  return `${h.label}에 ${h.fromDeg}°부터 걸려요 (${how})`;
+  return `${h.label}에 ${h.fromDeg}°부터 걸려요`;
+}
+
+/** 문 간섭 풀이 (마우스를 올리면 보이는 title) */
+export function interferenceWhy(report) {
+  if (!report) return "이 자리에서 문이 지나는 길을 검사할 공식 개방 치수가 없어요. 맞춤장에 넣으면 장 기준으로 검사해요";
+  return `맞춤장 3D 근사 · ${report.stepDeg}° 간격으로 ${report.openDeg}°까지`;
 }
 
 /** category = 카탈로그 제품군, doors = viewer.doorsOf(id) (없으면 null), report = 맞춤장 문 간섭 결과 */
@@ -25,11 +30,11 @@ export function doorPanelHtml({ category, doors, report = null }) {
   const official = doors.parts.filter(p=>p.kind==="door"&&p.official&&Number.isFinite(p.officialDeg))
     .map(p=>`${p.label} ${Math.round(p.officialDeg)}°`).join(" · ");
   return `<section class="door-panel" id="doorPanel" aria-label="문 열어 보기">
-    <header><h3>문 열어 보기</h3><span class="dp-tag" title="전달받은 모델의 화면 재현 동작이에요">미리보기</span>
+    <header><h3>문 열어 보기</h3><span class="dp-tag" title="전달받은 모델의 화면 재현 동작이에요. 문을 열고 닫아도 설치 판정은 바뀌지 않아요">미리보기</span>
       <span class="dp-sp"></span><button type="button" class="ghost small" id="doorOpen">모두 열기</button>
       <button type="button" class="ghost small" id="doorClose">모두 닫기</button></header>
-    <p class="dp-note">${official ? `공식 최대 각도: ${esc(official)}. ` : ""}'미리보기'는 전달받은 모델의 화면 재현 동작이에요. 문을 열고 닫아도 설치 판정은 바뀌지 않아요.</p>
-    <p class="dp-check ${report ? (report.clear ? "ok" : "bad") : "unk"}"><b>문 간섭</b> ${esc(interferenceText(report))}</p>
+    ${official ? `<p class="dp-note">공식 최대 ${esc(official)}</p>` : ""}
+    <p class="dp-check ${report ? (report.clear ? "ok" : "bad") : "unk"}" title="${esc(interferenceWhy(report))}"><b>문 간섭</b> ${esc(interferenceText(report))}</p>
   </section>`;
 }
 
