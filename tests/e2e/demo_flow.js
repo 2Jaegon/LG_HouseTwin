@@ -284,7 +284,8 @@ const j = async (p) => (await fetch(BASE + p)).json();
   await page.fill('#req [name="name"]', "시연 고객");
   await page.fill('#req [name="contact"]', "010-0000-0000");
   await page.fill('#req [name="address"]', "서울시 강남구 테헤란로 123");
-  await page.click("#req button");
+  await page.check("#vAgree");
+  await page.click("#reqGo");
   await wait(1000);
   check("방문 스캔 신청", /요청 번호/.test(await page.textContent("#reqDone")));
   // 다른 화면에 다녀와도 내 집이 그대로: 내 집 스캔 → 꾸미던 집, 보던 보기도 그대로

@@ -398,8 +398,36 @@ body:has(.mk) .onb-card {
 .visit-chip.on b, .visit-chip.on span, .visit-chip:has(:checked) b, .visit-chip:has(:checked) span { color: var(--lg); }
 .visit-chip small { font-size: 11.5px; color: var(--graphite); line-height: 1.4; }
 
-.visit-dt-wrap { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-.visit-dt-preview { font-size: var(--t-xs); color: var(--graphite); }
+/* 신청 항목: 칩 묶음은 fieldset, 제목은 label과 같게. 필수는 빨간 '필수', 선택은 회색 (선택) */
+fieldset.visit-field { border: 0; padding: 0; min-width: 0; }
+.visit-field > legend { padding: 0; margin: 0 0 6px; font-weight: 600; color: var(--ink); font-size: var(--t-sm); }
+.visit-field > legend em, .visit-legend em, .visit-check em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--lg); margin-left: 4px; }
+.visit-legend { font-size: var(--t-xs); }
+.visit-month { margin-left: 6px; font-weight: 500; font-size: var(--t-xs); }
+.visit-legend em { margin: 0 2px 0 0; }
+.visit-chips.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.visit-field .hint-sm { margin: 6px 0 0; }
+/* 희망 날짜: 일주일을 한 줄 달력처럼 */
+.visit-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.visit-chip.day { align-items: center; gap: 0; padding: 8px 0 7px; min-height: 52px; justify-content: center; }
+.visit-chip.day small { font-size: 11px; white-space: nowrap; }
+.visit-chip.day b { font-size: 18px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+fieldset[aria-invalid="true"] .visit-days, .visit-days:has([aria-invalid="true"]) { outline: 1px solid var(--nofit); outline-offset: 3px; border-radius: var(--r-card); }
+.visit-agree { padding-top: 12px; border-top: 1px solid var(--line-soft); margin-top: 16px; }
+.visit-check { display: flex; align-items: center; gap: 8px; font-size: var(--t-sm); font-weight: 600; color: var(--ink); cursor: pointer; min-height: 32px; }
+.visit-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--lg); flex: none; }
+.visit-check input[aria-invalid="true"] { outline: 2px solid var(--nofit); outline-offset: 2px; }
+.visit-agree-more { margin: 2px 0 0 26px; font-size: var(--t-xs); color: var(--graphite); }
+.visit-agree-more summary { cursor: pointer; width: fit-content; }
+.visit-agree-more p { margin: 4px 0 0; line-height: 1.5; }
+@media (max-width: 680px) { .visit-chips.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .visit-chips.three .visit-chip { padding: 9px 4px; } }
+
+/* 진행 막대: 접수 → 기사 배정 → 방문 예정 → 완료 */
+.visit-bar { list-style: none; margin: 2px 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.visit-bar li { font-size: 11px; color: var(--graphite); padding-top: 7px; border-top: 3px solid var(--line); white-space: nowrap; }
+.visit-bar li.done { border-top-color: var(--fit); color: var(--ink); }
+.visit-bar li.now { border-top-color: var(--lg); color: var(--lg); font-weight: 700; }
+.visit-item .visit-when { font-size: var(--t-sm); font-weight: 600; color: var(--ink); }
 
 .visit-note-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .visit-tag {
@@ -445,6 +473,32 @@ body:has(.mk) .onb-card {
   padding: 6px 10px; border-radius: 8px; background: var(--sheet);
   color: var(--ink); font-size: var(--t-xs); border: 1px solid var(--line-soft);
 }
+
+/* 기사 화면: 내 배정이 맨 위, 스캔 등록은 아래 */
+.tech-home { display: grid; gap: 16px; max-width: 760px; }
+.tech-home .panel h2 { display: flex; align-items: center; gap: 8px; }
+.tech-req-top { justify-content: flex-start; }
+.tech-req-top .muted { margin-left: auto; font-size: var(--t-xs); }
+.tech-req p { font-size: var(--t-sm); }
+.tech-req-act { flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.tech-req-act input { width: auto; min-width: 0; flex: 1 1 200px; }
+
+/* 관리자: 방문 신청 카드. 왼쪽 고객 정보, 오른쪽 배정 */
+.admin-tabs { display: flex; gap: 4px; margin: 4px 0 16px; border-bottom: 1px solid var(--line); }
+.admin-tabs a { padding: 10px 14px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--graphite); font-weight: 600; text-decoration: none; }
+.admin-tabs a:hover { color: var(--ink); }
+.admin-tabs a.on { color: var(--ink); border-bottom-color: var(--lg); }
+.admin-visits { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.admin-visit { padding: 14px 16px; }
+.admin-visit-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.admin-visit-top .muted { margin-left: auto; font-size: var(--t-xs); }
+.admin-visit-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+.admin-visit-body p { margin: 0 0 4px; font-size: var(--t-sm); }
+.admin-visit-form { display: grid; gap: 4px; align-content: start; }
+.admin-visit-form label { margin: 4px 0 0; font-size: var(--t-xs); }
+.admin-visit-form .row { margin-top: 8px; }
+.admin-empty { padding: 24px 0; }
+@media (max-width: 700px) { .admin-visit-body { grid-template-columns: 1fr; } }
 
 /* ---- 2026-12-08 한 겹 더: 그림자는 3D·화면 위에 떠 있는 것에만 하나, 빨강은 아껴 두고 강조는 굵기로 ----
    (awesome-design-skills의 claude 원칙에서 우리 브랜드에 맞는 것만: 가는 선으로 나누기, 강조색 아끼기, 상태 분명히) */
