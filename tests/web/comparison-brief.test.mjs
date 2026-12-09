@@ -71,6 +71,12 @@ function fakeDocument(){
   return doc;
 }
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
+test('입력한 정확 인원은 추천 응답 전에도 식사 자리 기본값에 반영하고 기존 모델 수량을 유지한다',()=>{
+  const st=newFlow({people:'4인 이상',people_count:6,skus:['F','F']});
+  assert.equal(st.dining_seats,6);assert.equal(st.dining_seats_source,'profile');assert.deepEqual(st.skus,['F','F']);
+  const coarse=newFlow({people:'4인 이상'});assert.equal(coarse.dining_seats,4);assert.equal(coarse.dining_seats_source,'minimum');
+  assert.equal(newFlow({people:'unknown',people_count:null}).dining_seats_source,'temporary');
+});
 test('저장 중 화면 정리는 창을 강제로 제거하고 늦은 성공·실패가 이전 화면을 다시 그리지 않는다',async()=>{
   for(const fail of [false,true]){
     const document=fakeDocument(),done=[],marks=[];let resolve,reject;
