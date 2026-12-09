@@ -15966,9 +15966,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -15983,7 +15983,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 12인용"
+        "구분: 12인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "12인용"

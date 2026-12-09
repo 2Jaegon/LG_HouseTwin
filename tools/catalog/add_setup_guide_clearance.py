@@ -64,7 +64,7 @@ RULES = [
     # 식기세척기: 빌트인 DU*(150mm 걸레받이)·DE*(100mm 낮은 걸레받이). 이격 대신 싱크대 안쪽 치수
     (["DUE4BGL1E", "DUE1BGL1E", "DUE6BGE", "DUE6BGL2E", "DUE6EWL2E", "DUE6BGL1E", "DUE5BGL1E", "DUE6BGL3E", "DUE4BGE",
       "DUE1BGLE", "DUE5BGL2E", "DUE5MBL2E", "DUE6GLE", "DUE5BGHE", "DUE5BGE", "DUE6BGLE", "DUE6GLHE", "DUE6PFL3E",
-      "DEE6BGE", "DEE6EWE"], None, None, None, (598, 815, 567),
+      "DEE6BGE", "DEE6EWE", "DUB61TBE"], None, None, None, (598, 815, 567),
      f"빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 {DISH}"),
 ]
 
