@@ -555,19 +555,12 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         return fixed
 
     def get_room(self, pid: str) -> Room:
-        """지금 집 모습: 스캔 + 잰 가전 자리(scene_state.site_measures) + 옮긴 가구 자리(scene_state.object_poses)."""
+        """지금 집 모습: 스캔 + 잰 가전 자리(scene_state.site_measures) + 옮기거나 크기를 바꾼 가구(scene_state.object_poses)."""
         p = self.get_project(pid)
         room, poses = self._with_sites(self._load_room(pid), p), p["scene_state"].get("object_poses") or {}
         if not poses:
             return room
-        objs = []
-        for o in room.objects:
-            q = poses.get(o.object_id)
-            if q:
-                o = o.model_copy(update={"position": (q["center_xz"][0], o.position[1], q["center_xz"][1]),
-                                         "yaw_rad": q["yaw_rad"]})
-            objs.append(o)
-        return room.model_copy(update={"objects": objs})
+        return room.model_copy(update={"objects": [o.posed(poses.get(o.object_id)) for o in room.objects]})
 
     def _save_room(self, pid: str, room: Room) -> None:
         p = self.get_project(pid)
@@ -623,6 +616,9 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
             x["center_xz"] = list(sc(*x["center_xz"]))  # 모두 치우기로 치워 둔 것도 같이 (되돌리면 맞는 자리에)
         for q in (ss.get("object_poses") or {}).values():
             q["center_xz"] = list(sc(*q["center_xz"]))
+            if q.get("size_m"):  # 크기를 바꾼 스캔 가구도 폭·깊이를 같은 비율로 (높이는 그대로)
+                w, h, d = q["size_m"]
+                q["size_m"] = [round(w * f, 6), h, round(d * f, 6)]
         for z in self.list_zones(p["project_id"]):
             z["polygon_m"] = [list(sc(*pt)) for pt in z["polygon_m"]]
             self.db.put("zone", z["zone_id"], z, parent=p["project_id"])
@@ -2570,26 +2566,46 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         self._save_project(p)
         return self._rebuild(pid)
 
-    def move_object(self, pid: str, object_id: str, center_xz, yaw_rad: float) -> dict:
-        """스캔 가구를 옮기거나 돌린다. 스캔 파일은 그대로 두고 scene_state.object_poses에만 적는다."""
+    OBJ_SIZE_MIN_M, OBJ_SIZE_MAX_M = (0.05, 0.02, 0.05), (8.0, 3.5, 8.0)  # 스캔 가구 폭·높이·깊이 (m)
+
+    def move_object(self, pid: str, object_id: str, center_xz, yaw_rad: float, size_m=None) -> dict:
+        """스캔 가구를 옮기거나 돌리거나 크기를 바꾼다. 스캔 파일은 그대로 두고 scene_state.object_poses에만 적는다.
+
+        size_m [폭, 높이, 깊이]를 주면 그 크기로 (바닥 높이는 그대로). 안 주면 전에 바꾼 크기를 그대로 둔다.
+        크기를 바꿀 때는 끝 손잡이로 늘린 자리를 그대로 쓴다 (길 검사 없이 바닥 안에만 들면 된다. 겹침은 판정이 알려 준다)."""
         from recommender.collide import _object, floors_from, fits_floor, sweep
-        room, p = self.get_room(pid), self.get_project(pid)
-        if not any(o.object_id == object_id for o in room.objects):
+        raw, p = self._load_room(pid), self.get_project(pid)
+        base = next((o for o in raw.objects if o.object_id == object_id), None)
+        if base is None:
             raise NotFound(f"가구 없음: {object_id}")
         if len(center_xz) != 2:
             raise Invalid("center_xz는 [x, z]")
-        obj=next(o for o in room.objects if o.object_id==object_id)
+        room = self.get_room(pid)
+        obj = next(o for o in room.objects if o.object_id == object_id)
+        poses = p["scene_state"].setdefault("object_poses", {})
+        old = poses.get(object_id) or {}
+        size = old.get("size_m")
+        if size_m is not None:
+            if len(size_m) != 3 or not all(lo <= float(v) <= hi for v, lo, hi in zip(size_m, self.OBJ_SIZE_MIN_M, self.OBJ_SIZE_MAX_M)):
+                raise Invalid("size_m은 [폭, 높이, 깊이] m (폭·깊이 0.05~8, 높이 0.02~3.5)")
+            size = [round(float(v), 4) for v in size_m]
+            if all(abs(a - b) < 5e-4 for a, b in zip(size, (base.bbox_m.w, base.bbox_m.h, base.bbox_m.d))):
+                size = None  # 스캔 크기로 돌아왔다
+            # 지금 자리에 새 크기를 씌운 모습에서 출발한다
+            obj = base.posed({"center_xz": [obj.position[0], obj.position[2]], "yaw_rad": obj.yaw_rad, "size_m": size})
         mover=_object(obj.model_dump())
         mover['yaw']=float(yaw_rad)+math.pi/2
         floors=floors_from(room)
         delta=[float(center_xz[0])-mover['xz'][0],float(center_xz[1])-mover['xz'][1]]
-        obs=[o for o in self._obstacles(room,p,[]) if o['id']!=object_id]
-        hit=sweep([mover],delta,obs,floors=floors)
+        if size_m is not None:
+            hit = {"delta": delta, "hit": None}
+        else:
+            obs=[o for o in self._obstacles(room,p,[]) if o['id']!=object_id]
+            hit=sweep([mover],delta,obs,floors=floors)
         at=[mover['xz'][0]+hit['delta'][0],mover['xz'][1]+hit['delta'][1]]
         if not fits_floor([mover],hit['delta'],floors):
             raise Invalid('가구 전체가 도면의 바닥 안에 들어와야 해요')
-        poses = p["scene_state"].setdefault("object_poses", {})
-        poses[object_id] = {"center_xz": at, "yaw_rad": float(yaw_rad)}
+        poses[object_id] = {"center_xz": at, "yaw_rad": float(yaw_rad), **({"size_m": size} if size else {})}
         self._save_project(p)
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
@@ -2840,9 +2856,8 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         for o in self._load_room(p["project_id"]).objects:
             if o.category not in self.SURFACE_SCANNED or o.object_id in hidden:
                 continue
-            q = poses.get(o.object_id)
-            c, yaw = ((q["center_xz"][0], q["center_xz"][1]), q["yaw_rad"]) if q else ((o.position[0], o.position[2]), o.yaw_rad)
-            if inside(c, yaw, o.bbox_m.w, o.bbox_m.d):
+            o = o.posed(poses.get(o.object_id))
+            if inside((o.position[0], o.position[2]), o.yaw_rad, o.bbox_m.w, o.bbox_m.d):
                 tops.append((o.position[1] + o.bbox_m.h / 2, o.object_id))
         top, ref = max(tops, key=lambda t: t[0])
         return round(top, 3), ref
