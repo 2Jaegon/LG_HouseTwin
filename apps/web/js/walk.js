@@ -317,11 +317,8 @@ export const lookRadPerPx = (fovDeg, heightPx) => (LOOK_RATIO * fovDeg * Math.PI
 export const CLICK_PX = 5;
 export const isClick = (down, up) => !!down && !!up && Math.hypot(up.x - down.x, up.y - down.y) <= CLICK_PX;
 
-/** 걸어 보기 위쪽 안내 글. locked = 마우스가 화면에 고정돼 움직이는 대로 둘러보는 중 */
+/** 걸어 보기 위쪽 안내 글 (짧게). locked = 마우스가 화면에 고정돼 움직이는 대로 둘러보는 중 */
 export function walkHint({ touch = false, locked = false } = {}) {
   if (touch) return "화면을 끌어서 둘러봐요";
-  const keys = "<b>W A S D</b> 걷기 · <b>방향키</b> 둘러보기 · <b>Shift</b> 빠르게";
-  return locked
-    ? `마우스를 움직이면 둘러봐요 · ${keys}<br><b>Esc</b>를 누르면 마우스가 풀려요`
-    : `화면을 누르면 마우스로 둘러봐요 · ${keys}<br>누른 채 끌어서 둘러봐도 돼요`;
+  return locked ? "<b>W A S D</b> 걷기 · <b>Esc</b> 마우스 풀기" : "<b>화면 누르기</b> 마우스로 둘러보기 · <b>W A S D</b> 걷기";
 }

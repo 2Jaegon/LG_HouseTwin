@@ -391,7 +391,7 @@ test("화면을 눌렀다 뗀 것(조금 흔들려도)은 누르기, 끌었으�
 test("안내 글: 고정 전에는 누르면 고정, 고정 중에는 Esc로 풀기, 손 화면은 끌기만", async () => {
   const { walkHint } = await import("../../apps/web/js/walk.js");
   const free = walkHint({ touch: false, locked: false });
-  assert.match(free, /누르면/);
+  assert.match(free, /누르/);
   assert.match(free, /W A S D/);
   assert.doesNotMatch(free, /Esc/);
   const locked = walkHint({ touch: false, locked: true });

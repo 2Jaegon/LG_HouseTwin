@@ -30,6 +30,8 @@ const check = (name, ok, info = "") => {
   await page.waitForFunction(() => location.hash.startsWith("#/c/"));
   await page.waitForSelector("#lib .prod");
   await wait(2500);
+  if (await page.$("#onbSkip")) await page.click("#onbSkip"); // 우리 집 정보 묻기는 건너뛴다
+  await wait(400);
   await page.click("#walk");
   await wait(1200);
   await viewer("setLite", true);
@@ -43,18 +45,21 @@ const check = (name, ok, info = "") => {
   const box = await canvas.boundingBox();
   const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
   const yaw0 = w.yaw;
-  await page.mouse.move(cx, cy);
-  for (let i = 1; i <= 10; i++) await page.mouse.move(cx + i * 15, cy); // 누르지 않고 움직이기만
+  // 고정 중에는 화면 좌표가 아니라 움직인 양(movementX)만 온다. 헤드리스 Playwright는 이 값을 안 채워서 직접 보낸다
+  const nudge = (dx) => page.evaluate((d) => document.dispatchEvent(new MouseEvent("mousemove", { movementX: d, movementY: 0 })), dx);
+  for (let i = 0; i < 10; i++) await nudge(15); // 누르지 않고 움직이기만
   await wait(300);
   w = await info();
   check("고정 중에는 누르지 않고 마우스만 움직여도 돈다", Math.abs(w.yaw - yaw0) > 0.05, `yaw ${yaw0} → ${w.yaw}`);
 
-  await page.keyboard.press("Escape");
+  // 진짜 브라우저는 Esc를 누르면 스스로 고정을 푼다. 헤드리스는 키를 흉내 내도 안 풀어서 같은 일을 직접 한다
+  const esc = async () => { await page.keyboard.press("Escape"); await page.evaluate(() => document.exitPointerLock()); };
+  await esc();
   await wait(600);
   w = await info();
   check("Esc를 누르면 마우스가 풀린다", w && !w.locked, `locked=${w?.locked}`);
   check("Esc를 눌러도 걸어 보기는 그대로다", await viewer("walking"));
-  check("풀린 뒤 안내는 '누르면 고정'", /누르면/.test(await hud()), await hud());
+  check("풀린 뒤 안내는 '누르면 고정'", /누르/.test(await hud()), await hud());
 
   const yaw1 = w.yaw;
   await page.mouse.move(cx, cy);
@@ -71,9 +76,9 @@ const check = (name, ok, info = "") => {
   w = await info();
   check("화면을 한 번 누르면 다시 고정된다", w?.locked, `locked=${w?.locked}`);
 
-  await page.keyboard.press("Escape");
+  await esc();
   await wait(400);
-  await page.click("#walk"); // 위에서 보기로 돌아가기 (풀린 뒤라 단추를 누를 수 있다)
+  await page.click("#viewTop"); // 위에서 보기로 돌아가기 (풀린 뒤라 단추를 누를 수 있다)
   await wait(600);
   check("걸어 보기를 나오면 고정이 없다", !(await viewer("walking")) && !(await page.evaluate(() => !!document.pointerLockElement)));
 
