@@ -124,6 +124,22 @@ npx skills add stablyai/orca --skill orca-cli --skill orchestration -g -a claude
 
 확인: `orca status --json`에 `app.running: true`, `orca agent installed --json`에 `claude`. `orca` 명령을 못 찾으면 위처럼 전체 경로로 부른다. 쓰는 법은 [workflow.md](workflow.md) 9장.
 
+## 4-2. context7·ponytail·caveman (Claude Code 플러그인)
+
+- context7: 라이브러리 최신 문서를 찾아 주는 MCP. 코드에 라이브러리 API를 새로 쓸 때 부른다.
+- ponytail: 꼭 필요한 만큼만 고치게 하는 코딩 습관. 세션 시작 때 켜진다.
+- caveman: 답을 짧게 줄이는 말투. 세션 시작 때 켜진다. 터미널 출력에만 쓰고 보고·커밋·문서는 평소 문장으로 쓴다(CLAUDE.md).
+
+```powershell
+claude plugin install context7@claude-plugins-official
+claude plugin marketplace add DietrichGebert/ponytail
+claude plugin install ponytail@ponytail
+claude plugin marketplace add JuliusBrussee/caveman
+claude plugin install caveman@caveman
+```
+
+확인: `claude plugin list`에 세 개가 enabled, `claude mcp list`에 `plugin:context7:context7 ... Connected`. 새 세션 시작 때 `CAVEMAN MODE ACTIVE`, `PONYTAIL MODE ACTIVE`가 뜬다. caveman 설치 때 나오는 "packages ... were not installed" 안내는 설치 도구용 패키지 얘기라 무시해도 된다(훅은 node 기본 모듈만 쓴다). 끄려면 세션에서 "stop caveman", "stop ponytail".
+
 ## 5. graphify (코드 지도)
 
 ```powershell
@@ -153,7 +169,7 @@ npx claude-mem install                     # 쓰는 도구를 고른다. 특정 
 
 ## 7. 이 PC들의 현재 상태 (2026-12-06)
 
-- 개발 PC(DESKTOP-1TISKR6, Claude Code): ECC 2.2.3 플러그인과 규칙(common·python), 스킬 4묶음(전역, Codex·Cursor·Gemini CLI·Copilot에도 연결), graphify, claude-mem 17.2.4 설치됨. Codex·Gemini CLI·Antigravity는 안 깔림. graphify git 훅은 안 깔고 코드를 바꾼 뒤 `graphify update .`로 갱신한다.
+- 개발 PC(DESKTOP-1TISKR6, Claude Code): ECC 2.2.3 플러그인과 규칙(common·python), 스킬 4묶음(전역, Codex·Cursor·Gemini CLI·Copilot에도 연결), graphify, claude-mem 17.2.4 설치됨. Codex·Gemini CLI·Antigravity는 안 깔림. graphify git 훅은 안 깔고 코드를 바꾼 뒤 `graphify update .`로 갱신한다. 12-09에 context7·ponytail 5.3.3·caveman 5.1.0 플러그인이 켜져 있고 context7 연결까지 확인했다.
 - Codex PC(sjijiy00): 확인 못 함. 위 2~6을 Codex 기준으로 따라 한다.
 
 ## 8. 마지막 확인 (도구 상관없이)
