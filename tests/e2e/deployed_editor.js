@@ -26,6 +26,7 @@ const safe=e=>String(e).replaceAll(token,'[redacted]');
   });
   const page=await context.newPage();page.setDefaultTimeout(60000);
   page.on('pageerror',e=>errors.push(safe(e.message)));
+  page.on('console',m=>{if(m.type()==='error'&&/다시 읽기 실패|TypeError|ReferenceError/.test(m.text()))errors.push(safe(m.text()));});
   await page.goto(url.href,{waitUntil:'domcontentloaded'});
   await page.locator('#lib .prod').first().waitFor();
   await page.waitForFunction(pid=>window.__acceptanceScene?.ok===true&&window.__acceptanceScene.url.includes('/projects/'+pid+'/'),pid);
