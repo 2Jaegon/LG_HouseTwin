@@ -64,7 +64,7 @@
     {"id": "dressroom", "label": "드레스룸", "room": "bedroom", "items": [{"stretch": ["dress_rail", "dress_rail2", "dress_shelf"]}]},
     {"id": "shoes", "label": "신발장", "room": "entrance", "items": [{"stretch": ["shoe_tall"]}]},
     {"id": "shoes_care", "label": "신발장 + 슈케어", "room": "entrance", "items": ["bay_shoecare", {"stretch": ["shoe_tall"]}]},
-    {"id": "laundry", "label": "세탁실", "room": "utility", "items": ["bay_laundry", {"stretch": ["laundry_tall"]}]},
+    {"id": "laundry", "label": "워시타워 + 수납장", "room": "utility", "items": ["bay_laundry", {"stretch": ["laundry_tall"]}]},
     {"id": "tvwall", "label": "TV월", "room": "living", "items": [{"stretch": ["living_tall_door"]}, "tv_base_1800", {"stretch": ["living_tall_door"]}]},
     {"id": "storage", "label": "수납 벽면", "room": "living", "items": [{"stretch": ["living_tall_door", "living_bookshelf", "living_glass"]}]}
   ]

@@ -797,6 +797,16 @@ class RunMixin:
                 for t in TIERS:
                     lay["usage"][t]["free"] = [seg for a, b in lay["usage"][t]["free"] for seg in _cut((a, b), (x["s0"], x["s1"]))]
         res = fit_set(lay, set_id, (wall.get("ceiling") or {}).get("mm"))
+        mods = res["rows"]["base"]
+        if mods:  # 놓아 보고 '안 됨'(문이 옆 벽에 걸림 등)이 나온 장은 제안에서 뺀다
+            spec = {"wall_id": wall["wall_id"], "absolute": True, "room": kind, "inward_xz": out["inward_xz"],
+                    "rows": {"base": [{**m, "fill": True} for m in mods], "wall": []}}
+            rep = self._run_apply(room, copy.deepcopy(p), spec, commit=False)
+            bad = [i["s_mm"] for i in rep["issues"] if i["level"] == "no" and i.get("tier") == "base" and i.get("s_mm") is not None]
+            keep = [m for m in mods if not any(abs(m["s_mm"] - s) < 1 for s in bad)]
+            if len(keep) < len(mods):
+                res = {**res, "rows": {"base": keep, "wall": []},
+                       "reason": f"문을 열 수 없는 자리 {len(mods) - len(keep)}칸은 뺐어요" + (" (남은 장이 없어요)" if not keep else "")}
         return {**out, "set_id": set_id, **res}
 
     def get_run(self, pid: str, run_id: str) -> dict:

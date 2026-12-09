@@ -1022,7 +1022,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       ${!st.flow ? selectedSummary() : ""}
       ${st.note && !rep?.modules.length ? `<p class="re-note">${esc(st.note)}</p>` : ""}
       ${st.flow ? flowHtml(st.flow, flowH) : !st.wall_id ? wallStep() : `
-      ${rep ? reqHtml(rep) + ceilHtml(rep) : ""}
+      ${rep ? (st.room && st.room !== "kitchen" ? "" : reqHtml(rep)) + ceilHtml(rep) : ""}
       <div class="re-body">
         ${rep ? targetHtml(rep) : ""}
         <div class="re-main">
@@ -1093,7 +1093,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     $("#reOk")?.addEventListener("click", () => save("저장했어요"));
     $("#reWall")?.addEventListener("click", async () => {
       if (st.pending) dropPending(false);
-      if (st.dirty && !(await save(`벽 ${ctx.room.walls.findIndex((w) => w.wall_id === st.wall_id) + 1} 변경을 저장했어요`))) return;
+      const untouchedSet = st.set && !st.run_id && st.set.snap === snap(); // 제안만 보고 넘어가면 저장하지 않는다
+      if (st.dirty && !untouchedSet && !(await save(`벽 ${ctx.room.walls.findIndex((w) => w.wall_id === st.wall_id) + 1} 변경을 저장했어요`))) return;
       st.wall_id = null; st.run_id = null; st.rows = { base: [], wall: [] }; st.sel = null; st.rep = null; st.adding = false;
       ctx.restore(); render();
     });
@@ -1313,6 +1314,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (all().length || rows.base.length || rows.wall.length) remember();
     st.rows = rows; st.sel = null; st.adding = false;
     st.dirty = core(JSON.parse(snap())) !== hist.saved;
+    st.set.snap = snap(); // 손대지 않은 제안인지 ('다른 벽'으로 넘어갈 때 저장하지 않고 버린다)
   };
   const setHtml = () => {
     const s = st.set;

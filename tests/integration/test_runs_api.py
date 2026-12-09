@@ -209,3 +209,18 @@ def test_room_set_on_wall_without_zone_is_empty(c, pid):
     w, _ = long_wall(c, pid)
     st = c.post(f"/api/projects/{pid}/runs/set", json={"wall_id": w["wall_id"]}).json()
     assert st["room"] is None and st["rows"]["base"] == [] and st["sets"] == []
+
+
+def test_room_set_leaves_out_cabinets_whose_doors_cannot_open(c, pid):
+    """세탁실 벽 끝 장은 옆 벽에 문이 걸린다: 세트 제안에서 빼고, 남은 장은 미리보기에 '안 됨'이 없다."""
+    room = c.get(f"/api/projects/{pid}/room").json()
+    w = next(w for w in room["walls"] if w["wall_id"] == "w2")
+    c.post(f"/api/projects/{pid}/zones", json=_zone_beside(w, room, "utility", "세탁실"))
+    st = c.post(f"/api/projects/{pid}/runs/set", json={"wall_id": "w2"}).json()
+    assert st["room"] == "utility" and st["rows"]["base"]
+    assert st["rows"]["base"][0]["preset"] == "bay_laundry"
+    rows = {"base": [{"preset": m["preset"], "outer_mm": m["outer_mm"], "s_mm": m["s_mm"], "fill": True} for m in st["rows"]["base"]], "wall": []}
+    pv = c.post(f"/api/projects/{pid}/runs/preview", json={"wall_id": "w2", "absolute": True, "room": "utility",
+                                                           "inward_xz": st["inward_xz"], "rows": rows}).json()
+    assert [i["label"] for i in pv["issues"] if i["level"] == "no"] == []
+    assert "뺐어요" in (st["reason"] or "")
