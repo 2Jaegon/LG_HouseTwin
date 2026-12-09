@@ -18,7 +18,7 @@ def test_lineup_is_the_handed_over_models_on_sale_and_all_are_in_the_catalog():
     cat = catalog()
     # 485 SKU 묶음 가운데 2026-11-25에 LGE.COM에서 팔던 412개 + 2026-12-03 냉장고 전달본(27개)으로 새로 올린 16개
     # + 2026-12-03 김치냉장고 6개 다시 올림, MLJ32PWSO 추가, 세탁 전달본으로 새로 올린 FG24EN
-    assert len(MODELS) == 474  # 기존 436 + 첨부에서 새로 선택 가능해진 정규 모델 38
+    assert len(MODELS) == 468  # 기존512에서 R7 밖 구형 세탁44개를 신규선택에서 제외
     assert set(MODELS) <= {p.sku for p in cat.products}
     assert {p.sku for p in cat.products if p.listed} == set(MODELS)
 
@@ -54,7 +54,8 @@ def test_products_outside_lineup_stay_readable_for_homes_saved_earlier():
 
 
 def test_without_lineup_file_everything_is_listed():
-    assert all(p.listed for p in catalog(None).products)
+    assert all(p.listed == p.purchase_eligible for p in catalog(None).products)
+    assert catalog(None).get('RG20GN').listed is False
 
 
 def test_families_follow_the_handed_over_grouping():
@@ -65,11 +66,11 @@ def test_families_follow_the_handed_over_grouping():
         assert len(groups) == 1, f["family_id"]  # 치수가 같아도 다른 제품군은 섞이지 않는다
         by_first[groups.pop()] = f
     # 냉장고·김치냉장고·광파오븐 전달본(2026-12-03)은 모델마다 하나, 식기세척기·세탁 전달본은 형상 그룹(DW-01~14, LW-FX25 등)마다 하나
-    assert len(by_first) == 292  # 동일 GLB라도 디스플레이 종류가 다른 TV는 별도 제품군
+    assert len(by_first) == 284  # R7 선택 모델의 형상 그룹, 구형은 기존 집에서만 조회
     dw03 = {v["sku"] for v in by_first["LG-dishwashers-21-web-20261203:DW-03"]["variants"]}
     assert dw03 == {"DUE6BGE", "DUE6GLE"}  # 색만 다른 모델은 한 제품군
-    fx25 = {v["sku"] for v in by_first["HouseTwin-LG-laundry-web-20261203:LW-FX25"]["variants"]}
-    assert fx25 == {"FX25GAR", "FX25EAR"}
+    fx25 = {v["sku"] for v in by_first["LG-Laundry-R7-56-Web:LW-FX25"]["variants"]}
+    assert fx25 == {"FX25GAR", "FX25EAR", "FX23GNGR", "FX23WNAR"}
     # 글라이드 레일 유무로 형상이 달라 제품군이 나뉘어도, 다른 점은 메모로 남는다
     due5 = {v["sku"]: v for f in fams for v in f["variants"] if v["sku"] in ("DUE5BGE", "DUE5BGHE")}
     assert due5["DUE5BGE"]["note"] == "상단 글라이드 레일 없음" and due5["DUE5BGHE"]["note"] == "상단 글라이드 레일 있음"

@@ -55,10 +55,9 @@ export function bayCardHtml(rv, kind, opts = {}) {
   const todoHtml = todo.length ? `<ol class="bc-todo">${todo.map((i) => `<li class="v-${i.verdict}"><span class="bc-tag">${V_KO[i.verdict]}</span>
       <div><b>${esc(i.label)}</b><p>${esc(i.note)}</p>${i.action ? `<p class="bc-act">${esc(i.action)}</p>` : ""}</div></li>`).join("")}</ol>` : "";
   const srcs = Object.entries(rv.sources || {}).map(([k, s]) => `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(SRC_NAME[k] || s.title)} ↗</a>` : esc(s.title || SRC_NAME[k])} <span class="muted">${esc(s.checked_at || "")} 확인</span></li>`).join("");
-  return `<section class="cab-verdict bay-card v-${rv.verdict}" aria-label="가전 기준 맞춤장 검토">
+  return `<section class="cab-verdict bay-card v-${rv.verdict}" aria-label="가전 기준 맞춤장 검토" title="${esc(rv.scope)}">
     <header><span class="mark" aria-hidden="true">${MARK[rv.verdict]}</span><div>
       <h3>${esc(rv.model_name)} · ${V_KO[rv.verdict]}</h3><p>${esc(rv.summary)}</p></div></header>
-    <p class="bc-scope">${esc(rv.scope)}</p>
     <div class="bc-figs"><figure>${frontSvg(g, kind)}<figcaption>정면</figcaption></figure><figure>${planSvg(g)}<figcaption>위에서</figcaption></figure></div>
     <p class="bc-sum">가전 칸 안쪽 ${mm(g.inner_mm.w)} × ${mm(g.inner_mm.h)} × ${mm(g.inner_mm.d)} mm <span class="muted">${esc([...new Set(Object.values(g.inner_src))].map((s) => ({ designed: "설계값", measured: "실측", drawing: "도면", scanned: "스캔" })[s]).join("·"))}</span>
       · 좌우 틈 ${mm(g.gap_mm.l)} / ${mm(g.gap_mm.r)} mm · 앞면 ${g.front_off_mm > 2 ? `${mm(g.front_off_mm)} mm 나옴` : "맞음"}</p>

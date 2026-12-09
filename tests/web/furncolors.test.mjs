@@ -77,3 +77,25 @@ test("부위마다 색은 6~10가지, 이름은 겹치지 않고, 부위 이름�
     }
   }
 });
+
+test("스캔 수납장 모양: 천장까지 닿으면 키큰장(민문), 벽에 걸렸으면 상부장(민문), 허리 높이면 하부장, 그 밖은 가운데 칸 있는 수납장", async () => {
+  const { lookOf } = await import("../../apps/web/js/furncolors.js");
+  const ceiling = 2.313;
+  assert.equal(lookOf("storage", 0.89), "basecab");
+  assert.equal(lookOf("storage", 2.0, { base: 0, ceiling, width: 1.29 }), "storage");       // 천장에 안 닿는 거실 장
+  assert.equal(lookOf("storage", 2.312, { base: 0, ceiling, width: 0.55 }), "tallcab");     // 좁은 키큰장: 한 칸
+  assert.equal(lookOf("storage", 2.312, { base: 0, ceiling, width: 1.54 }), "wardrobe");    // 넓은 키큰장: 문 두 짝
+  assert.equal(lookOf("storage", 0.855, { base: 1.52, ceiling, width: 2.25 }), "wardrobe"); // 벽에 건 상부장: 상판·걸레받이 없는 민문
+  assert.equal(lookOf("storage", 2.312, { base: 0, width: 0.55 }), "storage");              // 천장 높이를 모르면 그대로
+  assert.equal(lookOf("chair", 2.312, { base: 0, ceiling, width: 0.5 }), "chair");
+});
+
+test("욕실 개수대는 세면대 모양(basin)으로 그리고, 하부장 문·수전 색을 고를 수 있다", async () => {
+  const { objectLooks, partsOf, lookOfObject } = await import("../../apps/web/js/furncolors.js");
+  const sink = (id) => ({ object_id: id, category: "sink", position: [0, 0.45, 0], bbox_m: { w: 0.6, h: 0.85, d: 0.45 } });
+  const objs = [sink("s1"), sink("s2"), { object_id: "c1", category: "chair", position: [0, 0.4, 0], bbox_m: { w: 0.5, h: 0.8, d: 0.5 } }];
+  assert.deepEqual(objectLooks(objs, ["s1"]), { s1: "basin", s2: "sink" });
+  assert.equal(lookOfObject(objs[0], 2.3, ["s1"]), "basin");
+  assert.equal(lookOfObject(objs[1], 2.3, ["s1"]), "sink");
+  assert.deepEqual(partsOf("basin").map((p) => p.key), ["door", "faucet"]);
+});

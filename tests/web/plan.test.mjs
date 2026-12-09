@@ -67,13 +67,9 @@ test("벽 이름표는 서로 겹치지 않는다 (짧은 벽·가까운 나란�
   const walls = [...room.walls];
   for (let i = 0; i < 6; i++) walls.push(wall(`w${5 + i}`, [1 + i * 0.3, 0], [1 + i * 0.3, 0.3]));  // 0.3 m 간격 짧은 벽들
   walls.push(wall("w11", [0, 0.25], [4, 0.25]));                                                   // w0 바로 옆 나란한 벽
-  const ls = texts({ zones: [], northDeg: null }, { ...room, walls }).filter((t) => /^w\d+ /.test(t.body));
-  assert.ok(ls.some((l) => l.body.startsWith("w0 ")) && ls.some((l) => l.body.startsWith("w1 ")));
-  const size = (l) => ({ w: l.body.length * 0.6 * l.fs * l.k, h: l.fs * l.k });
-  for (let i = 0; i < ls.length; i++) for (let j = i + 1; j < ls.length; j++) {
-    const a = ls[i], b = ls[j], A = size(a), B = size(b);
-    assert.ok(Math.abs(a.x - b.x) >= (A.w + B.w) / 2 - 1e-9 || Math.abs(a.y - b.y) >= (A.h + B.h) / 2 - 1e-9, `${a.body} / ${b.body}`);
-  }
+  const d = drawn({ ...room, walls });
+  assert.ok(d.named.has("w0") && d.named.has("w1"), [...d.named].join());
+  for (const a of d.labels) for (const b of d.labels) assert.ok(a === b || !overlap(a, b), `${a.body} / ${b.body}`);
 });
 
 function swingsOf(openings) {
@@ -136,7 +132,11 @@ function drawn(home, opts = {}) {
     const num = (a) => +new RegExp(` ${a}="(-?[\\d.e-]+)"`).exec(attrs)[1] * k;
     const turn = /rotate\((-?[\d.e]+) /.exec(attrs);
     const at = inLayer(m.index) ? V([num("x"), num("y")]) : [num("x"), num("y")];
-    return { body, x: at[0], y: at[1], w: textW(body, fs_), h: fs_, upright: inLayer(m.index) ? !!turn && Math.abs(+turn[1] + deg) < 1e-9 : !turn };
+    const seen = (turn ? +turn[1] : 0) + (inLayer(m.index) ? deg : 0); // 화면에서 글자가 기운 각
+    const side = Math.abs(Math.abs(seen) - 90) < 1e-6; // 세로벽 이름은 벽을 따라 세워 쓴다
+    const size = [textW(body, fs_), fs_];
+    return { body, x: at[0], y: at[1], w: size[side ? 1 : 0], h: size[side ? 0 : 1], upright: Math.abs(seen) < 1e-6, side,
+      wallId: / class="wl" data-for="([^"]+)"/.exec(attrs)?.[1] };
   });
   const walls = Object.fromEntries(home.walls.map((w) => [w.wall_id, w]));
   const segs = home.walls.map((w) => ({ id: w.wall_id, a: V(w.start), b: V(w.end), half: Math.max(w.thickness_m || 0.1, pv.sw(5)) / 2 }));
@@ -145,7 +145,8 @@ function drawn(home, opts = {}) {
     const at = (m) => [w.start[0] + ((w.end[0] - w.start[0]) * m) / L, w.start[1] + ((w.end[1] - w.start[1]) * m) / L];
     return { id: o.opening_id, a: V(at(o.offset_m)), b: V(at(o.offset_m + o.width_m)), half: Math.max(w.thickness_m || 0.1, pv.sw(5)) / 2 };
   });
-  return { texts, labels: texts.filter((t) => /^f?w\d+ [\d.]+m$/.test(t.body)), segs, gaps, vb, html: svg.innerHTML, layer: layer && +layer[1], pv };
+  const labels = texts.filter((t) => t.wallId);
+  return { texts, labels, named: new Set(labels.map((t) => t.wallId)), segs, gaps, vb, html: svg.innerHTML, layer: layer && +layer[1], pv };
 }
 /** 선분(굵기 half)이 글자 상자를 지나는지 */
 function strikes(s, t) {
@@ -167,7 +168,7 @@ for (const [name, opts] of [["house-plan", {}], ["house-merged", {}], ["house-me
     const home = house(name), d = drawn(home, { ...opts, zones: ZONES(home) });
     const others = d.texts.filter((t) => !d.labels.includes(t));
     assert.ok(others.some((t) => KO.test(t.body)), "가구·방 이름이 그려져 있다");
-    assert.ok(d.labels.length >= Math.min(12, home.walls.length / 2), `이름표가 너무 적다: ${d.labels.length}`);
+    assert.ok(d.named.size >= Math.min(10, home.walls.length / 3), `이름표가 너무 적다: ${d.named.size}`);
     for (const l of d.labels) {
       for (const s of d.segs) assert.ok(!strikes(s, l), `${l.body}에 벽 ${s.id} 선이 그어진다`);
       for (const g of d.gaps) assert.ok(!strikes(g, l), `${l.body}가 ${g.id} 자리에 잘린다`);
@@ -187,7 +188,7 @@ test("스캔 + 도면 집은 도면을 놓은 각도만큼 돌려 그린다: 올
   const pad2 = (v) => v[2] - (Math.max(...xs) - Math.min(...xs));
   assert.ok(Math.abs((turned.vb[2] - pad2(turned.vb)) - (Math.max(...xs) - Math.min(...xs))) < 1e-9);
   assert.ok(Math.abs(turned.vb[3] - turned.vb[2] + (Math.max(...xs) - Math.min(...xs)) - (Math.max(...ys) - Math.min(...ys))) < 0.25, "도면만으로 만든 집과 같은 크기 상자");
-  for (const t of turned.texts) assert.ok(t.upright, `${t.body} 글자가 누웠다`);
+  for (const t of turned.texts) assert.ok(t.upright || (t.wallId && t.side), `${t.body} 글자가 누웠다`);
   assert.ok(turned.texts.some((t) => t.body === "N") && turned.texts.some((t) => t.body === "1 m"));
   // 3D 위에 겹치는 그림(와이파이·동선)은 집 좌표 범위를 그대로 쓴다
   const wx = home.walls.flatMap((w) => [w.start[0], w.end[0]]);
@@ -202,7 +203,120 @@ test("보는 평면도에 벽이 아니라 점선 두 줄로 그린다 (밑은 �
   assert.equal(beams.length, 2);
   assert.ok(beams.every((s) => /stroke-dasharray/.test(s)));
   assert.deepEqual(beams.map((s) => +/ x1="([\d.-]+)"/.exec(s)[1]).sort(), [1.92, 2.08]); // 보 두께만큼 벌어진 두 줄
-  assert.equal([...svg.innerHTML.matchAll(/<line class="wall/g)].length, 4);
+  assert.equal([...svg.innerHTML.matchAll(/<line class="wall[ "]/g)].length, 4);
   planView(svg, room, {});
   assert.ok(!svg.innerHTML.includes('class="beam"')); // 보가 없는 집
+});
+
+// ---- 벽 이름과 길이 (2026-12-08: "w12 3.420m"가 어느 벽인지 알 수 없었다) ----
+const named = {
+  walls: [wall("top", [0, 0], [7, 0]), wall("right", [7, 0], [7, 3]), wall("bot", [7, 3], [0, 3]), wall("left", [0, 3], [0, 0]),
+    wall("mid", [4, 0], [4, 2])], // 2 m 안쪽 칸막이
+  objects: [], openings: [], labels: [{ text: "거실", at: [2, 1.5] }, { text: "침실", at: [5.5, 1.5] }],
+};
+
+test("벽 이름표는 사람이 아는 이름과 괄호 안 mm 길이다. w번호와 m 소수 표기는 없다", () => {
+  const d = drawn(named), words = d.labels.map((t) => t.body).join(" ");
+  assert.match(words, /거실 왼쪽 바깥벽/);
+  assert.match(words, /\(3,000\)/);
+  assert.ok(!d.texts.some((t) => /f?w\d+|\d\.\d{3}\s*m/.test(t.body)), d.texts.map((t) => t.body).join(" | "));
+});
+
+test("짧은 안쪽 칸막이는 처음에는 이름이 없고, 올리거나 누르면 이름·길이·어디부터 어디까지가 보인다", () => {
+  const d = drawn(named);
+  assert.ok(!d.named.has("mid"));
+  const tip = d.pv.tip("mid");
+  assert.match(tip, /거실·침실 사이 벽 \(2,000\)/);
+  assert.match(tip, /거실 위쪽 바깥벽부터/);
+  assert.match(tip, /열린 끝까지/);
+  assert.equal((tip.match(/class="wall-end"/g) || []).length, 2, "시작·끝 표시");
+  assert.equal(d.pv.tip(null), "");
+  assert.match(drawn(named, { selectedWall: "mid" }).html, /<g id="wallTip">.*거실·침실 사이 벽 \(2,000\)/s);
+});
+
+test("이름을 보이는 벽은 양 끝에 눈금을 그어 어디부터 어디까지인지 보인다", () => {
+  const d = drawn(named);
+  const ticks = [...d.html.matchAll(/<line class="wall-tick" data-for="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(d.named.size >= 4, "바깥벽 네 장은 이름이 있다");
+  for (const id of d.named) assert.equal(ticks.filter((t) => t === id).length, 2, id);
+  assert.ok(!ticks.includes("mid"));
+});
+
+test("방 이름이 평면도에 있어야 벽 이름이 어디인지 안다 (같은 이름은 번호)", () => {
+  const d = drawn({ ...named, labels: [{ text: "침실", at: [2, 1.5] }, { text: "침실", at: [5.5, 1.5] }] });
+  assert.ok(d.texts.some((t) => t.body === "침실 1") && d.texts.some((t) => t.body === "침실 2"));
+  const zoned = drawn(named, { zones: [{ zone_id: "z", purpose: "living", name: "거실", polygon_m: [[0, 0], [4, 0], [4, 3], [0, 3]] }] });
+  assert.equal(zoned.texts.filter((t) => t.body === "거실").length, 1, "직접 정한 영역 이름과 겹쳐 쓰지 않는다");
+});
+
+test("올리기·누르기는 기존 평면도 조작을 덮어쓰지 않고, 한 번만 붙는다", () => {
+  const heard = {}, tipBox = { innerHTML: "" };
+  const svg = { setAttribute() {}, innerHTML: "", onpointerdown: "그대로", querySelector: (q) => (q === "#wallTip" ? tipBox : null),
+    addEventListener(type, fn) { (heard[type] ||= []).push(fn); } };
+  planView(svg, named);
+  planView(svg, named);
+  assert.equal(svg.onpointerdown, "그대로");
+  assert.equal(heard.pointerover.length, 1);
+  heard.pointerover[0]({ target: { dataset: { wall: "mid" } }, pointerType: "mouse" });
+  assert.match(tipBox.innerHTML, /거실·침실 사이 벽/);
+  heard.pointerout[0]({ target: { dataset: { wall: "mid" } }, pointerType: "touch" });
+  assert.match(tipBox.innerHTML, /거실·침실 사이 벽/, "손가락을 떼도 남는다");
+  heard.pointerout[0]({ target: { dataset: { wall: "mid" } }, pointerType: "mouse" });
+  assert.equal(tipBox.innerHTML, "");
+});
+
+test("그릴 칸 크기를 알려 주면 글자·선 굵기가 실제 화면 px에 맞는다 (큰 치수 재기 창)", () => {
+  const svg = { setAttribute() {}, innerHTML: "" };
+  const pv = planView(svg, room, { size: [1000, 500] }); // 4 × 3 m + 여백 0.5 → 5 × 4 m, 화면 1 m = 125 px
+  assert.ok(Math.abs(pv.sw(1) - 1 / 125) < 1e-12, `${pv.sw(1)}`);
+  assert.ok(Math.abs(planView(svg, room, {}).sw(1) - 5 / 600) < 1e-12);
+});
+
+test("큰 집도 왼쪽·오른쪽 바깥벽 두 줄 이름표가 들어갈 여백이 있다", () => {
+  const home = house("house-plan"), d = drawn(home, { zones: ZONES(home) });
+  const left = Math.min(...home.walls.flatMap((w) => [w.start[0], w.end[0]]));
+  assert.ok([...d.labels].some((l) => l.side && l.x < left), "맨 왼쪽 바깥벽 이름표");
+});
+
+test("두 점을 재는 동안에는 벽 이름 상자를 띄우지 않는다 (tips: false)", () => {
+  const d = drawn(named, { tips: false });
+  assert.equal(d.pv.tip("mid"), "");
+  assert.ok(d.named.size >= 4, "벽 이름표는 그대로");
+});
+
+// 벽 선의 끝: 3D 벽 상자와 같은 자리에서 끝나야 한다 (2026-12-08 스캔 집 평면도: 모서리마다 벽이 8 cm씩 삐져나왔다)
+function wallLines(home) {
+  const svg = { setAttribute() {}, innerHTML: "" };
+  planView(svg, home, {});
+  return Object.fromEntries([...svg.innerHTML.matchAll(/<line class="wall[^"]*" data-wall="([^"]+)"([^>]*)>/g)].map(([, id, attrs]) => {
+    const num = (a) => +new RegExp(` ${a}="(-?[0-9.e-]+)"`).exec(attrs)[1];
+    return [id, { a: [num("x1"), num("y1")], b: [num("x2"), num("y2")], butt: /stroke-linecap:\s*butt/.test(attrs) }];
+  }));
+}
+
+test("스캔 벽은 잰 끝에서 끝난다: 닿는 벽 면에서 멈춘 벽 끝과 혼자 선 벽 끝을 두께 반만큼 더 그리지 않는다", () => {
+  // RoomPlan 모서리: w0은 w1 바깥 면까지, w1은 w0 안쪽 면에서 시작. w2는 한쪽 끝이 어디에도 닿지 않는다
+  const home = { walls: [wall("w0", [0, 0], [4.08, 0]), wall("w1", [4, 0.08], [4, 3]), wall("w2", [1, 0.08], [1, 1.5])], objects: [], openings: [] };
+  const ls = wallLines(home);
+  for (const w of home.walls) {
+    assert.ok(ls[w.wall_id].butt, `${w.wall_id}: 끝을 네모로 덧그린다`);
+    assert.deepEqual([ls[w.wall_id].a, ls[w.wall_id].b], [w.start, w.end]);
+  }
+});
+
+test("가운데 줄 끝이 한 점에서 만나는 모서리(도면 벽)는 두 벽을 상대 벽 두께 반만큼 늘여 귀퉁이를 채운다", () => {
+  const ls = wallLines(room);
+  assert.ok(ls.w0.butt);
+  assert.deepEqual([ls.w0.a, ls.w0.b], [[-0.08, 0], [4.08, 0]]);
+  assert.deepEqual([ls.w1.a, ls.w1.b], [[4, -0.08], [4, 3.08]]);
+});
+
+test("설비 핀은 놓은 가전 다음에 그려 가전에 가려지지 않는다 (지예 2026-12-09)", () => {
+  const svg = { setAttribute() {}, innerHTML: "" };
+  const pl = { placement_id: "pl1", sku: "X", category: "refrigerator", center_xz: [2, 1.5], yaw_rad: Math.PI / 2, size_m: [0.9, 1.8, 0.7], base_m: 0 };
+  planView(svg, room, { placements: [pl], pins: [{ pin_id: "pin1", kind: "water", status: "existing", xz: [2, 1.5] }] });
+  const at = svg.innerHTML.indexOf('data-pin="pin1"');
+  assert.ok(at > 0, "핀이 평면도에 있다");
+  assert.ok(at > svg.innerHTML.indexOf('data-pl="pl1"'), "핀이 가전보다 뒤(위)에 그려진다");
+  assert.ok(svg.innerHTML.slice(at).includes("급"), "급수 핀 글자");
 });

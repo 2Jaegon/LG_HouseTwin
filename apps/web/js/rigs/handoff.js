@@ -22,6 +22,7 @@ import { createDishwasherController } from "./dishwasher.js";
 import { createKimchiController } from "./kimchi.js";
 import { createOvenController } from "./oven.js";
 import { createLaundryController } from "./laundry.js";
+import { LAUNDRY_R6_SKUS } from "./laundry-r6-models.js";
 
 /** 다시 그릴 때 열어 둔 각도를 되살리다가 순서 조건(바깥 문 먼저 등)에 걸려도 컨트롤러 전체를 잃지 않게 한다 */
 const host = (c, setDoor) => ({
@@ -59,4 +60,5 @@ export const RIG_MAKERS = {
     "MLJ39EWO", "MLJ39WW", "MLJ39EW", "ML39BW"]
     .map((sku) => [sku, oneDoor(createOvenController)])),
   ...Object.fromEntries(["FX25GAR", "FX25EAR", "RD20ENER", "FG24EN"].map((sku) => [sku, oneDoor(createLaundryController)])),
+  ...Object.fromEntries(LAUNDRY_R6_SKUS.map(sku=>[sku,many(createLaundryController)])),
 };

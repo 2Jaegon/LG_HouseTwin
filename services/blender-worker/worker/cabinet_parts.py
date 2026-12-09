@@ -9,9 +9,10 @@ from __future__ import annotations
 import math
 
 PANEL, DOOR, GAP, OVERHANG = 18, 18, 2, 20
-SUPPORTED = frozenset({"counter", "filler", "end_panel", "fridge", "dishwasher", "sink", "drawer", "pantry",
+SUPPORTED = frozenset({"counter", "filler", "end_panel", "fridge", "appliance_tall", "dishwasher", "sink", "drawer", "pantry",
                        "glass_wall", "base", "wall", "tall", "glass_tall", "low", "low_wall", "oven_tall",
                        "cooktop_base", "hood_cab"})
+RAILS, HAT_MM, ROD_DROP, ROD = {"hanger", "hanger2", "rail", "rail2"}, 300, 60, 24  # 옷장 안 (시안 값, 제작 규격 아님)
 NEW = frozenset({"base", "wall", "tall", "glass_tall", "low", "low_wall", "oven_tall", "cooktop_base", "hood_cab"})
 
 
@@ -35,8 +36,40 @@ def _frame(cab, out, y0, y1, zb, zf):
     return ends
 
 
+GROOVE, GROOVE_RECESS = 30, 15  # 홈 손잡이 높이(폭)·문 앞면에서 들어간 깊이. 기획 추정 (사진 비례), 폭을 바꿔도 그대로
+
+
+def _r(v):
+    return math.floor(v * 10 + .5) / 10
+
+
+def _groove(out, name, x, y):
+    """홈 손잡이: 앞판 한 모서리를 GROOVE만큼 줄이고 그 자리에 들어간 프로파일을 둔다.
+    앞판이 1200보다 높으면 손잡이 쪽 세로 모서리(J 홈), 아니면 손잡이에 가까운 가로 모서리. 유리문은 홈 없음."""
+    front = name[:-len("_handle")]
+    f = next((q for q in reversed(out) if q["name"] == front and q["role"] == "front"), None)
+    if f is None:
+        return
+    x0, y0, z0, x1, y1, z1 = f["box"]
+    za, zb = (z0, z1 - GROOVE_RECESS) if f.get("dir", 1) > 0 else (z0 + GROOVE_RECESS, z1)
+    if y1 - y0 > 1200:
+        if x >= (x0 + x1) / 2:
+            f["box"][3], box = _r(x1 - GROOVE), [x1 - GROOVE, y0, za, x1, y1, zb]
+        else:
+            f["box"][0], box = _r(x0 + GROOVE), [x0, y0, za, x0 + GROOVE, y1, zb]
+    elif y >= (y0 + y1) / 2:
+        f["box"][4], box = _r(y1 - GROOVE), [x0, y1 - GROOVE, za, x1, y1, zb]
+    else:
+        f["box"][1], box = _r(y0 + GROOVE), [x0, y0, za, x1, y0 + GROOVE, zb]
+    out.append(_bx(front + "_groove", "handle", box))
+
+
 def _grip(cab, out, name, x, y, z, vertical, direction=1):
-    if cab.get("finish", {}).get("handle") == "push":
+    handle = cab.get("finish", {}).get("handle")
+    if handle == "push":
+        return
+    if str(handle or "").startswith("groove_"):
+        _groove(out, name, x, y)
         return
     z0, z1 = (z, z + 30) if direction > 0 else (z - 30, z)
     out.append(_bx(name, "handle", [x - (6 if vertical else 80), y - (80 if vertical else 6), z0,
@@ -155,8 +188,8 @@ def _body(cab):
         return {"parts": [_bx(kind, "body", [-w / 2, 0, zb, w / 2, h, d / 2])], "cavity": None}
     if kind == "hood_cab":
         return hood_parts(cab)
-    if kind in {"fridge", "dishwasher"}:
-        fridge, uh, ct, back = kind == "fridge", p.get("upper_h", 0), p.get("counter", 0), p.get("back", 0)
+    if kind in {"fridge", "dishwasher", "appliance_tall"}:  # 바닥부터 열린 가전 칸 (냉장고장·가전 키큰장은 위 수납장)
+        fridge, uh, ct, back = kind != "dishwasher", p.get("upper_h", 0), p.get("counter", 0), p.get("back", 0)
         xl, xr = _frame(cab, out, 0, h if fridge else h - ct, zb, d / 2)
         if not fridge and ct > 0:
             out.append(_bx("counter", "top", [-w / 2, h - ct, zb, w / 2, h, d / 2]))
@@ -218,6 +251,17 @@ def _body(cab):
             _shelves(out, 1, xl, xr, ny + nh + PANEL, top - PANEL, zb + back, inz, "up_")
         if kind == "oven_tall":
             cavity = [xl, ny, zb + back, xr, ny + nh, zf]
+    elif new and kind == "tall" and style in RAILS:
+        # 옷장: 모자 선반 아래 옷봉, 2단은 아래 옷봉 하나 더. rail·rail2는 문 없는 드레스룸 (웹 cabinet.js와 같다)
+        zb2, y0, y1 = zb + back, tk + PANEL, top - PANEL
+        hat = y1 - HAT_MM if p.get("shelves", 0) > 0 else y1
+        if hat < y1:
+            out.append(_bx("shelf1", "shelf", [xl, hat - PANEL / 2, zb2, xr, hat + PANEL / 2, inz]))
+        zc = (zb2 + inz) / 2
+        ys = [hat - ROD_DROP, y0 + (hat - y0) / 2 - ROD_DROP] if style in {"hanger2", "rail2"} else [hat - ROD_DROP]
+        for i, y in enumerate(ys):
+            out.append(_bx(f"rod{i + 1}", "rod", [xl, y - ROD / 2, zc - ROD / 2, xr, y + ROD / 2, zc + ROD / 2]))
+        _fronts(cab, out, "open" if style.startswith("rail") else "door", fx0, fx1, fy0, fy1, zf, n=count(fx1 - fx0))
     elif kind == "cooktop_base" or kind == "drawer":
         _fronts(cab, out, "drawer", fx0, fx1, fy0, fy1, zf, drawers=p.get("drawers") or (2 if new else 3), legacy=not new)
     else:

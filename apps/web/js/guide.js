@@ -1,5 +1,5 @@
 // 리모델링 화면 안내: 설치 적합성 검사 카드. 판정은 서버가 계산한 값만 쓴다.
-import { esc, shownVerdict, SOFT_FIT_NOTES } from "./core.js";
+import { esc, shownVerdict, SOFT_FIT_NOTES, CLEARANCE_OPEN, clearanceOpen } from "./core.js";
 
 const WORST = { fit: 0, conditional: 1, unknown: 2, no_fit: 3 };
 const worst = (list) => list.reduce((a, v) => (WORST[v] > WORST[a] ? v : a), "fit");
@@ -39,18 +39,22 @@ export function fitCardHtml(placement, life = null) {
   // 도면에만 있는 벽 앞은 들어가도 '확인 필요' (스캔이 못 본 곳이라 실제 길이를 재야 확정)
   const planOnly = v === "fit" && (placement?.reasons || []).some((r) => r.code === "plan_only");
   if (planOnly) v = "conditional";
+  // 이격 자료가 없으면 들어가도 초록으로 말하지 않는다 (판정과 대안 추천 조건은 그대로)
+  const open = !planOnly && v === "fit" ? clearanceOpen(placement?.reasons) : null;
+  if (open) v = "conditional";
   // 들어가는 줄은 접고, 현장 점검·부적합 줄은 사유와 함께 보여 준다
   const rows = fitRows(placement).map((r) => {
     if (planOnly && r.label === "벽 길이") return { ...r, verdict: "conditional", word: "확인 필요" };
     const rv = r.verdict in VERDICT ? r.verdict : "unknown"; return { ...r, verdict: rv, why: rv === "fit" ? "" : r.why, word: VERDICT[rv] };
   }).filter((r) => r.verdict !== "fit");
+  if (open) rows.push({ label: "설치 여유", verdict: "conditional", why: open.label, word: "확인 필요" });
   // 채광·와이파이는 판정이 아니라 그 자리 정보로만 보여 준다
   for (const [k, label] of [["daylight", "채광"], ["wifi", "와이파이"]]) {
     const x = life?.[k];
     if (x) rows.push({ label, verdict: x.status === "unknown" ? "unknown" : "info", why: x.label, word: "", life: x.status === "unknown" ? k : "" });
   }
   return `<section class="fit-card v-${v}" aria-label="설치 확인 결과">
-    <header><span class="mark" aria-hidden="true">${v === "fit" ? "✓" : v === "no_fit" ? "✕" : "!"}</span><h3>${planOnly ? "벽 길이를 확인해야 해요" : BANNER[v]}</h3></header>
+    <header><span class="mark" aria-hidden="true">${v === "fit" ? "✓" : v === "no_fit" ? "✕" : "!"}</span><h3>${planOnly ? "벽 길이를 확인해야 해요" : open ? `${CLEARANCE_OPEN.head} · ${CLEARANCE_OPEN.why}` : BANNER[v]}</h3></header>
     ${rows.length ? `<ul>${rows.map((r) => `<li class="v-${r.verdict}"><span class="dot" aria-hidden="true"></span><span class="what">${esc(r.label)}${r.why ? `<small>${esc(r.why)}</small>` : ""}</span>${r.life ? `<button class="small ghost" data-life="${r.life}">정하기</button>` : `<b>${esc(r.word)}</b>`}</li>`).join("")}</ul>` : ""}
   </section>`;
 }

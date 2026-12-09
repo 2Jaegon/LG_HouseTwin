@@ -6,7 +6,8 @@ name: API 서버 배포
 on:
   push:
     branches: [jaegon]
-    paths: ["services/**", "data/**", "deploy/**", "pyproject.toml", "uv.lock"]
+    # v2 가구 catalog.json은 웹 폴더에 있지만 서버도 판정에 읽는다 (furniture-v2.md)
+    paths: ["services/**", "data/**", "deploy/**", "pyproject.toml", "uv.lock", "apps/web/models/furniture2/catalog.json"]
   workflow_dispatch:
 
 # 머지가 연달아 들어와도 한 번에 하나씩. 돌던 갱신은 끊지 않는다

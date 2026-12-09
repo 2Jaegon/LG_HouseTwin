@@ -14,6 +14,9 @@ def test_library_groups_and_models_exist():
         if d["group"] == "kitchen":  # 맞춤장은 모델 파일 없이 부재로 만든다 (apps/web/js/cabinet3d.js)
             assert d["model"] == "cab" and d["cab"], key
             continue
+        if d.get("line") == "v2":  # v2 가구는 크기마다 GLB 하나 (apps/web/models/furniture2/models/<id>/<id>.glb)
+            assert (config.ROOT / "apps" / "web" / "models" / "furniture2" / "models" / key / f"{key}.glb").is_file(), key
+            continue
         assert d["model"] in idx["models"], key
     for need in ("sofa", "table", "chair", "bed", "desk", "shelf", "storage", "rug", "lamp", "plant", "wall", "partition", "coffee", "island", "tvstand"):
         assert need in DECOR

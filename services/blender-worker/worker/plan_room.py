@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import logging
 import math
-from typing import Literal
+from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 from pydantic.json_schema import SkipJsonSchema
@@ -19,7 +19,7 @@ from worker.clear_walls import clip_box
 from worker.plan_dims import DimChain, fit_axis, plan_knots
 from worker.joints import rejoin, split_at_joints
 from worker.plan_fixtures import bath_fixtures, yaw_with_back
-from worker.plan_spaces import apply_spaces, balcony_edges, cell_at, drop_shared, entry_label, open_sealed_rooms
+from worker.plan_spaces import apply_spaces, balcony_edges, cell_at, drop_shared, entry_label, name_entry, open_sealed_rooms
 from worker.rooms import find_rooms
 from worker.tidy import tidy_openings
 
@@ -56,6 +56,8 @@ class PlanWall(BaseModel):
     x2: float
     y2: float
     exterior: bool = True
+    # 그림에 그려진 벽 두께 (두 면 사이). 코드가 그림에서 잰다 (worker/plan_faces.py). 없으면 바깥벽 200, 안벽 100
+    thickness_mm: SkipJsonSchema[Optional[float]] = None
     counter: SkipJsonSchema[bool] = False  # 쓰지 않는다. 전에 읽어 둔 도면에 남아 있는 값 (상판에 이어진 막대를 0.9 m로 세우던 표시)
 
 
@@ -224,7 +226,7 @@ def room_from_plan(plan: PlanRead) -> Room:
     for n, (i, w) in enumerate(kept, 1):
         start, end = (m(w.x1, x0), m(w.y1, y0)), (m(w.x2, x0), m(w.y2, y0))
         ids[i] = f"w{n}"
-        out.append(Wall(wall_id=f"w{n}", start=start, end=end, thickness_m=EXTERIOR_M if w.exterior else INTERIOR_M,
+        out.append(Wall(wall_id=f"w{n}", start=start, end=end, thickness_m=round(w.thickness_mm / 1000, 3) if w.thickness_mm else EXTERIOR_M if w.exterior else INTERIOR_M,
                         scanned=ScannedDims(length_m=round(math.dist(start, end), 3),
                                             height_m=WALL_HEIGHT_M)))  # 벽으로 그린 것은 모두 천장까지 (난간·턱은 balcony_edges)
 
@@ -274,7 +276,7 @@ def room_from_plan(plan: PlanRead) -> Room:
     room = split_at_joints(room)
     # 계단·엘리베이터·현관 밖 로비는 공용부라 고객 집 3D에 넣지 않는다
     split = room
-    room = entry_label(drop_shared(room))
+    room = entry_label(drop_shared(name_entry(room)))
     # 발코니 바깥은 난간 높이로 (창 줄 띠 칸은 발코니에 합친다)
     room = balcony_edges(room, split.walls)
     # 뺀 벽 자리에서 끊긴 채 남은 한 줄 조각은 다시 한 장으로
@@ -354,7 +356,7 @@ SINK_H_M = 0.25        # 개수대 깊이. 위가 상판 높이 (스캔 싱크�
 
 
 def _kitchen(counters, stoves, sinks, walls: list[Wall]) -> list[RoomObject]:
-    """도면 상판 띠마다 하부장 줄(상판 높이), 그 안 가스레인지·개수대 기호 자리에 쿡탑·싱크대. 등은 상판이 붙은 벽 쪽.
+    """도면 상판 띠마다 하부장 줄(상판 높이). 가스레인지 기호 자리에 쿡탑, 개수대 기호가 든 칸은 싱크대. 등은 상판이 붙은 벽 쪽.
     상판 밖에 있는 기호는 주방 것이 아니라 놓지 않는다"""
     out = []
     for n, (x0, y0, x1, y1) in enumerate(counters, 1):
@@ -381,15 +383,20 @@ def _kitchen(counters, stoves, sinks, walls: list[Wall]) -> list[RoomObject]:
 
         k = max(1, math.ceil((hi - lo) / KITCHEN_UNIT_M - 1e-6))
         step = (hi - lo) / k
+        inside = [b for b in sinks if x0 <= (b[0] + b[2]) / 2 <= x1 and y0 <= (b[1] + b[3]) / 2 <= y1]
+        # 개수대가 든 칸은 하부장 대신 싱크대 한 칸 (싱크대 모델이 하부장·상판·개수대·수전을 다 그린다).
+        # 얕은 개수대 상자를 하부장 안에 넣으면 하부장 상판이 개수대를 덮어 수전만 보인다
+        sink_units = {min(k - 1, int((((b[1] + b[3]) / 2 if tall else (b[0] + b[2]) / 2) - lo) // step)): m
+                      for m, b in enumerate(inside, 1)}
         for i in range(k):
-            put(f"kc{n}{chr(ord('a') + i)}", "storage", lo + i * step, lo + (i + 1) * step, mid, depth, COUNTER_H_M, COUNTER_H_M / 2)
-        for cat, tag, boxes, h, y in (("stove", "kt", stoves, COOKTOP_H_M, COUNTER_H_M + COOKTOP_H_M / 2),
-                                      ("sink", "ks", sinks, SINK_H_M, COUNTER_H_M - SINK_H_M / 2)):
-            for m, (bx0, by0, bx1, by1) in enumerate(boxes, 1):
-                if not (x0 <= (bx0 + bx1) / 2 <= x1 and y0 <= (by0 + by1) / 2 <= y1):
-                    continue
-                (t0, t1), (c0, c1) = ((by0, by1), (bx0, bx1)) if tall else ((bx0, bx1), (by0, by1))
-                put(f"{tag}{n}{chr(ord('a') + m - 1)}", cat, t0, t1, (c0 + c1) / 2, c1 - c0, h, y)
+            m = sink_units.get(i)
+            oid, cat = (f"ks{n}{chr(ord('a') + m - 1)}", "sink") if m else (f"kc{n}{chr(ord('a') + i)}", "storage")
+            put(oid, cat, lo + i * step, lo + (i + 1) * step, mid, depth, COUNTER_H_M, COUNTER_H_M / 2)
+        for m, (bx0, by0, bx1, by1) in enumerate(stoves, 1):
+            if not (x0 <= (bx0 + bx1) / 2 <= x1 and y0 <= (by0 + by1) / 2 <= y1):
+                continue
+            (t0, t1), (c0, c1) = ((by0, by1), (bx0, bx1)) if tall else ((bx0, bx1), (by0, by1))
+            put(f"kt{n}{chr(ord('a') + m - 1)}", "stove", t0, t1, (c0 + c1) / 2, c1 - c0, COOKTOP_H_M, COUNTER_H_M + COOKTOP_H_M / 2)
     return out
 
 

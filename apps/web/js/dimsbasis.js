@@ -48,10 +48,9 @@ export function cabExtras(cab) {
 export function dimsHtml(b, extras = []) {
   const c = b.check;
   const height = c.y0 !== 0 ? ` · 높이 ${mm(c.y0)} ~ ${mm(c.y1)} mm` : "";
-  const rows = [`<p class="dims-check"><b>검사 치수</b> ${mm(c.w)} × ${mm(c.h)} × ${mm(c.d)} mm <span class="muted">(폭 × 높이 × 깊이 · ${esc(b.source)}${height})</span></p>`];
+  const rows = [`<p class="dims-check" title="폭 × 높이 × 깊이 · ${esc(b.source)}${height}"><b>검사 치수</b> ${mm(c.w)} × ${mm(c.h)} × ${mm(c.d)} mm</p>`];
   const bigger = b.diffs.map((q) => `${AXIS_KO[q.axis]} ${mm(Math.abs(q.mm))} mm 더 ${q.mm > 0 ? "커요" : "작아요"}`);
-  if (b.same === true && !bigger.length) rows.push(`<p class="hint-sm">화면 모델도 같은 크기·높이로 그려요 (모델 표현 오차 ${MODEL_TOL_MM} mm 이내)</p>`);
-  else if (b.same === true) rows.push(`<p class="hint-sm">화면 모델은 공식 치수보다 ${bigger.join(", ")} (${mm(b.drawn.w)} × ${mm(b.drawn.h)} × ${mm(b.drawn.d)} mm). 겹침·통로 검사는 이 크기로, 설치 규격은 공식 치수로 봐요</p>`);
+  if (b.same === true && bigger.length) rows.push(`<p class="hint-sm">화면 모델은 공식 치수보다 ${bigger.join(", ")} (${mm(b.drawn.w)} × ${mm(b.drawn.h)} × ${mm(b.drawn.d)} mm). 겹침·통로 검사는 이 크기로, 설치 규격은 공식 치수로 봐요</p>`);
   else if (b.same === false) rows.push(`<p class="hint-sm warn">화면 모델(${mm(b.drawn.w)} × ${mm(b.drawn.h)} × ${mm(b.drawn.d)} mm, 밑면 ${mm(b.drawn.y0)} mm)이 겹침 검사 외곽(${mm(b.outer.w)} × ${mm(b.outer.h)} × ${mm(b.outer.d)} mm)과 달라요</p>`);
   if (extras.length) rows.push(`<p class="hint-sm">본체 밖 부재(겹침·통로 검사에 넣어요): ${extras.map((e) => `${esc(e.label)} ${SIDE_KO[e.side]} ${mm(e.mm)} mm`).join(", ")}</p>`);
   return `<div class="dims-basis">${rows.join("")}</div>`;

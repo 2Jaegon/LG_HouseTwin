@@ -42,7 +42,7 @@ test('추천 순서·면적 근거를 표시하되 인원 미상일 때 인원�
   fs.planning_context=context();fs.recommendations=[{sku:'REC1',rank:1,reasons:['주방 크기를 기준으로 비교']},{sku:'REC2',rank:2,reasons:[]}];
   const html=flow.flowHtml(fs,helpers);
   assert.ok(html.indexOf('data-pf-add="REC1"')<html.indexOf('data-pf-add="REC2"'));assert.ok(html.indexOf('data-pf-add="REC2"')<html.indexOf('data-pf-add="KEEP"'));
-  assert.match(html,/25.4평/);assert.match(html,/12\s*㎡/);assert.match(html,/추정/);assert.match(html,/공간 기준 추천/);assert.match(html,/가구원 수 입력 필요/);assert.doesNotMatch(html,/인원수 기반 추천/);
+  assert.match(html,/25.4평/);assert.match(html,/12\s*㎡/);assert.match(html,/추정/);assert.match(html,/공간 기준 추천/);assert.match(html,/가구원 수 모름/);assert.doesNotMatch(html,/인원수 기반 추천/);
   fs.planning_context=context(3,true);assert.match(flow.flowHtml(fs,helpers),/인원수 기반 추천/);assert.deepEqual(fs.skus,['KEEP']);
 });
 

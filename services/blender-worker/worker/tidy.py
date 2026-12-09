@@ -87,21 +87,31 @@ def tidy_openings(room: Room) -> Room:
             result[o.opening_id] = o
             continue
         L = _len(w)
-        blocked = []
+        blocked, faces = [], []
         for other in room.walls:
             if other.wall_id == w.wall_id:
                 continue
             for u in _touches(w, other):
-                half = _thick(other) / 2 + GAP_M
-                blocked.append((u - half, u + half))
+                half = _thick(other) / 2
+                faces.append((u - half, u + half))
+                blocked.append((u - half - GAP_M, u + half + GAP_M))
         mine = placed.setdefault(w.wall_id, [])
         twin = next((q for q in mine if q.type == o.type and
                      min(q.offset_m + q.width_m, o.offset_m + o.width_m) - max(q.offset_m, o.offset_m) > SAME_M * min(q.width_m, o.width_m)), None)
         if twin is not None:
             result[o.opening_id] = None  # 같은 문·창을 두 번 읽었다
             continue
-        blocked += [(q.offset_m - GAP_M, q.offset_m + q.width_m + GAP_M) for q in mine]
-        off = _fit(o, _free(L, blocked))
+        others = [(q.offset_m - GAP_M, q.offset_m + q.width_m + GAP_M) for q in mine]
+        off = _fit(o, _free(L, blocked + others))
+        if off is None or abs(off - o.offset_m) > MAX_SHIFT_M:
+            # 닿는 벽 면에서 면까지 꽉 채워 그린 문·창: 틈은 못 남겨도 면 사이에는 둔다. 틈만큼까지 넓으면 면에 맞춰 줄인다
+            tight = _free(L, faces + others)
+            off = _fit(o, tight)
+            if off is None or abs(off - o.offset_m) > MAX_SHIFT_M:
+                a, b = max(tight, key=lambda f: min(f[1], o.offset_m + o.width_m) - max(f[0], o.offset_m), default=(0.0, 0.0))
+                if 0 < o.width_m - (b - a) <= 2 * GAP_M and a - GAP_M <= o.offset_m and o.offset_m + o.width_m <= b + GAP_M:
+                    o = o.model_copy(update={"offset_m": round(a, 3), "width_m": round(b - a, 3)})
+                    off = o.offset_m
         if off is not None and abs(off - o.offset_m) <= MAX_SHIFT_M:
             if abs(off - o.offset_m) > 1e-6:
                 o = o.model_copy(update={"offset_m": round(off, 3)})
@@ -138,13 +148,14 @@ def resize_opening(room: Room, opening_id: str, width_m: float | None = None, he
         raise ValueError("height")
     off = o.offset_m + (o.width_m - new_w) / 2
     if w is not None:
-        blocked = []
+        blocked, faces = [], []
         for other in room.walls:
             if other.wall_id == w.wall_id:
                 continue
             for u in _touches(w, other):
-                half = _thick(other) / 2 + GAP_M
-                blocked.append((u - half, u + half))
+                half = _thick(other) / 2
+                faces.append((u - half, u + half))
+                blocked.append((u - half - GAP_M, u + half + GAP_M))
         blocked += [(q.offset_m - GAP_M, q.offset_m + q.width_m + GAP_M) for q in room.openings
                     if q.wall_id == w.wall_id and q.opening_id != opening_id]
         # 지금 있는 칸 안에서만 넓힌다 (옆 문·창을 건너뛰어 딴 자리로 가지 않게)

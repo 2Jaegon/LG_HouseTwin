@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "status": "GLB 검수 완료 / HouseTwin 편집기 미검수",
+  "units": "치수 mm. GLB는 m·Y-up. 원점은 항목마다 origin_rule",
+  "note": "사진을 보고 만든 시연용 모델. 편집기 배치·판정 코드는 아직 없다 (개발 할 일). 치수는 추정이며 실제 제품 규격·시공 기준이 아니다. 루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요",
+  "models": [
+    {
+      "key": "floor1",
+      "name": "원통 갓 플로어 스탠드",
+      "photo": "참고 이미지 4.webp (식탁 왼쪽 스탠드)",
+      "glb": "models/lights/FloorLampDrum1.glb",
+      "thumb": "img/lights/floor1.webp",
+      "kind": "floor_lamp",
+      "place": "floor",
+      "anchor_node": "FloorAnchor",
+      "origin_rule": "원점 = 바닥에 닿는 면 가운데, +Y 위. 바닥(y = 0)에 놓는다",
+      "nodes": [
+        "Body",
+        "Emitter",
+        "FloorAnchor",
+        "Shade"
+      ],
+      "bbox_glb_mm": {
+        "min": [
+          -225.0,
+          0.0,
+          -225.0
+        ],
+        "max": [
+          225.0,
+          1355.0,
+          225.0
+        ],
+        "size": [
+          450.0,
+          1355.0,
+          450.0
+        ]
+      },
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱·유리·금속 등으로 정하지 않음). 색·광택·결만 근사",
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터와 Blender 빌드 실측)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 식탁·의자 등 주변 크기와의 비율로 추정"
+      },
+      "site_note": "루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요",
+      "editor": "HouseTwin 편집기 미검수"
+    },
+    {
+      "key": "sconce1",
+      "name": "위아래 빛 벽등",
+      "photo": "참고 이미지 4.webp (거울 양옆 벽등 2개, 같은 모델)",
+      "glb": "models/lights/WallSconceUpDown1.glb",
+      "thumb": "img/lights/sconce1.webp",
+      "kind": "wall_sconce",
+      "place": "wall",
+      "anchor_node": "WallAnchor",
+      "origin_rule": "원점 = 벽에 닿는 면 가운데, +Z가 벽에서 나오는 쪽. 원점 높이 = 몸통 가운데 높이 (설치 높이는 정하지 않음)",
+      "nodes": [
+        "Emitter",
+        "Mount",
+        "Shade",
+        "WallAnchor"
+      ],
+      "bbox_glb_mm": {
+        "min": [
+          -40.0,
+          -149.0,
+          0.0
+        ],
+        "max": [
+          40.0,
+          149.0,
+          132.0
+        ],
+        "size": [
+          80.0,
+          298.0,
+          132.0
+        ]
+      },
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱·유리·금속 등으로 정하지 않음). 색·광택·결만 근사",
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터와 Blender 빌드 실측)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 식탁·의자 등 주변 크기와의 비율로 추정"
+      },
+      "site_note": "루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요",
+      "editor": "HouseTwin 편집기 미검수"
+    },
+    {
+      "key": "table1",
+      "name": "도자기 몸통 테이블 램프",
+      "photo": "참고 이미지 5.webp (수납장 위 테이블 램프)",
+      "glb": "models/lights/TableLampCeramic1.glb",
+      "thumb": "img/lights/table1.webp",
+      "kind": "table_lamp",
+      "place": "surface",
+      "anchor_node": "TableAnchor",
+      "origin_rule": "원점 = 놓이는 면 가운데, +Y 위. 가구 윗면 높이에 놓는다",
+      "nodes": [
+        "Base",
+        "Body",
+        "Emitter",
+        "Shade",
+        "TableAnchor"
+      ],
+      "bbox_glb_mm": {
+        "min": [
+          -200.0,
+          0.0,
+          -200.0
+        ],
+        "max": [
+          200.0,
+          507.0,
+          200.0
+        ],
+        "size": [
+          400.0,
+          507.0,
+          400.0
+        ]
+      },
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱·유리·금속 등으로 정하지 않음). 색·광택·결만 근사",
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터와 Blender 빌드 실측)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 식탁·의자 등 주변 크기와의 비율로 추정"
+      },
+      "site_note": "루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요",
+      "editor": "HouseTwin 편집기 미검수"
+    },
+    {
+      "key": "downlight1",
+      "name": "원형 매입 다운라이트",
+      "photo": "참고 이미지 3.webp·6.webp·7.webp·9.png (천장 매입 작은 원형 등)",
+      "glb": "models/lights/RecessedDownlight1.glb",
+      "thumb": "img/lights/downlight1.webp",
+      "kind": "recessed_downlight",
+      "place": "ceiling_recessed",
+      "anchor_node": "CeilingAnchor",
+      "origin_rule": "원점 = 천장면 가운데. 테 3 mm만 천장 아래(-Y)로 나오고 몸통은 +Y 천장 속",
+      "nodes": [
+        "CeilingAnchor",
+        "Emitter",
+        "Housing",
+        "Reflector",
+        "Trim"
+      ],
+      "bbox_glb_mm": {
+        "min": [
+          -46.0,
+          -3.0,
+          -46.0
+        ],
+        "max": [
+          46.0,
+          112.0,
+          46.0
+        ],
+        "size": [
+          92.0,
+          115.0,
+          92.0
+        ]
+      },
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱·유리·금속 등으로 정하지 않음). 색·광택·결만 근사",
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터와 Blender 빌드 실측)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 식탁·의자 등 주변 크기와의 비율로 추정"
+      },
+      "site_note": "루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요",
+      "editor": "HouseTwin 편집기 미검수",
+      "cutout_note": "천장 타공 지름·매입 깊이는 정하지 않음 (시공 규격 아님, 현장 확인 필요)"
+    },
+    {
+      "key": "undercab1",
+      "name": "상부장 하부 LED 바",
+      "photo": "참고 이미지 6.webp 선반·9.png 상부장 아래 빛",
+      "glb": "models/lights/UnderCabinetLED1.glb",
+      "thumb": "img/lights/undercab1.webp",
+      "kind": "under_cabinet_led",
+      "place": "under_cabinet",
+      "anchor_node": "MountAnchor",
+      "origin_rule": "원점 = 상부장·선반 아랫면에 닿는 면 가운데, 몸체는 -Y, 길이 방향 X",
+      "nodes": [
+        "Emitter",
+        "EndCap_1",
+        "EndCap_2",
+        "MountAnchor",
+        "Profile"
+      ],
+      "bbox_glb_mm": {
+        "min": [
+          -300.0,
+          -9.5,
+          -10.0
+        ],
+        "max": [
+          300.0,
+          0.0,
+          10.0
+        ],
+        "size": [
+          600.0,
+          9.5,
+          20.0
+        ]
+      },
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱·유리·금속 등으로 정하지 않음). 색·광택·결만 근사",
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터와 Blender 빌드 실측)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 식탁·의자 등 주변 크기와의 비율로 추정"
+      },
+      "site_note": "루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요",
+      "editor": "HouseTwin 편집기 미검수",
+      "stretch": {
+        "length_ref_mm": 600.0,
+        "cap_t_mm": 3.0,
+        "rule": "길이 L(mm): Profile·Emitter scale.x = (L - 2*cap_t)/(length_ref - 2*cap_t), EndCap_1·_2 x = ±(L - cap_t)/2/1000",
+        "basis": "길이는 상부장 폭에 맞춰 늘이는 시연용 규칙. 실제 제품 길이 규격 아님"
+      }
+    }
+  ]
+}

@@ -49,3 +49,11 @@ test("장: 본체 밖으로 나온 손잡이·천장 마감판·수전을 따로
   const sink = cabExtras({ kind: "sink", outer_mm: { w: 800, h: 910, d: 600 }, parts: { doors: 2, counter: 30, toe_kick: 80, bowl: true }, finish: { handle: "steel" } });
   assert.ok(sink.some((e) => e.label === "수전" && e.side === "top" && e.mm > 0));
 });
+
+test("치수가 같으면 검사 치수 한 줄만 보이고, 풀이(폭 × 높이 × 깊이·출처)는 title로", () => {
+  const h = dimsHtml({ check: { w: 598, h: 815, d: 567, y0: 0, y1: 815 }, source: "LGE.COM 공식 치수", diffs: [], same: true, drawn: null, outer: null });
+  const shown = h.replace(/\stitle="[^"]*"/g, "").replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(shown, /화면 모델도 같은|폭 × 높이 × 깊이|공식 치수/);
+  assert.match(shown, /598 × 815 × 567 mm/);
+  assert.match(h, /title="[^"]*폭 × 높이 × 깊이[^"]*LGE.COM 공식 치수/);
+});

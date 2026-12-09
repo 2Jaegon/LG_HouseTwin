@@ -2,6 +2,7 @@
 from collections import Counter
 from functools import lru_cache
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 
@@ -88,11 +89,30 @@ def test_separate_water_purifier_faucets_keep_their_real_files_and_offsets():
 
 def test_unrelated_products_and_shared_files_are_preserved_and_replaced_files_are_recoverable():
     baseline=FIXTURE['baseline']
+    laundry=read(ROOT/'data/models/laundry-r6-2026-12-08.json')
+    r7=read(ROOT/'data/models/laundry-r7-2026-12-09.json')
+    # 원래80모델 이관의 보존 해시는 그대로 둔다. 이후 명시 교체된 R6 행만 해당 직전 행으로 복원해 대조한다.
+    def before_laundry(kind,rows):
+        result=dict(rows)
+        for revision in (r7,laundry):
+            for sku,old in revision['previous_metadata'].get(kind,{}).items():
+                if old is None:result.pop(sku,None)
+                else:result[sku]=old
+        return result
     for key,path in (('index',MODELS/'index.json'),('lineup',ROOT/'data/catalog/lineup.json'),('companions',MODELS/'companions.json')):
-        assert canonical({k:v for k,v in read(path)['models'].items() if k not in TARGET})==baseline[f'{key}_untargeted_sha256']
+        assert canonical({k:v for k,v in before_laundry(key,read(path)['models']).items() if k not in TARGET})==baseline[f'{key}_untargeted_sha256']
     tv={m['sku'] for m in FIXTURE['models'] if m['category']=='tv'}
-    assert canonical([p for p in read(ROOT/'data/catalog/products.json')['products'] if p['sku'] not in tv])==baseline['catalog_untargeted_sha256']
+    old=laundry['previous_metadata']['catalog']
+    catalog=[old.get(p['sku'],p) for p in read(ROOT/'data/catalog/products.json')['products']]
+    # 설치가이드 이격(옆·위·뒤 여유, 필요 공간, 그 근거 메모)은 이관 뒤에 따로 넣었으니 그 제품의 세 필드만 빼고 대조한다
+    spec=importlib.util.spec_from_file_location('setup_guide',ROOT/'tools/catalog/add_setup_guide_clearance.py')
+    guide_tool=importlib.util.module_from_spec(spec);spec.loader.exec_module(guide_tool)
+    guided={sku for rule in guide_tool.RULES for sku in rule[0]}
+    guide=('clearance_mm','required_space_mm','spec_notes')
+    rows=[{k:v for k,v in p.items() if not (p['sku'] in guided and k in guide)} for p in catalog if p is not None and p['sku'] not in tv]
+    assert canonical(rows)==baseline['catalog_untargeted_without_setup_guide_sha256']
     archives={a['file']:a for a in manifest()['archived_models']}
+    archives.update({a['file']:{**a,'archive_file':laundry['archive']+'/'+a['file']} for a in laundry['archived_files']})
     for old,sha in baseline['old_models'].items():
         path=MODELS/old if (MODELS/old).is_file() else ROOT/archives[old]['archive_file']
         assert digest(path)==sha,old

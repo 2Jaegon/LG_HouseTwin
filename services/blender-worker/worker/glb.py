@@ -110,11 +110,12 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
         boxes.append({"name": o.opening_id, "kind": o.type, "center": [cx, o.sill_m + o.height_m / 2, cz],
                       "size": [o.width_m, o.height_m, (w.thickness_m or 0.1) + 0.02], "yaw": math.atan2(dz, dx),
                       "color": colors.get(o.type, colors["opening"]),
-                      **({"extras": extras} if (extras := _door_extras(o)) else {})})
+                      **({"extras": extras} if (extras := _door_extras(o, L, room.openings)) else {})})
+    basins = set(state.get("bath_sinks") or ())  # 욕실 개수대는 세면대 모양으로 (worker/rooms.py bath_sinks)
     for ob in room.objects:
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],
-                      "category": ob.category})
+                      "category": "basin" if ob.object_id in basins else ob.category})
     for pl in state.get("placements") or []:
         w_, h_, d_ = pl["size_m"]
         body = cabinet_layout(pl["cab"]) if pl.get("cab") else None
@@ -145,6 +146,23 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
 STONE_HEX, CABINET_HEX = "#E8E4DC", "#F2F2F0"
 
 
+def finish_role(cab: dict, role: str) -> tuple[str, str | None]:
+    """부재 역할 → (마감 그룹, 마감 id). 웹 cabinetfinish.js finishRole과 같은 규칙.
+    걸레받이(kick)는 포인트 마감(accent)이 있으면 그것, 없으면 몸통 마감."""
+    fin = cab.get("finish") or {}
+    if role == "glass":
+        return "glass", cab.get("glass", "clear")
+    if role in {"handle", "frame"}:
+        return "handle", "steel" if fin.get("handle") == "push" else fin.get("handle")
+    if role == "top":
+        return "top", fin.get("top")
+    if role == "front":
+        return "panel", fin.get("front")
+    if role == "kick":
+        return "panel", fin.get("accent") or fin.get("body")
+    return "panel", fin.get("body")
+
+
 def _cabinet_material(cab, role):
     """Palette role rules match cabinet3d.matFor; glass stays transparent."""
     fin = cab.get("finish") or {}
@@ -153,20 +171,17 @@ def _cabinet_material(cab, role):
                 "metallic":0, "emissive":"#FFD6A0"}}
     if role == "frame" and (cab.get("parts") or {}).get("display"):
         f = {"hex":"#1F1F1F", "kind":"metal", "id":"black"}
-    elif role in {"bowl", "faucet"}:
+    elif role in {"bowl", "faucet", "rod"}:
         f = {"hex": "#C9CBCC", "kind": "metal", "id": "steel"}
     elif role in {"gap", "cable"}:
         f = {"hex": "#2B2A28", "kind": "matte"}
     else:
-        group = "top" if role == "top" else "handle" if role in {"handle", "frame"} else "glass" if role == "glass" else "panel"
-        selected = cab.get("glass", "clear") if role == "glass" else fin.get("handle") if group == "handle" else fin.get("top" if role == "top" else "front" if role == "front" else "body")
-        if selected == "push":
-            selected = "steel"
+        group, selected = finish_role(cab, role)
         choices = palette()[group]
         f = next((f for f in choices if f["id"] == selected), choices[0])
     kind = f["kind"]
-    rough = {"gloss": .16, "wood": .62, "stone": .5 if f.get("id") == "ceramic_dark" else .28,
-             "metal": .45 if f.get("id") == "black" else .28, "glass": .04, "glass_ribbed": .35}.get(kind, .88)
+    rough = {"gloss": .16, "wood": .62, "stone": .5 if f.get("id") == "ceramic_dark" else .28, "stone_veined": .3,
+             "travertine": .55, "metal": .45 if f.get("id") == "black" else .28, "glass": .04, "glass_ribbed": .35}.get(kind, .88)
     return {"color": f["hex"], "material": {"opacity": f.get("opacity", 1), "roughness": rough,
             "metallic": (.4 if f.get("id") == "black" else .95) if kind == "metal" else 0,
             "glass": role == "glass"}}
@@ -189,6 +204,11 @@ def _cabinet_part_boxes(pl,parts,prefix,extras,*,default_role="top",part=None):
     return out
 
 
+def _plinth_finish(kind, finish):
+    """설계안 연속 걸레받이는 아래 장의 포인트 마감(accent)을 몸통 자리에 쓴다. 상판은 그대로."""
+    return {**finish, "body": finish.get("accent") or finish.get("body")} if kind == "filler" else finish
+
+
 def assembly_finish_boxes(state):
     """viewer.setAssembly: continuous top/plinth, with the same actual holes."""
     by_id = {p.get("placement_id"):p for p in state.get("placements") or []}
@@ -205,7 +225,7 @@ def assembly_finish_boxes(state):
                             by_id.get(q.get("placement_id"),{}).get("cab")),{})
                 cfg = {"kind":kind,"outer_mm":dict(zip("whd",(s*1000 for s in box["size_m"]))),
                        "parts":{"holes":counter_holes(box,under)} if kind=="counter" else {},
-                       "finish":(by_id.get(row.get("placement_id"),{}).get("cab") or {}).get("finish") or {}}
+                       "finish":_plinth_finish(kind,(by_id.get(row.get("placement_id"),{}).get("cab") or {}).get("finish") or {})}
                 proxy = {**box,"yaw_rad":box.get("yaw_rad",math.pi/2),"sku":"assembly",
                          "placement_id":f"{run.get('run_id',index)}:{'counter' if kind=='counter' else 'plinth'}{n}","cab":cfg}
                 result.extend(_cabinet_part_boxes(proxy,cabinet_layout(cfg)["parts"],"assembly",{"assembly_finish":kind}))
@@ -355,10 +375,17 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
     return atomic_write_bytes(out, payload)
 
 
-def _door_extras(o) -> dict:
-    """웹 3D가 문짝을 다는 데 쓰는 값: 경첩·열리는 쪽(도면에서 읽은 문), 미닫이면 여는 방식"""
+def _door_extras(o, wall_len: float, openings) -> dict:
+    """웹 3D가 문짝을 다는 데 쓰는 값: 경첩·열리는 쪽(도면에서 읽은 문), 미닫이면 여는 방식과
+    문짝이 비켜날 수 있는 길이(slide_room = 벽 시작 쪽·끝 쪽에 남은 벽. 벽 끝이나 같은 벽의 다음 문·창까지)"""
     out = {k: v for k, v in (("hinge", o.hinge), ("swing", o.swing)) if v} if o.hinge else {}
-    return {**out, "operation": o.operation} if o.operation == "sliding" else out
+    if o.operation != "sliding":
+        return out
+    a, b = o.offset_m, o.offset_m + o.width_m
+    same = [p for p in openings if p.wall_id == o.wall_id and p.opening_id != o.opening_id]
+    lo = max([p.offset_m + p.width_m for p in same if p.offset_m + p.width_m <= a + 1e-6], default=0.0)
+    hi = min([p.offset_m for p in same if p.offset_m >= b - 1e-6], default=wall_len)
+    return {**out, "operation": o.operation, "slide_room": [round(max(0.0, a - lo), 3), round(max(0.0, hi - b), 3)]}
 
 
 def room_to_glb(room: Room, out: str | Path, state: dict | None = None) -> Path:

@@ -34,6 +34,9 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await page.goto(BASE + "/#/");
   await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
   await page.click("#go");
+  // 집을 만들면 영역·설비 찍기가 먼저 뜬다: 이 점검과 상관없으니 건너뛴다
+  await page.waitForFunction(() => location.hash.startsWith("#/c/") || document.getElementById("hpSkip"), null, { timeout: 90000 });
+  if (await page.$("#hpSkip")) await page.click("#hpSkip");
   await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 60000 });
   const pid = page.url().split("#/c/")[1].split("?")[0];
   await page.waitForFunction(() => document.querySelector(".save-state.live"), null, { timeout: 30000 });
@@ -59,7 +62,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   check("확인 창·'정말' 문구 없음", !dialogs.length && !(await page.$("dialog[open]")) && !t1.includes("정말"));
 
   // 다른 이름으로 저장: 이름 받고 새 저장본
-  await page.click("#saveAsBtn");
+  await page.click("#fileMore"); await page.click("#saveAsBtn"); // 저장 말고는 ⋯ 메뉴 안에 있다
   await page.waitForSelector("dialog.save-as[open]");
   await shot("save-as-dialog.png");
   await page.fill("dialog.save-as input", "다크 주방 2안");
@@ -78,8 +81,25 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   const dark = ms.find((s) => s.label === "다크 주방 2안"), one = ms.find((s) => s.save_id === first.save_id);
   check("Ctrl+S도 열린 저장본에 덮어쓰기", ms.length === 2 && dark.saved_at > one.saved_at);
 
+  // 화면에서 바꾼 뒤 저장하면 '저장 안 된 변경 있음'이 바로 사라진다 (다음 자동 저장까지 남아 있던 문제)
+  for (const [name, how] of [["Ctrl+S로", "key"], ["저장 버튼으로", "button"]]) {
+    await page.waitForFunction(() => !document.querySelector(".save-state.busy"), null, { timeout: 15000 });
+    const after = await page.evaluate(async (how) => {
+      const bar = document.getElementById("savebar");
+      const toast0 = document.getElementById("toast"); if (toast0) toast0.textContent = "";
+      document.dispatchEvent(new Event("lgb:changed")); // 3D에서 무언가 바꾼 것과 같다
+      if (how === "key") document.dispatchEvent(new KeyboardEvent("keydown", { key: "s", code: "KeyS", ctrlKey: true, bubbles: true }));
+      else document.getElementById("saveBtn").click();
+      const t0 = performance.now(), toastEl = document.getElementById("toast");
+      // 저장이 끝나면 '…에 저장했어요' 알림이 뜬다. 10초마다 도는 자동 저장과 헷갈리지 않게 그 알림을 기다린다
+      while (!toastEl?.textContent.includes("저장했어요") && performance.now() - t0 < 15000) await new Promise((r) => setTimeout(r, 20));
+      return bar.innerText;
+    }, how);
+    check(`${name} 저장하면 '저장 안 된 변경' 표시가 바로 사라진다`, !after.includes("저장 안 된"), after.replace(/\n/g, " "));
+  }
+
   // 불러오기: 한 번에 불러오고, 불러온 저장본이 열린 저장본이 된다
-  await page.click("#loadBtn");
+  await page.click("#fileMore"); await page.click("#loadBtn");
   await page.waitForSelector("dialog.saves[open] [data-restore]");
   check("불러오기 창에 '지금 열린 집' 표시", (await page.innerText("dialog.saves[open] li.on")).includes("다크 주방 2안"));
   await shot("load-list.png");
@@ -97,7 +117,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   check("새로고침해도 열린 저장본 기억", (await page.innerText("#savebar")).includes(first.label));
 
   // 지우기: 확인 없이 바로, 몇 초 동안 그 자리에서 되돌리기
-  await page.click("#loadBtn");
+  await page.click("#fileMore"); await page.click("#loadBtn");
   await page.waitForSelector(`dialog.saves[open] [data-del="${first.save_id}"]`);
   // 3D가 CPU로 그려지는 점검 환경은 느려서, 지우기 → 되돌리기를 페이지 안에서 한 번에 누른다
   const undo = await page.evaluate(async (sid) => {
@@ -125,7 +145,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   // 불러오기 창이 떠 있으면 Ctrl+S는 먹지 않는다 (지우기를 기다리는 저장본에 덮어쓰지 않게)
   await page.click("#saveBtn"); await settle();
   const kept = (await manuals(pid))[0];
-  await page.click("#loadBtn");
+  await page.click("#fileMore"); await page.click("#loadBtn");
   await page.waitForSelector("dialog.saves[open] [data-restore]");
   await page.keyboard.press("Control+s"); await page.waitForTimeout(800);
   check("불러오기 창이 떠 있을 땐 Ctrl+S 무시", (await manuals(pid))[0].saved_at === kept.saved_at);

@@ -20,7 +20,7 @@ export function resultSentence(fp) {
   if (!a) return "";
   if (a.by === "plan") { // 도면 기준 구조: 집 전체 벽·문·창·바닥은 도면, 가구·디테일은 스캔
     const add = (a.added || []).length;
-    return `도면을 기준으로 집 전체 벽 구조와 치수를 맞추고, 가구와 디테일은 스캔본을 보정해 얹었어요${add ? `. 도면 문·창 ${add}곳도 함께 반영했어요` : ""}${fp.scale_from !== "dimensions" ? ". 치수가 없는 도면이라 전체 크기는 스캔에 맞췄어요" : ""}`;
+    return `벽은 도면, 가구는 스캔으로 맞췄어요${add ? `. 도면의 문·창 ${add}곳을 더했어요` : ""}${fp.scale_from !== "dimensions" ? ". 도면에 치수가 없어 크기는 스캔에 맞췄어요" : ""}`;
   }
   if (a.by === "place") {
     if (fp.scale_from !== "dimensions") return "스캔한 자리를 도면에 맞췄어요. 이 도면은 치수가 없어서 벽과 문·창은 스캔 그대로예요";

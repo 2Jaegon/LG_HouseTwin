@@ -12,6 +12,7 @@ from dataclasses import replace
 import re
 import secrets
 import shutil
+import time
 import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -21,11 +22,13 @@ from recommender.benefits import LgbClient, estimate_benefits as calc_benefits
 from recommender.finishes import TEXTURE_KO, load_finishes, rank_finishes
 from recommender.fit import FitConfig, Verdict, check_fit
 from recommender.install import install_checklist
+from recommender.feasibility import assess
 from recommender.gaps import fill_width, measure as measure_gaps
 from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
 from sim.regions import REGIONS
 from recommender.mount import REACH_M as MOUNT_REACH_M, WALL, hang, mount_kind
 from recommender.geometry import point_segment_distance
+from recommender.site import label as site_label, site_at
 from recommender.slot import DOOR_BACK_M as SLOT_HOSTS, cover as slot_cover, slot_in, slotable
 from recommender.finder import Conditions, find_products, _ORDER as FIND_ORDER, _slack as find_slack
 from recommender import reference
@@ -44,6 +47,7 @@ from recommender.cabinet import cavity_floor_mm, envelope_mm as cab_envelope_mm
 from .models import MeasuredDims, Product, Room, Zone
 from .progress import Progress
 from .service_addons import AddonMixin
+from .service_alternatives import AlternativesMixin
 from .service_assembly import AssemblyMixin
 from .service_layouts import LayoutMixin
 from .service_plans import PlanMixin
@@ -55,10 +59,15 @@ from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
 from .service_groups import GroupMixin
 from .service_home import HomeMixin, new_home
+from .service_lights import LightMixin
 from .service_kitchen import KitchenMixin
 from .service_life import LifeMixin
+from .service_laundry import LaundryMixin
 from .service_photoreal import PhotorealMixin
 from .service_runs import RunMixin
+from .service_walls import WallMixin
+from .service_sites import SiteMixin
+from .service_visits import VisitMixin
 from .store import Store
 
 KST = timezone(timedelta(hours=9))
@@ -121,6 +130,9 @@ class Catalog:
                 p.listed = p.demo_only or m is not None
                 if m:
                     p.lineup_family, p.lineup_note = m.get("family_id"), m.get("note")
+        for p in self.products:
+            if not p.purchase_eligible:
+                p.listed = False
 
     def get(self, sku: str) -> Product:
         for p in self.products:
@@ -172,8 +184,9 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
-              AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin):
+class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
+              AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
+              AlternativesMixin, SiteMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -198,24 +211,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Invalid("올바르지 않은 프로젝트 ID")
         return target
 
-    # ---- F1 방문 스캔 상담 요청 ----
-    def create_request(self, name: str, contact: str, address: str, preferred_at: str | None,
-                       scope: str | None = None, note: str | None = None, user: dict | None = None) -> dict:
-        rid = self.db.next_id("r")
-        req = {
-            "request_id": rid,
-            "customer": {"name": name.strip(), "contact": contact.strip()},
-            "address": address.strip(),
-            "preferred_at": preferred_at,
-            "scope": (scope or "").strip() or None,
-            "note": (note or "").strip() or None,
-            "user_id": user["user_id"] if user else None,
-            "customer_user_id": user["user_id"] if user and user.get("role") == "customer" else None,
-            "status": "requested",
-            "created_at": now(),
-        }
-        return self.db.put("request", rid, req)
-
+    # ---- F1 방문 스캔 신청·배정은 service_visits.VisitMixin ----
     def create_install_request(self, pid: str, name: str, contact: str, address: str, preferred_at: str | None) -> dict:
         """놓아 본 제품 그대로 방문 설치 상담을 신청한다. 기사가 미리 볼 수 있게 제품과 설치 전 확인 결과를 같이 남긴다."""
         p, check = self.get_project(pid), self.install_check(pid)
@@ -224,7 +220,11 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         products = []
         for it in check["items"]:
             prod = self.catalog.get(it["sku"])
+            placement = next(x for x in p["scene_state"]["placements"] if x["placement_id"] == it["placement_id"])
             products.append({"placement_id": it["placement_id"], "sku": it["sku"], "name": it["name"], "status": it["status"],
+                             "pose": {k: placement.get(k) for k in ("center_xz", "yaw_rad", "wall_id")},
+                             "feasibility": it["feasibility"], "answers": p.get("install_answers", {}).get(it["placement_id"], {}),
+                             "measurements": self.get_room(pid).model_dump().get("walls", []),
                              "open": [c["label"] for c in it["checks"] if c["status"] in ("check", "blocked")],
                              "source_url": prod.source_url})
         rid = self.db.next_id("r")
@@ -247,9 +247,6 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             room_to_glb(self._load_room(pid), out, {"materials": {}, "finish": None, "placements": []})
         return out
 
-    def list_requests(self) -> list[dict]:
-        return self.db.list("request")
-
     def my_requests(self, user: dict) -> list[dict]:
         """로그인한 사용자가 신청한 방문 스캔 요청 목록. 스캔이 끝났으면 3D 집 링크 토큰을 같이 돌려준다."""
         uid = user["user_id"]
@@ -257,7 +254,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         for r in self.db.list("request"):
             if r.get("user_id") != uid:
                 continue
-            item = dict(r)
+            item = self._visit_view(r)
             pid = item.get("project_id")
             if pid:
                 p = self.db.get("project", pid)
@@ -272,15 +269,17 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise NotFound(rid)
         return r
 
-    def _set_request_status(self, rid: str | None, status: str, project_id: str | None = None) -> None:
+    def _set_request_status(self, rid: str | None, status: str, project_id: str | None = None,
+                            technician_id: str | None = None) -> None:
         if not rid:
             return
         r = self.db.get("request", rid)
         if r:
-            r["status"] = status
             if project_id:
                 r["project_id"] = project_id
-            self.db.put("request", rid, r)
+            if technician_id and not r.get("technician_id"):
+                r["technician_id"] = technician_id  # 안 맡은 신청은 스캔을 올린 기사가 맡는다
+            self._move(r, status)
 
     # ---- F2·F4 스캔 등록 ----
     def create_project_from_usdz(self, data: bytes, filename: str = "room.usdz", request_id: str | None = None,
@@ -289,6 +288,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         from worker.runner import process_scan  # 지연 import: pxr 로딩 비용
 
         req = self.get_request(request_id) if request_id else None
+        self.check_scan_request(req, user)
         if scanned_by not in ("technician", "customer"):
             raise Invalid("scanned_by는 technician 또는 customer")
         name = (name or "").strip()
@@ -318,7 +318,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         scan = {"source": "ugscan_roomplan_usdz", "usdz": str(usdz.relative_to(self.root)),
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": scanned_by}
         self.db.put("project", pid, self._new_project(pid, name, scan, user, request_id, req=req))
-        self._set_request_status(request_id, "scanned", project_id=pid)
+        tech = user["user_id"] if user and user.get("role") == "technician" and is_approved_tech(user) else None
+        self._set_request_status(request_id, "scanned", project_id=pid, technician_id=tech)
         stage("scene")
         self._rebuild(pid)
         return self.get_project(pid)
@@ -374,6 +375,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": "customer"}
         self.db.put("project", pid, self._new_project(pid, name, scan, user))
         self.set_floorplan(pid, data, filename)  # 읽은 도면은 그대로 붙여 둔다 (도면·실측 창에서 다시 볼 수 있게)
+        (d / "plan" / "read.json").write_text(plan.model_dump_json(), encoding="utf-8")  # 도면 치수 대조에 쓴다
         stage("scene")
         self._rebuild(pid)
         return self.get_project(pid)
@@ -525,6 +527,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     def _save_project(self, p: dict) -> dict:
         p = {k: v for k, v in p.items() if k not in ("customer_url", "technician_url")}
         self._model_review_placements(p)
+        self._sync_lights(p)
         rt = (p.get("scene_state") or {}).get("router")
         if rt and p.get("scan"):  # 책상을 치우거나 옮기면 그 위 공유기도 같이 내려온다
             rt["height_m"] = self._surface_top(p, tuple(rt["center_xz"]))
@@ -551,8 +554,9 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         return fixed
 
     def get_room(self, pid: str) -> Room:
-        """지금 집 모습: 스캔 + 옮긴 가구 자리(scene_state.object_poses)."""
-        room, poses = self._load_room(pid), self.get_project(pid)["scene_state"].get("object_poses") or {}
+        """지금 집 모습: 스캔 + 잰 가전 자리(scene_state.site_measures) + 옮긴 가구 자리(scene_state.object_poses)."""
+        p = self.get_project(pid)
+        room, poses = self._with_sites(self._load_room(pid), p), p["scene_state"].get("object_poses") or {}
         if not poses:
             return room
         objs = []
@@ -774,6 +778,39 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Invalid("도면을 아직 읽지 못했어요. 도면을 다시 올려 주세요")
         return room_from_plan(PlanRead.model_validate_json(f.read_text(encoding="utf-8")))
 
+    def floorplan_compare(self, pid: str) -> dict:
+        """도면에 적힌 치수 숫자와 만든 집의 같은 구간 길이 (recommender.dimcompare). 비교할 수 없으면 까닭을 준다."""
+        from recommender.dimcompare import TOL_MM, compare
+        from worker.plan_room import PlanRead
+        from worker.plan_vector import to_mm
+
+        from .plan_read import SIZE_ONLY_NOTE
+
+        p = self.get_project(pid)
+        fp = p.get("floorplan")
+        plan_only = p["scan"].get("source") == "floorplan_image"
+
+        def no(reason: str) -> dict:
+            return {"available": False, "reason": reason, "rows": [], "conflicts": [], "notes": [],
+                    "ok": 0, "check": 0, "tolerance_mm": TOL_MM}
+
+        if not fp:
+            return no("도면을 올리면 도면에 적힌 치수와 비교할 수 있어요")
+        f = self.pdir(pid) / "plan" / "read.json"
+        if not f.exists():
+            return no("이 집은 도면에서 읽은 치수를 저장하기 전에 만들었어요. 도면으로 집을 다시 만들면 비교할 수 있어요")
+        read = PlanRead.model_validate_json(f.read_text(encoding="utf-8"))
+        if not read.dim_values or SIZE_ONLY_NOTE in read.notes:
+            return no("이 도면에서는 치수 숫자를 따로 읽지 못해 비교할 수 없어요")
+        if not plan_only and (fp.get("applied") or {}).get("by") != "plan":
+            return no("도면에서 이 집 자리를 아직 못 찾았어요. '도면 맞추기'로 자리를 잡으면 비교할 수 있어요")
+        rot = 0.0 if plan_only else fp["place"]["rot_deg"]
+        out = compare(self._load_room(pid).walls, to_mm(read.dim_values, []), rot_deg=rot)
+        # 두 치수줄이 다르다는 안내는 아래 conflicts로 한 번만 알린다
+        told = [(f"{c['a']['mm']:,}", f"{c['b']['mm']:,}") for c in out["conflicts"]]
+        notes = [n for n in read.notes if not any(a in n and b in n for a, b in told)]
+        return {"available": True, "reason": "", "notes": notes, **out}
+
     def _plan_image(self, fp: dict, plan: Room) -> dict | None:
         """도면 집 좌표(m) → 그림 픽셀: px = o + x·px_per_m. 그림 속 집 테두리(두꺼운 벽선)에 도면 집 테두리를 맞춘다."""
         if not fp["content_type"].startswith("image/"):
@@ -783,25 +820,32 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         from worker.plan_room import EXTERIOR_M
 
         from .plan_tiles import house_box
+        from .plan_underlay import drawn_walls, refit
 
         try:
             with Image.open(self.root / fp["file"]) as im:
                 im.load()
                 size = im.size
                 box = house_box(im)
+            drawn = drawn_walls(self.root / fp["file"])
         except Exception:  # 그림을 못 열면 겹쳐 보기만 그림 없이 한다
             return None
         xs = [v for w in plan.walls for v in (w.start[0], w.end[0])]
         ys = [v for w in plan.walls for v in (w.start[1], w.end[1])]
-        h = EXTERIOR_M / 2  # 읽은 좌표는 바깥벽 중심선, 그림 테두리는 바깥벽 바깥 면
+        h = max((w.thickness_m or EXTERIOR_M) for w in plan.walls) / 2  # 좌표는 바깥벽 중심선, 그림 테두리는 바깥 면
         x0, y0, sx, sy = min(xs) - h, min(ys) - h, max(xs) - min(xs) + 2 * h, max(ys) - min(ys) + 2 * h
         if box is None:
             k = 0.8 * min(size[0] / sx, size[1] / sy)
             box = ((size[0] - sx * k) / 2, (size[1] - sy * k) / 2, (size[0] + sx * k) / 2, (size[1] + sy * k) / 2)
         k = ((box[2] - box[0]) / sx + (box[3] - box[1]) / sy) / 2
-        cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+        mx, my = x0 + sx / 2, y0 + sy / 2
+        ox, oy = (box[0] + box[2]) / 2 - mx * k, (box[1] + box[3]) / 2 - my * k
+        # 테두리 상자는 처음 잡는 자리일 뿐이다. 그림 속 벽 줄에 만든 벽 줄을 가로·세로 따로 다시 맞춘다
+        (kx, ox), (ky, oy) = refit(drawn, plan.walls, k, ox, oy) or ((k, ox), (k, oy))
+        k = (kx + ky) / 2  # 한 배율만 쓰는 화면에는 두 배율의 가운데 값으로, 집 가운데가 제자리에 오게
         return {"w": size[0], "h": size[1], "px_per_m": round(k, 4),
-                "ox": round(cx - (x0 + sx / 2) * k, 2), "oy": round(cy - (y0 + sy / 2) * k, 2)}
+                "ox": round(ox + (kx - k) * mx, 2), "oy": round(oy + (ky - k) * my, 2),
+                "x": [round(kx, 4), round(ox, 2)], "y": [round(ky, 4), round(oy, 2)]}
 
     def _scan_base(self, pid: str) -> Room:
         """도면에 맞추기 전 스캔 그대로의 집 (벽 자리·문·창). 맞출 때마다 여기서 다시 시작한다."""
@@ -848,12 +892,14 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         자리를 못 찾았거나 어림한 도면이면 3D는 스캔 그대로 두고, 못 찾았을 때만 길이가 비슷한 벽끼리 맞춘다.
         """
         from recommender.plandiff import reconcile
-        from recommender.planfit import calibrate_scan_objects, plan_structure, scan_beams
+        from recommender.planfit import calibrate_scan_objects, plan_structure, plan_transform, scan_beams
+        from worker.ceiling import scan_ceiling_m
         from worker.orient import clear_side_walls, fix_wall_facing_fixtures
         from worker.outline import floor_outline
         from worker.plan_place import scan_faces
         from worker.plan_spaces import outside_walls
         from worker.tidy import tidy_openings
+        from worker.wall_edit import replay
 
         pid = p["project_id"]
         self._keep_base(pid)
@@ -867,11 +913,11 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             # 치수가 적힌 도면은 도면 길이 그대로, 어림한 도면은 모양만 도면이고 크기는 스캔에 맞춘다.
             lengths = {}
             place = (pl.rot_deg, pl.scale, pl.tx, pl.ty)
-            heights = sorted(w.scanned.height_m for w in room.walls) or [2.4]
+            ceiling = scan_ceiling_m(room.walls)  # 천장은 스캔 벽의 최대 높이 (지예, 2026-12-08)
             faces = scan_faces(room)  # 도면 벽 면은 스캔이 잰 방 쪽 면에 맞춘다 (벽선은 두께 가운데 줄)
             floors = room.floors or ([room.floor] if room.floor else [o for o in [floor_outline(room.walls)] if o])
             walls, openings, added, changed, wall_map, labels, plan_objects = plan_structure(
-                faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2],
+                faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=ceiling,
                 plan_labels=plan.labels, plan_objects=plan.objects, scan_floors=floors, outside_walls=outside_walls(plan),
                 scan_objects=room.objects)
             scan_objs = calibrate_scan_objects(room.objects, faces.walls, walls)
@@ -889,10 +935,15 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             # 트인 곳은 벽 끝까지 갈 수 있어 문·창 자리 바로잡기(tidy_openings) 뒤에 낸다
             fixed_up = reconcile(faces.walls, room.walls, room.openings, floors)
             # 보: 도면은 그리지 않는다. 스캔이 통로 위에 잰 윗벽은 도면 통로 위 천장 밑에 보로 남긴다 (벽은 세우지 않는다, 지예 2026-12-08)
-            beams = scan_beams(scan.walls, scan.openings, fixed_up.walls, ceiling_m=heights[len(heights) // 2])
+            beams = scan_beams(scan.walls, scan.openings, fixed_up.walls, ceiling_m=ceiling)
             room = room.model_copy(update={"walls": fixed_up.walls, "openings": fixed_up.openings, "beams": beams or None})
             diffs = fixed_up.diffs
+            gone = []
+            if fp.get("wall_edits"):  # 고객이 벽 확인에서 지우고 그린 벽은 다시 맞춰도 남는다
+                room, gone, _ = replay(room, fp["wall_edits"], plan_transform(faces.walls, place, dims)[0])
             self._remap_walls(p, wall_map)
+            if gone:
+                self._forget_walls(p, set(gone), room)
             fp = {**fp, "wall_map": {**(fp.get("wall_map") or {}), **wall_map}}  # 도면을 빼면 거꾸로 돌려놓는다
             by = "plan"
         else:  # 못 찾으면 3D는 스캔 그대로. 스캔한 곳의 길이는 스캔을 믿는다 (지예, 2026-12-03)
@@ -1096,6 +1147,28 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         self._save_project(self.get_project(pid))
         return self.get_zone(pid, zid)
 
+    def zones_from_rooms(self, pid: str) -> list[dict]:
+        """영역이 하나도 없을 때 벽으로 닫힌 방 이름(도면 글자 등)으로 영역을 미리 만든다. 용도를 모르는 방·한 칸짜리 집은 건너뛴다."""
+        from recommender.areas import purposes_of_name
+        if self.list_zones(pid):
+            return []
+        try:
+            rooms = self.rooms(pid)["rooms"]
+        except Exception:  # 벽이 열린 스캔 등은 방을 못 나눈다
+            return []
+        if len(rooms) < 2:
+            return []
+        out = []
+        for r in rooms:
+            kinds = purposes_of_name(r["name"])
+            if not kinds or len(r["polygon"]) < 3:
+                continue
+            try:
+                out.append(self.create_zone(pid, kinds[0], r["polygon"], name=r["name"]))
+            except Invalid:  # 주방 검사에 걸린 칸은 직접 그리게 둔다
+                continue
+        return out
+
     def _apply_project_style_to_new_zone(self, pid: str, zid: str) -> None:
         st = self.get_project(pid)["style"]
         z = self.db.get("zone", zid)
@@ -1136,13 +1209,33 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         self._save_project(self.get_project(pid))
         return z
 
+    ZONE_TRASH_N = 10  # 되돌리기로 살릴 수 있는 지운 영역 수 (가장 최근 것부터)
+
     def delete_zone(self, pid: str, zid: str) -> None:
-        self.get_zone(pid, zid)
+        z = self.get_zone(pid, zid)
         self.db.delete("zone", zid)
         p = self.get_project(pid)
+        gone = [x for x in p["scene_state"]["placements"] if x.get("zone_id") == zid]
         p["scene_state"]["placements"] = [x for x in p["scene_state"]["placements"] if x.get("zone_id") != zid]
+        trash = [t for t in p["scene_state"].get("zone_trash") or [] if t["zone"]["zone_id"] != zid]
+        p["scene_state"]["zone_trash"] = [*trash, {"zone": z, "placements": gone}][-self.ZONE_TRASH_N:]
         self._save_project(p)
         self._rebuild(pid)
+
+    def restore_zone(self, pid: str, zid: str) -> dict:
+        """지운 영역을 같은 번호로, 같이 빠졌던 제품과 함께 되살린다 (영역·설비 창 되돌리기)."""
+        p = self.get_project(pid)
+        trash = p["scene_state"].get("zone_trash") or []
+        t = next((t for t in trash if t["zone"]["zone_id"] == zid), None)
+        if t is None:
+            raise NotFound(f"되살릴 영역 없음: {zid}")
+        self.db.put("zone", zid, t["zone"], parent=pid)
+        have = {x["placement_id"] for x in p["scene_state"]["placements"]}
+        p["scene_state"]["placements"] += [x for x in t["placements"] if x["placement_id"] not in have]
+        p["scene_state"]["zone_trash"] = [x for x in trash if x is not t]
+        self._save_project(p)
+        self._rebuild(pid)
+        return self.get_zone(pid, zid)
 
     def _zone_model(self, pid: str, zid: str) -> Zone:
         z = self.get_zone(pid, zid)
@@ -1209,8 +1302,9 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
 
     def rooms(self, pid: str) -> dict:
         """벽으로 닫힌 칸 = 방. 이름은 안에 있는 가구·가전으로 붙인다 (침실·주방·거실·욕실·방).
-        sides = 벽마다 왼쪽·오른쪽 면이 보는 방 (벽 start→end 방향 기준)"""
-        from worker.rooms import find_rooms, name_rooms
+        sides = 벽마다 왼쪽·오른쪽 면이 보는 방 (벽 start→end 방향 기준)
+        bath_sinks = 개수대 가운데 욕실 세면대인 것 (주방 싱크대로 셈하지 않는다)"""
+        from worker.rooms import bath_sinks, find_rooms, name_rooms
 
         p = self.get_project(pid)
         room = self._standing(self.get_room(pid), p)
@@ -1223,7 +1317,30 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             if prod and x.get("center_xz"):
                 things.append((prod.category, tuple(x["center_xz"])))
         rooms, sides = find_rooms(room.walls)
-        return {"rooms": name_rooms(rooms, things, room.labels), "sides": sides}
+        named = name_rooms(rooms, things, room.labels)
+        sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
+        basins = bath_sinks(sinks, named, self.list_zones(pid), things) if sinks else set()
+        return {"rooms": named, "sides": sides, "bath_sinks": sorted(basins)}
+
+    def _bath_sinks(self, pid: str) -> set[str]:
+        """욕실 세면대인 개수대 id. 방을 못 나누는 집(열린 스캔 등)은 빈 집합 (그때는 모두 싱크대)"""
+        try:
+            return set(self.rooms(pid)["bath_sinks"])
+        except Exception:
+            return set()
+
+    def _kitchen_sinks(self, pid: str, room) -> list:
+        """주방 싱크대로 셀 개수대 (욕실 세면대는 뺀다)"""
+        sinks = [o for o in room.objects if o.category == "sink"]
+        if not sinks or not pid:  # 저장 안 된 임시 프로젝트(검사용)는 방·영역을 못 읽으니 그대로
+            return sinks
+        # shortcut: 배치안마다 방 나누기를 다시 하지 않게 2초 동안 기억한다. 벽·영역을 고친 직후 2초는 예전 값일 수 있다
+        memo = self.__dict__.setdefault("_bath_memo", {})
+        at, basins = memo.get(pid, (0.0, None))
+        if basins is None or time.monotonic() - at > 2:
+            basins = self._bath_sinks(pid)
+            memo[pid] = (time.monotonic(), basins)
+        return [o for o in sinks if o.object_id not in basins]
 
     def apply_finish(self, pid: str, finish_id: str, tone: str | None = None, room_id: str | None = None) -> dict:
         """실제 벽지·바닥재를 집 전체(벽·바닥) 또는 방 하나의 벽에 적용. 3D 색은 그 톤(근사색), 질감은 웹이 finish_ids로 그린다.
@@ -1322,11 +1439,13 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             ranked = rank_cmf(prod, zone.style_tags, 1)
             opt = ranked[0].option if ranked else None
         p = self.get_project(pid)
+        before=copy.deepcopy(p['scene_state']['placements'])
         pl = [x for x in p["scene_state"]["placements"] if not (x["sku"] == sku and x.get("zone_id") == zone_id)]
         pl.append({"placement_id": self.db.next_id("pl"), "sku": sku, "zone_id": zone_id, **fit.placement,
                    "color": opt.color if opt else None, "hex": opt.hex_approx if opt else None,
                    "verdict": fit.verdict.value, "wall_id": fit.wall_id, "reasons": []})
         p["scene_state"]["placements"] = pl
+        self._assert_floor_changes(room,p,before)
         self._save_project(p)
         out = self._rebuild(pid)
         out["fit"] = fit.to_dict()
@@ -1465,7 +1584,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 b = (c[0] - math.cos(yaw) * o.bbox_m.d / 2, c[1] - math.sin(yaw) * o.bbox_m.d / 2)
                 return min((point_segment_distance(b, tuple(w.start), tuple(w.end)) for w in walls), default=0.0)
 
-            yaw = min((o.yaw_rad, o.yaw_rad + math.pi), key=off_wall)
+            # 스캔 yaw는 폭 축(+X), placement yaw는 정면 축이다 (collide._object/3D와 동일).
+            yaw = min((o.yaw_rad + math.pi/2, o.yaw_rad + math.pi*1.5), key=off_wall)
             out.append({"placement_id": o.object_id, "sku": "decor:basecab", "scanned": True, "door_m": 0.0, "center_xz": list(c),
                         "yaw_rad": yaw, "size_m": [o.bbox_m.w, round(top, 3), o.bbox_m.d], "hex": None})
         return out
@@ -1599,7 +1719,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         if shut:  # 없앤 창은 가릴 일이 없다
             room = room.model_copy(update={"openings": [o for o in room.openings if o.opening_id not in shut]})
         if is_flat(prod.sku):  # 러그: 가구·제품과 겹쳐도 된다 (벽과 방 밖만 본다)
-            return check_pose(room, prod, pose, self.fit_cfg, hidden=self._blocked_off(p) + [o.object_id for o in room.objects])
+            return self._floor_result(room,p,prod,check_pose(room, prod, pose, self.fit_cfg, hidden=self._blocked_off(p) + [o.object_id for o in room.objects]),exclude)
         others = self._others(p, exclude)
         # 빌트인 정수기는 하부장 안에 들어간다: 서로 겹쳐도 된다
         if self._undersink(prod.sku):
@@ -1607,11 +1727,17 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         elif prod.sku in self.CABINETS:
             others = [x for x in others if not self._inset(x.get("sku"))]
         host = surface_under(pose.center_xz, self._tops(room, p, prod, exclude)) if can_sit(prod) else None
+        host = self._laundry_host(p,exclude) or host
         visual, shift = model_review_product(prod)
         checked_pose = Pose((pose.center_xz[0]+math.cos(pose.yaw_rad)*shift, pose.center_xz[1]+math.sin(pose.yaw_rad)*shift), pose.yaw_rad, pose.wall_id) if shift else pose
-        result = check_pose(room, visual, checked_pose, self.fit_cfg, others=others, hidden=self._blocked_off(p), host=host, base_m=base_m,
+        cfg, site = self.fit_cfg, None
+        if self._site_entries(p) and (site := site_at(room, self._site_entries(p), pose.center_xz)):
+            cfg = replace(cfg, margin_scanned_mm=cfg.margin_measured_mm)  # 줄자로 잰 자리: 실측 여유로 본다
+        result = check_pose(room, visual, checked_pose, cfg, others=others, hidden=self._blocked_off(p), host=host, base_m=base_m,
                             window_walls=window_walls)
-        return self._model_pose_result(prod, result, shift)
+        if site:
+            result.reasons.append({"code": "site_measured", "label": site_label(site), "ref": site.get("back"), "verdict": "fit"})
+        return self._floor_result(room,p,prod,self._laundry_cap(p,exclude,self._model_pose_result(prod, result, shift)),exclude)
 
     @staticmethod
     def _model_note(review: dict) -> str:
@@ -1657,6 +1783,22 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     def _model_fit(self, room: Room, zone: Zone, prod: Product):
         visual, _ = model_review_product(prod)
         result = check_fit(room, zone, visual, self.fit_cfg)
+        if result.placement and result.wall_id:
+            from recommender.geometry import WallFrame, centroid
+            wall=room.wall(result.wall_id)
+            fr=WallFrame(wall.start,wall.end,centroid(zone.polygon_m))
+            x=result.placement
+            u,v=fr.to_local(x['center_xz'])
+            yaw=math.atan2(fr.v_axis[1],fr.v_axis[0])
+            # check_fit의 표시용 4자리 반올림만 되돌린다. 바닥 허용 오차나 본체 크기를 늘리지 않는다.
+            angle=(x['yaw_rad']-yaw+math.pi)%(2*math.pi)-math.pi
+            if abs(angle)<=5.1e-5 and abs(v-x['size_m'][2]/2)<=1e-4:
+                half=x['size_m'][0]/2
+                bounded=max(half,min(fr.length-half,u)) if fr.length>=2*half else u
+                if abs(bounded-u)<=1e-4:
+                    u=bounded
+                x['center_xz']=list(fr.to_world(u,x['size_m'][2]/2))
+                x['yaw_rad']=yaw
         if model_review_for(prod.sku) is not None:
             # 벽 실측 깊이가 넉넉해도 사용자가 고른 다각형을 넘어갈 수 없다.
             from .kitchen_area import foot, polygon_inside
@@ -1731,7 +1873,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         x["verdict"], x["reasons"] = r.verdict.value, r.reasons
         x["base_m"], x["on"] = round(r.base_m, 3), r.on
 
-    def _on_top(self, room: Room, p: dict, prod: Product, exclude: str | None = None):
+    def _on_top(self, room: Room, p: dict, prod: Product, exclude: str | None = None, where=None):
         """올려 두는 가전: 놓여 있는 가구 윗면에서 빈자리를 찾는다 (넓은 윗면부터, 가운데에서 가까운 곳). 없으면 None."""
         if not can_sit(prod):
             return None
@@ -1740,6 +1882,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             n = max(0, int(s["w"] / 2 / 0.1))
             for i in sorted(range(-n, n + 1), key=abs):
                 c = (s["center_xz"][0] + ux * i * 0.1, s["center_xz"][1] + uz * i * 0.1)
+                if where is not None and not where(c):
+                    continue
                 for yaw in (s["yaw_rad"] + math.pi / 2, s["yaw_rad"] - math.pi / 2):
                     r = self._judge(room, p, prod, Pose(c, yaw), exclude)
                     if r.on and r.verdict.value != "no_fit":
@@ -1807,10 +1951,11 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         self._runs_sync(room, p)  # 벽면 세트: 고치거나 지운 장이 있으면 남은 장을 다시 늘어놓는다
         self._cabinets_sync(p, room)  # 맞춤장 안 가전은 장 자리로 먼저 옮긴다
         self._slot_covers(room, p)
+        self._laundry_sync(p)
         # 먼저 높이부터: 받치던 가구가 빠졌으면 바닥으로 내려온 것으로 보고 서로 판정한다
         # 바닥에 있다가 방금 책상 위로 올라간 것도 여기서 높이를 적어야, 받친 책상이 "겹침"으로 잘못 나오지 않는다
         for x in p["scene_state"]["placements"]:
-            if x.get("zone_id") or x.get("hung") or x.get("float"):
+            if x.get("zone_id") or x.get("hung") or x.get("float") or x.get("stack_on"):
                 continue
             if x.get("on"):
                 host = surface_under(tuple(x["center_xz"]), self._surfaces(room, p, x["placement_id"], counters=self._inset(x["sku"])))
@@ -1875,6 +2020,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                  slot: bool = True) -> dict:
         prod, room, p = self._item(sku, size_m), self.get_room(pid), self.get_project(pid)
         opt = self._color_option(prod, color)
+        before=copy.deepcopy(p['scene_state']['placements'])
         pose = self._settle(room, p, prod, self._pose(room, prod, center_xz, yaw_rad, snap, p))
         if wall_id and not pose.wall_id:
             pose = Pose(pose.center_xz, pose.yaw_rad, wall_id)
@@ -1898,6 +2044,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         if self._undersink(sku) or (needs_counter(prod) and not r.on):  # 인덕션을 조리대 없는 곳에 놓으면 하부장을 같이
             self._add_sink_cabinet(room, p, x)
         self._rejudge_all(room, p)
+        self._assert_floor_changes(room,p,before)
         self._save_project(p)
         out = self._rebuild(pid)
         out["placement"] = next(y for y in out["scene_state"]["placements"] if y["placement_id"] == x["placement_id"])
@@ -1905,16 +2052,17 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             out["slot_changes"] = changes
         return out
 
-    def _spot(self, room: Room, p: dict, prod: Product, exclude: str | None = None, step_m: float = 0.1):
+    def _spot(self, room: Room, p: dict, prod: Product, exclude: str | None = None, step_m: float = 0.1, where=None):
         if is_flat(prod.sku):
             return None
         near = self._counters(room, p) if prod.category == "dishwasher" and prod.install_type == "built_in" else ()
         visual, shift = model_review_product(prod)
         result = find_spot(room, visual, self.fit_cfg, others=self._others(p, exclude), hidden=self._blocked_off(p), step_m=step_m,
-                           near=near, window_walls={o.wall_id for o in room.openings if o.type == "window" and o.wall_id} or None)
+                           near=near, window_walls={o.wall_id for o in room.openings if o.type == "window" and o.wall_id} or None,
+                           where=where)
         return self._model_pose_result(prod, result, shift) if result is not None else None
 
-    def _middle(self, room: Room, p: dict, prod: Product, exclude: str | None = None):
+    def _middle(self, room: Room, p: dict, prod: Product, exclude: str | None = None, where=None):
         """벽을 따라 자리가 없을 때(러그·큰 가구): 방 가운데 근처 빈자리. 못 찾으면 None."""
         from recommender.pose import inside_room
         xs = [c for w in room.walls for c in (w.start[0], w.end[0])]
@@ -1923,14 +2071,14 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         cands = sorted(((cx + i * 0.25, cz + j * 0.25) for i in range(-12, 13) for j in range(-12, 13)),
                        key=lambda q: (q[0] - cx) ** 2 + (q[1] - cz) ** 2)
         for c in cands:
-            if not inside_room(room, c):
+            if not inside_room(room, c) or (where is not None and not where(c)):
                 continue
             r = self._judge(room, p, prod, Pose(c, 0.0), exclude)
             if r.verdict.value != "no_fit":
                 return r
         return None
 
-    def _bay(self, room: Room, p: dict, prod: Product):
+    def _bay(self, room: Room, p: dict, prod: Product, where=None):
         """빌트인이 들어갈 장 칸: 넓은 장부터 양 끝을 내어 보고 들어가는 첫 자리. 없으면 None."""
         if is_decor(prod.sku) or not slotable(prod) or product_size(prod) is None:
             return None
@@ -1941,6 +2089,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 continue
             for u in (half, -half):
                 pose = Pose((cab["center_xz"][0] + math.cos(a) * u, cab["center_xz"][1] + math.sin(a) * u), cab["yaw_rad"])
+                if where is not None and not where(pose.center_xz):
+                    continue
                 bay = self._slot(room, p, prod, pose)
                 if bay is None:
                     continue
@@ -1953,13 +2103,45 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
 
     def _auto_spot(self, room: Room, p: dict, prod: Product):
         """auto_place가 놓을 자리 (판정 결과). 어디에도 안 들어가면 None."""
+        return self._auto_spot_in(room, p, prod)[0]
+
+    def _areas(self, room: Room, p: dict) -> list:
+        """자리 찾기에 쓰는 영역: 그려 둔 영역이 있으면 그것, 없으면 벽으로 닫힌 방을 이름(도면 글자 등)으로 (recommender.areas)."""
+        from recommender.areas import PURPOSES, Area, purposes_of_name
+        pid = p["project_id"]
+        zones = self.db.list("zone", parent=pid)
+        if zones:
+            def label(z):  # 이름을 안 붙이면 서버가 용도 키(kitchen)를 이름으로 넣어 둔다
+                n = z.get("name")
+                return PURPOSES.get(z["purpose"], z["purpose"]) if not n or n == z["purpose"] else n
+            return [Area(z["zone_id"], label(z),
+                         {z["purpose"], *purposes_of_name(z.get("name"))}, z.get("polygon_m") or []) for z in zones]
+        try:
+            rooms = self.rooms(pid)["rooms"]
+        except Exception:  # 방을 못 나누는 집(벽이 열린 스캔 등)은 영역 없이
+            return []
+        if len(rooms) < 2:  # 방이 하나뿐이면 가를 것이 없다
+            return []
+        return [Area(None, r["name"], set(purposes_of_name(r["name"])), r["polygon"]) for r in rooms if purposes_of_name(r["name"])]
+
+    def _auto_spot_in(self, room: Room, p: dict, prod: Product):
+        """(판정 결과, 찾은 범위, 처음 찾아본 범위). 맞는 영역 → 다른 용도 영역 피하기 → 베란다·현관만 피하기 → 어디든 차례로 찾는다."""
+        from recommender.areas import search_order, wanted
+        order = search_order(self._areas(room, p), wanted(prod.category, prod.zone_fit))
+        for region in order:
+            r = self._auto_spot_where(room, p, prod, None if region.kind == "any" else region.ok)
+            if r is not None:
+                return r, region, order[0]
+        return None, order[-1], order[0]
+
+    def _auto_spot_where(self, room: Room, p: dict, prod: Product, where=None):
         sku = prod.sku
         floor_first = prod.category in FLOOR_FIRST  # 미니 와인셀러·냉장고: 바닥 자리가 없을 때만 가구 위
-        r = (self._spot(room, p, prod) if floor_first else None) or self._on_top(room, p, prod)
+        r = (self._spot(room, p, prod, where=where) if floor_first else None) or self._on_top(room, p, prod, where=where)
         if r is None and needs_counter(prod):  # 조리대가 없으면 하부장 자리를 찾아 그 위에 (place_at이 하부장을 같이 놓는다)
-            r = self._spot(room, p, decor_product("decor:basecab", self.SINK_CABINET_M))
-        r = r or self._spot(room, p, prod) or (self._middle(room, p, prod) if is_decor(sku) else None)
-        if (r is None or self._slot(room, p, prod, r.pose) is None) and (bay := self._bay(room, p, prod)):
+            r = self._spot(room, p, decor_product("decor:basecab", self.SINK_CABINET_M), where=where)
+        r = r or self._spot(room, p, prod, where=where) or (self._middle(room, p, prod, where=where) if is_decor(sku) else None)
+        if (r is None or self._slot(room, p, prod, r.pose) is None) and (bay := self._bay(room, p, prod, where=where)):
             r = bay  # 장 줄 옆에 빈자리가 없으면 장 한 칸을 내어 그 안에
         return r
 
@@ -1970,16 +2152,21 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             cook = self._hoodless(p)
             if cook is not None:
                 return self.hood_add(pid, cook["placement_id"])
-        r = self._auto_spot(room, p, prod)
+        r, region, first = self._auto_spot_in(room, p, prod)
         if r is None:
             raise Invalid("이 집에서 들어가는 자리를 못 찾았어요. 가구를 치우거나 다른 크기를 골라 보세요")
-        return self.place_at(pid, sku, list(r.pose.center_xz), r.pose.yaw_rad, snap=False, color=color,
-                             wall_id=r.pose.wall_id, size_m=size_m)
+        out = self.place_at(pid, sku, list(r.pose.center_xz), r.pose.yaw_rad, snap=False, color=color,
+                            wall_id=r.pose.wall_id, size_m=size_m)
+        missed = first.name if first.kind == "in" and region.kind != "in" else None  # 맞는 영역은 있었는데 자리가 없었다
+        out["area"] = {"kind": region.kind, "name": region.name, "missed": missed}  # 화면이 'OO에 놓았어요'·'OO 영역에 자리가 없어…'를 고른다
+        return out
 
     def copy_placement(self, pid: str, placement_id: str) -> dict:
         """복사: 같은 것(크기·색 그대로)을 옆 빈자리에 하나 더 놓는다."""
         room, p = self.get_room(pid), self.get_project(pid)
         x = self._find_placement(p, placement_id)
+        if x.get("stack_on") or self._laundry_linked(p,placement_id):
+            raise Invalid("적층 제품은 단품 복사로 연결을 중복할 수 없어요")
         size = x.get("size_m") if is_decor(x["sku"]) else None
         prod = self._item(x["sku"], size)
         cx, cz = x["center_xz"]
@@ -2159,6 +2346,15 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         carry: 빌트인 정수기와 그 하부장은 한쪽을 옮기면 다른 쪽도 같이 간다. 둘 다 같이 옮기는 그룹 이동은 False."""
         room, p = self.get_room(pid), self.get_project(pid)
         x = self._find_placement(p, placement_id)
+        before=copy.deepcopy(p['scene_state']['placements'])
+        if x.get("stack_on") or self._laundry_linked(p,placement_id):
+            if ((sku is not None and sku!=x["sku"]) or (size_m is not None and list(size_m)!=x.get("size_m"))
+                    or (base_m is not None and abs(base_m-(x.get("base_m") or 0))>1e-6)):
+                raise Invalid("적층 모델·치수·높이는 단품 변경할 수 없어요. 위 건조기를 먼저 빼 주세요")
+            if x.get("stack_on") and (center_xz is not None or yaw_rad is not None):
+                placement_id=x["stack_on"]
+                x=self._find_placement(p,placement_id)
+                base_m,size_m=None,None
         changes, blocked = None, None
         if center_xz is not None and x.get("in_cab"):
             x.pop("in_cab")  # 장에 넣은 가전을 따로 끌어 옮기면 장에서 빼낸다
@@ -2212,8 +2408,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             pose = self._pose(room, prod, center_xz if center_xz is not None else x["center_xz"],
                               yaw_rad if yaw_rad is not None else x["yaw_rad"], snap, p)
             pose = self._settle(room, p, prod, pose, placement_id)
-            if check and center_xz is not None and not can_sit(prod) and x.get("size_m"):
-                at, blocked = self._sweep_move(room, p, x, pose.center_xz, pose.yaw_rad, end_only=check == "end")
+            if center_xz is not None and x.get("size_m"):
+                at, blocked = self._sweep_move(room, p, x, pose.center_xz, pose.yaw_rad, end_only=check == "end",floor_only=not check or can_sit(prod))
                 if blocked:
                     pose = Pose(at, pose.yaw_rad, None)
             turned_only = center_xz is None or math.dist(pose.center_xz, x["center_xz"]) < 1e-3
@@ -2242,6 +2438,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 if y is not None and self._undersink(y["sku"]):
                     self._rigid(y, was, pose, x.get("wall_id"))
         self._rejudge_all(room, p)
+        self._assert_floor_changes(room,p,before)
         self._save_project(p)
         out = self._rebuild(pid)
         out["placement"] = self._find_placement(out_p := self.get_project(pid), placement_id)
@@ -2279,6 +2476,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     def delete_placement(self, pid: str, placement_id: str) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
         self._find_placement(p, placement_id)
+        if self._laundry_linked(p,placement_id):
+            raise Invalid("적층 건조기를 먼저 분리하거나 빼 주세요")
         # 빌트인 정수기와 같이 놓은 하부장, 맞춤장과 같이 만든 가전도 같이 뺀다. 원래 놓여 있던 가전을 장에 연결만 했으면 남긴다
         for y in p["scene_state"]["placements"]:
             if y.get("in_cab") == placement_id and not y.get("cab_made", True):
@@ -2360,17 +2559,31 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
 
     def move_object(self, pid: str, object_id: str, center_xz, yaw_rad: float) -> dict:
         """스캔 가구를 옮기거나 돌린다. 스캔 파일은 그대로 두고 scene_state.object_poses에만 적는다."""
-        room, p = self._load_room(pid), self.get_project(pid)
+        from recommender.collide import _object, floors_from, fits_floor, sweep
+        room, p = self.get_room(pid), self.get_project(pid)
         if not any(o.object_id == object_id for o in room.objects):
             raise NotFound(f"가구 없음: {object_id}")
         if len(center_xz) != 2:
             raise Invalid("center_xz는 [x, z]")
+        obj=next(o for o in room.objects if o.object_id==object_id)
+        mover=_object(obj.model_dump())
+        mover['yaw']=float(yaw_rad)+math.pi/2
+        floors=floors_from(room)
+        delta=[float(center_xz[0])-mover['xz'][0],float(center_xz[1])-mover['xz'][1]]
+        obs=[o for o in self._obstacles(room,p,[]) if o['id']!=object_id]
+        hit=sweep([mover],delta,obs,floors=floors)
+        at=[mover['xz'][0]+hit['delta'][0],mover['xz'][1]+hit['delta'][1]]
+        if not fits_floor([mover],hit['delta'],floors):
+            raise Invalid('가구 전체가 도면의 바닥 안에 들어와야 해요')
         poses = p["scene_state"].setdefault("object_poses", {})
-        poses[object_id] = {"center_xz": [float(center_xz[0]), float(center_xz[1])], "yaw_rad": float(yaw_rad)}
+        poses[object_id] = {"center_xz": at, "yaw_rad": float(yaw_rad)}
         self._save_project(p)
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
-        return self._rebuild(pid)
+        out=self._rebuild(pid)
+        if hit['hit']:
+            out['blocked']=self._thing(room,p,hit['hit'])
+        return out
 
     def reset_object(self, pid: str, object_id: str) -> dict:
         room, p = self._load_room(pid), self.get_project(pid)
@@ -2770,6 +2983,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         usdz = self.root / p["scan"]["usdz"] if p["scan"].get("usdz") else None  # 도면으로 만든 집은 스캔 파일이 없다
         state = {**p["scene_state"], "title": f"{pid} · {p['style'].get('prompt') or ''}".strip(" ·")}
         state["placements"] = self.surface_placements(state.get("placements") or [], self.catalog.get)
+        if any(o.category == "sink" for o in room.objects):
+            state["bath_sinks"] = sorted(self._bath_sinks(pid))
         if sun:
             state["sun"] = sun
         return room, usdz, state
@@ -2861,7 +3076,23 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         p, room = self.get_project(pid), self.get_room(pid)
         # 꾸미기 가구는 사는 물건이 아니라 빼고 LG 제품만 본다
         pls = [x for x in p["scene_state"]["placements"] if not is_decor(x.get("sku"))]
-        return install_checklist(room, pls, self.catalog.get)
+        result = install_checklist(room, pls, self.catalog.get)
+        by_id = {x["placement_id"]: x for x in pls}
+        for item in result["items"]:
+            item["feasibility"] = assess(by_id[item["placement_id"]], self.catalog.get(item["sku"]), item,
+                                         p.get("install_answers", {}).get(item["placement_id"]))
+        return result
+
+    def save_install_answer(self, pid: str, placement_id: str, condition_type: str, value=None,
+                            confirmed=None, photo: str | None = None) -> dict:
+        p = self.get_project(pid)
+        if not any(x["placement_id"] == placement_id for x in p["scene_state"]["placements"]):
+            raise NotFound(placement_id)
+        answers = p.setdefault("install_answers", {}).setdefault(placement_id, {})
+        answers[condition_type] = {"value": value, "confirmed": confirmed, "photo": photo,
+                                   "verified_by": "customer", "updated_at": now()}
+        self._save_project(p)
+        return next(x for x in self.install_check(pid)["items"] if x["placement_id"] == placement_id)["feasibility"]
 
     def estimate_benefits(self, pid: str, models: list[str] | None = None,
                           preferred_channel: str | None = "LGE.COM",

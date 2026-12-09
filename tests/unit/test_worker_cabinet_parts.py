@@ -27,6 +27,13 @@ CASES += [
     ("one-drawer", normalize({"kind": "drawer", "parts": {"drawers": 1}})),
     ("no-bowl", normalize({"kind": "sink", "parts": {"bowl": False}})),
     ("cutout", normalize({"kind": "cooktop_base", "parts": {"cutout_w": 560, "cutout_d": 490}})),
+    # 홈 손잡이 (주방 사진 레퍼런스): 앞판을 줄이고 들어간 프로파일
+    ("groove-drawer3", normalize({**preset_cfg("base_drawer3"), "finish": {"handle": "groove_alu"}})),
+    ("groove-door-900", normalize({**preset_cfg("base_door"), "outer_mm": {"w": 900, "h": 910, "d": 600}, "finish": {"handle": "groove_brass"}})),
+    ("groove-tall", normalize({**preset_cfg("tall_pantry"), "finish": {"handle": "groove_bronze"}})),
+    ("groove-sink", normalize({**preset_cfg("sink_800"), "finish": {"handle": "groove_oak"}})),
+    ("groove-wall", normalize({**preset_cfg("wall_door"), "finish": {"handle": "groove_black"}})),
+    ("groove-legacy-drawer", normalize({"kind": "drawer", "finish": {"handle": "groove_alu"}})),
     ("counter-holes", {"kind": "counter", "outer_mm": {"w": 2000, "h": 30, "d": 650},
                         "parts": {"holes": [[-400, -200, 100, 200], [-100, -250, 400, 240], [500, 400, 550, 500]]}}),
 ]
@@ -36,9 +43,11 @@ CASES += [
 def web_parts(tmp_path_factory):
     script = tmp_path_factory.mktemp("parts") / "oracle.mjs"
     script.write_text('import {layout} from ' + json.dumps((ROOT / "apps/web/js/cabinet.js").as_uri()) +
-                      '; console.log(JSON.stringify(JSON.parse(process.argv[2]).map(c=>layout(c))));', encoding="utf-8")
-    result = subprocess.run(["node", str(script), json.dumps([c for _, c in CASES])],
-                            capture_output=True, text=True, check=True)
+                      '; import {readFileSync} from "node:fs";'
+                      ' console.log(JSON.stringify(JSON.parse(readFileSync(0, "utf8")).map(c=>layout(c))));', encoding="utf-8")
+    # 경우가 많아 명령줄로 넘기면 Windows 길이 한도(32K)를 넘는다. 표준 입력으로 넘긴다
+    result = subprocess.run(["node", str(script)], input=json.dumps([c for _, c in CASES]),
+                            capture_output=True, text=True, check=True, encoding="utf-8")
     return json.loads(result.stdout)
 
 

@@ -1,8 +1,8 @@
-"""세탁기·건조기 4개 전달본(HouseTwin-LG-laundry R2 + R3 변경분, 2026-12-03)으로 바꾼 것을 확인한다.
+"""기존 R2 네 모델의 치수·문·판매값이 R7 이관 후에도 보존되는지 확인한다.
 
-- 문 열리는 모델(web/<모델>-interactive.glb)을 노드·경첩 그대로 두고 클립만 빼서 눌러 담는다
-- 문은 왼쪽 경첩(DoorHinge)에서 Y축으로 돈다. 각도는 전달본이 "시각화 추정"이라 밝힌 값이라 설치 판정에 쓰지 않는다
-- 전달본의 세트 구매·직렬 키트·현장 입력 화면은 넣지 않는다 (지예 결정). RG20GN은 LGE.COM이 정보만 제공해서 뺀다
+R6는 56개 interactive 모델과 명시적 exact-pair 적층을 추가한다.
+RG20GN은 신규 구매에서 제외하되 명시한 보유품 모델로는 제공한다.
+문 각도는 시각화 추정으로 남으며 설치 근거로 올리지 않는다.
 """
 import json
 import re
@@ -11,7 +11,7 @@ import pytest
 
 from tests.integration.test_product_models import MODELS, ROOT, bbox_mm, read_glb
 
-PACKAGE = "HouseTwin-LG-laundry-web-20261203"
+PACKAGE = "LG-Laundry-R7-56-Web"
 # SKU: (전체 판매 코드, 형상 그룹, 문 각도)
 LAUNDRY = {
     "FX25GAR": ("FX25GAR.AKOR2", "LW-FX25", 115),
@@ -45,7 +45,7 @@ def test_laundry_uses_the_handed_over_door_model(sku, index, handoff):
     assert "finish" not in {m.get("name") for m in gltf["materials"]}  # 전달본 색을 화면이 덮어쓰지 않게
     spec = json.loads((MODELS / e["rig"]).read_text(encoding="utf-8"))
     assert spec["sku"] == full and spec["geometry_group"] == group
-    assert spec["hinges"] == {"DoorHinge": {"min_deg": 0, "max_deg": deg}} and spec["axis"] == "-Y"
+    assert spec["hinges"] == {"DoorHinge": {"min_deg": 0, "max_deg": deg, "official_max_deg": None}} and spec["axis"] == "-Y"
     assert "DoorHinge" in {n.get("name") for n in gltf["nodes"]}
     b, dims = bbox_mm(gltf), CATALOG[sku]["product_dims_mm"]
     for k in ("w", "h", "d"):
@@ -66,23 +66,36 @@ def test_fg24en_is_newly_listed_with_todays_lgecom_values():
 
 
 def test_info_only_dryer_is_not_listed(index):
-    """RG20GN.AKOR는 LGE.COM에서 제품 정보만 보여 준다. 단품으로 살 수 없어 목록·모델에 넣지 않는다."""
-    assert "RG20GN" not in LINEUP and "RG20GN" not in index
+    """정보 전용 RG20GN은 새 구매에서 제외하되 명시한 기존 보유품의 모델은 제공한다."""
+    assert "RG20GN" not in LINEUP and "RG20GN" in index
+    assert CATALOG["RG20GN"]["options"]["purchase_eligible"] == "false"
+    assert CATALOG["RG20GN"]["sale_status"] == "ACTIVE"  # 공식 상태 자체를 단종·비매품으로 바꾸지 않는다.
 
 
 def test_every_laundry_model_has_the_door_controller():
+    import subprocess
     src = ADAPTER.read_text(encoding="utf-8")
     assert 'from "./laundry.js"' in src
-    for sku in LAUNDRY:
-        assert re.search(rf"\b{sku}\b", src), sku
+    # literal 배열/공통 SKU export 어느 쪽도 실제 factory가 연결되어야 한다.
+    # 브라우저의 importmap과 동일하게 저장소에 포함된 three를 사용한다(외부 설치 없음).
+    loader=f'export async function resolve(s,c,next) {{ if(s==="three") return {{url:{json.dumps((ROOT/"apps/web/vendor/three/three.module.min.js").as_uri())},shortCircuit:true}}; return next(s,c); }}'
+    script = f'import {{ register }} from "node:module"; register("data:text/javascript,"+encodeURIComponent({json.dumps(loader)}),import.meta.url); const {{ RIG_MAKERS }}=await import({json.dumps(ADAPTER.as_uri())}); for (const s of {json.dumps(list(LAUNDRY))}) if (typeof RIG_MAKERS[s] !== "function") throw Error(s);'
+    subprocess.run(["node", "--input-type=module", "-e", script], check=True, capture_output=True, timeout=20)
     sw = (ROOT / "apps/web/sw.js").read_text(encoding="utf-8")
     assert '"./js/rigs/laundry.js"' in sw
 
 
 def test_old_laundry_glbs_kept_for_other_colors(index):
-    """같은 옛 모델을 쓰던 다른 색(FX25ENR·FX25GNR·FX25WSQR, RD20GNGR·RD20WNR)은 그대로 둔다."""
+    """R6 밖 기존 FX색상은 보존하고, R6에 포함된 RD색상은 각 모델의 실제 interactive로 바꾼다."""
     for sku in ("FX25ENR", "FX25GNR", "FX25WSQR"):
         assert index[sku]["file"] == "FX25-b27-43ecbf.glb"
     for sku in ("RD20GNGR", "RD20WNR"):
-        assert index[sku]["file"] == "RD20-b26-fc524b.glb"
-    assert (MODELS / "FX25-b27-43ecbf.glb").exists() and (MODELS / "RD20-b26-fc524b.glb").exists()
+        assert re.fullmatch(rf"{sku}-interactive-[0-9a-f]{{6}}\.glb",index[sku]["file"])
+        spec=json.loads((MODELS/index[sku]["rig"]).read_text(encoding="utf8"))
+        assert spec["sku"].split(".")[0]==sku
+    assert (MODELS / "FX25-b27-43ecbf.glb").exists()
+    manifest=json.loads((ROOT/'data/models/laundry-r6-2026-12-08.json').read_text(encoding='utf-8'))
+    archived=next(x for x in manifest['archived_files'] if x['file']=='RD20-b26-fc524b.glb')
+    previous=ROOT/manifest['archive']/archived['file']
+    import hashlib
+    assert hashlib.sha256(previous.read_bytes()).hexdigest()==archived['sha256']

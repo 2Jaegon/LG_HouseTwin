@@ -22,9 +22,9 @@ def by_sku(fams):
 
 def test_lineup_products_group_into_models():
     fams = families(CAT, shapes())
-    assert len(fams) == 317  # 2026-12-07 공식 확인 신규 TV 11개가 치수 기준 7개 군을 추가한다.
+    assert len(fams) == 319  # 기존317 + R6 신규3 SKU의 형상군2개
     flattened = [v["sku"] for f in fams for v in f["variants"]]
-    assert len(flattened) == len(set(flattened)) == 1255
+    assert len(flattened) == len(set(flattened)) == 1258
     assert set(flattened) == {p["sku"] for p in CAT}
 
 

@@ -33,7 +33,8 @@
       "spec_notes": [
         "좌우 4mm: 제품 페이지 FAQ 'Fit & Max 냉장고는 … 좌,우 4mm의 공간만 있어도 설치'",
         "필요 공간 높이 최소 1,869 · 깊이 최소 700(권장 720) · 상단 9mm: 설치가이드 '하냉동 600L (26년형・G646)' https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
-        "깊이 709는 후면 운반핸들 포함(핸들 제외 698)"
+        "깊이 709는 후면 운반핸들 포함(핸들 제외 698)",
+        "상냉장/하냉동 600L (26년형・G646): 측면 4mm·도어 상단 9mm 이상, 장 높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -93,7 +94,8 @@
       "spec_notes": [
         "좌우 4mm: 제품 페이지 FAQ 'Fit & Max 냉장고는 … 좌,우 4mm의 공간만 있어도 설치'",
         "필요 공간 높이 최소 1,869 · 깊이 최소 700(권장 720) · 상단 9mm: 설치가이드 '하냉동 600L (26년형・G646)' https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
-        "깊이 709는 후면 운반핸들 포함(핸들 제외 698)"
+        "깊이 709는 후면 운반핸들 포함(핸들 제외 698)",
+        "상냉장/하냉동 600L (26년형・G646): 측면 4mm·도어 상단 9mm 이상, 장 높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -195,14 +197,14 @@
         "d": 698
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 919,
+        "h": 1875,
+        "d": 700
       },
       "clearance_mm": {
         "side": 4,
-        "top": null,
-        "back": null
+        "top": 15,
+        "back": 25
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -212,7 +214,8 @@
       },
       "spec_notes": [
         "좌우 4mm: 제품 페이지 FAQ 'Fit & Max 냉장고는 … 좌,우 4mm의 공간만 있어도 설치'",
-        "설치가이드에서 이 모델군의 필요 공간을 따로 확인하지 못함 → 상단·후면 null"
+        "설치가이드에서 이 모델군의 필요 공간을 따로 확인하지 못함 → 상단·후면 null",
+        "상냉장/하냉동 600L (25년형・M626), 동일 적용 모델 M616 (25년형): 측면 4mm·상단 15mm·후면 25mm, 장 안쪽 919×1,875×700 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -255,12 +258,12 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
         "side": 4,
-        "top": null,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -271,7 +274,8 @@
       },
       "spec_notes": [
         "좌우 4mm: 제품 페이지 FAQ 'Fit & Max 냉장고는 … 좌,우 4mm의 공간만 있어도 설치'",
-        "설치가이드에서 이 모델군의 필요 공간을 따로 확인하지 못함 → 상단·후면 null"
+        "설치가이드에서 이 모델군의 필요 공간을 따로 확인하지 못함 → 상단·후면 null",
+        "상냉장/하냉동 (컨버터블 드로어) 600L (26년형・D646): 측면 4mm·상단 9mm 이상, 장 높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -318,8 +322,8 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -330,7 +334,7 @@
       },
       "spec_notes": [
         "제품 크기 (WxHxD, mm) 914 x 1,863 x 709: 제품 페이지 스펙 표",
-        "설치 공간·이격은 이 모델 자료에서 확인하지 못해 null"
+        "STEM Fit & Max (P606): 좌우 4mm·상단 9mm 이상, 2대 페어 설치 때 사이 8mm (뒤는 페이지에 없음): 제품 페이지 https://www.lge.co.kr/refrigerators/p606gbb092 (2026-12-09 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -372,7 +376,7 @@
         "d": 696
       },
       "required_space_mm": {
-        "w": null,
+        "w": 705,
         "h": 1869,
         "d": 700
       },
@@ -389,7 +393,8 @@
       },
       "spec_notes": [
         "좌우 4mm: 제품 페이지 FAQ 'Fit & Max 냉장고는 … 좌,우 4mm의 공간만 있어도 설치'",
-        "필요 공간 높이 최소 1,869 · 깊이 최소 700(권장 720) · 상단 9mm: 설치가이드 '김치냉장고 300L (26년형・Z386)' https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide"
+        "필요 공간 높이 최소 1,869 · 깊이 최소 700(권장 720) · 상단 9mm: 설치가이드 '김치냉장고 300L (26년형・Z386)' https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "김치냉장고 300L (26년형・Z386): 측면 4mm·상단 9mm 이상, 장 안쪽 폭 705·높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "스탠드형",
@@ -485,7 +490,7 @@
         "d": 696
       },
       "required_space_mm": {
-        "w": null,
+        "w": 705,
         "h": 1869,
         "d": 700
       },
@@ -502,7 +507,8 @@
       },
       "spec_notes": [
         "좌우 4mm: 제품 페이지 FAQ 'Fit & Max 냉장고는 … 좌,우 4mm의 공간만 있어도 설치'",
-        "필요 공간 높이 최소 1,869 · 깊이 최소 700(권장 720) · 상단 9mm: 설치가이드 '김치냉장고 300L (26년형・Z386)' https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide"
+        "필요 공간 높이 최소 1,869 · 깊이 최소 700(권장 720) · 상단 9mm: 설치가이드 '김치냉장고 300L (26년형・Z386)' https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "김치냉장고 300L (26년형・Z386): 측면 4mm·상단 9mm 이상, 장 안쪽 폭 705·높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "스탠드형",
@@ -544,14 +550,14 @@
         "d": 685
       },
       "required_space_mm": {
-        "w": null,
+        "w": 843,
         "h": 1875,
         "d": 700
       },
       "clearance_mm": {
         "side": 4,
         "top": 15,
-        "back": null
+        "back": 25
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -561,7 +567,8 @@
       },
       "spec_notes": [
         "좌우 4mm: 제품 페이지 FAQ 'Fit & Max 냉장고는 … 좌,우 4mm의 공간만 있어도 설치'",
-        "필요 공간 높이 최소 1,875 · 깊이 최소 700 · 상단 15mm: 설치가이드 '김치냉장고 400L (25년형・Z484)' https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide"
+        "필요 공간 높이 최소 1,875 · 깊이 최소 700 · 상단 15mm: 설치가이드 '김치냉장고 400L (25년형・Z484)' https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "김치냉장고 400L (25년형・Z484): 측면 4mm·상단 15mm·후면 25mm, 장 안쪽 843×1,875×700 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "스탠드형",
@@ -603,9 +610,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -619,7 +626,8 @@
         "d": null
       },
       "spec_notes": [
-        "설치타입: 빌트인전용. 설치 공간·이격은 제품 페이지에 없음 → null"
+        "설치타입: 빌트인전용 (제품 페이지)",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -658,9 +666,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -674,7 +682,8 @@
         "d": null
       },
       "spec_notes": [
-        "설치타입: 빌트인전용. 설치 공간·이격은 제품 페이지에 없음 → null"
+        "설치타입: 빌트인전용 (제품 페이지)",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -2021,9 +2030,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -2034,7 +2043,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "도어 열림 시 깊이 1,380",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -2079,9 +2089,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -2092,7 +2102,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "도어 열림 시 깊이 1,380",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -3343,12 +3354,12 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -3359,7 +3370,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 697 x 1,860 x 696: 제품 페이지 스펙 표",
-        "구분: 일반형"
+        "구분: 일반형",
+        "모던엣지 400L (26년형・Q405): 측면 4mm·상단 9mm 이상, 장 높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "일반형",
@@ -3402,13 +3414,13 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 1810,
+        "d": 963
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 20,
+        "back": 50
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -3418,7 +3430,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 913 x 1,790 x 913: 제품 페이지 스펙 표",
-        "구분: 양문형"
+        "구분: 양문형",
+        "양문형 800L (25년형・S836) 프리스탠딩: 측면·후면 벽과 50mm, 상단 20mm 이상, 높이 1,810·깊이 963 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "양문형",
@@ -3461,12 +3474,12 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -3477,7 +3490,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 914 x 1,860 x 709: 제품 페이지 스펙 표",
-        "구분: 상냉장/하냉동"
+        "구분: 상냉장/하냉동",
+        "상냉장/하냉동 (컨버터블 드로어) 600L (26년형・D646): 측면 4mm·상단 9mm 이상, 장 높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -3697,13 +3711,13 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 1810,
+        "d": 963
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 20,
+        "back": 50
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -3713,7 +3727,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 913 x 1,790 x 913: 제품 페이지 스펙 표",
-        "구분: 양문형"
+        "구분: 양문형",
+        "양문형 800L (25년형・S836) 프리스탠딩: 측면·후면 벽과 50mm, 상단 20mm 이상, 높이 1,810·깊이 963 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "양문형",
@@ -3756,12 +3771,12 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -3772,7 +3787,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 914 x 1,860 x 709: 제품 페이지 스펙 표",
-        "구분: 상냉장/하냉동"
+        "구분: 상냉장/하냉동",
+        "상냉장/하냉동 (컨버터블 드로어) 600L (26년형・D646): 측면 4mm·상단 9mm 이상, 장 높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -3933,12 +3949,12 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -3949,7 +3965,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 914 x 1,860 x 709: 제품 페이지 스펙 표",
-        "구분: 상냉장/하냉동"
+        "구분: 상냉장/하냉동",
+        "상냉장/하냉동 600L (26년형・G646): 측면 4mm·도어 상단 9mm 이상, 장 높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -4110,12 +4127,12 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -4126,7 +4143,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 914 x 1,860 x 709: 제품 페이지 스펙 표",
-        "구분: 상냉장/하냉동"
+        "구분: 상냉장/하냉동",
+        "상냉장/하냉동 600L (26년형・G646): 측면 4mm·도어 상단 9mm 이상, 장 높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -4228,13 +4246,13 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 1880,
+        "d": 968
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 20,
+        "back": 50
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -4244,7 +4262,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 914 x 1,860 x 918: 제품 페이지 스펙 표",
-        "구분: 상냉장/하냉동"
+        "구분: 상냉장/하냉동",
+        "STEM 베이직 800L (25년형・M876) 프리스탠딩: 측면·후면 벽과 50mm, 도어 상단 20mm 이상, 높이 1,880·깊이 968 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -5408,12 +5427,12 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -5424,7 +5443,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 697 x 1,860 x 696: 제품 페이지 스펙 표",
-        "구분: 일반형"
+        "구분: 일반형",
+        "모던엣지 400L (26년형・Q405): 측면 4mm·상단 9mm 이상, 장 높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "일반형",
@@ -8047,13 +8067,13 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 1880,
+        "d": 968
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 20,
+        "back": 50
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -8063,7 +8083,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 914 x 1,860 x 918: 제품 페이지 스펙 표",
-        "구분: STEM"
+        "구분: STEM",
+        "STEM 베이직 800L (25년형・M876) 프리스탠딩: 측면·후면 벽과 50mm, 도어 상단 20mm 이상, 높이 1,880·깊이 968 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -11871,13 +11892,13 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 1807,
+        "d": 787
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 20,
+        "back": 50
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -11887,7 +11908,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 666 x 1,787 x 737: 제품 페이지 스펙 표",
-        "구분: 스탠드형"
+        "구분: 스탠드형",
+        "김치냉장고 300L (21년형・Z330): 도어 상단 20mm, 측면·후면 벽 50mm, 높이 1,807·깊이 787 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "스탠드형",
@@ -11988,13 +12010,13 @@
         "d": 696
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 705,
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -12005,7 +12027,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 697 x 1,860 x 696: 제품 페이지 스펙 표",
-        "구분: 스탠드형"
+        "구분: 스탠드형",
+        "김치냉장고 300L (26년형・Z386): 측면 4mm·상단 9mm 이상, 장 안쪽 폭 705·높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "스탠드형",
@@ -12047,13 +12070,13 @@
         "d": 696
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 705,
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -12064,7 +12087,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 697 x 1,860 x 696: 제품 페이지 스펙 표",
-        "구분: 스탠드형"
+        "구분: 스탠드형",
+        "김치냉장고 300L (26년형・Z386): 측면 4mm·상단 9mm 이상, 장 안쪽 폭 705·높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "스탠드형",
@@ -12106,13 +12130,13 @@
         "d": 696
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 705,
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -12123,7 +12147,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 697 x 1,860 x 696: 제품 페이지 스펙 표",
-        "구분: 스탠드형"
+        "구분: 스탠드형",
+        "김치냉장고 300L (26년형・Z386): 측면 4mm·상단 9mm 이상, 장 안쪽 폭 705·높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "스탠드형",
@@ -12165,13 +12190,13 @@
         "d": 696
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 705,
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -12182,7 +12207,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 697 x 1,860 x 696: 제품 페이지 스펙 표",
-        "구분: 스탠드형"
+        "구분: 스탠드형",
+        "김치냉장고 300L (26년형・Z386): 측면 4mm·상단 9mm 이상, 장 안쪽 폭 705·높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "스탠드형",
@@ -12224,13 +12250,13 @@
         "d": 696
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 705,
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -12241,7 +12267,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 697 x 1,860 x 696: 제품 페이지 스펙 표",
-        "구분: 스탠드형"
+        "구분: 스탠드형",
+        "김치냉장고 300L (26년형・Z386): 측면 4mm·상단 9mm 이상, 장 안쪽 폭 705·높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "스탠드형",
@@ -12283,13 +12310,13 @@
         "d": 696
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 705,
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -12300,7 +12327,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 697 x 1,860 x 696: 제품 페이지 스펙 표",
-        "구분: 스탠드형"
+        "구분: 스탠드형",
+        "김치냉장고 300L (26년형・Z386): 측면 4mm·상단 9mm 이상, 장 안쪽 폭 705·높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "스탠드형",
@@ -12342,13 +12370,13 @@
         "d": 696
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 705,
+        "h": 1869,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -12359,7 +12387,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 697 x 1,860 x 696: 제품 페이지 스펙 표",
-        "구분: 스탠드형"
+        "구분: 스탠드형",
+        "김치냉장고 300L (26년형・Z386): 측면 4mm·상단 9mm 이상, 장 안쪽 폭 705·높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "스탠드형",
@@ -13401,13 +13430,13 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 900,
+        "d": 662
       },
       "clearance_mm": {
         "side": null,
         "top": null,
-        "back": null
+        "back": 50
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -13417,7 +13446,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 666 x 900 x 612: 제품 페이지 스펙 표",
-        "구분: 뚜껑형"
+        "구분: 뚜껑형",
+        "김치냉장고 (뚜껑형)100L (25년형・Z135): 후면 벽과 50mm 이상, 높이 900·깊이 662 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "뚜껑형",
@@ -13459,13 +13489,13 @@
       },
       "required_space_mm": {
         "w": null,
-        "h": null,
-        "d": null
+        "h": 949,
+        "d": 741
       },
       "clearance_mm": {
         "side": null,
         "top": null,
-        "back": null
+        "back": 50
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -13475,7 +13505,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 920 x 949 x 691: 제품 페이지 스펙 표",
-        "구분: 뚜껑형"
+        "구분: 뚜껑형",
+        "김치냉장고 (뚜껑형)200L (25년형・Z225): 후면 벽과 50mm 이상, 높이 949·깊이 741 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "뚜껑형",
@@ -13632,14 +13663,14 @@
         "d": 685
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 843,
+        "h": 1875,
+        "d": 700
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 4,
+        "top": 15,
+        "back": 25
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -13649,7 +13680,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 835 x 1,860 x 685: 제품 페이지 스펙 표",
-        "구분: 스탠드형"
+        "구분: 스탠드형",
+        "김치냉장고 400L (25년형・Z484): 측면 4mm·상단 15mm·후면 25mm, 장 안쪽 843×1,875×700 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "스탠드형",
@@ -14749,9 +14781,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -14766,7 +14798,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 14인용"
+        "구분: 14인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -14805,9 +14838,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -14822,7 +14855,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 14인용"
+        "구분: 14인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -14861,9 +14895,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -14878,7 +14912,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 14인용"
+        "구분: 14인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -14917,9 +14952,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -14934,7 +14969,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 14인용"
+        "구분: 14인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -14973,9 +15009,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -14990,7 +15026,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 14인용"
+        "구분: 14인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -15029,9 +15066,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -15046,7 +15083,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 14인용"
+        "구분: 14인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -15085,9 +15123,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -15102,7 +15140,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 14인용"
+        "구분: 14인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -15141,9 +15180,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -15158,7 +15197,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 14인용"
+        "구분: 14인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -15197,9 +15237,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -15214,7 +15254,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 14인용"
+        "구분: 14인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -15253,9 +15294,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -15270,7 +15311,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 14인용"
+        "구분: 14인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -15309,9 +15351,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -15326,7 +15368,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 14인용"
+        "구분: 14인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -15533,9 +15576,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -15550,7 +15593,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 12인용"
+        "구분: 12인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "12인용"
@@ -15589,9 +15633,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -15606,7 +15650,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 12인용"
+        "구분: 12인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "12인용"
@@ -15645,9 +15690,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -15662,7 +15707,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 12인용"
+        "구분: 12인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "12인용"
@@ -15701,9 +15747,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -15718,7 +15764,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 12인용"
+        "구분: 12인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "12인용"
@@ -15925,9 +15972,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -15942,7 +15989,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표",
-        "구분: 12인용"
+        "구분: 12인용",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "12인용"
@@ -17889,9 +17937,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 50
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -17902,7 +17950,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 (WA2525): 좌우 각 50mm·상단 110mm·후면 50mm 이상 (수도꼭지 쪽 100mm 추가, 가로 850 이상 권장): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -18075,9 +18124,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 50
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -18088,7 +18137,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 (WA2525): 좌우 각 50mm·상단 110mm·후면 50mm 이상 (수도꼭지 쪽 100mm 추가, 가로 850 이상 권장): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -19439,9 +19489,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 50
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -19452,7 +19502,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 (WA2525): 좌우 각 50mm·상단 110mm·후면 50mm 이상 (수도꼭지 쪽 100mm 추가, 가로 850 이상 권장): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -19501,9 +19552,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 50
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -19514,7 +19565,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 (WA2525): 좌우 각 50mm·상단 110mm·후면 50mm 이상 (수도꼭지 쪽 100mm 추가, 가로 850 이상 권장): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -19625,9 +19677,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 50
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -19638,7 +19690,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 (WA2525): 좌우 각 50mm·상단 110mm·후면 50mm 이상 (수도꼭지 쪽 100mm 추가, 가로 850 이상 권장): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -19687,9 +19740,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 50
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -19700,7 +19753,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 (WA2525): 좌우 각 50mm·상단 110mm·후면 50mm 이상 (수도꼭지 쪽 100mm 추가, 가로 850 이상 권장): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -19811,9 +19865,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 110,
+        "back": 50
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -19824,7 +19878,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 1,890 x 830: 제품 페이지 스펙 표",
         "구분: 워시타워",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 1,890 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "워시타워 (WA2525): 좌우 각 50mm·상단 110mm·후면 50mm 이상 (수도꼭지 쪽 100mm 추가, 가로 850 이상 권장): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "워시타워",
@@ -21317,9 +21372,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -21330,7 +21385,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "세탁기: 좌우 20mm·상단 5mm·뒤 100mm (권장, 수도꼭지 쪽 100mm 추가): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide, https://www.lge.co.kr/story/user-guide/washing-machines-and-dryers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -21375,9 +21431,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -21388,7 +21444,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "세탁기: 좌우 20mm·상단 5mm·뒤 100mm (권장, 수도꼭지 쪽 100mm 추가): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide, https://www.lge.co.kr/story/user-guide/washing-machines-and-dryers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -21433,9 +21490,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -21446,7 +21503,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700x990x1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700x990x1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "세탁기: 좌우 20mm·상단 5mm·뒤 100mm (권장, 수도꼭지 쪽 100mm 추가): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide, https://www.lge.co.kr/story/user-guide/washing-machines-and-dryers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -21607,9 +21665,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -21620,7 +21678,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "세탁기: 좌우 20mm·상단 5mm·뒤 100mm (권장, 수도꼭지 쪽 100mm 추가): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide, https://www.lge.co.kr/story/user-guide/washing-machines-and-dryers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -21665,9 +21724,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -21678,7 +21737,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "세탁기: 좌우 20mm·상단 5mm·뒤 100mm (권장, 수도꼭지 쪽 100mm 추가): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide, https://www.lge.co.kr/story/user-guide/washing-machines-and-dryers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -22013,9 +22073,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 500.0,
       "cutout_mm": {
@@ -22026,7 +22086,8 @@
       "spec_notes": [
         "크기 (WxHxD) 650 x 950 x 780: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 500: 스펙 표 '도어 열림 시 크기' 650x950x1,280 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 500: 스펙 표 '도어 열림 시 크기' 650x950x1,280 의 깊이에서 제품 깊이를 뺀 값",
+        "세탁기: 좌우 20mm·상단 5mm·뒤 100mm (권장, 수도꼭지 쪽 100mm 추가): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide, https://www.lge.co.kr/story/user-guide/washing-machines-and-dryers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -22825,9 +22886,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -22838,7 +22899,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "세탁기: 좌우 20mm·상단 5mm·뒤 100mm (권장, 수도꼭지 쪽 100mm 추가): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide, https://www.lge.co.kr/story/user-guide/washing-machines-and-dryers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -22883,9 +22945,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -22896,7 +22958,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "세탁기: 좌우 20mm·상단 5mm·뒤 100mm (권장, 수도꼭지 쪽 100mm 추가): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide, https://www.lge.co.kr/story/user-guide/washing-machines-and-dryers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -22999,9 +23062,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 20,
+        "top": 5,
+        "back": 100
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -23012,7 +23075,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 830: 제품 페이지 스펙 표",
         "구분: 드럼세탁기",
-        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 580: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,410 의 깊이에서 제품 깊이를 뺀 값",
+        "세탁기: 좌우 20mm·상단 5mm·뒤 100mm (권장, 수도꼭지 쪽 100mm 추가): 세탁기 설치가이드 https://www.lge.co.kr/story/setup-guide/washer-installation-guide, https://www.lge.co.kr/story/user-guide/washing-machines-and-dryers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "드럼세탁기",
@@ -26503,9 +26567,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -26516,7 +26580,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -26561,9 +26626,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -26574,7 +26639,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -26619,9 +26685,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -26632,7 +26698,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -26677,9 +26744,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -26690,7 +26757,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -26735,9 +26803,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -26748,7 +26816,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -26793,9 +26862,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -26806,7 +26875,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -26851,9 +26921,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -26864,7 +26934,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -26909,9 +26980,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -26922,7 +26993,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -26967,9 +27039,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -26980,7 +27052,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -27025,9 +27098,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -27038,7 +27111,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -27083,9 +27157,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -27096,7 +27170,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -27141,9 +27216,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -27154,7 +27229,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -27199,9 +27275,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -27212,7 +27288,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -27373,9 +27450,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 556.0,
       "cutout_mm": {
@@ -27386,7 +27463,8 @@
       "spec_notes": [
         "크기 (WxHxD) 700 x 990 x 824: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 556: 스펙 표 '도어 열림 시 크기' 700 x 990 x 1,380 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -27431,9 +27509,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 455.0,
       "cutout_mm": {
@@ -27444,7 +27522,8 @@
       "spec_notes": [
         "크기 (WxHxD) 600 x 850 x 660: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 455: 스펙 표 '도어 열림 시 크기' 600 x 850 x 1,115 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 455: 스펙 표 '도어 열림 시 크기' 600 x 850 x 1,115 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -27489,9 +27568,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 455.0,
       "cutout_mm": {
@@ -27502,7 +27581,8 @@
       "spec_notes": [
         "크기 (WxHxD) 600 x 850 x 660: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 455: 스펙 표 '도어 열림 시 크기' 600 x 850 x 1,115 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 455: 스펙 표 '도어 열림 시 크기' 600 x 850 x 1,115 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -27547,9 +27627,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": 455.0,
       "cutout_mm": {
@@ -27560,7 +27640,8 @@
       "spec_notes": [
         "크기 (WxHxD) 600 x 850 x 660: 제품 페이지 스펙 표",
         "구분: 건조기",
-        "문 열림 깊이 455: 스펙 표 '도어 열림 시 크기' 600 x 850 x 1,115 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 455: 스펙 표 '도어 열림 시 크기' 600 x 850 x 1,115 의 깊이에서 제품 깊이를 뺀 값",
+        "건조기: 좌우 50mm·상단 200mm·후면 100mm 이상: 세탁기 설치가이드 건조기 (RD25)·(RH10) https://www.lge.co.kr/story/setup-guide/washer-installation-guide (2026-12-08 확인)"
       ],
       "options": {
         "kind": "건조기",
@@ -64333,9 +64414,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64346,7 +64427,8 @@
       "spec_notes": [
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39pr (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64392,9 +64474,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64405,7 +64487,8 @@
       "spec_notes": [
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39kr (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64451,9 +64534,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64464,7 +64547,8 @@
       "spec_notes": [
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39ewo (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64510,9 +64594,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64523,7 +64607,8 @@
       "spec_notes": [
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39ww (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64569,9 +64654,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64582,7 +64667,8 @@
       "spec_notes": [
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39ew (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64628,9 +64714,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64641,7 +64727,8 @@
       "spec_notes": [
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39hw (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64687,9 +64774,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64700,7 +64787,8 @@
       "spec_notes": [
         "크기 (WxHxD) 527 x 394 x 480: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32hws (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64746,9 +64834,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64759,7 +64847,8 @@
       "spec_notes": [
         "크기 (WxHxD) 527 x 394 x 480: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32ewso (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64805,9 +64894,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64817,7 +64906,7 @@
       },
       "spec_notes": [
         "제품 크기 (WXHXD,mm) 527 x 394 x 480: 제품 페이지 스펙 표",
-        "설치 공간·이격은 이 모델 자료에서 확인하지 못해 null"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32pwso (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64922,9 +65011,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64935,7 +65024,8 @@
       "spec_notes": [
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/ml39bw (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -67651,9 +67741,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -67669,7 +67759,8 @@
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 색만 다른 같은 제품군 모델 DUE6BGE과 같게"
+        "종류·설치 방식: 색만 다른 같은 제품군 모델 DUE6BGE과 같게",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -69229,9 +69320,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -69242,7 +69333,8 @@
       "spec_notes": [
         "크기 (WxHxD) 527 x 394 x 480: 제품 페이지 스펙 표 (전달받은 모델 묶음 LG-WEB-DEVELOPER-01의 공식 치수와 같음)",
         "이름·판매 상태·가격·색·용량·도어: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 같은 계열 모델 MLJ32ERS과 같게"
+        "종류·설치 방식: 같은 계열 모델 MLJ32ERS과 같게",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32mrs (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -69347,9 +69439,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -69360,7 +69452,8 @@
       "spec_notes": [
         "크기 (WxHxD) 527 x 394 x 480: 제품 페이지 스펙 표 (전달받은 모델 묶음 LG-WEB-DEVELOPER-01의 공식 치수와 같음)",
         "이름·판매 상태·가격·색·용량·도어: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 같은 계열 모델 MLJ32HWS과 같게"
+        "종류·설치 방식: 같은 계열 모델 MLJ32HWS과 같게",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32hrs (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -70450,9 +70543,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -70468,7 +70561,8 @@
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표 (전달받은 모델 묶음 LG-WEB-DEVELOPER-01의 공식 치수와 같음)",
         "이름·판매 상태·가격·색·용량·도어: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 같은 계열 모델 DUE6BGL2E과 같게"
+        "종류·설치 방식: 같은 계열 모델 DUE6BGL2E과 같게",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -71998,9 +72092,9 @@
         "d": 567
       },
       "required_space_mm": {
-        "w": null,
-        "h": null,
-        "d": null
+        "w": 598,
+        "h": 815,
+        "d": 567
       },
       "clearance_mm": {
         "side": null,
@@ -72016,7 +72110,8 @@
       "spec_notes": [
         "크기 (WxHxD) 598 x 815 x 567: 제품 페이지 스펙 표 (전달받은 모델 묶음 LG-WEB-DEVELOPER-01의 공식 치수와 같음)",
         "이름·판매 상태·가격·색·용량·도어: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 같은 계열 모델 DEE6BGE과 같게"
+        "종류·설치 방식: 같은 계열 모델 DEE6BGE과 같게",
+        "빌트인 식기세척기 (DU*·DE*): 싱크대 안쪽 폭 598~605·높이 815~880·깊이 567 이상(600 이상 권장), 문 열림 590: 식기세척기 설치가이드 https://www.lge.co.kr/story/user-guide/dishwashers-install-guide (2026-12-08 확인)"
       ],
       "options": {
         "capacity": "14인용"
@@ -73634,6 +73729,189 @@
       "install_form": "wall",
       "install_mm": {},
       "needs_drain": null,
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "WL2521WDUR",
+      "name": "LG 트롬 오브제컬렉션 워시타워",
+      "category": "wash_tower",
+      "zone_fit": [
+        "utility"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 700,
+        "h": 1890,
+        "d": 830
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": 580,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "LG 공식 제품 본체 치수. 적층 키트 실장 높이·현장 설치 승인이 아니다.",
+        "도어 열림 깊이는 전체 제품의 공식 열린 깊이에서 닫힌 깊이를 뺀 값이며, 개별 문 각도·스윕·적층 위치를 뜻하지 않는다.",
+        "전달받은 모델 묶음 R6로 표현한다. 제조사 설치 도면을 대신하지 않는다."
+      ],
+      "options": {
+        "purchase_eligible": "true",
+        "wash_kg": 25,
+        "dry_kg": 21
+      },
+      "cmf_options": [
+        {
+          "color": "릴리 화이트 / 릴리 화이트",
+          "material": null,
+          "finish": null,
+          "hex_approx": "#efefed"
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
+      "source_checked_at": "2026-12-08",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-08",
+      "price_krw": 3240000,
+      "price_checked_at": "2026-12-08",
+      "energy_grade": null,
+      "energy_parts": {
+        "세탁": 1,
+        "건조": 1
+      },
+      "energy_checked_at": "2026-12-08",
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "name": "LG 트롬 오브제컬렉션 워시타워",
+      "category": "wash_tower",
+      "zone_fit": [
+        "utility"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 700,
+        "h": 1890,
+        "d": 830
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": 580,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "LG 공식 제품 본체 치수. 적층 키트 실장 높이·현장 설치 승인이 아니다.",
+        "도어 열림 깊이는 전체 제품의 공식 열린 깊이에서 닫힌 깊이를 뺀 값이며, 개별 문 각도·스윕·적층 위치를 뜻하지 않는다.",
+        "전달받은 모델 묶음 R6로 표현한다. 제조사 설치 도면을 대신하지 않는다."
+      ],
+      "options": {
+        "purchase_eligible": "true",
+        "wash_kg": 25,
+        "dry_kg": 21
+      },
+      "cmf_options": [
+        {
+          "color": "네이처 베이지 / 네이처 그린",
+          "material": null,
+          "finish": null,
+          "hex_approx": "#ece8dc"
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
+      "source_checked_at": "2026-12-08",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-08",
+      "price_krw": 3310000,
+      "price_checked_at": "2026-12-08",
+      "energy_grade": null,
+      "energy_parts": {
+        "세탁": 1,
+        "건조": 1
+      },
+      "energy_checked_at": "2026-12-08",
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "RG20GN",
+      "name": "LG 트롬 오브제컬렉션 건조기",
+      "category": "dryer",
+      "zone_fit": [
+        "utility"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 700,
+        "h": 990,
+        "d": 820
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": 560,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "LG 공식 제품 본체 치수. 적층 키트 실장 높이·현장 설치 승인이 아니다.",
+        "도어 열림 깊이는 전체 제품의 공식 열린 깊이에서 닫힌 깊이를 뺀 값이며, 개별 문 각도·스윕·적층 위치를 뜻하지 않는다.",
+        "LGE.COM은 제품정보만 제공한다. 신규 구매 추천에서 제외하고 명시한 기존 보유품으로만 사용한다.",
+        "전달받은 모델 묶음 R6로 표현한다. 제조사 설치 도면을 대신하지 않는다."
+      ],
+      "options": {
+        "purchase_eligible": "false",
+        "dry_kg": 20
+      },
+      "cmf_options": [
+        {
+          "color": "네이처 그린",
+          "material": null,
+          "finish": null,
+          "hex_approx": "#202e29"
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/product/dryers/rg20gn",
+      "source_checked_at": "2026-12-08",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-08",
+      "price_krw": 1790000,
+      "price_checked_at": "2026-12-08",
+      "energy_grade": 3,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-08",
       "model_3d": null,
       "demo_only": false
     }

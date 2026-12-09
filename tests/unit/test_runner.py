@@ -97,3 +97,17 @@ def test_blender_stays_off_when_the_server_says_so(fake_blender, monkeypatch, tm
     monkeypatch.setenv("USE_BLENDER", "0")
     res = runner.build_scene(ROOM, usdz, STATE, tmp_path / "scene", render=True)
     assert res["engine"] == "fallback" and calls == []
+
+
+def test_render_job_carries_placed_lights_with_their_model_files(tmp_path):
+    # 실사에도 웹에 단 조명이 나와야 한다: 모델 파일·자세 자료를 같이 넘기고, 안 보이는 조명은 뺀다
+    lamps = [{"anchor_xz": [2, 1], "anchor_y_mm": 2400, "cord_mm": 600}]
+    state = {"ceiling_lights": [
+        {"light_id": "a", "model": "dome1", "center_xz": [2, 1], "lamps": lamps, "on": True},
+        {"light_id": "b", "model": "downlight1", "center_xz": [3, 1], "position_y_mm": 2400},
+        {"light_id": "gone", "model": "dome1", "center_xz": [1, 1], "lamps": []},       # 천장 높이를 몰라 안 보이는 펜던트
+        {"light_id": "x", "model": "nope", "center_xz": [1, 1], "position_y_mm": 0}]}   # 모르는 모델
+    lights = runner._job(ROOM, state, tmp_path, tmp_path / "out.png")["lights"]
+    assert [x["light"]["light_id"] for x in lights] == ["a", "b"]
+    assert all(__import__("os").path.exists(x["glb"]) for x in lights)
+    assert lights[0]["model"]["place"] == "pendant" and lights[1]["model"]["place"] == "ceiling_recessed"

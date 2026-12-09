@@ -6,7 +6,15 @@ globalThis.localStorage ??= { getItem: () => null, setItem: () => {}, removeItem
 globalThis.window ??= globalThis;
 globalThis.location ??= { hash: "", origin: "http://localhost", search: "" };
 globalThis.document ??= { getElementById: () => null, querySelector: () => null, addEventListener: () => {} };
-const { homeMarks, checklistText, utilityQuestion, utilitySideHtml } = await import("../../apps/web/js/homeinfo.js");
+const { homeMarks, checklistText, utilityQuestion, utilitySideHtml, undoTarget } = await import("../../apps/web/js/homeinfo.js");
+test('구형 인원 칩은 변경했을 때만 정확 인원을 함께 바꾸고 미확정 4인 이상을 4명으로 확정하지 않는다',async()=>{
+  const {homePeoplePatch}=await import('../../apps/web/js/homeinfo.js');
+  assert.equal(typeof homePeoplePatch,'function');
+  assert.deepEqual(homePeoplePatch('4인 이상',false),{});
+  assert.deepEqual(homePeoplePatch('2인',true),{people_count:2});
+  assert.deepEqual(homePeoplePatch('4인 이상',true),{people_count:null});
+  assert.deepEqual(homePeoplePatch('unknown',true),{people_count:null});
+});
 
 test("위치를 모르는 보유 가전은 3D에 그리지 않는다", () => {
   const m = homeMarks({ owned: [{ id: "o1", category: "refrigerator", place: null, size_m: [0.9, 1.8, 0.7], keep: true },
@@ -78,4 +86,46 @@ test("배치 화면에는 제품마다 남은 설비 확인 항목만, 공기청
   const h = both;
   assert.doesNotMatch(h, /%/);
   assert.equal(utilitySideHtml({ products: [], owned_unlocated: [] }, () => null), "");
+});
+
+test("되돌리기: 그리던 영역의 점이 있으면 점 하나, 없으면 이 창에서 마지막으로 한 일, 없으면 아무것도", () => {
+  const hist = [{ type: "pin", id: "pin_1" }, { type: "zone", id: "z_1" }];
+  assert.deepEqual(undoTarget([[0, 0]], hist), { type: "point" });
+  assert.deepEqual(undoTarget([], hist), { type: "zone", id: "z_1" });
+  assert.equal(undoTarget([], []), null);
+});
+
+test("핀을 고친 것은 바꾼 칸만 원래 값으로 돌린다 (비어 있던 칸은 null로 지운다)", async () => {
+  const { pinBack } = await import("../../apps/web/js/homeinfo.js");
+  const p = { pin_id: "p1", kind: "water", xz: [1, 2], wall_id: "w1", height_m: null, route: { length_m: 2, note: null }, conn_checked: false };
+  assert.deepEqual(pinBack(p, { height_m: 0.9 }), { height_m: null });
+  assert.deepEqual(pinBack(p, { route: null }), { route: { length_m: 2, note: null } });
+  assert.deepEqual(pinBack(p, { conn_checked: true }), { conn_checked: false });
+  assert.deepEqual(pinBack(p, { xz: [3, 3], wall_id: null }), { xz: [1, 2], wall_id: "w1" });
+});
+
+test("지운 핀은 같은 내용으로 다시 만든다 (직접 확인한 출처는 user로)", async () => {
+  const { pinBody } = await import("../../apps/web/js/homeinfo.js");
+  const p = { pin_id: "p1", kind: "drain", status: "existing", source: "user_confirmed", xz: [1, 2], wall_id: null, height_m: 0.4,
+    route: null, conn_checked: true, for_id: null, from_pin: null, zone_id: null, space: "veranda" };
+  assert.deepEqual(pinBody(p), { kind: "drain", status: "existing", source: "user", xz: [1, 2], wall_id: null, height_m: 0.4, route: null,
+    conn_checked: true, space: "veranda" });
+  assert.equal(pinBody({ ...p, zone_id: "z1", from_pin: "p0", status: "candidate", source: "user" }).from_pin, "p0");
+  assert.equal("space" in pinBody({ ...p, zone_id: "z1" }), false); // 영역 안 공간은 서버가 다시 정한다
+});
+
+test("다시 만들어 번호가 바뀌면 남은 되돌리기 기록도 새 번호를 가리킨다", async () => {
+  const { remapHist } = await import("../../apps/web/js/homeinfo.js");
+  const h = [{ type: "pin", id: "p1", back: { xz: [0, 0] } }, { type: "pin", id: "p2", make: { from_pin: "p1" } }, { type: "zone", id: "p1" }];
+  remapHist(h, "pin", "p1", "p9");
+  assert.deepEqual(h.map((t) => t.id), ["p9", "p2", "p1"]);
+  assert.equal(h[1].make.from_pin, "p9");
+});
+
+test("같은 값으로 다시 저장한 것은 되돌리기에 남기지 않는다", async () => {
+  const { sameValues } = await import("../../apps/web/js/homeinfo.js");
+  assert.equal(sameValues({ height_m: 0.9 }, { height_m: 0.9 }), true);
+  assert.equal(sameValues({ height_m: 0.9 }, { height_m: null }), false);
+  assert.equal(sameValues({ name: "창고" }, { purpose: "other", name: "창고" }), true);
+  assert.equal(sameValues({ place: null }, { place: null }), true);
 });

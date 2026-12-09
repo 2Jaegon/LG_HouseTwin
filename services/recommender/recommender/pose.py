@@ -168,11 +168,32 @@ def product_size(p: Product) -> Optional[tuple[float, float, float]]:
     return d.w / 1000, d.h / 1000, d.d / 1000
 
 
-def _clear(p: Product) -> tuple[float, float, float, bool]:
-    c = p.clearance_mm
+def _clear(p: Product) -> tuple[float, float, float, tuple[str, ...]]:
+    """옆·뒤·위 이격(m)과 값이 없는 쪽 이름들. 없는 쪽은 0으로 보고 판정한다 (빈 튜플이면 다 있음).
+
+    가이드가 이격 대신 필요 공간(장 안쪽 폭·높이·깊이, '깊이 700 이상(제품+후면 여유)')으로 적은 쪽은
+    필요 공간 - 제품 크기를 그쪽 여유로 본다 (옆은 반씩, 0 아래로는 내려가지 않음). 둘 다 있으면 큰 값.
+    """
+    c, req, dims = p.clearance_mm, p.required_space_mm, p.product_dims_mm
+
+    def from_space(need, body, halves=1):
+        return None if need is None or body is None else max(0.0, (need - body) / halves)
+
+    def pick(stated, derived):
+        return derived if stated is None else stated if derived is None else max(stated, derived)
+
     # side_total(한쪽에만 두면 되는 옆 여유)은 어느 쪽에 둘지 몰라 사각형에는 넣지 않는다
-    unknown = (c.side is None and c.side_total is None) or c.back is None or c.top is None
-    return (c.side or 0) / 1000, (c.back or 0) / 1000, (c.top or 0) / 1000, unknown
+    side = pick(c.side, from_space(req.w, dims.w, 2))
+    top = pick(c.top, from_space(req.h, dims.h))
+    back = pick(c.back, from_space(req.d, dims.d))
+    missing = tuple(name for name, v in (("옆", side if side is not None else c.side_total), ("위", top), ("뒤", back))
+                    if v is None)
+    return (side or 0) / 1000, (back or 0) / 1000, (top or 0) / 1000, missing
+
+
+def clearance_unknown_label(missing: tuple[str, ...]) -> str:
+    """'뒤 여유 정보 없음 (제품 크기만으로 판단)': 빠진 쪽만 말한다."""
+    return f"{'·'.join(missing)} 여유 정보 없음 (제품 크기만으로 판단)"
 
 
 # ---------- 가구 위에 올려 두기 ----------
@@ -525,7 +546,7 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
             break
 
     if clear_unknown:
-        add("clearance_unknown", Verdict.CONDITIONAL)
+        add("clearance_unknown", Verdict.CONDITIONAL, label=clearance_unknown_label(clear_unknown))
     if cfg.scanned_max_conditional:
         add("scan_based", Verdict.CONDITIONAL)
     v = worst(verdicts) if verdicts else Verdict.FIT
@@ -538,8 +559,10 @@ _RANK = {Verdict.FIT: 0, Verdict.CONDITIONAL: 1, Verdict.UNKNOWN: 2, Verdict.NO_
 
 def find_spot(room: Room, product: Product, cfg: FitConfig | None = None, others: Iterable[dict] = (),
               hidden: Iterable[str] = (), step_m: float = 0.1,
-              near: Iterable[tuple[g.Pt, float]] = (), window_walls: Optional[Iterable[str]] = None) -> Optional[PoseResult]:
+              near: Iterable[tuple[g.Pt, float]] = (), window_walls: Optional[Iterable[str]] = None,
+              where=None) -> Optional[PoseResult]:
     """벽을 따라 step_m 간격으로 등을 붙여 놓아 보고 가장 잘 들어가는 자리를 고른다.
+    where: 가운데 점을 받아 찾아도 되는 곳인지 돌려주는 함수 (영역 안만 찾을 때, recommender.areas).
     적합 > 조건부 순, 같으면 걸리는 이유가 적은 곳, 그다음 벽 가운데에 가까운 곳. 어디에도 안 들어가면 None.
     near: (가운데, 폭의 반) 목록. 주면 그중 가장 가까운 것 바로 옆을 먼저 고른다 (식기세척기는 싱크대 옆)."""
     cfg = cfg or FitConfig()
@@ -574,6 +597,8 @@ def find_spot(room: Room, product: Product, cfg: FitConfig | None = None, others
         for i in range(n):
             u = half + i * step_m
             pose = Pose(f.to_world(u, v), math.atan2(ny, nx), wall.wall_id)
+            if where is not None and not where(pose.center_xz):
+                continue
             r = check_pose(room, product, pose, cfg, others=others, hidden=hidden, window_walls=window_walls)
             if r.verdict == Verdict.NO_FIT:
                 continue

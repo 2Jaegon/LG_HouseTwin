@@ -37,7 +37,7 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .sample:hover:not(:disabled) .sample-img { box-shadow: 0 0 0 1.5px var(--ink); }
 .sample:hover:not(:disabled) .sample-img img { transform: scale(1.03); }
 .sample b { padding: 0 2px; font-size: 14px; text-align: left; }
-.sample-img em { left: 8px; top: 8px; font-size: 11px; padding: 2px 8px; background: rgba(255, 255, 255, .92); }
+.sample-img em { left: 8px; top: 8px; font-size: 12px; padding: 2px 8px; background: rgba(255, 255, 255, .92); }
 .start-foot .primary { border-radius: 999px; padding: 11px 22px; }
 .hauni-start { border-radius: 999px; }
 
@@ -398,8 +398,36 @@ body:has(.mk) .onb-card {
 .visit-chip.on b, .visit-chip.on span, .visit-chip:has(:checked) b, .visit-chip:has(:checked) span { color: var(--lg); }
 .visit-chip small { font-size: 11.5px; color: var(--graphite); line-height: 1.4; }
 
-.visit-dt-wrap { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-.visit-dt-preview { font-size: var(--t-xs); color: var(--graphite); }
+/* 신청 항목: 칩 묶음은 fieldset, 제목은 label과 같게. 필수는 빨간 '필수', 선택은 회색 (선택) */
+fieldset.visit-field { border: 0; padding: 0; min-width: 0; }
+.visit-field > legend { padding: 0; margin: 0 0 6px; font-weight: 600; color: var(--ink); font-size: var(--t-sm); }
+.visit-field > legend em, .visit-legend em, .visit-check em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--lg); margin-left: 4px; }
+.visit-legend { font-size: var(--t-xs); }
+.visit-month { margin-left: 6px; font-weight: 500; font-size: var(--t-xs); }
+.visit-legend em { margin: 0 2px 0 0; }
+.visit-chips.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.visit-field .hint-sm { margin: 6px 0 0; }
+/* 희망 날짜: 일주일을 한 줄 달력처럼 */
+.visit-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.visit-chip.day { align-items: center; gap: 0; padding: 8px 0 7px; min-height: 52px; justify-content: center; }
+.visit-chip.day small { font-size: 11px; white-space: nowrap; }
+.visit-chip.day b { font-size: 18px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+fieldset[aria-invalid="true"] .visit-days, .visit-days:has([aria-invalid="true"]) { outline: 1px solid var(--nofit); outline-offset: 3px; border-radius: var(--r-card); }
+.visit-agree { padding-top: 12px; border-top: 1px solid var(--line-soft); margin-top: 16px; }
+.visit-check { display: flex; align-items: center; gap: 8px; font-size: var(--t-sm); font-weight: 600; color: var(--ink); cursor: pointer; min-height: 32px; }
+.visit-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--lg); flex: none; }
+.visit-check input[aria-invalid="true"] { outline: 2px solid var(--nofit); outline-offset: 2px; }
+.visit-agree-more { margin: 2px 0 0 26px; font-size: var(--t-xs); color: var(--graphite); }
+.visit-agree-more summary { cursor: pointer; width: fit-content; }
+.visit-agree-more p { margin: 4px 0 0; line-height: 1.5; }
+@media (max-width: 680px) { .visit-chips.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .visit-chips.three .visit-chip { padding: 9px 4px; } }
+
+/* 진행 막대: 접수 → 기사 배정 → 방문 예정 → 완료 */
+.visit-bar { list-style: none; margin: 2px 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.visit-bar li { font-size: 11px; color: var(--graphite); padding-top: 7px; border-top: 3px solid var(--line); white-space: nowrap; }
+.visit-bar li.done { border-top-color: var(--fit); color: var(--ink); }
+.visit-bar li.now { border-top-color: var(--lg); color: var(--lg); font-weight: 700; }
+.visit-item .visit-when { font-size: var(--t-sm); font-weight: 600; color: var(--ink); }
 
 .visit-note-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .visit-tag {
@@ -445,3 +473,104 @@ body:has(.mk) .onb-card {
   padding: 6px 10px; border-radius: 8px; background: var(--sheet);
   color: var(--ink); font-size: var(--t-xs); border: 1px solid var(--line-soft);
 }
+
+/* 기사 화면: 내 배정이 맨 위, 스캔 등록은 아래 */
+.tech-home { display: grid; gap: 16px; max-width: 760px; }
+.tech-home .panel h2 { display: flex; align-items: center; gap: 8px; }
+.tech-req-top { justify-content: flex-start; }
+.tech-req-top .muted { margin-left: auto; font-size: var(--t-xs); }
+.tech-req p { font-size: var(--t-sm); }
+.tech-req-act { flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.tech-req-act input { width: auto; min-width: 0; flex: 1 1 200px; }
+
+/* 관리자: 방문 신청 카드. 왼쪽 고객 정보, 오른쪽 배정 */
+.admin-tabs { display: flex; gap: 4px; margin: 4px 0 16px; border-bottom: 1px solid var(--line); }
+.admin-tabs a { padding: 10px 14px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--graphite); font-weight: 600; text-decoration: none; }
+.admin-tabs a:hover { color: var(--ink); }
+.admin-tabs a.on { color: var(--ink); border-bottom-color: var(--lg); }
+.admin-visits { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.admin-visit { padding: 14px 16px; }
+.admin-visit-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.admin-visit-top .muted { margin-left: auto; font-size: var(--t-xs); }
+.admin-visit-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+.admin-visit-body p { margin: 0 0 4px; font-size: var(--t-sm); }
+.admin-visit-form { display: grid; gap: 4px; align-content: start; }
+.admin-visit-form label { margin: 4px 0 0; font-size: var(--t-xs); }
+.admin-visit-form .row { margin-top: 8px; }
+.admin-empty { padding: 24px 0; }
+@media (max-width: 700px) { .admin-visit-body { grid-template-columns: 1fr; } }
+
+/* ---- 2026-12-08 한 겹 더: 그림자는 3D·화면 위에 떠 있는 것에만 하나, 빨강은 아껴 두고 강조는 굵기로 ----
+   (awesome-design-skills의 claude 원칙에서 우리 브랜드에 맞는 것만: 가는 선으로 나누기, 강조색 아끼기, 상태 분명히) */
+:root {
+  /* 화면 흐름 안의 판(라이브러리·3D 판·오른쪽 판)은 선만 */
+  --shadow-elevated: none;
+  /* 떠 있는 것(말풍선·작은 지도·하우니·창)은 작고 옅은 그림자 하나 */
+  --shadow-float: 0 1px 2px rgba(29, 28, 26, .06), 0 10px 24px -14px rgba(29, 28, 26, .26);
+}
+/* 판 안 버튼에는 그림자 대신 선 */
+.stage .toolbar .icon-row, .stage .toolbar #pinBtn, .stage .toolbar #homeBtn, .stage .toolbar .furn-btn { box-shadow: none; }
+.stage .toolbar .icon-btn:hover:not(:disabled) { box-shadow: none; }
+.sim-switches { box-shadow: var(--shadow-float); }
+.minimap :is(.mini-grow, .pip-swap) { box-shadow: none; border: 1px solid var(--line); }
+
+/* 도구 이름이 10.5px라 읽기 힘들었다 */
+.stage .toolbar .icon-btn[data-l] { min-width: 56px; }
+.stage .toolbar .icon-btn[data-l]::after { font-size: 11.5px; }
+
+/* 도면과 다른 벽 알림: 분홍 띠 대신 흰 띠에 왼쪽 빨간 선. 빨강은 아이콘과 '스캔대로 둘게요' 하나에만 */
+.stage > .diff-bar { background: var(--sheet); box-shadow: inset 3px 0 0 var(--lg); }
+@media (max-width: 720px) {
+  /* 폰: 알림이 3D 화면 1/3을 덮고 하우니 버튼이 글을 가렸다. 글은 두 줄, 버튼은 한 줄로 줄이고 하우니 자리는 비워 둔다 */
+  .stage > .diff-bar { gap: 6px; padding: 8px 10px; font-size: 12.5px; }
+  .stage > .diff-bar p { padding-right: 60px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
+  .stage > .diff-bar button { min-height: 32px; padding: 5px 11px; font-size: 12.5px; }
+  .stage > .diff-bar .diff-tag { display: none; } /* 왼쪽 빨간 선이 대신 알린다. 느낌표가 혼자 한 줄을 차지했다 */
+}
+
+/* 설문 창: 무거운 그림자 대신 선과 옅은 그림자 */
+html body .onb .onb-card { border: 1px solid var(--line-soft); box-shadow: 0 1px 2px rgba(29, 28, 26, .06), 0 20px 48px -24px rgba(29, 28, 26, .3); }
+
+/* 지예 12-09 ⑧ 파일 버튼: 저장만 늘 보이고, 새로 만들기·불러오기·다른 이름으로 저장은 ⋯를 눌러 펼친다 */
+.file-more { position: relative; display: inline-flex; }
+.fbtn.icon-only { width: 36px; padding: 0; justify-content: center; }
+.fbtn.icon-only .ic { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.studio.app .fbtn.icon-only { width: 34px; padding: 0; }
+.studio.app #fileMore .ic { display: inline-block; }
+.file-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; display: flex; flex-direction: column; gap: 2px; min-width: 200px; padding: 6px;
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(29, 28, 26, .06), 0 16px 32px -18px rgba(29, 28, 26, .3); }
+.file-menu[hidden] { display: none; }
+.file-menu .fbtn, .studio.app .file-menu .fbtn { width: 100%; justify-content: flex-start; height: 38px; padding: 0 12px; border: 0; border-radius: 10px; background: none; font-size: 14px; gap: 8px; }
+.file-menu .fbtn:hover:not(:disabled) { background: var(--warm-grey); border: 0; }
+.studio.app .file-menu .fbtn .ic { display: inline-block; }
+
+/* 지예 12-09 ⑥ 구매·설치 카드 접기: 접으면 합계 알약 하나만 (3D를 덜 가리게). 폰 배치는 아래 서랍이라 그대로 */
+.order-fold { display: none; }
+.studio:not(.app) .side .order-bar { position: relative; }
+.studio:not(.app) .order-fold { display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font-weight: 600; color: var(--ink); }
+.studio:not(.app) .order-fold .ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .16s var(--ease); }
+.studio:not(.app) .order-bar.folded { justify-self: end; width: auto; padding: 0 !important; background: none; box-shadow: none; }
+.studio:not(.app) .order-bar.folded #orderBody { display: none; }
+.studio:not(.app) .order-bar.folded .order-fold { padding: 10px 14px 10px 16px; border-radius: 999px; background: var(--sheet); box-shadow: var(--shadow-float); font-size: 13.5px; }
+.studio:not(.app) .order-bar.folded .order-fold b { font-weight: 700; }
+.studio:not(.app) .order-bar.folded .order-fold .ic { transform: rotate(180deg); }
+.studio:not(.app) .order-bar:not(.folded) .order-fold { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; justify-content: center; border-radius: 8px; background: none; }
+.studio:not(.app) .order-bar:not(.folded) .order-fold:hover { background: var(--warm-grey); }
+.studio:not(.app) .order-bar:not(.folded) .order-fold > span { display: none; }
+.studio:not(.app) .order-bar:not(.folded) .order-total { padding-right: 32px; }
+.studio:not(.app) .side:has(.order-bar.folded) { width: auto; }
+
+/* 지예 12-09 ② 문 열기·색·크기 조절과 제품 상세는 물건 위·3D 가운데가 아니라 3D 오른쪽에 붙여 띄운다 (보기 버튼 줄 왼쪽) */
+.studio:not(.app) .act-bar.docked { left: auto !important; right: 92px; top: 60px !important; bottom: auto; transform: none !important;
+  width: 340px; max-width: calc(100% - 120px); max-height: calc(100% - 200px); overflow-y: auto; }
+.studio:not(.app) .act-bar.docked::after { display: none; }
+.studio:not(.app) .act-bar.docked.colouring, .studio:not(.app) .act-bar.docked.sizing { flex-direction: column; align-items: stretch; flex-wrap: wrap; }
+.studio:not(.app) .pd-modal { left: auto; right: 92px; top: 118px; max-height: calc(100% - 260px); } /* 아래 구매·설치 알약을 덮지 않게 */
+/* 벽면 맞춤가구 편집기(오른쪽)에서 '가전 변경'을 누르면 가전 고르는 목록도 같은 오른쪽 자리에 */
+@media (min-width: 901px) {
+  .studio:not(.app).appliance-picking.pick-from-run { grid-template-columns: minmax(0, 1fr) 390px; grid-template-areas: "head head" "stage lib"; }
+  .studio:not(.app).appliance-picking.pick-from-run .lib-fold { display: none; }
+}
+/* ui-ux-pro-max 검토 (12-09): 12px보다 작은 글자 없애기 */
+.studio .door-panel .dp-tag { font-size: 12px; } /* doors.css가 이 파일보다 늦게 읽혀서 한 단계 더 좁힌다 */
+@media (prefers-reduced-motion: reduce) { .studio .order-fold .ic { transition: none; } }

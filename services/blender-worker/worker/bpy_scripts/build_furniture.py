@@ -682,6 +682,30 @@ def washer_dryer(w, h, d):
     bar("door_glass", "glass:dark_glass", (0, cy, zf + 0.03), (0, cy, zf + 0.04), r * 0.74, "ppe")
 
 
+def basin(w, h, d):
+    """욕실 세면대: 손잡이 없는 무광 하부장 문 두 짝 + 흰 도기 일체형 상판(가운데 둥근 볼, 배수구) + 광택 크롬 원홀 레버 수전.
+    주방 싱크대(sink)와 스캔 종류는 같고, 욕실 안이면 이 모양으로 그린다 (worker/rooms.py bath_sinks). 정면 +Z."""
+    base, top = 0.08, 0.1  # 걸레받이, 도기 상판 두께(앞면이 두툼한 일체형)
+    zf = d / 2 - 0.012
+    part("plinth", "plinth", -w / 2 + 0.03, w / 2 - 0.03, -d / 2, d / 2 - 0.06, 0, base, "ses", 0.003)
+    part("body", "white:matte", -w / 2 + 0.008, w / 2 - 0.008, -d / 2, zf - 0.02, base, h - top, "sss", 0.003)
+    _channel("door", -w / 2 + 0.008, w / 2 - 0.008, h - top, zf, drop=0.025)
+    _flat_doors("door", "white:matte", -w / 2 + 0.008, w / 2 - 0.008, base, h - top - 0.025, zf, 2)
+    slab("top", "porcelain", -w / 2, w / 2, -d / 2, d / 2, h - top, h, "ses", corner=0.03, edge=0.012)
+    # 볼: 상판 윗면에 살짝 들어간 둥근 안쪽 (조금 어두운 도기) + 배수구. 뒤에는 수전 놓을 턱
+    bz0, bz1 = -d / 2 + 0.11, d / 2 - 0.045
+    slab("bowl", "bowl_in:ceramic", -w / 2 + 0.07, w / 2 - 0.07, bz0, bz1, h - 0.004, h + 0.001, "sse",
+         corner=min(0.14, (bz1 - bz0) / 2 - 0.005), edge=0.002, seg=12)
+    cyl("drain", "metal", 0, (bz0 + bz1) / 2 + 0.02, 0.018, h + 0.001, h + 0.003, "pep", 24)
+    # 수전: 뒤 턱 가운데 원기둥 몸통, 앞으로 나온 토수구, 위에 레버
+    fz = -d / 2 + 0.06
+    cyl("faucet_base", "faucet:chrome", 0, fz, 0.024, h, h + 0.012, "pee", 32)
+    cyl("faucet_body", "faucet:chrome", 0, fz, 0.017, h + 0.012, h + 0.16, "pee", 32)
+    bar("faucet_spout", "faucet:chrome", (0, h + 0.145, fz), (0, h + 0.13, fz + 0.12), 0.011, "pee")
+    ball("faucet_tip", "faucet:chrome", 0, h + 0.13, fz + 0.12, 0.011, "pee")
+    bar("faucet_lever", "faucet:chrome", (0, h + 0.165, fz - 0.005), (0, h + 0.18, fz + 0.06), 0.006, "pee")
+
+
 def television(w, h, d):
     """TV: 얇은 검은 테 화면. 깊이가 있으면(받침에 세운 TV) 아래 받침 발."""
     panel = min(d, 0.06)
@@ -782,6 +806,7 @@ TEMPLATES = {  # 기준 크기 (m): 스캔에서 자주 나오는 크기 근처
     "washer_dryer": ((0.6, 0.85, 0.65), washer_dryer),
     "television": ((1.45, 0.84, 0.06), television),
     "toilet": ((0.4, 0.78, 0.7), toilet),
+    "basin": ((0.6, 0.85, 0.45), basin),
     "bathtub": ((1.6, 0.55, 0.75), bathtub),
     "fireplace": ((1.2, 1.1, 0.4), fireplace),
     "stairs": ((1.0, 2.6, 3.4), stairs),

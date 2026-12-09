@@ -252,6 +252,34 @@ def move_product(placement_id: Annotated[str, Field(description="list_placements
 
 @mcp.tool()
 @_wrap
+def suggest_alternatives(placement_id: Annotated[str, Field(description="list_placements의 배치 ID (예: pl_001)")],
+                         project_id: PID = None) -> dict:
+    """놓은 제품이 불가·조건부일 때 같은 자리에 들어가는 같은 종류 제품 상위 3개. 판정·차이·이유는 코드가 계산한 값만 전달할 것."""
+    return svc().alternatives(_pid(project_id), placement_id)
+
+
+MM = Annotated[Optional[float], Field(ge=50, le=30000)]
+
+
+@mcp.tool()
+@_wrap
+def measure_spot(placement_id: Annotated[Optional[str], Field(description="놓은 가전의 배치 ID. 그 가전 뒤 자리")] = None,
+                 wall_id: Annotated[Optional[str], Field(description="가전 없이 잴 때: 자리의 뒷벽 ID (get_room)")] = None,
+                 at: Annotated[Optional[XZ], Field(description="wall_id와 함께: 그 벽 앞 방 쪽 한 점 [x, z]")] = None,
+                 w_mm: MM = None, h_mm: MM = None, d_mm: MM = None,
+                 clear: Annotated[bool, Field(description="잰 값을 지우고 처음 모양으로")] = False,
+                 project_id: PID = None) -> dict:
+    """가전 자리(벽감·벽 구간)의 지금 폭·높이·깊이(mm)를 보고, 줄자로 잰 값을 넣으면 그 자리 벽만 옮겨 다시 판정한다. 값 없이 부르면 보기만."""
+    pid, spot = _pid(project_id), {"placement_id": placement_id, "wall_id": wall_id, "at": at}
+    if clear:
+        return svc().clear_site_measure(pid, **spot)
+    if w_mm is None and h_mm is None and d_mm is None:
+        return svc().site_info(pid, **spot)
+    return svc().set_site_measure(pid, w_mm=w_mm, h_mm=h_mm, d_mm=d_mm, **spot)
+
+
+@mcp.tool()
+@_wrap
 def list_placements(project_id: PID = None) -> list[dict]:
     """지금 놓여 있는 제품 목록(위치, 방향, 색, 판정, 이유)."""
     return svc().get_project(_pid(project_id))["scene_state"]["placements"]

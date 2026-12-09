@@ -1,0 +1,179 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import * as THREE from '../../apps/web/vendor/three/three.module.min.js';
+const catalog={models:[...JSON.parse(await readFile(new URL('../../data/lights/pendants.json',import.meta.url))).models.map(m=>({...m,place:'pendant'})),...JSON.parse(await readFile(new URL('../../data/lights/fixtures.json',import.meta.url))).models]};
+const model=key=>catalog.models.find(m=>m.key===key);
+const policy=()=>import('../../apps/web/js/pendant3d.js');
+const ui=()=>import('../../apps/web/js/pendant.js');
+function fakeModel(m){
+  const root=new THREE.Group();
+  for(const [i,ln] of (m.lamp_nodes||[]).entries()){
+    const lamp=new THREE.Group();lamp.name=ln.lamp||'single';root.add(lamp);
+    const cord=new THREE.Mesh(new THREE.BoxGeometry(.0035,1,.0035),new THREE.MeshStandardMaterial());cord.name=ln.cord;cord.geometry.translate(0,-.5,0);cord.position.y=-m.above_cord_mm/1000;lamp.add(cord);
+    const assembly=new THREE.Group();assembly.name=ln.shade_assembly;lamp.add(assembly);
+    const shade=new THREE.Mesh(new THREE.BoxGeometry(m.shade.w_mm/1000,m.shade.h_mm/1000,m.shade.d_mm/1000),new THREE.MeshStandardMaterial());shade.name='shade'+i;shade.position.y=-(m.below_cord_mm-m.shade.h_mm/2)/1000;assembly.add(shade);
+    const bottom=new THREE.Object3D();bottom.name=ln.bottom;bottom.position.y=-m.below_cord_mm/1000;assembly.add(bottom);
+  }
+  if(!m.lamp_nodes){const item=new THREE.Mesh(new THREE.BoxGeometry(.1,.1,.1),new THREE.MeshStandardMaterial());item.name='Body';root.add(item);for(const name of m.nodes||[]){if(name==='Body')continue;const part=new THREE.Mesh(new THREE.BoxGeometry(.1,.01,.01),new THREE.MeshStandardMaterial());part.name=name;root.add(part);}}
+  return {scene:root};
+}
+for(const key of ['dome1','dome3','wave1','bell2','saucer1','globe1','pebble6','ribbon2','loop1','linear1'])test(key+' preserves shade geometry and adjusts only cord nodes',async()=>{
+  const {createLightLayer}=await policy(),m=model(key),loaded=fakeModel(m),scene=new THREE.Scene();
+  // A single pendant's raw GLB scene has the model nodes directly below its root.
+  if(!m.lamp_nodes[0].lamp){const single=loaded.scene.children[0];single.removeFromParent();loaded.scene=single;}
+  const original=loaded.scene.getObjectByName('shade0').geometry.attributes.position.array.slice();
+  const layer=createLightLayer(scene,{loadModel:async()=>loaded,wake(){}});
+  const light={light_id:'l',model:key,center_xz:[3,2],row_rad:0,on:true,lamps:Array.from({length:m.lamps},(_,i)=>({anchor_xz:[3+(i-(m.lamps-1)/2)*.65,2],anchor_y_mm:2600,cord_mm:500}))};
+  await layer.set([light],catalog);const info=layer.info('l');
+  assert.equal(info.lamps.length,m.lamps);for(const lamp of info.lamps){assert.ok(Math.abs(lamp.cord_mm-500)<.02);assert.ok(Math.abs(lamp.shade_bottom_mm-(2600-m.fixed_mm-500))<.02);}
+  assert.deepEqual(loaded.scene.getObjectByName('shade0').geometry.attributes.position.array,original);
+  layer.dispose();assert.equal(scene.children.length,0);
+});
+test('under-cabinet stretch changes profile span and end caps without scaling the body root',async()=>{
+  const {applyLightPose}=await policy(),m=model('undercab1'),root=fakeModel(m).scene;
+  applyLightPose(root,m,{center_xz:[1,2],position_y_mm:1500,length_mm:1200});
+  assert.equal(root.scale.x,1);assert.ok(Math.abs(root.getObjectByName('Profile').scale.x-1194/594)<1e-8);
+  assert.equal(root.getObjectByName('EndCap_1').position.x,-.5985);assert.equal(root.getObjectByName('EndCap_2').position.x,.5985);
+});
+test('late 3D loads cannot resurrect a deleted or replaced light',async()=>{
+  const {createLightLayer}=await policy(),scene=new THREE.Scene(),m=model('floor1');let finish;
+  const layer=createLightLayer(scene,{loadModel:()=>new Promise(r=>finish=r),wake(){}});
+  const old=layer.set([{light_id:'old',model:'floor1',center_xz:[1,1],position_y_mm:0}],catalog);
+  await layer.set([],catalog);finish(fakeModel(m));await old;assert.deepEqual(layer.info(),[]);layer.dispose();
+});
+test('library distinguishes all 15 mount types and labels them as unverified planning models',async()=>{
+  const {libraryHtml}=await ui();const html=libraryHtml(catalog);
+  assert.equal((html.match(/data-light-model=/g)||[]).length,15);
+  for(const label of ['펜던트','바닥 스탠드','벽등','테이블 램프','천장 매입등','상부장 하부등'])assert.ok(html.includes(label));
+  assert.match(html,/설치 확인 전/);assert.doesNotMatch(html,/설치 완료/);
+});
+test('placement payload preserves model and explicit dimensions without treating unknown checks as true',async()=>{
+  const {placementBody}=await ui();const body=placementBody(model('dome3'),{center_xz:[3,2],bottom_mm:1700,spacing_mm:700,row_deg:15,power:'unknown',support:'no'},true);
+  assert.equal(body.model,'dome3');assert.equal(body.spacing_mm,700);assert.equal(body.dry_run,true);
+  assert.deepEqual(body.site_checks,{support:false});assert.ok(Math.abs(body.row_rad-Math.PI/12)<1e-9);
+});
+test('ray picking ignores hidden light meshes and hidden ancestors',async()=>{
+  const {createLightLayer}=await policy(),scene=new THREE.Scene(),layer=createLightLayer(scene,{loadModel:async()=>fakeModel(model('floor1'))});
+  await layer.set([{light_id:'floor',model:'floor1',center_xz:[0,0],position_y_mm:0}],catalog);scene.updateMatrixWorld(true);
+  const ray=new THREE.Raycaster(new THREE.Vector3(0,0,2),new THREE.Vector3(0,0,-1));assert.equal(layer.pick(ray),'floor');
+  layer.group.children[0].visible=false;assert.equal(layer.pick(ray),null);
+  layer.group.children[0].visible=true;layer.group.visible=false;assert.equal(layer.pick(ray),null);layer.dispose();
+});
+
+class Host{
+  scrollTop=88;scrollLeft=0;elements=new Map();html='';
+  set innerHTML(value){this.html=value;this.elements.clear();}get innerHTML(){return this.html;}
+  querySelectorAll(selector){
+    if(!selector.startsWith('['))return [];
+    const attr=selector.slice(1,-1).split('=')[0],wanted=selector.match(/="([^"]+)"/)?.[1];
+    return [...this.html.matchAll(/<[^/!][^>]*>/g)].filter(m=>new RegExp('(?:^|\\s)'+attr+'(?:="([^"]*)")?(?=\\s|>)').test(m[0])).map(m=>{
+      const value=m[0].match(new RegExp(attr+'="([^"]*)"'))?.[1];if(wanted!==undefined&&value!==wanted)return null;
+      if(!this.elements.has(m.index)){const dataset={};for(const a of m[0].matchAll(/data-([\w-]+)="([^"]*)"/g))dataset[a[1].replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=a[2];
+        this.elements.set(m.index,{dataset,disabled:false,handlers:{},value:m[0].match(/value="([^"]*)"/)?.[1],addEventListener(k,fn){this.handlers[k]=fn;}});}
+      return this.elements.get(m.index);
+    }).filter(Boolean);
+  }
+  querySelector(selector){return this.querySelectorAll(selector)[0] || null;}
+}
+test('refreshContext preserves typed fields and scroll and ignores older mount responses',async()=>{
+  const {mountLighting}=await ui(),host=new Host(),pending=[];let nextContext=false;
+  const ctx={pid:'p',api:async path=>{if(path.endsWith('/models'))return catalog;if(nextContext)return new Promise(resolve=>pending.push(resolve));return {base:{mm:2600,confirmed:false,src:'scan'},mounts:{walls:[],supports:[]}};},getScene:()=>({ceiling_lights:[]}),arm(){},restore(){},toast(){},disarm(){}};
+  const handle=mountLighting(host,ctx);await handle.ready;
+  host.querySelector('[data-light-model="table1"]').handlers.click();
+  const field=host.querySelector('[data-light-field="row_deg"]');field.value='15';field.handlers.change();host.scrollTop=730;
+  nextContext=true;assert.equal(typeof handle.refreshContext,'function');const old=handle.refreshContext(),fresh=handle.refreshContext();
+  pending[1]({base:{mm:2600,confirmed:true,src:'measured'},mounts:{walls:[],supports:[{id:'new-table',kind:'surface',label:'새 식탁'}]}});await fresh;
+  assert.match(host.innerHTML,/new-table/);assert.equal(host.querySelector('[data-light-field="row_deg"]').value,'15');assert.equal(host.scrollTop,730);
+  pending[0]({mounts:{walls:[],supports:[{id:'old-table',kind:'surface',label:'옛 식탁'}]}});await old;
+  assert.doesNotMatch(host.innerHTML,/old-table/);handle.dispose();
+});
+
+function controller(){
+  const host=new Host(),requests=[],info={base:{mm:2600,confirmed:true,src:'measured'},mounts:{walls:[],supports:[{id:'table',kind:'surface',label:'실제 식탁'}]}};
+  let committed={ceiling_lights:[]},scene=structuredClone(committed),arm=null,restores=0;
+  const ctx={pid:'p',api:async(path,opts)=>{
+    const body=opts?.body?JSON.parse(opts.body):null;requests.push({path,body,method:opts?.method});
+    if(path.endsWith('/models'))return catalog;
+    if(path.endsWith('/ceiling'))return opts?.method==='PUT'?{base:{mm:body.base_mm,src:body.base_source,confirmed:body.base_confirmed},scene_state:scene}:info;
+    if(opts?.method==='DELETE')return {applied:true,scene_state:{ceiling_lights:[]}};
+    const old=committed.ceiling_lights[0],light={...old,...body,model:body.model||old?.model,light_id:body.dry_run?'preview':'saved',center_xz:body.center_xz||old?.center_xz};
+    return {applied:body.dry_run===false,check:{can_place:true,state:'check',issues:[{level:'check',label:'전원 확인 필요'}]},light,scene_state:{ceiling_lights:[light]}};
+  },getScene:()=>scene,onScene:r=>{scene=structuredClone(r.scene_state);if(r.applied)committed=structuredClone(scene);},arm:fn=>{arm=fn;},restore:()=>{restores++;scene=structuredClone(committed);},toast(){},disarm(){},onSelect(){}};
+  return {host,ctx,requests,get arm(){return arm;},get restores(){return restores;},get scene(){return scene;}};
+}
+test('controller previews before apply, invalidates edited input, restores cancellation and deletes saved lights',async()=>{
+  const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="floor1"]').handlers.click();x.arm([2,2]);await new Promise(r=>setTimeout(r,0));
+  assert.equal(x.requests.at(-1).body.dry_run,true);assert.equal(x.scene.ceiling_lights[0].light_id,'preview');
+  await x.host.querySelector('[data-light-apply]').handlers.click();assert.equal(x.scene.ceiling_lights[0].light_id,'saved');
+  const row=x.host.querySelector('[data-light-field="row_deg"]');row.value='20';row.handlers.change();assert.match(x.host.innerHTML,/data-light-apply disabled/);
+  await x.host.querySelector('[data-light-preview]').handlers.click();assert.equal(x.requests.at(-1).method,'PATCH');assert.equal(x.requests.at(-1).body.model,undefined);
+  x.host.querySelector('[data-light-cancel]').handlers.click();assert.equal(x.scene.ceiling_lights[0].light_id,'saved');
+  await x.host.querySelector('[data-light-delete]').handlers.click();assert.deepEqual(x.scene.ceiling_lights,[]);
+  handle.dispose();assert.ok(x.restores>=3);
+});
+test('after applying a light the panel offers one more of the same model instead of only moving it',async()=>{
+  const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="floor1"]').handlers.click();x.arm([2,2]);await new Promise(r=>setTimeout(r,0));
+  await x.host.querySelector('[data-light-apply]').handlers.click();
+  assert.match(x.host.innerHTML,/<button data-light-arm>이 조명 옮기기</);
+  const more=x.host.querySelector('[data-light-another]');assert.ok(more,'같은 조명 하나 더 놓기 버튼');
+  more.handlers.click();x.arm([3,1]);await new Promise(r=>setTimeout(r,0));
+  const last=x.requests.at(-1);
+  assert.equal(last.method,'POST');assert.equal(last.path,'/api/projects/p/ceiling-lights');
+  assert.equal(last.body.model,'floor1');assert.deepEqual(last.body.center_xz,[3,1]);assert.equal(last.body.dry_run,true);
+  handle.dispose();
+});
+test('saving ceiling information preserves the already loaded real mounting surfaces',async()=>{
+  const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="table1"]').handlers.click();assert.match(x.host.innerHTML,/실제 식탁/);
+  x.host.querySelector('[data-light-ceiling]').value='2700';x.host.querySelector('[data-light-ceiling-source]').value='measured';x.host.querySelector('[data-light-ceiling-confirmed]').checked=true;
+  await x.host.querySelector('[data-light-ceiling-save]').handlers.click();assert.match(x.host.innerHTML,/실제 식탁/);handle.dispose();
+});
+test('an in-flight apply keeps its generation when stale model, field and cancel handlers fire',async()=>{
+  const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="floor1"]').handlers.click();x.arm([2,2]);await new Promise(r=>setTimeout(r,0));
+  const modelClick=x.host.querySelector('[data-light-model="table1"]').handlers.click,input=x.host.querySelector('[data-light-field="row_deg"]'),cancel=x.host.querySelector('[data-light-cancel]').handlers.click;
+  const api=x.ctx.api;let finish;x.ctx.api=(path,opts)=>JSON.parse(opts?.body||'{}').dry_run===false?new Promise(r=>{finish=()=>api(path,opts).then(r);}):api(path,opts);
+  const applying=x.host.querySelector('[data-light-apply]').handlers.click();
+  modelClick();input.value='30';input.handlers.change();cancel();handle.select('some-other-light');
+  finish();await applying;assert.equal(x.scene.ceiling_lights[0]?.model,'floor1');assert.equal(x.scene.ceiling_lights[0]?.light_id,'saved');handle.dispose();
+});
+
+const pointLights=scene=>{const out=[];scene.traverse(o=>{if(o.isLight)out.push(o);});return out;};
+test('lit lights cast real light at each lamp; off lights and empty houses add none',async()=>{
+  const {createLightLayer}=await policy(),scene=new THREE.Scene(),m=model('dome3');
+  const layer=createLightLayer(scene,{loadModel:async()=>fakeModel(m)});
+  await layer.set([],catalog);assert.equal(pointLights(scene).length,0); // 조명 없는 집은 빛 계산을 안 늘린다
+  const lamps=Array.from({length:m.lamps},(_,i)=>({anchor_xz:[3+i*.6,2],anchor_y_mm:2600,cord_mm:500}));
+  await layer.set([{light_id:'p',model:'dome3',center_xz:[3.6,2],row_rad:0,on:true,lamps}],catalog);
+  const pool=pointLights(scene).length,glow=layer.glow();
+  assert.equal(glow.length,m.lamps);
+  for(const g of glow){assert.ok(g.intensity>0);assert.ok(g.position[1]<2.6 && g.position[1]>(2600-m.fixed_mm-500)/1000-.01);}
+  await layer.set([{light_id:'p',model:'dome3',center_xz:[3.6,2],row_rad:0,on:false,lamps}],catalog);
+  assert.equal(layer.glow().length,0);
+  assert.equal(pointLights(scene).length,pool); // 켜고 끌 때 빛 개수는 그대로 (재질 다시 컴파일 없음)
+  layer.dispose();assert.equal(pointLights(scene).length,0);
+});
+test('with more lit lights than the light pool, the ones nearest the eye shine and the pool size stays fixed',async()=>{
+  const {createLightLayer}=await policy(),scene=new THREE.Scene();
+  const layer=createLightLayer(scene,{loadModel:async()=>fakeModel(model('downlight1'))});
+  const row=Array.from({length:20},(_,i)=>({light_id:'d'+i,model:'downlight1',center_xz:[i,0],position_y_mm:2400}));
+  await layer.set(row,catalog);
+  const pool=pointLights(scene).length,lit=()=>layer.glow().map(g=>Math.round(g.position[0])).sort((a,b)=>a-b);
+  const n=lit().length;assert.ok(n>=8 && n<20,`비추는 매입등 ${n}개`);
+  layer.follow([19,1.6,0]);
+  assert.deepEqual(lit(),Array.from({length:n},(_,i)=>20-n+i)); // 눈 가까운 쪽부터
+  layer.follow([0,1.6,0]);
+  assert.deepEqual(lit(),Array.from({length:n},(_,i)=>i));
+  assert.equal(pointLights(scene).length,pool);
+  layer.dispose();
+});
+test('recessed downlight shines from just below the ceiling face',async()=>{
+  const {createLightLayer}=await policy(),scene=new THREE.Scene();
+  const layer=createLightLayer(scene,{loadModel:async()=>fakeModel(model('downlight1'))});
+  await layer.set([{light_id:'d',model:'downlight1',center_xz:[1,2],position_y_mm:2400}],catalog);
+  const [g]=layer.glow();assert.ok(g.position[1]<2.4 && g.position[1]>2.3);assert.ok(Math.abs(g.position[0]-1)<.06&&Math.abs(g.position[2]-2)<.06);
+  layer.dispose();
+});

@@ -13,6 +13,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "apps/web/models/furniture"
 NEEDED = ["chair", "table", "storage", "sofa", "bed"]
+MODELS = [*NEEDED, "basin"]  # basin = 욕실 세면대 (스캔 종류는 sink, 욕실 안이면 이 모양)
 
 
 def read_glb(path: Path) -> dict:
@@ -55,7 +56,7 @@ def test_model_bounds_match_reference_size(cat, index):
     assert abs(lo[1]) < 0.002 and abs(hi[0] + lo[0]) < 0.003 and abs(hi[2] + lo[2]) < 0.003
 
 
-@pytest.mark.parametrize("cat", NEEDED)
+@pytest.mark.parametrize("cat", MODELS)
 def test_every_part_has_rig_and_no_baked_rotation(cat, index):
     g = read_glb(DIR / index["models"][cat]["file"])
     parts = [n for n in g["nodes"] if "mesh" in n]
@@ -63,4 +64,19 @@ def test_every_part_has_rig_and_no_baked_rotation(cat, index):
     for n in parts:
         rig = (n.get("extras") or {}).get("rig", "")
         assert len(rig) == 3 and set(rig) <= set("spe"), n.get("name")
-        assert "rotation" not in n and "scale" not in n
+        assert "scale" not in n
+        assert "rotation" not in n or "s" not in rig, n.get("name")  # 기울인 막대(수전)는 늘리지 않는 부품만
+
+
+def test_basin_looks_like_a_washbasin_not_a_kitchen_sink(index):
+    """세면대: 하부장 위 도기 상판과 둥근 볼, 짧은 레버 수전. 주방 싱크대의 거위목 수전·스테인리스 개수대가 아니다."""
+    g = read_glb(DIR / index["models"]["basin"]["file"])
+    names = {n["name"] for n in g["nodes"] if "mesh" in n}
+    mats = {m["name"] for m in g["materials"]}
+    assert {"bowl", "faucet_spout", "faucet_lever"} <= names
+    assert not any(n.startswith("faucet_neck") for n in names) and "steel" not in mats
+    assert {"porcelain", "faucet", "white"} <= mats  # 도기, 수전·하부장 문은 웹에서 색을 바꾼다
+    # 폭·깊이는 기준 크기 안, 높이는 상판(도기) 높이가 기준 높이. 수전만 그 위로 나온다 (주방 싱크대와 같은 약속)
+    ref, (lo, hi) = index["models"]["basin"]["ref_m"], node_bounds(g)
+    assert abs((hi[0] - lo[0]) - ref["w"]) < 0.003 and abs((hi[2] - lo[2]) - ref["d"]) < 0.003 and abs(lo[1]) < 0.002
+    assert 0.0 < hi[1] - ref["h"] < 0.3

@@ -96,8 +96,10 @@ def test_simple_layout_from_corrected_mockup():
         assert path in REMODEL, path
     # 지예: 들어가는 건 굳이 표시하지 않고, 안 되는 것만 알린다 ('확인 필요'·'들어가요' 표시 없음)
     # 예외(지예, 2026-12-03): 도면에만 있는 벽 앞은 스캔이 못 본 곳이라 '확인 필요'로 보인다 (plan_only 줄에서만)
+    # 예외(유민, 2026-12-09, 지예 규칙 변경): 설치 이격 자료가 없는 제품은 '몸체는 들어가요 · 설치 여유는 확인 필요' (clearanceOpen 줄에서만)
     lines = [ln for ln in (REMODEL + GUIDE).splitlines() if "확인 필요" in ln and "현장 확인" not in ln]
-    assert 'badge rec' not in REMODEL and all(("onPlanWall" in ln or "planOnly" in ln or "plan_only" in ln or "도면에만" in ln) for ln in lines), lines
+    allowed = ("onPlanWall", "planOnly", "plan_only", "도면에만", "clearanceOpen", "CLEARANCE_OPEN", "설치 여유")
+    assert 'badge rec' not in REMODEL and all(any(k in ln for k in allowed) for ln in lines), lines
     assert "채광" in GUIDE and "와이파이" in GUIDE and "설치 가능합니다!" in GUIDE
 
 
@@ -343,3 +345,34 @@ def test_haeuni_shows_numbered_layouts_with_a_picture_and_speaks_first():
     assert "combo-no" in combos and "번으로 꾸미기" in combos               # 1·2·3번
     assert "/addons" in js and 'id="botHint"' in js                       # 꾸민 뒤 먼저 권한다
     assert "./js/hauni.js" in (WEB / "sw.js").read_text(encoding="utf-8")
+
+
+def test_file_buttons_fold_except_save():
+    """지예 12-09: 머리에는 저장만 보이고, 새로 만들기·불러오기·다른 이름으로 저장은 펼쳐서."""
+    head = REMODEL.split('<header class="studio-head">', 1)[1].split("</header>", 1)[0]
+    menu = head.split('id="fileMenu"', 1)[1].split("</div>", 1)[0]
+    for el in ('id="newBtn"', 'id="loadBtn"', 'id="saveAsBtn"'):
+        assert el in menu, el
+    assert 'id="saveBtn"' not in menu and 'id="saveBtn"' in head
+    assert 'id="fileMore"' in head and 'aria-expanded="false"' in head.split('id="fileMore"', 1)[0].rsplit("<button", 1)[1] + head.split('id="fileMore"', 1)[1].split(">", 1)[0]
+    assert head.split('id="fileMenu"', 1)[1].split(">", 1)[0].rstrip().endswith("hidden")
+
+
+def test_order_card_folds_and_remembers():
+    """지예 12-09: 구매·설치 카드는 접고 펼 수 있고(기본 접힘), 접은 상태를 기억한다."""
+    side = REMODEL.split('<div class="order-bar', 1)[1].split("</aside>", 1)[0]
+    assert 'id="orderFold"' in side and 'aria-controls="orderBody"' in side and 'id="orderBody"' in side
+    assert side.index('id="orderTotal"') > side.index('id="orderBody"') and side.index('id="orderBtn"') > side.index('id="orderBody"')
+    assert "orderOpen" in REMODEL and "saveUiState(pid, { orderOpen" in REMODEL
+
+
+def test_file_menu_is_a_disclosure_not_an_aria_menu():
+    """ui-ux-pro-max 검토: role=menu는 화살표 키 이동을 약속하는데 없다 → 펼침 버튼(disclosure)으로. 포커스가 메뉴 밖으로 나가면 닫는다."""
+    head = REMODEL.split('<header class="studio-head">', 1)[1].split("</header>", 1)[0]
+    assert 'role="menu"' not in head and 'role="menuitem"' not in head and "aria-haspopup" not in head
+    assert '"focusout"' in REMODEL.split('const fileMore = ', 1)[1].split("cleanup.push", 1)[0]
+
+
+def test_docked_panels_keep_keyboard_focus():
+    """ui-ux-pro-max 검토: 문 열기 창을 열고 닫을 때 키보드 포커스가 body로 사라지지 않게."""
+    assert "focusDocked(" in REMODEL and 'focusDocked("#actDoor")' in REMODEL
