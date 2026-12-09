@@ -449,7 +449,7 @@ test('re-set with new target animates instead of jumping', ...) // set(open 0) �
     - 창 목록 드롭다운
     - 창이 아닌 것을 누르면 toast "창문을 골라 주세요"
   - 고른 커튼:
-    - 버튼 `data-ct="inner-open|inner-close|outer-open|outer-close|both-open|both-close"`, 누르면 바로 `viewer.setCurtainOpen`을 부르고 PATCH
+    - 버튼 `data-ct="inner-open|inner-close|inner-half|outer-open|outer-close|outer-half|both-open|both-close"`(half = 0.5), 누르면 바로 `viewer.setCurtainOpen`을 부르고 PATCH
     - 색 견본 `data-ct-color`
     - 설치 방식 select
     - 이슈 목록(완전 개방 어려움·간섭·확인 필요)
@@ -460,7 +460,7 @@ test('re-set with new target animates instead of jumping', ...) // set(open 0) �
   - need_ceiling: 천장 입력란 → 기존 `PUT /api/projects/{pid}/ceiling`
 
 - [ ] **Step 1: 실패하는 테스트** — `curtainPanelHtml`이 다음을 지키는지 확인한다.
-  - 버튼 6개가 있다.
+  - 버튼 8개가 있다.
   - 색 견본이 6개이고 지금 색에 `aria-pressed="true"`가 붙는다.
   - limited 커튼에서 "완전 개방 어려움"이 보인다.
   - relink 커튼에서 개폐 버튼은 disabled이고 "다시 연결"이 보인다.
@@ -483,7 +483,7 @@ test('re-set with new target animates instead of jumping', ...) // set(open 0) �
 - 렌더 장면:
   - 벽(흰 무광)·창 구멍·바닥만 둔다. 조명은 거실과 같다(Khronos PBR Neutral, 노출 −0.7, 회색 스튜디오 HDRI).
   - 창 뒤에 밝은 면을 두어 비침을 본다.
-- 상태: A 속만 닫힘(겉 다 열림) ↔ 사진 1, B 겉만 닫힘 ↔ 사진 2, C 속 닫힘 + 겉 열림 ↔ 사진 3, D 반 열림(사진 없음, 주름 모임 확인), 정면·사선 각각.
+- 상태: A 속만 닫힘(겉 다 열림) ↔ 사진 1, B 겉만 닫힘 ↔ 사진 2, C 속 닫힘 + 겉 열림 ↔ 사진 3, D 반 열림(사진 없음, 주름 모임 확인), 정면·사선 각각. 썸네일 `OUT/renders/thumb.png`(512², 상태 C 사선, 배경 투명)도 만든다 → Task 11이 `apps/web/models/curtains/double_wave.png`로 복사.
 - `review.py compose --out OUT --refs <refs 폴더>`가 사진|렌더 나란히 시트를 만든다. `scores.json` 형식:
 
   `{"inner": {"look": n, "material": n, "note": "…"}, "outer": {...}, "set": {...}}`
