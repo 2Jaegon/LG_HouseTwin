@@ -112,3 +112,47 @@ def _inside(p, poly) -> bool:
         if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
             c = not c
     return c
+
+
+# 벽면 맞춤가구 세트의 방 (cabinet_presets.json starters의 room). 드레스룸은 따로 용도가 없어 이름으로 침실 세트에 붙인다
+SET_ROOM = {"bedroom": "bedroom", "utility": "utility", "veranda": "utility", "entrance": "entrance", "living": "living", "kitchen": "kitchen"}
+DRESS_WORDS = ("드레스", "dress", "옷방", "walk-in")
+# 벽 양쪽이 다 영역이면 붙박이장·세탁·신발장을 둘 방 쪽을 장 정면으로
+SIDE_RANK = ("bedroom", "utility", "veranda", "entrance", "kitchen", "living", "other")
+SIDE_M = 0.3  # 벽 가운데선에서 이만큼 떨어진 점으로 어느 영역인지 본다
+
+
+def is_dress(name: str | None) -> bool:
+    low = (name or "").lower()
+    return any(w in low for w in DRESS_WORDS)
+
+
+def room_for(purpose: str | None, name: str | None = None) -> str | None:
+    """영역 용도·이름 → 세트 방. 세트가 없는 곳(욕실 등)은 None."""
+    if purpose == "other":
+        return "bedroom" if is_dress(name) else None
+    return SET_ROOM.get(purpose or "")
+
+
+def wall_side(start, end, zones: list[dict]) -> dict | None:
+    """벽이 어느 영역에 붙어 있고 어느 쪽이 그 영역 안인지. zones: [{zone_id, purpose, name, polygon_m}].
+    벽 1/4·1/2·3/4 지점에서 양쪽으로 SIDE_M 떨어진 점이 둘 이상 든 영역을 그 쪽의 영역으로 본다.
+    돌려줌: {zone_id, purpose, name, inward: [x, z]} (inward = 그 영역 쪽 점) 또는 None."""
+    dx, dz = end[0] - start[0], end[1] - start[1]
+    L = (dx * dx + dz * dz) ** 0.5
+    if L < 1e-6:
+        return None
+    n = (-dz / L, dx / L)
+    found = []
+    for sign in (1, -1):
+        pts = [(start[0] + dx * t + n[0] * SIDE_M * sign, start[1] + dz * t + n[1] * SIDE_M * sign) for t in (0.25, 0.5, 0.75)]
+        for z in zones:
+            poly = z.get("polygon_m") or []
+            if len(poly) >= 3 and sum(_inside(p, poly) for p in pts) >= 2:
+                rank = SIDE_RANK.index(z.get("purpose")) if z.get("purpose") in SIDE_RANK else len(SIDE_RANK)
+                found.append((rank, sign, z, pts[1]))
+                break
+    if not found:
+        return None
+    _rank, _sign, z, mid = min(found, key=lambda f: f[0])
+    return {"zone_id": z.get("zone_id"), "purpose": z.get("purpose"), "name": z.get("name"), "inward": [round(mid[0], 4), round(mid[1], 4)]}

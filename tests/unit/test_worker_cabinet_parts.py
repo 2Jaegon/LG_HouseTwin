@@ -43,9 +43,11 @@ CASES += [
 def web_parts(tmp_path_factory):
     script = tmp_path_factory.mktemp("parts") / "oracle.mjs"
     script.write_text('import {layout} from ' + json.dumps((ROOT / "apps/web/js/cabinet.js").as_uri()) +
-                      '; console.log(JSON.stringify(JSON.parse(process.argv[2]).map(c=>layout(c))));', encoding="utf-8")
-    result = subprocess.run(["node", str(script), json.dumps([c for _, c in CASES])],
-                            capture_output=True, text=True, check=True)
+                      '; import {readFileSync} from "node:fs";'
+                      ' console.log(JSON.stringify(JSON.parse(readFileSync(0, "utf8")).map(c=>layout(c))));', encoding="utf-8")
+    # 경우가 많아 명령줄로 넘기면 Windows 길이 한도(32K)를 넘는다. 표준 입력으로 넘긴다
+    result = subprocess.run(["node", str(script)], input=json.dumps([c for _, c in CASES]),
+                            capture_output=True, text=True, check=True, encoding="utf-8")
     return json.loads(result.stdout)
 
 
