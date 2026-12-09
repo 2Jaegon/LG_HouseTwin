@@ -120,18 +120,41 @@ body:has(.mk, .wc) { overflow: hidden; }
 .wc-dot.snap { fill: var(--lg); }
 .wc-len { fill: var(--lg-deep); font-weight: 700; paint-order: stroke; stroke: var(--sheet); stroke-width: 28; pointer-events: none; }
 .wc-label { fill: var(--graphite); pointer-events: none; paint-order: stroke; stroke: var(--sheet); stroke-width: 24; }
+/* 확장: 고른 벽·창 (편집기 확장 카드와 같은 내용). 넓은 화면은 오른쪽 위, 폰은 아래 띠 위 */
+.wc-wall.sel { stroke: var(--lg); stroke-opacity: 1; }
+.wc-op.sel { stroke: var(--lg); }
+.wc[data-mode="expand"] .wc-wall:hover { stroke: var(--lg); stroke-opacity: 1; }
+.wc-ghost { stroke: var(--lg); stroke-opacity: .55; stroke-dasharray: .12 .08; pointer-events: none; }
+.wc-card { position: absolute; top: 16px; right: 16px; width: 320px; max-height: calc(100% - 32px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 14px 16px; background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-float); font-size: var(--t-sm); }
+.wc-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wc-card h3 { margin: 0; font-size: 16px; }
+.wc-card h4 { margin: 0 0 6px; font-size: 13px; }
+.wc-card section { padding: 10px 0; border-top: 1px solid var(--line); }
+.wc-host { margin: 6px 0 10px; min-height: 32px; font-size: 12.5px; }
+.wc-meta { margin: 4px 0 10px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.wc-row { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 8px; }
+.wc-f { display: flex; flex-direction: column; gap: 3px; margin: 0; font-size: 11.5px; font-weight: 600; color: var(--graphite); }
+.wc-f input { width: 84px; margin: 0; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font-size: 14px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.wc-unit { padding-bottom: 9px; color: var(--graphite); }
+.wc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wc-chips .chip { min-height: 32px; padding: 5px 11px; font-size: 12.5px; }
+.wc-chips .chip.on { outline: 1px solid var(--lg); outline-offset: -1px; }
+.wc-note { min-height: 1.4em; margin: 8px 0 0; color: var(--ink); }
+.wc-warn { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.5; color: var(--graphite); }
 .wc-hint { margin: 0; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: var(--t-sm); color: var(--graphite); }
 @media (max-width: 560px) {
   .wc-head { padding: 12px 14px 8px; }
   .wc-head p { font-size: var(--t-sm); }
   .wc-bar { padding: 0 14px 10px; gap: 8px; }
   .wc-hint { padding-inline: 14px; }
-  /* 폰: 도구 넷은 한 줄을 고르게 나눠 아이콘 위·이름 아래 */
-  .wc-bar .seg { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
+  /* 폰: 도구 다섯은 한 줄을 고르게 나눠 아이콘 위·이름 아래 */
+  .wc-bar .seg { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; }
   .wc-bar .seg button { flex-direction: column; gap: 2px; padding: 6px 4px; font-size: var(--t-xs); border-radius: 14px; }
   .wc-bar .seg { border-radius: 18px; }
   /* 폰은 도면 아래 빈 띠에 가로로 놓아 벽을 가리지 않게 */
   .wc-zoom { right: 12px; bottom: 12px; flex-direction: row; }
+  .wc-card { top: auto; left: 12px; right: 12px; bottom: 68px; width: auto; max-height: 55%; }
   .wc-zoom button + button { border-top: 0; border-left: 1px solid var(--line-soft); }
 }
 

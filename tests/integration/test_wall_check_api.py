@@ -343,3 +343,19 @@ def test_underlay_uses_the_scale_of_each_axis(client, image, want):
     got = svc._underlay({"floorplan": {"image": image}, "scan": {"source": "ugscan_roomplan_usdz"}}, None, lambda q: (q[0], q[1]))
     assert (got["w"], got["h"]) == (600, 900)
     assert got["matrix"] == pytest.approx(want)
+
+
+def test_check_gives_heights_and_window_kinds_for_the_expand_tool(client):
+    """벽 확인 화면에서도 확장(벽 높이·창 종류)을 쓰려면 벽 높이와 창 아래·높이·종류가 필요하다 (지예, 2026-12-09)"""
+    pid = _plan_home(client)["project_id"]
+    room = _room(client, pid)
+    wid = _inner(room)["wall_id"]
+    assert client.put(f"/api/projects/{pid}/walls/{wid}/height", json={"height_m": 1.2}).status_code == 200
+    win = client.post(f"/api/projects/{pid}/walls/{wid}/openings",
+                      json={"type": "window", "width_m": 0.6, "height_m": 0.6, "sill_m": 0.3, "style": "fixed"})
+    assert win.status_code == 200, win.text
+    data = _check(client, pid)
+    w = next(x for x in data["walls"] if x["id"] == wid)
+    assert w["height_m"] == pytest.approx(1.2)
+    o = next(x for x in data["openings"] if x["id"] == win.json()["opening_id"])
+    assert (o["height_m"], o["sill_m"], o["style"]) == (pytest.approx(0.6), pytest.approx(0.3), "fixed")
