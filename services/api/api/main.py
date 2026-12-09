@@ -2281,6 +2281,57 @@ def delete_light(pid: str, light_id: str, s: Service = S):
     return s.delete_light(pid, light_id)
 
 
+class CurtainTargetIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["opening", "placement"]
+    id: str = Field(min_length=1, max_length=80)
+
+
+class CurtainPlaceIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    model: str = Field(min_length=1, max_length=80)
+    target: CurtainTargetIn
+    mount: Optional[Literal["ceiling", "wall_top"]] = None
+    outer_color: Optional[str] = Field(None, min_length=1, max_length=40)
+    replace: bool = Field(False, strict=True)
+    dry_run: bool = Field(False, strict=True)
+
+
+class CurtainPatchIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    inner_open: Optional[FiniteFloat] = Field(None, ge=0, le=1)
+    outer_open: Optional[FiniteFloat] = Field(None, ge=0, le=1)
+    outer_color: Optional[str] = Field(None, min_length=1, max_length=40)
+    mount: Optional[Literal["ceiling", "wall_top"]] = None
+    target: Optional[CurtainTargetIn] = None
+    dry_run: bool = Field(False, strict=True)
+
+
+@app.get("/api/curtains/models")
+def curtain_models(s: Service = S):
+    return s.curtain_models()
+
+
+@app.get("/api/projects/{pid}/curtains/windows")
+def curtain_windows(pid: str, s: Service = S):
+    return s.curtain_windows(pid)
+
+
+@app.post("/api/projects/{pid}/curtains")
+def place_curtain(pid: str, body: CurtainPlaceIn, s: Service = S):
+    return s.place_curtain(pid, body.model_dump(exclude_none=True))
+
+
+@app.patch("/api/projects/{pid}/curtains/{curtain_id}")
+def update_curtain(pid: str, curtain_id: str, body: CurtainPatchIn, s: Service = S):
+    return s.update_curtain(pid, curtain_id, body.model_dump(exclude_none=True))
+
+
+@app.delete("/api/projects/{pid}/curtains/{curtain_id}")
+def delete_curtain(pid: str, curtain_id: str, s: Service = S):
+    return s.delete_curtain(pid, curtain_id)
+
+
 class LaundryStackIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     lower_id: str = Field(min_length=1, max_length=80)
