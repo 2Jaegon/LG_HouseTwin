@@ -29,6 +29,7 @@ export async function mountSiteMeasure(box, on) {
   let s;
   try { s = await call(); } catch { box.innerHTML = ""; return; }
   if (!box.isConnected) return;
+  if (!s.available) { box.innerHTML = ""; return; } // 뒤에 벽이 없는 자리는 잴 것이 없다
   box.innerHTML = siteHtml(s);
   const vals = (m) => (m ? Object.fromEntries(AXES.map(([k]) => [k, m[k] ?? null])) : null);
   const save = async (body) => {
