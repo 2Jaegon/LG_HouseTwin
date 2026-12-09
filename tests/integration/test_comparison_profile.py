@@ -62,6 +62,17 @@ def test_space_request_never_borrows_a_different_zone_or_changes_selected_models
     assert c.post(f'/api/projects/{p}/assembly/recommendations',json={'scope':'space','space':'utility','before_area':True,'zone_id':z}).status_code==422
     assert s.get_project(p)['scene_state']==before
 
+
+def test_generic_space_kitchen_uses_the_same_wall_rules_as_kitchen_comparison(home):
+    s,c,p,_=home
+    zone=c.post(f'/api/projects/{p}/zones',json={'purpose':'kitchen','polygon_m':[[1,1],[4,1],[4,3],[1,3]]}).json()
+    before=copy.deepcopy(s.get_project(p)['scene_state'])
+    dedicated=c.post(f'/api/projects/{p}/assembly/recommendations',json={'scope':'kitchen','zone_id':zone['zone_id']})
+    generic=c.post(f'/api/projects/{p}/assembly/recommendations',json={'scope':'space','space':'kitchen','zone_id':zone['zone_id']})
+    assert dedicated.status_code==generic.status_code==200
+    assert generic.json()==dedicated.json()
+    assert s.get_project(p)['scene_state']==before
+
 def test_capacity_comparison_uses_catalog_values_and_excludes_concave_gaps():
     from core.kitchen_context import recommend_space_appliances
     def washer(sku,kg):
