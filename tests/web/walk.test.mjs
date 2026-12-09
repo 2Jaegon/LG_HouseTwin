@@ -388,6 +388,15 @@ test("화면을 눌렀다 뗀 것(조금 흔들려도)은 누르기, 끌었으�
   assert.equal(isClick(null, { x: 1, y: 1 }), false);
 });
 
+test("마우스로 누른 것만 다시 고정한다: 손가락·펜으로 톡 누르면 고정하지 않는다 (터치 노트북)", async () => {
+  const { clickLocks } = await import("../../apps/web/js/walk.js");
+  const a = { x: 100, y: 100 }, b = { x: 101, y: 100 };
+  assert.equal(clickLocks(a, b, "mouse"), true);
+  assert.equal(clickLocks(a, b, "touch"), false);
+  assert.equal(clickLocks(a, b, "pen"), false);
+  assert.equal(clickLocks(a, { x: 160, y: 100 }, "mouse"), false);
+});
+
 test("안내 글: 고정 전에는 누르면 고정, 고정 중에는 Esc로 풀기, 손 화면은 끌기만", async () => {
   const { walkHint } = await import("../../apps/web/js/walk.js");
   const free = walkHint({ touch: false, locked: false });

@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "../vendor/meshopt/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { isClick, lookRadPerPx, walkHint } from "./walk.js";
+import { clickLocks, lookRadPerPx, walkHint } from "./walk.js";
 import { wantVelocity, ease, isMoving } from "./camkeys.js";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import { EYE_H, RUN, WALK, easeVel, isBlocked, moveVector, spawnPoint, step } from "./walk.js";
@@ -495,7 +495,7 @@ export function makeViewer(el, handlers = {}) {
   ro.observe(el);
   resize();
   // ---------- 1인칭 둘러보기 ----------
-  // 눈높이 1.6 m에서 WASD로 걷고, 화면을 끌어서 둘러본다(끄는 동안만 천천히 돈다). 벽·가구·제품은 못 지나간다.
+  // 눈높이 1.6 m에서 WASD로 걷고, 마우스를 고정해 움직이는 대로 둘러본다 (Esc 뒤에는 끌어서). 벽·가구·제품은 못 지나간다.
   const plc = new PointerLockControls(cam, renderer.domElement);
   plc.pointerSpeed = 0.8;
   let camKeys = {}, camVel = [0, 0, 0]; // 키보드로 화면 움직이기 (누르고 있는 동안)
@@ -545,6 +545,7 @@ export function makeViewer(el, handlers = {}) {
   if (getComputedStyle(el).position === "static") el.style.position = "relative";
   el.append(walkHud, cross, ringChip);
   plc.addEventListener("lock", () => {
+    if (!walk) { plc.unlock(); return; } // 고정 요청이 늦게 와서 이미 걸어 보기를 나온 뒤면 바로 푼다
     look = null;
     renderer.domElement.style.cursor = "";
     walkHud.innerHTML = walkHint({ locked: true });
@@ -1591,7 +1592,7 @@ export function makeViewer(el, handlers = {}) {
   };
   const onUp = (e) => {
     if (walk) {
-      const click = !!look && isClick(lookFrom, { x: e.clientX, y: e.clientY });
+      const click = !!look && clickLocks(lookFrom, { x: e.clientX, y: e.clientY }, e.pointerType);
       look = lookFrom = null;
       renderer.domElement.style.cursor = "grab";
       if (click) { renderer.domElement.releasePointerCapture?.(e.pointerId); lockPointer(); }

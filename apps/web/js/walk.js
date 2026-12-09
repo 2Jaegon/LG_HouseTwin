@@ -316,6 +316,8 @@ export const lookRadPerPx = (fovDeg, heightPx) => (LOOK_RATIO * fovDeg * Math.PI
 /** 화면을 누르고 뗀 사이 이만큼(px) 안에서만 움직였으면 끌기가 아니라 누르기로 본다 */
 export const CLICK_PX = 5;
 export const isClick = (down, up) => !!down && !!up && Math.hypot(up.x - down.x, up.y - down.y) <= CLICK_PX;
+/** 마우스로 누른 것만 다시 고정한다. 터치 노트북에서 손가락으로 톡 눌러 고정되면 Esc 없이는 못 푼다 */
+export const clickLocks = (down, up, pointerType) => pointerType === "mouse" && isClick(down, up);
 
 /** 걸어 보기 위쪽 안내 글 (짧게). locked = 마우스가 화면에 고정돼 움직이는 대로 둘러보는 중 */
 export function walkHint({ touch = false, locked = false } = {}) {
