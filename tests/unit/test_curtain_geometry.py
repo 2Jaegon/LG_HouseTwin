@@ -137,3 +137,37 @@ def test_scan_ceiling_adds_check():
     r = solve(SPEC, frame_from_opening(room(), "o1"), {"mount": "ceiling"}, {**C, "confirmed": False, "src": "scan"})
     assert any(i["code"] == "ceiling_unconfirmed" for i in r["issues"])
     assert {"sash_unknown", "fixing_unknown"} <= {i["code"] for i in r["issues"]}
+
+
+def box(label, c, w, d, z0, z1):  # _light_env 상자 형식: yaw = 폭 축 각도
+    return {"id": label, "label": label, "c": c, "yaw": 0.0, "w": w, "d": d, "z0_mm": z0, "z1_mm": z1}
+
+
+def cab_right():  # 창 오른쪽 끝 바로 옆, 벽에서 0.25~0.60 m (닫힌 물결보다 깊고 모인 물결보다 얕은 앞면)
+    return box("벽 수납장", [4.25, 0.1 + 0.25 + 0.175], 0.5, 0.35, 1400, 2200)
+
+
+def sofa_under_window():
+    return box("소파", [3.0, 0.55], 2.0, 0.9, 0, 800)
+
+
+def far_table():
+    return box("식탁", [3.0, 3.0], 1.2, 0.8, 0, 750)
+
+
+def test_cabinet_beside_window_hits_only_when_open():
+    r = solve(SPEC, frame_from_opening(room(), "o1"), {"mount": "ceiling"}, C, [cab_right()])
+    codes = [i["code"] for i in r["issues"]]
+    assert "open_hit" in codes and "closed_hit" not in codes and r["geometry_state"] == "conflict"
+    assert "오른쪽" in next(i["label"] for i in r["issues"] if i["code"] == "open_hit")
+
+
+def test_sofa_against_window_hits_when_closed():
+    r = solve(SPEC, frame_from_opening(room(), "o1"), {"mount": "ceiling"}, C, [sofa_under_window()])
+    codes = [i["code"] for i in r["issues"]]
+    assert codes.count("closed_hit") == 1 and "open_hit" not in codes
+    assert "소파" in next(i["label"] for i in r["issues"] if i["code"] == "closed_hit")
+
+
+def test_far_furniture_is_ignored():
+    assert solve(SPEC, frame_from_opening(room(), "o1"), {"mount": "ceiling"}, C, [far_table()])["geometry_state"] == "ok"

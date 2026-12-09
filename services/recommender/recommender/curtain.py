@@ -12,6 +12,7 @@ from typing import Iterable
 
 from core.models import Room
 
+from .collide import penetration
 from .pose import _inward, _thick
 from .wallspan import wall_chains
 
@@ -183,6 +184,47 @@ def _r(v: float) -> float:
     return round(float(v), 1)
 
 
+# ---------- 간섭 ----------
+HIT_M = 0.002  # 닫힌 물결과 모인 물결 깊이 차가 ~9 mm라 그보다 작게 (부동소수 오차는 넘게)
+
+
+def _zone(frame: WindowFrame, origin, x0_mm: float, x1_mm: float, depth_mm: float, y0_mm: float, y1_mm: float) -> dict:
+    """레일 가운데 기준 x 구간 × 벽 면에서 depth × 높이 → collide 상자 (yaw = 앞 방향, 폭은 u 축)."""
+    xm, w = (x0_mm + x1_mm) / 2000, abs(x1_mm - x0_mm) / 1000
+    c = (origin[0] + frame.u[0] * xm + frame.n[0] * depth_mm / 2000, origin[1] + frame.u[1] * xm + frame.n[1] * depth_mm / 2000)
+    return {"xz": c, "yaw": math.atan2(frame.n[1], frame.n[0]), "w": w, "d": depth_mm / 1000, "y0": y0_mm / 1000, "y1": y1_mm / 1000}
+
+
+def _obstacle(b: dict) -> dict:
+    return {"xz": tuple(b["c"]), "yaw": (b.get("yaw") or 0.0) + math.pi / 2, "w": b["w"], "d": b["d"],
+            "y0": (b.get("z0_mm") or 0) / 1000, "y1": (b.get("z1_mm") or 0) / 1000}
+
+
+def _hits(spec: dict, frame: WindowFrame, out: dict, obstacles: Iterable[dict]) -> list[dict]:
+    rail, panels = out["rail"], out["panels"]
+    outer = spec["layers"]["outer"]
+    y0, y1 = spec["floor_gap_mm"], rail["y_mm"]
+    half = rail["length_mm"] / 2
+    closed = _zone(frame, rail["origin_xz"], -half, half, rail["outer_z_mm"] + outer["amp_closed_mm"], y0, y1)
+    opened = {}
+    for s in "LR":
+        fixed = panels["outer"][s]["fixed_mm"]
+        stack = max(panels[k][s]["stack_mm"] for k in LAYERS)
+        end = fixed + stack if s == "L" else fixed - stack
+        opened[s] = _zone(frame, rail["origin_xz"], fixed, end, rail["outer_z_mm"] + outer["amp_stack_mm"], y0, y1)
+    issues, shut = [], set()
+    obs = [(b, _obstacle(b)) for b in obstacles]
+    for b, o in obs:
+        if penetration(closed, o)[0] > HIT_M:
+            shut.add(b.get("id"))
+            issues.append({**_issue("closed_hit", f"닫으면 {b.get('label') or '가구'}에 닿아요"), "ref": b.get("id")})
+    for s, name in (("L", "왼쪽"), ("R", "오른쪽")):
+        for b, o in obs:
+            if b.get("id") not in shut and penetration(opened[s], o)[0] > HIT_M:
+                issues.append({**_issue("open_hit", f"열면 {name} {b.get('label') or '가구'}에 걸려요"), "ref": b.get("id"), "side": s})
+    return issues
+
+
 def solve(spec: dict, frame: WindowFrame, setup: dict, ceiling: dict, obstacles: Iterable[dict] = ()) -> dict:
     """창 틀 + 천장 → 레일·패널·열림 가림·간섭. 판정 값이며 시공 승인이 아니다 (installation_state는 늘 unverified)."""
     rail_s = spec["rail"]
@@ -248,10 +290,14 @@ def solve(spec: dict, frame: WindowFrame, setup: dict, ceiling: dict, obstacles:
                panels=panels, coverage_open_mm=cover,
                drop_mm=y_mm - rail_s["panel_top_below_rail_mm"] - spec["floor_gap_mm"])
     state = "ok"
+    hits = _hits(spec, frame, out, obstacles)
+    if hits:
+        issues.extend(hits)
+        state = "conflict"
     worst = {s: max(cover[k][s] for k in LAYERS) for s in "LR"}
     if max(worst.values()) > 5:
         out["open_limited"] = True
-        state = "limited"
+        state = "conflict" if state == "conflict" else "limited"
         issues.append(_issue("open_limited", f"완전 개방 어려움: 열어도 왼쪽 {worst['L']} mm·오른쪽 {worst['R']} mm를 가려요"))
     issues.append(_issue("sash_unknown", "창짝 여는 방향·손잡이 위치 확인 필요"))
     issues.append(_issue("fixing_unknown", "레일 고정 바탕(천장 보강·석고) 현장 확인 필요"))
