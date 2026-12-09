@@ -89,3 +89,13 @@ for (const btn of ['rePlans', 'reWall']) {
     assert.ok(!calls.some((c) => /\/runs$/.test(c.path)), calls.map((c) => c.path).join(','));
   });
 }
+
+test('방 세트 칩은 패널 맨 위(벽 이름 바로 아래)에 있고, 방 벽에는 주방용 자동 채우기와 하부·상부 문구가 없다', async () => {
+  const { mount } = await open([{ zone_id: 'z1', purpose: 'bedroom' }]);
+  const h = mount.innerHTML, set = h.indexOf('class="re-set"');
+  assert.ok(set > 0 && set < h.indexOf('class="re-body"'), 'set group above the body');
+  assert.ok(set < h.indexOf('re-ceil') || h.indexOf('re-ceil') < 0, 'set group above the ceiling card');
+  assert.doesNotMatch(h, /id="reAuto"/);
+  assert.doesNotMatch(h, /하부·키큰장 [\d,]+ mm 사용|상부장 [\d,]+ mm 사용/);
+  assert.match(h, /벽 3,000 mm 중 1,000 mm 사용/);
+});

@@ -132,7 +132,7 @@ LGE.COM 생활가전 카테고리 26곳의 제품 목록(1,480개)을 모두 열
 ## 2026-11-21 추가: 가구 크기 프리셋
 장롱·키큰장·하부장·서랍장의 크기 조절에 뜨는 칩은 실제 판매 제품의 공개 치수다 (`services/core/core/decor.py` `PRESETS`). 가구는 주문·가격과 상관없는 모양이라 치수만 쓴다. 2026-11-21 제품 페이지에서 확인.
 
-- IKEA PAX 옷장프레임 50x58x201 cm https://www.ikea.com/kr/ko/p/pax-wardrobe-frame-white-20355127/ , 75x35x201 cm https://www.ikea.com/kr/ko/p/pax-wardrobe-frame-white-00355133/ , 100x58x236 cm https://www.ikea.com/gb/en/p/pax-wardrobe-frame-white-80458207/ (한국 페이지를 못 찾아 영국 페이지로 확인)
+- IKEA PAX 옷장프레임 50x58x201 cm https://www.ikea.com/kr/ko/p/pax-wardrobe-frame-white-70588624/ , 75x35x201 cm https://www.ikea.com/kr/ko/p/pax-wardrobe-frame-white-00588632/ , 100x58x236 cm https://www.ikea.com/gb/en/p/pax-wardrobe-frame-white-80458207/ (2026-12-09 다시 확인. 예전 한국 주소 20355127·00355133은 품번이 바뀌어 목록으로 넘어가서 새 주소로 바꿨다. 실측 폭 49.8·74.8, 깊이 58.0·35.5, 높이 201.2 cm. 236 cm 프레임은 한국 IKEA에서 팔지 않아 영국 페이지(높이 236.4 cm)로 확인했다)
 - IKEA METOD 키큰장 60x60x200 cm https://www.ikea.com/kr/ko/p/metod-high-cabinet-white-40270938/
 - IKEA METOD 하부장 40x60x80 cm https://www.ikea.com/kr/ko/p/metod-base-cabinet-white-20270883/ , 60x60x80 cm https://www.ikea.com/kr/ko/p/metod-base-cabinet-white-90270889/ , 80x60x80 cm https://www.ikea.com/kr/ko/p/metod-base-cabinet-white-10270893/ (40·80은 제품 이름의 치수)
 - IKEA MALM 4칸서랍장 80x48x100 cm https://www.ikea.com/kr/ko/p/malm-chest-of-4-drawers-white-20354646/ , 6칸서랍장 160x48x78 cm https://www.ikea.com/kr/ko/p/malm-chest-of-6-drawers-white-70354644/
@@ -224,7 +224,7 @@ LG 제품 카탈로그가 아니라 장 시작 치수다. 제품 정보처럼 �
 |---|---|---|
 | `ikea_metod` | 여닫이 하부장, 2·3단 서랍장, 싱크 하부장 600·800, 여닫이 상부장, 선반형 팬트리 | [IKEA METOD 주방 브로슈어](https://www.ikea.com/kr/ko/files/pdf/13/c8/13c80b37/2026-kitchen-brochure.pdf)의 몸체 치수(하부 60×60×80, 상부 60×37×60, 키큰 60×60×200/220). 지예 요청서에 적힌 값이고 이 작업에서는 페이지를 다시 열지 못했다 (`checked_at` 비움) |
 | `ikea_besta` | TV 하부장 1200·1800 | [IKEA BESTÅ TV장](https://www.ikea.com/kr/ko/p/besta-tv-bench-white-90294526/) 120/180×40×38. 위와 같이 요청서 값 |
-| `ikea_pax` | 붙박이장(행거·2단 행거·선반), 드레스룸(문 없는 행거·선반), 신발장 | [IKEA PAX/KOMPLEMENT 구매 가이드](https://www.ikea.com/kr/ko/files/pdf/d5/e8/d5e8c8bb/pax_komplement_buying_guide_2306-june.pdf)와 위 PAX 옷장프레임 제품 페이지 치수(폭 50·75·100, 깊이 58, 신발장 깊이 35, 높이 201·236 cm). 2026-12-09 방 세트 추가. 가이드 PDF는 이 작업에서 다시 열지 못해 `checked_at` 비움 |
+| `ikea_pax` | 붙박이장(행거·2단 행거·선반), 드레스룸(문 없는 행거·선반), 신발장 | [IKEA PAX 시스템 목록](https://www.ikea.com/kr/ko/cat/pax-system-19086/)과 위 PAX 옷장프레임 제품 페이지 치수(폭 50·75·100, 깊이 58, 신발장 깊이 35, 높이 201·236 cm). 2026-12-09 방 세트 추가, 같은 날 제품 페이지와 다시 대조함 (236 cm는 영국 판매품, 한국 판매는 201 cm만). 가이드 PDF는 이 작업에서 다시 열지 못해 `checked_at` 비움 |
 | `ikea_metod` (세탁실 수납장) | 세탁실 키큰 수납장 40·60 폭 | 위 METOD 키큰장 60×60×200/220 |
 | `housetwin` | 나머지 (아일랜드·TV월·코너장·사이드보드·창가 벤치·거실 상부장·양념·분리수거·유리장·홈카페장·가전 매입부) | HouseTwin 시안용 시작값. 제작·시공 규격이 아니다. 가전 매입부는 모델별 LG 공식 기준(install_rules.json)이 있을 때만 그 치수를 제안한다 |
 

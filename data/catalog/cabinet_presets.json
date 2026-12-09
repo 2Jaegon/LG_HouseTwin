@@ -3,7 +3,7 @@
   "sources": {
     "ikea_metod": {"label": "IKEA METOD 주방 모듈 공개 치수", "url": "https://www.ikea.com/kr/ko/files/pdf/13/c8/13c80b37/2026-kitchen-brochure.pdf", "checked_at": null},
     "ikea_besta": {"label": "IKEA BESTÅ TV장 공개 치수", "url": "https://www.ikea.com/kr/ko/p/besta-tv-bench-white-90294526/", "checked_at": null},
-    "ikea_pax": {"label": "IKEA PAX 옷장프레임 공개 치수 (폭 50·75·100, 깊이 58·35, 높이 201·236 cm)", "url": "https://www.ikea.com/kr/ko/files/pdf/d5/e8/d5e8c8bb/pax_komplement_buying_guide_2306-june.pdf", "checked_at": null},
+    "ikea_pax": {"label": "IKEA PAX 옷장프레임 공개 치수 (폭 50·75·100, 깊이 58·35, 높이 201 cm, 236 cm는 영국 판매품)", "url": "https://www.ikea.com/kr/ko/cat/pax-system-19086/", "checked_at": "2026-12-09"},
     "housetwin": {"label": "HouseTwin 시안용 시작값 (제작·시공 규격 아님)", "url": null, "checked_at": null}
   },
   "presets": [
