@@ -491,7 +491,7 @@ class HomeMixin:
         prof = h["profile"]["spaces"]["kitchen"]
         notes, kinds, works, lines, blocked = [], [], [], [], False
         res = c["_res"]
-        sinks = self._kitchen_sinks(p["project_id"], room)
+        sinks = self._kitchen_sinks(p.get("project_id"), room)
         for (wid, plan) in res["plans"]:
             fr = frame(self._wall_info(room, wid, p))
             for m in plan["modules"]:

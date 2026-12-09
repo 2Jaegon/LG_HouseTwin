@@ -136,7 +136,7 @@ class KitchenMixin:
             if L >= 2.0 and not any(x["wall_id"] == info["wall_id"] for x in walls):
                 walls.append({"wall_id": info["wall_id"], "length_m": round(L, 2), "source": info["source"]})
         walls.sort(key=lambda x: -x["length_m"])
-        sinks = [o.object_id for o in self._kitchen_sinks(p["project_id"], room) if o.object_id not in self._blocked_off(p)]
+        sinks = [o.object_id for o in self._kitchen_sinks(p.get("project_id"), room) if o.object_id not in self._blocked_off(p)]
         return {"walls": walls[:4], "sinks": sinks}
 
     def _kitchen_view(self, room, p: dict) -> dict:
@@ -360,7 +360,7 @@ class KitchenMixin:
         if kinds.get("sink"):
             stops.append(front(kinds["sink"][0])[0])
         else:
-            o = next((o for o in self._kitchen_sinks(q["project_id"], room) if o.object_id not in self._blocked_off(q)), None)
+            o = next((o for o in self._kitchen_sinks(q.get("project_id"), room) if o.object_id not in self._blocked_off(q)), None)
             if o:
                 v = (math.cos(o.yaw_rad + math.pi / 2), math.sin(o.yaw_rad + math.pi / 2))
                 stops.append((o.position[0] + v[0] * (o.bbox_m.d / 2 + STAND_M), o.position[2] + v[1] * (o.bbox_m.d / 2 + STAND_M)))

@@ -12,6 +12,7 @@ from dataclasses import replace
 import re
 import secrets
 import shutil
+import time
 import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -1304,9 +1305,14 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
     def _kitchen_sinks(self, pid: str, room) -> list:
         """주방 싱크대로 셀 개수대 (욕실 세면대는 뺀다)"""
         sinks = [o for o in room.objects if o.category == "sink"]
-        if not sinks:
-            return []
-        basins = set(self.rooms(pid)["bath_sinks"])
+        if not sinks or not pid:  # 저장 안 된 임시 프로젝트(검사용)는 방·영역을 못 읽으니 그대로
+            return sinks
+        # shortcut: 배치안마다 방 나누기를 다시 하지 않게 2초 동안 기억한다. 벽·영역을 고친 직후 2초는 예전 값일 수 있다
+        memo = self.__dict__.setdefault("_bath_memo", {})
+        at, basins = memo.get(pid, (0.0, None))
+        if basins is None or time.monotonic() - at > 2:
+            basins = set(self.rooms(pid)["bath_sinks"])
+            memo[pid] = (time.monotonic(), basins)
         return [o for o in sinks if o.object_id not in basins]
 
     def apply_finish(self, pid: str, finish_id: str, tone: str | None = None, room_id: str | None = None) -> dict:
