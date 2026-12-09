@@ -104,7 +104,7 @@
 | mount-spec.json | 약 2.6 KB | 장착 기준: 원점, 레일 깊이, 높이 규칙, 확장 규칙, 노드 이름, 모양 키 순서 |
 | catalog-entry.json | 3,044 B | 사양 파일 `data/curtains/double_wave.json` 그대로 |
 | README.md | 약 5 KB | 적용 안내 (`tools/furniture/curtain_ref/README.md`) |
-| QA.md | 약 13 KB | GLB 검수, Fusion 상태, 점수, 이 기록 |
+| QA.md | 약 15 KB | GLB 검수, Fusion 상태, 점수, 이 기록 |
 
 `HouseTwin_Curtain_DoubleWave_source_20261209.zip` (약 0.9 MB)
 
