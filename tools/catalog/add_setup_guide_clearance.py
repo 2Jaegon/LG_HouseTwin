@@ -9,10 +9,12 @@ import sys
 from pathlib import Path
 
 CHECKED = "2026-12-08"
+PAGE_CHECKED = "2026-12-09"
 FRIDGE = "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide"
 LAUNDRY = "https://www.lge.co.kr/story/setup-guide/washer-installation-guide"
 LAUNDRY_GENERAL = "https://www.lge.co.kr/story/user-guide/washing-machines-and-dryers-install-guide"
 DISH = "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide"
+PAGE = "https://www.lge.co.kr"  # 제품 페이지 (2026-12-09 확인)
 
 # (모델들, 옆(한쪽), 위, 뒤, 필요 공간 w·h·d, 설명)
 RULES = [
@@ -29,6 +31,9 @@ RULES = [
      f"STEM 베이직 800L (25년형・M876) 프리스탠딩: 측면·후면 벽과 50mm, 도어 상단 20mm 이상, 높이 1,880·깊이 968 이상: 냉장고 설치가이드 {FRIDGE}"),
     (["S836MDS002", "S836MEE022"], 50, 20, 50, (None, 1810, 963),
      f"양문형 800L (25년형・S836) 프리스탠딩: 측면·후면 벽과 50mm, 상단 20mm 이상, 높이 1,810·깊이 963 이상: 냉장고 설치가이드 {FRIDGE}"),
+    # 제품 페이지 (2026-12-09): Fit & Max STEM 페이지 '냉장고 상단은 최소 9mm', '좌우 간격 4mm 이상'. 뒤 여유는 페이지에 없음
+    (["P606GBB092"], 4, 9, None, None,
+     f"STEM Fit & Max (P606): 좌우 4mm·상단 9mm 이상, 2대 페어 설치 때 사이 8mm (뒤는 페이지에 없음): 제품 페이지 {PAGE}/refrigerators/p606gbb092"),
     # 김치냉장고
     (["Z386GBB221", "Z386GBB281", "Z386GQQ261", "Z386MEE241", "Z386MQQ221", "Z386SLL261", "Z386SLL281", "Z386SVV261",
       "Z386SVV281"], 4, 9, None, (705, 1869, 700),
@@ -51,6 +56,10 @@ RULES = [
     # 워시타워: WA2525 섹션(추가 적용 WL22/WL21/W2520/W2321/W21/W20)
     (["WA2525YMP6R", "WA2525TTP6R", "WA2525UUP6R", "WA2525TAP6R", "WA2525EGP6R", "W2520WZNM", "W2321EEAM"], 50, 110, 50,
      None, f"워시타워 (WA2525): 좌우 각 50mm·상단 110mm·후면 50mm 이상 (수도꼭지 쪽 100mm 추가, 가로 850 이상 권장): 세탁기 설치가이드 {LAUNDRY}"),
+    # 광파오븐 (2026-12-09): 제품 페이지 '설치환경' 행 '윗면 20cm 이상, 측면/뒷면 벽과 10cm 이상, 바닥에서 85cm 이상'
+    *[([m], 100, 200, 100, None,
+       f"광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 {PAGE}/microwaves-and-ovens/{m.lower()}")
+      for m in ("MLJ39HW", "MLJ39KR", "MLJ39PR", "MLJ32PWSO")],
     # 식기세척기: 빌트인 DU*(150mm 걸레받이)·DE*(100mm 낮은 걸레받이). 이격 대신 싱크대 안쪽 치수
     (["DUE4BGL1E", "DUE1BGL1E", "DUE6BGE", "DUE6BGL2E", "DUE6EWL2E", "DUE6BGL1E", "DUE5BGL1E", "DUE6BGL3E", "DUE4BGE",
       "DUE1BGLE", "DUE5BGL2E", "DUE5MBL2E", "DUE6GLE", "DUE5BGHE", "DUE5BGE", "DUE6BGLE", "DUE6GLHE", "DUE6PFL3E",
@@ -72,7 +81,7 @@ def main(root: Path) -> None:
             p["clearance_mm"] = cl
             if space:
                 p["required_space_mm"] = dict(zip(("w", "h", "d"), space))
-            p["spec_notes"] = [s for s in p.get("spec_notes", []) if "설치가이드 https" not in s and "이격은 제품 페이지에 없음" not in s] + [f"{note} ({CHECKED} 확인)"]
+            p["spec_notes"] = [s for s in p.get("spec_notes", []) if "설치가이드 https" not in s and "이격은 제품 페이지에 없음" not in s and "이격은 이 모델 자료에서 확인하지 못해" not in s and not s.startswith(note)] + [f"{note} ({PAGE_CHECKED if PAGE in note.split(': ')[-1] and '설치가이드' not in note else CHECKED} 확인)"]
             n += 1
     path.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(n, "개")

@@ -322,8 +322,8 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
+        "side": 4,
+        "top": 9,
         "back": null
       },
       "door_swing_mm": null,
@@ -334,7 +334,7 @@
       },
       "spec_notes": [
         "제품 크기 (WxHxD, mm) 914 x 1,863 x 709: 제품 페이지 스펙 표",
-        "설치 공간·이격은 이 모델 자료에서 확인하지 못해 null"
+        "STEM Fit & Max (P606): 좌우 4mm·상단 9mm 이상, 2대 페어 설치 때 사이 8mm (뒤는 페이지에 없음): 제품 페이지 https://www.lge.co.kr/refrigerators/p606gbb092 (2026-12-09 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -64375,9 +64375,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64388,7 +64388,8 @@
       "spec_notes": [
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39pr (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64434,9 +64435,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64447,7 +64448,8 @@
       "spec_notes": [
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39kr (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64670,9 +64672,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64683,7 +64685,8 @@
       "spec_notes": [
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39hw (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64847,9 +64850,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64859,7 +64862,7 @@
       },
       "spec_notes": [
         "제품 크기 (WXHXD,mm) 527 x 394 x 480: 제품 페이지 스펙 표",
-        "설치 공간·이격은 이 모델 자료에서 확인하지 못해 null"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32pwso (2026-12-09 확인)"
       ],
       "options": {
         "kind": "광파오븐",
