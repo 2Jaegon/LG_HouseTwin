@@ -1,6 +1,6 @@
 // 화면: 우리 집 가상 리모델링 (제품 배치, 색·재질, 살아 보기)
 import { ringRadius } from "./rotring.js";
-import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
+import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, CLEARANCE_OPEN, clearanceOpen, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
   rememberHome, forgetHome, uiState, saveUiState, saveHomeThumb, currentUser } from "./core.js";
 import { wants } from "./prefs.js";
 import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
@@ -2622,6 +2622,11 @@ export async function customer(pid) {
       const head = x.sku === DOOR_SKU && !r ? "문이 잘 열려요" : doorShut ? "문이 안 열려요" : blocksDoor ? DOOR_SHUT : BADGE[sv] || BADGE.unknown;
       const why = doorShut ? "앞에 문짝만큼 비워 주세요. R로 돌리면 반대쪽으로 열려요" : blocksDoor ? FIX.door_blocked : r ? `${r.label} · ${FIX[r.code] || "다른 자리로 옮겨 보세요"}` : "";
       fitBadge.innerHTML = `<b>${esc(head)}</b>${why ? `<span>${esc(why)}</span>` : ""}`;
+      const open = sv === "fit" && x.sku !== DOOR_SKU ? clearanceOpen(x.reasons) : null; // 이격 자료 없음: 초록 '가능' 대신 확인 필요
+      if (open) {
+        fitBadge.className = "fit-badge v-conditional";
+        fitBadge.innerHTML = `<b>${esc(CLEARANCE_OPEN.head)}</b><span>${esc(CLEARANCE_OPEN.why)} · ${esc(open.label)}</span>`;
+      }
       // 인덕션은 자리가 맞아도 설치 조건이 남아 있으면 초록으로 말하지 않는다
       const cook = x.verdict !== "no_fit" && project.scene_state.cooktops?.[x.placement_id]?.review;
       if (cook && cook.verdict !== "candidate") {

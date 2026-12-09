@@ -9,6 +9,9 @@ export const shownVerdict = (v, reasons = null) => {
   if (!Array.isArray(reasons)) return "fit";
   return reasons.some((r) => r && r.verdict === "conditional" && !SOFT_FIT_NOTES.has(r.code)) ? "conditional" : "fit";
 };
+// 들어가긴 하는데 LG 자료에 옆·위·뒤 여유가 없어 제품 크기만으로 본 것: 초록 '가능' 대신 '확인 필요'로 말한다
+export const CLEARANCE_OPEN = { head: "몸체는 들어가요", why: "설치 여유는 확인 필요" };
+export const clearanceOpen = (reasons) => (Array.isArray(reasons) ? reasons.find((r) => r?.code === "clearance_unknown") || null : null);
 export const LABEL = { fit: "적합", conditional: "현장 점검", no_fit: "부적합", unknown: "판정 불가" };
 export const PURPOSE = { kitchen: "주방", living: "거실", bedroom: "침실", utility: "다용도실", other: "기타" };
 export const CATEGORY = {
