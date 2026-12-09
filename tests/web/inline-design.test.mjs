@@ -7,6 +7,14 @@ const wait=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;r
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const products={F:{sku:'F',name:'냉장고',category:'refrigerator',listed:true,sale_status:'ACTIVE',product_dims_mm:{w:900,h:1800,d:700}},D:{sku:'D',name:'식세기',category:'dishwasher',listed:true,sale_status:'ACTIVE',product_dims_mm:{w:600,h:815,d:600}}};
 
+test('선택 요약은 대수만 짧게 보여 주고 모델 내역은 접어서 추천 목록 자리를 확보한다',()=>{
+  const html=entry.inlineApplianceEntryHtml({skus:['F','F','D'],ready:true},s=>products[s].name);
+  assert.match(html,/선택한 가전 3대/);
+  assert.match(html,/<details><summary>선택 내역<\/summary>/);
+  assert.doesNotMatch(html,/<details open|모델별 수량을 LG 제품 목록에서 골라 주세요/);
+  assert.match(html,/냉장고 2대/);assert.match(html,/식세기 1대/);assert.match(html,/data-run-new/);
+});
+
 test('목록 수량을 직접 고르고 서버가 같은 모델·수량을 저장한 뒤만 설계 버튼을 연다',async()=>{
   assert.equal(typeof entry.createInlineApplianceSelection,'function');const pending=wait(),writes=[];
   const model=entry.createInlineApplianceSelection({initial:{skus:[],confirmed:false},productOf:s=>products[s],save:skus=>{writes.push(skus);return pending.promise;}});
