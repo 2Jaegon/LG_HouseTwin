@@ -2308,6 +2308,7 @@
     "lineup_untargeted_sha256": "42b76615b688596fbf240368dcae71717e6ac1992788449e9020472d937ac687",
     "companions_untargeted_sha256": "2ca46a8354d11b31eaedd883e35b299201257aab7092dad60fb61d3c33abf4b9",
     "catalog_untargeted_sha256": "5dce29d5da4052481f171560a0fa71107a26d90927fd745be6a0962f623ab3c5",
+    "catalog_untargeted_without_setup_guide_sha256": "f7524461d6beb2fe2ff07832c0b0e0f81f46ae54fb97f4c3e92661e504fecc5f",
     "old_models": {
       "BEI3AN-E-dd2e5e.glb": "dd2e5e2f2c94fa2088e563ef88df502833cc0be41191144a0cdd598afca6b7d6",
       "BEI3HK-E-717e07.glb": "717e07312e749392e6e70dee65d24d5e6aeea6b2b7a4400bd3bb472f5744402f",

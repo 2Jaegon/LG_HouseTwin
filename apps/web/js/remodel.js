@@ -1,6 +1,6 @@
 // 화면: 우리 집 가상 리모델링 (제품 배치, 색·재질, 살아 보기)
 import { ringRadius } from "./rotring.js";
-import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
+import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, CLEARANCE_OPEN, clearanceOpen, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
   rememberHome, forgetHome, uiState, saveUiState, saveHomeThumb, currentUser } from "./core.js";
 import { wants } from "./prefs.js";
 import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
@@ -26,7 +26,7 @@ import { planView, placedSvg } from "./plan.js";
 import { diningHintSvg } from "./dininghint3d.js";
 import { renderPlanDiff } from "./plandiff.js";
 import { loadFailInfo } from "./loadfail.js";
-import { floorplanBox, installRequestBox } from "./pages.js";
+import { floorplanBox, installRequestBox, installCheck } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { placedText } from "./areas.js";
@@ -38,6 +38,7 @@ import { openWallCheck } from "./wallcheck.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
+import { altButtonHtml, altPanelHtml, wantsAlternatives } from "./alternatives.js";
 import { cabExtras, dimsBasis, dimsHtml } from "./dimsbasis.js";
 import { hoodCardHtml, wireHoodCard } from "./hoodcard.js";
 import { optionSteps, priceScale } from "./options.js";
@@ -2710,7 +2711,7 @@ export async function customer(pid) {
     const [sx, sy] = viewer.toScreen(xz, top + base), r = canvasEl.getBoundingClientRect();
     const w = actBar.offsetWidth, h = actBar.offsetHeight;
     // 오른쪽에 맞춤장 패널이 떠 있으면 그 패널 밑으로 들어가지 않게 패널 왼쪽까지만
-    const sideBody = studio.classList.contains("cab-sel") && studio.querySelector(".side .side-body");
+    const sideBody = studio.matches(".cab-sel, .alt-sel, .laundry-sel") && studio.querySelector(".side .side-body");
     const rightEdge = sideBody ? Math.min(r.width, sideBody.getBoundingClientRect().left - r.left) : r.width;
     const left = Math.min(Math.max(sx - r.left, w / 2 + 8), rightEdge - w / 2 - 8);
     // 위에 자리가 없으면(물건이 화면 위쪽에 있을 때) 물건을 덮지 않게 발밑으로 내린다
@@ -2875,6 +2876,11 @@ export async function customer(pid) {
       const head = x.sku === DOOR_SKU && !r ? "문이 잘 열려요" : doorShut ? "문이 안 열려요" : blocksDoor ? DOOR_SHUT : BADGE[sv] || BADGE.unknown;
       const why = doorShut ? "앞에 문짝만큼 비워 주세요. R로 돌리면 반대쪽으로 열려요" : blocksDoor ? FIX.door_blocked : r ? `${r.label} · ${FIX[r.code] || "다른 자리로 옮겨 보세요"}` : "";
       fitBadge.innerHTML = `<b>${esc(head)}</b>${why ? `<span>${esc(why)}</span>` : ""}`;
+      const open = sv === "fit" && x.sku !== DOOR_SKU ? clearanceOpen(x.reasons) : null; // 이격 자료 없음: 초록 '가능' 대신 확인 필요
+      if (open) {
+        fitBadge.className = "fit-badge v-conditional";
+        fitBadge.innerHTML = `<b>${esc(CLEARANCE_OPEN.head)}</b><span>${esc(CLEARANCE_OPEN.why)} · ${esc(open.label)}</span>`;
+      }
       // 인덕션은 자리가 맞아도 설치 조건이 남아 있으면 초록으로 말하지 않는다
       const cook = x.verdict !== "no_fit" && project.scene_state.cooktops?.[x.placement_id]?.review;
       if (cook && cook.verdict !== "candidate") {
@@ -3018,15 +3024,55 @@ export async function customer(pid) {
       scroller.scrollTop = keep; scroller.dataset.cab = x.placement_id;
     }
   };
+  // ---- 대안 추천: 불가·조건부 제품을 고르면 같은 자리에 들어가는 같은 종류 제품을 보여 주고, 고르면 서버가 같은 자리에 바꿔 놓는다 ----
+  // 오른쪽 칸은 자주 다시 그려지므로(새로고침·할인 불러오기) 불러온 추천을 기억했다가 다시 그릴 때마다 붙인다.
+  // 제품·자리·판정이 바뀌면 다른 추천이 되므로 버린다.
+  let altShown = null; // { key, data }
+  const altKey = (x) => [x.placement_id, x.sku, x.verdict, ...(x.center_xz || []), x.yaw_rad].join("|");
+  const showAlternatives = (box, x, data) => {
+    const altBox = box.querySelector("#altBox");
+    if (!altBox) return;
+    altBox.innerHTML = altPanelHtml(data);
+    altBox.scrollIntoView({ block: "nearest", behavior: "smooth" }); // 아래 신청 막대에 가리지 않게
+    altBox.querySelectorAll("[data-alt-apply]").forEach((b) => (b.onclick = guard(async () => {
+      b.disabled = true;
+      try {
+        const r = await post(`/api/projects/${pid}/placements/${x.placement_id}/alternatives/apply`, { sku: b.dataset.altApply });
+        altShown = null;
+        // 되돌리기: 새 제품을 지우고 원래 제품을 원래 자리에 다시 놓는다
+        remember({ kind: "multi", steps: [{ kind: "remove", id: r.placement.placement_id },
+          { kind: "add", id: x.placement_id, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) } }] });
+        selPl = r.placement.placement_id;
+        toast(r.placement.verdict === "fit" ? "같은 자리에 바꿔 놓았어요" : "바꿔 놓았어요. 남은 설치 전 확인을 봐 주세요");
+        await refresh(true);
+      } finally { if (b.isConnected) b.disabled = false; }
+    })));
+  };
+  const wireAlternatives = (box, x) => {
+    if (altShown?.key === altKey(x)) { showAlternatives(box, x, altShown.data); return; }
+    const btn = box.querySelector("#altOpen");
+    if (!btn) return;
+    btn.onclick = guard(async () => {
+      btn.disabled = true; btn.textContent = "같은 자리에 맞는 제품을 찾는 중…";
+      try {
+        const data = await api(`/api/projects/${pid}/placements/${x.placement_id}/alternatives`);
+        altShown = { key: altKey(x), data };
+      } finally { if (btn.isConnected) { btn.disabled = false; btn.textContent = "다시 찾기"; } }
+      const cur = project.scene_state.placements.find((q) => q.placement_id === selPl);
+      if (cur && altKey(cur) === altShown.key) showAlternatives(document.getElementById("insp"), cur, altShown.data);
+    });
+  };
   const renderInspector = () => {
     laundryPanel?.dispose();laundryPanel=null;
-    renderAct();
     studio.classList.remove("cab-sel"); // 맞춤장 패널을 띄웠을 때만 다시 붙인다
     const box = document.getElementById("insp");
     const sel0 = selPl && project.scene_state.placements.find((q) => q.placement_id === selPl);
     // 지예: 가구·가벽을 골라도 오른쪽은 그대로. 조절은 3D 위 메뉴에서만 (이동·회전·크기·복사·삭제)
     const x = sel0 && !isDecor(sel0.sku) ? sel0 : null;
     studio.classList.toggle('laundry-sel',!!x&&['washer','dryer','washer_dryer','wash_tower'].includes(prodOf(x.sku)?.category));
+    // 넓은 화면은 오른쪽 패널이 없어서, 불가·조건부 제품을 고르면 대안 추천 칸만 카드로 띄운다
+    studio.classList.toggle("alt-sel", !!x && wantsAlternatives(x));
+    renderAct(); // 카드 클래스를 정한 뒤에 메뉴 자리를 잡는다 (카드 밑에 깔리지 않게)
     document.getElementById("plBox").hidden = !!(x || selObj);
     document.getElementById("chkBox").hidden = !!(x || selObj);
     studio.classList.toggle("has-sel", !!(x || selObj));
@@ -3041,6 +3087,7 @@ export async function customer(pid) {
         <h2 class="insp-name">${esc(p.name)}</h2>
         ${p.demo_only ? `<p class="insp-meta"><span class="badge demo">가상 데이터 · 실제 제품 아님</span></p>` : ""}
         ${typeof fv?.price_krw === "number" ? `<p class="insp-price">${priceTagHtml(fv.price_krw, fv.benefit)} <span class="muted">LGE.COM 판매가${fv.benefit?.status === "적용" ? " · 쿠폰 적용" : ""}</span></p>${needsCheck(fv.benefit) ? `<p class="hint-sm">${esc(fv.benefit.reason)}</p>` : ""}` : ""}
+        ${altButtonHtml(x)}
         <div class="insp-benefit" id="inspBenefit"></div>
         ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
         ${dimsHtml(dimsBasis(x, p, viewer.drawnBox?.(x.placement_id)))}
@@ -3059,6 +3106,7 @@ export async function customer(pid) {
           else if(response.scene_state){laundryRealState ||= project.scene_state;project.scene_state=response.scene_state;previewStyle();draw();}
         },
       },x);
+      wireAlternatives(box, x);
       box.querySelector("#inspClose").onclick = () => { selPl = null; draw(); renderInspector(); renderPlacements(); };
       if (!p.demo_only) {
         const curSku = x.sku;
@@ -3192,7 +3240,7 @@ export async function customer(pid) {
       ${known.length ? `<p class="order-all"><span>합계</span><b>${sum.toLocaleString("ko-KR")}원</b></p>` : ""}
       <div class="order-benefits" id="orderBenefits" aria-busy="true"><p class="hint-sm">할인 혜택을 확인하고 있어요…</p></div>
       <p class="order-note">구매는 LGE.COM 제품 페이지에서 해요. 공사 여부와 비용은 현장 확인 뒤 정해져요. 지금 있는 가전(보유 가전)은 합계에 넣지 않았어요.</p>
-      <div class="order-actions ir-box" id="irBox"></div>`
+      <details class="order-ic"><summary>설치 조건 자세히 · 확인 자료 넣기</summary><div id="orderInstallCheck" aria-live="polite"></div></details><div class="order-actions ir-box" id="irBox"></div>`
       : `<p class="order-sum order-empty">아직 놓은 제품이 없어요.</p><p class="order-note">제품을 3D에 놓으면 설치 검사 결과와 함께 여기서 신청할 수 있어요.</p>`}`;
     orderSheet.setAttribute("aria-modal", "true");
     orderSheet.hidden = false;
@@ -3249,6 +3297,8 @@ export async function customer(pid) {
       ucBox.innerHTML = utilityOrderHtml(chk, nameOf);
       wireUtilityOrder(ucBox, chk, nameOf);
     }).catch((e) => { if (ucBox.isConnected) ucBox.innerHTML = `<p class="hint-sm bad">연결 조건을 못 불러왔어요: ${esc(e.message)}</p>`; });
+    const checkBox = document.getElementById("orderInstallCheck");
+    if (checkBox) installCheck(checkBox, pid).catch((e) => { if (checkBox.isConnected) checkBox.innerHTML = `<p class="hint-sm bad">설치 조건을 못 불러왔어요: ${esc(e.message)}</p>`; });
     // 방문 설치 신청: 놓은 제품과 설치 전 확인 목록을 그대로 기사에게 넘긴다
     const irBox = document.getElementById("irBox");
     if (irBox) installRequestBox(irBox, pid, project, () => refresh(true).then(() => { if (!orderSheet.hidden) openOrder(); }));

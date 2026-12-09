@@ -1,6 +1,7 @@
 """R7 실물 파일 교체·단일 활성 파일·기존 배치와 제조사 사실 보존."""
 from collections import Counter
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 
@@ -76,7 +77,11 @@ def test_replaced_r6_files_are_recoverable_outside_web_and_towers_are_reused():
 def test_product_facts_and_non_laundry_models_and_choices_are_unchanged():
     ids={m['sku'] for m in FIX['models']};base=FIX['baseline']
     products=read(ROOT/'data/catalog/products.json')['products'];cats={p['sku']:p['category'] for p in products}
-    assert canonical(products)==base['products_sha256']
+    # 설치가이드 이격(옆·위·뒤 여유, 필요 공간, 근거 메모)은 R7 뒤에 따로 넣었으니 그 제품의 세 필드만 빼고 대조한다
+    spec=importlib.util.spec_from_file_location('setup_guide',ROOT/'tools/catalog/add_setup_guide_clearance.py')
+    guide_tool=importlib.util.module_from_spec(spec);spec.loader.exec_module(guide_tool)
+    guided={sku for rule in guide_tool.RULES for sku in rule[0]};guide=('clearance_mm','required_space_mm','spec_notes')
+    assert canonical([{k:v for k,v in p.items() if not (p['sku'] in guided and k in guide)} for p in products])==base['products_without_setup_guide_sha256']
     assert canonical({k:v for k,v in INDEX.items() if k not in ids})==base['non_laundry_index_sha256']
     assert canonical({k:v for k,v in HANDOFF.items() if k not in ids})==base['non_laundry_handoff_sha256']
     lineup=read(ROOT/'data/catalog/lineup.json')['models']
