@@ -8,6 +8,7 @@ import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateF
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
 import { wireReferenceGallery } from "./referencegallery.js";
+import { paletteCardsHtml, wirePalettePicker } from "./palettepicker.js";
 import { siteAnswer } from "./kitchensite.js";
 import { requestPlans } from "./planclient.js";
 import { josa, nextState, placeable, placementErrors, snapS, swapKinds } from "./wallbuild.js";
@@ -24,6 +25,12 @@ let uidSeq = 0;
 const uid = () => `m${++uidSeq}`;
 
 /** 정면도 왼쪽 끝 기준 s(mm) ↔ 세계 좌표. 서버 runs.wall_axes와 같은 규칙 */
+// 고른 장 지우기: asmMod가 st.sel로 지울 장을 찾으므로 보낸 다음에 선택을 푼다
+export function deleteSelectedCab(st, asmMod, mode) {
+  asmMod("delete", { mode });
+  st.sel = null;
+}
+
 export function wallAxes(w, center) {
   const dx = w.end[0] - w.start[0], dz = w.end[1] - w.start[1], L = Math.hypot(dx, dz) || 1e-9;
   const u = [dx / L, dz / L];
@@ -928,7 +935,8 @@ export function openRunEditor(mount, ctx, start = {}) {
       <label class="re-sel"><span>종류</span><select id="reAsmKind" ${cab.locked ? "disabled" : ""}><option value="">바꿀 종류 고르기</option>${kinds.filter((p) => p.id !== cab.preset).map((p) => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join("")}</select></label>
       <div class="re-acts" role="group" aria-label="장 지우기"><span class="hint-sm">지우기:</span><button class="ghost small" data-asm-del="gap" ${cab.locked ? "disabled" : ""}>비워 두기</button><button class="ghost small" data-asm-del="expand" ${cab.locked ? "disabled" : ""}>옆 장 넓히기</button><button class="ghost small" data-asm-del="storage" ${cab.locked ? "disabled" : ""}>수납장으로</button></div>`}
       <button class="ghost small" id="reAsmLock">${cab.locked ? "잠금 풀기" : "이 장 잠그기"}</button></div>`;
-    const fin = `<div class="re-asm-fin"><h4>설계안 전체 색 <small>장 하나씩 고르지 않아도 돼요</small></h4>
+    const pals = ctx.palettes || [];
+    const fin = `${pals.length ? `<div class="re-asm-pal"><h4>마감 조합 <small>사진에서 본 부위별 마감을 한 번에</small></h4>${paletteCardsHtml(pals, ctx.assembly?.()?.palette_id, ctx.finishes)}</div>` : ""}<div class="re-asm-fin"><h4>설계안 전체 색 <small>장 하나씩 고르지 않아도 돼요</small></h4>
       <div class="cab-sws" role="radiogroup" aria-label="전체 도어 색">${(ctx.finishes.panel || []).map((f) => `<button class="cab-sw k-${esc(f.kind)}" data-asm-fin="front" data-fin="${esc(f.id)}" title="도어 ${esc(f.label)}" aria-label="도어 ${esc(f.label)}" style="--sw:${esc(f.hex)}"><i></i></button>`).join("")}</div>
       <label class="re-sel"><span>상판</span><select id="reAsmTop"><option value="">상판 재질 고르기</option>${(ctx.finishes.top || []).map((f) => `<option value="${esc(f.id)}">${esc(f.label)}</option>`).join("")}</select></label></div>`;
     return `<div class="re-asm"><h4>빌트인 조합 가전 <small>바꾸면 옆 장·상판을 다시 맞춰요</small></h4><ul>${rows}</ul>${externalAppliances?'<button class="ghost small" data-pf-change-appliances>가전 선택 변경</button>':""}
@@ -1059,9 +1067,10 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelectorAll("[data-swap]").forEach((s) => s.addEventListener("change", (e) => { if (e.target.value) swapPreview(s.dataset.swap, e.target.value); }));
     $("#reAsmWOk")?.addEventListener("click", () => { const v = Number($("#reAsmW").value); if (v) asmMod("resize", { w: v }); });
     $("#reAsmKind")?.addEventListener("change", (e) => { if (e.target.value) asmMod("replace", { preset: e.target.value }); });
-    mount.querySelectorAll("[data-asm-del]").forEach((b) => b.addEventListener("click", () => { st.sel = null; asmMod("delete", { mode: b.dataset.asmDel }); }));
+    mount.querySelectorAll("[data-asm-del]").forEach((b) => b.addEventListener("click", () => deleteSelectedCab(st, asmMod, b.dataset.asmDel)));
     $("#reAsmLock")?.addEventListener("click", () => { const ar = asmRun(), q = st.sel?.type === "mod" && find(st.sel.uid); const c = ar && q && ar.cabinets.find((x) => x.placement_id === q.m._pid); if (c) asmMod(c.locked ? "unlock" : "lock"); });
     mount.querySelectorAll("[data-asm-fin]").forEach((b) => b.addEventListener("click", () => asmPost("finish", { [b.dataset.asmFin]: b.dataset.fin }, "설계안 전체 색을 바꿨어요")));
+    wirePalettePicker(mount, { apply: (id) => asmPost("palette", { palette_id: id }, "마감 조합을 바꿨어요") });
     $("#reAsmTop")?.addEventListener("change", (e) => { if (e.target.value) asmPost("finish", { top: e.target.value }, "상판 재질을 바꿨어요"); });
     $("#reAsmUndo")?.addEventListener("click", () => asmPost("undo", {}, "설계안을 되돌렸어요"));
     $("#reRefit")?.addEventListener("click", refitPreview);

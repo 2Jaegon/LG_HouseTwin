@@ -5,6 +5,8 @@ apps/web/js/cabinet.js의 layout()이 3D로 그리는 문·손잡이와 같은 �
 """
 from __future__ import annotations
 
+from .cabinet import handle_protrudes
+
 OVERHANG = 20      # 상판이 문 앞면보다 나온 길이
 HANDLE_OUT = 30    # 손잡이가 문 앞면에서 나온 길이
 HANDLE_L, HANDLE_T = 160, 12
@@ -32,7 +34,7 @@ def handles(cfg: dict) -> dict:
     """{"z": 문 앞면, "handles": [{"x0","x1","out"}], "known": 자리를 아는지}. 푸시(손잡이 없음)면 빈 목록."""
     W, k, par = cfg["outer_mm"]["w"], cfg["kind"], cfg.get("parts") or {}
     z = door_front_z(cfg)
-    if (cfg.get("finish") or {}).get("handle") == "push":
+    if not handle_protrudes(cfg):  # 푸시·홈 손잡이: 앞으로 나온 손잡이 없음
         return {"z": z, "handles": [], "known": True}
     fx0 = -W / 2 + _p(cfg, "filler_l") + _p(cfg, "end_l") + 1
     fx1 = W / 2 - _p(cfg, "filler_r") - _p(cfg, "end_r") - 1

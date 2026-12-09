@@ -156,3 +156,41 @@ class Mount{
   async fire(selector,type='click'){const el=this.querySelector(selector);assert.ok(el,selector);assert.equal(el.disabled,false,selector+' enabled');return el.handlers[type]?.({target:el,preventDefault(){},stopPropagation(){}});}
 }
 class HomeBox{isConnected=true;root=null;querySelector(s){return s==='.hc'?this.root:null;}insertAdjacentHTML(_,html){this.setHtml(html);}setHtml(html){this.root=new Mount(html);Object.defineProperty(this.root,'outerHTML',{set:v=>this.setHtml(v)});}async fire(s){return this.root.fire(s);}}
+
+test('대표 레퍼런스는 대표 표시가 붙고 서버 순서를 그대로 쓴다', async () => {
+  const {referenceGalleryHtml} = await import('../../apps/web/js/referencegallery.js');
+  const refs = [
+    {id: 'ref_k01_marble_island', title: 'K1', image: '/img/kitchen-references/ref_k01_marble_island.png', featured: 1},
+    {id: 'ref_k07_warmwhite_l', title: 'K7', image: null, featured: 2},
+    {id: 'ref_k02_greige_wenge', title: 'K2', image: '/img/kitchen-references/ref_k02_greige_wenge.png', featured: null},
+  ];
+  const h = referenceGalleryHtml({references: refs});
+  const order = [...h.matchAll(/data-rg-select="([^"]*)"/g)].map(m => m[1]);
+  assert.deepEqual(order, ['', 'ref_k01_marble_island', 'ref_k07_warmwhite_l', 'ref_k02_greige_wenge']);
+  assert.equal((h.match(/class="rg-badge"/g) || []).length, 2);
+  const k2 = h.slice(h.indexOf('data-rg-select="ref_k02_greige_wenge"'));
+  assert.doesNotMatch(k2.slice(0, k2.indexOf('</button>')), /rg-badge/);
+});
+
+test('3D 미리보기 중에도 사진 스타일 선택 조건은 미리보기 전 장면 기준이다 (미리보기가 적용을 막지 않게)', async () => {
+  const {homeReferenceContext} = await import('../../apps/web/js/referencegallery.js');
+  const real = {kitchen_assembly: null};
+  const preview = {kitchen_assembly: {spec: {scope: 'kitchen', zone_id: 'z_001', requested_skus: ['F'], walls: [{wall_id: 'w3'}]}, plan_options: {}}};
+  const before = homeReferenceContext({scene: real, plannedSkus: ['F', 'D']});
+  const during = homeReferenceContext({scene: preview, homeReal: real, plannedSkus: ['F', 'D']});
+  assert.deepEqual(during, before);
+  assert.deepEqual(before, {skus: ['F', 'D']});
+  const active = {scope: 'wall', wall_id: 'w1', skus: ['F']};
+  assert.deepEqual(homeReferenceContext({active, scene: preview, homeReal: real, plannedSkus: []}), active);
+  assert.equal(homeReferenceContext({scene: preview, plannedSkus: []}).zone_id, 'z_001'); // 미리보기가 아니면 저장된 설계안 조건
+});
+
+test('맞춤장 지우기는 고른 장을 서버에 보낸 뒤에 선택을 푼다 (먼저 풀면 아무것도 안 지워짐)', async () => {
+  globalThis.document ??= {getElementById: () => null}; globalThis.window ??= {};
+  const {deleteSelectedCab} = await import('../../apps/web/js/wallrun.js');
+  const st = {sel: {type: 'mod', uid: 'u1'}};
+  const sent = [];
+  deleteSelectedCab(st, (action, extra) => sent.push({action, extra, sel: st.sel}), 'gap');
+  assert.deepEqual(sent, [{action: 'delete', extra: {mode: 'gap'}, sel: {type: 'mod', uid: 'u1'}}]);
+  assert.equal(st.sel, null);
+});

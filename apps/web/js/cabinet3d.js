@@ -2,6 +2,7 @@
 // 늘이거나 줄이지 않고 부재 자리로 크기를 바꾼다. 가전 모델은 따로 그 자리에 놓인다 (viewer.js).
 import * as THREE from "three";
 import { layout } from "./cabinet.js";
+import { finishRole, matSpec } from "./cabinetfinish.js";
 
 let palette = { panel: [], top: [], handle: [], glass: [] };
 let kinds = {};
@@ -38,8 +39,9 @@ function canvasTex(key, size, draw, colour = true) {
   return (texCache[key] = t);
 }
 const rng = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-// 세로로 흐르는 나뭇결 (밝은 회색 바탕이라 재질 색과 곱해진다)
-const woodTex = () => canvasTex("wood", 512, (g, n) => {
+// 세로로 흐르는 나뭇결 (밝은 회색 바탕이라 재질 색과 곱해진다). 가로 결은 같은 무늬를 90° 돌려 그린다
+const woodTex = (h = false) => canvasTex(h ? "wood_h" : "wood", 512, (g, n) => {
+  if (h) { g.translate(n, 0); g.rotate(Math.PI / 2); }
   g.fillStyle = "#efefef"; g.fillRect(0, 0, n, n);
   const r = rng(7);
   for (let i = 0; i < 220; i++) {
@@ -67,6 +69,42 @@ const stoneTex = () => canvasTex("stone", 512, (g, n) => {
     g.stroke();
   }
 });
+// 결 대리석: 마감 색 바탕에 결 색(vein_hex)으로 굵고 가는 결이 이어진다. 색을 직접 그려 재질 색은 흰색으로 둔다
+const veinTex = (f) => canvasTex(`vein|${f.id}`, 1024, (g, n) => {
+  g.fillStyle = f.hex || "#eeeeee"; g.fillRect(0, 0, n, n);
+  const r = rng(53), vein = f.vein_hex || "#8e8984";
+  const img = g.getImageData(0, 0, n, n);
+  for (let i = 0; i < img.data.length; i += 4) { const d = (r() - 0.5) * 8; img.data[i] += d; img.data[i + 1] += d; img.data[i + 2] += d; }
+  g.putImageData(img, 0, 0);
+  g.strokeStyle = vein; g.lineCap = "round";
+  for (let k = 0; k < 14; k++) {
+    const main = k < 4;
+    g.globalAlpha = main ? 0.55 + r() * 0.3 : 0.18 + r() * 0.22; g.lineWidth = main ? 1.6 + r() * 2.4 : 0.5 + r() * 1.1;
+    let x = r() * n, y = r() * n * 0.3 - n * 0.1; g.beginPath(); g.moveTo(x, y);
+    while (y < n * 1.1) { x += (r() - 0.45) * 46; y += 14 + r() * 30; g.lineTo(x, y); }
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+});
+// 트래버틴: 가로로 흐르는 옅은 띠 + 작은 구멍
+const travTex = () => canvasTex("travertine", 512, (g, n) => {
+  g.fillStyle = "#f0f0f0"; g.fillRect(0, 0, n, n);
+  const r = rng(71);
+  for (let k = 0; k < 40; k++) { const y = r() * n, h = 2 + r() * 10; g.fillStyle = `rgba(110,100,85,${0.04 + r() * 0.08})`; g.fillRect(0, y, n, h); }
+  for (let k = 0; k < 160; k++) { const x = r() * n, y = r() * n; g.fillStyle = `rgba(90,80,70,${0.15 + r() * 0.25})`; g.beginPath(); g.ellipse(x, y, 1 + r() * 4, 0.6 + r() * 1.2, 0, 0, Math.PI * 2); g.fill(); }
+});
+// 미장: 결 없이 구름처럼 번지는 얼룩
+const plasterTex = () => canvasTex("plaster", 512, (g, n) => {
+  g.fillStyle = "#f1f1f1"; g.fillRect(0, 0, n, n);
+  const r = rng(97);
+  for (let k = 0; k < 90; k++) {
+    const x = r() * n, y = r() * n, rad = 20 + r() * 90, a = 0.025 + r() * 0.05, dark = r() < 0.5;
+    const grd = g.createRadialGradient(x, y, 0, x, y, rad);
+    grd.addColorStop(0, dark ? `rgba(90,85,78,${a})` : `rgba(255,255,255,${a * 1.5})`); grd.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = grd; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+});
+const TEX = { wood: () => woodTex(), wood_h: () => woodTex(true), stone: () => stoneTex(), travertine: () => travTex(), plaster: () => plasterTex(), rib: () => ribTex() };
 // 골유리: 세로 골 (밝고 어두운 줄)
 const ribTex = () => canvasTex("rib", 256, (g, n) => {
   for (let x = 0; x < n; x++) { const v = 200 + 55 * Math.sin((x / n) * Math.PI * 2 * 16); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, 0, 1, n); }
@@ -78,19 +116,19 @@ function finishMat(f, role) {
   const key = `${role}|${f?.id}`;
   if (mats.has(key)) return mats.get(key);
   const hex = f?.hex || "#eeeeee";
+  const spec = matSpec(f);
+  const map = spec.map === "vein" ? veinTex(f) : spec.map ? TEX[spec.map]() : null;
+  const base = { color: spec.map === "vein" ? "#ffffff" : hex, roughness: spec.roughness, metalness: spec.metalness, ...(map ? { map } : {}) };
   let m;
-  switch (f?.kind) {
-    case "gloss": m = new THREE.MeshPhysicalMaterial({ color: hex, roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.0 }); break;
-    case "wood": m = new THREE.MeshStandardMaterial({ color: hex, map: woodTex(), roughness: 0.62, metalness: 0, envMapIntensity: 0.4 }); break;
-    case "stone": m = new THREE.MeshPhysicalMaterial({ color: hex, map: stoneTex(), roughness: f.id === "ceramic_dark" ? 0.5 : 0.28, clearcoat: f.id === "ceramic_dark" ? 0.2 : 0.5, clearcoatRoughness: 0.2, envMapIntensity: 0.7 }); break;
-    case "metal": m = new THREE.MeshStandardMaterial({ color: hex, roughness: f.id === "black" ? 0.45 : 0.28, metalness: f.id === "black" ? 0.4 : 0.95, envMapIntensity: 1 }); break;
-    case "light": m = new THREE.MeshStandardMaterial({color:hex,emissive:hex,emissiveIntensity:.65,roughness:.4,metalness:0}); break;
-    case "glass":
-    case "glass_ribbed":
-      m = new THREE.MeshPhysicalMaterial({ color: hex, transparent: true, opacity: f.opacity ?? 0.15, roughness: f.kind === "glass_ribbed" ? 0.35 : 0.04,
-        metalness: 0, depthWrite: false, envMapIntensity: 0.8, side: THREE.DoubleSide, ...(f.kind === "glass_ribbed" ? { map: ribTex() } : {}) });
-      break;
-    default: m = new THREE.MeshStandardMaterial({ color: hex, roughness: 0.88, metalness: 0, envMapIntensity: 0.25 }); // 무광
+  if (spec.transparent) {
+    m = new THREE.MeshPhysicalMaterial({ ...base, transparent: true, opacity: spec.opacity, depthWrite: false, envMapIntensity: 0.8, side: THREE.DoubleSide });
+  } else if (spec.emissive) {
+    m = new THREE.MeshStandardMaterial({ ...base, emissive: hex, emissiveIntensity: 0.65 });
+  } else if (spec.type === "physical") {
+    const gloss = f?.kind === "gloss";
+    m = new THREE.MeshPhysicalMaterial({ ...base, clearcoat: spec.clearcoat, clearcoatRoughness: gloss ? 0.06 : 0.2, envMapIntensity: gloss ? 1.0 : 0.7 });
+  } else {
+    m = new THREE.MeshStandardMaterial({ ...base, envMapIntensity: spec.metalness > 0.5 ? 1 : f?.kind === "metal" ? 1 : f?.kind === "wood" ? 0.4 : 0.25 });
   }
   m.name = `cab_${role}`;
   m.userData.cabFinish = f?.id;
@@ -100,16 +138,13 @@ function finishMat(f, role) {
 const STEEL = { id: "steel_fix", hex: "#C9CBCC", kind: "metal" };
 const SHADOW_GAP = { id: "gap", hex: "#2b2a28", kind: "matte" };
 function matFor(cab, role) {
-  const fin = cab.finish || {};
   if (role === "light") return finishMat({id:"display_light_proposal",hex:"#FFD6A0",kind:"light"},"light");
   if (role === "frame" && cab.parts?.display) return finishMat({id:"black",hex:"#1F1F1F",kind:"metal"},"frame");
-  if (role === "front") return finishMat(find("panel", fin.front), "front");
-  if (role === "top") return finishMat(find("top", fin.top), "top");
-  if (role === "handle" || role === "frame") return finishMat(find("handle", fin.handle === "push" ? "steel" : fin.handle), "handle");
-  if (role === "glass") return finishMat(find("glass", cab.glass || "clear"), "glass");
   if (role === "bowl" || role === "faucet") return finishMat(STEEL, "metal");
   if (role === "gap" || role === "cable") return finishMat(SHADOW_GAP, "gap");
-  return finishMat(find("panel", fin.body), "body"); // 몸통·측판·마감판·틈막이·선반·걸레받이
+  const { group, id } = finishRole(cab, role); // front·top·handle·glass·kick(포인트 마감)·몸통
+  const slot = group === "panel" ? (role === "front" ? "front" : role === "kick" ? "kick" : "body") : group;
+  return finishMat(find(group, id), slot);
 }
 
 // 상자 면 UV를 실제 크기(m)에 맞춘다: 나뭇결·돌결이 늘어나지 않는다 (0.6 m마다 무늬 한 번)
