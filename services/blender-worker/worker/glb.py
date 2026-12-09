@@ -171,7 +171,7 @@ def _cabinet_material(cab, role):
                 "metallic":0, "emissive":"#FFD6A0"}}
     if role == "frame" and (cab.get("parts") or {}).get("display"):
         f = {"hex":"#1F1F1F", "kind":"metal", "id":"black"}
-    elif role in {"bowl", "faucet"}:
+    elif role in {"bowl", "faucet", "rod"}:
         f = {"hex": "#C9CBCC", "kind": "metal", "id": "steel"}
     elif role in {"gap", "cable"}:
         f = {"hex": "#2B2A28", "kind": "matte"}

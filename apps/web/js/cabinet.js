@@ -12,7 +12,7 @@ export const FRIDGES = new Set(["refrigerator", "kimchi_refrigerator", "freezer"
 const PAIR_MIN_W = 800;
 
 export const KIND_LABEL = {
-  fridge: "냉장고장", dishwasher: "식기세척기 자리", sink: "싱크 하부장", drawer: "서랍형 하부장", wall: "상부장",
+  fridge: "냉장고장", appliance_tall: "가전 키큰장", dishwasher: "식기세척기 자리", sink: "싱크 하부장", drawer: "서랍형 하부장", wall: "상부장",
   pantry: "키큰 팬트리장", glass_wall: "유리 상부장", counter: "연속 상판", filler: "틈막이판", end_panel: "측면 마감판",
   base: "하부장", tall: "키큰장", glass_tall: "유리 키큰장", low: "낮은 수납장", low_wall: "벽걸이 하부장", corner: "코너장",
   island_storage: "수납형 아일랜드", tvwall: "TV월", oven_tall: "오븐·전자레인지 키큰장", cooktop_base: "인덕션 하부장", hood_cab: "후드 상부장",
@@ -150,7 +150,7 @@ function layoutBody(cab) {
   const kind = cab.kind;
   if (kind === "counter") return { parts: slabPieces(W, H, D, cab.parts?.holes), cavity: null };
   if (kind === "filler" || kind === "end_panel") return { parts: [bx(kind, "body", [-W / 2, 0, zb, W / 2, H, D / 2])], cavity: null };
-  if (kind === "fridge") {
+  if (kind === "fridge" || kind === "appliance_tall") { // 바닥부터 열린 가전 칸 + 위 수납장
     const uh = P(cab, "upper_h");
     const [xl, xr] = frame(cab, out, 0, H, zb, D / 2);
     const back = P(cab, "back");
@@ -288,6 +288,8 @@ const NEW_KINDS = new Set(["base", "wall", "tall", "glass_tall", "low", "low_wal
   "cooktop_base", "hood_cab"]);
 const COUNTER_KINDS = new Set(["base", "cooktop_base", "corner"]);
 const HANG_KINDS = new Set(["wall", "hood_cab", "low_wall"]);
+// 옷장 안: 모자 선반은 천판 아래 300, 옷봉은 선반 아래 60 (지름 24). 시안 값이며 제작 규격이 아니다 (worker cabinet_parts와 같다)
+const RAILS = new Set(["hanger", "hanger2", "rail", "rail2"]), HAT_MM = 300, ROD_DROP = 60, ROD = 24;
 
 // 손잡이: 문 앞면(z)에서 앞으로 나온다. dir = -1이면 뒤쪽 면(아일랜드 뒤 수납)
 function grip(cab, out, name, x, y, z, vertical, dir = 1) {
@@ -505,6 +507,15 @@ function layoutMore(cab) {
     if (kind === "oven_tall") cavity = [xl, ny, zb + back, xr, ny + nh, zf];
   } else if (kind === "cooktop_base") {
     fronts(cab, out, "drawer", fx0, fx1, fy0, fy1, zf, { drawers: P(cab, "drawers") || 2 });
+  } else if (kind === "tall" && RAILS.has(style)) {
+    // 옷장: 위 선반(모자 선반) 아래 옷봉. 2단은 아래 옷봉을 하나 더. rail·rail2는 문 없는 드레스룸
+    const zb2 = zb + back, y0 = tk + PANEL, y1 = top - PANEL;
+    const hat = P(cab, "shelves") > 0 ? y1 - HAT_MM : y1;
+    if (hat < y1) out.push(bx("shelf1", "shelf", [xl, hat - PANEL / 2, zb2, xr, hat + PANEL / 2, inZ]));
+    const zc = (zb2 + inZ) / 2, two = style === "hanger2" || style === "rail2";
+    const ys = two ? [hat - ROD_DROP, y0 + (hat - y0) / 2 - ROD_DROP] : [hat - ROD_DROP];
+    ys.forEach((y, i) => out.push(bx(`rod${i + 1}`, "rod", [xl, y - ROD / 2, zc - ROD / 2, xr, y + ROD / 2, zc + ROD / 2])));
+    fronts(cab, out, style.startsWith("rail") ? "open" : "door", fx0, fx1, fy0, fy1, zf, { n: doorCount(cab, fx1 - fx0) });
   } else {
     const st = kind === "glass_tall" || kind === "hood_cab" ? "door" : style;
     const handleLow = kind === "wall" || kind === "hood_cab";

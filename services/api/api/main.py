@@ -899,7 +899,7 @@ def decor_list():
 
 
 # ---- 빌트인 주방 맞춤장 (docs/specs/builtin-kitchen.md) ----
-CabKind = Literal["fridge", "dishwasher", "sink", "drawer", "base", "wall", "pantry", "tall", "glass_wall", "glass_tall", "low", "low_wall",
+CabKind = Literal["fridge", "appliance_tall", "dishwasher", "sink", "drawer", "base", "wall", "pantry", "tall", "glass_wall", "glass_tall", "low", "low_wall",
                   "corner", "island_storage", "tvwall", "oven_tall", "cooktop_base", "hood_cab", "counter", "filler", "end_panel"]
 Mm = Annotated[float, Field(ge=0, le=4000)]
 
@@ -1153,7 +1153,8 @@ class RunIn(BaseModel):
     model_config = {"extra": "forbid"}
     run_id: Optional[str] = Field(None, max_length=40)
     wall_id: str = Field(max_length=40)
-    room: Optional[Literal["kitchen", "living", "storage"]] = None
+    room: Optional[Literal["kitchen", "living", "storage", "bedroom", "entrance", "utility"]] = None
+    inward_xz: Optional[tuple[Annotated[float, Field(ge=-1000, le=1000, allow_inf_nan=False)], Annotated[float, Field(ge=-1000, le=1000, allow_inf_nan=False)]]] = Field(None, description="장 정면 쪽 점 (방 세트가 영역에서 정함, 세트에 저장)")
     start_mm: RunStart = Field(default_factory=RunStart)
     rows: RunRows = Field(default_factory=RunRows)
     align: bool = Field(False, description="하부 장 상판 높이를 다리 높이로 맞추기 (가전 매입부는 그대로)")
@@ -1178,6 +1179,17 @@ def _run_spec(body: RunIn) -> dict:
 @app.get("/api/cabinet/presets")
 def cabinet_presets(s: Service = S):
     return s.cabinet_presets()
+
+
+class RunSetIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    wall_id: str = Field(max_length=40)
+    set_id: Optional[str] = Field(None, max_length=40, description="cabinet_presets.json starters id. 없으면 그 방 기본 세트")
+
+
+@app.post("/api/projects/{pid}/runs/set")
+def run_set(pid: str, body: RunSetIn, s: Service = S):
+    return s.run_set(pid, body.wall_id, body.set_id)
 
 
 @app.post("/api/projects/{pid}/runs/preview")
