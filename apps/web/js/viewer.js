@@ -797,6 +797,7 @@ export function makeViewer(el, handlers = {}) {
     for (const r of rigs.values()) r.d.update(dt);
     if (starter.visible) starterMixer?.update(dt);
     stepSunFn?.(dt);
+    lightingLayer.follow(cam.position); // 조명이 빛 수보다 많으면 보는 자리 가까운 것부터 비춘다
     renderFrame(now, dt * 1000);
     requestAnimationFrame(loop);
   })();
