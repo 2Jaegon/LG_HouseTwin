@@ -1922,7 +1922,14 @@ export function makeViewer(el, handlers = {}) {
         stem.position.y = y / 2;
         const tag = textSprite(p.label, { h: 0.085, bg: p.status === "candidate" ? "rgba(255,255,255,.92)" : "rgba(59,54,51,.88)", fg: p.status === "candidate" ? "#3b3633" : "#fff" });
         tag.position.y = y + 0.11;
-        g.add(ball, stem, tag);
+        // 가전·가구 뒤에 가려도 핀이 보이게: 흐린 공을 깊이 무시하고 한 번 더 그리고, 이름표는 늘 맨 위
+        const ghost = new THREE.Mesh(ball.geometry, new THREE.MeshBasicMaterial({ color: COL[p.kind] || 0x666666, transparent: true, opacity: 0.45, depthTest: false, depthWrite: false }));
+        ghost.position.y = y;
+        ghost.renderOrder = 7;
+        ghost.raycast = () => {};
+        tag.material.depthTest = false;
+        tag.renderOrder = 8;
+        g.add(ball, ghost, stem, tag);
         g.position.set(p.xz[0], 0, p.xz[1]);
         g.userData.pin = p.pin_id;
         homeG.add(g);

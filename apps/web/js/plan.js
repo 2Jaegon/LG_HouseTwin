@@ -129,6 +129,13 @@ export function planView(svg, room, opts = {}) {
     html += `<g class="hood-cand" data-cand="${esc(c.id)}"><rect transform="rotate(${deg} ${x} ${y})" x="${x - w / 2}" y="${y - d / 2}" width="${w}" height="${d}" rx="0.02" style="stroke-width:${sw(1.5)}px;stroke-dasharray:${sw(5)} ${sw(4)}"/>
       ${T(x, y - Math.max(w, d) / 2 - sw(5), sw(10), "후드 후보 · 미확정", `text-anchor="middle"`)}</g>`;
   }
+  // 설비 핀(콘센트·급수·배수): 놓은 가전 위에 그려 가려지지 않게. 고치기는 영역·설비 창에서 한다 (여기선 누름을 막지 않는다)
+  for (const p of opts.pins || []) {
+    const [x, y] = p.xz, r = sw(7);
+    html += `<g class="hp-pin k-${esc(p.kind)} s-${esc(p.status)}" data-pin="${esc(p.pin_id)}" style="pointer-events:none">
+      <circle cx="${x}" cy="${y}" r="${r}" style="stroke-width:${sw(1.5)}px${p.status === "candidate" ? `;stroke-dasharray:${sw(3)} ${sw(2)}` : ""}"/>
+      ${T(x, y, sw(8), { power: "콘", water: "급", drain: "배" }[p.kind] || "", `text-anchor="middle" dominant-baseline="central"`)}</g>`;
+  }
   let corner = ""; // 나침반·축척: 화면 모서리에 똑바로
   if (opts.northDeg != null) {  // 나침반: 평면도 오른쪽 위 (북쪽은 집 좌표 각도라 화면을 돌린 만큼 같이 돈다)
     const r = sw(18), cx = view[2] - sw(26), cy = view[1] + sw(26);
