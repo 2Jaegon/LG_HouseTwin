@@ -259,6 +259,7 @@ export function makeViewer(el, handlers = {}) {
   ctl.zoomToCursor = true; // 휠로 확대하면 커서가 가리키는 곳으로 다가간다 (Planner 5D·지도처럼)
   let grid = null, held = null; // 집어 든 물건 (건축 모드)
   let objectCats = {};           // 스캔 가구 id → 종류 (room.json)
+  let objectLooks = {};          // 스캔 가구 id → 그릴 모양 (욕실 개수대는 basin)
   let objectColors = {};         // 스캔 가구 id → 고른 색
   let objectPartColors = {};     // 스캔 가구 id → {부위: 색}
   let model = null, framed = false, keepCam = false, alive = true, walls = [], center = new THREE.Vector3();
@@ -1746,7 +1747,7 @@ export function makeViewer(el, handlers = {}) {
           // furnish는 이 확인 직후 동기적으로 메시를 붙인다. 같은 작업의 마이크로태스크에서 다음 그림 전에 숨김 상태를 적용한다.
           queueMicrotask(() => { if (alive && model === mine) { syncRoomVisibility(mine); invalidateOcclusion(); } });
           return true;
-        }, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id]);
+        }, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id], (id) => objectLooks[id]);
         syncRoomVisibility(model);
         scene.add(model);
         new THREE.Box3().setFromObject(model).getCenter(center);
@@ -2411,7 +2412,7 @@ export function makeViewer(el, handlers = {}) {
     /** 스캔 가구 종류 (3D 파일에 종류가 없을 때 씀). load 전에 부른다 */
     /** 3D에 입힐 실제 벽지·바닥재 { wall?, floor? }. 다음 load부터 반영 */
     setFinishes(f) { finishSet = f || {}; },
-    setObjects(objects, colors, partColors) { objectCats = Object.fromEntries((objects || []).map((o) => [o.object_id, o.category])); objectColors = colors || {}; objectPartColors = partColors || {}; },
+    setObjects(objects, colors, partColors, looks) { objectCats = Object.fromEntries((objects || []).map((o) => [o.object_id, o.category])); objectColors = colors || {}; objectPartColors = partColors || {}; objectLooks = looks || {}; },
     /** 화면에 그린 것 세기 (E2E 확인용) */
     stats() {
       let furniture = 0;

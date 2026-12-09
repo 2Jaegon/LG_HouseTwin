@@ -114,7 +114,7 @@ class HomeMixin:
         except Exception:
             return {"owned": [], "pins": []}
         owned, pins = [], []
-        basins = set(self.rooms(pid)["bath_sinks"]) if any(o.category == "sink" for o in room.objects) else set()
+        basins = self._bath_sinks(pid) if any(o.category == "sink" for o in room.objects) else set()
         for o in room.objects:
             xz = [round(o.position[0], 4), round(o.position[2], 4)]
             cat = SCAN_TO_CAT.get(o.category)

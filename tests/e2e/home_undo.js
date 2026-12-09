@@ -27,7 +27,8 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   const browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
   const page = await browser.newPage({ viewport: { width: 1280, height: 460 } }); // 오른쪽 목록이 스크롤되게 낮은 창
   page.on("pageerror", (e) => console.log("pageerror", e.stack));
-  let pid = null;
+  let pid = null, basinModel = false;
+  page.on("response", (r) => { if (r.url().includes("/models/furniture/basin.glb") && r.ok()) basinModel = true; });
   page.on("request", (r) => { const m = r.url().match(/\/api\/projects\/(p_[^/?]+)/); if (m) pid = m[1]; });
   const pins = () => page.evaluate(async (pid) => (await (await fetch(`/api/projects/${pid}/home`)).json()).pins, pid);
   await page.goto(BASE + "/#/new", { waitUntil: "domcontentloaded" });
@@ -111,6 +112,9 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.waitForSelector("#lib .prod", { timeout: 60000 });
   await page.waitForTimeout(3000);
   for (let i = 0; i < 3 && (await page.locator(".tour").count()); i++) { await page.locator(".tour button", { hasText: "건너뛰기" }).first().click().catch(() => {}); await page.waitForTimeout(500); }
+  await page.waitForTimeout(3000);
+  if (!basinModel) fail("편집기 3D가 욕실 개수대를 세면대 모델(basin.glb)로 그려야 한다");
+  await page.screenshot({ path: path.join(SHOTS, "undo_3b_editor_3d.png") });
   await page.evaluate(() => document.getElementById("pinBtn").click());
   await page.waitForSelector(".hp:not(.hp-first) [data-sugg-pin]", { timeout: 30000 });
   await page.evaluate(() => document.querySelector("[data-sugg-pin]").scrollIntoView({ block: "center" }));

@@ -418,9 +418,12 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const del = () => api(`/api/projects/${pid}/${kind}/${t.id}`, withTok({ method: "DELETE" }));
     const patch = () => api(`/api/projects/${pid}/${kind}/${t.id}`, withTok({ method: "PATCH", body: JSON.stringify(t.back) }));
     // 기록 하나 = 한 일을 거꾸로 하는 요청. make 없음: back이면 PATCH, 아니면 만든 것을 지운다.
-    // make만: 지운 것을 다시 만든다. make와 back: 지우고 원래대로 다시 만든다(확인 전 출처까지), 못 지우면 PATCH만
+    // make만: 지운 것을 다시 만든다. make와 back: 지우고 원래대로 다시 만든다(확인 전 출처까지), 못 지우면 PATCH만. restore: 지운 영역을 서버가 같이 빠진 제품과 함께 되살린다
     // 그 사이 직접 지운 것이면 서버가 404를 준다: 되돌릴 것이 없으니 넘어간다
-    if (t.make && (!t.back || (await del().then(() => true, () => false)))) {
+    if (t.restore) {
+      await post(`/api/projects/${pid}/zones/${t.id}/restore`, {}).catch(() => null);
+      sel = { type: t.type, id: t.id };
+    } else if (t.make && (!t.back || (await del().then(() => true, () => false)))) {
       const r = await post(`/api/projects/${pid}/${kind}`, t.make);
       const id = t.type === "pin" ? r.pin.pin_id : r.zone_id;
       remapHist(hist, t.type, t.id, id);
@@ -452,7 +455,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       nm.onchange = guard(async () => { await editZone(z, { name: nm.value.trim() || z.purpose }); await changed(); });
       q("#hpZDel").onclick = guard(async () => {
         await api(`/api/projects/${pid}/zones/${z.zone_id}`, withTok({ method: "DELETE" }));
-        hist.push({ type: "zone", id: z.zone_id, make: { purpose: z.purpose, polygon_m: z.polygon_m, wall_ids: z.wall_ids || [], name: z.name ?? null } });
+        hist.push({ type: "zone", id: z.zone_id, restore: true }); // 서버가 같은 번호로, 같이 빠진 제품까지 되살린다
         sel = null;
         await changed();
       });

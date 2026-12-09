@@ -111,10 +111,11 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
                       "size": [o.width_m, o.height_m, (w.thickness_m or 0.1) + 0.02], "yaw": math.atan2(dz, dx),
                       "color": colors.get(o.type, colors["opening"]),
                       **({"extras": extras} if (extras := _door_extras(o, L, room.openings)) else {})})
+    basins = set(state.get("bath_sinks") or ())  # 욕실 개수대는 세면대 모양으로 (worker/rooms.py bath_sinks)
     for ob in room.objects:
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],
-                      "category": ob.category})
+                      "category": "basin" if ob.object_id in basins else ob.category})
     for pl in state.get("placements") or []:
         w_, h_, d_ = pl["size_m"]
         body = cabinet_layout(pl["cab"]) if pl.get("cab") else None
