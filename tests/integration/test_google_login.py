@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 
 from api import main
 from core import google_auth
+from core.accounts import Accounts
 from core.service import Service
 
 CLIENT_ID = "test-client.apps.googleusercontent.com"
@@ -128,8 +129,72 @@ def test_suspended_blocked(client, monkeypatch):
     assert g(client, "t@gmail.com").status_code == 403
 
 
-def test_admin_email_not_linked(client, monkeypatch):
+def test_admin_email_google_login_is_admin(client, monkeypatch):
+    """관리자 이메일(.env ADMIN_EMAIL)로 구글 로그인하면 관리자 계정으로 들어간다."""
     fake_google(monkeypatch)
+    r = g(client, ADMIN[0])
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["user"]["role"] == "admin" and body["created"] is False
+    tok = body["token"]
+    assert client.get("/api/admin/technicians", headers=bearer(tok)).status_code == 200
+    # 관리자 비밀번호는 .env 것이라 구글을 붙여도 그대로 쓴다
+    assert client.post("/api/auth/login", json={"email": ADMIN[0], "password": ADMIN[1]}).status_code == 200
+    # 서버를 다시 켜도(ensure_admin 다시 돔) 구글로 받은 로그인이 끊기지 않는다
+    Accounts(main.app.dependency_overrides[main.get_service]().db)
+    assert client.get("/api/auth/me", headers=bearer(tok)).json()["role"] == "admin"
+
+
+def test_admin_email_google_other_sub_refused(client, monkeypatch):
+    fake_google(monkeypatch)
+    assert g(client, ADMIN[0]).status_code == 200
+    fake_google(monkeypatch, sub="sub-someone-else")
+    assert g(client, ADMIN[0]).status_code in (401, 403)
+
+
+def test_admin_email_google_makes_admin_when_no_admin_yet(tmp_path, monkeypatch):
+    """ADMIN_PASSWORD가 없어 관리자 계정이 아직 없어도, ADMIN_EMAIL로 구글 로그인하면 관리자로 만든다."""
+    monkeypatch.setenv("USE_BLENDER", "0")
+    monkeypatch.setenv("ADMIN_EMAIL", ADMIN[0])
+    monkeypatch.delenv("ADMIN_PASSWORD", raising=False)
+    monkeypatch.setenv("GOOGLE_CLIENT_ID", CLIENT_ID)
+    svc = Service(storage=tmp_path)
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    main.reset_login_limits()
+    try:
+        fake_google(monkeypatch)
+        r = g(TestClient(main.app), ADMIN[0].upper())
+        assert r.status_code == 200, r.text
+        assert r.json()["user"]["role"] == "admin" and r.json()["created"] is False
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+def test_admin_email_customer_row_promoted(tmp_path, monkeypatch):
+    """예전에 관리자 이메일이 고객으로 만들어져 있었으면 구글 로그인 때 관리자로 올리고, 다음 서버 시작도 안 막힌다."""
+    monkeypatch.setenv("USE_BLENDER", "0")
+    monkeypatch.delenv("ADMIN_EMAIL", raising=False)
+    monkeypatch.delenv("ADMIN_PASSWORD", raising=False)
+    monkeypatch.setenv("GOOGLE_CLIENT_ID", CLIENT_ID)
+    svc = Service(storage=tmp_path)
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    main.reset_login_limits()
+    try:
+        c = TestClient(main.app)
+        fake_google(monkeypatch)
+        assert g(c, ADMIN[0]).json()["user"]["role"] == "customer"
+        monkeypatch.setenv("ADMIN_EMAIL", ADMIN[0])
+        assert g(c, ADMIN[0]).json()["user"]["role"] == "admin"
+        monkeypatch.setenv("ADMIN_PASSWORD", ADMIN[1])
+        Accounts(svc.db)  # 예전엔 "이미 고객 계정" 오류로 서버가 안 떴다
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+def test_old_admin_email_not_linked(client, monkeypatch):
+    """ADMIN_EMAIL이 바뀌어 지금 관리자 이메일이 아닌 예전 관리자 계정은 구글로 못 들어온다."""
+    fake_google(monkeypatch)
+    monkeypatch.setenv("ADMIN_EMAIL", "new-admin@housetwin.test")
     assert g(client, ADMIN[0]).status_code == 403
 
 

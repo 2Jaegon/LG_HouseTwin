@@ -151,9 +151,22 @@ class Accounts:
     def google_login(self, g: dict, role: str = "customer", phone: str | None = None,
                      center: str | None = None, employee_no: str | None = None) -> tuple[str, dict, bool]:
         """구글이 확인한 계정 g={sub,email,name}으로 로그인. 같은 구글 계정·같은 이메일이 있으면 그 계정에 연결하고,
-        없으면 새로 만든다(고객은 바로, 기사는 정보를 받아 승인 대기)."""
+        없으면 새로 만든다(고객은 바로, 기사는 정보를 받아 승인 대기).
+        구글이 확인한 이메일이 서버 .env ADMIN_EMAIL이면 관리자로 들어간다(없으면 만들고, 고객이면 올린다)."""
         ref = self.db.get("gsub", g["sub"])
         u = self.get(ref["user_id"]) if ref else self.find_by_email(g["email"])
+        is_admin_email = g["email"].strip().lower() == os.getenv("ADMIN_EMAIL", "").strip().lower() != ""
+        if is_admin_email:
+            g = {**g, "email": g["email"].strip().lower()}
+            if u is None:
+                uid = self.db.next_id("u")
+                u = {"user_id": uid, "email": g["email"], "name": "관리자", "role": "admin", "status": "active",
+                     "created_at": _now().isoformat(timespec="seconds")}
+                self.db.put("email", g["email"], {"user_id": uid})
+            elif u["role"] != "admin" and u["email"] == g["email"]:
+                # 관리자 계정이 생기기 전에 이 이메일이 고객으로 먼저 만들어졌을 때
+                u.update(role="admin", status="active", name="관리자")
+                self.db.audit("admin_promoted", u["user_id"], {})
         created = u is None
         if created:
             if role not in ROLES:
@@ -167,14 +180,18 @@ class Accounts:
             if tech:
                 u.update(phone=phone.strip(), center=center.strip(), employee_no=employee_no.strip())
             self.db.put("email", g["email"], {"user_id": uid})
-        elif u["role"] == "admin":
+        elif u["role"] == "admin" and not is_admin_email:
             raise Forbidden("관리자 계정은 구글로 로그인할 수 없어요")
         if u["status"] in ("suspended", "rejected"):
             raise Forbidden("이용이 중지된 계정입니다. 관리자에게 문의해 주세요")
         if u.get("google_sub") and u["google_sub"] != g["sub"]:
             # 같은 이메일이라도 이미 다른 구글 계정이 연결돼 있으면 바꿔 끼우지 않는다
             raise AuthError("이 이메일에는 다른 구글 계정이 연결돼 있어요")
-        if not u.get("google_sub"):
+        if not u.get("google_sub") and u["role"] == "admin":
+            # 관리자 비밀번호는 .env 것이라 끄지 않는다(끄면 서버를 켤 때마다 관리자 로그인이 다 끊긴다)
+            u["google_sub"] = g["sub"]
+            self.db.put("gsub", g["sub"], {"user_id": u["user_id"]})
+        elif not u.get("google_sub"):
             u["google_sub"] = g["sub"]
             # 남이 이 이메일로 먼저 비밀번호 가입해 뒀을 수 있다: 구글로 주인이 확인되면 그 비밀번호는 끈다
             u.pop("pw", None)
