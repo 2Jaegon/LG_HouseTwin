@@ -12,6 +12,7 @@ from statistics import median
 
 from core.models import Opening, Room, ScannedDims, Wall
 
+from .outline import floor_outline
 from .tidy import NoRoom, tidy_openings
 
 DEFAULT_T, DEFAULT_H = 0.1, 2.4
@@ -78,7 +79,18 @@ def edit_walls(room: Room, remove: set[str], add: list[Seg], unseen: bool = Fals
         new.append(Wall(wall_id=f"w{n}", start=a, end=b, thickness_m=thick, seen_m=(0.0, 0.0) if unseen else None,
                         scanned=ScannedDims(length_m=round(math.dist(a, b), 3), height_m=height)))
     openings = [o for o in room.openings if o.wall_id not in remove]
-    return tidy_openings(room.model_copy(update={"walls": keep + new, "openings": openings})), [w.wall_id for w in new]
+    update = {"walls": keep + new, "openings": openings}
+    if remove and not room.floor and not room.floors:
+        # 바닥·천장은 벽이 닫는 모양을 따른다. 바깥벽을 지우면 그 방 바닥이 사라지니 지우기 전 모양을 바닥으로 남긴다.
+        # shortcut: 남긴 뒤 벽을 더 바깥에 새로 세워도 바닥은 늘지 않는다. 그런 요청이 오면 그때 넓힌다.
+        was, now = floor_outline(room.walls), floor_outline(keep + new)
+        if was and (now is None or _ring_area(now) < _ring_area(was) - 0.01):
+            update["floor"] = [(round(x, 3), round(y, 3)) for x, y in was]
+    return tidy_openings(room.model_copy(update=update)), [w.wall_id for w in new]
+
+
+def _ring_area(r) -> float:
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, list(r[1:]) + [r[0]]))) / 2
 
 
 DOOR_H, WINDOW_H, WINDOW_SILL = 2.1, 1.2, 0.9
@@ -341,8 +353,15 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
         gone.append(wall_id)
     # 문·창: 옮긴 벽은 offset 그대로, 늘고 준 벽은 집에서 제자리 (벽 start가 움직였으면 offset을 고친다)
     openings = []
+    keep = [walls[x.wall_id] for x in room.walls if x.wall_id not in gone] + [walls[a] for a in added]
     for o in room.openings:
         if o.wall_id in gone:
+            # 줄어 없어진 옆벽의 문·창은 늘어나 그 자리를 덮은 벽으로 옮겨 간다 (옮긴 벽 자기 것은 합칠 때 없앤다)
+            a, b = opening_span(room, o)
+            host = None if o.wall_id == wall_id else next((x for x in keep if _covered(a, b, (x.start, x.end))), None)
+            if host is not None:
+                t = min(_off(a, host.start, host.end)[0], _off(b, host.start, host.end)[0])
+                openings.append(o.model_copy(update={"wall_id": host.wall_id, "offset_m": round(t, 3)}))
             continue
         if o.wall_id in stretched:
             old, cur = room.wall(o.wall_id), walls[o.wall_id]
@@ -351,7 +370,6 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
             same_dir = _unit(old)[0] * _unit(cur)[0] + _unit(old)[1] * _unit(cur)[1] > 0
             o = o.model_copy(update={"offset_m": round(t if same_dir else t - o.width_m, 3)})
         openings.append(o)
-    keep = [walls[x.wall_id] for x in room.walls if x.wall_id not in gone] + [walls[a] for a in added]
     floor = moved_points(room.floor, w, delta) if room.floor else room.floor
     floors = [moved_points(r, w, delta) for r in room.floors] if room.floors else room.floors
     fixed = tidy_openings(room.model_copy(update={"walls": keep, "openings": openings, "floor": floor, "floors": floors}))

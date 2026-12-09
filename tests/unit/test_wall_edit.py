@@ -182,3 +182,20 @@ def test_replay_keeps_the_hang_when_the_rebuilt_wall_runs_the_other_way():
     after, _, _ = replay(room, log, lambda p: p)
     d = after.openings[0]
     assert (d.hinge, d.swing) == ("start", "left")
+
+def _area(r):
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, list(r[1:]) + [r[0]]))) / 2
+
+
+def test_removing_an_outer_wall_keeps_the_floor_under_it():
+    """바닥은 벽이 닫는 모양을 따른다. 바깥벽을 지워도 그 방 바닥·천장은 남아야 한다 (발코니 벽 철거)"""
+    from worker.glb import floor_rings
+    room = house(wall("w5", (2, 0), (2, 3), t=0.1))
+    after, _ = edit_walls(room, {"w2"}, [])
+    assert sum(_area(r) for r in floor_rings(after)) == pytest.approx(12.0)
+
+
+def test_removing_an_inner_wall_leaves_the_floor_to_the_walls():
+    room = house(wall("w5", (2, 0), (2, 3), t=0.1))
+    after, _ = edit_walls(room, {"w5"}, [])
+    assert not after.floor and not after.floors

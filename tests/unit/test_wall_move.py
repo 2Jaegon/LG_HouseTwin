@@ -124,3 +124,13 @@ def test_wall_height_must_be_sensible():
         set_wall_height(balcony(), "w3", 0.05)
     with pytest.raises(ValueError):
         set_wall_height(balcony(), "w3", 6.0)
+
+
+def test_door_on_a_side_wall_that_shrinks_away_moves_onto_the_wall_that_now_runs_there():
+    """발코니 옆벽(w5)이 0이 되어 없어져도, 늘어난 방 벽(w4 줄)이 그 자리를 덮으면 그 문은 그 벽으로 옮겨 간다"""
+    walls = [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 0), (0, 3)),
+             wall("w5", (0, 3), (0, 4.5)), wall("w6", (4, 3), (4, 4.5)), wall("w7", (0, 4.5), (4, 4.5))]
+    room = Room(source="floorplan_image", walls=walls, openings=[op("d9", "w5", 0.3)])
+    after, info = move_wall(room, "w3", 1.5)
+    [d] = after.openings
+    assert d.wall_id == "w4" and d.offset_m == pytest.approx(3.3)
