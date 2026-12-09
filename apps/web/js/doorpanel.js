@@ -36,7 +36,7 @@ export function doorPanelHtml({ category, doors, report = null, generic = false 
       <button type="button" class="ghost small" id="doorClose">모두 닫기</button></header>
     ${generic ? `<p class="dp-note">사진 참고 가구의 문 동작 미리보기예요. 문을 열고 닫아도 배치 판정은 바뀌지 않고, 문 앞 공간은 따로 검사하지 않아요.</p>`
     : `${official ? `<p class="dp-note">공식 최대 ${esc(official)}</p>` : ""}
-    <p class="dp-check ${report ? (report.clear ? "ok" : "bad") : "unk"}" title="${esc(interferenceWhy(report))}"><b>문 간섭</b> ${esc(interferenceText(report))}</p>`}
+    <p class="dp-check ${report ? (report.clear ? "ok" : "bad") : "unk"}" title="${esc(interferenceWhy(report))}"><b>문 간섭</b> ${esc(interferenceText(report))}<span class="sr"> · ${esc(interferenceWhy(report))}</span></p>`}
   </section>`;
 }
 

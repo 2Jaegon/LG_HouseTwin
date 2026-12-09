@@ -102,7 +102,7 @@ class Box {
 }
 
 // 지예 12-09: 요소를 눌렀을 때 뜨는 글이 너무 많다 → 본문에는 버튼·판정만, 긴 안내는 마우스를 올리면(title) 보이게
-const visible = (h) => h.replace(/\stitle="[^"]*"/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const visible = (h) => h.replace(/<span class="sr">[^<]*<\/span>/g, "").replace(/\stitle="[^"]*"/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 test("문 열어 보기 칸 본문은 짧다: 안내 문장은 title로만", () => {
   const h = doorPanelHtml({ category: "dishwasher", doors: doorsFor("DUE6BGE") });
   assert.doesNotMatch(visible(h), /화면 재현 동작|설치 판정은 바뀌지|공식 개방 치수/);
@@ -110,4 +110,9 @@ test("문 열어 보기 칸 본문은 짧다: 안내 문장은 title로만", () 
   const r = doorPanelHtml({ category: "dishwasher", doors: doorsFor("DUE6BGE"), report: { clear: false, hits: [{ label: "스캔한 가구", fromDeg: 51 }], openDeg: 90, stepDeg: 3 } });
   assert.match(visible(r), /스캔한 가구에 51°부터 걸려요/);
   assert.doesNotMatch(visible(r), /근사|간격/);
+});
+
+test("문 간섭 풀이는 마우스 없이도(화면 읽기) 닿는다", () => {
+  const h = doorPanelHtml({ category: "dishwasher", doors: doorsFor("DUE6BGE") });
+  assert.match(h, /<span class="sr">[^<]*공식 개방 치수/);
 });
