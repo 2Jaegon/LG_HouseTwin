@@ -13,7 +13,7 @@ USDZ = (config.ROOT / "data" / "samples" / "synthetic_room.usdz").read_bytes()
 EXPECTED_TOOLS = {"list_projects", "get_room", "list_zones", "create_zone", "set_style", "search_catalog",
                   "check_fit", "recommend", "apply_material", "place_product", "remove_product", "render",
                   "place_at", "move_product", "list_placements", "hide_object",
-                  "set_site", "daylight", "wifi_coverage", "flow_routes"}
+                  "set_site", "daylight", "wifi_coverage", "flow_routes", "measure_spot"}
 
 
 @pytest.fixture()
@@ -82,6 +82,25 @@ async def test_free_placement_tools(svc):
             assert objs[0]["object_id"] in svc.list_projects()[-1]["scene_state"]["hidden_objects"]
         bad = await c.call_tool("place_at", {"sku": "DEMO-RF-01", "center_xz": [1.0]})
         assert bad.is_error
+
+
+@pytest.mark.anyio
+async def test_measure_spot_reshapes_an_empty_wall_span_and_clears(svc):
+    async with Client(srv.mcp) as c:
+        walls = _data(await c.call_tool("get_room", {}))["walls"]
+        w = walls[0]
+        pts = [p for x in walls for p in (x["start"], x["end"])]
+        mid = [(w["start"][i] + w["end"][i]) / 2 for i in (0, 1)]
+        cx, cy = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+        k = 0.3 / max(1e-9, ((cx - mid[0]) ** 2 + (cy - mid[1]) ** 2) ** 0.5)
+        at = [mid[0] + (cx - mid[0]) * k, mid[1] + (cy - mid[1]) * k]  # 벽 가운데에서 방 안쪽으로 0.3 m
+        s = _data(await c.call_tool("measure_spot", {"wall_id": w["wall_id"], "at": at}))
+        want = s["now"]["w_mm"] + 100
+        s = _data(await c.call_tool("measure_spot", {"wall_id": w["wall_id"], "at": at, "w_mm": want}))
+        assert s["now"]["w_mm"] == want and s["measured"]["w_mm"] == want
+        s = _data(await c.call_tool("measure_spot", {"wall_id": w["wall_id"], "at": at, "clear": True}))
+        assert s["measured"] is None
+        assert (await c.call_tool("measure_spot", {"at": at})).is_error  # 가전이나 벽 중 하나는 있어야 한다
 
 
 @pytest.mark.anyio
