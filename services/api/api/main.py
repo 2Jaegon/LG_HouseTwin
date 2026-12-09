@@ -460,6 +460,10 @@ class SiteMeasureIn(BaseModel):
     d_mm: Optional[float] = Field(None, ge=50, le=30000, description="벽감 깊이 (줄자, mm)")
 
 
+class WallSiteIn(SiteMeasureIn):
+    at: list[float] = Field(min_length=2, max_length=2, description="벽 앞 방 쪽 한 점 [x, z] (m)")
+
+
 class ZoneIn(BaseModel):
     purpose: str = Field(pattern=r"^[a-z_]{2,30}$")
     polygon_m: list[tuple[float, float]] = Field(min_length=3, max_length=64)
@@ -715,6 +719,22 @@ def set_site(pid: str, plid: str, body: SiteMeasureIn, s: Service = S):
 @app.delete("/api/projects/{pid}/placements/{plid}/site")
 def clear_site(pid: str, plid: str, s: Service = S):
     return s.clear_site_measure(pid, plid)
+
+
+# 가전 없이 벽으로 고른 자리 (빈 벽감·벽 구간). x, y는 벽 앞 방 쪽 한 점 (어느 쪽이 방인지 정한다)
+@app.get("/api/projects/{pid}/walls/{wid}/site")
+def get_wall_site(pid: str, wid: str, x: float, y: float, s: Service = S):
+    return s.site_info(pid, wall_id=wid, at=(x, y))
+
+
+@app.put("/api/projects/{pid}/walls/{wid}/site")
+def set_wall_site(pid: str, wid: str, body: WallSiteIn, s: Service = S):
+    return s.set_site_measure(pid, None, body.w_mm, body.h_mm, body.d_mm, wall_id=wid, at=body.at)
+
+
+@app.delete("/api/projects/{pid}/walls/{wid}/site")
+def clear_wall_site(pid: str, wid: str, x: float, y: float, s: Service = S):
+    return s.clear_site_measure(pid, wall_id=wid, at=(x, y))
 
 
 @app.get("/api/projects/{pid}/zones")

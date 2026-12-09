@@ -4,7 +4,7 @@ import math
 import pytest
 
 from core.models import Opening, Room, ScannedDims, Wall
-from recommender.site import SiteError, apply_site, apply_sites, find_site, site_at
+from recommender.site import SiteError, apply_site, apply_sites, find_site, settle, site_at
 
 
 def W(wid, a, b, h=2.4):
@@ -154,3 +154,23 @@ def test_measured_site_is_found_at_a_point_inside_it():
     out, _ = apply_sites(room, [e])
     assert site_at(out, [e], (1.5, -0.3)) is e
     assert site_at(out, [e], (3.0, 1.5)) is None
+
+
+def test_settle_moves_a_lone_appliance_to_the_middle_of_the_niche():
+    room = niche_room()
+    e = entry(room, at=(1.4, -0.4), w_mm=950)
+    out = apply_site(room, e)
+    x, y = settle(out, e, (1.4, -0.4), half_w=0.45)
+    assert (x, y) == (pytest.approx(1.5), pytest.approx(-0.4))  # 벽감 가운데로, 깊이 쪽은 그대로
+
+
+def test_settle_keeps_a_wall_span_appliance_where_it_is_unless_a_side_wall_cuts_in():
+    room = niche_room()
+    e = entry(room, at=(3.6, 1.5), w_mm=2650)
+    out = apply_site(room, e)
+    s = find_site(out, (3.6, 1.5), "c")
+    assert settle(out, e, (3.6, 1.5), half_w=0.45) == (pytest.approx(3.6), pytest.approx(1.5))  # 벽 구간은 가운데로 끌지 않는다
+    y0 = out.wall("c").start[1]  # u는 뒷벽 시작점부터 잰다
+    assert out.wall("b").start[1] == pytest.approx(0.25)  # 붙은 벽이 적은 아래 옆벽이 올라왔다
+    x, y = settle(out, e, (3.6, 0.4), half_w=0.45)  # 올라온 옆벽에 걸친 가전
+    assert (x, y) == (pytest.approx(3.6), pytest.approx(y0 + s.u0 + 0.45))  # 옆벽 안으로 딱 그만큼만 민다

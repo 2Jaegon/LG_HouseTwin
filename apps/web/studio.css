@@ -319,6 +319,10 @@
 #insp .site-measure { margin: 0 0 14px; }
 #insp .site-head { margin: 0 0 6px; font-size: 13px; }
 #insp .site-act { display: flex; gap: 6px; }
+#insp .site-measure .cab-num em { font-style: normal; opacity: .75; }
+#insp .site-err { margin: -2px 0 8px; font-size: 12px; color: var(--nofit); }
+#insp .site-err:empty { display: none; }
+#insp .site-measure input[aria-invalid="true"] { outline: 2px solid var(--nofit); outline-offset: -1px; }
 #insp .insp-dims { margin: 2px 0 14px; font-size: 13px; font-variant-numeric: tabular-nums; }
 #insp .swatches { margin: 0 0 12px; }
 .door-row { display: flex; gap: 6px; margin: 0 0 10px; }
