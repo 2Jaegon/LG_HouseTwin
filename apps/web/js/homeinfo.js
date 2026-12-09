@@ -394,9 +394,9 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     if (!t) return;
     if (t.type === "point") { draft.pop(); render(); return; }
     hist.pop();
-    const url = `/api/projects/${pid}/${{ pin: "pins", zone: "zones", owned: "owned" }[t.type]}/${t.id}`;
+    const kind = { pin: "pins", zone: "zones", owned: "owned" }[t.type];
     // 그 사이 직접 지운 것이면 서버가 404를 준다: 지울 것이 없으니 넘어간다
-    await api(url, withTok(t.back ? { method: "PATCH", body: JSON.stringify(t.back) } : { method: "DELETE" })).catch(() => null);
+    await api(`/api/projects/${pid}/${kind}/${t.id}`, withTok(t.back ? { method: "PATCH", body: JSON.stringify(t.back) } : { method: "DELETE" })).catch(() => null);
     if (!t.back && sel?.id === t.id) sel = null;
     toast("되돌렸어요");
     await changed();
