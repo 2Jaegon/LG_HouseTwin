@@ -643,9 +643,73 @@ def render_settings(engine):
     sc.render.image_settings.file_format = "PNG"
 
 
+LAMP_W = {"pendant": 30.0, "ceiling_recessed": 25.0, "floor": 25.0, "wall": 15.0, "surface": 15.0, "under_cabinet": 8.0}  # 화면 연출 밝기, 제품 광량 아님
+
+
+def add_lights(lights):
+    """웹에 단 조명(js/pendant3d.js applyLightPose와 같은 자세)과 발광부 자리의 점광원. 웹 (x, y, z) = Blender (x, -z, y)"""
+    coll = bpy.context.scene.collection
+    for i, it in enumerate(lights or []):
+        L, m = it["light"], it["model"]
+        wrap = bpy.data.objects.new(f"light_{i}", None)
+        coll.objects.link(wrap)
+        wrap.location, wrap.rotation_euler = (L["center_xz"][0], -L["center_xz"][1], 0), (0, 0, -(L.get("row_rad") or 0))
+        objs = import_glb(it["glb"])
+        for ob in objs:
+            if ob.parent is None:
+                ob.parent = wrap
+        node = {ob.name.split(".")[0]: ob for ob in objs}.get  # 같은 모델을 또 넣으면 이름 뒤에 .001이 붙는다
+        tops = [ob for ob in objs if ob.parent is wrap]
+        glow = []
+        if m["place"] == "pendant":
+            c, s_ = math.cos(L.get("row_rad") or 0), math.sin(L.get("row_rad") or 0)
+            for k, names in enumerate(m["lamp_nodes"]):
+                lp = (L.get("lamps") or [])[k] if k < len(L.get("lamps") or []) else None
+                lamps = [node(names["lamp"])] if names.get("lamp") else tops
+                if not lp or lp.get("cord_mm") is None:
+                    for ob in lamps:
+                        ob.hide_render = True
+                        for ch in ob.children_recursive:
+                            ch.hide_render = True
+                    continue
+                dx, dz = lp["anchor_xz"][0] - L["center_xz"][0], lp["anchor_xz"][1] - L["center_xz"][1]
+                for ob in lamps:
+                    ob.location = (dx * c + dz * s_, -(-dx * s_ + dz * c), lp["anchor_y_mm"] / 1000)
+                node(names["cord"]).scale[2] = lp["cord_mm"] / m["cord"]["ref_mm"]
+                node(names["shade_assembly"]).location[2] = -(m["above_cord_mm"] + lp["cord_mm"]) / 1000
+                glow.append(node(names["emitter"]) or node(names["bottom"]))
+        else:
+            for ob in tops:
+                ob.location[2] = (L.get("position_y_mm") or 0) / 1000
+            if m["place"] == "under_cabinet":
+                length, ref, cap = L.get("length_mm") or m["stretch"]["length_ref_mm"], m["stretch"]["length_ref_mm"], m["stretch"]["cap_t_mm"]
+                for name in ("Profile", "Emitter"):
+                    if node(name):
+                        node(name).scale[0] = (length - 2 * cap) / (ref - 2 * cap)
+                for k, name in enumerate(("EndCap_1", "EndCap_2")):
+                    if node(name):
+                        node(name).location[0] = (1 if k else -1) * (length - cap) / 2000
+            glow.append(node("Emitter") or (tops[0] if tops else None))
+        if L.get("on") is False:
+            continue
+        bpy.context.view_layer.update()
+        for k, e in enumerate(g for g in glow if g):
+            p = e.matrix_world.translation.copy()
+            if m["place"] == "ceiling_recessed":
+                p.z = min(p.z, (L.get("position_y_mm") or 0) / 1000 - 0.03)  # 발광부는 천장 속: 천장 아래에서 비춘다
+            spot = m["place"] == "ceiling_recessed"  # 매입등은 아래로만 (천장면을 밝히지 않는다). 스폿은 기본으로 -Z(아래)를 본다
+            lamp = bpy.data.objects.new(f"LGT-lamp_{i}_{k}", bpy.data.lights.new(f"LGT-lamp_{i}_{k}", "SPOT" if spot else "POINT"))
+            if spot:
+                lamp.data.spot_size, lamp.data.spot_blend = math.radians(110), 0.5
+            lamp.data.energy, lamp.data.color, lamp.data.shadow_soft_size = LAMP_W.get(m["place"], 15.0), (1.0, 0.86, 0.69), 0.03
+            lamp.location = p
+            coll.objects.link(lamp)
+
+
 def main():
     job = args()
     center, floor, ceiling_h, inside = build(job)
+    add_lights(job.get("lights"))
     light_and_camera(center, floor, ceiling_h, job.get("sun"), job.get("camera"), inside)
     render_settings(job.get("engine"))
     if job.get("camera") and not inside:

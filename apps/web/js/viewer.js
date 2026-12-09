@@ -643,6 +643,7 @@ export function makeViewer(el, handlers = {}) {
   kitchenCeiling.receiveShadow = true;
   kitchenCeiling.visible = false;
   scene.add(kitchenCeiling);
+  ceilingMesh.raycast = kitchenCeiling.raycast = () => {}; // 위에서 볼 때 숨은 천장이 누르기를 가로채지 않게
   let kitchenCeilingSurface = null;
   const refreshCeilings = () => {
     const c = shell?.userData.ceiling;
@@ -682,7 +683,7 @@ export function makeViewer(el, handlers = {}) {
     }
   };
 
-  let down = null, dragging = null;
+  let down = null, dragging = null, lightDrag = null; // lightDrag: 천장 조명을 천장 면을 따라 끌기
   let grabbing = null, rotKey = false; // 누른 채 끌어 잡기, E를 누른 채 돌리기
   const GRAB_PX = 6, SPIN_RAD_PER_PX = 0.012, SNAP_RAD = Math.PI / 4, WHEEL_RAD = Math.PI / 12;
   // 내장 그래픽처럼 느린 PC에서는 곱게 그린 한 장이 오래 걸려 둘러볼 때 뚝뚝 끊긴다.
@@ -1503,6 +1504,15 @@ export function makeViewer(el, handlers = {}) {
     const hit = pick(e);
     down = { x: e.clientX, y: e.clientY, hit, p: floorPoint(e) };
     if (e.ctrlKey || e.metaKey || e.shiftKey) return; // Ctrl(⌘)·Shift+클릭은 고르기에 더하기·빼기만 (잡거나 끌지 않는다)
+    const lp = hit?.type === "light" && handlers.lightDrag?.(hit.id);
+    if (lp) {
+      // 천장에 단 조명은 천장 높이 평면을 따라온다 (위에 올린 물건과 같은 surfmove 계산). 누른 자리 그대로 잡는다
+      e.preventDefault();
+      ctl.enabled = false;
+      lightDrag = { id: hit.id, plane: lp.plane_m, xz: lp.center_xz, grab: grabOffset(lp.center_xz, planePoint(e, lp.plane_m)), moved: false };
+      renderer.domElement.setPointerCapture?.(e.pointerId);
+      return;
+    }
     if ((hit?.type === "placement" || hit?.type === "object") && handlers.canGrab?.(hit)) {
       // 고른 물건 위에서 누르고 끌면 잡혀서 따라온다 (잡아도 되는지는 canGrab이 정한다). 놓으면 그 자리에 내려놓는다
       e.preventDefault(); // 끄는 동안 화면 글자가 파랗게 잡히지 않게
@@ -1536,6 +1546,12 @@ export function makeViewer(el, handlers = {}) {
     }
     if (stretchDrag) { moveStretch(e); return; }
     if (ringDrag) { moveRing(e); return; }
+    if (lightDrag) {
+      if (!lightDrag.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) lightDrag.moved = true;
+      const q = lightDrag.moved && (planePoint(e, lightDrag.plane) || floorPoint(e, 0.01)); // 천장보다 아래에서 올려다보면 평면이 없다: 바닥으로
+      if (q) { lightDrag.xz = [q[0] + lightDrag.grab[0], q[1] + lightDrag.grab[1]]; lightingLayer.moveTo(lightDrag.id, lightDrag.xz); }
+      return;
+    }
     if (grabbing && !held && Math.hypot(e.clientX - down.x, e.clientY - down.y) > GRAB_PX) {
       const g = grabbing;
       grabbing = null;
@@ -1618,6 +1634,11 @@ export function makeViewer(el, handlers = {}) {
     }
     if (stretchDrag) { down = null; endStretch(); return; }
     if (ringDrag) { down = null; endRing(); return; }
+    if (lightDrag) {
+      const g = lightDrag;
+      lightDrag = null;
+      if (g.moved) { down = null; ctl.enabled = true; handlers.onLightDrop?.(g.id, g.xz); return; } // 놓은 자리는 미리보기로 검사한 뒤 적용한다
+    }
     const d = down;
     down = null;
     ctl.enabled = true;
@@ -2092,6 +2113,7 @@ export function makeViewer(el, handlers = {}) {
     },
     selectCeilingLight(id){lightingLayer.select(id);},
     lightInfo(id){return lightingLayer.info(id);},
+    lightGlow(){return lightingLayer.glow();},
     /** 문 모두 열기·닫기 (천천히). 각도는 모델마다 전달본 사양대로 (공식 각도 또는 임시 상한) */
     setDoorsOpen(id, open) {
       const r = rigs.get(id);
