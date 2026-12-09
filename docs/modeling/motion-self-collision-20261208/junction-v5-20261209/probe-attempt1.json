@@ -1,0 +1,2912 @@
+{
+  "models": [
+    {
+      "sku": "G646GBB341.AKOR",
+      "changes": [
+        {
+          "name": "door_upper_left_liner",
+          "mode": "clip_box_xy",
+          "before_mm": [
+            -440.0000125169754,
+            878.0000805854797,
+            278.0000567436218,
+            -17.99999177455902,
+            1830.000102519989,
+            288.00004720687866
+          ],
+          "after_mm": [
+            -413.0000025033951,
+            886.000007390976,
+            278.0000567436218,
+            -17.99999177455902,
+            1807.0000112056732,
+            288.00004720687866
+          ]
+        },
+        {
+          "name": "door_upper_right_liner_bottom",
+          "mode": "clip_box_xy",
+          "before_mm": [
+            84.00000631809235,
+            878.0000507831573,
+            278.0000567436218,
+            376.0000020265579,
+            989.0000522136688,
+            288.00004720687866
+          ],
+          "after_mm": [
+            84.00000631809235,
+            885.9999999403954,
+            278.0000567436218,
+            376.0000020265579,
+            989.0000522136688,
+            288.00004720687866
+          ]
+        },
+        {
+          "name": "door_upper_right_liner_left",
+          "mode": "clip_box_xy",
+          "before_mm": [
+            17.99996569752693,
+            878.0000805854797,
+            278.0000567436218,
+            83.99997279047966,
+            1830.000102519989,
+            288.00004720687866
+          ],
+          "after_mm": [
+            17.99996569752693,
+            886.000007390976,
+            278.0000567436218,
+            83.99997279047966,
+            1807.0000112056732,
+            288.00004720687866
+          ]
+        },
+        {
+          "name": "door_upper_right_liner_right",
+          "mode": "clip_box_xy",
+          "before_mm": [
+            376.0000169277191,
+            878.0000805854797,
+            278.0000567436218,
+            440.0000274181366,
+            1830.000102519989,
+            288.00004720687866
+          ],
+          "after_mm": [
+            376.0000169277191,
+            886.000007390976,
+            278.0000567436218,
+            413.00000017508864,
+            1807.0000112056732,
+            288.00004720687866
+          ]
+        },
+        {
+          "name": "door_upper_right_liner_top",
+          "mode": "clip_box_xy",
+          "before_mm": [
+            84.00000631809235,
+            1732.000172138214,
+            278.0000567436218,
+            376.0000020265579,
+            1830.000102519989,
+            288.00004720687866
+          ],
+          "after_mm": [
+            84.00000631809235,
+            1732.000172138214,
+            278.0000567436218,
+            376.0000020265579,
+            1807.0000000298023,
+            288.00004720687866
+          ]
+        },
+        {
+          "name": "door_lower_left_liner",
+          "mode": "clip_box_xy",
+          "before_mm": [
+            -440.0000274181366,
+            44.00002025067806,
+            278.00002694129944,
+            -18.000006675720215,
+            795.0000073760748,
+            288.0000174045563
+          ],
+          "after_mm": [
+            -413.0000025033951,
+            66.00000523030758,
+            278.00002694129944,
+            -20.999997854232788,
+            795.0000073760748,
+            288.0000174045563
+          ]
+        },
+        {
+          "name": "door_lower_right_liner",
+          "mode": "clip_box_xy",
+          "before_mm": [
+            17.99999177455902,
+            44.00002025067806,
+            278.0000567436218,
+            440.0000125169754,
+            795.0000073760748,
+            288.00004720687866
+          ],
+          "after_mm": [
+            20.999997854232788,
+            66.00000523030758,
+            278.0000567436218,
+            413.0000025033951,
+            795.0000073760748,
+            288.00004720687866
+          ]
+        }
+      ],
+      "body_samples": 624,
+      "body_crossings": [
+        {
+          "id": "door_upper_left",
+          "angle_deg": 0,
+          "moving_mesh": "cold_air_mullion",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 208,
+          "fixed_triangle": 5427,
+          "point_model_m": [
+            -0.006999880075454712,
+            1.8180001080036163,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_upper_left",
+          "angle_deg": 0.25,
+          "moving_mesh": "cold_air_mullion",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 208,
+          "fixed_triangle": 5427,
+          "point_model_m": [
+            -0.00650755729090308,
+            1.8180001080036163,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_upper_left",
+          "angle_deg": 0.5,
+          "moving_mesh": "cold_air_mullion",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 208,
+          "fixed_triangle": 5427,
+          "point_model_m": [
+            -0.00605250335851202,
+            1.8180001080036163,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_upper_left",
+          "angle_deg": 0.75,
+          "moving_mesh": "cold_air_mullion",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 208,
+          "fixed_triangle": 5427,
+          "point_model_m": [
+            -0.005634758456510524,
+            1.8180001080036163,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_upper_left",
+          "angle_deg": 1,
+          "moving_mesh": "cold_air_mullion",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 208,
+          "fixed_triangle": 5427,
+          "point_model_m": [
+            -0.0052543669413206845,
+            1.8180001080036163,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_upper_left",
+          "angle_deg": 1.25,
+          "moving_mesh": "cold_air_mullion",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 208,
+          "fixed_triangle": 5427,
+          "point_model_m": [
+            -0.004911377356020891,
+            1.8180001080036163,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_upper_left",
+          "angle_deg": 1.5,
+          "moving_mesh": "cold_air_mullion",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 208,
+          "fixed_triangle": 5427,
+          "point_model_m": [
+            -0.00460584244153236,
+            1.8180001080036163,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_upper_left",
+          "angle_deg": 1.75,
+          "moving_mesh": "cold_air_mullion",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 208,
+          "fixed_triangle": 5427,
+          "point_model_m": [
+            -0.004337819150540498,
+            1.8180001080036163,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_upper_left",
+          "angle_deg": 2,
+          "moving_mesh": "cold_air_mullion",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 208,
+          "fixed_triangle": 5427,
+          "point_model_m": [
+            -0.004107368664169593,
+            1.8180001080036163,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_upper_left",
+          "angle_deg": 2.25,
+          "moving_mesh": "cold_air_mullion",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 208,
+          "fixed_triangle": 5427,
+          "point_model_m": [
+            -0.003914556411427715,
+            1.8180001080036163,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_upper_left",
+          "angle_deg": 2.5,
+          "moving_mesh": "cold_air_mullion",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 208,
+          "fixed_triangle": 5427,
+          "point_model_m": [
+            -0.0037594520914442336,
+            1.8180001080036163,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_upper_left",
+          "angle_deg": 2.75,
+          "moving_mesh": "cold_air_mullion",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 74,
+          "fixed_triangle": 5427,
+          "point_model_m": [
+            -0.003642129231489303,
+            1.8175977654119775,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25000000558793545,
+            0.2750000297140156
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4500000085681677,
+            0.2750000297140156
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6500000264495611,
+            0.2750000297140156
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0.25,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25000000558793545,
+            0.2752956944917754
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0.25,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4500000085681677,
+            0.2752956944917754
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0.25,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6500000264495611,
+            0.2752956944917754
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0.5,
+          "moving_mesh": "door_lower_left_liner",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 160,
+          "fixed_triangle": 5804,
+          "point_model_m": [
+            -0.02000001072883606,
+            0.06672108077492182,
+            0.2828260225435579
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0.5,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25000000558793545,
+            0.27558749437740165
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0.5,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4500000085681677,
+            0.27558749437740165
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0.5,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6500000264495611,
+            0.27558749437740165
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0.75,
+          "moving_mesh": "door_lower_left_liner",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 144,
+          "fixed_triangle": 5804,
+          "point_model_m": [
+            -0.02000001072883606,
+            0.06611674526433488,
+            0.2845211191499859
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0.75,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25000000558793545,
+            0.27587542815100435
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0.75,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4500000085681677,
+            0.27587542815100435
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 0.75,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6500000264495611,
+            0.27587542815100435
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1,
+          "moving_mesh": "door_lower_left_liner",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5804,
+          "point_model_m": [
+            -0.02000001072883606,
+            0.06600000523030758,
+            0.2868373667834108
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.41400003433227534,
+            0.25000000558793545,
+            0.2761594946769859
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.41400003433227534,
+            0.4500000085681677,
+            0.2761594946769859
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.41400003433227534,
+            0.6500000264495611,
+            0.2761594946769859
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1.25,
+          "moving_mesh": "door_lower_left_liner",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 146,
+          "fixed_triangle": 5425,
+          "point_model_m": [
+            -0.019271345688605116,
+            0.0660897967297245,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1.25,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25000000558793545,
+            0.2764396929053212
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1.25,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4500000085681677,
+            0.2764396929053212
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1.25,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6500000264495611,
+            0.2764396929053212
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1.5,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25000000558793545,
+            0.27671602187281
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1.5,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4500000085681677,
+            0.27671602187281
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1.5,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6500000264495611,
+            0.27671602187281
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1.75,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.41400003433227534,
+            0.25000000558793545,
+            0.2769884807043
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1.75,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.41400003433227534,
+            0.4500000085681677,
+            0.2769884807043
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 1.75,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.41400003433227534,
+            0.6500000264495611,
+            0.2769884807043
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 2,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25000000558793545,
+            0.27725706861388255
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 2,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4500000085681677,
+            0.27725706861388255
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 2,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6500000264495611,
+            0.27725706861388255
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 2.25,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322755,
+            0.25000000558793545,
+            0.27752178490606094
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 2.25,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322755,
+            0.4500000085681677,
+            0.27752178490606094
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 2.25,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322755,
+            0.6500000264495611,
+            0.27752178490606094
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 2.5,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.41400003433227534,
+            0.25000000558793545,
+            0.2777826289768909
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 2.5,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.41400003433227534,
+            0.4500000085681677,
+            0.2777826289768909
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 2.5,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.41400003433227534,
+            0.6500000264495611,
+            0.2777826289768909
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 2.75,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25000000558793545,
+            0.2780396003150936
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 2.75,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4500000085681677,
+            0.2780396003150936
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 2.75,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6500000264495611,
+            0.2780396003150936
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 3,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25000000558793545,
+            0.27829269850314287
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 3,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4500000085681677,
+            0.27829269850314287
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 3,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6500000264495611,
+            0.27829269850314287
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 3.25,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25000000558793545,
+            0.2785419232183248
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 3.25,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4500000085681677,
+            0.2785419232183248
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 3.25,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6500000264495611,
+            0.2785419232183248
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 3.5,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25000000558793545,
+            0.27878727423377125
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 3.5,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4500000085681677,
+            0.27878727423377125
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 3.5,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6500000264495611,
+            0.27878727423377125
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 3.75,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 53,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.2508793722726965,
+            0.2769035678949161
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 3.75,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 53,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.45087937525292876,
+            0.2769035678949161
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 3.75,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 53,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6508793931343222,
+            0.2769035678949161
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 4,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 0,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25029949352082137,
+            0.28042466367858465
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 4,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 0,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4502994965010536,
+            0.28042466367858465
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 4,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 0,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.650299514382447,
+            0.28042466367858465
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 4.25,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 0,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.2504193442726016,
+            0.2806713037233311
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 4.25,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 0,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.45041934725283383,
+            0.2806713037233311
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 4.25,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 0,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6504193651342273,
+            0.2806713037233311
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 4.5,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 4,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25060434432623496,
+            0.2808990108374119
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 4.5,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 4,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4506043473064672,
+            0.2808990108374119
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 4.5,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 4,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6506043651878606,
+            0.2808990108374119
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 4.75,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 4,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25094684823643515,
+            0.281086486140995
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 4.75,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 4,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.4509468512166674,
+            0.281086486140995
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 4.75,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 4,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6509468690980608,
+            0.281086486140995
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 5,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 18,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.2513724620048553,
+            0.2801780443225949
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 5,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 18,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.45137246498508754,
+            0.2801780443225949
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 5,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 18,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.651372482866481,
+            0.2801780443225949
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 5.25,
+          "moving_mesh": "door_lower_left_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 16,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.25282998087046277,
+            0.28039628142562617
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 5.25,
+          "moving_mesh": "door_lower_left_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 16,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.452829983850695,
+            0.28039628142562617
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_left",
+          "angle_deg": 5.25,
+          "moving_mesh": "door_lower_left_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 16,
+          "fixed_triangle": 5801,
+          "point_model_m": [
+            -0.4140000343322754,
+            0.6528300017320884,
+            0.28039628142562617
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.2750000597395177
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.2750000597395177
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.2750000597395177
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0.25,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.275295724804101
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0.25,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.275295724804101
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0.25,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.275295724804101
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0.5,
+          "moving_mesh": "door_lower_right_liner",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 56,
+          "fixed_triangle": 5811,
+          "point_model_m": [
+            0.02000001072883606,
+            0.06677655850566207,
+            0.2827660679202041
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0.5,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.27558752497777333
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0.5,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.27558752497777333
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0.5,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.27558752497777333
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0.75,
+          "moving_mesh": "door_lower_right_liner",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 48,
+          "fixed_triangle": 5811,
+          "point_model_m": [
+            0.02000001072883606,
+            0.06604979703938314,
+            0.2848335245050394
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0.75,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.27587545904062477
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0.75,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.27587545904062477
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 0.75,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.27587545904062477
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1,
+          "moving_mesh": "door_lower_right_liner",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 192,
+          "fixed_triangle": 5425,
+          "point_model_m": [
+            0.01978415554658449,
+            0.06600000523030758,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.2761595258570374
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.2761595258570374
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.2761595258570374
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1.25,
+          "moving_mesh": "door_lower_right_liner",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 52,
+          "fixed_triangle": 5425,
+          "point_model_m": [
+            0.01898298890991071,
+            0.06616016615728769,
+            0.28850001096725464
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1.25,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.27643972437696607
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1.25,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.27643972437696607
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1.25,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.27643972437696607
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1.5,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.2767160536371902
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1.5,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.2767160536371902
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1.5,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.2767160536371902
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1.75,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.2769885127625376
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1.75,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.2769885127625376
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 1.75,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.2769885127625376
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 2,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.2772571009670793
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 2,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.2772571009670793
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 2,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.2772571009670793
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 2.25,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.27752181755529864
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 2.25,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.27752181755529864
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 2.25,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.27752181755529864
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 2.5,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.2777826619232309
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 2.5,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.2777826619232309
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 2.5,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.2777826619232309
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 2.75,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.2780396335595776
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 2.75,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.2780396335595776
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 2.75,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.2780396335595776
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 3,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.2782927320467921
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 3,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.2782927320467921
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 3,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.2782927320467921
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 3.25,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.2785419570621405
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 3.25,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.2785419570621405
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 3.25,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.2785419570621405
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 3.5,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25000000558793545,
+            0.2787873083787346
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 3.5,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500000085681677,
+            0.2787873083787346
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 3.5,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 224,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500000264495611,
+            0.2787873083787346
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 3.75,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 146,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25082679861417917,
+            0.27698073416107233
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 3.75,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 146,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4508268015944114,
+            0.27698073416107233
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 3.75,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 146,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6508268194758048,
+            0.27698073416107233
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 4,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 96,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.2500764907857679,
+            0.27926640143234827
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 4,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 96,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4500764937660001,
+            0.27926640143234827
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 4,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 96,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6500765116473936,
+            0.27926640143234827
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 4.25,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 96,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25017947743267654,
+            0.2795001313165193
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 4.25,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 96,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4501794804129088,
+            0.2795001313165193
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 4.25,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 96,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6501794982943022,
+            0.2795001313165193
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 4.5,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 98,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.2504096137727154,
+            0.2797299875827101
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 4.5,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 98,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.45040961675294766,
+            0.2797299875827101
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 4.5,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 98,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6504096346343411,
+            0.2797299875827101
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 4.75,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 98,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.2507546160735695,
+            0.2799559704969165
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 4.75,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 98,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.45075461905380176,
+            0.2799559704969165
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 4.75,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 98,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6507546369351952,
+            0.2799559704969165
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 5,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 106,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.2530000055842779,
+            0.28205796340731054
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 5,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 106,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4530000085645101,
+            0.28205796340731054
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 5,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 106,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6530000264459035,
+            0.28205796340731054
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 5.25,
+          "moving_mesh": "door_lower_right_rib_0",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 104,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.25300000541321105,
+            0.28071351058913446
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 5.25,
+          "moving_mesh": "door_lower_right_rib_1",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 104,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.4530000083934433,
+            0.28071351058913446
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        },
+        {
+          "id": "door_lower_right",
+          "angle_deg": 5.25,
+          "moving_mesh": "door_lower_right_rib_2",
+          "fixed_mesh": "BodyCase",
+          "moving_triangle": 104,
+          "fixed_triangle": 5815,
+          "point_model_m": [
+            0.4140000343322754,
+            0.6530000262748368,
+            0.28071351058913446
+          ],
+          "method": "noncoplanar triangle edge crosses strict triangle interior",
+          "physical_installation": "needs_verification"
+        }
+      ],
+      "excluded_flexible_seals": [
+        "door_upper_left_gasket_bottom",
+        "door_upper_left_gasket_left",
+        "door_upper_left_gasket_left_inner_bead",
+        "door_upper_left_gasket_right",
+        "door_upper_left_gasket_right_inner_bead",
+        "door_upper_left_gasket_top",
+        "door_upper_right_gasket_bottom",
+        "door_upper_right_gasket_left",
+        "door_upper_right_gasket_left_inner_bead",
+        "door_upper_right_gasket_right",
+        "door_upper_right_gasket_right_inner_bead",
+        "door_upper_right_gasket_top",
+        "door_lower_left_gasket_bottom",
+        "door_lower_left_gasket_left",
+        "door_lower_left_gasket_left_inner_bead",
+        "door_lower_left_gasket_right",
+        "door_lower_left_gasket_right_inner_bead",
+        "door_lower_left_gasket_top",
+        "door_lower_right_gasket_bottom",
+        "door_lower_right_gasket_left",
+        "door_lower_right_gasket_left_inner_bead",
+        "door_lower_right_gasket_right",
+        "door_lower_right_gasket_right_inner_bead",
+        "door_lower_right_gasket_top"
+      ],
+      "drawer_door_crossings": [],
+      "limited_drawers": [],
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "changes": [
+        {
+          "name": "door_lower_left_liner",
+          "mode": "map_box_xy",
+          "before_mm": [
+            -433.9999854564667,
+            43.99999976158142,
+            338.99998664855957,
+            -24.000000208616257,
+            796.0000038146973,
+            347.00000286102295
+          ],
+          "after_mm": [
+            -412.9999876022339,
+            63.00000101327896,
+            338.99998664855957,
+            -24.000000208616257,
+            790.0000214576721,
+            347.00000286102295
+          ]
+        },
+        {
+          "name": "door_lower_left_liner_return_-434",
+          "mode": "map_box_xy",
+          "before_mm": [
+            -434.00000035762787,
+            58.00001882016659,
+            333.0000191926956,
+            -431.0000091791153,
+            782.0000555366278,
+            339.00003135204315
+          ],
+          "after_mm": [
+            -413.00000064074993,
+            76.5345897525549,
+            333.0000191926956,
+            -410.153666511178,
+            776.4654662460089,
+            339.00003135204315
+          ]
+        },
+        {
+          "name": "door_lower_left_liner_return_-28",
+          "mode": "map_box_xy",
+          "before_mm": [
+            -27.99998689442873,
+            58.00001882016659,
+            333.0000191926956,
+            -24.99998640269041,
+            782.0000555366278,
+            339.00003135204315
+          ],
+          "after_mm": [
+            -27.79510954860598,
+            76.5345897525549,
+            333.0000191926956,
+            -24.9487676192075,
+            776.4654662460089,
+            339.00003135204315
+          ]
+        },
+        {
+          "name": "door_upper_left_white_portal_bottom",
+          "mode": "taper_x",
+          "before_mm": [
+            -441.0000443458557,
+            887.0000839233398,
+            345.0000286102295,
+            -18.000036478042603,
+            897.0000743865967,
+            428.0000329017639
+          ],
+          "after_mm": [
+            -440.7532811164856,
+            887.0000839233398,
+            345.0000286102295,
+            -18.000036478042603,
+            897.0000743865967,
+            428.0000329017639
+          ]
+        },
+        {
+          "name": "door_upper_left_white_portal_left",
+          "mode": "taper_x",
+          "before_mm": [
+            -441.0000443458557,
+            887.0001137256622,
+            345.0000286102295,
+            -431.0000538825989,
+            1782.0001542568207,
+            428.0000329017639
+          ],
+          "after_mm": [
+            -440.75327226892114,
+            887.0001137256622,
+            345.0000286102295,
+            -402.9218591749668,
+            1782.0001542568207,
+            428.0000329017639
+          ]
+        },
+        {
+          "name": "door_upper_left_white_portal_right",
+          "mode": "taper_x",
+          "before_mm": [
+            -28.00003159791231,
+            887.0001137256622,
+            345.0000286102295,
+            -18.00003182142973,
+            1782.0001542568207,
+            428.0000329017639
+          ],
+          "after_mm": [
+            -27.993423864245415,
+            887.0001137256622,
+            345.0000286102295,
+            -18.000029493123293,
+            1782.0001542568207,
+            428.0000329017639
+          ]
+        },
+        {
+          "name": "door_upper_left_white_portal_top",
+          "mode": "taper_x",
+          "before_mm": [
+            -441.0000443458557,
+            1772.0001339912415,
+            345.0000286102295,
+            -18.000036478042603,
+            1782.0001244544983,
+            428.0000329017639
+          ],
+          "after_mm": [
+            -440.7532811164856,
+            1772.0001339912415,
+            345.0000286102295,
+            -18.000036478042603,
+            1782.0001244544983,
+            428.0000329017639
+          ]
+        },
+        {
+          "name": "door_lower_right_liner",
+          "mode": "map_box_xy",
+          "before_mm": [
+            24.000030010938644,
+            44.00000162422657,
+            338.99998664855957,
+            434.00001525878906,
+            796.0000056773424,
+            347.00000286102295
+          ],
+          "after_mm": [
+            24.000028148293495,
+            63.00000287592411,
+            338.99998664855957,
+            413.0000174045563,
+            790.0000233203173,
+            347.00000286102295
+          ]
+        },
+        {
+          "name": "door_lower_right_liner_return_25",
+          "mode": "map_box_xy",
+          "before_mm": [
+            25.0000162050128,
+            58.00001882016659,
+            332.99998939037323,
+            28.000016696751118,
+            782.0000555366278,
+            339.00000154972076
+          ],
+          "after_mm": [
+            24.948795908130705,
+            76.5345897525549,
+            332.99998939037323,
+            27.795137837529182,
+            776.4654662460089,
+            339.00000154972076
+          ]
+        },
+        {
+          "name": "door_lower_right_liner_return_431",
+          "mode": "map_box_xy",
+          "before_mm": [
+            431.0000389814377,
+            58.00001882016659,
+            332.99998939037323,
+            434.00003015995026,
+            782.0000555366278,
+            339.00000154972076
+          ],
+          "after_mm": [
+            410.1536963135004,
+            76.5345897525549,
+            332.99998939037323,
+            413.00002858042717,
+            776.4654662460089,
+            339.00000154972076
+          ]
+        },
+        {
+          "name": "door_upper_right_white_portal_bottom",
+          "mode": "taper_x",
+          "before_mm": [
+            18.000036478042603,
+            887.0000839233398,
+            345.0000286102295,
+            441.0000443458557,
+            897.0000743865967,
+            428.0000329017639
+          ],
+          "after_mm": [
+            18.000036478042603,
+            887.0000839233398,
+            345.0000286102295,
+            440.7532811164856,
+            897.0000743865967,
+            428.0000329017639
+          ]
+        },
+        {
+          "name": "door_upper_right_white_portal_left",
+          "mode": "taper_x",
+          "before_mm": [
+            18.00003182142973,
+            887.0001137256622,
+            345.0000286102295,
+            28.00003159791231,
+            1782.0001542568207,
+            428.0000329017639
+          ],
+          "after_mm": [
+            18.000029493123293,
+            887.0001137256622,
+            345.0000286102295,
+            27.993423864245415,
+            1782.0001542568207,
+            428.0000329017639
+          ]
+        },
+        {
+          "name": "door_upper_right_white_portal_right",
+          "mode": "taper_x",
+          "before_mm": [
+            431.0000538825989,
+            887.0001137256622,
+            345.0000286102295,
+            441.0000443458557,
+            1782.0001542568207,
+            428.0000329017639
+          ],
+          "after_mm": [
+            402.9218591749668,
+            887.0001137256622,
+            345.0000286102295,
+            440.75327226892114,
+            1782.0001542568207,
+            428.0000329017639
+          ]
+        },
+        {
+          "name": "door_upper_right_white_portal_top",
+          "mode": "taper_x",
+          "before_mm": [
+            18.000036478042603,
+            1772.0001339912415,
+            345.0000286102295,
+            441.0000443458557,
+            1782.0001244544983,
+            428.0000329017639
+          ],
+          "after_mm": [
+            18.000036478042603,
+            1772.0001339912415,
+            345.0000286102295,
+            440.7532811164856,
+            1782.0001244544983,
+            428.0000329017639
+          ]
+        },
+        {
+          "name": "magic_left_inner_return_0",
+          "mode": "map_box_xy",
+          "before_mm": [
+            -431.0000240802765,
+            898.0000615119934,
+            340.9999907016754,
+            -28.000030666589737,
+            944.0000653266907,
+            347.00000286102295
+          ],
+          "after_mm": [
+            -413.0000174045563,
+            898.0000615119934,
+            340.9999907016754,
+            -28.000028803944588,
+            944.0000653266907,
+            347.00000286102295
+          ]
+        },
+        {
+          "name": "magic_left_inner_return_1",
+          "mode": "map_box_xy",
+          "before_mm": [
+            -431.0000240802765,
+            1056.0000538825989,
+            340.9999907016754,
+            -28.000030666589737,
+            1306.0000538825989,
+            347.00000286102295
+          ],
+          "after_mm": [
+            -413.0000174045563,
+            1056.0000538825989,
+            340.9999907016754,
+            -28.000028803944588,
+            1306.0000538825989,
+            347.00000286102295
+          ]
+        },
+        {
+          "name": "magic_left_inner_return_2",
+          "mode": "map_box_xy",
+          "before_mm": [
+            -431.0000240802765,
+            1422.0001101493835,
+            340.9999907016754,
+            -28.000030666589737,
+            1601.0000109672546,
+            347.00000286102295
+          ],
+          "after_mm": [
+            -413.0000174045563,
+            1422.0001101493835,
+            340.9999907016754,
+            -28.000028803944588,
+            1601.0000109672546,
+            347.00000286102295
+          ]
+        },
+        {
+          "name": "magic_left_inner_return_3",
+          "mode": "map_box_xy",
+          "before_mm": [
+            -431.0000240802765,
+            1718.0001139640808,
+            340.9999907016754,
+            -28.000030666589737,
+            1771.0000872612,
+            347.00000286102295
+          ],
+          "after_mm": [
+            -413.0000174045563,
+            1718.0001139640808,
+            340.9999907016754,
+            -28.000028803944588,
+            1771.0000872612,
+            347.00000286102295
+          ]
+        }
+      ],
+      "body_samples": 724,
+      "body_crossings": [],
+      "excluded_flexible_seals": [
+        "door_upper_left_gasket_bottom",
+        "door_upper_left_gasket_left",
+        "door_upper_left_gasket_right",
+        "door_upper_left_gasket_top",
+        "mullion_seal",
+        "door_lower_left_gasket_bottom",
+        "door_lower_left_gasket_left",
+        "door_lower_left_gasket_right",
+        "door_lower_left_gasket_top",
+        "door_upper_right_gasket_bottom",
+        "door_upper_right_gasket_left",
+        "door_upper_right_gasket_right",
+        "door_upper_right_gasket_top",
+        "door_lower_right_gasket_bottom",
+        "door_lower_right_gasket_left",
+        "door_lower_right_gasket_right",
+        "door_lower_right_gasket_top"
+      ],
+      "drawer_door_crossings": [],
+      "limited_drawers": [],
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "changes": [
+        {
+          "name": "mullion_face",
+          "mode": "group_y_top",
+          "before_mm": [
+            -9.999989502131934,
+            886.0000567436219,
+            274.0000544786453,
+            -0.9999889582395505,
+            1835.0000576972961,
+            290.0000571012497
+          ],
+          "after_mm": [
+            -9.999989502131934,
+            886.0000567436219,
+            274.0000544786453,
+            -0.9999889582395505,
+            1807.999988079071,
+            290.0000571012497
+          ]
+        },
+        {
+          "name": "mullion_seal",
+          "mode": "group_y_top",
+          "before_mm": [
+            -12.999989528208966,
+            886.0000567436219,
+            272.0000504255295,
+            -9.999989967793221,
+            1835.0000576972961,
+            292.00006115436554
+          ],
+          "after_mm": [
+            -12.999989528208966,
+            886.0000567436219,
+            272.0000504255295,
+            -9.999989967793221,
+            1807.999988079071,
+            292.00006115436554
+          ]
+        }
+      ],
+      "body_samples": 312,
+      "body_crossings": [],
+      "excluded_flexible_seals": [
+        "door_upper_left_gasket_bottom",
+        "door_upper_left_gasket_left",
+        "door_upper_left_gasket_right",
+        "door_upper_left_gasket_top",
+        "mullion_seal",
+        "door_upper_right_gasket_bottom",
+        "door_upper_right_gasket_left",
+        "door_upper_right_gasket_right",
+        "door_upper_right_gasket_top"
+      ],
+      "drawer_door_crossings": [],
+      "limited_drawers": [],
+      "physical_installation": "needs_verification"
+    }
+  ],
+  "all_preview_checks_passed": false
+}

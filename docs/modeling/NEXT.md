@@ -1,3 +1,9 @@
+<!-- junction-v5-20261209 -->
+# 3종 접합부 v5 진행
+
+실제 source/v5 BLEND·GLB 저장 완료. 다음은 실제 내보낸 GLB 접합부·중앙 플랩 연동 검증, r160, 원격 LFS와47종 ZIP. 근거와 작업 기록: docs/modeling/motion-self-collision-20261208/junction-v5-20261209. 실물 설치는 확인 필요.
+
+<!-- previous-junction-v5 -->
 <!-- remaining14-source-v4 -->
 # 남은14종 원본·동작 보완 — 2026-12-08
 

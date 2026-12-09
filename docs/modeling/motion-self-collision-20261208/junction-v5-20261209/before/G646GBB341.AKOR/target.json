@@ -1,0 +1,50 @@
+{
+  "sku": "G646GBB341.AKOR",
+  "model": "G646GBB341",
+  "category": "refrigerator",
+  "name": "LG 디오스 AI 오브제컬렉션 냉장고 Fit & Max (노크온)",
+  "product_url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+  "support_url": "https://www.lge.co.kr/support/product-G646GBB341",
+  "existing_source": "release_index",
+  "release_revision": "continuation-b36",
+  "family_id": "G646-KnockOn-b36",
+  "source_release_record": {
+    "revision": "continuation-b36",
+    "family_id": "G646-KnockOn-b36",
+    "variant_index": 0,
+    "color_label": "오브제컬렉션 베이지",
+    "installation_class": "freestanding",
+    "scope": "closed visual model, editable nominal envelope and local placement; not complete installation certification",
+    "zip": "handoffs/LG-CONTINUATION-20261124-b36.zip",
+    "report": "handoffs/LG-CONTINUATION-20261124-b36/qa/RELEASE-REPORT.json",
+    "geometry_files": [
+      "handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/cad/G646-KnockOn.f3d",
+      "handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/cad/G646-KnockOn.step",
+      "handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/blender/G646-KnockOn.blend",
+      "handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/web/G646-KnockOn.glb"
+    ],
+    "metadata_file": "handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/metadata/G646GBB341.AKOR.json",
+    "installation_verdict": "판정 불가",
+    "high_fidelity_replica_approved": false
+  },
+  "baseline_status": "closed_appearance_draft_not_high_fidelity_approved",
+  "baseline_files": [
+    "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/cad/G646-KnockOn.f3d",
+    "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/cad/G646-KnockOn.step",
+    "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/blender/G646-KnockOn.blend",
+    "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/web/G646-KnockOn.glb"
+  ],
+  "original_source_paths": [
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b36\\freestanding\\G646-KnockOn\\cad\\G646-KnockOn.f3d",
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b36\\freestanding\\G646-KnockOn\\cad\\G646-KnockOn.step",
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b36\\freestanding\\G646-KnockOn\\blender\\G646-KnockOn.blend",
+    "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b36\\freestanding\\G646-KnockOn\\web\\G646-KnockOn.glb"
+  ],
+  "work_status": "baseline_available",
+  "quality": {
+    "closed_score": null,
+    "open_score": null,
+    "motion_verified": false,
+    "physical_accuracy_percent": null
+  }
+}

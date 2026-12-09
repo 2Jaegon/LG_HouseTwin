@@ -1,0 +1,33 @@
+{
+  "sku": "M876GBB582.AKOR",
+  "baseline_revision": "continuation-b125-series02",
+  "inputs": [
+    {
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/cad/M876-KnockOn-AutoIce.f3d",
+      "repo_path": "models/lg/refrigerators/M876GBB582.AKOR/source/baseline/M876-KnockOn-AutoIce.f3d",
+      "bytes": 601745,
+      "sha256": "8b50b6869b59e73f3102221996f8f83dac9531406ab37a69f2851ead880b2990"
+    },
+    {
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/cad/M876-KnockOn-AutoIce.step",
+      "repo_path": "models/lg/refrigerators/M876GBB582.AKOR/source/baseline/M876-KnockOn-AutoIce.step",
+      "bytes": 435488,
+      "sha256": "3a2b10129dbe330cb5e67fd3361f88813bcdcb363d2d6de25a16123b44cd7e6a"
+    },
+    {
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/blender/M876-KnockOn-AutoIce.blend",
+      "repo_path": "models/lg/refrigerators/M876GBB582.AKOR/source/baseline/M876-KnockOn-AutoIce.blend",
+      "bytes": 1438902,
+      "sha256": "71c7db4b1247f5a0f2460397ac87db5874c76a7149741e885849cb5eaecee6a4"
+    },
+    {
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/web/M876-KnockOn-AutoIce.glb",
+      "repo_path": "models/lg/refrigerators/M876GBB582.AKOR/source/baseline/M876-KnockOn-AutoIce.glb",
+      "bytes": 1799480,
+      "sha256": "26a6d0671bf919f94219197ddf4ac7dff79fa40f5b725775eee4e704ebbe4834"
+    }
+  ],
+  "source_handoff_preserved": true,
+  "working_copy_started": true,
+  "baseline_is_closed_draft_only": true
+}

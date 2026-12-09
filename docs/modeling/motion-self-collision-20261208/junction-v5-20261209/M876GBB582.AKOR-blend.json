@@ -1,0 +1,466 @@
+{
+  "sku": "M876GBB582.AKOR",
+  "actual_tool": "Blender 5.3.0",
+  "previous_source": "models/lg/refrigerators/M876GBB582.AKOR/source/v4/M876GBB582-v4.blend",
+  "previous_source_sha256": "3ff67167f40c5616884421ff4851b813d045a5673a91988c3f9c9fa182e5bb30",
+  "source": "models/lg/refrigerators/M876GBB582.AKOR/source/v5/M876GBB582-v5.blend",
+  "source_sha256": "6b1be9103c068d69ee8d5065b921cd292ebbe700d93f172ccd092bc836337ac4",
+  "exports": [
+    {
+      "path": "web/M876GBB582-closed-v5.glb",
+      "sha256": "3df251be1fef42862e8957f871fbfae652c8d0a73e6d250007bef5f8998b8ee6",
+      "bytes": 6924380
+    },
+    {
+      "path": "web/M876GBB582-open-v5.glb",
+      "sha256": "ef58085e498d7ad3e9be48f35bd7b17e18d5b786a464cbfdfd153aa83ed6946e",
+      "bytes": 6924580
+    },
+    {
+      "path": "web/M876GBB582-inspection-v5.glb",
+      "sha256": "581e4b1db6cd02cc166787ec8801e4e39ff5f72c365c64a6cc53758511a11bf1",
+      "bytes": 6939564
+    }
+  ],
+  "changed_meshes": [
+    {
+      "name": "door_lower_left_liner",
+      "mode": "map_box_xy",
+      "before_glb_bounds_mm": [
+        -434.0,
+        44.0,
+        339.0,
+        -24.0,
+        796.0,
+        347.0
+      ],
+      "after_glb_bounds_mm": [
+        -413.0000305175781,
+        63.0,
+        339.0000305175781,
+        -24.0,
+        790.0,
+        347.0
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_lower_left_liner_return_-434",
+      "mode": "map_box_xy",
+      "before_glb_bounds_mm": [
+        -434.0,
+        58.00002670288086,
+        333.0,
+        -431.0,
+        782.0000610351562,
+        339.00006103515625
+      ],
+      "after_glb_bounds_mm": [
+        -413.0000305175781,
+        76.53459930419922,
+        333.0,
+        -410.1536865234375,
+        776.4654541015625,
+        339.00006103515625
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_lower_left_liner_return_-28",
+      "mode": "map_box_xy",
+      "before_glb_bounds_mm": [
+        -27.99998664855957,
+        58.00002670288086,
+        333.0,
+        -24.99998664855957,
+        782.0000610351562,
+        339.00006103515625
+      ],
+      "after_glb_bounds_mm": [
+        -27.79511070251465,
+        76.53459930419922,
+        333.0,
+        -24.94877052307129,
+        776.4654541015625,
+        339.00006103515625
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_upper_left_white_portal_bottom",
+      "mode": "taper_x",
+      "before_glb_bounds_mm": [
+        -441.0,
+        887.0,
+        345.0000305175781,
+        -18.00006675720215,
+        897.0,
+        428.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        -440.7725830078125,
+        887.0,
+        345.00006103515625,
+        -18.00006675720215,
+        897.0,
+        428.0000915527344
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_upper_left_white_portal_left",
+      "mode": "taper_x",
+      "before_glb_bounds_mm": [
+        -441.0,
+        887.0000610351562,
+        345.0000305175781,
+        -431.0000305175781,
+        1782.0001220703125,
+        428.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        -440.7725830078125,
+        886.9999389648438,
+        345.00006103515625,
+        -402.910888671875,
+        1782.0001220703125,
+        428.0000915527344
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_upper_left_white_portal_right",
+      "mode": "taper_x",
+      "before_glb_bounds_mm": [
+        -28.00006103515625,
+        887.0000610351562,
+        345.0000305175781,
+        -18.000062942504883,
+        1782.0001220703125,
+        428.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        -27.993453979492188,
+        886.9999389648438,
+        345.00006103515625,
+        -18.000059127807617,
+        1782.0001220703125,
+        428.0000915527344
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_upper_left_white_portal_top",
+      "mode": "taper_x",
+      "before_glb_bounds_mm": [
+        -441.0,
+        1772.0001220703125,
+        345.0000305175781,
+        -18.00006675720215,
+        1782.0001220703125,
+        428.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        -440.7725830078125,
+        1772.000244140625,
+        345.00006103515625,
+        -18.00006675720215,
+        1782.000244140625,
+        428.0000915527344
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_lower_right_liner",
+      "mode": "map_box_xy",
+      "before_glb_bounds_mm": [
+        24.00005531311035,
+        44.0,
+        339.0000305175781,
+        434.0,
+        796.0,
+        347.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        24.00005340576172,
+        63.0,
+        339.00006103515625,
+        413.0000305175781,
+        790.0,
+        347.0000305175781
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_lower_right_liner_return_25",
+      "mode": "map_box_xy",
+      "before_glb_bounds_mm": [
+        25.00004768371582,
+        58.00002670288086,
+        333.0000305175781,
+        28.000045776367188,
+        782.0000610351562,
+        339.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        24.948829650878906,
+        76.53462982177734,
+        333.0,
+        27.795169830322266,
+        776.4655151367188,
+        339.0000305175781
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_lower_right_liner_return_431",
+      "mode": "map_box_xy",
+      "before_glb_bounds_mm": [
+        431.0000305175781,
+        58.00002670288086,
+        333.0000305175781,
+        434.0,
+        782.0000610351562,
+        339.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        410.15374755859375,
+        76.53462982177734,
+        333.0,
+        413.00006103515625,
+        776.4655151367188,
+        339.0000305175781
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_upper_right_white_portal_bottom",
+      "mode": "taper_x",
+      "before_glb_bounds_mm": [
+        18.00006675720215,
+        887.0,
+        345.0000305175781,
+        441.0,
+        897.0,
+        428.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        18.00006675720215,
+        887.0,
+        345.00006103515625,
+        440.7725830078125,
+        897.0,
+        428.0000915527344
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_upper_right_white_portal_left",
+      "mode": "taper_x",
+      "before_glb_bounds_mm": [
+        18.000062942504883,
+        887.0000610351562,
+        345.0000305175781,
+        28.00006103515625,
+        1782.0001220703125,
+        428.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        18.000059127807617,
+        886.9999389648438,
+        345.00006103515625,
+        27.993453979492188,
+        1782.0001220703125,
+        428.0000915527344
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_upper_right_white_portal_right",
+      "mode": "taper_x",
+      "before_glb_bounds_mm": [
+        431.0000305175781,
+        887.0000610351562,
+        345.0000305175781,
+        441.0,
+        1782.0001220703125,
+        428.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        402.910888671875,
+        886.9999389648438,
+        345.00006103515625,
+        440.7725830078125,
+        1782.0001220703125,
+        428.0000915527344
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "door_upper_right_white_portal_top",
+      "mode": "taper_x",
+      "before_glb_bounds_mm": [
+        18.00006675720215,
+        1772.0001220703125,
+        345.0000305175781,
+        441.0,
+        1782.0001220703125,
+        428.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        18.00006675720215,
+        1772.000244140625,
+        345.00006103515625,
+        440.7725830078125,
+        1782.000244140625,
+        428.0000915527344
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "magic_left_inner_return_0",
+      "mode": "map_box_xy",
+      "before_glb_bounds_mm": [
+        -431.0,
+        898.0,
+        341.0000305175781,
+        -28.000057220458984,
+        944.0,
+        347.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        -413.0000305175781,
+        898.0000610351562,
+        341.00006103515625,
+        -28.000057220458984,
+        944.0000610351562,
+        347.0000305175781
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "magic_left_inner_return_1",
+      "mode": "map_box_xy",
+      "before_glb_bounds_mm": [
+        -431.0,
+        1056.0,
+        341.0000305175781,
+        -28.000057220458984,
+        1306.0,
+        347.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        -413.0000305175781,
+        1056.0,
+        341.00006103515625,
+        -28.000057220458984,
+        1306.0001220703125,
+        347.0000305175781
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "magic_left_inner_return_2",
+      "mode": "map_box_xy",
+      "before_glb_bounds_mm": [
+        -431.0,
+        1422.0,
+        341.0000305175781,
+        -28.000057220458984,
+        1601.0,
+        347.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        -413.0000305175781,
+        1422.0,
+        341.00006103515625,
+        -28.000057220458984,
+        1601.0001220703125,
+        347.0000305175781
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "magic_left_inner_return_3",
+      "mode": "map_box_xy",
+      "before_glb_bounds_mm": [
+        -431.0,
+        1718.0,
+        341.0000305175781,
+        -28.000057220458984,
+        1771.0,
+        347.0000305175781
+      ],
+      "after_glb_bounds_mm": [
+        -413.0000305175781,
+        1718.0,
+        341.00006103515625,
+        -28.000057220458984,
+        1771.0,
+        347.0000305175781
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    }
+  ],
+  "reparent": {},
+  "all_objects_preserved": true,
+  "unmodified_mesh_vertices_preserved": true,
+  "materials_preserved": true,
+  "official_angles_and_drawer_travel_unchanged": true,
+  "coupled_mullion_baked": true,
+  "physical_installation": "needs_verification"
+}

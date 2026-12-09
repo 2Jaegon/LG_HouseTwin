@@ -1,0 +1,279 @@
+{
+  "base_commit": "4cade04365ee12e865d7c25ed8c0eb67e9a7e455",
+  "models": [
+    {
+      "registry": {
+        "sku": "G646GBB341.AKOR",
+        "model": "G646GBB341",
+        "category": "refrigerators",
+        "model_path": "models/lg/refrigerators/G646GBB341.AKOR",
+        "asset": "web/G646GBB341-inspection-v4.glb",
+        "asset_sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043",
+        "nominal_whd_mm": [
+          914,
+          1860,
+          709
+        ],
+        "controller": "models/lg/refrigerators/G646GBB341.AKOR/integration/motion-v4-controller.mjs",
+        "factory": "createG646Controller",
+        "previous_type": "fit_max",
+        "preserved_assets": [
+          {
+            "path": "source/v3/G646GBB341-v3.f3d",
+            "sha256": "831c7bcf58750bdeeb0a50faea6ae6a14fc4145f58a6693116c08ddd24695871"
+          },
+          {
+            "path": "source/v3/G646GBB341-v3.step",
+            "sha256": "51456c3769dfb3297424230b354331f19ec9a3b104165ac9015df312e44f36f3"
+          },
+          {
+            "path": "source/v3/G646GBB341-v3.blend",
+            "sha256": "eb7207e630f45f71d0cec5c297a5c70eda24be1e9731a2e8a9f670f23b80fc96"
+          },
+          {
+            "path": "web/G646GBB341-inspection.glb",
+            "sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268"
+          },
+          {
+            "path": "web/G646GBB341-closed.glb",
+            "sha256": "cfd591e65107dc9b60ce14ff17ac01671d2cdc0b9d887c06269350798bff3a55"
+          },
+          {
+            "path": "web/G646GBB341-open.glb",
+            "sha256": "675deff8209c7528b42fe255e5dae603ac7cfed9b46443839be5822f5d4a9ed3"
+          },
+          {
+            "path": "web/G646GBB341-upper-open.glb",
+            "sha256": "754b4f34a5ed3288c4ebc7a852062f362dc1ffa5889e313bb9665d3becde18d2"
+          },
+          {
+            "path": "source/v4/G646GBB341-v4.blend",
+            "sha256": "df6776c1948161ef7d395974aa4345fdf970123ebfe7c725c2d8bf5d7efbc405"
+          },
+          {
+            "path": "web/G646GBB341-closed-v4.glb",
+            "sha256": "837a455aa62923f61c3f7ff1f01a33446d8fd425c1e23afbf22b32874da9b5d0"
+          },
+          {
+            "path": "web/G646GBB341-open-v4.glb",
+            "sha256": "bc61b4fe3b88da7831b1945257b753e8e82b76a3ce1ff9dd8ca2c37d5b5f28ed"
+          },
+          {
+            "path": "web/G646GBB341-inspection-v4.glb",
+            "sha256": "4b4a69c6064aa320b070048c78e7fd52407a377178c110416001e000ef578043"
+          }
+        ],
+        "contract": "models/lg/refrigerators/G646GBB341.AKOR/metadata/installation-layout.json",
+        "contract_sha256": "0d892c47259bb59f25e3c739b8cbc6872a7f77fc49f97e2db788b3641e01c915",
+        "type": {
+          "category": "kitchen_fit",
+          "official_label": "Fit & Max",
+          "source": "models/lg/refrigerators/G646GBB341.AKOR/references/installation-20261204/product.json",
+          "source_url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+          "exact_identity_verified": true,
+          "fully_integrated_panel_evidence": null
+        },
+        "default_profile": "guide_single",
+        "motion_revision": "remaining14-photo-20261208-v4"
+      },
+      "source": "models/lg/refrigerators/G646GBB341.AKOR/source/v4/G646GBB341-v4.blend",
+      "source_sha256": "df6776c1948161ef7d395974aa4345fdf970123ebfe7c725c2d8bf5d7efbc405",
+      "controller_sha256": "163093a0e1137d109df93f8d468386460f9d317bbb1ffb0e7b0dea3b1ff8464c"
+    },
+    {
+      "registry": {
+        "sku": "M876GBB582.AKOR",
+        "model": "M876GBB582",
+        "category": "refrigerators",
+        "model_path": "models/lg/refrigerators/M876GBB582.AKOR",
+        "asset": "web/M876GBB582-inspection-v4.glb",
+        "asset_sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
+        "nominal_whd_mm": [
+          914,
+          1860,
+          918
+        ],
+        "controller": "models/lg/refrigerators/M876GBB582.AKOR/integration/motion-v4-controller.mjs",
+        "factory": "createM876Controller",
+        "previous_type": "freestanding",
+        "preserved_assets": [
+          {
+            "path": "source/v3/M876GBB582-v3.f3d",
+            "sha256": "d997548e4f474d5242c241740d0e097280612f055c564b3c2181f2c01995cdda"
+          },
+          {
+            "path": "source/v3/M876GBB582-v3.step",
+            "sha256": "7b8786f34816e8f4b936b9f9615b092f089e7c5c387f23e2c389e5a353a9eaa3"
+          },
+          {
+            "path": "source/v3/M876GBB582-v3.blend",
+            "sha256": "bfe4ce2e050ffbee5eb9eb4f63992e0eae5a45138e930120bf5a68f1d98c9863"
+          },
+          {
+            "path": "web/M876GBB582-inspection.glb",
+            "sha256": "cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2"
+          },
+          {
+            "path": "web/M876GBB582-closed.glb",
+            "sha256": "601cf2f898e50ee29a34a898fec285f5ff6cd22c72eee71e2890405255d69b80"
+          },
+          {
+            "path": "web/M876GBB582-magic-open.glb",
+            "sha256": "6bc4355845c9a36b65c0c2073f54fd3fe4e177a0bf5b184a4996e281743e4617"
+          },
+          {
+            "path": "web/M876GBB582-open.glb",
+            "sha256": "ac9fca79b1c39af1c56b05bfb7b64df6c451d2a7fc1acd2d19ae2ba2aebb11cb"
+          },
+          {
+            "path": "source/v4/M876GBB582-v4.blend",
+            "sha256": "3ff67167f40c5616884421ff4851b813d045a5673a91988c3f9c9fa182e5bb30"
+          },
+          {
+            "path": "web/M876GBB582-closed-v4.glb",
+            "sha256": "158652fbe4517cc687311db761c09a12bbafbfe0e0b8ead9cb9ed8ec126190b6"
+          },
+          {
+            "path": "web/M876GBB582-open-v4.glb",
+            "sha256": "02eb618fb54f63bbaff18186d04a82a9da91ca010d7528b9cbdf5ef61c1b065e"
+          },
+          {
+            "path": "web/M876GBB582-inspection-v4.glb",
+            "sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4"
+          }
+        ],
+        "contract": "models/lg/refrigerators/M876GBB582.AKOR/metadata/installation-layout.json",
+        "contract_sha256": "b37eff2d00de6256d66682f5184d99a6e50fd61cd023ab005bbc3be64a4a5e46",
+        "type": {
+          "category": "freestanding",
+          "official_label": "프리스탠딩",
+          "source": "models/lg/refrigerators/M876GBB582.AKOR/references/installation-20261204/product.json",
+          "source_url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+          "exact_identity_verified": true,
+          "fully_integrated_panel_evidence": null
+        },
+        "default_profile": "manual_general",
+        "motion_revision": "remaining14-photo-20261208-v4"
+      },
+      "source": "models/lg/refrigerators/M876GBB582.AKOR/source/v4/M876GBB582-v4.blend",
+      "source_sha256": "3ff67167f40c5616884421ff4851b813d045a5673a91988c3f9c9fa182e5bb30",
+      "controller_sha256": "19d8847b786dc32d37efb93bb044787236c9f9630b347d90b5afa8a0b5e603bf"
+    },
+    {
+      "registry": {
+        "sku": "P606GBB092.CKOR",
+        "model": "P606GBB092",
+        "category": "refrigerators",
+        "model_path": "models/lg/refrigerators/P606GBB092.CKOR",
+        "asset": "web/P606GBB092-inspection-v4r2.glb",
+        "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
+        "nominal_whd_mm": [
+          914,
+          1863,
+          709
+        ],
+        "controller": "models/lg/refrigerators/P606GBB092.CKOR/integration/motion-v4-controller.mjs",
+        "factory": "createP606Controller",
+        "previous_type": "fit_max",
+        "preserved_assets": [
+          {
+            "path": "source/v3/P606GBB092-v3.f3d",
+            "sha256": "bccbbfa371a6e1ea0b2d171cfcd6e5b5f876745ab60c855d8313275f3b898ab4"
+          },
+          {
+            "path": "source/v3/P606GBB092-v3.step",
+            "sha256": "7d5166ca5bf787b05293f86b25eda469828e82cf86de96004c04c63eac43638b"
+          },
+          {
+            "path": "source/v3/P606GBB092-v3.blend",
+            "sha256": "874d2369d850caafaf3d2560b0159a6a4b68d77f84d41fe9bc7f0c15a45d6139"
+          },
+          {
+            "path": "web/P606GBB092-inspection.glb",
+            "sha256": "ef1f7e60f9e9a72d650da7f2144c29d9957483426936ba5ab9ac92faed566b79"
+          },
+          {
+            "path": "web/P606GBB092-closed.glb",
+            "sha256": "d060da4e5e251b5eeda9fa64ccff836c021f3a21b5bf160e698c1bd14c9c03ea"
+          },
+          {
+            "path": "web/P606GBB092-doors-open.glb",
+            "sha256": "d695f46432701475bc949de6fbe75873cd04210bab37bcd9b3f77e79affcdb89"
+          },
+          {
+            "path": "web/P606GBB092-drawers-open.glb",
+            "sha256": "4500b328d9633cec8f1a25860fffad42a7a260952bac23a37260b36fc2bb97b3"
+          },
+          {
+            "path": "web/P606GBB092-open.glb",
+            "sha256": "a5599c83eba20f51460c2122976ead772eb306119e8c76aa6e828a36e4ce4beb"
+          },
+          {
+            "path": "source/v4/P606GBB092-v4.blend",
+            "sha256": "199272d4b27e4aeca0b15a2b3dabad7ee6580cc38d6f1ba599a3dd4988ba4f77"
+          },
+          {
+            "path": "web/P606GBB092-closed-v4.glb",
+            "sha256": "e0bc0120b6e7da4dae6c2b87a2b2697d39b5e23b4b326d8d458d2e38517f2ee2"
+          },
+          {
+            "path": "web/P606GBB092-open-v4.glb",
+            "sha256": "c1bb01f5a77bc3051ce3a782edbce612d160e45123e5d1efc025a6cdbe6782a7"
+          },
+          {
+            "path": "web/P606GBB092-inspection-v4.glb",
+            "sha256": "c1c7be541768966f436782271fad7b8f28b59ee2c0002b4cd195b02f44376ebc"
+          },
+          {
+            "path": "source/v4r1/P606GBB092-v4r1.blend",
+            "sha256": "1931a95a2710a541a466aff004d03e00e7fe147d845fbf887c5d26867ec821ba"
+          },
+          {
+            "path": "web/P606GBB092-closed-v4r1.glb",
+            "sha256": "cc67121d78ebe435b9a80e533082267d22971f911fb2cae505b5d7526a0d41b8"
+          },
+          {
+            "path": "web/P606GBB092-open-v4r1.glb",
+            "sha256": "2f25fd947728f10190c974cf10909b36931918cce53dc3ed07559b68e10d1500"
+          },
+          {
+            "path": "web/P606GBB092-inspection-v4r1.glb",
+            "sha256": "c04b66df69de0389750db50eb913962b0b0adfed57921018f8fef2daeb98d00e"
+          },
+          {
+            "path": "source/v4r2/P606GBB092-v4r2.blend",
+            "sha256": "bbbfc1b2c93cb952e1cea1bfe4fd798d4a00dd13406303346bc91c38596d95a3"
+          },
+          {
+            "path": "web/P606GBB092-closed-v4r2.glb",
+            "sha256": "aa62a5571945d11ce62052fdca74e7aac43ea1db86bb4fdd79ad32d56f7126c6"
+          },
+          {
+            "path": "web/P606GBB092-open-v4r2.glb",
+            "sha256": "74dac73c4e3bcb75c829d1d5fc19729e3687b642f5045edfe65b616b4753e8da"
+          },
+          {
+            "path": "web/P606GBB092-inspection-v4r2.glb",
+            "sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a"
+          }
+        ],
+        "contract": "models/lg/refrigerators/P606GBB092.CKOR/metadata/installation-layout.json",
+        "contract_sha256": "8be27651ccb258769d01f69590d6ac6fa2bb0210b45e5bd6fd2019c1f65ebf36",
+        "type": {
+          "category": "kitchen_fit",
+          "official_label": "Fit & Max",
+          "source": "models/lg/refrigerators/P606GBB092.CKOR/references/installation-20261204/product.json",
+          "source_url": "https://www.lge.co.kr/product/refrigerators/p606gbb092",
+          "exact_identity_verified": true,
+          "fully_integrated_panel_evidence": null
+        },
+        "default_profile": "manual_general",
+        "motion_revision": "remaining14-photo-20261208-v4"
+      },
+      "source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4r2/P606GBB092-v4r2.blend",
+      "source_sha256": "bbbfc1b2c93cb952e1cea1bfe4fd798d4a00dd13406303346bc91c38596d95a3",
+      "controller_sha256": "9a4c4fbdf0ecf0e4027ed203b7fcaa00fa5cdb28ca533112eb62330ddced4160"
+    }
+  ],
+  "physical_installation": "needs_verification"
+}

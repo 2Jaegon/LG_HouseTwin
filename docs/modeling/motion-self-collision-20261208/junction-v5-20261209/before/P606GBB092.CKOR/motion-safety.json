@@ -1,0 +1,29 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "revision": "drawer-contact-20261208-v1",
+  "asset_sha256": "ce6129f06bd3d6aaf90a050574079f8f3a94e322caae36274874c499ff1fe00a",
+  "required_runtime": "tools/modeling/installation/rig-adapter.mjs",
+  "guard_module": "tools/modeling/installation/self-collision.mjs",
+  "unguarded_clip_playback_is_not_the_supported_drawer_interaction": true,
+  "default_open_doors_accepted_fractions": {
+    "door_upper_left": 1,
+    "door_upper_right": 1,
+    "drawer_convertible": 1,
+    "drawer_freezer": 1,
+    "drawer_upper_left_produce": 1,
+    "drawer_upper_left_fresh": 1,
+    "drawer_upper_right_produce": 1,
+    "drawer_upper_right_fresh": 1
+  },
+  "dynamic_guard_required_at_other_angles": true,
+  "software_visual_margin_mm": 0.5,
+  "margin_is_not_manufacturer_clearance": true,
+  "official_drawer_travel_mm": null,
+  "raw_full_extension_surface_crossings": 0,
+  "guarded_surface_crossings": 0,
+  "physical_installation": "needs_verification",
+  "geometry_and_original_native_controllers_preserved": false,
+  "model_physical_kinematics": "unverified; the runtime stop does not correct an undocumented real mechanism",
+  "previous_versions_preserved": true,
+  "active_graphics_change": "four side liners separated1mm inward for rendering; nominal envelope and motion unchanged"
+}

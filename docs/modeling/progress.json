@@ -1993,5 +1993,16 @@
     "source": "docs/modeling/motion-self-collision-20261208/geometry-v4/handoff.json",
     "physical_installation": "needs_verification",
     "remaining_implementation_WIP": []
+  },
+  "junction_v5": {
+    "status": "WIP_actual_source_export_and_final_QA",
+    "models": [
+      "G646GBB341.AKOR",
+      "M876GBB582.AKOR",
+      "P606GBB092.CKOR"
+    ],
+    "plan": "docs/modeling/motion-self-collision-20261208/junction-v5-20261209/revision-plan.json",
+    "candidate_body_crossings": 0,
+    "physical_installation": "needs_verification"
   }
 }

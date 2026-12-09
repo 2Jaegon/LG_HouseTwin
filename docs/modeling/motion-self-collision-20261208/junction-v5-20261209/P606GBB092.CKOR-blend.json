@@ -1,0 +1,82 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "actual_tool": "Blender 5.3.0",
+  "previous_source": "models/lg/refrigerators/P606GBB092.CKOR/source/v4r2/P606GBB092-v4r2.blend",
+  "previous_source_sha256": "bbbfc1b2c93cb952e1cea1bfe4fd798d4a00dd13406303346bc91c38596d95a3",
+  "source": "models/lg/refrigerators/P606GBB092.CKOR/source/v5/P606GBB092-v5.blend",
+  "source_sha256": "2ddc5c555b6fefb4e6b8e9a64fcb97e89a02cd3c4b1442edbe5477cd48aa7d9e",
+  "exports": [
+    {
+      "path": "web/P606GBB092-closed-v5.glb",
+      "sha256": "16ccdb4e33cdb646de2f875ff4d40184da69036db384999db0ae8cb650114594",
+      "bytes": 3438008
+    },
+    {
+      "path": "web/P606GBB092-open-v5.glb",
+      "sha256": "e9fafb8ebe57921314473b8c7795c3b94f106a027794ecbf67d41dd64700d7d5",
+      "bytes": 3438168
+    },
+    {
+      "path": "web/P606GBB092-inspection-v5.glb",
+      "sha256": "697da74f96cbe4f0124bc9e8b5162678f4c08918fd37732e92ae6a034c9e3bfc",
+      "bytes": 3449588
+    }
+  ],
+  "changed_meshes": [
+    {
+      "name": "mullion_face",
+      "mode": "group_y_top",
+      "before_glb_bounds_mm": [
+        -10.000000953674316,
+        886.0001220703125,
+        274.00006103515625,
+        -1.0000001192092896,
+        1835.0,
+        290.0000915527344
+      ],
+      "after_glb_bounds_mm": [
+        -10.000001907348633,
+        886.0001831054688,
+        274.0000915527344,
+        -1.0000001192092896,
+        1808.0001220703125,
+        290.0001220703125
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    },
+    {
+      "name": "mullion_seal",
+      "mode": "group_y_top",
+      "before_glb_bounds_mm": [
+        -13.0,
+        886.0001220703125,
+        272.00006103515625,
+        -10.000001907348633,
+        1835.0,
+        292.00006103515625
+      ],
+      "after_glb_bounds_mm": [
+        -13.0,
+        886.0001831054688,
+        272.00006103515625,
+        -10.00000286102295,
+        1808.0001220703125,
+        292.0000915527344
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ]
+    }
+  ],
+  "reparent": {},
+  "all_objects_preserved": true,
+  "unmodified_mesh_vertices_preserved": true,
+  "materials_preserved": true,
+  "official_angles_and_drawer_travel_unchanged": true,
+  "coupled_mullion_baked": true,
+  "physical_installation": "needs_verification"
+}

@@ -1,0 +1,21 @@
+{
+  "revision": "continuation-b125-series02",
+  "family_id": "M876-KnockOn-AutoIce-b125",
+  "product_group_key": "M876",
+  "variant_index": 1,
+  "color_label": "오브제컬렉션 베이지 / 베이지",
+  "installation_class": "freestanding",
+  "scope": "Household M876 SingleMagic or KnockOn refrigerator: shared914x1860x918 envelope; exact support PDF/HTML; separate wall/cabinet/upper-door/drawer/maintenance rules; continuous motion and human spaces unknown",
+  "zip": "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125.zip",
+  "report": "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/qa/RELEASE-REPORT.json",
+  "geometry_files": [
+    "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/cad/M876-KnockOn-AutoIce.f3d",
+    "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/cad/M876-KnockOn-AutoIce.step",
+    "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/blender/M876-KnockOn-AutoIce.blend",
+    "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/web/M876-KnockOn-AutoIce.glb"
+  ],
+  "metadata_file": "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/metadata/M876GBB582.AKOR.json",
+  "installation_contract": "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/integration/contracts/M876GBB582.AKOR.json",
+  "installation_verdict": "판정 불가",
+  "high_fidelity_replica_approved": false
+}

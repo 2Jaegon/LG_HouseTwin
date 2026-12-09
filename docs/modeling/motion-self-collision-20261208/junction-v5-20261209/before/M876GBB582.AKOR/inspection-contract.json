@@ -1,0 +1,209 @@
+{
+  "sku": "M876GBB582.AKOR",
+  "revision": "inspection-v1",
+  "product_type": "freestanding",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/M876GBB582.AKOR/integration/motion-v4-controller.mjs",
+  "controller_factory": "createM876Controller",
+  "controller_sha256": "19d8847b786dc32d37efb93bb044787236c9f9630b347d90b5afa8a0b5e603bf",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "2a02707650e4d00c80c5a30dc10f64d394e1e6beb6e3d311fa53bb8c914b3dad",
+  "asset": "web/M876GBB582-inspection-v4.glb",
+  "asset_sha256": "dc67946597a6813c08743e3179a763ef26dd629ff07c55faad88e17858f531c4",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "40f8b4f36c9579ce6c6a1666402068f24e2af6aac04cacaf25c9d4fb9f6ed0da",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "6ab805285a279916eb27e575265bbf935571e6e0eff7dcf56379b43269094151",
+  "controller_code_sha256_LF": "19d8847b786dc32d37efb93bb044787236c9f9630b347d90b5afa8a0b5e603bf",
+  "motion_semantic_sha256": "7589d0c8680c1225288bf3d9b171603aeffcb42c2e4e3dc61a22b8fbfffa80be",
+  "shapes_semantic_sha256": "72312db9086ac1be26f775582e40b5976bce844e7e30f12302024e82e6dd0a99",
+  "policy_semantic_sha256": "4e6cbb48d07189785d6e63a417ba2fb4cecd02e13eedc57c8cfbe9c77e143836",
+  "nominal_whd_mm": [
+    914,
+    1860,
+    918
+  ],
+  "closed_actual_whd_mm": [
+    914.0000343322754,
+    1860.0001335144043,
+    918.0000722408295
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.4570000171661377,
+      0,
+      -0.45900002121925354
+    ],
+    "max": [
+      0.4570000171661377,
+      1.8600001335144043,
+      0.4590000510215759
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.3490000069141388,
+    "door_face_z_m": 0.4590000510215759,
+    "handle_front_z_m": 0.45900002121925354
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_upper_left": {
+      "official_max_deg": 135,
+      "software_max_deg": 135,
+      "photo_pose_deg": 135,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/m876gbb582"
+    },
+    "door_lower_left": {
+      "official_max_deg": null,
+      "software_max_deg": 135,
+      "photo_pose_deg": 135,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/m876gbb582"
+    },
+    "door_magic_left": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 100,
+      "required_use_deg": null,
+      "drawer_guard_deg": null,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/m876gbb582"
+    },
+    "door_upper_right": {
+      "official_max_deg": 135,
+      "software_max_deg": 135,
+      "photo_pose_deg": 135,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/m876gbb582"
+    },
+    "door_lower_right": {
+      "official_max_deg": null,
+      "software_max_deg": 135,
+      "photo_pose_deg": 135,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/m876gbb582"
+    },
+    "door_magic_right": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 100,
+      "required_use_deg": null,
+      "drawer_guard_deg": null,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/m876gbb582"
+    }
+  },
+  "drawer_ranges": {
+    "drawer_upper_left_lower": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_upper_left_upper": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_upper_right_fresh": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_1": {
+      "software_travel_mm": 300,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_2": {
+      "software_travel_mm": 300,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_3": {
+      "software_travel_mm": 300,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_1": {
+      "software_travel_mm": 300,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_2": {
+      "software_travel_mm": 300,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_3": {
+      "software_travel_mm": 300,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    }
+  },
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": false,
+    "all_mesh_material_and_door_drawer_animations_preserved": false,
+    "shelf_animation_correction": null,
+    "BIN_chunk_sha256": "78487bc469f2738da5ef0ccc577d501b2d650c5c85c79e30d50a51ecf0f52bed",
+    "original_interactive_glb": "web/M876GBB582-interactive.glb",
+    "original_sha256": "180f6299b5bf16e449c83fa42e3ba1f7a4e19e9515270f7920030ce32d6a8b5c",
+    "preserved_node_count": 469,
+    "closed_geometry_and_materials_preserved": true,
+    "door_animation_change": "remaining14-photo-20261208-v4",
+    "previous_source_and_assets_preserved": true,
+    "closed_nominal_envelope_preserved": true,
+    "graphics_revision": null
+  },
+  "editable_sources": {
+    "CAD": "source/v3/M876GBB582-v3.f3d",
+    "STEP": "source/v3/M876GBB582-v3.step",
+    "BLEND": "source/v4/M876GBB582-v4.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": [],
+  "editable_source_sha256": {
+    "source/v3/M876GBB582-v3.f3d": "d997548e4f474d5242c241740d0e097280612f055c564b3c2181f2c01995cdda",
+    "source/v3/M876GBB582-v3.step": "7b8786f34816e8f4b936b9f9615b092f089e7c5c387f23e2c389e5a353a9eaa3",
+    "source/v4/M876GBB582-v4.blend": "3ff67167f40c5616884421ff4851b813d045a5673a91988c3f9c9fa182e5bb30"
+  },
+  "inspection_values": "metadata/inspection-values.json",
+  "inspection_values_sha256": "598ba0cc96c76ad5bff4e91c806ec3589ca3fe92656d6885d7367beee5271c21",
+  "space_input_schema": "docs/modeling/space-input.schema.json",
+  "inspection_engine": "tools/modeling/viewer/inspection-engine.mjs",
+  "inspection_engine_sha256_LF": "e1896cbfc5a19d780159f0a97607d2a1fac03c7d4bdaaa80a18f45e5170e5f1f",
+  "delivery_state": "motion_v4_source_clip_and_runtime_checked_physical_unverified",
+  "physical_kinematics": "needs_verification"
+}
