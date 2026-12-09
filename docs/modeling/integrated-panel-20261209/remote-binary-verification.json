@@ -1,0 +1,338 @@
+{
+  "binary_verification_commit": "e84817d9b0ad72c42a04d96ae8891902521bd85f",
+  "remote_head_matched": true,
+  "remote_branch": "origin/jiyeonson",
+  "fresh_separate_LFS_store": true,
+  "files_checked": 65,
+  "source_and_GLB_files": 32,
+  "files": [
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/M272PR34/LG_DIOS_200408_1586305311856_1593043545230_1644914489400_1702342841293_1720758132974.jpg",
+      "sha256": "7ab30234b2c042f0f92ae4abc6cdad9a77e6801932d242a2f9a1da9ba6e645a9",
+      "bytes": 133985
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/M272PR34/M272PR34BL_1627362259106.jpg",
+      "sha256": "988308f849ef2233fa504a2be3e48f0a6e11f330a8a720ad970d51a324d40a0f",
+      "bytes": 196728
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/M272PR34/R-L281MR_2p_1546825652234_1625812816277.jpg",
+      "sha256": "1479500abd48adeea929b995132444525f23e81147b37866ebc6a0b814335a7f",
+      "bytes": 93593
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/M272PR34/keyvisual_01_sub2_1535506001269.jpg",
+      "sha256": "16b7f5baf09da6dc6f8932f8403ccc50e829fc84cbe879d82d4b2459e247bddf",
+      "bytes": 90526
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/M272PR34/m_01_1546825157653.jpg",
+      "sha256": "45362e271d734a1f52cb2654caad361856c437b0856cc6cc22e394adad52ffa2",
+      "bytes": 320694
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/M272PR34/m_LG_DIOS_200408_1586305322295_1593043553130_1644914646452_1702342849352_1720758143208.jpg",
+      "sha256": "359baf84ddc8fda794afeb0142016c2e7ad98c5c61962679b9f5644e69a61c25",
+      "bytes": 113455
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/M272PR34/mo_M272PR34BL_1627362269880.jpg",
+      "sha256": "03a957bd1913fe4030b66b850177e767453d83beaa12672a944d4e7b0e80e287",
+      "bytes": 201330
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/M272PR34/sub_02_200407_1586304549602.jpg",
+      "sha256": "a0394105fccec10e525981b812e3a630ee358c3de79d57be39901ec5110d2a84",
+      "bytes": 86902
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/M272PR34/sub_03_1546825287921.jpg",
+      "sha256": "82bf2a1b79cd4d66fe11395adaef6cc0902b82e664d66c24bc1dd8a4f208bf6e",
+      "bytes": 102112
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/M272PR34/visual_01_1546825148619.jpg",
+      "sha256": "94b6f73d279adccd676998864175c5262715491e087df261752adc08673fd50d",
+      "bytes": 727394
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/K221PR14BL1_1627362159098_1721011673929.jpg",
+      "sha256": "7a063385a373c2a347a6eadd5b97cae06ca5eddbab43c6322f6b4a341a14e705",
+      "bytes": 186279
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/R-L281ML_2p_1555388082227_1625812707072.jpg",
+      "sha256": "e80e150148842ba7f939b5acb3ae3e3d1020ef9f964537656c1513af571030a5",
+      "bytes": 84492
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/m_visual_02_20210528_1622189562755.jpg",
+      "sha256": "c7679dc3b04e93855d36bf27c2cd976037764fc515965d2ad0baf15cbe12f152",
+      "bytes": 188889
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/mo_K221PR14BL1_1627362169156_1721011682338.jpg",
+      "sha256": "c506bfce7bf69fefbcb5213fe310d6cd83ba7043c813878486fd5b6ee5aab5bc",
+      "bytes": 201439
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/sub_01_1546826841046.jpg",
+      "sha256": "b3c3ba974273cc4bf5eaf889f9b88bef8334da587c788f8c6313e0514523f9e4",
+      "bytes": 77707
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/sub_02_1546826871915_1683097223825.jpg",
+      "sha256": "ffcf79211ca20911c2d496b840204907d7a115b81c4272a59fb7a5b59820c8c5",
+      "bytes": 71828
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_01_1546826760070_1627036521762.jpg",
+      "sha256": "9cfb4c5394551829d6b0f84c345b96747878addcf77fa7043e0e7dd23614910a",
+      "bytes": 756140
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_01_1546826768120.jpg",
+      "sha256": "854fb5494c59b05eb23070c8f9ecad556189375a628339115a0b66393f6a2dd1",
+      "bytes": 179945
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_02_20210528_1622189556431_1627036258548.jpg",
+      "sha256": "86e1c0a9aef3a9e0622750c98f0d9eb55586759b9823ba1a6d6cb69b8c0599a4",
+      "bytes": 376198
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_03_1546827066185_1644920011659.jpg",
+      "sha256": "55662ee989dd873becd36d360484bffd3d4a7fac94460227ef275431bab834f3",
+      "bytes": 354369
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_03_1546827074209_1644920018398.jpg",
+      "sha256": "07c54fe76fdef88d343bd0a73be643d7b0e246c0c14e710203bce0a8e254c7f4",
+      "bytes": 355811
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_04__1546827253168_mo_1642655308921.jpg",
+      "sha256": "e7bf67636faaea6384a272e029a09ab6d5ef5ac579a8252befc8c54362412ad3",
+      "bytes": 217753
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/RSK221JVP/visual_04__1546827253168_pc_1642658864124.jpg",
+      "sha256": "02370200285cc327d7c554a307fe9f97ebb0cb18cbf011233cbb7f942b1612bb",
+      "bytes": 410341
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/Ss0k5hE4FK1gjeNiqwcUYg.pdf",
+      "sha256": "8f27f5e40ce2f1cc0338bc2f42cc3b838b6113bcb762ff7bae6c210331c8d79a",
+      "bytes": 2342695
+    },
+    {
+      "path": "docs/modeling/integrated-panel-20261209/references/uQAkBGe9KtRYGBJLI64bJA.pdf",
+      "sha256": "070000c07645bc37dfe41f8109cdea90d28a01b61aacf0fe964d2f86efa28c39",
+      "bytes": 1519585
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPL/qa/GLB-closed.png",
+      "sha256": "9a6569098f63cddbfbcd18a36fbc3763c96f59b82b407fbbec22ba958026ed39",
+      "bytes": 433150
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPL/qa/GLB-open.png",
+      "sha256": "e9a4738e41a92527ed306a2d31e14c937ee796af98397f55b896967f40d73236",
+      "bytes": 478141
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPL/source/v1/RSK221JVPL-v1.blend",
+      "sha256": "3e4134458be69a34261a61bf13b585b390df260709370fbb8bd42fb972d874dc",
+      "bytes": 241910
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPL/source/v1/RSK221JVPL-v1.f3d",
+      "sha256": "d13cf8291e0ad3921358c92602f0fb3148e79539e1360b5fe5e5391c1eeb34b5",
+      "bytes": 800108
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPL/source/v1/RSK221JVPL-v1.step",
+      "sha256": "5b99e6e08b9d2003d91104b3a59b50f6949a4c9d8529514cc8a9e832e38d6806",
+      "bytes": 1609531
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPL/web/RSK221JVPL-closed.glb",
+      "sha256": "eff723679d37e6ac312c8e6d8ed48139d9735fd2fb8b51221503911a8b7bc05b",
+      "bytes": 2594656
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPL/web/RSK221JVPL-furniture-panel-example.glb",
+      "sha256": "c49c5d5a236bf3976e6b7d3629da3243cc37bce63099ded354449677fd75ffd3",
+      "bytes": 98928
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPL/web/RSK221JVPL-installed-example.glb",
+      "sha256": "2ffe72d2666acea3da7f6b5f1069fdfb3b2bf764000ad84e66238d5dadbe9beb",
+      "bytes": 2690796
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPL/web/RSK221JVPL-interactive.glb",
+      "sha256": "e74c7a1bd0f107265bd3d684363c1bbe7627d7ff826c0549b1ca7a2c9c4ffaa4",
+      "bytes": 2602240
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPL/web/RSK221JVPL-open.glb",
+      "sha256": "92b6d8df3490b4a0197e1f346e3336ca5eeb45933d7bf7385e0f51993b04a1db",
+      "bytes": 2594768
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPR/qa/GLB-closed.png",
+      "sha256": "7b430df913bf60d4ded1c4974339db73251059a82430fe96675315e409cfaf2a",
+      "bytes": 436236
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPR/qa/GLB-open.png",
+      "sha256": "274b2dd940cba4ebc413b235b307fbe70db6be13fc2d8eab4b6f52eddeb65b69",
+      "bytes": 482350
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPR/source/v1/RSK221JVPR-v1.blend",
+      "sha256": "0fe626618548b4678ea365ef3c18cbec0cf9994c817c72f6bd77f9dbf92a8bea",
+      "bytes": 241814
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPR/source/v1/RSK221JVPR-v1.f3d",
+      "sha256": "3d67cdee52d98d1b5ff0c3e45df00f18c89cef5bfc0ebde7a20011af561646bb",
+      "bytes": 800775
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPR/source/v1/RSK221JVPR-v1.step",
+      "sha256": "d27e962ffe667cb33efbcb1044e6adb1be11846f347ce9f85d41013234c8c329",
+      "bytes": 1609323
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPR/web/RSK221JVPR-closed.glb",
+      "sha256": "4198df83d9bb7a7346eb85fe0e06af8602271295e3d670a21a024ddb24a51788",
+      "bytes": 2594700
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPR/web/RSK221JVPR-furniture-panel-example.glb",
+      "sha256": "73656c99f4498c0a10d15aa8de77ac7e623f68bc30206726b6d48cfbaf713ff8",
+      "bytes": 98932
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPR/web/RSK221JVPR-installed-example.glb",
+      "sha256": "875bd3d0f118c104c78325c8d7f1674852cd7df5ede4fc9e59d610a148305a91",
+      "bytes": 2690848
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPR/web/RSK221JVPR-interactive.glb",
+      "sha256": "44ffa26231503289e5d5f675ad647238302ab7dc60f45b3746e3e62a23f8e784",
+      "bytes": 2602284
+    },
+    {
+      "path": "models/lg/kimchi-refrigerators/RSK221JVPR/web/RSK221JVPR-open.glb",
+      "sha256": "fa9ec86ea4d9c828dbc72110a5174e445ab0e9e35ac5211404dceeb17fca68f4",
+      "bytes": 2594812
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BL/qa/GLB-closed.png",
+      "sha256": "578b0fa67b62b863372ab991a81f40a1db3cfaa603865de461006e6b24e1c83f",
+      "bytes": 432416
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BL/qa/GLB-open.png",
+      "sha256": "650db38585a4278f4b2bfcd6993da396b0f082efe52b9a75c6c3d2227612485a",
+      "bytes": 467083
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BL/source/v1/M272PR34BL-v1.blend",
+      "sha256": "a13339d433f730984c8948ae4e4d112e5b20be0fa955ae14643c5c0ca31842e8",
+      "bytes": 182478
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BL/source/v1/M272PR34BL-v1.f3d",
+      "sha256": "bb7ea7cb63631a3df38e9f94d05b1bb574c39ba3d1c01d761793e53207c39fe0",
+      "bytes": 494345
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BL/source/v1/M272PR34BL-v1.step",
+      "sha256": "acc21039580d369f21acffff8803811ae39b1d289d618ec7c5e0a805c536f827",
+      "bytes": 951369
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BL/web/M272PR34BL-closed.glb",
+      "sha256": "6bb4ba8d434026a13f501e54480bb5ad48e02cf7ca19356fcb80bd1059eef01d",
+      "bytes": 1578548
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BL/web/M272PR34BL-furniture-panel-example.glb",
+      "sha256": "c92abb5ab1cc77d86ca7d8bfc85fadf0eb9a10dbc5d2aa1ad338432ad8423994",
+      "bytes": 94908
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BL/web/M272PR34BL-installed-example.glb",
+      "sha256": "3f3fed6f07d2cdbc86fbf4c2d6106f2718e40aed97a0bda36f70eaf30eb42823",
+      "bytes": 1672228
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BL/web/M272PR34BL-interactive.glb",
+      "sha256": "d388a4ddef02fe574a76e49b9106ffba99dd0122804fabae9665ff479c5e7414",
+      "bytes": 1582712
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BL/web/M272PR34BL-open.glb",
+      "sha256": "0bb2575c46430d8282be8abbd9c9dea1a1e4d1d00d8ed2f747f80a1712bade56",
+      "bytes": 1578656
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BR/qa/GLB-closed.png",
+      "sha256": "f918ffc0e38f83f774a8123dc3a9871e424df61eed9568043077f08420d33462",
+      "bytes": 436051
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BR/qa/GLB-open.png",
+      "sha256": "f28ef2dda6f9b70097af1b7c1e485c0d077c3ff3f5b4c7ebda0fd14894720d4f",
+      "bytes": 466561
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BR/source/v1/M272PR34BR-v1.blend",
+      "sha256": "77ed18fb3bdd363c3ad28eeb3238de9c748d3d23819452ffa2f184082c5b5f03",
+      "bytes": 182536
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BR/source/v1/M272PR34BR-v1.f3d",
+      "sha256": "698653d6b43e20fad1e8aa95336435c6d97feff08464385d0b3013dcd7d4e2cf",
+      "bytes": 495081
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BR/source/v1/M272PR34BR-v1.step",
+      "sha256": "3eb30f5e498eeb2689c16060fab9284b3340ec6dc35b745addca504c61a0afcf",
+      "bytes": 951161
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BR/web/M272PR34BR-closed.glb",
+      "sha256": "605ab6583201a3e4a9ac717678554671d6b8b6ac7837ba8926ab13e0577e37a5",
+      "bytes": 1578592
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BR/web/M272PR34BR-furniture-panel-example.glb",
+      "sha256": "feb2a95e62add37301efcacf25a9ec1f17afb389d9d9e075f9a004712c867007",
+      "bytes": 94912
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BR/web/M272PR34BR-installed-example.glb",
+      "sha256": "c644302cce46371dc9d14302e2d083f04da8a4885cee700bfa662bc91f389db4",
+      "bytes": 1672276
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BR/web/M272PR34BR-interactive.glb",
+      "sha256": "f2325634775ffcd85458408de946251d997bac539f82af0afa3768d1c2ad3d89",
+      "bytes": 1582756
+    },
+    {
+      "path": "models/lg/refrigerators/M272PR34BR/web/M272PR34BR-open.glb",
+      "sha256": "4e9978f9fbc924ac4537827e678bff2ee83d8f47bf3135e6421e10e08f2896b1",
+      "bytes": 1578696
+    }
+  ],
+  "actual_browser_QA": "pending",
+  "physical_installation": "needs_verification",
+  "production_deployed": false
+}

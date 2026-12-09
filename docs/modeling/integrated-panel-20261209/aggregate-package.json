@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-09",
+  "model_count": 51,
+  "refrigerators": 29,
+  "kimchi_refrigerators": 22,
+  "status": "sources_and_r160_file_tests_saved_browser_QA_pending",
+  "combined_51": {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-integrated-panel-20261209\\LG-51-integrated-panel-r160-browser-pending-20261209.zip",
+    "bytes": 1280950226,
+    "sha256": "69386f79c1eeff3cae27b17be377a68a28f6c640d722487a74865d2327d0c2ab",
+    "entries": 6009,
+    "crc_test": true
+  },
+  "previous_combined_47_preserved": {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-top-clearance-20261209\\LG-47-top-clearance-40-r160-pending-20261209.zip",
+    "bytes": 1259621102,
+    "sha256": "27e07de414c7b7fdf7c2224fef1b582b2579a18f76379d41669b8bd70c75c454",
+    "entries": 5708,
+    "crc_test": true
+  },
+  "previous_model_binary_files_preserved": 429,
+  "new_model_binary_files": 32,
+  "all_51_registry_asset_contract_and_preserved_asset_hashes_verified": true,
+  "actual_browser_QA": "pending",
+  "physical_installation": "needs_verification",
+  "production_deployed": false,
+  "zip_local_only": true,
+  "implementation_commit": "e84817d9b0ad72c42a04d96ae8891902521bd85f"
+}

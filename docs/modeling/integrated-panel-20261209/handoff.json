@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-09",
+  "models": [
+    "M272PR34BL",
+    "M272PR34BR",
+    "RSK221JVPL",
+    "RSK221JVPR"
+  ],
+  "model_count": 4,
+  "combined_model_count": 51,
+  "closed_body_dimensions_mm": {
+    "M272PR34": [
+      554,
+      1775,
+      565
+    ],
+    "RSK221JVP": [
+      554,
+      1775,
+      545
+    ]
+  },
+  "cabinet_opening_whd_mm": [
+    564,
+    1800,
+    570
+  ],
+  "official_illustrated_angle_deg": 115,
+  "official_max_angle_deg": null,
+  "actual_Fusion_sources_saved_reopened": true,
+  "actual_Blender_sources_saved_reopened": true,
+  "r160_Node_file_assertions": 679,
+  "legacy_47_regression_cases": 1521,
+  "legacy_site_checks": 110,
+  "new_site_checks": 24,
+  "cabinet_contact_synthetic_checks": 32,
+  "current_M876_cabinet_overlap_reproduced": true,
+  "cabinet_warning_scope": "current_rendered_pose_only; not complete physical swept volume",
+  "actual_r160_browser_QA": "pending",
+  "appearance_accuracy_percent": null,
+  "physical_installation": "needs_verification",
+  "production_deployed": false,
+  "destination": "https://lg-housetwin.pages.dev/#/new",
+  "next_required_evidence": [
+    "Exact-model main/freezer hinge opening plan or real top-view video with full body-referenced protrusion",
+    "M272 product565 versus linked guide545mm depth datum resolution",
+    "Exact-model ventilation inlet/outlet free area and full connected route",
+    "Actual WebGL r160 current-asset controls/reset/rotation and cabinet-warning screen review"
+  ]
+}

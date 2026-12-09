@@ -1973,6 +1973,12 @@
     "actual_r160_browser_QA": "pending",
     "physical_installation": "needs_verification",
     "production_deployed": false,
-    "next": "Actual WebGL r160 individual controls/reset/rotation and cabinet-warning screen review; exact-model hinge law, thermal gaps, ventilation free area and M272 depth datum confirmation"
+    "next": "Actual WebGL r160 individual controls/reset/rotation and cabinet-warning screen review; exact-model hinge law, thermal gaps, ventilation free area and M272 depth datum confirmation",
+    "zip_manifest": "docs/modeling/integrated-panel-20261209/aggregate-package.json",
+    "source_commit": "e84817d9b0ad72c42a04d96ae8891902521bd85f",
+    "remote_LFS_files_freshly_verified": 65,
+    "legacy_regression_cases": 1521,
+    "legacy_site_checks": 110,
+    "new_site_checks": 24
   }
 }

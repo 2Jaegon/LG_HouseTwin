@@ -1,0 +1,102 @@
+{
+  "checks": 24,
+  "passed": true,
+  "results": [
+    {
+      "sku": "M272PR34BL",
+      "mode": "new_cabinet",
+      "field_approved": false,
+      "counts": {
+        "space_satisfied": 1,
+        "additional_work_required": 0,
+        "not_feasible_current_conditions": 0,
+        "needs_verification": 32
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "M272PR34BL",
+      "mode": "existing_niche",
+      "field_approved": false,
+      "counts": {
+        "space_satisfied": 1,
+        "additional_work_required": 0,
+        "not_feasible_current_conditions": 0,
+        "needs_verification": 32
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "M272PR34BR",
+      "mode": "new_cabinet",
+      "field_approved": false,
+      "counts": {
+        "space_satisfied": 1,
+        "additional_work_required": 0,
+        "not_feasible_current_conditions": 0,
+        "needs_verification": 32
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "M272PR34BR",
+      "mode": "existing_niche",
+      "field_approved": false,
+      "counts": {
+        "space_satisfied": 1,
+        "additional_work_required": 0,
+        "not_feasible_current_conditions": 0,
+        "needs_verification": 32
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "RSK221JVPL",
+      "mode": "new_cabinet",
+      "field_approved": false,
+      "counts": {
+        "space_satisfied": 1,
+        "additional_work_required": 0,
+        "not_feasible_current_conditions": 0,
+        "needs_verification": 32
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "RSK221JVPL",
+      "mode": "existing_niche",
+      "field_approved": false,
+      "counts": {
+        "space_satisfied": 1,
+        "additional_work_required": 0,
+        "not_feasible_current_conditions": 0,
+        "needs_verification": 32
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "RSK221JVPR",
+      "mode": "new_cabinet",
+      "field_approved": false,
+      "counts": {
+        "space_satisfied": 1,
+        "additional_work_required": 0,
+        "not_feasible_current_conditions": 0,
+        "needs_verification": 32
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "RSK221JVPR",
+      "mode": "existing_niche",
+      "field_approved": false,
+      "counts": {
+        "space_satisfied": 1,
+        "additional_work_required": 0,
+        "not_feasible_current_conditions": 0,
+        "needs_verification": 32
+      },
+      "physical_installation": "needs_verification"
+    }
+  ]
+}
