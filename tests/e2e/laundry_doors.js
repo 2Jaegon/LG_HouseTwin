@@ -59,7 +59,7 @@ const UNITS = { FX25GAR: 115, FX25EAR: 115, RD20ENER: 120, FG24EN: 140 };
     await page.waitForSelector("#doorPanel", { timeout: 5000 }).catch(() => {});
     const labels = await page.locator("#doorPanel").first().locator(".dp-name").allTextContents();
     check(`${sku}: 문 열어 보기 칸에 '문' 하나`, labels.length === 1 && labels[0] === "문", labels.join(","));
-    await page.locator("#doorOpen").first().evaluate((e) => e.click()).catch(() => {});
+    await page.locator("#doorToggle").first().evaluate((e) => e.click()).catch(() => {});
     let rot = 0; // 천천히 열리니 다 열릴 때까지 기다린다
     for (let t = 0; t < 40 && Math.abs(rot + deg * Math.PI / 180) >= 0.01; t++) { await page.waitForTimeout(250); rot = await hinge(id); }
     check(`${sku}: 모두 열기로 ${deg}°까지 열린다`, (await v((vw, a) => vw.doorsOf(a)?.open, id)) === true && Math.abs(rot + deg * Math.PI / 180) < 0.01, `${((-rot * 180) / Math.PI).toFixed(1)}°`);

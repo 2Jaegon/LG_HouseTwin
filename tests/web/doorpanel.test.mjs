@@ -21,10 +21,13 @@ test("문이 있는데 데이터가 없는 모델은 '준비 중'이라고만 �
   assert.doesNotMatch(h, /<button/);
 });
 
-test("여러 문·서랍도 모두 열기와 모두 닫기 두 버튼만 표시하고 공식 최대각 안내는 유지한다", () => {
+test("여러 문·서랍도 버튼은 하나: 닫혀 있으면 '모두 열기', 열려 있으면 '모두 닫기'. 공식 최대각 안내는 유지한다", () => {
+  const shut = doorPanelHtml({ category: "refrigerator", doors: doorsFor("G646GBB021") });
+  assert.equal((shut.match(/<button\b/g)||[]).length,1);
+  assert.match(shut, /id="doorToggle"[^>]*aria-pressed="false"[^>]*>모두 열기/);
   const h = doorPanelHtml({ category: "refrigerator", doors: {...doorsFor("G646GBB021", { door_upper_left: 55 }),knock:true} });
-  assert.equal((h.match(/<button\b/g)||[]).length,2);
-  assert.match(h, /id="doorOpen"[^>]*>모두 열기/);assert.match(h, /id="doorClose"[^>]*>모두 닫기/);
+  assert.equal((h.match(/<button\b/g)||[]).length,1);
+  assert.match(h, /id="doorToggle"[^>]*aria-pressed="true"[^>]*>모두 닫기/);
   assert.doesNotMatch(h, /data-part=|dp-stop|dp-more|<details|노크온|중간|완전 열림/);
   assert.match(h,/공식 최대/);assert.match(h,/110°/);
 });
@@ -32,7 +35,7 @@ test("여러 문·서랍도 모두 열기와 모두 닫기 두 버튼만 표시�
 test("공식 근거 없는 식기세척기는 미리보기로 남기며 자동문열림·래크 개별 조작은 숨긴다", () => {
   const h = doorPanelHtml({ category: "dishwasher", doors: doorsFor("DUE6BGE") });
   assert.match(h, /미리보기/);
-  assert.equal((h.match(/<button\b/g)||[]).length,2);
+  assert.equal((h.match(/<button\b/g)||[]).length,1);
   assert.doesNotMatch(h,/data-part=|자동문열림|dp-more|아래 래크/);
 });
 
@@ -47,14 +50,13 @@ test("문 상태와 판정은 따로라는 안내가 있다", () => {
   assert.match(h, /설치 판정은 바뀌지 않아요/);
 });
 
-test("v2 가구(generic): 모두 열기·닫기 두 버튼은 같고, 가전 공식 각도·맞춤장 간섭 문구 대신 가구 안내를 단다", async () => {
+test("v2 가구(generic): 열기·닫기 버튼 하나는 같고, 가전 공식 각도·맞춤장 간섭 문구 대신 가구 안내를 단다", async () => {
   const { f2Parts } = await import("../../apps/web/js/rigs/furniture2.js");
   const parts = f2Parts([{ node: "Door_00", type: "hinge", axis: "Y", closed: 0, open: -Math.PI / 2 }]);
   const doors = { open: false, knock: false, parts, state: { Door_00: 0 } };
   const h = doorPanelHtml({ category: undefined, doors, generic: true });
-  assert.equal((h.match(/<button\b/g) || []).length, 2);
-  assert.match(h, /id="doorOpen"[^>]*>모두 열기/);
-  assert.match(h, /id="doorClose"[^>]*>모두 닫기/);
+  assert.equal((h.match(/<button\b/g) || []).length, 1);
+  assert.match(h, /id="doorToggle"[^>]*>모두 열기/);
   assert.doesNotMatch(h, /맞춤장|LGE\.COM|공식 최대|문 간섭/);
   assert.match(h, /사진 참고 가구/);
 });
@@ -65,23 +67,26 @@ test("v2 가구(generic): 다시 그려도 가구 안내를 유지한다", () =>
   const viewer = { doorsOf: () => doors, setDoorsOpen: (id, v) => calls.push([id, v]) };
   box.render(doorPanelHtml({ category: undefined, doors, generic: true }));
   wireDoorPanel(box, "pl_1", viewer, { generic: true });
-  box.click("doorOpen");
+  box.click("doorToggle");
   assert.deepEqual(calls, [["pl_1", true]]);
   assert.match(box.html, /사진 참고 가구/);
   assert.doesNotMatch(box.html, /문 간섭/);
 });
 
-test('한 문만 열린 상태에서도 모두 열기는 나머지 문·서랍을 열고 닫기는 전부 닫는다',()=>{
+test('버튼 하나로 여닫기: 닫힌 문은 모두 열고, 열린 뒤 같은 버튼이 모두 닫기로 바뀌어 전부 닫는다',()=>{
   const parts=rigParts(spec('G646GBB021')),calls=[];
   const controller={setDoor:(id,value)=>{calls.push(['door',id,value]);return value;},setDrawer:(id,value)=>{calls.push(['drawer',id,value]);return value;},update(){}};
-  const driver=driveRig(controller,parts);driver.set('door_upper_left',55);
+  const driver=driveRig(controller,parts);
   const viewer={doorsOf:id=>({parts,state:driver.state(),open:driver.anyOpen(),knock:true}),setDoorsOpen:(id,value)=>{calls.push(['all',id,value]);driver.setAll(value);},setDoorPart(){throw Error('개별 조작 금지');}};
   const box=new Box(),after=[];box.render(doorPanelHtml({category:'refrigerator',doors:viewer.doorsOf('selected')}));
   wireDoorPanel(box,'selected',viewer,{category:'refrigerator',after:()=>after.push(true)});
-  box.click('doorOpen');
+  box.click('doorToggle');
   assert.deepEqual(calls.find(c=>c[0]==='all'),['all','selected',true]);
   for(const p of parts)assert.equal(driver.state()[p.id],p.max,p.id);
-  box.click('doorClose');for(const value of Object.values(driver.state()))assert.equal(value,0);
+  assert.match(box.html,/id="doorToggle"[^>]*>모두 닫기/);
+  box.click('doorToggle');for(const value of Object.values(driver.state()))assert.equal(value,0);
+  assert.deepEqual(calls.filter(c=>c[0]==='all').map(c=>c[2]),[true,false]);
+  assert.match(box.html,/id="doorToggle"[^>]*>모두 열기/);
   assert.equal(after.length,2);assert.equal(parts.filter(p=>p.kind==='drawer').length,10);
 });
 
