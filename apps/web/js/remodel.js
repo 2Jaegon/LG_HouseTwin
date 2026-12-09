@@ -3210,7 +3210,7 @@ export async function customer(pid) {
       ${known.length ? `<p class="order-all"><span>합계</span><b>${sum.toLocaleString("ko-KR")}원</b></p>` : ""}
       <div class="order-benefits" id="orderBenefits" aria-busy="true"><p class="hint-sm">할인 혜택을 확인하고 있어요…</p></div>
       <p class="order-note">구매는 LGE.COM 제품 페이지에서 해요. 공사 여부와 비용은 현장 확인 뒤 정해져요. 지금 있는 가전(보유 가전)은 합계에 넣지 않았어요.</p>
-      <div id="orderInstallCheck" aria-live="polite"></div><div class="order-actions ir-box" id="irBox"></div>`
+      <details class="order-ic"><summary>설치 조건 자세히 · 확인 자료 넣기</summary><div id="orderInstallCheck" aria-live="polite"></div></details><div class="order-actions ir-box" id="irBox"></div>`
       : `<p class="order-sum order-empty">아직 놓은 제품이 없어요.</p><p class="order-note">제품을 3D에 놓으면 설치 검사 결과와 함께 여기서 신청할 수 있어요.</p>`}`;
     orderSheet.setAttribute("aria-modal", "true");
     orderSheet.hidden = false;

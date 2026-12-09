@@ -101,7 +101,10 @@ def test_unrelated_products_and_shared_files_are_preserved_and_replaced_files_ar
     tv={m['sku'] for m in FIXTURE['models'] if m['category']=='tv'}
     old=laundry['previous_metadata']['catalog']
     catalog=[old.get(p['sku'],p) for p in read(ROOT/'data/catalog/products.json')['products']]
-    assert canonical([p for p in catalog if p is not None and p['sku'] not in tv])==baseline['catalog_untargeted_sha256']
+    # 설치가이드 이격(옆·위·뒤 여유, 필요 공간, 그 근거 메모)은 이관 뒤에 따로 넣었으니 빼고 대조한다
+    guide=('clearance_mm','required_space_mm','spec_notes')
+    rows=[{k:v for k,v in p.items() if k not in guide} for p in catalog if p is not None and p['sku'] not in tv]
+    assert canonical(rows)==baseline['catalog_untargeted_without_setup_guide_sha256']
     archives={a['file']:a for a in manifest()['archived_models']}
     archives.update({a['file']:{**a,'archive_file':laundry['archive']+'/'+a['file']} for a in laundry['archived_files']})
     for old,sha in baseline['old_models'].items():
