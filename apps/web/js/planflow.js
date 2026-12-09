@@ -17,7 +17,7 @@ export const APP_CATS = [
 ];
 const ROLE_KO = { tall: "냉장고장", sink: "싱크대", dishwasher: "식기세척기", cooktop: "인덕션" };
 export const ISLAND_SHAPES = [["rectangle","직사각형"],["waterfall","워터폴형"],["l_return","ㄱ자 확장형"],["dining_recess","식사 자리 홈형"],["peninsula","연결 반도형"]];
-const seatDefaults = people => people === '4인 이상' ? {dining_seats:4,dining_seats_source:'minimum',dining_minimum:4} : /^[123]인$/.test(people || '') ? {dining_seats:Number(people[0]),dining_seats_source:'profile',dining_minimum:1} : {dining_seats:2,dining_seats_source:'temporary',dining_minimum:1};
+const seatDefaults = (people,count) => Number.isInteger(count)&&count>=1&&count<=12 ? {dining_seats:Math.min(6,count),dining_seats_source:'profile',dining_minimum:1} : people === '4인 이상' ? {dining_seats:4,dining_seats_source:'minimum',dining_minimum:4} : /^[123]인$/.test(people || '') ? {dining_seats:Number(people[0]),dining_seats_source:'profile',dining_minimum:1} : {dining_seats:2,dining_seats_source:'temporary',dining_minimum:1};
 
 /** 새 흐름 상태. 가전 목록(skus)은 범위·벽을 바꿔도 남는다 */
 export function newFlow(pre = {}) { // pre: 온보딩에서 고른 구매 예정 가전 {skus, cat}
@@ -27,7 +27,7 @@ export function newFlow(pre = {}) { // pre: 온보딩에서 고른 구매 예정
     wall_range_mm: null, wallOptions: [], site: undefined, siteDirty: false, siteSaving: false,
     island_functions: ["storage", "sink", "cooktop", "mixed"], island_seating: 0,
     reference_id: null, references: undefined, referenceImageFailures: [],
-    dining_mode:'separate',...seatDefaults(pre.people),dining_seats_edited:false,island_shapes:null,display_tall:'prefer',hood_style:'hidden',recommendations:[] };
+    dining_mode:'separate',...seatDefaults(pre.people,pre.people_count),dining_seats_edited:false,island_shapes:null,display_tall:'prefer',hood_style:'hidden',recommendations:[] };
 }
 
 export const invalidateFlow = (fs) => { fs.plans = null; fs.previewId = null; fs.error = null; fs.busy = false; fs.status = null; fs.requestSeq = (fs.requestSeq || 0) + 1; };

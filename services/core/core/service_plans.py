@@ -104,10 +104,29 @@ class PlanMixin:
         return {**copy.deepcopy(p["scene_state"].get("kitchen",{}).get("planning_site") or {}),
                 "wall_options":self._planning_wall_options(room,p)}
 
-    def assembly_recommendations(self,pid,scope="kitchen",zone_id=None,wall_id=None,wall_range_mm=None,before_area=False):
+    def assembly_recommendations(self,pid,scope="kitchen",zone_id=None,wall_id=None,wall_range_mm=None,before_area=False,space=None):
         from .service import Invalid
-        from .kitchen_context import planning_context,recommend_appliances
+        from .kitchen_context import planning_context,recommend_appliances,recommend_space_appliances
         p,room=self.get_project(pid),self.get_room(pid)
+        if scope == "space":
+            from .kitchen_area import check_zone
+            from .service_home import COMPARISON_SPACES
+            if before_area or not zone_id or wall_id is not None or wall_range_mm is not None:
+                raise Invalid("비교할 공간의 영역 한 곳을 선택해 주세요")
+            selected = self._zone_model(pid,zone_id).model_dump(mode="json")
+            if selected["purpose"] not in COMPARISON_SPACES or space is not None and space != selected["purpose"]:
+                raise Invalid("선택한 공간과 영역의 용도가 달라요")
+            why = check_zone(room,selected["polygon_m"])
+            if why:
+                raise Invalid(why)
+            if selected["purpose"] == "kitchen":
+                return self.assembly_recommendations(pid,scope="kitchen",zone_id=zone_id)
+            context = planning_context(room,p,selected)
+            rows = [r for r in recommend_space_appliances(self.catalog.products,context) if r["rank"] <= 6]
+            data = {"stage":"selected_space","context":context,
+                    "products":[self.catalog.get(row["sku"]).model_dump(mode="json") for row in rows]}
+            revision = hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+            return {"planning_context":context,"recommendations":rows,"revision":revision}
         if before_area:
             if scope!="kitchen" or zone_id is not None or wall_id is not None or wall_range_mm is not None:
                 raise Invalid("가전 먼저 고르기에서는 주방 영역·벽·벽 구간을 함께 지정할 수 없어요")

@@ -7,6 +7,14 @@ globalThis.window ??= globalThis;
 globalThis.location ??= { hash: "", origin: "http://localhost", search: "" };
 globalThis.document ??= { getElementById: () => null, querySelector: () => null, addEventListener: () => {} };
 const { homeMarks, checklistText, utilityQuestion, utilitySideHtml, undoTarget } = await import("../../apps/web/js/homeinfo.js");
+test('구형 인원 칩은 변경했을 때만 정확 인원을 함께 바꾸고 미확정 4인 이상을 4명으로 확정하지 않는다',async()=>{
+  const {homePeoplePatch}=await import('../../apps/web/js/homeinfo.js');
+  assert.equal(typeof homePeoplePatch,'function');
+  assert.deepEqual(homePeoplePatch('4인 이상',false),{});
+  assert.deepEqual(homePeoplePatch('2인',true),{people_count:2});
+  assert.deepEqual(homePeoplePatch('4인 이상',true),{people_count:null});
+  assert.deepEqual(homePeoplePatch('unknown',true),{people_count:null});
+});
 
 test("위치를 모르는 보유 가전은 3D에 그리지 않는다", () => {
   const m = homeMarks({ owned: [{ id: "o1", category: "refrigerator", place: null, size_m: [0.9, 1.8, 0.7], keep: true },
