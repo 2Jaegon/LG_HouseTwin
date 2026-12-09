@@ -42,7 +42,7 @@ test('가전 선택 저장은 정확 인원·대상 영역·집 면적을 유지
   assert.equal(patch.people_count,5);assert.equal(patch.comparison_space,'kitchen');assert.equal(patch.comparison_zone_id,'b');assert.equal(patch.area_m2,89);
   assert.deepEqual(patch.planned.map(p=>p.sku),['F','F']);
   const state={skus:['F','F'],saving:false,editing:false};
-  const html=inlineApplianceCardHtml({sku:'F',listed:true,sale_status:'ACTIVE',product_dims_mm:{w:900,h:1800,d:700}},state,{planning_context:{household:{minimum_people:4}},recommendations:[{sku:'F',reasons:['4인 이상 기준 비교 · 공식 표기 용량 609 L · 스캔 면적·전원·급배수·방열·모델별 설치']} ]});
+  const html=inlineApplianceCardHtml({sku:'F',listed:true,sale_status:'ACTIVE',product_dims_mm:{w:900,h:1800,d:700}},state,{planning_context:{household:{minimum_people:4}},recommendations:[{sku:'F',label:'인원수 기반 추천',reasons:['4인 이상 기준 비교 · 공식 표기 용량 609 L · 스캔 면적·전원·급배수·방열·모델별 설치']} ]});
   assert.match(html,/4명 이상 가구 참고 추천/);assert.doesNotMatch(html,/공식 표기|609 L|스캔 면적/);assert.deepEqual(state.skus,['F','F']);
 });
 
