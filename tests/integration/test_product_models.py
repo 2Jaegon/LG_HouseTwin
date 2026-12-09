@@ -92,7 +92,8 @@ def companions() -> dict:
 
 
 def test_index_lists_exactly_the_lineup(index):
-    assert set(index["models"]) == set(LINEUP) | OWNED_ONLY
+    r7=json.loads((ROOT/'data/models/laundry-r7-2026-12-09.json').read_text(encoding='utf-8'))
+    assert set(index["models"]) == set(LINEUP) | OWNED_ONLY | set(r7['retired_from_new_selection'])
     assert set(LINEUP) == {p["sku"] for p in SHOWN}
     assert all(p['options'].get('purchase_eligible') == 'false' for p in CATALOG if p['sku'] in OWNED_ONLY)
     used = {e["file"] for e in index["models"].values()} | {c["file"] for c in companions().values()}
@@ -103,16 +104,22 @@ def test_index_lists_exactly_the_lineup(index):
     total = sum(f.stat().st_size for f in MODELS.glob("*.glb"))
     incoming = sum((MODELS / f).stat().st_size for f in added)
     laundry = json.loads((ROOT / 'data/models/laundry-r6-2026-12-08.json').read_text(encoding='utf-8'))
-    new_laundry = sum((MODELS / x['file']).stat().st_size for x in laundry['added_files'])
+    def r6_file(name):return MODELS/name if (MODELS/name).exists() else ROOT/r7['archive']/name
+    new_laundry = sum(r6_file(x['file']).stat().st_size for x in laundry['added_files'])
     archived = sum((ROOT / laundry['archive'] / x['file']).stat().st_size for x in laundry['archived_files'])
-    assert total - incoming - new_laundry < MAX_TOTAL_MB * 1e6
+    replaced=sum(x['bytes'] for x in r7['archived_files'])
+    r7_ids={s for s,old in r7['previous_metadata']['index'].items() if old['file']!=index['models'][s]['file']}
+    new_r7=sum((MODELS/index['models'][s]['file']).stat().st_size for s in r7_ids)
+    r6_total=total-new_r7+replaced
+    assert r6_total - incoming - new_laundry < MAX_TOTAL_MB * 1e6
     assert incoming < MAX_UPLOADED_MB * 1e6
     assert new_laundry < MAX_LAUNDRY_MB * 1e6
     assert total < (MAX_TOTAL_MB + MAX_UPLOADED_MB + MAX_LAUNDRY_MB) * 1e6
     assert incoming == manifest["budget"]["new_files_bytes"]
-    assert total + archived - new_laundry - incoming == manifest["budget"]["retained_bytes"]
-    assert total + archived - new_laundry == manifest["budget"]["active_bytes"]
-    assert total == laundry['budget']['active_bytes']
+    assert r6_total + archived - new_laundry - incoming == manifest["budget"]["retained_bytes"]
+    assert r6_total + archived - new_laundry == manifest["budget"]["active_bytes"]
+    assert r6_total == laundry['budget']['active_bytes']
+    assert total == r7['budget']['active_bytes']
 
 
 def test_lineup_is_only_what_lge_sells_now():
@@ -126,6 +133,8 @@ def test_lineup_is_only_what_lge_sells_now():
 def test_colours_of_one_model_share_a_file(index):
     """색만 다른 모델은 파일 하나를 같이 쓰고, 파일 안의 색 이름(묶음 SKU)으로 고른다."""
     by_file = {}
+    saved_handoff=handoff()
+    def code(sku):return LINEUP.get(sku,saved_handoff.get(sku,{})).get('handoff_sku',sku)
     for sku, e in index["models"].items():
         by_file.setdefault(e["file"], []).append(sku)
     assert len(by_file) < len(index["models"]) / 1.5
@@ -135,10 +144,10 @@ def test_colours_of_one_model_share_a_file(index):
         for sku in skus:
             variant = index["models"][sku].get("variant")
             if variant:
-                assert variant == (LINEUP[sku]["handoff_sku"] if sku in LINEUP else sku) and variant in names, sku
+                assert variant == code(sku) and variant in names, sku
         # 새 전달본으로 옮겨 간 모델의 색은 옛 파일에 남아 있어도 된다 (그 모델은 새 파일을 쓴다)
-        moved = {LINEUP[s]["handoff_sku"] if s in LINEUP else s for s, e in index["models"].items() if e["file"] != file}
-        assert set(names) <= {LINEUP[s]["handoff_sku"] if s in LINEUP else s for s in skus} | moved, f"{file}: 내놓지 않는 색이 남아 있다"
+        moved = {code(s) for s, e in index["models"].items() if e["file"] != file}
+        assert set(names) <= {code(s) for s in skus} | moved, f"{file}: 내놓지 않는 색이 남아 있다"
         if len({index["models"][s].get("variant") for s in skus}) == 1:
             assert len(skus) == 1 or not names, f"{file}: 색 구분이 없다"
 
@@ -163,7 +172,8 @@ def test_model_matches_catalog_dims(prod, index):
 def test_handoff_models_keep_their_datum_and_colour():
     """전달본 모델: 빌트인 인덕션은 상판에 닿는 면이 0이라 몸통이 상판 아래로 들어간다. 나머지는 바닥(놓는 면)이 0이다."""
     models = handoff()
-    assert set(models) == set(LINEUP) | OWNED_ONLY
+    retired = json.loads((ROOT / "data/models/laundry-r7-2026-12-09.json").read_text(encoding="utf-8"))["retired_from_new_selection"]
+    assert set(models) == set(LINEUP) | OWNED_ONLY | set(retired)
     by_sku = {p["sku"]: p for p in CATALOG}
     noted = [s for s, info in models.items() if "size_note" in info and not info.get("model_review")]
     assert len(noted) <= 10, noted

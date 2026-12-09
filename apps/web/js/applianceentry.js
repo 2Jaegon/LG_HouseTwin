@@ -38,6 +38,7 @@ export function plannedApplianceProfile(profile={},skus,productOf,{allowEmpty=fa
     return {category:product.category,sku};
   });
   return {people:profile.people||'unknown',remodel:profile.remodel||'unknown',spaces:structuredClone(profile.spaces||{}),planned,
+    ...Object.fromEntries(['people_count','comparison_space','comparison_zone_id'].filter(k=>Object.hasOwn(profile,k)).map(k=>[k,profile[k]])),
     ...(Object.hasOwn(profile,'area_m2')?{area_m2:profile.area_m2}:{})};
 }
 
@@ -86,12 +87,13 @@ export function inlineApplianceCardHtml(product,state,recommendations={}){
   if(product?.demo_only)return '';
   const sku=product.sku,n=state.skus.filter(s=>s===sku).length,blocked=!selectable(product)||state.saving&&state.editing;
   const rec=recommendations.recommendations?.find(r=>r.sku===sku);
-  // 카드마다 똑같은 설치·면적 주의 글은 빼고 그 제품만의 용량 근거만 보인다
-  const reasons=rec?.reasons?.map(r=>typeof r==='string'?r:r?.label||r?.reason||'').filter(r=>/용량/.test(r)).join(' · ');
-  return `<div class="design-model" data-design-model="${htmlEsc(sku)}">${rec?`<span class="kit-tag check">${htmlEsc(recommendationBadge(recommendations))}</span>${reasons?`<small>${htmlEsc(reasons)}</small>`:''}`:''}<button type="button" class="small ghost" data-design-add="${htmlEsc(sku)}"${blocked||state.skus.length>=12?' disabled':''}>${n?'1대 더':'설계에 담기'}</button><label>수량 <input type="number" min="0" max="12" step="1" data-design-qty="${htmlEsc(sku)}" aria-label="${htmlEsc(sku)} 설계 수량" value="${n}"${blocked?' disabled':''}></label>${!selectable(product)?'<small>실제 판매 모델·제품 치수 확인 필요</small>':''}</div>`;
+  const verdict=rec?.installation_status||rec?.status||rec?.verdict;
+  const check=['no_fit','unmet','blocked','not_installable'].includes(verdict)?'설치불가':['check','need_check','unknown','site','needs_verification'].includes(verdict)?'설치 확인 필요':null;
+  const badge=rec?.label==='인원수 기반 추천'?recommendationBadge(recommendations):rec?.label||recommendationBadge(recommendations);
+  return `<div class="design-model" data-design-model="${htmlEsc(sku)}">${rec?`<span class="kit-tag check">${htmlEsc(badge)}</span>${check?`<small class="design-install-status">${check}</small>`:''}`:''}<button type="button" class="small ghost" data-design-add="${htmlEsc(sku)}"${blocked||state.skus.length>=12?' disabled':''}>${n?'1대 더':'설계에 담기'}</button><label>수량 <input type="number" min="0" max="12" step="1" data-design-qty="${htmlEsc(sku)}" aria-label="${htmlEsc(sku)} 설계 수량" value="${n}"${blocked?' disabled':''}></label>${!selectable(product)?'<small>실제 판매 모델·제품 치수 확인 필요</small>':''}</div>`;
 }
 export function inlineApplianceEntryHtml(state,nameOf=s=>s){
-  return `<h3>맞춤가구 설계</h3><p>${state.skus.length?`고른 가전 ${state.skus.length}대`:'아래 목록에서 설계할 가전을 고르세요'}</p>${state.skus.length?`<p>${[...new Set(state.skus)].map(s=>`${htmlEsc(nameOf(s))} ${state.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:''}${state.saving?'<p role="status">선택을 저장하는 중…</p>':''}${state.error?`<p class="pfl-err" role="alert">${htmlEsc(state.error)}</p><button type="button" class="ghost small" data-design-retry>다시 저장</button>`:''}${state.editing?`<button type="button" class="primary" data-design-commit${state.saving||!state.skus.length?' disabled':''}>변경 완료</button><button type="button" class="ghost" data-design-cancel${state.saving?' disabled':''}>변경 취소</button>`:`<button type="button" class="primary" data-run-new${state.ready?'':' disabled'}>선택한 가전으로 맞춤가구 설계</button>`}`;
+  return `<h3>맞춤가구 설계</h3><p>${state.skus.length?`선택한 가전 ${state.skus.length}대`:'아래에서 사용할 가전을 골라 주세요'}</p>${state.skus.length?`<details><summary>선택 내역</summary><p>${[...new Set(state.skus)].map(s=>`${htmlEsc(nameOf(s))} ${state.skus.filter(x=>x===s).length}대`).join(' · ')}</p></details>`:''}${state.saving?'<p role="status">선택을 저장하는 중…</p>':''}${state.error?`<p class="pfl-err" role="alert">${htmlEsc(state.error)}</p><button type="button" class="ghost small" data-design-retry>다시 저장</button>`:''}${state.editing?`<button type="button" class="primary" data-design-commit${state.saving||!state.skus.length?' disabled':''}>변경 완료</button><button type="button" class="ghost" data-design-cancel${state.saving?' disabled':''}>변경 취소</button>`:`<button type="button" class="primary" data-run-new${state.ready?'':' disabled'}>선택한 가전으로 맞춤가구 설계</button>`}`;
 }
 
 /** 일반 목록은 직렬 자동 저장, 설계에서 돌아온 변경은 완료 전까지 로컬 초안이다. */

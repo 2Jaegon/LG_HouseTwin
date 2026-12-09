@@ -15,7 +15,8 @@ import { applianceSelection, confirmedApplianceSelection, createApplianceEntry, 
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
-import { householdText, recommendationsHtml } from "./kitchenrecommendations.js";
+import { rankedFamilies } from "./kitchenrecommendations.js";
+import { comparisonRequest, comparisonSummaryHtml, comparisonZone, openComparisonBrief } from "./comparisonbrief.js";
 import { gapNotes } from "./gapnote.js";
 import { energyBadge } from "./energy.js";
 import { materialLabel } from "./surface.js";
@@ -1012,36 +1013,61 @@ export async function customer(pid) {
   let confirmedDesignAppliances=null,inlineAppliances=null;
   const currentAppliances = () => inlineAppliances&&!inlineAppliances.state().editing?inlineAppliances.state():confirmedDesignAppliances||applianceSelection(homeInfo?.profile,(realState||project?.scene_state)?.kitchen_assembly);
   const plannedForFlow = () => {
-    return {...currentAppliances(),people:homeInfo?.profile?.people||"unknown",externalAppliances:true};
+    return {...currentAppliances(),people:homeInfo?.profile?.people||"unknown",people_count:homeInfo?.profile?.people_count,externalAppliances:true};
   };
   let appliancePickPromise=null,appliancePickFinish=null,applianceEntryDisposed=false;
   const designRecommendations={recommendations:[],planning_context:null};
   let designRecommendationKey=null,designRecommendationSeq=0;
   async function refreshDesignRecommendations(force=false) {
     if(!homeInfo||applianceEntryDisposed)return;
-    const key=JSON.stringify([homeInfo.profile?.people,homeInfo.profile?.area_m2,room?.floor,room?.floors]);
+    const request=comparisonRequest(homeInfo.profile,zones);
+    const key=JSON.stringify([homeInfo.profile?.people,homeInfo.profile?.people_count,homeInfo.profile?.area_m2,request,comparisonZone(homeInfo.profile,zones)?.polygon_m,room?.floor,room?.floors]);
     if(!force&&key===designRecommendationKey)return;
     designRecommendationKey=key;const seq=++designRecommendationSeq;
     Object.assign(designRecommendations,{recommendations:[],planning_context:null,recommendationsLoading:true,recommendationError:null});
     renderLib();
     try {
-      const result=await api(`/api/projects/${pid}/assembly/recommendations`,{method:'POST',body:JSON.stringify({before_area:true})});
+      const result=await api(`/api/projects/${pid}/assembly/recommendations`,{method:'POST',body:JSON.stringify(request)});
       if(applianceEntryDisposed||seq!==designRecommendationSeq)return;
       Object.assign(designRecommendations,{recommendations:Array.isArray(result.recommendations)?result.recommendations:[],planning_context:result.planning_context||null});
     } catch(error) {if(seq===designRecommendationSeq)designRecommendations.recommendationError=error.message||'추천 정보를 읽지 못했어요';}
     finally {if(!applianceEntryDisposed&&seq===designRecommendationSeq){designRecommendations.recommendationsLoading=false;renderLib();}}
   }
+  let comparisonDialog=null;
+  function openComparison(){
+    if(comparisonDialog||!homeInfo||!room)return;
+    const panel=capturePanelState(studio.querySelector('.lib'));
+    comparisonDialog=openComparisonBrief({profile:homeInfo.profile,zones,room,
+      markKitchenArea:polygon=>viewer.markKitchenArea(polygon),
+      save:async payload=>{
+        const before=zones.find(z=>z.zone_id===payload.zone_id);
+        let zone=before,changed=false;
+        try{
+          if(!before){zone=await post(`/api/projects/${pid}/zones`,{purpose:payload.purpose,name:PURPOSE[payload.purpose],polygon_m:payload.polygon_m});changed=true;}
+          else if(JSON.stringify(before.polygon_m)!==JSON.stringify(payload.polygon_m)){zone=await api(`/api/projects/${pid}/zones/${before.zone_id}`,{method:'PATCH',body:JSON.stringify({polygon_m:payload.polygon_m})});changed=true;}
+          const home=await put(`/api/projects/${pid}/home/profile`,{people:payload.people,people_count:payload.people_count,comparison_space:payload.purpose,comparison_zone_id:zone.zone_id});
+          return {home,zone};
+        }catch(error){
+          if(changed&&zone){
+            try{await api(`/api/projects/${pid}/zones/${zone.zone_id}`,before?{method:'PATCH',body:JSON.stringify({polygon_m:before.polygon_m})}:{method:'DELETE'});}
+            catch{throw Error(`${error.message||'저장 실패'} · 영역 복원을 확인해 주세요`);}
+          }
+          throw error;
+        }
+      },
+      onDone:({home,zone})=>{homeInfo=home;zones=[...zones.filter(z=>z.zone_id!==zone.zone_id),zone];renderLib();restorePanelState(studio.querySelector('.lib'),panel);refreshDesignRecommendations(true);},
+      onClose:()=>{comparisonDialog=null;restorePanelState(studio.querySelector('.lib'),panel);},
+    });
+  }
   function renderDesignEntry() {
     const box=document.getElementById('designEntry');if(!box)return;
     const state=inlineAppliances?.state()||{...currentAppliances(),ready:false};
-    // 추천 기준은 접어 두고 모르는 가구원 수만 제목에 보인다 (제품 목록이 밀려 내려가지 않게)
-    const recs=recommendationsHtml(designRecommendations,{title:false}),wasOpen=box.querySelector('.design-recs')?.open;
-    box.innerHTML=inlineApplianceEntryHtml(state,nameOf)+(recs?`<details class="design-recs"${wasOpen||designRecommendations.recommendationError?' open':''}><summary>추천 기준${designRecommendations.planning_context?` <small>${esc(householdText(designRecommendations.planning_context.household))}</small>`:''}</summary>${recs}</details>`:'');
+    box.innerHTML=comparisonSummaryHtml(homeInfo?.profile,zones)+inlineApplianceEntryHtml(state,nameOf)+(designRecommendations.recommendationError?'<p class="pfl-err">추천 정보를 읽지 못했어요 <button type="button" class="link" data-pf-recommendations-retry>다시 읽기</button></p>':'');
     box.querySelector('[data-run-new]')?.addEventListener('click',()=>openRun());
     box.querySelector('[data-design-retry]')?.addEventListener('click',()=>inlineAppliances.retry());
     box.querySelector('[data-design-cancel]')?.addEventListener('click',()=>{inlineAppliances.cancel();appliancePickFinish?.(null);});
     box.querySelector('[data-design-commit]')?.addEventListener('click',async()=>{const selected=await inlineAppliances.commit();if(selected)appliancePickFinish?.(selected);});
-    box.querySelector('[data-pf-household-edit]')?.addEventListener('click',()=>openOnb());
+    box.querySelector('[data-comparison-edit]')?.addEventListener('click',openComparison);
     box.querySelector('[data-pf-recommendations-retry]')?.addEventListener('click',()=>refreshDesignRecommendations(true));
   }
   function chooseDesignAppliances() {
@@ -1074,7 +1100,7 @@ export async function customer(pid) {
     onSaved:selection=>{if(applianceEntryDisposed)return;homeInfo=selection.home;confirmedDesignAppliances={...selection,skus:[...selection.skus]};saveUiState(pid,{designSkus:[...selection.skus]});},
     onChange:()=>{if(applianceEntryDisposed)return;const panel=capturePanelState(studio.querySelector('.lib'));renderDecorLib();renderLib();restorePanelState(studio.querySelector('.lib'),panel);},
   });
-  cleanup.push(()=>{applianceEntryDisposed=true;appliancePickFinish?.(null);inlineAppliances.dispose();});
+  cleanup.push(()=>{applianceEntryDisposed=true;appliancePickFinish?.(null);inlineAppliances.dispose();comparisonDialog?.dispose();});
   // ---- 벽면 맞춤가구 편집기 (wallrun.js): 미리보기는 화면에만, 확정해야 저장 ----
   const BAY_PRESET = { fridge: "bay_fridge", dishwasher: "bay_dishwasher", oven_tall: "bay_oven", cooktop_base: "bay_cooktop", tvwall: "tvwall" };
   // 브라우저 점검(tests/e2e)용: 지금 화면 장면과 고르기
@@ -1108,6 +1134,7 @@ export async function customer(pid) {
       homeProfile: () => homeInfo?.profile, editHome: () => openOnb(),
       planned: plannedForFlow, // 온보딩에서 고른 구매 예정 가전을 배치안 가전 목록에 미리 담는다
       selectedSkus:()=>[...currentAppliances().skus],
+      initialZone:()=>comparisonZone(homeInfo?.profile,zones),
       changeAppliances:()=>chooseDesignAppliances(currentAppliances()),
       builtIn: (sku) => ["built_in", "built_in_look"].includes(prodOf(sku)?.install_type), // 빌트인·빌트인 핏만 맞춤장에 넣는다
       placed: () => (realState || project.scene_state).placements,
@@ -1548,6 +1575,7 @@ export async function customer(pid) {
     const prefs = currentUser()?.prefs;
     items.sort((a, b) => a.demo_only - b.demo_only || (sortBy === "price" ? priceOf(a) - priceOf(b) : sortBy === "size" ? sizeOf(a) - sizeOf(b) : wants(prefs, b.category) - wants(prefs, a.category))
       || isRec(b) - isRec(a)); // 기본: 가입 때 고른 관심 가전, 그다음 이 집에 들어가는 제품을 위로
+    items.splice(0,items.length,...rankedFamilies(items,designRecommendations,sortBy));
     renderApplied();
     document.getElementById("libCount").innerHTML = `<b>${items.length.toLocaleString("ko-KR")}</b>개 모델`;
     document.getElementById("lib").innerHTML = items.map((f) => {

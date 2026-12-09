@@ -22,6 +22,13 @@ export function rankedProducts(products,fs) {
   const ranks=new Map((fs.recommendations||[]).map((r,i)=>[r.sku,Number.isFinite(r.rank)?r.rank:i]));
   return products.map((p,i)=>({p,i})).sort((a,b)=>(ranks.get(a.p.sku)??Infinity)-(ranks.get(b.p.sku)??Infinity)||a.i-b.i).map(x=>x.p);
 }
+/** 기본 제품 목록은 서버 추천 SKU가 들어 있는 제품군부터 보인다. 사용자가 고른 가격·크기 정렬은 유지한다. */
+export function rankedFamilies(families,fs,sort='') {
+  if(sort)return [...families];
+  const ranks=new Map((fs.recommendations||[]).map((r,i)=>[r.sku,Number.isFinite(r.rank)?r.rank:i]));
+  const rank=f=>Math.min(...f.variants.map(v=>ranks.get(v.sku)??Infinity));
+  return families.map((f,i)=>({f,i})).sort((a,b)=>rank(a.f)-rank(b.f)||a.i-b.i).map(x=>x.f);
+}
 export function recommendationBadge(fs) {
   const h=fs.planning_context?.household;
   return h?.confirmed_count===true&&Number.isInteger(h.people_count)?'인원수 기반 추천':Number.isInteger(h?.minimum_people)&&h.minimum_people>=4?`${h.minimum_people}명 이상 가구 참고 추천`:'공간 기준 추천';

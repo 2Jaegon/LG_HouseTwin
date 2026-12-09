@@ -156,7 +156,12 @@ export function openRunEditor(mount, ctx, start = {}) {
   const P = ctx.presets, byId = Object.fromEntries(P.presets.map((p) => [p.id, p]));
   const externalAppliances = typeof ctx.selectedSkus === "function" && typeof ctx.changeAppliances === "function";
   let selectedSkus = externalAppliances ? [...ctx.selectedSkus()] : null;
-  const newSelectedFlow = () => newFlow({ ...ctx.planned?.(), ...(externalAppliances ? {skus:[...selectedSkus],externalAppliances:true} : {}) });
+  const newSelectedFlow = () => {
+    const flow=newFlow({ ...ctx.planned?.(), ...(externalAppliances ? {skus:[...selectedSkus],externalAppliances:true} : {}) });
+    const zone=ctx.initialZone?.();
+    if(zone?.purpose==='kitchen'&&zone.zone_id&&zone.polygon_m?.length>=3){setScope(flow,'kitchen');setZone(flow,zone);}
+    return flow;
+  };
   let previewEpoch = 0, selectionChange = null, lastPreviewScene = null;
   const showPreview = scene => { lastPreviewScene = scene; ctx.preview(scene); };
   const currentPreview = epoch => !closed && !selectionChange && epoch === previewEpoch;

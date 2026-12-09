@@ -33,7 +33,8 @@ def test_every_product_has_a_photo_rendered_from_its_model():
     have = {f.stem for f in (WEB / "img/products").glob("*.webp")}
     owned = {p['sku'] for p in CAT if p.get('options',{}).get('purchase_eligible')=='false'}
     assert owned == {'RG20GN'}  # 보유품 선택에서도 실제 모델 사진을 쓴다.
-    assert have == set(shown)|owned, sorted(have ^ (set(shown)|owned))
+    legacy=set(json.loads((ROOT/'data/models/laundry-r7-2026-12-09.json').read_text(encoding='utf-8'))['retired_from_new_selection'])
+    assert have == set(shown)|owned|legacy, sorted(have ^ (set(shown)|owned|legacy))
 
 
 def test_product_drawer_picks_by_photo():
