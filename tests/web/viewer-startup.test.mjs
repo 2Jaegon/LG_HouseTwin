@@ -28,6 +28,14 @@ test('평면 대체 모드는 3D 모델·이미지·문 동작을 만들었다�
   assert.equal(v.doorsOf('x'),null);assert.equal(v.setDoorsOpen('x',true),false);
   assert.equal(v.setDoorPart('x','door',100),false);assert.equal(v.setCamera({}),false);
   assert.equal(v.lightInfo('x'),null);assert.equal(v.walking(),false);
+  assert.deepEqual(v.roomDoors(),[]);assert.equal(v.knockOn('x'),false);
+});
+test('대체 모드의 임시 참조 시점은 저장된3D 카메라를 복원하거나 덮지 않는다', () => {
+  const v=planViewer(),saved=Object.freeze({pos:Object.freeze([8,9,10]),target:Object.freeze([1,0,2])});
+  assert.equal(v.setCamera(saved),false);
+  const first=v.camera();first.pos[0]=999;
+  assert.notEqual(v.camera().pos[0],999);assert.deepEqual(saved.pos,[8,9,10]);
+  assert.deepEqual(v.screenAxes(),{fwd:[0,-1],right:[1,0]});
 });
 test('기존 평면 편집기의 장면 갱신 호출을 안전하게 처리한다', () => {
   const v=planViewer();

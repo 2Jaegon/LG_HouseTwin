@@ -495,7 +495,7 @@ export async function customer(pid) {
     } finally { if (photoAt === x.id || !photoAt) waitEl.hidden = true; }
   };
   const setWalking = (on) => {
-    walking = !!(on && room && viewer);
+    walking = !!(on && room && viewer && !viewer.planOnly);
     setTouring(false);
     setPhotoOn(false);
     if (walking) {
@@ -717,7 +717,7 @@ export async function customer(pid) {
       try { await navigator.clipboard.writeText(location.href); toast("집 주소를 복사했어요. Edge나 Chrome에서 열어 주세요."); }
       catch { toast("주소창의 전체 주소를 복사해 주세요.", true); }
     };
-    studio.querySelectorAll('#walk,#beforeBtn,#realBtn,[data-view="3d"],[data-swap="3d"],[data-mode="photo"]').forEach(button => {
+    studio.querySelectorAll('#walk,#beforeBtn,#render,[data-view="3d"],[data-swap="3d"],[data-mode="photo"]').forEach(button => {
       button.disabled = true; button.title = "3D를 지원하는 브라우저에서 사용할 수 있어요";
     });
     setView("plan", false, false);
