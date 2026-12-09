@@ -3,6 +3,7 @@ import { esc, OBJ, PURPOSE } from "./core.js";
 import { furnitureSymbol, hasSymbol, roomOutline } from "./symbols.js";
 import { lookOf } from "./furncolors.js";
 import { doorHang, isSliding, slidePanels } from "./walk.js";
+import { isMainWall, roomNames, wallLength, wallNames, wallTitle } from "./wallnames.js";
 
 const WALL_MIN_PX = 5;   // 멀리서 봐도 벽이 이보다 가늘어지지 않게
 const symbolAt = (kind, x, y, deg, w, d, extra = "") => `<g class="sym${extra}" transform="translate(${x} ${y}) rotate(${deg})">${furnitureSymbol(kind, w, d)}</g>`;
@@ -13,13 +14,14 @@ const TEXT_UP = 1000;
 export const svgText = (x, y, size, body, attrs = "", style = "", turn = 0) =>
   `<text transform="${turn ? `rotate(${turn} ${x} ${y}) ` : ""}scale(${1 / TEXT_UP})" x="${x * TEXT_UP}" y="${y * TEXT_UP}" ${attrs} style="font-size:${size * TEXT_UP}px${style ? ";" + style : ""}">${body}</text>`;
 
-const EDGE_PX = 30;      // 바깥벽 밖에 이름표 한 줄이 들어갈 여백
+const EDGE_PX = 42;      // 바깥벽 밖에 두 줄 이름표(이름 / 길이)가 들어갈 여백
 const KO = /[\u3131-\uD7A3]/;
 /** 글자 폭 어림 (글자 크기 배): 한글은 한 칸, 영문·숫자는 0.6칸 */
 const textW = (text, size) => [...text].reduce((a, c) => a + (KO.test(c) ? 1 : CHAR_EM), 0) * size;
 
 /** opts.viewDeg(°): 집 좌표를 그만큼 돌려서 그린다 (화면 = R(viewDeg)·집). 스캔 + 도면 집을 올린 도면 방향으로 보여 줄 때 쓴다.
  *  room.json은 그대로이고 그림만 돈다: 글자·격자·나침반·축척은 똑바로, 누른 자리(toWorld)는 집 좌표로 돌아온다.
+ *  opts.edgePx: 바깥 여백(화면 px). 치수줄을 덧그릴 때 넓힌다.
  *  돌렸을 때는 집 좌표로 그리는 것들이 <g id="planLayer"> 안에 있다. 뒤에 덧그릴 것은 반환한 layer에 넣는다 */
 export function planView(svg, room, opts = {}) {
   const deg = opts.viewDeg || 0, rad = (deg * Math.PI) / 180, cs = Math.cos(rad), sn = Math.sin(rad);
@@ -28,13 +30,14 @@ export function planView(svg, room, opts = {}) {
   const box = (ps) => [Math.min(...ps.map((p) => p[0])), Math.min(...ps.map((p) => p[1])), Math.max(...ps.map((p) => p[0])), Math.max(...ps.map((p) => p[1]))];
   const ends = room.walls.flatMap((w) => [w.start, w.end]);
   const [minX, minY, maxX, maxY] = box(ends.map(V)), [wx0, wy0, wx1, wy1] = box(ends);
-  const pad = Math.max(0.5, (EDGE_PX * (maxX - minX)) / 600); // 큰 집은 화면 1px이 길어서 여백도 넓혀야 바깥 이름표가 들어간다
+  const pad = Math.max(0.5, ((opts.edgePx || EDGE_PX) * (maxX - minX)) / 600); // 큰 집은 화면 1px이 길어서 여백도 넓혀야 바깥 이름표가 들어간다
   const view = [minX - pad, minY - pad, maxX + pad, maxY + pad];
   svg.setAttribute("viewBox", `${view[0]} ${view[1]} ${view[2] - view[0]} ${view[3] - view[1]}`);
-  const k = (maxX - minX + 2 * pad) / 600; // 화면 1px ≈ k m
+  const across = maxX - minX + 2 * pad, down = maxY - minY + 2 * pad;
+  const k = opts.size ? 1 / Math.min(opts.size[0] / across, opts.size[1] / down) : across / 600; // 화면 1px ≈ k m (opts.size = 그릴 칸 [가로, 세로] px)
   const sw = (px) => px * k;
   const T = (x, y, size, body, attrs, style) => svgText(x, y, size, body, attrs, style, -deg); // 집 좌표에 쓰는 글자: 똑바로 세운다
-  const wallLen = (w) => (w.measured?.length_m ?? w.scanned.length_m);
+  const names = wallNames(room, deg); // 방향 말(위·왼쪽…)은 돌려 그린 화면 기준
   // 바닥: 벽이 이어져 방을 이루면 그 안을 밝게 칠해 방 모양이 먼저 보이게 한다
   const outline = roomOutline(room.walls);
   const floor = outline ? `<polygon class="floor" points="${outline.map((p) => p.join(",")).join(" ")}"/>` : "";
@@ -45,6 +48,7 @@ export function planView(svg, room, opts = {}) {
   const busy = []; // 이미 쓴 글자 상자 (화면 좌표): 벽 이름표가 피해 간다
   const wrote = (x, y, size, text, up = 0) => { const c = V([x, y]); busy.push({ x: c[0], y: c[1] - up, w: textW(text, size), h: size }); };
   let html = "";
+  const zoneNames = [];
   for (const z of opts.zones || []) {
     const cls = z.purpose in { kitchen: 1, living: 1 } ? z.purpose : "other";
     const c = z.polygon_m.reduce((a, p) => [a[0] + p[0] / z.polygon_m.length, a[1] + p[1] / z.polygon_m.length], [0, 0]);
@@ -52,6 +56,7 @@ export function planView(svg, room, opts = {}) {
     const name = z.name || PURPOSE[z.purpose] || z.purpose;
     html += T(c[0], c[1], sw(13), esc(name), `text-anchor="middle"`, "font-weight:700");
     wrote(c[0], c[1], sw(13), name, sw(13) * 0.35); // 글자 밑줄이 c에 온다: 상자는 그 위
+    zoneNames.push(busy[busy.length - 1]);
   }
   html += `<g id="overlay">${opts.overlay || ""}</g>`;
   const hidden = new Set(opts.hidden || []);
@@ -68,9 +73,18 @@ export function planView(svg, room, opts = {}) {
       wrote(x, zz, sw(10), name);
     }
   }
+  // 방 이름: 벽 이름이 "거실 …"로 시작하니 평면도에 방이 보여야 한다. 직접 정한 영역 이름이 있는 자리는 그것을 쓴다
+  let roomText = "";
+  for (const r of roomNames(room, deg)) {
+    const c = V(r.at), size = sw(11), width = textW(r.text, size);
+    if (zoneNames.some((z) => Math.abs(z.x - c[0]) < (z.w + width) / 2 + sw(8) && Math.abs(z.y - c[1]) < size + sw(14))) continue;
+    roomText += T(r.at[0], r.at[1], size, esc(r.text), `class="room-name" text-anchor="middle" dominant-baseline="middle"`, `pointer-events:none;stroke-width:${size * 250}px`);
+    wrote(r.at[0], r.at[1], size, r.text);
+  }
   for (const w of room.walls) {
     const sel = opts.selectedWall === w.wall_id ? " sel" : "";
-    html += `<line class="wall${w.measured ? " measured" : ""}${sel}" data-wall="${w.wall_id}" x1="${w.start[0]}" y1="${w.start[1]}" x2="${w.end[0]}" y2="${w.end[1]}" style="stroke-width:${Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX))}px;cursor:pointer"/>`;
+    const [a, b] = wallSpan(w, room.walls);
+    html += `<line class="wall${w.measured ? " measured" : ""}${sel}" data-wall="${w.wall_id}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke-width:${Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX))}px;stroke-linecap:butt;cursor:pointer"/>`;
   }
   for (const b of room.beams || []) { // 보: 천장 밑에 있는 것이라 벽 선이 아니라 양쪽 면 점선 두 줄 (밑은 통로)
     const dx = b.end[0] - b.start[0], dy = b.end[1] - b.start[1], L = Math.hypot(dx, dy) || 1, h = b.thickness_m / 2;
@@ -107,7 +121,7 @@ export function planView(svg, room, opts = {}) {
       }
     }
   }
-  html += wallLabels(room.walls, { sw, V, W, T, view, lines, busy, wallLen }) + doors;
+  html += wallLabels(room.walls, { sw, V, W, deg, view, lines, busy, names }) + doors + roomText; // 방 이름은 선 위에 (흰 테두리)
   for (const p of opts.placements || []) html += placedSvg(p, sw, opts.selectedPl === p.placement_id || (opts.selectedMany || []).includes(p.placement_id));
   for (const c of opts.hoodCandidates || []) {  // 후드 후보 (미확정): 점선 테두리와 이름표만. 인덕션을 가리지 않게 속은 비운다
     const [w, , d] = c.size_m, [x, y] = c.center_xz, deg = ((c.yaw_rad - Math.PI / 2) * 180) / Math.PI;
@@ -126,12 +140,14 @@ export function planView(svg, room, opts = {}) {
     corner += `<g class="scale"><path d="M ${x0} ${y0 - t} V ${y0} H ${x0 + 1} V ${y0 - t}" style="stroke-width:${sw(1.5)}px"/>
       ${svgText(x0 + 0.5, y0 - sw(7), sw(10), "1 m", `text-anchor="middle"`)}</g>`;
   }
-  const tail = `<g id="ghost"></g><g id="draft"></g>`;
+  const tip = (id) => (opts.tips !== false && walls[id] ? wallTip(walls[id], names[id], { sw, V, W, deg, view }) : "");
+  const tail = `<g id="wallTip">${tip(opts.selectedWall)}</g><g id="ghost"></g><g id="draft"></g>`;
   const turn = `transform="rotate(${deg})"`;
   svg.innerHTML = deg
     ? `<g ${turn}>${floor}</g>${grid}<g id="planLayer" ${turn}>${html}${tail}</g>${corner}`
     : floor + grid + html + corner + tail;
   const layer = (deg && svg.querySelector?.("#planLayer")) || svg;
+  wireWallTip(svg, tip, opts.selectedWall);
   const toWorld = (ev) => {
     const pt = svg.createSVGPoint();
     pt.x = ev.clientX; pt.y = ev.clientY;
@@ -140,39 +156,109 @@ export function planView(svg, room, opts = {}) {
     return [snap(p.x), snap(p.y)];
   };
   // worldBox: 집 좌표로 본 평면도 범위 [x, y, w, h] (3D 바닥에 겹쳐 그리는 그림이 쓴다)
-  return { toWorld, sw, layer, worldBox: [wx0 - pad, wy0 - pad, wx1 - wx0 + 2 * pad, wy1 - wy0 + 2 * pad] };
+  return { toWorld, sw, layer, tip, worldBox: [wx0 - pad, wy0 - pad, wx1 - wx0 + 2 * pad, wy1 - wy0 + 2 * pad] };
 }
 
-/** 벽 이름표: 벽 바깥쪽(집 가운데 반대)에, 안 되면 안쪽에, 그래도 안 되면 벽을 따라 옆으로 옮겨 본다. 긴 벽부터 놓는다.
+/** 벽에 올리거나 누르면 그 벽의 이름·길이·양 끝을 띄운다. 평면도를 다시 그려도 듣는 것은 한 번만 붙이고,
+ *  화면마다 따로 쓰는 svg.onpointer*는 건드리지 않는다 */
+function wireWallTip(svg, tip, selected) {
+  if (!svg.addEventListener) return;
+  svg.wallTipNow = { tip, selected };
+  if (svg.wallTipWired) return;
+  svg.wallTipWired = true;
+  const show = (id) => {
+    const box = svg.querySelector("#wallTip");
+    if (box) box.innerHTML = svg.wallTipNow.tip(id ?? svg.wallTipNow.selected);
+  };
+  svg.addEventListener("pointerover", (e) => { const id = e.target?.dataset?.wall; if (id) show(id); });
+  svg.addEventListener("pointerdown", (e) => show(e.target?.dataset?.wall ?? null));
+  svg.addEventListener("pointerout", (e) => { if (e.target?.dataset?.wall && e.pointerType !== "touch") show(null); });
+}
+
+/** 벽 선을 그릴 양 끝. 3D 벽 상자와 같다 (worker/wall_gaps.corner_fill): 벽은 잰 끝에서 끝나고,
+ *  다른 벽과 가운데 줄 끝이 한 점에서 만나는 모서리(도면 벽)만 상대 벽 두께 반만큼 늘여 귀퉁이를 채운다 */
+const MEET_M = 0.005;
+function wallSpan(w, walls) {
+  const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
+  const grow = (p) => Math.max(0, ...walls.filter((o) => o !== w && [o.start, o.end].some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < MEET_M))
+    .map((o) => (o.thickness_m || 0.1) / 2));
+  const g0 = grow(w.start), g1 = grow(w.end), r = (v) => +v.toFixed(4);
+  return [[r(w.start[0] - (dx / L) * g0), r(w.start[1] - (dy / L) * g0)], [r(w.end[0] + (dx / L) * g1), r(w.end[1] + (dy / L) * g1)]];
+}
+
+/** 벽 끝 눈금: 벽을 가로지르는 짧은 선 (집 좌표). reach = 벽 두께 밖으로 더 나가는 길이 */
+function endMarks(w, sw, reach, attrs, width) {
+  const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
+  const h = Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX)) / 2 + sw(reach), nx = (-dy / L) * h, ny = (dx / L) * h;
+  return [w.start, w.end].map(([x, y]) => `<line ${attrs} x1="${x - nx}" y1="${y - ny}" x2="${x + nx}" y2="${y + ny}" style="stroke-width:${sw(width)}px"/>`).join("");
+}
+
+/** 벽 이름표 "거실 왼쪽 바깥벽 (3,420)": 바깥벽과 긴 벽만 (나머지는 올리거나 누를 때). 세로벽은 벽을 따라 세워 쓰고,
+ *  벽보다 길면 이름과 길이를 두 줄로 나눈다. 벽 바깥쪽(집 가운데 반대)에, 안 되면 안쪽에, 그래도 안 되면 벽을 따라 옆으로 옮겨 본다. 긴 벽부터 놓는다.
  *  벽 선·문 자리·문짝 호(lines), 이미 쓴 글자(busy: 방·가구 이름과 먼저 놓은 이름표)와 겹치거나 평면도(view) 밖으로 나가면 그 자리는 안 쓰고,
- *  놓을 자리가 없으면 뺀다 (뺀 벽도 눌러 고르면 길이가 보인다). 자리는 화면 좌표(V)로 따지고 글자는 집 좌표(W)에 쓴다 */
+ *  놓을 자리가 없으면 뺀다 (뺀 벽도 올리거나 누르면 보인다). 자리는 화면 좌표(V)로 따지고 글자는 집 좌표(W)에 쓴다 */
 const CHAR_EM = 0.6; // 이름표 글자 하나 폭 (글자 크기 배)
-const LABEL_GAP_PX = 3, LABEL_ALONG = [0.5, 0.3, 0.7];
-function wallLabels(walls, { sw, V, W, T, view, lines, busy, wallLen }) {
-  const f = sw(11), gap = sw(LABEL_GAP_PX), cx = (view[0] + view[2]) / 2, cy = (view[1] + view[3]) / 2;
+const LABEL_GAP_PX = 3, LABEL_ALONG = [0.5, 0.3, 0.7], LINE_EM = 1.2, LABEL_OVER = 1.15;
+function wallLabels(walls, { sw, V, W, deg, view, lines, busy, names }) {
+  const f = sw(10), gap = sw(LABEL_GAP_PX), cx = (view[0] + view[2]) / 2, cy = (view[1] + view[3]) / 2;
   const free = (b) => b.x - b.w / 2 >= view[0] && b.x + b.w / 2 <= view[2] && b.y - b.h / 2 >= view[1] && b.y + b.h / 2 <= view[3]
     && !busy.some((o) => Math.abs(o.x - b.x) < (o.w + b.w) / 2 + gap && Math.abs(o.y - b.y) < (o.h + b.h) / 2 + gap)
     && !lines.some((l) => crosses(l, b, gap));
   let out = "";
-  for (const w of [...walls].sort((a, b) => wallLen(b) - wallLen(a))) {
+  for (const w of [...walls].sort((a, b) => wallLength(b) - wallLength(a))) {
+    const { name, exterior } = names[w.wall_id], len = wallLength(w);
+    if (!isMainWall(exterior, len)) continue;
     const a = V(w.start), b = V(w.end), dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
     let nx = -dy / L, ny = dx / L;
     const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
     if ((mx + nx - cx) ** 2 + (my + ny - cy) ** 2 < (mx - cx) ** 2 + (my - cy) ** 2) { nx = -nx; ny = -ny; }
-    const text = `${w.wall_id} ${wallLen(w).toFixed(3)}m`, tw = textW(text, f);
-    // 글자 상자가 벽 선에 닿지 않을 만큼 띄운다 (세로 벽은 글자 폭의 반만큼 더 나가야 한다)
-    const off = Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX)) / 2 + 2 * gap + (Math.abs(nx) * tw + Math.abs(ny) * f) / 2;
-    let spot = null;
-    for (const side of [1, -1]) for (const t of LABEL_ALONG) {
-      const c = { x: a[0] + dx * t + nx * off * side, y: a[1] + dy * t + ny * off * side, w: tw, h: f };
-      if (!spot && free(c)) spot = c;
+    const upright = Math.abs(dy) <= Math.abs(dx) * 3; // 거의 세로인 벽만 글자를 세운다
+    let spot = null, rows = null;
+    for (const text of [[wallTitle(name, len)], [name, wallTitle("", len).trim()]]) {
+      const tw = Math.max(...text.map((t) => textW(t, f))), th = f * (1 + (text.length - 1) * LINE_EM);
+      if (tw > L * LABEL_OVER) continue; // 벽보다 훨씬 긴 이름표는 어느 벽 것인지 알 수 없다
+      const bw = upright ? tw : th, bh = upright ? th : tw;
+      // 글자 상자가 벽 선에 닿지 않을 만큼 띄운다
+      const off = Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX)) / 2 + 2 * gap + (Math.abs(nx) * bw + Math.abs(ny) * bh) / 2;
+      for (const side of [1, -1]) for (const t of LABEL_ALONG) {
+        const c = { x: a[0] + dx * t + nx * off * side, y: a[1] + dy * t + ny * off * side, w: bw, h: bh };
+        if (!spot && free(c)) { spot = c; rows = text; }
+      }
+      if (spot) break;
     }
     if (!spot) continue;
     busy.push(spot);
-    const at = W([spot.x, spot.y]);
-    out += T(at[0], at[1], f, text, `text-anchor="middle" dominant-baseline="middle"`);
+    rows.forEach((text, i) => {
+      const step = (i - (rows.length - 1) / 2) * f * LINE_EM;
+      const at = W([spot.x + (upright ? 0 : step), spot.y + (upright ? step : 0)]);
+      out += svgText(at[0], at[1], f, esc(text), `class="wl" data-for="${esc(w.wall_id)}" text-anchor="middle" dominant-baseline="middle"`,
+        "pointer-events:none", (upright ? 0 : -90) - deg);
+    });
+    out += endMarks(w, sw, 3, `class="wall-tick" data-for="${esc(w.wall_id)}"`, 1.2);
   }
   return out;
+}
+
+/** 올리거나 누른 벽: 벽을 칠하고 양 끝을 표시한 뒤, 이름 (길이)와 어디부터 어디까지인지 적은 상자 */
+function wallTip(w, { name, ends }, { sw, V, W, deg, view }) {
+  const f = sw(11), line = f * 1.45, pad = sw(7);
+  const rows = [wallTitle(name, wallLength(w)), `${ends[0] ?? "열린 끝"}부터`, `${ends[1] ?? "열린 끝"}까지`];
+  const bw = Math.max(...rows.map((t) => textW(t, f))) + 2 * pad, bh = rows.length * line + pad;
+  const a = V(w.start), b = V(w.end), dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+  let nx = -dy / L, ny = dx / L;
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+  if (nx * ((view[0] + view[2]) / 2 - mx) + ny * ((view[1] + view[3]) / 2 - my) < 0) { nx = -nx; ny = -ny; } // 집 안쪽으로
+  const off = sw(14) + (Math.abs(nx) * bw + Math.abs(ny) * bh) / 2;
+  const inside = (v, lo, hi) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+  const x = inside(mx + nx * off, view[0] + bw / 2, view[2] - bw / 2), y = inside(my + ny * off, view[1] + bh / 2, view[3] - bh / 2);
+  const [ox, oy] = W([x, y]);
+  const box = `<rect class="tip-bg" x="${ox - bw / 2}" y="${oy - bh / 2}" width="${bw}" height="${bh}" rx="${sw(6)}"${deg ? ` transform="rotate(${-deg} ${ox} ${oy})"` : ""} style="stroke-width:${sw(1)}px"/>`;
+  const texts = rows.map((t, i) => {
+    const at = W([x, y + (i - (rows.length - 1) / 2) * line]);
+    return svgText(at[0], at[1], f, esc(t), `text-anchor="middle" dominant-baseline="middle"`, i ? "" : "font-weight:700", -deg);
+  }).join("");
+  return `<line class="wall-hl" x1="${w.start[0]}" y1="${w.start[1]}" x2="${w.end[0]}" y2="${w.end[1]}" style="stroke-width:${Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX)) + sw(1)}px"/>`
+    + endMarks(w, sw, 7, `class="wall-end"`, 2.5) + box + texts;
 }
 
 /** 선분 l(굵기 반 half)이 글자 상자 b에 gap 안으로 닿는지 */

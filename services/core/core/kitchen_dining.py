@@ -68,11 +68,32 @@ def reservations(polygon, seats, obstacles=(), *, limit=16):
 
 
 def obstacles_for(room, scene, *, product_lookup=None, rule_lookup=None):
-    """기존/새 장의 작동 공간, 유지 가구, 실제 문 스윙을 식탁 예약에서 뺀다."""
+    """실제 벽 부피, 장 작동 공간, 유지 가구, 문 스윙을 식탁 예약에서 뺀다."""
     from .kitchen_area import foot
     from recommender.pose import rect
+    from worker.wall_gaps import corner_fill, slabs_of_walls
     hidden=set(scene.get("hidden_objects") or [])
     out=[rect((o.position[0],o.position[2]),o.yaw_rad,o.bbox_m.w,o.bbox_m.d) for o in room.objects if o.object_id not in hidden]
+    # The selected polygon is a design boundary, not a map of solid walls.
+    # Match the rendered wall thickness and filled corners, including short
+    # piers entirely inside the table/chair polygon. Visibility never removes
+    # a physical wall. Floor-level portals retain their passage clearance below.
+    growth=corner_fill(slabs_of_walls(room.walls))
+    for wall in room.walls:
+        length=math.dist(wall.start,wall.end)
+        if length<1e-9:
+            continue
+        u=[(wall.end[i]-wall.start[i])/length for i in (0,1)]
+        g0,g1=growth.get(wall.wall_id,(0.,0.))
+        solid=[(-g0,length+g1)]
+        for opening in room.openings:
+            if opening.wall_id!=wall.wall_id or opening.type not in ("door","opening") or opening.sill_m>0:
+                continue
+            lo,hi=opening.offset_m,opening.offset_m+opening.width_m
+            solid=[piece for a,b in solid for piece in ((a,min(b,lo)),(max(a,hi),b)) if piece[1]-piece[0]>1e-9]
+        for lo,hi in solid:
+            center=[wall.start[i]+u[i]*(lo+hi)/2 for i in (0,1)]
+            out.append(_box(*center,hi-lo,wall.thickness_m or .1,math.atan2(u[1],u[0])))
     for p in scene.get("placements") or []:
         if p.get("center_xz") and p.get("size_m") and (p.get("base_m") or 0)<1.4 and not p.get("in_cab") and not p.get("on"):
             q={**p,"_front_extension_m": max(.6,p.get("required_front_m") or 0)}

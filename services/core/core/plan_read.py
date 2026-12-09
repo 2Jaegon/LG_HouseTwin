@@ -294,6 +294,9 @@ def _fits(img, values, walls):
     return res
 
 
+NEAR_BEST = 0.9  # 벽에서 가장 먼 점의 이 비율까지는 같은 만큼 먼 것으로 본다
+
+
 def _inner_point(poly: list) -> tuple[float, float]:
     """칸 안에서 벽과 가장 먼 점 (ㄱ자 칸은 무게중심이 칸 밖일 수 있다)"""
     from worker.rooms import _inside
@@ -312,8 +315,13 @@ def _inner_point(poly: list) -> tuple[float, float]:
     n = 24
     pts = [(min(xs) + (max(xs) - min(xs)) * (i + 0.5) / n, min(ys) + (max(ys) - min(ys)) * (j + 0.5) / n)
            for i in range(n) for j in range(n)]
-    pts = [p for p in pts if _inside(p, poly)]
-    return max(pts, key=lambda p: clear(*p)) if pts else (sum(xs) / len(xs), sum(ys) / len(ys))
+    mid = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+    far = {p: clear(*p) for p in pts if _inside(p, poly)}
+    if not far:
+        return mid
+    # 긴 칸은 벽에서 똑같이 먼 점이 한 줄로 늘어선다. 그중 칸 가운데와 가장 가까운 점 (첫 점을 고르면 한쪽 끝으로 쏠린다)
+    top = max(far.values()) * NEAR_BEST
+    return min((p for p, c in far.items() if c >= top), key=lambda p: (p[0] - mid[0]) ** 2 + (p[1] - mid[1]) ** 2)
 
 
 def _to_px(knots, mm: float) -> float:
@@ -394,6 +402,10 @@ def _from_pixels(data: bytes, content_type: str, filename: str, client, provider
         return None
 
 
+# 이 안내가 붙은 읽기의 dim_values는 도면에 적힌 숫자가 아니라 AI가 어림한 집 크기다 (도면 치수 대조에서 뺀다)
+SIZE_ONLY_NOTE = "치수 숫자를 읽지 못해 집 전체 크기로만 맞췄어요. 칸마다 길이는 그림 비율이에요"
+
+
 def _size_values(read: PlanRead | None, chains) -> dict[str, list[list[float]]] | None:
     """AI가 읽은 벽 좌표에서 집 전체 가로·세로만 빌려, 축마다 그림에서 가장 긴 치수선 하나에 건다.
     AI 크기와 그림 속 집 모양(가로:세로)이 다르면 쓰지 않는다 (다른 그림을 읽은 것)"""
@@ -463,7 +475,7 @@ def _from_pixels_inner(data: bytes, content_type: str, filename: str, client, pr
             values = None
         res = _fits(img, values, walls)
         if res is not None:
-            res.warnings.append("치수 숫자를 읽지 못해 집 전체 크기로만 맞췄어요. 칸마다 길이는 그림 비율이에요")
+            res.warnings.append(SIZE_ONLY_NOTE)
     if res is None:
         return None
     for n in res.warnings:

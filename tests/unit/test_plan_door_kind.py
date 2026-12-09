@@ -10,7 +10,8 @@ import pytest
 from PIL import Image, ImageDraw
 
 from core.models import Opening, Room
-from worker.plan_pixels import find_walls
+from worker.plan_doors import door_swing, ink_mask
+from worker.plan_pixels import PxWall, find_walls
 from worker.plan_room import PlanOpening, PlanRead, PlanWall, room_from_plan
 from worker.plan_vector import vectorize
 
@@ -111,3 +112,29 @@ def test_operation_survives_a_save_and_only_takes_known_values():
     assert Opening.model_validate(json.loads(o.model_dump_json())).operation == "sliding"
     with pytest.raises(ValueError):
         Opening(opening_id="d1", type="door", wall_id="w1", offset_m=1.0, width_m=1.0, height_m=2.1, operation="folding")
+
+
+def _narrow_balcony_door(arc: bool = True):
+    """우리 집 주방 옆 발코니 문 (d10): 문틀이 벽 면보다 안쪽에서 시작해, 호가 벽 면에서 25 px까지 나간다 (끊긴 폭 20 px의 1.25배)"""
+    img = Image.new("RGB", (90, 100), "white")
+    d = ImageDraw.Draw(img)
+    d.rectangle([58, 10, 62, 39], fill="black")                    # 세로벽 (x = 60), 문 자리 y = 40..60
+    d.rectangle([58, 61, 62, 90], fill="black")
+    d.rectangle([14, 32, 60, 36], fill="black")                    # 발코니 위아래 벽
+    d.rectangle([14, 64, 60, 68], fill="black")
+    d.line([(14, 62), (44, 62)], fill=(60, 60, 60))                # 창 선
+    if arc:
+        d.line([(33, 39), (57, 39)], fill=(40, 40, 40))            # 문짝 (경첩은 위쪽)
+        d.arc([33, 18, 79, 60], 90, 180, fill=(40, 40, 40), width=2)
+    return ink_mask(img), PxWall(horiz=False, pos=60, a=10, b=90, thick=4)
+
+
+def test_arc_between_two_close_walls_still_says_which_way_the_door_opens():
+    ink, wall = _narrow_balcony_door()
+    # 경첩은 문 시작(위), 벽 자리가 작아지는 쪽(발코니)으로 열린다
+    assert door_swing(ink, wall, 40, 60, mm_per_px=41) == ("start", -1)
+
+
+def test_walls_around_a_door_without_an_arc_do_not_invent_a_swing():
+    ink, wall = _narrow_balcony_door(arc=False)
+    assert door_swing(ink, wall, 40, 60, mm_per_px=41) is None

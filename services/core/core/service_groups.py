@@ -8,9 +8,11 @@
 from __future__ import annotations
 
 import secrets
+import math
 
-from recommender.collide import body, bodies_from, fits, sweep
+from recommender.collide import body, bodies_from, fits, sweep, fits_floor, floors_from
 from recommender.slot import DOOR_BACK_M as SLOT_HOSTS, slotable
+from recommender.pose import MOUNT_SKUS
 
 from .decor import DECOR, PREFIX, is_decor, is_flat
 
@@ -25,6 +27,48 @@ def _gid() -> str:
 
 
 class GroupMixin:
+    FLOOR_STRUCTURES = MOUNT_SKUS | {'decor:wall'}
+
+    def _floor_result(self, room, p, prod, result, exclude=None):
+        """미리보기와 실제 저장의 회전 본체/표시 외곽 판정을 함께 쓴다."""
+        from recommender.fit import Verdict
+        if result.size_m is None or prod.sku in self.FLOOR_STRUCTURES:
+            return result
+        old=next((x for x in p['scene_state']['placements'] if x.get('placement_id')==exclude),{})
+        x={**old,'placement_id':exclude or '__preview__','sku':prod.sku,'size_m':list(result.size_m),
+           'center_xz':list(result.pose.center_xz),'yaw_rad':result.pose.yaw_rad}
+        x['env_m']=self._env_m(x) or {}
+        if not fits_floor([body(x)],[0,0],floors_from(room)):
+            result.verdict=Verdict.NO_FIT
+            result.reasons.append({'code':'outside_floor','label':'가구 전체가 도면의 바닥 안에 들어와야 해요',
+                                   'ref':None,'verdict':'no_fit'})
+        return result
+
+    def _assert_floor_changes(self, room, p, before=()):
+        """이미 밖에 저장된 가구는 유지하되 새 바깥 배치/회전/크기변경은 저장하지 않는다."""
+        from .service import Invalid
+        old={x['placement_id']:x for x in before}
+        floors=floors_from(room)
+        for x in p['scene_state']['placements']:
+            if not x.get('size_m') or x.get('sku') in self.FLOOR_STRUCTURES:
+                continue
+            was=old.get(x['placement_id'])
+            changed=was is None or any(x.get(k)!=was.get(k) for k in ('center_xz','yaw_rad','size_m'))
+            if changed and not fits_floor([body(x)],[0,0],floors):
+                raise Invalid('가구 전체가 도면의 바닥 안에 들어와야 해요')
+
+    @staticmethod
+    def _moving_members(p, ids):
+        """같이 따라가는 가전/장도 전체 외곽과 그룹 경계 검사에 포함한다."""
+        active=set(ids)
+        pls=p['scene_state']['placements']
+        while True:
+            added={x['placement_id'] for x in pls if any(x.get(k) in active for k in ('on','in_cab','host_of'))}
+            added|={x.get('host_of') for x in pls if x['placement_id'] in active and x.get('host_of')}
+            if added <= active:
+                return [x for x in pls if x['placement_id'] in active and x.get('size_m')]
+            active|=added
+
     # ---- 충돌 ----
     def _prod(self, sku: str):
         try:
@@ -36,6 +80,7 @@ class GroupMixin:
         pls = p["scene_state"]["placements"]
         me = [x for x in pls if x.get("placement_id") in movers]
         slot_in = any(not is_decor(x["sku"]) and (prod := self._prod(x["sku"])) is not None and slotable(prod) for x in me)
+        shut = set(p["scene_state"].get("hidden_openings") or [])  # 없앤 창은 벽으로 메운 자리
         return bodies_from(
             pls,
             [w.model_dump() for w in room.walls],
@@ -45,10 +90,13 @@ class GroupMixin:
             hidden=self._blocked_off(p),
             slot_hosts=list(SLOT_HOSTS) if slot_in else [],
             scan_hosts=[c["placement_id"] for c in p["scene_state"].get("scan_hosts") or []],
+            openings=[o.model_dump() for o in room.openings if o.opening_id not in shut],  # 문 자리는 벽이 아니다
         )
 
     def _thing(self, room, p: dict, thing_id: str) -> dict:
         """막은 것의 종류와 이름 (화면·하우니 안내용)."""
+        if thing_id=='__floor__':
+            return {'id':thing_id,'kind':'boundary','label':'도면 바깥 경계'}
         x = next((y for y in p["scene_state"]["placements"] if y.get("placement_id") == thing_id), None)
         if x:
             sku = x["sku"]
@@ -63,17 +111,24 @@ class GroupMixin:
         o = next((o for o in room.objects if o.object_id == thing_id), None)
         return {"id": thing_id, "kind": "object", "label": OBJECT_KO.get(getattr(o, "category", ""), "기존 가구")}
 
-    def _sweep_move(self, room, p: dict, x: dict, to_xz, yaw: float, end_only: bool = False):
+    def _sweep_move(self, room, p: dict, x: dict, to_xz, yaw: float, end_only: bool = False, floor_only: bool = False):
         """x를 지금 자리에서 to_xz로(방향 yaw) 옮길 때 갈 수 있는 자리와 막은 것.
         end_only: 화면이 끄는 동안 같은 계산으로 길을 이미 검사해 온 자리 → 도착 자리만 다시 본다
         (돌아서 온 길을 직선으로 다시 재면 저장 자리가 미리 보기와 달라진다). 도착 자리가 겹치면 직선 경로로 다시 잰다."""
-        start = body({**x, "yaw_rad": yaw})
-        delta = (to_xz[0] - start["xz"][0], to_xz[1] - start["xz"][1])
-        obs = self._obstacles(room, p, [x["placement_id"]])
-        if end_only and fits([start], delta, obs):
+        members=self._moving_members(p,[x['placement_id']])
+        movers=[]
+        turn=yaw-x['yaw_rad'];c,n=math.cos(turn),math.sin(turn)
+        for q in members:
+            dx,dz=q['center_xz'][0]-x['center_xz'][0],q['center_xz'][1]-x['center_xz'][1]
+            movers.append(body({**q,'yaw_rad':q['yaw_rad']+turn,'center_xz':[x['center_xz'][0]+dx*c-dz*n,x['center_xz'][1]+dx*n+dz*c]}))
+        delta = (to_xz[0] - x['center_xz'][0], to_xz[1] - x['center_xz'][1])
+        obs = [] if floor_only else self._obstacles(room, p, [q['placement_id'] for q in members])
+        floors=[] if x.get('sku') in self.FLOOR_STRUCTURES else floors_from(room)
+        boundary=sweep(movers,delta,[],floors=floors)
+        if end_only and not boundary['hit'] and fits(movers, delta, obs):
             return tuple(to_xz), None
-        r = sweep([start], delta, obs)
-        at = (start["xz"][0] + r["delta"][0], start["xz"][1] + r["delta"][1])
+        r = sweep(movers, delta, obs, floors=floors)
+        at = (x['center_xz'][0] + r["delta"][0], x['center_xz'][1] + r["delta"][1])
         return at, (self._thing(room, p, r["hit"]) if r["hit"] else None)
 
     # ---- 그룹 ----
@@ -141,11 +196,14 @@ class GroupMixin:
         if set(p["scene_state"].get("locked") or []) & set(ids):
             raise Invalid(f"{what} 안에 고정한 가구가 있어요. 고정을 풀어야 같이 옮길 수 있어요")
         members = [pls[i] for i in ids if pls[i].get("size_m")]
-        movers, obs, delta = [body(x) for x in members], self._obstacles(room, p, ids), (float(delta_xz[0]), float(delta_xz[1]))
-        if end_only and fits(movers, delta, obs):
+        together=self._moving_members(p,ids)
+        movers, obs, delta = [body(x) for x in together if x.get('sku') not in self.FLOOR_STRUCTURES], self._obstacles(room, p, [q['placement_id'] for q in together]), (float(delta_xz[0]), float(delta_xz[1]))
+        floors=floors_from(room)
+        boundary=sweep(movers,delta,[],floors=floors)
+        if end_only and not boundary['hit'] and fits(movers, delta, obs):
             r = {"delta": list(delta), "hit": None, "by": None}
         else:
-            r = sweep(movers, delta, obs)
+            r = sweep(movers, delta, obs, floors=floors)
         dx, dz = r["delta"]
         hit = self._thing(room, p, r["hit"]) if r["hit"] else None
         if abs(dx) > 1e-9 or abs(dz) > 1e-9:

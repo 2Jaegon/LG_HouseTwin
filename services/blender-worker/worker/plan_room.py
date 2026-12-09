@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import logging
 import math
-from typing import Literal
+from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 from pydantic.json_schema import SkipJsonSchema
@@ -19,7 +19,7 @@ from worker.clear_walls import clip_box
 from worker.plan_dims import DimChain, fit_axis, plan_knots
 from worker.joints import rejoin, split_at_joints
 from worker.plan_fixtures import bath_fixtures, yaw_with_back
-from worker.plan_spaces import apply_spaces, balcony_edges, cell_at, drop_shared, entry_label, open_sealed_rooms
+from worker.plan_spaces import apply_spaces, balcony_edges, cell_at, drop_shared, entry_label, name_entry, open_sealed_rooms
 from worker.rooms import find_rooms
 from worker.tidy import tidy_openings
 
@@ -56,6 +56,8 @@ class PlanWall(BaseModel):
     x2: float
     y2: float
     exterior: bool = True
+    # 그림에 그려진 벽 두께 (두 면 사이). 코드가 그림에서 잰다 (worker/plan_faces.py). 없으면 바깥벽 200, 안벽 100
+    thickness_mm: SkipJsonSchema[Optional[float]] = None
     counter: SkipJsonSchema[bool] = False  # 쓰지 않는다. 전에 읽어 둔 도면에 남아 있는 값 (상판에 이어진 막대를 0.9 m로 세우던 표시)
 
 
@@ -224,7 +226,7 @@ def room_from_plan(plan: PlanRead) -> Room:
     for n, (i, w) in enumerate(kept, 1):
         start, end = (m(w.x1, x0), m(w.y1, y0)), (m(w.x2, x0), m(w.y2, y0))
         ids[i] = f"w{n}"
-        out.append(Wall(wall_id=f"w{n}", start=start, end=end, thickness_m=EXTERIOR_M if w.exterior else INTERIOR_M,
+        out.append(Wall(wall_id=f"w{n}", start=start, end=end, thickness_m=round(w.thickness_mm / 1000, 3) if w.thickness_mm else EXTERIOR_M if w.exterior else INTERIOR_M,
                         scanned=ScannedDims(length_m=round(math.dist(start, end), 3),
                                             height_m=WALL_HEIGHT_M)))  # 벽으로 그린 것은 모두 천장까지 (난간·턱은 balcony_edges)
 
@@ -274,7 +276,7 @@ def room_from_plan(plan: PlanRead) -> Room:
     room = split_at_joints(room)
     # 계단·엘리베이터·현관 밖 로비는 공용부라 고객 집 3D에 넣지 않는다
     split = room
-    room = entry_label(drop_shared(room))
+    room = entry_label(drop_shared(name_entry(room)))
     # 발코니 바깥은 난간 높이로 (창 줄 띠 칸은 발코니에 합친다)
     room = balcony_edges(room, split.walls)
     # 뺀 벽 자리에서 끊긴 채 남은 한 줄 조각은 다시 한 장으로
