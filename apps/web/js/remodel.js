@@ -3818,7 +3818,7 @@ export async function customer(pid) {
     syncOutlines();
     if (!project || !room) return; // 집을 다 받기 전에 3D를 누른 경우
     pv = planView(svg, room, { zones, placements: project.scene_state.placements, hidden: project.scene_state.hidden_objects, hiddenOpenings: project.scene_state.hidden_openings,
-      selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands() });
+      selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands(), pins: homeInfo?.pins });
     drawDraft();
     pv.layer.insertAdjacentHTML("beforeend", dimChainSvg(pv, room, dims, viewTurnDeg(project, room))); // 도면처럼 네 변 밖 치수줄 (도면으로 만든 집)
     pv.layer.insertAdjacentHTML("beforeend", `<g id="stopDots"></g><defs><radialGradient id="camFade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#a50034" stop-opacity=".5"/><stop offset=".55" stop-color="#a50034" stop-opacity=".2"/><stop offset="1" stop-color="#a50034" stop-opacity="0"/></radialGradient></defs><polygon class="cam-mark" id="camMark" points="0,0 0,0 0,0" style="fill:url(#camFade);stroke:none"/><circle class="cam-dot" id="camDot" r="${pv.sw(5)}"/>`);

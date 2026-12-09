@@ -356,7 +356,7 @@ SINK_H_M = 0.25        # 개수대 깊이. 위가 상판 높이 (스캔 싱크�
 
 
 def _kitchen(counters, stoves, sinks, walls: list[Wall]) -> list[RoomObject]:
-    """도면 상판 띠마다 하부장 줄(상판 높이), 그 안 가스레인지·개수대 기호 자리에 쿡탑·싱크대. 등은 상판이 붙은 벽 쪽.
+    """도면 상판 띠마다 하부장 줄(상판 높이). 가스레인지 기호 자리에 쿡탑, 개수대 기호가 든 칸은 싱크대. 등은 상판이 붙은 벽 쪽.
     상판 밖에 있는 기호는 주방 것이 아니라 놓지 않는다"""
     out = []
     for n, (x0, y0, x1, y1) in enumerate(counters, 1):
@@ -383,15 +383,20 @@ def _kitchen(counters, stoves, sinks, walls: list[Wall]) -> list[RoomObject]:
 
         k = max(1, math.ceil((hi - lo) / KITCHEN_UNIT_M - 1e-6))
         step = (hi - lo) / k
+        inside = [b for b in sinks if x0 <= (b[0] + b[2]) / 2 <= x1 and y0 <= (b[1] + b[3]) / 2 <= y1]
+        # 개수대가 든 칸은 하부장 대신 싱크대 한 칸 (싱크대 모델이 하부장·상판·개수대·수전을 다 그린다).
+        # 얕은 개수대 상자를 하부장 안에 넣으면 하부장 상판이 개수대를 덮어 수전만 보인다
+        sink_units = {min(k - 1, int((((b[1] + b[3]) / 2 if tall else (b[0] + b[2]) / 2) - lo) // step)): m
+                      for m, b in enumerate(inside, 1)}
         for i in range(k):
-            put(f"kc{n}{chr(ord('a') + i)}", "storage", lo + i * step, lo + (i + 1) * step, mid, depth, COUNTER_H_M, COUNTER_H_M / 2)
-        for cat, tag, boxes, h, y in (("stove", "kt", stoves, COOKTOP_H_M, COUNTER_H_M + COOKTOP_H_M / 2),
-                                      ("sink", "ks", sinks, SINK_H_M, COUNTER_H_M - SINK_H_M / 2)):
-            for m, (bx0, by0, bx1, by1) in enumerate(boxes, 1):
-                if not (x0 <= (bx0 + bx1) / 2 <= x1 and y0 <= (by0 + by1) / 2 <= y1):
-                    continue
-                (t0, t1), (c0, c1) = ((by0, by1), (bx0, bx1)) if tall else ((bx0, bx1), (by0, by1))
-                put(f"{tag}{n}{chr(ord('a') + m - 1)}", cat, t0, t1, (c0 + c1) / 2, c1 - c0, h, y)
+            m = sink_units.get(i)
+            oid, cat = (f"ks{n}{chr(ord('a') + m - 1)}", "sink") if m else (f"kc{n}{chr(ord('a') + i)}", "storage")
+            put(oid, cat, lo + i * step, lo + (i + 1) * step, mid, depth, COUNTER_H_M, COUNTER_H_M / 2)
+        for m, (bx0, by0, bx1, by1) in enumerate(stoves, 1):
+            if not (x0 <= (bx0 + bx1) / 2 <= x1 and y0 <= (by0 + by1) / 2 <= y1):
+                continue
+            (t0, t1), (c0, c1) = ((by0, by1), (bx0, bx1)) if tall else ((bx0, bx1), (by0, by1))
+            put(f"kt{n}{chr(ord('a') + m - 1)}", "stove", t0, t1, (c0 + c1) / 2, c1 - c0, COOKTOP_H_M, COUNTER_H_M + COOKTOP_H_M / 2)
     return out
 
 
