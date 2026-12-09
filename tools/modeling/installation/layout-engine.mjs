@@ -1,5 +1,5 @@
 // Pure millimetre planning. Product meshes and door laws are never resized/rebuilt here.
-export const VERSION='thermal-layout-20261208-v2';
+export const VERSION='thermal-layout-20261209-v3';
 export const TYPES={freestanding:'일반형 · 프리스탠딩',kitchen_fit:'가구 밀착형 · 키친핏 계열',fully_integrated:'완전 빌트인 · 가구도어 결합형',unknown:'설치 타입 확인 필요'};
 const number=x=>typeof x==='number'&&Number.isFinite(x),positive=x=>number(x)&&x>0,nonnegative=x=>number(x)&&x>=0;
 const pending=reason=>({state:'needs_verification',reason});
@@ -25,6 +25,8 @@ export function planInstallation(contract,input={}){
  if(input.input_scope!=='measured_site'||!input.site_measurement_source)item('site_input','needs_verification','현재 치수·장애물은 설계 입력이며 현장 실측 확인 필요');
  const fallback=(key,value)=>input[key]===undefined?value:input[key];
  const extra=fallback('back_obstruction_mm',0),board=fallback('board_thickness_mm',18),backboard=fallback('backboard_thickness_mm',18),raise=fallback('base_height_mm',0);
+ const visualSide=fallback('visual_extra_side_mm',0),visualTop=fallback('visual_extra_top_mm',0),frontShift=fallback('visual_front_shift_mm',0);
+ if(![visualSide,visualTop,frontShift].every(nonnegative)){item('visual_input','needs_verification','시각화 공간·이동량은 유효한0 이상mm 값이어야 함');return finish();}
  if(![extra,board,backboard,raise].every(nonnegative)){item('input','needs_verification','장 두께·후면 장애물·받침 높이는 유효한 0 이상 mm 값이어야 함');return finish();}
  // Obstructions are supplied design geometry, not a manufacturer clearance value.
  const g=p.clearances_mm||{},known=id=>nonnegative(g[id]),W=actual[0],H=actual[1],D=actual[2],opening=p.official_opening_whd_mm??[null,null,null];
@@ -34,6 +36,10 @@ export function planInstallation(contract,input={}){
  // The official opening already includes its own clearances: take MAX, never add
  // the manual rear gap to that opening. Full mesh projections remain conservative.
  const proposal=[...minimum];if(input.use_recommended!==false&&positive(p.recommended_depth_mm)&&proposal[2]!==null)proposal[2]=Math.max(proposal[2],p.recommended_depth_mm+extra);
+ result.static_design_whd_mm=[...proposal];
+ if(mode==='new_cabinet'){if(proposal[0]!==null)proposal[0]+=2*visualSide;if(proposal[1]!==null)proposal[1]+=visualTop;}
+ else if(visualSide||visualTop)item('visual_design','needs_verification','기존 장 치수는 확장하지 않음 · 새 장용 추가 공간은 적용하지 않음');
+ result.visualization_adjustment={extra_each_side_mm:mode==='new_cabinet'?visualSide:0,extra_top_mm:mode==='new_cabinet'?visualTop:0,front_shift_mm:frontShift,not_manufacturer_requirement:true,physical_installation:'needs_verification'};
  result.official_minimum_whd_mm=opening;result.official_rear_gap_mm=wallGap;result.minimum_design_whd_mm=minimum;result.proposal_whd_mm=proposal;result.source=p.sources;result.proposal_scope='Conservative planning dimensions from preserved full nominal product envelope and independently applicable official constraints; not manufacturer revised minimums or a site approval.';
  const supplied=input.inner_whd_mm;
  let inner=mode==='new_cabinet'?proposal:supplied;
@@ -48,9 +54,10 @@ export function planInstallation(contract,input={}){
  // In that case the refrigerator protrudes; the floor is never silently reduced.
  let back=null;
  if(wallGap!==null){
-  const floor=wallGap+extra;back=positive(inner[2])?Math.max(floor,inner[2]-D):floor;
+  const floor=wallGap+extra;back=(positive(inner[2])?Math.max(floor,inner[2]-D):floor)+frontShift;
   result.placement={product_center_mm:[0,raise,back+D/2],product_rear_from_inside_back_mm:back,thermal_gap_after_obstruction_mm:back-extra,product_front_from_inside_back_mm:back+D,front_protrusion_mm:positive(inner[2])?Math.max(0,back+D-inner[2]):null,yaw_deg:0,reference:'cabinet interior back plane z=0; front +Z; floor y=0; product floor-centre origin',confidence:'evidence_based_conservative_design'};
   item('rear_gap','met','공식 후면 최소 이격을 제품 배치에 확보',{required_mm:wallGap,designed_mm:back-extra,source:p.evidence?.rear??p.sources});
+  if(frontShift)item('visual_front_shift','needs_verification','추정 개폐 경로의 시각화 이동안 · 전면 통로·전기·급수·흡배기 경로 재확인 필요',{visual_shift_mm:frontShift,manufacturer_required_mm:null});
  }else item('rear_gap','needs_verification','후면 이격 미확인 · 자동 위치 확정 보류');
  const L=positive(inner[0])?(inner[0]-W)/2:null;
  for(const side of ['left','right'])item('gap_'+side,known(side)&&L!==null?(L+1e-7>=g[side]?'met':'not_met'):'needs_verification','제품 본체의 닫힌 외형 기준 설계 간격',{required_mm:g[side]??null,designed_mm:L});

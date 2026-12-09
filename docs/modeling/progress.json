@@ -2000,5 +2000,15 @@
     ],
     "physical_installation": "needs_verification",
     "production_deployed": false
+  },
+  "cabinet_motion_guard_20261209": {
+    "status": "WIP_actual_r160_guard_review_pending",
+    "scope": "Prevent reconstructed door/drawer meshes crossing cabinet, separate existing cabinet and provisional new-design adjustments",
+    "GLB_and_CAD_sources_preserved": true,
+    "focused_models_passed": 8,
+    "focused_checks": 445,
+    "all_51_guard_tests": "running",
+    "physical_installation": "needs_verification",
+    "production_deployed": false
   }
 }

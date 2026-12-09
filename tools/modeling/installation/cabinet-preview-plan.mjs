@@ -1,0 +1,7 @@
+// Geometry-derived, explicitly provisional alternatives. Never an official rule.
+export function cabinetPreviewOptions(layout,envelope){
+ const pending={status:'needs_verification',physical_installation:'needs_verification',manufacturer_required_mm:null};
+ if(!layout?.placement||!layout?.cabinet||!envelope?.box||envelope.status!=='visualization_enclosure_only')return{...pending,reason:'배치 기준 또는 추정 경로의 구간 경계 확인 필요'};
+ const b=envelope.box,s=layout.static_design_whd_mm||layout.minimum_design_whd_mm,depth=layout.cabinet.inner_whd_mm[2],current=layout.visualization_adjustment||{},width=2*Math.max(Math.abs(b.min.x),Math.abs(b.max.x))*1000;
+ return{...pending,status:'visualization_alternatives_only',new_cabinet_extra_each_side_mm:Number.isFinite(s[0])?Math.max(current.extra_each_side_mm||0,Math.ceil((width-s[0])/2),0):null,new_cabinet_extra_top_mm:Number.isFinite(s[1])?Math.max(current.extra_top_mm||0,Math.ceil(b.max.y*1000-s[1]),0):null,front_shift_mm:Number.isFinite(depth)?(current.front_shift_mm||0)+Math.max(0,Math.ceil(depth-b.min.z*1000+1)):null,scope:'Conservative enclosure of reconstructed node motions, including independent nested controls; not physical hinge clearance or final cabinet fabrication dimensions',visual_margin_mm:envelope.margin_mm,requires_recheck:['front_aisle','adjacent_furniture','ventilation_route','electrical_route','water_route','delivery_and_service_access']};
+}

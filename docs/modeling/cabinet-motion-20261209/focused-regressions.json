@@ -1,0 +1,692 @@
+{
+  "date": "2026-12-09",
+  "checks": 445,
+  "models": 8,
+  "results": [
+    {
+      "sku": "G646GBB031.AKOR",
+      "three_revision": "160",
+      "cabinet_present": true,
+      "limited_controls": {
+        "door_upper_left": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.8190082380860978,
+          "requested_amount": 110,
+          "accepted_amount": 90.09090618947076,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "Upper-1Panel",
+            "cabinet_panel": "left"
+          },
+          "interval_tests": 1173,
+          "bound_basis": "analytic_fixed_or_photo_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        },
+        "door_upper_right": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.8190082380860978,
+          "requested_amount": 110,
+          "accepted_amount": 90.09090618947076,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "Upper1Panel",
+            "cabinet_panel": "right"
+          },
+          "interval_tests": 1173,
+          "bound_basis": "analytic_fixed_or_photo_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        },
+        "door_lower_left": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.8190082696619349,
+          "requested_amount": 110,
+          "accepted_amount": 90.09090966281283,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "Lower-1Panel",
+            "cabinet_panel": "left"
+          },
+          "interval_tests": 487,
+          "bound_basis": "analytic_fixed_or_photo_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        },
+        "door_lower_right": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.8190082380865525,
+          "requested_amount": 110,
+          "accepted_amount": 90.09090618952078,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "Lower1Panel",
+            "cabinet_panel": "right"
+          },
+          "interval_tests": 492,
+          "bound_basis": "analytic_fixed_or_photo_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        }
+      },
+      "guarded_overlap": false,
+      "proposed_visual_options": {
+        "status": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "manufacturer_required_mm": null,
+        "new_cabinet_extra_each_side_mm": 185,
+        "new_cabinet_extra_top_mm": 9,
+        "front_shift_mm": 650,
+        "scope": "Conservative enclosure of reconstructed node motions, including independent nested controls; not physical hinge clearance or final cabinet fabrication dimensions",
+        "visual_margin_mm": 1,
+        "requires_recheck": [
+          "front_aisle",
+          "adjacent_furniture",
+          "ventilation_route",
+          "electrical_route",
+          "water_route",
+          "delivery_and_service_access"
+        ]
+      },
+      "adjusted": {
+        "inner_whd_mm": [
+          1292,
+          1878,
+          720
+        ],
+        "full_configured_motion_reached": true
+      },
+      "physical_installation": "needs_verification",
+      "elapsed_ms": 7177
+    },
+    {
+      "sku": "G646GBB341.AKOR",
+      "three_revision": "160",
+      "cabinet_present": true,
+      "limited_controls": {
+        "door_upper_left": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.6543919567100139,
+          "requested_amount": 110,
+          "accepted_amount": 71.98311523810153,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "Upper-1Panel",
+            "cabinet_panel": "left"
+          },
+          "interval_tests": 2117,
+          "bound_basis": "analytic_reference_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        },
+        "door_upper_right": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.6561371022717132,
+          "requested_amount": 110,
+          "accepted_amount": 72.17508124988845,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "Upper1Panel",
+            "cabinet_panel": "right"
+          },
+          "interval_tests": 2112,
+          "bound_basis": "analytic_reference_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        },
+        "door_lower_left": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.6543919567122877,
+          "requested_amount": 110,
+          "accepted_amount": 71.98311523835164,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "Lower-1Panel",
+            "cabinet_panel": "left"
+          },
+          "interval_tests": 1044,
+          "bound_basis": "analytic_reference_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        },
+        "door_lower_right": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.6543919567122877,
+          "requested_amount": 110,
+          "accepted_amount": 71.98311523835164,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "Lower1Panel",
+            "cabinet_panel": "right"
+          },
+          "interval_tests": 1044,
+          "bound_basis": "analytic_reference_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        },
+        "drawer_upper_left_produce": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 220,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_upper_left_fresh": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 220,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_upper_right_produce": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 220,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_upper_right_fresh": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 220,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_freezer_left_1": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 260,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_freezer_left_2": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 260,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_freezer_left_3": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 260,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_freezer_right_1": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 260,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_freezer_right_2": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 260,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_freezer_right_3": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 260,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        }
+      },
+      "guarded_overlap": false,
+      "proposed_visual_options": {
+        "status": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "manufacturer_required_mm": null,
+        "new_cabinet_extra_each_side_mm": 231,
+        "new_cabinet_extra_top_mm": 11,
+        "front_shift_mm": 610,
+        "scope": "Conservative enclosure of reconstructed node motions, including independent nested controls; not physical hinge clearance or final cabinet fabrication dimensions",
+        "visual_margin_mm": 1,
+        "requires_recheck": [
+          "front_aisle",
+          "adjacent_furniture",
+          "ventilation_route",
+          "electrical_route",
+          "water_route",
+          "delivery_and_service_access"
+        ]
+      },
+      "adjusted": {
+        "inner_whd_mm": [
+          1384,
+          1880,
+          720
+        ],
+        "full_configured_motion_reached": true
+      },
+      "physical_installation": "needs_verification",
+      "elapsed_ms": 25730
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "three_revision": "160",
+      "cabinet_present": true,
+      "limited_controls": {
+        "door_upper_left": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.4831163141235612,
+          "requested_amount": 135,
+          "accepted_amount": 65.22070240668076,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "Upper-1Panel",
+            "cabinet_panel": "left"
+          },
+          "interval_tests": 2330,
+          "bound_basis": "analytic_reference_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        },
+        "door_lower_left": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.4831159630758867,
+          "requested_amount": 135,
+          "accepted_amount": 65.2206550152447,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "Lower-1Panel",
+            "cabinet_panel": "left"
+          },
+          "interval_tests": 1363,
+          "bound_basis": "analytic_reference_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        },
+        "door_upper_right": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.4872098786758107,
+          "requested_amount": 135,
+          "accepted_amount": 65.77333362123444,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "Upper1Panel",
+            "cabinet_panel": "right"
+          },
+          "interval_tests": 2377,
+          "bound_basis": "analytic_reference_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        },
+        "door_lower_right": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.4831158525511347,
+          "requested_amount": 135,
+          "accepted_amount": 65.22064009440318,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "Lower1Panel",
+            "cabinet_panel": "right"
+          },
+          "interval_tests": 1371,
+          "bound_basis": "analytic_reference_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        },
+        "drawer_upper_left_lower": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 280,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_upper_left_upper": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 280,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_upper_right_fresh": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 280,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_freezer_left_1": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 300,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_freezer_left_2": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 300,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_freezer_left_3": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 300,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_freezer_right_1": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 300,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_freezer_right_2": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 300,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        },
+        "drawer_freezer_right_3": {
+          "limited": true,
+          "reason": "cabinet_limited_required_door",
+          "requested_fraction": 1,
+          "accepted_fraction": 0,
+          "requested_amount": 300,
+          "accepted_amount": 0,
+          "unit": "mm",
+          "physical_installation": "needs_verification"
+        }
+      },
+      "guarded_overlap": false,
+      "proposed_visual_options": {
+        "status": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "manufacturer_required_mm": null,
+        "new_cabinet_extra_each_side_mm": 664,
+        "new_cabinet_extra_top_mm": 0,
+        "front_shift_mm": 814,
+        "scope": "Conservative enclosure of reconstructed node motions, including independent nested controls; not physical hinge clearance or final cabinet fabrication dimensions",
+        "visual_margin_mm": 1,
+        "requires_recheck": [
+          "front_aisle",
+          "adjacent_furniture",
+          "ventilation_route",
+          "electrical_route",
+          "water_route",
+          "delivery_and_service_access"
+        ]
+      },
+      "adjusted": {
+        "inner_whd_mm": [
+          2442,
+          1960,
+          1018
+        ],
+        "full_configured_motion_reached": true
+      },
+      "physical_installation": "needs_verification",
+      "elapsed_ms": 29583
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "three_revision": "160",
+      "cabinet_present": true,
+      "limited_controls": {
+        "door_upper_left": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.8579844241685343,
+          "requested_amount": 110,
+          "accepted_amount": 94.37828665853877,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "upper_left_glass_face",
+            "cabinet_panel": "left"
+          },
+          "interval_tests": 256,
+          "bound_basis": "analytic_reference_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        },
+        "door_upper_right": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.8579843753229844,
+          "requested_amount": 110,
+          "accepted_amount": 94.37828128552829,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "upper_right_glass_face",
+            "cabinet_panel": "right"
+          },
+          "interval_tests": 258,
+          "bound_basis": "analytic_reference_pose_derivative_bound",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        }
+      },
+      "guarded_overlap": false,
+      "proposed_visual_options": {
+        "status": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "manufacturer_required_mm": null,
+        "new_cabinet_extra_each_side_mm": 138,
+        "new_cabinet_extra_top_mm": 0,
+        "front_shift_mm": 650,
+        "scope": "Conservative enclosure of reconstructed node motions, including independent nested controls; not physical hinge clearance or final cabinet fabrication dimensions",
+        "visual_margin_mm": 1,
+        "requires_recheck": [
+          "front_aisle",
+          "adjacent_furniture",
+          "ventilation_route",
+          "electrical_route",
+          "water_route",
+          "delivery_and_service_access"
+        ]
+      },
+      "adjusted": {
+        "inner_whd_mm": [
+          1390,
+          1963,
+          734
+        ],
+        "full_configured_motion_reached": true
+      },
+      "physical_installation": "needs_verification",
+      "elapsed_ms": 2228
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "three_revision": "160",
+      "cabinet_present": true,
+      "limited_controls": {},
+      "guarded_overlap": false,
+      "proposed_visual_options": {
+        "status": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "manufacturer_required_mm": null,
+        "new_cabinet_extra_each_side_mm": 0,
+        "new_cabinet_extra_top_mm": null,
+        "front_shift_mm": 655,
+        "scope": "Conservative enclosure of reconstructed node motions, including independent nested controls; not physical hinge clearance or final cabinet fabrication dimensions",
+        "visual_margin_mm": 1,
+        "requires_recheck": [
+          "front_aisle",
+          "adjacent_furniture",
+          "ventilation_route",
+          "electrical_route",
+          "water_route",
+          "delivery_and_service_access"
+        ]
+      },
+      "adjusted": {
+        "inner_whd_mm": [
+          866,
+          null,
+          712
+        ],
+        "full_configured_motion_reached": true
+      },
+      "physical_installation": "needs_verification",
+      "elapsed_ms": 458
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "three_revision": "160",
+      "cabinet_present": true,
+      "limited_controls": {
+        "door_right": {
+          "limited": true,
+          "reason": "cabinet_proxy_contact_prevented",
+          "requested_fraction": 1,
+          "accepted_fraction": 0.03784009154037366,
+          "requested_amount": 110,
+          "accepted_amount": 4.162410069441103,
+          "unit": "deg",
+          "contact_candidate": {
+            "moving_mesh": "UpperPanel",
+            "cabinet_panel": "right"
+          },
+          "interval_tests": 2405,
+          "bound_basis": "serialized_linear_slerp_animation",
+          "continuous_reconstructed_interval_enclosed": true,
+          "physical_installation": "needs_verification"
+        }
+      },
+      "guarded_overlap": false,
+      "proposed_visual_options": {
+        "status": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "manufacturer_required_mm": null,
+        "new_cabinet_extra_each_side_mm": 256,
+        "new_cabinet_extra_top_mm": 11,
+        "front_shift_mm": 632,
+        "scope": "Conservative enclosure of reconstructed node motions, including independent nested controls; not physical hinge clearance or final cabinet fabrication dimensions",
+        "visual_margin_mm": 1,
+        "requires_recheck": [
+          "front_aisle",
+          "adjacent_furniture",
+          "ventilation_route",
+          "electrical_route",
+          "water_route",
+          "delivery_and_service_access"
+        ]
+      },
+      "adjusted": {
+        "inner_whd_mm": [
+          1217,
+          1880,
+          720
+        ],
+        "full_configured_motion_reached": true
+      },
+      "physical_installation": "needs_verification",
+      "elapsed_ms": 2330
+    },
+    {
+      "sku": "M272PR34BL",
+      "three_revision": "160",
+      "cabinet_present": false,
+      "limited_controls": {},
+      "guarded_overlap": false,
+      "proposed_visual_options": null,
+      "adjusted": null,
+      "physical_installation": "needs_verification",
+      "elapsed_ms": 1950
+    },
+    {
+      "sku": "RSK221JVPR",
+      "three_revision": "160",
+      "cabinet_present": false,
+      "limited_controls": {},
+      "guarded_overlap": false,
+      "proposed_visual_options": null,
+      "adjusted": null,
+      "physical_installation": "needs_verification",
+      "elapsed_ms": 1748
+    }
+  ],
+  "passed": true,
+  "physical_installation": "needs_verification",
+  "source_GLBs_modified": false
+}
