@@ -43,7 +43,8 @@ def _up5(v: float) -> int:
 LAYERS = {
     # 사진 1: 아이보리 반투명, 잔 물결. 모인 간격은 시어라 더 얇게 (추정)
     "inner": {"prefix": "Inner", "pitch_closed_mm": 100, "pitch_stack_mm": 28, "fullness": 2.2,
-              "modules_max": 40, "material": "Inner_Sheer", "mesh": "InnerModule"},
+              "modules_max": 40, "material": "Inner_Sheer", "mesh": "InnerModule",
+              "color_hex": "#F2EDE2", "color_basis": "photo1_estimate"},  # 속 색은 고정 (사진 1 아이보리, 상대 밝기 추정)
     # 사진 2: 크림 불투명, 규칙적인 S자 물결. 모인 간격 = 일반 웨이브 테이프 글라이더 2개 폭 (추정)
     "outer": {"prefix": "Outer", "pitch_closed_mm": 120, "pitch_stack_mm": 32, "fullness": 2.0,
               "modules_max": 32, "material": "Outer_Fabric", "mesh": "OuterModule"},
@@ -90,6 +91,12 @@ def spec() -> dict:
         "colors": COLORS, "default_color": "cream",
         "basis": BASIS,
     }
+
+
+def ref_counts(s: dict) -> dict:
+    """기준 레일(창 = 레일, 확장 0)에서 한쪽 패널의 칸 수. 서버 recommender.curtain._count와 같은 규칙 (테스트로 묶음)."""
+    W = s["ref"]["rail_len_mm"] / 2 + s["overlap_mm"] / 2 - s["rail"]["cap_mm"]
+    return {k: max(2, min(L["modules_max"], round(W / L["pitch_closed_mm"]))) for k, L in s["layers"].items()}
 
 
 def write_spec(path: Path = SPEC_PATH) -> None:

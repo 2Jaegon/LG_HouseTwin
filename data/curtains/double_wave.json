@@ -36,6 +36,8 @@
    "modules_max": 40,
    "material": "Inner_Sheer",
    "mesh": "InnerModule",
+   "color_hex": "#F2EDE2",
+   "color_basis": "photo1_estimate",
    "amp_closed_mm": 47.1,
    "amp_stack_mm": 54.2
   },
