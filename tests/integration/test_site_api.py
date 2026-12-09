@@ -101,6 +101,17 @@ def test_a_value_that_cannot_be_this_spot_is_refused(home):
     assert r.status_code == 422
 
 
+def test_spot_without_a_wall_behind_answers_plainly_instead_of_an_error(home):
+    # 방 한가운데 놓은 가전: 잴 자리가 없다. 고를 때마다 조회하니 오류(422)가 아니라 '없음'으로 답한다
+    c, _, pid, _ = home
+    r = c.post(f"/api/projects/{pid}/placements", json={"sku": "DEMO-RF-02", "center_xz": [2.5, 1.5], "yaw_rad": 0.785, "snap": False})
+    plid = r.json()["placement"]["placement_id"]
+    r = c.get(f"/api/projects/{pid}/placements/{plid}/site")
+    assert r.status_code == 200, r.text
+    assert r.json() == {"placement_id": plid, "available": False}
+    assert c.put(f"/api/projects/{pid}/placements/{plid}/site", json={"w_mm": 900}).status_code == 422
+
+
 def test_an_empty_niche_can_be_measured_from_its_back_wall(home):
     c, svc, pid, plid = home
     c.delete(f"/api/projects/{pid}/placements/{plid}")

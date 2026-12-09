@@ -53,10 +53,18 @@ class SiteMixin:
         return p, before, s0, mine, at
 
     def site_info(self, pid: str, placement_id: str | None = None, wall_id: str | None = None, at=None) -> dict:
-        p, before, s0, mine, at = self._site_ctx(pid, placement_id, wall_id, at)
+        from .service import Invalid
+
+        try:
+            p, before, s0, mine, at = self._site_ctx(pid, placement_id, wall_id, at)
+        except Invalid:
+            if not placement_id:
+                raise
+            # 뒤에 벽이 없는 가전: 고를 때마다 묻는 조회라 오류 대신 '잴 자리 없음'으로 답한다
+            return {"placement_id": placement_id, "available": False}
         now = find_site(apply_sites(before, [mine])[0] if mine else before, at, s0.back)
         spot = {"placement_id": placement_id} if placement_id else {"wall_id": wall_id, "at": [round(at[0], 4), round(at[1], 4)]}
-        return {**spot, "niche": s0.niche, "before": s0.to_dict(), "now": now.to_dict(),
+        return {**spot, "available": True, "niche": s0.niche, "before": s0.to_dict(), "now": now.to_dict(),
                 "can": {"w_mm": s0.w_m is not None, "h_mm": True, "d_mm": s0.niche},
                 "measured": {k: mine.get(k) for k in AXES} if mine else None}
 

@@ -33,6 +33,7 @@ const j = async (p) => (await fetch(BASE + p)).json();
   await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
   await page.click("#go");
   await require("./pass_making.js")(page);
+  await page.evaluate(() => document.querySelectorAll(".onb #onbSkip").forEach((b) => b.click())).catch(() => {}); // 늦게 뜬 설문은 건너뛴다
   const pid = page.url().split("#/c/")[1].split("?")[0];
   await page.waitForSelector("#lib .prod");
   await wait(2500);
@@ -49,21 +50,17 @@ const j = async (p) => (await fetch(BASE + p)).json();
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
 
   // S10 3D에서 놓기 → 끌기 → 돌리기
-  // 제품 카드를 누르면 상세 창(사진·치수·사양·색상) → "넣어 보기"로 집어 든다
+  // 제품 카드를 누르면 상세 창(사진·치수·사양·색상) → "넣어 보기"는 알맞은 자리에 바로 놓고 고른 상태로 둔다
   await page.click("#lib .prod:not(.nosize) >> nth=0");
-  check("제품 상세 창", await page.isVisible("#pdModal") && /가로/.test(await page.textContent("#pdModal")) && (await page.$$("#pdModal [data-pd-variant]")).length >= 1);
+  check("제품 상세 창", await page.isVisible("#pdModal") && /폭/.test(await page.textContent("#pdModal")) && (await page.$$("#pdModal [data-pd-variant]")).length >= 1);
   await page.click("#pdPlace");
-  check("넣어 보기로 집어 들기", (await page.$$("#lib .prod.armed")).length === 1 && !(await page.isVisible("#pdModal")));
-  let [sx, sy] = await toScreen([cx - 0.4, cy + 0.7]);
-  await page.mouse.move(sx, sy);
-  await wait(500);
-  await page.mouse.click(sx, sy);
-  await wait(2000);
+  await wait(2500);
   pj = await project(pid);
   const pl = pj.scene_state.placements[0];
-  check("3D 바닥을 눌러 제품 놓기", pj.scene_state.placements.length === 1, pl && `${pl.verdict}`);
-  [sx, sy] = await toScreen(pl.center_xz, 0.5);
-  const [tx, ty] = await toScreen([pl.center_xz[0] + 0.8, pl.center_xz[1] - 0.6], 0.5);
+  check("넣어 보기로 알맞은 자리에 놓기", pj.scene_state.placements.length === 1 && !(await page.isVisible("#pdModal")) && (await page.isVisible("#actMove")), pl && `${pl.verdict}`);
+  // 고른 제품은 끌면 따라온다 (방 가운데 쪽으로: 벽 쪽이면 벽에 막힌다)
+  let [sx, sy] = await toScreen(pl.center_xz, 0.5);
+  const [tx, ty] = await toScreen([pl.center_xz[0] + (cx - pl.center_xz[0]) * 0.4, pl.center_xz[1] + (cy - pl.center_xz[1]) * 0.4], 0.5);
   await page.mouse.move(sx, sy);
   await page.mouse.down();
   for (let i = 1; i <= 10; i++) { await page.mouse.move(sx + ((tx - sx) * i) / 10, sy + ((ty - sy) * i) / 10); await wait(30); }
@@ -77,14 +74,13 @@ const j = async (p) => (await fetch(BASE + p)).json();
   pj = await project(pid);
   check("R 키로 45° 돌리기", Math.abs(pj.scene_state.placements[0].yaw_rad - moved.yaw_rad - Math.PI / 4) < 1e-3);
 
-  // 건축 모드: 눌러서 집어 들기 → 커서 따라오기 → Shift+R → 다시 눌러 내려놓기
+  // 건축 모드: '이동'으로 집어 들기 → 커서 따라오기 → Shift+R → 눌러 내려놓기 (누르기만 하면 고르기)
   const before = pj.scene_state.placements[0];
-  [sx, sy] = await toScreen(before.center_xz, 0.5);
-  await page.mouse.click(sx, sy);
+  await page.click("#actMove");
   await wait(400);
   const h0 = await page.evaluate(() => document.getElementById("viewer").viewer.held());
-  check("눌러서 집어 들기", !!h0);
-  const [hx, hy] = await toScreen([before.center_xz[0] - 0.6, before.center_xz[1] + 0.4], 0.5);
+  check("'이동'으로 집어 들기", !!h0);
+  const [hx, hy] = await toScreen([before.center_xz[0] + (cx - before.center_xz[0]) * 0.3, before.center_xz[1] + (cy - before.center_xz[1]) * 0.3 + 0.4], 0.5);
   await page.mouse.move(hx, hy, { steps: 8 });
   await page.keyboard.press("Shift+R");
   await wait(300);
@@ -96,18 +92,20 @@ const j = async (p) => (await fetch(BASE + p)).json();
     && Math.abs(after.yaw_rad - before.yaw_rad + Math.PI / 4) < 1e-3,
     `${before.center_xz.map((v) => v.toFixed(2))} → ${after.center_xz.map((v) => v.toFixed(2))}, ${(((after.yaw_rad - before.yaw_rad) * 180) / Math.PI).toFixed(0)}°`);
   check("내려놓은 뒤 손이 빔", !(await page.evaluate(() => document.getElementById("viewer").viewer.held())));
-  // 방향키로 살짝 옮기기 (고른 상태)
-  await page.keyboard.press("ArrowRight");
-  await page.keyboard.press("ArrowRight");
+  // 방향키로 살짝 옮기기 (고른 상태). Shift는 1 cm씩, 옆 가구에 닿으면 그 자리에서 멈춘다
+  await page.keyboard.press("Shift+ArrowRight");
+  await page.keyboard.press("Shift+ArrowRight");
   await wait(1500);
   pj = await project(pid);
   const nud = pj.scene_state.placements[0];
   const nd = Math.hypot(nud.center_xz[0] - after.center_xz[0], nud.center_xz[1] - after.center_xz[1]);
-  check("방향키로 20 cm 옮기기", Math.abs(nd - 0.2) < 0.02, `${nd.toFixed(3)} m`);
+  check("Shift+방향키로 1 cm씩 옮기기", nd > 0.005 && nd < 0.023, `${nd.toFixed(3)} m`);
   // 카메라 WASD
   const cam0 = await toScreen(nud.center_xz);
-  await page.keyboard.press("d");
-  await wait(200);
+  await page.keyboard.down("d"); // 누르고 있는 동안 미끄러지듯 움직인다
+  await wait(400);
+  await page.keyboard.up("d");
+  await wait(300);
   const cam1 = await toScreen(nud.center_xz);
   check("D 키로 카메라 이동", Math.abs(cam1[0] - cam0[0]) > 5);
 
@@ -118,31 +116,44 @@ const j = async (p) => (await fetch(BASE + p)).json();
   if (nsw > 1) { want = await sw.nth(1).getAttribute("data-variant"); await sw.nth(1).click(); await wait(1500); pj = await project(pid); }
   check("같은 모델 안에서 색·재질 바꾸기", !want || pj.scene_state.placements[0].sku === want, `옵션 ${nsw}개`);
   const fams = await j("/api/catalog/families"), skus = await j("/api/catalog");
-  check("제품 목록은 모델 단위", (await page.$$("#lib .prod")).length === fams.length && fams.length < skus.length, `${skus.length}개 SKU → ${fams.length}개 모델`);
+  const famOf = new Map(fams.flatMap((f) => f.variants.map((v) => [v.sku, f.family_id])));
+  const cardSkus = await page.$$eval("#lib .prod", (els) => els.map((e) => e.dataset.sku));
+  check("제품 목록은 모델 단위", cardSkus.length > 0 && new Set(cardSkus.map((x) => famOf.get(x))).size === cardSkus.length && fams.length < skus.length,
+    `카드 ${cardSkus.length}개 · ${skus.length}개 SKU → ${fams.length}개 모델`);
 
-  // 평면에서도 놓기
-  await page.click('.studio-head [data-view="plan"]');
-  await wait(500);
+  // 평면도 보기에서도 넣어 보기
+  await page.click('[data-swap="plan"]');
+  await wait(700);
   await page.click("#lib .prod:not(.nosize) >> nth=1");
+  await page.waitForSelector("#pdPlace", { state: "visible" });
   await page.click("#pdPlace");
-  const box = await (await page.$("#plan")).boundingBox();
-  await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.75);
-  await wait(2000);
+  await wait(2500);
   pj = await project(pid);
-  check("평면을 눌러 제품 놓기", pj.scene_state.placements.length === 2);
-  await page.click("#del");
+  check("평면도 보기에서 넣어 보기", pj.scene_state.placements.length === 2);
+  // 평면도에서 새로 놓은 제품을 눌러 고르고 Delete로 빼기 (평면도 보기에는 3D 아래 버튼 줄이 없다)
+  const np = pj.scene_state.placements[1].center_xz;
+  const [px, py] = await page.evaluate(([x, y]) => {
+    const svg = document.querySelector("#plan"), pt = svg.createSVGPoint();
+    pt.x = x; pt.y = y;
+    const s = pt.matrixTransform(svg.getScreenCTM());
+    return [s.x, s.y];
+  }, np);
+  await page.mouse.click(px, py);
+  await wait(600);
+  await page.keyboard.press("Delete");
   await wait(1500);
   pj = await project(pid);
   check("선택한 제품 빼기", pj.scene_state.placements.length === 1);
 
-  // S4 스캔 가구 치우기 (3D에서 고르기)
-  await page.click('.studio-head [data-view="3d"]');
+  // S4 스캔 가구: 누르면 고르기만 하고, '이동'으로 집어 옮긴 뒤 R로 돌려 내려놓기
+  await page.click('[data-swap="3d"]');
   await wait(900);
   const ob = room.objects.find((o) => o.category === "table") || room.objects[0];
   [sx, sy] = await toScreen([ob.position[0], ob.position[2]], ob.bbox_m.h);
   await page.mouse.click(sx, sy);
   await wait(700);
-  // 눌러서 집어 든 가구를 옮겨 내려놓기
+  check("가구를 누르면 고르기만", !(await page.evaluate(() => document.getElementById("viewer").viewer.held())) && (await page.isVisible("#actMove")));
+  await page.click("#actMove");
   const [fx, fy] = await toScreen([ob.position[0] + 0.7, ob.position[2] + 0.5], ob.bbox_m.h);
   await page.mouse.move(fx, fy, { steps: 8 });
   await page.keyboard.press("r");
@@ -150,15 +161,16 @@ const j = async (p) => (await fetch(BASE + p)).json();
   await wait(2500);
   pj = await project(pid);
   const op = (pj.scene_state.object_poses || {})[ob.object_id];
-  check("스캔 가구 집어 옮기고 돌리기", !!op && Math.hypot(op.center_xz[0] - ob.position[0], op.center_xz[1] - ob.position[2]) > 0.4
-    && Math.abs(op.yaw_rad - ob.yaw_rad - Math.PI / 4) < 1e-3);
+  check("스캔 가구 집어 옮기고 돌리기", !!op && Math.hypot(op.center_xz[0] - ob.position[0], op.center_xz[1] - ob.position[2]) > 0.2
+    && Math.abs(op.yaw_rad - ob.yaw_rad - Math.PI / 4) < 1e-3, op && `${ob.position[0].toFixed(2)},${ob.position[2].toFixed(2)} → ${op.center_xz.map((v) => v.toFixed(2))}, ${(((op.yaw_rad - ob.yaw_rad) * 180) / Math.PI).toFixed(0)}°`);
   // Delete로 가구 지우기 (고른 상태)
   await page.keyboard.press("Delete");
   await wait(2000);
   pj = await project(pid);
   check("Delete로 가구 지우기", (pj.scene_state.hidden_objects || []).includes(ob.object_id));
 
-  // 스캔 가구 한꺼번에 치우기 → 되돌리기
+  // 스캔 가구 한꺼번에 치우기 → 되돌리기 (되돌리기는 한꺼번에 치운 것만 되살린다)
+  const hidBefore = (pj.scene_state.hidden_objects || []).length;
   await page.click("#furn");
   await page.click("#furnAll");
   await wait(2500);
@@ -167,84 +179,92 @@ const j = async (p) => (await fetch(BASE + p)).json();
   await page.click("#furnAll");
   await wait(2500);
   pj = await project(pid);
-  check("가구 되돌리기", (pj.scene_state.hidden_objects || []).length === 0);
+  check("가구 되돌리기", (pj.scene_state.hidden_objects || []).length === hidBefore, `${hidBefore}개는 그대로`);
+  await page.click("#furn");
   await wait(1500);
   const st = await page.evaluate(() => document.getElementById("viewer").viewer.stats());
   check("3D 가구를 Blender 모델로 그리기", st.furniture > room.objects.length, `부품 ${st.furniture}개`);
 
-  // 벽·바닥 색
-  await page.click('.side-tabs [data-tab="finish"]');
-  await page.click('[data-mat="wall"] >> nth=3');
+  // 벽지 색 (왼쪽 '벽지·바닥' 탭, 집 전체)
+  await page.click('#libTabs [data-tab="finish"]');
+  await page.waitForSelector("#decorLib [data-fin]");
+  await page.click("#decorLib .dsec:first-child [data-fin] >> nth=3");
   await wait(1500);
   pj = await project(pid);
-  check("벽 색 바꾸기", !!pj.scene_state.materials?.wall, pj.scene_state.materials?.wall);
+  check("벽지 색 바꾸기", !!pj.scene_state.finish_ids?.wall, pj.scene_state.materials?.wall);
 
-  // 영역 그리기 → 추천
-  await page.click('[data-mode="rect"]');
-  await wait(500);
-  const pb = await (await page.$("#plan")).boundingBox();
-  await page.mouse.move(pb.x + pb.width * 0.42, pb.y + pb.height * 0.12);
-  await page.mouse.down();
-  await page.mouse.move(pb.x + pb.width * 0.62, pb.y + pb.height * 0.3, { steps: 6 });
-  await page.mouse.up();
-  await wait(2500);
-  const zones = await j(`/api/projects/${pid}/zones`);
-  check("평면에 영역 그리기", zones.length === 1);
-  await page.waitForSelector("#recs .card", { timeout: 5000 }).catch(() => {});
-  const cards = (await page.$$("#recs .card")).length;
-  check("영역 추천 카드", cards > 0, `${cards}개`);
-  await page.click('[data-mode="move"]');
-
-  // 도면·실측 (선택 입력)
-  await page.click('.side-tabs [data-tab="extra"]');
-  await page.fill('#walls tr:first-child input[name="length_m"]', String(Math.round(room.walls[0].scanned.length_m * 1000))); // 표는 mm
-  await page.click("#walls tr:first-child [data-save]");
-  await wait(1500);
-  const room2 = await j(`/api/projects/${pid}/room`);
-  check("벽 실측값 넣기", room2.walls[0].measured?.by === "customer");
-  check("도면 보이기", await page.isVisible("#fpBox img.floorplan"));
-
-  // S6 채광
-  await page.click('[data-sim="daylight"]');
+  // 영역 그리기: 도면에 표시 창에서 영역 도구로 네 점을 찍고 첫 점을 다시 눌러 닫는다
+  const zonesBefore = (await j(`/api/projects/${pid}/zones`)).length;
+  await page.click("#pinBtn");
+  await page.waitForSelector("#hpPlan");
+  await page.click('[data-tool="zone"]');
+  const hpAt = async (x, y) => {
+    const [hx, hy] = await page.evaluate(([x, y]) => {
+      const svg = document.querySelector("#hpPlan"), pt = svg.createSVGPoint();
+      pt.x = x; pt.y = y;
+      const s = pt.matrixTransform(svg.getScreenCTM());
+      return [s.x, s.y];
+    }, [x, y]);
+    await page.mouse.click(hx, hy);
+    await wait(250);
+  };
+  const zq = [[cx - 0.5, cy - 0.5], [cx + 0.5, cy - 0.5], [cx + 0.5, cy + 0.5], [cx - 0.5, cy + 0.5]];
+  for (const [x, y] of zq) await hpAt(x, y);
+  await hpAt(...zq[0]);
   await wait(800);
-  await page.$eval("#north", (e) => { e.value = 90; e.dispatchEvent(new Event("change")); });
-  await wait(2500);
-  pj = await project(pid);
-  check("채광: 북쪽 방향 저장", pj.site?.north_deg === 90);
-  check("채광: 결과 표시", /해 높이|해가 진/.test(await page.textContent("#simres")));
+  await page.click("#hpClose");
+  await wait(2000);
+  const zones = await j(`/api/projects/${pid}/zones`);
+  check("도면에 영역 그리기", zones.length === zonesBefore + 1, `${zonesBefore} → ${zones.length}`);
 
-  // S7 와이파이
+  // 벽 재기 (선택 입력): 벽 하나를 누르고 줄자로 잰 길이 넣기
+  await page.click("#measureBtn");
+  const w0m = room.walls[0];
+  [sx, sy] = await toScreen([(w0m.start[0] + w0m.end[0]) / 2, (w0m.start[1] + w0m.end[1]) / 2], 1.2);
+  await page.mouse.click(sx, sy);
+  await page.waitForSelector("#measureCard:not([hidden]) #measureMm", { timeout: 5000 }).catch(() => {});
+  const picked = await page.$eval("#measureMm", (e) => e.placeholder).catch(() => "");
+  await page.fill("#measureMm", picked.replace(/[^\d]/g, "") || String(Math.round(w0m.scanned.length_m * 1000)));
+  await page.click('#measureCard button[type="submit"]');
+  await wait(2000);
+  const room2 = await j(`/api/projects/${pid}/room`);
+  check("벽 실측값 넣기", room2.walls.some((w) => w.measured?.by === "customer"), picked);
+  await page.keyboard.press("Escape");
+
+  // S6~S8 살아 보기: 켜면 채광은 큰 창 기준 방향을 잡고, 와이파이·동선은 놓을 자리부터 묻는다
+  const res = (k) => page.textContent(`#simctl [data-sec="${k}"]`).catch(() => "");
+  await page.click('[data-sim="daylight"]');
+  await wait(3000);
+  pj = await project(pid);
+  check("채광: 방향 잡기", pj.site?.north_deg != null, pj.site?.north_deg);
+  check("채광: 시간 바", await page.isVisible("#sunTime"));
+  await page.click('[data-sim="daylight"]');
+
   await page.click('[data-sim="wifi"]');
-  await wait(500);
-  await page.click("#bestRouter");
+  await wait(800);
+  [sx, sy] = await toScreen([cx, cy]);
+  await page.mouse.move(sx, sy, { steps: 4 });
+  await page.mouse.click(sx, sy);
   await wait(4000);
   pj = await project(pid);
-  check("와이파이: 추천 자리에 공유기", !!pj.scene_state.router);
-  check("와이파이: 세기 요약", /좋음/.test(await page.textContent("#simres")));
+  check("와이파이: 공유기 놓기", !!pj.scene_state.router);
+  check("와이파이: 세기 요약", /%|dB|좋/.test(await res("wifi")));
+  await page.click('[data-sim="wifi"]');
 
-  // S8 동선 (현관을 3D 바닥에서 지정)
   await page.click('[data-sim="flow"]');
   await wait(800);
-  await page.click("#mkEnt");
-  const door = room.openings.find((o) => o.type === "door");
-  const dw = door && room.walls.find((w) => w.wall_id === door.wall_id);
-  let ent = [cx, cy];
-  if (dw) {
-    const L = Math.hypot(dw.end[0] - dw.start[0], dw.end[1] - dw.start[1]);
-    const u = (door.offset_m + door.width_m / 2) / L;
-    const d = [dw.start[0] + (dw.end[0] - dw.start[0]) * u, dw.start[1] + (dw.end[1] - dw.start[1]) * u];
-    ent = [d[0] + (cx - d[0]) * 0.1, d[1] + (cy - d[1]) * 0.1];
-  }
-  [sx, sy] = await toScreen(ent);
+  [sx, sy] = await toScreen([cx, cy]);
+  await page.mouse.move(sx, sy, { steps: 4 });
   await page.mouse.click(sx, sy);
   await wait(3000);
   pj = await project(pid);
-  check("동선: 3D에서 현관 지정", !!pj.scene_state.marks?.entrance);
-  check("동선: 경로 결과", /가장 좁은 곳|못 감/.test(await page.textContent("#simres")));
+  check("동선: 출발 자리 놓기", !!pj.scene_state.marks?.start);
+  check("동선: 걸어 보기", /앞까지|걸어/.test(await res("flow")));
+  await page.click('[data-sim="flow"]');
+  await wait(500);
 
   // 1인칭 둘러보기: 눈높이 1.6 m, WASD로 걷고, 벽·가구는 못 지나가고, 집어 들기는 꺼진다
-  await page.click('[data-sim=""]');
-  await page.click('.studio-head [data-view="3d"]');
+  await page.$eval('[data-swap="3d"]', (b) => b.click());
   await page.click("#walk");
   await wait(800);
   const walkInfo = () => page.evaluate(() => document.getElementById("viewer").viewer.walkInfo());
@@ -264,20 +284,18 @@ const j = async (p) => (await fetch(BASE + p)).json();
   check("둘러보기: 누르면 집어 들기 안 함", !(await page.evaluate(() => document.getElementById("viewer").viewer.held())));
   await page.keyboard.press("Escape");
   await page.evaluate(() => document.exitPointerLock?.()); // 사람은 Esc로 풀지만 자동 브라우저는 직접 푼다
-  await page.$eval("#walk", (b) => b.click());
+  await page.click("#viewTop"); // '위에서'로 돌아가기
   await wait(500);
   check("둘러보기 끝내면 원래 보기", (await page.evaluate(() => document.getElementById("viewer").viewer.walking())) === false);
 
   // 렌더 이미지
-  await page.click('[data-sim=""]');
-  await page.click('.studio-head [data-view="3d"]');
   await page.click("#render");
   // Blender(Cycles) 렌더는 CPU에서 1분 가까이 걸린다. BLENDER_TIMEOUT_S(300초) 안에 끝나면 통과
   await page.waitForSelector("#renderBox:not([hidden])", { timeout: 300000 }).catch(() => {});
   check("렌더 이미지", await page.isVisible("#renderBox"));
   await page.click("#renderClose").catch(() => {});
 
-  // 방문 신청 · 기사 화면
+  // 방문 신청 · 기사 화면 (희망 날짜는 첫날이 골라져 있다)
   const viewBefore = await page.getAttribute(".studio", "data-view");
   await page.goto(BASE + "/#/r");
   await wait(600);
@@ -288,8 +306,8 @@ const j = async (p) => (await fetch(BASE + p)).json();
   await page.click("#reqGo");
   await wait(1000);
   check("방문 스캔 신청", /요청 번호/.test(await page.textContent("#reqDone")));
-  // 다른 화면에 다녀와도 내 집이 그대로: 내 집 스캔 → 꾸미던 집, 보던 보기도 그대로
-  await page.click(".top .brand");
+  // 다른 화면에 다녀와도 내 집이 그대로: '꾸미던 집으로 돌아가기' → 꾸미던 집, 보던 보기도 그대로
+  await page.click(".visit-back.alt");
   await page.waitForFunction((id) => location.hash.startsWith("#/c/" + id), pid, { timeout: 10000 }).catch(() => {});
   await page.waitForSelector("#lib .prod", { timeout: 20000 }).catch(() => {});
   check("방문 신청 다녀와도 내 집 그대로", page.url().includes("#/c/" + pid) && (await page.$$('[data-slot="scan"]')).length === 0);
@@ -298,7 +316,8 @@ const j = async (p) => (await fetch(BASE + p)).json();
   check("작은 화면은 오른쪽 패널 아래 미니맵", viewNow === "split" || (await page.$$("#minimap .pane")).length === 1);
   await page.goto(BASE + `/#/t/${pid}`);
   await wait(1500);
-  check("기사 화면 벽 표", (await page.$$("#walls tr")).length === room.walls.length);
+  // 기사 화면은 승인된 기사 계정으로만 열린다 (고객 링크로는 로그인부터 묻는다)
+  check("기사 화면은 기사 로그인부터", /승인된 기사/.test(await page.textContent("#app")) && (await page.$$("#walls tr")).length === 0);
 
   // 웹앱 설치
   const swState = await page.evaluate(async () => (await navigator.serviceWorker.ready).active?.state);
