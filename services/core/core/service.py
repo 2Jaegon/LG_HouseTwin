@@ -540,14 +540,15 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
     # ---- room ----
     def _load_room(self, pid: str) -> Room:
         """스캔 그대로(+실측). 저장할 때는 이걸 고쳐서 저장한다 (가구 옮긴 자리가 스캔에 섞이지 않게)."""
+        from worker.sink_seat import seat_sinks
         from worker.tidy import tidy_openings
 
         p = self.get_project(pid)
         path = self.root / p["scan"]["room_json"]
         room = Room.model_validate_json(path.read_text(encoding="utf-8"))
-        fixed = tidy_openings(room)
+        fixed = seat_sinks(tidy_openings(room), bath=lambda: self._raw_bath_sinks(pid, room))
         if fixed is not room:
-            # 예전에 만든 집: 벽이 가로지르는 문, 겹친 문을 바로잡아 다시 써 두고 3D도 새로 만든다
+            # 예전에 만든 집: 벽이 가로지르는 문, 겹친 문, 하부장 안에 묻힌 개수대를 바로잡아 다시 써 두고 3D도 새로 만든다
             path.write_text(fixed.model_dump_json(indent=2), encoding="utf-8")
             if p.get("scene"):
                 self._rebuild(pid)
@@ -1321,6 +1322,18 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
         basins = bath_sinks(sinks, named, self.list_zones(pid), things) if sinks else set()
         return {"rooms": named, "sides": sides, "bath_sinks": sorted(basins)}
+
+    def _raw_bath_sinks(self, pid: str, room) -> set[str]:
+        """불러오는 중인 스캔 그대로의 room에서 욕실 세면대 id (get_room을 다시 부르지 않는다). 못 나누면 빈 집합"""
+        from worker.rooms import bath_sinks, find_rooms, name_rooms
+
+        try:
+            things = [(o.category, (o.position[0], o.position[2])) for o in room.objects]
+            named = name_rooms(find_rooms(room.walls)[0], things, room.labels)
+            sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
+            return bath_sinks(sinks, named, self.list_zones(pid), things)
+        except Exception:
+            return set()
 
     def _bath_sinks(self, pid: str) -> set[str]:
         """욕실 세면대인 개수대 id. 방을 못 나누는 집(열린 스캔 등)은 빈 집합 (그때는 모두 싱크대)"""
