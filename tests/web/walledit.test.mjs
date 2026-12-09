@@ -210,3 +210,13 @@ test("이미 문·창이 있던 자리에 넣으면 새로 넣은 것이 그 자
   assert.equal(e.gone.size, 0, "되돌리면 읽힌 창도 돌아온다");
   assert.equal(e.openings().length, 0);
 });
+
+test("미닫이 문 자리에 문을 넣으면 미닫이가 빠지고 새 문이 들어간다 (드레스룸, 지예 2026-12-09)", () => {
+  const e = createEdit(ROOM);
+  const read = [{ id: "d14", wall: "w2", type: "door", operation: "sliding", offset_m: 0.593, width_m: 1.071 }];
+  const id = e.putOpening(ROOM[1], "door", [4, 1.13], read);
+  assert.ok(id, "같은 문이라도 새로 넣는다");
+  assert.ok(e.gone.has("d14"), "원래 미닫이는 뺀다");
+  assert.deepEqual(e.openings().map((o) => [o.id, o.type]), [[id, "door"]]);
+  assert.deepEqual(e.payload().remove_openings, ["d14"]);
+});
