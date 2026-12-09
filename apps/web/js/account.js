@@ -1,6 +1,7 @@
-// 계정: 로그인 창(고객·기사), 상단 계정 버튼, 내 집 목록, 기사 관리(관리자), 리모델링 저장 막대(자동·수동 저장)
-import { $app, cleanup, esc, api, post, toast, guard, currentUser, authToken, setAuth, onAuth, CATEGORY, CATEGORY_GROUP } from "./core.js";
+// 계정: 로그인 창(고객·기사), 상단 계정 버튼, 내 집 목록, 관리자(방문 신청 배정·기사 관리), 리모델링 저장 막대(자동·수동 저장)
+import { $app, cleanup, esc, api, post, toast, guard, twoStep, currentUser, authToken, setAuth, onAuth, CATEGORY, CATEGORY_GROUP } from "./core.js";
 import { josa } from "./josa.js";
+import { VISIT_STATUS, formatPreferred, formatVisitTime, scopeLabel } from "./visit.js";
 import { authHtml, authShell, checkAuth } from "./authview.js";
 import { needsSurvey, surveyHtml, pickAnswer, paintChips } from "./prefs.js";
 
@@ -244,7 +245,7 @@ export function mountAccount(el) {
         <p class="acct-mail">${esc(u.email)}</p>
         <a role="menuitem" href="#/me">${u.role === "customer" ? "내 집" : "내가 맡은 집"}</a>
         ${isTech(u) ? `<a role="menuitem" href="#/t">기사 화면</a>` : ""}
-        ${u.role === "admin" ? `<a role="menuitem" href="#/admin">기사 관리</a>` : ""}
+        ${u.role === "admin" ? `<a role="menuitem" href="#/admin">관리자 화면</a>` : ""}
         ${u.role === "customer" ? `<button role="menuitem" class="acct-prefs">내 관심 설정</button>` : ""}
         <button role="menuitem" class="acct-out">로그아웃</button>
       </div>`;
@@ -308,12 +309,84 @@ export function techGate(render) {
   return needLogin("기사 화면", u ? "고객 계정으로는 기사 화면을 쓸 수 없어요. 기사 계정으로 로그인해 주세요." : "상담 요청과 방문 스캔 등록은 승인된 기사 계정으로 로그인해야 볼 수 있어요.", "technician");
 }
 
-// ---------- 화면: 기사 관리 (관리자) ----------
-export async function adminPage() {
+// ---------- 화면: 관리자 (#/admin 방문 신청, #/admin/techs 기사 관리) ----------
+export async function adminPage(tab = "visits") {
   const u = currentUser();
-  if (u?.role !== "admin") return needLogin("기사 관리", "관리자 계정으로 로그인해 주세요.");
+  if (u?.role !== "admin") return needLogin("관리자", "관리자 계정으로 로그인해 주세요.");
   $app.innerHTML = `
-    <div class="page-head"><div><h1>기사 관리</h1><p class="sub">기사 회원가입 신청을 확인하고 승인하거나, 그만둔 기사의 이용을 멈춰요.</p></div></div>
+    <div class="page-head"><div><h1>관리자</h1></div></div>
+    <nav class="admin-tabs" aria-label="관리 화면">
+      <a href="#/admin" class="${tab === "techs" ? "" : "on"}"${tab === "techs" ? "" : ' aria-current="page"'}>방문 신청</a>
+      <a href="#/admin/techs" class="${tab === "techs" ? "on" : ""}"${tab === "techs" ? ' aria-current="page"' : ""}>기사 관리</a>
+    </nav>
+    <div id="adminBody"></div>`;
+  return tab === "techs" ? adminTechs(document.getElementById("adminBody")) : adminVisits(document.getElementById("adminBody"));
+}
+
+// 방문 신청: 상태별로 걸러 보고, 카드마다 기사 배정·방문 시간·취소
+const VISIT_TABS = { requested: ["미배정", ["requested"]], active: ["진행 중", ["assigned", "scheduled"]],
+  done: ["완료", ["scanned", "designed"]], canceled: ["취소", ["canceled"]] };
+async function adminVisits(el) {
+  el.innerHTML = `
+    <p class="sub">고객이 신청한 방문 스캔에 기사를 정하고 방문 시간을 확정해요. 기사가 직접 맡거나 시간을 정해도 여기 바로 보여요.</p>
+    <div class="seg" role="tablist" id="vf">${Object.entries(VISIT_TABS).map(([k, [label]]) =>
+      `<button role="tab" data-f="${k}">${label} <span class="count" data-n="${k}">0</span></button>`).join("")}</div>
+    <ul class="admin-visits" id="vl"></ul>`;
+  let [list, techs] = await Promise.all([api("/api/requests"), api("/api/admin/technicians")]);
+  list = list.filter((r) => r.kind !== "install").reverse();
+  techs = techs.filter((t) => t.status === "approved");
+  let filter = list.some((r) => r.status === "requested") ? "requested" : "active";
+  const now = new Date();
+  const minDt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}T00:00`;
+  const card = (r) => {
+    const st = VISIT_STATUS[r.status] || VISIT_STATUS.requested, live = VISIT_TABS.requested[1].includes(r.status) || VISIT_TABS.active[1].includes(r.status);
+    const id = esc(r.request_id);
+    return `<li class="panel admin-visit" data-rid="${id}">
+      <div class="admin-visit-top"><span class="badge ${st.tone}">${st.label}</span><b>${id}</b><span class="muted">${timeKo(r.created_at)} 신청</span></div>
+      <div class="admin-visit-body">
+        <div>
+          <p><b>${esc(r.customer.name)}</b> · <a href="tel:${esc(r.customer.contact)}">${esc(r.customer.contact)}</a></p>
+          <p class="muted">${esc(r.address)}</p>
+          <p>희망 ${esc(formatPreferred(r) || "없음")}${r.scope ? ` · ${esc(scopeLabel(r.scope))}` : ""}</p>
+          ${r.note ? `<p class="tech-req-note">${esc(r.note)}</p>` : ""}
+        </div>
+        ${live ? `<div class="admin-visit-form">
+          <label for="t-${id}">담당 기사</label>
+          <select id="t-${id}"><option value="">정하지 않음</option>${techs.map((t) => `<option value="${esc(t.user_id)}"${t.user_id === r.technician_id ? " selected" : ""}>${esc(t.name)} · ${esc(t.center || "")}</option>`).join("")}</select>
+          <label for="v-${id}">방문 시간 <span class="muted">(선택)</span></label>
+          <input type="datetime-local" id="v-${id}" min="${minDt}" value="${esc(r.visit_at || "")}">
+          <div class="row"><button type="button" class="primary small" data-save="${id}">저장</button><span class="spacer"></span><button type="button" class="ghost small" data-cancel="${id}">신청 취소</button></div>
+        </div>` : `<div class="admin-visit-form"><p class="muted">${r.technician ? `${esc(r.technician.name)} 기사` : "배정 없음"}${r.visit_at ? ` · ${esc(formatVisitTime(r.visit_at))}` : ""}${r.status === "canceled" ? ` · ${r.canceled_by === "admin" ? "관리자가" : "고객이"} 취소` : ""}</p>
+          ${r.project_id ? `<a class="btn ghost small" href="#/t/${esc(r.project_id)}">스캔한 집 보기</a>` : ""}</div>`}
+      </div></li>`;
+  };
+  const draw = () => {
+    el.querySelectorAll("#vf [data-f]").forEach((b) => { b.classList.toggle("on", b.dataset.f === filter); b.setAttribute("aria-selected", b.dataset.f === filter); });
+    for (const [k, [, sts]] of Object.entries(VISIT_TABS)) el.querySelector(`[data-n="${k}"]`).textContent = list.filter((r) => sts.includes(r.status)).length;
+    const rows = list.filter((r) => VISIT_TABS[filter][1].includes(r.status));
+    el.querySelector("#vl").innerHTML = rows.length ? rows.map(card).join("") : `<li class="muted admin-empty">${VISIT_TABS[filter][0]} 신청이 없어요.</li>`;
+    const swap = (r) => { list = list.map((x) => (x.request_id === r.request_id ? r : x)); draw(); };
+    const patch = (rid, body) => api(`/api/requests/${encodeURIComponent(rid)}`, { method: "PATCH", body: JSON.stringify(body) });
+    el.querySelectorAll("[data-save]").forEach((b) => (b.onclick = guard(async () => {
+      const rid = b.dataset.save;
+      const r = await patch(rid, { technician_id: el.querySelector(`#t-${CSS.escape(rid)}`).value || null,
+        visit_at: el.querySelector(`#v-${CSS.escape(rid)}`).value || null });
+      toast(`${rid}: ${VISIT_STATUS[r.status].label}${r.technician ? ` · ${r.technician.name} 기사` : ""}${r.visit_at ? ` · ${formatVisitTime(r.visit_at)}` : ""}`);
+      swap(r);
+    })));
+    el.querySelectorAll("[data-cancel]").forEach((b) => twoStep(b, "한 번 더 누르면 취소돼요", async () => {
+      const r = await patch(b.dataset.cancel, { status: "canceled" });
+      toast(`${r.request_id} 신청을 취소했어요`);
+      swap(r);
+    }));
+  };
+  el.querySelectorAll("#vf [data-f]").forEach((b) => (b.onclick = () => { filter = b.dataset.f; draw(); }));
+  draw();
+}
+
+async function adminTechs(el) {
+  el.innerHTML = `
+    <p class="sub">기사 회원가입 신청을 확인하고 승인하거나, 그만둔 기사의 이용을 멈춰요.</p>
     <div class="seg" role="tablist" id="tf">
       ${Object.entries(TECH_STATUS).map(([k, v]) => `<button data-f="${k}">${v} <span class="count" data-n="${k}">0</span></button>`).join("")}</div>
     <div class="panel" style="margin-top:14px"><div class="table-scroll"><table class="techs">

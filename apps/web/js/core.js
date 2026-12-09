@@ -106,6 +106,24 @@ export function toast(msg, err = false) {
 }
 export const guard = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message, true); } };
 
+/** 두 번 눌러야 하는 버튼: 처음엔 글이 바뀌고, 4초 안에 다시 누르면 run() */
+export function twoStep(btn, ask, run) {
+  const label = btn.textContent;
+  let armed = null;
+  btn.onclick = guard(async () => {
+    if (!armed) {
+      btn.textContent = ask;
+      btn.classList.add("danger");
+      armed = setTimeout(() => { armed = null; btn.textContent = label; btn.classList.remove("danger"); }, 4000);
+      return;
+    }
+    clearTimeout(armed);
+    armed = null;
+    btn.disabled = true;
+    try { await run(); } finally { btn.disabled = false; btn.textContent = label; btn.classList.remove("danger"); }
+  });
+}
+
 
 // ---------- 내 집 기억하기: 다른 화면에 다녀와도 스캔한 집과 보던 화면을 그대로 이어 간다 ----------
 // 브라우저 저장소는 막혀 있을 수 있어서(사생활 보호 창 등) 실패해도 화면은 그냥 돌아간다.
