@@ -341,10 +341,10 @@ export async function home() {
           </div>
 
           <fieldset class="visit-field" id="vDays" aria-describedby="err-preferred_date">
-            <legend>희망 날짜 <em>필수</em></legend>
+            <legend>희망 날짜 <em>필수</em> <span class="muted visit-month">${[...new Set(days.map((d) => `${d.month}월`))].join("~")}</span></legend>
             <div class="visit-days">
               ${days.map((d, i) => chip("preferred_date", d.value, i === 0,
-                `<small>${i === 0 || d.day === "1" ? `${d.month}월 ` : ""}${esc(d.dow)}</small><b>${esc(d.day)}</b>`, "day")).join("")}
+                `<small>${esc(d.dow)}</small><b>${esc(d.day)}</b>`, "day")).join("")}
             </div>
             <p class="visit-err" id="err-preferred_date" hidden></p>
           </fieldset>

@@ -403,6 +403,7 @@ fieldset.visit-field { border: 0; padding: 0; min-width: 0; }
 .visit-field > legend { padding: 0; margin: 0 0 6px; font-weight: 600; color: var(--ink); font-size: var(--t-sm); }
 .visit-field > legend em, .visit-legend em, .visit-check em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--lg); margin-left: 4px; }
 .visit-legend { font-size: var(--t-xs); }
+.visit-month { margin-left: 6px; font-weight: 500; font-size: var(--t-xs); }
 .visit-legend em { margin: 0 2px 0 0; }
 .visit-chips.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .visit-field .hint-sm { margin: 6px 0 0; }
