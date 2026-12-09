@@ -1209,13 +1209,33 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         self._save_project(self.get_project(pid))
         return z
 
+    ZONE_TRASH_N = 10  # 되돌리기로 살릴 수 있는 지운 영역 수 (가장 최근 것부터)
+
     def delete_zone(self, pid: str, zid: str) -> None:
-        self.get_zone(pid, zid)
+        z = self.get_zone(pid, zid)
         self.db.delete("zone", zid)
         p = self.get_project(pid)
+        gone = [x for x in p["scene_state"]["placements"] if x.get("zone_id") == zid]
         p["scene_state"]["placements"] = [x for x in p["scene_state"]["placements"] if x.get("zone_id") != zid]
+        trash = [t for t in p["scene_state"].get("zone_trash") or [] if t["zone"]["zone_id"] != zid]
+        p["scene_state"]["zone_trash"] = [*trash, {"zone": z, "placements": gone}][-self.ZONE_TRASH_N:]
         self._save_project(p)
         self._rebuild(pid)
+
+    def restore_zone(self, pid: str, zid: str) -> dict:
+        """지운 영역을 같은 번호로, 같이 빠졌던 제품과 함께 되살린다 (영역·설비 창 되돌리기)."""
+        p = self.get_project(pid)
+        trash = p["scene_state"].get("zone_trash") or []
+        t = next((t for t in trash if t["zone"]["zone_id"] == zid), None)
+        if t is None:
+            raise NotFound(f"되살릴 영역 없음: {zid}")
+        self.db.put("zone", zid, t["zone"], parent=pid)
+        have = {x["placement_id"] for x in p["scene_state"]["placements"]}
+        p["scene_state"]["placements"] += [x for x in t["placements"] if x["placement_id"] not in have]
+        p["scene_state"]["zone_trash"] = [x for x in trash if x is not t]
+        self._save_project(p)
+        self._rebuild(pid)
+        return self.get_zone(pid, zid)
 
     def _zone_model(self, pid: str, zid: str) -> Zone:
         z = self.get_zone(pid, zid)
@@ -1302,6 +1322,13 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         basins = bath_sinks(sinks, named, self.list_zones(pid), things) if sinks else set()
         return {"rooms": named, "sides": sides, "bath_sinks": sorted(basins)}
 
+    def _bath_sinks(self, pid: str) -> set[str]:
+        """욕실 세면대인 개수대 id. 방을 못 나누는 집(열린 스캔 등)은 빈 집합 (그때는 모두 싱크대)"""
+        try:
+            return set(self.rooms(pid)["bath_sinks"])
+        except Exception:
+            return set()
+
     def _kitchen_sinks(self, pid: str, room) -> list:
         """주방 싱크대로 셀 개수대 (욕실 세면대는 뺀다)"""
         sinks = [o for o in room.objects if o.category == "sink"]
@@ -1311,7 +1338,7 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         memo = self.__dict__.setdefault("_bath_memo", {})
         at, basins = memo.get(pid, (0.0, None))
         if basins is None or time.monotonic() - at > 2:
-            basins = set(self.rooms(pid)["bath_sinks"])
+            basins = self._bath_sinks(pid)
             memo[pid] = (time.monotonic(), basins)
         return [o for o in sinks if o.object_id not in basins]
 
@@ -2956,6 +2983,8 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
         usdz = self.root / p["scan"]["usdz"] if p["scan"].get("usdz") else None  # 도면으로 만든 집은 스캔 파일이 없다
         state = {**p["scene_state"], "title": f"{pid} · {p['style'].get('prompt') or ''}".strip(" ·")}
         state["placements"] = self.surface_placements(state.get("placements") or [], self.catalog.get)
+        if any(o.category == "sink" for o in room.objects):
+            state["bath_sinks"] = sorted(self._bath_sinks(pid))
         if sun:
             state["sun"] = sun
         return room, usdz, state
