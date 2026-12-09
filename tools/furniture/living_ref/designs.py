@@ -1,0 +1,253 @@
+"""거실 레퍼런스 가구 목록과 가구별 정보 (순수 Python, Blender 없이 읽는다).
+
+사진 번호 1~9는 이번에 받은 거실 레퍼런스 사진 순서다. 카탈로그 referenceImages에는 기존 v2(1~14)와 겹치지
+않게 14를 더한 15~23으로 쓴다 (referenceBatch 3).
+좌우는 가구 정면에 서서 가구를 볼 때 기준이다 (az +는 그 사람의 오른쪽).
+치수 근거 우선순위: 실측 → 사진 속 크기를 아는 물건 → 기획 추정. 사진만으로는 실측이 없어 전부 '추정'이다.
+"""
+from __future__ import annotations
+
+REF_OFFSET = 14
+REFERENCE_BATCH = 3
+
+# 사진 속 크기를 아는 물건 (치수 근거에 쓴다)
+KNOWN = {
+    "door": "실내 문 높이 약 2,100 mm",
+    "lp": "LP 재킷 315 mm",
+    "socket": "벽 콘센트 판 약 120 mm",
+    "tile": "바닥 타일 600 mm 줄눈 (사진 6)",
+    "seat": "일반 소파 좌면 높이 420~450 mm",
+    "table_h": "거실 테이블 높이 350~450 mm 범위",
+}
+
+DESIGNS = {
+    "storage_metal_modular_white": {
+        "fid": "F01", "category": "storage", "subcategory": "modular_cabinet",
+        "label": "화이트 메탈 모듈 수납장", "photos": [1],
+        "crops": [(1, (40, 720, 820, 1260))],
+        "compare": {"cam": [-2.15, -2.3, 1.25]},
+        "seats": None, "mounting": "floor", "clearanceFront": 600,
+        "dims": {"width": "사진 1: 3칸 반복, 칸 너비를 칸 높이(닫힌 칸 350) 비율로 환산한 기획 추정",
+                 "depth": "사진 1: 옆 관 길이 비율로 추정 (가려진 뒷면은 단순화)",
+                 "height": "사진 1: 창틀·콘센트 높이와 비교한 추정 (약 1.0 m)"},
+        "materials": [("판", "도장 금속(흰색 무광~반무광)", "#E7E6E1"), ("관·볼", "크롬 도금", "#ECECEC")],
+        "parts": "칸마다 아래로 젖히는 플랩 문 (Door_XX, 바닥 경첩)",
+        "finishPresets": [{"name": "white", "slot": "finish", "color": "#E7E6E1"},
+                          {"name": "graphite", "slot": "finish", "color": "#3C3D3F"}],
+    },
+    "sofa_cognac_headrest": {
+        "fid": "F02", "category": "sofa", "label": "코냑 가죽 헤드레스트 소파", "photos": [2],
+        "crops": [(2, (25, 650, 470, 840))],
+        "compare": {"az": -18, "el": 13, "lens": 45},
+        "seats": {"s": 2, "m": 3, "l": 4}, "mounting": "floor", "clearanceFront": 0,
+        "dims": {"width": "사진 2: 좌방석 3개(사진 기준 M) × 모듈 760 + 팔걸이, 좌면 높이 440 기준 비율 추정",
+                 "depth": "사진 2: 측면이 거의 안 보여 일반 깊은 소파(980) 기획 추정",
+                 "height": "사진 2: 좌면 440·등받이 780을 커튼 하단·창틀과 비교한 추정"},
+        "materials": [("본체", "가죽(코냑, 반광)", "#8A5435"), ("다리", "금속(어두운 회색 무광)", "#5E5A55")],
+        "parts": "문·서랍 없음",
+        "finishPresets": [{"name": "cognac", "slot": "leather_cognac", "color": "#8A5435"}],
+    },
+    "armchair_cognac_lounge_module": {
+        "fid": "F03", "category": "armchair", "subcategory": "lounge_module",
+        "label": "코냑 가죽 라운지 모듈", "photos": [2],
+        "crops": [(2, (490, 670, 650, 810))],
+        "compare": {"az": -50, "el": 14, "lens": 50},
+        "seats": {"s": 1, "m": 1, "l": 1}, "mounting": "floor", "clearanceFront": 0,
+        "dims": {"width": "사진 2: 옆 소파 모듈(760)과 비교, 900 기획 추정",
+                 "depth": "사진 2: 좌방석 깊이가 너비보다 조금 길어 보임, 1,050 추정",
+                 "height": "사진 2: 등판·옆판이 소파 등받이보다 조금 낮음, 720 추정"},
+        "materials": [("본체", "가죽(코냑, 반광)", "#8A5435"), ("다리", "금속(어두운 회색 무광)", "#5E5A55")],
+        "parts": "문·서랍 없음. 높은 옆판은 정면에서 볼 때 오른쪽",
+        "finishPresets": [{"name": "cognac", "slot": "leather_cognac", "color": "#8A5435"}],
+    },
+    "coffee_table_slim_round_side": {
+        "fid": "F04", "category": "coffee_table", "subcategory": "side_table",
+        "label": "슬림 원형 사이드 테이블", "photos": [3, 5],
+        "crops": [(3, (360, 770, 480, 1000))],
+        "compare": {"az": 0, "el": 14, "lens": 55},
+        "seats": None, "mounting": "floor", "clearanceFront": 0,
+        "dims": {"width": "사진 3: 소파 팔걸이 높이와 비교한 상판 Ø400 추정",
+                 "depth": "원형이라 너비와 같음",
+                 "height": "사진 3: 소파 좌면(약 440)보다 조금 높음, 560 추정"},
+        "materials": [("전체", "분체도장 금속(베이지 무광)", "#C8BFB1")],
+        "parts": "문·서랍 없음. 사진 5의 흰색은 같은 형태라 색 프리셋으로 둔다",
+        "finishPresets": [{"name": "beige", "slot": "powder_beige", "color": "#C8BFB1"},
+                          {"name": "white", "slot": "powder_beige", "color": "#EDEBE6"}],
+    },
+    "coffee_table_drum_round_cream": {
+        "fid": "F05", "category": "coffee_table", "label": "크림 드럼 원형 테이블", "photos": [3],
+        "crops": [(3, (410, 910, 840, 1180))],
+        "compare": {"az": 8, "el": 22, "lens": 40},
+        "seats": None, "mounting": "floor", "clearanceFront": 0,
+        "dims": {"width": "사진 3: 옆 소파 모듈 폭과 비교한 상판 Ø950 추정",
+                 "depth": "원형이라 너비와 같음",
+                 "height": "사진 3: 소파 좌면보다 낮음, 380 추정 (상판 두께 50)"},
+        "materials": [("전체", "미장·마이크로시멘트 느낌 도장(크림 무광)", "#BFB7A8")],
+        "parts": "문·서랍 없음",
+        "finishPresets": [{"name": "cream", "slot": "microcement_cream", "color": "#BFB7A8"}],
+    },
+    "armchair_pleated_low_grey": {
+        "fid": "F06", "category": "armchair", "label": "회색 주름 로우 라운지체어", "photos": [4],
+        "crops": [(4, (170, 680, 390, 820))],
+        "compare": {"az": 18, "el": 14, "lens": 50},
+        "seats": {"s": 1, "m": 1, "l": 1}, "mounting": "floor", "clearanceFront": 0,
+        "dims": {"width": "사진 4: 옆 원형 테이블(Ø800 추정)과 비교, 870 추정",
+                 "depth": "사진 4: 측면이 일부만 보여 950 기획 추정 (뒷면 단순화)",
+                 "height": "사진 4: 등 꼭대기가 테이블보다 높음, 약 700 추정 (귀 끝 +35)"},
+        "materials": [("전체", "패브릭(회갈색 무광, 미세 결)", "#7D766E")],
+        "parts": "문·서랍 없음. 한 덩어리 패드에 가로 주름(간격 105)과 등 가운데 세로 솔기를 형상으로 넣음. 밑면·등 뒷면은 매끈하게 단순화(추정)",
+        "finishPresets": [{"name": "grey", "slot": "fabric_grey", "color": "#7D766E"}],
+    },
+    "coffee_table_round_oak_fin": {
+        "fid": "F07", "category": "coffee_table", "label": "원형 오크 판다리 테이블", "photos": [4],
+        "crops": [(4, (250, 770, 470, 910))],
+        "compare": {"az": 10, "el": 18, "lens": 50},
+        "seats": None, "mounting": "floor", "clearanceFront": 0,
+        "dims": {"width": "사진 4: 러그·소파와 비교한 상판 Ø800 추정",
+                 "depth": "원형이라 너비와 같음",
+                 "height": "사진 4: 400 추정 (상판 두께 40)"},
+        "materials": [("전체", "원목 오크(내추럴, 무광 오일)", "#7A5E45")],
+        "parts": "문·서랍 없음. 다리 4개 중 뒤 1개는 가려져 대칭으로 둠",
+        "finishPresets": [{"name": "oak", "slot": "oak_natural", "color": "#7A5E45"}],
+    },
+    "sofa_crescent_cream": {
+        "fid": "F08", "category": "sofa", "label": "베이지 초승달 곡선 소파", "photos": [4],
+        "crops": [(4, (430, 690, 736, 970))],
+        "compare": {"az": 50, "el": 16, "lens": 50},
+        "seats": {"s": 2, "m": 3, "l": 4}, "mounting": "floor", "clearanceFront": 0,
+        "dims": {"width": "사진 4: 등받이 호 현 2.7 m(M) 기획 추정, 앞 호 길이로 좌석 수 환산",
+                 "depth": "사진 4: 좌방석 깊이 약 1.0 m 추정 (호 처짐 포함 전체 깊이는 측정값)",
+                 "height": "사진 4: 등받이 740·좌면 440·팔걸이 650 추정"},
+        "materials": [("전체", "벨벳·셔닐 패브릭(카멜 베이지, 은은한 결광)", "#937E62")],
+        "parts": "문·서랍 없음. 팔걸이는 등과 이어진 한 덩어리. 둥근 쿠션 볼은 소품이라 뺐다. 등 뒷면은 매끈하게 단순화(추정)",
+        "finishPresets": [{"name": "camel", "slot": "velvet_sand", "color": "#937E62"}],
+    },
+    "coffee_table_walnut_pedestal_pair": {
+        "fid": "F09", "category": "coffee_table", "label": "월넛 원뿔 받침 테이블 2개 세트", "photos": [5],
+        "crops": [(5, (70, 880, 1040, 1500))],
+        "compare": {"az": 0, "el": 34, "lens": 45},
+        "seats": None, "mounting": "floor", "clearanceFront": 0,
+        "dims": {"width": "사진 5: 위에 놓인 책(약 240×300)과 비교한 상판 Ø750·Ø650 추정",
+                 "depth": "두 테이블이 겹친 배치 전체 외곽 (측정값)",
+                 "height": "사진 5: 낮은 쪽 340·높은 쪽 440 추정"},
+        "materials": [("전체", "원목 월넛(짙은 에스프레소, 반무광 오일)", "#331F16")],
+        "parts": "문·서랍 없음. 두 테이블을 한 GLB에 겹친 배치로 넣었다",
+        "finishPresets": [{"name": "espresso", "slot": "walnut_espresso", "color": "#331F16"}],
+    },
+    "armchair_pebble_boucle_white": {
+        "fid": "F10", "category": "armchair", "label": "화이트 부클레 조약돌 체어", "photos": [5, 6],
+        "crops": [(5, (360, 660, 700, 910)), (6, (400, 560, 675, 900))],
+        "compare": {"az": 22, "el": 10, "lens": 50},
+        "seats": {"s": 1, "m": 1, "l": 1}, "mounting": "floor", "clearanceFront": 0,
+        "dims": {"width": "사진 5·6: 옆 사이드보드 높이(800 추정)와 비교한 900 추정",
+                 "depth": "사진 6: 측면 비율로 820 추정",
+                 "height": "사진 5: 640 추정 (팔걸이 앞끝 500)"},
+        "materials": [("전체", "부클레(흰색, 굵은 루프)", "#E6E3DD")],
+        "parts": "문·서랍 없음. 갈색 쿠션은 소품이라 뺐다",
+        "finishPresets": [{"name": "white", "slot": "boucle_white", "color": "#E6E3DD"}],
+    },
+    "storage_walnut_block_sideboard": {
+        "fid": "F11", "category": "storage", "subcategory": "sideboard",
+        "label": "월넛 블록 다리 사이드보드", "photos": [6],
+        "crops": [(6, (15, 350, 430, 880))],
+        "compare": {"az": -38, "el": 10, "lens": 45},
+        "seats": None, "mounting": "floor", "clearanceFront": 600,
+        "dims": {"width": "사진 6: 문 3짝(사진 기준 M) × 400 + 옆판, LP 재킷(315)과 비교",
+                 "depth": "사진 6: 측면 비율로 420 추정",
+                 "height": "사진 6: 바닥 타일·LP 플레이어와 비교한 800 추정 (다리 120)"},
+        "materials": [("전체", "월넛 무늬목(중간 톤, 반무광)", "#5A3B29")],
+        "parts": "경첩 문 Door_00~ (손잡이 없음, 푸시 오픈 가정)",
+        "finishPresets": [{"name": "walnut", "slot": "walnut_mid", "color": "#5A3B29"}],
+    },
+    "tv_console_fluted_walnut": {
+        "fid": "F12", "category": "tv_console", "label": "월넛 세로홈 TV장", "photos": [7, 8],
+        "crops": [(7, (160, 660, 600, 810))],
+        "compare": {"az": 4, "el": 9, "lens": 50},
+        "seats": None, "mounting": "floor", "clearanceFront": 600,
+        "dims": {"width": "사진 7: 벽 LP 재킷(315) 개수와 비교한 1,800 추정",
+                 "depth": "사진 7: 윗면 보이는 비율로 420 추정",
+                 "height": "사진 7: 480 추정 (검은 받침 60)"},
+        "materials": [("본체", "월넛 무늬목(따뜻한 톤, 반무광)", "#6A4128"), ("받침", "도장 금속(검정)", "#1F1E1D")],
+        "parts": "양쪽 세로홈 경첩 문 Door_00(왼쪽 경첩)·Door_01(오른쪽 경첩), 가운데 열린 칸",
+        "finishPresets": [{"name": "walnut", "slot": "walnut_warm", "color": "#6A4128"}],
+    },
+    "coffee_table_marble_organic_walnut": {
+        "fid": "F13", "category": "coffee_table", "label": "트래버틴 유기형 월넛 다리 테이블", "photos": [9],
+        "crops": [(9, (0, 600, 350, 890))],
+        "compare": {"az": -18, "el": 30, "lens": 45},
+        "seats": None, "mounting": "floor", "clearanceFront": 0,
+        "dims": {"width": "사진 9: 러그·화병과 비교한 상판 1,050×600 추정",
+                 "depth": "콩팥 모양 외곽 (측정값)",
+                 "height": "사진 9: 400 추정 (상판 35, 다리 Ø140, 상판 길이와 비교)"},
+        "materials": [("상판", "트래버틴 느낌 돌(회갈색, 결 무늬, 반무광)", "#6C6863"),
+                      ("다리", "월넛(중간 톤)", "#5A3B29")],
+        "parts": "문·서랍 없음. 다리는 보이는 3개만 (4번째 확인 불가)",
+        "finishPresets": [{"name": "travertine_grey", "slot": "travertine_grey", "color": "#6C6863"}],
+    },
+    "armchair_ring_pouf_brown": {
+        "fid": "F14", "category": "armchair", "subcategory": "pouf",
+        "label": "브라운 링 푸프", "photos": [9],
+        "crops": [(9, (400, 500, 520, 630))],
+        "compare": {"az": 0, "el": 14, "lens": 55},
+        "seats": {"s": 1, "m": 1, "l": 1}, "mounting": "floor", "clearanceFront": 0,
+        "dims": {"width": "사진 9: 옆 사이드보드(높이 650 추정)와 비교한 Ø420 추정",
+                 "depth": "원형이라 너비와 같음",
+                 "height": "사진 9: 450 추정 (띠 4단)"},
+        "materials": [("전체", "패브릭·부클레(짙은 갈색)", "#4D3D36")],
+        "parts": "문·서랍 없음",
+        "finishPresets": [{"name": "brown", "slot": "boucle_brown", "color": "#4D3D36"}],
+    },
+    "coffee_table_wave_side_brown": {
+        "fid": "F15", "category": "coffee_table", "subcategory": "side_table",
+        "label": "브라운 물결 리본 사이드 테이블", "photos": [9],
+        "crops": [(9, (510, 540, 690, 710))],
+        "compare": {"az": -55, "el": 22, "lens": 50},
+        "seats": None, "mounting": "floor", "clearanceFront": 0,
+        "dims": {"width": "사진 9: 옆 책장 선반 간격과 비교한 420 추정",
+                 "depth": "사진 9: 300 추정",
+                 "height": "사진 9: 5단, 515 추정 (판 두께 15)"},
+        "materials": [("전체", "휜 합판 도장(갈색 반광)", "#5E4C41")],
+        "parts": "문·서랍 없음",
+        "finishPresets": [{"name": "brown", "slot": "lacquer_brown", "color": "#5E4C41"}],
+    },
+    "storage_walnut_frame_2door": {
+        "fid": "F16", "category": "storage", "subcategory": "sideboard",
+        "label": "월넛 테두리 2도어 장", "photos": [9],
+        "crops": [(9, (110, 320, 430, 620))],
+        "compare": {"az": -16, "el": 8, "lens": 50},
+        "seats": None, "mounting": "floor", "clearanceFront": 600,
+        "dims": {"width": "사진 9: 위 촛대·화병과 비교한 1,200 추정",
+                 "depth": "사진 9: 윗면 비율로 400 추정",
+                 "height": "사진 9: 650 추정. 바닥형인지 벽걸이인지 사진으로 확정 못 함"},
+        "materials": [("전체", "월넛 무늬목(중간 톤, 반무광)", "#5A3B29")],
+        "parts": "경첩 문 Door_00~ (25 mm 테두리 안쪽에 들어간 문)",
+        "finishPresets": [{"name": "walnut", "slot": "walnut_mid", "color": "#5A3B29"}],
+    },
+}
+
+# 같은 실루엣이 이미 v2 카탈로그에 있어 새로 만들지 않은 것
+REUSE = [
+    {"rid": "R1", "photo": 5, "what": "벽에 띄운 흰색 낮은 수납장 (사진 5 오른쪽 뒤)",
+     "asset": "tv_console_floating_white_*", "note": "형태·색이 같아 기존 모델 재사용"},
+]
+
+# 가려지거나 잘려 보류한 주요 가구와 더 필요한 사진
+HOLD = [
+    {"hid": "H1", "photo": 3, "what": "패브릭 모듈 소파", "need": "양 끝이 잘림. 정면 전체 1장 + 옆면 1장"},
+    {"hid": "H2", "photo": 1, "what": "베이지 소파", "need": "등받이 뒤만 보임. 정면 1장"},
+    {"hid": "H3", "photo": 4, "what": "월넛 TV장", "need": "왼쪽이 잘림. 정면 전체 1장"},
+    {"hid": "H4", "photo": 9, "what": "월넛 책장", "need": "오른쪽이 잘림. 정면 전체 1장"},
+    {"hid": "H5", "photo": 4, "what": "검은 사이드 테이블", "need": "가장자리에 잘림. 전체 1장"},
+    {"hid": "H6", "photo": 4, "what": "흰 스툴", "need": "잘림. 전체 1장"},
+    {"hid": "H7", "photo": 5, "what": "앞쪽 소파 모서리", "need": "흐리고 일부만 보임. 소파 전체 1장"},
+]
+
+# 빌트인(벽·붙박이) 후보: 가구 GLB로 만들지 않고 따로 표시
+BUILTIN = [
+    {"bid": "B1", "photo": 1, "what": "TV 벽 패널·벽감"},
+    {"bid": "B2", "photo": 7, "what": "벽 LP 선반 (레코드 진열 턱)"},
+    {"bid": "B3", "photo": 9, "what": "작은 벽 선반 2개"},
+]
+
+# 제외: 주방 가구, 벽·바닥, 가전(조명·실링팬·TV·턴테이블), 소품(화병·책·쿠션·러그·거울·액자)
+EXCLUDED = "주방 가구, 벽·바닥·커튼, 가전(조명·실링팬·TV·턴테이블·스피커), 소품(화병·책·쿠션·러그·거울·액자·식물)"
