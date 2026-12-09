@@ -1584,15 +1584,62 @@ def hide_opening(pid: str, oid: str, body: HiddenIn, s: Service = S):
     return s.set_opening_hidden(pid, oid, body.hidden)
 
 
+WindowStyle = Literal["auto", "fixed", "sliding2", "sliding4"]
+
+
 class OpeningSizeIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     width_m: Optional[float] = Field(None, gt=0, le=10, description="폭 (m)")
     height_m: Optional[float] = Field(None, gt=0, le=5, description="높이 (m)")
+    sill_m: Optional[float] = Field(None, ge=0, le=4, description="바닥에서 창 아래까지 (m)")
+    style: Optional[WindowStyle] = Field(None, description="창 종류: auto(크기로) · fixed 고정창 · sliding2·sliding4 미닫이")
 
 
 @app.put("/api/projects/{pid}/openings/{oid}/size")
 def size_opening(pid: str, oid: str, body: OpeningSizeIn, s: Service = S):
-    return s.set_opening_size(pid, oid, body.width_m, body.height_m)
+    return s.set_opening_size(pid, oid, body.width_m, body.height_m, body.sill_m, body.style)
+
+
+class WallMoveIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    distance_m: float = Field(ge=-6, le=6, description="벽에 수직으로 옮길 거리 (m). + = 집 바깥쪽")
+
+
+class WallHeightIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    height_m: float = Field(ge=0.1, le=5)
+
+
+class WallOpeningAddIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    type: Literal["door", "window"]
+    width_m: float = Field(ge=0.4, le=6)
+    height_m: Optional[float] = Field(None, ge=0.3, le=5)
+    sill_m: Optional[float] = Field(None, ge=0, le=4)
+    offset_m: Optional[float] = Field(None, ge=0, le=100)
+    style: Optional[WindowStyle] = None
+
+
+@app.post("/api/projects/{pid}/walls/{wid}/move")
+async def move_wall(pid: str, wid: str, body: WallMoveIn, s: Service = S):
+    """발코니 확장: 벽을 수직으로 옮긴다. 닿은 벽은 늘고 줄고, 나란한 벽(새시)까지 밀면 합친다. 3D를 다시 만든다"""
+    return await run_in_threadpool(s.move_wall, pid, wid, body.distance_m)
+
+
+@app.put("/api/projects/{pid}/walls/{wid}/height")
+async def wall_height(pid: str, wid: str, body: WallHeightIn, s: Service = S):
+    return await run_in_threadpool(s.set_wall_height, pid, wid, body.height_m)
+
+
+@app.post("/api/projects/{pid}/walls/{wid}/openings")
+async def add_wall_opening(pid: str, wid: str, body: WallOpeningAddIn, s: Service = S):
+    return await run_in_threadpool(s.add_wall_opening, pid, wid, body.type, body.width_m, body.height_m, body.sill_m, body.style, body.offset_m)
+
+
+@app.post("/api/projects/{pid}/walls/undo")
+async def undo_wall_change(pid: str, s: Service = S):
+    """가장 최근의 벽 옮기기·벽 높이·벽에 창 넣기를 되돌린다"""
+    return await run_in_threadpool(s.undo_wall_change, pid)
 
 
 class OpeningHangIn(BaseModel):

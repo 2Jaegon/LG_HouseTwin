@@ -379,6 +379,8 @@ def _door_extras(o, wall_len: float, openings) -> dict:
     """웹 3D가 문짝을 다는 데 쓰는 값: 경첩·열리는 쪽(도면에서 읽은 문), 미닫이면 여는 방식과
     문짝이 비켜날 수 있는 길이(slide_room = 벽 시작 쪽·끝 쪽에 남은 벽. 벽 끝이나 같은 벽의 다음 문·창까지)"""
     out = {k: v for k, v in (("hinge", o.hinge), ("swing", o.swing)) if v} if o.hinge else {}
+    if o.style:
+        out["style"] = o.style
     if o.operation != "sliding":
         return out
     a, b = o.offset_m, o.offset_m + o.width_m

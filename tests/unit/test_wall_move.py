@@ -1,0 +1,126 @@
+"""발코니 확장: 벽 하나를 수직으로 옮기면 닿은 벽이 늘고 줄고, 새시까지 밀면 합쳐진다 (worker/wall_edit.move_wall)."""
+import pytest
+
+from core.models import MeasuredDims, Opening, Room, ScannedDims, Wall
+from worker.wall_edit import move_wall, moved_points, outward, set_wall_height
+
+
+def wall(wid, a, b, t=0.2, h=2.4):
+    length = round(((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5, 3)
+    return Wall(wall_id=wid, start=a, end=b, thickness_m=t, scanned=ScannedDims(length_m=length, height_m=h))
+
+
+def op(oid, wid, offset, kind="door", width=0.9, h=2.1, sill=0.0):
+    return Opening(opening_id=oid, type=kind, wall_id=wid, offset_m=offset, width_m=width, height_m=h, sill_m=sill)
+
+
+def balcony(openings=(), floor=None):
+    """4 × 3 m 거실(y 0~3) 위로 1.5 m 발코니(y 3~4.5). w3이 거실·발코니 사이 벽, w7이 새시"""
+    walls = [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0)),
+             wall("w5", (0, 3), (0, 4.5)), wall("w6", (4, 3), (4, 4.5)), wall("w7", (0, 4.5), (4, 4.5))]
+    return Room(source="floorplan_image", walls=walls, openings=list(openings), floor=floor)
+
+
+def ends(room, wid):
+    w = room.wall(wid)
+    return [tuple(round(v, 3) for v in w.start), tuple(round(v, 3) for v in w.end)]
+
+
+def test_outward_points_away_from_the_middle_of_the_house():
+    room = balcony()
+    assert outward(room, "w3") == pytest.approx((0, 1))
+    assert outward(room, "w1") == pytest.approx((0, -1))
+
+
+def test_moving_the_balcony_wall_out_stretches_the_room_walls_and_shrinks_the_balcony_sides():
+    room = balcony(openings=[op("d1", "w3", 1.0)])
+    after, info = move_wall(room, "w3", 1.0)
+    assert ends(after, "w3") == [(4, 4), (0, 4)]
+    assert ends(after, "w2") == [(4, 0), (4, 4)] and after.wall("w2").scanned.length_m == 4.0
+    assert ends(after, "w4") == [(0, 4), (0, 0)]
+    assert ends(after, "w5") == [(0, 4), (0, 4.5)] and after.wall("w5").scanned.length_m == 0.5
+    assert ends(after, "w6") == [(4, 4), (4, 4.5)]
+    assert [o.opening_id for o in after.openings] == ["d1"] and after.openings[0].offset_m == 1.0  # 문은 벽과 같이 간다
+    assert info["merged"] is False and set(info["stretched"]) == {"w2", "w4", "w5", "w6"}
+
+
+def test_pushing_the_wall_to_the_sash_merges_the_balcony_into_the_room():
+    room = balcony(openings=[op("d1", "w3", 1.0), op("c1", "w7", 0.5, "window", 3.0, 1.2, 0.9)])
+    after, info = move_wall(room, "w3", 1.5)
+    ids = {w.wall_id for w in after.walls}
+    assert ids == {"w1", "w2", "w4", "w7"}  # 옮긴 벽은 새시와 겹쳐 없어지고, 발코니 옆벽은 0이 되어 없어진다
+    assert ends(after, "w2") == [(4, 0), (4, 4.5)] and ends(after, "w4") == [(0, 4.5), (0, 0)]
+    assert [o.opening_id for o in after.openings] == ["c1"]  # 발코니 문은 없어지고 새시 창은 남는다
+    assert info["merged"] is True and set(info["removed"]) == {"w3", "w5", "w6"}
+
+
+def test_moving_inward_past_the_end_of_a_side_wall_is_refused():
+    with pytest.raises(ValueError):
+        move_wall(balcony(), "w3", -3.5)
+
+
+def test_a_wall_continuing_on_the_same_line_gets_a_short_wall_to_close_the_gap():
+    walls = [wall("wa", (0, 0), (2, 0)), wall("wb", (2, 0), (4, 0)), wall("w2", (4, 0), (4, 3)),
+             wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0))]
+    room = Room(source="floorplan_image", walls=walls)
+    after, info = move_wall(room, "wa", 0.5)  # 바깥(-y)으로
+    assert ends(after, "wa") == [(0, -0.5), (2, -0.5)]
+    assert ends(after, "w4") == [(0, 3), (0, -0.5)]
+    assert ends(after, "wb") == [(2, 0), (4, 0)]
+    [jog] = info["added"]
+    assert sorted(ends(after, jog)) == [(2, -0.5), (2, 0)] and after.wall(jog).thickness_m == 0.2
+
+
+def test_wall_ending_on_a_wall_that_stays_does_not_follow():
+    """T자: 옮기는 벽 끝에 선 칸막이가 그대로 남는 옆 벽에도 닿아 있으면 따라오지 않는다"""
+    walls = [wall("wa", (0, 0), (2, 0)), wall("wb", (2, 0), (4, 0)), wall("w2", (4, 0), (4, 3)),
+             wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0)), wall("wc", (2, 0), (2, 3), t=0.1)]
+    after, _ = move_wall(Room(source="floorplan_image", walls=walls), "wa", 0.5)
+    assert ends(after, "wc") == [(2, 0), (2, 3)]
+
+
+def test_opening_on_a_stretched_wall_stays_where_it_was():
+    room = balcony(openings=[op("c2", "w4", 1.0, "window", 1.0, 1.2, 0.9)])  # w4는 (0,3)에서 시작: 창은 y 2~1
+    after, _ = move_wall(room, "w3", 1.0)
+    assert after.openings[0].offset_m == 2.0
+
+
+def test_stretched_wall_forgets_its_taped_length_but_keeps_the_height():
+    room = balcony()
+    walls = [w.model_copy(update={"measured": MeasuredDims(length_m=3.0, height_m=2.3, by="customer")}) if w.wall_id == "w2" else w
+             for w in room.walls]
+    after, _ = move_wall(room.model_copy(update={"walls": walls}), "w3", 1.0)
+    assert after.wall("w2").measured.length_m is None and after.wall("w2").measured.height_m == 2.3
+
+
+def test_floor_outline_on_the_moved_wall_moves_with_it():
+    room = balcony(floor=[(0, 0), (4, 0), (4, 3), (0, 3)])
+    after, _ = move_wall(room, "w3", 1.0)
+    assert [tuple(p) for p in after.floor] == [(0, 0), (4, 0), (4, 4), (0, 4)]
+
+
+def test_moved_points_leaves_points_off_the_wall_alone():
+    w = wall("w3", (4, 3), (0, 3))
+    assert moved_points([(0, 0), (2, 3.05), (6, 3)], w, (0, 1)) == [(0, 0), (2, 4.05), (6, 3)]
+
+
+def test_unknown_wall_and_too_far_are_refused():
+    with pytest.raises(KeyError):
+        move_wall(balcony(), "w99", 1.0)
+    with pytest.raises(ValueError):
+        move_wall(balcony(), "w3", 0.0)
+
+
+def test_lowering_a_wall_trims_its_windows_and_drops_what_no_longer_fits():
+    room = balcony(openings=[op("d1", "w3", 0.2), op("c1", "w3", 2.0, "window", 1.2, 1.2, 0.9)])
+    after, gone = set_wall_height(room, "w3", 1.2)
+    assert after.wall("w3").scanned.height_m == 1.2
+    assert gone == ["c1"]  # 창 아래 900에서 1,200 벽 위까지 30 cm도 안 남는다
+    assert after.openings[0].opening_id == "d1" and after.openings[0].height_m == pytest.approx(1.15)
+
+
+def test_wall_height_must_be_sensible():
+    with pytest.raises(ValueError):
+        set_wall_height(balcony(), "w3", 0.05)
+    with pytest.raises(ValueError):
+        set_wall_height(balcony(), "w3", 6.0)
