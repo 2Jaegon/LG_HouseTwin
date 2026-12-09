@@ -39,6 +39,19 @@ def test_existing_cabinet_uses_measured_inside_as_typed():
     assert interior(c) == {"w": 925, "h": 1880, "d": None, "source": "measured"}
 
 
+def test_existing_cabinet_outer_follows_the_measured_inside_so_3d_matches():
+    """기존 장 안쪽을 재면 3D 외경도 그만큼 (외경 = 실측 안쪽 + 판재). 안 잰 축은 그대로."""
+    c = normalize({"kind": "fridge", "mode": "existing", "outer_mm": {"w": 958, "h": 2300, "d": 720},
+                   "measured_mm": {"w": 925, "h": 1880, "d": None}, "parts": {"side_l": 40}})
+    assert c["outer_mm"] == {"w": 925 + 40 + 18, "h": 1880 + 400, "d": 720}
+    dw = normalize({"kind": "dishwasher", "mode": "existing", "measured_mm": {"w": 602, "h": 818, "d": 580}})
+    p = dw["parts"]
+    assert dw["outer_mm"]["w"] == 602 + p["side_l"] + p["side_r"] + p.get("filler_l", 0) + p.get("filler_r", 0)
+    assert dw["outer_mm"]["h"] == 818 + p["counter"] and dw["outer_mm"]["d"] == 580 + p.get("back", 0)
+    new = normalize({"kind": "fridge", "mode": "new", "outer_mm": {"w": 958, "h": 2300, "d": 720}})
+    assert new["outer_mm"] == {"w": 958, "h": 2300, "d": 720}
+
+
 def test_suggest_new_housing_from_official_rule_only():
     c = suggest("fridge", RULES.get("G646GBB031"))
     assert interior(c) == {"w": 922, "h": 1869, "d": 720, "source": "designed"}
