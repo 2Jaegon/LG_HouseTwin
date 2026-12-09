@@ -321,68 +321,6 @@ function holesOn(w, spots, inv, p) {
 const ONE = new THREE.Vector3(1, 1, 1);
 const spotsOf = (meshes) => meshes.map((o) => ({ x: o.position.x, y: o.position.y, z: o.position.z, w: o.scale.x, h: o.scale.y }));
 
-// 창밖: 유리 너머로 보이는 하늘빛. 방 안쪽에서만 보인다 (밖에서 내려다볼 때는 안 보이게 한쪽 면만)
-// 그림 한 장을 모든 창이 같이 쓴다. 세로는 바닥에서 잰 높이(0 ~ SKY_H m), 가로는 벽을 따라 SKY_W m마다 되풀이:
-// 창이 크든 작든 눈높이쯤에 먼 지평선이 오고, 그 위로 하늘과 옅은 구름이 보인다.
-const SKY_H = 3.0, SKY_W = 12, HORIZON = 0.36; // HORIZON = 그림에서 지평선 높이 (0 아래 ~ 1 위)
-let skyTex = null;
-function skyMaterial() {
-  if (!skyTex) {
-    const W = 1024, H = 256, c = document.createElement("canvas");
-    c.width = W; c.height = H;
-    const x = c.getContext("2d"), hy = H * (1 - HORIZON);
-    const g = x.createLinearGradient(0, 0, 0, hy);
-    g.addColorStop(0, "#6fa6dc"); g.addColorStop(0.6, "#9cc3e8"); g.addColorStop(1, "#cfe1ee");
-    x.fillStyle = g; x.fillRect(0, 0, W, hy);
-    let seed = 23;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const blob = (cx, cy, rx, ry, a) => { // 가장자리가 풀어지는 흰 덩이
-      const r = x.createRadialGradient(cx, cy, 0, cx, cy, rx);
-      r.addColorStop(0, `rgba(255,255,255,${a})`); r.addColorStop(1, "rgba(255,255,255,0)");
-      x.save(); x.translate(0, cy); x.scale(1, ry / rx); x.translate(0, -cy);
-      x.fillStyle = r; x.fillRect(cx - rx, cy - rx, rx * 2, rx * 2); x.restore();
-    };
-    for (let i = 0; i < 6; i++) { // 구름: 넓고 옅은 덩이를 겹쳐서. 좌우 끝이 이어지게 세 번 그린다
-      const cx = rnd() * W, cy = hy * (0.15 + rnd() * 0.5), n = 5 + Math.floor(rnd() * 4);
-      for (let k = 0; k < n; k++) {
-        const dx = (rnd() - 0.5) * 170, dy = (rnd() - 0.5) * 14, rx = 70 + rnd() * 80, a = 0.1 + rnd() * 0.14;
-        for (const wrap of [0, -W, W]) blob(cx + dx + wrap, cy + dy, rx, rx * 0.2, a);
-      }
-    }
-    // 먼 동네: 지평선 위로 조금 올라온 건물 윤곽을 옅게 두 겹 (멀수록 하늘빛에 묻힌다)
-    for (const [tone, top, alpha] of [["#a9bfd3", 24, 0.7], ["#8ea3b6", 14, 0.75]]) {
-      x.fillStyle = tone; x.globalAlpha = alpha;
-      let px = 0;
-      while (px < W) {
-        const bw = 10 + rnd() * 26, bh = rnd() < 0.2 ? 0 : 3 + rnd() * top;
-        x.fillRect(px, hy - bh, bw, bh + 2);
-        px += bw + (rnd() < 0.3 ? rnd() * 18 : 0);
-      }
-    }
-    x.globalAlpha = 1;
-    const low0 = x.createLinearGradient(0, hy, 0, H); // 지평선 아래: 먼 땅이 아래로 갈수록 밝게 풀린다
-    low0.addColorStop(0, "#93a5ab"); low0.addColorStop(0.35, "#a3b0a8"); low0.addColorStop(1, "#bcc5b6");
-    x.fillStyle = low0; x.fillRect(0, hy, W, H - hy);
-    const haze = x.createLinearGradient(0, hy - 46, 0, hy + 30); // 지평선 언저리의 뿌연 빛
-    haze.addColorStop(0, "rgba(226,236,243,0)"); haze.addColorStop(0.6, "rgba(226,236,243,0.5)"); haze.addColorStop(1, "rgba(226,236,243,0)");
-    x.fillStyle = haze; x.fillRect(0, hy - 46, W, 76);
-    skyTex = new THREE.CanvasTexture(c);
-    skyTex.colorSpace = THREE.SRGBColorSpace;
-    skyTex.wrapS = THREE.RepeatWrapping;
-    skyTex.anisotropy = 4;
-  }
-  // 깊이를 안 쓴다: 창틀 그늘(AO)이 창밖 그림에 얼룩처럼 지지 않게
-  return new THREE.MeshBasicMaterial({ map: skyTex, toneMapped: false, transparent: true, depthWrite: false });
-}
-/** 창밖 그림 한 조각: 벽을 따라 잰 자리(u0~u1, 벽 가운데 0)와 바닥에서 잰 높이(y0~y1)에 맞는 부분만 보인다 */
-function skyPlane(u0, u1, y0, y1, shift) {
-  const geo = new THREE.PlaneGeometry(u1 - u0, y1 - y0), uv = geo.attributes.uv;
-  for (let i = 0; i < uv.count; i++) {
-    uv.setXY(i, (u0 + uv.getX(i) * (u1 - u0)) / SKY_W + shift, HORIZON + (y0 + uv.getY(i) * (y1 - y0) - EYE_M) / SKY_H);
-  }
-  return new THREE.Mesh(geo, skyMaterial());
-}
-const EYE_M = 1.5;
 
 /** 걸레받이: 바닥까지 내려오는 문·유리문 자리는 비운다. 벽이 뚫릴 때마다 다시 맞춘다 */
 function fitBaseboard(w) {
@@ -396,15 +334,16 @@ function fitBaseboard(w) {
     : new THREE.BufferGeometry();
 }
 
-/** 창 유리: 맑게 비치고 방과 하늘이 살짝 어린다 (겹유리라 여러 장이 겹쳐도 뿌옇지 않게 옅게) */
+/** 창 유리: 그림 없이 맑게 비치고 방이 살짝 어린다 (겹유리라 여러 장이 겹쳐도 뿌옇지 않게 옅게) */
 export const GLASS_OPACITY = 0.07;
 export function glassLook(m) {
+  if (m.map) { m.map = null; m.needsUpdate = true; } // 유리에는 그림을 두지 않는다
   m.color.set(0x56707a); // 어두운 청록: 밝은 조명에서도 유리가 하얗게 뜨지 않는다
   Object.assign(m, { transparent: true, opacity: GLASS_OPACITY, roughness: 0.85, metalness: 0, depthWrite: false, envMapIntensity: 0.2 }); // 매끈하게 두면 조명이 흰 점으로 맺힌다
   return m;
 }
 
-/** 창이 있는 자리의 벽을 뚫고 그 너머에 창밖 하늘빛을 둔다: 유리가 비쳐 보인다.
+/** 창·문이 있는 자리의 벽을 뚫는다. 유리 너머에는 그림을 두지 않는다: 맑은 유리로 바깥이 그대로 보인다.
  *  extra = 새로 단 창·유리문 자리 (바뀔 때마다 다시 부른다) */
 export function cutWalls(model, extra = []) {
   const walls = [], wins = [], doors = [];
@@ -414,28 +353,14 @@ export function cutWalls(model, extra = []) {
     else if (o.userData?.kind === "window" && o.visible) wins.push(o);
     else if ((o.userData?.kind === "door" || o.userData?.kind === "opening") && o.visible) doors.push(o); // 트인 곳도 문처럼 뚫는다
   });
+  // 예전에 붙이던 창밖 그림(하늘·구름·먼 동네)이 남아 있으면 치운다
   const old = model.getObjectByName("outside");
   if (old) { old.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); model.remove(old); }
-  const outside = new THREE.Group();
-  outside.name = "outside";
-  const mid = new THREE.Vector3();
-  walls.forEach((w) => mid.add(w.position));
-  mid.divideScalar(walls.length || 1);
-  // 문 자리도 벽을 뚫는다 (문짝이 그 자리를 채운다). 창밖 하늘은 창에만 둔다
+  // 문 자리도 벽을 뚫는다 (문짝이 그 자리를 채운다)
   const spots = [...spotsOf(wins), ...extra.filter((s) => !s.door)], inv = new THREE.Matrix4(), p = new THREE.Vector3();
   const doorSpots = [...spotsOf(doors), ...extra.filter((s) => s.door)];
-  walls.forEach((w, wi) => {
-    const sky = holesOn(w, spots, inv, p), holes = [...sky, ...holesOn(w, doorSpots, inv, p)];
-    const out = -Math.sign(p.copy(mid).applyMatrix4(inv).z) || 1; // 방 가운데의 반대쪽이 밖
-    for (const [u0, u1, v0, v1] of sky) {
-      const m = skyPlane(out > 0 ? -u1 : u0, out > 0 ? -u0 : u1, v0 + w.scale.y / 2, v1 + w.scale.y / 2, wi * 0.37);
-      m.position.set((u0 + u1) / 2, (v0 + v1) / 2, out * (w.scale.z / 2 + 0.085)).applyQuaternion(w.quaternion).add(w.position);
-      m.quaternion.copy(w.quaternion);
-      if (out > 0) m.rotateY(Math.PI); // 앞면이 방 안을 보게
-      m.raycast = () => {};
-      m.renderOrder = -1; // 유리보다 먼저 그린다
-      outside.add(m);
-    }
+  walls.forEach((w) => {
+    const holes = [...holesOn(w, spots, inv, p), ...holesOn(w, doorSpots, inv, p)];
     const key = holes.map((h) => h.map((v) => v.toFixed(3)).join(",")).join("|");
     w.userData.solid ??= w.geometry;
     w.userData.holes = holes;
@@ -446,7 +371,6 @@ export function cutWalls(model, extra = []) {
     w.geometry = holes.length ? piecesGeometry(wallPieces(w.scale.x, w.scale.y, holes), w.scale.x, w.scale.y) : w.userData.solid;
     paintWall(w); // 방마다 벽지가 다르면 방 경계에서도 자른다
   });
-  model.add(outside);
 }
 
 export function shadowShell(model, extra = []) {

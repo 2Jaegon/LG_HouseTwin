@@ -376,3 +376,37 @@ test("두꺼운 벽의 문도 문 폭 그대로 지나간다 (벽 끝이 문 자
   p = walkTo(p, [4.5, 1.4], w);
   assert.ok(p[0] > 4, `문을 지나 옆 방으로 ${p}`);
 });
+
+// 걸어 보기 마우스 고정 (지예 2026-12-09): 들어가면 마우스를 고정해 움직이는 대로 둘러보고, Esc면 풀려 끌기로 돌아간다.
+// 풀린 뒤에는 화면을 한 번 누르면 다시 고정, 누른 채 끌면 그동안은 예전처럼 끌어서 둘러본다.
+test("화면을 눌렀다 뗀 것(조금 흔들려도)은 누르기, 끌었으면 끌기", async () => {
+  const { isClick, CLICK_PX } = await import("../../apps/web/js/walk.js");
+  assert.ok(CLICK_PX >= 3 && CLICK_PX <= 8);
+  assert.equal(isClick({ x: 100, y: 100 }, { x: 100, y: 100 }), true);
+  assert.equal(isClick({ x: 100, y: 100 }, { x: 103, y: 102 }), true);
+  assert.equal(isClick({ x: 100, y: 100 }, { x: 140, y: 100 }), false);
+  assert.equal(isClick(null, { x: 1, y: 1 }), false);
+});
+
+test("마우스로 누른 것만 다시 고정한다: 손가락·펜으로 톡 누르면 고정하지 않는다 (터치 노트북)", async () => {
+  const { clickLocks } = await import("../../apps/web/js/walk.js");
+  const a = { x: 100, y: 100 }, b = { x: 101, y: 100 };
+  assert.equal(clickLocks(a, b, "mouse"), true);
+  assert.equal(clickLocks(a, b, "touch"), false);
+  assert.equal(clickLocks(a, b, "pen"), false);
+  assert.equal(clickLocks(a, { x: 160, y: 100 }, "mouse"), false);
+});
+
+test("안내 글: 고정 전에는 누르면 고정, 고정 중에는 Esc로 풀기, 손 화면은 끌기만", async () => {
+  const { walkHint } = await import("../../apps/web/js/walk.js");
+  const free = walkHint({ touch: false, locked: false });
+  assert.match(free, /누르/);
+  assert.match(free, /W A S D/);
+  assert.doesNotMatch(free, /Esc/);
+  const locked = walkHint({ touch: false, locked: true });
+  assert.match(locked, /Esc/);
+  assert.match(locked, /W A S D/);
+  const touch = walkHint({ touch: true, locked: false });
+  assert.match(touch, /끌어서/);
+  assert.doesNotMatch(touch, /Esc|W A S D/);
+});
