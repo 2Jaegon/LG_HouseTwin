@@ -59,7 +59,8 @@ RULES = [
     # 광파오븐 (2026-12-09): 제품 페이지 '설치환경' 행 '윗면 20cm 이상, 측면/뒷면 벽과 10cm 이상, 바닥에서 85cm 이상'
     *[([m], 100, 200, 100, None,
        f"광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 {PAGE}/microwaves-and-ovens/{m.lower()}")
-      for m in ("MLJ39HW", "MLJ39KR", "MLJ39PR", "MLJ32PWSO")],
+      for m in ("MLJ39HW", "MLJ39KR", "MLJ39PR", "MLJ32PWSO", "MLJ32EWSO", "MLJ32HWS", "MLJ32HRS", "MLJ32MRS",
+                 "MLJ39EWO", "MLJ39WW", "MLJ39EW", "ML39BW")],
     # 식기세척기: 빌트인 DU*(150mm 걸레받이)·DE*(100mm 낮은 걸레받이). 이격 대신 싱크대 안쪽 치수
     (["DUE4BGL1E", "DUE1BGL1E", "DUE6BGE", "DUE6BGL2E", "DUE6EWL2E", "DUE6BGL1E", "DUE5BGL1E", "DUE6BGL3E", "DUE4BGE",
       "DUE1BGLE", "DUE5BGL2E", "DUE5MBL2E", "DUE6GLE", "DUE5BGHE", "DUE5BGE", "DUE6BGLE", "DUE6GLHE", "DUE6PFL3E",
