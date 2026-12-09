@@ -1,5 +1,5 @@
 {
-  "_note": "맞춤장 미리보기용 마감. LG 가전의 공식 색(products.json cmf_options)과 따로 둔다. 색값은 화면에서 보기 위한 근사값이고 특정 브랜드 제품 색이 아니다. kind: matte(무광) · gloss(유광) · wood(나무결) · stone(돌) · metal(손잡이·프레임)",
+  "_note": "맞춤장 미리보기용 마감. LG 가전의 공식 색(products.json cmf_options)과 따로 둔다. 색값은 화면에서 보기 위한 근사값이고 특정 브랜드 제품 색이 아니다. kind: matte(무광) · gloss(유광) · wood(나무결, grain h면 가로 결) · stone(돌) · stone_veined(결 대리석, vein_hex 결 색, vein_style bold면 굵은 결·얼룩) · travertine(트래버틴) · plaster(미장) · metal(손잡이·프레임). tone_basis photo_approx 항목은 주방 사진(photo_ids)을 보고 같은 사진 안 상대 밝기로 맞춘 근삿값이다. 사진의 조명·화이트밸런스가 들어 있어 실제 색과 다를 수 있다. 손잡이 id가 groove_로 시작하면 막대 대신 홈 프로파일이다",
   "panel": [
     {"id": "warmwhite_matte", "label": "웜화이트 무광", "hex": "#F3EFE7", "kind": "matte"},
     {"id": "warmwhite_gloss", "label": "웜화이트 유광", "hex": "#F4F0E9", "kind": "gloss"},
@@ -13,18 +13,38 @@
     {"id": "sage_matte", "label": "세이지 무광", "hex": "#A9B4A0", "kind": "matte"},
     {"id": "navy_matte", "label": "네이비 무광", "hex": "#2F3D52", "kind": "matte"},
     {"id": "lightoak", "label": "라이트오크", "hex": "#CDAE84", "kind": "wood"},
-    {"id": "walnut", "label": "월넛", "hex": "#6E4C34", "kind": "wood"}
+    {"id": "walnut", "label": "월넛", "hex": "#6E4C34", "kind": "wood"},
+    {"id": "plaster_lightgreige", "label": "미장 라이트그레이지", "hex": "#DDD8CF", "kind": "plaster", "tone_basis": "photo_approx", "photo_ids": [12, 5]},
+    {"id": "plaster_greige", "label": "미장 그레이지", "hex": "#C9C0B2", "kind": "plaster", "tone_basis": "photo_approx", "photo_ids": [5, 6]},
+    {"id": "smoked_oak", "label": "스모크 오크", "hex": "#7B6F62", "kind": "wood", "tone_basis": "photo_approx", "photo_ids": [7]},
+    {"id": "wenge_dark", "label": "웬지 다크 (가로 결)", "hex": "#3B3027", "kind": "wood", "grain": "h", "tone_basis": "photo_approx", "photo_ids": [3]},
+    {"id": "charcoal_oak", "label": "차콜 오크", "hex": "#35332F", "kind": "wood", "tone_basis": "photo_approx", "photo_ids": [4]},
+    {"id": "marble_white_panel", "label": "결 대리석 도어", "hex": "#E6E2DC", "vein_hex": "#8E8984", "kind": "stone_veined", "tone_basis": "photo_approx", "photo_ids": [1, 2]},
+    {"id": "cream_matte", "label": "크림 무광", "hex": "#E8DFCE", "kind": "matte", "tone_basis": "photo_approx", "photo_ids": [11]},
+    {"id": "oak_medium", "label": "미디엄 오크", "hex": "#A8845E", "kind": "wood", "tone_basis": "photo_approx", "photo_ids": [1, 2]},
+    {"id": "smoked_oak_dark", "label": "다크 스모크 오크", "hex": "#4B3B2D", "kind": "wood", "tone_basis": "photo_approx", "photo_ids": [8]},
+    {"id": "taupe_greige_matte", "label": "토프 그레이지 무광", "hex": "#8A8074", "kind": "matte", "tone_basis": "photo_approx", "photo_ids": [3]}
   ],
   "top": [
     {"id": "stone_white", "label": "화이트 스톤", "hex": "#EEEDE9", "kind": "stone"},
     {"id": "stone_warmbeige", "label": "웜베이지 스톤", "hex": "#DCCFBD", "kind": "stone"},
-    {"id": "ceramic_dark", "label": "다크 세라믹", "hex": "#3B3936", "kind": "stone"}
+    {"id": "ceramic_dark", "label": "다크 세라믹", "hex": "#3B3936", "kind": "stone"},
+    {"id": "marble_white", "label": "결 대리석 화이트", "hex": "#ECE9E4", "vein_hex": "#A19C97", "kind": "stone_veined", "tone_basis": "photo_approx", "photo_ids": [8, 11]},
+    {"id": "marble_darkvein", "label": "짙은 결 대리석", "hex": "#DCD6D0", "vein_hex": "#2E2630", "vein_style": "bold", "kind": "stone_veined", "tone_basis": "photo_approx", "photo_ids": [3]},
+    {"id": "travertine_beige", "label": "트래버틴 베이지", "hex": "#CFC4B2", "kind": "travertine", "tone_basis": "photo_approx", "photo_ids": [7]},
+    {"id": "stone_lightgreige", "label": "라이트그레이지 스톤", "hex": "#D5CFC5", "kind": "stone", "tone_basis": "photo_approx", "photo_ids": [9, 10, 12]},
+    {"id": "steel_brushed", "label": "브러시드 스테인리스", "hex": "#B7B5B0", "kind": "metal", "tone_basis": "photo_approx", "photo_ids": [1]}
   ],
   "handle": [
     {"id": "steel", "label": "스테인리스", "hex": "#B9BBBC", "kind": "metal"},
     {"id": "black", "label": "블랙", "hex": "#262626", "kind": "metal"},
     {"id": "brass", "label": "골드", "hex": "#B79A63", "kind": "metal"},
-    {"id": "push", "label": "손잡이 없음", "hex": null, "kind": "none"}
+    {"id": "push", "label": "손잡이 없음", "hex": null, "kind": "none"},
+    {"id": "groove_alu", "label": "홈 손잡이 알루미늄", "hex": "#A9AAA8", "kind": "metal", "tone_basis": "photo_approx", "photo_ids": [1, 10]},
+    {"id": "groove_black", "label": "홈 손잡이 블랙", "hex": "#211D19", "kind": "matte", "tone_basis": "photo_approx", "photo_ids": [3]},
+    {"id": "groove_brass", "label": "홈 손잡이 골드", "hex": "#B8975E", "kind": "metal", "tone_basis": "photo_approx", "photo_ids": [11]},
+    {"id": "groove_bronze", "label": "홈 손잡이 다크 브론즈", "hex": "#5A5045", "kind": "metal", "tone_basis": "photo_approx", "photo_ids": [5, 6]},
+    {"id": "groove_oak", "label": "홈 손잡이 오크", "hex": "#A8845E", "kind": "wood", "tone_basis": "photo_approx", "photo_ids": [1, 2]}
   ],
   "glass": [
     {"id": "clear", "label": "맑은 투명 유리", "hex": "#EAF2F1", "opacity": 0.12, "kind": "glass"},

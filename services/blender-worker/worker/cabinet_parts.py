@@ -35,8 +35,40 @@ def _frame(cab, out, y0, y1, zb, zf):
     return ends
 
 
+GROOVE, GROOVE_RECESS = 30, 15  # 홈 손잡이 높이(폭)·문 앞면에서 들어간 깊이. 기획 추정 (사진 비례), 폭을 바꿔도 그대로
+
+
+def _r(v):
+    return math.floor(v * 10 + .5) / 10
+
+
+def _groove(out, name, x, y):
+    """홈 손잡이: 앞판 한 모서리를 GROOVE만큼 줄이고 그 자리에 들어간 프로파일을 둔다.
+    앞판이 1200보다 높으면 손잡이 쪽 세로 모서리(J 홈), 아니면 손잡이에 가까운 가로 모서리. 유리문은 홈 없음."""
+    front = name[:-len("_handle")]
+    f = next((q for q in reversed(out) if q["name"] == front and q["role"] == "front"), None)
+    if f is None:
+        return
+    x0, y0, z0, x1, y1, z1 = f["box"]
+    za, zb = (z0, z1 - GROOVE_RECESS) if f.get("dir", 1) > 0 else (z0 + GROOVE_RECESS, z1)
+    if y1 - y0 > 1200:
+        if x >= (x0 + x1) / 2:
+            f["box"][3], box = _r(x1 - GROOVE), [x1 - GROOVE, y0, za, x1, y1, zb]
+        else:
+            f["box"][0], box = _r(x0 + GROOVE), [x0, y0, za, x0 + GROOVE, y1, zb]
+    elif y >= (y0 + y1) / 2:
+        f["box"][4], box = _r(y1 - GROOVE), [x0, y1 - GROOVE, za, x1, y1, zb]
+    else:
+        f["box"][1], box = _r(y0 + GROOVE), [x0, y0, za, x1, y0 + GROOVE, zb]
+    out.append(_bx(front + "_groove", "handle", box))
+
+
 def _grip(cab, out, name, x, y, z, vertical, direction=1):
-    if cab.get("finish", {}).get("handle") == "push":
+    handle = cab.get("finish", {}).get("handle")
+    if handle == "push":
+        return
+    if str(handle or "").startswith("groove_"):
+        _groove(out, name, x, y)
         return
     z0, z1 = (z, z + 30) if direction > 0 else (z - 30, z)
     out.append(_bx(name, "handle", [x - (6 if vertical else 80), y - (80 if vertical else 6), z0,

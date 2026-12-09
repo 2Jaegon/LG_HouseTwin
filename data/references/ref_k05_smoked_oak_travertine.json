@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_k05_smoked_oak_travertine",
+  "title": "K5 스모크 오크 키큰장 + 트래버틴",
+  "analyzed_by": {
+    "source": "사용자 제공 사진 직접 관찰 (주방 묶음 사진 7)",
+    "photo_checked": true,
+    "prompt_version": "manual-2026-12-08",
+    "model": null,
+    "image": "/img/kitchen-references/ref_k05_smoked_oak_travertine.webp",
+    "sha256": "257e5ad699a969ceb7195a8bfc938caed1baa481d2284373d578464dfe2c329a",
+    "image_source": "HouseTwin 렌더 (모듈 줄 세우기, 사진 미배포)",
+    "photo_sha256": ["d7f5a51d2b9800d3fd54912ec71f279cad74d7beb9ad00cd59b5f688512255a1"],
+    "photo_ids": [
+      7
+    ],
+    "evidence": [
+      "키큰장 벽: 팬트리(세로 막대) → 오븐 칸 → 냉장고 3도어(흰 유리문) + 냉장고 위 장 → 키큰장",
+      "앞쪽 트래버틴 상판, 끝 판이 트래버틴으로 바닥까지, 긴 옆면은 우드",
+      "키큰장·옆면은 세로 결 스모크 오크",
+      "반도형인지 아일랜드인지 사진으로 판별 불가"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "peninsula",
+    "alternatives": [
+      "island"
+    ],
+    "confidence": 0.5
+  },
+  "wallFill": {
+    "to_ceiling": true,
+    "continuous_front": true,
+    "appliances_integrated": true
+  },
+  "tallUnitPreferences": {
+    "block": true,
+    "contents": [
+      "pantry",
+      "oven",
+      "fridge",
+      "storage"
+    ],
+    "position": "side_wall"
+  },
+  "cabinetRules": {
+    "upper": "to_ceiling",
+    "lower": "unknown",
+    "door_style": "flat",
+    "handle": "bar"
+  },
+  "appliancePreferences": [
+    "oven",
+    "fridge",
+    "hood"
+  ],
+  "functionalZonePreferences": {
+    "sink_at_window": true,
+    "cooktop_own_wall": false,
+    "island_role": "unknown"
+  },
+  "counter": {
+    "continuous": null,
+    "corner_joined": null
+  },
+  "materialPreferences": {
+    "upper": "#7b6f62",
+    "lower": "#7b6f62",
+    "tall": "#7b6f62",
+    "counter": "#cfc4b2",
+    "backsplash": null,
+    "floor": null,
+    "upper_kind": "wood",
+    "lower_kind": "wood",
+    "tall_kind": "wood",
+    "counter_kind": "stone",
+    "island": "#7b6f62",
+    "island_kind": "wood"
+  },
+  "colorPalette": [
+    "#7b6f62",
+    "#cfc4b2"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "indirect_light": null,
+    "notes": [
+      "색은 사진 미리보기 근삿값이며 조명·그림자를 뺀 원색이 아니다",
+      "고른 가전과 설치 판정이 사진 선호보다 우선한다"
+    ]
+  },
+  "detailPreferences": {
+    "upper_niche": false,
+    "appliance_niche": true,
+    "backsplash_pattern": "unknown",
+    "floor_kind": "tile",
+    "end_panel": "waterfall",
+    "accent_band": false
+  },
+  "adaptationRules": [
+    "고른 가전 모델과 공식 이격을 먼저 지키고 남은 길이를 수납장·틈막이판으로 채운다"
+  ],
+  "confidence": 0.6,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "ceiling_height",
+    "peninsula_or_island",
+    "window_run",
+    "hood_installation"
+  ],
+  "paletteId": "pal_k05_smoked_oak_travertine",
+  "presetRules": {
+    "wallSequences": [
+      {
+        "wall": "키큰장 벽",
+        "photo_ids": [
+          7
+        ],
+        "visible": "벽 전체",
+        "modules": [
+          "tall_pantry",
+          "bay_oven",
+          "bay_fridge",
+          "over_fridge",
+          "tall_pantry"
+        ]
+      },
+      {
+        "wall": "반도형/아일랜드",
+        "photo_ids": [
+          7
+        ],
+        "visible": "끝 판과 긴 옆면",
+        "modules": [
+          "island",
+          "appliance:cooktop"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "text": "키큰장과 가전이 한 벽에 모여 있다",
+        "kind": "observed"
+      },
+      {
+        "text": "트래버틴 상판이 끝에서 바닥까지 이어진다",
+        "kind": "observed"
+      },
+      {
+        "text": "뒤쪽 창가에 싱크 줄이 있다 (일부만 보임)",
+        "kind": "observed"
+      },
+      {
+        "text": "고른 냉장고·조리기기의 공식 치수와 이격을 먼저 지킨다",
+        "kind": "required"
+      },
+      {
+        "text": "문·창을 막는 장은 넣지 않고 이유를 적는다",
+        "kind": "required"
+      },
+      {
+        "text": "아일랜드 둘레 통로를 확보하지 못하면 아일랜드를 넣지 않는다",
+        "kind": "required"
+      }
+    ],
+    "requiredModules": [
+      "sink_600|sink_800",
+      "bay_cooktop|appliance:cooktop",
+      "bay_fridge|appliance:refrigerator"
+    ],
+    "optionalModules": [
+      "island",
+      "tall_pantry",
+      "bay_oven",
+      "over_fridge"
+    ],
+    "checks": [
+      "반도형·아일랜드 판별 불가",
+      "창가 하부장은 사진 추가 필요 (보류)",
+      "섬 후드는 가전이라 모델링하지 않음",
+      "트래버틴 실물·두께 확인 필요"
+    ]
+  }
+}
