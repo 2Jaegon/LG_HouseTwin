@@ -42,6 +42,7 @@ LABELS = {
     "covers_window": "창을 가림",
     "entry_narrow": "방 문보다 제품이 커서 들여올 길 확인 필요",
     "clearance_unknown": "이격 정보 없음 (제품 치수만으로 판단)",
+    "clearance_short": "최소 설치 여유는 되지만 권장 여유는 빠듯해요",
     "scan_based": "스캔값 기준",
     "plan_only": "이 벽은 도면 값이라 실제 길이를 확인해야 해요",
     "front_blocked": "앞쪽 문 열림 공간 부족",
@@ -189,6 +190,22 @@ def _clear(p: Product) -> tuple[float, float, float, tuple[str, ...]]:
     missing = tuple(name for name, v in (("옆", side if side is not None else c.side_total), ("위", top), ("뒤", back))
                     if v is None)
     return (side or 0) / 1000, (back or 0) / 1000, (top or 0) / 1000, missing
+
+
+def _clear_max(p: Product) -> tuple[float, float, float]:
+    """최대(권장) 옆·뒤·위 이격(m). *_max가 없거나 최소보다 작으면 최소와 같다 (최소·최대 원칙)."""
+    side, back, top, _ = _clear(p)
+    c = p.clearance_mm
+    up = lambda lo, hi: lo if hi is None else max(lo, hi / 1000)  # noqa: E731
+    return up(side, c.side_max), up(back, c.back_max), up(top, c.top_max)
+
+
+def clearance_short_label(p: Product, short: list[str]) -> str:
+    """'최소 설치 여유는 되지만 권장 여유(뒤 100 mm)는 빠듯해요': 모자란 쪽의 최대값만 말한다."""
+    c = p.clearance_mm
+    want = {"옆": c.side_max, "위": c.top_max, "뒤": c.back_max}
+    bits = "·".join(f"{k} {want[k]:.0f} mm" for k in ("옆", "위", "뒤") if k in short and want[k] is not None)
+    return f"최소 설치 여유는 되지만 권장 여유({bits})는 빠듯해요" if bits else LABELS["clearance_short"]
 
 
 def clearance_unknown_label(missing: tuple[str, ...]) -> str:
@@ -480,6 +497,15 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
             add("tight", Verdict.CONDITIONAL, ref)
         elif P is not None and passage_ref is None and overlaps(P, poly):
             passage_ref = ref
+    # 최소·최대 원칙: 최소 여유로는 비었는데 최대(권장) 여유 안에 걸리는 쪽이 있으면 조건부
+    side_mx, back_mx, top_mx = _clear_max(product)
+    short: list[str] = []
+    if not (mounted or hung or hood):
+        grow = (("옆", rect(c, yaw, w_m, d_m, left=side_mx, right=side_mx, back=back)) if side_mx > side + EPS else None,
+                ("뒤", rect(c, yaw, w_m, d_m, left=side, right=side, back=back_mx)) if back_mx > back + EPS else None)
+        for name, big in filter(None, grow):
+            if any(overlaps(big, poly) and not overlaps(R, poly) and not overlaps(F, poly) for _k, _r, poly, _lo, _hi in obstacles):
+                short.append(name)
     if mounted and not on_wall:
         add("not_on_wall", Verdict.NO_FIT, label=None if product.sku == DOOR_SKU else WINDOW_OFF_WALL_LABEL)
     if passage_ref is not None and not any(r["code"] == "front_blocked" for r in reasons):
@@ -494,6 +520,10 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
             add("ceiling_low", Verdict.NO_FIT, wall.wall_id)
         elif slack < margin - EPS:
             add("ceiling_tight", Verdict.CONDITIONAL, wall.wall_id)
+        if slack >= -EPS and slack - (top_mx - top) < -EPS:
+            short.append("위")
+    if short:
+        add("clearance_short", Verdict.CONDITIONAL, label=clearance_short_label(product, short))
 
     # 문·창
     for op in room.openings:

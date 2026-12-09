@@ -137,6 +137,11 @@ class Clearance(_Strict):
     side_total: Optional[float] = None  # 한쪽에만 두어도 되는 옆 여유 (정수기: "옆 쪽으로 100mm"). 폭에 한 번만 더한다
     top: Optional[float] = None
     back: Optional[float] = None
+    # 최소·최대 원칙: LG 공식 자료끼리 값이 다르면 위 값은 작은 쪽(최소), 아래는 큰 쪽(최대). 없으면 최소와 같다
+    side_max: Optional[float] = None
+    side_total_max: Optional[float] = None
+    top_max: Optional[float] = None
+    back_max: Optional[float] = None
 
 
 class CmfOption(_Strict):

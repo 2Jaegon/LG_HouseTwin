@@ -324,7 +324,8 @@
       "clearance_mm": {
         "side": 4,
         "top": 9,
-        "back": null
+        "back": 25,
+        "top_max": 15
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -334,7 +335,7 @@
       },
       "spec_notes": [
         "제품 크기 (WxHxD, mm) 914 x 1,863 x 709: 제품 페이지 스펙 표",
-        "STEM Fit & Max (P606): 좌우 4mm·상단 9mm 이상, 2대 페어 설치 때 사이 8mm (뒤는 페이지에 없음): 제품 페이지 https://www.lge.co.kr/refrigerators/p606gbb092 (2026-12-09 확인)"
+        "STEM Fit & Max (P606): 좌우 4mm·상단 9mm 이상, 2대 페어 설치 때 사이 8mm: 제품 페이지 https://www.lge.co.kr/refrigerators/p606gbb092 / 후면 2.5cm·문 위 1.5cm: 제품 사용설명서 32쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=bR29vOS4B1oYl8i5Ad420Q (2026-12-08 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -3181,9 +3182,10 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 25,
+        "back": 100,
+        "top_max": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -3193,7 +3195,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 913 x 1,790 x 913: 제품 페이지 스펙 표",
-        "구분: 양문형"
+        "구분: 양문형",
+        "양문형 냉장고 (GC-M307SM3G): 후면 벽 사이 최소 10 cm, 문 위쪽과 설치장 사이 최소 2.5 cm, 천장과 좌우 벽면에서 최소 10 cm: 제품 사용설명서 20쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg (2026-12-09 확인)"
       ],
       "options": {
         "kind": "양문형",
@@ -3240,9 +3243,10 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 25,
+        "back": 100,
+        "top_max": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -3252,7 +3256,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 914 x 1,787 x 918: 제품 페이지 스펙 표",
-        "구분: 상냉장/하냉동"
+        "구분: 상냉장/하냉동",
+        "냉장고 (GC-M31FFQZE): 후면 벽 사이 최소 10 cm, 문 위쪽과 설치장 사이 최소 2.5 cm, 천장과 좌우 벽면에서 최소 10 cm: 제품 사용설명서 20쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=a8sdGu0vrerKMqWmu5nkQ (2026-12-09 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -3538,9 +3543,10 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 25,
+        "back": 100,
+        "top_max": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -3550,7 +3556,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 914 x 1,787 x 918: 제품 페이지 스펙 표",
-        "구분: 상냉장/하냉동"
+        "구분: 상냉장/하냉동",
+        "냉장고 (GC-M31FFCYE): 제품과 벽면 사이 최소 10 cm, 문 위쪽과 설치장 사이 최소 2.5 cm, 천장과 좌우 벽면에서 최소 10 cm: 제품 사용설명서 22쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw (2026-12-09 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -3597,9 +3604,10 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 25,
+        "back": 100,
+        "top_max": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -3609,7 +3617,7 @@
       },
       "spec_notes": [
         "제품 크기 (WxHxD, mm) 914 x 1,787 x 918: 제품 페이지 스펙 표",
-        "설치 공간·이격은 이 모델 자료에서 확인하지 못해 null"
+        "냉장고 (GC-M31FFCYE): 제품과 벽면 사이 최소 10 cm, 문 위쪽과 설치장 사이 최소 2.5 cm, 천장과 좌우 벽면에서 최소 10 cm: 제품 사용설명서 22쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw (2026-12-09 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -4369,9 +4377,10 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 25,
+        "back": 100,
+        "top_max": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -4381,7 +4390,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 914 x 1,860 x 918: 제품 페이지 스펙 표",
-        "구분: 상냉장/하냉동"
+        "구분: 상냉장/하냉동",
+        "냉장고 (GC-B31FDGVE·GC-M31FDGVE·GC-B31FFX9Q): 제품과 벽면 사이 최소 10 cm, 문 위쪽과 설치장 사이 최소 2.5 cm, 천장과 좌우 벽면에서 최소 10 cm: 제품 사용설명서 20쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA (2026-12-09 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -4546,9 +4556,10 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 25,
+        "back": 100,
+        "top_max": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -4558,7 +4569,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 914 x 1,787 x 918: 제품 페이지 스펙 표",
-        "구분: 상냉장/하냉동"
+        "구분: 상냉장/하냉동",
+        "냉장고 (GC-B31FDGVE·GC-M31FDGVE·GC-B31FFX9Q): 제품과 벽면 사이 최소 10 cm, 문 위쪽과 설치장 사이 최소 2.5 cm, 천장과 좌우 벽면에서 최소 10 cm: 제품 사용설명서 20쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA (2026-12-09 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -4605,9 +4617,10 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 25,
+        "back": 100,
+        "top_max": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -4617,7 +4630,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 914 x 1,860 x 918: 제품 페이지 스펙 표",
-        "구분: 상냉장/하냉동"
+        "구분: 상냉장/하냉동",
+        "냉장고 (GC-B31FDGVE·GC-M31FDGVE·GC-B31FFX9Q): 제품과 벽면 사이 최소 10 cm, 문 위쪽과 설치장 사이 최소 2.5 cm, 천장과 좌우 벽면에서 최소 10 cm: 제품 사용설명서 20쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA (2026-12-09 확인)"
       ],
       "options": {
         "kind": "상냉장/하냉동",
@@ -7081,9 +7095,10 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
+        "side": 50,
         "top": null,
-        "back": null
+        "back": 100,
+        "side_max": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -7093,7 +7108,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 600 x 1,383 x 629: 제품 페이지 스펙 표",
-        "구분: 일반형"
+        "구분: 일반형",
+        "소형 냉장고 (A202): 제품과 벽면 사이 최소 10 cm, 좌우 벽면에서 최소 5 cm: 제품 사용설명서 15쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA (2026-12-09 확인)"
       ],
       "options": {
         "kind": "일반형",
@@ -7138,9 +7154,10 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
+        "side": 50,
         "top": null,
-        "back": null
+        "back": 100,
+        "side_max": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -7150,7 +7167,7 @@
       },
       "spec_notes": [
         "제품 크기 (WxHxD, mm) 600 x 1,383 x 629 mm: 제품 페이지 스펙 표",
-        "설치 공간·이격은 이 모델 자료에서 확인하지 못해 null"
+        "소형 냉장고 (A202): 제품과 벽면 사이 최소 10 cm, 좌우 벽면에서 최소 5 cm: 제품 사용설명서 15쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA (2026-12-09 확인)"
       ],
       "options": {
         "kind": "일반형",
@@ -8426,9 +8443,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
+        "side": 100,
         "top": null,
-        "back": null
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -8438,7 +8455,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 463 x 820 x 482: 제품 페이지 스펙 표",
-        "구분: 일반형"
+        "구분: 일반형",
+        "소형 냉장고 (B053·B103): 제품과 벽면 사이는 최소 10 cm (스캔본, 그림으로 읽음): 제품 사용설명서 15쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ (2026-12-09 확인)"
       ],
       "options": {
         "kind": "일반형",
@@ -9131,9 +9149,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
+        "side": 100,
         "top": null,
-        "back": null
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -9143,7 +9161,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 443 x 501 x 450: 제품 페이지 스펙 표",
-        "구분: 일반형"
+        "구분: 일반형",
+        "소형 냉장고 (B053·B103): 제품과 벽면 사이는 최소 10 cm (스캔본, 그림으로 읽음): 제품 사용설명서 15쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ (2026-12-09 확인)"
       ],
       "options": {
         "kind": "일반형",
@@ -12671,9 +12690,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
+        "side": 100,
         "top": null,
-        "back": null
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -12683,7 +12702,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 920 x 949 x 691: 제품 페이지 스펙 표",
-        "구분: 뚜껑형"
+        "구분: 뚜껑형",
+        "김치냉장고 (K220·K225): 제품과 벽면 사이 최소 10 cm, 좌우 벽면에서 최소 10 cm: 제품 사용설명서 19쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ (2026-12-09 확인)"
       ],
       "options": {
         "kind": "뚜껑형",
@@ -12729,9 +12749,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
+        "side": 100,
         "top": null,
-        "back": null
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -12741,7 +12761,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 920 x 949 x 691: 제품 페이지 스펙 표",
-        "구분: 뚜껑형"
+        "구분: 뚜껑형",
+        "김치냉장고 (K220·K225): 제품과 벽면 사이 최소 10 cm, 좌우 벽면에서 최소 10 cm: 제품 사용설명서 19쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ (2026-12-09 확인)"
       ],
       "options": {
         "kind": "뚜껑형",
@@ -13434,9 +13455,10 @@
         "d": 662
       },
       "clearance_mm": {
-        "side": null,
+        "side": 100,
         "top": null,
-        "back": 50
+        "back": 50,
+        "back_max": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -13447,7 +13469,7 @@
       "spec_notes": [
         "크기 (WxHxD) 666 x 900 x 612: 제품 페이지 스펙 표",
         "구분: 뚜껑형",
-        "김치냉장고 (뚜껑형)100L (25년형・Z135): 후면 벽과 50mm 이상, 높이 900·깊이 662 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
+        "김치냉장고 (뚜껑형)100L (25년형・Z135): 후면 벽과 50mm 이상, 높이 900·깊이 662 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide / 벽면·좌우 벽면 10cm: 제품 사용설명서 17쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ (2026-12-08 확인)"
       ],
       "options": {
         "kind": "뚜껑형",
@@ -13493,9 +13515,10 @@
         "d": 741
       },
       "clearance_mm": {
-        "side": null,
+        "side": 100,
         "top": null,
-        "back": 50
+        "back": 50,
+        "back_max": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -13506,7 +13529,7 @@
       "spec_notes": [
         "크기 (WxHxD) 920 x 949 x 691: 제품 페이지 스펙 표",
         "구분: 뚜껑형",
-        "김치냉장고 (뚜껑형)200L (25년형・Z225): 후면 벽과 50mm 이상, 높이 949·깊이 741 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
+        "김치냉장고 (뚜껑형)200L (25년형・Z225): 후면 벽과 50mm 이상, 높이 949·깊이 741 이상: 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide / 벽면·좌우 벽면 10cm: 제품 사용설명서 19쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ (2026-12-08 확인)"
       ],
       "options": {
         "kind": "뚜껑형",
@@ -13610,9 +13633,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
+        "side": 100,
         "top": null,
-        "back": null
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -13622,7 +13645,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 666 x 900 x 612: 제품 페이지 스펙 표",
-        "구분: 뚜껑형"
+        "구분: 뚜껑형",
+        "김치냉장고 (K135): 제품과 벽면 사이 최소 10 cm, 좌우 벽면에서 최소 10 cm: 제품 사용설명서 17쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ (2026-12-09 확인)"
       ],
       "options": {
         "kind": "뚜껑형",
@@ -17816,7 +17840,9 @@
         "side": 50,
         "top": 110,
         "back": 100,
-        "side_total": 200
+        "side_total": 200,
+        "side_total_max": 350,
+        "back_max": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -17880,7 +17906,9 @@
         "side": 50,
         "top": 110,
         "back": 100,
-        "side_total": 200
+        "side_total": 200,
+        "side_total_max": 350,
+        "back_max": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -18007,7 +18035,9 @@
         "side": 50,
         "top": 110,
         "back": 100,
-        "side_total": 200
+        "side_total": 200,
+        "side_total_max": 350,
+        "back_max": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -18071,7 +18101,9 @@
         "side": 50,
         "top": 110,
         "back": 100,
-        "side_total": 200
+        "side_total": 200,
+        "side_total_max": 350,
+        "back_max": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -18198,7 +18230,9 @@
         "side": 50,
         "top": 110,
         "back": 100,
-        "side_total": 200
+        "side_total": 200,
+        "side_total_max": 350,
+        "back_max": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -18386,7 +18420,9 @@
         "side": 50,
         "top": 110,
         "back": 100,
-        "side_total": 200
+        "side_total": 200,
+        "side_total_max": 350,
+        "back_max": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -18512,7 +18548,9 @@
         "side": 50,
         "top": 110,
         "back": 100,
-        "side_total": 200
+        "side_total": 200,
+        "side_total_max": 350,
+        "back_max": 200
       },
       "door_swing_mm": 576.0,
       "cutout_mm": {
@@ -18762,7 +18800,9 @@
         "side": 50,
         "top": 110,
         "back": 100,
-        "side_total": 200
+        "side_total": 200,
+        "side_total_max": 350,
+        "back_max": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -19947,7 +19987,9 @@
         "side": 50,
         "top": 110,
         "back": 100,
-        "side_total": 200
+        "side_total": 200,
+        "side_total_max": 350,
+        "back_max": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -20787,7 +20829,9 @@
         "side": 50,
         "top": 110,
         "back": 100,
-        "side_total": 200
+        "side_total": 200,
+        "side_total_max": 350,
+        "back_max": 200
       },
       "door_swing_mm": 576.0,
       "cutout_mm": {
@@ -20851,7 +20895,9 @@
         "side": 50,
         "top": 110,
         "back": 100,
-        "side_total": 200
+        "side_total": 200,
+        "side_total_max": 350,
+        "back_max": 200
       },
       "door_swing_mm": 580.0,
       "cutout_mm": {
@@ -68062,9 +68108,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
+        "side": 100,
         "top": null,
-        "back": null
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -68075,7 +68121,8 @@
       "spec_notes": [
         "크기 (WxHxD) 443 x 501 x 450: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 색만 다른 같은 제품군 모델 B053S14과 같게"
+        "종류·설치 방식: 색만 다른 같은 제품군 모델 B053S14과 같게",
+        "소형 냉장고 (B053·B103): 제품과 벽면 사이는 최소 10 cm (스캔본, 그림으로 읽음): 제품 사용설명서 15쪽 https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ (2026-12-09 확인)"
       ],
       "options": {
         "kind": "일반형",

@@ -1003,7 +1003,7 @@
   ],
   "baseline": {
     "products_sha256": "1f2a4cfe75947cfddcd87d95044248ced2691b2ab3443095e92700489bcb460b",
-    "products_without_setup_guide_sha256": "d6cb4252b5ee97689b91ad12e65790f921725f14aba9533688c7f3d365cbc9af",
+    "products_without_setup_guide_sha256": "c4ab6588a672f7f3c03fad855169715135d4db613a60017361aab60d4b7fd6e4",
     "pairs_sha256": "bc7359fbb398ca5af183b9d83ded7ef9abc60274a39e8384f0682c331b8adb79",
     "non_laundry_index_sha256": "19387a6d65e1f8b48c7ef8383b0be913dc15aaaef9a4398c18cf1fd43e6bc39d",
     "non_laundry_handoff_sha256": "e29eb5da92553a32eb1c8d88ecac17550827c84890c7fdea00d2d6727d500d3e",
