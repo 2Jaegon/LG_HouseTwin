@@ -66,7 +66,7 @@ export function swapKinds(presets, kinds, cab) {
   const band = cab.tier === "wall" ? "wall" : "base";
   return presets.filter((p) => {
     const k = kinds[p.kind];
-    if (p.bay || k?.host?.length || NO_SWAP.includes(p.kind) || String(p.id).startsWith("living_") || p.id === cab.preset) return false;
+    if (p.bay || k?.host?.length || NO_SWAP.includes(p.kind) || String(p.id).startsWith("living_") || (p.room && p.room !== "kitchen") || p.id === cab.preset) return false;
     if ((k?.band === "wall" ? "wall" : "base") !== band) return false;
     return band === "wall" || (k?.band === "tall") === (cab.type === "tall");
   });
@@ -86,4 +86,11 @@ export function placementErrors(rep, cabs = {}) {
     if (d && limit && m.y0 + d.h > limit) errors.push(`${m.label}: ${ceiling.ok ? "확인한" : "스캔한"} 천장 높이를 넘어요. 치수나 천장 높이를 확인해 주세요`);
   }
   return [...new Set(errors)];
+}
+
+/** 방 세트(/runs/set) 응답 → 편집기 장 줄. 저장 전이라 id 없이, 자리·크기는 서버가 정한 그대로 */
+export function setRows(res, uid) {
+  const out = { base: [], wall: [] };
+  for (const t of ["base", "wall"]) for (const m of res?.rows?.[t] || []) out[t].push({ uid: uid(), preset: m.preset, outer_mm: m.outer_mm, s_mm: m.s_mm, fill: true });
+  return out;
 }

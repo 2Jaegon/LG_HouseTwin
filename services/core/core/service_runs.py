@@ -14,8 +14,10 @@ import math
 from recommender import bay, kitchen_req, niche
 from recommender.cabinet import KINDS, normalize, suggest
 from recommender.pose import Pose, _thick, room_center
-from recommender.runs import (TIERS, WALL_GAP_MM, align_counter, band, fit_spots, frame, from_s, josa, layout, preset_cfg, presets,
-                              to_s)
+from recommender.areas import is_dress, room_for, wall_side
+from recommender.cabinet_fit import size_bay
+from recommender.runs import (TIERS, WALL_GAP_MM, align_counter, band, fit_set, fit_spots, frame, from_s, josa, layout, preset_cfg, presets,
+                              sets_for, to_s)
 from recommender.wallspan import wall_chains, span_openings
 
 from .decor import PREFIX
@@ -121,9 +123,12 @@ class RunMixin:
                 along = sign * ((q[0] - p[0]) * u[0] + (q[1] - p[1]) * u[1])  # 끝점에서 안쪽으로 얼마나 들어와 있나
                 best = max(best, along + _thick(o) / 2 + CORNER_GAP_M)
             return best
+        # 장 정면: 방 세트는 영역 쪽(inward_xz, 세트에 저장), 아니면 집 가운데 쪽
+        saved = next((r for r in (p or {}).get("scene_state", {}).get("cab_runs", []) if w.wall_id in r.get("wall_ids", [r["wall_id"]])), None)
+        inward = tuple(saved["inward_xz"]) if saved and saved.get("inward_xz") else room_center(room)
         return {"wall_id": w.wall_id, "wall_ids": span["wall_ids"], "start": start, "end": end, "thickness_m": _thick(w),
                 "inset_start_m": inset(start, 1), "inset_end_m": inset(end, -1),
-                "inward_hint": room_center(room),
+                "inward_hint": inward,
                 "openings": span_openings(span, [v.model_dump() for v in room.walls], [o.model_dump() for o in room.openings]),
                 "source": WALL_SOURCE_KO.get(w.measured.by if w.measured and w.measured.length_m else None, "스캔"),
                 **({"ceiling": self._ceiling(room, p, w.wall_id, span["wall_ids"])} if p is not None else {})}
@@ -167,6 +172,12 @@ class RunMixin:
             cfg = suggest(cfg["kind"], self.cab_rules.get(sku), cfg) or cfg
             if pre:
                 cfg["preset"] = pre
+        if sku and cfg["mode"] == "new" and not spec.get("outer_mm") and cfg["kind"] == "appliance_tall":
+            self._cab_category_ok(cfg["kind"], sku)
+            # 세탁기·스타일러 등은 빌트인 공식 기준이 없다: 몸체 + LG 설치가이드 여유만큼 칸을 잡는다
+            cfg = size_bay(cfg, self.catalog.get(sku))
+            if pre:
+                cfg["preset"] = pre
         if spec.get("dims_by"):
             cfg["dims_by"] = spec["dims_by"]
         return cfg
@@ -192,6 +203,9 @@ class RunMixin:
         wall = self._wall_info(room, spec["wall_id"], p)
         if old_run is None and absolute and any(r["wall_id"] == wall["wall_id"] for r in runs):
             raise self._invalid("이 벽에는 이미 맞춤가구가 있어요. 그 벽을 다시 눌러 불러온 뒤 고쳐 주세요")
+        inward = (old_run or {}).get("inward_xz") or (spec.get("inward_xz") if old_run is None else None)
+        if inward:
+            wall["inward_hint"] = tuple(inward)
         fr = frame(wall)
         for mv in spec.get("moves") or []:  # 냉장고만 옮긴다. 장·위 수납장은 따라가지 않는다
             self._move_app(p, fr, wall, mv)
@@ -244,7 +258,7 @@ class RunMixin:
         run = {"run_id": rid, "wall_id": wall["wall_id"], "wall_ids": wall["wall_ids"],
                "room": spec.get("room") or (old_run or {}).get("room"),
                "start_mm": {t: max(-2000, min(20000, round(float((spec.get("start_mm") or {}).get(t, 0) or 0)))) for t in TIERS},
-               "rows": rows}
+               "rows": rows, **({"inward_xz": [round(float(v), 4) for v in inward]} if inward else {})}
         # 빠진 장은 지운다. 그 장에 연결만 한 가전은 남기고, 장과 같이 만든 가전만 같이 뺀다
         keep = set(cfgs)
         gone = {i for i in mine if i not in keep}
@@ -753,6 +767,37 @@ class RunMixin:
         self._rejudge_all(room, p)
         self._save_project(p)
         return self._rebuild(pid)
+
+    def run_set(self, pid: str, wall_id: str, set_id: str | None = None) -> dict:
+        """빈 벽에 놓아 볼 방 세트 (저장 안 함). 벽 한쪽의 영역으로 방(침실·현관·세탁실·거실)과 장 정면을 정한다.
+        돌려줌: {room, zone, inward_xz, set_id, sets, rows, span, reason}. 주방·영역 없는 벽·이미 세트가 있는 벽은 rows가 비어 있다."""
+        room, p = self.get_room(pid), self.get_project(pid)
+        wall = self._wall_info(room, wall_id, p)
+        if any(wall["wall_id"] in r.get("wall_ids", [r["wall_id"]]) for r in self._runs(p)):
+            raise self._invalid("이 벽에는 이미 맞춤가구가 있어요")
+        side = wall_side(wall["start"], wall["end"], self.list_zones(pid))
+        kind = room_for(side["purpose"], side["name"]) if side else None
+        sets = sets_for(kind)
+        out = {"room": kind, "zone": {k: side[k] for k in ("zone_id", "purpose", "name")} if side else None,
+               "inward_xz": side["inward"] if side and kind else None,
+               "sets": [{"id": s["id"], "label": s["label"]} for s in sets],
+               "set_id": None, "rows": {"base": [], "wall": []}, "span": None, "reason": None}
+        if set_id is None:
+            if not sets:
+                return out
+            set_id = "dressroom" if side and is_dress(side["name"]) and kind == "bedroom" else sets[0]["id"]
+        elif set_id not in {s["id"] for s in presets()["starters"]}:
+            raise self._invalid(f"없는 세트: {set_id}")
+        if out["inward_xz"]:
+            wall["inward_hint"] = tuple(out["inward_xz"])
+        fr = frame(wall)
+        lay = layout(wall, {"start_mm": {"base": 0, "wall": 0}, "rows": {"base": [], "wall": []}}, {})
+        for x in self._wall_things(p, fr, lay, set()):  # 벽 앞 가구·가전은 자리를 차지한다
+            if x["y0"] < 2000:
+                for t in TIERS:
+                    lay["usage"][t]["free"] = [seg for a, b in lay["usage"][t]["free"] for seg in _cut((a, b), (x["s0"], x["s1"]))]
+        res = fit_set(lay, set_id, (wall.get("ceiling") or {}).get("mm"))
+        return {**out, "set_id": set_id, **res}
 
     def get_run(self, pid: str, run_id: str) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)

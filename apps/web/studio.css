@@ -1531,6 +1531,11 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .re-chip { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); font-size: 12.5px; color: var(--ink); cursor: pointer; white-space: nowrap; }
 .re-chip:hover { border-color: var(--lg); color: var(--lg); }
 .re-chip small { color: var(--graphite); margin-left: 3px; }
+.re-set { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 8px; }
+.re-set-h { font-size: 12.5px; font-weight: 700; color: var(--graphite); }
+.re-set-c { display: flex; flex-wrap: wrap; gap: 6px; }
+.re-set .re-chip.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+.re-set .hint-sm { margin: 0; }
 .re-body { display: flex; flex-direction: column; gap: 12px; min-height: 0; flex: 1 1 auto; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
 .re-main, .re-side { flex: none; }
 .re-usage { margin: 0 0 4px; font-size: 12.5px; color: var(--graphite); font-variant-numeric: tabular-nums; }
@@ -1557,7 +1562,8 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .re-start-in { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin: 8px 0; }
 .re-start-in .cab-num { width: 116px; }
 .re-pal { display: flex; flex-direction: column; gap: 6px; }
-.re-palroom { align-self: flex-start; }
+.re-palroom { align-self: flex-start; grid-template-columns: repeat(5, auto); }
+.re-palroom button { padding: 8px 10px; }
 .re-pgrp { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; align-items: start; }
 .re-pgrp > span { padding-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--graphite); }
 .re-pgrp > div { display: flex; flex-wrap: wrap; gap: 5px; }

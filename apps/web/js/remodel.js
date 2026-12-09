@@ -1136,7 +1136,7 @@ export async function customer(pid) {
       homeProfile: () => homeInfo?.profile, editHome: () => openOnb(),
       planned: plannedForFlow, // 온보딩에서 고른 구매 예정 가전을 배치안 가전 목록에 미리 담는다
       selectedSkus:()=>[...currentAppliances().skus],
-      initialZone:()=>comparisonZone(homeInfo?.profile,zones),
+      initialZone:()=>comparisonZone(homeInfo?.profile,zones), zones: () => zones,
       changeAppliances:()=>chooseDesignAppliances(currentAppliances()),
       builtIn: (sku) => ["built_in", "built_in_look"].includes(prodOf(sku)?.install_type), // 빌트인·빌트인 핏만 맞춤장에 넣는다
       placed: () => (realState || project.scene_state).placements,

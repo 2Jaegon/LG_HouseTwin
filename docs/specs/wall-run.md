@@ -1,10 +1,10 @@
-# 벽면 맞춤가구 (주방·거실)
+# 벽면 맞춤가구 (주방·거실·침실·현관·세탁실)
 
 벽 하나를 골라 하부 줄·상부 줄로 장을 늘어놓고, 하나의 빌트인 가구처럼 마감하는 기능. 장 하나하나는 그대로 맞춤장(`docs/specs/builtin-kitchen.md`)이다.
 
 ## 데이터
 
-- 세트: `scene_state.cab_runs = [{run_id, wall_id, room, start_mm: {base, wall}, rows: {base: [{id, s_mm?, fill?, gap_mm?}], wall: [...]}}]`.
+- 세트: `scene_state.cab_runs = [{run_id, wall_id, room, inward_xz?, start_mm: {base, wall}, rows: {base: [{id, s_mm?, fill?, gap_mm?}], wall: [...]}}]`.
   - 지금 편집기는 장마다 절대 위치 `s_mm`(정면도 왼쪽 끝에서 장 왼쪽 면까지)와 `fill`(천장까지 마감)을 적는다. 장 하나를 옮기거나 넓혀도 다른 장은 움직이지 않는다.
   - 예전 세트는 `gap_mm`로 쌓는다. 편집기에서 열면 지금 자리를 `s_mm`로 옮겨 적고 `fill`은 끈 채로 둔다.
 - 주방 설정: `scene_state.kitchen = {scope: full|edit|fridge, keep_sink, ceiling_mm}`. 천장 높이는 사람이 확인하거나 넣은 값만 여기에 둔다.
@@ -13,7 +13,11 @@
 - 프리셋: `data/catalog/cabinet_presets.json`. 치수는 몸체 기준이고 다리(걸레받이)·상판을 더해 외경을 만든다 (하부장 800 + 80 + 30 = 910). `source`로 출처를 나눈다.
   - `ikea_metod`, `ikea_besta`: 요청서에 적힌 IKEA 공개 치수를 시작값으로 썼다. 이 작업에서 IKEA 페이지를 다시 열어 보지 못해 `checked_at`은 비워 뒀다.
   - `housetwin`: 시안용 시작값. 아일랜드·TV월·코너·사이드보드·벤치·거실 상부장·좁은 장·홈카페장·가전 매입부. 제작·시공 규격이 아니다.
-- 시작 세트(`starters`)는 남아 있지만 편집기는 쓰지 않는다. 벽을 고르면 아무 장도 만들지 않는다.
+  - `ikea_pax`: 옷장·드레스룸·신발장. IKEA PAX 옷장프레임 공개 치수(폭 50/75/100, 깊이 58·신발장 35, 높이 201/236 cm). 236 프레임은 천장이 2370 mm 이상일 때만 쓴다.
+- 방 세트(`starters`): 방마다 `items`로 장을 늘어놓는다. `{"stretch": [...]}` 칸은 남은 폭을 그 프리셋들의 폭 선택지로 채운다(남는 폭이 가장 적게, 같으면 장 수가 적게).
+  - 침실: 붙박이장(`wardrobe`), 스타일러 칸 + 붙박이장(`wardrobe_styler`), 드레스룸(`dressroom`, 문 없는 행거·선반)
+  - 현관: 신발장(`shoes`), 슈케어 칸 + 신발장(`shoes_care`) · 세탁실: 워시타워 칸 + 수납장(`laundry`) · 거실: TV 벽(`tvwall`), 수납장(`storage`)
+  - 주방은 방 세트를 쓰지 않는다. 주방 벽을 고르면 예전처럼 아무 장도 만들지 않는다.
 
 ## 배치 계산 (`recommender/runs.py`)
 
@@ -34,17 +38,28 @@
 - 세트 밖 물건(벽·가구·스캔 물건)과 겹침은 평소 배치 판정(`_rejudge_all`)이 낸 까닭을 그대로 붙인다.
 - '상판선 맞추기'(`align`): 하부 장 상판 높이를 가장 많이 쓴 높이(같으면 왼쪽)에 맞춘다. 몸체는 그대로, 다리 높이만 바꾼다. 가전 매입부는 가전 공간이 바뀌니 그대로 두고 알린다. 누를 때만 한다.
 
+## 방 세트 (`runs.fit_set`, `areas.wall_side`)
+
+- 벽이 어느 방인지는 영역(`zones`)으로 정한다. 벽 양쪽 30 cm 앞 세 점(벽 길이 1/4·1/2·3/4)을 보고, 두 점 넘게 들어간 영역 중 침실 > 현관 > 세탁실 > 거실 순으로 고른다. 베란다는 세탁실, 이름에 '드레스'가 들어간 '기타' 영역은 침실로 본다.
+- 장 정면은 그 영역 쪽(`inward_xz`)이다. 집 가운데 쪽이 아니다. 세트를 저장하면 `inward_xz`가 세트에 남고, 다시 열거나 고쳐도 그 쪽을 본다.
+- 자리: 문·창(키큰장 높이 구간)·벽 앞 가구·가전(높이 2 m 아래)을 뺀 가장 긴 빈 구간. 남는 폭이 100 mm 이하면 왼쪽에 붙이고, 넘으면 가운데에 둔다. 가장 좁은 장 폭보다 짧거나 고정 장(가전 칸·TV장)이 안 들어가면 놓지 않고 까닭을 알린다.
+- 높이: 프리셋 높이 중 천장(확인값) − 10 mm 안에 드는 가장 큰 것. 천장을 모르면 가장 낮은 것.
+- 이미 세트가 있는 벽에는 제안하지 않는다.
+- 가전 키큰장(`appliance_tall`, 스타일러·슈케어·워시타워 칸): 넣은 모델의 몸체 + LG 설치가이드 여유(`clearance_mm`)로 안쪽을 정한다. 장 안 매입은 LG 공식 기준이 없어서 적합이라고 하지 않는다 (안 들어가면 부적합, 들어가면 '판정 불가', 여유 값이 없으면 '현장 확인').
+- 편집기: 영역이 있는 빈 벽을 누르면 그 방 기본 세트를 저장 안 한 채로 놓는다(`저장 안 됨`). 오른쪽 '세트' 칩으로 바꾸거나 '빈 벽'으로 비운다. 되돌리기로 빈 벽으로 돌아간다.
+
 ## API
 
 | 요청 | 하는 일 |
 |---|---|
 | `GET /api/cabinet/presets` | 프리셋·시작 세트·출처 |
+| `POST /api/projects/{pid}/runs/set` | `{wall_id, set_id?}` → 그 벽의 방·영역·정면 쪽·세트 목록과 놓을 장(`rows`, 자리 `s_mm`). 저장하지 않는다 |
 | `POST /api/projects/{pid}/runs/preview` | 사본에 적용해 결과와 사본 장면을 돌려준다. 저장하지 않는다 |
 | `POST /api/projects/{pid}/runs` | 확정. 같은 `run_id`면 그 세트를 고친다 (없어진 장은 지운다) |
 | `GET /api/projects/{pid}/runs/{rid}` | 저장된 세트의 결과 |
 | `DELETE /api/projects/{pid}/runs/{rid}` | 세트와 장을 지운다 (연결만 한 가전은 남김) |
 
-요청: `{run_id?, wall_id, absolute: true, room?, kitchen?: {scope, keep_sink, ceiling_mm}, moves?: [{id, s_mm}], rows}`.
+요청: `{run_id?, wall_id, absolute: true, room?, inward_xz?, kitchen?: {scope, keep_sink, ceiling_mm}, moves?: [{id, s_mm}], rows}`.
 `absolute`면 `run_id` 없이 이미 세트가 있는 벽에 새 세트를 만들려 하면 거절한다(겹쳐 만들지 않는다). `moves`는 이 벽의 냉장고만 옮긴다. 벽에 둔 냉장고는 등을 벽에서 5 mm 띄우고, 냉장고장 안 냉장고는 장 안에서 좌우로만(±300 mm, `cab_off_mm`) 옮긴다. 장은 따라가지 않는다.
 
 모듈: `{id?, preset? | kind?, s_mm?, fill?, over?, gap_mm, outer_mm?, parts?, finish?, glass?, base_mm?, mode?, measured_mm?, dims_by?, app?}`.
