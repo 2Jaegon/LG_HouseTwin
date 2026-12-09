@@ -258,7 +258,7 @@ class CooktopMixin:
                 cook_reviews[pid] = ci.review(x["sku"], ci.rules_for(x["sku"]), self._cook_setup(x), geom, None)
             if category == "sink":
                 utility_reviews[pid] = ki.sink_utility(x, pins)
-                old_sinks = [o for o in room.objects if o.category == "sink"]
+                old_sinks = self._kitchen_sinks(project["project_id"], room)
                 x["utility_moved"] = bool(old_sinks and min(math.dist(x["center_xz"], (o.position[0], o.position[2])) for o in old_sinks) > 0.5)
             elif category and not is_decor(x.get("sku")):
                 utility_reviews[pid] = U.judge({"sku": x.get("sku"), "category": category, "name": x.get("name", "")}, x, pins)

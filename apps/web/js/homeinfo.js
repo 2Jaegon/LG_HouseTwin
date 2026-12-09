@@ -10,6 +10,19 @@ import { IC } from "./wallcheck.js";
 export const PIN_KIND = { power: "콘센트", water: "급수", drain: "배수" };
 /** 되돌릴 것: 그리던 영역의 점이 있으면 점 하나, 없으면 이 창에서 마지막으로 한 일(history 끝), 없으면 null */
 export const undoTarget = (draft, history) => (draft.length ? { type: "point" } : history[history.length - 1] || null);
+/** 핀 PATCH를 거꾸로: 바꾼 칸만 원래 값으로 (비어 있던 칸은 null을 보내야 서버가 지운다) */
+export const pinBack = (p, body) => Object.fromEntries(Object.keys(body).filter((k) => k !== "confirm").map((k) => [k, p[k] ?? null]));
+/** 지운 핀을 같은 내용으로 다시 만드는 POST 몸통. 영역 안이면 공간은 서버가 영역으로 다시 정한다 */
+export const pinBody = (p) => ({
+  kind: p.kind, status: p.status, source: p.source === "user_confirmed" ? "user" : p.source, xz: p.xz, wall_id: p.wall_id ?? null,
+  height_m: p.height_m ?? null, route: p.route ?? null, conn_checked: !!p.conn_checked,
+  ...(p.from_pin ? { from_pin: p.from_pin } : {}), ...(p.for_id ? { for_id: p.for_id } : {}), ...(p.space && !p.zone_id ? { space: p.space } : {}),
+});
+/** 다시 만들어 번호가 바뀐 것: 남은 기록(그 핀을 고친 일, 그 핀에서 옮길 후보)도 새 번호로 */
+export const remapHist = (history, type, from, to) => history.forEach((t) => {
+  if (t.type === type && t.id === from) t.id = to;
+  if (type === "pin" && t.make?.from_pin === from) t.make.from_pin = to;
+});
 export const homePeoplePatch=(people,touched)=>!touched?{}:{people_count:/^[123]인$/.test(people||'')?Number(people[0]):null};
 export const PIN_STATUS = { existing: "기존 위치 확인", estimated: "기존 위치 추정", candidate: "신설·이설 후보" };
 const PIN_SHORT = { existing: "기존", estimated: "추정", candidate: "신설 후보" };
@@ -312,11 +325,12 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     if (!own.length && !pins.length) return "";
     return `<div class="hp-sugg"><h4>스캔에서 찾은 후보 <span class="muted">맞으면 눌러 주세요</span></h4>
       ${own.map((c, i) => `<button type="button" class="small ghost" data-sugg-own="${i}">이 ${esc(catKo(c.category))}가 우리 집 ${esc(catKo(c.category))}예요</button>`).join("")}
-      ${pins.map((c, i) => `<button type="button" class="small ghost" data-sugg-pin="${i}">싱크대 근처 ${PIN_KIND[c.kind]} (추정)으로 표시</button>`).join("")}</div>`;
+      ${pins.map((c, i) => `<button type="button" class="small ghost" data-sugg-pin="${i}">${esc(c.near || "싱크대")} 근처 ${PIN_KIND[c.kind]} (추정)으로 표시</button>`).join("")}</div>`;
   };
 
   const render = () => {
     const unl = home.owned.filter((o) => !o.place);
+    const scrolled = el.querySelector(".hp-side")?.scrollTop || 0; // 다시 그려도 오른쪽 목록은 보던 자리 그대로
     el.innerHTML = `<div class="hp-card">
       <header class="hp-head">${first
         ? `<div><h2>영역과 설비 표시</h2><p class="sub">주방·거실 영역과 콘센트·급수·배수를 찍어 두면 가전을 어울리는 곳에 놓아요.</p></div>
@@ -376,71 +390,101 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     el.querySelectorAll("[data-sugg-own]").forEach((b) => (b.onclick = guard(async () => {
       const c = sOwn[+b.dataset.suggOwn], o = home.owned.find((q) => !q.place && q.category === c.category);
       await api(`/api/projects/${pid}/owned/${o.id}`, withTok({ method: "PATCH", body: JSON.stringify({ place: { center_xz: c.center_xz, yaw_rad: c.yaw_rad, precision: "exact", source: "scan" } }) }));
+      hist.push({ type: "owned", id: o.id, back: { place: null } });
       sel = { type: "owned", id: o.id };
       await changed();
     })));
     el.querySelectorAll("[data-sugg-pin]").forEach((b) => (b.onclick = guard(async () => {
       const c = sPin[+b.dataset.suggPin];
-      await post(`/api/projects/${pid}/pins`, { kind: c.kind, status: "estimated", source: "scan", xz: c.xz });
+      const r = await post(`/api/projects/${pid}/pins`, { kind: c.kind, status: "estimated", source: "scan", xz: c.xz, ...(c.space ? { space: c.space } : {}) });
+      hist.push({ type: "pin", id: r.pin.pin_id });
       await changed();
     })));
     wireDetail();
     wirePlan(svg, pv);
+    if (scrolled) el.querySelector(".hp-side").scrollTop = scrolled;
   };
 
   const patchOwned = (id, body) => api(`/api/projects/${pid}/owned/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
-  // 되돌리기: 그리던 점 하나, 아니면 이 창에서 한 일(핀·영역 만들기, 핀·보유 가전 옮기기)을 마지막 것부터
+  // 되돌리기: 그리던 점 하나, 아니면 이 창에서 한 일(핀·영역·보유 가전을 만들고 고치고 지운 것)을 마지막 것부터
   const undo = guard(async () => {
     const t = undoTarget(draft, hist);
     if (!t) return;
     if (t.type === "point") { draft.pop(); render(); return; }
     hist.pop();
     const kind = { pin: "pins", zone: "zones", owned: "owned" }[t.type];
-    // 그 사이 직접 지운 것이면 서버가 404를 준다: 지울 것이 없으니 넘어간다
-    await api(`/api/projects/${pid}/${kind}/${t.id}`, withTok(t.back ? { method: "PATCH", body: JSON.stringify(t.back) } : { method: "DELETE" })).catch(() => null);
-    if (!t.back && sel?.id === t.id) sel = null;
+    const del = () => api(`/api/projects/${pid}/${kind}/${t.id}`, withTok({ method: "DELETE" }));
+    const patch = () => api(`/api/projects/${pid}/${kind}/${t.id}`, withTok({ method: "PATCH", body: JSON.stringify(t.back) }));
+    // 기록 하나 = 한 일을 거꾸로 하는 요청. make 없음: back이면 PATCH, 아니면 만든 것을 지운다.
+    // make만: 지운 것을 다시 만든다. make와 back: 지우고 원래대로 다시 만든다(확인 전 출처까지), 못 지우면 PATCH만
+    // 그 사이 직접 지운 것이면 서버가 404를 준다: 되돌릴 것이 없으니 넘어간다
+    if (t.make && (!t.back || (await del().then(() => true, () => false)))) {
+      const r = await post(`/api/projects/${pid}/${kind}`, t.make);
+      const id = t.type === "pin" ? r.pin.pin_id : r.zone_id;
+      remapHist(hist, t.type, t.id, id);
+      if (sel?.id === t.id || !t.back) sel = { type: t.type, id };
+    } else {
+      await (t.back ? patch() : del()).catch(() => null);
+      if (!t.back && sel?.id === t.id) sel = null;
+    }
     toast("되돌렸어요");
     await changed();
   });
   const patchPin = (id, body) => api(`/api/projects/${pid}/pins/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
   const patchZone = (id, body) => api(`/api/projects/${pid}/zones/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
+  // 고치고 지우는 일도 되돌리기에 남긴다 (요청이 성공한 뒤에만)
+  const editPin = async (p, body) => { await patchPin(p.pin_id, body); hist.push({ type: "pin", id: p.pin_id, back: pinBack(p, body) }); };
+  const editZone = async (z, body) => { await patchZone(z.zone_id, body); hist.push({ type: "zone", id: z.zone_id, back: { purpose: z.purpose, name: z.name ?? null } }); };
+  const editOwned = async (o, body) => {
+    await patchOwned(o.id, body);
+    hist.push({ type: "owned", id: o.id, back: "keep" in body ? { keep: !!o.keep } : { place: o.place ? placeBody(o.place, {}) : null } });
+  };
   const wireDetail = () => {
     const q = (id) => el.querySelector(id);
     if (sel?.type === "zone") {
       const z = zones.find((x) => x.zone_id === sel.id);
       if (!z) return;
       const kind = q("#hpZPurpose"), nm = q("#hpZName");
-      kind.onchange = guard(async () => { await patchZone(z.zone_id, { purpose: kind.value, ...(nm.value.trim() ? {} : { name: kind.value }) }); await changed(); });
-      nm.onchange = guard(async () => { await patchZone(z.zone_id, { name: nm.value.trim() || z.purpose }); await changed(); });
-      q("#hpZDel").onclick = guard(async () => { await api(`/api/projects/${pid}/zones/${z.zone_id}`, withTok({ method: "DELETE" })); sel = null; await changed(); });
+      kind.onchange = guard(async () => { await editZone(z, { purpose: kind.value, ...(nm.value.trim() ? {} : { name: kind.value }) }); await changed(); });
+      nm.onchange = guard(async () => { await editZone(z, { name: nm.value.trim() || z.purpose }); await changed(); });
+      q("#hpZDel").onclick = guard(async () => {
+        await api(`/api/projects/${pid}/zones/${z.zone_id}`, withTok({ method: "DELETE" }));
+        hist.push({ type: "zone", id: z.zone_id, make: { purpose: z.purpose, polygon_m: z.polygon_m, wall_ids: z.wall_ids || [], name: z.name ?? null } });
+        sel = null;
+        await changed();
+      });
       return;
     }
     if (sel?.type === "owned") {
       const o = home.owned.find((x) => x.id === sel.id);
-      el.querySelectorAll("[data-keep]").forEach((b) => (b.onclick = guard(async () => { await patchOwned(o.id, { keep: b.dataset.keep === "1" }); await changed(); })));
+      el.querySelectorAll("[data-keep]").forEach((b) => (b.onclick = guard(async () => { await editOwned(o, { keep: b.dataset.keep === "1" }); await changed(); })));
       const ap = q("#hpApprox"), al = q("#hpApproxLabel");
       const savePrec = guard(async () => {
-        await patchOwned(o.id, { place: placeBody(o.place, { precision: ap.checked ? "approx" : "exact", approx_label: ap.checked ? al.value.trim() || null : null }) });
+        await editOwned(o, { place: placeBody(o.place, { precision: ap.checked ? "approx" : "exact", approx_label: ap.checked ? al.value.trim() || null : null }) });
         await changed();
       });
       if (ap) { ap.onchange = savePrec; al.onchange = savePrec; }
-      q("#hpRot")?.addEventListener("click", guard(async () => { await patchOwned(o.id, { place: placeBody(o.place, { yaw_rad: o.place.yaw_rad + Math.PI / 2, host_id: null }) }); await changed(); }));
-      q("#hpUnplace")?.addEventListener("click", guard(async () => { await patchOwned(o.id, { place: null }); await changed(); }));
+      q("#hpRot")?.addEventListener("click", guard(async () => { await editOwned(o, { place: placeBody(o.place, { yaw_rad: o.place.yaw_rad + Math.PI / 2, host_id: null }) }); await changed(); }));
+      q("#hpUnplace")?.addEventListener("click", guard(async () => { await editOwned(o, { place: null }); await changed(); }));
       return;
     }
     if (sel?.type !== "pin") return;
     const p = home.pins.find((x) => x.pin_id === sel.id);
     if (!p) return;
-    q("#hpConfirm")?.addEventListener("click", guard(async () => { await patchPin(p.pin_id, { status: "existing", confirm: true }); await changed(); }));
+    q("#hpConfirm")?.addEventListener("click", guard(async () => {
+      await patchPin(p.pin_id, { status: "existing", confirm: true });
+      hist.push({ type: "pin", id: p.pin_id, back: { status: p.status }, make: pinBody(p) }); // 출처도 확인 전으로 돌리려 다시 만든다
+      await changed();
+    }));
     const num = (v) => (v === "" ? null : parseFloat(v));
     const h = q("#hpH");
-    if (h) h.onchange = guard(async () => { await patchPin(p.pin_id, { height_m: num(h.value) }); await changed(); });
+    if (h) h.onchange = guard(async () => { await editPin(p, { height_m: num(h.value) }); await changed(); });
     const r = q("#hpRoute");
-    if (r) r.onchange = guard(async () => { const v = num(r.value); await patchPin(p.pin_id, { route: v ? { length_m: v } : null }); await changed(); });
+    if (r) r.onchange = guard(async () => { const v = num(r.value); await editPin(p, { route: v ? { length_m: v } : null }); await changed(); });
     const c = q("#hpConn");
-    if (c) c.onchange = guard(async () => { await patchPin(p.pin_id, { conn_checked: c.checked }); await changed(); });
+    if (c) c.onchange = guard(async () => { await editPin(p, { conn_checked: c.checked }); await changed(); });
     q("#hpRelocate")?.addEventListener("click", () => { tool = p.kind; newStatus = "candidate"; sel = { type: "relocate", from: p.pin_id, id: p.pin_id }; render(); toast("옮길 자리를 도면에서 눌러 주세요. 원래 자리는 그대로 남아요"); });
-    q("#hpDel")?.addEventListener("click", guard(async () => { await api(`/api/projects/${pid}/pins/${p.pin_id}`, withTok({ method: "DELETE" })); sel = null; await changed(); }));
+    q("#hpDel")?.addEventListener("click", guard(async () => { await api(`/api/projects/${pid}/pins/${p.pin_id}`, withTok({ method: "DELETE" })); hist.push({ type: "pin", id: p.pin_id, make: pinBody(p) }); sel = null; await changed(); }));
   };
 
   const wirePlan = (svg, pv) => {
@@ -523,12 +567,10 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         if (!d.moved) { render(); return; }
         if (d.type === "pin") {
           const w = pinOnWall(d.at), p = home.pins.find((x) => x.pin_id === d.id);
-          await patchPin(d.id, { xz: w.xz, wall_id: w.wall_id });
-          if (p) hist.push({ type: "pin", id: d.id, back: { xz: p.xz, wall_id: p.wall_id ?? null } });
+          await editPin(p, { xz: w.xz, wall_id: w.wall_id });
         } else {
           const o = home.owned.find((x) => x.id === d.id);
-          await patchOwned(o.id, { place: placeBody(o.place, spot(d.at, o)) });
-          if (o.place) hist.push({ type: "owned", id: o.id, back: { place: placeBody(o.place, {}) } });
+          await editOwned(o, { place: placeBody(o.place, spot(d.at, o)) });
         }
         await changed();
         return;
@@ -549,7 +591,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       if (sel?.type === "zone" && tool === "select") { render(); return; }
       if (placing) {
         const o = home.owned.find((x) => x.id === placing);
-        await patchOwned(o.id, { place: placeBody(spot(at, o), { precision: "exact", source: "user" }) });
+        await editOwned(o, { place: placeBody(spot(at, o), { precision: "exact", source: "user" }) });
         placing = null;
         await changed();
         return;

@@ -452,3 +452,22 @@ def test_home_carries_needs_table_for_onboarding_questions(env):
     assert h["utility_needs"]["dishwasher"] == ["power", "water", "drain"]
     assert h["utility_needs"]["air_purifier"] == ["power"]
     assert "dishwasher" in h["space_cats"]["kitchen"] and "washer" in h["space_cats"]["veranda"]
+
+
+def test_bathroom_basin_is_not_suggested_as_kitchen_sink(env):
+    """도면 욕실에 놓인 개수대는 세면대다. 급배수 후보 문구·공간이 욕실 기준이고, 주방 싱크대로 세지 않는다."""
+    from worker.plan_room import PlanOpening, PlanRead, PlanSpace, PlanWall
+    c, _, svc = env
+    walls = [PlanWall(x1=0, y1=0, x2=6000, y2=0), PlanWall(x1=6000, y1=0, x2=6000, y2=5000), PlanWall(x1=6000, y1=5000, x2=0, y2=5000),
+             PlanWall(x1=0, y1=5000, x2=0, y2=0), PlanWall(x1=2000, y1=0, x2=2000, y2=1800, exterior=False),
+             PlanWall(x1=4600, y1=0, x2=4600, y2=1800, exterior=False), PlanWall(x1=2000, y1=1800, x2=4600, y2=1800, exterior=False)]
+    plan = PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True,
+                    openings=[PlanOpening(type="door", wall=4, offset_mm=500, width_mm=800)],
+                    spaces=[PlanSpace(names=["욕실"], x_mm=3300, y_mm=900), PlanSpace(names=["거실"], x_mm=1000, y_mm=4000)])
+    pid = svc.create_project_from_plan(b"\x89PNG\r\n\x1a\n", "bath.png", name="bath", reader=lambda *a: plan)["project_id"]
+    sink = next(o for o in svc.get_room(pid).objects if o.category == "sink")
+    assert c.get(f"/api/projects/{pid}/rooms").json()["bath_sinks"] == [sink.object_id]
+    pins = get_home(c, pid)["suggestions"]["pins"]
+    assert {p["kind"] for p in pins} == {"water", "drain"}
+    assert all(p["near"] == "욕실 세면대" and p["space"] == "other" and "싱크대" not in p["why"] for p in pins)
+    assert svc._kitchen_sinks(pid, svc.get_room(pid)) == []

@@ -965,7 +965,7 @@ export async function customer(pid) {
     if (lastBlock === hit) return;
     lastBlock = hit;
     const x = plOf(hit), o = !x && room.objects.find((q) => q.object_id === hit);
-    const name = hit==='__floor__'?'도면 바깥 경계':x ? (decorOf(x.sku)?.name || prodOf(x.sku)?.name || "가구") : o ? OBJ[o.category] || "기존 가구" : "벽";
+    const name = hit==='__floor__'?'도면 바깥 경계':x ? (decorOf(x.sku)?.name || prodOf(x.sku)?.name || "가구") : o ? objName(o) || "기존 가구" : "벽";
     let side = "";
     if (normal && viewer) { // 닿은 쪽 = 빼내는 쪽의 반대. 지금 화면 기준으로 말한다
       const { fwd, right } = viewer.screenAxes(), dx = -normal[0], dz = -normal[1];
@@ -1233,6 +1233,7 @@ export async function customer(pid) {
   const curFinish = (kind) => project?.scene_state.finish_ids?.[kind] || null;
   // 방마다 벽지: 벽으로 닫힌 칸이 방 (GET /rooms). paintRoom = 지금 칠할 방 (null이면 집 전체)
   let ROOMS = { rooms: [], sides: {} }, paintRoom = null;
+  const objName = (o) => (o.category === "sink" && ROOMS.bath_sinks?.includes(o.object_id) ? "세면대" : OBJ[o.category]); // 욕실 개수대는 세면대
   const roomFin = () => project?.scene_state.room_finishes || {};
   const finishSet = () => {
     const out = Object.fromEntries(["wall", "floor"].map((k) => [k, finById(curFinish(k)?.id)]).filter(([, f]) => f));
@@ -3174,7 +3175,7 @@ export async function customer(pid) {
       const gone = (project.scene_state.hidden_objects || []).includes(o.object_id);
       const moved = !!(project.scene_state.object_poses || {})[o.object_id];
       box.innerHTML = `<div class="verdict-strip v-object"><span>스캔된 가구</span><em>${esc(o.object_id)}${moved ? " · 옮김" : ""}</em></div>
-        <h2 class="insp-name">${esc(OBJ[o.category] || o.category)}</h2>
+        <h2 class="insp-name">${esc(objName(o) || o.category)}</h2>
         <p class="insp-meta">${o.bbox_m.w.toFixed(2)} × ${o.bbox_m.d.toFixed(2)} m · 높이 ${o.bbox_m.h.toFixed(2)} m</p>
         <div class="tool-row">${gone ? "" : `<button class="small ghost" id="orl" title="왼쪽으로 45° (Shift+R)">⟲ 45°</button><button class="small ghost" id="orr" title="오른쪽으로 45° (R)">⟳ 45°</button>`}
           ${moved ? `<button class="small ghost" id="oreset">원래 자리로</button>` : ""}<span class="spacer"></span><button class="small danger" id="hide" title="Delete">${gone ? "되돌리기" : "치우기"}</button></div>

@@ -114,6 +114,7 @@ class HomeMixin:
         except Exception:
             return {"owned": [], "pins": []}
         owned, pins = [], []
+        basins = set(self.rooms(pid)["bath_sinks"]) if any(o.category == "sink" for o in room.objects) else set()
         for o in room.objects:
             xz = [round(o.position[0], 4), round(o.position[2], 4)]
             cat = SCAN_TO_CAT.get(o.category)
@@ -121,9 +122,10 @@ class HomeMixin:
                 owned.append({"object_id": o.object_id, "category": cat, "center_xz": xz, "yaw_rad": o.yaw_rad,
                               "size_m": [o.bbox_m.w, o.bbox_m.h, o.bbox_m.d], "source": "scan"})
             if o.category == "sink":
+                near, space = ("욕실 세면대", "other") if o.object_id in basins else ("싱크대", "kitchen")
                 for kind in ("water", "drain"):
-                    pins.append({"kind": kind, "status": "estimated", "source": "scan", "xz": xz,
-                                 "why": "스캔한 싱크대 자리라서 급배수가 근처에 있을 것 같아요 (추정)"})
+                    pins.append({"kind": kind, "status": "estimated", "source": "scan", "xz": xz, "near": near, "space": space,
+                                 "why": f"스캔한 {near} 자리라서 급배수가 근처에 있을 것 같아요 (추정)"})
         return {"owned": owned, "pins": pins}
 
     # ---- 온보딩 ----
@@ -489,7 +491,7 @@ class HomeMixin:
         prof = h["profile"]["spaces"]["kitchen"]
         notes, kinds, works, lines, blocked = [], [], [], [], False
         res = c["_res"]
-        sinks = [o for o in room.objects if o.category == "sink"]
+        sinks = self._kitchen_sinks(p["project_id"], room)
         for (wid, plan) in res["plans"]:
             fr = frame(self._wall_info(room, wid, p))
             for m in plan["modules"]:
