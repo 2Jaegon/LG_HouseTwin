@@ -12,6 +12,7 @@ from dataclasses import replace
 import re
 import secrets
 import shutil
+import time
 import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -1281,8 +1282,9 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
 
     def rooms(self, pid: str) -> dict:
         """벽으로 닫힌 칸 = 방. 이름은 안에 있는 가구·가전으로 붙인다 (침실·주방·거실·욕실·방).
-        sides = 벽마다 왼쪽·오른쪽 면이 보는 방 (벽 start→end 방향 기준)"""
-        from worker.rooms import find_rooms, name_rooms
+        sides = 벽마다 왼쪽·오른쪽 면이 보는 방 (벽 start→end 방향 기준)
+        bath_sinks = 개수대 가운데 욕실 세면대인 것 (주방 싱크대로 셈하지 않는다)"""
+        from worker.rooms import bath_sinks, find_rooms, name_rooms
 
         p = self.get_project(pid)
         room = self._standing(self.get_room(pid), p)
@@ -1295,7 +1297,23 @@ class Service(LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, A
             if prod and x.get("center_xz"):
                 things.append((prod.category, tuple(x["center_xz"])))
         rooms, sides = find_rooms(room.walls)
-        return {"rooms": name_rooms(rooms, things, room.labels), "sides": sides}
+        named = name_rooms(rooms, things, room.labels)
+        sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
+        basins = bath_sinks(sinks, named, self.list_zones(pid), things) if sinks else set()
+        return {"rooms": named, "sides": sides, "bath_sinks": sorted(basins)}
+
+    def _kitchen_sinks(self, pid: str, room) -> list:
+        """주방 싱크대로 셀 개수대 (욕실 세면대는 뺀다)"""
+        sinks = [o for o in room.objects if o.category == "sink"]
+        if not sinks or not pid:  # 저장 안 된 임시 프로젝트(검사용)는 방·영역을 못 읽으니 그대로
+            return sinks
+        # shortcut: 배치안마다 방 나누기를 다시 하지 않게 2초 동안 기억한다. 벽·영역을 고친 직후 2초는 예전 값일 수 있다
+        memo = self.__dict__.setdefault("_bath_memo", {})
+        at, basins = memo.get(pid, (0.0, None))
+        if basins is None or time.monotonic() - at > 2:
+            basins = set(self.rooms(pid)["bath_sinks"])
+            memo[pid] = (time.monotonic(), basins)
+        return [o for o in sinks if o.object_id not in basins]
 
     def apply_finish(self, pid: str, finish_id: str, tone: str | None = None, room_id: str | None = None) -> dict:
         """실제 벽지·바닥재를 집 전체(벽·바닥) 또는 방 하나의 벽에 적용. 3D 색은 그 톤(근사색), 질감은 웹이 finish_ids로 그린다.
