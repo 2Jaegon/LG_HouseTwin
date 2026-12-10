@@ -711,6 +711,12 @@ button.ghost:hover, .btn.ghost:hover { background: var(--warm-grey); border-colo
 .studio:not(.app) .lib[data-tab="lg"] .lib-side { flex: none; }
 .studio:not(.app) .lib[data-tab="lg"] #lib { flex: none; overflow: visible; }
 .studio:not(.app) .lib[data-tab="lg"] .lib-tabs { position: sticky; top: -16px; z-index: 3; background: var(--sheet); padding: 16px 0 8px; margin-top: -16px; }
+/* 탭 줄은 .lib-side 안에 있어 .lib-side가 화면 밖으로 나가면 같이 올라가 상단 바 뒤로 사라졌다.
+   LG 가전 탭에서는 .lib-side 상자를 없애(display: contents) 탭 줄이 패널(.lib) 스크롤 기준으로 붙어 있게 */
+.studio:not(.app) .lib[data-tab="lg"]:not(.appliance-picking) .lib-side { display: contents; }
+/* 스크롤 상자(.lib-side, LG 가전 탭은 .lib) 안 칸은 줄어들지 않고 넘쳐서 스크롤된다.
+   탭 줄은 가로 스크롤(overflow-x) 때문에 최소 높이가 0이라, 목록이 길면 1 px로 눌려 안 보였다 (가구·수납 등 모든 탭) */
+.studio:not(.app) .lib .lib-side > * { flex-shrink: 0; }
 .studio:not(.app) .lib .opt-steps { max-height: none; overflow: visible; }
 
 /* 살아 보기 스위치: 3D 위 오른쪽 위 (툴바 아래). 버튼 기본 .sw(색 견본)와 이름이 겹쳐 simsw로 */
