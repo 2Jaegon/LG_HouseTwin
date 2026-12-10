@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-10",
+  "model_count": 51,
+  "refrigerators": 29,
+  "kimchi_refrigerators": 22,
+  "combined_51": {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-cabinet-guard-20261210\\LG-51-cabinet-contact-guard-20261210-r2.zip",
+    "bytes": 1281383259,
+    "sha256": "ad1b624736391aadbdc3983acdc7238917246fa510d9d7755f16dc1b111832ea",
+    "entries": 6036,
+    "crc_test": true
+  },
+  "previous_combined_51_preserved": {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-integrated-panel-20261209\\LG-51-integrated-panel-r160-ui-review-20261209-r2.zip",
+    "bytes": 1281287060,
+    "sha256": "70849974fa5ee3ef4170605f69dc1ec24578cf17d280ef26574fd5cf120844f2",
+    "entries": 6017,
+    "crc_test": true
+  },
+  "unchanged_model_binary_files": 461,
+  "registry_asset_contract_and_preserved_asset_hashes_verified": true,
+  "scoped_overlay_hashes_verified": true,
+  "browser_review": {
+    "date": "2026-12-10",
+    "status": "actual_r160_51_completed_manual_fit_cases_passed",
+    "actual_browser": "Microsoft Edge",
+    "three_revision": "160",
+    "updated_page_loaded": true,
+    "actual_guard_motion_verified": true,
+    "manual_models": [
+      "G646GBB031.AKOR"
+    ],
+    "manual_checks": {
+      "requested_upper_deg": 110,
+      "accepted_door_deg": {
+        "door_upper_left": 90.09090618947076,
+        "door_upper_right": 90.09090618947076,
+        "door_lower_left": 90.09090966281283,
+        "door_lower_right": 90.09090618952078
+      },
+      "current_rendered_contacts": 0,
+      "maximum_not_reached_label_observed": true,
+      "top_camera_visually_reviewed": true
+    },
+    "saved_proof": {
+      "path": "docs/modeling/cabinet-motion-20261209/actual-browser/G646GBB031-guard-limited.json",
+      "sha256": "c1eea3945e1688afb008e5d86e674921181ac7e37cc3ec792c043f513f912660"
+    },
+    "remaining_GUI": [],
+    "blocker": null,
+    "historical_51_browser_result_predates_guard": true,
+    "software_GLTFLoader_r160": {
+      "models": 51,
+      "checks": 3760,
+      "passed": true,
+      "placed_cabinet_models": 47,
+      "unplaced_models_not_checked": 4
+    },
+    "physical_installation": "needs_verification",
+    "production_deployed": false,
+    "manual_actual_cases": {
+      "closed_reset": "actual-browser/G646GBB031-closed-reset.json",
+      "new_cabinet_expanded_maximum": "actual-browser/G646GBB031-new-cabinet-expanded.json",
+      "undersized_existing_cabinet_blocked": "actual-browser/G646GBB031-narrow-cabinet-blocked.json",
+      "existing_dimensions_retained_forward_preview": "actual-browser/G646GBB031-existing-forward-preview.json"
+    },
+    "completed_models": 51,
+    "individual_controls_tested": 370,
+    "cabinet_checked_models": 47,
+    "unplaced_models_not_cabinet_checked": 4,
+    "auto_space_cabinet_limited_models": 0,
+    "configured_extension_limited_models": 0,
+    "source_asset_contract_hashes_matched": 102,
+    "completed_report": {
+      "path": "docs/modeling/cabinet-motion-20261209/actual-browser/r160-51-auto-cabinet-fit-completed.json",
+      "sha256": "ab1ac2cd423765077882dceff8fd3886fe0a3985e44b8bf0d6a3a0a9b31783e8"
+    },
+    "actual_field_approval": false
+  },
+  "physical_installation": "needs_verification",
+  "production_deployed": false,
+  "zip_local_only": true,
+  "source_commit": "79e8ad250fb1a0f1f4852b250e687712dd151169"
+}
