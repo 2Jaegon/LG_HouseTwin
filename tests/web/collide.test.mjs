@@ -104,3 +104,11 @@ test("벽에 건 것은 가리키는 건너편 벽 자리로만 넘어간다", (
   near(hang(2.9), 2.9);
   near(hang(2.9, [{ ...tv(2.9), id: "ac" }]), -0.1);
 });
+
+test("식탁과 의자는 서로 막지 않는다 (서버 recommender/collide.tucks와 같다)", async () => {
+  const { tucks } = await import("../../apps/web/js/collide.js");
+  assert.equal(tucks("table", "chair"), true);
+  assert.equal(tucks("chair", "table"), true);
+  assert.equal(tucks("chair", "chair"), false);
+  assert.equal(tucks("table", "storage"), false);
+});
