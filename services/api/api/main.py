@@ -13,7 +13,7 @@ from collections import defaultdict, deque
 from functools import lru_cache
 from typing import Annotated, Literal, Optional
 
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Path, Query, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
@@ -835,11 +835,42 @@ class AssistIn(BaseModel):
                                       "air_purifier", "dryer"]]] = Field(None, max_length=6)
     life: Optional[LifeIn] = None  # 그때 읽은 생활 사실 (용량 범위를 조합에서도 지키려고)
     budget: Optional[int] = Field(None, ge=100_000, le=100_000_000)  # 생활에 맞는 가전을 고를 때 지킬 LG 가전 합계
+    kitchen_active: bool = False  # 하우니 주방 만들기 카드가 열려 있음 (모델 고르는 말만 그 카드로 보낸다)
 
 
 @app.post("/api/projects/{pid}/assist")
 def assist(pid: str, body: AssistIn, s: Service = S):
-    return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget)
+    return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget,
+                    kitchen_active=body.kitchen_active)
+
+
+class DesignApplyIn(BaseModel):
+    confirm: bool = False  # 직접 놓은 장을 바꾸게 되면 한 번 묻고, 고객이 '바꾸기'를 누르면 true
+
+
+class DesignStyleIn(BaseModel):
+    style: Literal["french_classic", "nordic", "mediterranean", "modern", "minimal", "natural", "white", "dark", "hotel", "vintage"]
+    reference_id: Optional[str] = Field(None, max_length=64)
+
+
+@app.get("/api/projects/{pid}/design")
+def design_get(pid: str, s: Service = S):
+    return s.design(pid)
+
+
+@app.post("/api/projects/{pid}/design/plans/{plan_id}/preview")
+def design_preview(pid: str, plan_id: str = Path(max_length=40), s: Service = S):
+    return s.design_preview(pid, plan_id)
+
+
+@app.post("/api/projects/{pid}/design/plans/{plan_id}/apply")
+def design_apply(pid: str, body: DesignApplyIn, plan_id: str = Path(max_length=40), s: Service = S):
+    return s.design_apply(pid, plan_id, body.confirm)
+
+
+@app.put("/api/projects/{pid}/design/style")
+def design_style(pid: str, body: DesignStyleIn, s: Service = S):
+    return s.set_design_style(pid, body.style, body.reference_id)
 
 
 @app.delete("/api/projects/{pid}/combos/applied")

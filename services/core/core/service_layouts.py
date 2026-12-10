@@ -553,31 +553,9 @@ class LayoutMixin:
         """고른 조합을 장면에 적용한다. 미리보기는 사본만, 확정하면 독립 설계안으로 저장한다 (조합이 쓰지 않는 벽의 세트는 그대로)."""
         room, p0 = self.get_room(pid), self.get_project(pid)
         apps = apps or self._asm_default_apps()
-        spec = copy.deepcopy(spec)
-        if spec.get("conditions_revision"):
-            from collections import Counter
-            from .service import Invalid
-            try:
-                current = self._planning_revision(room,p0,spec.get("zone_id"),spec.get("requested_skus") or [],scope=spec.get("scope") or "kitchen")
-            except Invalid:
-                current = None
-            if current != spec["conditions_revision"]:
-                return {"ok":False,"issues":[{"code":"planning_stale","level":"no","label":"영역·가구·설비 조건이 바뀌었어요. 배치안을 다시 생성해 주세요"}]}
-            if Counter(s for _,s in self._app_skus(apps)) != Counter(spec.get("requested_skus") or []):
-                return {"ok":False,"issues":[{"code":"selection_mismatch","level":"no","label":"선택한 모델과 수량을 모두 유지해야 해요"}]}
-        spec.pop("area", None)
-        if spec.get("scope") == "kitchen":  # 주방 영역은 화면이 보낸 값이 아니라 저장된 영역으로 (service_plans._kitchen_area)
-            area = self._kitchen_area(p0,spec.get("zone_id"))
-            if area:
-                spec["area"] = area
-        res, q = self._try_spec(room, p0, spec, apps)
-        if not res["ok"]:
-            return {"ok": False, "issues": res["issues"]}
-        if res["blocking"]:
-            return {"ok": False, "issues": [{"code": "blocked", "level": "no", "label": x} for x in res["blocking"]]}
-        latest_install=self._kitchen_install_review(room,q,spec,placements=self._candidate_placements(q,spec))
-        if latest_install["status"]=="blocked":
-            return {"ok":False,"issues":[{"code":"installation_blocked","level":"no","label":x} for x in latest_install["blocked_reasons"]]}
+        bad, res, q, latest_install, spec = self._candidate_scene(room, p0, spec, apps)
+        if bad:
+            return {"ok": False, "issues": bad}
         if not commit:
             return {"ok": True, "preview": True, "spec": spec, "scene_state": q["scene_state"],"assessment":res.get("assessment"),"installation":latest_install}
         if spec.get("scope"):  # 범위를 같이 저장한다: 벽 한 면이면 '필수 싱크대'를 묻지 않는다
@@ -589,6 +567,36 @@ class LayoutMixin:
         out = self._rebuild(pid)
         out["assembly_result"] = {"ok": True, "spec": spec,"assessment":res.get("assessment"),"installation":latest_install}
         return out
+
+    def _candidate_scene(self, room, p0: dict, spec: dict, apps: dict):
+        """조합 하나를 사본에 채운다 (저장 안 함). 조건이 바뀌었거나 막히면 bad에 까닭.
+        돌려줌: (bad | None, 결과, 사본 프로젝트, 설치 검토, 실제로 쓴 spec). 하우니 설계안(service_design)도 같은 길."""
+        spec = copy.deepcopy(spec)
+        if spec.get("conditions_revision"):
+            from collections import Counter
+            from .service import Invalid
+            try:
+                current = self._planning_revision(room,p0,spec.get("zone_id"),spec.get("requested_skus") or [],scope=spec.get("scope") or "kitchen")
+            except Invalid:
+                current = None
+            if current != spec["conditions_revision"]:
+                return [{"code":"planning_stale","level":"no","label":"영역·가구·설비 조건이 바뀌었어요. 배치안을 다시 생성해 주세요"}], None, None, None, spec
+            if Counter(s for _,s in self._app_skus(apps)) != Counter(spec.get("requested_skus") or []):
+                return [{"code":"selection_mismatch","level":"no","label":"선택한 모델과 수량을 모두 유지해야 해요"}], None, None, None, spec
+        spec.pop("area", None)
+        if spec.get("scope") == "kitchen":  # 주방 영역은 화면이 보낸 값이 아니라 저장된 영역으로 (service_plans._kitchen_area)
+            area = self._kitchen_area(p0,spec.get("zone_id"))
+            if area:
+                spec["area"] = area
+        res, q = self._try_spec(room, p0, spec, apps)
+        if not res["ok"]:
+            return res["issues"], res, None, None, spec
+        if res["blocking"]:
+            return [{"code": "blocked", "level": "no", "label": x} for x in res["blocking"]], res, None, None, spec
+        latest_install=self._kitchen_install_review(room,q,spec,placements=self._candidate_placements(q,spec))
+        if latest_install["status"]=="blocked":
+            return [{"code":"installation_blocked","level":"no","label":x} for x in latest_install["blocked_reasons"]], res, None, latest_install, spec
+        return None, res, q, latest_install, spec
 
     def _renumber(self, q: dict) -> None:
         """미리보기용 임시 id(run_new…, new…, asm_new, asm_island)를 저장 id로 바꾼다."""

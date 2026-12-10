@@ -35,6 +35,18 @@ def kit(c, pid):
     return r.json()
 
 
+def with_cases(c, pid):
+    """병렬 실행에서 이 파일 테스트가 다른 워커로 나뉘어도 앞 테스트가 만든 2×2 비교가 있게 한다."""
+    k = kit(c, pid)
+    if k.get("cases"):
+        return k
+    c.put(f"/api/projects/{pid}/kitchen/brief", json={"need": ["refrigerator", "cooktop"]})
+    c.put(f"/api/projects/{pid}/kitchen/picks", json={"slot": "refrigerator", "skus": [A, B]})
+    c.put(f"/api/projects/{pid}/kitchen/picks", json={"slot": "cooktop", "skus": [X, Y]})
+    assert c.post(f"/api/projects/{pid}/kitchen/cases").status_code == 200
+    return kit(c, pid)
+
+
 def test_asks_only_what_is_missing(c, pid):
     k = kit(c, pid)
     assert [q["id"] for q in k["questions"]] == ["need"]  # 공간·벽은 집에서 읽고, 무엇을 들일지만 묻는다
@@ -87,7 +99,7 @@ def test_two_by_two_makes_four_cases_that_survive_refresh(c, pid):
 
 
 def test_blocked_or_unchecked_case_is_never_top(c, pid):
-    k = kit(c, pid)
+    k = with_cases(c, pid)
     by = {x["case_id"]: x for x in k["cases"]}
     for cid in k["compare"]["top"]:
         assert by[cid]["check"]["tier"] == "ok"
@@ -96,7 +108,7 @@ def test_blocked_or_unchecked_case_is_never_top(c, pid):
 
 
 def test_prices_are_catalog_values_and_only_sheet_coupons_are_discounted(c, pid, svc):
-    k = kit(c, pid)
+    k = with_cases(c, pid)
     for cs in k["cases"]:
         for row in cs["price"]["rows"]:
             assert row["price_krw"] == svc.catalog.get(row["sku"]).price_krw  # 하우니가 지어낸 가격이 아니다
@@ -105,6 +117,7 @@ def test_prices_are_catalog_values_and_only_sheet_coupons_are_discounted(c, pid,
 
 
 def test_owned_appliance_is_not_counted(c, pid):
+    with_cases(c, pid)
     k = c.put(f"/api/projects/{pid}/kitchen/brief", json={"need": ["refrigerator", "cooktop"], "owned": [A]}).json()
     k = c.post(f"/api/projects/{pid}/kitchen/cases").json()
     for cs in k["cases"]:
@@ -125,7 +138,7 @@ def test_two_units_only_when_asked(c, pid):
 
 
 def test_preview_does_not_change_project_and_apply_does(c, pid):
-    k = kit(c, pid)
+    k = with_cases(c, pid)
     pick = (k["compare"]["top"] or k["compare"]["needs_check"])[0]
     before = c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]
     r = c.post(f"/api/projects/{pid}/kitchen/cases/{pick}/preview", json={"layout": 0})
@@ -148,8 +161,12 @@ def test_preview_does_not_change_project_and_apply_does(c, pid):
 
 
 def test_preview_after_home_changed_is_recomputed(c, pid):
-    k = kit(c, pid)
+    k = with_cases(c, pid)
     cid = k["cases"][0]["case_id"]
+    if not k.get("applied"):  # 앞 테스트가 다른 워커에서 돌았으면 여기서 적용해 집을 바꾼다
+        pick = (k["compare"]["top"] or k["compare"]["needs_check"])[0]
+        r = c.post(f"/api/projects/{pid}/kitchen/cases/{pick}/apply", json={"layout": 0})
+        assert r.status_code == 200, r.text
     pv = c.post(f"/api/projects/{pid}/kitchen/cases/{cid}/preview", json={"layout": 0}).json()
     assert pv["stale"] is True  # 앞에서 적용해 집이 바뀌었으니 다시 계산했다고 알린다
     assert pv["note"]

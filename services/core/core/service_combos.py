@@ -269,7 +269,7 @@ class ComboMixin:
                    "컨셉", "콘셉")
 
     def assist(self, pid: str, prompt: str, image: str | None = None, categories: list[str] | None = None,
-               life: dict | None = None, budget: int | None = None) -> dict:
+               life: dict | None = None, budget: int | None = None, kitchen_active: bool = False) -> dict:
         """하우니 한 번. 꾸미기·분위기를 말하거나 사진을 붙이면 조합 2~3개, 제품만 물으면 이 집에 맞는 하나 + 대안 둘.
         사진은 AI에 한 번 보내고 버린다 (저장하지 않음)."""
         from .service import Invalid
@@ -283,6 +283,10 @@ class ComboMixin:
                 raise Invalid(str(e)) from None
         if not prompt and not photo:
             raise Invalid("원하는 것을 적거나 사진을 붙여 주세요")
+        if not categories:  # 주방·거실 꾸미기·모델 고르기·지금 것 고치기는 의도로 먼저 나눈다 (service_design)
+            routed = self._hauni_route(pid, prompt, photo, kitchen_active)
+            if routed is not None:
+                return routed
         if categories:  # 생활 이야기로 고른 가전 그대로 배치 추천까지
             got = {n.category: n for n in needs(Life(**life))} if life else {}
             keep = {c: (lambda o, n=n: in_range(n, o)) for c, n in got.items()}

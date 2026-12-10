@@ -23,7 +23,7 @@ from recommender.kitchen_composition import COMPOSITION_PROFILES
 from .service_groups import OBJECT_KO
 from .service_layouts import LAYOUT_KO
 
-REVISION_SKIP = frozenset({"hauni_kitchen"})  # 배치 조건이 아닌 대화 상태
+REVISION_SKIP = frozenset({"hauni_kitchen", "hauni_design"})  # 하우니 대화 상태는 배치 조건이 아니다
 
 SLOT_OF_CAT = {"refrigerator": "fridges", "kimchi_refrigerator": "fridges", "freezer": "fridges",
                "dishwasher": "dishwasher", "cooktop": "cooktop"}

@@ -20,18 +20,24 @@ from recommender.autofill import UPPER_PRESET_H
 HIST_MAX = 10
 # hidden_objects: 배치안이 철거(숨김)하고 놓은 기존 장도 되돌리기 한 번에 다시 보이게
 STATE_KEYS = ("placements", "cab_runs", "kitchen_assembly", "kitchen", "hidden_objects")
+# 하우니 설계안(service_design)은 벽지·바닥도 바꾼다. 그 적용을 되돌릴 때만 마감까지 되돌린다
+# (패널에서 장만 고친 것을 되돌릴 때 그 사이 따로 바꾼 벽지까지 돌아가지 않게)
+FINISH_KEYS = ("finish_ids", "materials", "wall_colors", "room_finishes")
 
 
 class AsmEditMixin:
     # ---- 되돌리기 ----
     @staticmethod
-    def _asm_snap(ss: dict) -> dict:
-        return copy.deepcopy({k: ss.get(k) for k in STATE_KEYS})
+    def _asm_snap(ss: dict, finishes: bool = False) -> dict:
+        snap = copy.deepcopy({k: ss.get(k) for k in STATE_KEYS + (FINISH_KEYS if finishes else ())})
+        if finishes:
+            snap["_finishes"] = True
+        return snap
 
-    def _asm_remember(self, p_before: dict, p_after: dict) -> None:
+    def _asm_remember(self, p_before: dict, p_after: dict, finishes: bool = False) -> None:
         """설계안 작업을 저장할 때: 바꾸기 전 장면을 되돌리기 목록에 쌓고 다시 하기 목록은 비운다."""
         h = copy.deepcopy(p_before["scene_state"].get("asm_history") or {"past": [], "future": []})
-        h["past"] = (h["past"] + [self._asm_snap(p_before["scene_state"])])[-HIST_MAX:]
+        h["past"] = (h["past"] + [self._asm_snap(p_before["scene_state"], finishes)])[-HIST_MAX:]
         h["future"] = []
         p_after["scene_state"]["asm_history"] = h
 
@@ -43,8 +49,8 @@ class AsmEditMixin:
         if not h[src]:
             raise self._invalid("다시 할 것이 없어요" if redo else "되돌릴 것이 없어요")
         snap = h[src].pop()
-        h[dst] = (h[dst] + [self._asm_snap(ss)])[-HIST_MAX:]
-        for k in STATE_KEYS:
+        h[dst] = (h[dst] + [self._asm_snap(ss, bool(snap.get("_finishes")))])[-HIST_MAX:]
+        for k in STATE_KEYS + (FINISH_KEYS if snap.get("_finishes") else ()):
             if snap.get(k) is None:
                 ss.pop(k, None)
             else:
