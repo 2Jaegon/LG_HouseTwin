@@ -20,6 +20,11 @@ STEP_M = 0.01      # 경로를 이 간격으로 본다 (가장 얇은 벽·장�
 MAX_STEPS = 4000
 BISECT = 40
 WALL_H_M = 100.0   # 벽은 높이 제한 없이 막는다
+
+
+def tucks(a: str | None, b: str | None) -> bool:
+    """식탁과 의자는 서로 막지 않는다: 의자는 식탁 밑으로 들어가고, 식탁은 밑에 넣어 둔 의자 위로 지나간다 (웹 collide.js와 같다)"""
+    return {a, b} == {"table", "chair"}
 PASS_SILL_M, PASS_H_M = 0.1, 1.8  # 바닥까지 내려온 이만큼 높은 유리문은 지나다닌다 (화면 walk.js passable과 같다)
 
 

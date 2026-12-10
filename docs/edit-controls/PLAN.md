@@ -46,3 +46,9 @@
 - Ctrl+C·Ctrl+V(3곳 공통), Ctrl+D로 '복사'.
 
 각 PR: 웹 JS를 바꾸면 `apps/web/sw.js` VERSION 올림, node 테스트·`uv run pytest`(병렬) 통과, `origin/jaegon` 합치고 `uv run pytest --all` 뒤 머지.
+
+## PR4 끝남
+- 스캔 식탁이 밑에 넣어 둔 의자에 막혀 꼼짝 못 하던 것: 식탁과 의자는 서로 막지 않게 했다 (웹 `collide.tucks`, 서버 `recommender.collide.tucks`). 의자끼리, 식탁과 수납장은 그대로 막힌다.
+- Ctrl+D로 고른 제품·가구 하나 더, Ctrl+C·V도 같은 동작. 고른 게 없으면 Ctrl+C는 글자 복사 그대로.
+- 제품을 빼면 열려 있던 그 제품 상세 창도 닫는다.
+

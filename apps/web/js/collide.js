@@ -8,6 +8,8 @@ import { passable } from "./walk.js";
 import { roomOutline } from "./symbols.js";
 
 export const EPS_M = 1e-6, STEP_M = 0.01;
+/** 식탁과 의자는 서로 막지 않는다: 의자는 식탁 밑으로, 식탁은 밑에 넣은 의자 위로 (서버 recommender/collide.tucks와 같다) */
+export const tucks = (a, b) => (a === "table" && b === "chair") || (a === "chair" && b === "table");
 const GAP_M = 1e-5; // 막혀 멈출 때는 이만큼 덜 가서 선다 (판정 pose.overlaps가 맞닿음으로 보게)
 const MAX_STEPS = 4000, BISECT = 40, WALL_H_M = 100;
 
