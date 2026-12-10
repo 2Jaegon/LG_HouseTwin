@@ -2,7 +2,7 @@
    색(LG 레드 · 베이지 · 흰색)과 기능은 그대로, 판의 모양을 바꾼다.
    - 편집기: 위 머리 두 줄을 하나로, 둥근 판 사이 베이지 틈 없이 화면을 꽉 채운 작업대.
      도구줄은 흰 막대 하나, 왼쪽 목록은 밑줄 탭과 큰 사진.
-   - 첫 화면: 흐리게 깐 배경 사진 대신 사진을 액자로 오른쪽에, 샘플 집은 아래 넓은 줄로.
+   - 첫 화면: 주방 사진은 뒷배경 그대로, 올리기 칸은 왼쪽, 샘플 집은 아래 넓은 줄로.
    맨 마지막에 읽혀 앞의 css를 덮는다. 마크업·기능은 건드리지 않는다. */
 
 /* ===================== 편집기 (넓은 화면) ===================== */
@@ -113,23 +113,18 @@
 
 /* ===================== 첫 화면 (넓은 화면) ===================== */
 @media (min-width: 761px) {
+  /* 주방 사진은 예전처럼 화면 전체 뒷배경 (지예 12-10), 글·올리기 칸은 왼쪽, 샘플 집은 아래 넓은 줄 */
   body[data-route="home"] .hero {
-    display: grid; min-height: 0; overflow: visible; isolation: auto;
-    max-width: 1360px; margin: 0 auto; padding: calc(var(--topbar) + 40px) 56px 8px; /* 머리 막대가 위에 떠 있어서 그만큼 내림 */
+    display: grid; min-height: 0;
+    padding: calc(var(--topbar) + 40px) max(56px, calc((100% - 1360px) / 2 + 56px)) 8px; /* 머리 막대가 위에 떠 있어서 그만큼 내림 */
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
     grid-template-rows: auto 1fr auto;
-    grid-template-areas: "copy img" "up img" "sm sm";
+    grid-template-areas: "copy ." "up ." "sm sm";
     gap: 28px 40px;
   }
-  body[data-route="home"] .hero::before { display: none; }
   body[data-route="home"] .hero-inner, body[data-route="home"] .start { display: contents; }
   body[data-route="home"] .hero-copy { grid-area: copy; max-width: none; align-self: end; }
   body[data-route="home"] .hero h1 { font-size: clamp(36px, 3.3vw + 4px, 56px); line-height: 1.18; }
-  body[data-route="home"] .hero-bg {
-    grid-area: img; position: relative; inset: auto; z-index: 0;
-    border-radius: 24px; overflow: hidden; min-height: 520px; background: var(--warm-grey);
-  }
-  body[data-route="home"] .hero-bg img { position: absolute; inset: 0; object-position: 62% 50%; }
   body[data-route="home"] .start-box:first-child { grid-area: up; align-self: start; }
   body[data-route="home"] .start-box:last-child { grid-area: sm; }
   body[data-route="home"] .start-box { border: 0; border-radius: 20px; padding: 24px; }
@@ -141,5 +136,4 @@
 }
 @media (min-width: 761px) and (max-width: 1100px) {
   body[data-route="home"] .hero { padding: calc(var(--topbar) + 28px) 24px 8px; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
-  body[data-route="home"] .hero-bg { min-height: 420px; }
 }
