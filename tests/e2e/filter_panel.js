@@ -28,6 +28,10 @@ const check = (name, ok, info = "") => {
   await page.goto(BASE + "/#/");
   await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
   await page.click("#go");
+  await page.waitForSelector(".hp-first", { timeout: 90000 }); // 만드는 중 영역·설비 찍기와 설문은 건너뛴다 (area_zones.js와 같게)
+  await page.click("#hpSkip");
+  await page.waitForSelector(".onb", { timeout: 30000 });
+  await page.click("#onbSkip");
   await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 60000 });
   const pid = page.url().split("#/c/")[1].split("?")[0];
   await page.waitForSelector("#libTabs");
@@ -39,6 +43,30 @@ const check = (name, ok, info = "") => {
   const lib = await width(".lib"), stage = await width(".stage");
   const share = stage / (lib + stage);
   check("3D가 화면의 4분의 3 이상", share >= 0.75 && share <= 0.83, `${Math.round(share * 100)}%`);
+
+  // LG 가전 탭은 패널 전체가 스크롤된다: 목록을 내려도 탭 줄(전체·LG 가전·가구…)은 상단 바 아래 남아 누를 수 있다
+  await page.$eval(".lib", (el) => { el.scrollTop = 1500; });
+  await wait(200);
+  const tabs = await page.evaluate(() => {
+    const t = document.getElementById("libTabs").getBoundingClientRect();
+    const head = document.querySelector("header.top").getBoundingClientRect().bottom;
+    const hit = document.elementFromPoint(t.left + 40, t.top + t.height / 2);
+    return { scrolled: document.querySelector(".lib").scrollTop, top: Math.round(t.top), head: Math.round(head), h: Math.round(t.height), mine: !!hit?.closest("#libTabs") };
+  });
+  check("LG 가전 목록을 내려도 탭 줄이 상단 바 아래 보인다", tabs.scrolled > 0 && tabs.top >= tabs.head && tabs.h >= 30 && tabs.mine, JSON.stringify(tabs));
+  await page.$eval(".lib", (el) => { el.scrollTop = 0; });
+  // 다른 탭(가구 등)은 목록이 길면 탭 줄이 1 px로 눌려 안 보였다
+  await page.click('#libTabs [data-tab="furniture"]');
+  await wait(600);
+  const furnTabs = await page.evaluate(() => {
+    const t = document.getElementById("libTabs").getBoundingClientRect();
+    const hit = document.elementFromPoint(t.left + 40, t.top + t.height / 2);
+    return { h: Math.round(t.height), mine: !!hit?.closest("#libTabs") };
+  });
+  check("가구 탭에서도 탭 줄이 제 높이로 보인다", furnTabs.h >= 30 && furnTabs.mine, JSON.stringify(furnTabs));
+  await page.click('#libTabs [data-tab="lg"]');
+  await page.waitForSelector("#lib .prod");
+  await wait(600);
 
   // 처음에는 필터가 접혀 있고 제품이 먼저 보인다
   check("처음에는 필터가 접혀 있다", !(await page.$eval("#filterBox", (el) => el.open)));
