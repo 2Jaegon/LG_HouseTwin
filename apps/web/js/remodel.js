@@ -30,7 +30,7 @@ import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox, installCheck } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
-import { pickAgain, placedText } from "./areas.js";
+import { areaAt, pickAgain, placedText } from "./areas.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
@@ -666,6 +666,9 @@ export async function customer(pid) {
       // 빈 곳이 아니라 벽을 눌렀으면 그 벽 카드(옮기기·높이·창 넣기)를 바로 연다 (지예: 3D에서 벽·창을 눌러 고치기)
       const wallHit = !hit && mode === "move" && !armed && !furnPick && !viewer.held() && viewer.wallAt?.(event);
       if (wallHit && wallById(wallHit)) { moveWallHandlers.set(true); moveWallHandlers.pick(wallHit); return; }
+      // 빈 바닥: 누른 자리 영역(없으면 방) 범위와 이름을 보여 준다. 같은 곳을 다시 누르거나 영역 밖·다른 것을 누르면 지운다 (지예 2026-12-10)
+      const area = !hit && mode === "move" && !armed && !furnPick && !viewer.held() && !roomPicking() ? areaAt(viewer.roomPointAt(event), zones, ROOMS.rooms) : null;
+      if (area || floorArea) showFloorArea(area?.key === floorArea?.key ? null : area);
       draw(); renderInspector(); renderPlacements();
       // 누르면 고르기만 한다. 옮기기는 끌거나 아래 '이동' 버튼으로 (키보드 없이도 되게)
     },
@@ -1155,6 +1158,7 @@ export async function customer(pid) {
   // 브라우저 점검(tests/e2e)용: 지금 화면 장면과 고르기
   window.__lgbScene = () => project?.scene_state.placements || [];
   window.__lgbToScreen = (xz,y=0) => viewer.toScreen(xz,y);
+  window.__lgbFloorArea = () => floorArea?.name || null; // 점검용: 바닥 눌러 보여 주는 영역 이름
   window.__lgbBounds = id => viewer.drawnBox(id);
   window.__lgbDoorNode = (id,part) => viewer.doorNode(id,part);
   window.__lgbLights = () => project?.scene_state.ceiling_lights || [];
@@ -1277,7 +1281,9 @@ export async function customer(pid) {
   const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
   const roomAt = (p) => (p ? ROOMS.rooms.filter((r) => inPoly(p, r.polygon)).sort((a, b) => a.area_m2 - b.area_m2)[0] || null : null);
   const roomPicking = () => libTab === "finish" && ROOMS.rooms.length > 1;
-  const markPaintRoom = () => viewer.markRoom(roomPicking() && paintRoom ? ROOMS.rooms.find((r) => r.room_id === paintRoom)?.polygon : null);
+  let floorArea = null; // 바닥을 눌러 범위를 보여 주는 영역 { key, name, polygon }
+  const showFloorArea = (a) => { floorArea = a; viewer.markRoom(a?.polygon || null, a?.name); };
+  const markPaintRoom = () => (floorArea = null, viewer.markRoom(roomPicking() && paintRoom ? ROOMS.rooms.find((r) => r.room_id === paintRoom)?.polygon : null)); // 탭이 바뀌면 바닥 누른 영역 범위도 지운다
   const FIN_KIND = [["wall", "벽지"], ["floor", "바닥"]];
   const toneLabel = (f, t) => `${TEXTURE_KO[f.texture]} ${t.name.replace(/ 톤$/, "")}`;
   const finChip = (f, t) => {
@@ -2448,6 +2454,7 @@ export async function customer(pid) {
     if (k === "g" && (e.ctrlKey || e.metaKey) && !runEd) { e.preventDefault(); if (e.shiftKey) ungroupSel(); else makeGroup(); return; } // Ctrl+G 묶기 · Ctrl+Shift+G 풀기
     if (k === "Escape" && wallMatPick) { setWallMatPick(false); return; }
     if (k === "Escape" && paintRoom && roomPicking() && !multi.size && !armed && !armedStart && !armedRouter && !wallPicking && !measuring && !wallDraw && !wallMove && !viewer.held()) { pickPaintRoom(null); return; } // 다른 할 일이 없을 때만 고른 방을 푼다
+    if (k === "Escape" && floorArea && !multi.size && !armed && !viewer.held()) { showFloorArea(null); return; } // 바닥 누른 영역 범위만 지운다
     if (k === "Escape" && multi.size) { multi = new Set(); draw(); renderAct(); }
     if (k === "Escape") { if (armedRouter && project.scene_state.router) { armedRouter = false; viewer.routerFollow(null); wifiCtl(); } if (armedStart && project.scene_state.marks?.start) { armedStart = false; viewer.personFollow(null); flowCtl(); } viewer.cancelHold(); armed = null; ghost(null); if (wallPicking) setWallPick(false); if (measuring) setMeasuring(false); if (wallDraw) setWallDraw(false); if (wallMove) moveWallHandlers.set?.(false); setHint(); renderLib(); return; }
     const in3d = studio.dataset.view !== "plan";
