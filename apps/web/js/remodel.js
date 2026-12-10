@@ -48,7 +48,7 @@ import { optionSteps, priceScale } from "./options.js";
 import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesProductQuery, matchingProductSku, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
 import { startTour, tourSeen } from "./tour.js";
 import { snapPose } from "./snap.js";
-import { bodiesFrom, body as colBody, moveThrough, wallLines, sweep, floorsFrom, fitsFloor } from "./collide.js";
+import { bodiesFrom, body as colBody, moveThrough, wallLines, sweep, floorsFrom, fitsFloor, tucks } from "./collide.js";
 import { slotPose, DOOR_BACK_M } from "./slot.js";
 import { stretchTo, handlesFor, objectHandles, objectItem } from "./stretch.js";
 import { hangAtRay, hangNear, defaultBase, clampBase } from "./wallmount.js";
@@ -203,7 +203,7 @@ export async function customer(pid) {
             <h4>제품</h4>
             <p class="hint-sm">제품이나 가구를 한 번 눌러 고르면 위에 메뉴가 떠요. 고른 것만 끌어서 옮길 수 있어요. 다 꾸몄으면 메뉴의 고정을 눌러 두세요.</p>
             <ul class="keys"><li>고른 물건을 <kbd>누른 채 끌기</kbd> 잡아서 옮기기 · 놓으면 내려놓기</li><li>고른 물건 둘레 <kbd>고리</kbd>를 끌어 돌리기 (45°에 착 붙어요, <kbd>Shift</kbd> 15°씩, <kbd>Alt</kbd> 안 붙게)</li><li>잡은 채 <kbd>휠</kbd> 또는 <kbd>E</kbd> 누르고 마우스 돌리기 (<kbd>Shift</kbd> 45°)</li><li><kbd>R</kbd> 45° 돌리기 (<kbd>Shift</kbd> 반대, <kbd>Alt</kbd> 15°)</li>
-              <li><kbd>←↑↓→</kbd> 10 cm 옮기기 (<kbd>Shift</kbd> 1 cm)</li><li><kbd>Delete</kbd> 지우기</li><li><kbd>Ctrl</kbd><kbd>Z</kbd> 되돌리기 · <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Z</kbd> 다시 실행</li><li><kbd>Esc</kbd> 취소</li></ul>
+              <li><kbd>←↑↓→</kbd> 10 cm 옮기기 (<kbd>Shift</kbd> 1 cm)</li><li><kbd>Delete</kbd> 지우기 · <kbd>Ctrl</kbd><kbd>D</kbd> 하나 더 (<kbd>Ctrl</kbd><kbd>C</kbd>·<kbd>V</kbd>)</li><li>창·문은 <kbd>누른 채 끌기</kbd>나 <kbd>←→</kbd>로 벽을 따라 옮기기</li><li><kbd>Ctrl</kbd><kbd>Z</kbd> 되돌리기 · <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Z</kbd> 다시 실행</li><li><kbd>Esc</kbd> 취소</li></ul>
             <h4>화면</h4>
             <ul class="keys"><li><kbd>빈 곳 끌기</kbd> 시점 돌리기</li><li><kbd>휠</kbd> 커서 쪽으로 확대·축소</li><li><kbd>오른쪽 끌기</kbd> 또는 <kbd>휠 누르고 끌기</kbd> 화면 옮기기</li><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 카메라 이동 · <kbd>Q</kbd><kbd>E</kbd> 돌기</li></ul>
             <h4>둘러보기</h4>
@@ -963,7 +963,8 @@ export async function customer(pid) {
     const mover=bodiesFrom([],[],[object],[])[0];
     mover.xz=[...from];mover.yaw=(yaw??object.yaw_rad??0)+Math.PI/2;
     const ss=project.scene_state;
-    const obs=bodiesFrom(ss.placements,room.walls,room.objects,[],{hidden:[id,...(ss.hidden_objects||[]),...(ss.hidden_walls||[])],openings:room.openings.filter(o=>!(ss.hidden_openings||[]).includes(o.opening_id))});
+    const tucked=room.objects.filter(o=>tucks(object.category,o.category)).map(o=>o.object_id); // 식탁·의자는 서로 지나간다
+    const obs=bodiesFrom(ss.placements,room.walls,room.objects,[],{hidden:[id,...tucked,...(ss.hidden_objects||[]),...(ss.hidden_walls||[])],openings:room.openings.filter(o=>!(ss.hidden_openings||[]).includes(o.opening_id))});
     const off=p=>[p[0]-from[0],p[1]-from[1]];
     const r=moveThrough([mover],off(to),off(want),obs,wallLines(room.walls,ss.hidden_walls||[],ss.placements),{floors:floorsFrom(room)});
     return {xz:[from[0]+r.delta[0],from[1]+r.delta[1]],hit:r.hit,normal:r.normal};
@@ -2362,7 +2363,7 @@ export async function customer(pid) {
   });
   const removeSelected = guard(async () => {
     viewer.cancelHold();
-    if (selPl) { rememberRemoval(selPl); await api(`/api/projects/${pid}/placements/${selPl}`, { method: "DELETE" }); selPl = null; toast("제품을 뺐어요"); }
+    if (selPl) { rememberRemoval(selPl); await api(`/api/projects/${pid}/placements/${selPl}`, { method: "DELETE" }); selPl = null; if (!pdModal.hidden) closeDetail(); toast("제품을 뺐어요"); } // 뺀 제품의 상세 창이 남지 않게
     else if (selObj) { remember({ kind: "objShow", id: selObj }); await put(`/api/projects/${pid}/objects/${selObj}/hidden`, { hidden: true }); toast("가구를 치웠어요 (놓은 제품 탭에서 되돌리기)"); selObj = null; }
     setHint();
     await refresh(true);
@@ -2436,6 +2437,13 @@ export async function customer(pid) {
     }
     if (k === "z" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
     if (k === "y" && e.ctrlKey) { e.preventDefault(); redo(); return; }
+    if ((k === "d" || k === "c" || k === "v") && (e.ctrlKey || e.metaKey) && !e.shiftKey && !runEd) { // Ctrl+D 하나 더 놓기, Ctrl+C 기억 · Ctrl+V 그것 하나 더
+      const one = selPl && !multi.size && project.scene_state.placements.some((q) => q.placement_id === selPl) ? selPl : null;
+      if (k === "c") { if (one) { clip = one; toast("복사했어요. Ctrl+V로 하나 더 놓아요"); } return; } // 고른 게 없으면 글자 복사 그대로
+      const id = k === "d" ? one : project.scene_state.placements.some((q) => q.placement_id === clip) ? clip : null;
+      if (id) { e.preventDefault(); copyPlacement(id); }
+      return;
+    }
     if (k === "g" && (e.ctrlKey || e.metaKey) && !runEd) { e.preventDefault(); if (e.shiftKey) ungroupSel(); else makeGroup(); return; } // Ctrl+G 묶기 · Ctrl+Shift+G 풀기
     if (k === "Escape" && wallMatPick) { setWallMatPick(false); return; }
     if (k === "Escape" && paintRoom && roomPicking() && !multi.size && !armed && !armedStart && !armedRouter && !wallPicking && !measuring && !wallDraw && !wallMove && !viewer.held()) { pickPaintRoom(null); return; } // 다른 할 일이 없을 때만 고른 방을 푼다
@@ -2525,6 +2533,7 @@ export async function customer(pid) {
     await refresh(true);
     viewer.lookAt(r.placement.center_xz); // 놓인 자리로 시점을 옮겨서 어디 놓였는지 바로 보이게
   });
+  let clip = null; // Ctrl+C로 기억한 제품·가구
   const copyPlacement = guard(async (plid) => {
     const r = await post(`/api/projects/${pid}/placements/${plid}/copy`, {});
     remember({ kind: "remove", id: r.placement.placement_id });
