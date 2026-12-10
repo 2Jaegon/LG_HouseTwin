@@ -37,7 +37,7 @@ import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView } from "./measureview.js";
 import { openWallCheck } from "./wallcheck.js";
-import { pullDistance, snapMove, sashDistance, movedSeg, moveNote as sharedMoveNote, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
+import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, fitMove as fitMoveTo, moveNote as sharedMoveNote, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
@@ -2736,9 +2736,17 @@ export async function customer(pid) {
     remember({ kind: "wallUndo", op: { path, method, body } });
     return r;
   };
+  // 옮길 수 있는 범위 안으로: 끝을 넘으면 그 끝에 멈추고 안내 (전에는 놓은 뒤에야 '옆 벽 끝을 넘어가요'로 막혔다)
+  const fitMove = (w, d, stop = null) => fitMoveTo(w, d, room.walls, stop);
   const showMove = () => {
     const w = wallMove?.id && wallById(wallMove.id), d = wallMove?.d || 0;
-    viewer.setTape(w && Math.abs(d) >= 0.001 ? moveSeg(w, d) : null);
+    viewer.setTape(null);
+    if (w) {
+      const r = moveRange(w, room.walls), n = outward(w, room.walls), H = (x) => x.measured?.height_m || x.scanned?.height_m || 2.4;
+      const ws = Math.abs(d) >= 0.001 ? movedWalls(w, d, room.walls).map((x) => { const o = wallById(x.wall_id); return { ...x, height_m: H(o), thickness_m: o.thickness_m }; }) : [];
+      viewer.setWallPreview?.({ walls: ws, delta: [n[0] * d, n[1] * d], openings: room.openings.filter((o) => o.wall_id === w.wall_id).map((o) => o.opening_id),
+        band: { start: w.start, end: w.end, n, min: r.min, max: r.max, limit: wallMove.stop?.kind === "limit" ? wallMove.stop.end : null } });
+    } else viewer.setWallPreview?.(null);
     const g = document.getElementById("draft");
     if (g && pv && w && Math.abs(d) >= 0.001) {
       const q = moveSeg(w, d);
@@ -2747,12 +2755,14 @@ export async function customer(pid) {
     const inp = document.getElementById("wmD"), note = document.getElementById("wmNote");
     if (inp && document.activeElement !== inp) inp.value = Math.round(d * 1000);
     if (note && w) note.textContent = moveNote(w, d, wallMove.stop);
+    const rg = document.getElementById("wmRange");
+    if (rg && w) { const r = moveRange(w, room.walls); rg.textContent = `옮길 수 있는 범위: 안쪽 ${mm(-r.min * 1000)} ~ 바깥쪽 ${mm(r.max * 1000)} mm`; }
   };
   const moveNote = (w, d, stop) => sharedMoveNote(w, d, stop, room.walls);
   const moveTo = guard(async (d) => {
     const w = wallMove?.id && wallById(wallMove.id);
     if (!w) return;
-    d = Math.round(d * 1000) / 1000;
+    d = fitMove(w, Math.round(d * 1000) / 1000).d;
     if (Math.abs(d) < 0.001) { toast("옮길 거리를 mm로 적어 주세요", true); return; }
     const r = await wallOp(`${w.wall_id}/move`, { distance_m: d });
     wallMove.d = 0; wallMove.stop = null;
@@ -2760,6 +2770,7 @@ export async function customer(pid) {
     toast(r.merged ? "벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 문·창은 없앴어요"
       : `벽을 ${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mm(Math.abs(d) * 1000)} mm 옮겼어요${r.removed?.length ? ` · 짧아져 없어진 벽 ${r.removed.length}개` : ""}`);
     await refresh(true);
+    viewer.setWallPreview?.(null);
     if (wallMove) { viewer.setTape(null); renderInspector(); if (!wallMove.id) setHint(MOVE_HINT); }
   });
   moveWallHandlers = {
@@ -2773,6 +2784,7 @@ export async function customer(pid) {
       wallMove = on ? { id: null, d: 0, stop: null } : null;
       viewer.setWallPick(!!on, "hover");
       viewer.setTape(null);
+      viewer.setWallPreview?.(null);
       viewer.markWall(null);
       setHint(on ? MOVE_HINT : undefined);
       renderDecorLib(); renderInspector(); draw();
@@ -2780,13 +2792,14 @@ export async function customer(pid) {
     pick: (id) => {
       if (!wallMove || !wallById(id)) return;
       wallMove.id = id; wallMove.d = 0; wallMove.stop = null; selOp = null; // 방금 넣은 창 막대는 닫는다
+      showMove();
       setHint("벽을 누른 채 끌어 옮기거나 오른쪽에 mm로 적으세요 · 나란한 벽 가까이 가면 붙어요 (Alt 누르면 안 붙음) · Esc 그만");
       renderInspector(); draw();
     },
     drag: (p, o = {}) => {
       const w = wallMove?.id && wallById(wallMove.id);
       if (!w || !p) return;
-      const r = snapMove(w, pullDistance(w, p, room.walls), room.walls, o);
+      const s0 = snapMove(w, pullDistance(w, p, room.walls), room.walls, o), r = fitMove(w, s0.d, s0.stop);
       wallMove.d = r.d; wallMove.stop = r.stop;
       showMove();
     },
@@ -2797,14 +2810,15 @@ export async function customer(pid) {
       viewer.markWall(w);
       const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]), H = w.measured?.height_m || w.scanned.height_m;
       const sash = sashDistance(w, room.walls), top = Math.round(Math.max(...room.walls.map((q) => q.measured?.height_m || q.scanned.height_m)) * 1000);
-      const ops = room.openings.filter((o) => o.wall_id === w.wall_id).length;
+      const ops = room.openings.filter((o) => o.wall_id === w.wall_id).length, rng = moveRange(w, room.walls);
       box.innerHTML = `<div class="wm">
         <div class="wm-head"><h2 class="insp-name">벽 고치기</h2><button class="ghost small" id="wmClose" aria-label="벽 고르기 그만">닫기</button></div>
         <p class="wm-meta">길이 ${mm(L * 1000)} · 높이 ${mm(H * 1000)} · 두께 ${mm((w.thickness_m || 0.1) * 1000)} mm${ops ? ` · 문·창 ${ops}개` : ""}</p>
         <section class="wm-sec" aria-labelledby="wmMoveT"><h3 id="wmMoveT">옮기기</h3>
           <p class="hint-sm">벽을 누른 채 끌어도 돼요. 닿은 벽은 따라 늘고 줄어요.</p>
-          <div class="sz-row"><label class="sz-f">바깥쪽으로<input type="number" inputmode="numeric" id="wmD" step="10" min="-6000" max="6000" value="${Math.round((wallMove.d || 0) * 1000)}" aria-label="바깥쪽으로 옮길 거리 (mm, 안쪽은 -)"></label><span class="sz-unit">mm</span><button class="primary small" id="wmGo">옮기기</button></div>
-          <div class="sz-presets"><button class="chip" data-wm-step="-100">안쪽 100</button><button class="chip" data-wm-step="100">바깥쪽 100</button>${sash ? `<button class="chip" id="wmSash" title="나란한 바깥 벽까지 밀어 하나로 합쳐요">새시까지 ${mm(sash * 1000)}</button>` : ""}</div>
+          <div class="sz-row"><label class="sz-f">바깥쪽으로<input type="number" inputmode="numeric" id="wmD" step="10" min="${Math.round(rng.min * 1000)}" max="${Math.round(rng.max * 1000)}" value="${Math.round((wallMove.d || 0) * 1000)}" aria-label="바깥쪽으로 옮길 거리 (mm, 안쪽은 -)"></label><span class="sz-unit">mm</span><button class="primary small" id="wmGo">옮기기</button></div>
+          <div class="sz-presets"><button class="chip" data-wm-step="-100">안쪽 100</button><button class="chip" data-wm-step="100">바깥쪽 100</button>${sash && sash <= rng.max + 0.001 ? `<button class="chip" id="wmSash" title="나란한 바깥 벽까지 밀어 하나로 합쳐요">새시까지 ${mm(sash * 1000)}</button>` : ""}</div>
+          <p class="hint-sm" id="wmRange"></p>
           <p class="wm-note" id="wmNote" aria-live="polite"></p></section>
         <section class="wm-sec" aria-labelledby="wmHT"><h3 id="wmHT">높이</h3>
           <div class="sz-row"><label class="sz-f">높이<input type="number" inputmode="numeric" id="wmH" step="10" min="100" max="5000" value="${Math.round(H * 1000)}" aria-label="벽 높이 (mm)"></label><span class="sz-unit">mm</span><button class="ghost small" id="wmHGo">바꾸기</button></div>
@@ -2816,10 +2830,11 @@ export async function customer(pid) {
       const $ = (id) => box.querySelector(`#${id}`);
       $("wmClose").onclick = () => moveWallHandlers.set(false);
       const dIn = $("wmD");
-      dIn.oninput = () => { wallMove.d = (+dIn.value || 0) / 1000; wallMove.stop = null; showMove(); };
+      dIn.oninput = () => { Object.assign(wallMove, fitMove(w, (+dIn.value || 0) / 1000)); showMove(); };
+      dIn.onchange = () => { dIn.value = Math.round(wallMove.d * 1000); }; // 범위 밖으로 적었으면 끝 값으로 고쳐 보인다
       dIn.onkeydown = (e) => { e.stopPropagation(); if (e.key === "Enter") moveTo(wallMove.d); };
       $("wmGo").onclick = () => moveTo(wallMove.d);
-      box.querySelectorAll("[data-wm-step]").forEach((b) => (b.onclick = () => { wallMove.d = Math.round((wallMove.d || 0) * 1000 + +b.dataset.wmStep) / 1000; wallMove.stop = null; showMove(); }));
+      box.querySelectorAll("[data-wm-step]").forEach((b) => (b.onclick = () => { Object.assign(wallMove, fitMove(w, Math.round((wallMove.d || 0) * 1000 + +b.dataset.wmStep) / 1000)); showMove(); }));
       $("wmSash")?.addEventListener("click", () => moveTo(sash));
       const setH = guard(async (h) => {
         if (!Number.isFinite(h) || h < 100 || h > 5000) { toast("벽 높이는 100 ~ 5,000 mm로 적어 주세요", true); return; }

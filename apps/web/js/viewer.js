@@ -1376,6 +1376,24 @@ export function makeViewer(el, handlers = {}) {
   wallMarkG.visible = false;
   scene.add(wallMarkG);
   const wallMarkMat = new THREE.MeshBasicMaterial({ color: "#A50034", depthTest: false, transparent: true, opacity: 0.85 });
+  // 벽 옮기기 미리 보기: 끄는 동안 고른 벽(과 그 문·창)이 실제로 따라오고, 늘고 주는 옆 벽은 새 길이로, 바닥에 옮길 수 있는 범위 띠
+  const wallPrevG = new THREE.Group();
+  wallPrevG.visible = false;
+  scene.add(wallPrevG);
+  const bandMat = new THREE.MeshBasicMaterial({ color: "#A50034", depthTest: false, transparent: true, opacity: 0.08 });
+  const bandEndMat = new THREE.MeshBasicMaterial({ color: "#A50034", depthTest: false, transparent: true, opacity: 0.75 });
+  let wallPrev = null; // {model, shifted: [[obj, x, z]], hidden: [obj], mats: [material]}
+  const clearWallPreview = () => {
+    if (wallPrev?.model === model) {
+      for (const [o, x, z] of wallPrev.shifted) { o.position.x = x; o.position.z = z; }
+      for (const o of wallPrev.hidden) o.visible = true;
+    }
+    wallPrev?.mats.forEach((m) => m.dispose());
+    wallPrevG.children.forEach((c) => c.geometry.dispose());
+    wallPrevG.clear();
+    wallPrevG.visible = false;
+    wallPrev = null;
+  };
   // 도면과 다른 벽: 3D 벽을 붉게, 빠진 벽은 바닥에 붉은 선
   const flagG = new THREE.Group();
   flagG.visible = false;
@@ -2536,6 +2554,58 @@ export function makeViewer(el, handlers = {}) {
       wallMarkG.add(m);
       wallMarkG.position.set((ax + bx) / 2, 0.03, (az + bz) / 2);
       wallMarkG.rotation.y = -Math.atan2(bz - az, bx - ax);
+    },
+    /** 벽 옮기기 미리 보기. p = {walls: wallmove.movedWalls 결과 + height_m·thickness_m, delta: [dx, dz], openings: [옮긴 벽의 문·창 id],
+     *  band: {start, end, n: [nx, nz], min, max, limit: "min" | "max" | null}}. null이면 원래대로 */
+    setWallPreview(p) {
+      const had = !!wallPrev;
+      clearWallPreview();
+      if (!p || !model) { if (had) invalidateOcclusion(); return; }
+      wallPrev = { model, shifted: [], hidden: [], mats: [] };
+      const byName = new Map(p.walls.map((w) => [w.wall_id, w])), ops = new Set(p.openings || []), [dx, dz] = p.delta;
+      const meshes = [], moving = new Set();
+      model.traverse((o) => {
+        const w = o.userData?.kind === "wall" && o.isMesh ? byName.get(o.name) : null;
+        if (w?.moved || (ops.has(o.name) && !ops.has(o.parent?.name))) moving.add(o);
+        else if (w && o.visible) meshes.push([o, w]);
+      });
+      for (const o of [...moving]) for (const m of o.userData.drawn || []) moving.add(m); // 창틀·문짝 모델도 같이
+      for (const o of moving) {
+        if (moving.has(o.parent)) continue;
+        wallPrev.shifted.push([o, o.position.x, o.position.z]);
+        o.position.x += dx; o.position.z += dz;
+      }
+      for (const [o, w] of meshes) { // 늘고 주는 옆 벽은 새 자리에 같은 색 상자로 (문·창 구멍은 놓은 뒤 다시 그린다)
+        o.visible = false;
+        wallPrev.hidden.push(o);
+        if (w.gone) continue;
+        const [ax, az] = w.start, [bx, bz] = w.end, len = Math.hypot(bx - ax, bz - az), h = w.height_m || 2.4;
+        const src = [].concat(o.material)[0], mat = new THREE.MeshStandardMaterial({ color: src?.color?.clone?.() || 0xf2f0eb, roughness: 0.9 });
+        wallPrev.mats.push(mat);
+        const m = new THREE.Mesh(new THREE.BoxGeometry(len + (w.thickness_m || 0.1), h, w.thickness_m || 0.1), mat);
+        m.position.set((ax + bx) / 2, h / 2, (az + bz) / 2);
+        m.rotation.y = -Math.atan2(bz - az, bx - ax);
+        m.raycast = () => {};
+        m.castShadow = m.receiveShadow = true;
+        wallPrevG.add(m);
+      }
+      const b = p.band;
+      if (b) { // 바닥 띠: 벽 길이만큼, 안쪽 끝(min) ~ 바깥쪽 끝(max). 끝에 닿았으면 그 끝 선을 굵게
+        const [ax, az] = b.start, [bx, bz] = b.end, len = Math.hypot(bx - ax, bz - az), [nx, nz] = b.n;
+        const at = (d, depth, mat, y) => {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.004, Math.max(depth, 0.001)), mat);
+          m.position.set((ax + bx) / 2 + nx * d, y, (az + bz) / 2 + nz * d);
+          m.rotation.y = -Math.atan2(bz - az, bx - ax);
+          m.renderOrder = 49; m.raycast = () => {};
+          wallPrevG.add(m);
+        };
+        at((b.min + b.max) / 2, b.max - b.min, bandMat, 0.012);
+        at(b.min, b.limit === "min" ? 0.07 : 0.025, bandEndMat, 0.014);
+        at(b.max, b.limit === "max" ? 0.07 : 0.025, bandEndMat, 0.014);
+      }
+      wallPrevG.visible = true;
+      occlusionDirty = true;
+      renderer.shadowMap.needsUpdate = true;
     },
     /** 도면과 다른 벽 강조: id = 3D 벽 id(그 벽을 붉게), line = [[x, z], [x, z]](빠진 벽 자리를 바닥에 붉은 선으로). 둘 다 없으면 지운다 */
     flagWall(id, line) {
