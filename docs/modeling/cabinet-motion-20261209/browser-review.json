@@ -1,18 +1,43 @@
 {
-  "date": "2026-12-09",
-  "status": "pending",
+  "date": "2026-12-10",
+  "status": "partial_actual_guard_verified_remaining_GUI_pending",
   "actual_browser": "Microsoft Edge",
   "three_revision": "160",
   "updated_page_loaded": true,
-  "model_loaded": "G646GBB031.AKOR",
-  "new_UI_labels_observed": true,
-  "guard_motion_not_yet_exercised": true,
-  "reason": "Edge native coordinate geometry unavailable; subsequent input blocked by active user input. User production upload/model workflow preserved.",
+  "actual_guard_motion_verified": true,
+  "manual_models": [
+    "G646GBB031.AKOR"
+  ],
+  "manual_checks": {
+    "requested_upper_deg": 110,
+    "accepted_door_deg": {
+      "door_upper_left": 90.09090618947076,
+      "door_upper_right": 90.09090618947076,
+      "door_lower_left": 90.09090966281283,
+      "door_lower_right": 90.09090618952078
+    },
+    "current_rendered_contacts": 0,
+    "maximum_not_reached_label_observed": true,
+    "top_camera_visually_reviewed": true
+  },
+  "saved_proof": {
+    "path": "docs/modeling/cabinet-motion-20261209/actual-browser/G646GBB031-guard-limited.json",
+    "sha256": "c1eea3945e1688afb008e5d86e674921181ac7e37cc3ec792c043f513f912660"
+  },
+  "remaining_GUI": [
+    "all-51 completed batch and saved report",
+    "close/reset to zero",
+    "new cabinet provisional expansion and full configured pose",
+    "existing inner dimensions retained and forward alternative"
+  ],
+  "blocker": "Native Edge/Chrome minimized; automatic restore failed. Request sent to user. In-app browser connection error recovery also blocked.",
   "historical_51_browser_result_predates_guard": true,
   "software_GLTFLoader_r160": {
     "models": 51,
     "checks": 2924,
-    "passed": true
+    "passed": true,
+    "placed_cabinet_models": 47,
+    "unplaced_models_not_checked": 4
   },
   "physical_installation": "needs_verification",
   "production_deployed": false

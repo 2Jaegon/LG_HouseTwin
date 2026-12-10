@@ -4,7 +4,6 @@ import copy
 import hashlib
 import json
 import re
-import shutil
 import struct
 import subprocess
 import zipfile
@@ -62,6 +61,7 @@ def main():
         'tools/modeling/installation/verify_cabinet_guard.mjs',
         'tools/modeling/cabinet_guard_package.py',
         'docs/modeling/progress.json',
+        'docs/modeling/integrated-panel-20261209/DEVELOPER-HANDOFF.md',
         'docs/modeling/NEXT.md',
     ]
     paths += [p.relative_to(R).as_posix() for p in D.rglob('*')
@@ -72,11 +72,11 @@ def main():
         assert p.suffix not in ['.zip', '.pyc', '.blend1', '.blend2']
         with p.open('rb') as f:
             assert not f.read(100).startswith(b'version https://git-lfs.github.com/spec/'), n
-    output = R.parent / 'output/lg-fridge-cabinet-guard-20261209'
+    output = R.parent / 'output/lg-fridge-cabinet-guard-20261210'
     output.mkdir(parents=True, exist_ok=True)
-    target = output / 'LG-51-cabinet-contact-guard-20261209.zip'
+    target = output / 'LG-51-cabinet-contact-guard-20261210.zip'
     assert not target.exists(), 'Preserve previous deliveries; choose a new revision filename'
-    start = '''[51종 통합 · 가구장 접촉 전 개폐 제한 보완 · 2026-12-09]
+    start = '''[51종 통합 · 가구장 접촉 전 개폐 제한 보완 · 2026-12-10]
 냉장고29 + 김치냉장고22. 이전51종 원본/GLB 바이너리461개를 그대로 보존했다.
 최신 안내: docs/modeling/cabinet-motion-20261209/DEVELOPER-HANDOFF.md 및 browser-review.json.
 기존 controller/GLB 단독 사용으로는 가구장 보호가 적용되지 않는다. rig-adapter와 현재 가구장 환경 연결이 필요하다.
@@ -130,7 +130,7 @@ http://127.0.0.1:8797/tools/modeling/installation/index.html?catalog=integrated5
             assert hashlib.sha256(dst.read(n)).hexdigest() == sha(p), n
         assert len(dst.read('tools/modeling/viewer/node_modules/three/build/three.module.js')) > 100000
         entries = len(names)
-    result = dict(date='2026-12-09', model_count=51, refrigerators=29, kimchi_refrigerators=22,
+    result = dict(date='2026-12-10', model_count=51, refrigerators=29, kimchi_refrigerators=22,
                   combined_51=dict(path=str(target), bytes=target.stat().st_size, sha256=sha(target), entries=entries, crc_test=True),
                   previous_combined_51_preserved=previous, unchanged_model_binary_files=preserved,
                   registry_asset_contract_and_preserved_asset_hashes_verified=True,

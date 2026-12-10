@@ -1,3 +1,5 @@
+> 2026-12-09 추가 보완: 최신 설치 장면 연결은 [가구장 접촉 전 제한 인계문서](../cabinet-motion-20261209/DEVELOPER-HANDOFF.md)를 우선한다. 아래 현재 자세 경고 설명은 과거 기록과 구분한다. CAD/BLEND/GLB 바이너리는 동일하다. 이번 실제 브라우저 검수 상태는 `../cabinet-motion-20261209/browser-review.json` 참조.
+
 # 가구도어 부착형4종 및 가구장 개폐 경고
 
 대상: M272PR34BL·M272PR34BR(냉장고), RSK221JVPL·RSK221JVPR(김치냉장고). 기존 정확 모델 원본이 없어 이번에 제작했다. 공식 좌/우 모델코드를 사용하며 미확인 서비스 SKU 접미사는 생성하지 않았다. 기존47종 원본·GLB·기본 레지스트리는 보존했다. 웹 전달 대상은 https://lg-housetwin.pages.dev/#/new 이며 운영 배포하지 않았다.
