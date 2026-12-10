@@ -262,7 +262,8 @@ class WallMixin:
         try:
             fixed, info = move_wall(room, wall_id, distance_m)
         except ValueError as e:
-            raise Invalid("그만큼 옮기면 옆 벽 끝을 넘어가요. 덜 옮겨 주세요" if str(e) == "crossed" else "옮길 거리는 1 mm ~ 6 m로 적어 주세요")
+            raise Invalid({"crossed": "그만큼 옮기면 옆 벽 끝을 넘어가요. 덜 옮겨 주세요",
+                           "through": "나란한 벽(새시)을 지나 집 밖으로 나가요. 그 벽까지만 옮길 수 있어요"}.get(str(e), "옮길 거리는 1 mm ~ 6 m로 적어 주세요"))
         if len(fixed.walls) < MIN_WALLS:
             raise Invalid("벽을 이만큼 옮기면 집이 남지 않아요")
         self._push_wall_undo(pid, p, room)
