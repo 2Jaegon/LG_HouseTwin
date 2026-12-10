@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-09",
-  "checks": 2924,
+  "date": "2026-12-10",
+  "checks": 3760,
   "models": 51,
   "results": [
     {
@@ -97,6 +97,45 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "needs_verification",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 800,
+            "available_mm": 1492
+          },
+          {
+            "axis": "height",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "depth",
+            "required_mm": 729,
+            "available_mm": 729
+          }
+        ],
+        "missing_axes": [
+          "height"
+        ],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1492,
+        null,
+        729
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -124,7 +163,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 1321
+      "elapsed_ms": 4022
     },
     {
       "sku": "A202W.AKOR",
@@ -220,6 +259,45 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "needs_verification",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 800,
+            "available_mm": 1492
+          },
+          {
+            "axis": "height",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "depth",
+            "required_mm": 729,
+            "available_mm": 729
+          }
+        ],
+        "missing_axes": [
+          "height"
+        ],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1492,
+        null,
+        729
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -247,7 +325,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 1251
+      "elapsed_ms": 3686
     },
     {
       "sku": "B053S14.AKOR",
@@ -273,6 +351,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 643,
+            "available_mm": 1287
+          },
+          {
+            "axis": "height",
+            "required_mm": 601,
+            "available_mm": 601
+          },
+          {
+            "axis": "depth",
+            "required_mm": 550,
+            "available_mm": 550
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1287,
+        601,
+        550
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -300,7 +415,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 65
+      "elapsed_ms": 133
     },
     {
       "sku": "B053W14.AKOR",
@@ -326,6 +441,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 643,
+            "available_mm": 1287
+          },
+          {
+            "axis": "height",
+            "required_mm": 601,
+            "available_mm": 601
+          },
+          {
+            "axis": "depth",
+            "required_mm": 550,
+            "available_mm": 550
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1287,
+        601,
+        550
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -353,7 +505,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 67
+      "elapsed_ms": 122
     },
     {
       "sku": "B103S14.AKOR",
@@ -379,6 +531,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 663,
+            "available_mm": 1355
+          },
+          {
+            "axis": "height",
+            "required_mm": 920,
+            "available_mm": 920
+          },
+          {
+            "axis": "depth",
+            "required_mm": 582,
+            "available_mm": 582
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1355,
+        920,
+        582
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -406,7 +595,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 76
+      "elapsed_ms": 174
     },
     {
       "sku": "D646GBB041.CKOR",
@@ -449,6 +638,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 922,
+            "available_mm": 1292
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1878
+          },
+          {
+            "axis": "depth",
+            "required_mm": 711,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1292,
+        1878,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -476,7 +702,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 4488
+      "elapsed_ms": 3040
     },
     {
       "sku": "D646MEE021.CKOR",
@@ -519,6 +745,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 922,
+            "available_mm": 1292
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1878
+          },
+          {
+            "axis": "depth",
+            "required_mm": 711,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1292,
+        1878,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -546,7 +809,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 4404
+      "elapsed_ms": 2749
     },
     {
       "sku": "D646SLL041.CKOR",
@@ -589,6 +852,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 922,
+            "available_mm": 1292
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1878
+          },
+          {
+            "axis": "depth",
+            "required_mm": 711,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1292,
+        1878,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -616,7 +916,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 4118
+      "elapsed_ms": 2708
     },
     {
       "sku": "G646GBB021.AKOR",
@@ -693,6 +993,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 922,
+            "available_mm": 1292
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1878
+          },
+          {
+            "axis": "depth",
+            "required_mm": 711,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1292,
+        1878,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -720,7 +1057,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 10970
+      "elapsed_ms": 7388
     },
     {
       "sku": "G646GBB031.AKOR",
@@ -797,6 +1134,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 922,
+            "available_mm": 1292
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1878
+          },
+          {
+            "axis": "depth",
+            "required_mm": 711,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1292,
+        1878,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -824,7 +1198,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 29506
+      "elapsed_ms": 11092
     },
     {
       "sku": "G646GBB341.AKOR",
@@ -1001,6 +1375,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 922,
+            "available_mm": 1384
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1880
+          },
+          {
+            "axis": "depth",
+            "required_mm": 711,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1384,
+        1880,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -1028,7 +1439,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 56997
+      "elapsed_ms": 31052
     },
     {
       "sku": "G646MEE021.AKOR",
@@ -1105,6 +1516,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 922,
+            "available_mm": 1292
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1878
+          },
+          {
+            "axis": "depth",
+            "required_mm": 711,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1292,
+        1878,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -1132,7 +1580,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 19694
+      "elapsed_ms": 10080
     },
     {
       "sku": "H876GBB011.CKOR",
@@ -1289,6 +1737,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1114,
+            "available_mm": 1768
+          },
+          {
+            "axis": "height",
+            "required_mm": 1960,
+            "available_mm": 1960
+          },
+          {
+            "axis": "depth",
+            "required_mm": 1018,
+            "available_mm": 1018
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1768,
+        1960,
+        1018
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -1316,7 +1801,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 18571
+      "elapsed_ms": 18873
     },
     {
       "sku": "H876GBB111.CKOR",
@@ -1473,6 +1958,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1114,
+            "available_mm": 2448
+          },
+          {
+            "axis": "height",
+            "required_mm": 1960,
+            "available_mm": 1960
+          },
+          {
+            "axis": "depth",
+            "required_mm": 1018,
+            "available_mm": 1018
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        2448,
+        1960,
+        1018
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -1500,7 +2022,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 17687
+      "elapsed_ms": 19060
     },
     {
       "sku": "M616GBB0M1.AKOR",
@@ -1577,6 +2099,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1114,
+            "available_mm": 1680
+          },
+          {
+            "axis": "height",
+            "required_mm": 1960,
+            "available_mm": 1960
+          },
+          {
+            "axis": "depth",
+            "required_mm": 723,
+            "available_mm": 723
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1680,
+        1960,
+        723
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -1604,7 +2163,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 3981
+      "elapsed_ms": 3258
     },
     {
       "sku": "M876GBB231.AKOR",
@@ -1681,6 +2240,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1114,
+            "available_mm": 2422
+          },
+          {
+            "axis": "height",
+            "required_mm": 1960,
+            "available_mm": 1960
+          },
+          {
+            "axis": "depth",
+            "required_mm": 1018,
+            "available_mm": 1018
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        2422,
+        1960,
+        1018
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -1708,7 +2304,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 11385
+      "elapsed_ms": 7210
     },
     {
       "sku": "M876GBB582.AKOR",
@@ -1875,6 +2471,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1114,
+            "available_mm": 2442
+          },
+          {
+            "axis": "height",
+            "required_mm": 1960,
+            "available_mm": 1960
+          },
+          {
+            "axis": "depth",
+            "required_mm": 1018,
+            "available_mm": 1018
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        2442,
+        1960,
+        1018
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -1902,7 +2535,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 43328
+      "elapsed_ms": 28021
     },
     {
       "sku": "P606GBB092.CKOR",
@@ -1945,6 +2578,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1114,
+            "available_mm": 1390
+          },
+          {
+            "axis": "height",
+            "required_mm": 1963,
+            "available_mm": 1963
+          },
+          {
+            "axis": "depth",
+            "required_mm": 734,
+            "available_mm": 734
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1390,
+        1963,
+        734
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -1972,7 +2642,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 4823
+      "elapsed_ms": 2497
     },
     {
       "sku": "Q405MEE131.AKOR",
@@ -2065,6 +2735,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 705,
+            "available_mm": 1501
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1882
+          },
+          {
+            "axis": "depth",
+            "required_mm": 700,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1501,
+        1882,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -2092,7 +2799,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 2861
+      "elapsed_ms": 2002
     },
     {
       "sku": "Q405MEE133.AKOR",
@@ -2185,6 +2892,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 705,
+            "available_mm": 1501
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1882
+          },
+          {
+            "axis": "depth",
+            "required_mm": 700,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1501,
+        1882,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -2212,7 +2956,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 2741
+      "elapsed_ms": 2604
     },
     {
       "sku": "S834MEE111.CKOR",
@@ -2295,6 +3039,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1113,
+            "available_mm": 2659
+          },
+          {
+            "axis": "height",
+            "required_mm": 1890,
+            "available_mm": 1890
+          },
+          {
+            "axis": "depth",
+            "required_mm": 1013,
+            "available_mm": 1013
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        2659,
+        1890,
+        1013
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -2322,7 +3103,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 4520
+      "elapsed_ms": 2892
     },
     {
       "sku": "S836MDS002.CKOR",
@@ -2405,6 +3186,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1113,
+            "available_mm": 1919
+          },
+          {
+            "axis": "height",
+            "required_mm": 1890,
+            "available_mm": 1890
+          },
+          {
+            "axis": "depth",
+            "required_mm": 1013,
+            "available_mm": 1013
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1919,
+        1890,
+        1013
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -2432,7 +3250,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 3242
+      "elapsed_ms": 2070
     },
     {
       "sku": "S836MEE022.CKOR",
@@ -2515,6 +3333,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1113,
+            "available_mm": 1919
+          },
+          {
+            "axis": "height",
+            "required_mm": 1890,
+            "available_mm": 1890
+          },
+          {
+            "axis": "depth",
+            "required_mm": 1013,
+            "available_mm": 1013
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1919,
+        1890,
+        1013
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -2542,7 +3397,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 3392
+      "elapsed_ms": 4623
     },
     {
       "sku": "T873MEE111.CKOR",
@@ -2699,6 +3554,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1114,
+            "available_mm": 2442
+          },
+          {
+            "axis": "height",
+            "required_mm": 1887,
+            "available_mm": 1887
+          },
+          {
+            "axis": "depth",
+            "required_mm": 1018,
+            "available_mm": 1018
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        2442,
+        1887,
+        1018
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -2726,7 +3618,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 14249
+      "elapsed_ms": 18825
     },
     {
       "sku": "T876MEE012.CKOR",
@@ -2883,6 +3775,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1114,
+            "available_mm": 1766
+          },
+          {
+            "axis": "height",
+            "required_mm": 1887,
+            "available_mm": 1887
+          },
+          {
+            "axis": "depth",
+            "required_mm": 1018,
+            "available_mm": 1018
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1766,
+        1887,
+        1018
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -2910,7 +3839,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 13504
+      "elapsed_ms": 18460
     },
     {
       "sku": "T876MEE1H1.CKOR",
@@ -3067,6 +3996,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1114,
+            "available_mm": 2442
+          },
+          {
+            "axis": "height",
+            "required_mm": 1887,
+            "available_mm": 1887
+          },
+          {
+            "axis": "depth",
+            "required_mm": 1018,
+            "available_mm": 1018
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        2442,
+        1887,
+        1018
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3094,7 +4060,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 16177
+      "elapsed_ms": 19735
     },
     {
       "sku": "T876MQQ1H1.CKOR",
@@ -3251,6 +4217,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1114,
+            "available_mm": 2442
+          },
+          {
+            "axis": "height",
+            "required_mm": 1887,
+            "available_mm": 1887
+          },
+          {
+            "axis": "depth",
+            "required_mm": 1018,
+            "available_mm": 1018
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        2442,
+        1887,
+        1018
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3278,7 +4281,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 14651
+      "elapsed_ms": 19625
     },
     {
       "sku": "K135LW123.AKOR",
@@ -3286,6 +4289,45 @@
       "cabinet_present": true,
       "limited_controls": {},
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "needs_verification",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 866,
+            "available_mm": 866
+          },
+          {
+            "axis": "height",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "depth",
+            "required_mm": 712,
+            "available_mm": 712
+          }
+        ],
+        "missing_axes": [
+          "height"
+        ],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        866,
+        null,
+        712
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3313,7 +4355,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 341
+      "elapsed_ms": 246
     },
     {
       "sku": "K220S111.AKOR",
@@ -3321,6 +4363,45 @@
       "cabinet_present": true,
       "limited_controls": {},
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "needs_verification",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1120,
+            "available_mm": 1120
+          },
+          {
+            "axis": "height",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "depth",
+            "required_mm": 791,
+            "available_mm": 791
+          }
+        ],
+        "missing_axes": [
+          "height"
+        ],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1120,
+        null,
+        791
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3348,7 +4429,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 104
+      "elapsed_ms": 94
     },
     {
       "sku": "K225MB131.AKOR",
@@ -3356,6 +4437,45 @@
       "cabinet_present": true,
       "limited_controls": {},
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "needs_verification",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1120,
+            "available_mm": 1120
+          },
+          {
+            "axis": "height",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "depth",
+            "required_mm": 791,
+            "available_mm": 791
+          }
+        ],
+        "missing_axes": [
+          "height"
+        ],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1120,
+        null,
+        791
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3383,7 +4503,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 106
+      "elapsed_ms": 122
     },
     {
       "sku": "Z135MEE123.AKOR",
@@ -3391,6 +4511,45 @@
       "cabinet_present": true,
       "limited_controls": {},
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "needs_verification",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 866,
+            "available_mm": 866
+          },
+          {
+            "axis": "height",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "depth",
+            "required_mm": 712,
+            "available_mm": 712
+          }
+        ],
+        "missing_axes": [
+          "height"
+        ],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        866,
+        null,
+        712
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3418,7 +4577,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 90
+      "elapsed_ms": 71
     },
     {
       "sku": "Z225MEE151.AKOR",
@@ -3426,6 +4585,45 @@
       "cabinet_present": true,
       "limited_controls": {},
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "needs_verification",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1120,
+            "available_mm": 1120
+          },
+          {
+            "axis": "height",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "depth",
+            "required_mm": 791,
+            "available_mm": 791
+          }
+        ],
+        "missing_axes": [
+          "height"
+        ],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1120,
+        null,
+        791
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3453,7 +4651,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 153
+      "elapsed_ms": 116
     },
     {
       "sku": "Z330MEEF11.AKOR",
@@ -3479,6 +4677,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 866,
+            "available_mm": 1614
+          },
+          {
+            "axis": "height",
+            "required_mm": 1887,
+            "available_mm": 1887
+          },
+          {
+            "axis": "depth",
+            "required_mm": 837,
+            "available_mm": 837
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1614,
+        1887,
+        837
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3506,7 +4741,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 420
+      "elapsed_ms": 425
     },
     {
       "sku": "Z386GBB221.AKOR",
@@ -3532,6 +4767,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 705,
+            "available_mm": 1173
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1879
+          },
+          {
+            "axis": "depth",
+            "required_mm": 700,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1173,
+        1879,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3559,7 +4831,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 720
+      "elapsed_ms": 626
     },
     {
       "sku": "Z386GBB281.AKOR",
@@ -3585,6 +4857,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 705,
+            "available_mm": 1217
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1880
+          },
+          {
+            "axis": "depth",
+            "required_mm": 700,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1217,
+        1880,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3612,7 +4921,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 821
+      "elapsed_ms": 862
     },
     {
       "sku": "Z386GQQ261.AKOR",
@@ -3638,6 +4947,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 705,
+            "available_mm": 1217
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1880
+          },
+          {
+            "axis": "depth",
+            "required_mm": 700,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1217,
+        1880,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3665,7 +5011,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 745
+      "elapsed_ms": 695
     },
     {
       "sku": "Z386MEE241.AKOR",
@@ -3691,6 +5037,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 705,
+            "available_mm": 1173
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1879
+          },
+          {
+            "axis": "depth",
+            "required_mm": 700,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1173,
+        1879,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3718,7 +5101,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 781
+      "elapsed_ms": 572
     },
     {
       "sku": "Z386MQQ221.AKOR",
@@ -3744,6 +5127,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 705,
+            "available_mm": 1173
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1879
+          },
+          {
+            "axis": "depth",
+            "required_mm": 700,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1173,
+        1879,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3771,7 +5191,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 653
+      "elapsed_ms": 591
     },
     {
       "sku": "Z386SLL261.AKOR",
@@ -3797,6 +5217,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 705,
+            "available_mm": 1217
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1880
+          },
+          {
+            "axis": "depth",
+            "required_mm": 700,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1217,
+        1880,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3824,7 +5281,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 717
+      "elapsed_ms": 694
     },
     {
       "sku": "Z386SLL281.AKOR",
@@ -3850,6 +5307,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 705,
+            "available_mm": 1217
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1880
+          },
+          {
+            "axis": "depth",
+            "required_mm": 700,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1217,
+        1880,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3877,7 +5371,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 851
+      "elapsed_ms": 734
     },
     {
       "sku": "Z386SVV261.AKOR",
@@ -3903,6 +5397,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 705,
+            "available_mm": 1173
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1879
+          },
+          {
+            "axis": "depth",
+            "required_mm": 700,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1173,
+        1879,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3930,7 +5461,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 720
+      "elapsed_ms": 659
     },
     {
       "sku": "Z386SVV281.AKOR",
@@ -3956,6 +5487,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 705,
+            "available_mm": 1217
+          },
+          {
+            "axis": "height",
+            "required_mm": 1869,
+            "available_mm": 1880
+          },
+          {
+            "axis": "depth",
+            "required_mm": 700,
+            "available_mm": 720
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1217,
+        1880,
+        720
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -3983,7 +5551,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 802
+      "elapsed_ms": 791
     },
     {
       "sku": "Z484GBB172.AKOR",
@@ -4026,6 +5594,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 843,
+            "available_mm": 1173
+          },
+          {
+            "axis": "height",
+            "required_mm": 1875,
+            "available_mm": 1878
+          },
+          {
+            "axis": "depth",
+            "required_mm": 710,
+            "available_mm": 710
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1173,
+        1878,
+        710
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -4053,7 +5658,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 1875
+      "elapsed_ms": 1455
     },
     {
       "sku": "Z484GBB173.AKOR",
@@ -4096,6 +5701,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 843,
+            "available_mm": 1173
+          },
+          {
+            "axis": "height",
+            "required_mm": 1875,
+            "available_mm": 1878
+          },
+          {
+            "axis": "depth",
+            "required_mm": 710,
+            "available_mm": 710
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1173,
+        1878,
+        710
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -4123,7 +5765,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 1887
+      "elapsed_ms": 1737
     },
     {
       "sku": "Z490MPSF11.AKOR",
@@ -4166,6 +5808,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1035,
+            "available_mm": 1457
+          },
+          {
+            "axis": "height",
+            "required_mm": 1895,
+            "available_mm": 1895
+          },
+          {
+            "axis": "depth",
+            "required_mm": 938,
+            "available_mm": 938
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1457,
+        1895,
+        938
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -4193,7 +5872,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 690
+      "elapsed_ms": 987
     },
     {
       "sku": "Z495GBB261.AKOR",
@@ -4236,6 +5915,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1035,
+            "available_mm": 1459
+          },
+          {
+            "axis": "height",
+            "required_mm": 1960,
+            "available_mm": 1960
+          },
+          {
+            "axis": "depth",
+            "required_mm": 938,
+            "available_mm": 938
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1459,
+        1960,
+        938
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -4263,7 +5979,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 837
+      "elapsed_ms": 961
     },
     {
       "sku": "Z495GBB271.AKOR",
@@ -4306,6 +6022,43 @@
         }
       },
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "met",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": 1035,
+            "available_mm": 1459
+          },
+          {
+            "axis": "height",
+            "required_mm": 1960,
+            "available_mm": 1960
+          },
+          {
+            "axis": "depth",
+            "required_mm": 938,
+            "available_mm": 938
+          }
+        ],
+        "missing_axes": [],
+        "shortage_axes": [],
+        "front_protrusion_mm": 0,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "static_design_position_only",
+        "new_cabinet_open_space": "visualization_alternatives_only",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": [
+        1459,
+        1960,
+        938
+      ],
       "proposed_visual_options": {
         "status": "visualization_alternatives_only",
         "physical_installation": "needs_verification",
@@ -4333,7 +6086,7 @@
         "full_configured_motion_reached": true
       },
       "physical_installation": "needs_verification",
-      "elapsed_ms": 867
+      "elapsed_ms": 1164
     },
     {
       "sku": "M272PR34BL",
@@ -4341,10 +6094,47 @@
       "cabinet_present": false,
       "limited_controls": {},
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "needs_verification",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "height",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "depth",
+            "required_mm": null,
+            "available_mm": null
+          }
+        ],
+        "missing_axes": [
+          "width",
+          "height",
+          "depth"
+        ],
+        "shortage_axes": [],
+        "front_protrusion_mm": null,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "placement_evidence_or_orientation_missing",
+        "new_cabinet_open_space": "not_applied",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": null,
       "proposed_visual_options": null,
       "adjusted": null,
       "physical_installation": "needs_verification",
-      "elapsed_ms": 524
+      "elapsed_ms": 750
     },
     {
       "sku": "M272PR34BR",
@@ -4352,10 +6142,47 @@
       "cabinet_present": false,
       "limited_controls": {},
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "needs_verification",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "height",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "depth",
+            "required_mm": null,
+            "available_mm": null
+          }
+        ],
+        "missing_axes": [
+          "width",
+          "height",
+          "depth"
+        ],
+        "shortage_axes": [],
+        "front_protrusion_mm": null,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "placement_evidence_or_orientation_missing",
+        "new_cabinet_open_space": "not_applied",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": null,
       "proposed_visual_options": null,
       "adjusted": null,
       "physical_installation": "needs_verification",
-      "elapsed_ms": 598
+      "elapsed_ms": 744
     },
     {
       "sku": "RSK221JVPL",
@@ -4363,10 +6190,47 @@
       "cabinet_present": false,
       "limited_controls": {},
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "needs_verification",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "height",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "depth",
+            "required_mm": null,
+            "available_mm": null
+          }
+        ],
+        "missing_axes": [
+          "width",
+          "height",
+          "depth"
+        ],
+        "shortage_axes": [],
+        "front_protrusion_mm": null,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "placement_evidence_or_orientation_missing",
+        "new_cabinet_open_space": "not_applied",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": null,
       "proposed_visual_options": null,
       "adjusted": null,
       "physical_installation": "needs_verification",
-      "elapsed_ms": 1725
+      "elapsed_ms": 1346
     },
     {
       "sku": "RSK221JVPR",
@@ -4374,13 +6238,51 @@
       "cabinet_present": false,
       "limited_controls": {},
       "guarded_overlap": false,
+      "automatic_new_cabinet_fit": {
+        "version": "cabinet-placement-20261210-v1",
+        "static_space_state": "needs_verification",
+        "comparisons": [
+          {
+            "axis": "width",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "height",
+            "required_mm": null,
+            "available_mm": null
+          },
+          {
+            "axis": "depth",
+            "required_mm": null,
+            "available_mm": null
+          }
+        ],
+        "missing_axes": [
+          "width",
+          "height",
+          "depth"
+        ],
+        "shortage_axes": [],
+        "front_protrusion_mm": null,
+        "front_protrusion_allowed_for_preview": false,
+        "placement_blocked": false,
+        "reason": "placement_evidence_or_orientation_missing",
+        "new_cabinet_open_space": "not_applied",
+        "physical_installation": "needs_verification",
+        "real_motion": "needs_verification",
+        "room_space_for_new_cabinet": "needs_verification",
+        "ventilation_path": "needs_verification"
+      },
+      "automatic_new_cabinet_inner_whd_mm": null,
       "proposed_visual_options": null,
       "adjusted": null,
       "physical_installation": "needs_verification",
-      "elapsed_ms": 846
+      "elapsed_ms": 1245
     }
   ],
   "passed": true,
   "physical_installation": "needs_verification",
-  "source_GLBs_modified": false
+  "source_GLBs_modified": false,
+  "includes_strict_existing_niche_and_auto_new_space": true
 }

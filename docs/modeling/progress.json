@@ -2002,7 +2002,7 @@
     "production_deployed": false
   },
   "cabinet_motion_guard_20261209": {
-    "status": "software_51_passed_actual_G031_guard_partial_remaining_GUI_pending",
+    "status": "fit_workflow_implemented_51_3760_passed_actual_batch_running",
     "scope": "Prevent reconstructed door/drawer meshes crossing cabinet, separate existing cabinet and provisional new-design adjustments",
     "GLB_and_CAD_sources_preserved": true,
     "focused_models_passed": 8,
@@ -2011,10 +2011,10 @@
     "physical_installation": "needs_verification",
     "production_deployed": false,
     "models": 51,
-    "checks": 2924,
+    "checks": 3760,
     "default_example_limited_models": 42,
     "unplaced_models_not_cabinet_checked": 4,
-    "actual_r160_guard_UI": "G031_limited_pose_verified_remaining_UI_pending",
+    "actual_r160_guard_UI": "G031 closed reset, expanded maximum pose, narrow niche block and existing forward preview verified; 51 batch running",
     "legacy_regressions": 1521,
     "site_regressions": 110,
     "new_integrated_site_regressions": 28,
@@ -2028,6 +2028,10 @@
     "zip_manifest": "docs/modeling/cabinet-motion-20261209/aggregate-package.json",
     "zip_local_only": true,
     "zip_model_count": 51,
-    "preserved_source_GLB_files": 461
+    "preserved_source_GLB_files": 461,
+    "new_cabinet_automatic_sweep_space": true,
+    "existing_niche_dimensions_preserved": true,
+    "undersized_niche_blocks_placement": true,
+    "front_protrusion_default_allowed": false
   }
 }

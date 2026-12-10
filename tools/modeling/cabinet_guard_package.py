@@ -55,6 +55,7 @@ def main():
         'tools/modeling/installation/cabinet-motion-guard.mjs',
         'tools/modeling/installation/cabinet-preview-plan.mjs',
         'tools/modeling/installation/cabinet-geometry.mjs',
+        'tools/modeling/installation/cabinet-placement.mjs',
         'tools/modeling/installation/rig-adapter.mjs',
         'tools/modeling/installation/layout-engine.mjs',
         'tools/modeling/installation/viewer.mjs',
@@ -91,7 +92,7 @@ http://127.0.0.1:8797/tools/modeling/installation/index.html?catalog=integrated5
     summary = dict(model_count=51, refrigerators=29, kimchi_refrigerators=22,
                    registry='docs/modeling/integrated-panel-20261209/registry-51.json',
                    latest_handoff='docs/modeling/cabinet-motion-20261209/DEVELOPER-HANDOFF.md',
-                   software_guard_tests='51_models_2924_passed',
+                   software_guard_tests='51_models_3760_passed',
                    browser_review=read(D / 'browser-review.json'),
                    physical_installation='needs_verification', production_deployed=False)
     replace = set(overlay) | {'START-HERE.txt', 'START-HERE-47.txt', 'START-HERE-51.txt', 'INSTALLATION-51.json'}

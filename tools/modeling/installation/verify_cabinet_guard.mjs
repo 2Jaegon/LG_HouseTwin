@@ -2,6 +2,7 @@ import '../kimchi/viewer/node-image-metadata.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';import assert from 'node:assert/strict';
 import * as T from '../viewer/node_modules/three/build/three.module.js';import {GLTFLoader} from '../viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
 import {attachRig,applyLayoutToRig,localSnapshot} from './rig-adapter.mjs';import {planInstallation} from './layout-engine.mjs';import {makeCabinetVolume} from './cabinet-geometry.mjs';import {assessCabinetContact} from './cabinet-contact.mjs';import {cabinetPreviewOptions} from './cabinet-preview-plan.mjs';import {createCabinetSweepGuard} from './cabinet-motion-guard.mjs';
+import {planCabinetPlacement} from './cabinet-placement.mjs';
 globalThis.ProgressEvent??=class{constructor(t,p={}){Object.assign(this,p)}};
 const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..'),D=path.join(R,'docs/modeling/cabinet-motion-20261209'),read=p=>JSON.parse(fs.readFileSync(p)),reg=read(path.join(R,'docs/modeling/integrated-panel-20261209/registry-51.json'));let checks=0;const results=[];
 // A 0.1mm obstacle crossed between two clear endpoints must still stop motion.
@@ -18,6 +19,21 @@ for(const row of reg.models.filter(x=>!names||names.includes(x.model))){const st
   // Existing dimensions stay fixed; a forward visualization may preserve heat gap.
   rig.setCabinetEnvironment(null);const existingInput={...input,mode:'existing_niche',inner_whd_mm:layout.cabinet.inner_whd_mm};if(existingInput.inner_whd_mm.every(Number.isFinite)){const shifted=planInstallation(con,{...existingInput,visual_front_shift_mm:alternatives.front_shift_mm});assert.deepEqual(shifted.cabinet.inner_whd_mm,existingInput.inner_whd_mm);assert(shifted.placement.thermal_gap_after_obstruction_mm>=layout.official_rear_gap_mm);assert.equal(shifted.physical_installation,'needs_verification');applyLayoutToRig(rig,shifted);furniture=makeCabinetVolume(shifted,row.nominal_whd_mm);rig.setCabinetEnvironment(furniture);rig.all(1);assert.equal(Object.keys(rig.cabinetSafety.by_control).length,0,row.sku+' forward plan blocked');assert.notEqual(assessCabinetContact(rig,furniture).status,'rendered_overlap');checks+=5;}
  }else assert.equal(contact.status,'not_checked_no_verified_placement');
- results.push({sku:row.sku,three_revision:T.REVISION,cabinet_present:!!layout.placement,limited_controls:limits,guarded_overlap:false,proposed_visual_options:alternatives?{...alternatives}:null,adjusted,physical_installation:'needs_verification',elapsed_ms:Date.now()-started});console.log('CABINET_GUARD_PASS',row.sku,'limited',Object.keys(limits).length,'ms',Date.now()-started);rig.dispose();
+ const automatic=planCabinetPlacement(rig,con,{...input,auto_open_space:true,allow_front_protrusion:false});
+ if(layout.placement){
+  assert(automatic.layout.placement,row.sku+' automatic new cabinet placement missing');
+  assert.equal(automatic.layout.physical_installation,'needs_verification');
+  applyLayoutToRig(rig,automatic.layout);furniture=makeCabinetVolume(automatic.layout,row.nominal_whd_mm);rig.setCabinetEnvironment(furniture);rig.all(1);
+  assert.equal(Object.keys(rig.cabinetSafety.by_control).length,0,row.sku+' automatic space still limited');
+  assert.notEqual(assessCabinetContact(rig,furniture).status,'rendered_overlap');checks+=4;
+  if(layout.cabinet.inner_whd_mm.every(Number.isFinite)){
+   const fixed={...input,mode:'existing_niche',inner_whd_mm:[...layout.cabinet.inner_whd_mm],allow_front_protrusion:false};
+   const fit=planCabinetPlacement(rig,con,fixed);assert(fit.layout.placement);assert.deepEqual(fit.layout.cabinet.inner_whd_mm,fixed.inner_whd_mm);checks+=2;
+   for(let axis=0;axis<3;axis++)if(layout.minimum_design_whd_mm[axis]!=null){const tooSmall=[...fixed.inner_whd_mm];tooSmall[axis]=layout.minimum_design_whd_mm[axis]-1;const blocked=planCabinetPlacement(rig,con,{...fixed,inner_whd_mm:tooSmall});assert.equal(blocked.layout.placement,null,row.sku+' undersized niche placed');assert.equal(blocked.layout.cabinet_fit.placement_blocked,true);assert.deepEqual(blocked.layout.cabinet.inner_whd_mm,tooSmall);checks+=3;}
+   const stop=planCabinetPlacement(rig,con,{...fixed,visual_front_shift_mm:100});assert.equal(stop.layout.placement,null);assert.equal(stop.layout.cabinet_fit.reason,'product_projects_beyond_cabinet_front');checks+=2;
+   const preview=planCabinetPlacement(rig,con,{...fixed,visual_front_shift_mm:100,allow_front_protrusion:true});assert(preview.layout.placement);assert.deepEqual(preview.layout.cabinet.inner_whd_mm,fixed.inner_whd_mm);assert.equal(preview.layout.physical_installation,'needs_verification');checks+=3;
+  }
+ }else{assert.equal(automatic.layout.placement,null);assert.equal(automatic.layout.cabinet_fit.static_space_state,'needs_verification');checks+=2;}
+ results.push({sku:row.sku,three_revision:T.REVISION,cabinet_present:!!layout.placement,limited_controls:limits,guarded_overlap:false,automatic_new_cabinet_fit:automatic.layout.cabinet_fit,automatic_new_cabinet_inner_whd_mm:automatic.layout.cabinet?.inner_whd_mm??null,proposed_visual_options:alternatives?{...alternatives}:null,adjusted,physical_installation:'needs_verification',elapsed_ms:Date.now()-started});console.log('CABINET_GUARD_PASS',row.sku,'limited',Object.keys(limits).length,'ms',Date.now()-started);rig.dispose();
 }
-fs.mkdirSync(D,{recursive:true});fs.writeFileSync(path.join(D,names?'focused-regressions.json':'all-51-regressions.json'),JSON.stringify({date:'2026-12-09',checks,models:results.length,results,passed:true,physical_installation:'needs_verification',source_GLBs_modified:false},null,2)+'\n');console.log('CABINET_GUARD_ALL_PASS',results.length,checks);
+fs.mkdirSync(D,{recursive:true});fs.writeFileSync(path.join(D,names?'focused-regressions.json':'all-51-regressions.json'),JSON.stringify({date:'2026-12-10',checks,models:results.length,results,passed:true,physical_installation:'needs_verification',source_GLBs_modified:false},null,2)+'\n');console.log('CABINET_GUARD_ALL_PASS',results.length,checks);

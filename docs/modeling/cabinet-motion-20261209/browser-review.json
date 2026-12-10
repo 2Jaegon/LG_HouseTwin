@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "status": "partial_actual_guard_verified_remaining_GUI_pending",
+  "status": "manual_cases_verified_latest_51_batch_running",
   "actual_browser": "Microsoft Edge",
   "three_revision": "160",
   "updated_page_loaded": true,
@@ -25,20 +25,23 @@
     "sha256": "c1eea3945e1688afb008e5d86e674921181ac7e37cc3ec792c043f513f912660"
   },
   "remaining_GUI": [
-    "all-51 completed batch and saved report",
-    "close/reset to zero",
-    "new cabinet provisional expansion and full configured pose",
-    "existing inner dimensions retained and forward alternative"
+    "latest automatic fit workflow 51-model completed batch and saved report"
   ],
-  "blocker": "Native Edge/Chrome minimized; automatic restore failed. Request sent to user. In-app browser connection error recovery also blocked.",
+  "blocker": null,
   "historical_51_browser_result_predates_guard": true,
   "software_GLTFLoader_r160": {
     "models": 51,
-    "checks": 2924,
+    "checks": 3760,
     "passed": true,
     "placed_cabinet_models": 47,
     "unplaced_models_not_checked": 4
   },
   "physical_installation": "needs_verification",
-  "production_deployed": false
+  "production_deployed": false,
+  "manual_actual_cases": {
+    "closed_reset": "actual-browser/G646GBB031-closed-reset.json",
+    "new_cabinet_expanded_maximum": "actual-browser/G646GBB031-new-cabinet-expanded.json",
+    "undersized_existing_cabinet_blocked": "actual-browser/G646GBB031-narrow-cabinet-blocked.json",
+    "existing_dimensions_retained_forward_preview": "actual-browser/G646GBB031-existing-forward-preview.json"
+  }
 }
