@@ -563,6 +563,7 @@ class LayoutMixin:
         self._renumber(q)
         self._asm_remember(p0, q)  # 조합 적용도 되돌릴 수 있게
         p0["scene_state"] = q["scene_state"]
+        self._rejudge_all(room, p0)  # 판정 까닭이 미리 보기 이름(new…)이 아니라 실제 이름을 가리키게
         self._save_project(p0)
         out = self._rebuild(pid)
         out["assembly_result"] = {"ok": True, "spec": spec,"assessment":res.get("assessment"),"installation":latest_install}

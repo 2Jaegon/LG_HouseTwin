@@ -20,6 +20,7 @@ import re
 from functools import lru_cache
 
 from recommender import household, style_ref
+from recommender.cabinet import palette as cab_palette
 from recommender.cmf import delta_e2000, hex_to_lab
 from recommender.finishes import rank_finishes
 from recommender.pose import Pose
@@ -59,6 +60,26 @@ class _Stale(Exception):
     """안을 만든 뒤 집(가구·벽·장·영역)이 바뀌었다. 같은 요청으로 다시 만든다."""
 
 
+DW_PRESET = "bay_dishwasher"
+BASE_W = (300, 1200)  # 식기세척기 자리를 만들 때 이웃 하부장을 줄이거나 늘릴 수 있는 폭 (mm)
+APPLY_FIRST = ("appliance.add",)  # 장을 먼저 바꾸고 마감을 입힌다 (새 식기세척기 칸도 같은 색이 되게)
+
+
+def _batchim(word: str) -> int | None:
+    ch = (word or " ")[-1]
+    return (ord(ch) - 0xAC00) % 28 if "가" <= ch <= "힣" else None
+
+
+def _ro(word: str) -> str:
+    """조사 '로/으로' (ㄹ받침은 '로')"""
+    b = _batchim(word)
+    return "으로" if b not in (None, 0, 8) else "로"
+
+
+def _eun(word: str) -> str:
+    return "은" if _batchim(word) not in (None, 0) else "는"
+
+
 def _hash(obj) -> str:
     return hashlib.sha1(json.dumps(obj, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:10]
 
@@ -89,15 +110,17 @@ class DesignMixin:
         m2 = sum(r.get("area_m2") or 0 for r in self.rooms(p["project_id"])["rooms"])
         return (household.pyeong(m2), "scan") if m2 else (None, None)
 
-    def _design_spaces(self, p: dict, said: list[str]) -> list[str]:
-        """말한 공간 그대로. 말하지 않았으면 온보딩에서 켠 주방·거실, 그것도 없으면 둘 다."""
+    def _design_spaces(self, p: dict, said: list[str], cats: list[str] | None = None) -> list[str]:
+        """말한 공간 그대로. 주방 가전만 말했으면 주방. 아무것도 없으면 온보딩에서 켠 주방·거실, 그것도 없으면 둘 다."""
         if said:
             return [s for s in said if s in SPACE_KO]
+        if cats and all(c in CAT_SLOT for c in cats):
+            return ["kitchen"]
         on = [s for s in SPACE_KO if (self._home(p)["profile"].get("spaces") or {}).get(s, {}).get("on")]
         return on or list(SPACE_KO)
 
     # ---- 주방 가전: 온보딩 살 가전 → 패널 추천 순서 ----
-    def _design_apps(self, room, p: dict, said: list[str]) -> tuple[list[dict], list[str]]:
+    def _design_apps(self, room, p: dict, said: list[str], budget: int | None = None) -> tuple[list[dict], list[str]]:
         h = self._home(p)
         planned = [x for x in h["profile"]["planned"] if x.get("category") in CAT_SLOT]
         owned = {x.get("category") for x in h["owned"]} - {x.get("category") for x in planned}
@@ -108,16 +131,31 @@ class DesignMixin:
             notes.append(f"살 주방 가전을 몰라 {'·'.join(SLOTS[CAT_SLOT[c]]['label'] for c in cats)}로 넣었어요")
         fixed = {x["category"]: x["sku"] for x in planned if x.get("sku")}
         ranked = recommend_appliances(self.catalog.products, planning_context(room, p, None), [])
-        out = []
+        options = {}  # 품목마다 후보: 온보딩에서 고른 모델 하나, 아니면 패널 추천 순서에서 공식 설치 기준 있는 것 먼저 4개
         for cat in cats:
-            sku = fixed.get(cat)
-            if not sku:
-                rows = [r for r in ranked if r["category"] == cat]
-                row = next((r for r in rows if self.cab_rules.get(r["sku"])), rows[0] if rows else None)
-                sku = row and row["sku"]
-            if not sku:
-                notes.append(f"{SLOTS[CAT_SLOT[cat]]['label']}은 이 집에 맞는 모델이 없어 뺐어요")
+            if fixed.get(cat):
+                options[cat] = [fixed[cat]]
                 continue
+            rows = [r["sku"] for r in ranked if r["category"] == cat]
+            options[cat] = ([x for x in rows if self.cab_rules.get(x)] + [x for x in rows if not self.cab_rules.get(x)])[:4]
+            if not options[cat]:
+                notes.append(f"{SLOTS[CAT_SLOT[cat]]['label']}은 이 집에 맞는 모델이 없어 뺐어요")
+                del options[cat]
+        price = lambda sku: self.catalog.get(sku).price_krw or 0  # noqa: E731
+        pick = {c: v[0] for c, v in options.items()}
+        if budget and sum(price(x) for x in pick.values()) > budget:
+            # 예산 안에서 추천 순서를 가장 덜 내려가는 조합 (품목 4개까지라 다 따져 본다)
+            from itertools import product as each
+            cs = list(options)
+            fits = [combo for combo in each(*(range(len(options[c])) for c in cs))
+                    if sum(price(options[c][i]) for c, i in zip(cs, combo)) <= budget]
+            if fits:
+                best = min(fits, key=lambda combo: (sum(combo), combo))
+                pick = {c: options[c][i] for c, i in zip(cs, best)}
+            else:
+                notes.append("예산 안에 드는 조합이 없어 추천 순서 그대로 골랐어요")
+        out = []
+        for cat, sku in pick.items():
             prod = self.catalog.get(sku)
             out.append({"category": cat, "sku": sku, "name": prod.name, "price_krw": prod.price_krw,
                         "capacity_l": prod.options.get("capacity_l"), "official": bool(self.cab_rules.get(sku))})
@@ -267,13 +305,13 @@ class DesignMixin:
     def _design_build(self, pid: str, req: dict) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
         it = self._design_interpret(p, req.get("style_words") or [])
-        spaces = self._design_spaces(p, req.get("spaces") or [])
+        spaces = self._design_spaces(p, req.get("spaces") or [], req.get("categories"))
         prof = self._home(p)["profile"]
         people, people_src = (req["people_count"], "said") if req.get("people_count") else household.people_of(prof)
         py, area_src = self._design_area(room, p)
         rule = household.layout_rule(py)
         seats = household.dining_seats(people)
-        apps, app_notes = self._design_apps(room, p, req.get("categories") or []) if "kitchen" in spaces else ([], [])
+        apps, app_notes = self._design_apps(room, p, req.get("categories") or [], req.get("budget_krw")) if "kitchen" in spaces else ([], [])
         skus = [a["sku"] for a in apps]
         space = self._space(room, p) if "kitchen" in spaces else {"kitchen_wall": None, "clear": []}
         tags = style_tags()
@@ -465,6 +503,12 @@ class DesignMixin:
             head = f"스타일 말씀이 없어 {' · '.join(STYLES[a]['label'] for a in it['axes'])} {n}안으로 {sp}을 만들었어요."
         else:
             head = f"{it['label']} 느낌으로 {sp} {n}안을 만들었어요."
+        said = [SLOTS[CAT_SLOT[c]]["label"] for c in d["request"].get("categories") or [] if c in CAT_SLOT]
+        if said:
+            head += f" 말씀하신 {'·'.join(said)}를 넣었어요."
+        budget = d["request"].get("budget_krw")
+        if budget and all(pl["price"]["within_budget"] for pl in d["plans"]):
+            head += f" 주방 가전 합계는 모두 예산 {budget:,}원 안이에요."
         return f"{head} {d['basis']['line']}."
 
     # ---- 바깥에서 부르는 것 ----
@@ -547,6 +591,7 @@ class DesignMixin:
         saved["applied"] = plan["plan_id"]
         q["scene_state"][KEY] = saved
         p0["scene_state"] = q["scene_state"]
+        self._rejudge_all(self.get_room(pid), p0)  # 미리 보기 이름(new…)으로 남은 판정 까닭을 실제 이름으로
         self._style_of_plan(p0, plan)
         self._save_project(p0)
         out = self._rebuild(pid)
@@ -554,10 +599,275 @@ class DesignMixin:
         return out
 
     def _style_of_plan(self, p: dict, plan: dict) -> None:
-        st = STYLES[plan["style"]]
-        p["style"] = {**(p.get("style") or {}), "prompt": None, "reference_image": None, "style": plan["style"], "label": st["label"],
-                      "reference_id": (plan.get("reference") or {}).get("id"), "palette": [h.upper() for h in st["palette"]],
-                      "materials": list(st["materials"])}
+        self._style_put(p, plan["style"], (plan.get("reference") or {}).get("id"))
+
+    @staticmethod
+    def _style_put(p: dict, style: str, ref_id: str | None) -> None:
+        st = STYLES[style]
+        p["style"] = {**(p.get("style") or {}), "prompt": None, "reference_image": None, "style": style, "label": st["label"],
+                      "reference_id": ref_id, "palette": [h.upper() for h in st["palette"]], "materials": list(st["materials"])}
+
+    # ---- 지금 것 고치기 (P0-5): 놓은 자리는 그대로 두고, 바뀌는 것만 목록으로 보여 준 뒤 고른 것만 ----
+    def _edit_finishes(self, p: dict, words: list[str]) -> tuple[list[dict], dict | None]:
+        """스타일 말 → 장 마감(그 스타일 참고 사진 기준)·벽지·바닥. 돌려줌: (바뀌는 것, 새 스타일)"""
+        if not words:
+            return [], None
+        it = interpret(words)
+        axis, mods = it["axes"][0], it["modifiers"]
+        ref_id = pick_reference(axis, mods, style_tags(), set())
+        pal = cab_palette()
+        name = {f["id"]: f["label"] for g in ("panel", "top", "handle") for f in pal.get(g, [])}
+        want = {k: v["id"] for k, v in style_ref.finishes_for(self._ref(ref_id, None), pal).items()} if ref_id else {}
+        cabs = [x for x in p["scene_state"]["placements"] if x.get("cab") and (x["cab"].get("run") or {}).get("id")]
+        out = []
+        for parts, what in ((("front", "body"), "장 문·몸통"), (("top",), "상판"), (("handle",), "손잡이")):
+            fin = {k: want[k] for k in parts if k in want}
+            olds = [x["cab"]["finish"].get(parts[0]) for x in cabs
+                    if any(k in x["cab"]["finish"] and x["cab"]["finish"][k] != v for k, v in fin.items())]
+            if not fin or not olds:
+                continue
+            old = max(sorted(set(olds), key=str), key=olds.count)
+            out.append({"kind": "finish.change", "label": f"{what}: {name.get(old, old)} → {name.get(fin[parts[0]], fin[parts[0]])}",
+                        "op": {"cab": fin}})
+        cur = p["scene_state"].get("finish_ids") or {}
+        fname = {f.id: " ".join((f.name if f.brand in f.name else f"{f.brand} {f.name}").split()) for f in self.finishes}
+        for kind, f in self._design_finishes(axis, mods).items():
+            now = (cur.get(kind) or {}).get("id")
+            if now != f["id"]:
+                out.append({"kind": "finish.change", "label": f"{'벽' if kind == 'wall' else '바닥'}: {fname.get(now, '지금 것')} → {f['name']}",
+                            "op": {"finish": {kind: {"id": f["id"], "tone": f["tone"]}}}})
+        return out, {"style": axis, "label": it["label"], "reference_id": ref_id}
+
+    @staticmethod
+    def _run_spec(run: dict, pls: dict) -> dict:
+        """놓인 맞춤장 줄 → 같은 자리 그대로 다시 놓는 요청 (자리를 바꿀 장만 고쳐 쓴다)"""
+        host = {x["in_cab"]: x["placement_id"] for x in pls.values() if x.get("in_cab")}
+        rows = {t: [{"id": r["id"], "gap_mm": r.get("gap_mm", 0), "s_mm": r.get("s_mm"), "fill": r.get("fill", True),
+                     **({"app": {"id": host[r["id"]]}} if r["id"] in host else {})} for r in run["rows"].get(t, [])]
+                for t in ("base", "wall")}
+        return {"run_id": run["run_id"], "wall_id": run["wall_id"], "absolute": True, "room": run.get("room"), "rows": rows,
+                "start_mm": run.get("start_mm")}
+
+    @staticmethod
+    def _row_name(x: dict) -> str:
+        return (presets()["by_id"].get(x["cab"].get("preset")) or {}).get("label") or "하부장"
+
+    def _dw_slot(self, room, p: dict, run: dict, pls: dict, app: dict, dw_w: float) -> dict | None:
+        """하부장 하나를 식기세척기 칸으로 바꾼다. 폭이 다르면 가장 가까운 다른 하부장이 그만큼 줄거나 늘고, 그 사이 장은 그만큼 옮긴다."""
+        from .service import Invalid
+        rows = sorted(run["rows"]["base"], key=lambda r: r.get("s_mm") or 0)
+        if not rows or any(r.get("s_mm") is None or r["id"] not in pls for r in rows):
+            return None
+        w = [pls[r["id"]]["cab"]["outer_mm"]["w"] for r in rows]
+        kind = [pls[r["id"]]["cab"]["kind"] for r in rows]
+        plain = [i for i, k in enumerate(kind) if k in ("base", "drawer")]
+        sink = next((i for i, k in enumerate(kind) if k == "sink"), None)
+        for t in sorted(plain, key=lambda i: (abs(i - sink) if sink is not None else 0, -w[i], i)):  # 개수대 옆부터
+            delta = dw_w - w[t]
+            subs = [None] if abs(delta) < 1 else sorted(
+                (i for i in plain if i != t and BASE_W[0] <= w[i] - delta <= BASE_W[1]), key=lambda i: (abs(i - t), i))
+            for a in subs:
+                spec = self._run_spec(run, pls)
+                by = {m["id"]: m for m in spec["rows"]["base"]}
+                s = {i: rows[i]["s_mm"] for i in range(len(rows))}
+                if a is not None and a > t:
+                    for i in range(t + 1, a + 1):
+                        s[i] += delta
+                elif a is not None:
+                    for i in range(a + 1, t + 1):
+                        s[i] -= delta
+                for i, r in enumerate(rows):
+                    by[r["id"]]["s_mm"] = round(s[i], 1)
+                if a is not None:
+                    by[rows[a]["id"]]["outer_mm"] = {"w": round(w[a] - delta, 1)}
+                old = by[rows[t]["id"]]
+                new = {"preset": DW_PRESET, "app": {"sku": app["sku"]}, "s_mm": old["s_mm"], "fill": old["fill"], "gap_mm": old["gap_mm"],
+                       "finish": dict(pls[rows[t]["id"]]["cab"]["finish"])}
+                spec["rows"]["base"] = [new if m is old else m for m in spec["rows"]["base"]]
+                q = copy.deepcopy(p)
+                try:
+                    rep = self._run_apply(room, q, copy.deepcopy(spec), commit=False)
+                except Invalid:
+                    continue
+                if any(i["level"] == "no" for i in rep["issues"]):
+                    continue
+                label = f"식기세척기 넣기: {app['name']}" + (f" · {app['price_krw']:,}원" if app.get("price_krw") else "")
+                label += f" · {self._row_name(pls[rows[t]['id']])} 자리에"
+                if a is not None:
+                    label += f", 옆 {self._row_name(pls[rows[a]['id']])} {w[a]:g} → {w[a] - delta:g} mm"
+                return {"kind": "appliance.add", "label": label, "op": {"run": spec}}
+        return None
+
+    def _edit_dishwasher(self, room, p: dict, budget: int | None) -> tuple[list[dict], list[str]]:
+        cats = {x.sku: x.category for x in self.catalog.products}
+        pls = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
+        if any(cats.get(x["sku"]) == "dishwasher" for x in pls.values()):
+            return [], ["식기세척기는 이미 들어가 있어요"]
+        apps, _ = self._design_apps(room, p, ["dishwasher"], budget)
+        app = next((a for a in apps if a["category"] == "dishwasher"), None)
+        if app is None:
+            return [], ["이 집에 맞는 식기세척기를 찾지 못했어요"]
+        dw_w = self._run_cfg({"preset": DW_PRESET, "app": {"sku": app["sku"]}}, None)["outer_mm"]["w"]
+        runs = sorted((r for r in p["scene_state"].get("cab_runs") or [] if r.get("room") != "living"),
+                      key=lambda r: (not r.get("by_hauni"), r["run_id"]))
+        for run in runs:
+            got = self._dw_slot(room, p, run, pls, app, dw_w)
+            if got:
+                return [got], []
+        return [], ["식기세척기 칸을 만들 하부장이 없어요. '새로 …'라고 말하면 식기세척기를 넣은 새 안을 만들어요"]
+
+    def _edit_people(self, p: dict, n: int) -> list[dict]:
+        """가족 수 → 집 정보 고치기 + 하우니가 놓은 식탁 크기"""
+        prof = self._home(p)["profile"]
+        bucket = f"{n}인" if n < 4 else "4인 이상"
+        out = []
+        if prof.get("people") != bucket or (n >= 4 and prof.get("people_count") not in (None, n)):
+            was = prof.get("people") if prof.get("people") not in (None, "unknown") else "모름"
+            out.append({"kind": "profile.people", "label": f"가족 수: {was} → {n}인 (집 정보도 바꿔요)",
+                        "op": {"people": bucket, "people_count": n}})
+        seats = household.dining_seats(n)
+        t = next((x for x in p["scene_state"]["placements"] if x.get("hauni_design") and x["sku"] == "decor:table"), None)
+        if t is not None:
+            w, d = TABLE_MM[min(TABLE_MM, key=lambda k: (k < seats, abs(k - seats)))]
+            now = round(t["size_m"][0] * 1000)
+            if now != w:
+                was = next((k for k, v in TABLE_MM.items() if v[0] == now), None)
+                out.append({"kind": "dining.resize", "label": f"식탁: {f'{was}인' if was else f'{now} mm'} → {seats}인 ({w} mm)",
+                            "op": {"table": t["placement_id"], "size": [w / 1000, TABLE_H_MM / 1000, d / 1000]}})
+        return out
+
+    def _edit_table(self, room, q: dict, tid: str, size: list[float]) -> bool:
+        pls = q["scene_state"]["placements"]
+        i = next((n for n, x in enumerate(pls) if x["placement_id"] == tid), None)
+        if i is None:
+            return False
+        t = pls.pop(i)
+        pose = Pose(tuple(t["center_xz"]), t["yaw_rad"], None)
+        hidden = self._hidden(q)
+        chairs = [x.object_id for x in room.objects if x.category == "chair" and x.object_id not in hidden
+                  and math.dist((x.position[0], x.position[2]), pose.center_xz) <= CHAIR_M]
+        hidden.extend(chairs)
+        r = self._judge(room, q, self._item("decor:table", size), pose)
+        for x in chairs:
+            hidden.remove(x)
+        ok = r.verdict.value != "no_fit" and r.size_m is not None
+        pls.insert(i, {**t, "size_m": list(r.size_m), "verdict": r.verdict.value, "reasons": r.reasons} if ok else t)
+        return ok
+
+    def _edit_op(self, room, q: dict, ch: dict) -> bool:
+        """바뀌는 것 하나를 사본에. 들어가지 않으면 사본을 그대로 두고 False"""
+        from .service import Invalid
+        op, ss = ch["op"], q["scene_state"]
+        if "cab" in op:
+            ids = {x["placement_id"] for x in ss["placements"] if x.get("cab") and (x["cab"].get("run") or {}).get("id")}
+            return self._cab_set_finish(q, ids, op["cab"]) > 0
+        if "finish" in op:
+            for kind, f in op["finish"].items():
+                ss.setdefault("finish_ids", {})[kind] = dict(f)
+                ss.setdefault("materials", {})[kind] = f["tone"]
+                if kind == "wall":
+                    ss.pop("wall_colors", None)
+                    ss.pop("room_finishes", None)
+            return True
+        if "run" in op:
+            q2 = copy.deepcopy(q)
+            try:
+                rep = self._run_apply(room, q2, copy.deepcopy(op["run"]), commit=False)
+            except Invalid:
+                return False
+            if any(i["level"] == "no" for i in rep["issues"]):
+                return False
+            q["scene_state"] = q2["scene_state"]
+            return True
+        if "people" in op:
+            prof = ss.setdefault("home", {"pending": False}).setdefault("profile", {})
+            prof["people"], prof["people_count"] = op["people"], op["people_count"]
+            return True
+        if "table" in op:
+            return self._edit_table(room, q, op["table"], op["size"])
+        return False
+
+    def _edit_build(self, pid: str, req: dict) -> dict:
+        room, p = self.get_room(pid), self.get_project(pid)
+        notes = []
+        cands, style = self._edit_finishes(p, req.get("style_words") or [])
+        cats = req.get("categories") or []
+        if "dishwasher" in cats:
+            got, why = self._edit_dishwasher(room, p, req.get("budget_krw"))
+            cands += got
+            notes += why
+        for c in cats:
+            if c != "dishwasher":
+                what = SLOTS[CAT_SLOT[c]]["label"] if c in CAT_SLOT else self.catalog_label(c) if hasattr(self, "catalog_label") else "그 가전"
+                notes.append(f"{what}{_eun(what)} 지금 배치를 크게 바꿔야 해요. '새로 …'라고 말하면 새 안을 만들어요")
+        if req.get("people_count"):
+            cands += self._edit_people(p, req["people_count"])
+        q, ok = copy.deepcopy(p), set()
+        for i in sorted(range(len(cands)), key=lambda i: (cands[i]["kind"] not in APPLY_FIRST, i)):
+            if self._edit_op(room, q, cands[i]):
+                ok.add(i)
+            else:
+                notes.append(f"{cands[i]['label'].split(':')[0]}: 지금 집에서는 들어가지 않아요")
+        changes = [c for i, c in enumerate(cands) if i in ok]
+        if changes:
+            only_look = style and all(c["kind"] == "finish.change" for c in changes)
+            msg = (f"지금 배치는 그대로 두고 디자인만 {style['label']}{_ro(style['label'])} 바꿀게요." if only_look
+                   else f"지금 배치에서 {len(changes)}가지를 바꿀게요.") + " 바뀌는 것을 3D로 먼저 보여 드려요."
+        elif notes:
+            msg = " ".join(notes)
+        elif not (req.get("style_words") or cats or req.get("people_count")):
+            msg = "무엇을 바꿀지 알아듣지 못했어요. 예) 디자인만 화이트 우드로 바꿔 줘, 식기세척기 넣어 줘"
+        else:
+            msg = "지금 것과 같아서 바꿀 것이 없어요."
+        return {"edit_id": "e_" + _hash([req, [c["op"] for c in changes]]), "message": msg, "changes": changes,
+                "notes": notes, "style": style, "q": q}
+
+    def design_edit(self, pid: str, req, prompt: str) -> dict:
+        """'지금 것 고치기': 새 안·조합을 만들지 않고 바뀌는 것 목록 + 3D 미리 보기 (저장 안 함)"""
+        body = {"style_words": list(req.style_words), "categories": list(req.categories), "people_count": req.people_count,
+                "budget_krw": req.budget_krw}
+        ed = self._edit_build(pid, body)
+        p = self.get_project(pid)
+        p["scene_state"][KEY] = {**(p["scene_state"].get(KEY) or {}), "edit": {"edit_id": ed["edit_id"], "request": body}}
+        self._save_project(p)
+        return {"type": "edit", "message": ed["message"], "edit": {
+            "edit_id": ed["edit_id"], "message": ed["message"], "changes": [{"kind": c["kind"], "label": c["label"]} for c in ed["changes"]],
+            "note": " · ".join(ed["notes"]) if ed["changes"] and ed["notes"] else None,
+            "scene_state": ed["q"]["scene_state"] if ed["changes"] else None}}
+
+    def design_edit_apply(self, pid: str, edit_id: str, ops: list[int] | None = None) -> dict:
+        from .accounts import Conflict
+        from .service import Invalid, NotFound
+        p0 = self.get_project(pid)
+        saved = (p0["scene_state"].get(KEY) or {}).get("edit")
+        if not saved:
+            raise NotFound("고칠 내용을 다시 말해 주세요")
+        ed = self._edit_build(pid, saved["request"])
+        if ed["edit_id"] != edit_id:
+            raise Conflict("그사이 집이 바뀌어 고칠 내용이 달라졌어요. 다시 말해 주세요")
+        picked = [c for i, c in enumerate(ed["changes"]) if ops is None or i in set(ops)]
+        if not picked:
+            raise Invalid("바꿀 것을 하나 이상 골라 주세요")
+        room, q = self.get_room(pid), copy.deepcopy(p0)
+        for c in sorted(picked, key=lambda c: c["kind"] not in APPLY_FIRST):
+            if not self._edit_op(room, q, c):
+                raise Conflict("그사이 집이 바뀌어 고칠 수 없어요. 다시 말해 주세요")
+        self._renumber(q)
+        people = next((c for c in picked if c["kind"] == "profile.people"), None)
+        self._asm_remember(p0, q, finishes=True, home=people is not None)  # 마감·가전·가족 수를 되돌리기 한 번에
+        q["scene_state"][KEY] = {k: v for k, v in (p0["scene_state"].get(KEY) or {}).items() if k != "edit"}
+        p0["scene_state"] = q["scene_state"]
+        self._rejudge_all(room, p0)
+        if ed["style"] and any(c["kind"] == "finish.change" for c in picked):
+            self._style_put(p0, ed["style"]["style"], ed["style"]["reference_id"])
+        self._save_project(p0)
+        out = self._rebuild(pid)
+        msg = f"{len(picked)}가지를 바꿨어요."
+        if people:
+            who = people["op"]["people"]
+            msg += f" 집 정보의 가족 수도 {who}{_ro(who)} 바꿨어요."
+        out["edit"] = {"message": msg, "applied": [c["label"] for c in picked]}
+        return out
 
     def set_design_style(self, pid: str, style: str, reference_id: str | None = None) -> dict:
         """패널(직접 설계)에서 고른 스타일. 하우니도 같은 것을 쓴다."""

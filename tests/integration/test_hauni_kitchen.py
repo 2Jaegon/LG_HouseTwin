@@ -158,6 +158,8 @@ def test_preview_does_not_change_project_and_apply_does(c, pid):
     cabs = [x for x in got.values() if x.get("cab")]
     assert cabs and all(x["sku"].startswith("decor:cab_") for x in cabs)
     assert kit(c, pid)["applied"]["case_id"] == pick
+    refs = {str(r.get("ref")) for x in got.values() for r in x.get("reasons") or []}
+    assert not any(x.startswith(("new", "run_new")) for x in refs), refs  # 저장한 판정 까닭은 실제 이름을 가리킨다
 
 
 def test_preview_after_home_changed_is_recomputed(c, pid):

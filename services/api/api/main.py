@@ -868,6 +868,16 @@ def design_apply(pid: str, body: DesignApplyIn, plan_id: str = Path(max_length=4
     return s.design_apply(pid, plan_id, body.confirm)
 
 
+class DesignEditIn(BaseModel):
+    edit_id: str = Field(max_length=40)
+    ops: Optional[list[int]] = Field(None, max_length=20)  # '하나씩 고르기'로 고른 바뀌는 것 번호. 없으면 모두
+
+
+@app.post("/api/projects/{pid}/design/edit/apply")
+def design_edit_apply(pid: str, body: DesignEditIn, s: Service = S):
+    return s.design_edit_apply(pid, body.edit_id, body.ops)
+
+
 @app.put("/api/projects/{pid}/design/style")
 def design_style(pid: str, body: DesignStyleIn, s: Service = S):
     return s.set_design_style(pid, body.style, body.reference_id)

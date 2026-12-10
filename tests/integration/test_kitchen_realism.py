@@ -109,14 +109,16 @@ def test_hauni_uses_every_appliance_named_and_stays_in_budget(c):
     r = c.post(f"/api/projects/{pid}/assist", json={"prompt": ASK})
     assert r.status_code == 200, r.text
     out = r.json()
-    assert out["type"] == "combos"
-    assert {"refrigerator", "dishwasher"} <= set(out["categories"])
-    assert "water_purifier" not in out["categories"]
+    # 주방 가전을 말하면 패널과 같은 배치안 엔진으로 만든 하우니 설계안 (docs/hauni-flow/PLAN.md 2장)
+    assert out["type"] == "design"
     assert "냉장고·식기세척기" in out["message"]
-    for combo in out["combos"]:
-        cats = {it["category"] for it in combo["items"] if it["kind"] == "lg"}
-        assert {"refrigerator", "dishwasher"} <= cats | set(), combo["missing"]
-        assert combo["lg_total"] <= 6_000_000, f"{combo['name']} {combo['lg_total']}"
+    assert out["design"]["request"]["spaces"] == ["kitchen"]  # 주방 가전만 말했으니 주방만
+    assert "4인" in out["design"]["basis"]["line"]           # 말한 인원
+    for plan in out["design"]["plans"]:
+        k = next(x for x in plan["parts"] if x["space"] == "kitchen")
+        cats = {a["category"] for a in k["apps"]}
+        assert {"refrigerator", "dishwasher"} <= cats and "water_purifier" not in cats
+        assert plan["price"]["total_krw"] <= 6_000_000, plan["price"]
 
 
 def test_combo_rows_do_not_talk_about_shares_or_finish_brands(c):

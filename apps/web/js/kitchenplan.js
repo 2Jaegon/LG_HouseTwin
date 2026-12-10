@@ -182,12 +182,11 @@ export function kitchenFlow(ctx) {
       box.classList.add("kit");
       try { st = await call(""); render(); } catch { box.innerHTML = `<p>앗, 지금은 주방 정보를 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.</p>`; }
     },
-    /** 대화로 고르기: 카드로 고른 것과 같은 상태가 된다 */
-    async say(text) {
-      const r = await call("/say", "POST", { text });
-      st = r.state;
+    /** 대화로 고르기: 서버(/assist → kitchen_say)가 바꾼 상태를 받아 카드로 고른 것과 같은 상태로 그린다 */
+    take(state, reply, text) {
+      st = state;
       if (!box || !box.isConnected) { box = ctx.say("hb", ""); box.classList.add("kit"); }
-      ctx.say("hb", `<p>${esc(r.reply)}</p>`);
+      ctx.say("hb", `<p>${esc(reply)}</p>`);
       if (st.cases.length && /비교|추천|케이스|조합/.test(text)) delete box.dataset.repick; else if (st.cases.length) box.dataset.repick = "1";
       render();
     },
@@ -197,5 +196,3 @@ export function kitchenFlow(ctx) {
   };
 }
 
-/** 하우니에게 주방 이야기를 한 건지 (모델명·품목) */
-export const kitchenTalk = (t) => /냉장고|김치|인덕션|쿡탑|식기세척기|식세기|비교|[A-Z]{1,4}\d[A-Z0-9]{4,}/i.test(t);

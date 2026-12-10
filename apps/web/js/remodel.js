@@ -58,7 +58,8 @@ import { straighten, snapStart } from "./wallsnap.js";
 import { comboPopHtml, comboCardsHtml, bindComboCards, mountComboPop } from "./combos.js";
 import { fetchProjectBenefits, benefitsBarHtml, compactBenefitHtml, orderBenefitsHtml } from "./benefits.js";
 import { personaHtml, bindPersona, addonsHtml } from "./hauni.js";
-import { kitchenFlow, kitchenTalk } from "./kitchenplan.js";
+import { kitchenFlow } from "./kitchenplan.js";
+import { designFlow } from "./designplan.js";
 import { wifiClient } from "./wifi/client.js";
 import { ANTENNA_UP_M } from "./wifi/scene.js";
 import { contourLabels } from "./wifi/contours.js";
@@ -3829,8 +3830,25 @@ export async function customer(pid) {
     closeBot: () => openBot(false), openBot: () => openBot(true), bar: kitBar,
     look: (wid) => { const w = room?.walls.find((q) => q.wall_id === wid); if (w) viewer.lookAt([(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]); },
   });
-  kitBar.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); kit.cancel(); } });
-  window.__lgbKit = () => ({ previewing: kit.previewing(), real: !!kitReal });
+  // ---- 하우니 꾸미기 설계안 (designplan.js): 주방+거실 2~3안, 미리 보기는 화면에만 (주방 만들기와 같은 막대·되돌리기) ----
+  const design = designFlow({
+    pid, api, say, toast, bar: kitBar,
+    preview: (ss) => { if (!kitReal) kitReal = project.scene_state; selPl = null; selObj = null; multi = new Set(); project.scene_state = ss; studio.classList.add("kit-on"); draw(); renderInspector(); },
+    restore: () => { if (kitReal) project.scene_state = kitReal; kitReal = null; studio.classList.remove("kit-on"); draw(); },
+    applied: async () => { kitReal = null; studio.classList.remove("kit-on"); await refresh(true); },
+    openRun: (start) => openRun(start), editHome: () => openOnb(), remember: (step) => remember(step), undo: () => undo(),
+    closeBot: () => openBot(false), openBot: () => openBot(true),
+    // 직접 놓은 장을 바꾸게 되면 대화창에서 한 번 묻는다
+    confirm: (msg) => new Promise((ok) => {
+      openBot(true);
+      const m = say("hb", `<p>${esc(msg)}</p><div class="chips"><button type="button" class="chip" data-yes>바꾸기</button><button type="button" class="chip" data-no>그대로 두기</button></div>`);
+      const done = (v) => { m.querySelector(".chips")?.remove(); ok(v); };
+      m.querySelector("[data-yes]").onclick = () => done(true);
+      m.querySelector("[data-no]").onclick = () => done(false);
+    }),
+  });
+  kitBar.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); kit.cancel(); design.cancel(); } });
+  window.__lgbKit = () => ({ previewing: kit.previewing() || design.previewing(), real: !!kitReal });
   let botClosed = null; // 대화창을 닫았을 때 할 일 (못 건넨 제안 띄우기)
   const openBot = (open) => {
     bot.classList.toggle("open", open);
@@ -3957,12 +3975,7 @@ export async function customer(pid) {
     const no = !image && prompt.match(/^([1-3])\s*번?(\s*(으로|로))?(\s*(해|꾸며|놓아|배치)\S*(\s*(줘|주세요))?)?$/);
     const pickBtn = no && lastCombos?.querySelector(`[data-no="${no[1]}"]`);
     if (pickBtn) { say("me", esc(prompt)); pickBtn.click(); say("hb", `<p>${no[1]}번 배치로 놓을게요.</p>`); return; }
-    // 주방 만들기 중 모델·품목 이야기: 카드로 고른 것과 같은 상태로 (서버가 말 → 고른 상태로만 바꾼다)
-    if (!image && kit.active() && kitchenTalk(prompt)) {
-      say("me", esc(prompt));
-      kit.say(prompt).catch((err) => say("hb", `<p>${esc(err.message || "잠시 뒤 다시 말해 주세요")}</p>`));
-      return;
-    }
+    // 모델 고르기·꾸미기·지금 것 고치기는 서버가 의도로 나눈다 (core/hauni_intent.py). 스타일·예산 말이 '모델 고르기'로 새지 않게
     ask(prompt, image);
   };
   const ask = async (prompt, image = null, extra = {}) => {
@@ -3972,9 +3985,20 @@ export async function customer(pid) {
     const wait = say("hb", DOTS);
     try {
       // 하우니: 꾸미기·분위기를 말하거나 사진을 붙이면 조합, 제품만 물으면 이 집에 맞는 하나 + 대안 (서버가 계산)
-      const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), ...extra });
+      const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...extra });
       if (d.type === "message") {
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
+      } else if (d.type === "kitchen") {
+        // 주방 만들기 중 모델·품목 이야기: 카드로 고른 것과 같은 상태로 (서버가 말 → 고른 상태로만 바꿨다)
+        wait.remove();
+        kit.take(d.kitchen, d.message, prompt);
+      } else if (d.type === "clarify") {
+        wait.innerHTML = `<p>${esc(d.message)}</p><div class="chips">${d.choices.map((c, i) => `<button type="button" class="chip" data-choice="${i}">${esc(c.label)}</button>`).join("")}</div>`;
+        wait.querySelectorAll("[data-choice]").forEach((b) => (b.onclick = () => { wait.querySelector(".chips")?.remove(); ask(d.choices[+b.dataset.choice].say); }));
+      } else if (d.type === "design") {
+        design.show(wait, d);
+      } else if (d.type === "edit") {
+        design.edit(wait, d);
       } else if (d.type === "combos") {
         showCombos(wait, d);
       } else if (d.type === "life") {
