@@ -66,3 +66,17 @@ test("LG 공식 로고 파일이 있고 출처가 적혀 있으며, 오프라인
   const sw = await readFile(new URL("sw.js", web), "utf8");
   for (const f of ["./js/letterfold.js", "./img/lg-logo.svg", "./img/lg-mark.svg"]) assert.ok(sw.includes(`"${f}"`), f);
 });
+
+test("편지 겉면 로고는 내려앉는 순간 작업대 그림 속 로고와 같은 자리·크기가 된다 (폰처럼 세로로 긴 화면도)", async () => {
+  const { COVER, letterLogo } = await import("../../apps/web/js/makescene.js");
+  for (const [W, H] of [[1280, 760], [390, 844]]) {
+    const stage = { left: 20, top: 90, width: 350 };
+    const s = 350 / 640, toScreen = ([x, y]) => [20 + x * s, 90 + y * s];
+    const m = landingMatrix({ W, H, stage, corners: letterCorners() });
+    const third = H / 3, x0 = ((1 - COVER.w) / 2) * W, y0 = third + ((1 - COVER.h) / 2) * third;
+    const iso = letterLogo();
+    nearPt(apply(m, [x0, y0]), toScreen(iso.tl), `${W} 왼쪽 위`);
+    nearPt(apply(m, [x0 + COVER.w * W, y0]), toScreen(iso.tr), `${W} 오른쪽 위`);
+    nearPt(apply(m, [x0, y0 + COVER.h * third]), toScreen(iso.bl), `${W} 왼쪽 아래`);
+  }
+});

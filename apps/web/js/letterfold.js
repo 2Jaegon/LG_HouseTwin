@@ -36,8 +36,10 @@ function snapshot(sources) {
 const play = (el, frames, ms, easing = "cubic-bezier(.45,0,.2,1)") => el.animate(frames, { duration: ms, easing, fill: "forwards" }).finished;
 
 /** sources를 편지로 접어 target(W, H)이 돌려준 행렬 자리로 날린다. reveal()은 날아가기 직전에 부른다.
+ *  cover {w, h, ratio}: 편지 겉면 로고가 접힌 편지에서 차지하는 너비·높이 비율 (makescene.js COVER).
+ *  날아가는 동안 로고 세로를 같이 늘여 내려앉는 순간 작업대 그림 속 로고와 똑같이 겹친다 (폰처럼 세로로 긴 화면에서 납작해지지 않게).
  *  {done, cancel}: done은 편지가 내려앉으면 풀린다. cancel은 언제든 접는 화면을 치운다. */
-export function foldPage({ sources, target, reveal = () => {} }) {
+export function foldPage({ sources, target, cover, reveal = () => {} }) {
   const W = innerWidth, H = innerHeight, bg = getComputedStyle(document.body).backgroundColor;
   const layer = document.createElement("div");
   layer.className = "lf";
@@ -60,7 +62,13 @@ export function foldPage({ sources, target, reveal = () => {} }) {
     if (i !== 1) { // 접히면 보이는 뒷면. 위 띠 뒷면이 편지 겉면이 되고 LG 로고가 찍혀 있다
       const back = document.createElement("div");
       back.className = `lf-face lf-back${i === 0 ? " lf-cover" : ""}`;
-      if (i === 0) back.innerHTML = `<img src="img/lg-logo.svg" alt="">`;
+      if (i === 0) {
+        const img = document.createElement("img");
+        img.src = "img/lg-logo.svg";
+        img.alt = "";
+        Object.assign(img.style, { width: `${cover.w * W}px`, height: `${cover.w * W * cover.ratio}px` });
+        back.append(img);
+      }
       strip.append(back);
     }
     paper.append(strip);
@@ -81,6 +89,8 @@ export function foldPage({ sources, target, reveal = () => {} }) {
     await play(strips[0], [{ transform: "translateZ(5px) rotateX(0deg)" }, { transform: "translateZ(5px) rotateX(-180deg)" }], 440);
     if (stop) return;
     reveal();
+    const logo = layer.querySelector(".lf-cover img"), k = (cover.h * (H / 3)) / (cover.w * W * cover.ratio);
+    play(logo, [{ transform: "scaleY(1)" }, { transform: `scaleY(${k.toFixed(4)})` }], 620, "cubic-bezier(.3,.6,.15,1)");
     await play(paper, [{ transform: css(small) }, { transform: css(target(W, H)) }], 620, "cubic-bezier(.3,.6,.15,1)");
     if (stop) return;
     await play(layer, [{ opacity: 1 }, { opacity: 0 }], 160, "linear");

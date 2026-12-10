@@ -47,6 +47,15 @@ export const sceneProgress = (q, landed) => (landed ? q : Math.min(q, 0.08)); //
 
 // LG 공식 로고(img/lg-logo.svg, 709:312)와 얼굴 마크(img/lg-mark.svg). F(a, b)는 그림을 놓을 면 위 3D 점: 이미지 가로 a, 세로 b
 const LOGO = { href: "img/lg-logo.svg", ratio: 312.25 / 709 }, MARK = { href: "img/lg-mark.svg", ratio: 1 };
+const COVER_W = 52; // 편지 겉면 로고 너비 (그림 단위)
+/** 편지 겉면 로고가 접힌 편지에서 차지하는 너비·높이 비율. 날아오는 편지(letterfold.js)도 같은 비율로 그린다 */
+export const COVER = { w: COVER_W / SHEET.w, h: (COVER_W * LOGO.ratio) / THIRD, ratio: LOGO.ratio };
+const folded = (a, s) => [a, HINGE[0] + s, LETTER_Z]; // 접힌 위 날개 겉면 위 점 (flap()에서 th = π)
+/** 접힌 편지 겉면 로고의 왼쪽 위·오른쪽 위·왼쪽 아래 (그림 좌표) */
+export function letterLogo() {
+  const a0 = -COVER_W / 2, b0 = (THIRD - COVER_W * LOGO.ratio) / 2;
+  return { tl: at(folded(a0, b0)), tr: at(folded(a0 + COVER_W, b0)), bl: at(folded(a0, b0 + COVER_W * LOGO.ratio)) };
+}
 function logoOn(F, a0, b0, w, { href, ratio } = LOGO) {
   const o = at(F(a0, b0)), m = planeMatrix(o, at(F(a0 + 1, b0)), at(F(a0, b0 + 1)));
   return `<image class="mk-logo" href="${href}" width="${w}" height="${(w * ratio).toFixed(3)}" transform="matrix(${m.map((v) => +v.toFixed(4)).join(" ")})"/>`;
@@ -267,7 +276,7 @@ function flap(hy, dir, th, z, logo) {
   const F = (a, s) => [a, hy + dir * s * Math.cos(th), z + s * Math.sin(th)];
   const quad = k.pathOf([at(F(SHEET.x, 0)), at(F(SHEET.x + SHEET.w, 0)), at(F(SHEET.x + SHEET.w, THIRD)), at(F(SHEET.x, THIRD))], true);
   const outside = th > Math.PI / 2; // 접힌 쪽이 위로 보이면 편지 겉면
-  const lw = 52, lh = lw * LOGO.ratio;
+  const lw = COVER_W, lh = lw * LOGO.ratio;
   return `<path class="mk-paper${outside ? " out" : ""}" d="${quad}"/>` + L(quad, { tone: "mid" })
     + (logo && outside ? logoOn(F, -lw / 2, (THIRD - lh) / 2, lw) : "");
 }

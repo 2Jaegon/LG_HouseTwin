@@ -4,7 +4,7 @@
 // 천천히 차오르되 다음 단계 경계를 넘지 않는다. 진행값을 지어내지 않는다.
 import { api, apiUrl, authToken, esc } from "./core.js";
 import { openHomePanel, openOnboarding } from "./homeinfo.js";
-import { createScene, ISO_CSS, letterCorners, UNFOLD_SEC } from "./makescene.js";
+import { COVER, createScene, ISO_CSS, letterCorners, UNFOLD_SEC } from "./makescene.js";
 import { foldPage, landingMatrix } from "./letterfold.js";
 import { stepGauge } from "./makegauge.js";
 import { openWallCheck } from "./wallcheck.js";
@@ -108,7 +108,7 @@ export async function makeHome({ scan, plan, extra = null, open, fold = false })
   const scene = createScene($("mkStage"), { letter: folding });
   // 접는 동안에도 올리기와 게이지는 이미 돈다. 편지가 내려앉으면(실패해도) 작업대 그림을 이어 간다
   const letter = folding ? foldPage({
-    sources,
+    sources, cover: COVER,
     reveal: () => el.classList.remove("mk-await"),
     target: (W, H) => landingMatrix({ W, H, stage: $("mkStage").querySelector("svg").getBoundingClientRect(), corners: letterCorners() }),
   }) : null;
