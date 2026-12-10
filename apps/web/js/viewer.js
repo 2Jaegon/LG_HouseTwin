@@ -39,6 +39,7 @@ import { driveRig, rigParts } from "./rigs/parts.js";
 import { ensureF2, f2Of } from "./furniture2.js";
 import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
+import { quietSkip } from "./framegate.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
@@ -695,7 +696,6 @@ export function makeViewer(el, handlers = {}) {
   const SLOW_FRAME_MS = 28, SETTLE_MS = 220;
   const seenPos = new THREE.Vector3(), seenQuat = new THREE.Quaternion();
   const WALK_SLOW_FRAME_MS = 19; // 걸을 때는 60장에 못 미치면 바로 가볍게 그린다 (걷는 화면은 끊김이 더 잘 보인다)
-  const QUIET_MS = 500, QUIET_EVERY_MS = 150; // 걷다가 가만히 서 있으면 가끔만 다시 그린다 → 다시 걸을 때 첫 장이 안 밀린다
   let fullMs = 0, lastBusy = 0, liteFrames = 0, forceLite = false;
   let warmNeeded = false, warmSig = "", warmCount = 0, drawnAt = 0, skipped = 0, fullRun = 0;
   let occlusionDirty = false, occlusionFrames = 0;
@@ -753,12 +753,12 @@ export function makeViewer(el, handlers = {}) {
     }
     if (roomEnvDirty && now - lastBusy > ROOM_ENV_REST_MS && now - roomEnvAt > ROOM_ENV_EVERY_MS) bakeRoomEnv(now);
     if (fullRun >= 2) fullMs = fullMs ? fullMs * 0.8 + dtMs * 0.2 : dtMs; // 곱게 그린 장이 이어질 때 다음 장까지 걸린 시간
-    const moves = !!held || !!dragging || doorsBusy || (walkers.length > 0 && !walkersPaused);
+    const moves = !!held || !!dragging || doorsBusy || starter.visible || (walkers.length > 0 && !walkersPaused);
     if (moves || !cam.position.equals(seenPos) || !cam.quaternion.equals(seenQuat)) lastBusy = now;
     seenPos.copy(cam.position); seenQuat.copy(cam.quaternion);
     if (walk && warmNeeded && now - lastBusy > 120) { warmUp(); fullRun = 0; drawnAt = now; return; }
-    // 걷다가 서 있을 때: 바뀌는 것이 없으면 곱게 그린 화면을 그대로 둔다
-    if (walk && !forceLite && !sunBusy && now - Math.max(lastBusy, wakeAt) > QUIET_MS && now - drawnAt < QUIET_EVERY_MS) { fullRun = 0; skipped += 1; return; }
+    // 바뀌는 것이 없으면 곱게 그린 화면을 그대로 둔다 (걸어 보기도 편집기도. 편집기는 아무것도 안 할 때 매 장 GTAO까지 그려 메인 스레드를 42% 쓰고 있었다)
+    if (quietSkip({ walk: !!walk, forceLite, sunBusy, now, lastBusy, wakeAt, drawnAt })) { fullRun = 0; skipped += 1; return; }
     drawnAt = now;
     const lite = forceLite || (now - lastBusy < SETTLE_MS && fullMs > (walk ? WALK_SLOW_FRAME_MS : SLOW_FRAME_MS));
     fullRun = lite ? 0 : fullRun + 1;
@@ -1081,6 +1081,13 @@ export function makeViewer(el, handlers = {}) {
       o.position.copy(mid); o.scale.set(w, size.y, size.z); o.quaternion.identity();
     });
   };
+  /** 제품 상자를 p의 자리·방향으로. 바뀌었으면 true. 가구 위에 올려 둔 것은 그 윗면 높이에 */
+  const placeBox = (g, p) => {
+    const x = p.center_xz[0], y = p.base_m || 0, z = p.center_xz[1], ry = -((p.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
+    if (g.position.x === x && g.position.y === y && g.position.z === z && g.rotation.y === ry) return false;
+    g.position.set(x, y, z); g.rotation.y = ry;
+    return true;
+  };
   const productBox = (p, { selected = false, preview = false } = {}) => {
     const [w, h, d] = p.size_m;
     const g = new THREE.Group();
@@ -1160,8 +1167,7 @@ export function makeViewer(el, handlers = {}) {
     plate.visible = preview || p.verdict === "no_fit";
     if (selected || plate.visible) g.add(plate);
     // 치수선은 그리지 않는다: 놓을 때는 판정 색 테두리만 (치수는 제품 상세에서)
-    g.position.set(p.center_xz[0], p.base_m || 0, p.center_xz[1]); // 가구 위에 올려 둔 것은 그 윗면 높이에
-    g.rotation.y = -((p.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
+    placeBox(g, p);
     Object.assign(g.userData, { placementId: p.placement_id, sku: p.sku, surface: p.hung ? "wall" : p.tabletop ? "product" : null }); // 문 컨트롤러(rig·rigId)는 남긴다
     return g;
   };
@@ -1807,15 +1813,17 @@ export function makeViewer(el, handlers = {}) {
       if (!last.ghost) setCarve(null); // 놓았거나 그만뒀으면 미리 보던 칸은 지운다
       // 바뀐 것만 다시 만든다. 놓을 때마다 전부 새로 만들면 가구가 많을수록 버벅인다
       const keep = new Map();
+      let moved = false;
       for (const c of products.children) if (c.userData.key && !c.userData.dirty) keep.set(c.userData.key, c);
       const next = [];
       for (const p of list) {
         if (!p.size_m) continue;
         const selected = p.placement_id === selectedId;
-        const key = JSON.stringify([p.placement_id, p.sku, p.center_xz, p.yaw_rad, p.size_m, p.verdict, p.hex, p.part_colors, p.top_hex, selected, templates.has(modelKey(p)), p.base_m || 0, p.cab || 0,
+        // 자리·방향은 열쇠에 넣지 않는다: 옮기거나 돌리기만 했으면 새로 만들지 않고 그 자리로 옮긴다 (방향키·R이 바로 보이게)
+        const key = JSON.stringify([p.placement_id, p.sku, p.size_m, p.verdict, p.hex, p.part_colors, p.top_hex, selected, templates.has(modelKey(p)), p.cab || 0,
           p.slot ? [p.slot, templates.has(`decor:${p.slot.look}`)] : 0, builtWallHoles(p, list)]);
         const old = keep.get(key);
-        if (old) { keep.delete(key); next.push(old); continue; }
+        if (old) { keep.delete(key); next.push(old); if (placeBox(old, p)) moved = true; continue; }
         const g = productBox(p, { selected });
         g.userData.key = key;
         next.push(g);
@@ -1825,7 +1833,7 @@ export function makeViewer(el, handlers = {}) {
       const changed = gone.length || next.some((g) => g.parent !== products);
       if (gone.length) { const tmpG = new THREE.Group(); gone.forEach((c) => tmpG.add(c)); clear(tmpG); }
       next.forEach((g) => { if (g.parent !== products) products.add(g); });
-      if (changed) invalidateOcclusion();
+      if (changed || moved) invalidateOcclusion();
     },
     /** 빌트인 설계안(kitchen_assembly)의 연속 상판·걸레받이를 그린다. 장마다 따로 있던 상판·걸레받이는 cabinet.js가 숨긴다.
      *  마감 색은 그 구간 첫 장의 상판·몸통 마감을 따른다. asm이 없으면 지운다. */
@@ -2718,8 +2726,14 @@ export function makeViewer(el, handlers = {}) {
       gtao.output = mode === "debug" ? GTAOPass.OUTPUT.Denoise : GTAOPass.OUTPUT.Default;
       return gtao.enabled;
     },
-    dispose() { alive = false; lightingLayer.dispose(); kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
+    dispose() { alive = false; lightingLayer.dispose(); kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); document.removeEventListener("keydown", wake); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
   };
+  // 쉬던 3D를 깨운다: 화면을 바꾸는 것은 모두 이 API를 거치거나(편집기 상태) 손으로 하는 입력이다
+  const wake = () => { wakeAt = Math.max(wakeAt, performance.now()); };
+  const READS = /^(\w+Info|toScreen|screenAxes|cameraPose|camera|held|walking|drawnBoxe?s?|doorNode|roomDoors|shownPlates|doorsOf|wallSpot|wallAt|roomPointAt|stats|lightGlow|snapshot|thumb|dispose)$/; // 매 장 부르는 읽기는 깨우지 않는다
+  for (const k of Object.keys(api)) if (typeof api[k] === "function" && !READS.test(k)) { const f = api[k]; api[k] = function (...a) { wake(); return f.apply(this, a); }; }
+  for (const t of ["pointermove", "pointerdown", "pointerup", "wheel", "keydown", "keyup"]) el.addEventListener(t, wake, { capture: true, passive: true });
+  document.addEventListener("keydown", wake, { passive: true });
   api.scene = scene; // 점검 스크립트가 부재·재질을 본다
   el.viewer = api;
   return api;

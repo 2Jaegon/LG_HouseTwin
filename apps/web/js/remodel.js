@@ -2398,6 +2398,9 @@ export async function customer(pid) {
       pendingKey = next;
     }
     if (dyaw) markTurned(it);
+    // 저장은 손을 뗀 뒤 한 번에, 3D는 누를 때마다 바로 (전에는 0.35초 + 저장이 끝나야 움직였다)
+    const k = pendingKey;
+    if (k.kind === "placement") viewer.setPlacements(project.scene_state.placements.map((q) => (q.placement_id === k.id ? { ...q, center_xz: [...k.xz], yaw_rad: k.yaw, ...(k.baseY !== undefined ? { base_m: Math.max(0, k.baseY) } : {}) } : q)), selPl);
     clearTimeout(keyTimer);
     keyTimer = setTimeout(() => { const p = pendingKey; pendingKey = null; savePose(p); }, 350);
   };
