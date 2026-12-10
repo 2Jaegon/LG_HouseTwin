@@ -330,6 +330,8 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
             continue
         mid = ((s.start[0] + s.end[0]) / 2, (s.start[1] + s.end[1]) / 2)
         c = (mid[0] - w.start[0]) * nx + (mid[1] - w.start[1]) * ny
+        if abs(c) <= ((w.thickness_m or DEFAULT_T) + (s.thickness_m or DEFAULT_T)) / 2:
+            continue  # 몇 cm 어긋나 겹친 벽(스캔·도면)은 막지 않는다
         if (c > 0 and d > c + MERGE_M) or (c < 0 and d < c - MERGE_M):
             raise ValueError("through")
     stretched, gone = [], []

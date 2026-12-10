@@ -101,7 +101,8 @@ export function moveRange(w, walls) {
     if (c < 0 && mm > r.min) { r.min = mm; r.minBy = x.wall_id; }
   }
   for (const s of moveStops(w, walls)) {
-    if (s.kind !== "line") continue;
+    const x = walls.find((q) => q.wall_id === s.wall_id);
+    if (s.kind !== "line" || Math.abs(s.d) <= ((w.thickness_m || DEFAULT_T) + (x.thickness_m || DEFAULT_T)) / 2) continue; // 몇 cm 어긋나 겹친 벽(스캔·도면)은 막지 않는다
     const mm = (s.d > 0 ? Math.floor : Math.ceil)(Math.round(s.d * 1e6) / 1e3) / 1000;
     if (s.d > 0 && mm < r.max) { r.max = mm; r.maxBy = s.wall_id; }
     if (s.d < 0 && mm > r.min) { r.min = mm; r.minBy = s.wall_id; }
