@@ -81,10 +81,9 @@
 
 ## 못 한 것
 
-- **`tests/e2e/curtain_flow.js` 미실행.** 이 PC에 Playwright가 없다(전역·로컬 모두). 설치·브라우저 다운로드는 허락 없이 하지 않았다. 문법 검사(`node --check`)만 통과했다. Playwright가 있는 PC에서 `node tests/e2e/curtain_flow.js http://localhost:<포트>`로 돌린다.
 - **천장 높이를 모르는 집(need_ceiling): 편집기 미검수.** 샘플 집은 스캔 천장 높이가 있어 이 길을 탈 수 없었다. 서비스 테스트(`tests/integration/test_curtain_service.py`)로만 확인했다. 편집기에서는 숨은 커튼이 '손볼 커튼' 목록에 뜨는 것까지만 봤다(다시 연결 경우).
 - **외형 점수(속 70/72, 겉 74/76, 세트 71/72): GLB 검수 완료 / HouseTwin 편집기 미검수.** 점수는 Blender 비교 렌더로 매겼다. 편집기에서는 같은 GLB가 그려지는 것과 비침만 봤다.
-- 60 fps에서 눈으로 본 움직임: 위 '한계' 참고.
+- 60 fps에서 눈으로 본 움직임: 위 '한계' 참고. 아래 자동 시험도 헤드리스 19~24 fps였다.
 
 ## Fusion 레일 간격 (2026-12-10)
 
@@ -104,6 +103,27 @@ Fusion 2706.1.17에서 HouseTwinCab 애드인을 켜고 `fusion_job.py`를 돌�
 | 결과의 전체 크기 최댓값이 각 바디의 최솟값 모서리로 계산됐다(x 1,085처럼 작게 나옴). 판정에는 안 쓰는 값이다. | 최댓값 모서리로 계산한다. | 다시 돌려 x 1,700·높이 2,300 확인 |
 | 애드인이 켜져 성공해도 앞선 "미검수(애드인 꺼짐)" 파일이 남았고, 전달 ZIP의 QA.md는 없는 `result.json`을 찾았다. | 실행마다 앞선 상태 파일을 지우고, QA.md는 `result-summary.json`을 넣는다. | `test_fusion_run_replaces_the_stale_addin_off_status`, `test_addin_off_run_drops_an_old_result`, `test_qa_uses_fusion_result_when_fusion_ran` |
 
+## 자동 시험 (Playwright, 2026-12-10)
+
+Playwright 1.65.2, Chromium 159 헤드리스로 로컬 `lgb-api`(이 브랜치)에서 `node tests/e2e/curtain_flow.js http://localhost:<포트>`를 돌렸다. 샘플 스캔을 새로 올려 처음부터 연다. **13/13 통과, 연달아 두 번.**
+
+- ① 벽·바닥을 누르면 "창문을 골라 주세요"만 뜨고 커튼이 안 생긴다. 2.8 m 창을 누르면 그 창에 달린다(레일 3,920 mm). 시공 확인 전으로 표시된다.
+- ② 속만 열기·겉만 열기에서 그 층 노드만 움직이고 되돌아가지 않는다. 높이·깊이는 그대로고 숨는 노드가 없다. 모두 닫기는 둘 다 끝까지 닫히고, 겉 반 열기는 저장된다.
+- ② 움직임: 속·겉 모두 1.22~1.35초에 걸쳐 열렸고, 한 프레임에 바뀐 열림 정도는 최대 0.11~0.21이다(헤드리스 19~24 fps).
+- ③ 1.0 m 창은 목록에서 골라 단다. 레일 1,400 mm·5칸(2.8 m 창은 13칸).
+- ⑤ A 창 겉만 차콜이 되고 B 창은 크림 그대로다.
+- ⑥ 새로 고침 뒤 저장 상태가 그대로고, 첫 그림부터 겉 0.5·차콜이다.
+- 콘솔 오류 없음.
+
+돌리다 고친 것 (시험 스크립트만 고쳤다, 제품 코드는 그대로):
+
+| 문제 | 고친 내용 | 확인 |
+|---|---|---|
+| 막 올린 스캔은 커튼 패널이 30~55초 뒤에 그려져 30초 대기에서 끊겼다. | 첫 대기를 90초로 늘렸다. | 다음 실행에서 ① 통과 |
+| ② 기록이 커튼 GLB를 다 읽기 전에 시작돼 `__lgbCurtainInfo`가 null이었다. 프레임 콜백 안의 오류라 기록이 끝나지 않고 멈췄고, 4~5분 뒤 탭이 "Target crashed"로 죽었다. | 커튼이 3D에 그려질 때까지 기다린 뒤 기록하고, 기록 중 오류는 바로 실패로 넘긴다. | 오류를 잡아 보니 `Cannot read properties of null (reading 'inner')`. 고친 뒤 ② 진행 |
+| 기본 헤드리스는 소프트웨어로 그려 3.5초 동안 한 프레임도 나오지 않았다. | 문 시험(`door_parts.js` 등)과 같이 그래픽 카드로 그린다(`--use-angle=d3d11`). | 플래그 없이 다시 돌려 0프레임으로 실패하는 것 확인 |
+| 순간이동 검사가 '한 프레임 0.15 m 이하'였다. 움직임은 시간 기준(다 여닫는 데 1.2초)이라 19 fps에서 프레임 사이가 0.1초 벌어지면 0.18~0.27 m가 된다. 값은 한 방향으로 고르게 갔다. | 열림 정도로 본다: 처음 움직인 때부터 끝값까지 0.9초 이상, 한 프레임 변화 0.35 이하. 되돌아감 0과 다른 층이 안 움직이는 검사는 그대로다. | 한 프레임에 0→1로 뛰는 가짜 기록은 실패, 1.2초에 고르게 간 기록은 통과 |
+
 ## 전달 ZIP
 
 `tools/furniture/curtain_ref/package.py`로 만들었고, 저장소 밖 `HouseTwinCurtainRef/zip/`에 있다.
@@ -121,7 +141,7 @@ Fusion 2706.1.17에서 HouseTwinCab 애드인을 켜고 `fusion_job.py`를 돌�
 | mount-spec.json | 약 2.6 KB | 장착 기준: 원점, 레일 깊이, 높이 규칙, 확장 규칙, 노드 이름, 모양 키 순서 |
 | catalog-entry.json | 3,044 B | 사양 파일 `data/curtains/double_wave.json` 그대로 |
 | README.md | 약 5 KB | 적용 안내 (`tools/furniture/curtain_ref/README.md`) |
-| QA.md | 약 15 KB | GLB 검수, Fusion 상태, 점수, 이 기록 |
+| QA.md | 약 21 KB | GLB 검수, Fusion 상태, 점수, 이 기록 |
 
 `HouseTwin_Curtain_DoubleWave_source_20261209.zip` (약 1.2 MB)
 
@@ -131,7 +151,7 @@ Fusion 2706.1.17에서 HouseTwinCab 애드인을 켜고 `fusion_job.py`를 돌�
 | fusion/curtain_double_wave.f3d, .step, .png | 108,702 B, 43,617 B, 282,237 B | Fusion 원본, STEP, 등각 그림 |
 | fusion/job.json, fusion/result-summary.json | 1,564 B, 515 B | Fusion에 보낸 상자 작업과 결과(문제 0건) |
 | textures/inner_weave.png, outer_weave.png, outer_normal.png | 212,273 B, 135,796 B, 402,119 B | 노이즈로 만든 직조 텍스처 (사진 픽셀 안 씀) |
-| REBUILD.md | 약 1.5 KB | 다시 만드는 순서와 명령 (README의 '다시 만들기') |
+| REBUILD.md | 약 1.6 KB | 다시 만드는 순서와 명령 (README의 '다시 만들기') |
 
 ## 검수하다 고친 것
 

@@ -53,7 +53,6 @@
 
 - MCP 도구는 없다. 채팅으로는 커튼을 달 수 없다.
 - 가전 카탈로그(`data/catalog/products.json`)는 건드리지 않았다. 커튼 카탈로그는 `data/curtains/`에 이중 커튼 1세트만 있다.
-- `tests/e2e/curtain_flow.js`는 Playwright가 없는 PC라 돌리지 못했다.
 - 천장 높이를 모르는 집(need_ceiling)은 편집기에서 보지 못했다. 서비스 테스트로만 확인했다.
 - 운영 배포는 하지 않았다.
 
@@ -75,5 +74,7 @@
    `uv run python tools/furniture/curtain_ref/fusion_job.py --out <OUT>/fusion`
 6. 전달 ZIP 두 개
    `uv run python tools/furniture/curtain_ref/package.py --out <OUT> --dest <ZIP 폴더> --date YYYYMMDD`
+
+편집기 자동 시험은 `uv run lgb-api`를 켠 뒤 `node tests/e2e/curtain_flow.js http://localhost:<포트>` (Playwright와 Chromium 필요, 그래픽 카드로 그린다).
 
 사양 숫자(물결 간격, 레일 깊이 등)는 `designs.py`가 계산한다. `tests/unit/test_curtain_designs.py`가 사양 파일과 맞는지 본다.
