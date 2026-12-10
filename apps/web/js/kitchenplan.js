@@ -172,7 +172,9 @@ export function kitchenFlow(ctx) {
     const m = ctx.say("hb", `<p>이 안을 적용했어요. 이제 장과 가전을 하나씩 고칠 수 있어요. 마음에 안 들면 되돌리기 한 번으로 적용 전으로 돌아가요.</p>
       <div class="chips">${run ? `<button type="button" class="chip" data-edit>장 고쳐 보기</button>` : ""}<button type="button" class="chip" data-undo>되돌리기</button></div>`);
     m.querySelector("[data-edit]")?.addEventListener("click", () => { ctx.closeBot(); ctx.openRun({ run }); });
-    m.querySelector("[data-undo]").addEventListener("click", () => ctx.undo?.());
+    m.parentElement?.querySelectorAll("[data-undo]").forEach((b) => { if (!m.contains(b)) b.disabled = true; }); // 마지막 변경에만 한 번
+    const undo = m.querySelector("[data-undo]");
+    undo.addEventListener("click", () => { undo.disabled = true; undo.textContent = "되돌렸어요"; ctx.undo?.(); });
   };
 
   return {

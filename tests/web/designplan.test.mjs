@@ -52,3 +52,16 @@ test("고치기 미리 보기는 바뀌는 것만 목록으로 보여 주고 세
   assert.match(h, /하나씩 고르기/);
   assert.match(h, /취소/);
 });
+
+test("안내(notes)는 '넣지 못한 것'과 따로, 근거 한 줄·스타일 이름은 두 번 쓰지 않는다 (브라우저 점검)", () => {
+  const line = "2인 · 11평 기준으로 일자형 + 2인 식탁을 골랐어요";
+  const p = plan({ style_label: "화이트", reference: { id: "r", title: "화이트 · 일체형 가전장과 타일 바닥", image: null },
+                   left_out: [], notes: ["살 주방 가전을 몰라 냉장고·인덕션으로 골랐어요"] });
+  const h = designHtml(design([p]), `화이트 느낌으로 주방·거실 1안을 만들었어요. ${line}.`);
+  assert.equal(h.split(line).length - 1, 1);                // 메시지에 있으면 근거 줄을 또 쓰지 않는다
+  assert.doesNotMatch(h, /화이트 · 화이트/);
+  assert.match(h, /<b>화이트 · 일체형 가전장과 타일 바닥<\/b>/);
+  assert.doesNotMatch(h, /넣지 못한 것/);                   // 빠진 것이 없으면 접는 칸도 없다
+  assert.match(h, /class="kit-note dz-notes"[^>]*>살 주방 가전을 몰라/);
+  assert.match(designHtml(design([plan()]), "메시지"), /2인 · 11평 기준으로/); // 메시지에 없으면 근거 줄을 보인다
+});

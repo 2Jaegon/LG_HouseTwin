@@ -41,6 +41,11 @@ def layout_rule(py: Optional[int]) -> dict:
             "why": f"{py}평이라 ㄷ자·아일랜드"}
 
 
+def default_kitchen(people: Optional[int]) -> list[str]:
+    """살 주방 가전을 모를 때 빌트인 주방 기본: 냉장고·인덕션, 3인 이상은 설거지가 많아 식기세척기도 (요청서 2-B)"""
+    return ["refrigerator", "dishwasher", "cooktop"] if (people or 0) >= 3 else ["refrigerator", "cooktop"]
+
+
 def aisle_mm(cooks: int) -> int:
     return AISLE_TWO_MM if cooks >= 2 else AISLE_MM
 

@@ -21,6 +21,7 @@ from recommender.discounts import benefit_of
 from recommender.kitchen_cases import FLOW_BASIS, make_cases, price_summary, rank_cases
 from recommender.runs import josa
 
+from .ai_products import CATEGORY_KO
 from .config import ROOT
 from .service_area import FRONT_M, KITCHENISH, _seg_box_dist
 from .service_groups import OBJECT_KO
@@ -150,11 +151,15 @@ class KitchenMixin:
         people = f"{prof['people_count']}인" if prof.get("people_count") else (None if prof["people"] == "unknown" else prof["people"])
         need = self._need_of(p)
         owned = [s for s in ORDER if s not in need and any(CAT_SLOT.get(x.get("category")) == s for x in h["owned"])]
-        if not (people or need or owned):
+        # 주방 칸이 아닌 가진 가전(정수기·TV…)도 '쓰시던 걸 그대로'로 확인한다. 이것들도 후보·가격에서 빠진다
+        other = list(dict.fromkeys(x["category"] for x in h["owned"]
+                                   if x.get("keep", True) and x.get("category") in CATEGORY_KO and x["category"] not in CAT_SLOT))
+        if not (people or need or owned or other):
             return None
         names = lambda ss: ", ".join(SLOTS[s]["label"] for s in ss)
         verbs = ([f"{josa(names(need), '을를')} 새로 들이시"] if need else []) \
-            + ([f"{josa(names(owned), '은는')} 쓰시던 걸 그대로 쓰시"] if owned else [])
+            + ([f"{josa(', '.join([*(SLOTS[s]['label'] for s in owned), *(CATEGORY_KO[c] for c in other)]), '은는')} 쓰시던 걸 그대로 쓰시"]
+               if owned or other else [])
         lead = f"{people} 가구" if people else ""
         body = "고 ".join(verbs) + "는 걸로" if verbs else ""
         text = (f"{lead}, {body}" if lead and body else body or f"{lead}로") + " 알고 있어요. 바꿀 게 있으면 말씀해 주세요"

@@ -32,11 +32,12 @@ export function designHtml(design, message) {
   const plans = design.plans || [];
   return `${message ? `<p>${esc(message)}</p>` : ""}
     ${design.known?.text ? `<p class="kit-known">${esc(design.known.text)} <button type="button" class="link" data-edit-home>바꾸기</button></p>` : ""}
-    ${design.basis?.line ? `<p class="kit-note dz-basis">${esc(design.basis.line)}</p>` : ""}
+    ${design.basis?.line && !(message || "").includes(design.basis.line) ? `<p class="kit-note dz-basis">${esc(design.basis.line)}</p>` : ""}
     ${plans.map((p, i) => {
-      const img = imgOk(p.reference?.image);
+      const img = imgOk(p.reference?.image), ref = p.reference?.title || "";
+      const title = !ref ? p.style_label : ref.startsWith(p.style_label) ? ref : `${p.style_label} · ${ref}`; // '화이트 · 화이트 …'가 되지 않게
       return `<section class="kit-case dz-plan" data-plan="${esc(p.plan_id)}">
-        <header><span class="kit-rank">${i + 1}</span><b>${esc(p.style_label)}${p.reference?.title ? ` · ${esc(p.reference.title)}` : ""}</b></header>
+        <header><span class="kit-rank">${i + 1}</span><b>${esc(title)}</b></header>
         ${img ? `<img class="dz-ref" src="${esc(img)}" alt="참고 사진: ${esc(p.reference.title || p.style_label)}" loading="lazy">` : ""}
         <ul class="kit-why dz-parts">${(p.parts || []).map(partLine).join("")}
           ${p.dining ? `<li class="dz-part"><b>식탁</b> ${p.dining.seats}인 ${p.dining.width_mm} mm</li>` : ""}</ul>
@@ -44,6 +45,7 @@ export function designHtml(design, message) {
         <ul class="kit-why">${(p.points || []).map((t) => `<li class="dz-point">${esc(t)}</li>`).join("")}</ul>
         ${p.left_out?.length ? `<details class="kit-more"><summary>넣지 못한 것 ${p.left_out.length}</summary>
           <ul class="kit-why">${p.left_out.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>` : ""}
+        ${p.notes?.length ? `<p class="kit-note dz-notes">${p.notes.map(esc).join(" · ")}</p>` : ""}
         ${priceLine(p.price)}
         ${p.can_apply ? `<div class="kit-acts"><button type="button" class="primary small" data-pv="${esc(p.plan_id)}">미리 보기</button></div>` : ""}
       </section>`;
@@ -78,7 +80,10 @@ export function designFlow(ctx) {
     const m = ctx.say("hb", `<p>${esc(msg)} 마음에 안 들면 되돌리기 한 번으로 모두 적용 전으로 돌아가요.</p>
       <div class="chips">${run ? `<button type="button" class="chip" data-edit>장 고쳐 보기</button>` : ""}<button type="button" class="chip" data-undo>되돌리기</button></div>`);
     m.querySelector("[data-edit]")?.addEventListener("click", () => { ctx.closeBot(); ctx.openRun({ run }); });
-    m.querySelector("[data-undo]").addEventListener("click", () => ctx.undo?.());
+    // 되돌리기는 맨 마지막 변경에만 한 번: 예전 말풍선의 버튼은 끈다 (누르면 그 뒤 변경까지 되돌아가게 되므로)
+    m.parentElement?.querySelectorAll("[data-undo]").forEach((b) => { if (!m.contains(b)) b.disabled = true; });
+    const undo = m.querySelector("[data-undo]");
+    undo.addEventListener("click", () => { undo.disabled = true; undo.textContent = "되돌렸어요"; ctx.undo?.(); });
   };
 
   const apply = async (btn) => {

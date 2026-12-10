@@ -179,3 +179,44 @@ def test_photo_picked_in_the_panel_sets_the_shared_style(c):
     assert (st["style"], st["reference_id"], st["label"]) == ("dark", "ref_k03_charcoal_wood", r.json()["style"]["label"])
     assert c.put(f"/api/projects/{pid}/design/style", json={}).status_code == 422          # 둘 다 없으면 받지 않는다
     assert c.put(f"/api/projects/{pid}/design/style", json={"reference_id": "nope"}).status_code == 422
+
+
+def test_owned_outside_kitchen_slots_is_known_and_notes_are_not_left_out(c):
+    """가진 정수기도 '쓰시던 걸 그대로'로 확인하고, 4인 가구는 기본 가전에 식기세척기가 들어간다.
+    '넣지 못한 것'에는 실제로 빠진 것만 (가정·안내는 notes) — 브라우저 점검에서 찾은 것"""
+    pid = new(c)
+    onboard(c, pid, people="4인 이상", planned=[], owned=[{"category": "water_purifier"}])
+    d = ask(c, pid, GOAL)["design"]
+    assert "정수기는 쓰시던 걸 그대로" in d["known"]["text"]
+    for pl in d["plans"]:
+        cats = [a["category"] for a in part(pl, "kitchen")["apps"]]
+        assert "dishwasher" in cats and "water_purifier" not in cats
+        assert not any("골랐어요" in x or "참고 사진" in x for x in pl["left_out"]), pl["left_out"]
+        assert any("살 주방 가전을 몰라" in x for x in pl["notes"])
+
+
+def test_changing_only_owned_appliances_makes_new_plans(c):
+    """같은 말이라도 가진 가전이 바뀌면 저장해 둔 안을 다시 쓰지 않는다 (owned는 profile 밖에 있다 — 브라우저 점검에서 찾은 것)"""
+    pid = new(c)
+    onboard(c, pid, people="4인 이상", planned=[], owned=[])
+    a = ask(c, pid, GOAL)["design"]
+    assert "정수기" not in a["known"]["text"]
+    onboard(c, pid, people="4인 이상", planned=[], owned=[{"category": "water_purifier"}])
+    b = ask(c, pid, GOAL)["design"]
+    assert "정수기는 쓰시던 걸 그대로" in b["known"]["text"]
+
+
+def test_saved_plans_are_rebuilt_when_the_design_code_changes(c, monkeypatch):
+    """배포로 설계안 모양이 바뀌면(DESIGN_V) 예전 코드가 저장한 안을 돌려주지 않는다 (브라우저 점검에서 notes 없는 옛 안이 나왔다)"""
+    import core.service_design as sd
+    pid = new(c)
+    onboard(c, pid)
+    ask(c, pid, GOAL)
+    calls = []
+    build = sd.DesignMixin._design_build
+    monkeypatch.setattr(sd.DesignMixin, "_design_build", lambda self, *a: calls.append(1) or build(self, *a))
+    ask(c, pid, GOAL)
+    assert calls == []                          # 같은 집·같은 말 → 저장한 안
+    monkeypatch.setattr(sd, "DESIGN_V", sd.DESIGN_V + 1)
+    ask(c, pid, GOAL)
+    assert calls == [1]

@@ -36,7 +36,6 @@ from .service_kitchen import CAT_SLOT, SLOTS
 
 KEY = "hauni_design"
 TAGS = ROOT / "data" / "references" / "style_tags.json"
-DEFAULT_NEED = ("refrigerator", "cooktop")   # 온보딩에서 살 주방 가전을 모를 때 빌트인 주방 기본
 LIVING_PRESETS = ("tvwall", "tv_base_1800", "tv_base_1200")  # 큰 것부터 들어가는 것 하나
 TV_OBJECTS = ("tvstand", "tv", "television")
 TABLE_MM = {2: (800, 750), 4: (1400, 800), 6: (1800, 900), 8: (2200, 1000)}  # 식탁 인원 → 폭·깊이 (일반 규격 근사)
@@ -63,6 +62,7 @@ class _Stale(Exception):
 DW_PRESET = "bay_dishwasher"
 BASE_W = (300, 1200)  # 식기세척기 자리를 만들 때 이웃 하부장을 줄이거나 늘릴 수 있는 폭 (mm)
 APPLY_FIRST = ("appliance.add",)  # 장을 먼저 바꾸고 마감을 입힌다 (새 식기세척기 칸도 같은 색이 되게)
+DESIGN_V = 2  # 설계안 모양·고르는 규칙이 바뀌면 올린다: 예전 코드가 저장한 안을 다시 돌려주지 않게
 
 
 def _hash(obj) -> str:
@@ -105,14 +105,15 @@ class DesignMixin:
         return on or list(SPACE_KO)
 
     # ---- 주방 가전: 온보딩 살 가전 → 패널 추천 순서 ----
-    def _design_apps(self, room, p: dict, said: list[str], budget: int | None = None) -> tuple[list[dict], list[str]]:
+    def _design_apps(self, room, p: dict, said: list[str], budget: int | None = None) -> tuple[list[dict], list[str], list[str]]:
+        """주방 가전 고르기 → (가전, 안내 notes, 넣지 못한 것 left)"""
         h = self._home(p)
         planned = [x for x in h["profile"]["planned"] if x.get("category") in CAT_SLOT]
         owned = {x.get("category") for x in h["owned"]} - {x.get("category") for x in planned}
         cats = list(dict.fromkeys([x["category"] for x in planned] + [c for c in said if c in CAT_SLOT]))
-        notes = []
+        notes, left = [], []
         if not cats:
-            cats = [c for c in DEFAULT_NEED if c not in owned]
+            cats = [c for c in household.default_kitchen(household.people_of(h["profile"])[0]) if c not in owned]
             notes.append(f"살 주방 가전을 몰라 {ro('·'.join(SLOTS[CAT_SLOT[c]]['label'] for c in cats))} 골랐어요")
         fixed = {x["category"]: x["sku"] for x in planned if x.get("sku")}
         ranked = recommend_appliances(self.catalog.products, planning_context(room, p, None), [])
@@ -124,7 +125,7 @@ class DesignMixin:
             rows = [r["sku"] for r in ranked if r["category"] == cat]
             options[cat] = ([x for x in rows if self.cab_rules.get(x)] + [x for x in rows if not self.cab_rules.get(x)])[:4]
             if not options[cat]:
-                notes.append(f"{josa(SLOTS[CAT_SLOT[cat]]['label'], '은는')} 이 집에 맞는 모델이 없어 뺐어요")
+                left.append(f"{josa(SLOTS[CAT_SLOT[cat]]['label'], '은는')} 이 집에 맞는 모델이 없어 뺐어요")
                 del options[cat]
         price = lambda sku: self.catalog.get(sku).price_krw or 0  # noqa: E731
         pick = {c: v[0] for c, v in options.items()}
@@ -145,8 +146,8 @@ class DesignMixin:
             out.append({"category": cat, "sku": sku, "name": prod.name, "price_krw": prod.price_krw,
                         "capacity_l": prod.options.get("capacity_l"), "official": bool(self.cab_rules.get(sku))})
         for c in sorted(owned & set(CAT_SLOT)):
-            notes.append(f"가지고 계신 {SLOTS[CAT_SLOT[c]]['label']}는 새로 사지 않아요")
-        return out, notes
+            notes.append(f"가지고 계신 {josa(SLOTS[CAT_SLOT[c]]['label'], '은는')} 새로 사지 않아요")
+        return out, notes, left
 
     # ---- 한 안: 주방 ----
     def _design_kitchen(self, pid: str, space: dict, skus: list[str], ref_id: str | None, seats: int,
@@ -296,7 +297,8 @@ class DesignMixin:
         py, area_src = self._design_area(room, p)
         rule = household.layout_rule(py)
         seats = household.dining_seats(people)
-        apps, app_notes = self._design_apps(room, p, req.get("categories") or [], req.get("budget_krw")) if "kitchen" in spaces else ([], [])
+        apps, app_notes, app_left = (self._design_apps(room, p, req.get("categories") or [], req.get("budget_krw"))
+                                     if "kitchen" in spaces else ([], [], []))
         skus = [a["sku"] for a in apps]
         space = self._space(room, p) if "kitchen" in spaces else {"kitchen_wall": None, "clear": []}
         tags = style_tags()
@@ -317,7 +319,7 @@ class DesignMixin:
                 ref_id = pick_reference(axis, mods, tags, used_refs)
                 used_refs.add(ref_id)
                 ref = style_ref.describe(self._ref(ref_id, None)) if ref_id else None
-            parts, left = [], list(app_notes)
+            parts, left, notes = [], list(app_left), list(app_notes)
             kit = None
             if "kitchen" in spaces:
                 kit = self._design_kitchen(pid, space, skus, ref_id, seats, rule, used_layouts, photo)
@@ -339,14 +341,14 @@ class DesignMixin:
                 parts.append({"space": "living", "status": "pending"})  # 자리는 주방을 놓은 사본에서 잰다 (_design_scene)
             fin = self._design_finishes(axis, mods)
             if ref and not ref.get("image") and not photo:
-                left.append("이 스타일의 참고 사진이 아직 없어 색·재질 표로만 맞췄어요")
+                notes.append("이 스타일의 참고 사진이 아직 없어 색·재질 표로만 맞췄어요")
             if "living" in spaces:
-                left.append("거실 참고 사진은 아직 없어 같은 스타일의 색·바닥으로 맞췄어요")
+                notes.append("거실 참고 사진은 아직 없어 같은 스타일의 색·바닥으로 맞췄어요")
             if budget and total > budget:
-                left.append(f"주방 가전 합계 {total:,}원이 예산 {budget:,}원을 넘어요")
+                notes.append(f"주방 가전 합계 {total:,}원이 예산 {budget:,}원을 넘어요")
             plan = {"style": axis, "style_label": STYLES[axis]["label"], "modifiers": mods, "reference": ref and
                     {"id": ref["id"], "title": ref["title"], "image": ref["image"], "summary": ref["summary"]},
-                    "parts": parts, "finishes": fin, "dining_seats": seats, "left_out": left,
+                    "parts": parts, "finishes": fin, "dining_seats": seats, "left_out": left, "notes": notes,
                     "price": {"total_krw": total, "budget_krw": budget, "within_budget": None if not budget else total <= budget}}
             plan["plan_id"] = "d_" + _hash([axis, mods, ref_id, kit and kit.get("spec"), fin, seats, sorted(spaces)])
             plans.append(plan)
@@ -500,7 +502,7 @@ class DesignMixin:
     def design_request(self, pid: str, req: dict) -> dict:
         """하우니 설계 요청. 같은 집·같은 요청이면 저장해 둔 안을 그대로 돌려준다 (같은 말 → 같은 안)."""
         room, p = self.get_room(pid), self.get_project(pid)
-        key = _hash([req, self._planning_revision(room, p, None, [], scope="wall"), self._home(p)["profile"], p.get("style")])
+        key = _hash([DESIGN_V, req, self._planning_revision(room, p, None, [], scope="wall"), self._home(p)["profile"], p.get("style")])
         saved = p["scene_state"].get(KEY) or {}
         if saved.get("key") == key and saved.get("design"):
             return saved["design"]
@@ -688,7 +690,7 @@ class DesignMixin:
         pls = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
         if any(cats.get(x["sku"]) == "dishwasher" for x in pls.values()):
             return [], ["식기세척기는 이미 들어가 있어요"]
-        apps, _ = self._design_apps(room, p, ["dishwasher"], budget)
+        apps, _, _ = self._design_apps(room, p, ["dishwasher"], budget)
         app = next((a for a in apps if a["category"] == "dishwasher"), None)
         if app is None:
             return [], ["이 집에 맞는 식기세척기를 찾지 못했어요"]
