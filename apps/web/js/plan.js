@@ -5,6 +5,7 @@ import { lookOf } from "./furncolors.js";
 import { doorHang, isSliding, replacedOpenings, slidePanels } from "./walk.js";
 import { isMainWall, roomNames, wallLength, wallNames, wallTitle } from "./wallnames.js";
 
+const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
 const WALL_MIN_PX = 5;   // 멀리서 봐도 벽이 이보다 가늘어지지 않게
 const symbolAt = (kind, x, y, deg, w, d, extra = "") => `<g class="sym${extra}" transform="translate(${x} ${y}) rotate(${deg})">${furnitureSymbol(kind, w, d)}</g>`;
 // 평면도 글자: 좌표가 m라 글자 크기가 1보다 작으면 Chrome이 자간을 크게 틀려 글자가 겹친다.
@@ -48,7 +49,7 @@ export function planView(svg, room, opts = {}) {
   const busy = []; // 이미 쓴 글자 상자 (화면 좌표): 벽 이름표가 피해 간다
   const wrote = (x, y, size, text, up = 0) => { const c = V([x, y]); busy.push({ x: c[0], y: c[1] - up, w: textW(text, size), h: size }); };
   let html = "";
-  const zoneNames = [], zoneTexts = new Set((opts.zones || []).map((z) => z.name || PURPOSE[z.purpose] || z.purpose));
+  const zoneNames = [];
   for (const z of opts.zones || []) {
     const cls = z.purpose in { kitchen: 1, living: 1, bedroom: 1, utility: 1, veranda: 1, entrance: 1 } ? z.purpose : "other";
     const c = z.polygon_m.reduce((a, p) => [a[0] + p[0] / z.polygon_m.length, a[1] + p[1] / z.polygon_m.length], [0, 0]);
@@ -77,7 +78,7 @@ export function planView(svg, room, opts = {}) {
   let roomText = "";
   for (const r of roomNames(room, deg)) {
     const c = V(r.at), size = sw(11), width = textW(r.text, size);
-    if (zoneTexts.has(r.text)) continue; // 같은 이름 영역이 이미 이름을 보여 준다
+    if ((opts.zones || []).some((z) => inPoly(r.at, z.polygon_m))) continue; // 영역으로 정한 자리는 영역 이름이 대신한다 (영역을 지우면 다시 나온다)
     if (zoneNames.some((z) => Math.abs(z.x - c[0]) < (z.w + width) / 2 + sw(8) && Math.abs(z.y - c[1]) < size + sw(14))) continue;
     roomText += T(r.at[0], r.at[1], size, esc(r.text), `class="room-name" text-anchor="middle" dominant-baseline="middle"`, `pointer-events:none;stroke-width:${size * 250}px`);
     wrote(r.at[0], r.at[1], size, r.text);

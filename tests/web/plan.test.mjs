@@ -249,6 +249,20 @@ test("방 이름이 평면도에 있어야 벽 이름이 어디인지 안다 (�
   assert.equal(zoned.texts.filter((t) => t.body === "거실").length, 1, "직접 정한 영역 이름과 겹쳐 쓰지 않는다");
 });
 
+// 2026-12-10: 영역을 지정해도 그 자리의 도면 방 이름이 남아 영역 이름과 같이 보였다.
+// 방 이름이 영역 글자에서 조금만 떨어져 있거나 이름이 달라도("거실" 자리를 "주방" 영역으로, "침실 1" 자리를 "침실"로) 남았다
+test("영역 안에 든 방 이름은 영역 이름으로 바뀌고, 영역을 지우면 다시 나온다", () => {
+  const home = { ...named, labels: [{ text: "거실", at: [1, 0.6] }, { text: "침실", at: [5.5, 1.5] }, { text: "침실", at: [5.5, 2.6] }] };
+  const left = [[0, 0], [4, 0], [4, 3], [0, 3]], right = [[4, 0], [7, 0], [7, 2], [4, 2]];
+  const bodies = (zones) => drawn(home, { zones }).texts.map((t) => t.body);
+  const plain = bodies([]);
+  assert.ok(plain.includes("거실") && plain.includes("침실 1") && plain.includes("침실 2"), "영역이 없으면 방 이름이 그대로");
+  const kitchen = bodies([{ zone_id: "z1", purpose: "kitchen", name: "주방", polygon_m: left }]);
+  assert.ok(kitchen.includes("주방") && !kitchen.includes("거실"), `거실 자리를 주방 영역으로: ${kitchen}`);
+  const bed = bodies([{ zone_id: "z2", purpose: "bedroom", name: "침실", polygon_m: right }]);
+  assert.ok(!bed.includes("침실 1") && bed.includes("침실 2") && bed.includes("거실"), `영역 밖 방 이름은 남는다: ${bed}`);
+});
+
 test("올리기·누르기는 기존 평면도 조작을 덮어쓰지 않고, 한 번만 붙는다", () => {
   const heard = {}, tipBox = { innerHTML: "" };
   const svg = { setAttribute() {}, innerHTML: "", onpointerdown: "그대로", querySelector: (q) => (q === "#wallTip" ? tipBox : null),
