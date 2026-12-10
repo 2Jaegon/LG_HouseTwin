@@ -74,7 +74,7 @@ def main():
             assert not f.read(100).startswith(b'version https://git-lfs.github.com/spec/'), n
     output = R.parent / 'output/lg-fridge-cabinet-guard-20261210'
     output.mkdir(parents=True, exist_ok=True)
-    target = output / 'LG-51-cabinet-contact-guard-20261210.zip'
+    target = output / 'LG-51-cabinet-contact-guard-20261210-r2.zip'
     assert not target.exists(), 'Preserve previous deliveries; choose a new revision filename'
     start = '''[51종 통합 · 가구장 접촉 전 개폐 제한 보완 · 2026-12-10]
 냉장고29 + 김치냉장고22. 이전51종 원본/GLB 바이너리461개를 그대로 보존했다.
@@ -109,6 +109,13 @@ http://127.0.0.1:8797/tools/modeling/installation/index.html?catalog=integrated5
         dst.writestr('START-HERE-51.txt', start)
         dst.writestr('START-HERE-47.txt', '기존47종 호환 자료를 보존했다. 최신51종 보호 제어는 START-HERE.txt를 따른다.')
         dst.writestr('INSTALLATION-51.json', json.dumps(summary, ensure_ascii=False, indent=2))
+        # The archive cannot contain its own final SHA256. Keep a usable inner
+        # manifest and record the final archive hash in the external manifest.
+        inner_manifest = dict(summary, unchanged_model_binary_files=461,
+                              archive_sha256='See external aggregate-package.json',
+                              zip_local_only=True)
+        dst.writestr('docs/modeling/cabinet-motion-20261209/aggregate-package.json',
+                     json.dumps(inner_manifest, ensure_ascii=False, indent=2))
     print('ZIP_WRITTEN', target.stat().st_size, flush=True)
     preserved = 0
     with zipfile.ZipFile(old) as src, zipfile.ZipFile(target) as dst:

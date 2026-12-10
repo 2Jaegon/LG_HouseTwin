@@ -2024,6 +2024,10 @@
     "handoff": "docs/modeling/cabinet-motion-20261209/DEVELOPER-HANDOFF.md",
     "updated": "2026-12-10",
     "actual_browser_report": "docs/modeling/cabinet-motion-20261209/browser-review.json",
-    "source_and_model_assets_modified": false
+    "source_and_model_assets_modified": false,
+    "zip_manifest": "docs/modeling/cabinet-motion-20261209/aggregate-package.json",
+    "zip_local_only": true,
+    "zip_model_count": 51,
+    "preserved_source_GLB_files": 461
   }
 }
