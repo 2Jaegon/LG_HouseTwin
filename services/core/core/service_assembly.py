@@ -15,7 +15,7 @@ from recommender.assembly import (BASE_H, COUNTER_ROLES, ROLE_OF_KIND, SCHEMA_VE
 from recommender.autofill import fill_wall
 from recommender.cabinet import KINDS, counter_height
 from .decor import PREFIX
-from .service_runs import NEAR_WALL_MM
+from .service_runs import NEAR_WALL_MM, app_keep_home
 from recommender.runs import TIERS, WALL_GAP_MM, frame, from_s, layout, to_s
 
 PLINTH_T_MM = 18  # 걸레받이 판 두께 (cabinet.js PANEL과 같은 값)
@@ -158,7 +158,7 @@ class AssemblyMixin:
     @staticmethod
     def _asm_reuse_apps(p: dict, rows: dict) -> None:
         """설계안 가전 자리에 같은 모델을 이미 따로 놓았으면 하나 더 만들지 않고 그 가전을 장에 넣는다 (한 대에 한 자리씩).
-        다시 채우는 장에 이미 같은 모델이 들어 있으면 그대로 둔다. 연결만 한 가전이라 장을 지워도 남는다 (cab_made=False)."""
+        다시 채우는 장에 이미 같은 모델이 들어 있으면 그대로 둔다. 연결만 한 가전이라 장을 지워도 남고, 처음 자리로 돌아간다 (app_out)."""
         pls = p["scene_state"]["placements"]
         held = {(y["in_cab"], y.get("sku")) for y in pls if y.get("in_cab")}
         free = [y for y in pls if not y.get("in_cab") and not y.get("cab") and not str(y.get("sku", "")).startswith(PREFIX)]
@@ -168,6 +168,7 @@ class AssemblyMixin:
                 y = next((y for y in free if y.get("sku") == sku), None) if sku and (row.get("id"), sku) not in held else None
                 if y is not None:
                     free.remove(y)
+                    app_keep_home(y)
                     row["app"] = {"id": y["placement_id"]}
 
 

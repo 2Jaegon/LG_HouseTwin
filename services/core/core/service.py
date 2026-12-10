@@ -65,7 +65,7 @@ from .service_kitchen import KitchenMixin
 from .service_life import LifeMixin
 from .service_laundry import LaundryMixin
 from .service_photoreal import PhotorealMixin
-from .service_runs import RunMixin
+from .service_runs import RunMixin, app_out
 from .service_walls import WallMixin
 from .service_sites import SiteMixin
 from .service_visits import VisitMixin
@@ -2543,7 +2543,7 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         # 빌트인 정수기와 같이 놓은 하부장, 맞춤장과 같이 만든 가전도 같이 뺀다. 원래 놓여 있던 가전을 장에 연결만 했으면 남긴다
         for y in p["scene_state"]["placements"]:
             if y.get("in_cab") == placement_id and not y.get("cab_made", True):
-                y.pop("in_cab")
+                app_out(y)  # 설계안이 데려온 가전이면 처음 놓였던 자리로
         p["scene_state"]["placements"] = [y for y in p["scene_state"]["placements"]
                                           if y.get("placement_id") != placement_id and y.get("host_of") != placement_id
                                           and y.get("in_cab") != placement_id]
