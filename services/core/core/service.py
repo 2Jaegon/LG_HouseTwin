@@ -2626,7 +2626,7 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
 
         size_m [폭, 높이, 깊이]를 주면 그 크기로 (바닥 높이는 그대로). 안 주면 전에 바꾼 크기를 그대로 둔다.
         크기를 바꿀 때는 끝 손잡이로 늘린 자리를 그대로 쓴다 (길 검사 없이 바닥 안에만 들면 된다. 겹침은 판정이 알려 준다)."""
-        from recommender.collide import _object, floors_from, fits_floor, sweep
+        from recommender.collide import _object, floors_from, fits_floor, sweep, tucks
         raw, p = self._load_room(pid), self.get_project(pid)
         base = next((o for o in raw.objects if o.object_id == object_id), None)
         if base is None:
@@ -2653,7 +2653,8 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         if size_m is not None:
             hit = {"delta": delta, "hit": None}
         else:
-            obs=[o for o in self._obstacles(room,p,[]) if o['id']!=object_id]
+            cat = {o.object_id: o.category for o in room.objects}
+            obs=[o for o in self._obstacles(room,p,[]) if o['id']!=object_id and not tucks(obj.category, cat.get(o['id']))]
             hit=sweep([mover],delta,obs,floors=floors)
         at=[mover['xz'][0]+hit['delta'][0],mover['xz'][1]+hit['delta'][1]]
         if not fits_floor([mover],hit['delta'],floors):
