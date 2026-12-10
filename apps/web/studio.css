@@ -1883,6 +1883,18 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .pf-legend span:first-child { margin-left: 0; }
 .pf-legend .sw-scan { background: var(--lg); }
 .pf-legend .sw-plan { background: #3a3733; opacity: .4; height: 5px; }
+/* 후보 번호 (비슷한 자리가 여럿일 때)와 짚은 곳 */
+.pf-cands { display: flex; align-items: center; gap: 6px; padding: 0 12px 10px; flex-wrap: wrap; font-size: var(--t-sm); color: var(--graphite); }
+.pf-cands[hidden] { display: none; }
+.pf-cands button.on, #pfTap[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.pf-cand { cursor: pointer; }
+.pf-cand circle { fill: var(--sheet); stroke: #4a4640; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.pf-cand text { fill: #2b2926; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pf-cand.on circle { fill: #2b2926; }
+.pf-cand.on text { fill: #fff; }
+.pf-tapring { fill: var(--lg); fill-opacity: .04; stroke: var(--lg); stroke-width: 1.5px; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; pointer-events: none; }
+.pf-tapdot { fill: var(--lg); pointer-events: none; }
+.pf.tapping .pf-stage svg, .pf.tapping .pf-scan .pf-hit, .pf.tapping .pf-scan line { cursor: crosshair; }
 .pf-foot { display: flex; align-items: center; gap: 8px; padding: 0 12px 14px; flex-wrap: wrap; }
 .pf-foot .spacer { flex: 1; }
 .pf-keys { font-size: var(--t-xs); color: var(--graphite); margin-left: 6px; }

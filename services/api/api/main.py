@@ -2271,6 +2271,18 @@ def put_floorplan_place(pid: str, body: PlanPlaceIn, s: Service = S):
     return s.set_floorplan_place(pid, body.rot_deg, body.scale, body.tx, body.ty, auto=body.auto)
 
 
+class PlanSearchIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    at: Annotated[list[float], Field(min_length=2, max_length=2, description="도면에서 짚은 점 (도면 좌표 m)")]
+    radius_m: float = Field(default=2.0, ge=0.5, le=5.0)
+
+
+@app.post("/api/projects/{pid}/floorplan/search")
+def post_floorplan_search(pid: str, body: PlanSearchIn, s: Service = S):
+    """도면에서 짚은 점 둘레만 스캔 자리를 다시 찾는다. 확정이면 합치고, 아니면 후보(floorplan.match)만 돌려준다"""
+    return s.search_floorplan_place(pid, body.at, body.radius_m)
+
+
 class PlanChoiceIn(BaseModel):
     model_config = {"extra": "forbid"}
     key: str = Field(min_length=1, max_length=64)

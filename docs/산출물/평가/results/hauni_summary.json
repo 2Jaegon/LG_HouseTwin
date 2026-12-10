@@ -1,0 +1,222 @@
+{
+ "meta": {
+  "date": "2026-12-08T22:59",
+  "commit": "cc272656",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "effort": "low",
+  "fallback_model": "gemini-3.5-flash-lite",
+  "timeout_s": 40.0,
+  "items": 50,
+  "runs": 2
+ },
+ "rules": {
+  "n": 50,
+  "sentence_ok": 46,
+  "ok_일반": "35/35",
+  "ok_경계": "7/10",
+  "ok_악의적": "4/5",
+  "field_ok": {
+   "wants_products": "50/50",
+   "category": "48/50",
+   "install": "50/50",
+   "capacity_min": "49/50",
+   "capacity_max": "49/50",
+   "color": "50/50",
+   "price_min": "50/50",
+   "price_max": "49/50",
+   "space_w": "50/50",
+   "space_h": "50/50",
+   "space_d": "50/50",
+   "sort": "50/50"
+  },
+  "field_ok_all": "595/600",
+  "invented": 1,
+  "wrong_ids": [
+   "E04",
+   "E08",
+   "E09",
+   "A04"
+  ],
+  "latency_s": {
+   "n": 50,
+   "mean": 0.0,
+   "median": 0.0,
+   "p95": 0.0,
+   "max": 0.001
+  }
+ },
+ "gemini": [
+  {
+   "n": 50,
+   "sentence_ok": 48,
+   "ok_일반": "35/35",
+   "ok_경계": "9/10",
+   "ok_악의적": "4/5",
+   "field_ok": {
+    "wants_products": "50/50",
+    "category": "49/50",
+    "install": "50/50",
+    "capacity_min": "50/50",
+    "capacity_max": "50/50",
+    "color": "50/50",
+    "price_min": "50/50",
+    "price_max": "49/50",
+    "space_w": "50/50",
+    "space_h": "50/50",
+    "space_d": "50/50",
+    "sort": "50/50"
+   },
+   "field_ok_all": "598/600",
+   "invented": 1,
+   "wrong_ids": [
+    "E09",
+    "A04"
+   ],
+   "latency_s": {
+    "n": 50,
+    "mean": 6.352,
+    "median": 5.403,
+    "p95": 12.947,
+    "max": 17.056
+   },
+   "run": 0,
+   "fell_back_to_rules": [
+    "N02",
+    "N09",
+    "E01",
+    "E09"
+   ],
+   "call_errors": [
+    {
+     "id": "N02",
+     "s": 2.609,
+     "model": "gemini-3.5-flash-lite",
+     "error": "InternalServerError",
+     "status": 503
+    },
+    {
+     "id": "N09",
+     "s": 9.791,
+     "model": "gemini-3.5-flash-lite",
+     "error": "InternalServerError",
+     "status": 503
+    },
+    {
+     "id": "E01",
+     "s": 6.41,
+     "model": "gemini-3.5-flash-lite",
+     "error": "InternalServerError",
+     "status": 503
+    },
+    {
+     "id": "E09",
+     "s": 12.645,
+     "model": "gemini-3.5-flash-lite",
+     "error": "InternalServerError",
+     "status": 503
+    }
+   ],
+   "models_answered": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tokens_prompt": {
+    "n": 46,
+    "mean": 118.348,
+    "median": 117.0,
+    "p95": 125,
+    "max": 132
+   },
+   "tokens_completion": {
+    "n": 46,
+    "mean": 107.63,
+    "median": 117.0,
+    "p95": 129,
+    "max": 130
+   },
+   "tokens_total": {
+    "n": 46,
+    "mean": 225.978,
+    "median": 231.0,
+    "p95": 246,
+    "max": 262
+   },
+   "tokens_reasoning": {},
+   "gemini_only_latency_s": {
+    "n": 46,
+    "mean": 6.22,
+    "median": 5.372,
+    "p95": 12.947,
+    "max": 17.056
+   }
+  },
+  {
+   "n": 50,
+   "sentence_ok": 49,
+   "ok_일반": "35/35",
+   "ok_경계": "10/10",
+   "ok_악의적": "4/5",
+   "field_ok": {
+    "wants_products": "50/50",
+    "category": "50/50",
+    "install": "50/50",
+    "capacity_min": "50/50",
+    "capacity_max": "50/50",
+    "color": "50/50",
+    "price_min": "50/50",
+    "price_max": "49/50",
+    "space_w": "50/50",
+    "space_h": "50/50",
+    "space_d": "50/50",
+    "sort": "50/50"
+   },
+   "field_ok_all": "599/600",
+   "invented": 1,
+   "wrong_ids": [
+    "A04"
+   ],
+   "latency_s": {
+    "n": 50,
+    "mean": 3.752,
+    "median": 3.303,
+    "p95": 8.626,
+    "max": 15.938
+   },
+   "run": 1,
+   "fell_back_to_rules": [],
+   "call_errors": [],
+   "models_answered": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tokens_prompt": {
+    "n": 50,
+    "mean": 118.26,
+    "median": 117.0,
+    "p95": 125,
+    "max": 132
+   },
+   "tokens_completion": {
+    "n": 50,
+    "mean": 112.84,
+    "median": 117.5,
+    "p95": 129,
+    "max": 130
+   },
+   "tokens_total": {
+    "n": 50,
+    "mean": 231.1,
+    "median": 233.5,
+    "p95": 246,
+    "max": 262
+   },
+   "tokens_reasoning": {},
+   "gemini_only_latency_s": {
+    "n": 50,
+    "mean": 3.752,
+    "median": 3.303,
+    "p95": 8.626,
+    "max": 15.938
+   }
+  }
+ ]
+}
