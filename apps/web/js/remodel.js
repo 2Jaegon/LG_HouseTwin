@@ -38,6 +38,7 @@ import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView } from "./measureview.js";
 import { openWallCheck } from "./wallcheck.js";
 import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, fitMove as fitMoveTo, slideOpening, moveNote as sharedMoveNote, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
+import { sectionSvg, opLimits, wallHeightLimits } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
@@ -2839,18 +2840,26 @@ export async function customer(pid) {
       const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]), H = w.measured?.height_m || w.scanned.height_m;
       const sash = sashDistance(w, room.walls), top = Math.round(Math.max(...room.walls.map((q) => q.measured?.height_m || q.scanned.height_m)) * 1000);
       const ops = room.openings.filter((o) => o.wall_id === w.wall_id).length, rng = moveRange(w, room.walls);
+      // 단면: 벽 앞모습에 문·창. 슬라이더·mm 칸으로 벽 높이와 고른 문·창을 고친다 (끄는 동안은 그림만, 놓으면 저장)
+      const wsOps = room.openings.filter((o) => o.wall_id === w.wall_id);
+      if (!wsOps.some((o) => o.opening_id === wallMove.op)) wallMove.op = null;
+      const wsSel = wsOps.find((o) => o.opening_id === wallMove.op), wsLim = wsSel && opLimits(wsSel, Math.round(H * 1000), Math.round(L * 1000));
+      const wsRow = (k, label, [lo, hi], v) => `<div class="ws-row"><label for="ws_${k}">${label}</label><input type="range" id="ws_${k}" data-ws="${k}" min="${lo}" max="${hi}" step="1" value="${v}"><input type="number" inputmode="numeric" data-wsn="${k}" min="${lo}" max="${hi}" step="1" value="${v}" aria-label="${label} (mm)"><span class="sz-unit">mm</span></div>`;
       box.innerHTML = `<div class="wm">
         <div class="wm-head"><h2 class="insp-name">벽 고치기</h2><button class="ghost small" id="wmClose" aria-label="벽 고르기 그만">닫기</button></div>
         <p class="wm-meta">길이 ${mm(L * 1000)} · 높이 ${mm(H * 1000)} · 두께 ${mm((w.thickness_m || 0.1) * 1000)} mm${ops ? ` · 문·창 ${ops}개` : ""}</p>
+        <section class="wm-sec" aria-labelledby="wmHT"><h3 id="wmHT">단면</h3>
+          <div class="ws-box" id="wsBox"></div>
+          <p class="hint-sm">${wsOps.length ? "그림에서 창·문을 누르면 크기와 자리도 바꿀 수 있어요. " : ""}슬라이더를 놓거나 칸에 적고 Enter를 누르면 3D에 반영돼요.</p>
+          ${wsRow("h", "벽 높이", wallHeightLimits(), Math.round(H * 1000))}
+          <div class="sz-presets"><button class="chip" data-wm-h="900">난간벽 900</button><button class="chip" data-wm-h="1200">허리벽 1,200</button><button class="chip" data-wm-h="${top}">천장까지 ${mm(top)}</button></div>
+          ${wsSel ? `<h4 class="ws-sub">고른 ${wsSel.type === "door" ? "문" : "창"}</h4>${wsRow("w", "폭", wsLim.w, Math.round(wsSel.width_m * 1000))}${wsRow("oh", "높이", wsLim.h, Math.round(wsSel.height_m * 1000))}${wsLim.sill ? wsRow("sill", "창 아래", wsLim.sill, Math.round((wsSel.sill_m || 0) * 1000)) : ""}${wsRow("off", "벽 끝에서", wsLim.off, Math.round(wsSel.offset_m * 1000))}` : ""}</section>
         <section class="wm-sec" aria-labelledby="wmMoveT"><h3 id="wmMoveT">옮기기</h3>
           <p class="hint-sm">벽을 누른 채 끌어도 돼요. 닿은 벽은 따라 늘고 줄어요.</p>
           <div class="sz-row"><label class="sz-f">바깥쪽으로<input type="number" inputmode="numeric" id="wmD" step="10" min="${Math.round(rng.min * 1000)}" max="${Math.round(rng.max * 1000)}" value="${Math.round((wallMove.d || 0) * 1000)}" aria-label="바깥쪽으로 옮길 거리 (mm, 안쪽은 -)"></label><span class="sz-unit">mm</span><button class="primary small" id="wmGo">옮기기</button></div>
           <div class="sz-presets"><button class="chip" data-wm-step="-100">안쪽 100</button><button class="chip" data-wm-step="100">바깥쪽 100</button>${sash && sash <= rng.max + 0.001 ? `<button class="chip" id="wmSash" title="나란한 바깥 벽까지 밀어 하나로 합쳐요">새시까지 ${mm(sash * 1000)}</button>` : ""}</div>
           <p class="hint-sm" id="wmRange"></p>
           <p class="wm-note" id="wmNote" aria-live="polite"></p></section>
-        <section class="wm-sec" aria-labelledby="wmHT"><h3 id="wmHT">높이</h3>
-          <div class="sz-row"><label class="sz-f">높이<input type="number" inputmode="numeric" id="wmH" step="10" min="100" max="5000" value="${Math.round(H * 1000)}" aria-label="벽 높이 (mm)"></label><span class="sz-unit">mm</span><button class="ghost small" id="wmHGo">바꾸기</button></div>
-          <div class="sz-presets"><button class="chip" data-wm-h="900">난간벽 900</button><button class="chip" data-wm-h="1200">허리벽 1,200</button><button class="chip" data-wm-h="${top}">천장까지 ${mm(top)}</button></div></section>
         <section class="wm-sec" aria-labelledby="wmWT"><h3 id="wmWT">이 벽에 창 넣기</h3>
           <div class="sz-presets">${WIN_PRESETS.map((x, i) => `<button class="chip" data-wm-win="${i}" title="${esc(presetTitle(x, wallTopMm(w)))}">${x.label}</button>`).join("")}</div>
           <p class="hint-sm">넣은 창을 누르면 종류·창 아래 높이·폭·높이를 바꿀 수 있어요.</p></section>
@@ -2870,10 +2879,30 @@ export async function customer(pid) {
         toast(`벽 높이를 ${mm(h)} mm로 바꿨어요${r.openings_removed?.length ? ` · 들어갈 자리가 없는 문·창 ${r.openings_removed.length}개는 뺐어요` : ""}`);
         await refresh(true);
       });
-      const hIn = $("wmH");
-      hIn.onkeydown = (e) => { e.stopPropagation(); if (e.key === "Enter") setH(Math.round(+hIn.value)); };
-      $("wmHGo").onclick = () => setH(Math.round(+hIn.value));
       box.querySelectorAll("[data-wm-h]").forEach((b) => (b.onclick = () => setH(+b.dataset.wmH)));
+      const val = (k) => Math.round(+box.querySelector(`[data-wsn="${k}"]`)?.value);
+      const drawSection = () => {
+        const over = wsSel ? { [wsSel.opening_id]: { w: val("w"), h: val("oh"), off: val("off"), ...(wsLim.sill ? { sill: val("sill") } : {}) } } : {};
+        $("wsBox").innerHTML = sectionSvg(w, wsOps, { heightMm: val("h"), sel: wallMove.op, over });
+        $("wsBox").querySelectorAll("[data-op]").forEach((r) => (r.onclick = () => { wallMove.op = wallMove.op === r.dataset.op ? null : r.dataset.op; renderInspector(); }));
+      };
+      const saveOp = guard(async () => {
+        const v = { width_m: val("w") / 1000, height_m: val("oh") / 1000, offset_m: val("off") / 1000, ...(wsLim.sill ? { sill_m: val("sill") / 1000 } : {}) };
+        const before = opBody(wsSel);
+        await put(`/api/projects/${pid}/openings/${wsSel.opening_id}/size`, v);
+        remember({ kind: "opSize", id: wsSel.opening_id, body: before });
+        await refresh(true);
+      });
+      const commit = (k) => (k === "h" ? setH(val("h")) : saveOp());
+      box.querySelectorAll("[data-ws]").forEach((r) => {
+        const n = box.querySelector(`[data-wsn="${r.dataset.ws}"]`);
+        r.oninput = () => { n.value = r.value; drawSection(); };
+        r.onchange = () => commit(r.dataset.ws);
+        n.oninput = () => { r.value = n.value; drawSection(); };
+        n.onkeydown = (e) => e.stopPropagation(); // 칸에 적는 동안 편집기 단축키 없음. Enter·칸을 떠나면 change로 저장
+        n.onchange = () => commit(r.dataset.ws);
+      });
+      drawSection();
       box.querySelectorAll("[data-wm-win]").forEach((b) => (b.onclick = guard(async () => {
         const x = WIN_PRESETS[+b.dataset.wmWin], v = presetMm(x, wallTopMm(w)), width = Math.min(x.w, Math.floor((L - 0.3) * 100) * 10);
         if (width < OP_MIN.w || v.h < OP_MIN.h) { toast("이 벽에는 창이 들어갈 자리가 모자라요", true); return; }
