@@ -128,3 +128,13 @@ def test_furniture_in_front_of_a_scanned_door_is_refused(c, pid):
     r = c.post(f"/api/projects/{pid}/pose-check", json={"sku": "decor:chair", "center_xz": front, "yaw_rad": 0, "snap": False}).json()
     why = [x for x in r["reasons"] if x["code"] == "door_blocked"]
     assert r["verdict"] == "no_fit" and why and why[0]["label"] == "여기 두면 문을 열 수 없어요"
+
+
+def test_opening_slides_along_its_wall(c, pid):
+    win = next(o for o in c.get(f"/api/projects/{pid}/room").json()["openings"] if o["opening_id"] == "win1")
+    target = round(win["offset_m"] - 0.2, 3)
+    r = c.put(f"/api/projects/{pid}/openings/win1/size", json={"offset_m": target})
+    assert r.status_code == 200, r.text
+    after = next(o for o in c.get(f"/api/projects/{pid}/room").json()["openings"] if o["opening_id"] == "win1")
+    assert after["offset_m"] == pytest.approx(target, abs=1e-3) and after["width_m"] == pytest.approx(win["width_m"], abs=1e-3)
+    assert c.put(f"/api/projects/{pid}/openings/win1/size", json={"offset_m": -1}).status_code == 422

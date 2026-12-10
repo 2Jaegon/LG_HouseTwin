@@ -120,6 +120,43 @@ export function movedWalls(w, d, walls) {
   return out;
 }
 
+// 창·문을 벽 따라 옮길 자리 (서버 worker/tidy.resize_opening offset_m과 같은 규칙): 벽 끝·닿은 벽 면·옆 문·창에서 5 cm 띄운다
+const OP_GAP_M = 0.05;
+const touchAt = (w, o) => { // 서버 tidy._touches: 벽 o가 벽 w에 닿거나 가로지르는 자리 (w 시작에서 m)
+  const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]);
+  if (L < 1e-6) return [];
+  const [ux, uz] = unit(w), tol = ((w.thickness_m || DEFAULT_T) + (o.thickness_m || DEFAULT_T)) / 2 + 0.02;
+  const uv = (p) => { const dx = p[0] - w.start[0], dz = p[1] - w.start[1]; return [dx * ux + dz * uz, -dx * uz + dz * ux]; };
+  const [[u1, v1], [u2, v2]] = [uv(o.start), uv(o.end)];
+  if (Math.abs(v1) <= tol && Math.abs(v2) <= tol) return [];
+  const out = Math.abs(v1) <= tol ? [u1] : Math.abs(v2) <= tol ? [u2] : v1 * v2 < 0 ? [u1 + (u2 - u1) * (-v1) / (v2 - v1)] : [];
+  return out.filter((u) => u >= -tol && u <= L + tol);
+};
+
+/** 창·문 op(offset_m·width_m)을 벽 따라 시작 자리 off로 옮길 때 실제로 갈 자리 (가장 가까운 빈자리, 없으면 null) */
+export function slideOpening(op, off, walls, openings) {
+  const w = walls.find((x) => x.wall_id === op.wall_id);
+  if (!w) return null;
+  const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]), blocked = [];
+  for (const o of walls) if (o.wall_id !== w.wall_id) for (const u of touchAt(w, o)) { const h = (o.thickness_m || DEFAULT_T) / 2; blocked.push([u - h - OP_GAP_M, u + h + OP_GAP_M]); }
+  for (const q of openings) if (q.wall_id === w.wall_id && q.opening_id !== op.opening_id) blocked.push([q.offset_m - OP_GAP_M, q.offset_m + q.width_m + OP_GAP_M]);
+  const free = [];
+  let cur = 0;
+  for (const [a, b] of blocked.sort((p, q) => p[0] - q[0] || p[1] - q[1])) {
+    if (a > cur) free.push([cur, Math.min(a, L)]);
+    cur = Math.max(cur, b);
+    if (cur >= L) break;
+  }
+  if (cur < L) free.push([cur, L]);
+  let best = null;
+  for (const [a, b] of free) {
+    if (b - a <= 1e-6 || b - a + 1e-6 < op.width_m) continue;
+    const at = Math.min(Math.max(off, a), b - op.width_m);
+    if (best === null || Math.abs(at - off) < Math.abs(best - off)) best = at;
+  }
+  return best === null ? null : Math.round(best * 1000) / 1000;
+}
+
 const mmText = (v) => Math.round(v).toLocaleString("ko-KR");
 
 /** 옮기기 안내 한 줄 (편집기·벽 확인 화면 같이 씀). d m, + 바깥쪽. stop = snapMove가 붙인 자리 */
