@@ -18,7 +18,8 @@ from recommender.runs import TIERS, layout, presets
 from recommender.autofill import UPPER_PRESET_H
 
 HIST_MAX = 10
-STATE_KEYS = ("placements", "cab_runs", "kitchen_assembly", "kitchen")
+# hidden_objects: 배치안이 철거(숨김)하고 놓은 기존 장도 되돌리기 한 번에 다시 보이게
+STATE_KEYS = ("placements", "cab_runs", "kitchen_assembly", "kitchen", "hidden_objects")
 
 
 class AsmEditMixin:

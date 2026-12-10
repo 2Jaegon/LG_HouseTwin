@@ -23,6 +23,8 @@ from recommender.kitchen_composition import COMPOSITION_PROFILES
 from .service_groups import OBJECT_KO
 from .service_layouts import LAYOUT_KO
 
+REVISION_SKIP = frozenset({"hauni_kitchen"})  # 배치 조건이 아닌 대화 상태
+
 SLOT_OF_CAT = {"refrigerator": "fridges", "kimchi_refrigerator": "fridges", "freezer": "fridges",
                "dishwasher": "dishwasher", "cooktop": "cooktop"}
 SLOT_KO = {"fridges": "냉장고", "dishwasher": "식기세척기", "cooktop": "인덕션"}
@@ -78,7 +80,9 @@ class PlanMixin:
                 products.append(self.catalog.get(sku).model_dump(mode="json"))
             except (KeyError, ValueError):
                 products.append(sku)
-        data = [room.model_dump(mode="json"), selected, p.get("scene_state"), p.get("home"), products]
+        # 하우니 대화 상태(고른 모델·비교안)는 집 조건이 아니다: 비교안을 저장해도 방금 만든 배치안이 낡았다고 하지 않게 뺀다
+        scene = {k: v for k, v in (p.get("scene_state") or {}).items() if k not in REVISION_SKIP}
+        data = [room.model_dump(mode="json"), selected, scene, p.get("home"), products]
         def canonical(value):
             if isinstance(value,dict):
                 return {k:canonical(v) for k,v in value.items() if v is not None and v!={} and v!=[]}

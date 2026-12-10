@@ -63,7 +63,7 @@
 .mk.mk-asking { place-items: end center; }
 .mk.mk-asking .mk-card { width: min(640px, 100%); padding: 12px 20px 16px; border-radius: 14px; }
 .mk.mk-asking :is(.mk-title, .mk-stage, .mk-steps) { display: none; }
-body:has(.mk-asking) .onb { place-items: center; padding-bottom: 116px; background: transparent; }
+body:has(.mk-asking) .onb { place-items: start center; padding-bottom: 116px; background: transparent; }
 body:has(.mk-asking) .onb-card { max-height: min(720px, calc(100dvh - 132px)); }
 body:has(.mk, .wc) #toast { z-index: 95; }
 body:has(.mk, .wc) { overflow: hidden; }

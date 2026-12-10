@@ -1904,6 +1904,11 @@ export async function customer(pid) {
       for (const one of step.steps) { const b = await applyStep(one); if (b) back.unshift(b); }
       return { kind: "multi", steps: back };
     }
+    if (step.kind === "asmUndo" || step.kind === "asmRedo") { // 하우니 안 적용: 서버에 남긴 그 전 주방으로 한 번에 (치운 장까지)
+      const redo = step.kind === "asmRedo";
+      const ok = await post(`/api/projects/${pid}/assembly/${redo ? "redo" : "undo"}`, {}).then(() => true, () => false);
+      return ok ? { kind: redo ? "asmUndo" : "asmRedo" } : null;
+    }
     const id = liveId(step.id);
     if (step.kind === "groupMake") { // 묶기 (되돌리면 풀기)
       const r = await post(`/api/projects/${pid}/groups`, { ids: step.ids.map(liveId) });
@@ -3820,6 +3825,7 @@ export async function customer(pid) {
     restore: () => { if (kitReal) project.scene_state = kitReal; kitReal = null; studio.classList.remove("kit-on"); draw(); },
     applied: async () => { kitReal = null; studio.classList.remove("kit-on"); await refresh(true); },
     openRun: (start) => openRun(start),
+    editHome: () => openOnb(), remember: (step) => remember(step), undo: () => undo(),
     closeBot: () => openBot(false), openBot: () => openBot(true), bar: kitBar,
     look: (wid) => { const w = room?.walls.find((q) => q.wall_id === wid); if (w) viewer.lookAt([(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]); },
   });

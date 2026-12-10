@@ -1776,6 +1776,7 @@ class KitchenBriefIn(BaseModel):
     need: list[KitchenSlot] = Field(max_length=4, description="새로 들일 품목")
     owned: list[Sku] = Field(default_factory=list, max_length=10, description="이미 가진 가전 (금액에 넣지 않음)")
     purpose: Optional[str] = Field(None, max_length=100)
+    keep_existing: Optional[bool] = Field(None, description="기존 주방 가구를 그대로 두고 계산 (기본은 철거하고 계산)")
 
 
 class KitchenPicksIn(BaseModel):
@@ -1802,7 +1803,7 @@ def kitchen(pid: str, s: Service = S):
 
 @app.put("/api/projects/{pid}/kitchen/brief")
 def kitchen_brief(pid: str, body: KitchenBriefIn, s: Service = S):
-    return s.kitchen_brief(pid, body.need, body.owned, body.purpose)
+    return s.kitchen_brief(pid, body.need, body.owned, body.purpose, body.keep_existing)
 
 
 @app.put("/api/projects/{pid}/kitchen/picks")

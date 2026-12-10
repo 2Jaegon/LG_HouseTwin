@@ -1,6 +1,7 @@
-// 하우니로 주방 만들기 (docs/specs/hauni-kitchen.md)
-// 무엇을 들일지 → 품목별 후보 카드(여러 개 골라 비교) → 비교안(케이스) → 미리 보기 → 이 안 적용.
-// 판정·순위·가격·동선은 서버가 계산한 값만 보여 준다. 여기서는 고른 것을 보내고 받은 결과를 그리기만 한다.
+// 하우니로 주방 만들기 (docs/specs/hauni-kitchen.md, docs/hauni-flow/PLAN.md)
+// 무엇을 들일지 → 품목별 후보 카드(여러 개 골라 비교) → 비교안(케이스) → 미리 보기 → 이 안 적용 → 장 하나씩 고치기.
+// 온보딩에서 답한 것(인원·살 가전·가진 가전)은 다시 묻지 않고 '이렇게 알고 있어요'로 보여 준다. 기존 주방장은 철거하고 계산이 기본.
+// 판정·순위·가격·동선은 서버가 계산한 값만 보여 준다 (패널 배치안과 같은 엔진). 여기서는 고른 것을 보내고 받은 결과를 그리기만 한다.
 import { esc } from "./core.js";
 
 const TIER = { ok: ["설치 가능", "ok"], needs_check: ["확인 필요", "check"], blocked: ["설치 불가", "no"] };
@@ -9,7 +10,8 @@ const MAX_PICK = 3;
 
 /**
  * ctx: { pid, api(path, opt), say(cls, html) → 말풍선 요소, log, thumb(sku), toast(msg, bad),
- *        preview(scene_state), restore(), applied(resp), openRun(start), closeBot(), openBot(), bar }
+ *        preview(scene_state), restore(), applied(resp), openRun(start), closeBot(), openBot(), bar,
+ *        editHome() 온보딩 답 고치기, remember(step) 되돌리기에 넣기, undo() }
  */
 export function kitchenFlow(ctx) {
   let st = null, box = null, pv = null; // pv = 지금 미리 보는 {case_id, layout}
@@ -18,6 +20,11 @@ export function kitchenFlow(ctx) {
 
   const title = (c) => c.items.map((i) => `${c.names?.[i.sku] ? shortName(c.names[i.sku]) : i.sku}${i.qty > 1 ? ` ×${i.qty}` : ""}`).join(" + ");
   const shortName = (n) => n.replace(/^LG\s*/, "").replace(/\s*\(.*\)$/, "");
+
+  // ---- 0. 이미 아는 것 (온보딩 답) · 기존 주방장 철거 여부 ----
+  const headHtml = () => `${st.known ? `<p class="kit-known">${esc(st.known.text)} <button type="button" class="link" data-edit-home>바꾸기</button></p>` : ""}
+    ${st.clear?.mode === "clear" && st.clear.objects.length ? `<p class="kit-note">${esc(st.clear.text)} <button type="button" class="link" data-keep="1">그대로 두고 계산</button></p>`
+      : st.clear?.mode === "keep" ? `<p class="kit-note">${esc(st.clear.text)} <button type="button" class="link" data-keep="0">철거하고 계산</button></p>` : ""}`;
 
   // ---- 1. 무엇을 들일지 ----
   const needHtml = (q) => `<p>${esc(q.text)}. 공간과 벽은 이 집에서 읽어 둘게요.</p>
@@ -46,7 +53,8 @@ export function kitchenFlow(ctx) {
 
   // ---- 3. 비교안 ----
   const flowLine = (f) => !f ? "" : !f.reachable ? `<li class="no">${esc(f.note)}</li>`
-    : `<li>${esc(f.note)} · 작업 동선 ${f.length_m} m · 가장 좁은 곳 ${f.narrowest_m} m <small>(${esc(st.flow_basis)})</small></li>`;
+    : f.narrowest_m == null ? `<li>${esc(f.note)} <small>(${esc(st.flow_basis)})</small></li>`
+      : `<li>${esc(f.note)} · 작업 동선 ${f.length_m} m · 가장 좁은 곳 ${f.narrowest_m} m <small>(${esc(st.flow_basis)})</small></li>`;
   const priceHtml = (p) => `<div class="kit-price"><span>${esc(p.label)}</span><b>${won(p.subtotal_krw)}</b></div>
     <ul class="kit-rows">${p.rows.map((r) => `<li><span>${esc(r.sku)}${r.qty > 1 ? ` ×${r.qty}` : ""}</span>
       <span>${r.owned ? "가진 가전 (금액 제외)" : r.price_krw == null ? "가격 확인 필요" : won(r.line_krw)}${r.discount_krw ? ` <small>할인 ${won(r.discount_krw)}</small>` : ""}</span></li>`).join("")}</ul>
@@ -55,7 +63,8 @@ export function kitchenFlow(ctx) {
     const [tl, tc] = TIER[c.check.tier], lay = c.layouts?.[0];
     const can = lay && !lay.blocking.length;
     return `<article class="kit-case ${tc}" data-case="${c.case_id}">
-      <header>${rank ? `<span class="kit-rank">${rank}</span>` : ""}<b>${esc(title(c))}</b><span class="kit-tag ${tc}">${tl}</span></header>
+      <header>${rank ? `<span class="kit-rank">${rank}</span>` : ""}<b>${esc(title(c))}</b><span class="kit-tag ${tc}">${tl}</span>
+        ${lay?.layout_ko ? `<small>${esc(lay.layout_ko)}${lay.clears?.length ? ` · ${esc(lay.clears.map((x) => x.label).join(", "))} 치우는 안` : ""}</small>` : ""}</header>
       <ul class="kit-why">${flowLine(c.flow)}${c.check.reasons.slice(0, 3).map((r) => `<li class="${tc}">${esc(r)}</li>`).join("")}
         ${c.check.reasons.length > 3 ? `<li class="muted">그 밖에 ${c.check.reasons.length - 3}가지</li>` : ""}</ul>
       ${priceHtml(c.price)}
@@ -82,9 +91,9 @@ export function kitchenFlow(ctx) {
   // ---- 그리기 ----
   const render = () => {
     if (!box || !st) return;
-    if (st.questions.length) box.innerHTML = needHtml(st.questions[0]);
-    else if (st.cases.length && !box.dataset.repick) box.innerHTML = compareHtml();
-    else box.innerHTML = candHtml();
+    if (st.questions.length) box.innerHTML = headHtml() + needHtml(st.questions[0]);
+    else if (st.cases.length && !box.dataset.repick) box.innerHTML = headHtml() + compareHtml();
+    else box.innerHTML = headHtml() + candHtml();
     bind();
     ctx.log.scrollTop = ctx.log.scrollHeight;
   };
@@ -93,6 +102,11 @@ export function kitchenFlow(ctx) {
     try { await fn(); } catch (e) { ctx.toast(e.message || "잠시 뒤 다시 해 주세요", true); } finally { box.classList.remove("busy"); }
   };
   const bind = () => {
+    box.querySelector("[data-edit-home]")?.addEventListener("click", () => ctx.editHome?.());
+    box.querySelectorAll("[data-keep]").forEach((b) => (b.onclick = () => busy(async () => {
+      st = await call("/brief", "PUT", { need: st.brief.need, owned: st.brief.owned_extra || [], keep_existing: b.dataset.keep === "1" });
+      render();
+    })));
     const need = new Set();
     box.querySelectorAll("[data-need]").forEach((b) => (b.onclick = () => {
       const k = b.dataset.need;
@@ -101,7 +115,7 @@ export function kitchenFlow(ctx) {
       box.querySelector("[data-need-go]").disabled = !need.size;
     }));
     const go = box.querySelector("[data-need-go]");
-    if (go) go.onclick = () => busy(async () => { st = await call("/brief", "PUT", { need: [...need], owned: st.brief.owned || [] }); render(); });
+    if (go) go.onclick = () => busy(async () => { st = await call("/brief", "PUT", { need: [...need], owned: st.brief.owned_extra || [] }); render(); });
     box.querySelectorAll(".kit-cand").forEach((b) => (b.onclick = () => busy(async () => {
       const slot = b.dataset.slot, sku = b.dataset.sku, cur = new Set(st.picks[slot] || []);
       if (cur.has(sku)) cur.delete(sku);
@@ -136,16 +150,8 @@ export function kitchenFlow(ctx) {
     bar.innerHTML = `<div class="kit-bar-t"><b>미리 보는 중 · ${esc(title(c))}</b><span class="kit-tag ${tc}">${tl}</span>
         ${r.note ? `<small>${esc(r.note)}</small>` : ""}${!pv.can ? `<small class="no">${esc(r.layout.blocking[0])}</small>` : ""}</div>
       <div class="kit-bar-a">${pv.can ? `<button class="primary small" data-apply>이 안 적용</button>` : ""}
-        <button class="ghost small" data-edit>장 고쳐 보기</button><button class="ghost small" data-back>그만 보기</button></div>`;
+        <button class="ghost small" data-back>그만 보기</button></div>`;
     bar.querySelector("[data-back]").onclick = () => { endPreview(); ctx.openBot(); };
-    bar.querySelector("[data-edit]").onclick = () => {
-      // 벽면 맞춤가구 편집기로: 미리 보기는 그대로 두고 편집기가 고칠 때마다 다시 미리 본다 (확정해야 저장)
-      const s = pv.spec;
-      endPreview();
-      ctx.openRun({ wall_id: s.wall_id, room: "kitchen", start_mm: s.start_mm,
-        rows: Object.fromEntries(Object.entries(s.rows).map(([t, rows]) => [t, rows.map((m, i) => ({ uid: `k${t}${i}`, ...m }))])),
-        note: "하우니가 만든 배치예요. 장을 고치면 바로 다시 보여 주고, 확정해야 저장해요" });
-    };
     const ap = bar.querySelector("[data-apply]");
     if (ap) ap.onclick = async () => {
       ap.disabled = true; ap.textContent = "적용하는 중…";
@@ -154,9 +160,19 @@ export function kitchenFlow(ctx) {
         pv = null; bar.hidden = true; bar.innerHTML = "";
         st = resp.kitchen;
         await ctx.applied(resp);
-        ctx.toast("이 안을 적용했어요. 장과 가전은 하나씩 옮기거나 색을 바꿀 수 있어요");
+        ctx.remember?.({ kind: "asmUndo" }); // 되돌리기 한 번이면 적용 전 주방으로 (치운 장까지 같이)
+        afterApply(resp, r.layout.wall_id);
       } catch (e) { ap.disabled = false; ap.textContent = "이 안 적용"; ctx.toast(e.message || "적용하지 못했어요", true); }
     };
+  };
+
+  // 적용한 뒤: 장을 하나씩 고치는 편집기로 넘기거나(공식 연결), 한 번에 되돌린다
+  const afterApply = (resp, wall) => {
+    const runs = resp.scene_state?.cab_runs || [], run = runs.find((x) => x.wall_id === wall) || runs[0];
+    const m = ctx.say("hb", `<p>이 안을 적용했어요. 이제 장과 가전을 하나씩 고칠 수 있어요. 마음에 안 들면 되돌리기 한 번으로 적용 전으로 돌아가요.</p>
+      <div class="chips">${run ? `<button type="button" class="chip" data-edit>장 고쳐 보기</button>` : ""}<button type="button" class="chip" data-undo>되돌리기</button></div>`);
+    m.querySelector("[data-edit]")?.addEventListener("click", () => { ctx.closeBot(); ctx.openRun({ run }); });
+    m.querySelector("[data-undo]").addEventListener("click", () => ctx.undo?.());
   };
 
   return {

@@ -1244,6 +1244,10 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .bot-hint { position: absolute; right: calc(100% + 10px); bottom: 14px; width: max-content; border-radius: 16px 16px 4px 16px; }
 /* 대화창: 추천 카드가 한눈에 들어오게 넓고 길게, 빠른 버튼은 한 줄로 */
 .bot .bot-panel, .studio.app .bot .bot-panel { width: min(400px, calc(100vw - 32px)); max-height: min(720px, calc(100dvh - 190px)); }
+/* 앱 배치는 대화창이 버튼 아래(위에서 topbar + 112 + 버튼 48 + 틈 12)로 열린다: 남은 높이만큼만, 넘치면 대화 줄만 스크롤 */
+.studio.app .bot .bot-panel { max-height: min(720px, calc(100dvh - var(--topbar) - 112px - 48px - 12px - 16px)); }
+.bot-panel > :not(.bot-log) { flex: none; }
+.bot-panel .bot-log { min-height: 0; }
 .bot-ex { flex: none; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .bot-ex .chip { flex: none; }
 .bot-log .combo-tips, .bot-log .combo-lg small { display: none; }
