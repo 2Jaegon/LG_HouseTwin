@@ -26,8 +26,13 @@
 | 12a2eac8 | 가진 정수기 확인, notes 나눔 | `test_owned_outside_kitchen_slots_is_known_and_notes_are_not_left_out`: known에 '정수기' 없음 | 통과 |
 | 12a2eac8 | 저장안 다시 만들기 | `test_saved_plans_are_rebuilt_when_the_design_code_changes`: `DESIGN_V` 없음 | `test_hauni_design.py` 11 passed |
 | 12a2eac8 | 카드 근거 줄·제목·안내 | `designplan.test.mjs` 새 테스트: 근거 줄 2번 (actual 2, expected 1) | 5 pass |
+| f830c44a | 되돌리기가 집 스타일·적용 표시·따로 치운 가구까지 (리뷰) | `test_undo_returns_style_and_applied_plan_and_keeps_what_you_hid_after`: 되돌린 뒤 스타일이 '화이트' 그대로 | 통과 |
+| f830c44a | 식기세척기 예산은 식기세척기에만 (리뷰) | `test_dishwasher_budget_is_for_the_dishwasher_alone`: 1순위 값을 200만 원으로 올리면 인덕션 값까지 더해 850,000원 모델로 내려감 | 통과 |
+| f830c44a | '4인 이상'에 5인이면 5명 (리뷰) | `test_five_people_on_a_four_plus_profile_records_five`: 바뀌는 것 없음(`[]`) | 통과 |
+| f830c44a | '2 만들어'는 예산 아님 (리뷰) | `test_people_and_budget_forms`: `budget_krw=20000` | 14 passed, 되돌리기·하우니 묶음 102 passed |
 
-`test_changing_only_owned_appliances_makes_new_plans`는 처음부터 통과했다(가진 가전 변경은 이미 저장 열쇠를 바꿈). 회귀 막이로 남겼다.
+식기세척기 예산 테스트는 처음 쓴 모양(지금 카탈로그 값 그대로)으로는 통과했다. 지금은 1순위 식기세척기(710,000원)가 후보 중 가장 싸서
+드러나지 않기 때문이라, 1순위 값을 올려 실패를 확인했다. `test_changing_only_owned_appliances_makes_new_plans`는 처음부터 통과했다(가진 가전 변경은 이미 저장 열쇠를 바꿈). 회귀 막이로 남겼다.
 
 ## 보장하는 것
 
@@ -50,10 +55,14 @@
 | 15 | 인원 → 기본 가전, 면적 → 주방 형태, 통로·좌석 | `tests/unit/test_household.py` | 단위 |
 | 16 | 카드: 사진·반영한 점·넣지 못한 것·안내·근거 한 번·가격 | `tests/web/designplan.test.mjs` | 웹 |
 | 17 | 패널 머리 "스타일: … [바꾸기]", 사진 고르기는 그 안 | `tests/web/panelstyle.test.mjs` | 웹 |
+| 18 | 되돌리기 한 번에 집 스타일·적용 표시도 돌아가고, 적용 뒤 따로 치운 가구는 그대로, 다시 하기도 같게 | `test_undo_returns_style_and_applied_plan_and_keeps_what_you_hid_after` | 통합 |
+| 19 | 식기세척기 예산은 식기세척기에만, '4인 이상'에 5인이면 5명 | `test_dishwasher_budget_is_for_the_dishwasher_alone`, `test_five_people_on_a_four_plus_profile_records_five` | 통합 |
 
 ## 전체 실행
 
 - `uv run --no-sync pytest --all` (jaegon 합치기 전, 12a2eac8 앞 코드): 5502 passed, 1 skipped, 3 xfailed (12분 21초).
-- 마지막 실행 결과는 PR 본문에 적는다.
-- `node --test tests/web/*.test.mjs`: 1061 pass, 0 fail (jaegon 합친 뒤).
+- 같은 명령, jaegon 합친 뒤(6d6c1b30): 5506 passed, 1 skipped, 3 xfailed (10분 36초).
+- 리뷰 고침(f830c44a) 뒤 결과는 PR 본문에 적는다.
+- `node --test tests/web/*.test.mjs`: jaegon 합친 뒤 1061 pass, 리뷰 고침 뒤 1060 pass·2 fail. 실패 2개(`stops.test.mjs` 길 찾기,
+  `wifi.test.mjs` 성능)는 시간 테스트로, 그 파일만 세 번 돌리면 43 pass·0 fail이고 이 브랜치가 건드리지 않은 파일이다.
 - 커버리지 도구는 돌리지 않았다. 빈 곳: 사진을 붙여 설계하는 길(AI 키 필요), 웹 `designFlow`의 클릭 흐름(브라우저로만 확인).
