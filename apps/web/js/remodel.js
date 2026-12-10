@@ -2772,7 +2772,8 @@ export async function customer(pid) {
       const r = moveRange(w, room.walls), n = outward(w, room.walls), H = (x) => x.measured?.height_m || x.scanned?.height_m || 2.4;
       const ws = Math.abs(d) >= 0.001 ? movedWalls(w, d, room.walls).map((x) => { const o = wallById(x.wall_id); return { ...x, height_m: H(o), thickness_m: o.thickness_m }; }) : [];
       viewer.setWallPreview?.({ walls: ws, delta: [n[0] * d, n[1] * d], openings: room.openings.filter((o) => o.wall_id === w.wall_id).map((o) => o.opening_id),
-        band: { start: w.start, end: w.end, n, min: r.min, max: r.max, limit: wallMove.stop?.kind === "limit" ? wallMove.stop.end : null } });
+        // 바닥 범위 띠는 옮기는 동안만 (지예: 고르기만 했는데 둘레에 이상한 범위가 보였다)
+        band: ws.length ? { start: w.start, end: w.end, n, min: r.min, max: r.max, limit: wallMove.stop?.kind === "limit" ? wallMove.stop.end : null } : null });
     } else viewer.setWallPreview?.(null);
     const g = document.getElementById("draft");
     if (g && pv && w && Math.abs(d) >= 0.001) {
@@ -2783,7 +2784,7 @@ export async function customer(pid) {
     if (inp && document.activeElement !== inp) inp.value = Math.round(d * 1000);
     if (note && w) note.textContent = moveNote(w, d, wallMove.stop);
     const rg = document.getElementById("wmRange");
-    if (rg && w) { const r = moveRange(w, room.walls); rg.textContent = `옮길 수 있는 범위: 안쪽 ${mm(-r.min * 1000)} ~ 바깥쪽 ${mm(r.max * 1000)} mm`; }
+    if (rg && w) { const r = moveRange(w, room.walls); rg.textContent = `옮길 수 있는 범위: 안쪽 ${mm(-r.min * 1000)} ~ 바깥쪽 ${mm(r.max * 1000)} mm (끄는 동안 바닥에 옅은 띠로 보여요)`; }
   };
   const moveNote = (w, d, stop) => sharedMoveNote(w, d, stop, room.walls);
   const moveTo = guard(async (d) => {
@@ -4792,7 +4793,7 @@ export async function customer(pid) {
     renderMeasured();
     renderPlanDiff(document.getElementById("diffBar"), { pid, project, room, viewer, put, refresh: () => refresh(true), toast });
     // glb(벽·가구·색)는 바뀌었을 때만 다시 받는다. 놓은 제품은 화면에서 직접 그린다.
-    const sceneKey = JSON.stringify([project.scene_state.materials, project.scene_state.finish, project.scene_state.finish_ids, project.scene_state.room_finishes, ROOMS.sides, FIN.length, project.scene_state.hidden_objects, project.scene_state.hidden_walls, project.scene_state.hidden_openings, project.scene_state.object_colors, project.scene_state.object_part_colors, project.scene_state.object_poses, ROOMS.bath_sinks, room.walls.map((w) => [w.measured, w.start, w.end]), room.openings]); // 도면으로 벽선·문·창만 바뀌어도 3D를 다시 그린다
+    const sceneKey = JSON.stringify([project.scene_state.materials, project.scene_state.finish, project.scene_state.finish_ids, project.scene_state.room_finishes, ROOMS.sides, FIN.length, project.scene_state.hidden_objects, project.scene_state.hidden_walls, project.scene_state.hidden_openings, project.scene_state.object_colors, project.scene_state.object_part_colors, project.scene_state.object_poses, ROOMS.bath_sinks, room.walls.map((w) => [w.measured, w.start, w.end, w.scanned?.height_m, w.thickness_m]), room.openings]); // 도면으로 벽선·높이·문·창만 바뀌어도 3D를 다시 그린다
     thumbSoon();
     if (sceneKey !== lastSceneKey) { lastSceneKey = sceneKey; viewer.setObjects(room.objects, project.scene_state.object_colors, project.scene_state.object_part_colors, objectLooks(room.objects, ROOMS.bath_sinks)); viewer.setFinishes(finishSet()); viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`)); }
     document.getElementById("hud").textContent = `빈 곳 끌기 회전 · 휠 확대 · 휠 누르고 끌기 이동 · 누르면 고르기 · WASD 카메라 · ${project.scene.engine === "blender" ? "Blender 장면" : "스캔 치수 장면"}`;
