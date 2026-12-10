@@ -26,7 +26,8 @@ export function newFlow(pre = {}) { // pre: 온보딩에서 고른 구매 예정
     walls: null, clear: [], area: null, zones: undefined, zone: undefined, ka: null, status: null,
     wall_range_mm: null, wallOptions: [], site: undefined, siteDirty: false, siteSaving: false,
     island_functions: ["storage", "sink", "cooktop", "mixed"], island_seating: 0,
-    reference_id: null, references: undefined, referenceImageFailures: [],
+    // 집 스타일(project.style): 하우니와 같이 쓴다. 머리 '스타일: … [바꾸기]'에서 사진으로 바꾼다
+    reference_id: pre.reference_id || null, style_label: pre.style_label || null, styleOpen: false, references: undefined, referenceImageFailures: [],
     dining_mode:'separate',...seatDefaults(pre.people,pre.people_count),dining_seats_edited:false,island_shapes:null,display_tall:'prefer',hood_style:'hidden',recommendations:[] };
 }
 
@@ -240,7 +241,17 @@ function cardHtml(c, fs, h, partial) {
 }
 
 /** 흐름 전체 HTML. h: {nameOf(sku), wallNo(wall_id), products(cat) → [{sku,name,color}], product(sku)} */
+/** 패널 머리: 지금 집 스타일 + 접힌 [바꾸기] 안에 사진 고르기 (설계할 곳을 고른 뒤에만 펼칠 사진이 있다) */
+export function styleHeadHtml(fs) {
+  const body = locationReady(fs) && !fs.ka ? referenceGalleryHtml(fs) : '<p class="hint-sm">어디를 설계할지 고르면 사진으로 스타일을 바꿀 수 있어요.</p>';
+  return `<details class="pfl-style" data-panel-section="reference"${fs.styleOpen ? " open" : ""}><summary>스타일: <b>${esc(fs.style_label || "정하지 않음")}</b> <span class="pfl-style-change">바꾸기</span></summary>${body}</details>`;
+}
+
 export function flowHtml(fs, h) {
+  return flowBody(fs, h).replace('<div class="pfl">', `<div class="pfl">${styleHeadHtml(fs)}`);
+}
+
+function flowBody(fs, h) {
   const applianceSummary=fs.externalAppliances?`<section class="pfl-step" data-panel-section="appliances"><h4>선택한 가전 ${fs.skus.length}개</h4>${fs.skus.length?`<ul class="pfl-picked">${[...new Set(fs.skus)].map(s=>`<li><span>${esc(h.product(s)?.name||h.nameOf(s))}<small>${esc(s)} · ${fs.skus.filter(x=>x===s).length}대</small></span></li>`).join('')}</ul><p class="hint-sm">이 모델과 수량으로 배치와 맞춤가구를 설계해요.</p>`:'<p class="hint-sm">이전 화면에서 가전을 먼저 골라 주세요.</p>'}<button class="ghost small" data-pf-change-appliances>${fs.skus.length?'가전 변경':'가전 먼저 선택'}</button></section>`:'';
   if(fs.externalAppliances&&!fs.skus.length)return `<div class="pfl">${applianceSummary}</div>`;
   const scope = `<section class="pfl-step" data-panel-section="scope"><h4>1. 어디까지 설계할까요?</h4><div class="pfl-scopes">${SCOPES.map(([v,t,d]) => `<button class="pfl-scope${fs.scope === v ? " on" : ""}" data-pf-scope="${v}" aria-pressed="${fs.scope === v}"><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
@@ -272,7 +283,7 @@ export function flowHtml(fs, h) {
   const preferences=fs.externalAppliances?`<details class="pfl-site" data-panel-section="preferences"><summary>세부 취향 조정 (선택)</summary><p class="hint-sm">기본값으로도 영역과 선택 가전에 맞는 여러 안을 추천해요.</p>${unfold(furniture)}${unfold(island)}</details>`:furniture+island;
   const context = `<section class="pfl-step" data-panel-section="site"><h4>${fs.externalAppliances?"3. 배치 조건 확인":"3. 기존 가구·설비 확인"}</h4><p class="hint-sm">치우기로 고른 가구만 숨기고 나머지는 그대로 둬요.</p>${fs.contextError ? `<p class="pfl-err">${esc(fs.contextError)}</p><button class="ghost small" data-pf-context-retry>기존 가구 다시 읽기</button>` : fs.contextLoading ? '<p class="hint-sm">영역의 벽과 기존 가구를 확인하는 중…</p>' : ""}${structure}${fs.externalAppliances?dining:""}${siteHtml(fs)}${preferences}</section>`;
   const run = `<section class="pfl-step" data-panel-section="results"><h4>${fs.externalAppliances?4:5}. 배치안 보고 적용하기</h4><button class="primary" data-pf-run${!planReady(fs) || fs.busy ? " disabled" : ""}>${fs.busy ? "만드는 중…" : runLabel(fs.scope)}</button>${!fs.skus.length ? '<p class="hint-sm">가전을 선택하면 배치안을 만들 수 있어요.</p>' : ""}${fs.status ? statusHtml(fs.status,h) : ""}${plansHtml(fs,h)}</section>`;
-  return `<div class="pfl">${applianceSummary}${scope}${selection}${context}${apps}${fs.externalAppliances?`<details class="pfl-site" data-panel-section="reference"><summary>사진 스타일 참고 (선택)</summary>${referenceGalleryHtml(fs)}</details>`:`<div data-panel-section="reference">${referenceGalleryHtml(fs)}</div>`}${run}${manual}</div>`;
+  return `<div class="pfl">${applianceSummary}${scope}${selection}${context}${apps}${run}${manual}</div>`;
 }
 
 /** 주방 전체: 쓸 벽 칩 + 벽 앞 스캔 가구 유지/치우기. 배치안을 한 번 계산한 뒤부터 보인다 */

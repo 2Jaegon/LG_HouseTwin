@@ -1,6 +1,6 @@
 // 주방 레퍼런스 편집기 점검 (docs/builtin-layout/kitchen-photo-refs-2026-12-08.plan.md 작업 10).
 // 실제 편집기 화면을 누르고, 값은 API로 확인한다. 스크린샷은 두 번째 인자 폴더에.
-// 레퍼런스는 맞춤가구 설계 창의 '사진 스타일 참고'에서 고른다 (2026-12-08 jaegon 병합 뒤. 주방 탭 추천 조합 패널은 빠졌다).
+// 레퍼런스는 직접 설계하기 창 머리의 '스타일: … 바꾸기'에서 고른다 (2026-12-08 jaegon 병합 뒤. 주방 탭 추천 조합 패널은 빠졌다).
 //   1. 폭 2곳: 중간(3.8 m)·넓은(6.0 m) 집에 K1 미리보기 → 적용. 가전 장 폭은 같고 수납장·틈막이판만 다르다
 //   2. 벽 한 면: 같은 집에서 벽 하나만 다시 적용 → 다른 벽 장 위치 그대로
 //   3. 간섭: 문 앞·창 앞을 막는 장 없음, 창 벽만으로는 안 맞는다는 이유, 섬 배치안(고른 카드만 적용), 수납형 아일랜드의 '서랍을 연 통로'
@@ -80,7 +80,7 @@ const check = (name, ok, info = "") => {
     await page.locator("[data-run-new]:visible:not([disabled])").first().waitFor({ timeout: 60000 }).catch(() => {});
     await wait(1500);
   };
-  // 맞춤가구 설계 창: 주방 전체 → 주방 영역 → '사진 스타일 참고'를 펼친다 (주방 탭 추천 조합 패널은 jaegon에서 빠졌다)
+  // 맞춤가구 설계 창: 주방 전체 → 주방 영역 → 머리 '스타일: … 바꾸기'를 펼친다 (주방 탭 추천 조합 패널은 jaegon에서 빠졌다)
   const openDesign = async () => {
     await page.locator("[data-run-new]:visible:not([disabled])").first().click();
     await page.locator('#runEd [data-pf-scope="kitchen"]').click();

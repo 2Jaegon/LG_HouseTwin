@@ -24,10 +24,10 @@ from recommender.cabinet import palette as cab_palette
 from recommender.cmf import delta_e2000, hex_to_lab
 from recommender.finishes import rank_finishes
 from recommender.pose import Pose
-from recommender.runs import frame, preset_cfg, presets, to_s
+from recommender.runs import frame, josa, preset_cfg, presets, ro, to_s
 from recommender.styles import STYLES, interpret, pick_reference
 
-from .ai_products import categories_named
+from .ai_products import CATEGORY_KO, categories_named
 from .config import ROOT
 from .hauni_intent import KITCHEN_SLOT_CATS, read_request
 from .kitchen_context import planning_context, recommend_appliances
@@ -63,21 +63,6 @@ class _Stale(Exception):
 DW_PRESET = "bay_dishwasher"
 BASE_W = (300, 1200)  # 식기세척기 자리를 만들 때 이웃 하부장을 줄이거나 늘릴 수 있는 폭 (mm)
 APPLY_FIRST = ("appliance.add",)  # 장을 먼저 바꾸고 마감을 입힌다 (새 식기세척기 칸도 같은 색이 되게)
-
-
-def _batchim(word: str) -> int | None:
-    ch = (word or " ")[-1]
-    return (ord(ch) - 0xAC00) % 28 if "가" <= ch <= "힣" else None
-
-
-def _ro(word: str) -> str:
-    """조사 '로/으로' (ㄹ받침은 '로')"""
-    b = _batchim(word)
-    return "으로" if b not in (None, 0, 8) else "로"
-
-
-def _eun(word: str) -> str:
-    return "은" if _batchim(word) not in (None, 0) else "는"
 
 
 def _hash(obj) -> str:
@@ -128,7 +113,7 @@ class DesignMixin:
         notes = []
         if not cats:
             cats = [c for c in DEFAULT_NEED if c not in owned]
-            notes.append(f"살 주방 가전을 몰라 {'·'.join(SLOTS[CAT_SLOT[c]]['label'] for c in cats)}로 넣었어요")
+            notes.append(f"살 주방 가전을 몰라 {ro('·'.join(SLOTS[CAT_SLOT[c]]['label'] for c in cats))} 골랐어요")
         fixed = {x["category"]: x["sku"] for x in planned if x.get("sku")}
         ranked = recommend_appliances(self.catalog.products, planning_context(room, p, None), [])
         options = {}  # 품목마다 후보: 온보딩에서 고른 모델 하나, 아니면 패널 추천 순서에서 공식 설치 기준 있는 것 먼저 4개
@@ -139,7 +124,7 @@ class DesignMixin:
             rows = [r["sku"] for r in ranked if r["category"] == cat]
             options[cat] = ([x for x in rows if self.cab_rules.get(x)] + [x for x in rows if not self.cab_rules.get(x)])[:4]
             if not options[cat]:
-                notes.append(f"{SLOTS[CAT_SLOT[cat]]['label']}은 이 집에 맞는 모델이 없어 뺐어요")
+                notes.append(f"{josa(SLOTS[CAT_SLOT[cat]]['label'], '은는')} 이 집에 맞는 모델이 없어 뺐어요")
                 del options[cat]
         price = lambda sku: self.catalog.get(sku).price_krw or 0  # noqa: E731
         pick = {c: v[0] for c, v in options.items()}
@@ -505,7 +490,7 @@ class DesignMixin:
             head = f"{it['label']} 느낌으로 {sp} {n}안을 만들었어요."
         said = [SLOTS[CAT_SLOT[c]]["label"] for c in d["request"].get("categories") or [] if c in CAT_SLOT]
         if said:
-            head += f" 말씀하신 {'·'.join(said)}를 넣었어요."
+            head += f" 말씀하신 {josa('·'.join(said), '을를')} 넣었어요."
         budget = d["request"].get("budget_krw")
         if budget and all(pl["price"]["within_budget"] for pl in d["plans"]):
             head += f" 주방 가전 합계는 모두 예산 {budget:,}원 안이에요."
@@ -798,8 +783,8 @@ class DesignMixin:
             notes += why
         for c in cats:
             if c != "dishwasher":
-                what = SLOTS[CAT_SLOT[c]]["label"] if c in CAT_SLOT else self.catalog_label(c) if hasattr(self, "catalog_label") else "그 가전"
-                notes.append(f"{what}{_eun(what)} 지금 배치를 크게 바꿔야 해요. '새로 …'라고 말하면 새 안을 만들어요")
+                what = SLOTS[CAT_SLOT[c]]["label"] if c in CAT_SLOT else CATEGORY_KO.get(c, "그 가전")
+                notes.append(f"{josa(what, '은는')} 지금 배치를 크게 바꿔야 해요. '새로 …'라고 말하면 새 안을 만들어요")
         if req.get("people_count"):
             cands += self._edit_people(p, req["people_count"])
         q, ok = copy.deepcopy(p), set()
@@ -811,7 +796,7 @@ class DesignMixin:
         changes = [c for i, c in enumerate(cands) if i in ok]
         if changes:
             only_look = style and all(c["kind"] == "finish.change" for c in changes)
-            msg = (f"지금 배치는 그대로 두고 디자인만 {style['label']}{_ro(style['label'])} 바꿀게요." if only_look
+            msg = (f"지금 배치는 그대로 두고 디자인만 {ro(style['label'])} 바꿀게요." if only_look
                    else f"지금 배치에서 {len(changes)}가지를 바꿀게요.") + " 바뀌는 것을 3D로 먼저 보여 드려요."
         elif notes:
             msg = " ".join(notes)
@@ -865,17 +850,18 @@ class DesignMixin:
         msg = f"{len(picked)}가지를 바꿨어요."
         if people:
             who = people["op"]["people"]
-            msg += f" 집 정보의 가족 수도 {who}{_ro(who)} 바꿨어요."
+            msg += f" 집 정보의 가족 수도 {ro(who)} 바꿨어요."
         out["edit"] = {"message": msg, "applied": [c["label"] for c in picked]}
         return out
 
-    def set_design_style(self, pid: str, style: str, reference_id: str | None = None) -> dict:
-        """패널(직접 설계)에서 고른 스타일. 하우니도 같은 것을 쓴다."""
+    def set_design_style(self, pid: str, style: str | None = None, reference_id: str | None = None) -> dict:
+        """패널(직접 설계)에서 고른 스타일이나 사진. 사진만 고르면 그 사진의 첫 스타일. 하우니도 같은 것을 쓴다."""
         from .service import Invalid
-        if style not in STYLES:
-            raise Invalid(f"없는 스타일: {style}")
         if reference_id:
             self._ref(reference_id, None)
+            style = style or next(iter((style_tags().get(reference_id) or {}).get("styles") or []), None)
+        if style not in STYLES:
+            raise Invalid(f"없는 스타일: {style}" if style else "스타일이나 사진을 골라 주세요")
         ref = reference_id or pick_reference(style, [], style_tags(), set())
         st = STYLES[style]
         self.set_style(pid, prompt=None, palette=[h.upper() for h in st["palette"]], materials=list(st["materials"]))

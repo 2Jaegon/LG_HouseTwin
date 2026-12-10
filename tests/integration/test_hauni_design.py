@@ -167,3 +167,15 @@ def test_style_chosen_in_the_panel_is_what_hauni_uses(c):
     assert project(c, pid)["style"]["label"] == "북유럽"
     d = ask(c, pid, "주방이랑 거실 꾸며 줘")["design"]   # 스타일 말이 없으면 패널에서 고른 스타일로
     assert d["interpretation"]["axes"] == ["nordic"]
+
+
+def test_photo_picked_in_the_panel_sets_the_shared_style(c):
+    # 패널에서 사진만 고르면 그 사진 첫 스타일이 집 스타일이 된다: 패널 머리 '스타일: … [바꾸기]'와 하우니가 같은 것을 쓴다
+    pid = new(c)
+    onboard(c, pid)
+    r = c.put(f"/api/projects/{pid}/design/style", json={"reference_id": "ref_k03_charcoal_wood"})
+    assert r.status_code == 200, r.text
+    st = project(c, pid)["style"]
+    assert (st["style"], st["reference_id"], st["label"]) == ("dark", "ref_k03_charcoal_wood", r.json()["style"]["label"])
+    assert c.put(f"/api/projects/{pid}/design/style", json={}).status_code == 422          # 둘 다 없으면 받지 않는다
+    assert c.put(f"/api/projects/{pid}/design/style", json={"reference_id": "nope"}).status_code == 422

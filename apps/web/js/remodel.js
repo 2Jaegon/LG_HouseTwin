@@ -55,7 +55,7 @@ import { hangAtRay, hangNear, defaultBase, clampBase } from "./wallmount.js";
 import { partsOf, partOfMaterial, partColours, lookOfObject, objectLooks, ceilingOf, runOf } from "./furncolors.js";
 import { ensureF2, f2Of, categoriesOf, variantsOf, dimsText, SIZE_LABEL } from "./furniture2.js";
 import { straighten, snapStart } from "./wallsnap.js";
-import { comboPopHtml, comboCardsHtml, bindComboCards, mountComboPop } from "./combos.js";
+import { comboCardsHtml, bindComboCards } from "./combos.js";
 import { fetchProjectBenefits, benefitsBarHtml, compactBenefitHtml, orderBenefitsHtml } from "./benefits.js";
 import { personaHtml, bindPersona, addonsHtml } from "./hauni.js";
 import { kitchenFlow } from "./kitchenplan.js";
@@ -161,7 +161,6 @@ export async function customer(pid) {
         <section class="order-sheet" id="orderSheet" role="dialog" aria-label="구매 및 설치 신청" hidden></section>
         <section class="run-ed" id="runEd" aria-label="벽면 맞춤가구 편집" hidden></section>
         <div class="toolbar">
-          <button class="furn-btn combo-btn" id="comboBtn" aria-expanded="false" aria-controls="comboPop" title="가전과 목표 가격을 고르면 이 집에 맞춘 조합을 놓아 봐요">추천 배치</button>
           <button class="furn-btn live-btn" id="liveBtn" aria-pressed="false" title="실제로 살아 보듯 둘러보고, 볕·와이파이·동선을 봐요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>살아 보기</button>
           <button class="furn-btn" id="extraBtn" aria-expanded="false" aria-controls="extraPop" title="도면을 올리거나 줄자로 잰 벽 길이를 넣어요">도면·실측</button>
           <button class="furn-btn" id="rulerBtn" title="평면도에서 두 점·벽 길이를 재고 도면 치수와 비교해요">치수 재기</button>
@@ -212,7 +211,6 @@ export async function customer(pid) {
             <h4>저장 (로그인하면)</h4>
             <ul class="keys"><li><kbd>Ctrl</kbd><kbd>S</kbd> 지금 열린 집에 덮어쓰기 (맥 <kbd>⌘</kbd><kbd>S</kbd>) · 10초마다 자동 저장</li><li><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd> 다른 이름으로 저장</li></ul>
           </div>
-          ${comboPopHtml()}
           <section class="extra-pop" id="extraPop" role="dialog" aria-label="도면·실측" hidden>
             <div class="keys-head"><b>도면·실측 <span class="muted">선택</span></b><button class="ghost small" id="extraClose">닫기</button></div>
             <p class="hint-sm">스캔만으로도 판정해요. 도면이나 잰 값이 있으면 더 정확해져요.</p>
@@ -1050,7 +1048,8 @@ export async function customer(pid) {
   let confirmedDesignAppliances=null,inlineAppliances=null;
   const currentAppliances = () => inlineAppliances&&!inlineAppliances.state().editing?inlineAppliances.state():confirmedDesignAppliances||applianceSelection(homeInfo?.profile,(realState||project?.scene_state)?.kitchen_assembly);
   const plannedForFlow = () => {
-    return {...currentAppliances(),people:homeInfo?.profile?.people||"unknown",people_count:homeInfo?.profile?.people_count,externalAppliances:true};
+    return {...currentAppliances(),people:homeInfo?.profile?.people||"unknown",people_count:homeInfo?.profile?.people_count,externalAppliances:true,
+      reference_id:project.style?.reference_id||null,style_label:project.style?.label||null}; // 하우니와 같은 집 스타일로 시작
   };
   let appliancePickPromise=null,appliancePickFinish=null,applianceEntryDisposed=false;
   const designRecommendations={recommendations:[],planning_context:null};
@@ -1170,6 +1169,7 @@ export async function customer(pid) {
       api, toast, nameOf, candidates: cabCandidates, category: (sku) => prodOf(sku)?.category,
       homeProfile: () => homeInfo?.profile, editHome: () => openOnb(),
       planned: plannedForFlow, // 온보딩에서 고른 구매 예정 가전을 배치안 가전 목록에 미리 담는다
+      styleChanged: (style) => { if (style) project.style = style; },
       selectedSkus:()=>[...currentAppliances().skus],
       initialZone:()=>comparisonZone(homeInfo?.profile,zones), zones: () => zones,
       changeAppliances:()=>chooseDesignAppliances(currentAppliances()),
@@ -1336,7 +1336,7 @@ export async function customer(pid) {
     box.querySelector("[data-go]")?.addEventListener("click", () => setLibTab("lg"));
     if (["all", "furniture", "kitchen"].includes(libTab) && cabPresets) {
       const ready=hasConfirmedAppliances(currentAppliances());
-      box.insertAdjacentHTML("afterbegin", `<button class="run-cta" data-run-new${inlineAppliances?.state().ready?'':' disabled'}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 20V11h7v9M13 20V4h7v16M4 15h7M16 9v2M7 13v1"/></svg><span><b>벽면 맞춤가구 설계</b><small>${ready?`선택한 가전 ${currentAppliances().skus.length}대로 배치와 가구를 설계해요`:'LG 제품 목록에서 모델·수량을 선택하고 저장해 주세요'}</small></span></button>`);
+      box.insertAdjacentHTML("afterbegin", `<button class="run-cta" data-run-new${inlineAppliances?.state().ready?'':' disabled'}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 20V11h7v9M13 20V4h7v16M4 15h7M16 9v2M7 13v1"/></svg><span><b>직접 설계하기</b><small>${ready?`선택한 가전 ${currentAppliances().skus.length}대로 배치와 가구를 설계해요`:'LG 제품 목록에서 모델·수량을 선택하고 저장해 주세요'}</small></span></button>`);
       box.querySelector("[data-run-new]").onclick = () => { openLib(false); openRun(); };
     }
   }
@@ -3806,7 +3806,7 @@ export async function customer(pid) {
     const r = ROOMS.rooms.find((q) => q.room_id === rid);
     if (r) viewer.lookAt([r.polygon.reduce((a, p) => a + p[0], 0) / r.polygon.length, r.polygon.reduce((a, p) => a + p[1], 0) / r.polygon.length]);
   };
-  const AI_EX = ["따뜻한 오크 마루에 회벽 느낌", "대리석 바닥에 호텔처럼 차분하게", "밝은 화이트 미니멀", "린넨 느낌 벽에 그린 포인트", "어둡고 시크한 모던"];
+  const AI_EX = ["따뜻한 오크 마루에 회벽 느낌", "대리석 바닥에 차분한 그레이지", "밝은 화이트 미니멀", "린넨 느낌 벽에 그린 포인트", "어둡고 시크한 모던"];
 
   // ---- LG 봇: 구석의 도우미. 누르면 말로 꾸미기 대화창 ----
   const bot = document.getElementById("bot"), botBtn = document.getElementById("botBtn"), botLog = document.getElementById("botLog");
@@ -3860,8 +3860,8 @@ export async function customer(pid) {
   botBtn.onclick = () => openBot(!bot.classList.contains("open"));
   document.getElementById("botClose").onclick = () => { openBot(false); botBtn.focus(); };
   bot.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); openBot(false); botBtn.focus(); } });
-  // 하우니가 해 주는 세 가지를 바로 누를 수 있게: 배치 추천 · 내게 맞는 가전 · 더하면 좋은 것
-  document.getElementById("botEx").innerHTML = `<button class="chip" data-act="kitchen">하우니로 주방 만들기</button><button class="chip" data-say="호텔 같은 침실로 꾸며 줘">배치 추천</button>
+  // 하우니가 해 주는 것을 바로 누를 수 있게: 주방·거실 꾸미기 · 주방 만들기 · 내게 맞는 가전 · 더하면 좋은 것
+  document.getElementById("botEx").innerHTML = `<button class="chip" data-say="화이트 우드 주방이랑 거실 꾸며 줘">주방·거실 꾸미기</button><button class="chip" data-act="kitchen">하우니로 주방 만들기</button>
     <button class="chip" data-act="persona">내게 맞는 가전</button><button class="chip" data-act="addons">뭘 더할까?</button>`;
   document.querySelectorAll("[data-say]").forEach((b) => (b.onclick = () => { botIn.value = b.dataset.say; botForm.requestSubmit(); }));
   const DOTS = `<span class="dots" aria-label="생각하는 중"><i></i><i></i><i></i></span>`;
@@ -3927,7 +3927,7 @@ export async function customer(pid) {
     if (b.dataset.act === "kitchen") {
       await kit.start();
     } else if (b.dataset.act === "persona") {
-      const box = say("hb", personaHtml());
+      const box = say("hb", personaHtml(homeInfo?.profile?.people));
       bindPersona(box, (text, budget) => ask(text, null, budget ? { budget } : {}));
     } else {
       const box = say("hb", DOTS);
@@ -3945,7 +3945,7 @@ export async function customer(pid) {
     photoPrev.hidden = !url;
     photoPrev.innerHTML = url ? `<img src="${url}" alt="붙인 사진"><span>이 사진 느낌으로 꾸며 볼게요</span><button type="button" class="bot-x" id="botPhotoX" aria-label="사진 빼기">×</button>` : "";
     if (url) document.getElementById("botPhotoX").onclick = () => { setPhoto(null); botIn.focus(); };
-    botIn.placeholder = url ? "더 하고 싶은 말 (없어도 돼요)" : "예) 호텔 같은 침실, 300만 원 안";
+    botIn.placeholder = url ? "더 하고 싶은 말 (없어도 돼요)" : "예) 화이트 우드 주방, 식기세척기 넣어서 500만 원 안";
   };
   const shrinkPhoto = async (file) => {
     if (!PHOTO_TYPES.includes(file.type)) throw new Error("jpg, png, webp 사진만 붙일 수 있어요");
@@ -4046,7 +4046,6 @@ export async function customer(pid) {
       wait.innerHTML = `<p>앗, 지금은 해석이 안 됐어요. 잠시 뒤 다시 말해 주세요.</p>`;
     } finally { delete botForm.dataset.busy; bot.classList.remove("thinking"); botLog.scrollTop = botLog.scrollHeight; }
   };
-  mountComboPop(pid, () => refresh(true), shootCombo);
   if (!saved.botSeen) { bot.classList.add("nudge"); saveUiState(pid, { botSeen: true }); }
   // 첫 화면의 '하우니로 시작': 직접 놓지 않고 하우니와 주방을 만든다 (주소에서 start를 지워 새로 고침해도 다시 열리지 않게)
   const startQ = new URLSearchParams(location.hash.split("?")[1] || "");
@@ -4808,7 +4807,7 @@ export async function customer(pid) {
       { sel: ".canvas", title: "우리 집 3D", text: "바닥을 누르면 제품이 놓여요. 놓은 제품을 누르면 아래에 이동·회전·벽에 붙이기·삭제 버튼이 나와요. 빈 곳을 끌면 시점이 돌아가요." },
       { sel: "#liveBtn", title: "살아 보기", text: "눈높이로 집 안을 걸어 보고, 하루 동안 볕이 어떻게 드는지, 와이파이가 어디까지 닿는지, 동선이 어떤지 봐요." },
       { sel: "#orderFold", title: "구매 및 설치 신청", text: "마음에 들면 LGE.COM에서 구매하고, 설치 기사 방문을 바로 신청할 수 있어요." },
-      { sel: "#botBtn", title: "하우니에게 물어보기", text: "\"밝은 우드에 호텔처럼\", \"600리터 넘는 냉장고\"처럼 말로 물어보면 제가 골라 드려요." },
+      { sel: "#botBtn", title: "하우니에게 물어보기", text: "\"화이트 우드 주방이랑 거실\", \"600리터 넘는 냉장고\"처럼 말로 물어보면 제가 골라 드려요." },
       outro,
     ];
     startTour(steps, { face: BOT_SVG });
@@ -4847,10 +4846,10 @@ function botHtml() {
       <div class="bot-photo-prev" id="botPhotoPrev" hidden></div>
       <form class="bot-form" id="botForm"><label class="bot-photo" title="사진 붙이기"><input type="file" id="botPhoto" accept="image/jpeg,image/png,image/webp" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span class="sr">사진 붙이기</span></label><input id="botIn" maxlength="500" autocomplete="off" placeholder="예) 호텔 같은 침실, 300만 원 안" aria-label="하우니에게 말하기">
+          <span class="sr">사진 붙이기</span></label><input id="botIn" maxlength="500" autocomplete="off" placeholder="예) 화이트 우드 주방, 식기세척기 넣어서 500만 원 안" aria-label="하우니에게 말하기">
         <button class="primary" aria-label="보내기">보내기</button></form>
     </section>
     <div class="bot-hint" id="botHint" hidden><button class="bot-hint-main" data-open title="하우니 제안 보기"><span></span><b>보기</b></button><button class="bot-x" data-pass aria-label="제안 닫기">×</button></div>
-    <button class="bot-btn" id="botBtn" aria-expanded="false" aria-controls="botPanel" title="하우니에게 말로 꾸미기">${BOT_SVG}<span class="bot-tip">말로 꾸며 볼까요?</span></button>
+    <button class="bot-btn" id="botBtn" aria-expanded="false" aria-controls="botPanel" title="하우니에게 맡기기">${BOT_SVG}<span class="bot-tip">하우니에게 맡기기</span></button>
   </div>`;
 }

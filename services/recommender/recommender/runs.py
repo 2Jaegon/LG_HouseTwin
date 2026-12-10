@@ -98,6 +98,17 @@ def to_s(fr: dict, xz) -> tuple[float, float]:
     return (dx * fr["r"][0] + dz * fr["r"][1]) * 1000, ((dx * fr["v"][0] + dz * fr["v"][1]) - fr["face"]) * 1000
 
 
+def ro(word: str) -> str:
+    """'으로/로': josa와 같은 받침 규칙에 ㄹ받침·숫자 1·7·8은 '로' (에어컨으로, 냉장고로, 거실 타일로. web josa.js와 같다)"""
+    ch = (word or "").strip()[-1:]
+    if ch.isdigit():
+        f = {"0": 21, "1": 8, "3": 16, "6": 1, "7": 8, "8": 8}.get(ch, 0)
+    else:
+        c = ord(ch) if ch else 0
+        f = (c - 0xAC00) % 28 if 0xAC00 <= c <= 0xD7A3 else 0
+    return word + ("로" if f in (0, 8) else "으로")
+
+
 def josa(word: str, pair: str) -> str:
     """받침에 맞는 조사: josa("팬트리", "을를") → "팬트리를" (web wallbuild.js와 같은 규칙)."""
     ch = (word or "").strip()[-1:]

@@ -14,6 +14,7 @@ from recommender.finishes import rank_finishes
 from recommender.layout import Item, arrange
 from recommender.lifestyle import Life, in_range, needs
 from recommender.pose import Pose, can_sit, check_pose, needs_counter
+from recommender.runs import josa, ro
 
 from .ai_life import is_life_story, rule_life
 from .ai_products import CATEGORY_KO, categories_named, rule_based_products
@@ -34,6 +35,22 @@ HUG = {"dishwasher": 2.0, "refrigerator": 0.6, "kimchi_refrigerator": 0.6}  # �
 def won(v: int) -> str:
     return f"{round(v / 10000):,}만 원"
 
+
+
+def auto_cats_note(cats: list[str], combos: list[dict]) -> str:
+    """하우니가 알아서 고른 가전 한 줄. 모든 조합에 들어간 것만 '넣었어요'라고 하고, 빠진 것은 따로 말한다
+    (같은 가전을 '넣었어요'와 '뺐어요'로 함께 말하지 않게. docs/hauni-flow/PLAN.md P1-3)"""
+    names = [CATEGORY_KO.get(c, c) for c in cats]
+    gone = [set(cb.get("missing") or []) for cb in combos]
+    put = [x for x in names if not any(x in g for g in gone)]
+    none = [x for x in names if gone and all(x in g for g in gone)]
+    part = [x for x in names if x not in put and x not in none]
+    out = f" 가전은 이 공간에 흔히 두는 {ro('·'.join(put))} 넣었어요." if put else ""
+    if none:
+        out += f" {josa('·'.join(none), '은는')} 이 집에 들어갈 자리가 없어 넣지 못했어요."
+    if part:
+        out += f" {josa('·'.join(part), '은는')} 자리가 맞지 않아 빠진 조합이 있어요."
+    return out
 
 class ComboMixin:
     ideator = staticmethod(ask_ideas)  # (brief, image=None) -> Ideas | None. 테스트에서 바꿔 끼운다
@@ -327,7 +344,7 @@ class ComboMixin:
         else:
             msg = f"{out['purpose_label'] or '이 공간'}을 {n}가지로 꾸며 봤어요. 마음에 드는 조합을 누르면 가구·가전·벽지까지 한 번에 들어가요."
         if n and out.get("auto_categories") and out["categories"]:
-            msg += f" 가전은 이 공간에 흔히 두는 {'·'.join(CATEGORY_KO[c] for c in out['categories'])}로 넣었어요."
+            msg += auto_cats_note(out["categories"], out["combos"])
         return {"type": "combos", "message": msg, **out}
 
     def _named_combos(self, pid: str, prompt: str, named: list[str]) -> dict:
@@ -345,7 +362,7 @@ class ComboMixin:
                 msg += f" 가전 합계는 모두 예산 {won(out['budget'])} 안이에요."
             lost = sorted({m for c in out["combos"] for m in c["missing"]})
             if lost:
-                msg += f" {'·'.join(lost)}는 예산이나 자리가 맞지 않아 빠진 조합이 있어요."
+                msg += f" {josa('·'.join(lost), '은는')} 예산이나 자리가 맞지 않아 빠진 조합이 있어요."
         return {"type": "combos", "message": msg, **out}
 
     def clear_combo(self, pid: str) -> dict:

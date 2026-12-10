@@ -849,7 +849,9 @@ class DesignApplyIn(BaseModel):
 
 
 class DesignStyleIn(BaseModel):
-    style: Literal["french_classic", "nordic", "mediterranean", "modern", "minimal", "natural", "white", "dark", "hotel", "vintage"]
+    # 스타일만, 사진만(그 사진의 첫 스타일), 또는 둘 다
+    style: Optional[Literal["french_classic", "nordic", "mediterranean", "modern", "minimal", "natural", "white", "dark", "hotel",
+                            "vintage"]] = None
     reference_id: Optional[str] = Field(None, max_length=64)
 
 

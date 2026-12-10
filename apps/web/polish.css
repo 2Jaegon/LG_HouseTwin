@@ -119,10 +119,6 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .studio:not(.app) .side .order-bar:has(.order-total[hidden]) { display: flex; justify-content: flex-end; }
 .studio:not(.app) .side .order-bar .ghost { width: auto; padding: 10px 18px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .94); font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .studio:not(.app) .side .order-bar .ghost:hover { background: #fff; }
-/* 추천 배치: 흰 글자가 흰 바탕에 묻혀 안 보이던 버튼. 도구 묶음과 같은 흰 알약으로 */
-.stage .toolbar .combo-btn { height: 40px; padding: 0 16px; border: 0; background: #fff; color: var(--ink); font-size: 13px;
-  box-shadow: 0 1px 2px rgba(60, 48, 30, .06), 0 6px 16px -10px rgba(60, 48, 30, .25); }
-.stage .toolbar .combo-btn:hover, .stage .toolbar .combo-btn[aria-expanded="true"] { background: #fff; color: var(--lg); }
 /* 상세 창 버튼: 주 버튼 한 줄 꽉, 나머지는 아래 한 줄에 나란히 (외톨이 버튼 줄바꿈 없이) */
 .pd-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pd-actions > :last-child:nth-child(2), .pd-actions > :only-child { grid-column: 1 / -1; }
@@ -130,16 +126,11 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .pd-actions > :is(button, .btn) { width: 100%; justify-content: center; text-align: center; border-radius: 999px; padding: 12px 14px; font-size: 14px; }
 .pd-actions > .ghost { background: var(--warm-grey); border-color: transparent; color: var(--ink); font-weight: 600; }
 .pd-actions > .ghost:hover { background: var(--line); }
-/* 상세 창이 열리면 뒤 버튼이 모서리로 비치지 않게 */
-.stage:has(.pd-modal:not([hidden])) .combo-btn { visibility: hidden; }
 /* 공간 용도 칩: 잘려 보이지 않게 줄을 넘긴다 */
 .fsec .use-chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; gap: 6px; }
-.studio.app .stage .toolbar .combo-btn { display: none; }
 .studio.app .studio-title { display: none; } /* 폰: 잘린 제목 대신 버튼만 */
 
 /* ---- 3차 (2026-12-02, p_019에서 직접 눌러 보고 고친 것) ---- */
-/* 추천 배치는 하우니 '배치 추천'으로 모았다: 3D 위 버튼은 뺀다 */
-.stage .toolbar .combo-btn { display: none !important; }
 /* 포커스 테두리: 레드 동그라미가 오류처럼 보여서 잉크색으로 */
 button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible { outline-color: rgba(29, 28, 26, .55); }
 /* 스크롤 막대는 얇고 옅게 */
@@ -305,7 +296,6 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
   padding: 3px;
   border-radius: 12px;
 }
-.combo-mood-label { display: block; margin: 12px 0 6px; font-size: var(--t-xs); color: var(--graphite); font-weight: 600; }
 
 /* 오른쪽 인스펙터 · 도면 정합 카드 · 하우니 대화창 */
 .side-tabs {
