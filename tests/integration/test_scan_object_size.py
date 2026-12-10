@@ -108,3 +108,19 @@ def test_shrinking_frees_the_spot_for_a_product(c, pid):
     assert r.status_code == 200, r.text
     st = c.get(f"/api/projects/{pid}").json()["scene_state"]
     assert not any(q["code"] == "overlaps_object" and q["ref"] == t["object_id"] for q in st["placements"][0]["reasons"])
+
+
+def test_table_slides_over_its_chairs_and_chair_slides_under_the_table(c, pid):
+    # 스캔 식탁(o25)은 의자(o10·o17)가 밑에 들어가 있다. 의자에 막혀 식탁이 꼼짝 못 하던 것 (지예, 2026-12-10)
+    objs = _objs(c, pid)
+    t = objs["o25"]
+    x, _, z = t["position"]
+    r = c.put(f"/api/projects/{pid}/objects/o25/pose", json={"center_xz": [x, z + 0.25], "yaw_rad": t["yaw_rad"]})
+    assert r.status_code == 200, r.text
+    assert _objs(c, pid)["o25"]["position"][2] == pytest.approx(z + 0.25, abs=1e-3)
+    ch = objs["o17"]  # 의자는 빼냈다가 다시 식탁 밑으로 밀어 넣을 수 있다
+    cx, _, cz = ch["position"]
+    for to in (cz - 0.4, cz - 0.1):
+        r = c.put(f"/api/projects/{pid}/objects/o17/pose", json={"center_xz": [cx, to], "yaw_rad": ch["yaw_rad"]})
+        assert r.status_code == 200, r.text
+        assert _objs(c, pid)["o17"]["position"][2] == pytest.approx(to, abs=1e-3)

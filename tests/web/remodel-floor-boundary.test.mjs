@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {body as colBody,bodiesFrom,moveThrough,wallLines,sweep,fitsFloor,floorsFrom} from '../../apps/web/js/collide.js';
+import {body as colBody,bodiesFrom,moveThrough,wallLines,sweep,fitsFloor,floorsFrom,tucks} from '../../apps/web/js/collide.js';
 
 const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const floor=[[0,0],[4,0],[4,3],[0,3]];
 const placed=(id,x,z,extra={})=>({placement_id:id,sku:'decor:table',size_m:[1.2,1,.6],center_xz:[x,z],yaw_rad:Math.PI/2,...extra});
 function fixture(placements=[placed('p',2,1.5)]) {
-  const scope={project:{scene_state:{placements}},room:{floor,walls:[],objects:[],openings:[]},colBody,bodiesFrom,moveThrough,wallLines,sweep,fitsFloor,floorsFrom,
+  const scope={project:{scene_state:{placements}},room:{floor,walls:[],objects:[],openings:[]},colBody,bodiesFrom,moveThrough,wallLines,sweep,fitsFloor,floorsFrom,tucks,
     decorList:[],isDecor:()=>true,slotOf:()=>null,DOOR_BACK_M:{},toast(){}};
   scope.plOf=id=>scope.project.scene_state.placements.find(p=>p.placement_id===id);
   scope.objOf=id=>scope.room.objects.find(o=>o.object_id===id);
@@ -57,4 +57,14 @@ test('실제 평면 그룹 드래그는 클릭한 가구를 기준으로 경계�
   assert.ok(previews[0].center_xz[0]>2.39&&previews[0].center_xz[0]<=2.40001);
   handler('onpointerup','\n  svg.ondblclick')({});
   assert.ok(saves[0][0]>.39&&saves[0][0]<=.40001);
+});
+test('실제 스캔 가구 이동에서 식탁은 밑에 넣은 의자에 막히지 않고, 의자끼리는 막힌다',()=>{
+  const scope=fixture([]);
+  const obj=(object_id,category,x,z,w,d)=>({object_id,category,bbox_m:{w,h:.75,d},position:[x,.4,z],yaw_rad:0});
+  scope.room.objects=[obj('t','table',2,1.5,1.6,.8),obj('c','chair',2,1.9,.5,.5),obj('c2','chair',2,2.5,.5,.5)];
+  const fn=actual('blockObjectMove','\n  const poseFitsFloor',scope);
+  const r=fn('t',0,[2,1.5],[2,1.8]);
+  assert.equal(r.hit,null);assert.ok(Math.abs(r.xz[1]-1.8)<1e-6);
+  const r2=fn('c',0,[2,1.9],[2,2.3]);
+  assert.equal(r2.hit,'c2');
 });
