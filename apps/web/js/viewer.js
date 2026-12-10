@@ -2695,7 +2695,9 @@ export function makeViewer(el, handlers = {}) {
       line.renderOrder = 50;
       [fill, line].forEach((m) => { m.raycast = () => {}; roomMark.add(m); });
       if (label) {
-        const tag = textSprite(label, { h: 0.26, bold: true }), [cx, cz] = poly.reduce((a, p) => [a[0] + p[0] / poly.length, a[1] + p[1] / poly.length], [0, 0]);
+        const tag = textSprite(label, { h: 0.42, bold: true }), [cx, cz] = poly.reduce((a, p) => [a[0] + p[0] / poly.length, a[1] + p[1] / poly.length], [0, 0]);
+        tag.material.depthTest = false; // 가구·벽에 가리지 않게 맨 위에
+        tag.renderOrder = 60;
         tag.position.set(cx, 0.15, cz);
         tag.raycast = () => {};
         roomMark.add(tag);
