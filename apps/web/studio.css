@@ -57,8 +57,8 @@
 .alt-left, .alt-why { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.5; text-wrap: pretty; }
 .alt-left { color: var(--cond); }
 .alt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.alt-card { border: 1px solid var(--line-soft); border-left: 4px solid var(--fit); border-radius: 12px; padding: 10px 12px; background: var(--sheet); }
-.alt-card.v-conditional { border-left-color: var(--cond); }
+.alt-card { border: 1px solid color-mix(in srgb, var(--fit) 35%, var(--line-soft)); border-radius: 12px; padding: 10px 12px; background: var(--fit-bg); }
+.alt-card.v-conditional { border-color: color-mix(in srgb, var(--cond) 35%, var(--line-soft)); background: var(--cond-bg); }
 .alt-top { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; }
 .alt-top img, .alt-noimg { width: 56px; height: 56px; object-fit: contain; border-radius: 8px; background: var(--drafting); }
 .alt-name b { display: block; font-size: 13px; line-height: 1.3; }
@@ -461,9 +461,9 @@
 
 /* ---- 3단계: 지금 할 일 카드 (3D 왼쪽 위) + 단계가 끝날 때 체크가 톡 ---- */
 @keyframes sc-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-.steps5 .step.just-done .num { animation: step-pop .55s cubic-bezier(.2, 1.6, .4, 1) var(--d, 0ms) both; }
+.steps5 .step.just-done .num { animation: step-pop .45s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms) both; }
 .steps5 .step.just-done + .step::before { animation: step-line .45s ease var(--d, 0ms) both; }
-@keyframes step-pop { 0% { transform: scale(.6); background: var(--sheet); color: var(--lg); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes step-pop { 0% { transform: scale(.7); background: var(--sheet); color: var(--lg); } 100% { transform: scale(1); } }
 @keyframes step-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { .step-card, .steps5 .step.just-done .num, .steps5 .step.just-done + .step::before { animation: none; } }
 
@@ -1012,7 +1012,7 @@ details[open] > summary > .fbox-arrow { transform: rotate(225deg) translate(-2px
 .studio.app .view-stack #render { display: none; }
 /* 위 도구 아이콘 아래에 이름을 적는다 */
 .toolbar .icon-btn[data-l] { width: auto; min-width: 46px; height: 46px; padding: 4px 6px 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
-.toolbar .icon-btn[data-l]::after { content: attr(data-l); font-size: 10.5px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.toolbar .icon-btn[data-l]::after { content: attr(data-l); font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; }
 .studio.app .toolbar .icon-btn[data-l]::after { display: none; }
 .studio.app .toolbar .icon-btn[data-l] { min-width: 34px; height: 34px; }
 .sim-line.warn { color: var(--lg-red, #A50034); }
@@ -1475,7 +1475,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .lib.appliance-picking .lib-side > :not(#designAppliances), .lib.appliance-picking > #lib { display: none !important; }
 .lib.appliance-picking .lib-side { flex: 1 1 auto; min-height: 0; overflow-y: auto; border: 0; }
 #designAppliances[hidden] { display: none; }
-.design-entry { padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.design-entry { padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
 .design-entry h3 { margin: 0 0 6px; font-size: 14px; }
 .design-entry p { font-size: 12px; overflow-wrap: anywhere; }
 .design-entry > button { margin: 4px 4px 0 0; }
@@ -1792,10 +1792,12 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .kit-cand .nm small { display: block; color: var(--graphite); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kit-tick { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); }
 .kit-cand[aria-pressed="true"] .kit-tick { border-color: var(--lg); background: var(--lg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat; }
-.kit-tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+.kit-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .kit-tag.ok { color: var(--fit); background: var(--fit-bg); }
 .kit-tag.check { color: var(--cond); background: var(--cond-bg); }
 .kit-tag.no { color: var(--nofit); background: var(--nofit-bg); }
+/* 추천 이름표(모델 비교·인원수 기반 추천)는 판정이 아니다: 초록 대신 회색 */
+.kit-tag.rec { color: var(--graphite); background: var(--drafting); }
 .msg.kit > .primary { margin-top: 12px; width: 100%; }
 .kit-case { margin: 8px 0 0; padding: 10px 12px; background: #fff; border-radius: 14px; }
 .kit-case header { display: flex; align-items: center; gap: 8px; }
@@ -1942,6 +1944,10 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .pfl-recommendations p { margin: 5px 0; }
 .pfl-recommendations small { color: var(--graphite); }
 .comparison-summary { background: #fff; }
+/* 맞춤가구 설계 칸 안에서는 상자 안 상자·위쪽 선을 빼고 제목과 띄운다 */
+.design-entry .comparison-summary { border-top: 0; padding: 0; margin: 0 0 4px; }
+.design-entry h3 { margin-top: 12px; }
+.design-entry > h3:first-child { margin-top: 0; }
 .comparison-summary .comparison-facts { display: flex; flex-wrap: wrap; gap: 5px 12px; margin: 8px 0 4px; }
 .comparison-summary .comparison-facts span { white-space: nowrap; }
 .comparison-summary > button { margin-top: 8px; }
