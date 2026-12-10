@@ -122,3 +122,11 @@ test("나란한 벽 줄에서 멈추면 안내는 '하나로 합쳐요'", async 
   assert.equal(r.stop.kind, "line");
   assert.match(moveNote(jog[3], r.d, r.stop, jog), /하나로 합쳐요/);
 });
+
+test("몇 cm 어긋나 겹친 스캔 벽은 '지나갈 수 없는 벽'이 아니다", async () => {
+  const { moveRange } = await import("../../apps/web/js/wallmove.js");
+  const dup = [...jog, W("s", [-0.03, -0.5], [-0.03, 3.5])];
+  const r = moveRange(dup[dup.length - 1], dup);
+  assert.notEqual(r.minBy, "w4"); assert.notEqual(r.maxBy, "w4");
+  assert.ok(r.min < -1);
+});
