@@ -44,3 +44,11 @@ export function handlesFor(sku, group) {
   if (DEEP.has(sku)) return { deep: true };
   return group === "storage" || LONG.has(sku) ? { deep: false } : null;
 }
+
+// 스캔 가구(라이다 USDZ): 수납장·싱크대는 양옆으로, 식탁·소파·침대는 앞뒤로도. 가전·변기·욕조 같은 나머지는 숫자 입력만
+const OBJ_LONG = new Set(["storage", "sink"]), OBJ_DEEP = new Set(["table", "sofa", "bed"]);
+/** 스캔 가구 종류 → 손잡이가 없으면 null, 있으면 {deep} */
+export const objectHandles = (category) => (OBJ_DEEP.has(category) ? { deep: true } : OBJ_LONG.has(category) ? { deep: false } : null);
+
+/** 스캔 가구 → 손잡이 계산에 쓰는 장 모양 {xz, yaw, w, d}. 스캔 가구 yaw는 제품 yaw보다 90° 작다 (glb.py, Service.move_object) */
+export const objectItem = (o) => ({ xz: [o.position[0], o.position[2]], yaw: o.yaw_rad + Math.PI / 2, w: o.bbox_m.w, d: o.bbox_m.d });

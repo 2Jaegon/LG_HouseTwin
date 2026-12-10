@@ -112,9 +112,9 @@ class LightMixin:
         poses=scene.get('object_poses') or {}
         for o in room.objects:
             if o.object_id in hidden:continue
-            pose=poses.get(o.object_id) or {}
-            candidates.append({'placement_id':'obj:'+o.object_id,'sku':'scan:'+o.category,'center_xz':pose.get('center_xz') or [o.position[0],o.position[2]],
-                               'yaw_rad':pose.get('yaw_rad',o.yaw_rad)+math.pi/2,'size_m':[o.bbox_m.w,o.bbox_m.h,o.bbox_m.d],
+            o=o.posed(poses.get(o.object_id))  # 옮긴 자리·바꾼 크기
+            candidates.append({'placement_id':'obj:'+o.object_id,'sku':'scan:'+o.category,'center_xz':[o.position[0],o.position[2]],
+                               'yaw_rad':o.yaw_rad+math.pi/2,'size_m':[o.bbox_m.w,o.bbox_m.h,o.bbox_m.d],
                                'base_m':o.position[1]-o.bbox_m.h/2})
         for x in candidates:
             w,h,d=x['size_m'];row=(x.get('yaw_rad') or 0)-math.pi/2;base=(x.get('base_m') or 0)*1000

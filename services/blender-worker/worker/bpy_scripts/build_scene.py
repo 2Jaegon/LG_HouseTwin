@@ -346,7 +346,7 @@ def build(job):
                 best, bd = n, dist
         return best
 
-    for o in (b for b in boxes if b["kind"] in ("window", "door", "opening")):
+    for o in (b for b in boxes if b["kind"] in ("window", "door", "opening", "cut")):  # cut: 달아 둔 문·창 자리, 그 문으로 바뀐 원래 문·창 (구멍만)
         n = host_wall(o)
         if not n:
             continue
@@ -359,7 +359,7 @@ def build(job):
             mod.solver = "EXACT"
         except TypeError:
             pass
-        if n in front:  # 낮게 자른 벽: 그림자용 벽에 구멍만 내고 틀은 안 그린다
+        if n in front or o["kind"] == "cut":  # 낮게 자른 벽: 그림자용 벽에 구멍만 내고 틀은 안 그린다. cut은 단 문 모델이 틀을 갖고 있다
             continue
         local = lambda dx, dy: Vector((dx, 0, dy))  # noqa: E731  (벽 방향 기준 오프셋)
         rot = wall_obs[n].rotation_euler.to_matrix()

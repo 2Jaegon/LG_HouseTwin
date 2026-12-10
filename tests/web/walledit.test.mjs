@@ -194,3 +194,29 @@ test("zoomBox: 누른 자리는 그대로 두고 크게·작게, 집 전체의 1
   const c = zoomBox(home, home, 0.8); // 자리를 안 주면 가운데 기준
   assert.deepEqual(c.map((v) => +v.toFixed(3)), [1, 0.8, 8, 6.4]);
 });
+
+test("이미 문·창이 있던 자리에 넣으면 새로 넣은 것이 그 자리를 차지하고, 되돌리면 원래대로", () => {
+  const e = createEdit(ROOM);
+  const read = [{ id: "win1", wall: "w1", type: "window", offset_m: 1.0, width_m: 1.2 }, { id: "win2", wall: "w1", type: "window", offset_m: 2.8, width_m: 1.0 }];
+  const id = e.putOpening(ROOM[0], "door", [1.6, 0], read);
+  assert.ok(e.gone.has("win1"), "겹친 읽힌 창은 뺀다");
+  assert.ok(!e.gone.has("win2"), "옆 창은 그대로");
+  assert.deepEqual(e.openings().map((o) => o.id), [id]);
+  const win = e.putOpening(ROOM[0], "window", [1.7, 0], read); // 넣은 문 자리에 다시 창
+  assert.deepEqual(e.openings().map((o) => [o.id, o.type]), [[win, "window"]]);
+  e.undo();
+  assert.deepEqual(e.openings().map((o) => o.id), [id], "되돌리면 넣었던 문이 돌아온다");
+  e.undo();
+  assert.equal(e.gone.size, 0, "되돌리면 읽힌 창도 돌아온다");
+  assert.equal(e.openings().length, 0);
+});
+
+test("미닫이 문 자리에 문을 넣으면 미닫이가 빠지고 새 문이 들어간다 (드레스룸, 지예 2026-12-09)", () => {
+  const e = createEdit(ROOM);
+  const read = [{ id: "d14", wall: "w2", type: "door", operation: "sliding", offset_m: 0.593, width_m: 1.071 }];
+  const id = e.putOpening(ROOM[1], "door", [4, 1.13], read);
+  assert.ok(id, "같은 문이라도 새로 넣는다");
+  assert.ok(e.gone.has("d14"), "원래 미닫이는 뺀다");
+  assert.deepEqual(e.openings().map((o) => [o.id, o.type]), [[id, "door"]]);
+  assert.deepEqual(e.payload().remove_openings, ["d14"]);
+});

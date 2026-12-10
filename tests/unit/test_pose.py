@@ -312,3 +312,52 @@ def test_sticking_out_of_the_scanned_part_needs_checking():
 
 def test_far_from_a_plan_only_wall_is_not_flagged():
     assert "plan_only" not in codes(check_pose(seen_room((0.0, 0.0)), free(), Pose((2.0, 1.5), 0.0), CFG))
+
+
+def test_door_set_into_a_window_replaces_it_and_does_not_cover_it():
+    """창 자리에 단 문·유리문·창은 그 창을 바꾸는 것이다: '창을 가림'으로 보지 않는다."""
+    from core.decor import decor_product
+
+    win = Opening(opening_id="win1", type="window", wall_id="w1", offset_m=1.5, width_m=1.0, height_m=1.0, sill_m=0.9)
+    home = room(openings=[win])
+    for sku in ("decor:door", "decor:glassdoor", "decor:window"):
+        p = decor_product(sku)
+        r = check_pose(home, p, snap_to_wall(home, p, Pose((2.0, 0.3), UP), CFG), CFG)
+        assert "covers_window" not in codes(r), sku
+    # 창 앞에 세운 가구는 그대로 창을 가린다
+    r = check_pose(home, fridge(), snap_to_wall(home, fridge(), Pose((2.0, 0.6), UP), CFG), CFG)
+    assert "covers_window" in codes(r)
+
+
+def test_replaced_openings_are_the_ones_a_door_was_set_into():
+    """웹 walk.js replacedOpenings와 같은 규칙: 새로 단 문·창·세운 벽과 같은 벽에서 0.05 m 넘게 겹친 원래 문·창."""
+    from recommender.pose import replaced_openings
+
+    d1 = Opening(opening_id="d1", type="door", wall_id="w1", offset_m=1.0, width_m=0.9, height_m=2.1, sill_m=0.0)
+    win = Opening(opening_id="win1", type="window", wall_id="w2", offset_m=1.0, width_m=1.2, height_m=1.2, sill_m=0.9)
+    home = room(openings=[d1, win])
+    on_door = {"sku": "decor:door", "center_xz": [1.45, 0.0], "yaw_rad": UP, "size_m": [0.9, 2.1, 0.14]}
+    on_win = {"sku": "decor:glassdoor", "center_xz": [4.0, 1.6], "yaw_rad": math.pi, "size_m": [1.8, 2.1, 0.14]}
+    assert replaced_openings(home, [on_door, on_win]) == {"d1", "win1"}
+    assert replaced_openings(home, [{**on_door, "center_xz": [3.4, 0.0]}]) == set()
+    win_on_door = {"sku": "decor:window", "center_xz": [1.45, 0.0], "yaw_rad": UP, "size_m": [1.0, 1.0, 0.12], "base_m": 0.9}
+    assert replaced_openings(home, [win_on_door]) == {"d1"}
+    assert replaced_openings(home, [{**win_on_door, "base_m": 2.2}]) == set()  # 문 위 높이에 단 창은 안 겹친다
+    wall_on_door = {"sku": "decor:wall", "center_xz": [1.45, 0.1], "yaw_rad": UP, "size_m": [1.5, 2.4, 0.1]}
+    assert replaced_openings(home, [wall_on_door]) == {"d1"}
+
+
+def test_photo_render_cuts_the_wall_for_a_door_set_into_a_window():
+    """실사(Blender) 렌더: 단 문 자리도 벽을 뚫고, 그 문으로 바뀐 창은 빼서 남는 창 자리는 벽이 된다."""
+    from worker.runner import swap_cut_boxes
+    from worker.glb import boxes_for_room
+
+    win = Opening(opening_id="win1", type="window", wall_id="w2", offset_m=1.0, width_m=1.2, height_m=1.2, sill_m=0.9)
+    home = room(openings=[win])
+    pl = {"placement_id": "pl1", "sku": "decor:door", "center_xz": [4.0, 1.6], "yaw_rad": math.pi, "size_m": [0.9, 2.1, 0.14], "base_m": 0.0}
+    boxes = swap_cut_boxes(boxes_for_room(home, {"placements": [pl]}), home, {"placements": [pl]})
+    assert not any(b["name"] == "win1" for b in boxes)
+    cut = next(b for b in boxes if b["name"] == "cut:pl1")
+    assert cut["kind"] == "cut" and cut["center"] == [4.0, 1.05, 1.6] and cut["size"][:2] == [0.9, 2.1]
+    # 문을 안 달면 창은 그대로
+    assert next(b for b in swap_cut_boxes(boxes_for_room(home), home, {}) if b["name"] == "win1")["kind"] == "window"

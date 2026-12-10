@@ -58,3 +58,12 @@ test("snapZonePoint: 벽 가까이면 벽 위로, 아무것도 없으면 10 cm �
   assert.deepEqual(snapZonePoint([2.34, 2.26], { walls, tol: 0.2 }), { point: [2.3, 2.3], kind: "grid", guides: [] });
   assert.deepEqual(snapZonePoint([2.34, 2.26], { walls, tol: 0.2, free: true }), { point: [2.34, 2.26], kind: "free", guides: [] });
 });
+
+test("방·영역 고르기: 다른 것을 누르면 바꾸고, 같은 것을 다시 누르거나 빈 곳을 누르면 푼다", async () => {
+  const { pickAgain } = await import("../../apps/web/js/areas.js");
+  assert.equal(pickAgain(null, "r1"), "r1");
+  assert.equal(pickAgain("r1", "r2"), "r2");
+  assert.equal(pickAgain("r1", "r1"), null);
+  assert.equal(pickAgain("r1", null), null);
+  assert.equal(pickAgain(null, null), null);
+});

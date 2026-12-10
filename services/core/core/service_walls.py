@@ -6,14 +6,17 @@
 """
 from __future__ import annotations
 
+import json
 import math
 
-from worker.tidy import NoRoom
-from worker.wall_edit import edit_openings, edit_walls, log_edit, log_hang, opening_span
+from worker.tidy import NoRoom, resize_opening
+from worker.wall_edit import edit_openings, edit_walls, log_edit, log_hang, move_wall, moved_points, opening_span, set_wall_height
 
 MIN_NEW_WALL_M = 0.2
 OUTSIDE_M = 3.0  # 새 벽 끝은 지금 집 테두리에서 이만큼 안
 MIN_WALLS = 3
+UNDO_N = 20  # 벽 옮기기·높이·창 넣기를 되돌릴 수 있는 수 (가장 최근 것부터)
+SS_WALL_KEYS = ("hidden_walls", "hidden_openings", "wall_colors", "wall_materials")
 
 
 class WallMixin:
@@ -44,9 +47,10 @@ class WallMixin:
             "needed": True,
             "turn_deg": (p["floorplan"]["place"]["rot_deg"] % 360) if scanned else 0,
             "walls": [{"id": w.wall_id, "start": list(w.start), "end": list(w.end), "thickness_m": w.thickness_m or 0.1,
-                       "height_m": w.scanned.height_m} for w in room.walls],
-            "openings": [{"id": o.opening_id, "type": o.type, "wall_id": o.wall_id, "offset_m": o.offset_m, "width_m": o.width_m}
-                         for o in room.openings],
+                       "height_m": (w.measured.height_m if w.measured and w.measured.height_m else None) or w.scanned.height_m}
+                      for w in room.walls],
+            "openings": [{"id": o.opening_id, "type": o.type, "wall_id": o.wall_id, "offset_m": o.offset_m, "width_m": o.width_m,
+                          "height_m": o.height_m, "sill_m": o.sill_m, "style": o.style} for o in room.openings],
             "labels": [{"text": x.text, "at": list(x.at)} for x in room.labels],
             "image": self._underlay(p, room, frame),
         }
@@ -183,3 +187,138 @@ class WallMixin:
             if gone & set(z.get("wall_ids") or []):
                 z["wall_ids"] = [w for w in z["wall_ids"] if w not in gone]
                 self.db.put("zone", z["zone_id"], z, parent=p["project_id"])
+
+    # ---- 발코니 확장: 벽 옮기기 · 벽 높이 · 벽에 창 넣기 (docs/superpowers/specs/2026-12-09-balcony-expand-design.md) ----
+    def _undo_file(self, pid: str):
+        return self.pdir(pid) / "plan" / "wall_undo.json"
+
+    def _push_wall_undo(self, pid: str, p: dict, room) -> None:
+        """바꾸기 전 집 (벽·문·창·바닥, 영역 모양, 제품 자리, 벽을 가리키던 장면 값, 도면 고친 기록)"""
+        ss = p["scene_state"]
+        snap = {"room": json.loads(room.model_dump_json(include={"walls", "openings", "floor", "floors"})),
+                "zones": {z["zone_id"]: {"polygon_m": z["polygon_m"], "wall_ids": z.get("wall_ids") or []} for z in self.list_zones(pid)},
+                "placements": {x["placement_id"]: {"center_xz": x["center_xz"], "wall_id": x.get("wall_id")} for x in ss.get("placements") or []},
+                "ss": {k: ss[k] for k in SS_WALL_KEYS if k in ss},
+                "wall_edits": (p.get("floorplan") or {}).get("wall_edits")}
+        f = self._undo_file(pid)
+        stack = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps((stack + [snap])[-UNDO_N:], ensure_ascii=False), encoding="utf-8")
+
+    def undo_wall_change(self, pid: str) -> dict:
+        """가장 최근의 벽 옮기기·벽 높이·벽에 창 넣기를 그 전 집으로 되돌린다"""
+        from .service import Invalid
+
+        p = self.get_project(pid)
+        f = self._undo_file(pid)
+        stack = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+        if not stack:
+            raise Invalid("되돌릴 벽 고치기가 없어요")
+        snap = stack.pop()
+        room = self._load_room(pid)
+        fixed = room.model_validate({**json.loads(room.model_dump_json()), **snap["room"]})
+        ss = p["scene_state"]
+        for k in SS_WALL_KEYS:
+            if k in snap["ss"]:
+                ss[k] = snap["ss"][k]
+            else:
+                ss.pop(k, None)
+        for x in ss.get("placements") or []:
+            if x["placement_id"] in snap["placements"]:
+                x.update(snap["placements"][x["placement_id"]])
+        for z in self.list_zones(pid):
+            if z["zone_id"] in snap["zones"]:
+                self.db.put("zone", z["zone_id"], {**z, **snap["zones"][z["zone_id"]]}, parent=pid)
+        if p.get("floorplan") is not None:
+            if snap["wall_edits"] is None:
+                p["floorplan"].pop("wall_edits", None)
+            else:
+                p["floorplan"]["wall_edits"] = snap["wall_edits"]
+        f.write_text(json.dumps(stack, ensure_ascii=False), encoding="utf-8")
+        return self._wall_saved(pid, p, fixed, {"undone": True})
+
+    def _wall_saved(self, pid: str, p: dict, fixed, out: dict) -> dict:
+        self._save_room(pid, fixed)
+        self._rejudge_all(self.get_room(pid), p)
+        self._save_project(p)
+        self._rebuild(pid)
+        return {"project_id": pid, **out, "version": self.get_project(pid)["version"]}
+
+    def _wall_or_404(self, room, wall_id: str):
+        from .service import NotFound
+        try:
+            return room.wall(wall_id)
+        except KeyError:
+            raise NotFound(f"벽 없음: {wall_id}")
+
+    def move_wall(self, pid: str, wall_id: str, distance_m: float) -> dict:
+        """벽 하나를 수직으로 옮긴다 (+ = 집 바깥쪽). 닿은 벽은 늘고 줄고, 새시까지 밀면 합친다 (worker/wall_edit.move_wall).
+        그 벽에 붙여 놓은 제품과 그 벽 위에 있던 영역 꼭짓점은 같이 옮긴다. 판정은 모두 다시 계산한다."""
+        from .service import Invalid
+
+        room = self._load_room(pid)
+        p = self.get_project(pid)
+        old = self._wall_or_404(room, wall_id)
+        try:
+            fixed, info = move_wall(room, wall_id, distance_m)
+        except ValueError as e:
+            raise Invalid("그만큼 옮기면 옆 벽 끝을 넘어가요. 덜 옮겨 주세요" if str(e) == "crossed" else "옮길 거리는 1 mm ~ 6 m로 적어 주세요")
+        if len(fixed.walls) < MIN_WALLS:
+            raise Invalid("벽을 이만큼 옮기면 집이 남지 않아요")
+        self._push_wall_undo(pid, p, room)
+        delta = info["delta"]
+        for x in p["scene_state"].get("placements") or []:  # 그 벽에 붙여 놓은 제품은 벽과 같이 간다
+            if x.get("wall_id") == wall_id or moved_points([x["center_xz"]], old, (1.0, 0.0)) != [tuple(x["center_xz"])]:  # 벽에 단 창·문은 벽 위에 있다
+                x["center_xz"] = [round(x["center_xz"][0] + delta[0], 4), round(x["center_xz"][1] + delta[1], 4)]
+        for z in self.list_zones(pid):
+            poly = [list(q) for q in moved_points(z["polygon_m"], old, delta)]
+            if poly != [list(q) for q in z["polygon_m"]]:
+                self.db.put("zone", z["zone_id"], {**z, "polygon_m": poly}, parent=pid)
+        frame = self._drawing_frame(pid, p)
+        if p.get("floorplan") and frame is not None:  # 도면을 다시 맞춰도 남게: 바뀐 벽은 지우고 새로 그린 것으로, 그 벽의 문·창도
+            back = self._inverse(frame)
+            seg = lambda w: (back(w.start), back(w.end))  # noqa: E731
+            changed = [wall_id, *info["stretched"], *info["removed"]]
+            now = {w.wall_id for w in fixed.walls}
+            redrawn = [w for w in [wall_id, *info["stretched"], *info["added"]] if w in now]
+            put = [(*(back(q) for q in opening_span(fixed, o)), o.type) for o in fixed.openings if o.wall_id in redrawn]
+            p["floorplan"]["wall_edits"] = log_edit(p["floorplan"].get("wall_edits"), [seg(room.wall(w)) for w in dict.fromkeys(changed)],
+                                                    [seg(fixed.wall(w)) for w in redrawn], put=put)
+        self._forget_walls(p, set(info["removed"]), fixed)
+        return self._wall_saved(pid, p, fixed, info)
+
+    def set_wall_height(self, pid: str, wall_id: str, height_m: float) -> dict:
+        """벽 높이를 바꾼다 (허리벽·난간벽, 발코니를 막는 벽). 벽 위로 나가는 문·창은 줄이고, 안 남으면 뺀다."""
+        from .service import Invalid
+
+        room = self._load_room(pid)
+        p = self.get_project(pid)
+        self._wall_or_404(room, wall_id)
+        try:
+            fixed, gone = set_wall_height(room, wall_id, height_m)
+        except ValueError:
+            raise Invalid("벽 높이는 100 ~ 5,000 mm로 적어 주세요")
+        # shortcut: 높이는 도면 고친 기록(wall_edits)에 안 적는다. 스캔 + 도면 집에서 도면을 다시 맞추면 원래 높이로 돌아간다
+        self._push_wall_undo(pid, p, room)
+        return self._wall_saved(pid, p, fixed, {"wall_id": wall_id, "height_m": fixed.wall(wall_id).scanned.height_m, "openings_removed": gone})
+
+    def add_wall_opening(self, pid: str, wall_id: str, kind: str, width_m: float, height_m: float | None = None,
+                         sill_m: float | None = None, style: str | None = None, offset_m: float | None = None) -> dict:
+        """편집기에서 벽에 문·창을 새로 낸다 (발코니를 막은 벽에 창 넣기). 자리를 안 주면 벽 가운데."""
+        from .service import Invalid
+
+        room = self._load_room(pid)
+        p = self.get_project(pid)
+        w = self._wall_or_404(room, wall_id)
+        L = math.dist(w.start, w.end)
+        off = (L - width_m) / 2 if offset_m is None else offset_m
+        try:
+            fixed, [oid] = edit_openings(room, put=[(wall_id, kind, off, width_m)])
+            if height_m is not None or sill_m is not None or style:
+                fixed = resize_opening(fixed, oid, None, height_m, sill_m, style)
+        except NoRoom:
+            raise Invalid("그 벽에는 그 폭이 들어갈 자리가 모자라요. 폭을 줄이거나 다른 벽에 넣어 주세요")
+        except ValueError:
+            raise Invalid("창 아래 높이와 창 높이를 더한 값이 천장보다 낮게 적어 주세요")
+        self._push_wall_undo(pid, p, room)
+        return self._wall_saved(pid, p, fixed, {"opening_id": oid})

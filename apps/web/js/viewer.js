@@ -76,6 +76,7 @@ const GLAZED = new Set(["decor:window", "decor:glassdoor"]); // 벽에 다는 �
 // 넓게 늘린 창은 네 짝짜리 모델로 그린다 (두 짝을 늘리면 한 짝이 너무 넓어진다)
 const modelKey = (p) => (p.sku === "decor:glassdoor" && p.size_m?.[0] >= WIDE_DOOR_M ? "decor:glassdoor4"
   : p.sku === "decor:window" && p.size_m?.[0] >= WIDE_WINDOW_M ? "decor:window4" : p.sku);
+const BLOCK_SKUS = new Set(["decor:wall", "decor:partition"]); // 세운 벽: 그 자리 원래 문·창을 벽으로 바꾼다
 const WALL_SKU = "decor:wall", DOOR_SKU = "decor:door", DOOR_JAMB_M = 0.036, DOOR_FACE_M = 0.018, DOOR_OPEN_RAD = (78 * Math.PI) / 180; // 문짝 왼쪽 끝과 앞면 자리: build_furniture.py door와 같게
 
 // 제품 모델: 한 번 받아 두고 배치마다 복제한다 (화면을 바꿔도 다시 받지 않는다)
@@ -599,6 +600,7 @@ export function makeViewer(el, handlers = {}) {
   const swingDoors = (dt, on) => {
     doorsBusy = false;
     for (const d of model?.userData.doors || []) {
+      if (d.opening?.userData.replaced) continue; // 새로 단 문으로 바뀐 원래 문: 안 그리니 열지도 않는다
       const far = Math.hypot(cam.position.x - d.mid[0], cam.position.z - d.mid[1]);
       d.want = !on ? 0 : far < DOOR_NEAR_M ? 1 : far > DOOR_FAR_M ? 0 : d.want ?? 0;
       if (dt != null && Math.abs(d.want - d.open) < 1e-3) { if (d.open === d.want) continue; d.open = d.want; }
@@ -685,6 +687,7 @@ export function makeViewer(el, handlers = {}) {
   };
 
   let down = null, dragging = null, lightDrag = null; // lightDrag: 천장 조명을 천장 면을 따라 끌기
+  let wallDrag = null; // 발코니 확장: 고른 벽을 바닥을 따라 수직으로 끌기 ({id, moved})
   let grabbing = null, rotKey = false; // 누른 채 끌어 잡기, E를 누른 채 돌리기
   const GRAB_PX = 6, SPIN_RAD_PER_PX = 0.012, SNAP_RAD = Math.PI / 4, WHEEL_RAD = Math.PI / 12;
   // 내장 그래픽처럼 느린 PC에서는 곱게 그린 한 장이 오래 걸려 둘러볼 때 뚝뚝 끊긴다.
@@ -804,9 +807,13 @@ export function makeViewer(el, handlers = {}) {
   // ---------- 해 ----------
   // realSun: null이면 보기 좋은 기본 해(카메라 왼쪽 위). 있으면 {direction:[x,y,z](해 쪽), color, intensity(0~1), up}
   let realSun = null, shell = null, roomR = 8;
-  // 새로 단 창·유리문 자리: 벽을 뚫고, 볕도 그리로 든다
-  const glazedSpots = (list) => (list || []).filter((p) => (GLAZED.has(p.sku) || p.sku === DOOR_SKU) && p.size_m)
-    .map((p) => ({ x: p.center_xz[0], y: (p.base_m || 0) + p.size_m[1] / 2, z: p.center_xz[1], w: p.size_m[0], h: p.size_m[1], door: p.sku === DOOR_SKU }));
+  // 새로 단 창·유리문 자리: 벽을 뚫고, 볕도 그리로 든다. 세운 벽(block)은 뚫지 않고 그 자리 원래 문·창만 없앤다 (room3d.js cutWalls)
+  const glazedSpots = (list) => (list || []).filter((p) => (GLAZED.has(p.sku) || p.sku === DOOR_SKU || BLOCK_SKUS.has(p.sku)) && p.size_m && p.center_xz)
+    .map((p) => {
+      const a = (p.yaw_rad ?? Math.PI / 2) - Math.PI / 2;
+      return { x: p.center_xz[0], y: (p.base_m || 0) + p.size_m[1] / 2, z: p.center_xz[1], w: p.size_m[0], h: p.size_m[1], door: p.sku === DOOR_SKU,
+        ...(BLOCK_SKUS.has(p.sku) ? { block: true } : {}), along: [+Math.cos(a).toFixed(4), +Math.sin(a).toFixed(4)] };
+    });
   let spotKey = "";
   const openWalls = (list, force = false) => {
     if (!model) return;
@@ -815,7 +822,7 @@ export function makeViewer(el, handlers = {}) {
     spotKey = key;
     cutWalls(model, spots);
     if (shell) { model.remove(shell); shell.traverse((o) => o.geometry?.dispose()); }
-    shell = shadowShell({ traverse: (visit) => model.traverse((node) => { if (!isSceneNodeHidden(node)) visit(node); }) }, spots.filter((s) => !s.door));
+    shell = shadowShell({ traverse: (visit) => model.traverse((node) => { if (!isSceneNodeHidden(node)) visit(node); }) }, spots.filter((s) => !s.door && !s.block));
     shell.visible = !!realSun;
     model.add(shell);
     refreshCeilings();
@@ -1254,7 +1261,7 @@ export function makeViewer(el, handlers = {}) {
     if (routerG.visible) targets.push(routerG);
     if (model) model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object" && o.visible) targets.push(o); });
     // 스캔한 문·창도 눌러서 고른다 (폭 바꾸기). 원래 상자는 안 보이지만 고르는 데 쓴다
-    if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && (o.userData?.kind === "door" || o.userData?.kind === "window")) targets.push(o); });
+    if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && (o.userData?.kind === "door" || o.userData?.kind === "window")) targets.push(o); });
     if (wallPick && model) {
       // 벽 철거 고르기: 벽만 맞힌다
       const walls = [];
@@ -1283,7 +1290,7 @@ export function makeViewer(el, handlers = {}) {
   const hoverHit = (e) => {
     setNdc(e);
     const targets = [];
-    model?.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && (o.userData?.kind === "object" || o.userData?.kind === "window")) targets.push(o); });
+    model?.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && (o.userData?.kind === "object" || o.userData?.kind === "window")) targets.push(o); });
     products.traverse((o) => { if (o.isMesh && o.visible && o.userData.placementId) targets.push(o); }); // 놓은 가구도 (치울 수 있는지는 화면이 정한다)
     const o = ray.intersectObjects(targets, false)[0]?.object;
     if (o?.userData.placementId) return { type: "placement", id: o.userData.placementId };
@@ -1506,6 +1513,13 @@ export function makeViewer(el, handlers = {}) {
     const hit = pick(e);
     down = { x: e.clientX, y: e.clientY, hit, p: floorPoint(e) };
     if (e.ctrlKey || e.metaKey || e.shiftKey) return; // Ctrl(⌘)·Shift+클릭은 고르기에 더하기·빼기만 (잡거나 끌지 않는다)
+    if (hit?.type === "wall" && handlers.wallDrag?.(hit.id)) { // 확장: 고른 벽을 누른 채 끌면 그 벽이 따라온다 (놓으면 저장)
+      e.preventDefault();
+      ctl.enabled = false;
+      wallDrag = { id: hit.id, moved: false };
+      renderer.domElement.setPointerCapture?.(e.pointerId);
+      return;
+    }
     const lp = hit?.type === "light" && handlers.lightDrag?.(hit.id);
     if (lp) {
       // 천장에 단 조명은 천장 높이 평면을 따라온다 (위에 올린 물건과 같은 surfmove 계산). 누른 자리 그대로 잡는다
@@ -1603,6 +1617,12 @@ export function makeViewer(el, handlers = {}) {
       }
       return;
     }
+    if (wallDrag) {
+      if (!wallDrag.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) wallDrag.moved = true;
+      const p = wallDrag.moved && floorPoint(e, 0.001);
+      if (p) handlers.onWallDrag?.(wallDrag.id, p, { free: e.altKey });
+      return;
+    }
     const p = floorPoint(e, dragging ? 0.01 : 0.05);
     if (!p) return;
     if (dragging && dragging.start) {
@@ -1636,6 +1656,12 @@ export function makeViewer(el, handlers = {}) {
     }
     if (stretchDrag) { down = null; endStretch(); return; }
     if (ringDrag) { down = null; endRing(); return; }
+    if (wallDrag) {
+      const g = wallDrag;
+      wallDrag = null;
+      ctl.enabled = true;
+      if (g.moved) { down = null; handlers.onWallDrop?.(g.id, floorPoint(e, 0.001), { free: e.altKey }); return; }
+    }
     if (lightDrag) {
       const g = lightDrag;
       lightDrag = null;
@@ -2204,6 +2230,22 @@ export function makeViewer(el, handlers = {}) {
       rotRing.getObjectByName("arm").rotation.y = rotY(info.kind, info.yaw);
     },
     ringDragging: () => !!ringDrag,
+    /** 스캔 가구 크기를 끄는 동안 바로 보여 준다 (놓으면 서버가 3D를 새로 만든다). xz 가운데, size [폭, 높이, 깊이] m.
+     *  고르기용 상자는 크기를 그대로, 그 위에 씌운 가구 모델은 처음 크기에서 늘어난 비율만큼 늘린다. 바닥 높이는 그대로 */
+    sizeObject(id, xz, size) {
+      const nodes = heldNodes({ kind: "object", id }), box = nodes.find((o) => o.isMesh && !o.userData.objectId);
+      if (!box) return;
+      const b0 = (box.userData.size0 ||= { s: box.scale.clone(), y: box.position.y });
+      box.scale.set(size[0], size[1], size[2]);
+      box.position.set(xz[0], b0.y - b0.s.y / 2 + size[1] / 2, xz[1]);
+      for (const o of nodes) {
+        if (o === box) continue;
+        const f0 = (o.userData.size0 ||= o.scale.clone());
+        o.scale.set((f0.x * size[0]) / b0.s.x, (f0.y * size[1]) / b0.s.y, (f0.z * size[2]) / b0.s.z);
+        o.position.x = xz[0]; o.position.z = xz[1];
+      }
+      renderer.shadowMap.needsUpdate = true;
+    },
     /** 장 끝 손잡이 {id, xz, yaw, w, d, y, deep}. null이면 숨긴다. deep이면 앞뒤 손잡이도 낸다 */
     setStretch(info) {
       if (stretchDrag) return; // 늘리는 중에는 그대로
@@ -2427,6 +2469,20 @@ export function makeViewer(el, handlers = {}) {
       return { furniture, products: products.children.length };
     },
     /** 평면 좌표 [x, z] 쪽으로 시점을 부드럽게 옮긴다 (보는 각도·거리는 그대로) */
+    /** 누른 자리에서 처음 맞는 것이 (흐려지지 않은) 벽이면 그 벽 id. 바닥이나 흐린 벽 너머면 null.
+     *  평소 클릭은 벽을 고르지 않는다(가구 고르기용). 빈 곳을 눌렀을 때 벽 고치기 카드를 열려고 따로 본다 */
+    wallAt(e) {
+      if (!model || walk) return null;
+      setNdc(e);
+      // 흐린 벽(카메라 쪽)은 내려다볼 때는 그 너머를 누른 것으로 치고, 눈높이로 볼 때는 그 벽을 누른 것으로 친다
+      toCam.copy(cam.position).sub(ctl.target);
+      const level = Math.atan2(toCam.y, Math.hypot(toCam.x, toCam.z)) < THREE.MathUtils.degToRad(25);
+      const solid = (o) => level || [].concat(o.material).every((m) => (m.opacity ?? 1) > 0.5);
+      const hits = [];
+      model.traverse((o) => { if (o.isMesh && o.visible && (o.userData?.kind === "floor" || (o.userData?.kind === "wall" && solid(o)))) hits.push(o); });
+      const h = ray.intersectObjects(hits, false)[0];
+      return h && h.object.userData?.kind === "wall" ? h.object.name : null;
+    },
     /** 벽 고르기 켜기/끄기. tint: true = 모든 벽을 붉게(철거), false = 그대로(길이 재기), "hover" = 커서가 올라간 벽만 옅게(맞춤가구 벽 고르기).
      *  켜면 클릭이 벽({type:"wall", id})을 맞히고, 벽 위에서 커서가 바뀐다 */
     setWallPick(on, tint = true) {
