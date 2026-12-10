@@ -4,7 +4,8 @@
 // 천천히 차오르되 다음 단계 경계를 넘지 않는다. 진행값을 지어내지 않는다.
 import { api, apiUrl, authToken, esc } from "./core.js";
 import { openHomePanel, openOnboarding } from "./homeinfo.js";
-import { createScene, ISO_CSS } from "./makescene.js";
+import { COVER, createScene, ISO_CSS, letterCorners, UNFOLD_SEC } from "./makescene.js";
+import { foldPage, landingMatrix } from "./letterfold.js";
 import { stepGauge } from "./makegauge.js";
 import { openWallCheck } from "./wallcheck.js";
 import { MADE, waitScene } from "./sceneready.js";
@@ -73,9 +74,12 @@ function addCss() {
 
 /** scan(USDZ)·plan(도면) 중 하나 이상으로 집을 만든다. extra(p)는 스캔으로 집을 만든 뒤 도면을 맞추는 일.
  *  open(p)는 3D 화면을 여는 일: 집이 생기면 이 화면 밑에서 먼저 연다.
+ *  fold면 지금 화면이 편지처럼 접혀 작업대로 날아간다 (동작 줄이기를 켰으면 접지 않는다).
  *  집(project)을 돌려준다. 실패하면 화면을 닫고 오류를 던진다. */
-export async function makeHome({ scan, plan, extra = null, open }) {
+export async function makeHome({ scan, plan, extra = null, open, fold = false }) {
   addCss();
+  const folding = fold && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sources = folding ? [...document.querySelectorAll("header.top, #app")] : [];
   const drawing = !!(plan || extra); // 도면이 있으면 설문 전에 벽부터 확인한다
   const segs = scan ? SCAN_SEGS(!!extra) : PLAN_SEGS;
   const job = `mk_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
@@ -95,12 +99,20 @@ export async function makeHome({ scan, plan, extra = null, open }) {
         <ol class="mk-steps">${steps.map((t) => `<li>${t}</li>`).join("")}</ol>
       </div>
     </div>`;
+  if (folding) el.classList.add("mk-await"); // 편지가 날아오기 직전까지 카드는 숨겨 둔다
   document.body.append(el);
   const under = [...document.querySelectorAll("header.top, #app")]; // 밑에 가려진 화면은 Tab·누르기가 닿지 않게
   const cover = (on) => under.forEach((x) => (x.inert = on));
   cover(true);
   const $ = (id) => document.getElementById(id);
-  const scene = createScene($("mkStage"));
+  const scene = createScene($("mkStage"), { letter: folding });
+  // 접는 동안에도 올리기와 게이지는 이미 돈다. 편지가 내려앉으면(실패해도) 작업대 그림을 이어 간다
+  const letter = folding ? foldPage({
+    sources, cover: COVER,
+    reveal: () => el.classList.remove("mk-await"),
+    target: (W, H) => landingMatrix({ W, H, stage: $("mkStage").querySelector("svg").getBoundingClientRect(), corners: letterCorners() }),
+  }) : null;
+  letter?.done.catch(() => {}).finally(() => { el.classList.remove("mk-await"); scene.land(); });
   const gauge = el.querySelector(".mk-gauge");
   const stepsEl = [...el.querySelectorAll(".mk-steps li")];
 
@@ -137,7 +149,7 @@ export async function makeHome({ scan, plan, extra = null, open }) {
   raf = requestAnimationFrame(frame);
   // 탭이 뒤에 있으면 브라우저가 화면 그리기(requestAnimationFrame)를 멈춘다. 그때도 게이지가 가서 집이 열리게 타이머로도 민다
   const beat = setInterval(() => tick(performance.now()), 250);
-  const close = () => { cancelAnimationFrame(raf); clearInterval(beat); scene.destroy(); el.remove(); cover(false); };
+  const close = () => { letter?.cancel(); cancelAnimationFrame(raf); clearInterval(beat); scene.destroy(); el.remove(); cover(false); };
 
   // ---- 설문: 답은 들고 있다가 집이 생기면 넣는다. 도면이 있으면 벽 확인 뒤에 띄운다 ----
   let answers = null;
@@ -185,6 +197,8 @@ export async function makeHome({ scan, plan, extra = null, open }) {
     throw e;
   }
   const pid = p.project_id;
+  // 벽 확인·영역 찍기 창이 편지를 가리지 않게: 편지가 내려앉아 펼쳐지고 스캐너가 출발하는 데까지는 보여 준다
+  if (letter) await letter.done.catch(() => {}).then(() => new Promise((r) => setTimeout(r, UNFOLD_SEC * 1000 + 900)));
   if (drawing && (await openWallCheck({ pid, token: p.share_token })) === "left") { close(); return p; }
   // 벽 확인 다음: 영역(주방·거실…)과 콘센트·급수·배수를 한 화면에서 찍는다. 모르면 건너뛴다 (편집기에서 다시 열 수 있다)
   const room = await api(`/api/projects/${pid}/room`).catch(() => null);
