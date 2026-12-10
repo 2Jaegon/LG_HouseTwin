@@ -50,12 +50,13 @@ export function planView(svg, room, opts = {}) {
   const wrote = (x, y, size, text, up = 0) => { const c = V([x, y]); busy.push({ x: c[0], y: c[1] - up, w: textW(text, size), h: size }); };
   let html = "";
   const zoneNames = [];
+  let zoneText = "";
   for (const z of opts.zones || []) {
     const cls = z.purpose in { kitchen: 1, living: 1, bedroom: 1, utility: 1, veranda: 1, entrance: 1 } ? z.purpose : "other";
     const c = z.polygon_m.reduce((a, p) => [a[0] + p[0] / z.polygon_m.length, a[1] + p[1] / z.polygon_m.length], [0, 0]);
     html += `<polygon class="zone ${cls}" data-zone="${esc(z.zone_id)}" points="${z.polygon_m.map((p) => p.join(",")).join(" ")}" style="stroke-width:${sw(2)}px"/>`;
     const name = z.name || PURPOSE[z.purpose] || z.purpose;
-    html += T(c[0], c[1], sw(13), esc(name), `text-anchor="middle"`, "font-weight:700");
+    zoneText += T(c[0], c[1], sw(13), esc(name), `text-anchor="middle"`, `font-weight:700;pointer-events:none;stroke:#fff;paint-order:stroke;stroke-width:${sw(13) * 250}px`); // 가구 그림에 가리지 않게 맨 위에 (흰 테두리)
     wrote(c[0], c[1], sw(13), name, sw(13) * 0.35); // 글자 밑줄이 c에 온다: 상자는 그 위
     zoneNames.push(busy[busy.length - 1]);
   }
@@ -75,7 +76,7 @@ export function planView(svg, room, opts = {}) {
     }
   }
   // 방 이름: 벽 이름이 "거실 …"로 시작하니 평면도에 방이 보여야 한다. 직접 정한 영역 이름이 있는 자리는 그것을 쓴다
-  let roomText = "";
+  let roomText = zoneText;
   for (const r of roomNames(room, deg)) {
     const c = V(r.at), size = sw(11), width = textW(r.text, size);
     if ((opts.zones || []).some((z) => inPoly(r.at, z.polygon_m))) continue; // 영역으로 정한 자리는 영역 이름이 대신한다 (영역을 지우면 다시 나온다)

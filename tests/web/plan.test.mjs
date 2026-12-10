@@ -263,6 +263,14 @@ test("영역 안에 든 방 이름은 영역 이름으로 바뀌고, 영역을 �
   assert.ok(!bed.includes("침실 1") && bed.includes("침실 2") && bed.includes("거실"), `영역 밖 방 이름은 남는다: ${bed}`);
 });
 
+test("영역 이름은 가구·가전 그림 위에 쓴다 (주방 영역 이름이 아일랜드 밑에 숨었다)", () => {
+  const home = { ...named, objects: [{ object_id: "t1", category: "table", position: [2, 0, 1.5], yaw_rad: 0, bbox_m: { w: 1.6, h: 0.75, d: 0.9 } }] };
+  const svg = { setAttribute() {}, innerHTML: "" };
+  planView(svg, home, { zones: [{ zone_id: "z1", purpose: "kitchen", name: "주방", polygon_m: [[0, 0], [4, 0], [4, 3], [0, 3]] }] });
+  const name = svg.innerHTML.indexOf(">주방</text>"), obj = svg.innerHTML.lastIndexOf('data-obj="t1"');
+  assert.ok(obj > 0 && name > obj, "영역 이름이 가구보다 뒤에 그려진다");
+});
+
 test("올리기·누르기는 기존 평면도 조작을 덮어쓰지 않고, 한 번만 붙는다", () => {
   const heard = {}, tipBox = { innerHTML: "" };
   const svg = { setAttribute() {}, innerHTML: "", onpointerdown: "그대로", querySelector: (q) => (q === "#wallTip" ? tipBox : null),
