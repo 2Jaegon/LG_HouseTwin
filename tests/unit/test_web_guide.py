@@ -180,10 +180,11 @@ def test_toolbar_switches_and_one_button_toggles():
 
 
 def test_combo_panel_and_haeuni_use_server_combos():
-    """지예: 가전 종류와 목표 가격을 고르면 조합 2~3개를 3D에 한 번에. 하우니는 나열 대신 조합·한 개 추천."""
+    """지예: 조합 2~3개를 3D에 한 번에. 따로 열던 '추천 배치' 창은 하우니로 모았다 (docs/hauni-flow/PLAN.md 2-C)."""
     js = (WEB / "js" / "combos.js").read_text(encoding="utf-8")
-    assert 'id="comboBudget"' in js and 'id="comboCats"' in js and "/combos" in js and "/apply" in js
-    assert 'id="comboBtn"' in REMODEL and "comboPopHtml()" in REMODEL
+    assert "/combos" in js and "/apply" in js and "comboPopHtml" not in js
+    assert 'id="comboBtn"' not in REMODEL and "comboPopHtml()" not in REMODEL and "배치 추천</button>" not in REMODEL
+    assert "하우니에게 맡기기" in REMODEL and "직접 설계하기" in REMODEL
     assert "/assist" in REMODEL and "/style/ai`, { prompt })" not in REMODEL.split("botForm.onsubmit", 1)[1]
     css = (WEB / "studio.css").read_text(encoding="utf-8")
     assert ".canvas > .sim-switches" in css
@@ -376,3 +377,23 @@ def test_file_menu_is_a_disclosure_not_an_aria_menu():
 def test_docked_panels_keep_keyboard_focus():
     """ui-ux-pro-max 검토: 문 열기 창을 열고 닫을 때 키보드 포커스가 body로 사라지지 않게."""
     assert "focusDocked(" in REMODEL and 'focusDocked("#actDoor")' in REMODEL
+
+
+def test_people_choices_are_one_list_for_onboarding_and_hauni():
+    """온보딩(1인~4인 이상)과 하우니(1인~5인 이상)가 따로 고르던 가구원 수를 한 목록으로 (docs/hauni-flow/PLAN.md P0-3).
+    하우니는 온보딩 답을 미리 눌러 두고 다시 묻지 않는다."""
+    people = (WEB / "js" / "people.js").read_text(encoding="utf-8")
+    assert 'PEOPLE_OPTIONS = ["1인", "2인", "3인", "4인 이상"]' in people
+    for name in ("homeinfo.js", "hauni.js"):
+        js = (WEB / "js" / name).read_text(encoding="utf-8")
+        assert 'from "./people.js"' in js and "PEOPLE_OPTIONS" in js, name
+        assert "5인 이상" not in js, name
+    assert "personaHtml(homeInfo?.profile?.people)" in REMODEL
+
+
+def test_hauni_hint_bubble_hides_while_previewing_a_plan():
+    """배포 사이트 1440×900에서 하우니 말풍선(#botHint)이 미리 보기 막대의 '이 안 적용'·'그만 보기'를 덮어 누를 수 없었다.
+    미리 보기 중(.studio.kit-on)에는 말풍선을 숨긴다 (같은 때 숨기는 .act-bar와 같은 규칙)."""
+    css = (WEB / "studio.css").read_text(encoding="utf-8")
+    rule = re.search(r"\.studio\.kit-on \.bot-hint[^{]*\{([^}]*)\}", css)
+    assert rule and "display: none" in rule.group(1)

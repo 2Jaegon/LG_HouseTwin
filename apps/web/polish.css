@@ -14,9 +14,9 @@
 
 /* ---- 공통 버튼 ---- */
 button.primary:disabled, .btn.primary[aria-disabled="true"] {
-  background: var(--line); border-color: var(--line); color: #9b948a; opacity: 1; box-shadow: none; cursor: default;
+  background: var(--drafting); border-color: var(--line); color: var(--graphite); opacity: 1; box-shadow: none; cursor: default;
 }
-button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible { outline: 2px solid var(--lg); outline-offset: 2px; }
+button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* ---- 첫 화면 ---- */
 .start-box { gap: 14px; padding: 20px; }
@@ -47,8 +47,8 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .studio:not(.app) .studio-title .sub { display: none; }
 .fbtn { height: 36px; padding: 0 14px; border-radius: 999px; border-color: transparent; background: rgba(255, 255, 255, .7); font-weight: 600; }
 .fbtn:hover:not(:disabled) { background: #fff; border-color: var(--line); }
-.fbtn.primary { border-radius: 999px; background: var(--ink); border-color: var(--ink); color: #fff; }
-.fbtn.primary:hover:not(:disabled) { background: #34322f; border-color: #34322f; }
+.fbtn.primary { border-radius: 999px; background: var(--lg); border-color: var(--lg); color: #fff; }
+.fbtn.primary:hover:not(:disabled) { background: var(--lg-deep); border-color: var(--lg-deep); }
 
 /* ---- 3D 위 도구줄: 버튼마다 테두리 대신 한 묶음 ---- */
 .stage .toolbar { border-bottom: 0; padding: 8px 10px; gap: 4px; }
@@ -56,15 +56,15 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .stage .toolbar .icon-btn { border: 0; background: none; border-radius: var(--r-in); color: var(--ink); transition: background-color .12s; }
 .stage .toolbar .icon-btn:hover:not(:disabled) { background: #fff; box-shadow: 0 1px 2px rgba(60, 48, 30, .08); }
 .stage .toolbar .icon-btn[data-l] { min-width: 52px; height: 44px; }
-.stage .toolbar .icon-btn[data-l]::after { font-size: 10.5px; font-weight: 500; color: var(--graphite); }
+.stage .toolbar .icon-btn[data-l]::after { font-size: 12px; font-weight: 500; color: var(--graphite); }
 .stage .toolbar .icon-btn.on, .stage .toolbar .icon-btn[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
 .stage .toolbar .icon-btn.on::after, .stage .toolbar .icon-btn[aria-pressed="true"]::after { color: rgba(255, 255, 255, .85); }
-.stage .toolbar .icon-btn:disabled { opacity: .3; }
+.stage .toolbar .icon-btn:disabled { opacity: .45; }
 .stage .toolbar .furn-btn { border-radius: 999px; font-weight: 600; }
 
 /* ---- 왼쪽 카테고리: 빨간 알약 대신 흰 손잡이가 움직이는 세그먼트 ---- */
 .lib .lib-tabs { padding: 3px; gap: 0; border-radius: 12px; background: var(--warm-grey); }
-.lib .lib-tabs button { padding: 7px 2px; border-radius: 9px; font-size: 12.5px; font-weight: 500; color: var(--graphite); transition: background-color .15s, color .15s; }
+.lib .lib-tabs button { padding: 7px 2px; border-radius: var(--r-in); font-size: 13px; font-weight: 500; color: var(--graphite); transition: background-color .15s, color .15s; }
 .lib .lib-tabs button:hover { background: rgba(255, 255, 255, .55); color: var(--ink); }
 .lib .lib-tabs button.on, .lib-tabs [data-tab].on {
   background: #fff; color: var(--lg); border-color: transparent; font-weight: 700; box-shadow: 0 1px 2px rgba(60, 48, 30, .12), 0 0 0 .5px rgba(60, 48, 30, .06);
@@ -119,10 +119,6 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .studio:not(.app) .side .order-bar:has(.order-total[hidden]) { display: flex; justify-content: flex-end; }
 .studio:not(.app) .side .order-bar .ghost { width: auto; padding: 10px 18px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .94); font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .studio:not(.app) .side .order-bar .ghost:hover { background: #fff; }
-/* 추천 배치: 흰 글자가 흰 바탕에 묻혀 안 보이던 버튼. 도구 묶음과 같은 흰 알약으로 */
-.stage .toolbar .combo-btn { height: 40px; padding: 0 16px; border: 0; background: #fff; color: var(--ink); font-size: 13px;
-  box-shadow: 0 1px 2px rgba(60, 48, 30, .06), 0 6px 16px -10px rgba(60, 48, 30, .25); }
-.stage .toolbar .combo-btn:hover, .stage .toolbar .combo-btn[aria-expanded="true"] { background: #fff; color: var(--lg); }
 /* 상세 창 버튼: 주 버튼 한 줄 꽉, 나머지는 아래 한 줄에 나란히 (외톨이 버튼 줄바꿈 없이) */
 .pd-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pd-actions > :last-child:nth-child(2), .pd-actions > :only-child { grid-column: 1 / -1; }
@@ -130,16 +126,11 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .pd-actions > :is(button, .btn) { width: 100%; justify-content: center; text-align: center; border-radius: 999px; padding: 12px 14px; font-size: 14px; }
 .pd-actions > .ghost { background: var(--warm-grey); border-color: transparent; color: var(--ink); font-weight: 600; }
 .pd-actions > .ghost:hover { background: var(--line); }
-/* 상세 창이 열리면 뒤 버튼이 모서리로 비치지 않게 */
-.stage:has(.pd-modal:not([hidden])) .combo-btn { visibility: hidden; }
 /* 공간 용도 칩: 잘려 보이지 않게 줄을 넘긴다 */
 .fsec .use-chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; gap: 6px; }
-.studio.app .stage .toolbar .combo-btn { display: none; }
 .studio.app .studio-title { display: none; } /* 폰: 잘린 제목 대신 버튼만 */
 
 /* ---- 3차 (2026-12-02, p_019에서 직접 눌러 보고 고친 것) ---- */
-/* 추천 배치는 하우니 '배치 추천'으로 모았다: 3D 위 버튼은 뺀다 */
-.stage .toolbar .combo-btn { display: none !important; }
 /* 포커스 테두리: 레드 동그라미가 오류처럼 보여서 잉크색으로 */
 button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible { outline-color: rgba(29, 28, 26, .55); }
 /* 스크롤 막대는 얇고 옅게 */
@@ -305,7 +296,6 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
   padding: 3px;
   border-radius: 12px;
 }
-.combo-mood-label { display: block; margin: 12px 0 6px; font-size: var(--t-xs); color: var(--graphite); font-weight: 600; }
 
 /* 오른쪽 인스펙터 · 도면 정합 카드 · 하우니 대화창 */
 .side-tabs {
@@ -367,7 +357,7 @@ body:has(.mk) .onb-card {
 @media (max-width: 600px) { .visit-row2 { grid-template-columns: 1fr; } }
 .visit-field { margin-top: 12px; }
 .visit-field > label { margin: 0 0 6px; font-weight: 600; color: var(--ink); font-size: var(--t-sm); }
-.visit-field > label em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--lg); margin-left: 4px; }
+.visit-field > label em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--graphite); margin-left: 4px; }
 .visit-field input[aria-invalid="true"], .visit-field textarea[aria-invalid="true"] {
   border-color: var(--nofit); box-shadow: 0 0 0 3px rgba(185, 28, 28, .08);
 }
@@ -389,7 +379,7 @@ body:has(.mk) .onb-card {
 .visit-chip.sm { align-items: center; justify-content: center; text-align: center; padding: 9px 10px; }
 .visit-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 .visit-chip:hover { border-color: var(--ink); background: var(--sheet); }
-.visit-chip:has(:focus-visible) { outline: 2px solid var(--lg); outline-offset: 2px; }
+.visit-chip:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
 .visit-chip.on, .visit-chip:has(:checked) {
   border-color: var(--lg); background: #fff;
   box-shadow: inset 0 0 0 1px var(--lg);
@@ -398,10 +388,10 @@ body:has(.mk) .onb-card {
 .visit-chip.on b, .visit-chip.on span, .visit-chip:has(:checked) b, .visit-chip:has(:checked) span { color: var(--lg); }
 .visit-chip small { font-size: 11.5px; color: var(--graphite); line-height: 1.4; }
 
-/* 신청 항목: 칩 묶음은 fieldset, 제목은 label과 같게. 필수는 빨간 '필수', 선택은 회색 (선택) */
+/* 신청 항목: 칩 묶음은 fieldset, 제목은 label과 같게. 필수는 진한 회색 '필수', 선택은 연한 회색 (선택). 빨강은 신청 버튼과 고른 칩에만 */
 fieldset.visit-field { border: 0; padding: 0; min-width: 0; }
 .visit-field > legend { padding: 0; margin: 0 0 6px; font-weight: 600; color: var(--ink); font-size: var(--t-sm); }
-.visit-field > legend em, .visit-legend em, .visit-check em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--lg); margin-left: 4px; }
+.visit-field > legend em, .visit-legend em, .visit-check em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--graphite); margin-left: 4px; }
 .visit-legend { font-size: var(--t-xs); }
 .visit-month { margin-left: 6px; font-weight: 500; font-size: var(--t-xs); }
 .visit-legend em { margin: 0 2px 0 0; }
@@ -424,16 +414,16 @@ fieldset[aria-invalid="true"] .visit-days, .visit-days:has([aria-invalid="true"]
 
 /* 진행 막대: 접수 → 기사 배정 → 방문 예정 → 완료 */
 .visit-bar { list-style: none; margin: 2px 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-.visit-bar li { font-size: 11px; color: var(--graphite); padding-top: 7px; border-top: 3px solid var(--line); white-space: nowrap; }
+.visit-bar li { font-size: 12px; color: var(--graphite); padding-top: 7px; border-top: 3px solid var(--line); white-space: nowrap; }
 .visit-bar li.done { border-top-color: var(--fit); color: var(--ink); }
 .visit-bar li.now { border-top-color: var(--lg); color: var(--lg); font-weight: 700; }
 .visit-item .visit-when { font-size: var(--t-sm); font-weight: 600; color: var(--ink); }
 
 .visit-note-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .visit-tag {
-  display: inline-flex; align-items: center; padding: 4px 10px;
+  display: inline-flex; align-items: center; padding: 5px 12px;
   border-radius: 999px; border: 1px solid var(--line); background: var(--drafting);
-  font-size: 11.5px; color: var(--graphite); cursor: pointer;
+  font-size: 12.5px; color: var(--graphite); cursor: pointer;
 }
 .visit-tag:hover, .visit-tag:focus-visible { border-color: var(--ink); color: var(--ink); background: var(--sheet); }
 
@@ -574,3 +564,23 @@ html body .onb .onb-card { border: 1px solid var(--line-soft); box-shadow: 0 1px
 /* ui-ux-pro-max 검토 (12-09): 12px보다 작은 글자 없애기 */
 .studio .door-panel .dp-tag { font-size: 12px; } /* doors.css가 이 파일보다 늦게 읽혀서 한 단계 더 좁힌다 */
 @media (prefers-reduced-motion: reduce) { .studio .order-fold .ic { transition: none; } }
+
+/* ---- 화면 전체 점검 (2026-12-10, impeccable critique·audit) ----
+   폰 편집기 도구줄이 화면 밖으로 밀려 '벽 재기·가구 치우기·안내'가 안 보이던 것: 좁은 폰에서는 두 줄로.
+   윗줄은 치수 재기·영역·설비·우리 집 정보, 아랫줄은 이름 붙은 아이콘 묶음. 하우니 단추는 한 줄 내려 도구줄을 비킨다. */
+@media (max-width: 560px) {
+  .studio.app .toolbar { flex-wrap: wrap; overflow: visible; row-gap: 6px; }
+  .studio.app .toolbar .spacer { display: none; }
+  .studio.app .toolbar .icon-row { flex: 1 0 100%; justify-content: space-between; }
+  .studio.app .stage .toolbar .icon-btn[data-l] { height: 46px; min-width: 0; flex: 1; }
+  .studio.app .bot { top: calc(var(--topbar) + 166px); }
+}
+/* 손가락 화면: 아직 32px이던 살아 보기 스위치·로그인·신청 칩도 40px 이상 */
+@media (pointer: coarse) {
+  .sim-switches .simsw { min-height: 40px; }
+  .acct-btn { min-height: 40px; }
+  .visit-tag, .visit-back { min-height: 40px; }
+  .visit-check { min-height: 44px; }
+  #vLoginLink { display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; }
+  .start-foot a.quiet { padding: 12px 0; }
+}

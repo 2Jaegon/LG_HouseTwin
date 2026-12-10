@@ -192,6 +192,12 @@ const j = async (p) => (await fetch(BASE + p)).json();
   await wait(1500);
   pj = await project(pid);
   check("벽지 색 바꾸기", !!pj.scene_state.finish_ids?.wall, pj.scene_state.materials?.wall);
+  // 가전이 아닌 탭에서도 탭 줄이 남아 다른 탭으로 돌아갈 수 있어야 한다 (탭 줄이 1px로 접히던 것)
+  await page.click('#libTabs [data-tab="furniture"]');
+  await wait(600);
+  const tabsH = await page.$eval("#libTabs", (el) => el.getBoundingClientRect().height);
+  await page.click('#libTabs [data-tab="lg"]', { timeout: 4000 }).catch(() => {});
+  check("가구 탭에서 가전 탭으로 돌아가기", tabsH > 30 && (await page.$eval(".lib", (l) => l.dataset.tab)) === "lg", `탭 줄 높이 ${Math.round(tabsH)}px`);
 
   // 영역 그리기: 도면에 표시 창에서 영역 도구로 네 점을 찍고 첫 점을 다시 눌러 닫는다
   const zonesBefore = (await j(`/api/projects/${pid}/zones`)).length;

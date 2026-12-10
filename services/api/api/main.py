@@ -13,7 +13,7 @@ from collections import defaultdict, deque
 from functools import lru_cache
 from typing import Annotated, Literal, Optional
 
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Path, Query, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
@@ -835,11 +835,54 @@ class AssistIn(BaseModel):
                                       "air_purifier", "dryer"]]] = Field(None, max_length=6)
     life: Optional[LifeIn] = None  # 그때 읽은 생활 사실 (용량 범위를 조합에서도 지키려고)
     budget: Optional[int] = Field(None, ge=100_000, le=100_000_000)  # 생활에 맞는 가전을 고를 때 지킬 LG 가전 합계
+    kitchen_active: bool = False  # 하우니 주방 만들기 카드가 열려 있음 (모델 고르는 말만 그 카드로 보낸다)
 
 
 @app.post("/api/projects/{pid}/assist")
 def assist(pid: str, body: AssistIn, s: Service = S):
-    return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget)
+    return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget,
+                    kitchen_active=body.kitchen_active)
+
+
+class DesignApplyIn(BaseModel):
+    confirm: bool = False  # 직접 놓은 장을 바꾸게 되면 한 번 묻고, 고객이 '바꾸기'를 누르면 true
+
+
+class DesignStyleIn(BaseModel):
+    # 스타일만, 사진만(그 사진의 첫 스타일), 또는 둘 다
+    style: Optional[Literal["french_classic", "nordic", "mediterranean", "modern", "minimal", "natural", "white", "dark", "hotel",
+                            "vintage"]] = None
+    reference_id: Optional[str] = Field(None, max_length=64)
+
+
+@app.get("/api/projects/{pid}/design")
+def design_get(pid: str, s: Service = S):
+    return s.design(pid)
+
+
+@app.post("/api/projects/{pid}/design/plans/{plan_id}/preview")
+def design_preview(pid: str, plan_id: str = Path(max_length=40), s: Service = S):
+    return s.design_preview(pid, plan_id)
+
+
+@app.post("/api/projects/{pid}/design/plans/{plan_id}/apply")
+def design_apply(pid: str, body: DesignApplyIn, plan_id: str = Path(max_length=40), s: Service = S):
+    return s.design_apply(pid, plan_id, body.confirm)
+
+
+class DesignEditIn(BaseModel):
+    edit_id: str = Field(max_length=40)
+    ops: Optional[list[int]] = Field(None, max_length=20)  # '하나씩 고르기'로 고른 바뀌는 것 번호. 없으면 모두
+
+
+@app.post("/api/projects/{pid}/design/edit/apply")
+def design_edit_apply(pid: str, body: DesignEditIn, s: Service = S):
+    return s.design_edit_apply(pid, body.edit_id, body.ops)
+
+
+@app.put("/api/projects/{pid}/design/style")
+def design_style(pid: str, body: DesignStyleIn, s: Service = S):
+    return s.set_design_style(pid, body.style, body.reference_id)
 
 
 @app.delete("/api/projects/{pid}/combos/applied")
@@ -1594,11 +1637,12 @@ class OpeningSizeIn(BaseModel):
     height_m: Optional[float] = Field(None, gt=0, le=5, description="높이 (m)")
     sill_m: Optional[float] = Field(None, ge=0, le=4, description="바닥에서 창 아래까지 (m)")
     style: Optional[WindowStyle] = Field(None, description="창 종류: auto(크기로) · fixed 고정창 · sliding2·sliding4 미닫이")
+    offset_m: Optional[float] = Field(None, ge=0, le=60, description="벽을 따라 옮길 자리: 벽 시작에서 문·창 시작까지 (m)")
 
 
 @app.put("/api/projects/{pid}/openings/{oid}/size")
 def size_opening(pid: str, oid: str, body: OpeningSizeIn, s: Service = S):
-    return s.set_opening_size(pid, oid, body.width_m, body.height_m, body.sill_m, body.style)
+    return s.set_opening_size(pid, oid, body.width_m, body.height_m, body.sill_m, body.style, body.offset_m)
 
 
 class WallMoveIn(BaseModel):
@@ -1776,6 +1820,7 @@ class KitchenBriefIn(BaseModel):
     need: list[KitchenSlot] = Field(max_length=4, description="새로 들일 품목")
     owned: list[Sku] = Field(default_factory=list, max_length=10, description="이미 가진 가전 (금액에 넣지 않음)")
     purpose: Optional[str] = Field(None, max_length=100)
+    keep_existing: Optional[bool] = Field(None, description="기존 주방 가구를 그대로 두고 계산 (기본은 철거하고 계산)")
 
 
 class KitchenPicksIn(BaseModel):
@@ -1802,7 +1847,7 @@ def kitchen(pid: str, s: Service = S):
 
 @app.put("/api/projects/{pid}/kitchen/brief")
 def kitchen_brief(pid: str, body: KitchenBriefIn, s: Service = S):
-    return s.kitchen_brief(pid, body.need, body.owned, body.purpose)
+    return s.kitchen_brief(pid, body.need, body.owned, body.purpose, body.keep_existing)
 
 
 @app.put("/api/projects/{pid}/kitchen/picks")
@@ -2269,6 +2314,18 @@ def get_floorplan_place(pid: str, s: Service = S):
 def put_floorplan_place(pid: str, body: PlanPlaceIn, s: Service = S):
     """스캔한 부분을 도면 위 어디에 놓을지: 사람이 놓은 자리 또는 auto=true면 코드가 다시 찾은 자리"""
     return s.set_floorplan_place(pid, body.rot_deg, body.scale, body.tx, body.ty, auto=body.auto)
+
+
+class PlanSearchIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    at: Annotated[list[float], Field(min_length=2, max_length=2, description="도면에서 짚은 점 (도면 좌표 m)")]
+    radius_m: float = Field(default=2.0, ge=0.5, le=5.0)
+
+
+@app.post("/api/projects/{pid}/floorplan/search")
+def post_floorplan_search(pid: str, body: PlanSearchIn, s: Service = S):
+    """도면에서 짚은 점 둘레만 스캔 자리를 다시 찾는다. 확정이면 합치고, 아니면 후보(floorplan.match)만 돌려준다"""
+    return s.search_floorplan_place(pid, body.at, body.radius_m)
 
 
 class PlanChoiceIn(BaseModel):

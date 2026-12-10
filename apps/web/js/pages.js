@@ -149,7 +149,7 @@ export async function selfScan() {
       let p, fallbackPlanOnly = false;
       try {
         p = await makeHome({
-          scan: picked.scan, plan: picked.scan ? null : picked.plan, open: openHome,
+          scan: picked.scan, plan: picked.scan ? null : picked.plan, open: openHome, fold: true, // 화면이 편지로 접혀 날아간다
           // 스캔과 도면을 같이 올리면 스캔으로 집을 만든 뒤 도면 치수로 맞춘다. 도면에서 탈이 나도 집은 그대로 연다
           extra: picked.scan && picked.plan ? async (made) => {
             fp = (await uploadFloorplan(made.project_id, picked.plan, made.share_token).catch((e) => ({ floorplan: { note: e.message } }))).floorplan;

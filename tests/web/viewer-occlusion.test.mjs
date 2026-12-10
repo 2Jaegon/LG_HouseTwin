@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import * as THREE from '../../apps/web/vendor/three/three.module.min.js';
+import {quietSkip} from '../../apps/web/js/framegate.js';
 
 const source=await readFile(new URL('../../apps/web/js/viewer.js',import.meta.url),'utf8');
 // 실제 viewer 메서드를 경계에서 분리한다. Node는 WebGL을 모사하지 않고 변경 신호·요청 순서만 검사한다.
@@ -21,6 +22,7 @@ function placementsEnv(){
   const env={THREE,last:{list:[],selectedId:null},roomEnvDirty:false,warmSig:'',warmNeeded:false,templates:new Map(),products:new THREE.Group(),dragging:null,held:null,
     setCarve(){},openWalls(){},builtWallHoles:()=>[],modelKey:p=>p.sku,productBox:p=>{const g=new THREE.Group();g.userData.placementId=p.placement_id;return g;},clear:g=>g.clear(),renderer:{shadowMap:{needsUpdate:false}},occlusionDirty:false};
   env.invalidateOcclusion=()=>{env.renderer.shadowMap.needsUpdate=true;env.occlusionDirty=true;};
+  env.placeBox=constant('placeBox',env);const box=env.productBox;env.productBox=p=>{const g=box(p);env.placeBox(g,p);return g;}; // 실제 productBox처럼 처음부터 그 자리에
   return env;
 }
 test('removing a placement removes geometry and dirties the shadow map before the next frame',()=>{
@@ -31,9 +33,13 @@ test('unchanged placements do not force another shadow/GTAO refresh',()=>{
   const env=placementsEnv(),set=method('setPlacements',env);set([placement],null);env.renderer.shadowMap.needsUpdate=false;env.occlusionDirty=false;
   set([placement],null);assert.equal(env.products.children.length,1);assert.equal(env.renderer.shadowMap.needsUpdate,false);assert.equal(env.occlusionDirty,false);
 });
+test('moving or turning a placement keeps its 3D object and only refreshes shadows (arrow keys show at once)',()=>{
+  const env=placementsEnv(),set=method('setPlacements',env);set([placement],null);const g=env.products.children[0];env.renderer.shadowMap.needsUpdate=false;env.occlusionDirty=false;
+  set([{...placement,center_xz:[0.1,0],yaw_rad:Math.PI/2}],null);assert.equal(env.products.children[0],g);assert.equal(g.position.x,0.1);assert.equal(env.occlusionDirty,true);
+});
 test('one dirty geometry frame refreshes GTAO even in forced lite mode and then returns to lite rendering',()=>{
   let full=0,lite=0;const env={THREE,roomEnvDirty:false,roomEnvAt:0,ROOM_ENV_REST_MS:700,ROOM_ENV_EVERY_MS:2500,lastBusy:0,fullRun:0,fullMs:0,held:null,dragging:null,doorsBusy:false,walkers:[],walkersPaused:false,
-    cam:{position:new THREE.Vector3(),quaternion:new THREE.Quaternion()},seenPos:new THREE.Vector3(),seenQuat:new THREE.Quaternion(),walk:null,warmNeeded:false,forceLite:true,sunBusy:false,wakeAt:0,drawnAt:0,QUIET_MS:500,QUIET_EVERY_MS:150,SETTLE_MS:220,WALK_SLOW_FRAME_MS:19,SLOW_FRAME_MS:28,liteFrames:0,
+    cam:{position:new THREE.Vector3(),quaternion:new THREE.Quaternion()},seenPos:new THREE.Vector3(),seenQuat:new THREE.Quaternion(),walk:null,starter:{visible:false},quietSkip,warmNeeded:false,forceLite:true,sunBusy:false,wakeAt:0,drawnAt:0,QUIET_MS:500,QUIET_EVERY_MS:150,SETTLE_MS:220,WALK_SLOW_FRAME_MS:19,SLOW_FRAME_MS:28,liteFrames:0,
     renderer:{shadowMap:{autoUpdate:false,needsUpdate:true},setRenderTarget(){},render(){lite++;}},composer:{render(){full++;}},scene:{background:null},occlusionDirty:true,occlusionFrames:0};
   const frame=constant('renderFrame',env);frame(1000,16);assert.equal(full,1);assert.equal(env.occlusionDirty,false);
   frame(1016,16);assert.equal(full,1);assert.equal(lite,1);

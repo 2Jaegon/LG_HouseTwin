@@ -9,6 +9,8 @@
 - 서버: `services/core/core/service_kitchen.py` (KitchenMixin), 계산: `services/recommender/recommender/kitchen_cases.py`
 - 화면: `apps/web/js/kitchenplan.js` (하우니 대화 안 카드 + 3D 아래 미리 보기 막대)
 - 상태: `scene_state.hauni_kitchen` = `{brief:{need, owned, purpose}, picks:{slot:[sku…]}, qty, cases, compare, home, applied}`. 새로 고쳐도 비교안을 다시 연다.
+- 비교안은 패널과 같은 배치안 엔진(`assembly_plans`)으로 만들고, 적용도 패널 조합 적용과 같은 길을 쓴다. 기존 주방 가구는 철거하고 계산하는 것이 기본이다.
+- 하우니 대화에서는 말을 모두 `POST /assist`로 보내고 서버가 의도로 나눈다. 모델 고르기 말만 이 주방 카드로 오고, 스타일·예산·공간 말("화이트 톤 주방이랑 거실")은 주방+거실 설계안으로 간다. 자세히는 [hauni-flow/PLAN.md](../hauni-flow/PLAN.md).
 
 ## 품목(slot)
 
@@ -21,7 +23,7 @@
 
 ## 묻는 것
 
-공간·벽·문·창·스캔 가구는 집에서 읽는다 (`space.walls` = 2 m 넘는 벽, 긴 순서). 묻는 것은 '무엇을 들일지'(need) 하나뿐이고, 이미 정했으면 묻지 않는다. 가진 가전(owned)은 고르면 금액에서 뺀다.
+공간·벽·문·창·스캔 가구는 집에서 읽는다 (`space.walls` = 2 m 넘는 벽, 긴 순서). 묻는 것은 '무엇을 들일지'(need) 하나뿐이고, 이미 정했으면 묻지 않는다. 온보딩에서 답한 인원·살 가전(`profile.planned`)·가진 가전(`home.owned`)은 다시 묻지 않고 "이렇게 알고 있어요"로 보여 준다. 가진 가전은 후보·금액에서 뺀다.
 
 ## 후보 카드
 

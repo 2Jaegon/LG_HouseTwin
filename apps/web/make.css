@@ -63,7 +63,7 @@
 .mk.mk-asking { place-items: end center; }
 .mk.mk-asking .mk-card { width: min(640px, 100%); padding: 12px 20px 16px; border-radius: 14px; }
 .mk.mk-asking :is(.mk-title, .mk-stage, .mk-steps) { display: none; }
-body:has(.mk-asking) .onb { place-items: center; padding-bottom: 116px; background: transparent; }
+body:has(.mk-asking) .onb { place-items: start center; padding-bottom: 116px; background: transparent; }
 body:has(.mk-asking) .onb-card { max-height: min(720px, calc(100dvh - 132px)); }
 body:has(.mk, .wc) #toast { z-index: 95; }
 body:has(.mk, .wc) { overflow: hidden; }
@@ -168,3 +168,19 @@ body:has(.mk, .wc) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .mk, .mk-steps li.now::before, .mk-fig.mk-scanning .mk-laser { animation: none; }
 }
+
+/* 3D로 만들기를 누르면 지금 화면이 편지처럼 접혀 작업대로 날아간다 (js/letterfold.js). 만드는 중 화면(85) 위, 벽 확인(88) 아래 */
+.lf { position: fixed; inset: 0; z-index: 87; pointer-events: none; perspective: 1800px; }
+.lf-paper { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+.lf-strip { position: absolute; left: 0; width: 100%; transform-style: preserve-3d; }
+.lf-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; }
+.lf-snap { position: absolute; left: 0; width: 100%; }
+.lf-lift .lf-face { box-shadow: 0 0 0 1px rgba(60, 48, 30, .08), 0 18px 40px -18px rgba(60, 48, 30, .35); }
+/* 뒷면은 편지지: 따뜻한 흰 종이에 옅은 줄. 위 띠 뒷면(편지 겉면)에 LG 로고 */
+.lf-back { transform: rotateX(180deg); background: #fbfaf8 repeating-linear-gradient(180deg, transparent 0 27px, #ece7df 27px 28px); }
+.lf-cover { display: grid; place-items: center; background: #fbfaf8; }
+.lf-cover img { display: block; }
+.mk.mk-await .mk-card { opacity: 0; transform: translateY(10px); }
+.mk .mk-card { transition: opacity .35s ease, transform .35s ease; }
+.mk-paper { fill: #fbfaf8; stroke: none; }
+.mk-paper.out { fill: #f5f2ed; }

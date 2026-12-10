@@ -1,29 +1,31 @@
-"""하우니로 시작: 빌트인 주방 비교 (docs/specs/hauni-kitchen.md).
+"""하우니로 시작: 빌트인 주방 비교 (docs/specs/hauni-kitchen.md, docs/hauni-flow/PLAN.md).
 
 흐름: 무엇을 들일지(need) → 품목별 후보 카드 → 여러 모델 고르기(picks) → 비교 케이스(곱집합) → 케이스마다 빌트인 배치 후보·판정
 → 순위(배치 가능 → 동선 → 색상) → 미리 보기 → 이 안 적용.
-- 상태는 scene_state.hauni_kitchen에 둔다 (새로 고쳐도 케이스를 다시 열 수 있게). 배치는 '적용'해야만 바뀐다.
-- 빌트인 배치는 벽면 맞춤가구 세트(service_runs)를 그대로 쓴다. 판정·겹침·문 가림은 그 코드가 한다 (화면 편집과 같은 검사).
+- 무엇을 들일지는 온보딩 답(scene_state.home.profile.planned)이 원본이다. 여기서 바꾸면 그쪽에 쓴다 (다시 묻지 않게).
+  가진 가전(home.owned)은 새로 살 후보가 아니고 금액에서 뺀다.
+- 상태(고른 모델·비교안)는 scene_state.hauni_kitchen에 둔다 (새로 고쳐도 케이스를 다시 열 수 있게). 배치는 '적용'해야만 바뀐다.
+- 빌트인 배치는 패널의 배치안 엔진(service_plans.assembly_plans)을 그대로 쓴다. 같은 가전이면 하우니와 패널이 같은 안을 낸다.
+  기존 주방 가구는 철거(숨김)하고 계산하는 것이 기본이다. '기존 장 유지'를 고르면 그대로 두고 계산한다.
 - 하우니의 말(say)은 고른 상태를 바꾸는 명령으로만 바꾼다. 가격·할인·판정·순위는 여기 코드가 계산한다.
 """
 from __future__ import annotations
 
-import copy
 import hashlib
 import json
 import math
 import re
 from datetime import date
 
-from recommender import bay
 from recommender.discounts import benefit_of
-from recommender.cabinet import KINDS
-from recommender.collide import bodies_from
-from recommender.kitchen_cases import FLOW_BASIS, make_cases, price_summary, rank_cases, walk_flow
-from recommender.runs import openings_on_wall, wall_axes
+from recommender.kitchen_cases import FLOW_BASIS, make_cases, price_summary, rank_cases
+from recommender.runs import josa
 
+from .ai_products import CATEGORY_KO
 from .config import ROOT
-from .decor import PREFIX
+from .service_area import FRONT_M, KITCHENISH, _seg_box_dist
+from .service_groups import OBJECT_KO
+from .service_home import SCAN_TO_CAT
 
 SLOTS = {
     "refrigerator": {"label": "냉장고", "cats": ("refrigerator",), "preset": "bay_fridge", "words": ("냉장고",)},
@@ -34,8 +36,9 @@ SLOTS = {
 ORDER = ("refrigerator", "kimchi", "dishwasher", "cooktop")
 MAX_CANDIDATES = 6
 MAX_PICKS = 3   # 품목마다 비교할 모델 수 (케이스가 너무 많아지지 않게)
-STAND_M = 0.45  # 작업 자리: 장 앞면에서 이만큼 앞 (설계 비교용)
-FLOW_PAD_M = 2.5
+MAX_LAYOUTS = 2  # 케이스마다 보여 줄 배치안 수 (엔진이 고른 순서대로)
+ARM_M = 3.0     # 주방 벽에서 이 거리 안, 옆 벽 앞에 있는 주방 가구도 같이 철거한다 (ㄱ자 주방의 다른 팔)
+CAT_SLOT = {c: s for s, v in SLOTS.items() for c in v["cats"]}  # 온보딩 가전 종류 → 하우니 품목
 DISCOUNTS = ROOT / "data" / "catalog" / "discounts.json"
 NUM_KO = {"한": 1, "하나": 1, "1": 1, "두": 2, "둘": 2, "2": 2}
 
@@ -126,6 +129,95 @@ class KitchenMixin:
             return []
         return [{"id": "need", "text": "새로 들일 가전을 골라 주세요", "options": [{"id": s, "label": SLOTS[s]["label"]} for s in ORDER]}]
 
+    # ---- 온보딩 답 (scene_state.home): 다시 묻지 않고 기본값으로 ----
+    def _need_of(self, p: dict) -> list[str]:
+        prof = self._home(p)["profile"]
+        return [s for s in ORDER if any(CAT_SLOT.get(x.get("category")) == s for x in prof["planned"])]
+
+    def _set_need(self, p: dict, need: list[str]) -> None:
+        """새로 들일 품목을 온보딩 답(planned)에 쓴다. 다른 공간 가전·이미 고른 모델(sku)은 그대로 둔다."""
+        need = [s for s in ORDER if s in need]
+        h = self._home(p)
+        keep = [x for x in h["profile"]["planned"] if CAT_SLOT.get(x.get("category")) in need or x.get("category") not in CAT_SLOT]
+        have = {CAT_SLOT.get(x.get("category")) for x in keep}
+        h["profile"]["planned"] = keep + [{"category": SLOTS[s]["cats"][0], "sku": None} for s in need if s not in have]
+        p["scene_state"]["home"] = {**(p["scene_state"].get("home") or {}), "profile": h["profile"]}
+        self._kit(p)["brief"]["need"] = need
+
+    def _known(self, p: dict) -> dict | None:
+        """온보딩에서 이미 답한 것 (인원·살 가전·가진 가전). 하우니가 묻지 않고 '이렇게 알고 있어요'로 확인만 한다."""
+        h = self._home(p)
+        prof = h["profile"]
+        people = f"{prof['people_count']}인" if prof.get("people_count") else (None if prof["people"] == "unknown" else prof["people"])
+        need = self._need_of(p)
+        owned = [s for s in ORDER if s not in need and any(CAT_SLOT.get(x.get("category")) == s for x in h["owned"])]
+        # 주방 칸이 아닌 가진 가전(정수기·TV…)도 '쓰시던 걸 그대로'로 확인한다. 이것들도 후보·가격에서 빠진다
+        other = list(dict.fromkeys(x["category"] for x in h["owned"]
+                                   if x.get("keep", True) and x.get("category") in CATEGORY_KO and x["category"] not in CAT_SLOT))
+        if not (people or need or owned or other):
+            return None
+        names = lambda ss: ", ".join(SLOTS[s]["label"] for s in ss)
+        verbs = ([f"{josa(names(need), '을를')} 새로 들이시"] if need else []) \
+            + ([f"{josa(', '.join([*(SLOTS[s]['label'] for s in owned), *(CATEGORY_KO[c] for c in other)]), '은는')} 쓰시던 걸 그대로 쓰시"]
+               if owned or other else [])
+        lead = f"{people} 가구" if people else ""
+        body = "고 ".join(verbs) + "는 걸로" if verbs else ""
+        text = (f"{lead}, {body}" if lead and body else body or f"{lead}로") + " 알고 있어요. 바꿀 게 있으면 말씀해 주세요"
+        return {"source": "profile", "people": people, "need": need, "owned": owned, "text": text,
+                "owned_skus": [x["sku"] for x in h["owned"] if x.get("sku") and CAT_SLOT.get(x.get("category"))]}
+
+    def _sync_brief(self, p: dict) -> dict:
+        """hauni_kitchen.brief를 온보딩 답에 맞춘다 (원본은 profile). 고른 모델은 들일 품목 것만 남긴다."""
+        k = self._kit(p)
+        known = self._known(p) or {}
+        k["brief"]["need"] = self._need_of(p)
+        k["brief"]["owned"] = list(dict.fromkeys([*(k["brief"].get("owned_extra") or []), *known.get("owned_skus", [])]))
+        k["picks"] = {s: v for s, v in k["picks"].items() if s in k["brief"]["need"]}
+        return k
+
+    # ---- 주방 벽·기존 주방 가구 (철거하고 계산이 기본) ----
+    def _kitchen_wall(self, room, p: dict, walls: list[dict]) -> str | None:
+        """주방 벽: 앞에 주방 가구(수납장·싱크·냉장고…)가 가장 많은 벽. 없으면 가장 긴 벽."""
+        hidden = set(self._blocked_off(p))
+        objs = [o for o in room.objects if o.category in KITCHENISH and o.object_id not in hidden]
+
+        def near(w):
+            info = self._wall_info(room, w["wall_id"], p)
+            return sum(1 for o in objs if _seg_box_dist(info["start"], info["end"], self._obj_box(o)) <= FRONT_M)
+        return sorted(walls, key=lambda w: -near(w))[0]["wall_id"] if walls else None  # 같으면 긴 벽 (walls는 긴 순)
+
+    def _clear_objs(self, room, p: dict, wall_id: str | None) -> list:
+        """철거하고 계산할 스캔 가구: 주방 벽 앞(FRONT_M)이나 그 옆 벽 앞의 주방 가구. 계속 쓰는 가진 가전은 남긴다."""
+        if not wall_id:
+            return []
+        h = self._home(p)
+        keep = {x.get("category") for x in h["owned"]} - {x.get("category") for x in h["profile"]["planned"]}
+        hidden = set(self._blocked_off(p))
+        info = self._wall_info(room, wall_id, p)
+        segs = [(self._wall_info(room, w.wall_id, p)["start"], self._wall_info(room, w.wall_id, p)["end"]) for w in room.walls
+                if w.wall_id not in hidden]
+        out = []
+        for o in room.objects:
+            if o.category not in KITCHENISH or o.object_id in hidden or SCAN_TO_CAT.get(o.category) in keep:
+                continue
+            b = self._obj_box(o)
+            d = _seg_box_dist(info["start"], info["end"], b)
+            if d <= FRONT_M or (d <= ARM_M and any(_seg_box_dist(a, c, b) <= FRONT_M for a, c in segs)):
+                out.append(o)
+        return out
+
+    def _clear_view(self, room, p: dict, k: dict, wall_id: str | None) -> dict:
+        if k["brief"].get("keep_existing"):
+            return {"mode": "keep", "objects": [], "text": "기존 주방 가구는 그대로 두고 계산해요"}
+        objs = self._clear_objs(room, p, wall_id)
+        names = {}
+        for o in objs:
+            ko = OBJECT_KO.get(o.category, o.category)
+            names[ko] = names.get(ko, 0) + 1
+        what = ", ".join(f"{n} {c}개" for n, c in names.items())
+        return {"mode": "clear", "objects": [{"id": o.object_id, "label": OBJECT_KO.get(o.category, o.category)} for o in objs],
+                "text": f"기존 주방 가구({what})는 철거하고 계산해요" if objs else None}
+
     def _space(self, room, p: dict) -> dict:
         walls = []
         for w in room.walls:
@@ -137,21 +229,27 @@ class KitchenMixin:
                 walls.append({"wall_id": info["wall_id"], "length_m": round(L, 2), "source": info["source"]})
         walls.sort(key=lambda x: -x["length_m"])
         sinks = [o.object_id for o in self._kitchen_sinks(p.get("project_id"), room) if o.object_id not in self._blocked_off(p)]
-        return {"walls": walls[:4], "sinks": sinks}
+        kw = self._kitchen_wall(room, p, walls)
+        clear = self._clear_view(room, p, self._kit(p), kw)
+        return {"walls": walls[:4], "sinks": sinks, "kitchen_wall": kw, "clear": [o["id"] for o in clear["objects"]], "_clear": clear}
 
     def _kitchen_view(self, room, p: dict) -> dict:
-        k = self._kit(p)
-        need = [s for s in ORDER if s in k["brief"]["need"]]
+        k = self._sync_brief(p)
+        need = k["brief"]["need"]
         cases = k["cases"]
-        return {"brief": k["brief"], "picks": k["picks"], "qty": k["qty"], "questions": self._questions(k),
-                "space": self._space(room, p), "candidates": [{"slot": s, "label": SLOTS[s]["label"], "items": self._candidates(s)} for s in need],
+        space = self._space(room, p)
+        clear = space.pop("_clear")
+        return {"brief": k["brief"], "picks": k["picks"], "qty": k["qty"], "questions": self._questions(k), "known": self._known(p),
+                "clear": clear, "space": space,
+                "candidates": [{"slot": s, "label": SLOTS[s]["label"], "items": self._candidates(s)} for s in need],
                 "cases": cases, "compare": k.get("compare") or {"top": [], "ranked": [], "needs_check": [], "blocked": []},
-                "applied": k.get("applied"), "flow_basis": FLOW_BASIS, "stale": bool(cases) and k.get("home") != self._home_key(p)}
+                "applied": k.get("applied"), "flow_basis": FLOW_BASIS, "stale": self._case_stale(room, p, k, cases[0] if cases else None)}
 
     def kitchen(self, pid: str) -> dict:
         return self._kitchen_view(self.get_room(pid), self.get_project(pid))
 
-    def kitchen_brief(self, pid: str, need: list[str], owned: list[str] | None = None, purpose: str | None = None) -> dict:
+    def kitchen_brief(self, pid: str, need: list[str], owned: list[str] | None = None, purpose: str | None = None,
+                      keep_existing: bool | None = None) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
         bad = [s for s in need if s not in SLOTS]
         if bad:
@@ -159,8 +257,11 @@ class KitchenMixin:
         for sku in owned or []:
             self.catalog.get(sku)
         k = self._kit(p)
-        k["brief"] = {"need": [s for s in ORDER if s in need], "owned": list(dict.fromkeys(owned or [])), "purpose": purpose}
-        k["picks"] = {s: v for s, v in k["picks"].items() if s in k["brief"]["need"]}
+        self._set_need(p, need)
+        k["brief"].update(owned_extra=list(dict.fromkeys(owned or [])), purpose=purpose)
+        if keep_existing is not None and bool(keep_existing) != bool(k["brief"].get("keep_existing")):
+            k["brief"]["keep_existing"] = bool(keep_existing)
+            k["cases"], k["compare"] = [], None  # 철거 여부가 바뀌면 비교안을 새로 만든다 (고른 모델은 그대로)
         self._save_project(p)
         return self._kitchen_view(room, p)
 
@@ -174,9 +275,9 @@ class KitchenMixin:
             prod = self.catalog.get(sku)
             if prod.category not in SLOTS[slot]["cats"]:
                 raise self._invalid(f"{prod.name}은 {SLOTS[slot]['label']}가 아니에요")
-        k = self._kit(p)
+        k = self._sync_brief(p)
         if skus and slot not in k["brief"]["need"]:
-            k["brief"]["need"] = [s for s in ORDER if s in k["brief"]["need"] or s == slot]
+            self._set_need(p, [*k["brief"]["need"], slot])
         k["picks"][slot] = skus
         if qty is not None:
             k["qty"][slot] = max(1, min(2, int(qty)))
@@ -190,7 +291,7 @@ class KitchenMixin:
     # ---- 하우니 말 → 상태 (계산하지 않는다) ----
     def kitchen_say(self, pid: str, text: str) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
-        k = self._kit(p)
+        k = self._sync_brief(p)
         t = text.strip()
         done = []
         skus = [w for w in re.findall(r"[A-Z][A-Z0-9]{5,}", t.upper()) if self._prod(w)]
@@ -207,6 +308,7 @@ class KitchenMixin:
                 cur.append(sku)
             self._set_picks(p, slot, cur[-MAX_PICKS:])
             done.append(f"{SLOTS[slot]['label']} {'후보에서 뺐어요' if drop else '후보에 넣었어요'}: {prod.name} ({sku})")
+        have, added, gone = [], [], []
         for slot in sorted(SLOTS, key=lambda s: -max(len(w) for w in SLOTS[s]["words"])):
             words = SLOTS[slot]["words"]
             hit = next((w for w in words if w in t), None)
@@ -216,13 +318,25 @@ class KitchenMixin:
             if m:
                 k["qty"][slot] = NUM_KO[m.group(1)]
                 done.append(f"{SLOTS[slot]['label']} {k['qty'][slot]}대로 할게요")
-            if not drop and slot not in k["brief"]["need"] and not skus:
-                k["brief"]["need"] = [s for s in ORDER if s in k["brief"]["need"] or s == slot]
-                done.append(f"{SLOTS[slot]['label']}를 넣을게요")
-            elif drop and not skus and slot in k["brief"]["need"]:
-                k["brief"]["need"] = [s for s in k["brief"]["need"] if s != slot]
-                k["picks"].pop(slot, None)
-                done.append(f"{SLOTS[slot]['label']}는 빼요")
+            if skus:
+                continue
+            if not drop and slot not in k["brief"]["need"]:
+                added.append(slot)
+            elif not drop:
+                have.append(slot)
+            elif slot in k["brief"]["need"]:
+                gone.append(slot)
+        names = lambda ss: ", ".join(SLOTS[s]["label"] for s in ORDER if s in ss)
+        if added or gone:
+            self._set_need(p, [s for s in [*k["brief"]["need"], *added] if s not in gone])
+            for s in gone:
+                k["picks"].pop(s, None)
+        if added:
+            done.append(f"{josa(names(added), '을를')} 넣을게요")
+        if have:
+            done.append(f"{josa(names(have), '은는')} 이미 넣어 두었어요. 아래 후보에서 모델을 골라 주세요")
+        if gone:
+            done.append(f"{josa(names(gone), '은는')} 빼요")
         self._save_project(p)
         out = {"state": self._kitchen_view(room, p)}
         if re.search(r"비교|추천|케이스|조합", t) and any(k["picks"].values()):
@@ -231,166 +345,19 @@ class KitchenMixin:
         out["reply"] = " ".join(done) if done else "어떤 가전을 고를지 모델명이나 품목(냉장고·인덕션·식기세척기·김치냉장고)으로 말해 주세요"
         return out
 
-    # ---- 빌트인 배치 후보 ----
-    def _base_row(self, items: list[dict], sink: bool) -> list[dict]:
-        apps = {}
-        for it in items:
-            apps.setdefault(it["slot"], []).extend([it["sku"]] * int(it.get("qty") or 1))
-        row = [{"preset": "bay_fridge", "app": {"sku": s}} for slot in ("refrigerator", "kimchi") for s in apps.get(slot, [])]
-        row.append({"preset": "base_drawer3"})
-        if sink:
-            row.append({"preset": "sink_800"})
-        row += [{"preset": "bay_dishwasher", "app": {"sku": s}} for s in apps.get("dishwasher", [])]
-        row += [{"preset": "base_door"}] if not apps.get("dishwasher") else []
-        row += [{"preset": "bay_cooktop", "app": {"sku": s}} for s in apps.get("cooktop", [])]
-        row.append({"preset": "base_door"})
-        return row
-
-    def _wall_row(self, report: dict) -> list[dict]:
-        """하부 줄 위에 상부장: 키큰장 위는 비우고, 인덕션 위는 후드장, 나머지는 600 mm 상부장으로 채운다."""
-        out, at = [], 0.0
-        top0, top1 = 1500, 1500 + 700  # 상부장·후드장이 차지하는 높이 (프리셋 기준, 넉넉히)
-        shut = [(o["s0"], o["s1"]) for o in report["openings"] if min(top1, o["y1"]) - max(top0, o["y0"]) > 0]
-
-        def free(a, b):  # 창·문을 가리지 않는 칸만
-            return all(min(b, s1) - max(a, s0) <= 0 for s0, s1 in shut)
-        for m in sorted((x for x in report["modules"] if x["tier"] == "base"), key=lambda x: x["s0"]):
-            if KINDS[m["kind"]].get("band") == "tall":
-                continue
-            w = m["s1"] - m["s0"]
-            if m["kind"] == "cooktop_base":
-                if not free(m["s0"] + (w - 600) / 2, m["s0"] + (w + 600) / 2):
-                    continue  # 창 앞 인덕션: 후드장 대신 아일랜드·벽 후드를 따로 (인덕션·후드 규칙은 후드 기능이 본다)
-                gap = m["s0"] + (w - 600) / 2 - at
-                out.append({"preset": "bay_hood", "gap_mm": max(0, round(gap))})
-                at = m["s0"] + (w - 600) / 2 + 600
-                continue
-            n = int(w // 600)
-            for i in range(n):
-                s = m["s0"] + (w - n * 600) / 2 + i * 600
-                if not free(s, s + 600):
-                    continue
-                out.append({"preset": "wall_door", "gap_mm": max(0, round(s - at))})
-                at = s + 600
-        return out
-
-    def _starts(self, room, wall_id: str, total_mm: float) -> list[float]:
-        info = self._wall_info(room, wall_id)
-        _o, _r, _v, L, _f, flip = wall_axes(info["start"], info["end"], info["inward_hint"], info["thickness_m"])
-        Lmm = (L - info["inset_start_m"] - info["inset_end_m"]) * 1000
-        if Lmm < total_mm:
-            return [0.0]
-        left = info["inset_end_m"] if flip else info["inset_start_m"]
-        cands = [0.0, Lmm - total_mm, 150.0, Lmm - total_mm - 150]  # 모서리에 붙인 키큰장 문이 옆 벽에 걸리면 한 뼘 띄운 자리도
-        for o in openings_on_wall(info["openings"], info["wall_id"], L, flip):
-            if o["type"] == "window" and o["y0"] >= 2300:
-                continue
-            cands += [o["s1"] - left * 1000 + 50, o["s0"] - left * 1000 - 50 - total_mm]
-        return list(dict.fromkeys(round(max(0.0, min(Lmm - total_mm, s))) for s in cands))
-
-    def _try_layout(self, room, p: dict, wall_id: str, base: list[dict], start: float) -> tuple[dict, dict, dict]:
-        spec = {"wall_id": wall_id, "room": "kitchen", "start_mm": {"base": start, "wall": start}, "rows": {"base": base, "wall": []},
-                "align_front": True}
-        q = copy.deepcopy(p)
-        rep = self._run_apply(room, q, spec, commit=False)
-        spec["rows"]["wall"] = self._wall_row(rep)  # 하부 줄 자리(절대 s)에 맞춘 틈이라 상부 줄은 0에서 센다
-        spec["start_mm"]["wall"] = 0
-        q = copy.deepcopy(p)
-        rep = self._run_apply(room, q, spec, commit=False)
-        return spec, rep, q
-
+    # ---- 빌트인 배치안: 패널과 같은 엔진 (service_plans.assembly_plans) ----
     @staticmethod
-    def _blocking(rep: dict) -> list[str]:
-        out = [i["label"] for i in rep["issues"] if i["level"] == "no"]
-        out += [f"{f['label']}: {f['summary']}" for f in rep["fit"] if f["verdict"] == "no_fit"]
-        return list(dict.fromkeys(out))
-
-    @staticmethod
-    def _checks(rep: dict) -> list[str]:
-        out = [f"{f['label']}: {f['summary']}" for f in rep["fit"] if f["verdict"] in ("unknown", "conditional")]
-        out += [i["label"] for i in rep["issues"] if i["level"] == "check"]
-        return list(dict.fromkeys(out))
-
-    def _layouts(self, room, p: dict, items: list[dict], space: dict) -> list[dict]:
-        sink = not space["sinks"]
-        good, bad = [], []
-        for w in space["walls"]:
-            for flip in (False, True):
-                base = self._base_row(items, sink)
-                if flip:
-                    base = base[::-1]
-                total = sum(self._run_cfg(m, None, (m.get("app") or {}).get("sku"))["outer_mm"]["w"] for m in base)
-                for s in self._starts(room, w["wall_id"], total):
-                    spec, rep, q = self._try_layout(room, p, w["wall_id"], base, s)
-                    blocks = self._blocking(rep)
-                    lay = {"wall_id": w["wall_id"], "mirror": flip, "start_mm": s, "spec": spec, "blocking": blocks,
-                           "checks": self._checks(rep), "utilities": [u["label"] + " — " + u["detail"] for u in rep["utilities"]],
-                           "notes": rep["notes"], "_q": q, "_rep": rep}
-                    if not blocks:
-                        good.append(lay)
-                        break
-                    bad.append(lay)
-                if len(good) >= 2:
-                    break
-            if len(good) >= 2:
-                break
-        if good:
-            return good[:2]
-        bad.sort(key=lambda x: len(x["blocking"]))
-        return bad[:1]
-
-    # ---- 동선 (설계 비교용) ----
-    def _flow(self, room, q: dict, rep: dict) -> dict | None:
-        pls = q["scene_state"]["placements"]
-        by = {x["placement_id"]: x for x in pls}
-        mods = {m["id"]: m for m in rep["modules"] if m["tier"] == "base"}
-
-        def front(m, extra=STAND_M):
-            x = by[m["id"]]
-            v = (math.cos(x["yaw_rad"]), math.sin(x["yaw_rad"]))
-            r = x["size_m"][2] / 2 + extra
-            return (x["center_xz"][0] + v[0] * r, x["center_xz"][1] + v[1] * r), v, x
-
-        kinds = {}
-        for m in mods.values():
-            kinds.setdefault(m["kind"], []).append(m)
-        stops = []
-        if kinds.get("fridge"):
-            stops.append(front(kinds["fridge"][0])[0])
-        if kinds.get("sink"):
-            stops.append(front(kinds["sink"][0])[0])
-        else:
-            o = next((o for o in self._kitchen_sinks(q.get("project_id"), room) if o.object_id not in self._blocked_off(q)), None)
-            if o:
-                v = (math.cos(o.yaw_rad + math.pi / 2), math.sin(o.yaw_rad + math.pi / 2))
-                stops.append((o.position[0] + v[0] * (o.bbox_m.d / 2 + STAND_M), o.position[2] + v[1] * (o.bbox_m.d / 2 + STAND_M)))
-        if kinds.get("cooktop_base"):
-            stops.append(front(kinds["cooktop_base"][0])[0])
-        if len(stops) < 2:
-            return None
-        bodies = [b for b in bodies_from(pls, [w.model_dump() for w in room.walls], [o.model_dump() for o in room.objects], [],
-                                         hidden=self._blocked_off(q)) if b["y0"] < 1.2]
-        xs = [c for w in room.walls for c in (w.start[0], w.end[0])]
-        zs = [c for w in room.walls for c in (w.start[1], w.end[1])]
-        x0, x1 = max(min(xs), min(s[0] for s in stops) - FLOW_PAD_M), min(max(xs), max(s[0] for s in stops) + FLOW_PAD_M)
-        z0, z1 = max(min(zs), min(s[1] for s in stops) - FLOW_PAD_M), min(max(zs), max(s[1] for s in stops) + FLOW_PAD_M)
-        poly = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
-        doors = []
-        for kind, depth in (("fridge", None), ("dishwasher", None)):
-            for m in kinds.get(kind, []):
-                app = next((y for y in pls if y.get("in_cab") == m["id"]), None)
-                if app is None:
-                    continue
-                prod = self._prod(app["sku"])
-                if prod is None:
-                    continue
-                d = (prod.door_swing_mm or (prod.product_dims_mm.w / 2 if kind == "fridge" else prod.product_dims_mm.h)) / 1000
-                c, _v, x = front(m, d / 2 - STAND_M)
-                doors.append({"id": f"door-{m['id']}", "xz": list(c), "yaw": x["yaw_rad"],
-                              "w": x["size_m"][0], "d": d, "y0": 0.0, "y1": 1.8})
-        f = walk_flow(poly, bodies, stops, doors)
-        f["stops"] = [[round(a, 3), round(b, 3)] for a, b in stops]
-        return f
+    def _layout_row(i: int, c: dict) -> dict:
+        inst = (c.get("assessment") or {}).get("installation") or {}
+        blocking = list(inst.get("blocked_reasons") or []) if inst.get("status") == "blocked" else []
+        if not c.get("can_apply", True):
+            blocking += [u["why"] for u in c.get("unplaced") or []] or ["일부 가전을 넣지 못한 안이에요"]
+        tri = (c.get("score") or {}).get("triangle")
+        flow = {"reachable": True, "length_m": round(tri["total_mm"] / 1000, 1), "narrowest_m": None, "door_blocks": [],
+                "note": c["score"]["why"]["flow"]} if tri else None
+        return {"index": i, "id": c["id"], "wall_id": c["spec"]["walls"][0]["wall_id"], "layout_ko": c["layout_ko"],
+                "spec": c["spec"], "apps": c["apps"], "blocking": list(dict.fromkeys(blocking)), "checks": c.get("checks") or [],
+                "notes": c.get("notes") or [], "clears": c.get("clears") or [], "utilities": [], "flow": flow}
 
     @staticmethod
     def _colour(case: dict) -> dict:
@@ -398,20 +365,15 @@ class KitchenMixin:
         return {"score": None, "basis": "색 비교 자료가 없어 같은 순위로 봐요"}
 
     def _case_eval(self, room, p: dict, case: dict, space: dict, prices: dict, discounts: list, owned: list) -> dict:
-        lays = self._layouts(room, p, case["items"], space)
-        rows = []
-        for i, lay in enumerate(lays):
-            flow = self._flow(room, lay["_q"], lay["_rep"]) if not lay["blocking"] else None
-            rows.append({"index": i, "wall_id": lay["wall_id"], "mirror": lay["mirror"], "start_mm": lay["start_mm"], "spec": lay["spec"],
-                         "blocking": lay["blocking"], "checks": lay["checks"], "utilities": lay["utilities"], "notes": lay["notes"], "flow": flow})
-        if rows and not rows[0]["blocking"]:  # 동선이 나은 배치를 앞에
-            rows.sort(key=lambda r: (not (r["flow"] or {}).get("reachable"), bool((r["flow"] or {}).get("door_blocks")),
-                                     (r["flow"] or {}).get("length_m") or math.inf))
-            for i, r in enumerate(rows):
-                r["index"] = i
+        skus = [i["sku"] for i in case["items"] for _ in range(int(i.get("qty") or 1))]
+        rows, note = [], None
+        if space.get("kitchen_wall"):
+            r = self.assembly_plans(p["project_id"], "kitchen", space["kitchen_wall"], skus, None, space.get("clear") or [])
+            rows = [self._layout_row(i, c) for i, c in enumerate(r["candidates"][:MAX_LAYOUTS] or r["clear_plans"][:1])]
+            note = r.get("note")
         best = rows[0] if rows else None
         if best is None:
-            tier, reasons = "blocked", ["빌트인을 놓을 만한 2 m 넘는 벽이 없어요. 벽 길이를 실측해 넣어 주세요"]
+            tier, reasons = "blocked", [note or "빌트인을 놓을 만한 2 m 넘는 벽이 없어요. 벽 길이를 실측해 넣어 주세요"]
         elif best["blocking"]:
             tier, reasons = "blocked", best["blocking"]
         elif best["checks"]:
@@ -424,15 +386,17 @@ class KitchenMixin:
         out["names"] = {i["sku"]: (self._prod(i["sku"]).name if self._prod(i["sku"]) else i["sku"]) for i in case["items"]}
         return out
 
+    def _prices(self, skus) -> dict:
+        return {s: {"price_krw": self.catalog.get(s).price_krw, "price_checked_at": self.catalog.get(s).price_checked_at,
+                    "source_url": self.catalog.get(s).source_url} for s in skus}
+
     def _compute(self, room, p: dict) -> None:
-        k = self._kit(p)
+        k = self._sync_brief(p)
         picks = {s: v for s, v in k["picks"].items() if v and s in k["brief"]["need"]}
         if not picks:
             raise self._invalid("비교할 모델을 먼저 골라 주세요")
         space = self._space(room, p)
-        skus = {s for v in picks.values() for s in v}
-        prices = {s: {"price_krw": self.catalog.get(s).price_krw, "price_checked_at": self.catalog.get(s).price_checked_at,
-                      "source_url": self.catalog.get(s).source_url} for s in skus}
+        prices = self._prices({s for v in picks.values() for s in v})
         disc, owned = self._discounts(), k["brief"].get("owned") or []
         cases = [self._case_eval(room, p, c, space, prices, disc, owned) for c in make_cases(picks, k["qty"])]
         r = rank_cases(cases)
@@ -452,44 +416,58 @@ class KitchenMixin:
             raise self._invalid("없는 비교안이에요. 다시 비교해 주세요")
         return c
 
+    def _case_stale(self, room, p: dict, k: dict, c: dict | None) -> bool:
+        """비교한 뒤 집(놓인 것·치운 것)이나 배치 조건(온보딩 답·설비·영역)이 바뀌었나. 조건은 엔진이 안에 남긴 값과 견준다."""
+        if c is None:
+            return False
+        if k.get("home") != self._home_key(p):
+            return True
+        spec = next((x["spec"] for x in c["layouts"] if x.get("spec")), None)
+        if not spec or not spec.get("conditions_revision"):
+            return False
+        try:
+            now = self._planning_revision(room, p, spec.get("zone_id"), spec.get("requested_skus") or [], scope=spec.get("scope") or "kitchen")
+        except Exception:  # 영역이 지워졌거나 하면 다시 계산한다
+            return True
+        return now != spec["conditions_revision"]
+
     def _fresh_case(self, room, p: dict, case_id: str) -> tuple[dict, bool]:
-        """집이 바뀌었으면 그 케이스를 지금 집으로 다시 계산한다 (예전 미리 보기를 덮어쓰지 않고 바뀐 점을 알린다)."""
-        k = self._kit(p)
+        """집이나 조건이 바뀌었으면 그 케이스를 지금 기준으로 다시 계산한다 (예전 미리 보기를 덮어쓰지 않고 바뀐 점을 알린다)."""
+        k = self._sync_brief(p)
         c = self._case(p, case_id)
-        if k.get("home") == self._home_key(p):
+        if not self._case_stale(room, p, k, c):
             return c, False
-        space = self._space(room, p)
-        skus = {i["sku"] for i in c["items"]}
-        prices = {s: {"price_krw": self.catalog.get(s).price_krw, "price_checked_at": self.catalog.get(s).price_checked_at,
-                      "source_url": self.catalog.get(s).source_url} for s in skus}
-        new = self._case_eval(room, p, {"case_id": c["case_id"], "items": c["items"]}, space, prices, self._discounts(), k["brief"].get("owned") or [])
+        new = self._case_eval(room, p, {"case_id": c["case_id"], "items": c["items"]}, self._space(room, p),
+                              self._prices({i["sku"] for i in c["items"]}), self._discounts(), k["brief"].get("owned") or [])
         return new, True
 
-    def kitchen_preview(self, pid: str, case_id: str, layout: int = 0) -> dict:
-        room, p = self.get_room(pid), self.get_project(pid)
+    def _case_layout(self, room, p: dict, case_id: str, layout: int) -> tuple[dict, dict, bool]:
         c, stale = self._fresh_case(room, p, case_id)
         if not c["layouts"]:
             raise self._invalid("이 비교안은 놓을 자리가 없어요: " + " · ".join(c["check"]["reasons"]))
-        lay = c["layouts"][min(max(0, layout), len(c["layouts"]) - 1)]
-        out = self.preview_run(pid, lay["spec"])
-        out["case"] = c
-        out["layout"] = lay
-        out["stale"] = stale
-        out["note"] = "앞서 비교한 뒤 집이 바뀌어 지금 집으로 다시 계산했어요" if stale else None
-        return out
+        return c, c["layouts"][min(max(0, layout), len(c["layouts"]) - 1)], stale
+
+    def kitchen_preview(self, pid: str, case_id: str, layout: int = 0) -> dict:
+        room, p = self.get_room(pid), self.get_project(pid)
+        c, lay, stale = self._case_layout(room, p, case_id, layout)
+        r = self.assembly_apply_candidate(pid, lay["spec"], lay["apps"], commit=False)
+        if not r.get("ok"):
+            raise self._invalid("이 배치는 지금 놓을 수 없어요: " + " · ".join(i["label"] for i in r.get("issues") or []))
+        return {"scene_state": r["scene_state"], "installation": r.get("installation"), "case": c, "layout": lay, "stale": stale,
+                "preview": True, "note": "앞서 비교한 뒤 집이나 조건이 바뀌어 지금 기준으로 다시 계산했어요" if stale else None}
 
     def kitchen_apply(self, pid: str, case_id: str, layout: int = 0) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
-        c, _stale = self._fresh_case(room, p, case_id)
-        if not c["layouts"]:
-            raise self._invalid("이 비교안은 놓을 자리가 없어요")
-        lay = c["layouts"][min(max(0, layout), len(c["layouts"]) - 1)]
+        c, lay, _stale = self._case_layout(room, p, case_id, layout)
         if lay["blocking"]:
             raise self._invalid("놓을 수 없는 배치예요: " + " · ".join(lay["blocking"]))
-        out = self.confirm_run(pid, lay["spec"])
+        out = self.assembly_apply_candidate(pid, lay["spec"], lay["apps"], commit=True)
+        if out.get("ok") is False:
+            raise self._invalid("이 배치는 지금 놓을 수 없어요: " + " · ".join(i["label"] for i in out.get("issues") or []))
         p = self.get_project(pid)
         k = self._kit(p)
-        k["applied"] = {"case_id": case_id, "layout": lay["index"], "run_id": out["run"]["run"]["run_id"]}
+        k["applied"] = {"case_id": case_id, "layout": lay["index"], "wall_id": lay["wall_id"],
+                        "assembly_id": (p["scene_state"].get("kitchen_assembly") or {}).get("assembly_id")}
         k["home"] = "applied"  # 집이 바뀌었으니 남은 비교안은 미리 볼 때 지금 집으로 다시 계산한다
         self._save_project(p)
         out = self._rebuild(pid)

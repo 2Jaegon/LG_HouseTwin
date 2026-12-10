@@ -1,6 +1,7 @@
 // 우리 집 정보: 온보딩 질문, 보유 가전 위치, 설비(콘센트·급수·배수) 위치 표시, 설치 전 확인 목록 (docs/specs/utility-pins.md)
 // 판정은 서버(recommender/utility.py)가 한다. 여기서는 입력을 받고 결과를 보여 주기만 한다.
 import { CATEGORY, CATEGORY_GROUP, api, esc, post, put, toast, guard, currentUser } from "./core.js";
+import { PEOPLE_OPTIONS } from "./people.js";
 import { plannedFor } from "./prefs.js";
 import { planView, svgText } from "./plan.js";
 import { PURPOSE, centroid, closesAt, pickAgain, snapZonePoint, zoneName } from "./areas.js";
@@ -90,7 +91,7 @@ export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
   const utilQ = (s) => utilityQuestion(s, chosen(), home.utility_needs || {}, home.space_cats || {});
   const body = () => {
     const k = STEPS[step];
-    if (k === "people") return `<h2>몇 인 가구인가요?</h2><div class="onb-chips big">${["1인", "2인", "3인", "4인 이상"].map((v) => chip(st.people === v, `data-people="${v}"`, v)).join("")}</div><label class="onb-model"><span>집 전용면적 ㎡ (선택)</span><input type="number" min="0.1" step="0.1" data-home-area value="${esc(st.area_m2)}" placeholder="확인한 경우만 입력"></label><p class="sub">모르면 비워 두세요. 도면·스캔 바닥으로 어림해요.</p>`;
+    if (k === "people") return `<h2>몇 인 가구인가요?</h2><div class="onb-chips big">${PEOPLE_OPTIONS.map((v) => chip(st.people === v, `data-people="${v}"`, v)).join("")}</div><label class="onb-model"><span>집 전용면적 ㎡ (선택)</span><input type="number" min="0.1" step="0.1" data-home-area value="${esc(st.area_m2)}" placeholder="확인한 경우만 입력"></label><p class="sub">모르면 비워 두세요. 도면·스캔 바닥으로 어림해요.</p>`;
     if (k === "owned") return `<h2>지금 쓰고 있는 가전을 골라 주세요</h2><p class="sub">종류만 골라도 돼요. 어디에 있는지는 편집기에서 표시해요.</p>${pickHtml("owned")}`;
     if (k === "planned") return `<h2>새로 살 계획인 가전이 있나요?</h2><p class="sub">고른 가전은 맞춤가구 배치안을 만들 때 미리 골라 둬요.</p>${pickHtml("planned")}`;
     if (k === "remodel") return `<h2>리모델링·인테리어 계획이 있나요?</h2><div class="onb-chips big">${[["none", "안 해요"], ["partial", "일부 공간만"], ["full", "집 전체"], ["unknown", "아직 모르겠어요"]]

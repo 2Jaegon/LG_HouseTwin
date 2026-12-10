@@ -1,14 +1,17 @@
 // 하우니가 먼저 건네는 것들: 내게 맞는 가전 묻기(눌러서 답하기), 꾸민 집에 더하면 좋은 것.
 // 무엇을 권할지·어디에 놓을지·어떤 제품인지는 서버가 계산한다. 여기서는 묻고 보여 주기만 한다.
 import { esc } from "./core.js";
+import { PEOPLE_OPTIONS } from "./people.js";
 
-const PEOPLE = [["1인", "혼자 살아요"], ["2인", "2인 가구"], ["3인", "3인 가족"], ["4인", "4인 가족"], ["5인 이상", "5인 가족"]];
+const SAY = { "1인": "혼자 살아요", "2인": "2인 가구", "3인": "3인 가족", "4인 이상": "4인 이상 가족" };
+const PEOPLE = PEOPLE_OPTIONS.map((k) => [k, SAY[k]]);
 const LIFE = [["맞벌이", "맞벌이"], ["아기", "아기가 있어요"], ["반려동물", "반려동물과 살아요"], ["장 몰아 보기", "장은 몰아서 봐요"], ["김장", "김장을 해요"]];
 
-export function personaHtml() {
-  return `<p>몇 가지만 눌러 주시면 생활에 맞는 LG 가전을 골라 드릴게요.</p>
+/** known: 온보딩에서 답한 가구원 수(profile.people). 있으면 미리 눌러 두고 다시 묻지 않는다 */
+export function personaHtml(known) {
+  return `<p>몇 가지만 눌러 주시면 생활에 맞는 LG 가전을 골라 드릴게요.${SAY[known] ? ` 집 정보대로 ${esc(known)} 가구로 해 둘게요.` : ""}</p>
     <form class="persona" novalidate>
-      <fieldset><legend>함께 사는 사람</legend><div class="chips">${PEOPLE.map(([k, v], i) => `<button type="button" class="chip" data-people="${esc(v)}" aria-pressed="false">${esc(k)}</button>`).join("")}</div></fieldset>
+      <fieldset><legend>함께 사는 사람</legend><div class="chips">${PEOPLE.map(([k, v]) => `<button type="button" class="chip" data-people="${esc(v)}" aria-pressed="${k === known}">${esc(k)}</button>`).join("")}</div></fieldset>
       <fieldset><legend>생활 <span class="muted">해당하는 것 모두</span></legend><div class="chips">${LIFE.map(([k, v]) => `<button type="button" class="chip" data-life="${esc(v)}" aria-pressed="false">${esc(k)}</button>`).join("")}</div></fieldset>
       <fieldset><legend>예산 <span class="muted">선택</span></legend><label class="combo-budget"><input name="budget" type="number" inputmode="numeric" min="10" max="10000" step="10" placeholder="예) 500"><span>만 원</span></label></fieldset>
       <p class="hint-sm warn" role="alert" hidden></p>
@@ -19,7 +22,7 @@ export function personaHtml() {
 /** 폼을 묶는다. 다 고르면 onDone(문장, 예산(원) | null) */
 export function bindPersona(root, onDone) {
   const form = root.querySelector(".persona"), warn = form.querySelector("[role=alert]");
-  let people = null;
+  let people = form.querySelector('[data-people][aria-pressed="true"]')?.dataset.people || null; // 집 정보로 미리 누른 것
   const life = new Set();
   form.querySelectorAll("[data-people]").forEach((b) => (b.onclick = () => {
     people = people === b.dataset.people ? null : b.dataset.people;

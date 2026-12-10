@@ -737,8 +737,13 @@ export function openRunEditor(mount, ctx, start = {}) {
     });
     mount.querySelector('[data-pf-recommendations-retry]')?.addEventListener('click',()=>{fs.recommendation_key=null;render();});
     mount.querySelector('[data-pf-household-edit]')?.addEventListener('click',()=>ctx.editHome?.());
+    mount.querySelector(".pfl-style")?.addEventListener("toggle",e=>{fs.styleOpen=e.target.open;});
     wireReferenceGallery(mount,{
-      select:id=>{if(id===fs.reference_id || !id && !fs.reference_id)return;flowOff();setReference(fs,id);render();},
+      // 고른 사진은 집 스타일이 된다 (하우니도 같은 것을 쓴다). 기본 구성은 스타일을 바꾸지 않는다
+      select:id=>{if(id===fs.reference_id || !id && !fs.reference_id)return;flowOff();setReference(fs,id);fs.styleOpen=false;render();
+        if(id)ctx.api(`/api/projects/${ctx.pid}/design/style`,{method:"PUT",body:JSON.stringify({reference_id:id})})
+          .then(r=>{ctx.styleChanged?.(r.style);if(st.flow===fs&&fs.reference_id===id){fs.style_label=r.style?.label||fs.style_label;render();}})
+          .catch(e=>ctx.toast?.(e.message||"스타일을 저장하지 못했어요",true));},
       imageFailed:id=>{if(!fs.referenceImageFailures.includes(id))fs.referenceImageFailures.push(id);},
       retry:()=>{fs.referenceError=null;referenceLoad(fs);},
     });

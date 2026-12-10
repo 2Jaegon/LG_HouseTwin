@@ -84,7 +84,9 @@ def test_picked_appliances_continue_into_combos(c, pid):
 
 
 def test_decor_talk_still_goes_to_combos(c, pid):
-    assert say(c, pid, "4인 가족 거실을 호텔 느낌으로 꾸며 줘")["type"] == "combos"
+    # 꾸미기 말은 생활 이야기(life)로 가지 않는다. 거실·주방을 말하면 하우니 설계안(docs/hauni-flow/PLAN.md P0-2)
+    assert say(c, pid, "4인 가족 거실을 호텔 느낌으로 꾸며 줘")["type"] == "design"
+    assert say(c, pid, "4인 가족 침실을 호텔 느낌으로 꾸며 줘")["type"] == "combos"
 
 
 def test_combos_from_life_keep_the_guide_capacity(c, svc, pid):

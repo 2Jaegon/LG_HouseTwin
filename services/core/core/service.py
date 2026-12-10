@@ -57,6 +57,7 @@ from .service_reference import ReferenceMixin
 from .service_cabinet import CabinetMixin
 from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
+from .service_design import DesignMixin
 from .service_groups import GroupMixin
 from .service_home import HomeMixin, new_home
 from .service_lights import LightMixin
@@ -185,7 +186,7 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(CurtainMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
+class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
@@ -740,7 +741,7 @@ class Service(CurtainMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin
         사람이 '도면에 맞추기'에서 직접 놓게 한다. 줄자로 잰 값(기사·고객 실측)이 있는 벽은 건드리지 않는다.
         도면을 못 읽어도 첨부는 그대로 두고 이유만 적는다.
         """
-        from worker.plan_place import place as find_place, scan_faces
+        from worker.plan_place import scan_faces
         from worker.plan_room import PlanRead, room_from_plan
 
         from .plan_read import PlanReadError, read_plan_cached
@@ -765,9 +766,29 @@ class Service(CurtainMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin
             self._unscale_for_plan(pid, p)
         room = self._load_room(pid)
         base = scan_faces(self._scan_base(pid))  # 도면 면에는 스캔이 잰 방 쪽 면을 댄다 (벽선은 두께 가운데 줄)
-        pl = find_place(base.walls, plan, free_scale=read.scale_from != "dimensions", scan_openings=base.openings, scan_labels=base.labels)
-        fp = {**fp, "scale_from": read.scale_from, "image": self._plan_image(fp, plan)}
+        pl, found = self._find_place(read.scale_from, plan, base)
+        fp = {**fp, "scale_from": read.scale_from, "image": self._plan_image(fp, plan), "match": found}
         return self._apply_place(p, fp, room, plan, pl)
+
+    @staticmethod
+    def _find_place(scale_from: str | None, plan: Room, base: Room, at=None, radius_m: float = 2.0):
+        """스캔한 곳(방 쪽 면으로 옮긴 집 base)이 도면 집 plan의 어디인지. (자리, floorplan.match에 적을 것)을 준다.
+
+        치수가 적힌 도면은 후보를 모두 뽑아 근거로 지우고 남은 것으로 정한다 (worker.plan_match, docs/specs/plan-match.md):
+        확정(found)·한 곳(unsure)이면 그 자리로 합치고, 여럿(ambiguous)·없음(none)이면 합치지 않고 후보만 적는다.
+        at: 사람이 도면에서 짚은 점 (도면 m). 그 둘레 radius_m 안만 찾는다.
+        방문 폭으로 어림한 도면은 축척을 넓게 봐야 해서 예전처럼 가장 잘 겹치는 자리 하나를 고른다 (worker.plan_place, match는 None)."""
+        from worker.plan_place import Place, place as find_place
+
+        if scale_from != "dimensions":
+            return find_place(base.walls, plan, free_scale=True, scan_openings=base.openings, scan_labels=base.labels), None
+        from worker.plan_match import match
+
+        m = match(base, plan, at=at, radius_m=radius_m)
+        ok = m.status in ("found", "unsure")
+        pl = m.candidates[0].place(found=ok) if m.candidates else Place(0, 1, 0, 0, found=False, fit=0.0)
+        return pl, {**m.as_dict(), "at": [float(at[0]), float(at[1])] if at is not None else None,
+                    "radius_m": float(radius_m) if at is not None else None}
 
     def _plan_room(self, pid: str):
         from worker.plan_room import PlanRead, room_from_plan
@@ -1025,12 +1046,12 @@ class Service(CurtainMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin
         return {"scan": [line(w) for w in room.walls], "scan_openings": gaps(room),
                 "plan": {"walls": [line(w) for w in plan.walls], "openings": gaps(plan)},
                 "image": fp.get("image"), "place": fp.get("place"), "scale_from": fp.get("scale_from"),
-                "applied": fp.get("applied")}
+                "applied": fp.get("applied"), "match": fp.get("match")}
 
     def set_floorplan_place(self, pid: str, rot_deg: float | None = None, scale: float | None = None,
                             tx: float | None = None, ty: float | None = None, auto: bool = False) -> dict:
         """사람이 도면 위에 놓은 자리(또는 auto=True면 코드가 다시 찾은 자리)로 벽 길이를 다시 바로잡는다."""
-        from worker.plan_place import Place, place as find_place, scan_faces, share_on_plan
+        from worker.plan_place import Place, scan_faces, share_on_plan
 
         p = self.get_project(pid)
         fp = p.get("floorplan")
@@ -1039,7 +1060,8 @@ class Service(CurtainMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin
         plan, room = self._plan_room(pid), self._load_room(pid)
         base = scan_faces(self._scan_base(pid))
         if auto:
-            pl = find_place(base.walls, plan, free_scale=fp.get("scale_from") != "dimensions", scan_openings=base.openings, scan_labels=base.labels)
+            pl, found = self._find_place(fp.get("scale_from"), plan, base)
+            fp = {**fp, "match": found}
         else:
             vals = (rot_deg, scale, tx, ty)
             if any(v is None or not math.isfinite(v) for v in vals) or not (0.3 <= scale <= 3):
@@ -1049,6 +1071,35 @@ class Service(CurtainMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin
             pl = Place(round(rot_deg % 360, 3), round(scale, 5), round(tx, 4), round(ty, 4), found=True,
                        fit=share, auto=False)
         return self._apply_place(p, fp, room, plan, pl)
+
+    PLAN_TAP_RADIUS_M = (0.5, 5.0)   # 짚은 점 둘레로 받는 반경
+
+    def search_floorplan_place(self, pid: str, at, radius_m: float = 2.0) -> dict:
+        """도면에서 사람이 짚은 점(도면 m) 둘레만 다시 찾는다. 스캔 가운데가 반경 안에 오는 자리만 본다.
+
+        확정이면 그 자리로 합친다. 아니면 3D는 그대로 두고 후보만 floorplan.match에 적는다 (화면에서 골라 PUT /floorplan/place로 보낸다)."""
+        from worker.plan_place import scan_faces
+
+        p = self.get_project(pid)
+        fp = p.get("floorplan")
+        if not fp or p["scan"].get("source") == "floorplan_image":
+            raise NotFound("스캔한 집에 붙인 도면이 없어요")
+        if fp.get("scale_from") != "dimensions":
+            raise Invalid("치수가 적힌 도면에서만 짚어서 찾을 수 있어요. 빨간 평면을 끌어 직접 놓아 주세요")
+        lo, hi = self.PLAN_TAP_RADIUS_M
+        try:
+            ok = len(at) == 2 and all(math.isfinite(float(v)) for v in at) and lo <= float(radius_m) <= hi
+        except (TypeError, ValueError):
+            ok = False
+        if not ok:
+            raise Invalid("도면에서 스캔한 곳을 다시 짚어 주세요")
+        plan = self._plan_room(pid)
+        pl, found = self._find_place("dimensions", plan, scan_faces(self._scan_base(pid)), at=(float(at[0]), float(at[1])), radius_m=float(radius_m))
+        fp = {**fp, "match": found}
+        if found["status"] == "found":
+            return self._apply_place(p, fp, self._load_room(pid), plan, pl)
+        p["floorplan"] = fp
+        return self._save_project(p)
 
     def set_floorplan_choice(self, pid: str, key: str, pick: str) -> dict:
         """도면과 다른 벽 하나를 스캔대로/도면대로 고른다. 고른 벽은 다시 묻지 않는다."""
@@ -2268,8 +2319,9 @@ class Service(CurtainMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin
         return self._rebuild(pid)
 
     def set_opening_size(self, pid: str, opening_id: str, width_m: float | None = None, height_m: float | None = None,
-                         sill_m: float | None = None, style: str | None = None) -> dict:
-        """스캔·도면에서 읽은 문·창의 폭(과 높이, 창 아래 높이, 창 종류)을 바꾼다. 가운데는 그대로, 옆 문·창이나 벽 끝에 걸리면 조금 비켜난다."""
+                         sill_m: float | None = None, style: str | None = None, offset_m: float | None = None) -> dict:
+        """스캔·도면에서 읽은 문·창의 폭(과 높이, 창 아래 높이, 창 종류)을 바꾼다. 가운데는 그대로, 옆 문·창이나 벽 끝에 걸리면 조금 비켜난다.
+        offset_m을 주면 벽을 따라 그 자리로 옮긴다 (3D에서 끌어 놓은 자리)."""
         from worker.tidy import MAX_W_M, MIN_W_M, NoRoom, resize_opening
 
         p = self.get_project(pid)
@@ -2279,7 +2331,7 @@ class Service(CurtainMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin
             raise NotFound(f"문·창 없음: {opening_id}")
         name = "창" if op.type == "window" else "문"
         try:
-            fixed = resize_opening(room, opening_id, width_m, height_m, sill_m, style)
+            fixed = resize_opening(room, opening_id, width_m, height_m, sill_m, style, offset_m)
         except NoRoom:
             raise Invalid(f"그 폭으로는 벽에 자리가 모자라요. 옆 {'문·창' if len(room.openings) > 1 else '벽'}에 닿지 않게 줄여 주세요")
         except ValueError as e:
@@ -2576,7 +2628,7 @@ class Service(CurtainMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin
 
         size_m [폭, 높이, 깊이]를 주면 그 크기로 (바닥 높이는 그대로). 안 주면 전에 바꾼 크기를 그대로 둔다.
         크기를 바꿀 때는 끝 손잡이로 늘린 자리를 그대로 쓴다 (길 검사 없이 바닥 안에만 들면 된다. 겹침은 판정이 알려 준다)."""
-        from recommender.collide import _object, floors_from, fits_floor, sweep
+        from recommender.collide import _object, floors_from, fits_floor, sweep, tucks
         raw, p = self._load_room(pid), self.get_project(pid)
         base = next((o for o in raw.objects if o.object_id == object_id), None)
         if base is None:
@@ -2603,7 +2655,8 @@ class Service(CurtainMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin
         if size_m is not None:
             hit = {"delta": delta, "hit": None}
         else:
-            obs=[o for o in self._obstacles(room,p,[]) if o['id']!=object_id]
+            cat = {o.object_id: o.category for o in room.objects}
+            obs=[o for o in self._obstacles(room,p,[]) if o['id']!=object_id and not tucks(obj.category, cat.get(o['id']))]
             hit=sweep([mover],delta,obs,floors=floors)
         at=[mover['xz'][0]+hit['delta'][0],mover['xz'][1]+hit['delta'][1]]
         if not fits_floor([mover],hit['delta'],floors):

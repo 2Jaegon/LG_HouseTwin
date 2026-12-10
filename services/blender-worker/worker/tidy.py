@@ -133,9 +133,10 @@ class NoRoom(ValueError):
 
 
 def resize_opening(room: Room, opening_id: str, width_m: float | None = None, height_m: float | None = None,
-                   sill_m: float | None = None, style: str | None = None) -> Room:
+                   sill_m: float | None = None, style: str | None = None, offset_m: float | None = None) -> Room:
     """문·창 하나의 폭(과 높이, 창 아래 높이, 창 종류)을 바꾼다. 가운데는 그대로 두고, 벽 끝·닿는 벽·옆 문·창에 걸리면
-    같은 벽에서 가까운 빈자리로 조금 옮긴다. 들어갈 자리가 없으면 NoRoom."""
+    같은 벽에서 가까운 빈자리로 조금 옮긴다. 들어갈 자리가 없으면 NoRoom.
+    offset_m을 주면 벽을 따라 그 자리(벽 시작에서 문·창 시작까지)로 옮긴다. 걸리면 그 벽에서 가장 가까운 빈자리로."""
     o = next((q for q in room.openings if q.opening_id == opening_id), None)
     if o is None:
         raise KeyError(opening_id)
@@ -148,7 +149,7 @@ def resize_opening(room: Room, opening_id: str, width_m: float | None = None, he
     top = 3.0 if w is None else ((w.measured.height_m if w.measured else None) or w.scanned.height_m or 3.0)
     if not (MIN_H_M - 1e-9 <= new_h) or sill < 0 or sill + new_h > top + 1e-6:
         raise ValueError("height")
-    off = o.offset_m + (o.width_m - new_w) / 2
+    off = o.offset_m + (o.width_m - new_w) / 2 if offset_m is None else float(offset_m)
     if w is not None:
         blocked, faces = [], []
         for other in room.walls:
@@ -161,7 +162,7 @@ def resize_opening(room: Room, opening_id: str, width_m: float | None = None, he
         blocked += [(q.offset_m - GAP_M, q.offset_m + q.width_m + GAP_M) for q in room.openings
                     if q.wall_id == w.wall_id and q.opening_id != opening_id]
         # 지금 있는 칸 안에서만 넓힌다 (옆 문·창을 건너뛰어 딴 자리로 가지 않게)
-        here = [(a, b) for a, b in _free(_len(w), blocked) if a < o.offset_m + o.width_m and b > o.offset_m]
+        here = [(a, b) for a, b in _free(_len(w), blocked) if offset_m is not None or (a < o.offset_m + o.width_m and b > o.offset_m)]
         fit = _fit(o.model_copy(update={"offset_m": off, "width_m": new_w}), here)
         if fit is None:
             raise NoRoom(opening_id)

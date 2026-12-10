@@ -61,3 +61,72 @@ test("옮기기 안내: 합치기·맞닿기·집 밖으로 내밀기", async ()
   assert.match(moveNote(w3, -0.3, null, walls), /^안쪽으로 300 mm$/);
   assert.match(moveNote(walls[6], 0.5, null, walls), /집 밖으로 내미는 것은 실제로는 할 수 없어요/);
 });
+
+test("옮길 수 있는 범위: 닿은 옆 벽의 다른 끝까지 (안쪽 거실 깊이, 바깥쪽 발코니 깊이)", async () => {
+  const { moveRange } = await import("../../apps/web/js/wallmove.js");
+  assert.deepEqual(moveRange(w3, walls), { min: -3, max: 1.5, minBy: "w2", maxBy: "w5" });
+  // 새시는 바깥으로 닿은 벽이 없으니 6 m까지, 안쪽은 발코니 깊이까지
+  assert.deepEqual(moveRange(walls[6], walls), { min: -1.5, max: 6, minBy: "w5", maxBy: null });
+});
+
+test("비스듬한 옆 벽: 끝을 넘기 1 mm 전에서 멈춘다 (mm 단위, 덜 옮기는 쪽으로)", async () => {
+  const { moveRange } = await import("../../apps/web/js/wallmove.js");
+  const tilt = [W("a", [0, 0], [4, 0]), W("b", [4, 0], [5, 3]), W("c", [5, 3], [0, 5]), W("d", [0, 5], [0, 0])];
+  const r = moveRange(tilt[0], tilt);
+  // b: 움직이는 끝 (4,0), 다른 끝 (5,3). v=(1,3), n=(0,-1) → c=-3, |v|²/c = -10/3
+  assert.equal(r.min, -3.332); // -3.333에서 1 mm 덜
+  assert.equal(r.minBy, "b");
+});
+
+test("옮긴 벽과 따라 늘고 주는 옆 벽 자리 (3D 미리 보기)", async () => {
+  const { movedWalls } = await import("../../apps/web/js/wallmove.js");
+  const got = movedWalls(w3, 1, walls).map((x) => [x.wall_id, x.start, x.end, !!x.gone]);
+  assert.deepEqual(got.sort(), [["w2", [4, 0], [4, 4], false], ["w3", [4, 4], [0, 4], false], ["w4", [0, 4], [0, 0], false],
+    ["w5", [0, 4], [0, 4.5], false], ["w6", [4, 4], [4, 4.5], false]].sort());
+  assert.ok(movedWalls(w3, 1.5, walls).find((x) => x.wall_id === "w5").gone); // 0이 된 옆 벽은 없어진다
+});
+
+test("범위 끝에서 멈추면 안내에 그만큼이 끝이라고 쓴다", async () => {
+  const { moveNote } = await import("../../apps/web/js/wallmove.js");
+  assert.match(moveNote(w3, -3, { kind: "limit" }, walls), /안쪽으로 3,000 mm · 더 옮기면 옆 벽 끝을 넘어가요/);
+});
+
+// 창·문을 벽 따라 옮기기 (서버 worker/tidy.resize_opening offset_m과 같은 규칙)
+const box6 = [W("w1", [0, 0], [6, 0]), W("w2", [6, 0], [6, 4]), W("w3", [6, 4], [0, 4]), W("w4", [0, 4], [0, 0])];
+const O = (opening_id, offset_m, width_m) => ({ opening_id, wall_id: "w1", offset_m, width_m });
+
+test("창·문 옮길 자리: 벽 끝(닿은 벽 면 + 5 cm)과 옆 창에서 멈추고, 빈 칸이면 건너간다", async () => {
+  const { slideOpening } = await import("../../apps/web/js/wallmove.js");
+  const ops = [O("win1", 0.3, 1.2), O("win2", 2.2, 1.2)];
+  assert.equal(slideOpening(ops[0], 0.8, box6, ops), 0.8);
+  assert.equal(slideOpening(ops[0], -1, box6, ops), 0.15);           // 모서리 벽 두께 반 0.1 + 틈 0.05
+  assert.equal(slideOpening(ops[0], 1.0, box6, ops), 0.95);          // win2 앞 5 cm에서 멈춤 (2.2 - 0.05 - 1.2)
+  assert.equal(slideOpening(ops[0], 3.6, box6, ops), 3.6);           // win2 너머 빈 칸으로
+  assert.equal(slideOpening(ops[0], 9, box6, ops), 4.65);  // 반대쪽 끝 (6 - 0.15 - 1.2)
+});
+
+// 지예: 발코니 안쪽 벽을 바깥으로 끌면 사라졌다. 양 끝이 같은 줄의 벽에 이어진 벽은 따라 늘 옆 벽이 없어
+// 범위가 6 m였고, 새시를 지나 집 밖으로 나가 보이지 않았다. 나란히 겹친 벽(새시)의 줄까지만 옮긴다.
+const jog = [W("w1", [0, 0], [6, 0]), W("w2", [6, 0], [6, 3]), W("w3a", [6, 3], [4, 3]), W("w3b", [4, 3], [2, 3]), W("w3c", [2, 3], [0, 3]),
+  W("w4", [0, 3], [0, 0]), W("w5", [0, 3], [0, 4.5]), W("w6", [6, 3], [6, 4.5]), W("w7", [0, 4.5], [6, 4.5])];
+
+test("옮길 수 있는 범위: 나란히 겹친 벽(새시)을 지나가지 못한다", async () => {
+  const { moveRange } = await import("../../apps/web/js/wallmove.js");
+  assert.deepEqual(moveRange(jog[3], jog), { min: -3, max: 1.5, minBy: "w1", maxBy: "w7" });
+});
+
+test("나란한 벽 줄에서 멈추면 안내는 '하나로 합쳐요'", async () => {
+  const { fitMove, moveNote } = await import("../../apps/web/js/wallmove.js");
+  const r = fitMove(jog[3], 2.4, jog);
+  assert.equal(r.d, 1.5);
+  assert.equal(r.stop.kind, "line");
+  assert.match(moveNote(jog[3], r.d, r.stop, jog), /하나로 합쳐요/);
+});
+
+test("몇 cm 어긋나 겹친 스캔 벽은 '지나갈 수 없는 벽'이 아니다", async () => {
+  const { moveRange } = await import("../../apps/web/js/wallmove.js");
+  const dup = [...jog, W("s", [-0.03, -0.5], [-0.03, 3.5])];
+  const r = moveRange(dup[dup.length - 1], dup);
+  assert.notEqual(r.minBy, "w4"); assert.notEqual(r.maxBy, "w4");
+  assert.ok(r.min < -1);
+});
