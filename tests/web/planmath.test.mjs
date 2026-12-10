@@ -1,7 +1,7 @@
 // 도면에 맞추기 자리 계산 (apps/web/js/planmath.js). 실행: node --test tests/web/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { apply, hull, snapDeg, startPlace, turnAbout } from "../../apps/web/js/planmath.js";
+import { apply, hull, snapDeg, startPlace, turnAbout, viewPoint, viewScale } from "../../apps/web/js/planmath.js";
 
 const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -61,4 +61,22 @@ test("3D 첫 시점도 같은 만큼: 돌린 화면에서 보면 늘 같은 쪽(
     const back = [Math.cos(r) * x - Math.sin(r) * z, Math.sin(r) * x + Math.cos(r) * z]; // 화면 = R(deg)·집
     assert.ok(Math.abs(back[0] + 0.35) < 1e-9 && Math.abs(back[1] - 0.55) < 1e-9, `${deg}: ${back}`);
   }
+});
+
+test("도면은 화면 상자에 비율을 지키며 가운데 놓인다: 넓은 화면에서도 누른 점이 그 자리 도면 좌표", () => {
+  const vb = [-0.8, -0.8, 11.6, 9.6], w = 1000, h = 576;   // 가로로 남는 화면: 세로에 맞춰 1 m = 60 px
+  near(viewScale(vb, w, h), 60);
+  const c = viewPoint(vb, w, h, w / 2, h / 2);
+  near(c[0], 5); near(c[1], 4);                            // 화면 가운데 = 도면 가운데
+  const p = viewPoint(vb, w, h, w / 2 + 120, h / 2 - 60);
+  near(p[0], 7); near(p[1], 3);                            // 가로·세로 같은 배율
+  const top = viewPoint(vb, w, h, w / 2, 0);
+  near(top[1], -0.8);                                      // 세로는 꽉 찬다
+});
+
+test("세로로 남는 화면(폰)은 가로에 맞춘다", () => {
+  const vb = [0, 0, 10, 8], w = 400, h = 700;
+  near(viewScale(vb, w, h), 40);
+  const p = viewPoint(vb, w, h, 0, h / 2);
+  near(p[0], 0); near(p[1], 4);
 });
