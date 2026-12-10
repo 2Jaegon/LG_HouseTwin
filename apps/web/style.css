@@ -917,6 +917,7 @@ button.busy:disabled { opacity: 1; cursor: progress; }
 .hauni-start { background: var(--sheet); color: var(--ink); border-color: var(--line); padding: 8px 16px 8px 13px; font-size: var(--t-sm); }
 .hauni-start:hover, .hauni-start[aria-pressed="true"] { background: var(--sheet); border-color: var(--ink); }
 .hauni-start .ic { width: 17px; height: 17px; margin: 0; color: var(--lg); }
+.hauni-start[hidden] { display: none; } /* 로그아웃하면 숨긴다 (버튼 display가 hidden을 덮어써 보이기만 하고 눌리지 않던 것) */
 .pick-note { margin: -4px 0 14px; font-size: var(--t-sm); color: var(--ink); }
 .pick-note .link { margin-left: 6px; padding: 0; border: 0; background: none; color: var(--graphite); font-size: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; box-shadow: none; }
 .pick-note .link:hover { color: var(--ink); background: none; }

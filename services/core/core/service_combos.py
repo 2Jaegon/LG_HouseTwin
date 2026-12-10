@@ -14,6 +14,7 @@ from recommender.finishes import rank_finishes
 from recommender.layout import Item, arrange
 from recommender.lifestyle import Life, in_range, needs
 from recommender.pose import Pose, can_sit, check_pose, needs_counter
+from recommender.runs import josa, ro
 
 from .ai_life import is_life_story, rule_life
 from .ai_products import CATEGORY_KO, categories_named, rule_based_products
@@ -34,6 +35,22 @@ HUG = {"dishwasher": 2.0, "refrigerator": 0.6, "kimchi_refrigerator": 0.6}  # �
 def won(v: int) -> str:
     return f"{round(v / 10000):,}만 원"
 
+
+
+def auto_cats_note(cats: list[str], combos: list[dict]) -> str:
+    """하우니가 알아서 고른 가전 한 줄. 모든 조합에 들어간 것만 '넣었어요'라고 하고, 빠진 것은 따로 말한다
+    (같은 가전을 '넣었어요'와 '뺐어요'로 함께 말하지 않게. docs/hauni-flow/PLAN.md P1-3)"""
+    names = [CATEGORY_KO.get(c, c) for c in cats]
+    gone = [set(cb.get("missing") or []) for cb in combos]
+    put = [x for x in names if not any(x in g for g in gone)]
+    none = [x for x in names if gone and all(x in g for g in gone)]
+    part = [x for x in names if x not in put and x not in none]
+    out = f" 가전은 이 공간에 흔히 두는 {ro('·'.join(put))} 넣었어요." if put else ""
+    if none:
+        out += f" {josa('·'.join(none), '은는')} 이 집에 들어갈 자리가 없어 넣지 못했어요."
+    if part:
+        out += f" {josa('·'.join(part), '은는')} 자리가 맞지 않아 빠진 조합이 있어요."
+    return out
 
 class ComboMixin:
     ideator = staticmethod(ask_ideas)  # (brief, image=None) -> Ideas | None. 테스트에서 바꿔 끼운다
@@ -269,7 +286,7 @@ class ComboMixin:
                    "컨셉", "콘셉")
 
     def assist(self, pid: str, prompt: str, image: str | None = None, categories: list[str] | None = None,
-               life: dict | None = None, budget: int | None = None) -> dict:
+               life: dict | None = None, budget: int | None = None, kitchen_active: bool = False) -> dict:
         """하우니 한 번. 꾸미기·분위기를 말하거나 사진을 붙이면 조합 2~3개, 제품만 물으면 이 집에 맞는 하나 + 대안 둘.
         사진은 AI에 한 번 보내고 버린다 (저장하지 않음)."""
         from .service import Invalid
@@ -283,6 +300,10 @@ class ComboMixin:
                 raise Invalid(str(e)) from None
         if not prompt and not photo:
             raise Invalid("원하는 것을 적거나 사진을 붙여 주세요")
+        if not categories:  # 주방·거실 꾸미기·모델 고르기·지금 것 고치기는 의도로 먼저 나눈다 (service_design)
+            routed = self._hauni_route(pid, prompt, photo, kitchen_active)
+            if routed is not None:
+                return routed
         if categories:  # 생활 이야기로 고른 가전 그대로 배치 추천까지
             got = {n.category: n for n in needs(Life(**life))} if life else {}
             keep = {c: (lambda o, n=n: in_range(n, o)) for c, n in got.items()}
@@ -323,7 +344,7 @@ class ComboMixin:
         else:
             msg = f"{out['purpose_label'] or '이 공간'}을 {n}가지로 꾸며 봤어요. 마음에 드는 조합을 누르면 가구·가전·벽지까지 한 번에 들어가요."
         if n and out.get("auto_categories") and out["categories"]:
-            msg += f" 가전은 이 공간에 흔히 두는 {'·'.join(CATEGORY_KO[c] for c in out['categories'])}로 넣었어요."
+            msg += auto_cats_note(out["categories"], out["combos"])
         return {"type": "combos", "message": msg, **out}
 
     def _named_combos(self, pid: str, prompt: str, named: list[str]) -> dict:
@@ -341,7 +362,7 @@ class ComboMixin:
                 msg += f" 가전 합계는 모두 예산 {won(out['budget'])} 안이에요."
             lost = sorted({m for c in out["combos"] for m in c["missing"]})
             if lost:
-                msg += f" {'·'.join(lost)}는 예산이나 자리가 맞지 않아 빠진 조합이 있어요."
+                msg += f" {josa('·'.join(lost), '은는')} 예산이나 자리가 맞지 않아 빠진 조합이 있어요."
         return {"type": "combos", "message": msg, **out}
 
     def clear_combo(self, pid: str) -> dict:

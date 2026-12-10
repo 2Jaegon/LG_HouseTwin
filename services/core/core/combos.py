@@ -47,7 +47,7 @@ class Slot(BaseModel):
 
 class Idea(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    name: str = Field(description="조합 이름, 한국어 12자 안. 예: 호텔 스위트")
+    name: str = Field(description="조합 이름, 한국어 12자 안. 고객이 말한 분위기·공간으로 짓고 말하지 않은 스타일 이름은 붙이지 않는다")
     why: str = Field(description="이 집·이 고객에게 왜 맞는지 한두 문장. 제품명·가격·치수 숫자 없이")
     tips: list[str] = Field(description="이 분위기를 살리는 실제 조언 2~3개 (조명 색, 패브릭, 배치 요령). 한 문장씩")
     palette: list[str] = Field(description="#RRGGBB 2~4개, 밝은 바탕색부터")

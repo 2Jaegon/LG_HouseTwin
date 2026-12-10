@@ -30,3 +30,22 @@ def test_follows_final_consonant():
 
 def test_unknown_ending_uses_both_forms():
     assert josa([["Plan B", "을"], ["Kitchen", "으로"]]) == ["을(를)", "(으)로"]
+
+
+def test_server_ro_matches_web_rule():
+    """서버 문장도 같은 규칙: 'TV·에어컨로'가 아니라 'TV·에어컨으로' (docs/hauni-flow/PLAN.md P1-3)"""
+    from recommender.runs import ro
+    assert [ro(w) for w in ("TV·에어컨", "냉장고", "거실 타일", "4인 이상", "저장 3", "내추럴 화이트")] == \
+        ["TV·에어컨으로", "냉장고로", "거실 타일로", "4인 이상으로", "저장 3으로", "내추럴 화이트로"]
+
+
+def test_combo_note_never_says_put_and_dropped_for_one_appliance():
+    """하우니가 고른 가전: 모든 조합에 들어간 것만 '넣었어요', 하나라도 빠진 것은 따로 말한다 (P1-3)"""
+    from core.service_combos import auto_cats_note
+    combos = [{"missing": ["에어컨"]}, {"missing": ["에어컨"]}, {"missing": ["에어컨", "공기청정기"]}]
+    msg = auto_cats_note(["tv", "air_conditioner", "air_purifier"], combos)
+    assert "TV로 넣었어요" in msg
+    assert "에어컨은 이 집에 들어갈 자리가 없어 넣지 못했어요" in msg
+    assert "공기청정기는 자리가 맞지 않아 빠진 조합이 있어요" in msg
+    assert msg.count("넣었어요") == 1 and "에어컨로" not in msg
+    assert auto_cats_note(["tv", "air_conditioner"], [{"missing": []}]) == " 가전은 이 공간에 흔히 두는 TV·에어컨으로 넣었어요."
