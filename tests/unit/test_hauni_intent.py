@@ -70,6 +70,7 @@ def test_people_and_budget_forms():
     assert read_request("혼자 사는 집 주방").people_count == 1
     assert read_request("1,200만 원 안으로 주방").budget_krw == 12_000_000
     assert read_request("주방 꾸며 줘").budget_krw is None
+    assert read_request("식탁 2 만들어 줘").budget_krw is None   # '만들어'의 '만'은 돈이 아니다
 
 
 def test_same_sentence_same_reading():

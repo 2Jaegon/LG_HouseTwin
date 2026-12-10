@@ -18,13 +18,15 @@ from recommender.runs import TIERS, layout, presets
 from recommender.autofill import UPPER_PRESET_H
 
 HIST_MAX = 10
-# hidden_objects: 배치안이 철거(숨김)하고 놓은 기존 장도 되돌리기 한 번에 다시 보이게
-STATE_KEYS = ("placements", "cab_runs", "kitchen_assembly", "kitchen", "hidden_objects")
+STATE_KEYS = ("placements", "cab_runs", "kitchen_assembly", "kitchen")
 # 하우니 설계안(service_design)은 벽지·바닥도 바꾼다. 그 적용을 되돌릴 때만 마감까지 되돌린다
-# (패널에서 장만 고친 것을 되돌릴 때 그 사이 따로 바꾼 벽지까지 돌아가지 않게)
+# (패널에서 장만 고친 것을 되돌릴 때 그 사이 따로 바꾼 벽지까지 돌아가지 않게). 집 스타일(project.style)도 이때만
 FINISH_KEYS = ("finish_ids", "materials", "wall_colors", "room_finishes")
 # 하우니 '지금 것 고치기'는 집 정보의 가족 수도 바꾼다: 그 고치기를 되돌릴 때만 집 정보까지
 EXTRA_KEYS = {"_finishes": FINISH_KEYS, "_home": ("home",)}
+# 하우니가 '적용한 안' 표시: 되돌리면 적용 전 표시로 (남아 있으면 다음 말을 '지금 것 고치기'로 읽는다)
+APPLIED = ("hauni_design", "hauni_kitchen")
+HIDDEN = "hidden_objects"
 
 
 class AsmEditMixin:
@@ -34,16 +36,25 @@ class AsmEditMixin:
         return STATE_KEYS + tuple(k for f in flags for k in EXTRA_KEYS[f])
 
     @classmethod
-    def _asm_snap(cls, ss: dict, finishes: bool = False, home: bool = False) -> dict:
+    def _asm_snap(cls, p: dict, finishes: bool = False, home: bool = False) -> dict:
+        ss = p["scene_state"]
         flags = [f for f, on in (("_finishes", finishes), ("_home", home)) if on]
         snap = copy.deepcopy({k: ss.get(k) for k in cls._asm_keys(flags)})
         snap.update(dict.fromkeys(flags, True))
+        snap["_applied"] = {k: (ss.get(k) or {}).get("applied") for k in APPLIED}
+        if finishes:
+            snap["_style"] = copy.deepcopy(p.get("style"))
         return snap
 
     def _asm_remember(self, p_before: dict, p_after: dict, finishes: bool = False, home: bool = False) -> None:
-        """설계안 작업을 저장할 때: 바꾸기 전 장면을 되돌리기 목록에 쌓고 다시 하기 목록은 비운다."""
+        """설계안 작업을 저장할 때: 바꾸기 전 장면을 되돌리기 목록에 쌓고 다시 하기 목록은 비운다.
+        숨긴 가구는 이 작업이 숨기거나 꺼낸 것만 적어 둔다 (그 뒤 따로 치운 가구는 되돌려도 그대로)."""
         h = copy.deepcopy(p_before["scene_state"].get("asm_history") or {"past": [], "future": []})
-        h["past"] = (h["past"] + [self._asm_snap(p_before["scene_state"], finishes, home)])[-HIST_MAX:]
+        snap = self._asm_snap(p_before, finishes, home)
+        was, now = (set(q["scene_state"].get(HIDDEN) or []) for q in (p_before, p_after))
+        if was != now:
+            snap["_hidden"] = {"hid": sorted(now - was), "shown": sorted(was - now)}
+        h["past"] = (h["past"] + [snap])[-HIST_MAX:]
         h["future"] = []
         p_after["scene_state"]["asm_history"] = h
 
@@ -55,12 +66,29 @@ class AsmEditMixin:
         if not h[src]:
             raise self._invalid("다시 할 것이 없어요" if redo else "되돌릴 것이 없어요")
         snap = h[src].pop()
-        h[dst] = (h[dst] + [self._asm_snap(ss, bool(snap.get("_finishes")), bool(snap.get("_home")))])[-HIST_MAX:]
+        back = self._asm_snap(p, bool(snap.get("_finishes")), bool(snap.get("_home")))
+        if snap.get("_hidden"):
+            back["_hidden"] = {"hid": snap["_hidden"]["shown"], "shown": snap["_hidden"]["hid"]}
+        h[dst] = (h[dst] + [back])[-HIST_MAX:]
         for k in self._asm_keys(f for f in EXTRA_KEYS if snap.get(f)):
             if snap.get(k) is None:
                 ss.pop(k, None)
             else:
                 ss[k] = snap[k]
+        if snap.get("_hidden"):  # 이 작업이 숨긴 것은 꺼내고 꺼낸 것은 다시 숨긴다
+            hs = [i for i in ss.get(HIDDEN) or [] if i not in snap["_hidden"]["hid"]]
+            hs += [i for i in snap["_hidden"]["shown"] if i not in hs]
+            if hs:
+                ss[HIDDEN] = hs
+            else:
+                ss.pop(HIDDEN, None)
+        for k, v in (snap.get("_applied") or {}).items():
+            if v is not None:
+                ss.setdefault(k, {})["applied"] = v
+            elif ss.get(k):
+                ss[k].pop("applied", None)
+        if snap.get("_style") is not None:
+            p["style"] = snap["_style"]
         ss["asm_history"] = h
         self._rejudge_all(room, p)
         self._save_project(p)

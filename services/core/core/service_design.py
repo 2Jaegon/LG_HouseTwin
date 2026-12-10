@@ -105,12 +105,15 @@ class DesignMixin:
         return on or list(SPACE_KO)
 
     # ---- 주방 가전: 온보딩 살 가전 → 패널 추천 순서 ----
-    def _design_apps(self, room, p: dict, said: list[str], budget: int | None = None) -> tuple[list[dict], list[str], list[str]]:
-        """주방 가전 고르기 → (가전, 안내 notes, 넣지 못한 것 left)"""
+    def _design_apps(self, room, p: dict, said: list[str], budget: int | None = None,
+                     only: set[str] | None = None) -> tuple[list[dict], list[str], list[str]]:
+        """주방 가전 고르기 → (가전, 안내 notes, 넣지 못한 것 left). only: 그 품목만 고르고 예산도 그 품목에만 쓴다"""
         h = self._home(p)
         planned = [x for x in h["profile"]["planned"] if x.get("category") in CAT_SLOT]
         owned = {x.get("category") for x in h["owned"]} - {x.get("category") for x in planned}
         cats = list(dict.fromkeys([x["category"] for x in planned] + [c for c in said if c in CAT_SLOT]))
+        if only:
+            cats = [c for c in cats if c in only]
         notes, left = [], []
         if not cats:
             cats = [c for c in household.default_kitchen(household.people_of(h["profile"])[0]) if c not in owned]
@@ -690,7 +693,7 @@ class DesignMixin:
         pls = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
         if any(cats.get(x["sku"]) == "dishwasher" for x in pls.values()):
             return [], ["식기세척기는 이미 들어가 있어요"]
-        apps, _, _ = self._design_apps(room, p, ["dishwasher"], budget)
+        apps, _, _ = self._design_apps(room, p, ["dishwasher"], budget, only={"dishwasher"})  # 예산은 식기세척기에만
         app = next((a for a in apps if a["category"] == "dishwasher"), None)
         if app is None:
             return [], ["이 집에 맞는 식기세척기를 찾지 못했어요"]
@@ -708,7 +711,7 @@ class DesignMixin:
         prof = self._home(p)["profile"]
         bucket = f"{n}인" if n < 4 else "4인 이상"
         out = []
-        if prof.get("people") != bucket or (n >= 4 and prof.get("people_count") not in (None, n)):
+        if prof.get("people") != bucket or household.people_of(prof)[0] != n:  # '4인 이상'에 5인이면 5명을 적는다
             was = prof.get("people") if prof.get("people") not in (None, "unknown") else "모름"
             out.append({"kind": "profile.people", "label": f"가족 수: {was} → {n}인 (집 정보도 바꿔요)",
                         "op": {"people": bucket, "people_count": n}})

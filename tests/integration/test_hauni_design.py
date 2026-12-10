@@ -143,6 +143,38 @@ def test_preview_saves_nothing_and_apply_undoes_in_one_step(c):
     assert back.get("hidden_objects") == before.get("hidden_objects")
 
 
+def test_undo_returns_style_and_applied_plan_and_keeps_what_you_hid_after(c, svc):
+    """적용을 되돌리면 집 스타일·'적용한 안' 표시도 돌아간다. 적용 뒤 따로 치운 가구는 다시 나오지 않는다."""
+    pid = new(c)
+    onboard(c, pid)
+    pl = ask(c, pid, GOAL)["design"]["plans"][0]
+    before = project(c, pid)
+    r = c.post(f"/api/projects/{pid}/design/plans/{pl['plan_id']}/apply", json={})
+    assert r.status_code == 200, r.text
+    applied = project(c, pid)
+    cleared = set(applied["scene_state"].get("hidden_objects") or []) - set(before["scene_state"].get("hidden_objects") or [])
+    assert cleared, "샘플 집의 주방 가구를 철거(숨김)하고 놓는다"
+    other = next(o.object_id for o in svc.get_room(pid).objects if o.object_id not in cleared)
+    r = c.put(f"/api/projects/{pid}/objects/{other}/hidden", json={"hidden": True})
+    assert r.status_code == 200, r.text
+
+    r = c.post(f"/api/projects/{pid}/assembly/undo")
+    assert r.status_code == 200, r.text
+    back = project(c, pid)
+    assert back["style"] == before["style"]                                   # 하우니가 바꾼 집 스타일도 돌아간다
+    assert not (back["scene_state"].get("hauni_design") or {}).get("applied")  # 적용한 안이 없으니 '지금 것 고치기'가 아니다
+    hidden = set(back["scene_state"].get("hidden_objects") or [])
+    assert other in hidden                                                     # 적용 뒤 따로 치운 가구는 그대로
+    assert not hidden & cleared                                                # 적용이 철거한 가구만 다시 보인다
+
+    r = c.post(f"/api/projects/{pid}/assembly/redo")
+    assert r.status_code == 200, r.text
+    again = project(c, pid)
+    assert again["style"] == applied["style"]
+    assert again["scene_state"]["hauni_design"]["applied"] == pl["plan_id"]
+    assert set(again["scene_state"]["hidden_objects"]) >= cleared | {other}
+
+
 def test_applying_over_cabinets_you_placed_asks_first(c):
     pid = new(c)
     onboard(c, pid)

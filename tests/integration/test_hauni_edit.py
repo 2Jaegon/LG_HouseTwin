@@ -6,6 +6,8 @@
 - 바뀌는 것 목록에서 하나씩 고를 수 있고, 적용은 되돌리기 한 번에 모두 돌아간다 (가족 수 포함).
 설계안 적용·고치기마다 배치를 다시 계산해 몇 초씩 걸리므로 느린 테스트로 둔다.
 """
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -141,6 +143,32 @@ def test_four_people_dishwasher_lists_changes_first_and_undoes_once(c, svc):
     back = project(c, pid)
     assert back["scene_state"]["placements"] == before["placements"]
     assert back["scene_state"]["home"]["profile"]["people"] == "2인"
+
+
+def test_dishwasher_budget_is_for_the_dishwasher_alone(c, svc, monkeypatch):
+    """'식기세척기 넣어 줘, N원 안'의 예산은 식기세척기 하나에만 쓴다.
+    추천 1순위 식기세척기가 예산에 맞으면, 이미 놓은 인덕션 값까지 더해 다른 모델로 내려가지 않는다."""
+    pid = designed(c, ["cooktop"], "화이트 톤 모던한 주방이랑 거실")
+    room, p = svc.get_room(pid), svc.get_project(pid)
+    free, _ = svc._edit_dishwasher(room, p, None)
+    assert free, "샘플 집에는 식기세척기 칸을 만들 하부장이 있다"
+    top = next(a for a in svc._design_apps(room, p, ["dishwasher"])[0] if a["category"] == "dishwasher")
+    assert top["name"] in free[0]["label"]
+    monkeypatch.setattr(svc.catalog.get(top["sku"]), "price_krw", 2_000_000)  # 1순위가 2순위보다 비싼 경우
+    tight, _ = svc._edit_dishwasher(room, p, 2_000_000)
+    assert tight and top["name"] in tight[0]["label"], tight
+
+
+def test_five_people_on_a_four_plus_profile_records_five(c, svc):
+    """집 정보가 '4인 이상'(정확한 수 없음)일 때 '5인'이라고 하면 집 정보에 5명을 적는다. '4인'이면 바꿀 것이 없다."""
+    with open(SAMPLE, "rb") as f:
+        pid = c.post("/api/projects", files={"file": ("home.usdz", f)}, data={"scanned_by": "customer"}).json()["project_id"]
+    r = c.put(f"/api/projects/{pid}/home/profile", json={"people": "4인 이상"})
+    assert r.status_code == 200, r.text
+    p = svc.get_project(pid)
+    five = [x for x in svc._edit_people(p, 5) if x["kind"] == "profile.people"]
+    assert five and five[0]["op"] == {"people": "4인 이상", "people_count": 5}
+    assert not [x for x in svc._edit_people(p, 4) if x["kind"] == "profile.people"]
 
 
 def test_edit_with_nothing_to_change_says_so(c):

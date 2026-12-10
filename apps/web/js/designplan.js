@@ -88,7 +88,8 @@ export function designFlow(ctx) {
 
   const apply = async (btn) => {
     btn.disabled = true; btn.textContent = "적용하는 중…";
-    const go = (confirm) => call(`/design/plans/${pv.plan_id}/apply`, "POST", { confirm });
+    const planId = pv.plan_id; // 묻는 사이 미리 보기가 닫혀도 고른 안 그대로
+    const go = (confirm) => call(`/design/plans/${planId}/apply`, "POST", { confirm });
     try {
       let resp;
       try { resp = await go(false); } catch (e) {
