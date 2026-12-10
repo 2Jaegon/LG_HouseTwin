@@ -589,6 +589,7 @@ export async function customer(pid) {
     onWallDrag: (id, p, o) => moveWallHandlers.drag?.(p, o),
     onWallDrop: (id, p, o) => moveWallHandlers.drop?.(p, o),
     // 창·문: 누른 채 끌면 벽을 따라 미끄러지고(끄는 동안은 화면에서만), 놓으면 저장. 벽 고치기 중에는 벽이 먼저
+    openingWall: (id) => room?.openings.find((o) => o.opening_id === id)?.wall_id || null, // 벽 고르기 중 문·창을 누르면 그 벽
     openingDrag: (id) => {
       if (mode !== "move" || armed || furnPick || wallMove) return null;
       const op = room?.openings.find((o) => o.opening_id === id), w = op && room.walls.find((x) => x.wall_id === op.wall_id);
@@ -2792,7 +2793,7 @@ export async function customer(pid) {
     if (Math.abs(d) < 0.001) { toast("옮길 거리를 mm로 적어 주세요", true); return; }
     const r = await wallOp(`${w.wall_id}/move`, { distance_m: d });
     wallMove.d = 0; wallMove.stop = null;
-    if (r.removed?.includes(w.wall_id)) wallMove.id = null;
+    if (r.removed?.includes(w.wall_id)) { wallMove.id = null; viewer.markWall(null); } // 합쳐 없어진 벽의 바닥 표시가 남지 않게
     toast(r.merged ? "벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 문·창은 없앴어요"
       : `벽을 ${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mm(Math.abs(d) * 1000)} mm 옮겼어요${r.removed?.length ? ` · 짧아져 없어진 벽 ${r.removed.length}개` : ""}`);
     await refresh(true);
@@ -2808,7 +2809,7 @@ export async function customer(pid) {
         selPl = null; selObj = null; selOp = null; armed = null; ghost(null);
       }
       wallMove = on ? { id: null, d: 0, stop: null } : null;
-      viewer.setWallPick(!!on, "hover");
+      viewer.setWallPick(!!on, "one"); // 누른 벽 하나만 (같은 줄로 이어진 옆 벽까지 잡지 않게)
       viewer.setTape(null);
       viewer.setWallPreview?.(null);
       viewer.markWall(null);

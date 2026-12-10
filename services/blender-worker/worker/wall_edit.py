@@ -257,6 +257,7 @@ def replay(room: Room, log: dict, at) -> tuple[Room, list[str], list[str]]:
 MAX_MOVE_M = 6.0
 GONE_M = 0.05    # 줄어 이보다 짧아진 벽은 없앤다
 MERGE_M = 0.05   # 옮긴 벽이 나란한 벽에서 이 안이면 합친다
+MIN_OVERLAP_M = 0.1  # 나란한 벽과 길이가 이만큼 겹쳐야 그 벽을 지나가지 못한다 (웹 wallmove.js와 같다)
 FLOOR_REACH_M = 0.2  # 바닥 테두리·영역 꼭짓점이 벽 가운데 줄에서 이만큼(+두께 반) 안이면 그 벽 위에 있다
 MIN_WALL_H, MAX_WALL_H = 0.1, 5.0
 MIN_OPENING_H = 0.3
@@ -322,6 +323,15 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     walls: dict[str, Wall] = {x.wall_id: x for x in room.walls}
     walls[wall_id] = _seg_wall(w, shift(w.start), shift(w.end), measured=w.measured)
     stays = [x for x in others if _parallel(x, w)]
+    L = math.dist(w.start, w.end)
+    for s in stays:  # 나란히 겹친 벽(새시)은 그 줄까지만. 지나가면 집 밖으로 나간다 (웹 wallmove.moveRange와 같다)
+        ta, tb = _off(s.start, w.start, w.end)[0], _off(s.end, w.start, w.end)[0]
+        if min(L, max(ta, tb)) - max(0.0, min(ta, tb)) < MIN_OVERLAP_M:
+            continue
+        mid = ((s.start[0] + s.end[0]) / 2, (s.start[1] + s.end[1]) / 2)
+        c = (mid[0] - w.start[0]) * nx + (mid[1] - w.start[1]) * ny
+        if (c > 0 and d > c + MERGE_M) or (c < 0 and d < c - MERGE_M):
+            raise ValueError("through")
     stretched, gone = [], []
     for x in others:
         if x in stays:
