@@ -84,8 +84,25 @@
 - **`tests/e2e/curtain_flow.js` 미실행.** 이 PC에 Playwright가 없다(전역·로컬 모두). 설치·브라우저 다운로드는 허락 없이 하지 않았다. 문법 검사(`node --check`)만 통과했다. Playwright가 있는 PC에서 `node tests/e2e/curtain_flow.js http://localhost:<포트>`로 돌린다.
 - **천장 높이를 모르는 집(need_ceiling): 편집기 미검수.** 샘플 집은 스캔 천장 높이가 있어 이 길을 탈 수 없었다. 서비스 테스트(`tests/integration/test_curtain_service.py`)로만 확인했다. 편집기에서는 숨은 커튼이 '손볼 커튼' 목록에 뜨는 것까지만 봤다(다시 연결 경우).
 - **외형 점수(속 70/72, 겉 74/76, 세트 71/72): GLB 검수 완료 / HouseTwin 편집기 미검수.** 점수는 Blender 비교 렌더로 매겼다. 편집기에서는 같은 GLB가 그려지는 것과 비침만 봤다.
-- **Fusion 레일 간격 확인: 미실행.** HouseTwinCab 애드인이 꺼져 있다. Python 상자 겹침 검사만 통과했다(Task 6).
 - 60 fps에서 눈으로 본 움직임: 위 '한계' 참고.
+
+## Fusion 레일 간격 (2026-12-10)
+
+Fusion 2706.1.17에서 HouseTwinCab 애드인을 켜고 `fusion_job.py`를 돌렸다. **통과.**
+
+- 보낸 것: 기준 레일 3,000 mm·윗면 2,300 mm에서 벽, 속·겉 레일, 양쪽 속·겉 모인 천 뭉치. 바디 7개.
+- Fusion이 다시 잰 치수: 7개 모두 코드 상자와 차이 0 mm.
+- 겹침: 없음. 전체 크기 x −1,700 ~ 1,700, 높이 0 ~ 2,300, 깊이 −100(벽 뒤) ~ 283.9 mm.
+- 원본 f3d·STEP·PNG는 원본 ZIP의 `fusion/`에 넣었다.
+- 설계에 적은 브래킷과 닫힌 물결 외곽은 이 작업에 없다. 레일·모인 천의 간격만 Fusion으로 확인했다.
+
+돌리다 고친 것 (애드인 `tools/fusion/HouseTwinCab/builder.py`, 맞춤장 작업도 같이 쓴다):
+
+| 문제 | 고친 내용 | 확인 |
+|---|---|---|
+| 이 Fusion 버전은 루트 부품 이름을 바꿀 수 없어 작업이 "root component name cannot be changed"로 실패했다. | 이름은 표시용이라 못 바꾸면 그대로 둔다. | Fusion에서 실패 2번 본 뒤 고쳐 다시 돌려 통과 |
+| 결과의 전체 크기 최댓값이 각 바디의 최솟값 모서리로 계산됐다(x 1,085처럼 작게 나옴). 판정에는 안 쓰는 값이다. | 최댓값 모서리로 계산한다. | 다시 돌려 x 1,700·높이 2,300 확인 |
+| 애드인이 켜져 성공해도 앞선 "미검수(애드인 꺼짐)" 파일이 남았고, 전달 ZIP의 QA.md는 없는 `result.json`을 찾았다. | 실행마다 앞선 상태 파일을 지우고, QA.md는 `result-summary.json`을 넣는다. | `test_fusion_run_replaces_the_stale_addin_off_status`, `test_addin_off_run_drops_an_old_result`, `test_qa_uses_fusion_result_when_fusion_ran` |
 
 ## 전달 ZIP
 
@@ -106,12 +123,13 @@
 | README.md | 약 5 KB | 적용 안내 (`tools/furniture/curtain_ref/README.md`) |
 | QA.md | 약 15 KB | GLB 검수, Fusion 상태, 점수, 이 기록 |
 
-`HouseTwin_Curtain_DoubleWave_source_20261209.zip` (약 0.9 MB)
+`HouseTwin_Curtain_DoubleWave_source_20261209.zip` (약 1.2 MB)
 
 | 파일 | 크기 | 내용 |
 |---|---|---|
 | double_wave.blend | 143,706 B | Blender 원본 |
-| fusion/job.json, fusion/STATUS.txt | 1,564 B, 104 B | Fusion 작업 파일과 "미검수(애드인 꺼짐)" 상태. f3d·STEP은 아직 없다. |
+| fusion/curtain_double_wave.f3d, .step, .png | 108,702 B, 43,617 B, 282,237 B | Fusion 원본, STEP, 등각 그림 |
+| fusion/job.json, fusion/result-summary.json | 1,564 B, 515 B | Fusion에 보낸 상자 작업과 결과(문제 0건) |
 | textures/inner_weave.png, outer_weave.png, outer_normal.png | 212,273 B, 135,796 B, 402,119 B | 노이즈로 만든 직조 텍스처 (사진 픽셀 안 씀) |
 | REBUILD.md | 약 1.5 KB | 다시 만드는 순서와 명령 (README의 '다시 만들기') |
 

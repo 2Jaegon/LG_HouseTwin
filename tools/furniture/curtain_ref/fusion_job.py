@@ -66,6 +66,8 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     import cab_jobs
     job = job_for_spec(designs.spec(), "curtain_double_wave", out)
+    for stale in ("STATUS.txt", "result-summary.json"):  # 앞선 실행 결과는 지우고 이번 결과만 남긴다
+        (out / stale).unlink(missing_ok=True)
     pre = box_overlaps(job["parts"])
     if pre:
         print(json.dumps({"issues": [f"겹침 {a} × {b} {v} mm³" for a, b, v in pre]}, ensure_ascii=False))
@@ -82,7 +84,8 @@ def main(argv=None) -> int:
     os.replace(tmp, cab_jobs.JOBS / f"{jid}.job.json")
     result = cab_jobs.wait_result(jid, args.timeout)
     issues = cab_jobs.check(job, result)
-    summary = {"job_id": jid, "fusion_overall_mm": result.get("overall_mm"), "exports": result.get("exports"), "issues": issues}
+    summary = {"job_id": jid, "fusion_version": result.get("fusion_version"), "bodies": result.get("bodies"),
+               "fusion_overall_mm": result.get("overall_mm"), "exports": result.get("exports"), "issues": issues}
     (out / "result-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     (cab_jobs.JOBS / f"{jid}.job.json").replace(cab_jobs.JOBS / f"{jid}.done.json")

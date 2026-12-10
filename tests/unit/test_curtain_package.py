@@ -87,3 +87,11 @@ def test_a_reference_photo_under_another_name_stops_the_build(tmp_path):
     (out / "textures" / "weave_extra.png").write_bytes(b"photo-bytes")
     with pytest.raises(SystemExit):
         package.build(out, tmp_path / "zip", "20261209", refs=refs)
+
+
+def test_qa_uses_fusion_result_when_fusion_ran(tmp_path):
+    out = fake_out(tmp_path)
+    (out / "fusion/STATUS.txt").write_text("Fusion 미검수(애드인 꺼짐)", encoding="utf-8")  # 앞선 실행이 남긴 것
+    (out / "fusion/result-summary.json").write_text(json.dumps({"fusion_version": "2706.1.17", "issues": []}), encoding="utf-8")
+    section = package.qa_md(out).split("## Fusion 레일 간격", 1)[1].split("\n## ", 1)[0]
+    assert "2706.1.17" in section and "애드인 꺼짐" not in section

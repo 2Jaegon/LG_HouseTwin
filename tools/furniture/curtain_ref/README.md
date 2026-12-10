@@ -53,7 +53,6 @@
 
 - MCP 도구는 없다. 채팅으로는 커튼을 달 수 없다.
 - 가전 카탈로그(`data/catalog/products.json`)는 건드리지 않았다. 커튼 카탈로그는 `data/curtains/`에 이중 커튼 1세트만 있다.
-- Fusion 레일 간격 재확인은 HouseTwinCab 애드인이 꺼져 있어 못 했다. Python 상자 겹침 검사만 통과했다.
 - `tests/e2e/curtain_flow.js`는 Playwright가 없는 PC라 돌리지 못했다.
 - 천장 높이를 모르는 집(need_ceiling)은 편집기에서 보지 못했다. 서비스 테스트로만 확인했다.
 - 운영 배포는 하지 않았다.

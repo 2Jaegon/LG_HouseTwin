@@ -93,8 +93,8 @@ def qa_md(out: Path) -> str:
     lines += [f"| {c['name']} | {'통과' if c['ok'] else '실패'} | {str(c.get('detail', '')).replace('|', '/')} |" for c in qa.get("checks", [])]
     lines += ["", "## Fusion 레일 간격", ""]
     fusion = out / "fusion"
-    if (fusion / "result.json").is_file():
-        lines += ["```json", (fusion / "result.json").read_text(encoding="utf-8").strip(), "```"]
+    if (fusion / "result-summary.json").is_file():  # fusion_job.py가 Fusion에서 다시 잰 결과
+        lines += ["```json", (fusion / "result-summary.json").read_text(encoding="utf-8").strip(), "```"]
     elif (fusion / "STATUS.txt").is_file():
         lines += [(fusion / "STATUS.txt").read_text(encoding="utf-8").strip()]
     else:
