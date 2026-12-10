@@ -131,3 +131,24 @@ def test_door_a_little_wider_than_the_faces_is_trimmed_to_them():
     got = by_id(tidy_openings(box([door("d1", "w1", 2.09, 1.43)], [a, b])))["d1"]
     assert got.offset_m == pytest.approx(2.1) and got.width_m == pytest.approx(1.4)
     assert "d2" not in by_id(tidy_openings(box([door("d2", "w1", 2.0, 1.6)], [a, b])))  # 벽을 덮는 문은 여전히 뺀다
+
+
+def test_slide_along_the_wall_to_a_new_offset():
+    # 3D에서 창·문을 벽 따라 끌어 놓은 자리 (offset_m = 벽 시작에서 문·창 시작까지)
+    room = box([door("d1", "w1", 2.0, 0.9)])
+    d = by_id(resize_opening(room, "d1", offset_m=0.8))["d1"]
+    assert (d.offset_m, d.width_m) == (0.8, 0.9)
+
+
+def test_slide_onto_the_next_window_stops_beside_it_and_past_the_wall_end_stops_at_the_end():
+    room = box([window("win1", "w1", 0.3, 1.2), window("win2", "w1", 2.2, 1.2)])
+    w = by_id(resize_opening(room, "win1", offset_m=1.6))["win1"]  # win2(2.2~3.4)에 겹치면 그 옆 빈자리로
+    assert w.offset_m + w.width_m <= 2.2 - 0.05 + 1e-9 or w.offset_m >= 3.4 + 0.05 - 1e-9
+    w = by_id(resize_opening(room, "win1", offset_m=-1.0))["win1"]
+    assert 0.1 <= w.offset_m <= 0.2  # 벽 끝(닿은 벽 면 + 5 cm)에서 멈춘다
+
+
+def test_slide_can_jump_past_the_next_window_to_free_wall():
+    room = box([window("win1", "w1", 0.3, 1.2), window("win2", "w1", 2.2, 1.2)])
+    w = by_id(resize_opening(room, "win1", offset_m=3.6))["win1"]
+    assert w.offset_m >= 3.4 + 0.05 - 1e-9

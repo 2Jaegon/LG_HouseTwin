@@ -689,6 +689,7 @@ export function makeViewer(el, handlers = {}) {
 
   let down = null, dragging = null, lightDrag = null; // lightDrag: 천장 조명을 천장 면을 따라 끌기
   let wallDrag = null; // 발코니 확장: 고른 벽을 바닥을 따라 수직으로 끌기 ({id, moved})
+  let opDrag = null; // 고른 창·문을 벽 따라 끌기 ({id, seg: 그 벽 {start, end}, t0: 누른 자리, moved})
   let grabbing = null, rotKey = false; // 누른 채 끌어 잡기, E를 누른 채 돌리기
   const GRAB_PX = 6, SPIN_RAD_PER_PX = 0.012, SNAP_RAD = Math.PI / 4, WHEEL_RAD = Math.PI / 12;
   // 내장 그래픽처럼 느린 PC에서는 곱게 그린 한 장이 오래 걸려 둘러볼 때 뚝뚝 끊긴다.
@@ -814,12 +815,13 @@ export function makeViewer(el, handlers = {}) {
       return { x: p.center_xz[0], y: (p.base_m || 0) + p.size_m[1] / 2, z: p.center_xz[1], w: p.size_m[0], h: p.size_m[1], door: p.sku === DOOR_SKU,
         ...(BLOCK_SKUS.has(p.sku) ? { block: true } : {}), along: [+Math.cos(a).toFixed(4), +Math.sin(a).toFixed(4)] };
     });
-  let spotKey = "";
+  let spotKey = "", lastSpots = [];
   const openWalls = (list, force = false) => {
     if (!model) return;
     const spots = glazedSpots(list), key = JSON.stringify(spots);
     if (!force && key === spotKey) return;
     spotKey = key;
+    lastSpots = spots;
     cutWalls(model, spots);
     if (shell) { model.remove(shell); shell.traverse((o) => o.geometry?.dispose()); }
     shell = shadowShell({ traverse: (visit) => model.traverse((node) => { if (!isSceneNodeHidden(node)) visit(node); }) }, spots.filter((s) => !s.door && !s.block));
@@ -1230,6 +1232,16 @@ export function makeViewer(el, handlers = {}) {
     const snap = (v) => Math.round(v / step) * step;
     return [snap(hit.x), snap(hit.z)];
   };
+  // 벽 seg를 따라 커서가 가리키는 자리 (벽 시작에서 m). 벽 면(세로 판)을 맞히고, 벽을 거의 옆에서 보면 바닥 자리로
+  const _wn = new THREE.Vector3(), _wp = new THREE.Plane(), _wh = new THREE.Vector3();
+  const alongWall = (e, seg) => {
+    setNdc(e);
+    const [ax, az] = seg.start, dx = seg.end[0] - ax, dz = seg.end[1] - az, L = Math.hypot(dx, dz) || 1;
+    _wn.set(-dz / L, 0, dx / L);
+    _wp.setFromNormalAndCoplanarPoint(_wn, _wh.set(ax, 0, az));
+    const hit = Math.abs(ray.ray.direction.dot(_wn)) > 0.15 ? ray.ray.intersectPlane(_wp, _wh) : ray.ray.intersectPlane(floor, _wh);
+    return hit ? ((hit.x - ax) * dx + (hit.z - az) * dz) / L : null;
+  };
   // 가구 윗면(책상·선반·식탁)을 가리키면 그 윗면 자리. 공유기·작은 가전처럼 위에 올려놓는 물건을 놓거나 옮길 때 쓴다
   // surface: "router"(선반 꼭대기까지) | "product"(식탁·아일랜드·하부장 높이까지), skipId: 지금 들고 있는 것(자기 자신은 받침이 아니다)
   const surfaceHit = (e, surface, skipId) => {
@@ -1382,6 +1394,7 @@ export function makeViewer(el, handlers = {}) {
   scene.add(wallPrevG);
   const bandMat = new THREE.MeshBasicMaterial({ color: "#A50034", depthTest: false, transparent: true, opacity: 0.08 });
   const bandEndMat = new THREE.MeshBasicMaterial({ color: "#A50034", depthTest: false, transparent: true, opacity: 0.75 });
+  let opPrev = null; // 창·문 옮겨 보기 {model, shifted: [[obj, x, z]]}
   let wallPrev = null; // {model, shifted: [[obj, x, z]], hidden: [obj], mats: [material]}
   const clearWallPreview = () => {
     if (wallPrev?.model === model) {
@@ -1537,6 +1550,17 @@ export function makeViewer(el, handlers = {}) {
     const hit = pick(e);
     down = { x: e.clientX, y: e.clientY, hit, p: floorPoint(e) };
     if (e.ctrlKey || e.metaKey || e.shiftKey) return; // Ctrl(⌘)·Shift+클릭은 고르기에 더하기·빼기만 (잡거나 끌지 않는다)
+    const opSeg = hit?.type === "opening" && handlers.openingDrag?.(hit.id);
+    if (opSeg) { // 고른 창·문을 누른 채 끌면 벽을 따라 미끄러진다 (놓으면 저장)
+      const t0 = alongWall(e, opSeg);
+      if (t0 != null) {
+        e.preventDefault();
+        ctl.enabled = false;
+        opDrag = { id: hit.id, seg: opSeg, t0, moved: false };
+        renderer.domElement.setPointerCapture?.(e.pointerId);
+        return;
+      }
+    }
     if (hit?.type === "wall" && handlers.wallDrag?.(hit.id)) { // 확장: 고른 벽을 누른 채 끌면 그 벽이 따라온다 (놓으면 저장)
       e.preventDefault();
       ctl.enabled = false;
@@ -1641,6 +1665,12 @@ export function makeViewer(el, handlers = {}) {
       }
       return;
     }
+    if (opDrag) {
+      if (!opDrag.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) opDrag.moved = true;
+      const t = opDrag.moved && alongWall(e, opDrag.seg);
+      if (t != null && t !== false) handlers.onOpeningDrag?.(opDrag.id, t - opDrag.t0, { fine: e.shiftKey });
+      return;
+    }
     if (wallDrag) {
       if (!wallDrag.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) wallDrag.moved = true;
       const p = wallDrag.moved && floorPoint(e, 0.001);
@@ -1680,6 +1710,12 @@ export function makeViewer(el, handlers = {}) {
     }
     if (stretchDrag) { down = null; endStretch(); return; }
     if (ringDrag) { down = null; endRing(); return; }
+    if (opDrag) {
+      const g = opDrag;
+      opDrag = null;
+      ctl.enabled = true;
+      if (g.moved) { down = null; const t = alongWall(e, g.seg); handlers.onOpeningDrop?.(g.id, t == null ? null : t - g.t0, { fine: e.shiftKey }); return; }
+    }
     if (wallDrag) {
       const g = wallDrag;
       wallDrag = null;
@@ -2604,6 +2640,19 @@ export function makeViewer(el, handlers = {}) {
         at(b.max, b.limit === "max" ? 0.07 : 0.025, bandEndMat, 0.014);
       }
       wallPrevG.visible = true;
+      occlusionDirty = true;
+      renderer.shadowMap.needsUpdate = true;
+    },
+    /** 창·문 하나를 벽 따라 옮겨 보인다 (끄는 동안·방향키). delta = [dx, dz] m, null이면 제자리로. 벽 구멍도 따라 뚫는다 */
+    setOpeningPreview(id, delta) {
+      if (opPrev && opPrev.model === model) for (const [o, x, z] of opPrev.shifted) { o.position.x = x; o.position.z = z; }
+      opPrev = null;
+      if (id && delta && model) {
+        const top = model.getObjectByName(id), moving = new Set(top ? [top, ...(top.userData.drawn || [])] : []);
+        opPrev = { model, shifted: [...moving].filter((o) => !moving.has(o.parent)).map((o) => [o, o.position.x, o.position.z]) };
+        for (const [o] of opPrev.shifted) { o.position.x += delta[0]; o.position.z += delta[1]; }
+      }
+      if (model) cutWalls(model, lastSpots);
       occlusionDirty = true;
       renderer.shadowMap.needsUpdate = true;
     },

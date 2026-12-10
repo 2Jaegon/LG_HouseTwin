@@ -90,3 +90,17 @@ test("범위 끝에서 멈추면 안내에 그만큼이 끝이라고 쓴다", as
   const { moveNote } = await import("../../apps/web/js/wallmove.js");
   assert.match(moveNote(w3, -3, { kind: "limit" }, walls), /안쪽으로 3,000 mm · 더 옮기면 옆 벽 끝을 넘어가요/);
 });
+
+// 창·문을 벽 따라 옮기기 (서버 worker/tidy.resize_opening offset_m과 같은 규칙)
+const box6 = [W("w1", [0, 0], [6, 0]), W("w2", [6, 0], [6, 4]), W("w3", [6, 4], [0, 4]), W("w4", [0, 4], [0, 0])];
+const O = (opening_id, offset_m, width_m) => ({ opening_id, wall_id: "w1", offset_m, width_m });
+
+test("창·문 옮길 자리: 벽 끝(닿은 벽 면 + 5 cm)과 옆 창에서 멈추고, 빈 칸이면 건너간다", async () => {
+  const { slideOpening } = await import("../../apps/web/js/wallmove.js");
+  const ops = [O("win1", 0.3, 1.2), O("win2", 2.2, 1.2)];
+  assert.equal(slideOpening(ops[0], 0.8, box6, ops), 0.8);
+  assert.equal(slideOpening(ops[0], -1, box6, ops), 0.15);           // 모서리 벽 두께 반 0.1 + 틈 0.05
+  assert.equal(slideOpening(ops[0], 1.0, box6, ops), 0.95);          // win2 앞 5 cm에서 멈춤 (2.2 - 0.05 - 1.2)
+  assert.equal(slideOpening(ops[0], 3.6, box6, ops), 3.6);           // win2 너머 빈 칸으로
+  assert.equal(slideOpening(ops[0], 9, box6, ops), 4.65);  // 반대쪽 끝 (6 - 0.15 - 1.2)
+});
