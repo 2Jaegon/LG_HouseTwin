@@ -57,3 +57,12 @@ export function viewToWorld([x, z], deg) {
   const r = (deg * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
   return [c * x + s * z, -s * x + c * z];
 }
+
+/** viewBox(vb = [x, y, w, h], m)가 화면 상자(w × h px)에 비율을 지키며 가운데 놓일 때(SVG 기본값) 1 m가 몇 px인가 */
+export const viewScale = (vb, w, h) => Math.min(w / vb[2], h / vb[3]);
+
+/** 화면 점(상자 왼쪽 위에서 잰 px) → 도면 좌표 (m). 화면이 도면보다 넓거나 길면 남는 쪽은 여백이다 */
+export function viewPoint(vb, w, h, x, y) {
+  const s = viewScale(vb, w, h);
+  return [vb[0] + vb[2] / 2 + (x - w / 2) / s, vb[1] + vb[3] / 2 + (y - h / 2) / s];
+}
