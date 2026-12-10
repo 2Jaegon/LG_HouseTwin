@@ -3,7 +3,7 @@
 // 확장(벽 옮기기·높이·이 벽에 창·창 종류)은 편집기와 같은 서버 API를 바로 부른다. 그 전에 고친 것을 먼저 저장한다.
 import { api, apiUrl, esc, toast } from "./core.js";
 import { snapPoint, createEdit, viewBox, zoomBox, hitWall, hitOpening, openingEnds } from "./walledit.js";
-import { pullDistance, snapMove, sashDistance, movedSeg, moveNote, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
+import { pullDistance, snapMove, sashDistance, movedSeg, moveNote, fitMove, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 
 const TAP_PX = 8;    // 이보다 많이 움직이면 누르기가 아니라 끌기
 const REACH_PX = 16; // 손가락·마우스가 벽에 닿았다고 보는 거리 (화면 px)
@@ -196,8 +196,8 @@ function mount(pid, token, data, resolve, again) {
     api(`/api/projects/${pid}/walls/${path}`, { method, body: JSON.stringify(body), headers });
   const moveBy = async (d) => {
     const w = selWall();
-    d = Math.round(d * 1000) / 1000;
     if (!w) return;
+    d = fitMove(w, Math.round(d * 1000) / 1000, movable()).d; // 옮길 수 있는 범위 끝까지만
     if (Math.abs(d) < 0.001) { toast("옮길 거리를 mm로 적어 주세요", true); return; }
     const r = await serverDo(() => wallApi(`${w.wall_id}/move`, { distance_m: d }), { kind: "wall" });
     if (r) toast(r.merged ? "벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 문·창은 없앴어요"
@@ -278,8 +278,8 @@ function mount(pid, token, data, resolve, again) {
       const go = () => moveBy((+$("wcD").value || 0) / 1000);
       $("wcGo").onclick = go;
       $("wcD").onkeydown = (e) => { if (e.key === "Enter") go(); };
-      $("wcD").oninput = () => { mv = { d: (+$("wcD").value || 0) / 1000, stop: null }; showMove(); };
-      card.querySelectorAll("[data-step]").forEach((b) => (b.onclick = () => { mv = { d: Math.round(mv.d * 1000 + +b.dataset.step) / 1000, stop: null }; showMove(); }));
+      $("wcD").oninput = () => { mv = fitMove(w, (+$("wcD").value || 0) / 1000, movable()); showMove(); };
+      card.querySelectorAll("[data-step]").forEach((b) => (b.onclick = () => { mv = fitMove(w, Math.round(mv.d * 1000 + +b.dataset.step) / 1000, movable()); showMove(); }));
       if (sash) $("wcSash").onclick = () => moveBy(sash);
       $("wcHGo").onclick = () => setHeight(+$("wcH").value);
       $("wcH").onkeydown = (e) => { if (e.key === "Enter") setHeight(+$("wcH").value); };
@@ -373,7 +373,7 @@ function mount(pid, token, data, resolve, again) {
     if (wallDrag) {
       if (Math.hypot(e.clientX - wallDrag.x, e.clientY - wallDrag.y) > TAP_PX) wallDrag.moved = true;
       const w = selWall();
-      if (wallDrag.moved && w) { mv = snapMove(w, pullDistance(w, toPlan(e), movable()), movable(), { free: e.altKey }); showMove(); }
+      if (wallDrag.moved && w) { const s0 = snapMove(w, pullDistance(w, toPlan(e), movable()), movable(), { free: e.altKey }); mv = fitMove(w, s0.d, movable(), s0.stop); showMove(); }
       return;
     }
     if (touches.size === 2) {
