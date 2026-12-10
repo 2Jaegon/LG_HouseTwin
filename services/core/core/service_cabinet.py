@@ -18,6 +18,7 @@ from recommender.collide import span
 from recommender.pose import rect
 
 from .decor import PREFIX, cab_kind
+from .service_runs import app_out
 
 SIDE_TOUCH_M = 0.012   # 옆 장과 이만큼 안이면 붙어 있다고 본다 (좌우 고정면·싱크 옆 안내)
 SAME_YAW_RAD = math.radians(5)
@@ -254,7 +255,7 @@ class CabinetMixin:
         for y in pls:
             host = cabs.get(y.get("in_cab"))
             if y.get("in_cab") and host is None:
-                y.pop("in_cab", None)
+                app_out(y)
                 continue
             if host is not None:
                 y["center_xz"], y["yaw_rad"] = self._cab_slot(host, y["size_m"], y["sku"], y.get("cab_off_mm") or 0)
