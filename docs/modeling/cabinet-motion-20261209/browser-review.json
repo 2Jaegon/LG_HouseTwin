@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "status": "manual_cases_verified_latest_51_batch_running",
+  "status": "actual_r160_51_completed_manual_fit_cases_passed",
   "actual_browser": "Microsoft Edge",
   "three_revision": "160",
   "updated_page_loaded": true,
@@ -24,9 +24,7 @@
     "path": "docs/modeling/cabinet-motion-20261209/actual-browser/G646GBB031-guard-limited.json",
     "sha256": "c1eea3945e1688afb008e5d86e674921181ac7e37cc3ec792c043f513f912660"
   },
-  "remaining_GUI": [
-    "latest automatic fit workflow 51-model completed batch and saved report"
-  ],
+  "remaining_GUI": [],
   "blocker": null,
   "historical_51_browser_result_predates_guard": true,
   "software_GLTFLoader_r160": {
@@ -43,5 +41,17 @@
     "new_cabinet_expanded_maximum": "actual-browser/G646GBB031-new-cabinet-expanded.json",
     "undersized_existing_cabinet_blocked": "actual-browser/G646GBB031-narrow-cabinet-blocked.json",
     "existing_dimensions_retained_forward_preview": "actual-browser/G646GBB031-existing-forward-preview.json"
-  }
+  },
+  "completed_models": 51,
+  "individual_controls_tested": 370,
+  "cabinet_checked_models": 47,
+  "unplaced_models_not_cabinet_checked": 4,
+  "auto_space_cabinet_limited_models": 0,
+  "configured_extension_limited_models": 0,
+  "source_asset_contract_hashes_matched": 102,
+  "completed_report": {
+    "path": "docs/modeling/cabinet-motion-20261209/actual-browser/r160-51-auto-cabinet-fit-completed.json",
+    "sha256": "ab1ac2cd423765077882dceff8fd3886fe0a3985e44b8bf0d6a3a0a9b31783e8"
+  },
+  "actual_field_approval": false
 }

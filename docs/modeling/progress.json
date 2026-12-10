@@ -2002,7 +2002,7 @@
     "production_deployed": false
   },
   "cabinet_motion_guard_20261209": {
-    "status": "fit_workflow_implemented_51_3760_passed_actual_batch_running",
+    "status": "software_51_3760_and_actual_r160_51_completed_physical_unverified",
     "scope": "Prevent reconstructed door/drawer meshes crossing cabinet, separate existing cabinet and provisional new-design adjustments",
     "GLB_and_CAD_sources_preserved": true,
     "focused_models_passed": 8,
@@ -2012,9 +2012,8 @@
     "production_deployed": false,
     "models": 51,
     "checks": 3760,
-    "default_example_limited_models": 42,
     "unplaced_models_not_cabinet_checked": 4,
-    "actual_r160_guard_UI": "G031 closed reset, expanded maximum pose, narrow niche block and existing forward preview verified; 51 batch running",
+    "actual_r160_guard_UI": "51 completed; G031 closed reset, narrow-cabinet block, expanded maximum pose and fixed-niche forward preview passed",
     "legacy_regressions": 1521,
     "site_regressions": 110,
     "new_integrated_site_regressions": 28,
@@ -2032,6 +2031,13 @@
     "new_cabinet_automatic_sweep_space": true,
     "existing_niche_dimensions_preserved": true,
     "undersized_niche_blocks_placement": true,
-    "front_protrusion_default_allowed": false
+    "front_protrusion_default_allowed": false,
+    "actual_browser_models": 51,
+    "actual_browser_individual_controls": 370,
+    "cabinet_checked_models": 47,
+    "remote_code_checkpoint": "5383aa2b",
+    "pending": "physical model kinematics and measured site verification only",
+    "static_only_example_limited_models": 42,
+    "automatic_space_example_limited_models": 0
   }
 }
