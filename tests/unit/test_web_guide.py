@@ -389,3 +389,11 @@ def test_people_choices_are_one_list_for_onboarding_and_hauni():
         assert 'from "./people.js"' in js and "PEOPLE_OPTIONS" in js, name
         assert "5인 이상" not in js, name
     assert "personaHtml(homeInfo?.profile?.people)" in REMODEL
+
+
+def test_hauni_hint_bubble_hides_while_previewing_a_plan():
+    """배포 사이트 1440×900에서 하우니 말풍선(#botHint)이 미리 보기 막대의 '이 안 적용'·'그만 보기'를 덮어 누를 수 없었다.
+    미리 보기 중(.studio.kit-on)에는 말풍선을 숨긴다 (같은 때 숨기는 .act-bar와 같은 규칙)."""
+    css = (WEB / "studio.css").read_text(encoding="utf-8")
+    rule = re.search(r"\.studio\.kit-on \.bot-hint[^{]*\{([^}]*)\}", css)
+    assert rule and "display: none" in rule.group(1)
