@@ -64,9 +64,10 @@ test("옮기기 안내: 합치기·맞닿기·집 밖으로 내밀기", async ()
 
 test("옮길 수 있는 범위: 닿은 옆 벽의 다른 끝까지 (안쪽 거실 깊이, 바깥쪽 발코니 깊이)", async () => {
   const { moveRange } = await import("../../apps/web/js/wallmove.js");
-  assert.deepEqual(moveRange(w3, walls), { min: -3, max: 1.5, minBy: "w2", maxBy: "w5" });
+  // 옆 벽이 0이 되는 곳과 나란한 벽 줄이 같으면 그 벽(합치기)으로 본다
+  assert.deepEqual(moveRange(w3, walls), { min: -3, max: 1.5, minBy: "w1", maxBy: "w7" });
   // 새시는 바깥으로 닿은 벽이 없으니 6 m까지, 안쪽은 발코니 깊이까지
-  assert.deepEqual(moveRange(walls[6], walls), { min: -1.5, max: 6, minBy: "w5", maxBy: null });
+  assert.deepEqual(moveRange(walls[6], walls), { min: -1.5, max: 6, minBy: "w3", maxBy: null });
 });
 
 test("비스듬한 옆 벽: 끝을 넘기 1 mm 전에서 멈춘다 (mm 단위, 덜 옮기는 쪽으로)", async () => {
@@ -129,4 +130,30 @@ test("몇 cm 어긋나 겹친 스캔 벽은 '지나갈 수 없는 벽'이 아니
   const r = moveRange(dup[dup.length - 1], dup);
   assert.notEqual(r.minBy, "w4"); assert.notEqual(r.maxBy, "w4");
   assert.ok(r.min < -1);
+});
+
+// 지예: 벽 확장할 때 고른 벽을 두고 원하는 벽을 누르면 그 벽에 맞춰 옮긴다
+test("다른 벽에 맞추기: 나란히 겹친 벽(새시)을 누르면 그 줄까지 옮겨 합친다", async () => {
+  const { alignMove } = await import("../../apps/web/js/wallmove.js");
+  assert.deepEqual(alignMove(w3, walls[6], walls), { d: 1.5, stop: { d: 1.5, kind: "line", wall_id: "w7" } });
+});
+
+test("다른 벽에 맞추기: 길이가 안 겹치는 나란한 벽은 줄만 맞춘다", async () => {
+  const { alignMove, moveNote } = await import("../../apps/web/js/wallmove.js");
+  const far = W("w9", [6, 3.6], [8, 3.6]); // 옆집 쪽에 떨어진 나란한 벽
+  const r = alignMove(w3, far, [...walls, far]);
+  assert.deepEqual(r, { d: 0.6, stop: { d: 0.6, kind: "align", wall_id: "w9" } });
+  assert.match(moveNote(w3, r.d, r.stop, [...walls, far]), /줄을 맞춰요/);
+});
+
+test("다른 벽에 맞추기: 나란하지 않은 벽이나 자기 자신은 null (그 벽을 고른다)", async () => {
+  const { alignMove } = await import("../../apps/web/js/wallmove.js");
+  assert.equal(alignMove(w3, walls[1], walls), null);
+  assert.equal(alignMove(w3, w3, walls), null);
+});
+
+test("다른 벽에 맞추기: 옮길 수 있는 범위를 넘으면 끝에서 멈춘다", async () => {
+  const { alignMove } = await import("../../apps/web/js/wallmove.js");
+  const far = W("w9", [4.5, 5], [5, 5]); // 새시(w7)보다 바깥: 새시 줄에서 멈춘다
+  assert.deepEqual(alignMove(w3, far, [...walls, far]), { d: 1.5, stop: { d: 1.5, kind: "line", wall_id: "w7" } });
 });
