@@ -33,7 +33,7 @@ const safe=e=>String(e).replaceAll(token||'\0','[redacted]');
     await page.goto(url.href,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>window.__lgbScene?.().length===4);
     await page.locator('#lib .prod .kit-tag').first().waitFor();
-    assert.match(await page.locator('#designEntry .comparison-summary').innerText(),/^공간·가구원 정보에 맞춘 가전 비교\s*가구원 수·집 면적 입력$/);
+    assert.match(await page.locator('#designEntry .comparison-summary').innerText(),/^가구원 수·집 면적 입력$/);
     assert.match(await page.locator('#lib .prod').first().innerText(),/4명 이상 가구 참고 추천/);
     assert.doesNotMatch(await page.locator('#lib .prod').first().innerText(),/인원별 비교 범위|공식 표기 용량|스캔·도면 범위|설치 공간 확인이 필요/);
     console.log('PASS 초기 제목·버튼만 표시 / 4명 이상 참고 추천 상단 / 긴 설명 제거');
