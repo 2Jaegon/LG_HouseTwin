@@ -1,0 +1,206 @@
+"""Actual door routes: latest geometry wins over a browser's supplied limit."""
+import copy
+import math
+
+import pytest
+from api import main
+from core.models import Room
+from core.service import Service
+from fastapi.testclient import TestClient
+
+
+@pytest.fixture
+def env(tmp_path, monkeypatch):
+    svc = Service(storage=tmp_path / "st")
+    pid = "p_doors"
+    room = {"walls": [{"wall_id": "W1", "start": [0, 0], "end": [6, 0], "thickness_m": .15,
+                       "scanned": {"length_m": 6, "height_m": 2.6}}],
+            "openings": [{"opening_id": "O1", "type": "door", "wall_id": "W1", "offset_m": 2,
+                          "width_m": .93, "height_m": 2.2}], "objects": [],
+            "floor": [[0, 0], [6, 0], [6, 4], [0, 4]]}
+    d = svc.pdir(pid) / "scan"
+    d.mkdir(parents=True)
+    (d / "room.json").write_text(Room.model_validate(room).model_dump_json(), encoding="utf-8")
+    p = svc._new_project(pid, "door test", {"room_json": f"projects/{pid}/scan/room.json"}, None)
+    svc.db.put("project", pid, p)
+    monkeypatch.setattr(svc, "_rebuild", lambda pid, **_: {"scene_state": svc.get_project(pid)["scene_state"]})
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    with TestClient(main.app) as client:
+        yield client, svc, pid, room
+    main.app.dependency_overrides.clear()
+
+
+def body(**kw):
+    return {"door_id": "D01", "operation": "wall_slide", "face": "right", "open_to": "end", **kw}
+
+
+def put(env, payload=None, oid="O1"):
+    c, _, pid, _ = env
+    return c.put(f"/api/projects/{pid}/doors/{oid}", json=payload or body())
+
+
+def saved(env):
+    c, _, pid, _ = env
+    return c.get(f"/api/projects/{pid}").json()["scene_state"].get("doors") or []
+
+
+def box(pid="block", x=3.6, z=.375):
+    return {"placement_id": pid, "sku": "decor:basecab", "label": pid, "center_xz": [x, z],
+            "yaw_rad": math.pi / 2, "size_m": [.6, .9, .6], "base_m": 0}
+
+
+def test_catalog_is_separate_and_has_eight_unknown_hardware_maxima(env):
+    r = env[0].get("/api/doors/models")
+    assert r.status_code == 200
+    models = r.json()["models"]
+    assert [m["id"] for m in models] == [f"D0{i}" for i in range(1, 9)]
+    assert all(m["hardware_max"] == {"travel_mm": None, "angle_deg": None} for m in models)
+    assert all(m["dims_basis"]["measured"] == [] for m in models)
+
+
+def test_preview_cancel_apply_reload_remove_preserves_source(env):
+    c, svc, pid, _ = env
+    original = svc._load_room(pid).model_dump()
+    version = svc.get_project(pid)["version"]
+    trial = put(env, body(dry_run=True, state={"value": 490}))
+    assert trial.status_code == 200, trial.text
+    assert trial.json()["applied"] is False and saved(env) == []
+    assert svc.get_project(pid)["version"] == version
+    r = put(env, body(state={"value": 490}))
+    assert r.status_code == 200, r.text
+    d = r.json()["door"]
+    assert d["limit"]["value"] == 980 and d["limit"]["clear_mm"] == 930
+    assert d["state"] == {"value": 490, "unit": "mm"}
+    assert saved(env)[0]["state"] == d["state"]
+    r2 = put(env, body(face="left", open_to="start"))
+    assert r2.json()["door"]["install_id"] == d["install_id"] and len(saved(env)) == 1
+    assert c.delete(f"/api/projects/{pid}/doors/{d['install_id']}").status_code == 200
+    assert saved(env) == [] and svc._load_room(pid).model_dump() == original
+
+
+def test_forged_client_limit_does_not_override_server_geometry(env):
+    _, svc, pid, _ = env
+    p = svc.get_project(pid)
+    p["scene_state"]["placements"] = [box()]
+    svc._save_project(p)
+    forged = {"value": 980, "unit": "mm", "status": "full", "basis": "trust-me"}
+    r = put(env, body(limit=forged, state={"value": 980}))
+    assert r.status_code == 200, r.text
+    d = r.json()["door"]
+    assert d["limit"]["value"] == 320 and d["limit"]["status"] == "partial"
+    assert d["state"]["value"] == 320 and d["limit"]["clear_mm"] == 270
+    assert "block" in d["limit"]["blocked_by"]
+    assert d.get("adjustment_reason")
+
+
+def test_state_patch_rechecks_current_obstacles_and_cannot_cross_limit(env):
+    c, svc, pid, _ = env
+    d = put(env, body(state={"value": 980})).json()["door"]
+    p = svc.get_project(pid)
+    p["scene_state"]["placements"] = [box()]
+    svc._save_project(p)
+    d2 = saved(env)[0]
+    assert d2["state"]["value"] == d2["limit"]["value"] == 320
+    assert d2.get("adjustment_reason") and d2["limit"]["basis"] != d["limit"]["basis"]
+    r = c.patch(f"/api/projects/{pid}/doors/{d['install_id']}/state", json={"value": 900, "limit": {"value": 980, "unit": "mm", "status": "full"}})
+    assert r.status_code == 200 and r.json()["door"]["state"]["value"] == 320
+
+
+def test_same_opening_id_move_resize_revalidates_and_does_not_change_id(env):
+    c, svc, pid, _ = env
+    d = put(env, body(state={"value": 980})).json()["door"]
+    r = c.put(f"/api/projects/{pid}/openings/O1/size", json={"width_m": 1.0, "offset_m": 4.0})
+    assert r.status_code == 200, r.text
+    after = saved(env)[0]
+    assert after["install_id"] == d["install_id"] and after["opening_id"] == "O1"
+    assert after["leaf_mm"]["w"] == 1100 and after["limit"]["value"] < 980
+    assert after["state"]["value"] <= after["limit"]["value"] and after.get("adjustment_reason")
+
+
+def test_hidden_or_orphaned_opening_keeps_record_without_rebinding(env):
+    _, svc, pid, _ = env
+    d = put(env).json()["door"]
+    p = svc.get_project(pid)
+    p["scene_state"]["hidden_openings"] = ["O1"]
+    svc._save_project(p)
+    assert saved(env)[0]["status"] == "hidden"
+    p = svc.get_project(pid)
+    p["scene_state"]["hidden_openings"] = []
+    svc._save_project(p)
+    assert saved(env)[0]["status"] == "installed"
+    room = svc._load_room(pid)
+    room.openings[0].type = "window"
+    svc._save_room(pid, room)
+    assert saved(env)[0]["status"] == "orphaned"
+    assert saved(env)[0]["install_id"] == d["install_id"] and saved(env)[0]["opening_id"] == "O1"
+    room.openings = []
+    svc._save_room(pid, room)
+    assert saved(env)[0]["status"] == "orphaned"
+
+
+def test_invalid_hosts_and_unknown_inputs_are_rejected(env):
+    _, svc, pid, _ = env
+    assert put(env, oid="missing").status_code == 404
+    assert put(env, body(operation="swing", hinge="start")).status_code == 422
+    assert put(env, body(unknown=True)).status_code == 422
+    assert put(env, body(face="ceiling")).status_code == 422
+    room = svc._load_room(pid)
+    room.openings[0].type = "window"
+    svc._save_room(pid, room)
+    assert put(env).status_code == 422 and saved(env) == []
+
+
+def test_pocket_unknown_holds_until_all_records_exist(env):
+    _, svc, pid, _ = env
+    room = svc._load_room(pid)
+    room.openings[0].width_m = .95
+    room.openings[0].height_m = 2.28
+    svc._save_room(pid, room)
+    payload = body(door_id="D02", operation="pocket")
+    r = put(env, payload)
+    assert r.status_code == 200, r.text
+    d = r.json()["door"]
+    assert d["status"] == "hold" and d["limit"] is None and "포켓" in d["hold_reason"]
+    pk = {"length_mm": 1200, "depth_mm": 60, "structure_ok": True, "services_ok": True, "by": "technician"}
+    r2 = put(env, {**payload, "operation_evidence": "시공자 포켓 도면 확인", "pocket": pk})
+    assert r2.json()["door"]["status"] == "hold"  # numeric dimensions alone are not an inspection record
+    r3 = put(env, {**payload, "operation_evidence": "시공자 포켓 도면 확인", "pocket": {**pk, "evidence": "2026-12-11 현장 내부 구조·배선 및 배관 검사"}})
+    assert r3.status_code == 200, r3.text
+    assert r3.json()["door"]["status"] == "installed" and r3.json()["door"]["pocket"]["confirmed"]
+
+
+@pytest.mark.parametrize("did", ["D03", "D04"])
+def test_undecided_operation_requires_explicit_choice_and_evidence(env, did):
+    c, svc, pid, _ = env
+    model = next(m for m in c.get("/api/doors/models").json()["models"] if m["id"] == did)
+    room = svc._load_room(pid)
+    room.openings[0].width_m = model["nominal"]["op_w"] / 1000
+    room.openings[0].height_m = model["nominal"]["op_h"] / 1000
+    svc._save_room(pid, room)
+    assert put(env, {"door_id": did, "face": "right", "open_to": "end"}).status_code == 422
+    assert put(env, body(door_id=did)).status_code == 422
+    r = put(env, body(door_id=did, operation_evidence="실제 벽면 노출 레일을 사용자 확인"))
+    assert r.status_code == 200, r.text
+    assert r.json()["door"]["operation_source"] == "user_selected"
+    assert r.json()["door"]["operation_evidence"]
+
+
+def test_doors_are_not_furniture_group_members(env):
+    c, _, pid, _ = env
+    d = put(env).json()["door"]
+    r = c.post(f"/api/projects/{pid}/groups", json={"ids": [d["install_id"], "O1"]})
+    assert r.status_code in (404, 422) and len(saved(env)) == 1
+
+
+def test_route_uses_existing_share_gate(env, monkeypatch):
+    c, svc, pid, _ = env
+    monkeypatch.setenv("SHARE_GATE", "1")
+    assert put(env).status_code == 403
+    token = svc.get_project(pid)["share_token"]
+    r = c.put(f"/api/projects/{pid}/doors/O1", headers={"X-Share-Token": token}, json=body())
+    assert r.status_code == 200, r.text
+
+
+def test_nonfinite_numbers_and_non_boolean_pocket_checks_are_rejected(env):
+    assert put(env, body(state={"value": "NaN"})).status_code == 422
+    assert put(env, body(pocket={"structure_ok": "false"})).status_code == 422
