@@ -183,12 +183,14 @@ test('소품 탭은 조명 종류를 접기 대신 분류 버튼으로 고른다
   const pressed=html=>[...html.matchAll(/data-decor-pick="([^"]*)"[^>]*aria-pressed="true"/g)].map(m=>m[1]);
   const all=libraryHtml(catalog,null,{chips:true,place:''});
   assert.doesNotMatch(all,/<details/);assert.equal(tiles(all),15);assert.deepEqual(pressed(all),['']);
-  assert.equal((all.match(/data-decor-pick=/g)||[]).length,8);
-  for(const label of ['전체','펜던트','바닥 스탠드','인테리어 소품'])assert.ok(all.includes(`>${label}</button>`),label);
+  assert.equal((all.match(/data-decor-pick=/g)||[]).length,9);
+  for(const label of ['전체','펜던트','바닥 스탠드','커튼','인테리어 소품'])assert.ok(all.includes(`>${label}</button>`),label);
   const floor=libraryHtml(catalog,null,{chips:true,place:'floor'});
   assert.equal(tiles(floor),1);assert.match(floor,/data-light-model="floor1"/);assert.deepEqual(pressed(floor),['floor']);
   const items=libraryHtml(catalog,null,{chips:true,place:'items'});
   assert.equal(tiles(items),0);assert.deepEqual(pressed(items),['items']);
+  const curtain=libraryHtml(catalog,null,{chips:true,place:'curtain'});
+  assert.equal(tiles(curtain),0);assert.deepEqual(pressed(curtain),['curtain']);
   const plain=libraryHtml(catalog);
   assert.doesNotMatch(plain,/data-decor-pick|<details/);assert.equal(tiles(plain),15);
 });
