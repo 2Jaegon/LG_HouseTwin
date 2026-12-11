@@ -164,7 +164,10 @@ def test_wall_with_no_zone_has_no_side():
 @pytest.mark.parametrize("purpose,name,room", [("bedroom", "안방", "bedroom"), ("utility", "다용도실", "utility"),
                                                ("veranda", "앞 베란다", "utility"), ("entrance", "현관", "entrance"),
                                                ("living", "거실", "living"), ("kitchen", "주방", "kitchen"),
-                                               ("other", "드레스룸", "bedroom"), ("other", "욕실", None)])
+                                               ("other", "드레스룸", "bedroom"), ("other", "욕실", None),
+                                               ("room", "작은방", "bedroom"), ("dressroom", "드레스룸", "bedroom"),
+                                               ("laundry", "세탁실", "utility"), ("dining", "식당", "kitchen"),
+                                               ("bathroom", "욕실", None)])
 def test_room_for_zone(purpose, name, room):
     assert room_for(purpose, name) == room
 
@@ -253,3 +256,8 @@ def test_bay_without_public_dims_does_not_say_it_fits():
     r = judge(wt, size_bay(normalize(preset_cfg("bay_laundry")), prod("W2520WZNM")), None)
     assert r["verdict"] == "unknown" and r["clearance"]["fits"] is None
     assert "들어가요" not in r["summary"] and "치수" in r["summary"]
+
+
+def test_wall_between_hall_and_small_room_faces_the_room():
+    room = {**BED, "zone_id": "z9", "purpose": "room", "name": "작은방"}
+    assert wall_side((0.0, 0.0), (3.0, 0.0), [HALL, room])["zone_id"] == "z9"

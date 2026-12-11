@@ -17,6 +17,7 @@ import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from recommender.areas import kind_of
 from recommender.cmf import rank_cmf
 from recommender.benefits import LgbClient, estimate_benefits as calc_benefits
 from recommender.finishes import TEXTURE_KO, load_finishes, rank_finishes
@@ -3122,7 +3123,7 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
                 used_zone = zones[0].zone_id if zone_id or len(zones) == 1 else None
 
                 def zone_fit(p: Product):
-                    z = next((z for z in zones if z.purpose in p.zone_fit), None)
+                    z = next((z for z in zones if z.purpose in p.zone_fit or kind_of(z.purpose) in p.zone_fit), None)
                     return self._model_fit(room, z, self.catalog.get(p.sku)).to_dict() if z else None
         visual = [model_review_product(p)[0] for p in self.catalog.products]
         res = find_products(visual, replace(cond, limit=None), self.fit_cfg, zone_fit)

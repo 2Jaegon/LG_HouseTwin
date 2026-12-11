@@ -28,3 +28,13 @@ def test_products_not_for_sale_are_not_recommended():
                                          real("on", "ACTIVE"), _p("demo", 900)], FitConfig())
     # 파는 제품만: 판매중·일시품절. 비매품과 판매 여부를 확인 못 한 제품은 뺀다 (가상 데이터는 시연용이라 남긴다)
     assert [r["product"]["sku"] for r in res] == ["out", "on", "demo"]
+
+
+def test_finer_zone_kinds_recommend_like_their_parent_kind():
+    # 세탁실 영역은 다용도실 제품을, 식당 영역은 주방 제품을 추천한다
+    room = make_room(measured=MeasuredDims(length_m=4.0, height_m=2.4, depth_m=1.5))
+    laundry = KITCHEN.model_copy(update={"purpose": "laundry"})
+    res = recommend_zone(room, laundry, [_p("wash", 900, purpose="utility"), _p("rf", 900)], FitConfig())
+    assert [r["product"]["sku"] for r in res] == ["wash"]
+    dining = KITCHEN.model_copy(update={"purpose": "dining"})
+    assert [r["product"]["sku"] for r in recommend_zone(room, dining, [_p("rf", 900)], FitConfig())] == ["rf"]

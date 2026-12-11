@@ -203,7 +203,8 @@ const j = async (p) => (await fetch(BASE + p)).json();
   const zonesBefore = (await j(`/api/projects/${pid}/zones`)).length;
   await page.click("#pinBtn");
   await page.waitForSelector("#hpPlan");
-  await page.click('[data-tool="zone"]');
+  await page.click('[data-tab="zone"]');
+  await page.click('[data-purpose="kitchen"]');
   const hpAt = async (x, y) => {
     const [hx, hy] = await page.evaluate(([x, y]) => {
       const svg = document.querySelector("#hpPlan"), pt = svg.createSVGPoint();

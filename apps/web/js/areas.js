@@ -1,8 +1,19 @@
 // 영역(주방·거실·베란다…) 화면용 작은 도움 함수. 규칙은 서버(recommender/areas.py)가 정하고 여기서는 글자만 고른다.
 
-export const PURPOSE = { kitchen: "주방", living: "거실", bedroom: "침실", utility: "다용도실", entrance: "현관", veranda: "베란다", other: "기타" };
+// 화면에 나오는 차례 그대로. 방·드레스룸은 침실처럼, 식당은 주방처럼, 세탁실은 다용도실처럼 자리를 찾는다 (서버 PARENT)
+export const PURPOSE = { kitchen: "주방", dining: "식당", living: "거실", bedroom: "침실", room: "방", dressroom: "드레스룸", bathroom: "욕실",
+  utility: "다용도실", laundry: "세탁실", entrance: "현관", veranda: "베란다", other: "기타" };
+const PARENT = { room: "bedroom", dressroom: "bedroom", dining: "kitchen", laundry: "utility" };
+/** 추천·비교에서 보는 큰 용도 (방 → 침실, 세탁실 → 다용도실). 서버 recommender/areas.py kind_of와 같다 */
+export const kindOf = (p) => PARENT[p] || p;
 
 /** 영역 이름: 따로 붙인 이름이 없으면(서버가 용도 키를 이름으로 넣어 둔다) 용도 이름 */
+/** 용도를 바꿀 때 보낼 새 이름. 이름이 용도 그대로(주방·주방 2·kitchen)면 새 용도로 (번호는 두고), 직접 붙인 이름이면 null(그대로) */
+export function nameForPurpose(z, next) {
+  const [, base, n] = (z.name || "").match(/^(.*?)\s*(\d+)?$/);
+  if (z.name && z.name !== z.purpose && base !== PURPOSE[z.purpose]) return null;
+  return n ? `${PURPOSE[next] || next} ${n}` : next;
+}
 export const zoneName = (z) => (!z.name || z.name === z.purpose ? PURPOSE[z.purpose] || z.purpose : z.name);
 
 /** 배치하기 결과 알림 한 줄. what = '냉장고를', area = auto-place 응답의 {kind, name, missed}. 예전 서버(area 없음)는 예전 문구 */
@@ -59,4 +70,26 @@ export function snapZonePoint(p, { walls = [], zones = [], draft = [], tol = 0.2
     return { point: [flat ? grid(foot[0]) : r3(foot[0]), upright ? grid(foot[1]) : r3(foot[1])], kind: "line", guides: [] };
   }
   return { point: [grid(p[0]), grid(p[1])], kind: "grid", guides: [] };
+}
+
+/** 벽지 칠할 방(GET /rooms)을 종류별로 묶는다. 영역을 지정한 방은 영역 이름·용도를 쓰고, 없으면 도면 이름(번호 뗀 것)으로.
+ *  돌려줌 [{key, label, items: [{room_id, name, short}]}], 묶음은 PURPOSE 차례. short = 묶음 안에서 보일 짧은 이름 */
+export function roomGroups(rooms, zones = []) {
+  const inside = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
+  const ok = zones.filter((z) => z.polygon_m?.length >= 3);
+  const byLabel = Object.fromEntries(Object.entries(PURPOSE).map(([k, l]) => [l, k]));
+  const groups = new Map();
+  for (const r of rooms) {
+    const c = centroid(r.polygon);
+    const z = ok.find((q) => inside(c, q.polygon_m)) || ok.find((q) => inside(centroid(q.polygon_m), r.polygon));
+    const name = z ? zoneName(z) : r.name, base = name.replace(/\s*\d+$/, "");
+    const key = byLabel[base] || (z ? z.purpose : base); // 이름이 용도 이름이면(예전에 '기타'로 만든 욕실 등) 이름 쪽으로
+    if (!groups.has(key)) groups.set(key, { key, label: PURPOSE[key] || base, items: [] });
+    groups.get(key).items.push({ room_id: r.room_id, name });
+  }
+  const order = Object.keys(PURPOSE), rank = (k) => (order.includes(k) ? order.indexOf(k) : order.length);
+  return [...groups.values()].sort((a, b) => rank(a.key) - rank(b.key)).map((g) => {
+    const same = g.items.length > 1 && g.items.every((i) => i.name.startsWith(g.label) && /^\s*\d+$/.test(i.name.slice(g.label.length)));
+    return { ...g, items: g.items.map((i) => ({ ...i, short: same ? i.name.slice(g.label.length).trim() : i.name })) };
+  });
 }
