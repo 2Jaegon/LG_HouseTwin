@@ -2539,6 +2539,61 @@ def stack_laundry(pid: str, body: LaundryStackIn, s: Service = S):
     return s.laundry_stack(pid, **body.model_dump(exclude_none=True))
 
 
+class DoorPocketIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    length_mm: Optional[FiniteFloat] = Field(None, ge=100, le=6000)
+    depth_mm: Optional[FiniteFloat] = Field(None, ge=10, le=400)
+    structure_ok: bool = Field(False, strict=True)
+    services_ok: bool = Field(False, strict=True)
+    by: Optional[Literal["technician", "customer", "floorplan", "builder"]] = None
+    evidence: Optional[str] = Field(None, max_length=800)
+    confirmed: Optional[bool] = Field(None, strict=True)  # computed again by Service
+
+
+class DoorStateValueIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    value: FiniteFloat = Field(0, ge=0, strict=True)
+    unit: Optional[Literal["mm", "deg"]] = None
+
+
+class DoorPutIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    door_id: str = Field(min_length=1, max_length=20)
+    face: Literal["left", "right"]
+    operation: Literal["wall_slide", "pocket", "swing"]
+    open_to: Optional[Literal["start", "end"]] = None
+    hinge: Optional[Literal["start", "end"]] = None
+    operation_evidence: Optional[str] = Field(None, max_length=800)
+    pocket: Optional[DoorPocketIn] = None
+    state: Optional[DoorStateValueIn] = None
+    limit: Optional[dict] = None  # legacy preview hint, never trusted or persisted
+    dry_run: bool = Field(False, strict=True)
+
+
+class DoorStateIn(DoorStateValueIn):
+    limit: Optional[dict] = None
+
+
+@app.get("/api/doors/models")
+def door_models(s: Service = S):
+    return s.door_models()
+
+
+@app.put("/api/projects/{pid}/doors/{opening_id}")
+def put_door(pid: str, opening_id: str, body: DoorPutIn, s: Service = S):
+    return s.put_door(pid, opening_id, **body.model_dump(exclude_none=True))
+
+
+@app.patch("/api/projects/{pid}/doors/{install_id}/state")
+def set_door_state(pid: str, install_id: str, body: DoorStateIn, s: Service = S):
+    return s.set_door_state(pid, install_id, body.value, body.limit)
+
+
+@app.delete("/api/projects/{pid}/doors/{install_id}")
+def delete_door(pid: str, install_id: str, s: Service = S):
+    return s.delete_door(pid, install_id)
+
+
 if WEB_DIR.exists():
     app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
 

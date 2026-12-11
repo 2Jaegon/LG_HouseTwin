@@ -1,5 +1,4 @@
 """Actual door routes: latest geometry wins over a browser's supplied limit."""
-import copy
 import math
 
 import pytest
@@ -54,7 +53,7 @@ def test_catalog_is_separate_and_has_eight_unknown_hardware_maxima(env):
     assert r.status_code == 200
     models = r.json()["models"]
     assert [m["id"] for m in models] == [f"D0{i}" for i in range(1, 9)]
-    assert all(m["hardware_max"] == {"travel_mm": None, "angle_deg": None} for m in models)
+    assert all(m["hardware_max"]["travel_mm"] is None and m["hardware_max"]["angle_deg"] is None for m in models)
     assert all(m["dims_basis"]["measured"] == [] for m in models)
 
 
@@ -204,3 +203,63 @@ def test_route_uses_existing_share_gate(env, monkeypatch):
 def test_nonfinite_numbers_and_non_boolean_pocket_checks_are_rejected(env):
     assert put(env, body(state={"value": "NaN"})).status_code == 422
     assert put(env, body(pocket={"structure_ok": "false"})).status_code == 422
+
+
+def test_group_move_route_and_object_pose_save_recompute_door_limits(env):
+    c, svc, pid, _ = env
+    p = svc.get_project(pid)
+    p["scene_state"]["placements"] = [box(), box("other", x=5, z=2)]
+    svc._save_project(p)
+    d = put(env).json()["door"]
+    group = c.post(f"/api/projects/{pid}/groups", json={"ids": ["block", "other"]})
+    assert group.status_code == 200, group.text
+    gid = group.json()["group"]["group_id"]
+    moved = c.post(f"/api/projects/{pid}/groups/{gid}/move", json={"delta_xz": [.2, 0]})
+    assert moved.status_code == 200, moved.text
+    assert saved(env)[0]["limit"]["value"] == 520
+    assert saved(env)[0]["limit"]["basis"] != d["limit"]["basis"]
+    room = svc._load_room(pid)
+    from core.models import RoomObject
+    room.objects.append(RoomObject(object_id="scan", category="storage", bbox_m={"w": .6, "h": .9, "d": .6}, position=[1, .45, 2]))
+    svc._save_room(pid, room)
+    p = svc.get_project(pid)
+    p["scene_state"]["object_poses"] = {"scan": {"center_xz": [3.4, .375], "yaw_rad": 0}}
+    svc._save_project(p)
+    assert saved(env)[0]["limit"]["value"] == 120 and saved(env)[0]["limit"]["hit"]["id"] == "scan"
+
+
+def test_pocket_hold_cannot_open_and_missing_door_delete_fails(env):
+    c, svc, pid, _ = env
+    room = svc._load_room(pid)
+    room.openings[0].width_m, room.openings[0].height_m = .95, 2.28
+    svc._save_room(pid, room)
+    d = put(env, body(door_id="D02", operation="pocket")).json()["door"]
+    r = c.patch(f"/api/projects/{pid}/doors/{d['install_id']}/state", json={"value": 10})
+    assert r.status_code == 422
+    assert c.delete(f"/api/projects/{pid}/doors/absent").status_code == 404
+
+
+def test_low_ceiling_stays_an_obstruction_without_replacing_source_height(env):
+    _, svc, pid, _ = env
+    p = svc.get_project(pid)
+    p["scene_state"]["ceiling"] = {"base": {"mm": 2270, "src": "measured", "confirmed": True, "ok": True}, "zones": []}
+    svc._save_project(p)
+    d = put(env).json()["door"]
+    assert d["limit"]["status"] == "blocked" and d["limit"]["hit"]["kind"] == "ceiling"
+    assert svc.get_project(pid)["scene_state"]["ceiling"]["base"]["mm"] == 2270
+
+
+@pytest.mark.parametrize("did", ["D05", "D06", "D07", "D08"])
+def test_other_confirmed_models_keep_their_supported_operation(env, did):
+    c, svc, pid, _ = env
+    model = next(m for m in c.get("/api/doors/models").json()["models"] if m["id"] == did)
+    room = svc._load_room(pid)
+    room.openings[0].width_m = model["nominal"]["op_w"] / 1000
+    room.openings[0].height_m = model["nominal"]["op_h"] / 1000
+    svc._save_room(pid, room)
+    operation = model["operations"][0]
+    r = put(env, body(door_id=did, operation=operation, hinge="start"))
+    assert r.status_code == 200, r.text
+    d = r.json()["door"]
+    assert d["status"] == "installed" and d["operation"] == operation
+    assert d["limit"]["unit"] == ("deg" if operation == "swing" else "mm")

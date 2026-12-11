@@ -59,6 +59,7 @@ from .service_cabinet import CabinetMixin
 from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
 from .service_design import DesignMixin
+from .service_doors import DoorMixin
 from .service_groups import GroupMixin
 from .service_home import HomeMixin, new_home
 from .service_lights import LightMixin
@@ -186,7 +187,7 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
+class Service(DesignMixin, DoorMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
@@ -530,6 +531,7 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         p = {k: v for k, v in p.items() if k not in ("customer_url", "technician_url")}
         self._model_review_placements(p)
         self._sync_lights(p)
+        self._sync_doors(p)
         rt = (p.get("scene_state") or {}).get("router")
         if rt and p.get("scan"):  # 책상을 치우거나 옮기면 그 위 공유기도 같이 내려온다
             rt["height_m"] = self._surface_top(p, tuple(rt["center_xz"]))
@@ -567,6 +569,8 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
     def _save_room(self, pid: str, room: Room) -> None:
         p = self.get_project(pid)
         atomic_write_text(self.root / p["scan"]["room_json"], room.model_dump_json(indent=2), encoding="utf-8")
+        if self._sync_doors(p, room):
+            self._save_project(p)
 
     # ---- F3 실측 보정 ----
     @staticmethod
