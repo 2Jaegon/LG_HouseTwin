@@ -40,7 +40,7 @@ from . import config
 from .ai_products import chat_message, interpret_products
 from .ai_style import interpret_style
 from .accounts import Accounts, Conflict, Forbidden, is_approved_tech
-from .store import Store, atomic_write_text
+from .store import Store, atomic_write_text, open_store
 from .decor import MAX_MM as MAX_DECOR_MM, TOP_COLOUR_SKUS, cab_kind, decor_product, is_decor, is_flat
 from .model_datum import drop_m as model_drop_m, env_m as model_env_m, review_for as model_review_for, review_product as model_review_product
 from recommender.cabinet import KINDS as CAB_KINDS
@@ -193,7 +193,7 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
         self.root.mkdir(parents=True, exist_ok=True)
-        self.db = Store(self.root / "app.sqlite3")
+        self.db = open_store(self.root)
         self.catalog = catalog or Catalog(config.catalog_paths(), config.catalog_lineup())
         self.fit_cfg = fit_cfg or FitConfig.from_env()
         self.finishes = load_finishes(config.ROOT / "data" / "finishes" / "finishes.json")

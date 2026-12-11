@@ -14,6 +14,7 @@ dependencies = [
   "pillow>=10",
   "anthropic>=0.70",
   "openai>=1.60",
+  "psycopg[binary,pool]>=3.2",
 ]
 
 [project.optional-dependencies]
