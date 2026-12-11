@@ -2210,6 +2210,19 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .wm .sz-unit { padding-bottom: 9px; font-size: 12px; color: var(--graphite); }
 .wm .sz-presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .wm .sz-presets .chip { min-height: 32px; padding: 5px 11px; font-size: 12.5px; background: var(--warm-grey); border-color: transparent; }
+.ws-box { margin: 2px 0 8px; padding: 8px; border-radius: 12px; background: var(--warm-grey); line-height: 0; }
+.ws-svg { width: 100%; height: auto; }
+.ws-svg .ws-floor { stroke: var(--graphite); stroke-width: 1; opacity: .5; }
+.ws-svg .ws-wall { fill: var(--sheet); stroke: var(--graphite); stroke-width: 1; }
+.ws-svg .ws-op { fill: #cfe0ea; stroke: var(--graphite); stroke-width: 1; cursor: pointer; }
+.ws-svg .ws-op:hover { fill: #b9d2e1; }
+.ws-svg .ws-op.on { fill: #f3d5de; stroke: var(--lg); stroke-width: 2; }
+.ws-sub { margin: 12px 0 6px; font-size: 13px; }
+.ws-row { display: grid; grid-template-columns: 64px 1fr 76px auto; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12.5px; color: var(--graphite); }
+.ws-row input[type=range] { width: 100%; margin: 0; accent-color: var(--lg); }
+.ws-row input[type=number] { width: 76px; margin: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.ws-row input[type=number]:focus { outline: 2px solid var(--lg); outline-offset: 1px; border-color: transparent; }
+.ws-row .sz-unit { padding: 0; }
 .wm-note { min-height: 1.4em; margin: 8px 0 0; font-size: 12.5px; color: var(--ink); }
 .wm-warn { margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.5; color: var(--graphite); }
 .plan .wm-ghost, svg .wm-ghost { stroke: var(--lg); stroke-opacity: .55; stroke-dasharray: .12 .08; }
@@ -2217,7 +2230,13 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .studio:not(.app).wall-sel .side { margin-right: 92px; }
 .studio:not(.app).wall-sel .side .side-body { display: flex; pointer-events: auto; width: 340px; margin-left: -40px; max-height: calc(100vh - 300px); min-height: 0; overflow-y: auto;
   overscroll-behavior: contain; scrollbar-width: thin; margin-bottom: 10px; padding: 14px; border-radius: 16px; background: var(--sheet); box-shadow: var(--shadow-float); }
-.studio:not(.app).wall-sel .side :is(#mapSlot, #suggSlot, .order-bar) { display: none; }
+.studio:not(.app).wall-sel .side :is(#mapSlot, #suggSlot, #chkBox, .order-bar) { display: none; }
 /* 3D 오른쪽에 붙인 문·창 크기 막대: 폭 340px 안에서 줄을 바꿔 '완료'가 잘리지 않게 */
 .studio:not(.app) .act-bar.docked.sizing .sz-row { flex-wrap: wrap; }
 .studio:not(.app) .act-bar.docked.sizing .sz-presets { justify-content: flex-start; max-width: none; }
+
+/* 서버를 기다리는 동안 (core.js guard): 누른 버튼에 도는 표시, 화면 전체는 기다림 커서 */
+html.busy, html.busy * { cursor: progress !important; }
+button[aria-busy="true"] { opacity: .65; }
+button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85em; height: .85em; margin-left: 6px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: render-spin .7s linear infinite; }
+@media (prefers-reduced-motion: reduce) { button[aria-busy="true"]::after { animation: none; } }

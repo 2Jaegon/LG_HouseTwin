@@ -14,6 +14,9 @@
 }
 /* 걸어 보기는 목록을 접고 3D만: 머리는 위에 떠 있으니 줄 하나면 된다 */
 .studio.walking:not(.app) { grid-template-areas: "stage"; }
+/* 제품 패널을 접어도 줄은 하나: 예전 두 줄("head" "stage") 배치가 남으면 빈 머리 줄이 화면을 먹고 3D가 아래로 밀린다 */
+.studio.lib-folded:not(.app) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage"; }
+.studio:not(.app).appliance-picking.pick-from-run { grid-template-areas: "stage lib"; }
 .studio:not(.app) .studio-head {
   position: fixed; top: 0; left: 212px; right: 220px; z-index: 21;
   height: var(--topbar); min-height: 0; padding: 0 0 0 20px; gap: 12px;
