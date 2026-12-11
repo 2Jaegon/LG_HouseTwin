@@ -1351,9 +1351,11 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
 
     def rooms(self, pid: str) -> dict:
         """벽으로 닫힌 칸 = 방. 이름은 안에 있는 가구·가전으로 붙인다 (침실·주방·거실·욕실·방).
+        붙박이장·발코니 밖 띠처럼 좁고 작은 칸(is_nook)은 방으로 치지 않는다.
         sides = 벽마다 왼쪽·오른쪽 면이 보는 방 (벽 start→end 방향 기준)
+        zone_sides = 같은 모양으로 벽면마다 닿은 그린 영역 (영역 단위로 벽지 칠하기)
         bath_sinks = 개수대 가운데 욕실 세면대인 것 (주방 싱크대로 셈하지 않는다)"""
-        from worker.rooms import bath_sinks, find_rooms, name_rooms
+        from worker.rooms import area_sides, bath_sinks, find_rooms, is_nook, name_rooms
 
         p = self.get_project(pid)
         room = self._standing(self.get_room(pid), p)
@@ -1366,18 +1368,23 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
             if prod and x.get("center_xz"):
                 things.append((prod.category, tuple(x["center_xz"])))
         rooms, sides = find_rooms(room.walls)
+        rooms = [r for r in rooms if not is_nook(r)]
+        keep = {r["room_id"] for r in rooms}
+        sides = {w: {k: [g for g in segs if g[2] in keep] for k, segs in s.items()} for w, s in sides.items()}
         named = name_rooms(rooms, things, room.labels)
+        zones = [z for z in self.list_zones(pid) if len(z.get("polygon_m") or []) >= 3]
+        zone_sides = area_sides(room.walls, [{"id": z["zone_id"], "polygon": z["polygon_m"]} for z in zones]) if zones else {}
         sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
         basins = bath_sinks(sinks, named, self.list_zones(pid), things) if sinks else set()
-        return {"rooms": named, "sides": sides, "bath_sinks": sorted(basins)}
+        return {"rooms": named, "sides": sides, "zone_sides": zone_sides, "bath_sinks": sorted(basins)}
 
     def _raw_bath_sinks(self, pid: str, room) -> set[str]:
         """불러오는 중인 스캔 그대로의 room에서 욕실 세면대 id (get_room을 다시 부르지 않는다). 못 나누면 빈 집합"""
-        from worker.rooms import bath_sinks, find_rooms, name_rooms
+        from worker.rooms import bath_sinks, find_rooms, is_nook, name_rooms
 
         try:
             things = [(o.category, (o.position[0], o.position[2])) for o in room.objects]
-            named = name_rooms(find_rooms(room.walls)[0], things, room.labels)
+            named = name_rooms([r for r in find_rooms(room.walls)[0] if not is_nook(r)], things, room.labels)
             sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
             return bath_sinks(sinks, named, self.list_zones(pid), things)
         except Exception:
@@ -1404,8 +1411,9 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         return [o for o in sinks if o.object_id not in basins]
 
     def apply_finish(self, pid: str, finish_id: str, tone: str | None = None, room_id: str | None = None) -> dict:
-        """실제 벽지·바닥재를 집 전체(벽·바닥) 또는 방 하나의 벽에 적용. 3D 색은 그 톤(근사색), 질감은 웹이 finish_ids로 그린다.
-        room_id가 있으면 그 방 벽만 (scene_state.room_finishes). 집 전체로 칠하면 방마다 칠한 것은 지운다."""
+        """실제 벽지·바닥재를 집 전체(벽·바닥) 또는 방·그린 영역 하나에 적용. 3D 색은 그 톤(근사색), 질감은 웹이 finish_ids로 그린다.
+        room_id(방 또는 영역 id)가 있으면 벽지는 그곳 벽면만(scene_state.room_finishes), 바닥재는 그곳 바닥만(room_floors).
+        집 전체로 칠하면 방마다 칠한 것은 지운다."""
         f = self.get_finish(finish_id)
         try:
             t = f.tone(tone)
@@ -1414,11 +1422,11 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         p = self.get_project(pid)
         st = p["scene_state"]
         if room_id:
-            if f.kind != "wall":
-                raise Invalid("방마다 칠하는 것은 벽지만")
-            if room_id not in {r["room_id"] for r in self.rooms(pid)["rooms"]}:
-                raise NotFound(f"방 없음: {room_id}")
-            st.setdefault("room_finishes", {})[room_id] = {"id": f.id, "tone": t.hex}
+            ids = {r["room_id"] for r in self.rooms(pid)["rooms"]} | {z["zone_id"] for z in self.list_zones(pid)}
+            if room_id not in ids:
+                raise NotFound(f"방·영역 없음: {room_id}")
+            key = "room_finishes" if f.kind == "wall" else "room_floors"
+            st.setdefault(key, {})[room_id] = {"id": f.id, "tone": t.hex}
             self._save_project(p)
             return self._rebuild(pid)
         st.setdefault("finish_ids", {})[f.kind] = {"id": f.id, "tone": t.hex}
@@ -1426,6 +1434,8 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         if f.kind == "wall":
             st.pop("wall_colors", None)  # 벽마다 칠한 색보다 벽지가 우선
             st.pop("room_finishes", None)  # 집 전체로 칠하면 방마다 칠한 것도 같이 바뀐다
+        else:
+            st.pop("room_floors", None)
         self._save_project(p)
         return self._rebuild(pid)
 

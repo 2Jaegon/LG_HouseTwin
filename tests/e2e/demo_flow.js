@@ -188,7 +188,7 @@ const j = async (p) => (await fetch(BASE + p)).json();
   // 벽지 색 (왼쪽 '벽지·바닥' 탭, 집 전체)
   await page.click('#libTabs [data-tab="finish"]');
   await page.waitForSelector("#decorLib [data-fin]");
-  await page.click("#decorLib .dsec:first-child [data-fin] >> nth=3");
+  await page.click('#decorLib .dsec:has(h3:text-is("벽지")) [data-fin] >> nth=3');
   await wait(1500);
   pj = await project(pid);
   check("벽지 색 바꾸기", !!pj.scene_state.finish_ids?.wall, pj.scene_state.materials?.wall);

@@ -177,3 +177,7 @@
 .pd { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); }
 @media (max-width: 720px) { .hp-chips { grid-template-columns: repeat(2, 1fr); } .hp-acts { padding-bottom: 6px; } .hp-tools { padding: 0 12px; } .hp-tools .hp-tabs button { padding: 10px 8px 9px; gap: 4px; } .hp-tabs .ic, .hp-tabs .zc { display: none; } }
 @media (pointer: coarse) { .hp-chip, .hp-tools .hp-tabs button { min-height: 40px; } }
+/* 고르기·옮기기는 손 모양 하나 */
+.hp-tools .hp-hand { justify-content: center; width: 40px; height: 36px; padding: 0; }
+.hp-tools .hp-hand .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hp-znew { margin: -6px 0 16px; }

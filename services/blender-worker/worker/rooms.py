@@ -153,6 +153,47 @@ def find_rooms(walls, tol: float = TOL):
     return rooms, sides
 
 
+NOOK_SHORT_M = 0.9  # 짧은 쪽이 이보다 좁고
+NOOK_MAX_M2 = 6.0   # 이보다 작은 칸은 방이 아니다 (붙박이장·벽장, 발코니 밖 좁은 바닥 띠)
+NOOK_MIN_M2 = 1.2   # 이보다 작으면 모양과 상관없이 방이 아니다
+
+
+def is_nook(room) -> bool:
+    """붙박이장·벽장처럼 좁은 칸, 발코니 바깥 얇은 바닥 띠. 짧은 쪽 폭 ≈ 넓이 ÷ 가장 긴 변."""
+    poly, a = room["polygon"], room.get("area_m2") or _area([tuple(p) for p in room["polygon"]])
+    longest = max((math.dist(p, q) for p, q in zip(poly, poly[1:] + poly[:1])), default=0) or 1
+    return a < NOOK_MIN_M2 or (a < NOOK_MAX_M2 and a / longest < NOOK_SHORT_M)
+
+
+AREA_STEP_M = 0.05  # 영역 경계를 이 간격으로 찾는다
+
+
+def area_sides(walls, areas):
+    """벽 면마다 앞에 있는 영역 구간. areas = [{id, polygon}] (직접 그린 영역, 벽으로 닫히지 않아도 된다).
+    → {wall_id: {"left": [[t0, t1, id]...], "right": [...]}} (find_rooms의 sides와 같은 모양). 영역 밖 면은 빈 목록."""
+    areas = [a for a in areas if len(a.get("polygon") or []) >= 3]
+    size = {a["id"]: abs(_area([tuple(p) for p in a["polygon"]])) for a in areas}
+    out = {}
+    for w in walls:
+        dx, dy = w.end[0] - w.start[0], w.end[1] - w.start[1]
+        L = math.hypot(dx, dy) or 1
+        off = (getattr(w, "thickness_m", None) or 0.1) / 2 + 0.1
+        n = max(2, math.ceil(L / AREA_STEP_M))
+        s = {}
+        for side, k in (("left", 1), ("right", -1)):
+            segs = []
+            for i in range(n):
+                t0, t1 = i / n, (i + 1) / n
+                m = (t0 + t1) / 2
+                p = (w.start[0] + dx * m - k * dy / L * off, w.start[1] + dy * m + k * dx / L * off)
+                hit = [a for a in areas if _inside(p, a["polygon"])]
+                if hit:
+                    segs.append([t0, t1, min(hit, key=lambda a: size[a["id"]])["id"]])
+            s[side] = [[round(a, 4), round(b, 4), z] for a, b, z in _merge(segs)]
+        out[w.wall_id] = s
+    return out
+
+
 ORDER = ["거실", "주방", "침실", "욕실", "방"]  # 방 고르는 목록에서 보기 좋은 차례 (이 말이 들어간 이름끼리)
 
 
