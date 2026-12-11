@@ -95,6 +95,24 @@ def test_paint_one_room_then_whole_home(ctx):
     assert st["room_finishes"][rid] == {"id": "w_lx_diamant_plaster", "tone": "#C08E73"}
     assert "wall" not in (st.get("finish_ids") or {})  # 방 하나만 칠하면 집 전체 벽지는 그대로
     assert c.post(f"/api/projects/{pid}/finishes", json={"finish_id": "w_lx_diamant_plaster", "room_id": "rm_nope"}).status_code == 404
-    assert c.post(f"/api/projects/{pid}/finishes", json={"finish_id": "f_dongwha_kang_linea", "room_id": rid}).status_code == 422
+    assert c.post(f"/api/projects/{pid}/finishes", json={"finish_id": "f_dongwha_kang_linea", "room_id": rid}).status_code == 200  # 방 바닥만도 칠한다
     c.post(f"/api/projects/{pid}/finishes", json={"finish_id": "w_lx_diamant_plaster", "tone": "#C08E73"})
     assert "room_finishes" not in c.get(f"/api/projects/{pid}").json()["scene_state"]
+
+
+def test_drawn_zones_get_their_own_wall_faces_and_floor(ctx):
+    """영역을 그리면 벽지·바닥을 그 영역 단위로 칠한다 (영역에 닿은 벽면, 영역 바닥)"""
+    c, pid = ctx
+    zid = c.post(f"/api/projects/{pid}/zones", json={"purpose": "kitchen", "polygon_m": KITCHEN}).json()["zone_id"]
+    rs = c.get(f"/api/projects/{pid}/rooms").json()
+    assert any(seg[2] == zid for s in rs["zone_sides"].values() for seg in s["left"] + s["right"])
+    r = c.post(f"/api/projects/{pid}/finishes", json={"finish_id": "w_lx_diamant_plaster", "tone": "#C08E73", "room_id": zid})
+    assert r.status_code == 200, r.text
+    r = c.post(f"/api/projects/{pid}/finishes", json={"finish_id": "f_dongwha_kang_linea", "room_id": zid})
+    assert r.status_code == 200, r.text
+    st = c.get(f"/api/projects/{pid}").json()["scene_state"]
+    assert st["room_finishes"][zid]["id"] == "w_lx_diamant_plaster"
+    assert st["room_floors"][zid] == {"id": "f_dongwha_kang_linea", "tone": "#E2CDB0"}
+    assert "floor" not in (st.get("finish_ids") or {})  # 영역 하나만 칠하면 집 전체 바닥은 그대로
+    c.post(f"/api/projects/{pid}/finishes", json={"finish_id": "f_dongwha_kang_linea"})
+    assert "room_floors" not in c.get(f"/api/projects/{pid}").json()["scene_state"]
