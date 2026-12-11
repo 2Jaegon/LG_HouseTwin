@@ -231,3 +231,20 @@ def test_rug_can_overlap_furniture_but_cannot_cross_walls_or_floor_boundary(env)
     before = state(env)
     assert request(env, payload("decor:rug", center_xz=[3, .05], yaw_rad=math.pi/2, size_m=[1.2, .01, .8])).status_code == 422
     assert state(env) == before
+
+
+@pytest.mark.parametrize("base", [.0005, .002])
+def test_floor_display_offset_does_not_require_a_selected_support(env, base):
+    body = payload(base_m=base)
+    preview = request(env, body, True)
+    assert preview.status_code == 200 and preview.json()["verdict"] != "no_fit", preview.text
+    placed = request(env, body)
+    assert placed.status_code == 200, placed.text
+    assert placed.json()["placement"]["base_m"] == preview.json()["base_m"] == 0
+    assert placed.json()["placement"]["center_xz"] == body["center_xz"]
+    assert placed.json()["placement"]["yaw_rad"] == body["yaw_rad"]
+
+
+def test_floor_height_above_display_tolerance_still_requires_support(env):
+    assert request(env, payload(base_m=.00201)).status_code == 422
+    assert state(env)["scene_state"]["placements"] == []
