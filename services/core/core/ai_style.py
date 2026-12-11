@@ -31,7 +31,7 @@ def openai_extra(model: str = OPENAI_MODEL) -> dict:
 
 # Gemini는 OpenAI 호환 주소로 같은 openai 라이브러리에 붙는다 (새 의존성 없음). 무료 등급에서도 그림을 읽는다.
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-# 기본은 gemini-4-hydrogen (2026-12-11 지예 결정, 짧은 답 4.8초 실측). 혼잡·한도면 아래 가벼운 모델(하우니 1~2초, 도면 7초)로 한 번 더
+# 기본은 gemini-4-hydrogen (2026-12-11 지예 결정. 실측: 키 1번 503, 2번 60초 시간 초과, 3번 4.8초에 답). 혼잡·한도면 아래 가벼운 모델(하우니 1~2초, 도면 7초)로 한 번 더
 GEMINI_MODEL = os.getenv("STYLE_AI_GEMINI_MODEL", "gemini-4-hydrogen")
 # Gemini 3·4 일부 모델은 minimal을 거절한다. low는 모든 모델이 받는다
 GEMINI_EFFORT = os.getenv("STYLE_AI_GEMINI_EFFORT", "low")
@@ -113,9 +113,9 @@ def chat_client(provider: str, *, timeout: float, max_retries: int):
     """OpenAI 또는 Gemini(호환 주소) 클라이언트. 키는 .env·.env.ai에서만 읽는다. Gemini는 키마다 하나씩 만든다."""
     import openai
     if provider == "gemini":
-        base = os.getenv("GEMINI_BASE_URL") or GEMINI_BASE_URL
-        return GeminiChat([(k, openai.OpenAI(api_key=k, base_url=base, timeout=timeout, max_retries=max_retries))
-                           for k in gemini_keys() or [""]])
+        base, keys = os.getenv("GEMINI_BASE_URL") or GEMINI_BASE_URL, gemini_keys() or [""]
+        tries = max_retries if len(keys) == 1 else 0  # 키가 여럿이면 같은 키로 다시 보내지 말고 바로 다음 키로
+        return GeminiChat([(k, openai.OpenAI(api_key=k, base_url=base, timeout=timeout, max_retries=tries)) for k in keys])
     return openai.OpenAI(timeout=timeout, max_retries=max_retries)
 
 

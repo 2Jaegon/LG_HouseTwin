@@ -223,6 +223,8 @@ def test_client_has_one_connection_per_key(numbered_keys):
     from core.ai_style import chat_client
     c = chat_client("gemini", timeout=5, max_retries=0)
     assert [cl.api_key for cl in c.clients] == ["gm-one", "gm-two"]
+    # 키가 여럿이면 SDK가 같은 키로 다시 보내지 않고 바로 다음 키로 넘긴다
+    assert [cl.max_retries for cl in chat_client("gemini", timeout=5, max_retries=1).clients] == [0, 0]
     assert str(c.base_url) == GEMINI_URL
 
 
