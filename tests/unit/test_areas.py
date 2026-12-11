@@ -13,7 +13,12 @@ def test_room_names_from_plans_map_to_purposes():
     assert purposes_of_name("안방") == ["bedroom"]
     assert purposes_of_name("다용도실") == ["utility"]
     assert purposes_of_name("현관") == ["entrance"]
-    assert purposes_of_name("욕실") == ["other"]
+    assert purposes_of_name("욕실") == ["bathroom"]
+    assert purposes_of_name("화장실") == ["bathroom"]
+    assert purposes_of_name("드레스룸") == ["dressroom"]
+    assert purposes_of_name("작은방") == ["room"]
+    assert purposes_of_name("방2") == ["room"]
+    assert purposes_of_name("침실1") == ["bedroom"]
     assert purposes_of_name("") == []
 
 
@@ -64,3 +69,20 @@ def test_living_kitchen_room_takes_both():
     ldk = Area("z1", "거실·주방", {"living", "kitchen"}, SQ(0, 5))
     assert search_order([ldk], {"kitchen"})[0].kind == "in"
     assert search_order([ldk], {"living"})[0].kind == "in"
+
+
+def test_new_kinds_count_as_their_parent_kind_when_placing():
+    # 방·드레스룸은 침실처럼, 식당은 주방처럼, 세탁실은 다용도실처럼 자리를 찾는다
+    assert Area("z", "작은방", {"room"}, SQ(0, 3)).purposes >= {"room", "bedroom"}
+    assert Area("z", "드레스룸", {"dressroom"}, SQ(0, 3)).purposes >= {"dressroom", "bedroom"}
+    assert Area("z", "식당", {"dining"}, SQ(0, 3)).purposes >= {"dining", "kitchen"}
+    assert Area("z", "세탁실", {"laundry"}, SQ(0, 3)).purposes >= {"laundry", "utility"}
+    assert Area("z", "욕실", {"bathroom"}, SQ(0, 3)).purposes == {"bathroom"}
+    bed = search_order([Area("z", "작은방", {"room"}, SQ(0, 3))], wanted("decor_bed", []))
+    assert bed[0].kind == "in" and bed[0].ok((1, 1))
+
+
+def test_every_kind_has_a_korean_label():
+    from recommender.areas import PURPOSES
+    for k, label in {"room": "방", "dressroom": "드레스룸", "bathroom": "욕실", "dining": "식당", "laundry": "세탁실"}.items():
+        assert PURPOSES[k] == label

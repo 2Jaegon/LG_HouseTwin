@@ -38,9 +38,10 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   if (!names.some((t) => t.includes("주방")) || !names.some((t) => t.includes("발코니"))) fail("도면 방 이름으로 영역이 채워지지 않았다");
   await page.screenshot({ path: path.join(SHOTS, "area_1_prefilled.png") });
 
-  // 영역 하나 더: 거실 안 왼쪽 아래 구석을 '기타'로
-  await page.click('[data-tool="zone"]');
-  await page.selectOption("#hpZoneKind", "other");
+  // 영역 하나 더: 거실 안 왼쪽 아래 구석을 '기타'로. 용도는 드롭다운이 아니라 늘 보이는 칩
+  if (await page.locator(".hp select").count()) fail("영역·설비 창에 드롭다운이 남아 있으면 안 된다");
+  for (const k of ["bedroom", "room", "bathroom", "dressroom"]) if (!(await page.locator(`[data-purpose="${k}"]`).count())) fail(`영역 용도 칩에 ${k}가 없다`);
+  await page.click('[data-purpose="other"]');
   // 조금씩 비뚤게 눌러도 10 cm 격자·앞 점과 수평·수직에 붙어 반듯한 사각형이 된다
   for (const [x, y] of [[0.53, 4.47], [2.04, 4.52], [1.97, 5.63], [0.48, 5.58]]) await clickAt(page, x, y);
   // 잘못 찍은 점은 Ctrl+Z로 하나 지운다
@@ -61,13 +62,13 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.waitForFunction(() => [...document.querySelectorAll(".hp-zone-btn")].some((b) => b.textContent.includes("창고")), null, { timeout: 10000 });
   // 주방 벽에 콘센트·급수
   // 같은 도구로 이어서 찍는다: 콘센트 두 개를 도구를 다시 고르지 않고 연달아
-  await page.click('[data-tool="power"]');
+  await page.click('[data-tab="power"]');
   await clickAt(page, 7.0, 0.12);
   await page.waitForFunction(() => document.querySelectorAll(".hp-pin").length === 1, null, { timeout: 10000 });
-  if (!(await page.locator('[data-tool="power"].on').count())) fail("핀 하나를 찍은 뒤에도 콘센트 도구가 그대로여야 한다");
+  if (!(await page.locator('[data-tab="power"].on').count()) || !(await page.locator(".hp-chips.st .on").count())) fail("핀 하나를 찍은 뒤에도 콘센트 찍기가 그대로여야 한다");
   await clickAt(page, 7.6, 0.12);
   await page.waitForFunction(() => document.querySelectorAll(".hp-pin").length === 2, null, { timeout: 10000 });
-  await page.click('[data-tool="water"]');
+  await page.click('[data-tab="water"]');
   await clickAt(page, 6.0, 0.12);
   await page.waitForFunction(() => document.querySelectorAll(".hp-pin").length === 3, null, { timeout: 10000 });
   // Esc로 찍기를 끝내면 고르기·옮기기로 돌아간다 (창은 닫히지 않는다)

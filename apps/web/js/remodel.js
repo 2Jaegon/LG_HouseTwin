@@ -30,7 +30,7 @@ import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox, installCheck } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
-import { pickAgain, placedText } from "./areas.js";
+import { pickAgain, placedText, roomGroups } from "./areas.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
@@ -3861,23 +3861,27 @@ export async function customer(pid) {
     const box = document.getElementById("decorLib");
     if (paintRoom && !ROOMS.rooms.some((r) => r.room_id === paintRoom)) paintRoom = null; // 벽을 헐어 방이 바뀌었다
     const many = ROOMS.rooms.length > 1, painted = roomFin();
-    // 칠할 곳: 집 전체 / 방 하나. 방 칩에는 그 방 벽지 색을 작게 보여 준다
+    // 칠할 곳: 집 전체 / 방 하나. 영역·설비에서 정한 영역 이름을 쓰고 같은 종류(침실 1·2·3)는 한 묶음으로. 칩에는 그 방 벽지 색을 작게
+    const groups = many ? roomGroups(ROOMS.rooms, zones || []) : [];
+    const chip = (i, cls = "chip") => { const on = i.room_id === paintRoom, tone = painted[i.room_id]?.tone; return `<button class="${cls}${on ? " on" : ""}" data-room="${esc(i.room_id)}" role="radio" aria-checked="${on}" title="${esc(i.name)}">${tone ? `<i class="room-dot" style="background:${esc(tone)}"></i>` : ""}${esc(i.short)}</button>`; };
     const where = many ? `<div class="room-pick" role="radiogroup" aria-label="칠할 곳">
         <button class="chip${paintRoom ? "" : " on"}" data-room="" role="radio" aria-checked="${!paintRoom}">집 전체</button>
-        ${ROOMS.rooms.map((r) => { const on = r.room_id === paintRoom, tone = painted[r.room_id]?.tone; return `<button class="chip${on ? " on" : ""}" data-room="${esc(r.room_id)}" role="radio" aria-checked="${on}">${tone ? `<i class="room-dot" style="background:${esc(tone)}"></i>` : ""}${esc(r.name)}</button>`; }).join("")}
-      </div><p class="room-tip">${paintRoom ? `${esc(ROOMS.rooms.find((r) => r.room_id === paintRoom).name)} 벽만 칠해요 · 다시 누르거나 Esc로 풀어요` : "3D에서 방을 눌러도 골라져요"}</p>` : "";
+        ${groups.map((g) => (g.items.length === 1 ? chip(g.items[0]) : `<span class="room-seg" role="group" aria-label="${esc(g.label)}"><span class="room-seg-l">${esc(g.label)}</span>${g.items.map((i) => chip(i, "room-seg-b")).join("")}</span>`)).join("")}
+      </div><p class="room-tip">${paintRoom ? `${esc(roomLabel(paintRoom))} 벽만 칠해요 · 다시 누르거나 Esc로 풀어요` : "3D에서 방을 눌러도 골라져요"}</p>` : "";
     box.innerHTML = FIN_KIND.map(([kind, title]) => `<section class="dsec"><h3>${title}</h3>${kind === "wall" ? where : ""}
       <div class="fin-sws" role="radiogroup" aria-label="${title} 색깔">${FIN.filter((f) => f.kind === kind).flatMap((f) => f.tones.map((t) => finChip(f, t))).join("")}</div></section>`).join("");
     box.querySelectorAll("[data-room]").forEach((b) => (b.onclick = () => pickPaintRoom(b.dataset.room || null)));
     box.querySelectorAll("[data-fin]").forEach((b) => (b.onclick = guard(async () => {
       const f = finById(b.dataset.fin), rid = f.kind === "wall" ? paintRoom : null;
       await post(`/api/projects/${pid}/finishes`, { finish_id: f.id, tone: b.dataset.tone, ...(rid ? { room_id: rid } : {}) });
-      const name = rid && ROOMS.rooms.find((r) => r.room_id === rid)?.name;
+      const name = rid && roomLabel(rid);
       toast(f.kind !== "wall" ? "바닥 색을 바꿨어요" : name ? `${name} 벽지 색을 바꿨어요` : many ? "집 전체 벽지 색을 바꿨어요" : "벽지 색을 바꿨어요");
       await refresh(true);
     })));
     markPaintRoom();
   }
+  // 칠할 방 이름: 영역을 정한 방은 영역 이름 (roomGroups)
+  const roomLabel = (rid) => roomGroups(ROOMS.rooms, zones || []).flatMap((g) => g.items).find((i) => i.room_id === rid)?.name || "";
   const pickPaintRoom = (rid) => {
     paintRoom = rid;
     renderFinishes();
