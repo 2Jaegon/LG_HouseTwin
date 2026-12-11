@@ -133,7 +133,7 @@ def test_locked_item_is_refused(c, home):
     pid, ids = home
     assert c.put(f"/api/projects/{pid}/locked", json={"id": ids["c1"], "locked": True}).status_code == 200
     r = edit(c, pid, op="move", ids=four(ids), delta_xz=[-1.0, 0.0])
-    assert r.status_code == 400 and "고정" in r.json()["detail"]
+    assert r.status_code == 422 and "고정" in r.json()["detail"]
 
 
 def test_remove_preview_then_remove_hides_scan_object(c, home):
@@ -176,4 +176,4 @@ def test_restore_puts_back_in_one_go(c, home):
 def test_hidden_object_cannot_be_selected(c, home):
     pid, _ = home
     r = edit(c, pid, op="move", objects=["o21"], delta_xz=[0.1, 0.0])
-    assert r.status_code == 400
+    assert r.status_code == 422
