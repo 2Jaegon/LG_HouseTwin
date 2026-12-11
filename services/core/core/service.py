@@ -1226,9 +1226,40 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
                 z["style_tags"] = {"palette": st["palette"], "materials": st["materials"]}
                 self.db.put("zone", zid, z, parent=pid)
 
+    ZONES_TIDY = 1  # 예전 자동 영역 바로잡기 차례. 규칙을 바꾸면 올린다 (집마다 한 번 다시 돈다)
+
     def list_zones(self, pid: str) -> list[dict]:
-        self.get_project(pid)
-        return self.db.list("zone", parent=pid)
+        p = self.get_project(pid)
+        zones = self.db.list("zone", parent=pid)
+        if zones and p["scene_state"].get("zones_tidy") != self.ZONES_TIDY:
+            p["scene_state"]["zones_tidy"] = self.ZONES_TIDY  # 먼저 적어 둔다 (바로잡는 중에 다시 부르지 않게)
+            self._save_project(p)
+            if self._tidy_auto_zones(pid, p, zones):
+                zones = self.db.list("zone", parent=pid)
+        return zones
+
+    def _tidy_auto_zones(self, pid: str, p: dict, zones: list[dict]) -> bool:
+        """도면 방 이름으로 미리 만든 예전 영역 바로잡기 (worker.rooms.auto_zone_fixes): 붙박이장·좁은 칸의 '방'은 지우고(되돌리기로 살림),
+        발코니 칸의 '방'은 발코니로, 여러 방 이름을 이어 붙인 이름은 하나로. 바꾼 게 있으면 True"""
+        from recommender.areas import purposes_of_name
+        from worker.rooms import auto_zone_fixes, balconies, find_rooms, is_nook
+
+        try:
+            room = self._standing(self.get_room(pid), p)
+            cells, sides = find_rooms(room.walls)
+            fixes = auto_zone_fixes(zones, cells, room.labels, {c["room_id"] for c in cells if is_nook(c)},
+                                    balconies(cells, sides, room.walls, room.openings))
+        except Exception:  # 벽이 열린 스캔 등은 칸을 못 나눈다
+            return False
+        for zid, name in fixes:
+            try:
+                if name is None:
+                    self.delete_zone(pid, zid)
+                else:
+                    self.update_zone(pid, zid, name=name, purpose=(purposes_of_name(name) or ["other"])[0])
+            except (Invalid, NotFound):
+                continue
+        return bool(fixes)
 
     def get_zone(self, pid: str, zid: str) -> dict:
         z = self.db.get("zone", zid)
@@ -1355,7 +1386,7 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         sides = 벽마다 왼쪽·오른쪽 면이 보는 방 (벽 start→end 방향 기준)
         zone_sides = 같은 모양으로 벽면마다 닿은 그린 영역 (영역 단위로 벽지 칠하기)
         bath_sinks = 개수대 가운데 욕실 세면대인 것 (주방 싱크대로 셈하지 않는다)"""
-        from worker.rooms import area_sides, bath_sinks, find_rooms, is_nook, name_rooms
+        from worker.rooms import area_sides, balconies, bath_sinks, find_rooms, is_nook, name_rooms
 
         p = self.get_project(pid)
         room = self._standing(self.get_room(pid), p)
@@ -1371,7 +1402,7 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         rooms = [r for r in rooms if not is_nook(r)]
         keep = {r["room_id"] for r in rooms}
         sides = {w: {k: [g for g in segs if g[2] in keep] for k, segs in s.items()} for w, s in sides.items()}
-        named = name_rooms(rooms, things, room.labels)
+        named = name_rooms(rooms, things, room.labels, balconies(rooms, sides, room.walls, room.openings))
         zones = [z for z in self.list_zones(pid) if len(z.get("polygon_m") or []) >= 3]
         zone_sides = area_sides(room.walls, [{"id": z["zone_id"], "polygon": z["polygon_m"]} for z in zones]) if zones else {}
         sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
@@ -1380,11 +1411,13 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
 
     def _raw_bath_sinks(self, pid: str, room) -> set[str]:
         """불러오는 중인 스캔 그대로의 room에서 욕실 세면대 id (get_room을 다시 부르지 않는다). 못 나누면 빈 집합"""
-        from worker.rooms import bath_sinks, find_rooms, is_nook, name_rooms
+        from worker.rooms import balconies, bath_sinks, find_rooms, is_nook, name_rooms
 
         try:
             things = [(o.category, (o.position[0], o.position[2])) for o in room.objects]
-            named = name_rooms([r for r in find_rooms(room.walls)[0] if not is_nook(r)], things, room.labels)
+            cells, sides = find_rooms(room.walls)
+            cells = [r for r in cells if not is_nook(r)]
+            named = name_rooms(cells, things, room.labels, balconies(cells, sides, room.walls, room.openings))
             sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
             return bath_sinks(sinks, named, self.list_zones(pid), things)
         except Exception:

@@ -140,3 +140,25 @@ def test_deleted_zone_comes_back_with_the_products_placed_in_it(c, pid):
     back = [x["placement_id"] for x in cl.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]]
     assert set(placed) <= set(back)
     assert cl.post(f"/api/projects/{pid}/zones/{zid}/restore").status_code == 404  # 한 번만 살린다
+
+
+def test_old_auto_zones_are_fixed_once_when_listed(c, pid):
+    """예전 규칙으로 미리 만든 영역: 붙박이장 칸 '방'은 지우고, 여러 도면 이름을 이어 붙인 이름은 하나로. 집마다 한 번만."""
+    cl, s = c
+    room = s.get_room(pid)
+    room.walls += [Wall(wall_id="wc1", start=(0.0, 0.6), end=(2.4, 0.6), thickness_m=0.1, scanned=ScannedDims(length_m=2.4, height_m=2.4)),
+                   Wall(wall_id="wc2", start=(2.4, 0.0), end=(2.4, 0.6), thickness_m=0.1, scanned=ScannedDims(length_m=0.6, height_m=2.4))]
+    room.labels = [RoomLabel(text="발코니", at=(6.8, 2.3)), RoomLabel(text="주방 및 식당", at=(2.0, 2.3)), RoomLabel(text="거실", at=(5.0, 3.0))]
+    s._save_room(pid, room)
+    from worker.rooms import find_rooms
+    cells = sorted(find_rooms(s._standing(s.get_room(pid), s.get_project(pid)).walls)[0], key=lambda r: r["area_m2"])
+    closet, big = cells[0], cells[-1]
+    s.db.put("zone", "z_old1", {"zone_id": "z_old1", "project_id": pid, "purpose": "room", "name": "방", "polygon_m": closet["polygon"],
+                                "wall_ids": [], "style_tags": {"palette": [], "materials": []}}, parent=pid)
+    s.db.put("zone", "z_old2", {"zone_id": "z_old2", "project_id": pid, "purpose": "veranda", "name": "발코니·주방 및 식당·거실",
+                                "polygon_m": big["polygon"], "wall_ids": [], "style_tags": {"palette": [], "materials": []}}, parent=pid)
+    got = {z["zone_id"]: (z["purpose"], z["name"]) for z in cl.get(f"/api/projects/{pid}/zones").json()}
+    assert got == {"z_old2": ("living", "거실")}
+    assert s.get_project(pid)["scene_state"]["zones_tidy"] == Service.ZONES_TIDY
+    cl.patch(f"/api/projects/{pid}/zones/z_old2", json={"name": "발코니·주방 및 식당·거실"})  # 사람이 다시 고친 이름은 다시 건드리지 않는다
+    assert cl.get(f"/api/projects/{pid}/zones").json()[0]["name"] == "발코니·주방 및 식당·거실"
