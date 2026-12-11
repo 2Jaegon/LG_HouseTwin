@@ -72,6 +72,17 @@ export function snapZonePoint(p, { walls = [], zones = [], draft = [], tol = 0.2
   return { point: [grid(p[0]), grid(p[1])], kind: "grid", guides: [] };
 }
 
+const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
+const polyArea = (poly) => Math.abs(poly.reduce((s, [x, y], i) => { const [nx, ny] = poly[(i + 1) % poly.length]; return s + x * ny - nx * y; }, 0)) / 2;
+/** 바닥 누른 자리 p의 영역: 그린 영역(겹치면 작은 것)이 먼저, 없으면 벽으로 닫힌 방. { key, name, polygon } 또는 null */
+export function areaAt(p, zones = [], rooms = []) {
+  if (!p) return null;
+  const z = zones.filter((q) => inPoly(p, q.polygon_m)).sort((a, b) => polyArea(a.polygon_m) - polyArea(b.polygon_m))[0];
+  if (z) return { key: `zone:${z.zone_id}`, name: zoneName(z), polygon: z.polygon_m };
+  const r = rooms.filter((q) => inPoly(p, q.polygon)).sort((a, b) => a.area_m2 - b.area_m2)[0];
+  return r ? { key: `room:${r.room_id}`, name: r.name, polygon: r.polygon } : null;
+}
+
 /** 벽지 칠할 방(GET /rooms)을 종류별로 묶는다. 영역을 지정한 방은 영역 이름·용도를 쓰고, 없으면 도면 이름(번호 뗀 것)으로.
  *  돌려줌 [{key, label, items: [{room_id, name, short}]}], 묶음은 PURPOSE 차례. short = 묶음 안에서 보일 짧은 이름 */
 export function roomGroups(rooms, zones = []) {

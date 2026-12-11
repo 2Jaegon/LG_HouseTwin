@@ -2681,9 +2681,10 @@ export function makeViewer(el, handlers = {}) {
     },
     /** 방 테두리 표시. poly = [[x, z], ...] (평면 좌표), 없으면 지운다 */
     markKitchenArea(poly) { if (kitchenAreaLayer.set(poly)) wakeAt = performance.now() + 200; },
-    markRoom(poly) {
-      roomMark.children.forEach((c) => c.geometry.dispose());
+    markRoom(poly, label) { // label: 가운데 바닥 위에 띄울 이름 (바닥 누른 영역)
+      roomMark.children.forEach((c) => (c.isSprite ? c.material : c.geometry).dispose());
       roomMark.clear();
+      wakeAt = performance.now() + 200; // 가만히 쉬던 3D가 바뀐 테두리를 다시 그리게
       roomMark.visible = !!poly?.length;
       if (!roomMark.visible) return;
       const fill = new THREE.Mesh(outlineGeometry(poly), markFill);
@@ -2693,6 +2694,14 @@ export function makeViewer(el, handlers = {}) {
       const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(poly.map(([x, z]) => new THREE.Vector3(x, 0.01, z))), markLine);
       line.renderOrder = 50;
       [fill, line].forEach((m) => { m.raycast = () => {}; roomMark.add(m); });
+      if (label) {
+        const tag = textSprite(label, { h: 0.42, bold: true }), [cx, cz] = poly.reduce((a, p) => [a[0] + p[0] / poly.length, a[1] + p[1] / poly.length], [0, 0]);
+        tag.material.depthTest = false; // 가구·벽에 가리지 않게 맨 위에
+        tag.renderOrder = 60;
+        tag.position.set(cx, 0.15, cz);
+        tag.raycast = () => {};
+        roomMark.add(tag);
+      }
     },
     /** 누른 자리가 어느 방인지 볼 평면 점 [x, z]. 벽 면을 눌렀으면 그 면 앞(면이 보는 방), 아니면 바닥 */
     roomPointAt(e) {

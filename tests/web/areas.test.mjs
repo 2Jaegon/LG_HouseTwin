@@ -68,6 +68,19 @@ test("방·영역 고르기: 다른 것을 누르면 바꾸고, 같은 것을 �
   assert.equal(pickAgain(null, null), null);
 });
 
+// 2026-12-10 지예: 편집기 3D에서 바닥을 누르면 그 영역 범위를 보여 주던 게 벽지 탭에서만 됐다. 어느 탭에서든 누른 자리의 영역(없으면 방)을 찾는다
+test("바닥 누른 자리의 영역: 그린 영역이 먼저, 겹치면 작은 것, 영역이 없으면 방, 밖이면 없음", async () => {
+  const { areaAt } = await import("../../apps/web/js/areas.js");
+  const sq = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  const zones = [{ zone_id: "z1", purpose: "living", name: "living", polygon_m: sq(0, 0, 6, 4) }, { zone_id: "z2", purpose: "kitchen", name: "아일랜드 주방", polygon_m: sq(4, 0, 6, 2) }];
+  const rooms = [{ room_id: "r1", name: "거실", polygon: sq(0, 0, 6, 4), area_m2: 24 }, { room_id: "r2", name: "침실", polygon: sq(6, 0, 9, 4), area_m2: 12 }];
+  assert.deepEqual(areaAt([1, 1], zones, rooms), { key: "zone:z1", name: "거실", polygon: zones[0].polygon_m });
+  assert.equal(areaAt([5, 1], zones, rooms).name, "아일랜드 주방", "겹치면 작은 영역");
+  assert.deepEqual(areaAt([7, 1], zones, rooms), { key: "room:r2", name: "침실", polygon: rooms[1].polygon });
+  assert.equal(areaAt([20, 1], zones, rooms), null);
+  assert.equal(areaAt(null, zones, rooms), null);
+});
+
 test("영역 용도: 침실 말고 방·욕실·드레스룸·식당·세탁실도 있다", async () => {
   const { PURPOSE } = await import("../../apps/web/js/areas.js");
   const core = await import("../../apps/web/js/core.js").catch(() => null);
