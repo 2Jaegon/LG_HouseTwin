@@ -509,6 +509,7 @@
 .fit-badge b { font-weight: 700; }
 .fit-badge span { font-size: 12px; font-weight: 500; }
 .studio:not(.app) .hint { display: none; }
+.studio:not(.app).wall-sel .canvas .hint:not(:empty) { display: block; } /* 벽 고치기: 누르면 어디로 갈지 한 줄 (지예: 눌러도 아무 표시가 없었다) */
 
 /* 오른쪽 작업 정보 */
 .studio:not(.app) .side .side-body { display: flex; flex-direction: column; gap: 16px; }
@@ -2231,6 +2232,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .ws-svg .ws-op.on { fill: #f3d5de; stroke: var(--lg); stroke-width: 2; }
 .ws-sub { margin: 12px 0 6px; font-size: 13px; }
 .ws-row { display: grid; grid-template-columns: 64px 1fr 76px auto; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12.5px; color: var(--graphite); }
+.ws-row.bare { grid-template-columns: 1fr 76px auto; }
 .ws-row input[type=range] { width: 100%; margin: 0; accent-color: var(--lg); }
 .ws-row input[type=number] { width: 76px; margin: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .ws-row input[type=number]:focus { outline: 2px solid var(--lg); outline-offset: 1px; border-color: transparent; }
