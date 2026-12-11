@@ -129,3 +129,33 @@ test("같은 값으로 다시 저장한 것은 되돌리기에 남기지 않는�
   assert.equal(sameValues({ name: "창고" }, { purpose: "other", name: "창고" }), true);
   assert.equal(sameValues({ place: null }, { place: null }), true);
 });
+
+test("영역·설비 창 탭: 영역·배수·급수·콘센트 차례, 기존 가전은 있을 때만 끝에", async () => {
+  const { hpTabs } = await import("../../apps/web/js/homeinfo.js");
+  const keys = (h) => [...h.matchAll(/data-tab="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(keys(hpTabs("zone", { owned: true })), ["zone", "drain", "water", "power", "owned"]);
+  assert.deepEqual(keys(hpTabs("zone", { owned: false })), ["zone", "drain", "water", "power"]);
+  const h = hpTabs("water", { owned: false });
+  assert.match(h, /role="tablist"/);
+  assert.match(h, /data-tab="water"[^>]*aria-selected="true"/);
+  assert.match(h, /data-tab="zone"[^>]*aria-selected="false"/);
+});
+
+test("고른 것이 속한 탭: 영역·핀 종류·기존 가전", async () => {
+  const { tabOf } = await import("../../apps/web/js/homeinfo.js");
+  const pins = [{ pin_id: "p1", kind: "drain" }];
+  assert.equal(tabOf({ type: "zone", id: "z1" }, pins), "zone");
+  assert.equal(tabOf({ type: "pin", id: "p1" }, pins), "drain");
+  assert.equal(tabOf({ type: "owned", id: "o1" }, pins), "owned");
+  assert.equal(tabOf(null, pins), null);
+});
+
+test("영역 용도는 드롭다운이 아니라 늘 보이는 칩, 고른 용도만 눌린 상태", async () => {
+  const { purposeChips } = await import("../../apps/web/js/homeinfo.js");
+  const h = purposeChips("bathroom");
+  assert.doesNotMatch(h, /<select/);
+  for (const k of ["kitchen", "living", "bedroom", "room", "bathroom", "dressroom", "utility", "veranda", "other"]) assert.match(h, new RegExp(`data-purpose="${k}"`));
+  assert.match(h, /data-purpose="bathroom"[^>]*aria-pressed="true"/);
+  assert.equal((h.match(/aria-pressed="true"/g) || []).length, 1);
+  assert.equal((purposeChips(null).match(/aria-pressed="true"/g) || []).length, 0);
+});

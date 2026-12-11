@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from core.models import Product, Room, Zone
 
+from .areas import kind_of
 from .cmf import rank_cmf
 from .fit import FitConfig, Verdict, check_fit
 
@@ -13,7 +14,7 @@ def recommend_zone(room: Room, zone: Zone, products: list[Product], cfg: FitConf
                    top_k_cmf: int = 3, include_no_fit: bool = True) -> list[dict]:
     out = []
     for p in products:
-        if zone.purpose not in p.zone_fit:
+        if zone.purpose not in p.zone_fit and kind_of(zone.purpose) not in p.zone_fit:
             continue
         if not p.on_sale:  # 화면에 내놓고 LGE.COM에서 파는 제품만 추천한다
             continue

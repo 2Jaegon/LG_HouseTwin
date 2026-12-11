@@ -1,5 +1,6 @@
 // 가전 비교에 필요한 인원·단일 공간·단일 영역만 받는다. 가전 선택은 이 흐름에서 바꾸지 않는다.
 import { openEdit, editPolygon, editorHtml, wireEditor } from './kitchenarea.js';
+import { kindOf } from './areas.js';
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const COMPARISON_SPACES={kitchen:'주방',living:'거실',bedroom:'침실',utility:'다용도실',other:'기타 공간'};
@@ -7,22 +8,22 @@ const countOf=profile=>Number.isInteger(profile?.people_count)?profile.people_co
 const usableZone=z=>z?.zone_id&&z.polygon_m?.length>=3;
 const copyZone=z=>({...z,polygon_m:z.polygon_m.map(p=>[...p])});
 export function polygonArea(poly){return Math.abs(poly.reduce((sum,p,i)=>{const q=poly[(i+1)%poly.length];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;}
-export function comparisonZone(profile={},zones=[]){return zones.find(z=>usableZone(z)&&z.zone_id===profile.comparison_zone_id&&z.purpose===profile.comparison_space)||null;}
+export function comparisonZone(profile={},zones=[]){return zones.find(z=>usableZone(z)&&z.zone_id===profile.comparison_zone_id&&kindOf(z.purpose)===profile.comparison_space)||null;}
 export function comparisonRequest(profile={},zones=[]){
   const zone=comparisonZone(profile,zones);
-  return !zone?{before_area:true}:zone.purpose==='kitchen'?{scope:'kitchen',zone_id:zone.zone_id}:{scope:'space',space:zone.purpose,zone_id:zone.zone_id};
+  return !zone?{before_area:true}:kindOf(zone.purpose)==='kitchen'?{scope:'kitchen',zone_id:zone.zone_id}:{scope:'space',space:kindOf(zone.purpose),zone_id:zone.zone_id};
 }
 export function comparisonSummaryHtml(profile={},zones=[]){
   const zone=comparisonZone(profile,zones),people=countOf(profile),ready=Number.isInteger(people)&&zone;
   const area=zone?polygonArea(zone.polygon_m):0;
-  return `<div class="pfl-recommendations comparison-summary"><b>공간·가구원 정보에 맞춘 가전 비교</b>${ready?`<p class="comparison-facts"><span>${people}명</span><span>${esc(COMPARISON_SPACES[zone.purpose])}</span><span>${(area/3.305785).toFixed(2)}평 <small>(${Number(area.toFixed(2))} m²)</small></span></p>`:''}<button type="button" class="${ready?'link':'ghost small'}" data-comparison-edit>${ready?'편집':'가구원 수·집 면적 입력'}</button></div>`;
+  return `<div class="pfl-recommendations comparison-summary"><b>공간·가구원 정보에 맞춘 가전 비교</b>${ready?`<p class="comparison-facts"><span>${people}명</span><span>${esc(COMPARISON_SPACES[kindOf(zone.purpose)])}</span><span>${(area/3.305785).toFixed(2)}평 <small>(${Number(area.toFixed(2))} m²)</small></span></p>`:''}<button type="button" class="${ready?'link':'ghost small'}" data-comparison-edit>${ready?'편집':'가구원 수·집 면적 입력'}</button></div>`;
 }
 
 /** 입력 초안은 원본 profile/zones와 분리한다. 저장은 마지막 확정에서만 호출한다. */
 export function createComparisonDraft({profile={},zones=[],room}){
   const selected=comparisonZone(profile,zones);
   const state={step:0,people_count:countOf(profile),space:COMPARISON_SPACES[profile.comparison_space]?profile.comparison_space:null,zone_id:selected?.zone_id||null,editor:null,error:null,busy:false};
-  const choices=()=>zones.filter(z=>usableZone(z)&&z.purpose===state.space);
+  const choices=()=>zones.filter(z=>usableZone(z)&&kindOf(z.purpose)===state.space);
   const selectZone=id=>{
     const zone=choices().find(z=>z.zone_id===id);if(!zone)return false;
     state.zone_id=id;
@@ -44,7 +45,7 @@ export function comparisonPayload(st){
 export function comparisonBodyHtml(st,room,zones=[]){
   if(st.step===0)return `<h2>몇 명이 함께 사나요?</h2><label class="onb-model"><span>가구원 수</span><input type="number" min="1" max="12" step="1" inputmode="numeric" data-comparison-people value="${esc(st.people_count)}" aria-label="가구원 수"><span>명</span></label>`;
   if(st.step===1)return `<h2>어디를 리모델링하나요?</h2><div class="onb-chips big">${Object.entries(COMPARISON_SPACES).map(([id,label])=>`<button type="button" class="onb-chip${st.space===id?' on':''}" data-comparison-space="${id}" aria-pressed="${st.space===id}">${label}</button>`).join('')}</div>`;
-  const choices=zones.filter(z=>usableZone(z)&&z.purpose===st.space);
+  const choices=zones.filter(z=>usableZone(z)&&kindOf(z.purpose)===st.space);
   const editor=st.editor?editorHtml({...st.editor,saving:st.busy},room).replaceAll('주방 영역',`${COMPARISON_SPACES[st.space]} 영역`).replace(/<p class="hint-sm">영역에 닿은 실제 벽에만[\s\S]*?<\/p>/,''):'';
   return `<h2>${COMPARISON_SPACES[st.space]} 영역을 지정해 주세요</h2><div class="onb-chips">${choices.map(z=>`<button type="button" class="onb-chip${st.zone_id===z.zone_id?' on':''}" data-comparison-zone="${esc(z.zone_id)}" aria-pressed="${st.zone_id===z.zone_id}">${esc(z.name||COMPARISON_SPACES[st.space])} · ${(polygonArea(z.polygon_m)/3.305785).toFixed(2)}평</button>`).join('')}<button type="button" class="ghost small" data-comparison-new>새 영역 그리기</button></div>${editor}`;
 }

@@ -141,6 +141,8 @@
 .zc { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #5d8a3a; }
 .zc.kitchen { background: var(--lg); } .zc.living { background: var(--wifi); } .zc.bedroom { background: #8a6bb8; }
 .zc.utility { background: #3f8f8a; } .zc.veranda { background: #8c8a84; } .zc.entrance { background: #b07a3a; }
+.zc.dining { background: #c0573a; } .zc.room { background: #a88fd6; } .zc.dressroom { background: #b0608f; }
+.zc.bathroom { background: #3aa3c2; } .zc.laundry { background: #2c6e66; }
 .hp-side select { width: 100%; margin-top: 4px; }
 /* 평면 확대·축소 버튼 자리 (모양은 벽 확인 화면의 .wc-zoom) */
 .hp-stage { position: relative; min-height: 0; min-width: 0; }
@@ -152,3 +154,26 @@
 .hp-snap-pt.k-end, .hp-snap-pt.k-line, .hp-snap-pt.k-align { fill: var(--lg); stroke: var(--sheet); }
 /* 도구 줄의 용도·상태 고르기는 버튼과 한 줄에 (전역 select 100% 폭을 덮는다) */
 .hp-tools select { width: auto; flex: none; min-height: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); font: inherit; }
+/* 영역·설비 창 탭(영역·배수·급수·콘센트·기존 가전)과 오른쪽 칸의 늘 보이는 칩 */
+.hp-tools { justify-content: space-between; padding-bottom: 0; gap: 10px; }
+.hp-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.hp-tabs::-webkit-scrollbar { display: none; }
+.hp-tools .hp-tabs button { flex: none; gap: 6px; padding: 10px 12px 9px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--graphite); font-weight: 500; white-space: nowrap; }
+.hp-tools .hp-tabs button:hover { color: var(--ink); }
+.hp-tools .hp-tabs button.on { border-bottom-color: var(--lg); background: none; color: var(--ink); font-weight: 700; }
+.hp-tabs .n { font-size: 12px; font-weight: 500; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.hp-tabs .zc { background: var(--graphite); }
+.hp-acts { display: flex; gap: 6px; padding-bottom: 8px; }
+.hp-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 16px; }
+.hp-chips.st { grid-template-columns: 1fr; }
+.hp-chip { display: flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.hp-chip:hover { border-color: var(--ink); }
+.hp-chip.on { border-color: var(--ink); background: var(--drafting); font-weight: 600; box-shadow: inset 0 0 0 1px var(--ink); }
+.hp-chip.lg-chip::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); }
+.hp-chip.s-existing::before, .pd.s-existing { background: var(--ink); }
+.hp-chip.s-estimated::before, .pd.s-estimated { background: #fff; border-color: var(--graphite); }
+.hp-chip.s-candidate::before, .pd.s-candidate { border-style: dashed; background: #fff; }
+.hp-side .hint-sm { margin: 0 0 8px; }
+.pd { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); }
+@media (max-width: 720px) { .hp-chips { grid-template-columns: repeat(2, 1fr); } .hp-acts { padding-bottom: 6px; } .hp-tools { padding: 0 12px; } .hp-tools .hp-tabs button { padding: 10px 8px 9px; gap: 4px; } .hp-tabs .ic, .hp-tabs .zc { display: none; } }
+@media (pointer: coarse) { .hp-chip, .hp-tools .hp-tabs button { min-height: 40px; } }

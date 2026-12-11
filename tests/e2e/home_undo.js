@@ -38,7 +38,9 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   if (await page.locator(".wc").count()) await page.click("#wcDone");
   await page.waitForSelector(".hp-first .hp-zone-btn", { timeout: 60000 });
 
-  // 1) 욕실 개수대 후보는 '욕실 세면대 근처'
+  // 1) 욕실 개수대 후보는 '욕실 세면대 근처' (급수 탭에 나온다)
+  await page.click('[data-tab="water"]');
+  await page.keyboard.press("Escape"); // 탭은 그대로, 찍기만 끈다
   const labels = await page.locator("[data-sugg-pin]").allInnerTexts();
   console.log("급배수 후보:", labels.join(" | "));
   if (!labels.length || !labels.every((t) => t.includes("욕실 세면대 근처")) || labels.some((t) => t.includes("싱크대"))) fail("욕실 개수대가 세면대로 나와야 한다");
@@ -61,7 +63,7 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await waitCount(page, ".hp-pin", 0);
 
   // 3) 핀 찍기 → 높이 고치기 → 지우기, 거꾸로 하나씩 되돌린다
-  await page.click('[data-tool="water"]');
+  await page.click('[data-tab="water"]');
   await clickAt(page, 6.0, 0.12);
   await waitCount(page, ".hp-pin", 1);
   await page.keyboard.press("Escape");
@@ -80,6 +82,7 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await waitCount(page, ".hp-pin", 0);
 
   // 4) 영역 지우기 되돌리기
+  await page.click('[data-tab="zone"]');
   const zones = await count(page, ".hp-zone-btn");
   await page.locator(".hp-zone-btn").first().click();
   await page.click("#hpZDel");
@@ -87,6 +90,8 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await undo(page);
   await waitCount(page, ".hp-zone-btn", zones);
   // 5) 추정 핀을 '직접 확인' → 되돌리면 확인 전(추정, 스캔 출처)으로
+  await page.click('[data-tab="water"]');
+  await page.keyboard.press("Escape");
   await page.evaluate(() => document.querySelector("[data-sugg-pin]").click());
   await waitCount(page, ".hp-pin", 1);
   { const b = await page.locator(".hp-pin").first().boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); }
@@ -116,6 +121,9 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   if (!basinModel) fail("편집기 3D가 욕실 개수대를 세면대 모델(basin.glb)로 그려야 한다");
   await page.screenshot({ path: path.join(SHOTS, "undo_3b_editor_3d.png") });
   await page.evaluate(() => document.getElementById("pinBtn").click());
+  await page.waitForSelector(".hp:not(.hp-first) [data-tab]", { timeout: 30000 });
+  await page.click('[data-tab="water"]');
+  await page.keyboard.press("Escape");
   await page.waitForSelector(".hp:not(.hp-first) [data-sugg-pin]", { timeout: 30000 });
   await page.evaluate(() => document.querySelector("[data-sugg-pin]").scrollIntoView({ block: "center" }));
   const e0 = await side();

@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 import re
 
+from recommender.areas import kind_of
 from .kitchen_area import poly_area, polygon_inside
 
 M2_PER_PYEONG = 3.305785124
@@ -153,7 +154,7 @@ def recommend_space_appliances(products, context):
     limits or manufacturer recommendations. No model, quantity or scene is changed.
     """
     selected = context.get("selected_space") or {}
-    allowed = SPACE_CATEGORIES.get(selected.get("purpose"))
+    allowed = SPACE_CATEGORIES.get(kind_of(selected.get("purpose")))
     household = context["household"]
     people = household.get("minimum_people")
     candidates = []

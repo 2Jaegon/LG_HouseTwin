@@ -148,3 +148,10 @@ test('실제 저장 핸들러는 프로필 실패 시 영역을 복원하고 선
     assert.equal(calls.at(-1)[0],existing?'PATCH':'DELETE');if(existing)assert.deepEqual(calls.at(-1)[2].polygon_m,zones[0].polygon_m);
   }
 });
+
+test("방·세탁실 영역도 침실·다용도실 비교 공간으로 고를 수 있다", async () => {
+  const { comparisonZone, comparisonRequest } = await import("../../apps/web/js/comparisonbrief.js");
+  const z = { zone_id: "z9", purpose: "room", polygon_m: [[0, 0], [3, 0], [3, 3]] };
+  assert.equal(comparisonZone({ comparison_zone_id: "z9", comparison_space: "bedroom" }, [z]), z);
+  assert.deepEqual(comparisonRequest({ comparison_zone_id: "z9", comparison_space: "bedroom" }, [z]), { scope: "space", space: "bedroom", zone_id: "z9" });
+});
