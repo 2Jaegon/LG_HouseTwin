@@ -168,3 +168,18 @@ test('카메라 레이어에서 제외한 바닥과 벽은 검사하지 않는�
   f.layers.set(3);
   assert.equal(find(camera, rect, [f]), null);
 });
+
+test('오버레이를 뺀 화면 중앙을 고르되 실제 renderer 기준 NDC를 유지한다', () => {
+  const rect = {left: 0, top: 0, width: 1000, height: 600}, {camera} = top(rect);
+  const visibleRect = {left: 0, top: 0, width: 600, height: 600};
+  const r = find(camera, rect, [floor(20, 20)], [], [], visibleRect);
+  assert.ok(r); near(r.screen[0], 300); near(r.screen[1], 300); near(r.distancePx, 0);
+  const projected = new THREE.Vector3(...r.point).project(camera);
+  near(projected.x, -.4); near(projected.y, 0);
+});
+
+test('오버레이 밑에만 바닥이 남으면 숨은 영역을 고르지 않고 null', () => {
+  const rect = {left: 0, top: 0, width: 1000, height: 600}, {camera} = top(rect);
+  const visibleRect = {left: 0, top: 0, width: 600, height: 600};
+  assert.equal(find(camera, rect, [floor(1, 1, 4, 0)], [], [], visibleRect), null);
+});
