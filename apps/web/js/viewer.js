@@ -28,6 +28,7 @@ import { announceScene } from "./sceneready.js";
 import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.js";
 import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
+import { cheapGlass } from "./glass.js";
 import { counterHoles } from "./cabinet.js";
 import { ceilingSurface, ceilingRings, ceilingGeometry } from "./ceiling.js";
 import { makeKitchenAreaLayer } from "./kitchenarea3d.js";
@@ -153,7 +154,7 @@ function loadModel(sku) {
       const f2 = f2Of(sku);
       if (!f2) return false;
       const g = await gltf.loadAsync(f2.v2.glb);
-      templates.set(sku, { f2, scene: g.scene });
+      templates.set(sku, { f2, scene: cheapGlass(g.scene) });
       return true;
     }).catch((e) => { console.warn(`가구 모델을 못 불러와 치수 상자로 그려요: ${sku}`, e); return false; });
     pending.set(sku, job);
@@ -178,7 +179,7 @@ function loadModel(sku) {
         part.userData.companion = true;
         scene.add(part);
       }
-      dressModel(sku, scene);
+      dressModel(sku, cheapGlass(scene)); // 유리 투과를 끈다: 들고 옮기는 동안 매 장 장면을 두 번 그려 마우스를 늦게 따라왔다
       templates.set(sku, scene);
       return true;
     }).catch((e) => { console.warn(`제품 모델을 못 불러와 치수 상자로 그려요: ${sku}`, e); return false; });
