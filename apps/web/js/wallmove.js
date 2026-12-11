@@ -223,8 +223,8 @@ const touchAt = (w, o) => { // 서버 tidy._touches: 벽 o가 벽 w에 닿거나
   return out.filter((u) => u >= -tol && u <= L + tol);
 };
 
-/** 창·문 op(offset_m·width_m)을 벽 따라 시작 자리 off로 옮길 때 실제로 갈 자리 (가장 가까운 빈자리, 없으면 null) */
-export function slideOpening(op, off, walls, openings) {
+// 창·문 op가 들어갈 수 있는 빈 칸들 [a, b] m (벽 끝·닿은 벽·옆 문·창에서 5 cm 앞까지. 서버 tidy._free와 같다)
+function freeSpans(op, walls, openings) {
   const w = walls.find((x) => x.wall_id === op.wall_id);
   if (!w) return null;
   const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]), blocked = [];
@@ -238,6 +238,20 @@ export function slideOpening(op, off, walls, openings) {
     if (cur >= L) break;
   }
   if (cur < L) free.push([cur, L]);
+  return free;
+}
+
+/** 창·문이 지금 있는 빈 칸 [a, b] m: 양 끝을 넓힐 수 있는 끝 (옆 문·창을 건너뛰지 않는다) */
+export function openingSpan(op, walls, openings) {
+  const free = freeSpans(op, walls, openings), mid = op.offset_m + op.width_m / 2;
+  if (!free?.length) return null;
+  return free.find(([a, b]) => a <= mid && mid <= b) || free.reduce((p, q) => (Math.min(Math.abs(q[0] - mid), Math.abs(q[1] - mid)) < Math.min(Math.abs(p[0] - mid), Math.abs(p[1] - mid)) ? q : p));
+}
+
+/** 창·문 op(offset_m·width_m)을 벽 따라 시작 자리 off로 옮길 때 실제로 갈 자리 (가장 가까운 빈자리, 없으면 null) */
+export function slideOpening(op, off, walls, openings) {
+  const free = freeSpans(op, walls, openings);
+  if (!free) return null;
   let best = null;
   for (const [a, b] of free) {
     if (b - a <= 1e-6 || b - a + 1e-6 < op.width_m) continue;

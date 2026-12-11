@@ -33,3 +33,66 @@ test("문·창 슬라이더 범위 (mm): 위로 50 mm 남기고, 벽 길이 안�
 test("벽 높이 슬라이더: 100 mm ~ 5,000 mm", () => {
   assert.deepEqual(wallHeightLimits(), [100, 5000]);
 });
+
+// 양 끝 슬라이더: 창·문을 왼쪽·오른쪽 끝, 아래·위 끝으로 다룬다 (지예: 양 옆으로 조절, 원래 크기는 반투명)
+import { opEnds, moveEnd, opFromEnds } from "../../apps/web/js/wallsection.js";
+import { openingSpan } from "../../apps/web/js/wallmove.js";
+
+test("창·문 양 끝 (mm): 왼쪽·오른쪽·아래·위", () => {
+  assert.deepEqual(opEnds(win), { l: 1000, r: 2500, b: 900, t: 2100 });
+  assert.deepEqual(opEnds(door), { l: 3000, r: 3900, b: 0, t: 2100 });
+});
+
+test("한쪽 끝만 움직이면 다른 끝은 그대로, 빈 칸·최소 크기·위 50 mm 안에서 멈춘다", () => {
+  const lim = { span: [50, 3950], top: 2400 };
+  const e = opEnds(win);
+  assert.deepEqual(moveEnd(e, "l", 600, lim), { ...e, l: 600 });
+  assert.deepEqual(moveEnd(e, "l", 0, lim), { ...e, l: 50 });          // 벽 끝(빈 칸 끝)까지만
+  assert.deepEqual(moveEnd(e, "l", 2400, lim), { ...e, l: 2100 });     // 폭 400 mm는 남긴다
+  assert.deepEqual(moveEnd(e, "r", 9000, lim), { ...e, r: 3950 });
+  assert.deepEqual(moveEnd(e, "t", 2400, lim), { ...e, t: 2350 });     // 위로 50 mm 남긴다
+  assert.deepEqual(moveEnd(e, "b", 2000, lim), { ...e, b: 1800 });     // 높이 300 mm는 남긴다
+  assert.deepEqual(moveEnd(opEnds(door), "b", 500, { ...lim, door: true }), opEnds(door)); // 문은 바닥에 붙어 있다
+});
+
+test("양 끝을 저장할 값으로 (m)", () => {
+  assert.deepEqual(opFromEnds({ l: 600, r: 2500, b: 900, t: 2100 }), { offset_m: 0.6, width_m: 1.9, sill_m: 0.9, height_m: 1.2 });
+});
+
+test("창이 넓힐 수 있는 빈 칸: 벽 끝·닿은 벽·옆 문·창에서 5 cm 앞까지", () => {
+  const walls = [wall, { wall_id: "w2", start: [4, 0], end: [4, 3], thickness_m: 0.1 }, { wall_id: "w3", start: [0, 3], end: [0, 0], thickness_m: 0.1 }];
+  const [a, b] = openingSpan(win, walls, [win, door]);
+  assert.ok(Math.abs(a - 0.1) < 1e-9, `a ${a}`);   // 닿은 벽 w3 두께 반 + 5 cm
+  assert.ok(Math.abs(b - 2.95) < 1e-9, `b ${b}`);  // 문(3.0) 5 cm 앞
+});
+
+test("단면 그림: 끄는 중이면 원래 크기를 반투명하게 같이 그린다", () => {
+  const svg = sectionSvg(wall, [win], { heightMm: 2000, sel: "o1", over: { o1: { w: 1900, h: 1200, sill: 900, off: 600 } } });
+  assert.equal((svg.match(/class="ws-ghost"/g) || []).length, 2); // 원래 벽 높이 2,400, 원래 창
+  assert.doesNotMatch(sectionSvg(wall, [win], { heightMm: 2400, sel: "o1" }), /ws-ghost/); // 안 바꿨으면 없다
+});
+
+import { endsHtml } from "../../apps/web/js/wallsection.js";
+
+test("양 끝 슬라이더 HTML: 한 줄에 두 손잡이, 원래 자리 반투명 띠, 손잡이마다 읽어 줄 이름", () => {
+  const h = endsHtml("x", "좌우", [0, 4000], [1000, 2500], { names: ["왼쪽 끝", "오른쪽 끝"] });
+  assert.equal((h.match(/type="range"/g) || []).length, 2);
+  assert.match(h, /data-end="l"[^>]*min="0"[^>]*max="4000"[^>]*value="1000"[^>]*aria-label="왼쪽 끝"/);
+  assert.match(h, /data-end="r"[^>]*value="2500"[^>]*aria-label="오른쪽 끝"/);
+  assert.match(h, /class="ws-ends-ghost"/);
+  assert.match(h, /--ga:25%;--gb:62\.5%/);
+  // 문의 아래·위: 위 끝만 (아래는 바닥)
+  const d = endsHtml("y", "아래·위", [0, 2400], [0, 2100], { keys: ["b", "t"], only: "t", names: ["아래 끝", "위 끝"] });
+  assert.equal((d.match(/type="range"/g) || []).length, 1);
+  assert.match(d, /data-end="t"/);
+});
+
+import { sectionInset } from "../../apps/web/js/wallsection.js";
+
+test("단면 그림에서 벽이 차지하는 가로 자리: 좌우 슬라이더를 벽 양 끝에 맞춘다", () => {
+  const [a, b] = sectionInset(wall, [win], { heightMm: 2400 }); // 높이에 맞춰 줄어 양옆이 빈다
+  assert.ok(Math.abs(a - b) < 1e-9 && a > 0.1 && a < 0.12, `${a}`);
+  const long = { ...wall, end: [12, 0] }, [c] = sectionInset(long, [], { heightMm: 2400 }); // 긴 벽은 폭에 맞춰 여백만
+  assert.ok(Math.abs(c - 6 / 296) < 1e-9);
+  assert.match(endsHtml("x", "", [0, 4000], [1000, 2500], { inset: [0.1, 0.2] }), /--l0:10%;--r0:20%/);
+});

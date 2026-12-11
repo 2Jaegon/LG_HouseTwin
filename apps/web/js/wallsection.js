@@ -19,17 +19,102 @@ export function opLimits(op, wallHmm, lengthMm) {
   };
 }
 
+/** 창·문 양 끝 mm: 왼쪽 l·오른쪽 r(벽 시작에서), 아래 b·위 t(바닥에서) */
+export function opEnds(op) {
+  const l = Math.round(op.offset_m * 1000), b = Math.round((op.sill_m || 0) * 1000);
+  return { l, r: l + Math.round(op.width_m * 1000), b, t: b + Math.round(op.height_m * 1000) };
+}
+
+/** 한쪽 끝 k만 v로 (다른 끝은 그대로). lim: span 넓힐 수 있는 빈 칸 [a, b] mm, top 벽 높이 mm, door 문(아래 끝 바닥 고정) */
+export function moveEnd(e, k, v, { span, top, door = false }) {
+  const c = (x, lo, hi) => Math.min(Math.max(Math.round(x), lo), hi);
+  if (k === "l") return { ...e, l: c(v, span[0], e.r - OP_MIN.w) };
+  if (k === "r") return { ...e, r: c(v, e.l + OP_MIN.w, span[1]) };
+  if (k === "b") return door ? e : { ...e, b: c(v, 0, e.t - OP_MIN.h) };
+  if (k === "t") return { ...e, t: c(v, e.b + OP_MIN.h, top - HEAD_MM) };
+  return e;
+}
+
+/** 양 끝을 저장할 값으로 (m) */
+export const opFromEnds = (e) => ({ offset_m: e.l / 1000, width_m: (e.r - e.l) / 1000, sill_m: e.b / 1000, height_m: (e.t - e.b) / 1000 });
+
 /** 단면 SVG. opts: heightMm(그릴 벽 높이), sel(고른 문·창 id), over({id: {w,h,sill,off} mm} 끄는 중인 값), W·H(그림 크기 px) */
-export function sectionSvg(w, openings, { heightMm, sel = null, over = {}, W = 296, H = 150 } = {}) {
+// 그림 맞춤: 벽 길이 L mm를 W×H 안에 비율대로 (k px/mm, 왼쪽 x0 px)
+function frame(w, openings, heightMm, W, H) {
   const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) * 1000;
   const top = Math.max(heightMm, ...openings.map((o) => ((o.sill_m || 0) + o.height_m) * 1000 + HEAD_MM), 2400);
-  const pad = 6, k = Math.min((W - pad * 2) / L, (H - pad * 2) / top), x0 = (W - L * k) / 2, y0 = H - pad;
+  const pad = 6, k = Math.min((W - pad * 2) / L, (H - pad * 2) / top);
+  return { L, k, x0: (W - L * k) / 2, y0: H - pad };
+}
+
+/** 단면 그림에서 벽 양옆 빈 자리 [왼쪽, 오른쪽] (그림 폭에 대한 비율). 좌우 슬라이더를 벽 양 끝에 맞출 때 쓴다 */
+export function sectionInset(w, openings, { heightMm, W = 296, H = 150 } = {}) {
+  const { x0 } = frame(w, openings, heightMm, W, H);
+  return [x0 / W, x0 / W];
+}
+
+export function sectionSvg(w, openings, { heightMm, sel = null, over = {}, W = 296, H = 150 } = {}) {
+  const { L, k, x0, y0 } = frame(w, openings, heightMm, W, H);
   const rect = (x, y, wd, ht, attrs, inner = "") => `<rect ${attrs} x="${r1(x0 + x * k)}" y="${r1(y0 - (y + ht) * k)}" width="${r1(wd * k)}" height="${r1(ht * k)}"${inner ? `>${inner}</rect>` : "/>"}`;
+  // 끄는 중이면 원래 크기를 반투명하게 깔아 둔다 (지예: 기존 크기는 반투명하게)
+  const ghost = (a, b) => Object.keys(a).some((k) => Math.abs(a[k] - b[k]) >= 1);
   const ops = openings.map((o) => {
-    const v = { w: o.width_m * 1000, h: o.height_m * 1000, sill: (o.sill_m || 0) * 1000, off: o.offset_m * 1000, ...over[o.opening_id] };
-    return rect(v.off, v.sill, v.w, v.h, `class="ws-op${o.opening_id === sel ? " on" : ""}" data-op="${o.opening_id}" rx="1.5"`, `<title>${o.type === "door" ? "문" : "창"}</title>`);
+    const o0 = { w: o.width_m * 1000, h: o.height_m * 1000, sill: (o.sill_m || 0) * 1000, off: o.offset_m * 1000 }, v = { ...o0, ...over[o.opening_id] };
+    return rect(v.off, v.sill, v.w, v.h, `class="ws-op${o.opening_id === sel ? " on" : ""}" data-op="${o.opening_id}" rx="1.5"`, `<title>${o.type === "door" ? "문" : "창"}</title>`)
+      + (ghost(o0, v) ? rect(o0.off, o0.sill, o0.w, o0.h, `class="ws-ghost" rx="1.5"`) : ""); // 새 크기 위에 점선으로 (가려지지 않게)
   }).join("");
+  const h0 = (w.measured?.height_m || w.scanned?.height_m || 0) * 1000;
   return `<svg class="ws-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="고른 벽 단면">`
     + `<line class="ws-floor" x1="0" y1="${y0}" x2="${W}" y2="${y0}"/>`
-    + rect(0, 0, L, heightMm, `class="ws-wall"`) + ops + `</svg>`;
+    + rect(0, 0, L, heightMm, `class="ws-wall"`) + (h0 && Math.abs(h0 - heightMm) >= 1 ? rect(0, 0, L, h0, `class="ws-ghost"`) : "") + ops + `</svg>`;
+}
+
+const pct = (v, [lo, hi]) => `${r1(((v - lo) / Math.max(hi - lo, 1)) * 1000) / 10}%`;
+
+/** 양 끝 슬라이더 한 줄: 같은 띠 위에 손잡이 둘(왼쪽·오른쪽 또는 아래·위), 원래 자리는 반투명 띠로.
+ *  track [lo, hi] mm, ends [a, b] mm. keys 손잡이 이름(data-end), only 한쪽만 움직일 때 그 키 */
+export function endsHtml(id, label, track, [a, b], { keys = ["l", "r"], only = null, names = ["", ""], inset = null } = {}) {
+  const thumb = (k, v, name) => `<input type="range" class="ws-thumb" data-end="${k}" min="${track[0]}" max="${track[1]}" step="1" value="${v}" aria-label="${name}">`;
+  return `<div class="ws-ends" data-ends="${id}" data-lo="${track[0]}" data-hi="${track[1]}" style="${inset ? `--l0:${r1(inset[0] * 1000) / 10}%;--r0:${r1(inset[1] * 1000) / 10}%;` : ""}--ga:${pct(a, track)};--gb:${pct(b, track)};--a:${pct(a, track)};--b:${pct(b, track)}">`
+    + (label ? `<span class="ws-ends-name">${label}</span>` : "") + `<div class="ws-ends-track"><i class="ws-ends-ghost"></i><i class="ws-ends-live"></i>`
+    + (only !== keys[1] ? thumb(keys[0], a, names[0]) : "") + (only !== keys[0] ? thumb(keys[1], b, names[1]) : "") + `</div></div>`;
+}
+
+/** 양 끝 슬라이더와 mm 칸(data-endmm = w 폭 · h 높이 · s 창 아래)을 묶는다. 끄는 동안 onInput(ends), 놓거나 칸을 고치면 onCommit(ends) */
+export function wireEnds(root, ends0, lim, { onInput = () => {}, onCommit = () => {} } = {}) {
+  let e = { ...ends0 };
+  const sync = () => {
+    for (const row of root.querySelectorAll("[data-ends]")) {
+      const track = [+row.dataset.lo, +row.dataset.hi], ins = [...row.querySelectorAll("[data-end]")];
+      const [k0, k1] = row.dataset.ends === "x" ? ["l", "r"] : ["b", "t"];
+      row.style.setProperty("--a", pct(e[k0], track)); row.style.setProperty("--b", pct(e[k1], track));
+      for (const inp of ins) {
+        inp.value = e[inp.dataset.end];
+        // 두 손잡이가 겹치면 끝 쪽으로 간 손잡이가 위에 (안 그러면 못 잡는다)
+        inp.style.zIndex = inp.dataset.end === k0 && e[k0] > (track[0] + track[1]) / 2 ? 3 : 2;
+      }
+    }
+    const mmv = { w: e.r - e.l, h: e.t - e.b, s: e.b };
+    for (const n of root.querySelectorAll("[data-endmm]")) n.value = mmv[n.dataset.endmm];
+  };
+  for (const inp of root.querySelectorAll("[data-end]")) {
+    inp.oninput = () => { e = moveEnd(e, inp.dataset.end, +inp.value, lim); sync(); onInput(e); };
+    inp.onchange = () => onCommit(e);
+    inp.onkeydown = (ev) => ev.stopPropagation();       // 방향키는 이 손잡이만 (3D 창 옮기기·편집기 단축키 없음)
+    inp.onpointerdown = (ev) => ev.stopPropagation();   // 끄는 동안 3D 카메라·고르기 없음
+  }
+  for (const n of root.querySelectorAll("[data-endmm]")) {
+    n.onkeydown = (ev) => { ev.stopPropagation(); if (ev.key === "Enter") n.blur(); };
+    n.onchange = () => {
+      const v = Math.round(+n.value);
+      if (!n.value || !Number.isFinite(v)) { sync(); return; }
+      const k = n.dataset.endmm, h = e.t - e.b;
+      if (k === "w") e = moveEnd(e, "r", e.l + v, lim);
+      else if (k === "h") e = moveEnd(e, "t", e.b + v, lim);
+      else if (!lim.door) { const b = Math.min(Math.max(v, 0), lim.top - HEAD_MM - h); e = { ...e, b, t: b + h }; } // 창 아래: 높이는 그대로 위아래로
+      sync(); onCommit(e);
+    };
+  }
+  sync();
+  return { get: () => e };
 }

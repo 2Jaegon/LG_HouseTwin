@@ -2237,6 +2237,26 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .ws-row input[type=number] { width: 76px; margin: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .ws-row input[type=number]:focus { outline: 2px solid var(--lg); outline-offset: 1px; border-color: transparent; }
 .ws-row .sz-unit { padding: 0; }
+.ws-svg .ws-ghost { fill: var(--lg); fill-opacity: .08; stroke: var(--lg); stroke-opacity: .45; stroke-width: 1; stroke-dasharray: 3 2; pointer-events: none; }
+/* 양 끝 슬라이더: 한 띠에 손잡이 둘, 원래 자리는 반투명 띠, 지금 자리는 진한 띠 (지예: 양 옆으로 조절, 기존 크기 반투명) */
+.ws-ends { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 8px; margin: 2px 0 8px; font-size: 12.5px; color: var(--graphite); }
+.ws-ends-track { position: relative; height: 26px; }
+.ws-ends-track::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 4px; border-radius: 2px; background: var(--line); }
+.ws-ends-ghost, .ws-ends-live { position: absolute; top: 9px; height: 8px; border-radius: 4px; pointer-events: none; }
+.ws-ends-ghost { left: var(--ga); width: calc(var(--gb) - var(--ga)); background: var(--lg); opacity: .18; }
+.ws-ends-live { top: 11px; height: 4px; left: var(--a); width: calc(var(--b) - var(--a)); background: var(--lg); }
+.ws-thumb { position: absolute; inset: 0; width: 100%; height: 26px; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.ws-thumb::-webkit-slider-runnable-track { background: none; }
+.ws-thumb::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 14px; height: 22px; border-radius: 5px; background: var(--sheet); border: 2px solid var(--lg); cursor: ew-resize; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.ws-thumb::-moz-range-thumb { pointer-events: auto; width: 10px; height: 18px; border-radius: 5px; background: var(--sheet); border: 2px solid var(--lg); cursor: ew-resize; }
+.ws-ends-track input.ws-thumb:focus { outline: none; box-shadow: none; }
+.ws-thumb:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--lg); outline-offset: 2px; }
+.ws-mm { display: flex; align-items: flex-end; gap: 8px; }
+.ws-box .ws-ends { display: block; margin: 4px 0 0; line-height: normal; }
+.ws-box .ws-ends-track { margin: 0 calc(var(--r0, 0%) - 7px) 0 calc(var(--l0, 0%) - 7px); } /* 손잡이 가운데가 그림 속 벽 양 끝에 오게 */
+.act-bar .ws-box { min-width: 280px; margin: 0; }
+.act-bar .ws-ends { min-width: 280px; margin: 0; }
+.act-bar.sizing > * { flex-shrink: 0; }
 .wm-note { min-height: 1.4em; margin: 8px 0 0; font-size: 12.5px; color: var(--ink); }
 .wm-warn { margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.5; color: var(--graphite); }
 .plan .wm-ghost, svg .wm-ghost { stroke: var(--lg); stroke-opacity: .55; stroke-dasharray: .12 .08; }
@@ -2255,3 +2275,6 @@ button[aria-busy="true"] { opacity: .65; }
 button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85em; height: .85em; margin-left: 6px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: render-spin .7s linear infinite; }
 @media (prefers-reduced-motion: reduce) { button[aria-busy="true"]::after { animation: none; } }
 @media (pointer: coarse) { .room-seg-b { min-height: 40px; min-width: 40px; } }
+.act-bar .sz-row .spacer { flex: 1; }
+.act-bar .sz-row:first-child { align-items: center; }
+.act-bar .sz-row:first-child .act-tag { padding-bottom: 0; }
