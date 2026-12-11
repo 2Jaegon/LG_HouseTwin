@@ -1001,8 +1001,8 @@ button.busy:disabled { opacity: 1; cursor: progress; }
 .ct-card { display: grid; gap: 2px; text-align: left; padding: 10px; border: 1px solid #ddd; border-radius: 12px; background: #fff; cursor: pointer; }
 .ct-card.on { border-color: #a50034; box-shadow: 0 0 0 2px rgba(165, 0, 52, .15); }
 .ct-card small { color: #666; }
-.ct-open { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-.ct-open .btn { padding: 6px 4px; font-size: 12px; }
+.ct-open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.ct-open .btn { padding: 8px 6px; font-size: 13px; }
 .ct-colors { display: flex; flex-wrap: wrap; gap: 6px; }
 .ct-swatch { position: relative; width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .2); background: var(--sw); cursor: pointer; }
 .ct-swatch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
