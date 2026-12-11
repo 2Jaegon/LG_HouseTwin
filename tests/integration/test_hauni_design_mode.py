@@ -105,3 +105,42 @@ def test_saying_builtin_kitchen_design_opens_the_same_mode(env):
     assert "patch" in d and d["message"]
     other = c.post(f"/api/projects/{pid}/assist", json={"prompt": "냉장고 추천해 줘"}).json()
     assert other["type"] != "design_mode"  # 일반 질문은 그대로 동작한다
+
+
+DISHWASHER = "DUB61TBE"
+
+
+def built_in_fridge(c, home):
+    """설계안을 한 번 적용해 냉장고가 설계 장 안에 들어간 집 (장과 함께 만든 가전)."""
+    pid = home("mid")
+    cand = first_plan(c, pid, [FRIDGE], reuse_ids=None)
+    r = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": cand["spec"], "apps": cand["apps"]})
+    assert r.status_code == 200, r.text
+    mine = next(x for x in placements(c, pid) if x["sku"] == FRIDGE)
+    assert mine.get("in_cab")
+    return pid, cand["spec"]["walls"][0]["wall_id"], mine
+
+
+def plan_on(c, pid, wall, skus, reuse_ids):
+    r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "wall", "wall_id": wall, "skus": skus, "reuse_ids": reuse_ids})
+    assert r.status_code == 200, r.text
+    assert r.json()["candidates"], r.json()
+    return r.json()["candidates"][0]
+
+
+def test_a_kept_appliance_inside_a_replaced_cabinet_is_not_deleted(env):
+    c, home = env
+    pid, wall, mine = built_in_fridge(c, home)
+    cand = plan_on(c, pid, wall, [DISHWASHER], reuse_ids=[])
+    fr = [x for x in preview(c, pid, cand) if x["sku"] == FRIDGE]
+    assert [x["placement_id"] for x in fr] == [mine["placement_id"]]  # 장을 새로 짜도 고객 냉장고는 지우지 않는다
+    assert fr[0]["center_xz"] == mine["center_xz"] and not fr[0].get("in_cab")  # 현재 자리 그대로, 장애물로
+
+
+def test_an_appliance_inside_a_replaced_cabinet_moves_once_when_allowed(env):
+    c, home = env
+    pid, wall, mine = built_in_fridge(c, home)
+    cand = plan_on(c, pid, wall, [FRIDGE], reuse_ids=[mine["placement_id"]])
+    fr = [x for x in preview(c, pid, cand) if x["sku"] == FRIDGE]
+    assert [x["placement_id"] for x in fr] == [mine["placement_id"]]  # 같은 모델을 새로 하나 더 만들지 않는다
+    assert fr[0].get("in_cab")
