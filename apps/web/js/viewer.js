@@ -41,6 +41,7 @@ import { ensureF2, f2Of } from "./furniture2.js";
 import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
 import { quietSkip } from "./framegate.js";
+import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
@@ -699,6 +700,48 @@ export function makeViewer(el, handlers = {}) {
   let opDrag = null; // 고른 창·문을 벽 따라 끌기 ({id, seg: 그 벽 {start, end}, t0: 누른 자리, moved})
   let grabbing = null, rotKey = false; // 누른 채 끌어 잡기, E를 누른 채 돌리기
   const GRAB_PX = 6, SPIN_RAD_PER_PX = 0.012, SNAP_RAD = Math.PI / 4, WHEEL_RAD = Math.PI / 12;
+  const edgePan = createEdgePan();
+  let edgePointer = null, externalEdgeDrag = false;
+  const rememberEdgePointer = (e) => {
+    if (!e || !Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return false;
+    const point = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+    if (edgePan.active() && !edgePan.move(point)) return false;
+    edgePointer = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId, buttons: e.buttons,
+      pointerType: e.pointerType, shiftKey: !!e.shiftKey, altKey: !!e.altKey, ctrlKey: !!e.ctrlKey, metaKey: !!e.metaKey,
+      movementX: 0, movementY: 0 };
+    return true;
+  };
+  const stopEdgePan = () => {
+    edgePan.stop(); externalEdgeDrag = false; edgePointer = null;
+  };
+  const startEdgePan = (e) => {
+    stopEdgePan();
+    if (!rememberEdgePointer(e)) return false;
+    return edgePan.start({ x: edgePointer.clientX, y: edgePointer.clientY, pointerId: edgePointer.pointerId });
+  };
+  const edgePanTick = (dt) => {
+    if (!edgePan.active()) return false;
+    const moving = (held?.byDrag && !held.dropping) || dragging?.moved || externalEdgeDrag;
+    if (!alive || walk || !moving || rotKey || ringDrag || stretchDrag || lightDrag || wallDrag || opDrag) { stopEdgePan(); return false; }
+    if (!edgePointer) return false;
+    const full = renderer.domElement.getBoundingClientRect(), viewport = handlers.editorViewport?.(full) || {};
+    const usable = viewport.rect || viewport.usableRect || (viewport.left != null ? viewport : full);
+    const delta = edgePan.tick(dt, usable, { exclusions: Array.isArray(viewport.exclusions) ? viewport.exclusions : [] });
+    if (!delta.x && !delta.y) return false;
+    const scale = perspectiveWorldPerPixel(cam.position.distanceTo(ctl.target), cam.fov, full.height, cam.zoom);
+    if (!scale) return false;
+    camGlide = null;
+    api.panCamera(delta.x * scale, -delta.y * scale);
+    // NDC는 축소한 작업 영역이 아닌 원래 renderer 사각형으로 계산한다. 이동 직후의 행렬을 레이에 쓴다.
+    cam.updateMatrixWorld(true);
+    const item = held, previous = item?.edgePanning;
+    if (item) item.edgePanning = true;
+    try { onMove({ ...edgePointer, edgePanning: true }); }
+    finally { if (item) { if (previous === undefined) delete item.edgePanning; else item.edgePanning = previous; } }
+    renderer.shadowMap.needsUpdate = true;
+    wake();
+    return true;
+  };
   // 내장 그래픽처럼 느린 PC에서는 곱게 그린 한 장이 오래 걸려 둘러볼 때 뚝뚝 끊긴다.
   // 움직이는 동안에는 후처리(접촉 그림자)를 쉬고 가볍게 그리다가, 멈추면 다시 곱게 그린다. 빠른 PC는 늘 곱게 그린다.
   const SLOW_FRAME_MS = 28, SETTLE_MS = 220;
@@ -799,6 +842,7 @@ export function makeViewer(el, handlers = {}) {
       camVel = ease(camVel, wantVelocity(camKeys), dt);
       if (isMoving(camVel)) { api.panCamera(camVel[0] * dt, camVel[1] * dt); api.orbitCamera(camVel[2] * dt); }
       ctl.update();
+      edgePanTick(dt);
       cutaway();
     }
     // 브라우저 확대·축소나 모니터 이동으로 화면 배율만 바뀌면 크기 변화가 안 잡혀 일부만 그려진다 → 매 프레임 배율을 확인
@@ -1548,6 +1592,7 @@ export function makeViewer(el, handlers = {}) {
   };
   let look = null, lookFrom = null; // 마우스가 풀려 있을 때(Esc 뒤, 터치) 끌어서 둘러보기. lookFrom = 누른 자리
   const onDown = (e) => {
+    stopEdgePan();
     if (walk) {
       e.stopPropagation(); // 둘러보기에서는 고르기·집어 들기·배치 없음
       stopGlide();
@@ -1610,6 +1655,7 @@ export function makeViewer(el, handlers = {}) {
     }
   };
   const onMove = (e) => {
+    if (!rememberEdgePointer(e)) return;
     if (walk) {
       if (look) {
         const perPx = lookRadPerPx(cam.fov, renderer.domElement.clientHeight); // 끈 만큼만 돈다
@@ -1642,6 +1688,7 @@ export function makeViewer(el, handlers = {}) {
       handlers.onGrab?.(g.hit, g.p);
       if (held) {
         held.byDrag = true;
+        startEdgePan(e);
         if (held.surface) held.grab = grabOffset(held.xz, planePoint({ clientX: down.x, clientY: down.y }, held.plane)); // 누른 자리 그대로 잡는다
       } else ctl.enabled = true;
     }
@@ -1702,11 +1749,11 @@ export function makeViewer(el, handlers = {}) {
     if (dragging && dragging.start) {
       const c = dragging.surface ? surfacePoint(e, dragging.surface, dragging.id) || p
         : [dragging.orig[0] + p[0] - dragging.start[0], dragging.orig[1] + p[1] - dragging.start[1]];
-      if (!dragging.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) dragging.moved = true;
+      if (!dragging.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) { dragging.moved = true; startEdgePan(e); }
       if (dragging.moved) {
         const sn = !dragging.surface && !e.altKey && handlers.snap?.({ kind: "placement", id: dragging.id }, c, undefined);
         const at0 = sn ? sn.xz : c;
-        const at = handlers.block ? handlers.block({ kind: "placement", id: dragging.id, surface: dragging.surface }, dragging.valid || dragging.orig, at0, sn ? sn.yaw : undefined, c) : at0;
+        const at = handlers.block ? handlers.block({ kind: "placement", id: dragging.id, surface: dragging.surface, edgePanning: !!e.edgePanning }, dragging.valid || dragging.orig, at0, sn ? sn.yaw : undefined, c) : at0;
         dragging.valid = at;
         setCarve(sn?.carve || null);
         dragging.yaw = sn ? sn.yaw : undefined;
@@ -1721,6 +1768,7 @@ export function makeViewer(el, handlers = {}) {
     if (handlers.wantHoverHit?.()) handlers.onHoverHit?.(hoverHit(e));
   };
   const onUp = (e) => {
+    stopEdgePan();
     if (walk) {
       const click = !!look && clickLocks(lookFrom, { x: e.clientX, y: e.clientY }, e.pointerType);
       look = lookFrom = null;
@@ -1766,6 +1814,13 @@ export function makeViewer(el, handlers = {}) {
   el.addEventListener("pointerdown", onDown, { capture: true }); // OrbitControls보다 먼저
   dom.addEventListener("pointermove", onMove);
   dom.addEventListener("pointerup", onUp);
+  const stopEdgePointer = (e) => { if (edgePointer?.pointerId == null || e.pointerId === edgePointer.pointerId) stopEdgePan(); };
+  const stopEdgeKey = (e) => { if (e.key === 'Escape') stopEdgePan(); };
+  addEventListener("pointerup", stopEdgePointer, true);
+  addEventListener("pointercancel", stopEdgePointer, true);
+  addEventListener("blur", stopEdgePan);
+  dom.addEventListener("lostpointercapture", stopEdgePointer);
+  document.addEventListener("keydown", stopEdgeKey, true);
   dom.addEventListener("pointerleave", () => handlers.onLeave?.());
   // 잡고 있는 동안 휠을 굴리면 15°씩 돈다 (화면 확대는 잠시 쉰다)
   el.addEventListener("wheel", (e) => {
@@ -2366,6 +2421,7 @@ export function makeViewer(el, handlers = {}) {
     }, // 직접 돌렸으면 벽이 다시 돌려놓지 않는다
     /** 내려놓기: 마지막 자리를 돌려준다 (저장은 부르는 쪽이) */
     dropHold() {
+      stopEdgePan();
       if (!held) return null;
       const out = { kind: held.kind, id: held.id, xz: [...held.xz], start: [...held.start], group: held.group, yaw: held.yaw, turned: !!held.turned, baseY: held.surface === "wall" ? held.y : held.surface === "product" ? productTopY(held.xz, held.id) : undefined };
       held.dropping = true;
@@ -2380,6 +2436,7 @@ export function makeViewer(el, handlers = {}) {
     },
     /** 취소: 원래 자리로 */
     cancelHold() {
+      stopEdgePan();
       if (!held) return;
       for (const { node, orig, rot } of held.nodes) { node.position.copy(orig); node.rotation.set(0, rot, 0); }
       held = null;
@@ -2394,6 +2451,15 @@ export function makeViewer(el, handlers = {}) {
     /** 화면 움직이는 키를 눌렀다·뗐다 (w a s d q e). 누르고 있는 동안 부드럽게 움직인다 */
     camKey(k, on) { camKeys = { ...camKeys, [k]: !!on }; if (on) camGlide = null; },
     camKeysOff() { camKeys = {}; },
+    /** 카탈로그에서 실제로 끄는 새 가구 등 외부 드래그. 선택만 했을 때는 false, 임계값을 넘긴 뒤 true. */
+    edgeDrag(active, event) {
+      if (!active || walk) { stopEdgePan(); return false; }
+      const point = event || edgePointer;
+      if (!edgePan.active()) { if (!startEdgePan(point)) return false; }
+      else if (event && !rememberEdgePointer(event)) return false;
+      externalEdgeDrag = true;
+      return true;
+    },
     panCamera(right, fwd) {
       const f = new THREE.Vector3().subVectors(ctl.target, cam.position).setY(0).normalize();
       const r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0));
@@ -2890,7 +2956,7 @@ export function makeViewer(el, handlers = {}) {
       gtao.output = mode === "debug" ? GTAOPass.OUTPUT.Denoise : GTAOPass.OUTPUT.Default;
       return gtao.enabled;
     },
-    dispose() { alive = false; openingDoors.dispose(); lightingLayer.dispose(); kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); document.removeEventListener("keydown", wake); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
+    dispose() { alive = false; stopEdgePan(); removeEventListener("pointerup", stopEdgePointer, true); removeEventListener("pointercancel", stopEdgePointer, true); removeEventListener("blur", stopEdgePan); dom.removeEventListener("lostpointercapture", stopEdgePointer); document.removeEventListener("keydown", stopEdgeKey, true); openingDoors.dispose(); lightingLayer.dispose(); kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); document.removeEventListener("keydown", wake); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
   };
   // 쉬던 3D를 깨운다: 화면을 바꾸는 것은 모두 이 API를 거치거나(편집기 상태) 손으로 하는 입력이다
   const wake = () => { wakeAt = Math.max(wakeAt, performance.now()); };

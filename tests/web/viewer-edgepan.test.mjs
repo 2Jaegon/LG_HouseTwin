@@ -123,6 +123,6 @@ test('다른 pointerId의 이동은 활성 드래그 포인터와 자동 계산 
 test('실제 프레임 루프·정지 이벤트·dispose에 자동 이동 처리가 연결되어 있다', () => {
   assert.match(source, /edgePanTick\(dt\)/); assert.match(source, /addEventListener\("pointercancel",/); assert.match(source, /addEventListener\("pointerup", stopEdgePointer/);
   assert.match(source, /removeEventListener\("pointercancel", stopEdgePointer/); assert.match(source, /removeEventListener\("keydown", stopEdgeKey/);
-  const e = setup(); let stopped = 0; e.stopEdgePan = () => stopped++;
-  method('cancelHold', e)(); method('dropHold', e)(); assert.equal(stopped, 2);
+  const e = setup(); e.api.edgeDrag(true, pointer()); method('cancelHold', e)(); assert.equal(e.edgePan.active(), false);
+  e.api.edgeDrag(true, pointer()); method('dropHold', e)(); assert.equal(e.edgePan.active(), false);
 });
