@@ -45,6 +45,23 @@ test("벽 고치기 중에는 3D 위 안내 한 줄이 보인다 (평소엔 숨�
   assert.match(css, /\.studio:not\(\.app\)\.wall-sel \.canvas \.hint:not\(:empty\) \{ display: block; \}/);
 });
 
-test("미리 보기로 옮겨 그린 고른 벽을 누르면 보여 준 자리로 옮긴다 (벽이 커서 밑에 와 있다)", () => {
-  assert.match(src, /id === cur\.wall_id && peek\?\.act === "move" \? peek/);
+test("마우스를 올려도 고른 벽이 따라오지 않는다 (지예 12-11: 안내 글만, 옮기기는 누를 때)", () => {
+  const hover = src.slice(src.indexOf("    hover: (p) => {"), src.indexOf("    drag: (p, o = {}) => {"));
+  assert.ok(hover.length > 0);
+  assert.doesNotMatch(hover, /showMove\(/);
+  assert.match(hover, /setHint\(/);
+});
+
+test("벽 카드: 옮길 거리 슬라이더, 벽 길이 양 끝 슬라이더(끝에 붙은 벽을 옮긴다)", () => {
+  assert.match(src, /id="wmR"/);
+  assert.match(src, /endsHtml\("len", "길이"/);
+  assert.match(src, /lengthMove\(w, e, len\[k\]\)/);
+});
+
+test("벽 길이 손잡이를 제자리 가까이(1 cm 안) 돌려놓고 놓으면 옮기지 않는다", () => {
+  assert.match(src, /if \(Math\.abs\(m\.d\) < 0\.01\) \{/);
+});
+
+test("평소에 벽을 눌러도 벽 고치기로 들어가지 않는다 (위 '벽 고치기'를 켰을 때만, 지예 12-11)", () => {
+  assert.doesNotMatch(src, /if \(wallHit && wallById\(wallHit\)\) \{ moveWallHandlers\.set\(true\)/);
 });

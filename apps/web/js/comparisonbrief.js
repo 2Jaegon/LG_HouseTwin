@@ -16,7 +16,7 @@ export function comparisonRequest(profile={},zones=[]){
 export function comparisonSummaryHtml(profile={},zones=[]){
   const zone=comparisonZone(profile,zones),people=countOf(profile),ready=Number.isInteger(people)&&zone;
   const area=zone?polygonArea(zone.polygon_m):0;
-  return `<div class="pfl-recommendations comparison-summary"><b>공간·가구원 정보에 맞춘 가전 비교</b>${ready?`<p class="comparison-facts"><span>${people}명</span><span>${esc(COMPARISON_SPACES[kindOf(zone.purpose)])}</span><span>${(area/3.305785).toFixed(2)}평 <small>(${Number(area.toFixed(2))} m²)</small></span></p>`:''}<button type="button" class="${ready?'link':'ghost small'}" data-comparison-edit>${ready?'편집':'가구원 수·집 면적 입력'}</button></div>`;
+  return `<div class="pfl-recommendations comparison-summary" role="group" aria-label="공간·가구원 정보에 맞춘 가전 비교">${ready?`<p class="comparison-facts"><span>${people}명</span><span>${esc(COMPARISON_SPACES[kindOf(zone.purpose)])}</span><span>${(area/3.305785).toFixed(2)}평 <small>(${Number(area.toFixed(2))} m²)</small></span></p>`:''}<button type="button" class="${ready?'link':'ghost small'}" data-comparison-edit${ready?' aria-label="가구원 수·공간 편집"':''}>${ready?'편집':'가구원 수·집 면적 입력'}</button></div>`;
 }
 
 /** 입력 초안은 원본 profile/zones와 분리한다. 저장은 마지막 확정에서만 호출한다. */
