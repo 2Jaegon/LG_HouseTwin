@@ -84,6 +84,7 @@ function followers(w, walls) {
 }
 
 /** 옮길 수 있는 범위 m (+ 바깥쪽). 닿은 옆 벽이 0이 되는 곳까지, 비스듬해 0이 안 되면 끝을 넘기 1 mm 전까지.
+ *  나란히 겹친 벽(새시)은 그 줄까지 (거기서 합쳐지고, 지나가면 집 밖으로 나간다. 서버 move_wall "through").
  *  → {min, max, minBy, maxBy: 그 끝을 정한 옆 벽 id (없으면 null)} */
 export function moveRange(w, walls) {
   const n = outward(w, walls);
@@ -99,13 +100,22 @@ export function moveRange(w, walls) {
     if (c > 0 && mm < r.max) { r.max = mm; r.maxBy = x.wall_id; }
     if (c < 0 && mm > r.min) { r.min = mm; r.minBy = x.wall_id; }
   }
+  for (const s of moveStops(w, walls)) {
+    const x = walls.find((q) => q.wall_id === s.wall_id);
+    if (s.kind !== "line" || Math.abs(s.d) <= ((w.thickness_m || DEFAULT_T) + (x.thickness_m || DEFAULT_T)) / 2) continue; // 몇 cm 어긋나 겹친 벽(스캔·도면)은 막지 않는다
+    const mm = (s.d > 0 ? Math.floor : Math.ceil)(Math.round(s.d * 1e6) / 1e3) / 1000;
+    if (s.d > 0 && mm < r.max) { r.max = mm; r.maxBy = s.wall_id; }
+    if (s.d < 0 && mm > r.min) { r.min = mm; r.minBy = s.wall_id; }
+  }
   return r;
 }
 
 /** 끈 거리 d를 옮길 수 있는 범위 안으로. 끝을 넘으면 그 끝에서 멈춘다 → {d, stop: 그대로 또는 {kind: "limit", end: "min" | "max"}} */
 export function fitMove(w, d, walls, stop = null) {
   const r = moveRange(w, walls), k = d > r.max ? "max" : d < r.min ? "min" : null;
-  return k ? { d: r[k], stop: { kind: "limit", end: k } } : { d, stop };
+  if (!k) return { d, stop };
+  const line = moveStops(w, walls).find((s) => s.kind === "line" && s.wall_id === r[`${k}By`]); // 나란한 벽 줄에서 멈췄으면 합치는 자리
+  return { d: r[k], stop: line ? { ...line, d: r[k] } : { kind: "limit", end: k } };
 }
 
 /** 바깥쪽으로 d 옮긴 벽과 따라 늘고 준 옆 벽 [{wall_id, start, end, gone, moved}] (3D 미리 보기) */

@@ -1282,10 +1282,13 @@ export function makeViewer(el, handlers = {}) {
     if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && (o.userData?.kind === "door" || o.userData?.kind === "window")) targets.push(o); });
     if (wallPick && model) {
       // 벽 철거 고르기: 벽만 맞힌다
+      // 큰 창·문이 달린 벽은 거의 구멍이라 벽 면을 맞히기 어렵다 → 문·창을 눌러도 그 벽 (handlers.openingWall)
       const walls = [];
-      model.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible) walls.push(o); });
-      const wh = ray.intersectObjects(walls, false)[0];
-      return wh ? { type: "wall", id: wallHoverMode ? wallChainInfo().byId.get(wh.object.name)?.wall_id || wh.object.name : wh.object.name } : null;
+      model.traverse((o) => { if (o.isMesh && o.visible && (o.userData?.kind === "wall" || (handlers.openingWall && !o.userData.shared && (o.userData?.kind === "door" || o.userData?.kind === "window")))) walls.push(o); });
+      const nameOf = (o) => (o.userData.kind === "wall" ? o.name : handlers.openingWall(o.name));
+      const wh = ray.intersectObjects(walls, false).find((h) => nameOf(h.object));
+      const name = wh && nameOf(wh.object);
+      return name ? { type: "wall", id: wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name } : null;
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
     const hit = ray.intersectObjects(targets, true).find((h) => {
@@ -1490,7 +1493,7 @@ export function makeViewer(el, handlers = {}) {
     if (g.moved && g.now) handlers.onStretchEnd?.(g.base, g.now, g.axis);
   };
   let wallPick = false; // 벽 철거: 벽을 눌러 고르는 중
-  let wallHoverMode = false, hovered = []; // 맞춤가구: 이어진 벽면 전체를 한 번에 고른다
+  let wallHoverMode = false, wallChainMode = false, hovered = []; // 커서가 올라간 벽을 옅게. wallChainMode: 맞춤가구처럼 이어진 벽면 전체를 한 번에 고른다
   let chainCache = null;
   const wallChainInfo = () => {
     const meshes = [];
@@ -1521,9 +1524,10 @@ export function makeViewer(el, handlers = {}) {
     if (!k && o.userData.pickMat) { [].concat(o.material).forEach((m) => m.dispose()); o.material = o.userData.pickMat; delete o.userData.pickMat; }
   };
   const hoverWall = (o) => {
-    const info = o && wallHoverMode ? wallChainInfo() : null;
+    const info = o && wallChainMode ? wallChainInfo() : null;
     const ids = info?.byId.get(o.name)?.wall_ids || [];
-    const next = info ? info.meshes.filter((m) => ids.includes(m.name)) : o ? [o] : [];
+    const pieces = () => { const out = []; model?.traverse((m) => { if (m.isMesh && m.userData?.kind === "wall" && m.visible && m.name === o.name) out.push(m); }); return out; }; // 문·창 둘레로 나뉜 조각까지
+    const next = info ? info.meshes.filter((m) => ids.includes(m.name)) : o && wallHoverMode ? pieces() : o ? [o] : [];
     if (hovered.length === next.length && hovered.every((m, i) => m === next[i])) return;
     hovered.forEach((m) => wallGlow(m, 0));
     hovered = next;
@@ -2545,11 +2549,13 @@ export function makeViewer(el, handlers = {}) {
       const h = ray.intersectObjects(hits, false)[0];
       return h && h.object.userData?.kind === "wall" ? h.object.name : null;
     },
-    /** 벽 고르기 켜기/끄기. tint: true = 모든 벽을 붉게(철거), false = 그대로(길이 재기), "hover" = 커서가 올라간 벽만 옅게(맞춤가구 벽 고르기).
+    /** 벽 고르기 켜기/끄기. tint: true = 모든 벽을 붉게(철거), false = 그대로(길이 재기), "hover" = 커서가 올라간 이어진 벽면 전체를 옅게(맞춤가구 벽 고르기),
+     *  "one" = 커서가 올라간 벽 하나만 옅게(벽 고치기).
      *  켜면 클릭이 벽({type:"wall", id})을 맞히고, 벽 위에서 커서가 바뀐다 */
     setWallPick(on, tint = true) {
       wallPick = !!on;
-      wallHoverMode = !!on && tint === "hover";
+      wallHoverMode = !!on && (tint === "hover" || tint === "one");
+      wallChainMode = !!on && tint === "hover";
       hoverWall(null);
       dom.style.cursor = on ? "crosshair" : "";
       model?.traverse((o) => {
@@ -2578,7 +2584,7 @@ export function makeViewer(el, handlers = {}) {
       wallMarkG.clear();
       wallMarkG.visible = !!seg;
       if (!seg) return;
-      if (wallHoverMode) {
+      if (wallChainMode) {
         const info = wallChainInfo(), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < .002;
         const member = info.data.find((w) => (near(w.start, seg.start) && near(w.end, seg.end)) || (near(w.start, seg.end) && near(w.end, seg.start)));
         seg = member && info.byId.get(member.wall_id) || seg;

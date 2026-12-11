@@ -65,6 +65,7 @@
   background: var(--sheet); padding: 0; gap: 0; border-radius: 0;
   border-bottom: 1px solid var(--line); box-shadow: none;
   overflow-x: auto; scrollbar-width: none;
+  flex-shrink: 0; /* overflow를 주면 줄어들 수 있게 돼서, 목록이 긴 탭(가구 등)에서 탭 줄이 1px로 접혔다 */
 }
 .studio .lib .lib-tabs.lib-tabs::-webkit-scrollbar { display: none; }
 .studio .lib .lib-tabs.lib-tabs button {

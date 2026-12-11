@@ -35,6 +35,13 @@ ROOMS = {
                 wall("w5", (0, 3), (0, 4.5)), wall("w6", (4, 3), (4, 4.5)), wall("w7", (0, 4.5), (4, 4.5))],
     "tilted": [wall("a", (0, 0), (4, 0)), wall("b", (4, 0), (5, 3)), wall("c", (5, 3), (0, 3)), wall("d", (0, 3), (0, 0))],
     "tilted2": [wall("a", (0, 0), (4, 0)), wall("b", (4, 0), (5, 3)), wall("c", (5, 3), (0, 5)), wall("d", (0, 5), (0, 0))],
+    # 발코니 안쪽 벽(w3b)이 같은 줄 벽 사이에 끼어 있다: 따라 늘 옆 벽이 없고, 새시(w7)를 지나가면 안 된다
+    "jog": [wall("w1", (0, 0), (6, 0)), wall("w2", (6, 0), (6, 3)), wall("w3a", (6, 3), (4, 3)), wall("w3b", (4, 3), (2, 3)),
+            wall("w3c", (2, 3), (0, 3)), wall("w4", (0, 3), (0, 0)), wall("w5", (0, 3), (0, 4.5)), wall("w6", (6, 3), (6, 4.5)),
+            wall("w7", (0, 4.5), (6, 4.5))],
+    # 스캔 벽(s)이 도면 벽(w2) 위에 3 cm 어긋나 겹쳐 있다: 서로를 '지나갈 수 없는 새시'로 보면 안 된다
+    "dup": [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3), t=0.1), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0)),
+            wall("s", (4.03, -0.5), (4.03, 3.5), t=0.1)],
     # 방 가운데로 들어온 칸막이(T자): 칸막이 끝이 벽 중간에 닿아 있다
     "partition": [wall("p1", (0, 0), (5, 0)), wall("p2", (5, 0), (5, 3)), wall("p3", (5, 3), (0, 3)), wall("p4", (0, 3), (0, 0)),
                   wall("p5", (2, 0), (2, 1.2), t=0.1)],
@@ -49,5 +56,21 @@ def test_range_ends_move_and_beyond_is_refused(name, wid):
         if abs(d) >= 0.001:
             move_wall(room, wid, d)  # 범위 끝까지는 된다
         if by is not None:
-            with pytest.raises(ValueError, match="crossed"):
+            with pytest.raises(ValueError, match="crossed|through"):
                 move_wall(room, wid, d + (0.06 if d > 0 else -0.06))
+
+
+def test_inner_wall_between_same_line_walls_stops_at_the_sash():
+    room = Room(source="floorplan_image", walls=ROOMS["jog"])
+    assert js_range(room, "w3b") == {"min": -3, "max": 1.5, "minBy": "w1", "maxBy": "w7"}
+    fixed, info = move_wall(room, "w3b", 1.5)
+    assert info["merged"]  # 새시 줄까지는 합쳐진다 (발코니 확장)
+    with pytest.raises(ValueError, match="through"):
+        move_wall(room, "w3b", 2.0)  # 새시를 지나 집 밖으로는 못 간다
+
+
+def test_near_duplicate_scan_wall_is_not_a_barrier():
+    room = Room(source="floorplan_image", walls=ROOMS["dup"])
+    r = js_range(room, "s")
+    assert r["maxBy"] != "w2" and r["minBy"] != "w2"
+    move_wall(room, "s", -0.5)  # 겹쳐 있던 도면 벽을 건너 안쪽으로 옮길 수 있다

@@ -140,6 +140,24 @@ def test_swap_smaller_fridge_readjusts_neighbours(c, pid):
     assert not [x for x in pls(c, pid) if x.get("sku") == "G646GBB031"]  # 장과 같이 만든 예전 냉장고는 빠진다
 
 
+def test_fridge_you_placed_goes_in_and_returns_to_its_spot_when_swapped(c, pid):
+    """직접 놓은 냉장고와 같은 모델로 채우면 하나 더 만들지 않고 그 냉장고를 장에 넣는다.
+    그 자리 모델을 바꾸면 원래 냉장고는 처음 놓았던 자리로 돌아간다 (새 냉장고와 같은 자리에 겹쳐 남지 않게)."""
+    r = c.post(f"/api/projects/{pid}/auto-place", json={"sku": "G646GBB031"})
+    assert r.status_code == 200, r.text
+    mine = next(x for x in pls(c, pid) if x["sku"] == "G646GBB031")
+    apps = {"fridges": [{"sku": "G646GBB031"}], "dishwasher": {"sku": "DUE6BGE"}, "cooktop": None}
+    fill_ok(c, pid, path="/assembly/autofill", apps=apps, tall_side="l")
+    fr = [x for x in pls(c, pid) if x["sku"] == "G646GBB031"]
+    assert [x["placement_id"] for x in fr] == [mine["placement_id"]] and fr[0]["in_cab"]
+    ar = c.get(f"/api/projects/{pid}/assembly").json()["assembly"]["runs"][0]
+    r = c.post(f"/api/projects/{pid}/assembly/swap", json={"run_id": ar["run_id"], "slot_id": "slot_fridge1", "sku": "Z386GBB281"})
+    assert r.status_code == 200, r.text
+    old = next(x for x in pls(c, pid) if x["sku"] == "G646GBB031")
+    assert not old.get("in_cab")
+    assert old["center_xz"] == mine["center_xz"] and old["yaw_rad"] == mine["yaw_rad"]
+
+
 def test_swap_rejects_wrong_category(c, pid):
     fill_ok(c, pid, path="/assembly/autofill")
     ar = c.get(f"/api/projects/{pid}/assembly").json()["assembly"]["runs"][0]

@@ -104,3 +104,29 @@ test("창·문 옮길 자리: 벽 끝(닿은 벽 면 + 5 cm)과 옆 창에서 �
   assert.equal(slideOpening(ops[0], 3.6, box6, ops), 3.6);           // win2 너머 빈 칸으로
   assert.equal(slideOpening(ops[0], 9, box6, ops), 4.65);  // 반대쪽 끝 (6 - 0.15 - 1.2)
 });
+
+// 지예: 발코니 안쪽 벽을 바깥으로 끌면 사라졌다. 양 끝이 같은 줄의 벽에 이어진 벽은 따라 늘 옆 벽이 없어
+// 범위가 6 m였고, 새시를 지나 집 밖으로 나가 보이지 않았다. 나란히 겹친 벽(새시)의 줄까지만 옮긴다.
+const jog = [W("w1", [0, 0], [6, 0]), W("w2", [6, 0], [6, 3]), W("w3a", [6, 3], [4, 3]), W("w3b", [4, 3], [2, 3]), W("w3c", [2, 3], [0, 3]),
+  W("w4", [0, 3], [0, 0]), W("w5", [0, 3], [0, 4.5]), W("w6", [6, 3], [6, 4.5]), W("w7", [0, 4.5], [6, 4.5])];
+
+test("옮길 수 있는 범위: 나란히 겹친 벽(새시)을 지나가지 못한다", async () => {
+  const { moveRange } = await import("../../apps/web/js/wallmove.js");
+  assert.deepEqual(moveRange(jog[3], jog), { min: -3, max: 1.5, minBy: "w1", maxBy: "w7" });
+});
+
+test("나란한 벽 줄에서 멈추면 안내는 '하나로 합쳐요'", async () => {
+  const { fitMove, moveNote } = await import("../../apps/web/js/wallmove.js");
+  const r = fitMove(jog[3], 2.4, jog);
+  assert.equal(r.d, 1.5);
+  assert.equal(r.stop.kind, "line");
+  assert.match(moveNote(jog[3], r.d, r.stop, jog), /하나로 합쳐요/);
+});
+
+test("몇 cm 어긋나 겹친 스캔 벽은 '지나갈 수 없는 벽'이 아니다", async () => {
+  const { moveRange } = await import("../../apps/web/js/wallmove.js");
+  const dup = [...jog, W("s", [-0.03, -0.5], [-0.03, 3.5])];
+  const r = moveRange(dup[dup.length - 1], dup);
+  assert.notEqual(r.minBy, "w4"); assert.notEqual(r.maxBy, "w4");
+  assert.ok(r.min < -1);
+});
