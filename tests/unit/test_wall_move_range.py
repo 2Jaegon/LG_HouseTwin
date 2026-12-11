@@ -42,6 +42,9 @@ ROOMS = {
     # 스캔 벽(s)이 도면 벽(w2) 위에 3 cm 어긋나 겹쳐 있다: 서로를 '지나갈 수 없는 새시'로 보면 안 된다
     "dup": [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3), t=0.1), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0)),
             wall("s", (4.03, -0.5), (4.03, 3.5), t=0.1)],
+    # 칸막이 p 안쪽에 짧은 나란한 벽 q: q는 집 안 벽이라 지나가고, 바깥벽(w1·w3) 줄에서 멈춘다
+    "inner": [wall("w1", (0, 0), (8, 0)), wall("w2", (8, 0), (8, 6)), wall("w3", (8, 6), (0, 6)), wall("w4", (0, 6), (0, 0)),
+              wall("p", (0, 4), (8, 4)), wall("q", (2, 2), (6, 2))],
     # 방 가운데로 들어온 칸막이(T자): 칸막이 끝이 벽 중간에 닿아 있다
     "partition": [wall("p1", (0, 0), (5, 0)), wall("p2", (5, 0), (5, 3)), wall("p3", (5, 3), (0, 3)), wall("p4", (0, 3), (0, 0)),
                   wall("p5", (2, 0), (2, 1.2), t=0.1)],
@@ -56,17 +59,41 @@ def test_range_ends_move_and_beyond_is_refused(name, wid):
         if abs(d) >= 0.001:
             move_wall(room, wid, d)  # 범위 끝까지는 된다
         if by is not None:
-            with pytest.raises(ValueError, match="crossed|through"):
+            # 끝이 최대 거리(6 m)와 겹치면 그 너머는 distance로 막힌다 (나란한 벽 줄이 끝을 정한 jog 바깥벽)
+            with pytest.raises(ValueError, match="crossed|through|distance"):
                 move_wall(room, wid, d + (0.06 if d > 0 else -0.06))
 
 
-def test_inner_wall_between_same_line_walls_stops_at_the_sash():
+def test_inner_wall_between_same_line_walls_merges_at_the_sash_and_carries_it_out():
     room = Room(source="floorplan_image", walls=ROOMS["jog"])
-    assert js_range(room, "w3b") == {"min": -3, "max": 1.5, "minBy": "w1", "maxBy": "w7"}
+    assert js_range(room, "w3b") == {"min": -3, "max": 6, "minBy": "w1", "maxBy": None}
     fixed, info = move_wall(room, "w3b", 1.5)
     assert info["merged"]  # 새시 줄까지는 합쳐진다 (발코니 확장)
+    # 지예: 끌 수 있는 길이가 딱 새시까지였다. 더 끌면 새시와 합친 뒤 새시째 바깥으로 (집이 열리지 않게)
+    fixed, info = move_wall(room, "w3b", 2.0)
+    assert info["merged"] and info["carried"] == "w7" and "w3b" in info["removed"]
+    assert fixed.wall("w7").start[1] == 5.0 and fixed.wall("w7").end[1] == 5.0
+    assert [leg["wall"] for leg in info["legs"]] == ["w3b", "w7"]
+
+
+def test_wall_pushed_past_the_sash_carries_the_sash_and_side_walls_follow():
+    room = Room(source="floorplan_image", walls=ROOMS["balcony"])
+    fixed, info = move_wall(room, "w3", 2.0)
+    ids = {w.wall_id for w in fixed.walls}
+    assert "w3" not in ids and info["carried"] == "w7"
+    assert fixed.wall("w7").start[1] == 5.0
+    assert max(fixed.wall("w2").start[1], fixed.wall("w2").end[1]) == 5.0  # 거실 옆 벽이 새 새시까지 늘어난다
+    assert max(fixed.wall("w4").start[1], fixed.wall("w4").end[1]) == 5.0
+
+
+def test_sash_that_does_not_cover_the_wall_still_stops_it():
+    # 새시(w7)가 벽 길이의 반만 덮으면 합칠 수 없으니 그 줄에서 멈춘다
+    walls = [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0)),
+             wall("w7", (2, 4.5), (4, 4.5))]
+    room = Room(source="floorplan_image", walls=walls)
+    assert js_range(room, "w3")["max"] == 1.5
     with pytest.raises(ValueError, match="through"):
-        move_wall(room, "w3b", 2.0)  # 새시를 지나 집 밖으로는 못 간다
+        move_wall(room, "w3", 2.0)
 
 
 def test_near_duplicate_scan_wall_is_not_a_barrier():
@@ -74,3 +101,12 @@ def test_near_duplicate_scan_wall_is_not_a_barrier():
     r = js_range(room, "s")
     assert r["maxBy"] != "w2" and r["minBy"] != "w2"
     move_wall(room, "s", -0.5)  # 겹쳐 있던 도면 벽을 건너 안쪽으로 옮길 수 있다
+
+
+def test_wall_passes_an_inner_parallel_wall_but_not_the_far_outer_wall():
+    room = Room(source="floorplan_image", walls=ROOMS["inner"])
+    assert js_range(room, "p") == {"min": -4, "max": 6, "minBy": "w1", "maxBy": None}
+    fixed, info = move_wall(room, "p", -3)  # 사이에 있던 q를 지나 안쪽으로 (지예: 일정 거리 이상 안 끌렸다)
+    assert fixed.wall("p").start == (0, 1) and fixed.wall("q").start == (2, 2)
+    with pytest.raises(ValueError, match="through"):
+        move_wall(room, "p", -4.1)  # 안쪽으로 반대편 바깥벽 w1을 지나 집 밖으로는 못 간다

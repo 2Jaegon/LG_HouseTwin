@@ -21,7 +21,7 @@ HIST_MAX = 10
 STATE_KEYS = ("placements", "cab_runs", "kitchen_assembly", "kitchen")
 # 하우니 설계안(service_design)은 벽지·바닥도 바꾼다. 그 적용을 되돌릴 때만 마감까지 되돌린다
 # (패널에서 장만 고친 것을 되돌릴 때 그 사이 따로 바꾼 벽지까지 돌아가지 않게). 집 스타일(project.style)도 이때만
-FINISH_KEYS = ("finish_ids", "materials", "wall_colors", "room_finishes")
+FINISH_KEYS = ("finish_ids", "materials", "wall_colors", "room_finishes", "room_floors")
 # 하우니 '지금 것 고치기'는 집 정보의 가족 수도 바꾼다: 그 고치기를 되돌릴 때만 집 정보까지
 EXTRA_KEYS = {"_finishes": FINISH_KEYS, "_home": ("home",)}
 # 하우니가 '적용한 안' 표시: 되돌리면 적용 전 표시로 (남아 있으면 다음 말을 '지금 것 고치기'로 읽는다)

@@ -431,6 +431,8 @@ class DesignMixin:
             if kind == "wall":
                 st.pop("wall_colors", None)
                 st.pop("room_finishes", None)
+            else:
+                st.pop("room_floors", None)
         return q, notes
 
     # ---- 하우니 한 문장 → 어디로 (P0-1) ----
@@ -758,6 +760,8 @@ class DesignMixin:
                 if kind == "wall":
                     ss.pop("wall_colors", None)
                     ss.pop("room_finishes", None)
+                else:
+                    ss.pop("room_floors", None)
             return True
         if "run" in op:
             q2 = copy.deepcopy(q)

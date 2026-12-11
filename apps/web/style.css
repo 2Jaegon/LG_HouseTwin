@@ -986,6 +986,11 @@ button.busy:disabled { opacity: 1; cursor: progress; }
 .plan .zone.utility { fill: #3f8f8a; stroke: #3f8f8a; }
 .plan .zone.veranda { fill: #8c8a84; stroke: #8c8a84; }
 .plan .zone.entrance { fill: #b07a3a; stroke: #b07a3a; }
+.plan .zone.dining { fill: #c0573a; stroke: #c0573a; }
+.plan .zone.room { fill: #a88fd6; stroke: #a88fd6; }
+.plan .zone.dressroom { fill: #b0608f; stroke: #b0608f; }
+.plan .zone.bathroom { fill: #3aa3c2; stroke: #3aa3c2; }
+.plan .zone.laundry { fill: #2c6e66; stroke: #2c6e66; }
 
 /* 이중 커튼 패널 (curtain.js): 창 고르기 카드, 속·겉 여닫기, 겉 색 견본, 상태 배지 */
 .ct-panel { display: grid; gap: 8px; padding: 10px 0; border-top: 1px solid #eee; }

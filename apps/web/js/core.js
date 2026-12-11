@@ -13,7 +13,7 @@ export const shownVerdict = (v, reasons = null) => {
 export const CLEARANCE_OPEN = { head: "몸체는 들어가요", why: "설치 여유는 확인 필요" };
 export const clearanceOpen = (reasons) => (Array.isArray(reasons) ? reasons.find((r) => r?.code === "clearance_unknown") || null : null);
 export const LABEL = { fit: "적합", conditional: "현장 점검", no_fit: "부적합", unknown: "판정 불가" };
-export const PURPOSE = { kitchen: "주방", living: "거실", bedroom: "침실", utility: "다용도실", entrance: "현관", veranda: "베란다", other: "기타" };
+export { PURPOSE } from "./areas.js"; // 영역 용도 표는 한 곳에만
 export const CATEGORY = {
   refrigerator: "냉장고", freezer: "냉동고", kimchi_refrigerator: "김치냉장고", wine_cellar: "와인셀러", dishwasher: "식기세척기",
   oven: "광파오븐", microwave: "전자레인지", cooktop: "인덕션", water_purifier: "정수기",
@@ -107,7 +107,21 @@ export function toast(msg, err = false) {
   clearTimeout(toastT);
   toastT = setTimeout(() => (t.className = ""), 2800);
 }
-export const guard = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message, true); } };
+// 서버를 기다리는 동안: 방금 누른 버튼은 '처리 중'(aria-busy)이고 또 눌러도 한 번 더 보내지 않는다, 화면 전체는 기다림 커서
+// (지예: 배치하기·수정하기가 잘 안 먹는다. 몇 초 동안 아무 표시가 없어 안 눌린 줄 알고, 또 누르면 두 번 놓였다)
+let pressed = null, busyN = 0;
+document.addEventListener?.("click", (e) => { pressed = { el: e.target?.closest?.("button") || null, t: Date.now() }; }, true);
+export const guard = (fn) => async (...a) => {
+  const b = pressed && Date.now() - pressed.t < 500 ? pressed.el : null;
+  pressed = null;
+  if (b?.getAttribute("aria-busy") === "true") return;
+  b?.setAttribute("aria-busy", "true");
+  if (busyN++ === 0) document.documentElement?.classList.add("busy");
+  try { await fn(...a); } catch (e) { toast(e.message, true); } finally {
+    b?.removeAttribute("aria-busy");
+    if (--busyN === 0) document.documentElement?.classList.remove("busy");
+  }
+};
 
 
 // ---------- 내 집 기억하기: 다른 화면에 다녀와도 스캔한 집과 보던 화면을 그대로 이어 간다 ----------

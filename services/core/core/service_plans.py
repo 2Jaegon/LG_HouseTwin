@@ -16,6 +16,7 @@ import itertools
 import json
 import math
 
+from recommender.areas import kind_of
 from recommender.layout_score import pick, score
 from recommender.runs import TIERS
 from recommender.kitchen_composition import COMPOSITION_PROFILES
@@ -118,6 +119,7 @@ class PlanMixin:
             if before_area or not zone_id or wall_id is not None or wall_range_mm is not None:
                 raise Invalid("비교할 공간의 영역 한 곳을 선택해 주세요")
             selected = self._zone_model(pid,zone_id).model_dump(mode="json")
+            selected["purpose"] = kind_of(selected["purpose"])  # 방·세탁실 영역도 침실·다용도실로 비교한다
             if selected["purpose"] not in COMPARISON_SPACES or space is not None and space != selected["purpose"]:
                 raise Invalid("선택한 공간과 영역의 용도가 달라요")
             why = check_zone(room,selected["polygon_m"])

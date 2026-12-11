@@ -252,3 +252,35 @@ def test_saved_plans_are_rebuilt_when_the_design_code_changes(c, monkeypatch):
     monkeypatch.setattr(sd, "DESIGN_V", sd.DESIGN_V + 1)
     ask(c, pid, GOAL)
     assert calls == [1]
+
+
+FRIDGE = "M616GBB0M1"
+
+
+def test_a_fridge_you_placed_goes_into_the_plan_instead_of_a_second_one(c):
+    """편집기에서 직접 놓은 냉장고와 같은 모델이 설계안에 들어가면 하나 더 만들지 않고 그 냉장고를 장 안으로 옮긴다.
+    배포 사이트에서 같은 냉장고가 두 대가 되어 설계안 카드 2,680,000원이 장바구니 5,360,000원이 됐다."""
+    pid = new(c)
+    onboard(c, pid, planned=[{"category": "refrigerator", "sku": FRIDGE}, {"category": "dishwasher"}], owned=[])
+    r = c.post(f"/api/projects/{pid}/auto-place", json={"sku": FRIDGE})
+    assert r.status_code == 200, r.text
+    mine = next(x for x in project(c, pid)["scene_state"]["placements"] if x["sku"] == FRIDGE)
+    pl = ask(c, pid, GOAL)["design"]["plans"][0]
+    assert FRIDGE in [a["sku"] for a in part(pl, "kitchen")["apps"]]
+
+    pv = c.post(f"/api/projects/{pid}/design/plans/{pl['plan_id']}/preview").json()
+    assert [x["placement_id"] for x in pv["scene_state"]["placements"] if x["sku"] == FRIDGE] == [mine["placement_id"]]
+    r = c.post(f"/api/projects/{pid}/design/plans/{pl['plan_id']}/apply", json={})
+    assert r.status_code == 200, r.text
+    after = project(c, pid)["scene_state"]["placements"]
+    fr = [x for x in after if x["sku"] == FRIDGE]
+    assert [x["placement_id"] for x in fr] == [mine["placement_id"]]  # 두 대가 되지 않는다
+    cab = next(x for x in after if x["placement_id"] == fr[0].get("in_cab"))  # 설계안의 냉장고장 안으로 들어갔다
+    assert cab["cab"]["kind"].startswith("fridge") or "fridge" in cab["sku"]
+    assert fr[0]["cab_made"] is False  # 원래 놓은 가전이라 장을 지워도 남는다
+    assert fr[0]["center_xz"] != mine["center_xz"]
+
+    r = c.post(f"/api/projects/{pid}/assembly/undo")
+    assert r.status_code == 200, r.text
+    back = next(x for x in project(c, pid)["scene_state"]["placements"] if x["sku"] == FRIDGE)
+    assert back["center_xz"] == mine["center_xz"] and not back.get("in_cab")  # 되돌리면 원래 자리로

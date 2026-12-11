@@ -17,6 +17,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from recommender.areas import kind_of
 from .ai_products import CATEGORY_KO, Category
 from .ai_style import CHAT_PROVIDERS, HEX, MODEL, TextureName, chat_client, chat_extra, chat_model, pick_provider
 from .decor import DECOR
@@ -274,7 +275,7 @@ def detect_purpose(prompt: str, categories: list[str], zones: list[dict]) -> Pur
     kitchen = {"refrigerator", "kimchi_refrigerator", "dishwasher", "oven", "cooktop", "microwave", "water_purifier", "wine_cellar"}
     if categories and all(c in kitchen for c in categories):
         return "kitchen"
-    z = next((x.get("purpose") for x in zones if x.get("purpose") in PURPOSE_KO), None)
+    z = next((kind_of(x.get("purpose")) for x in zones if kind_of(x.get("purpose")) in PURPOSE_KO), None)
     return z or "living"
 
 

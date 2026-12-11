@@ -556,7 +556,7 @@ class RunMixin:
         pls = p["scene_state"]["placements"]
         for y in pls:
             if y.get("in_cab") in ids and not y.get("cab_made", True):
-                y.pop("in_cab")
+                app_out(y)
         p["scene_state"]["placements"] = [y for y in pls if y["placement_id"] not in ids
                                           and not (y.get("in_cab") in ids and y.get("cab_made", True))]
 
@@ -631,7 +631,7 @@ class RunMixin:
         if y.get("cab_made", True):
             p["scene_state"]["placements"].remove(y)
         else:
-            y.pop("in_cab", None)
+            app_out(y)
 
     def _runs_sync(self, room, p: dict) -> None:
         """패널에서 장을 고치거나 지운 뒤: 남은 장으로 세트를 다시 늘어놓는다."""
@@ -815,6 +815,25 @@ class RunMixin:
         if run is None:
             raise self._invalid(f"없는 세트: {run_id}")
         return self._run_report(room, p, run, self._wall_info(room, run["wall_id"], p), [])
+
+
+APP_HOME_KEYS = ("center_xz", "yaw_rad", "base_m", "on", "wall_id", "zone_id")
+
+
+def app_keep_home(y: dict) -> None:
+    """다른 자리에 놓인 가전을 설계안 장에 넣기 전에: 처음 놓였던 자리를 적어 둔다 (장에서 빼면 거기로 돌아간다)."""
+    y["cab_home"] = {k: copy.deepcopy(y.get(k)) for k in APP_HOME_KEYS}
+
+
+def app_out(y: dict) -> None:
+    """연결만 한 가전을 장에서 뺀다. 설계안이 다른 자리에서 데려온 가전이면 처음 놓였던 자리로 돌려놓는다
+    (모델 바꾸기·장 지우기·다른 설계안으로 바꾸기 뒤 새 가전과 같은 자리에 겹쳐 남지 않게)."""
+    y.pop("in_cab", None)
+    home = y.pop("cab_home", None)
+    if home:
+        y.update(home)
+        y.pop("cab_off_mm", None)
+        y.pop("leg_lift_mm", None)
 
 
 def _fresh(base: str, used) -> str:

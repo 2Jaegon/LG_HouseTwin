@@ -188,7 +188,7 @@ const j = async (p) => (await fetch(BASE + p)).json();
   // 벽지 색 (왼쪽 '벽지·바닥' 탭, 집 전체)
   await page.click('#libTabs [data-tab="finish"]');
   await page.waitForSelector("#decorLib [data-fin]");
-  await page.click("#decorLib .dsec:first-child [data-fin] >> nth=3");
+  await page.click('#decorLib .dsec:has(h3:text-is("벽지")) [data-fin] >> nth=3');
   await wait(1500);
   pj = await project(pid);
   check("벽지 색 바꾸기", !!pj.scene_state.finish_ids?.wall, pj.scene_state.materials?.wall);
@@ -203,7 +203,8 @@ const j = async (p) => (await fetch(BASE + p)).json();
   const zonesBefore = (await j(`/api/projects/${pid}/zones`)).length;
   await page.click("#pinBtn");
   await page.waitForSelector("#hpPlan");
-  await page.click('[data-tool="zone"]');
+  await page.click('[data-tab="zone"]');
+  await page.click('[data-purpose="kitchen"]');
   const hpAt = async (x, y) => {
     const [hx, hy] = await page.evaluate(([x, y]) => {
       const svg = document.querySelector("#hpPlan"), pt = svg.createSVGPoint();

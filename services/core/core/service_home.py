@@ -13,6 +13,7 @@ import copy
 import math
 import statistics
 
+from recommender.areas import kind_of
 from recommender import utility as U
 from recommender.pose import overlaps, rect
 from recommender.runs import WALL_GAP_MM, frame, from_s
@@ -196,7 +197,7 @@ class HomeMixin:
             if zid is not None:
                 if not isinstance(zid,str) or not 1 <= len(zid) <= 40:
                     raise self._bad("선택 영역이 올바르지 않아요")
-                if self._zone_model(pid,zid).purpose != space:
+                if kind_of(self._zone_model(pid,zid).purpose) != space:
                     raise self._bad("선택한 공간과 영역의 용도가 달라요")
         if "remodel" in body:
             prof["remodel"] = body.get("remodel") or "unknown"

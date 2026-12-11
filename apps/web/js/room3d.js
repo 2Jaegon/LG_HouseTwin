@@ -461,8 +461,8 @@ export function outlineGeometry(outline) {
 }
 
 /** 바닥 마루, 벽 걸레받이, 창 유리·창틀, 문 나무·문틀. 반환: 컷어웨이(앞쪽 벽 흐리게)에 넣을 메시들
- *  finishes = { wall?: 마감재, floor?: 마감재, rooms?: {room_id: {finish, tone}}, sides?: {wall_id: {left, right}} }
- *  (마감재 = data/finishes의 항목. rooms·sides는 방마다 칠한 벽지: GET /rooms)
+ *  finishes = { wall?: 마감재, floor?: 마감재, rooms?: {room_id: {finish, tone}}, sides?: {wall_id: {left, right}}, floors?: {id: {finish, tone, polygon}} }
+ *  (마감재 = data/finishes의 항목. rooms·sides는 방·영역마다 칠한 벽지: GET /rooms, floors는 방·영역마다 깐 바닥재)
  *  문·창 모델은 늦게 온다: 오면 later(메시들)로 알려 준다 (컷어웨이에 넣게) */
 export function dressRoom(model, finishes = {}, isCurrent = () => true, later = () => {}) {
   const extra = [], add = [], openings = [];
@@ -526,6 +526,17 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
       o.material.visible = false; // 문 없이 트인 곳: 벽만 뚫고(cutWalls) 아무것도 안 단다. 상자는 고르기에만
     }
   });
+  // 영역(방)마다 깐 바닥재: 그 모양대로 집 바닥 바로 위에 한 장 더 (finishes.floors = {id: {finish, tone, polygon}})
+  for (const f of Object.values(finishes.floors || {})) {
+    if (!(f.polygon?.length >= 3)) continue;
+    const xs = f.polygon.map((p) => p[0]), zs = f.polygon.map((p) => p[1]);
+    const zone = new THREE.Mesh(outlineGeometry(f.polygon), finishMaterial(f.finish, f.tone, Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs), { polygonOffset: true, polygonOffsetFactor: -1 })); // 집 바닥과 겹쳐 깜빡이지 않게
+    zone.rotation.x = -Math.PI / 2;
+    zone.position.y = 0.001;
+    zone.receiveShadow = true;
+    zone.userData.kind = "floor";
+    add.push(zone);
+  }
   add.forEach((m) => model.add(m));
   // 스캔한 문·창: 꾸미기의 문·창과 같은 모델을 그 자리 크기에 맞춰 단다. 원래 상자는 안 그리고 고르기에만 쓴다
   const mid = new THREE.Vector3(), house = new THREE.Vector3();
@@ -575,7 +586,7 @@ const SLIDE_OPEN = 0.92; // 미닫이 문짝이 다 열렸을 때 제 폭의 이
  *  방문은 문짝(leaf*)을 따로 떼어 경첩에 단다: 도면에서 읽은 문은 그린 대로, 모르는 것은 문 시작 쪽이 경첩이고 집 가운데 쪽으로 열린다 (walk.js doorHang).
  *  양개문(hinge both, 열리는 쪽을 몰라도)은 반 폭 문짝 두 장을 양 끝 경첩에 단다. doors에 문짝마다 {pivot, hinge, mid}를 넣어 둔다.
  *  미닫이문(walk.js isSliding)은 반 폭 문짝 두 장을 앞뒤 레일에 가운데가 겹치게 세운다. 돌지 않고 벽 줄을 따라 제 끝 쪽으로 비켜난다 (slide = 비켜나는 길이. 옆 벽이 있는 만큼만: walk.js slideReach) */
-function fittedOpening(o, t, roomMid, house, doors) {
+export function fittedOpening(o, t, roomMid, house, doors) {
   const s = o.scale, depth = Math.max(t.ref.d, s.z + 0.04), isDoor = o.userData.kind === "door";
   const g = fitFurniture(t.scene, t.ref, new THREE.Vector3(s.x, s.y, depth));
   const q = o.quaternion.clone(), front = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
@@ -630,7 +641,9 @@ function fittedOpening(o, t, roomMid, house, doors) {
   root.quaternion.copy(q);
   if (mirror) root.scale.x = -1;
   const box = new THREE.Box3();
-  leaf.forEach((m) => { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); });
+  // 축 자리는 문짝 판(door_leaf)으로만 잰다: 손잡이·경첩까지 넣으면 앞으로 튀어나온 손잡이 끝이 축이 되어 열 때 문틀에서 떨어진다
+  const slab = leaf.filter((m) => m.material.name === "door_leaf");
+  (slab.length ? slab : leaf).forEach((m) => { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); });
   // 양개문(hinge both): 문짝을 경첩 쪽에서 문 가운데(모델 원점)까지 폭으로 줄여 두 장. 두 번째 장은 문 가운데를 두고
   // 거울로 뒤집어 반대 끝 경첩에 단다 (같은 쪽으로 열림, 두 장이 가운데에서 맞닿음)
   const sliding = isSliding(o.userData), both = sliding || hang.ends.length === 2, far = last;
