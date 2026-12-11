@@ -260,7 +260,7 @@
   box-shadow: var(--shadow-float); background: var(--drafting); }
 .canvas .minimap .pip-swap { top: auto; bottom: 8px; right: 8px; }
 .canvas:has(.minimap:not([hidden])) .need-tag { left: 224px; }
-.canvas:has(.sheet:not(:empty)) .minimap { display: none; }
+.studio:not(.walking) .canvas:has(.sheet:not(:empty)) .minimap { display: none; } /* 걸어 보기의 큰 도면은 남긴다 */
 
 /* 버튼으로 여는 창: 도면·실측, 벽지·바닥 */
 .extra-pop { position: absolute; top: 12px; left: 12px; z-index: 7; width: min(420px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow-y: auto;
@@ -1135,6 +1135,11 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .studio.walking:not(.app) .canvas .minimap { left: var(--wt-side); top: var(--wt-top); bottom: var(--wt-bottom); width: calc(var(--wt-split) - var(--wt-side) - 16px); height: auto;
   border: 1px solid var(--line-soft); box-shadow: none; }
 .studio.walking:not(.app) .canvas .minimap :is(.mini-grow, .pip-swap) { display: none; }
+/* 채광·와이파이·동선 칸은 도면 칸 아래에 쌓고 도면은 그 위까지만: 서로 겹치지 않고 3D 가운데·들를 곳 줄도 안 가린다 */
+.studio.walking:not(.app) .canvas .sheet:not(:empty) { left: var(--wt-side); bottom: calc(var(--wt-bottom) + 44px); width: calc(var(--wt-split) - var(--wt-side) - 16px);
+  max-height: calc((100% - var(--wt-top) - var(--wt-bottom)) * .5); border-radius: 14px; }
+.studio.walking:not(.app) .canvas .sheet-fold { left: var(--wt-side); bottom: var(--wt-bottom); }
+.studio.walking:not(.app) .canvas:has(.sheet:not(:empty)) .minimap { bottom: calc(var(--wt-bottom) + 54px + var(--sheet-h, 0px)); }
 .studio.walking:not(.app)[data-view="3d"] .canvas .view-pane { inset: var(--wt-top) var(--wt-side) var(--wt-bottom) var(--wt-split); border-radius: 14px; }
 .studio.walking .minimap .plan text { display: none; } /* 큰 도면은 모양만: 이름은 아래 줄에 있다 */
 .studio.walking:not(.app) .canvas .walk-tour { inset: 0; max-width: none; margin: 0; padding: 0; background: none; box-shadow: none; backdrop-filter: none; pointer-events: none; }
