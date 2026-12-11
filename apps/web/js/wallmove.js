@@ -104,8 +104,8 @@ export function moveRange(w, walls) {
     const x = walls.find((q) => q.wall_id === s.wall_id);
     if (s.kind !== "line" || Math.abs(s.d) <= ((w.thickness_m || DEFAULT_T) + (x.thickness_m || DEFAULT_T)) / 2) continue; // 몇 cm 어긋나 겹친 벽(스캔·도면)은 막지 않는다
     const mm = (s.d > 0 ? Math.floor : Math.ceil)(Math.round(s.d * 1e6) / 1e3) / 1000;
-    if (s.d > 0 && mm < r.max) { r.max = mm; r.maxBy = s.wall_id; }
-    if (s.d < 0 && mm > r.min) { r.min = mm; r.minBy = s.wall_id; }
+    if (s.d > 0 && mm <= r.max) { r.max = mm; r.maxBy = s.wall_id; } // 옆 벽이 0이 되는 곳과 같으면 새시 줄(합치기)로 본다
+    if (s.d < 0 && mm >= r.min) { r.min = mm; r.minBy = s.wall_id; }
   }
   return r;
 }
@@ -116,6 +116,19 @@ export function fitMove(w, d, walls, stop = null) {
   if (!k) return { d, stop };
   const line = moveStops(w, walls).find((s) => s.kind === "line" && s.wall_id === r[`${k}By`]); // 나란한 벽 줄에서 멈췄으면 합치는 자리
   return { d: r[k], stop: line ? { ...line, d: r[k] } : { kind: "limit", end: k } };
+}
+
+/** 고른 벽 w를 누른 벽 x의 줄에 맞추기 (지예: 벽 확장 때 원하는 벽을 누르면 그 벽에 맞춰 옮기기).
+ *  나란히 겹친 벽이면 그 줄에서 합치고(line), 길이가 안 겹치면 줄만 맞춘다(align). 범위를 넘으면 끝에서 멈춘다.
+ *  나란하지 않거나 같은 벽이면 null (그 벽을 고른다) → {d, stop} */
+export function alignMove(w, x, walls) {
+  if (!x || x.wall_id === w.wall_id) return null;
+  const [ux, uz] = unit(w), [vx, vz] = unit(x);
+  if (Math.abs(ux * vz - uz * vx) > PARALLEL_SIN) return null;
+  const line = moveStops(w, walls).find((s) => s.kind === "line" && s.wall_id === x.wall_id);
+  const n = outward(w, walls), mid = [(x.start[0] + x.end[0]) / 2, (x.start[1] + x.end[1]) / 2];
+  const d = Math.round(((mid[0] - w.start[0]) * n[0] + (mid[1] - w.start[1]) * n[1]) * 1000) / 1000;
+  return fitMove(w, d, walls, { d, kind: line ? "line" : "align", wall_id: x.wall_id });
 }
 
 /** 바깥쪽으로 d 옮긴 벽과 따라 늘고 준 옆 벽 [{wall_id, start, end, gone, moved}] (3D 미리 보기) */
@@ -175,6 +188,7 @@ export function moveNote(w, d, stop, walls) {
   const head = `${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mmText(Math.abs(d) * 1000)} mm`;
   if (stop?.kind === "line") return `${head} · 나란한 벽과 겹쳐 하나로 합쳐요. 이 벽의 문·창은 없어져요`;
   if (stop?.kind === "face") return `${head} · 나란한 벽에 맞닿아요`;
+  if (stop?.kind === "align") return `${head} · 누른 벽과 줄을 맞춰요`;
   if (stop?.kind === "limit") return `${head} · 더 옮기면 옆 벽 끝을 넘어가요`;
   if (d > 0 && sashDistance(w, walls) == null) return `${head} · 바깥벽을 집 밖으로 내미는 것은 실제로는 할 수 없어요. 미리 보기로 보세요`;
   return head;

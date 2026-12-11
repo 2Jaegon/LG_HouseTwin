@@ -56,7 +56,8 @@ def test_range_ends_move_and_beyond_is_refused(name, wid):
         if abs(d) >= 0.001:
             move_wall(room, wid, d)  # 범위 끝까지는 된다
         if by is not None:
-            with pytest.raises(ValueError, match="crossed|through"):
+            # 끝이 최대 거리(6 m)와 겹치면 그 너머는 distance로 막힌다 (나란한 벽 줄이 끝을 정한 jog 바깥벽)
+            with pytest.raises(ValueError, match="crossed|through|distance"):
                 move_wall(room, wid, d + (0.06 if d > 0 else -0.06))
 
 
