@@ -156,12 +156,14 @@ class AssemblyMixin:
         return out
 
     @staticmethod
-    def _asm_reuse_apps(p: dict, rows: dict) -> None:
+    def _asm_reuse_apps(p: dict, rows: dict, allow: list[str] | None = None) -> None:
         """설계안 가전 자리에 같은 모델을 이미 따로 놓았으면 하나 더 만들지 않고 그 가전을 장에 넣는다 (한 대에 한 자리씩).
-        다시 채우는 장에 이미 같은 모델이 들어 있으면 그대로 둔다. 연결만 한 가전이라 장을 지워도 남고, 처음 자리로 돌아간다 (app_out)."""
+        다시 채우는 장에 이미 같은 모델이 들어 있으면 그대로 둔다. 연결만 한 가전이라 장을 지워도 남고, 처음 자리로 돌아간다 (app_out).
+        allow: 하우니와 설계하기에서 고객이 '설계 안에서 이동 허용'을 고른 가전만 (없으면 예전처럼 같은 모델 아무거나)."""
         pls = p["scene_state"]["placements"]
         held = {(y["in_cab"], y.get("sku")) for y in pls if y.get("in_cab")}
-        free = [y for y in pls if not y.get("in_cab") and not y.get("cab") and not str(y.get("sku", "")).startswith(PREFIX)]
+        free = [y for y in pls if not y.get("in_cab") and not y.get("cab") and not str(y.get("sku", "")).startswith(PREFIX)
+                and (allow is None or y["placement_id"] in allow)]
         for t in TIERS:
             for row in rows[t]:
                 sku = (row.get("app") or {}).get("sku")
@@ -364,7 +366,7 @@ class AssemblyMixin:
         by = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
         old_cabs = {i: (by.get(i) or {}).get("cab") or {} for i in old_ids.values()}
         rows = self._asm_rows(plan, old_ids, old_cabs)
-        self._asm_reuse_apps(p, rows)
+        self._asm_reuse_apps(p, rows, (spec or {}).get("reuse_ids"))
         rspec = {"run_id": old["run_id"] if old else None, "wall_id": wall_id, "absolute": True, "room": "kitchen", "rows": rows}
         rep = self._run_apply(room, p, rspec, commit)
         rid = rep["run"]["run_id"]

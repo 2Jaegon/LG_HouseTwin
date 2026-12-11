@@ -453,8 +453,9 @@ class PlanMixin:
                        walls_pick: list[str] | None = None, clear: list[str] | None = None, *,
                        zone_id=None, wall_range_mm=None, island_functions=None, island_seating=0,
                        reference_id=None,reference_analysis=None,island_shapes=None,dining_mode=None,dining_seats=None,
-                       display_tall=None,hood_style=None) -> dict:
-        """walls_pick: 주방 전체에서 쓸 벽 (없으면 자동). clear: 숨기고 계산할 스캔 가구 (service_area)."""
+                       display_tall=None,hood_style=None,reuse_ids=None) -> dict:
+        """walls_pick: 주방 전체에서 쓸 벽 (없으면 자동). clear: 숨기고 계산할 스캔 가구 (service_area).
+        reuse_ids: 장에 넣어도 되는 이미 놓은 가전 (하우니와 설계하기의 '설계 안에서 이동 허용'). None이면 같은 모델을 자동으로 다시 쓴다."""
         room, p0 = self.get_room(pid), self.get_project(pid)
         from .service import Invalid
         from recommender import style_ref
@@ -500,6 +501,8 @@ class PlanMixin:
         revision = self._planning_revision(room,p0,selected["zone_id"] if selected else None,skus,scope=scope)
         for spec in specs:
             spec.update(requested_skus=list(skus),conditions_revision=revision)
+            if reuse_ids is not None:
+                spec["reuse_ids"] = list(reuse_ids)
             if ref:
                 spec.update(reference_id=ref.referenceId,reference_revision=style_ref.fingerprint(ref),composition=from_reference(ref))
                 if reference_analysis is not None:

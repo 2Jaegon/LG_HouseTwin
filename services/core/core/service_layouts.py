@@ -200,6 +200,8 @@ class LayoutMixin:
             fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve") if w.get(k) is not None}
             if spec.get("composition") is not None:
                 fs["composition"] = copy.deepcopy(spec["composition"])
+            if spec.get("reuse_ids") is not None:
+                fs["reuse_ids"] = list(spec["reuse_ids"])
             if spec.get("wall_range_mm") is not None:
                 fs["limit"] = spec["wall_range_mm"]
                 fs["range_source"] = "wall"

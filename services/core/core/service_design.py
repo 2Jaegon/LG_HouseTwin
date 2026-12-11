@@ -28,6 +28,7 @@ from recommender.runs import frame, josa, preset_cfg, presets, ro, to_s
 from recommender.styles import STYLES, interpret, pick_reference
 
 from .ai_products import CATEGORY_KO, categories_named
+from .hauni_draft import read_design_turn, wants_design_mode
 from .config import ROOT
 from .hauni_intent import KITCHEN_SLOT_CATS, read_request
 from .kitchen_context import planning_context, recommend_appliances
@@ -444,6 +445,8 @@ class DesignMixin:
         """의도로 나눈다 (core/hauni_intent.py). 스타일·예산·공간 말은 '모델 고르기'(kitchen_say)로 보내지 않는다.
         돌려줌이 None이면 예전 길(제품 질문·생활 이야기·다른 방 꾸미기 조합)."""
         p = self.get_project(pid)
+        if photo is None and wants_design_mode(prompt):  # "빌트인 주방 설계해줘" → 하우니와 설계하기 모드 (같은 초안)
+            return {"type": "design_mode", **read_design_turn(prompt)}
         req = read_request(prompt, kitchen_active=kitchen_active, has_design=self._has_design(p))
         if photo is None and req.intent == "pick_model":
             out = self.kitchen_say(pid, prompt)

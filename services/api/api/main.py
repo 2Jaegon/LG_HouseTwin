@@ -838,6 +838,20 @@ class LifeIn(BaseModel):
     pet: bool = False
 
 
+class DesignDraftIn(BaseModel):
+    """하우니와 설계하기: 왼쪽 설계 패널의 지금 초안 요약 (하우니가 아는 것을 다시 묻지 않게). 저장하지 않는다."""
+    model_config = {"extra": "forbid"}
+    scope: Optional[Literal["kitchen", "wall"]] = None
+    skus: list[Annotated[str, Field(max_length=40)]] = Field(default_factory=list, max_length=12)
+    existing: int = Field(0, ge=0, le=50)  # 설계에 쓰기로 고른 이미 놓은 가전 수
+    categories: list[Literal["refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop"]] = Field(default_factory=list, max_length=4)
+    construction: Optional[Literal["keep", "furniture", "utilities"]] = None
+    priority: Optional[Literal["storage", "flow"]] = None
+    finish: list[Annotated[str, Field(max_length=20)]] = Field(default_factory=list, max_length=6)
+    skipped: list[Literal["scope", "appliances", "construction", "priority", "finish"]] = Field(default_factory=list, max_length=5)
+    asked: Optional[Literal["scope", "appliances", "construction", "priority", "finish"]] = None
+
+
 class AssistIn(BaseModel):
     prompt: str = Field("", max_length=500)
     image: Optional[str] = Field(None, max_length=7_500_000)  # 하우니에 붙인 사진 (data URL, 5MB 안). 저장하지 않는다
@@ -847,12 +861,13 @@ class AssistIn(BaseModel):
     life: Optional[LifeIn] = None  # 그때 읽은 생활 사실 (용량 범위를 조합에서도 지키려고)
     budget: Optional[int] = Field(None, ge=100_000, le=100_000_000)  # 생활에 맞는 가전을 고를 때 지킬 LG 가전 합계
     kitchen_active: bool = False  # 하우니 주방 만들기 카드가 열려 있음 (모델 고르는 말만 그 카드로 보낸다)
+    design: Optional[DesignDraftIn] = None  # 하우니와 설계하기 모드: 말을 초안 조건으로만 바꾼다 (집은 그대로)
 
 
 @app.post("/api/projects/{pid}/assist")
 def assist(pid: str, body: AssistIn, s: Service = S):
     return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget,
-                    kitchen_active=body.kitchen_active)
+                    kitchen_active=body.kitchen_active, design=body.design.model_dump() if body.design else None)
 
 
 class DesignApplyIn(BaseModel):
@@ -1377,6 +1392,7 @@ class CandSpecIn(BaseModel):
     area: Optional[list[list[list[float]]]] = Field(default=None, max_length=8)
     zone_id: Optional[str] = Field(None, max_length=40)
     requested_skus: list[str] = Field(default_factory=list, max_length=12)
+    reuse_ids: Optional[list[str]] = Field(None, max_length=50)  # 장에 넣어도 되는 이미 놓은 가전 (assembly/plans가 넣는다)
     conditions_revision: Optional[str] = Field(None, max_length=64)
     wall_range_mm: Optional[list[float]] = Field(None, min_length=2, max_length=2)
     island_function: Optional[Literal["storage", "sink", "cooktop", "mixed"]] = None
@@ -1424,6 +1440,7 @@ class PlansIn(BaseModel):
     dining_seats: Optional[int] = Field(None,ge=1,le=6)
     display_tall: Optional[Literal["off","prefer"]] = None
     hood_style: Optional[Literal["hidden","chimney"]] = None
+    reuse_ids: Optional[list[str]] = Field(None, max_length=50)  # 하우니와 설계하기: 장에 넣어도 되는 이미 놓은 가전 (None = 같은 모델 자동)
 
 
 class RecommendationsIn(BaseModel):
@@ -1449,7 +1466,7 @@ def assembly_plans(pid: str, body: PlansIn, s: Service = S):
                                 zone_id=body.zone_id, wall_range_mm=body.wall_range_mm,
                                 island_functions=body.island_functions, island_seating=body.island_seating,reference_id=body.reference_id,
                                 island_shapes=body.island_shapes,dining_mode=body.dining_mode,dining_seats=body.dining_seats,
-                                display_tall=body.display_tall,hood_style=body.hood_style)
+                                display_tall=body.display_tall,hood_style=body.hood_style,reuse_ids=body.reuse_ids)
     except NotFound:
         raise
     except KeyError:
