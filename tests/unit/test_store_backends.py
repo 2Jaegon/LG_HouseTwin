@@ -18,8 +18,18 @@ PG_URL = os.environ.get("TEST_DATABASE_URL", "").strip()
 needs_pg = pytest.mark.skipif(not PG_URL, reason="TEST_DATABASE_URL 없음")
 
 
+def _upgrade(schema: str) -> None:
+    """서버와 같은 길로 표를 만든다: alembic upgrade head (스키마만 테스트용)."""
+    from alembic import command
+    from alembic.config import Config
+    cfg = Config(str(config.ROOT / "alembic.ini"))
+    cfg.attributes.update(schema=schema, conninfo=PG_URL)
+    command.upgrade(cfg, "head")
+
+
 def _pg_store(schema: str):
     from core.store_pg import PgStore
+    _upgrade(schema)
     return PgStore(PG_URL, schema=schema)
 
 
@@ -120,12 +130,130 @@ def test_open_store_with_database_url_uses_postgres(tmp_path, monkeypatch):
     class Fake:
         def __init__(self, url, schema="lgb"):
             seen["url"], seen["schema"] = url, schema
+            self.schema = schema
 
     monkeypatch.setattr(store_pg, "PgStore", Fake)
-    monkeypatch.setenv("DATABASE_URL", " postgresql://x@h:5432/postgres ")
+    monkeypatch.setattr("core.store._PG", {})
+    monkeypatch.setenv("DATABASE_URL", " postgresql://x:pw@h:5432/postgres ")
     assert isinstance(open_store(tmp_path), Fake)
-    assert seen == {"url": "postgresql://x@h:5432/postgres", "schema": "lgb"}
+    assert seen == {"url": "postgresql://x:pw@h:5432/postgres", "schema": "lgb"}
     assert not (tmp_path / "app.sqlite3").exists()
+
+
+@pytest.fixture
+def pg_env(tmp_path, monkeypatch):
+    """DB_BACKEND=postgres로 켠 상태. 연결 정보는 테스트마다 넣는다."""
+    monkeypatch.setenv("DB_BACKEND", "postgres")
+    monkeypatch.setenv("DATABASE_URL", "")
+    monkeypatch.delenv("DATABASE_PASSWORD", raising=False)
+    return tmp_path
+
+
+def test_postgres_backend_without_url_stops_instead_of_sqlite(pg_env):
+    from core.store_pg import DatabaseSetupError
+    with pytest.raises(DatabaseSetupError) as e:
+        open_store(pg_env)
+    msg = str(e.value)
+    assert "DATABASE_URL" in msg and str(config.ROOT / ".env") in msg
+    assert not (pg_env / "app.sqlite3").exists()
+
+
+@pytest.mark.parametrize("url, hint", [
+    ("mysql://postgres.ref:secret-pw@h.pooler.supabase.com:5432/postgres", "postgresql://"),
+    ("postgresql://postgres.ref:[YOUR-PASSWORD]@h.pooler.supabase.com:5432/postgres", "[YOUR-PASSWORD]"),
+    ("postgresql://postgres.ref:secret-pw@h.pooler.supabase.com:6543/postgres", "5432"),
+    ("postgresql://postgres.ref@h.pooler.supabase.com:5432/postgres", "비밀번호"),
+    ("postgresql://postgres.ref:secret@pw@h.pooler.supabase.com:5432/postgres", "%40"),
+])
+def test_wrong_url_stops_with_hint_and_hides_password(pg_env, monkeypatch, url, hint):
+    from core.store_pg import DatabaseSetupError
+    monkeypatch.setenv("DATABASE_URL", url)
+    with pytest.raises(DatabaseSetupError) as e:
+        open_store(pg_env)
+    assert hint in str(e.value)
+    assert "secret" not in str(e.value) and url not in str(e.value)
+    assert not (pg_env / "app.sqlite3").exists()
+
+
+def test_database_password_can_be_given_apart_from_url(pg_env, monkeypatch):
+    from psycopg.conninfo import conninfo_to_dict
+    from core.store_pg import conninfo
+    monkeypatch.setenv("DATABASE_URL", "postgresql://postgres.ref@h.pooler.supabase.com:5432/postgres")
+    monkeypatch.setenv("DATABASE_PASSWORD", "p@ss:w/rd!%x")
+    d = conninfo_to_dict(conninfo())
+    assert d["password"] == "p@ss:w/rd!%x" and d["user"] == "postgres.ref" and d["port"] == "5432"
+
+
+@pytest.mark.parametrize("raw, hint", [
+    ('connection to server at "1.2.3.4", port 5432 failed: FATAL:  password authentication failed for user "postgres.ref"', "비밀번호가 맞지 않습니다"),
+    ("FATAL:  Tenant or user not found", "postgres.<프로젝트ID>"),
+    ("FATAL:  (ECIRCUITBREAKER) too many authentication errors", "몇 분"),
+    ('could not translate host name "aws-0-x.pooler.supabase.com" to address', "pooler.supabase.com"),
+    ("connection timeout expired", "방화벽"),
+])
+def test_connection_errors_become_checklists_without_the_address(raw, hint):
+    from core.store_pg import explain
+    msg = str(explain(Exception(raw)))
+    assert hint in msg and "1.2.3.4" not in msg and "aws-0-x" not in msg
+
+
+def test_unknown_db_backend_stops(pg_env, monkeypatch):
+    from core.store_pg import DatabaseSetupError
+    monkeypatch.setenv("DB_BACKEND", "postgress")
+    with pytest.raises(DatabaseSetupError) as e:
+        open_store(pg_env)
+    assert "DB_BACKEND" in str(e.value)
+
+
+@needs_pg
+def test_alembic_upgrade_twice_is_a_no_op():
+    schema = f"t_{uuid.uuid4().hex[:12]}"
+    try:
+        _upgrade(schema)
+        s = _pg_store(schema)  # 두 번째 upgrade
+        s.put("project", "p_001", {"name": "하나"})
+        _upgrade(schema)  # 세 번째: 이미 적용된 것은 다시 돌지 않고 데이터도 그대로
+        assert s.get("project", "p_001") == {"name": "하나"}
+        s.close()
+        import psycopg
+        with psycopg.connect(PG_URL, autocommit=True) as c:
+            rows = c.execute(f'SELECT version_num FROM "{schema}".alembic_version').fetchall()
+        assert rows == [("0001",)]
+    finally:
+        _drop_schema(schema)
+
+
+@needs_pg
+def test_server_without_tables_says_which_command_to_run():
+    from core.store_pg import DatabaseSetupError, PgStore
+    schema = f"t_{uuid.uuid4().hex[:12]}"
+    try:
+        with pytest.raises(DatabaseSetupError) as e:
+            PgStore(PG_URL, schema=schema)
+        assert "alembic upgrade head" in str(e.value)
+        import psycopg
+        with psycopg.connect(PG_URL, autocommit=True) as c:  # 서버는 표를 직접 만들지 않는다
+            assert c.execute("SELECT to_regclass(%s)", (f'"{schema}".docs',)).fetchone() == (None,)
+    finally:
+        _drop_schema(schema)
+
+
+def test_postgres_store_is_opened_once_per_process(tmp_path, monkeypatch):
+    """api는 요청마다 Service()를 만든다. Postgres 연결 풀은 프로세스에 하나만 (Supabase 연결 수 한도)."""
+    import core.store as store
+    import core.store_pg as store_pg
+    made = []
+
+    class Fake:
+        def __init__(self, url, schema="lgb"):
+            made.append(url)
+            self.schema = schema
+
+    monkeypatch.setattr(store_pg, "PgStore", Fake)
+    monkeypatch.setattr(store, "_PG", {})
+    monkeypatch.setenv("DATABASE_URL", "postgresql://x:pw@h:5432/postgres")
+    assert open_store(tmp_path) is open_store(tmp_path)
+    assert len(made) == 1
 
 
 def test_tests_never_see_production_database_url():

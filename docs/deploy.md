@@ -143,20 +143,35 @@ BLENDER_SAMPLES=16
 메모리 2GB 서버에서 기본 크기(1600px, 64샘플)로 돌리면 메모리가 모자라 중간에 꺼진다. 위처럼 줄여서 쓴다.
 렌더는 한 번에 하나만 돌고, 도는 동안에도 웹 요청이 밀리지 않게 우선순위를 낮춰 실행한다.
 
-### 데이터베이스를 Supabase로 옮기기
+### 데이터베이스를 Supabase(Postgres)로
 
-서버 `.env`에 `DATABASE_URL`이 있으면 집·계정·저장본을 Postgres(`lgb` 스키마)에 쓰고, 없으면 `storage/app.sqlite3`를 쓴다.
-glb·room.json 같은 파일은 그대로 `storage/projects/`에 남는다. 팀 PC는 `DATABASE_URL`을 비워 둔다 (운영 데이터와 섞이지 않게).
+`.env`에 `DB_BACKEND=postgres`와 `DATABASE_URL`(Session pooler 주소)이 있으면 집·계정·저장본·기록을 Postgres(`lgb` 스키마)에 쓴다.
+셋 다 비우면 `storage/app.sqlite3`를 쓴다. glb·room.json 같은 파일은 그대로 `storage/projects/`에 남는다.
+팀 PC는 비워 둔다 (운영 데이터와 섞이지 않게). 넣을 값과 비밀번호 적는 법은 `.env.example`의 '저장소' 부분.
 
-옮기는 동안 API가 빈 Postgres로 뜨면 새 집 번호(p_001…)가 옮길 데이터와 겹친다. 그래서 아래 순서를 지킨다.
+`DB_BACKEND=postgres`인데 연결 정보가 없거나 틀리면 서버는 SQLite로 대신 켜지지 않는다. 확인할 점을 보여 주고 멈춘다.
+Lightsail은 IPv4라 Direct 주소(`db.<ID>.supabase.co`)가 아니라 Session pooler 주소(`…pooler.supabase.com:5432`)를 쓴다.
+
+표는 서버가 만들지 않고 Alembic이 만든다 (`alembic.ini`, `services/core/migrations/`). 저장소 맨 위 폴더에서:
+
+```bash
+uv run alembic upgrade head   # 처음 한 번. 이미 한 변경은 lgb.alembic_version에 적혀 있어 다시 돌지 않는다
+uv run alembic current        # 지금 버전 (0001 (head)이면 준비 끝)
+```
+
+표가 없거나 버전이 모자라면 서버가 켜질 때 이 명령을 알려 주고 멈춘다. 표 모양을 바꿀 때는 `services/core/migrations/versions/`에
+새 파일을 더하고(`uv run alembic revision -m "설명"`), 서버마다 위 명령을 한 번 돌린 뒤 다시 띄운다.
+
+새 Supabase로 처음 시작하는 순서 (기존 SQLite 데이터는 옮기지 않고 그대로 둔다):
 
 1. API와 MCP HTTP를 멈춘다 (`sudo systemctl stop lgb-api` 등). 둘 다 같은 저장소를 쓴다.
-2. 서버 `.env`에 `DATABASE_URL=postgresql://postgres.<프로젝트>:<비밀번호>@aws-0-ap-northeast-2.pooler.supabase.com:5432/postgres`를 넣는다.
-   Lightsail은 IPv4라 Direct 주소가 아니라 Session pooler 주소를 쓴다. 비밀번호의 특수문자는 URL 인코딩(%XX)으로 적는다.
-3. `uv run python -m core.store_migrate`로 복사한다. 시작 전에 `storage/app.sqlite3.pre-postgres-<시각>` 백업을 만들고,
-   SQLite 파일은 고치지 않는다. Postgres에 문서가 이미 있으면 멈춘다 (전환 뒤 다시 돌려 운영 데이터를 덮지 않게).
-4. API와 MCP를 다시 띄운다. 되돌릴 때는 `.env`에서 `DATABASE_URL`을 지우고 다시 띄우면 SQLite로 돌아간다
-   (옮긴 뒤에 생긴 데이터는 Postgres에만 있다).
+2. 서버 `.env`에 `DB_BACKEND=postgres`, `DATABASE_URL`(필요하면 `DATABASE_PASSWORD`)을 넣는다.
+3. `uv run alembic upgrade head`
+4. API와 MCP를 다시 띄운다. 로그 첫머리에 `[저장소] Postgres …pooler.supabase.com:5432` 줄이 보이면 Postgres로 뜬 것이다.
+5. 되돌릴 때는 `.env`의 세 줄을 비우고 다시 띄우면 SQLite로 돌아간다 (그동안 생긴 데이터는 Postgres에만 있다).
+
+기존 SQLite 데이터를 옮기려면 3번 뒤에 `uv run python -m core.store_migrate` (먼저 `app.sqlite3.pre-postgres-<시각>` 백업을 만들고,
+SQLite는 고치지 않는다. Postgres에 문서가 이미 있으면 멈춘다).
 
 ## 2. 웹 (Cloudflare Pages)
 
