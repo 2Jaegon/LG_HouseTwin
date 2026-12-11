@@ -88,7 +88,23 @@ export function areaAt(p, zones = [], rooms = []) {
 export function paintPlaces(rs = {}, zones = []) {
   const ok = zones.filter((z) => z.polygon_m?.length >= 3);
   if (!ok.length) return { places: rs.rooms || [], sides: rs.sides || {}, zoned: false };
-  return { places: ok.map((z) => ({ room_id: z.zone_id, name: zoneName(z), purpose: z.purpose, polygon: z.polygon_m, area_m2: polyArea(z.polygon_m) })), sides: rs.zone_sides || {}, zoned: true };
+  const places = ok.map((z) => ({ room_id: z.zone_id, name: zoneName(z), purpose: z.purpose, polygon: z.polygon_m, area_m2: polyArea(z.polygon_m) }));
+  return { places: places.filter((p) => covered(p, places) < 0.5), sides: rs.zone_sides || {}, zoned: true };
+}
+
+/** 영역 p 넓이 가운데 그보다 작은 다른 영역들이 덮은 몫 (0~1). 20 cm 격자로 센다. 도면 이름으로 미리 만든 큰 영역 안에 주방·거실을 따로 그리면 큰 것은 칠할 곳에서 뺀다 */
+function covered(p, all) {
+  const others = all.filter((q) => q !== p && q.area_m2 < p.area_m2);
+  if (!others.length) return 0;
+  const xs = p.polygon.map((v) => v[0]), ys = p.polygon.map((v) => v[1]);
+  let n = 0, hit = 0;
+  for (let x = Math.min(...xs) + 0.1; x < Math.max(...xs); x += 0.2)
+    for (let y = Math.min(...ys) + 0.1; y < Math.max(...ys); y += 0.2) {
+      if (!inPoly([x, y], p.polygon)) continue;
+      n += 1;
+      if (others.some((q) => inPoly([x, y], q.polygon))) hit += 1;
+    }
+  return n ? hit / n : 0;
 }
 
 /** 벽지 칠할 방(GET /rooms)을 종류별로 묶는다. 방 대신 영역(paintPlaces, purpose가 있음)을 주면 그 용도로 묶는다. 영역을 지정한 방은 영역 이름·용도를 쓰고, 없으면 도면 이름(번호 뗀 것)으로.

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import re
 
 from .outline import MIN_AREA, TOL, _area, crossings
 
@@ -165,6 +166,64 @@ def is_nook(room) -> bool:
     return a < NOOK_MIN_M2 or (a < NOOK_MAX_M2 and a / longest < NOOK_SHORT_M)
 
 
+def _width(room) -> float:
+    """짧은 쪽 폭 ≈ 넓이 ÷ 가장 긴 변"""
+    poly, a = room["polygon"], room.get("area_m2") or _area([tuple(p) for p in room["polygon"]])
+    return a / (max((math.dist(p, q) for p, q in zip(poly, poly[1:] + poly[:1])), default=0) or 1)
+
+
+HALL_MAX_W = 1.3      # 이름 없는 칸이 이보다 좁으면 방이 아니라 복도
+BALCONY_MAX_W = 2.4   # 발코니 폭 상한
+BALCONY_SASH = 0.25   # 둘레 가운데 창(새시)이 이만큼 넘으면 발코니
+
+
+def balconies(rooms, sides, walls, openings) -> set[str]:
+    """긴 새시를 따라 놓인 좁은 칸 = 발코니. 보통 방은 둘레 가운데 창이 20 %를 넘기 어렵다 (3 × 3.5 m 방에 1.5 m 창이면 12 %)."""
+    length = {w.wall_id: math.dist(w.start, w.end) for w in walls}
+    wins: dict[str, list] = {}
+    for o in openings:
+        if o.type == "window" and o.wall_id:
+            wins.setdefault(o.wall_id, []).append((o.offset_m, o.offset_m + o.width_m))
+    edge: dict[str, float] = {}
+    sash: dict[str, float] = {}
+    for wid, faces in sides.items():
+        L = length.get(wid, 0)
+        for segs in faces.values():
+            for t0, t1, rid in segs:
+                a, b = t0 * L, t1 * L
+                edge[rid] = edge.get(rid, 0) + b - a
+                sash[rid] = sash.get(rid, 0) + sum(max(0.0, min(b, e) - max(a, s0)) for s0, e in wins.get(wid, []))
+    return {r["room_id"] for r in rooms
+            if _width(r) <= BALCONY_MAX_W and edge.get(r["room_id"]) and sash.get(r["room_id"], 0) / edge[r["room_id"]] >= BALCONY_SASH}
+
+
+AUTO_ROOM = re.compile(r"방( \d+)?")
+
+
+def auto_zone_fixes(zones, cells, labels, nooks=(), balcony_ids=()):
+    """예전 집에서 도면 방 이름으로 미리 만든 영역 바로잡기. cells = find_rooms 칸 전부(좁은 칸 포함).
+    → [(zone_id, None)] 지울 것, [(zone_id, 새 이름)] 이름 바꿀 것. 칸과 모양이 같고 이름이 자동 이름 그대로인 영역만 건드린다."""
+    out = []
+    for z in zones:
+        poly, name = z.get("polygon_m") or [], z.get("name") or ""
+        if len(poly) < 3:
+            continue
+        a = abs(_area([tuple(p) for p in poly]))
+        mid = (sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly))
+        c = next((c for c in cells if abs(a - c["area_m2"]) <= 0.05 * c["area_m2"] and _inside(mid, c["polygon"])), None)
+        if c is None:
+            continue
+        texts = list(dict.fromkeys(lb.text.strip() for lb in labels if lb.text.strip() and _inside(lb.at, c["polygon"])))
+        auto = AUTO_ROOM.fullmatch(name)
+        if auto and (c["room_id"] in nooks or (not texts and _width(c) < HALL_MAX_W)):
+            out.append((z["zone_id"], None))
+        elif auto and c["room_id"] in balcony_ids:
+            out.append((z["zone_id"], "발코니"))
+        elif len(texts) > 1 and name == "·".join(texts):
+            out.append((z["zone_id"], min(texts, key=_rank)))
+    return out
+
+
 AREA_STEP_M = 0.05  # 영역 경계를 이 간격으로 찾는다
 
 
@@ -201,15 +260,18 @@ def _rank(name: str) -> int:
     return next((i for i, k in enumerate(ORDER) if k in name), len(ORDER))
 
 
-def name_rooms(rooms, things, labels=()):
-    """방 이름을 붙인다. labels = 도면에 적힌 방 이름(text, at). 글자가 있는 방은 그 글자를 쓰고(여럿이면 ·로 잇는다),
+def name_rooms(rooms, things, labels=(), balcony_ids=()):
+    """방 이름을 붙인다. labels = 도면에 적힌 방 이름(text, at). 글자가 있는 방은 그 글자를 쓰고(여럿이면 ORDER 차례로 앞선 하나),
     없으면 안에 있는 것(things = [(종류, (x, y))])으로 정한다. 단서가 없으면 가장 큰 방이 거실, 나머지는 방.
     도면 이름이 하나라도 있으면 이름 없는 방을 거실로 짐작하지 않는다 (도면 글자가 더 정확하다)."""
     got: dict[str, str] = {}
     for r in rooms:
         texts = [lb.text.strip() for lb in labels if lb.text.strip() and _inside(lb.at, r["polygon"])]
         if texts:
-            got[r["room_id"]] = "·".join(dict.fromkeys(texts))
+            got[r["room_id"]] = min(texts, key=_rank)  # 트인 칸(발코니·주방·거실)은 이어 붙이지 않고 거실 하나로
+            continue
+        if r["room_id"] in balcony_ids:  # 긴 새시를 따라 놓인 좁은 칸 (balconies)
+            got[r["room_id"]] = "발코니"
             continue
         cats = {c for c, p in things if _inside(p, r["polygon"])}
         for name, keys in CLUES:
@@ -220,7 +282,7 @@ def name_rooms(rooms, things, labels=()):
     if rest and not labels and "거실" not in got.values():
         got[rest.pop(0)["room_id"]] = "거실" if len(rooms) > 1 else "방"
     for r in rest:
-        got[r["room_id"]] = "방"
+        got[r["room_id"]] = "복도" if _width(r) < HALL_MAX_W else "방"
     count: dict[str, int] = {}
     for n in got.values():
         count[n] = count.get(n, 0) + 1
