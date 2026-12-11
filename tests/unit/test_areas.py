@@ -86,3 +86,9 @@ def test_every_kind_has_a_korean_label():
     from recommender.areas import PURPOSES
     for k, label in {"room": "방", "dressroom": "드레스룸", "bathroom": "욕실", "dining": "식당", "laundry": "세탁실"}.items():
         assert PURPOSES[k] == label
+
+
+def test_kind_of_gives_the_parent_kind():
+    from recommender.areas import kind_of
+    assert [kind_of(k) for k in ("room", "dressroom", "dining", "laundry", "bathroom", "kitchen", None)] == \
+        ["bedroom", "bedroom", "kitchen", "utility", "bathroom", "kitchen", None]

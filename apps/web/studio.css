@@ -2247,3 +2247,4 @@ html.busy, html.busy * { cursor: progress !important; }
 button[aria-busy="true"] { opacity: .65; }
 button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85em; height: .85em; margin-left: 6px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: render-spin .7s linear infinite; }
 @media (prefers-reduced-motion: reduce) { button[aria-busy="true"]::after { animation: none; } }
+@media (pointer: coarse) { .room-seg-b { min-height: 40px; min-width: 40px; } }

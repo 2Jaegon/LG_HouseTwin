@@ -4,7 +4,7 @@ import { CATEGORY, CATEGORY_GROUP, api, esc, post, put, toast, guard, currentUse
 import { PEOPLE_OPTIONS } from "./people.js";
 import { plannedFor } from "./prefs.js";
 import { planView, svgText } from "./plan.js";
-import { PURPOSE, centroid, closesAt, pickAgain, snapZonePoint, zoneName } from "./areas.js";
+import { PURPOSE, centroid, closesAt, nameForPurpose, pickAgain, snapZonePoint, zoneName } from "./areas.js";
 import { zoomBox } from "./walledit.js";
 import { IC } from "./wallcheck.js";
 
@@ -421,12 +421,12 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       tool = tab in PIN_KIND ? tab : "select";
       if (sel && (sel.type === "relocate" || tabOf(sel, home.pins) !== tab)) sel = null;
       render();
-      el.querySelector(`[data-tab="${tab}"]`)?.focus();
+      el.querySelector(`[data-tab="${tab}"]`)?.focus({ preventScroll: true, focusVisible: false }); // 다시 그려도 키보드 자리는 탭에 (마우스로 누를 땐 테두리 없이)
     }));
     el.querySelectorAll("[data-purpose]").forEach((b) => (b.onclick = guard(async () => {
       const k = b.dataset.purpose, z = sel?.type === "zone" && zones.find((q) => q.zone_id === sel.id);
       if (z) { // 고른 영역 용도 바꾸기 (이름을 따로 안 붙였으면 이름도 새 용도로)
-        if (k !== z.purpose) { await editZone(z, { purpose: k, ...(z.name && z.name !== z.purpose ? {} : { name: k }) }); await changed(); }
+        if (k !== z.purpose) { const name = nameForPurpose(z, k); await editZone(z, { purpose: k, ...(name ? { name } : {}) }); await changed(); }
         return;
       }
       newPurpose = k; tool = "zone"; placing = null; render();

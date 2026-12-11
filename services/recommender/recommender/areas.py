@@ -17,6 +17,11 @@ PURPOSES = {"kitchen": "주방", "dining": "식당", "living": "거실", "bedroo
 # 세분한 용도 → 자리 찾기·세트에서 같이 보는 큰 용도 (방은 침실처럼, 식당은 주방처럼)
 PARENT = {"room": "bedroom", "dressroom": "bedroom", "dining": "kitchen", "laundry": "utility"}
 
+
+def kind_of(purpose: str | None) -> str | None:
+    """용도 → 추천·비교·세트에서 보는 큰 용도 (방 → 침실, 세탁실 → 다용도실). 나머지는 그대로."""
+    return PARENT.get(purpose, purpose)
+
 # 도면에 적힌 방 이름 → 용도. 앞에서부터 본다 ('주방'에 '방'이 들어 있어 침실은 맨 뒤)
 NAME_WORDS: list[tuple[str, tuple[str, ...]]] = [
     ("veranda", ("발코니", "베란다", "테라스", "balcony", "terrace")),
