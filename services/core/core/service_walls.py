@@ -263,25 +263,29 @@ class WallMixin:
             fixed, info = move_wall(room, wall_id, distance_m)
         except ValueError as e:
             raise Invalid({"crossed": "그만큼 옮기면 옆 벽 끝을 넘어가요. 덜 옮겨 주세요",
-                           "through": "나란한 벽(새시)을 지나 집 밖으로 나가요. 그 벽까지만 옮길 수 있어요"}.get(str(e), "옮길 거리는 1 mm ~ 6 m로 적어 주세요"))
+                           "through": "벽을 다 덮지 않는 바깥벽(새시)을 지나 집 밖으로 나가요. 그 벽까지만 옮길 수 있어요"}.get(str(e), "옮길 거리는 1 mm ~ 6 m로 적어 주세요"))
         if len(fixed.walls) < MIN_WALLS:
             raise Invalid("벽을 이만큼 옮기면 집이 남지 않아요")
         self._push_wall_undo(pid, p, room)
-        delta = info["delta"]
-        for x in p["scene_state"].get("placements") or []:  # 그 벽에 붙여 놓은 제품은 벽과 같이 간다
-            if x.get("wall_id") == wall_id or moved_points([x["center_xz"]], old, (1.0, 0.0)) != [tuple(x["center_xz"])]:  # 벽에 단 창·문은 벽 위에 있다
-                x["center_xz"] = [round(x["center_xz"][0] + delta[0], 4), round(x["center_xz"][1] + delta[1], 4)]
-        for z in self.list_zones(pid):
-            poly = [list(q) for q in moved_points(z["polygon_m"], old, delta)]
-            if poly != [list(q) for q in z["polygon_m"]]:
-                self.db.put("zone", z["zone_id"], {**z, "polygon_m": poly}, parent=pid)
+        # 새시를 지나 민 것은 두 번 옮겼다 (벽 → 새시 줄, 새시 → 바깥). 차례대로 그 벽의 제품·영역 꼭짓점도 같이
+        legs = info.pop("legs", None) or [{"wall": wall_id, "delta": info["delta"], "old": old}]
+        for leg in legs:
+            delta, lw = leg["delta"], leg["old"]
+            for x in p["scene_state"].get("placements") or []:  # 그 벽에 붙여 놓은 제품은 벽과 같이 간다
+                if x.get("wall_id") == leg["wall"] or moved_points([x["center_xz"]], lw, (1.0, 0.0)) != [tuple(x["center_xz"])]:  # 벽에 단 창·문은 벽 위에 있다
+                    x["center_xz"] = [round(x["center_xz"][0] + delta[0], 4), round(x["center_xz"][1] + delta[1], 4)]
+            for z in self.list_zones(pid):
+                poly = [list(q) for q in moved_points(z["polygon_m"], lw, delta)]
+                if poly != [list(q) for q in z["polygon_m"]]:
+                    self.db.put("zone", z["zone_id"], {**z, "polygon_m": poly}, parent=pid)
         frame = self._drawing_frame(pid, p)
         if p.get("floorplan") and frame is not None:  # 도면을 다시 맞춰도 남게: 바뀐 벽은 지우고 새로 그린 것으로, 그 벽의 문·창도
             back = self._inverse(frame)
             seg = lambda w: (back(w.start), back(w.end))  # noqa: E731
-            changed = [wall_id, *info["stretched"], *info["removed"]]
+            before = {w.wall_id for w in room.walls}
+            changed = [w for w in [wall_id, *[leg["wall"] for leg in legs], *info["stretched"], *info["removed"]] if w in before]
             now = {w.wall_id for w in fixed.walls}
-            redrawn = [w for w in [wall_id, *info["stretched"], *info["added"]] if w in now]
+            redrawn = [w for w in dict.fromkeys([wall_id, *[leg["wall"] for leg in legs], *info["stretched"], *info["added"]]) if w in now]
             put = [(*(back(q) for q in opening_span(fixed, o)), o.type) for o in fixed.openings if o.wall_id in redrawn]
             p["floorplan"]["wall_edits"] = log_edit(p["floorplan"].get("wall_edits"), [seg(room.wall(w)) for w in dict.fromkeys(changed)],
                                                     [seg(fixed.wall(w)) for w in redrawn], put=put)

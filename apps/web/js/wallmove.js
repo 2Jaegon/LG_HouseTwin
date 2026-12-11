@@ -101,13 +101,22 @@ export function isOuterWall(w, s, c, walls) {
   });
 }
 
+const SAME_LINE_M = 0.15; // 서버와 같다: 이만큼 안이면 같은 줄·같은 벽
+/** 나란한 벽 x가 w를 길이 방향으로 다 덮는가 (그 줄까지 밀면 w가 x에 합쳐진다. 서버 move_wall merged) */
+function covers(w, x) {
+  const [ux, uz] = unit(w), L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]);
+  const a = (x.start[0] - w.start[0]) * ux + (x.start[1] - w.start[1]) * uz, b = (x.end[0] - w.start[0]) * ux + (x.end[1] - w.start[1]) * uz;
+  return Math.min(a, b) <= SAME_LINE_M && Math.max(a, b) >= L - SAME_LINE_M;
+}
+
 /** 옮길 수 있는 범위 m (+ 바깥쪽). 닿은 옆 벽이 0이 되는 곳까지, 비스듬해 0이 안 되면 끝을 넘기 1 mm 전까지.
- *  나란히 겹친 바깥벽(새시)은 그 줄까지 (거기서 합쳐지고, 지나가면 집 밖으로 나간다. 서버 move_wall "through").
  *  집 안의 나란한 벽은 지나간다 (가까우면 snapMove가 붙여 준다).
- *  → {min, max, minBy, maxBy: 그 끝을 정한 옆 벽 id (없으면 null)} */
-export function moveRange(w, walls) {
+ *  나란히 겹친 바깥벽(새시)은: 벽을 다 덮으면 그 줄에서 합친 뒤 새시째 더 바깥으로 (지예: 끌 수 있는 길이가 딱 새시까지였다.
+ *  서버 move_wall "carried"), 반만 덮으면 합칠 수 없어 그 줄까지 (지나가면 집 밖. 서버 "through").
+ *  → {min, max, minBy, maxBy: 그 끝을 정한 벽 id (없으면 null)} */
+export function moveRange(w, walls, depth = 0) {
   const n = outward(w, walls);
-  const r = { min: -MAX_MOVE_M, max: MAX_MOVE_M, minBy: null, maxBy: null };
+  const ends = { 1: [], [-1]: [] }; // 쪽마다 {v, by, kind: "follow" | "line" | "carry"}
   for (const { x, move } of followers(w, walls)) {
     if (move === "both") continue;
     const p = move === "start" ? x.start : x.end, q = move === "start" ? x.end : x.start;
@@ -116,18 +125,42 @@ export function moveRange(w, walls) {
     const t0 = (vx * vx + vz * vz) / c, left = Math.hypot(vx - n[0] * t0, vz - n[1] * t0);
     const lim = left < GONE_M ? t0 : t0 - Math.sign(t0) * 0.001; // 0이 되면 그 벽은 없어지고, 아니면 넘기 전에 멈춘다
     const mm = (c > 0 ? Math.floor : Math.ceil)(Math.round(lim * 1e6) / 1e3) / 1000; // 덜 옮기는 쪽으로 mm
-    if (c > 0 && mm < r.max) { r.max = mm; r.maxBy = x.wall_id; }
-    if (c < 0 && mm > r.min) { r.min = mm; r.minBy = x.wall_id; }
+    ends[Math.sign(c)].push({ v: mm, by: x.wall_id, kind: "follow" });
   }
   for (const s of moveStops(w, walls)) {
     const x = walls.find((q) => q.wall_id === s.wall_id);
     if (s.kind !== "line" || Math.abs(s.d) <= ((w.thickness_m || DEFAULT_T) + (x.thickness_m || DEFAULT_T)) / 2) continue; // 몇 cm 어긋나 겹친 벽(스캔·도면)은 막지 않는다
     if (!isOuterWall(w, x, s.d, walls)) continue;
-    const mm = (s.d > 0 ? Math.floor : Math.ceil)(Math.round(s.d * 1e6) / 1e3) / 1000;
-    if (s.d > 0 && mm <= r.max) { r.max = mm; r.maxBy = s.wall_id; } // 옆 벽이 0이 되는 곳과 같으면 새시 줄(합치기)로 본다
-    if (s.d < 0 && mm >= r.min) { r.min = mm; r.minBy = s.wall_id; }
+    const k = Math.sign(s.d), mm = (k > 0 ? Math.floor : Math.ceil)(Math.round(s.d * 1e6) / 1e3) / 1000;
+    if (k > 0 && covers(w, x) && depth < 3) { // 바깥쪽으로만 새시째 간다: 새시가 그쪽으로 옮길 수 있는 만큼 더 (안쪽으로 반대편 바깥벽을 밀어내지는 않는다)
+      const nx = outward(x, walls), same = n[0] * nx[0] + n[1] * nx[1] > 0, r = moveRange(x, walls, depth + 1);
+      const more = k > 0 === same ? r.max : -r.min, by = k > 0 === same ? r.maxBy : r.minBy;
+      ends[k].push({ v: Math.round((mm + k * Math.abs(more)) * 1000) / 1000, by, kind: "carry", at: mm });
+    } else ends[k].push({ v: mm, by: s.wall_id, kind: "line" });
+  }
+  const r = { min: -MAX_MOVE_M, max: MAX_MOVE_M, minBy: null, maxBy: null };
+  for (const k of [1, -1]) {
+    const carry = ends[k].filter((e) => e.kind === "carry");
+    // 새시 줄에서 0이 되는 옆 벽(발코니 옆 벽)은 합칠 때 없어진다: 새시째 갈 때는 막지 않는다
+    const live = ends[k].filter((e) => !(e.kind === "follow" && carry.some((c) => k * e.v >= k * c.at - 0.002)));
+    const key = k > 0 ? "max" : "min", by = k > 0 ? "maxBy" : "minBy";
+    // 같은 자리면 나란한 벽 줄(합치기)로 본다: follow → carry → line 순서로 '<='
+    for (const kind of ["follow", "carry", "line"]) for (const e of live.filter((q) => q.kind === kind)) {
+      if (kind === "follow" ? k * e.v < k * r[key] : k * e.v <= k * r[key]) { r[key] = e.v; r[by] = e.by; }
+    }
+    if (k * r[key] >= MAX_MOVE_M) { r[key] = k * MAX_MOVE_M; r[by] = null; }
   }
   return r;
+}
+
+/** d만큼 옮기면 지나가는 바깥벽(새시)이 있으면 그 줄 {d, wall_id} (새시째 바깥으로 간다) */
+export function passedSash(w, d, walls) {
+  if (d <= 0) return null;
+  const s = moveStops(w, walls).filter((q) => q.kind === "line" && q.d > 0 && d > q.d + 0.05)
+    .map((q) => ({ q, x: walls.find((y) => y.wall_id === q.wall_id) }))
+    .filter(({ q, x }) => Math.abs(q.d) > ((w.thickness_m || DEFAULT_T) + (x.thickness_m || DEFAULT_T)) / 2 && isOuterWall(w, x, q.d, walls) && covers(w, x))
+    .sort((a, b) => Math.abs(a.q.d) - Math.abs(b.q.d))[0];
+  return s ? { d: s.q.d, wall_id: s.q.wall_id } : null;
 }
 
 /** 끈 거리 d를 옮길 수 있는 범위 안으로. 끝을 넘으면 그 끝에서 멈춘다 → {d, stop: 그대로 또는 {kind: "limit", end: "min" | "max"}} */
@@ -224,6 +257,8 @@ export function moveNote(w, d, stop, walls) {
   if (stop?.kind === "face") return `${head} · 나란한 벽에 맞닿아요`;
   if (stop?.kind === "align") return `${head} · 누른 벽과 줄을 맞춰요`;
   if (stop?.kind === "limit") return `${head} · 더 옮기면 옆 벽 끝을 넘어가요`;
+  const sash = passedSash(w, d, walls);
+  if (sash) return `${head} · 새시와 합친 뒤 새시째 바깥으로 ${mmText(Math.round((Math.abs(d) - Math.abs(sash.d)) * 1000))} mm 더 나가요`;
   if (d > 0 && sashDistance(w, walls) == null) return `${head} · 바깥벽을 집 밖으로 내미는 것은 실제로는 할 수 없어요. 미리 보기로 보세요`;
   return head;
 }
