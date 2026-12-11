@@ -86,3 +86,15 @@ test('임시 치수 상자 뒤 실제 GLB가 도착하면 새 실제 밑면으�
   const build = env.productBox; env.productBox = p => { const root = build(p); root.getObjectByName('native-body').position.y = -.025; return root; };
   env.set(preview()); const model = env.ghost.children[0]; assert.notEqual(model, placeholder); close(bottom(model), .0005); close(model.position.y, .0555);
 });
+
+test('최신 판정의 매립 깊이·본체 외곽·맞춤장 부재를 그대로 그리고 변경 시 캐시를 다시 만든다', () => {
+  const { env, builds } = setup(); const make = env.productBox; let received;
+  env.productBox = p => { received = p; return make(p); };
+  const res = preview({ drop_m: .055, env_m: { front: .06, top: .02 }, cab: { kind: 'island_storage', parts: [{ kind: 'panel', w: 600 }] } });
+  env.set(res); assert.equal(received.drop_m, .055); assert.deepEqual(received.env_m, res.env_m); assert.deepEqual(received.cab, res.cab);
+  let current = env.ghost.children[0];
+  for (const patch of [{ drop_m: .03 }, { env_m: { front: .1, top: .02 } }, { cab: { kind: 'island_storage', parts: [{ kind: 'panel', w: 700 }] } }]) {
+    env.set({ ...res, ...patch }); assert.notEqual(env.ghost.children[0], current); current = env.ghost.children[0];
+  }
+  assert.equal(builds(), 4);
+});
