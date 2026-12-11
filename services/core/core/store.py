@@ -1,4 +1,7 @@
-"""SQLite 저장소. 행마다 JSON 문서 1개. api와 mcp-server가 같은 파일을 공유한다 (plan.md ADR-7)."""
+"""SQLite 저장소. 행마다 JSON 문서 1개. api와 mcp-server가 같은 파일을 공유한다 (plan.md ADR-7).
+
+DATABASE_URL이 있으면 같은 모양의 Postgres 저장소(store_pg.PgStore)를 쓴다.
+"""
 from __future__ import annotations
 
 import json
@@ -162,3 +165,13 @@ class Store:
         with self._conn() as c:
             rows = c.execute("SELECT ts, event, actor, detail FROM audit_logs ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
         return [{"ts": r[0], "event": r[1], "actor": r[2], "detail": json.loads(r[3])} for r in rows]
+
+
+def open_store(root: Path):
+    """DATABASE_URL이 있으면 Postgres(Supabase), 없으면 root/app.sqlite3."""
+    from core import config
+    url = config.database_url()
+    if url:
+        from core import store_pg
+        return store_pg.PgStore(url)
+    return Store(Path(root) / "app.sqlite3")

@@ -1,0 +1,179 @@
+"""저장소 백엔드 계약: SQLite와 Postgres(Supabase)가 똑같이 동작해야 한다.
+
+Postgres 쪽은 TEST_DATABASE_URL이 있을 때만 돈다. 운영 DB(DATABASE_URL)는 테스트가 절대 쓰지 않는다.
+테스트마다 새 스키마를 만들고 끝나면 지운다.
+"""
+import json
+import os
+import sqlite3
+import uuid
+from pathlib import Path
+
+import pytest
+
+from core import config
+from core.store import Store, open_store
+
+PG_URL = os.environ.get("TEST_DATABASE_URL", "").strip()
+needs_pg = pytest.mark.skipif(not PG_URL, reason="TEST_DATABASE_URL 없음")
+
+
+def _pg_store(schema: str):
+    from core.store_pg import PgStore
+    return PgStore(PG_URL, schema=schema)
+
+
+def _drop_schema(schema: str) -> None:
+    import psycopg
+    with psycopg.connect(PG_URL, autocommit=True, prepare_threshold=None) as c:
+        c.execute(f'DROP SCHEMA IF EXISTS "{schema}" CASCADE')
+
+
+@pytest.fixture(params=["sqlite", pytest.param("postgres", marks=needs_pg)])
+def db(request, tmp_path):
+    if request.param == "sqlite":
+        yield Store(tmp_path / "app.sqlite3")
+        return
+    schema = f"t_{uuid.uuid4().hex[:12]}"
+    s = _pg_store(schema)
+    try:
+        yield s
+    finally:
+        s.close()
+        _drop_schema(schema)
+
+
+def test_put_get_roundtrip_keeps_unicode(db):
+    db.put("project", "p_001", {"name": "우리 집", "n": 1.5, "tags": ["a"]})
+    assert db.get("project", "p_001") == {"name": "우리 집", "n": 1.5, "tags": ["a"]}
+    assert db.get("project", "nope") is None
+
+
+def test_body_key_order_survives(db):
+    db.put("room", "r", {"z": 1, "a": {"y": 2, "b": 3}, "m": [1.25, None]})
+    got = db.get("room", "r")
+    assert list(got) == ["z", "a", "m"] and list(got["a"]) == ["y", "b"]
+    assert list(db.list("room")[0]) == ["z", "a", "m"]
+
+
+def test_list_keeps_insert_order_even_after_update(db):
+    for i in (3, 1, 2):
+        db.put("zone", f"z{i}", {"i": i}, parent="p_001")
+    db.put("zone", "z3", {"i": 30}, parent="p_001")  # 고쳐도 자리는 그대로
+    db.put("zone", "zx", {"i": 9}, parent="p_002")
+    assert [d["i"] for d in db.list("zone", parent="p_001")] == [30, 1, 2]
+    assert [d["i"] for d in db.list("zone")] == [30, 1, 2, 9]
+
+
+def test_put_if_absent(db):
+    assert db.put_if_absent("lock", "k", {"v": 1}) is True
+    assert db.put_if_absent("lock", "k", {"v": 2}) is False
+    assert db.get("lock", "k") == {"v": 1}
+
+
+def test_delete_and_delete_by_parent(db):
+    db.put("doc", "a", {}, parent="p")
+    db.put("doc", "b", {}, parent="p")
+    db.put("doc", "c", {}, parent="q")
+    assert db.delete("doc", "a") is True
+    assert db.delete("doc", "a") is False
+    assert db.delete_by_parent("doc", "p") == 1
+    assert [d for d in db.list("doc")] == [{}]
+
+
+def test_next_id_counts_per_prefix(db):
+    assert db.next_id("p") == "p_001"
+    assert db.next_id("p") == "p_002"
+    assert db.next_id("u") == "u_001"
+
+
+def test_purge_expired_sessions(db):
+    db.put("session", "old", {"expires_at": "2020-01-01T00:00:00+00:00"})
+    db.put("session", "new", {"expires_at": "2099-01-01T00:00:00+00:00"})
+    db.put("session", "bad", {})
+    assert db.purge_expired_sessions("2026-01-01T00:00:00+00:00") == 1
+    assert db.get("session", "old") is None
+    assert db.get("session", "new") is not None
+
+
+def test_audit_newest_first(db):
+    db.audit("login", "u_001", {"ip": "1.2.3.4"})
+    db.audit("logout", None)
+    got = db.list_audits()
+    assert [a["event"] for a in got] == ["logout", "login"]
+    assert got[1] == {"ts": got[1]["ts"], "event": "login", "actor": "u_001", "detail": {"ip": "1.2.3.4"}}
+    assert len(db.list_audits(limit=1)) == 1
+
+
+# ---------- 어느 백엔드를 쓸지 ----------
+
+def test_open_store_without_database_url_is_sqlite(tmp_path, monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", "")
+    s = open_store(tmp_path)
+    assert isinstance(s, Store) and s.path == tmp_path / "app.sqlite3"
+
+
+def test_open_store_with_database_url_uses_postgres(tmp_path, monkeypatch):
+    import core.store_pg as store_pg
+    seen = {}
+
+    class Fake:
+        def __init__(self, url, schema="lgb"):
+            seen["url"], seen["schema"] = url, schema
+
+    monkeypatch.setattr(store_pg, "PgStore", Fake)
+    monkeypatch.setenv("DATABASE_URL", " postgresql://x@h:5432/postgres ")
+    assert isinstance(open_store(tmp_path), Fake)
+    assert seen == {"url": "postgresql://x@h:5432/postgres", "schema": "lgb"}
+    assert not (tmp_path / "app.sqlite3").exists()
+
+
+def test_tests_never_see_production_database_url():
+    assert config.database_url() == ""
+
+
+# ---------- SQLite → Postgres 옮기기 ----------
+
+def _sqlite_with_data(path: Path) -> Store:
+    s = Store(path)
+    s.put("project", "p_002", {"name": "둘"})
+    s.put("project", "p_001", {"name": "하나"})
+    s.put("zone", "z1", {"k": 1}, parent="p_001")
+    s.next_id("p"), s.next_id("p")
+    s.audit("login", "u_001", {"a": 1})
+    s.audit("logout", "u_001")
+    return s
+
+
+@needs_pg
+def test_migrate_copies_everything_and_keeps_sqlite(tmp_path):
+    from core.store_migrate import migrate
+    src = _sqlite_with_data(tmp_path / "app.sqlite3")
+    schema = f"t_{uuid.uuid4().hex[:12]}"
+    dst = _pg_store(schema)
+    try:
+        report = migrate(tmp_path / "app.sqlite3", dst)
+        assert report["docs"] == (3, 3) and report["audit_logs"] == (2, 2)
+        assert [d["name"] for d in dst.list("project")] == ["둘", "하나"]  # 원래 순서
+        assert dst.list("zone", parent="p_001") == [{"k": 1}]
+        assert dst.next_id("p") == "p_003"  # 번호가 이어진다
+        assert [a["event"] for a in dst.list_audits()] == ["logout", "login"]
+        # 한 번 더 돌려도 늘지 않는다
+        report2 = migrate(tmp_path / "app.sqlite3", dst)
+        assert report2["docs"] == (3, 3) and report2["audit_logs"] == (2, 2)
+        assert dst.next_id("p") == "p_004"
+        assert Path(report["backup"]).exists()
+    finally:
+        dst.close()
+        _drop_schema(schema)
+    assert src.get("project", "p_001") == {"name": "하나"}
+    assert sqlite3.connect(tmp_path / "app.sqlite3").execute("SELECT count(*) FROM docs").fetchone()[0] == 3
+
+
+def test_backup_sqlite_makes_a_readable_copy(tmp_path):
+    from core.store_migrate import backup_sqlite
+    _sqlite_with_data(tmp_path / "app.sqlite3")
+    out = backup_sqlite(tmp_path / "app.sqlite3")
+    assert out.parent == tmp_path and out.name.startswith("app.sqlite3.pre-postgres-")
+    rows = sqlite3.connect(out).execute("SELECT body FROM docs ORDER BY rowid").fetchall()
+    assert [json.loads(r[0]).get("name") for r in rows][:2] == ["둘", "하나"]

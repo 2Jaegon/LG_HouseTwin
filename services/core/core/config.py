@@ -28,6 +28,11 @@ def _load_dotenv() -> None:
 _load_dotenv()
 
 
+def database_url() -> str:
+    """Postgres(Supabase) 연결 문자열. 비어 있으면 storage/app.sqlite3를 쓴다. 값은 로그에 찍지 않는다."""
+    return os.getenv("DATABASE_URL", "").strip()
+
+
 def storage_dir() -> Path:
     return Path(os.getenv("STORAGE_DIR", ROOT / "storage")).resolve()
 
