@@ -80,11 +80,12 @@ def test_busy_gemini_model_falls_back_to_the_light_one(only_gemini):
     assert raw.models == [big, GEMINI_FALLBACK_MODEL]
 
 
-def test_defaults_use_the_fast_model(only_gemini):
-    """무료 등급 큰 모델은 혼잡하면 2분씩 기다린다. 가벼운 모델이 집도면.jpg를 7초에 치수대로 읽었다 (2026-12-06)."""
+def test_defaults_use_hydrogen_with_the_light_model_behind(only_gemini):
+    """기본은 gemini-4-hydrogen. 혼잡·한도면 가벼운 모델(집도면.jpg 7초, 2026-12-06)로 한 번 더."""
     from core.ai_style import GEMINI_FALLBACK_MODEL, GEMINI_MODEL
     from core.plan_read import PLAN_GEMINI_MODEL
-    assert GEMINI_MODEL == PLAN_GEMINI_MODEL == GEMINI_FALLBACK_MODEL
+    assert GEMINI_MODEL == PLAN_GEMINI_MODEL == "gemini-4-hydrogen"
+    assert GEMINI_FALLBACK_MODEL == "gemini-3.5-flash-lite"
 
 
 def test_fallback_model_failing_too_is_reported(only_gemini):
@@ -170,3 +171,112 @@ def test_reference_photo_can_use_gemini(only_gemini):
     from core import ai_reference
     st = ai_reference.status()
     assert st["available"] and st["provider"] == "gemini" and st["model"].startswith("gemini")
+
+
+# 키 여러 개: 한 키가 한도(429)에 걸리면 잠시 쉬게 하고 다음 키로 보낸다
+
+def _spent():
+    import httpx
+    import openai
+    req = httpx.Request("POST", GEMINI_URL + "chat/completions")
+    return openai.RateLimitError("Error code: 429 RESOURCE_EXHAUSTED", response=httpx.Response(429, request=req), body=None)
+
+
+class SpentChat(FakeChat):
+    """한도가 다 된 키. 부를 때마다 429를 내고 몇 번 불렸는지 센다."""
+
+    def __init__(self):
+        super().__init__(None)
+        self.calls = 0
+
+    def _parse(self, **kw):
+        self.calls += 1
+        raise _spent()
+
+
+@pytest.fixture
+def numbered_keys(monkeypatch):
+    for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "STYLE_AI_PROVIDER", "REF_AI_PROVIDER", "GEMINI_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY_1", "gm-one")
+    monkeypatch.setenv("GEMINI_API_KEY_2", "gm-two")
+
+
+def test_numbered_keys_alone_turn_gemini_on(numbered_keys):
+    from core import ai_reference
+    from core.ai_style import pick_provider
+    assert pick_provider() == "gemini"
+    assert ai_reference.provider() == "gemini"
+
+
+def test_all_key_forms_are_read_once_in_order(monkeypatch):
+    from core.ai_style import gemini_keys
+    monkeypatch.setenv("GEMINI_API_KEY", "gm-a")
+    monkeypatch.setenv("GEMINI_API_KEYS", "gm-b, gm-c,,gm-a")
+    monkeypatch.setenv("GEMINI_API_KEY_10", "gm-f")
+    monkeypatch.setenv("GEMINI_API_KEY_2", "gm-e")
+    monkeypatch.setenv("GEMINI_API_KEY_1", "gm-d")
+    assert gemini_keys() == ["gm-a", "gm-b", "gm-c", "gm-d", "gm-e", "gm-f"]
+
+
+def test_client_has_one_connection_per_key(numbered_keys):
+    from core.ai_style import chat_client
+    c = chat_client("gemini", timeout=5, max_retries=0)
+    assert [cl.api_key for cl in c.clients] == ["gm-one", "gm-two"]
+    # 키가 여럿이면 SDK가 같은 키로 다시 보내지 않고 바로 다음 키로 넘긴다
+    assert [cl.max_retries for cl in chat_client("gemini", timeout=5, max_retries=1).clients] == [0, 0]
+    assert str(c.base_url) == GEMINI_URL
+
+
+def test_spent_key_hands_over_to_the_next_one():
+    from core.ai_style import GeminiChat
+    want = StyleIntent(palette=["#FFFFFF"], materials=["white"], summary="화이트")
+    spent, good = SpentChat(), FakeChat(want)
+    chat = GeminiChat([("t1-one", spent), ("t1-two", good)])
+    got = chat.chat.completions.parse(model="gemini-big", messages=[], response_format=StyleIntent)
+    assert got.choices[0].message.parsed == want
+    assert good.sent["model"] == "gemini-big"  # 키만 바꾸고 모델은 그대로
+    chat.chat.completions.parse(model="gemini-big", messages=[], response_format=StyleIntent)
+    assert spent.calls == 1  # 쉬는 키는 다음 요청에서 건너뛴다
+
+
+def test_rested_key_comes_back(monkeypatch):
+    import core.ai_style as m
+    monkeypatch.setattr(m, "GEMINI_KEY_REST_S", 0.0)
+    want = StyleIntent(palette=["#FFFFFF"], materials=["white"], summary="화이트")
+    spent = SpentChat()
+    chat = m.GeminiChat([("t2-one", spent), ("t2-two", FakeChat(want))])
+    for _ in range(2):
+        chat.chat.completions.parse(model="gemini-big", messages=[], response_format=StyleIntent)
+    assert spent.calls == 2  # 쉬는 시간이 지나면 다시 써 본다
+
+
+def test_all_keys_spent_reports_the_limit():
+    import openai
+    from core.ai_style import GEMINI_FALLBACK_MODEL, GeminiChat
+    a, b = SpentChat(), SpentChat()
+    with pytest.raises(openai.RateLimitError):
+        GeminiChat([("t3-one", a), ("t3-two", b)]).chat.completions.parse(
+            model=GEMINI_FALLBACK_MODEL, messages=[], response_format=StyleIntent)
+    assert (a.calls, b.calls) == (1, 1)
+
+
+def test_key_values_never_reach_the_log(caplog):
+    from core.ai_style import GeminiChat
+    want = StyleIntent(palette=["#FFFFFF"], materials=["white"], summary="화이트")
+    with caplog.at_level("WARNING"):
+        GeminiChat([("t4-secret-one", SpentChat()), ("t4-secret-two", FakeChat(want))]).chat.completions.parse(
+            model="gemini-big", messages=[], response_format=StyleIntent)
+    assert caplog.text and "t4-secret" not in caplog.text
+
+
+def test_busy_key_tries_the_next_key_before_the_light_model():
+    """혼잡(503)은 키마다 달랐다: 1번 503, 3번은 4.8초에 답 (2026-12-11 gemini-4-hydrogen 실측). 쉬게 하지는 않는다."""
+    from core.ai_style import GeminiChat
+    want = StyleIntent(palette=["#FFFFFF"], materials=["white"], summary="화이트")
+    busy, good = FlakyChat(None, busy_model="gemini-big"), FakeChat(want)
+    chat = GeminiChat([("t5-one", busy), ("t5-two", good)])
+    chat.chat.completions.parse(model="gemini-big", messages=[], response_format=StyleIntent)
+    assert good.sent["model"] == "gemini-big"
+    chat.chat.completions.parse(model="gemini-big", messages=[], response_format=StyleIntent)
+    assert busy.models == ["gemini-big", "gemini-big"]
