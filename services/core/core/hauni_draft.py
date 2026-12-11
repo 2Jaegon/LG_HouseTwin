@@ -110,7 +110,7 @@ def next_question(draft: dict) -> dict | None:
 def _said(patch: dict) -> str:
     parts = []
     if patch.get("scope"):
-        parts.append(f"{SCOPE_KO[patch['scope']]}로 정했어요")
+        parts.append(f"{SCOPE_KO[patch['scope']]}{'으로' if patch['scope'] == 'wall' else '로'} 정했어요")
     if patch.get("categories"):
         parts.append(f"{'·'.join(CAT_KO[c] for c in patch['categories'])} 후보를 왼쪽에 올렸어요")
     if patch.get("skus"):

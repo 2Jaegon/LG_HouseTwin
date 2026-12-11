@@ -74,7 +74,8 @@ class AssemblyMixin:
         fr = frame(wall)
         lay = layout(wall, {"start_mm": {"base": 0, "wall": 0}, "rows": {}}, {})
         obstacles = [{"s0": x["s0"], "s1": x["s1"], "y0": x["y0"], "y1": x["y1"]}
-                     for x in self._wall_things(p, fr, lay, skip) if x.get("in_cab") not in skip]
+                     for x in self._wall_things(p, fr, lay, skip) if x.get("in_cab") not in skip
+                     and x["id"] not in (spec.get("reuse_ids") or ())]  # 새 장으로 옮길 가전은 제 자리를 막지 않는다
         obstacles += self._scan_things(room, p, fr, lay["length_mm"])
         ceil = wall.get("ceiling") or {}
         talls = [self._asm_item(f"fridge{i + 1}", "bay_fridge", f.get("sku"), bool(f.get("recommended")), ends.get(f"fridge{i + 1}"))
@@ -154,6 +155,16 @@ class AssemblyMixin:
             if s1 - s0 > 1:
                 out.append({"s0": round(s0), "s1": round(s1), "y0": 0, "y1": 2100})
         return out
+
+    @staticmethod
+    def _asm_free_apps(p: dict, cab_ids: set) -> None:
+        """하우니와 설계하기: 다시 짜는 벽의 장 안 가전도 고객이 가진 가전이다. 장을 바꿔도 지우지 않고 지금 자리에 따로 세워 둔다.
+        '현재 자리 유지'면 그대로 장애물이 되고, '이동 허용'(reuse_ids)이면 _asm_reuse_apps가 새 장에 넣는다."""
+        for y in p["scene_state"]["placements"]:
+            if y.get("in_cab") in cab_ids and not y.get("cab"):
+                y.pop("in_cab")
+                y.pop("cab_home", None)
+                y["cab_made"] = False
 
     @staticmethod
     def _asm_reuse_apps(p: dict, rows: dict, allow: list[str] | None = None) -> None:
@@ -351,6 +362,8 @@ class AssemblyMixin:
             return {"ok": False, "apps": apps, "plan": {"issues": [{"code": "out_of_area", "level": "no",
                     "label": "이 벽이 지금 주방 영역에 닿지 않아요 (주방 영역을 고친 뒤 그대로 둔 벽)"}]}}
         skip = {r["id"] for t in TIERS for r in old["rows"][t]} if old else set()
+        if (spec or {}).get("reuse_ids") is not None:
+            self._asm_free_apps(p, skip)
         ctx, wall = self._asm_ctx(room, p, wall_id, apps, tall_side, skip, spec=spec)
         plan = fill_wall(ctx)
         # 가전 장에 측면 마감판이 붙으면 외경이 그만큼 커진다: 그 폭으로 한 번 더 채운다 (같은 쪽·같은 순서)
