@@ -4,7 +4,7 @@
 // 화면은 자리(돌리기·배율·옮기기)만 정하고, 벽 길이를 바로잡는 계산은 서버(recommender/planfit.py)가 한다.
 import { api, apiUrl, guard, post, put, toast } from "./core.js";
 import { apply, hull, matrixOf, snapDeg, startPlace, turnAbout, viewPoint, viewScale } from "./planmath.js";
-import { badgeSpots, canTap, matchSay, matchState, missSentence, placeOf, shownCandidates, startPick, tapBody } from "./planmatch.js";
+import { badgeSpots, canResize, canTap, dimsUnchecked, matchSay, matchState, missSentence, placeOf, shownCandidates, sizeNote, startPick, tapBody } from "./planmatch.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const NUDGE_M = 0.01;   // 화살표 한 번 (Shift: 10배)
@@ -23,7 +23,7 @@ export function resultSentence(fp) {
   if (!a) return "";
   if (a.by === "plan") { // 도면 기준 구조: 집 전체 벽·문·창·바닥은 도면, 가구·디테일은 스캔
     const add = (a.added || []).length;
-    return `벽은 도면, 가구는 스캔으로 맞췄어요${add ? `. 도면의 문·창 ${add}곳을 더했어요` : ""}${fp.scale_from !== "dimensions" ? ". 도면에 치수가 없어 크기는 스캔에 맞췄어요" : ""}`;
+    return `벽은 도면, 가구는 스캔으로 맞췄어요${add ? `. 도면의 문·창 ${add}곳을 더했어요` : ""}${sizeNote(fp)}`;
   }
   if (a.by === "place") {
     if (fp.scale_from !== "dimensions") return "스캔한 자리를 도면에 맞췄어요. 이 도면은 치수가 없어서 벽과 문·창은 스캔 그대로예요";
@@ -36,14 +36,14 @@ export function resultSentence(fp) {
     const fixed = parts.length ? `${parts.join("과 ")}을 도면 치수로 바로잡${add ? "고" : "았어요"}` : "";
     return `스캔한 자리를 도면에 맞추고 ${fixed}${add ? `${fixed ? " " : ""}스캔에 없던 문·창 ${add}곳을 달았어요` : ""}`;
   }
-  return missSentence(fp.match);
+  return missSentence(fp.match, dimsUnchecked(fp));
 }
 
 /** 맞추기 화면을 연다. onDone(project): 자리를 저장한 뒤. onClose(saved): 창이 닫힌 뒤 (다음 창을 차례로 열 때) */
 export async function openPlanFit(pid, onDone, { onClose } = {}) {
   if (document.querySelector(".pf")) return null; // 이미 열려 있다
   const view = await api(`/api/projects/${pid}/floorplan/place`);
-  const free = view.scale_from !== "dimensions"; // 치수가 적힌 도면은 축척이 맞으니 키우기 손잡이를 감춘다
+  const free = canResize(view); // 치수를 확인한 도면은 축척이 맞으니 키우기 손잡이를 감춘다
   const tap = canTap(view);
   let match = view.match || null;   // 서버가 찾은 결과: 상태와 후보 (치수가 적힌 도면만)
   let state = matchState(view);
@@ -85,7 +85,7 @@ export async function openPlanFit(pid, onDone, { onClose } = {}) {
   const tapBtn = root.querySelector("#pfTap");
 
   const setSay = () => {
-    say.textContent = matchSay({ state, n: match?.n_places || 0, shown: shownCandidates(match).length, tap, dirty, tapping, working, picked });
+    say.textContent = matchSay({ state, n: match?.n_places || 0, shown: shownCandidates(match).length, tap, dirty, tapping, working, picked, unchecked: dimsUnchecked(view) });
   };
   setSay();
 

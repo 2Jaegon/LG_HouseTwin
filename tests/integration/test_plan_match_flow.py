@@ -14,8 +14,8 @@ pytestmark = pytest.mark.slow   # 자리 찾기 한 번에 몇 초
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 64
 
 
-def plan_read(scale_from="dimensions"):
-    """10 × 8 m 집 (mm). 왼쪽 위 침실1(4 × 5), 왼쪽 아래 침실2, 오른쪽 위 구석 욕실, 오른쪽 아래 주방(거실 쪽이 1.5 m 트임), 나머지가 거실"""
+def plan_read(scale_from="dimensions", checked=False):
+    """10 × 8 m 집 (mm). checked: 치수 숫자를 줄마다 읽어 그림 눈금과 맞춰 본 도면 (dim_values가 남는다). 왼쪽 위 침실1(4 × 5), 왼쪽 아래 침실2, 오른쪽 위 구석 욕실, 오른쪽 아래 주방(거실 쪽이 1.5 m 트임), 나머지가 거실"""
     lines = [((0, 0), (10000, 0), True), ((10000, 0), (10000, 8000), True), ((10000, 8000), (0, 8000), True), ((0, 8000), (0, 0), True),
              ((4000, 0), (4000, 8000), False), ((0, 5000), (4000, 5000), False), ((7000, 0), (7000, 2000), False),
              ((7000, 2000), (10000, 2000), False), ((7000, 5000), (10000, 5000), False),
@@ -27,7 +27,8 @@ def plan_read(scale_from="dimensions"):
               PlanSpace(names=["거실"], x_mm=5500, y_mm=3500), PlanSpace(names=["주방"], x_mm=8500, y_mm=6500),
               PlanSpace(names=["욕실"], x_mm=8500, y_mm=1000)]
     return PlanRead(readable=True, scale_from=scale_from, exact=True, openings=ops, spaces=spaces,
-                    walls=[PlanWall(x1=a[0], y1=a[1], x2=b[0], y2=b[1], exterior=e) for a, b, e in lines])
+                    walls=[PlanWall(x1=a[0], y1=a[1], x2=b[0], y2=b[1], exterior=e) for a, b, e in lines],
+                    dim_values={"top": [[4000, 3000, 3000]], "left": [[5000, 3000]]} if checked else {})
 
 
 def W(wid, a, b):
@@ -68,9 +69,9 @@ def apply(pl: dict, p):
 
 
 class Home:
-    def __init__(self, tmp_path, scan: Room, scale_from="dimensions"):
+    def __init__(self, tmp_path, scan: Room, scale_from="dimensions", checked=False):
         self.svc = Service(storage=tmp_path / "store")
-        self.svc.plan_reader = lambda data, content_type, name: plan_read(scale_from)
+        self.svc.plan_reader = lambda data, content_type, name: plan_read(scale_from, checked)
         sample = main.config.ROOT / "data" / "samples" / "synthetic_room.usdz"
         self.pid = self.svc.create_project_from_usdz(sample.read_bytes(), "room.usdz")["project_id"]
         self.scan = moved(scan, 90, (7.3, -2.1))
@@ -100,6 +101,7 @@ def test_whole_room_scan_is_merged_and_marked_found(tmp_path):
     assert h.fp["match"]["status"] == "found"
     assert h.fp["place"]["found"] and h.fp["place"]["auto"]
     assert h.fp["applied"]["by"] == "plan"
+    assert h.fp["applied"]["size"] == "plan"                                   # 도면 길이 그대로
     assert h.off(h.fp["place"], living()) < 0.03
 
 
@@ -160,6 +162,7 @@ def test_api_search_and_place_view(tmp_path):
         c = TestClient(main.app)
         view = c.get(f"/api/projects/{h.pid}/floorplan/place").json()
         assert view["match"]["status"] == "ambiguous" and view["match"]["candidates"]
+        assert view["dims_checked"] is False
         assert c.post(f"/api/projects/{h.pid}/floorplan/search", json={"at": [5.5]}).status_code == 422
         assert c.post(f"/api/projects/{h.pid}/floorplan/search", json={"at": [5.5, 1.5], "radius_m": 50}).status_code == 422
         assert c.post(f"/api/projects/{h.pid}/floorplan/search", json={"at": [5.5, 1.5], "extra": 1}).status_code == 422
@@ -168,3 +171,49 @@ def test_api_search_and_place_view(tmp_path):
         assert r.json()["floorplan"]["match"]["at"] == [5.5, 1.5]
     finally:
         main.app.dependency_overrides.clear()
+
+
+def size_of(walls):
+    """벽 끝들을 감싸는 상자의 두 변 길이 (m)"""
+    xs = [v for w in walls for v in (w.start[0], w.end[0])]
+    ys = [v for w in walls for v in (w.start[1], w.end[1])]
+    return max(xs) - min(xs), max(ys) - min(ys)
+
+
+def test_plan_whose_numbers_were_not_checked_can_be_placed_at_another_size(tmp_path):
+    """치수 숫자를 그림 눈금과 맞춰 보지 못한 도면 (AI가 그림 전체를 보고 어림한 좌표)은 축척을 믿을 수 없다.
+    사람이 다른 크기로 놓으면 거절하지 않고 모양만 도면, 크기는 스캔으로 합친다"""
+    h = Home(tmp_path, corner())
+    assert h.fp["dims_checked"] is False
+    assert h.svc.floorplan_place(h.pid)["dims_checked"] is False
+    done = h.svc.set_floorplan_place(h.pid, 0.0, 0.5, 1.0, 1.0)["floorplan"]
+    assert done["place"]["scale"] == 0.5 and done["place"]["found"]
+    assert done["applied"]["by"] == "plan" and done["applied"]["size"] == "scan"
+    assert sorted(size_of(h.svc._load_room(h.pid).walls)) == pytest.approx([16.0, 20.0], abs=0.5)   # 10 × 8 m 도면을 0.5배 스캔에 맞춰 두 배로
+
+
+def test_plan_with_checked_numbers_keeps_its_size(tmp_path):
+    h = Home(tmp_path, corner(), checked=True)
+    assert h.fp["dims_checked"] is True
+    assert h.svc.floorplan_place(h.pid)["dims_checked"] is True
+    with pytest.raises(Invalid):
+        h.svc.set_floorplan_place(h.pid, 0.0, 0.5, 1.0, 1.0)
+
+
+def test_unchecked_plan_placed_at_its_own_size_keeps_plan_lengths(tmp_path):
+    h = Home(tmp_path, corner())
+    ox, oy = h.origin()
+    best = min(h.fp["match"]["candidates"], key=lambda c: h.off(c, corner()))
+    done = h.svc.set_floorplan_place(h.pid, best["rot_deg"], best["scale"], best["tx"], best["ty"])["floorplan"]
+    assert done["applied"]["size"] == "plan"
+    assert sorted(size_of(h.svc._load_room(h.pid).walls)) == pytest.approx([8.0, 10.0], abs=0.3)   # 3D는 스캔 좌표라 돌아 있다
+
+
+def test_homes_saved_before_the_mark_are_judged_from_what_was_read(tmp_path):
+    h = Home(tmp_path, corner())
+    p = h.svc.get_project(h.pid)
+    p["floorplan"].pop("dims_checked")
+    h.svc._save_project(p)
+    assert h.svc.floorplan_place(h.pid)["dims_checked"] is False
+    done = h.svc.set_floorplan_place(h.pid, 0.0, 0.5, 1.0, 1.0)["floorplan"]
+    assert done["applied"]["size"] == "scan"

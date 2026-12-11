@@ -51,6 +51,7 @@ import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as ca
 import { startTour, tourSeen } from "./tour.js";
 import { snapPose } from "./snap.js";
 import { bodiesFrom, body as colBody, moveThrough, wallLines, sweep, floorsFrom, fitsFloor, tucks } from "./collide.js";
+import { normRect, boxPick, footprint, bodyOf, cornersOf, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint } from "./boxselect.js";
 import { slotPose, DOOR_BACK_M } from "./slot.js";
 import { stretchTo, handlesFor, objectHandles, objectItem } from "./stretch.js";
 import { hangAtRay, hangNear, defaultBase, clampBase } from "./wallmount.js";
@@ -167,6 +168,7 @@ export async function customer(pid) {
         <div class="toolbar">
           <button class="furn-btn live-btn" id="liveBtn" aria-pressed="false" title="실제로 살아 보듯 둘러보고, 볕·와이파이·동선을 봐요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>살아 보기</button>
           <button class="furn-btn" id="extraBtn" aria-expanded="false" aria-controls="extraPop" title="도면을 올리거나 줄자로 잰 벽 길이를 넣어요">도면·실측</button>
+          <button class="furn-btn" id="boxSelBtn" aria-pressed="false" title="빈 곳부터 끌어 사각형 안에 다 들어온 가구·가전을 한 번에 골라 같이 옮기고 돌리고 지워요">여러 개 선택</button>
           <button class="furn-btn" id="rulerBtn" title="평면도에서 두 점·벽 길이를 재고 도면 치수와 비교해요">치수 재기</button>
           <button class="furn-btn" id="wallFixBtn" title="3D에서 벽을 눌러 옮기고 높이·창을 바꿔요. 평면도에서 고치기로 바꿀 수 있어요">벽 고치기</button>
           <button class="furn-btn" id="pinBtn" title="도면에 영역(주방·거실…)과 콘센트·급수·배수, 지금 쓰는 가전 자리를 표시해요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>영역·설비</button>
@@ -571,13 +573,13 @@ export async function customer(pid) {
     // 고른 물건만 누른 채 끌면 잡힌다 (IKEA·Planner 5D처럼 먼저 눌러 고르고 옮긴다). 안 고른 물건 위에서 끌면 화면이 돈다
     // 고정한 물건은 끌어도 안 움직인다. 잡은 채 휠이나 E+마우스로 돌린다
     canGrab: (hit) => !curtainArm && !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && !wallDraw && !wallPicking && !wallMove && !measuring && !furnPick
-      && (hit.type === "placement" ? hit.id === selPl || (multi.size >= 2 && multi.has(cabHost(hit).id)) : hit.id === selObj) && !isLocked(hit.id),
+      && (hit.type === "placement" ? hit.id === selPl || (multi.size >= 2 && multi.has(cabHost(hit).id)) : hit.id === selObj || (multi.size >= 2 && multi.has(hit.id))) && !isLocked(hit.id),
     onGrab: (hit, point) => {
       hit = cabHost(hit);
       if (hit.type === "placement") { selPl = hit.id; selObj = null; } else { selObj = hit.id; selPl = null; }
-      if (!(hit.type === "placement" && multi.size >= 2 && multi.has(hit.id))) multi = new Set(hit.type === "placement" ? groupOf(hit.id)?.ids || [] : []); // 여러 개 고른 채 끌면 같이
+      if (!(multi.size >= 2 && multi.has(hit.id))) multi = new Set(hit.type === "placement" ? groupOf(hit.id)?.ids || [] : []); // 여러 개 고른 채 끌면 같이 (스캔 가구도)
       pickUp(hit, point);
-      if (viewer.held() && !moveSet(selPl)) setHint("놓으면 그 자리에 내려놓아요 · 휠을 굴리거나 E를 누른 채 마우스를 움직이면 돌아가요 (Shift 45°) · Esc 취소");
+      if (viewer.held() && !moveSet(selPl || selObj)) setHint("놓으면 그 자리에 내려놓아요 · 휠을 굴리거나 E를 누른 채 마우스를 움직이면 돌아가요 (Shift 45°) · Esc 취소");
       renderAct();
     },
     // 공유기는 책상·선반 윗면에도, 전자레인지·정수기 같은 작은 가전은 식탁·아일랜드·하부장 윗면에도 놓인다
@@ -665,12 +667,9 @@ export async function customer(pid) {
         if (key || !same) colourPart = key;
       }
       selOp = null;
-      if ((event?.ctrlKey || event?.metaKey || event?.shiftKey) && hit?.type === "placement" && mode === "move" && !armed) {
-        // Ctrl(⌘)·Shift+클릭: 고르기에 더하기·빼기. 고른 것은 끌거나 방향키로 같이 움직이고, Ctrl+G로 묶을 수 있다
-        if (!multi.size && selPl) (groupOf(selPl)?.ids || [selPl]).forEach((i) => multi.add(i));
-        if (multi.has(hit.id)) multi.delete(hit.id); else multi.add(hit.id);
-        selPl = multi.has(hit.id) ? hit.id : [...multi].pop() || null; selObj = null;
-        setTab("sel"); draw(); renderInspector(); renderPlacements();
+      if ((boxSel || event?.ctrlKey || event?.metaKey || event?.shiftKey) && (hit?.type === "placement" || hit?.type === "object") && mode === "move" && !armed) {
+        // Ctrl(⌘)·Shift+클릭, 여러 개 선택 모드에서는 그냥 누르기: 고르기에 더하기·빼기. 고른 것은 끌거나 방향키로 같이 움직이고, Ctrl+G로 묶을 수 있다
+        selToggle(hit.type, hit.id);
         return;
       }
       multi = new Set(hit?.type === "placement" ? groupOf(hit.id)?.ids || [] : []); // 그룹 가구를 누르면 그룹이 같이 골라진다
@@ -693,6 +692,12 @@ export async function customer(pid) {
     },
     // 끄는 길에 다른 가구·벽이 있으면 닿는 자리에서 멈춘다 (그룹이면 구성원 모두의 실제 형상으로). want = 포인터가 정한 자리
     block: (h, from, to, yaw, want) => {
+      if (h.group && selTemp()) { // 고른 것 여러 개: 막혀도 멈추지 않고 막힌 것을 빨갛게 보여 준다. 놓을 때 하나라도 막히면 아무것도 안 옮긴다
+        const d = [to[0] - h.start[0], to[1] - h.start[1]];
+        selBad = { blocked: selMoveCheck(d), warnings: [], shift: d };
+        syncOutlines(); renderSelList();
+        return to;
+      }
       if (h.kind === "object") { const r=blockObjectMove(h.id,yaw,from,to,want);blockNote(r.hit,r.normal);return r.xz; }
       if (h.kind !== "placement") return to;
       const g = h.group && moveSet(h.id), mate = h.group && !g && pairOf(h.id);
@@ -701,6 +706,12 @@ export async function customer(pid) {
       return r.xz;
     },
     canPose: it => poseFitsFloor(it),
+    // 여러 개 선택 모드: 빈 곳(바닥·벽)부터 끌면 사각형으로 고른다. 다른 편집 중에는 켜지 않는다
+    boxMode: () => boxSel && boxReady(),
+    onBoxStart: (e) => boxStart(e, viewer.screenItems(), "3d"),
+    onBoxMove: (e) => boxMove(e),
+    onBoxEnd: (e) => boxEnd(e),
+    onBoxCancel: () => boxCancel(),
     // 들고 옮기거나 끌 때 벽·가전 옆에 착 붙는 자리 (없으면 null)
     snap: (h, xz, yaw) => {
       if (h.kind !== "placement") return null;
@@ -940,11 +951,299 @@ export async function customer(pid) {
       [...ids].forEach((i) => groupOf(i)?.ids.forEach((j) => ids.add(j)));
       const g = groupOf(id);
       if (g && ids.size === g.ids.length) return g;
-      return { group_id: null, ids: [...ids].filter((i) => plOf(i)) };
+      return { group_id: null, ids: [...ids].filter((i) => plOf(i)), objs: [...ids].filter((i) => !plOf(i) && room?.objects.some((o) => o.object_id === i)) };
     }
     return groupOf(id);
   };
   const plOf = (id) => project?.scene_state.placements.find((q) => q.placement_id === id);
+  // ---- 여러 개 선택 모드: 빈 곳부터 끌어 사각형으로 고르기 (docs/specs/collide.md '선택 묶음 편집') ----
+  // 따로 고르기 상태를 두지 않는다: 사각형으로 고른 것도 Ctrl+클릭과 같은 multi에 들어간다 (스캔 가구 object_id도 같이).
+  // 고른 것(임시 묶음)은 같이 옮기고 돌리고 지우며, 하나라도 막히면 아무것도 바꾸지 않는다 (서버 /selection이 다시 본다).
+  const BOX_HINT = "<b>여러 개 선택</b>: 빈 곳부터 끌어 사각형 안에 다 들어온 가구·가전을 골라요 · 고른 것을 누르면 빼고, 다른 것을 누르면 더해요 · 고른 것 하나를 끌면 같이 옮겨요 · Esc 해제";
+  let boxSel = false;  // 툴바 '여러 개 선택'을 켰을 때만 빈 곳 끌기가 사각형이 된다 (기본 모드의 화면 돌리기와 겹치지 않게)
+  let boxRun = null;   // 끄는 중: {from: [clientX, clientY], items: 화면 외곽, add: Shift·Ctrl로 더하기, cand: 지금 후보 id}
+  let selSkip = [];    // 마지막 사각형에서 못 고른 것과 이유 [{id, label, reason}]
+  let selOpen = false; // 좁은 화면에서 목록을 편 상태
+  let selAsk = null;   // 지우기 확인 중: {t, targets, affected} (목록 카드 안에서 묻는다)
+  let dropNudge = () => {}; // 방향키로 모아 둔 이동 버리기 (아래 nudgeSel에서 채운다)
+  let selBad = null;   // 옮기기·돌리기 미리 보기에서 막힌 것 {blocked: [{id, label, reason}], warnings, shift: [dx, dz] | null, turn: {pivot, ang} | null}
+  const selObjOf = (id) => room?.objects.find((o) => o.object_id === id);
+  const objHidden = (id) => (project?.scene_state.hidden_objects || []).includes(id);
+  const baseLabel = (id) => { const x = plOf(id); if (x) return decorOf(x.sku)?.name || prodOf(x.sku)?.name || "가구"; const o = selObjOf(id); return (o && objName(o)) || "기존 가구"; };
+  // 같은 이름이 여럿이면 번호를 붙인다 (의자 1·의자 2…). 목록·막힌 이유·지우기 확인에서 같은 번호
+  const selLabel = (id) => {
+    const name = baseLabel(id);
+    if (!project || !room) return name;
+    const same = [...project.scene_state.placements.map((q) => q.placement_id), ...room.objects.filter((o) => !objHidden(o.object_id)).map((o) => o.object_id)].filter((i) => baseLabel(i) === name);
+    return same.length > 1 && same.includes(id) ? `${name} ${same.indexOf(id) + 1}` : name;
+  };
+  const known = (id) => !!id && !!(plOf(id) || selObjOf(id));
+  const selOpts = () => ({ locked: new Set(project?.scene_state.locked || []), laundryLinked: (id) => (project?.scene_state.placements || []).some((q) => q.stack_on === id) });
+  // 임시 묶음 (저장형 그룹과 같은 구성이면 그룹으로 본다: 그룹은 원래 규칙대로 닿은 자리에서 멈춘다)
+  const selTemp = () => {
+    if (multi.size < 2) return null;
+    const g = groupOf([...multi].find(plOf));
+    if (g && g.ids.length === multi.size && g.ids.every((i) => multi.has(i))) return null;
+    return { ids: [...multi].filter(plOf), objects: [...multi].filter((i) => !plOf(i) && selObjOf(i)) };
+  };
+  // 같이 골라야 하는 묶음: 장 속 가전은 그 장, 정수기와 하부장은 둘 다, 저장한 그룹은 그룹 전체 (그룹은 늘 함께 움직인다)
+  const unitOf = (id) => {
+    const ids = plOf(id) ? unitIds(id, project.scene_state.placements) : [id];
+    for (const i of [...ids]) groupOf(i)?.ids.forEach((j) => { if (!ids.includes(j)) ids.push(j); });
+    return ids;
+  };
+  const boxReady = () => mode === "move" && !curtainArm && !lightRealState && !laundryRealState && !wallMatPick && !(paintRoom && roomPicking()) && !armed && !armedRouter && !armedStart && !wallDraw && !wallPicking && !wallMove && !measuring && !furnPick && !runEd && !kitReal && !lightArm && !viewer.held();
+  // 누른·사각형에 든 것 → 같이 골라야 하는 묶음, 또는 못 고르는 이유 (벽·문 같은 집 구조는 말없이 뺀다)
+  const pickUnit = (kind, id, chosen = multi) => {
+    if (kind === "object") {
+      const o = selObjOf(id);
+      if (!o || objHidden(id)) return null;
+      return isLocked(id) ? { reason: "고정한 가구예요. 고정을 풀면 고를 수 있어요" } : { ids: [id] };
+    }
+    const ids = unitOf(id);
+    if (!plOf(ids[0])) return null;
+    if (["decor:wall", "decor:partition"].includes(plOf(ids[0]).sku) || WALL_SKUS.has(plOf(ids[0]).sku)) return null;
+    const all = new Set([...chosen, ...ids]);
+    for (const i of ids) { const why = refuseReason(plOf(i), all, selOpts()); if (why) return { reason: why }; }
+    return { ids };
+  };
+  const selMembers = (ids) => { // 같이 따라가는 것까지 (위에 올린 것·장 속 가전·같이 놓은 하부장)
+    const out = [...ids];
+    for (let n = 0; n < out.length; n++) for (const q of project.scene_state.placements) if (!out.includes(q.placement_id) && [q.on, q.in_cab, q.host_of].includes(out[n])) out.push(q.placement_id);
+    return out;
+  };
+  const selBodies = (t = selTemp()) => t ? [...selMembers(t.ids).map(plOf).filter((q) => q?.size_m).map((x) => ({ ...bodyOf({ kind: "placement", x }), kind: "placement" })),
+    ...t.objects.map((id) => ({ ...bodyOf({ kind: "object", o: selObjOf(id) }), kind: "object" }))] : [];
+  const selPivot = (t = selTemp()) => (t ? pivotOf(selBodies(t).map(cornersOf)) : null);
+  // 함께 옮길 때 막히는 것 (화면 미리 보기. 서버와 같은 계산: 구성원끼리는 안 막고, 스캔 식탁·의자는 서로 지나간다)
+  const selMoveCheck = (d) => {
+    const t = selTemp();
+    if (!t || !room) return [];
+    const ss = project.scene_state, movers = selBodies(t), moving = selMembers(t.ids);
+    const obs = bodiesFrom(ss.placements, room.walls, room.objects, moving, { flat: decorList.filter((q) => q.flat).map((q) => q.sku),
+      hidden: [...(ss.hidden_objects || []), ...(ss.hidden_walls || []), ...t.objects], scan_hosts: (ss.scan_hosts || []).map((c) => c.placement_id),
+      openings: room.openings.filter((o) => !(ss.hidden_openings || []).includes(o.opening_id)) });
+    const cat = new Map(room.objects.map((o) => [o.object_id, o.category]));
+    return moveBlocked(movers, d, (m) => obs.filter((o) => !(cat.get(m.id) && tucks(cat.get(m.id), cat.get(o.id)))), floorsFrom(room))
+      .map((b) => ({ id: b.id, label: selLabel(b.id), reason: b.hit === "__floor__" ? "도면 바깥으로 나가요" : plOf(b.hit) || selObjOf(b.hit) ? `${selLabel(b.hit)}에 걸려요` : "벽에 걸려요" }));
+  };
+  // 고른 것 윤곽: 3D는 상자 선, 2D는 바닥 윤곽. 후보(파랑)·막힘(빨강)·기준점
+  const selMarks = () => {
+    const t = selTemp(), bad = new Set((selBad?.blocked || []).map((b) => b.id)), out = [];
+    const shift = selBad?.shift, turn = selBad?.turn;
+    for (const b0 of selBodies(t)) {
+      let b = b0;
+      if (shift) b = { ...b, xz: [b.xz[0] + shift[0], b.xz[1] + shift[1]] };
+      if (turn) b = { ...b, xz: turnFootprint([b.xz], turn.pivot, turn.ang)[0], yaw: b.yaw + turn.ang };
+      out.push({ id: b.id, pts: cornersOf(b), tone: bad.has(b.id) ? "bad" : "sel", body: b });
+    }
+    for (const id of boxRun?.cand || []) {
+      const it = plOf(id) ? { kind: "placement", x: plOf(id) } : selObjOf(id) ? { kind: "object", o: selObjOf(id) } : null;
+      if (it && !multi.has(id) && (plOf(id) ? plOf(id).size_m : true)) out.push({ id, pts: footprint(it), tone: "cand", body: bodyOf(it) });
+    }
+    return out;
+  };
+  const drawSelMarks = () => {
+    const g = pv?.layer?.querySelector?.("#selMarks");
+    if (!g) return;
+    const marks = selMarks(), piv = selPivot(), sw = pv.sw;
+    g.innerHTML = marks.map((m) => `<polygon class="sel-mark ${m.tone}" points="${m.pts.map((p) => p.join(",")).join(" ")}" style="stroke-width:${sw(m.tone === "cand" ? 1.5 : 2)}px"/>`).join("")
+      + (piv && !boxRun ? `<g class="sel-pivot"><circle cx="${piv[0]}" cy="${piv[1]}" r="${sw(6)}" style="stroke-width:${sw(2)}px"/><path d="M ${piv[0] - sw(10)} ${piv[1]} H ${piv[0] + sw(10)} M ${piv[0]} ${piv[1] - sw(10)} V ${piv[1] + sw(10)}" style="stroke-width:${sw(1.5)}px"/></g>` : "");
+  };
+  // 고른 것 목록 카드: 항목마다 빼기, 못 고른 것·막힌 것의 이유
+  const selList = document.createElement("section");
+  selList.className = "sel-list"; selList.id = "selList"; selList.hidden = true;
+  selList.setAttribute("aria-label", "고른 물건");
+  document.getElementById("actBar")?.after(selList);
+  document.getElementById("boxSelBtn").onclick = () => setBoxSel(!boxSel);
+  const renderSelList = () => {
+    const t = selTemp(), n = multi.size;
+    selList.hidden = !(boxSel || t); // 선택 모드를 켜면 빈 목록이라도 쓰는 법을 보여 준다 (넓은 화면은 아래 안내 줄이 숨어 있다)
+    if (selList.hidden) { selList.innerHTML = ""; return; }
+    const rows = [...multi].map((id) => `<li><span>${esc(selLabel(id))}${plOf(id) ? "" : ' <small class="muted">스캔</small>'}</span><button type="button" class="ghost small" data-unsel="${esc(id)}" aria-label="${esc(selLabel(id))} 선택에서 빼기">빼기</button></li>`).join("");
+    const skip = selSkip.length ? `<p class="sel-sub">빠진 것 ${selSkip.length}개</p><ul class="sel-why">${selSkip.map((s) => `<li><b>${esc(s.label)}</b> ${esc(s.reason)}</li>`).join("")}</ul>` : "";
+    const bad = selBad?.blocked?.length ? `<p class="sel-sub bad">옮기지 않았어요: 막힌 것 ${selBad.blocked.length}개</p><ul class="sel-why bad">${selBad.blocked.map((b) => `<li><b>${esc(b.label)}</b> ${esc(b.reason)}</li>`).join("")}</ul>` : "";
+    const warn = selBad?.warnings?.length ? `<ul class="sel-why warn">${selBad.warnings.map((w) => `<li><b>${esc(w.label)}</b> ${esc(w.reason)} <small>(옮기기는 돼요)</small></li>`).join("")}</ul>` : "";
+    const ask = selAsk && `<div class="sel-ask" role="alertdialog" aria-label="삭제 확인"><b>선택한 ${selAsk.targets.length}개를 삭제할까요?</b>
+      <ul class="sel-why">${selAsk.targets.map((x) => `<li>${esc(known(x.id) ? selLabel(x.id) : x.label)}${x.kind === "object" ? " <small>(스캔 가구는 숨기기만, 원본은 그대로)</small>" : ""}</li>`).join("")}</ul>
+      ${selAsk.affected.length ? `<p class="sel-sub warn">같이 바뀌는 것 ${selAsk.affected.length}개</p><ul class="sel-why warn">${selAsk.affected.map((a) => `<li><b>${esc(known(a.id) ? selLabel(a.id) : a.label)}</b> ${esc(a.how)}</li>`).join("")}</ul>` : ""}
+      <div class="sel-ask-btn"><button type="button" class="primary small danger" data-seldel-yes>${selAsk.targets.length}개 삭제</button><button type="button" class="ghost small" data-seldel-no>취소</button></div></div>`;
+    // 좁은 화면에서는 머리줄만 보이고 눌러서 편다 (3D를 가리지 않게). 막힌 것이 생기면 저절로 편다
+    if (bad) selOpen = true;
+    selList.classList.toggle("open", selOpen);
+    selList.innerHTML = (ask || "") + `<div class="sel-head"><button type="button" class="sel-fold" data-selfold aria-expanded="${selOpen}"><b>선택 ${n}개</b><span class="sel-caret" aria-hidden="true">▾</span></button><button type="button" class="ghost small" data-selclear>선택 해제</button></div>
+      <div class="sel-body">${n ? `<ul class="sel-items">${rows}</ul>` : `<p class="hint-sm">빈 곳부터 끌어 사각형 안에 다 들어온 가구·가전을 골라요. 누르면 넣고 빼요.</p>`}${skip}${bad}${warn}</div>`;
+    selList.querySelector("[data-selfold]").onclick = () => { selOpen = !selOpen; renderSelList(); };
+    selList.querySelectorAll("[data-unsel]").forEach((b) => { b.onclick = () => selToggle(plOf(b.dataset.unsel) ? "placement" : "object", b.dataset.unsel); });
+    selList.querySelector("[data-selclear]").onclick = () => selClear();
+    const yes = selList.querySelector("[data-seldel-yes]");
+    if (yes) { yes.onclick = () => removeSelGo(); selList.querySelector("[data-seldel-no]").onclick = () => removeSelCancel(); }
+  };
+  // 고른 것이 바뀌면: 하나만 남으면 그것을 하나 고른 상태로, 둘 이상이면 임시 묶음으로
+  const selChanged = () => {
+    selBad = null; selAsk = null; dropNudge();
+    const ids = [...multi];
+    if (ids.length === 1) { const only = ids[0]; multi = new Set(); if (plOf(only)) { selPl = only; selObj = null; } else { selObj = only; selPl = null; } }
+    else if (ids.length >= 2) { const lead = ids.find(plOf); selPl = lead || null; selObj = lead ? null : ids[0]; setTab("sel"); }
+    else { selPl = null; selObj = null; }
+    draw(); renderInspector(); renderPlacements(); renderAct(); renderSelList();
+  };
+  const selClear = () => { dropNudge(); multi = new Set(); selSkip = []; selBad = null; selAsk = null; selPl = null; selObj = null; draw(); renderInspector(); renderAct(); renderSelList(); };
+  // 하나 넣기·빼기 (선택 모드에서 누르기, Ctrl·Shift+누르기, 목록의 빼기)
+  const selToggle = (kind, id) => {
+    if (!multi.size && (selPl || selObj)) { const u = pickUnit(selPl ? "placement" : "object", selPl || selObj); u?.ids?.forEach((i) => multi.add(i)); } // 하나 고른 데서 시작하면 그것도 넣는다
+    const unit = unitOf(id);
+    if (unit.some((i) => multi.has(i))) multi = new Set([...multi].filter((i) => !unit.includes(i))); // 고른 것을 다시 누르면 그 묶음만 뺀다
+    else {
+      const u = pickUnit(kind, id);
+      if (!u) return;
+      if (u.reason) { toast(`${selLabel(id)}: ${u.reason}`, true); return; }
+      multi = toggle(multi, [...new Set(u.ids)]);
+    }
+    selChanged();
+  };
+  const setBoxSel = (on) => {
+    if (on) { // 벽 고치기·벽 길이 재기·벽 세우기·놓을 제품 고르기와 겹치지 않게 끈다
+      if (wallMove) moveWallHandlers.set(false);
+      if (measuring) setMeasuring(false);
+      if (wallPicking) setWallPick(false);
+      if (wallDraw) setWallDraw(false);
+      if (mode !== "move") { mode = "move"; draft = []; dragging = null; syncMode?.(); drawDraft(); }
+      armed = null; ghost(null); viewer.cancelHold();
+    }
+    boxSel = on;
+    const b = document.getElementById("boxSelBtn");
+    b?.classList.toggle("on", on); b?.setAttribute("aria-pressed", on);
+    studio.classList.toggle("box-sel", on);
+    if (!on) { boxRun = null; boxRect.hidden = true; }
+    setHint();
+    renderSelList();
+  };
+  // 끄는 사각형 (화면 좌표로 그린다: 3D·도면 둘 다)
+  const boxRect = document.createElement("div");
+  boxRect.className = "box-rect"; boxRect.hidden = true;
+  document.body.appendChild(boxRect);
+  cleanup.push(() => boxRect.remove());
+  const boxStart = (e, items, where) => {
+    boxRun = { from: [e.clientX, e.clientY], items, add: e.shiftKey || e.ctrlKey || e.metaKey, cand: [], where };
+    boxMove(e);
+  };
+  const boxCands = (rect) => {
+    const out = [], chosen = new Set(boxRun.add ? multi : []);
+    for (const { kind, id } of boxPick(boxRun.items, rect)) {
+      const u = pickUnit(kind, id, chosen);
+      if (u?.ids) u.ids.forEach((i) => { chosen.add(i); out.push(i); });
+    }
+    return out;
+  };
+  const boxMove = (e) => {
+    if (!boxRun) return;
+    const r = normRect(boxRun.from, [e.clientX, e.clientY]);
+    Object.assign(boxRect.style, { left: `${r.x0}px`, top: `${r.y0}px`, width: `${r.x1 - r.x0}px`, height: `${r.y1 - r.y0}px` });
+    boxRect.hidden = r.x1 - r.x0 < 4 && r.y1 - r.y0 < 4;
+    boxRun.cand = boxCands(r);
+    syncOutlines(); drawSelMarks();
+  };
+  const boxEnd = (e) => {
+    if (!boxRun) return;
+    const run = boxRun, r = normRect(run.from, [e.clientX, e.clientY]);
+    boxRun = null; boxRect.hidden = true;
+    if (r.x1 - r.x0 < 6 && r.y1 - r.y0 < 6) { if (!run.add) selClear(); return; } // 빈 곳을 누르기만: 고르기 풀기
+    const next = new Set(!run.add ? [] : multi.size ? multi : pickUnit(selPl ? "placement" : "object", selPl || selObj)?.ids || []);
+    selSkip = [];
+    for (const { kind, id } of boxPick(run.items, r)) {
+      const u = pickUnit(kind, id, next);
+      if (!u) continue;
+      if (u.reason) { if (!selSkip.some((s) => s.id === id)) selSkip.push({ id, label: selLabel(id), reason: u.reason }); continue; }
+      u.ids.forEach((i) => next.add(i));
+    }
+    multi = next;
+    selChanged();
+    toast(multi.size || selPl || selObj ? `${(multi.size || 1)}개를 골랐어요${selSkip.length ? ` · ${selSkip.length}개는 빠졌어요 (목록에 이유)` : ""}` : selSkip.length ? `고를 수 있는 것이 없어요 · ${selSkip[0].label}: ${selSkip[0].reason}` : "사각형 안에 다 들어온 가구·가전이 없어요");
+  };
+  const boxCancel = () => { boxRun = null; boxRect.hidden = true; syncOutlines(); drawSelMarks(); };
+  // 2D 평면도의 바닥 윤곽 → 화면 좌표 (보이는 것만: 치운 스캔 가구는 안 그린다)
+  const planItems = () => {
+    if (!pv?.toScreen) return [];
+    const ss = project.scene_state, out = [];
+    for (const x of ss.placements) if (x.size_m) out.push({ kind: "placement", id: x.placement_id, pts: footprint({ kind: "placement", x }).map(pv.toScreen) });
+    for (const o of room.objects) if (!objHidden(o.object_id)) out.push({ kind: "object", id: o.object_id, pts: footprint({ kind: "object", o }).map(pv.toScreen) });
+    return out;
+  };
+  // ---- 고른 것 한꺼번에: 옮기기·돌리기·지우기 (되돌리기 한 번에 전부) ----
+  const selPost = (body) => post(`/api/projects/${pid}/selection`, body);
+  const selRefused = (r, preview) => {
+    const relabel = (b) => ({ ...b, label: known(b.id) ? selLabel(b.id) : b.label, reason: known(b.hit?.id) && /에 걸려요$/.test(b.reason || "") ? `${selLabel(b.hit.id)}에 걸려요` : b.reason });
+    selBad = { blocked: (r.blocked || []).map(relabel), warnings: (r.warnings || []).map(relabel), ...preview };
+    const b = selBad.blocked[0];
+    toast(b ? `옮기지 않았어요 · ${b.label}: ${b.reason}${selBad.blocked.length > 1 ? ` 외 ${selBad.blocked.length - 1}개` : ""}` : "옮기지 않았어요", true);
+    renderSelList(); syncOutlines(); drawSelMarks();
+    clearTimeout(selBadTimer);
+    selBadTimer = setTimeout(() => { if (selBad?.shift || selBad?.turn) { selBad = { ...selBad, shift: null, turn: null }; syncOutlines(); drawSelMarks(); } }, 2500); // 막힌 자리 미리 보기는 잠깐만, 이유는 목록에 남긴다
+  };
+  let selBadTimer = 0;
+  const saveSelMove = guard(async (d, { reload = false } = {}) => {
+    const t = selTemp();
+    if (!t || Math.hypot(d[0], d[1]) < 1e-5) { await refresh(true); return; }
+    const local = selMoveCheck(d);
+    if (local.length) { selRefused({ blocked: local }, { shift: d }); if (reload) lastSceneKey = null; await refresh(true); return; }
+    // 저장 응답 전에도 새 자리에 (서버가 막으면 되돌린다)
+    const shiftAll = (k) => {
+      editSeq++;
+      for (const id of selMembers(t.ids)) { const x = plOf(id); if (x) x.center_xz = [x.center_xz[0] + k * d[0], x.center_xz[1] + k * d[1]]; }
+      for (const id of t.objects) { const o = selObjOf(id); if (o) o.position = [o.position[0] + k * d[0], o.position[1], o.position[2] + k * d[1]]; }
+    };
+    shiftAll(1);
+    const r = await selPost({ op: "move", ...t, delta_xz: d }).catch((err) => { shiftAll(-1); lastSceneKey = null; refresh(true); throw err; });
+    if (!r.applied) { shiftAll(-1); selRefused(r, { shift: d }); lastSceneKey = null; await refresh(true); return; } // 화면에서 옮겨 둔 스캔 가구도 제자리로
+    remember({ kind: "selPoses", poses: r.before });
+    selBad = r.warnings?.length ? { blocked: [], warnings: r.warnings } : null;
+    toast(`${multi.size}개를 같이 옮겼어요${r.warnings?.length ? ` · 현장 확인할 것 ${r.warnings.length}개 (옮기기는 됐어요)` : ""}`);
+    await refresh(true); renderSelList();
+  });
+  const turnSel = guard(async (deg) => {
+    const t = selTemp();
+    if (!t) return;
+    viewer.cancelHold();
+    const ang = (deg * Math.PI) / 180, r = await selPost({ op: "turn", ...t, turn_rad: ang });
+    if (!r.applied) { selRefused(r, { turn: { pivot: r.pivot, ang } }); return; }
+    remember({ kind: "selPoses", poses: r.before });
+    selBad = r.warnings?.length ? { blocked: [], warnings: r.warnings } : null;
+    toast(`${multi.size}개를 같이 ${Math.abs(deg)}° 돌렸어요${r.warnings?.length ? ` · 현장 확인할 것 ${r.warnings.length}개 (옮기기는 됐어요)` : ""}`);
+    await refresh(true); renderSelList();
+  });
+  // 지우기: 대상 수와 같이 바뀌는 것을 먼저 보여 주고 확인받는다. 놓은 것은 빼고 스캔 가구는 숨긴다 (스캔 원본은 그대로)
+  const removeSel = guard(async () => {
+    const t = selTemp();
+    if (!t) return;
+    viewer.cancelHold();
+    const pre = await selPost({ op: "remove", ...t, dry_run: true }); // 대상 수와 같이 바뀌는 것을 먼저 받아 목록 카드에서 묻는다
+    selAsk = { t, targets: pre.targets, affected: pre.affected || [] };
+    renderSelList();
+    selList.querySelector("[data-seldel-no]")?.focus(); // 실수로 Enter를 눌러도 지워지지 않게 취소에 먼저
+  });
+  const removeSelCancel = () => { selAsk = null; renderSelList(); toast("삭제를 취소했어요 · 아무것도 바뀌지 않았어요"); };
+  const removeSelGo = guard(async () => {
+    const ask = selAsk;
+    selAsk = null;
+    renderSelList(); // 확인 칸은 바로 거둔다 (실패해도 눌리지 않는 버튼이 남지 않게)
+    if (!ask) return;
+    const t = ask.t, n = ask.targets.length;
+    const gone = new Set(t.ids);
+    const steps = [];
+    captureSteps = steps; // 되돌리기 단계를 쌓지 않고 모은다 (되돌리기 목록이 꽉 차도 한 단계로 남게)
+    try {
+      t.ids.forEach(rememberRemoval);
+      for (const q of project.scene_state.placements) if (!gone.has(q.placement_id) && gone.has(q.host_of) && !q.cab) rememberRemoval(q.placement_id); // 같이 빠지는 하부장·정수기
+      t.objects.forEach((id) => remember({ kind: "objShow", id }));
+    } finally { captureSteps = null; }
+    const r = await selPost({ op: "remove", ...t });
+    if (!r.applied) { toast("삭제하지 않았어요 · 아무것도 바뀌지 않았어요"); await refresh(true); renderSelList(); return; }
+    if (steps.length) remember({ kind: "multi", steps });
+    multi = new Set(); selPl = null; selObj = null; selBad = null; selSkip = [];
+    toast(`${n}개를 삭제했어요 · 되돌리기 한 번으로 다시 놓아요`);
+    await refresh(true); renderSelList();
+  });
   // 옮기는 길에 다른 가구·벽이 있으면 처음 닿는 자리에서 멈춘다. 서버(recommender/collide.py)와 같은 계산
   // ids[0]이 끄는 것, 나머지는 같이 움직이는 그룹 구성원 (지금 간격 그대로)
   // 벽에 막힌 채 포인터(want)가 벽 너머로 멀어지면 건너편으로 넘긴다 (collide.js moveThrough)
@@ -1034,7 +1333,7 @@ export async function customer(pid) {
     if (msg) { document.getElementById("hint").textContent = msg; return; }
     document.getElementById("hint").innerHTML = armed ? (hangs(armed) ? `<b>벽</b>을 가리키면 그 자리에 걸려요. 위아래로 움직여 높이를 맞추고 누르세요` : tabletop(armed)
       ? `바닥이나 <b>식탁·아일랜드·하부장 위</b>를 누르면 그 자리에 놓여요. 아래 <b>알맞은 자리에 놓기</b>도 돼요`
-      : `3D 바닥에서 놓을 자리를 누르거나, 아래 <b>알맞은 자리에 놓기</b>를 눌러 보세요`) : HINT[mode];
+      : `3D 바닥에서 놓을 자리를 누르거나, 아래 <b>알맞은 자리에 놓기</b>를 눌러 보세요`) : boxSel ? BOX_HINT : HINT[mode];
     const u = document.getElementById("unarm");
     if (u) u.onclick = (e) => { e.preventDefault(); armed = null; ghost(null); setHint(); renderLib(); };
   };
@@ -1916,7 +2215,8 @@ export async function customer(pid) {
   const undoStack = [], undoIds = {}; // 뺐다가 되돌린 제품은 번호가 새로 붙으므로 옛 번호 → 새 번호
   const undoBtn = document.getElementById("undo");
   const liveId = (id) => { while (undoIds[id]) id = undoIds[id]; return id; };
-  const remember = (step) => { undoStack.push(step); if (undoStack.length > UNDO_MAX) undoStack.shift(); redoStack.length = 0; syncUndo(); };
+  let captureSteps = null; // 묶음 지우기가 단계들을 한데 모을 때
+  const remember = (step) => { if (captureSteps) { captureSteps.push(step); return; } undoStack.push(step); if (undoStack.length > UNDO_MAX) undoStack.shift(); redoStack.length = 0; syncUndo(); };
   // 되돌리기는 그 자리로 그대로 (길 검사 없이: 원래 있던 자리다)
   const poseStep = (x) => ({ kind: "pose", id: x.placement_id, body: { center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, ...(isDecor(x.sku) ? sizeArgs(x) : { sku: x.sku }), ...(x.hung ? { base_m: x.base_m || 0 } : {}), snap: false, slot: false, check: "off" } });
   const rememberPlacement = (plid) => {
@@ -2003,6 +2303,11 @@ export async function customer(pid) {
       undoIds[step.id] = r.placement.placement_id; selPl = r.placement.placement_id; selObj = null;
       return { kind: "remove", id: r.placement.placement_id };
     }
+    if (step.kind === "selPoses") { // 여러 개 같이 옮기기·돌리기: 전부 한 번에 제자리로 (되돌렸다 다시 놓은 것은 새 번호로)
+      const pl = Object.fromEntries(Object.entries(step.poses.placements || {}).map(([i, q]) => [liveId(i), q]));
+      const r = await post(`/api/projects/${pid}/selection`, { op: "restore", poses: { placements: pl, objects: step.poses.objects || {} } });
+      return { kind: "selPoses", poses: r.before };
+    }
     if (step.kind === "objPose") {
       const o = objOf(id), had = (project.scene_state.object_poses || {})[id];
       if (step.pose) await put(`/api/projects/${pid}/objects/${id}/pose`, step.pose);
@@ -2060,7 +2365,7 @@ export async function customer(pid) {
     const step = from.pop();
     syncUndo();
     if (!step) return;
-    viewer.cancelHold();
+    viewer.cancelHold(); selBad = null; selAsk = null; dropNudge();
     const back = await applyStep(step);
     if (back) { to.push(back); if (to.length > UNDO_MAX) to.shift(); }
     syncUndo();
@@ -2148,6 +2453,7 @@ export async function customer(pid) {
   const syncMode = () => document.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("on", x.dataset.mode === mode));
   document.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => {
     mode = b.dataset.mode; draft = []; armed = null; ghost(null);
+    if (mode !== "move" && boxSel) setBoxSel(false); // 영역 그리기와 사각형 고르기가 겹치지 않게
     if (mode !== "move") setView("plan"); // 영역 그리기는 평면에서
     syncMode(); setHint(); renderLib(); drawDraft();
   }));
@@ -2203,13 +2509,20 @@ export async function customer(pid) {
     }
     if (mode === "move") {
       if (floorAction(p)) return;
-      const g = e.target.closest("[data-pl]");
-      if (g && (e.ctrlKey || e.metaKey || e.shiftKey) && !armed) { // 도면에서도 Ctrl·Shift+클릭으로 여러 개 고르기
-        const id = g.dataset.pl;
-        if (!multi.size && selPl) (groupOf(selPl)?.ids || [selPl]).forEach((i) => multi.add(i));
-        if (multi.has(id)) multi.delete(id); else multi.add(id);
-        selPl = multi.has(id) ? id : [...multi].pop() || null; selObj = null;
-        setTab("sel"); draw(); renderInspector(); renderPlacements();
+      const g = e.target.closest("[data-pl]"), og = !g && e.target.closest("[data-obj]");
+      const hitId = g ? cabHost({ type: "placement", id: g.dataset.pl }).id : og ? og.dataset.obj : null, hitKind = g ? "placement" : "object";
+      if (hitId && selTemp() && multi.has(hitId) && !armed && !e.ctrlKey && !e.metaKey && !e.shiftKey) { // 고른 것 여러 개 중 하나를 끌면 같이 (놓을 때 한 번에 검사)
+        drag = { temp: true, id: hitId, kind: hitKind, start: p, moved: false };
+        svg.setPointerCapture(e.pointerId);
+        return;
+      }
+      if (hitId && (boxSel || e.ctrlKey || e.metaKey || e.shiftKey) && !armed) { // 도면에서도 Ctrl·Shift+클릭(선택 모드는 그냥 누르기)으로 넣고 빼기
+        selToggle(hitKind, hitId);
+        return;
+      }
+      if (!hitId && boxSel && boxReady()) { // 선택 모드: 빈 곳부터 끌면 사각형
+        boxStart(e, planItems(), "plan");
+        svg.setPointerCapture(e.pointerId);
         return;
       }
       if (g) {
@@ -2223,7 +2536,7 @@ export async function customer(pid) {
       }
       const o = e.target.closest("[data-obj]");
       selObj = o ? o.dataset.obj : null;
-      selPl = null;
+      selPl = null; multi = new Set(); selBad = null; // 다른 데를 누르면 여러 개 고른 것은 풀린다
       if (selObj) setTab("sel");
       draw(); renderInspector();
       return;
@@ -2238,6 +2551,13 @@ export async function customer(pid) {
   svg.onpointermove = (e) => {
     if (!pv) return;
     const p = pv.toWorld(e);
+    if (boxRun) { boxMove(e); return; }
+    if (drag?.temp) {
+      const d = [p[0] - drag.start[0], p[1] - drag.start[1]];
+      if (Math.hypot(d[0], d[1]) > 0.04) drag.moved = true;
+      if (drag.moved) { selBad = { blocked: selMoveCheck(d), warnings: [], shift: d }; drawSelMarks(); renderSelList(); }
+      return;
+    }
     if (drag) {
       const target = [drag.orig[0] + p[0] - drag.start[0], drag.orig[1] + p[1] - drag.start[1]];
       const r=blockMove(drag.set?[drag.plid,...drag.set.ids.filter(id=>id!==drag.plid)]:[drag.plid],drag.yaw,drag.orig,target),c=r.xz;
@@ -2258,6 +2578,17 @@ export async function customer(pid) {
     if (dragging) { dragging[1] = p; drawDraft(); }
   };
   svg.onpointerup = (e) => {
+    if (boxRun) { boxEnd(e); return; }
+    if (drag?.temp) {
+      const d0 = drag; drag = null;
+      if (!d0.moved) { // 누르기만: 선택 모드면 그것만 빼고, 아니면 (예전처럼) 그것 하나만 고른다
+        if (boxSel) selToggle(d0.kind, d0.id); else { multi = new Set([d0.id]); selSkip = []; selChanged(); }
+        return;
+      }
+      const p = pv.toWorld(e);
+      saveSelMove([p[0] - d0.start[0], p[1] - d0.start[1]]);
+      return;
+    }
     if (drag) {
       const d = drag; drag = null; ghost(null);
       if (d.moved) {
@@ -2282,6 +2613,7 @@ export async function customer(pid) {
     createZone([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
   };
   svg.onpointerleave = () => { hovering = false; if (armed) ghost(null); };
+  svg.addEventListener("pointercancel", () => { if (boxRun) boxCancel(); if (drag?.temp) { drag = null; selBad = null; drawSelMarks(); } });
   svg.ondblclick = () => { if (mode === "poly" && draft.length >= 3) createZone(draft); };
   svg.ondragover = (e) => e.preventDefault();
   svg.ondrop = (e) => { e.preventDefault(); const sku = e.dataTransfer.getData("text/sku"); if (sku && pv) placeAt(sku, pv.toWorld(e)); };
@@ -2305,10 +2637,12 @@ export async function customer(pid) {
   const HANG_HINT = "들고 있어요: 벽을 가리키면 그 자리에 걸려요 · 위아래로 움직이면 높이가 바뀌어요 · Esc 취소 · Delete 지우기";
   const pickUp = (hit, point) => {
     const item = poseOf(hit);
-    const g = hit.type === "placement" && moveSet(hit.id);
+    const g = moveSet(hit.id);
     if (g && g.ids.some(isLocked)) { toast(g.group_id ? "그룹 안에 고정한 가구가 있어요. 고정을 풀거나 그룹을 해제하면 옮길 수 있어요" : "고른 것 중에 고정한 가구가 있어요. 고정을 풀면 같이 옮길 수 있어요"); return; }
-    if (g && item && viewer.hold(item, point, g.ids.filter((i) => i !== hit.id).map((id) => ({ kind: "placement", id })))) {
-      setHint(`${g.group_id ? "그룹을" : `고른 ${g.ids.length}개를`} 들고 있어요: 놓을 곳을 누르세요 · 간격과 방향 그대로 같이 움직여요 · Esc 취소`); return;
+    const with_ = g && [...g.ids.filter((i) => i !== hit.id).map((id) => ({ kind: "placement", id })), ...(g.objs || []).filter((i) => i !== hit.id).map((id) => ({ kind: "object", id }))];
+    if (g && item && viewer.hold(item, point, with_)) {
+      const n = g.ids.length + (g.objs?.length || 0);
+      setHint(`${g.group_id ? "그룹을" : `고른 ${n}개를`} 들고 있어요: 놓을 곳을 누르세요 · 간격과 방향 그대로 같이 움직여요${selTemp() ? " · 하나라도 막히면 아무것도 안 옮겨요" : ""} · Esc 취소`); return;
     }
     const mate = !g && hit.type === "placement" && pairOf(hit.id);
     if (mate && item && viewer.hold(item, point, [{ kind: "placement", id: mate }])) {
@@ -2370,6 +2704,15 @@ export async function customer(pid) {
     await refresh(true);
   });
   const putDown = () => {
+    const hh = viewer.held();
+    if (hh?.group && selTemp()) { // 고른 것 여러 개: 하나라도 막히면 전부 제자리 (일부만 옮기지 않는다)
+      const d = [hh.xz[0] - hh.start[0], hh.xz[1] - hh.start[1]], bad = selMoveCheck(d);
+      setHint(); lastBlock = null;
+      if (bad.length) { viewer.cancelHold(); selRefused({ blocked: bad }, { shift: d }); return; }
+      viewer.dropHold();
+      saveSelMove(d);
+      return;
+    }
     const it = viewer.dropHold(); setHint(); lastBlock = null;
     const set = it?.group && moveSet(it.id);
     if (set) { saveGroupMove(set, [it.xz[0] - it.start[0], it.xz[1] - it.start[1]]); return; }
@@ -2421,9 +2764,22 @@ export async function customer(pid) {
     clearTimeout(groupTimer);
     groupTimer = setTimeout(() => { const k = groupKey; groupKey = null; lastBlock = null; saveGroupMove(k.g, [k.at[0] - k.start[0], k.at[1] - k.start[1]]); }, 350);
   };
+  // 고른 것 여러 개 방향키: 막혀도 멈추지 않고 모아 두었다가 한 번에 (하나라도 막히면 아무것도 안 옮긴다)
+  let selKey = null, selKeyTimer = 0;
+  dropNudge = () => { clearTimeout(selKeyTimer); selKey = null; }; // 고른 것이 바뀌면 모아 둔 방향키 이동은 버린다
+  cleanup.push(() => { clearTimeout(selKeyTimer); clearTimeout(selBadTimer); });
+  const nudgeSel = (dx, dz) => {
+    if ([...multi].some(isLocked)) { toast("고른 것 중에 고정한 물건이 있어요. 고정을 풀면 같이 옮길 수 있어요"); return; }
+    selKey = [(selKey?.[0] || 0) + dx, (selKey?.[1] || 0) + dz];
+    selBad = { blocked: selMoveCheck(selKey), warnings: [], shift: selKey };
+    syncOutlines(); drawSelMarks(); renderSelList();
+    clearTimeout(selKeyTimer);
+    selKeyTimer = setTimeout(() => { const d = selKey; selKey = null; saveSelMove(d); }, 400);
+  };
   const nudgeSelected = (dx, dz, dyaw) => {
     if (isLocked(selPl || selObj)) { toast("고정한 물건이에요. 메뉴에서 고정 풀기를 누르면 옮길 수 있어요"); return; }
-    const grp = selPl && moveSet(selPl);
+    const grp = moveSet(selPl || selObj);
+    if (grp && selTemp()) { if (!dyaw) nudgeSel(dx, dz); return; }
     if (grp) { if (dyaw) toast(grp.group_id ? "그룹은 돌릴 수 없어요. 그룹을 해제하면 하나씩 돌릴 수 있어요" : "여러 개 고른 채로는 돌릴 수 없어요. 하나만 골라 돌려 주세요"); else nudgeGroup(grp, dx, dz); return; }
     const it = pendingKey || (selPl ? poseOf({ type: "placement", id: selPl }) : selObj ? poseOf({ type: "object", id: selObj }) : null);
     if (!it) return;
@@ -2453,6 +2809,7 @@ export async function customer(pid) {
     keyTimer = setTimeout(() => { const p = pendingKey; pendingKey = null; savePose(p); }, 350);
   };
   const rotate = (deg) => {
+    if (!viewer.held() && selTemp()) { turnSel(deg); return; } // 고른 것 여러 개는 전체 가운데를 기준으로 한 묶음으로 돈다
     const d = (deg * Math.PI) / 180;
     if (viewer.held()) viewer.rotateHeld(d); else nudgeSelected(0, 0, d);
   };
@@ -2484,7 +2841,9 @@ export async function customer(pid) {
     if (k === "Escape" && wallMatPick) { setWallMatPick(false); return; }
     if (k === "Escape" && paintRoom && roomPicking() && !multi.size && !armed && !armedStart && !armedRouter && !wallPicking && !measuring && !wallDraw && !wallMove && !viewer.held()) { pickPaintRoom(null); return; } // 다른 할 일이 없을 때만 고른 방을 푼다
     if (k === "Escape" && floorArea && !multi.size && !armed && !viewer.held()) { showFloorArea(null); return; } // 바닥 누른 영역 범위만 지운다
-    if (k === "Escape" && multi.size) { multi = new Set(); draw(); renderAct(); }
+    if (k === "Escape" && selAsk) { removeSelCancel(); return; } // 지우기 확인만 거둔다
+    if (k === "Escape" && boxRun) { viewer.cancelHold(); boxCancel(); return; } // 끄던 사각형만 거둔다
+    if (k === "Escape" && (multi.size || selSkip.length || selBad)) { viewer.cancelHold(); selClear(); if (!(armed || armedStart || armedRouter || wallDraw || measuring)) return; } // 고르기만 풀고 물건은 그대로
     if (k === "Escape") { if (armedRouter && project.scene_state.router) { armedRouter = false; viewer.routerFollow(null); wifiCtl(); } if (armedStart && project.scene_state.marks?.start) { armedStart = false; viewer.personFollow(null); flowCtl(); } viewer.cancelHold(); armed = null; ghost(null); if (wallPicking) setWallPick(false); if (measuring) setMeasuring(false); if (wallDraw) setWallDraw(false); if (wallMove) moveWallHandlers.set?.(false); setHint(); renderLib(); return; }
     const in3d = studio.dataset.view !== "plan";
     // 카메라: WASD 이동, Q/E 돌기 (3D가 보일 때)
@@ -2521,7 +2880,7 @@ export async function customer(pid) {
       return;
     }
     if (k === "Enter" && held) { putDown(); return; }
-    if (k === "Delete" || k === "Backspace") { e.preventDefault(); removeSelected(); }
+    if (k === "Delete" || k === "Backspace") { e.preventDefault(); if (selTemp()) removeSel(); else removeSelected(); }
   };
   document.addEventListener("keydown", onKey);
   cleanup.push(() => document.removeEventListener("keydown", onKey));
@@ -2549,7 +2908,13 @@ export async function customer(pid) {
   // 여러 개 고른 것·그룹 윤곽 (그룹은 진한 빨강)
   const syncOutlines = () => {
     if (!viewer || !project) return;
-    multi = new Set([...multi].filter(plOf));
+    multi = new Set([...multi].filter((i) => plOf(i) || (selObjOf(i) && !objHidden(i)))); // 지워졌거나 치운 것은 고른 데서 뺀다
+    const tmp = selTemp();
+    viewer.setPivot?.(tmp && !boxRun ? selPivot(tmp) : null);
+    if (tmp || boxRun) { // 고른 것(파랑)·사각형 후보(하늘)·막힌 것(빨강). 놓은 것·스캔 가구 모두 충돌 상자 그대로
+      viewer.setOutlines(selMarks().map(({ body: b, tone }) => ({ id: b.id, xz: b.xz, yaw: b.yaw, w: b.w, d: b.d, h: Math.max(0.05, b.y1 - b.y0), y0: b.y0, tone })));
+      return;
+    }
     const ids = new Set(multi);
     groupOf(selPl)?.ids.forEach((i) => ids.add(i));
     viewer.setOutlines(ids.size >= 2 ? [...ids].map(plOf).filter((q) => q?.size_m).map((q) => ({ id: q.placement_id, xz: q.center_xz, yaw: q.yaw_rad,
@@ -2660,6 +3025,7 @@ export async function customer(pid) {
   const tapedBy = (w) => w.measured?.length_m != null && (w.measured.by === "customer" || w.measured.by === "technician");
   const measureBtn = document.getElementById("measureBtn");
   const setMeasuring = (on) => {
+    if (on && boxSel) setBoxSel(false);
     measuring = on ? { wall: null } : null;
     viewer.setWallPick(false); // 철거 고르기에서 넘어왔으면 붉은 물부터 뺀다
     viewer.setWallPick(!!on, false);
@@ -2850,6 +3216,7 @@ export async function customer(pid) {
   moveWallHandlers = {
     set: (on) => {
       if (on) {
+        if (boxSel) setBoxSel(false);
         if (wallPicking) setWallPick(false);
         if (wallDraw) setWallDraw(false);
         if (measuring) setMeasuring(false);
@@ -3359,6 +3726,7 @@ export async function customer(pid) {
   const canFill = (sku) => ["storage", "structure"].includes(decorOf(sku)?.group) && sku !== "decor:island" && sku !== "decor:door" && !HOOD_SKUS.has(sku) && !f2Of(sku); // v2 가구는 크기마다 모델이 따로라 빈틈 맞춤 안 함
   renderAct = () => {
     if (!project) return;
+    actBar.classList.remove("sel-temp");
     const x = selPl && project?.scene_state.placements.find((q) => q.placement_id === selPl);
     fitBadge.hidden = !x || walking;
     if (x) {
@@ -3403,14 +3771,24 @@ export async function customer(pid) {
     const grp = x && groupOf(x.placement_id), set = x && moveSet(x.placement_id);
     showRing(locked || set ? null : target, x); // 그룹·여러 개는 돌리지 않는다 (간격·방향 그대로 평행 이동만)
     if (!target) { sizing = null; colouring = null; dooring = null; if (op) opBar(op); else selOp = null; return; }
-    if (set && !set.group_id) { // Ctrl·Shift로 여러 개 고름: 같이 옮기기·묶기·지우기만
-      const anyLocked = set.ids.some(isLocked);
-      actBar.innerHTML = `<span class="act-tag">${set.ids.length}개 고름</span>` + actBtn("actGroup", "group", "그룹 만들기")
-        + (anyLocked ? "" : actBtn("actMove", "move", "같이 이동")) + actBtn("actDel", "del", `${set.ids.length}개 삭제`, "danger") + actBtn("actUnsel", "close", "고르기 해제");
-      document.getElementById("actGroup").onclick = () => makeGroup();
-      if (!anyLocked) document.getElementById("actMove").onclick = () => pickUp(target);
-      document.getElementById("actDel").onclick = () => removeMany(set.ids);
-      document.getElementById("actUnsel").onclick = () => { multi = new Set(); draw(); renderInspector(); renderAct(); };
+    const tmp = selTemp();
+    if (tmp) fitBadge.hidden = true; // 여러 개 고른 동안은 한 제품 판정 줄을 숨긴다 (설치 조건은 목록에서)
+    if (tmp) { // 여러 개 고름(임시 묶음): 같이 옮기기·돌리기·지우기·묶기. 하나라도 막히면 아무것도 안 바꾼다
+      showRing(null);
+      const n = multi.size, anyLocked = [...multi].some(isLocked);
+      actBar.classList.add("sel-temp"); // 좁은 화면에서는 개수·해제를 목록 머리줄에 맡기고 한 줄로
+      actBar.innerHTML = `<span class="act-tag">${n}개 고름</span>`
+        + (anyLocked ? "" : actBtn("actMove", "move", "같이 이동") + actBtn("actRotL", "rotate", "⟲ 90°") + actBtn("actRotR", "rotate", "⟳ 90°"))
+        + (tmp.ids.length >= 2 && !tmp.objects.length ? actBtn("actGroup", "group", `그룹 만들기 (${n})`) : "")
+        + actBtn("actDel", "del", `선택한 ${n}개 삭제`, "danger") + actBtn("actUnsel", "close", "선택 해제");
+      if (!anyLocked) {
+        document.getElementById("actMove").onclick = () => pickUp(target || { type: "object", id: [...multi].find((i) => !plOf(i)) });
+        document.getElementById("actRotL").onclick = () => turnSel(-90);
+        document.getElementById("actRotR").onclick = () => turnSel(90);
+      }
+      document.getElementById("actGroup")?.addEventListener("click", () => makeGroup());
+      document.getElementById("actDel").onclick = () => removeSel();
+      document.getElementById("actUnsel").onclick = () => selClear();
       return;
     }
     if (x && isDecor(x.sku) && sizing === x.placement_id) { sizeBar(x); return; }
@@ -4310,6 +4688,8 @@ export async function customer(pid) {
     pv.layer.insertAdjacentHTML("beforeend", dimChainSvg(pv, room, dims, viewTurnDeg(project, room))); // 도면처럼 네 변 밖 치수줄 (도면으로 만든 집)
     pv.layer.insertAdjacentHTML("beforeend", `<g id="stopDots"></g><defs><radialGradient id="camFade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#a50034" stop-opacity=".5"/><stop offset=".55" stop-color="#a50034" stop-opacity=".2"/><stop offset="1" stop-color="#a50034" stop-opacity="0"/></radialGradient></defs><polygon class="cam-mark" id="camMark" points="0,0 0,0 0,0" style="fill:url(#camFade);stroke:none"/><circle class="cam-dot" id="camDot" r="${pv.sw(5)}"/>`);
     drawStopDots();
+    pv.layer.insertAdjacentHTML("beforeend", `<g id="selMarks" class="sel-marks"></g>`);
+    drawSelMarks(); renderSelList();
     viewer.setSceneVisibility?.(project.scene_state);
     if (!drag3d) viewer.setPlacements(project.scene_state.placements, selPl);
     viewer.setAssembly(project.scene_state.kitchen_assembly || null, project.scene_state.placements);

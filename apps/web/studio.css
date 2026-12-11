@@ -2283,3 +2283,42 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .act-bar .sz-row .spacer { flex: 1; }
 .act-bar .sz-row:first-child { align-items: center; }
 .act-bar .sz-row:first-child .act-tag { padding-bottom: 0; }
+
+/* 여러 개 선택 모드 (remodel.js boxSel): 끄는 사각형, 고른 것 목록, 도면 윤곽 */
+.box-rect { position: fixed; z-index: 60; pointer-events: none; border: 1.5px dashed #1f5fb8; background: rgba(47, 127, 216, .12); border-radius: 2px; }
+.box-rect[hidden] { display: none; }
+.studio.box-sel .canvas, .studio.box-sel #plan { cursor: crosshair; }
+.sel-list { position: absolute; top: 60px; left: 12px; z-index: 6; width: min(280px, calc(100% - 24px)); max-height: min(420px, 55vh); overflow-y: auto;
+  padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .97); box-shadow: var(--shadow-float); font-size: 13px; color: var(--ink); }
+.sel-list[hidden] { display: none; }
+.sel-list .sel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.sel-list ul { list-style: none; margin: 0; padding: 0; }
+.sel-list .sel-items li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 0; border-top: 1px solid var(--drafting); }
+.sel-list .sel-items li:first-child { border-top: 0; }
+.sel-list .sel-sub { margin: 8px 0 2px; font-size: 12px; font-weight: 700; color: var(--graphite); }
+.sel-list .sel-sub.bad { color: var(--nofit); }
+.sel-list .sel-why li { padding: 2px 0; font-size: 12px; color: var(--graphite); }
+.sel-list .sel-why.bad li { color: var(--nofit); }
+.sel-list .sel-why.warn li { color: var(--cond); }
+.plan .sel-mark { fill: rgba(31, 95, 184, .10); stroke: #1f5fb8; pointer-events: none; }
+.plan .sel-mark.cand { fill: rgba(47, 127, 216, .08); stroke: #2f7fd8; stroke-dasharray: .06 .04; }
+.plan .sel-mark.bad { fill: rgba(214, 31, 31, .14); stroke: #d61f1f; }
+.plan .sel-pivot { pointer-events: none; fill: none; stroke: #1f5fb8; }
+@media (pointer: coarse) { .sel-list .sel-items button { min-height: 36px; min-width: 48px; } }
+.sel-list .sel-ask { margin: 0 0 10px; padding: 10px; border-radius: 10px; background: #fff4f4; border: 1px solid rgba(214, 31, 31, .25); }
+.sel-list .sel-ask-btn { display: flex; gap: 6px; margin-top: 8px; }
+.sel-list .sel-sub.warn { color: var(--cond); }
+.sel-list .sel-fold { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: default; }
+.sel-list .sel-caret { display: none; }
+@media (max-width: 720px) {
+  /* 좁은 화면: 채광 토글 줄 아래·보기 버튼 오른쪽에 머리줄만, 눌러서 편다 (아래 조작 막대와 가구를 가리지 않게) */
+  .sel-list { top: 58px; left: 96px; width: calc(100% - 104px); max-height: 45%; padding: 6px 10px; }
+  .sel-list .sel-fold { cursor: pointer; min-height: 32px; }
+  .sel-list .sel-caret { display: inline; transition: transform .15s; }
+  .sel-list.open .sel-caret { transform: rotate(180deg); }
+  .sel-list:not(.open) .sel-body { display: none; }
+  .sel-list .sel-head { margin-bottom: 0; }
+  .act-bar.sel-temp { flex-wrap: nowrap; }
+  .act-bar.sel-temp .act-tag, .act-bar.sel-temp #actUnsel { display: none; }
+  .act-bar.sel-temp .act { min-width: 0; padding: 6px 4px; font-size: 11px; }
+}
