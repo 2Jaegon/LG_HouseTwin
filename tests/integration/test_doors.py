@@ -284,3 +284,38 @@ def test_restore_snapshot_uses_restored_measurements_before_clamping_saved_door(
     assert restored["limit"]["value"] == 980
     assert svc._load_room(pid).walls[0].measured is None
     assert [z["zone_id"] for z in svc.list_zones(pid)] == [original_zone["zone_id"]]
+
+
+def test_selection_move_turn_restore_remove_rechecks_same_door(env):
+    c, svc, pid, _ = env
+    p = svc.get_project(pid)
+    p["scene_state"]["placements"] = [{**box(x=3.6, z=.385), "size_m": [.1, .9, .6]}]
+    svc._save_project(p)
+    installed = put(env, body(state={"value": 980})).json()["door"]
+    assert installed["limit"]["value"] == 570
+    path = f"/api/projects/{pid}/selection"
+    move = {"op": "move", "ids": ["block"], "delta_xz": [-.2, 0]}
+    before = svc.get_project(pid)
+    trial = c.post(path, json={**move, "dry_run": True})
+    assert trial.status_code == 200 and trial.json()["applied"] is False
+    assert svc.get_project(pid) == before
+    moved = c.post(path, json=move)
+    assert moved.status_code == 200 and moved.json()["applied"] is True, moved.text
+    original_poses = moved.json()["before"]
+
+    def check(limit):
+        doors = saved(env)
+        assert len(doors) == 1 and doors[0]["install_id"] == installed["install_id"]
+        assert doors[0]["opening_id"] == "O1"
+        assert doors[0]["limit"]["value"] == limit
+        assert doors[0]["state"]["value"] <= limit
+
+    check(370)
+    for payload, limit in [
+        ({"op": "turn", "ids": ["block"], "turn_rad": math.pi / 2}, 980),
+        ({"op": "restore", "poses": original_poses}, 570),
+        ({"op": "remove", "ids": ["block"]}, 980),
+    ]:
+        r = c.post(path, json=payload)
+        assert r.status_code == 200 and r.json()["applied"] is True, r.text
+        check(limit)

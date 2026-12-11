@@ -62,6 +62,7 @@ from .service_cooktop import CooktopMixin
 from .service_design import DesignMixin
 from .service_doors import DoorMixin
 from .service_groups import GroupMixin
+from .service_select import SelectionMixin
 from .service_home import HomeMixin, new_home
 from .service_lights import LightMixin
 from .service_curtains import CurtainMixin
@@ -189,7 +190,7 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
+class Service(CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
@@ -775,7 +776,8 @@ class Service(CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, Light
         room = self._load_room(pid)
         base = scan_faces(self._scan_base(pid))  # 도면 면에는 스캔이 잰 방 쪽 면을 댄다 (벽선은 두께 가운데 줄)
         pl, found = self._find_place(read.scale_from, plan, base)
-        fp = {**fp, "scale_from": read.scale_from, "image": self._plan_image(fp, plan), "match": found}
+        fp = {**fp, "scale_from": read.scale_from, "dims_checked": read.scale_from == "dimensions" and self._numbers_checked(read),
+              "image": self._plan_image(fp, plan), "match": found}
         return self._apply_place(p, fp, room, plan, pl)
 
     @staticmethod
@@ -934,11 +936,18 @@ class Service(CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, Light
         room = scan = self._from_base(self._scan_base(pid), room, drop=fp.get("objects") or (), calibrated=fp.get("calibrated"))
         dims = fp.get("scale_from") == "dimensions"
         changed, added, diffs, plan_objects, calibrated = [], [], [], [], {}
+        size = "none"
         if pl.found:
-            if dims and not (PLAN_SCALE_OK[0] <= pl.scale <= PLAN_SCALE_OK[1]):
-                raise Invalid("도면과 스캔 크기가 너무 달라요. 도면에 맞추기에서 크기를 다시 맞춰 주세요")
+            same = PLAN_SCALE_OK[0] <= pl.scale <= PLAN_SCALE_OK[1]
+            if dims and not same:
+                if self._dims_checked(pid, fp):
+                    raise Invalid("도면과 스캔 크기가 너무 달라요. 도면에 맞추기에서 크기를 다시 맞춰 주세요")
+                # 치수 숫자를 그림 눈금과 맞춰 보지 못한 도면 (AI가 그림 전체를 보고 어림한 좌표)은 축척을 믿을 수 없다.
+                # 사람이 다른 크기로 놓았으면 그 크기를 믿고, 치수 없는 도면처럼 모양만 도면·크기는 스캔으로 합친다
+                dims = False
             # 도면 기준 구조: 집 전체 벽·문·창·바닥은 도면으로, 스캔은 가구와 디테일을 더한다 (지예, 2026-12-02 · 12-07).
             # 치수가 적힌 도면은 도면 길이 그대로, 어림한 도면은 모양만 도면이고 크기는 스캔에 맞춘다.
+            size = "plan" if dims else "scan"
             lengths = {}
             place = (pl.rot_deg, pl.scale, pl.tx, pl.ty)
             ceiling = scan_ceiling_m(room.walls)  # 천장은 스캔 벽의 최대 높이 (지예, 2026-12-08)
@@ -992,7 +1001,7 @@ class Service(CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, Light
         diffs = [{**d, "asked": d["key"] in asked} for d in diffs]
         p["floorplan"] = {**fp, "place": pl.as_dict(), "note": None, "diffs": diffs,
                           "objects": [o.object_id for o in plan_objects], "calibrated": calibrated,
-                          "applied": {"walls": fixed, "openings": changed, "added": added, "by": by, "at": now()}}
+                          "applied": {"walls": fixed, "openings": changed, "added": added, "by": by, "size": size, "at": now()}}
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
         self._rebuild(pid)
@@ -1054,7 +1063,28 @@ class Service(CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, Light
         return {"scan": [line(w) for w in room.walls], "scan_openings": gaps(room),
                 "plan": {"walls": [line(w) for w in plan.walls], "openings": gaps(plan)},
                 "image": fp.get("image"), "place": fp.get("place"), "scale_from": fp.get("scale_from"),
-                "applied": fp.get("applied"), "match": fp.get("match")}
+                "dims_checked": self._dims_checked(pid, fp), "applied": fp.get("applied"), "match": fp.get("match")}
+
+    @staticmethod
+    def _numbers_checked(read) -> bool:
+        """치수 숫자를 줄마다 읽어 그림 눈금과 맞춰 본 읽기인지 (core.plan_read). 못 맞춰 봤으면 AI가 그림 전체를 보고 어림한 좌표다"""
+        from .plan_read import SIZE_ONLY_NOTE
+
+        return bool(read.dim_values) and SIZE_ONLY_NOTE not in read.notes
+
+    def _dims_checked(self, pid: str, fp: dict) -> bool:
+        """치수가 적힌 도면의 축척을 믿어도 되는지. 이 표시가 없던 때 올린 도면은 남겨 둔 읽기(plan/read.json)로 정하고,
+        그것도 없으면 예전처럼 믿는다"""
+        if fp.get("scale_from") != "dimensions":
+            return False
+        if "dims_checked" in fp:
+            return bool(fp["dims_checked"])
+        from worker.plan_room import PlanRead
+
+        f = self.pdir(pid) / "plan" / "read.json"
+        if not f.exists():
+            return True
+        return self._numbers_checked(PlanRead.model_validate_json(f.read_text(encoding="utf-8")))
 
     def set_floorplan_place(self, pid: str, rot_deg: float | None = None, scale: float | None = None,
                             tx: float | None = None, ty: float | None = None, auto: bool = False) -> dict:
@@ -2605,6 +2635,13 @@ class Service(CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, Light
 
     def delete_placement(self, pid: str, placement_id: str) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
+        self._drop_placement(p, placement_id)
+        self._rejudge_all(room, p)
+        self._save_project(p)
+        return self._rebuild(pid)
+
+    def _drop_placement(self, p: dict, placement_id: str) -> None:
+        """놓은 것 하나 빼기 (저장은 부른 쪽이). 여러 개 지우기(service_select)도 같은 규칙을 쓴다."""
         self._find_placement(p, placement_id)
         if self._laundry_linked(p,placement_id):
             raise Invalid("적층 건조기를 먼저 분리하거나 빼 주세요")
@@ -2617,9 +2654,6 @@ class Service(CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, Light
                                           and y.get("in_cab") != placement_id]
         if "locked" in p["scene_state"]:  # 지운 물건은 고정 목록에서도 뺀다
             p["scene_state"]["locked"] = [i for i in p["scene_state"]["locked"] if i != placement_id]
-        self._rejudge_all(room, p)
-        self._save_project(p)
-        return self._rebuild(pid)
 
     def set_locked(self, pid: str, item_id: str, locked: bool = True) -> dict:
         """고정: 놓은 물건이나 스캔 가구를 화면에서 끌어도 안 움직이게 한다. 목록만 적고 자리는 건드리지 않는다."""

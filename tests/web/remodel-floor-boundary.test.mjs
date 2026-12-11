@@ -9,7 +9,7 @@ const floor=[[0,0],[4,0],[4,3],[0,3]];
 const placed=(id,x,z,extra={})=>({placement_id:id,sku:'decor:table',size_m:[1.2,1,.6],center_xz:[x,z],yaw_rad:Math.PI/2,...extra});
 function fixture(placements=[placed('p',2,1.5)]) {
   const scope={project:{scene_state:{placements}},room:{floor,walls:[],objects:[],openings:[]},colBody,bodiesFrom,moveThrough,wallLines,sweep,fitsFloor,floorsFrom,tucks,
-    decorList:[],isDecor:()=>true,slotOf:()=>null,DOOR_BACK_M:{},toast(){}};
+    decorList:[],isDecor:()=>true,slotOf:()=>null,DOOR_BACK_M:{},toast(){},boxRun:null};
   scope.plOf=id=>scope.project.scene_state.placements.find(p=>p.placement_id===id);
   scope.objOf=id=>scope.room.objects.find(o=>o.object_id===id);
   return scope;

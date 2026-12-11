@@ -29,7 +29,7 @@ function setup() {
   const calls = [];
   const env = { THREE, createEdgePan, perspectiveWorldPerPixel, alive: true, walk: null, cam, ctl: { target: new THREE.Vector3(), enabled: false },
     edgePan: createEdgePan(), edgePointer: null, externalEdgeDrag: false, camGlide: null, held: null, dragging: null, down: null, grabbing: null,catalogDrag:null,catalogPreview:null,
-    stretchDrag: null, ringDrag: null, lightDrag: null, opDrag: null, wallDrag: null, rotKey: false, wallHoverMode: false, model: null,
+    stretchDrag: null, ringDrag: null, lightDrag: null, opDrag: null, wallDrag: null, boxDrag: null, rotKey: false, wallHoverMode: false, model: null,
     GRAB_PX: 6, CLICK_PX: 6, SPIN_RAD_PER_PX: .012, SNAP_RAD: Math.PI / 4,
     renderer: { domElement: { style: {}, getBoundingClientRect: () => rect, clientHeight: 600 }, shadowMap: { needsUpdate: false } },
     handlers: { onHoldMove: (h, at) => calls.push({ type: 'held', at: [...at], edgePanning: !!h.edgePanning }),

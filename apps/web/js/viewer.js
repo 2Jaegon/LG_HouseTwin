@@ -398,7 +398,22 @@ export function makeViewer(el, handlers = {}) {
   outlineG.name = "multiOutline";
   scene.add(outlineG);
   const outlineMats = { group: new THREE.LineBasicMaterial({ color: 0xa50034, depthTest: false, transparent: true, opacity: 0.95 }),
-    pick: new THREE.LineBasicMaterial({ color: 0x4a4a4a, depthTest: false, transparent: true, opacity: 0.9 }) };
+    pick: new THREE.LineBasicMaterial({ color: 0x4a4a4a, depthTest: false, transparent: true, opacity: 0.9 }),
+    // 드래그로 고르는 중인 후보(파랑)와 옮기거나 돌리면 막히는 것(빨강). 선택 모드에서 고른 것은 파랑 진하게
+    cand: new THREE.LineBasicMaterial({ color: 0x2f7fd8, depthTest: false, transparent: true, opacity: 0.75 }),
+    sel: new THREE.LineBasicMaterial({ color: 0x1f5fb8, depthTest: false, transparent: true, opacity: 0.95 }),
+    bad: new THREE.LineBasicMaterial({ color: 0xd61f1f, depthTest: false, transparent: true, opacity: 0.95 }) };
+  // 여러 개 돌리기 기준점: 고른 것 전체 바닥 윤곽 가운데에 둥근 표시와 십자
+  const pivotG = new THREE.Group();
+  pivotG.name = "selPivot"; pivotG.visible = false;
+  {
+    const m = new THREE.MeshBasicMaterial({ color: 0x1f5fb8, depthTest: false, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.09, 0.12, 40), m); ring.rotation.x = -Math.PI / 2; ring.renderOrder = 11;
+    const bar = (w, d) => { const b = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); b.rotation.x = -Math.PI / 2; b.renderOrder = 11; return b; };
+    pivotG.add(ring, bar(0.34, 0.02), bar(0.02, 0.34));
+    pivotG.traverse((o) => { o.raycast = () => {}; });
+  }
+  scene.add(pivotG);
   let ringInfo = null, ringDrag = null, wasBusy = false;
   const ringChip = document.createElement("div");
   ringChip.className = "rot-chip";
@@ -706,6 +721,7 @@ export function makeViewer(el, handlers = {}) {
   let wallDrag = null; // 발코니 확장: 고른 벽을 바닥을 따라 수직으로 끌기 ({id, moved})
   let opDrag = null; // 고른 창·문을 벽 따라 끌기 ({id, seg: 그 벽 {start, end}, t0: 누른 자리, moved})
   let grabbing = null, rotKey = false; // 누른 채 끌어 잡기, E를 누른 채 돌리기
+  let boxDrag = null; // 선택 모드에서 빈 곳부터 끌어 사각형으로 고르기 ({id, x, y}). 화면(handlers.boxMode)이 켰을 때만
   const GRAB_PX = 6, SPIN_RAD_PER_PX = 0.012, SNAP_RAD = Math.PI / 4, WHEEL_RAD = Math.PI / 12;
   const edgePan = createEdgePan();
   const visibleFloorOrigin = createVisibleFloorOrigin(THREE);
@@ -1631,9 +1647,11 @@ export function makeViewer(el, handlers = {}) {
     hovered.forEach((m) => wallGlow(m, wallHoverMode ? 0.26 : 0.22, wallHoverMode ? "#4f8a5b" : undefined));
   };
   let look = null, lookFrom = null; // 마우스가 풀려 있을 때(Esc 뒤, 터치) 끌어서 둘러보기. lookFrom = 누른 자리
+  const cancelBox = () => { if (!boxDrag) return; boxDrag = null; ctl.enabled = true; handlers.onBoxCancel?.(); };
   const onDown = (e) => {
     if(catalogDrag?.pointerId!=null && e.pointerId!=null && e.pointerId!==catalogDrag.pointerId)return;
     stopEdgePan();
+    if (boxDrag && e.pointerId !== boxDrag.id) { cancelBox(); return; } // 두 손가락이면 고르기를 그만두고 화면을 돌린다
     if (walk) {
       e.stopPropagation(); // 둘러보기에서는 고르기·집어 들기·배치 없음
       stopGlide();
@@ -1651,6 +1669,15 @@ export function makeViewer(el, handlers = {}) {
     if (end) { e.preventDefault(); startStretch(e, end); return; }
     if (ringAt(e)) { e.preventDefault(); startRing(e); return; }
     const hit = pick(e);
+    // 선택 모드: 물건이 아닌 곳(바닥·벽·빈 곳)부터 끌면 사각형으로 고른다. 물건 위는 원래대로(고른 것은 잡아 옮기고, 누르면 넣고 빼기)
+    if (handlers.boxMode?.() && hit?.type !== "placement" && hit?.type !== "object" && !held) {
+      e.preventDefault();
+      ctl.enabled = false;
+      boxDrag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      renderer.domElement.setPointerCapture?.(e.pointerId);
+      handlers.onBoxStart?.(e);
+      return;
+    }
     down = { x: e.clientX, y: e.clientY, hit, p: floorPoint(e) };
     if(hit?.type==='preview' && catalogPreview){
       const base=catalogPreview.base_m || 0,at=planePoint(e,base);
@@ -1720,6 +1747,7 @@ export function makeViewer(el, handlers = {}) {
       }
       return;
     }
+    if (boxDrag) { if (e.pointerId === boxDrag.id) handlers.onBoxMove?.(e, boxDrag); return; }
     if (walk) {
       if (look) {
         const perPx = lookRadPerPx(cam.fov, renderer.domElement.clientHeight); // 끈 만큼만 돈다
@@ -1835,6 +1863,12 @@ export function makeViewer(el, handlers = {}) {
     if(catalogDrag?.pointerId!=null && e.pointerId!=null && e.pointerId!==catalogDrag.pointerId)return;
     stopEdgePan();
     if(catalogDrag){catalogDrag=null;down=null;ctl.enabled=true;return;}
+    if (boxDrag) {
+      if (e.pointerId !== boxDrag.id) return;
+      const b = boxDrag; boxDrag = null; ctl.enabled = true;
+      handlers.onBoxEnd?.(e, b);
+      return;
+    }
     if (walk) {
       const click = !!look && clickLocks(lookFrom, { x: e.clientX, y: e.clientY }, e.pointerType);
       look = lookFrom = null;
@@ -1890,6 +1924,7 @@ export function makeViewer(el, handlers = {}) {
   dom.addEventListener("lostpointercapture", stopEdgePointer);
   document.addEventListener("keydown", stopEdgeKey, true);
   dom.addEventListener("pointerleave", () => handlers.onLeave?.());
+  dom.addEventListener("pointercancel", cancelBox);
   // 잡고 있는 동안 휠을 굴리면 15°씩 돈다 (화면 확대는 잠시 쉰다)
   el.addEventListener("wheel", (e) => {
     if (!held || held.dropping) return;
@@ -2494,13 +2529,69 @@ export function makeViewer(el, handlers = {}) {
       for (const c of [...outlineG.children]) { outlineG.remove(c); c.geometry.dispose(); }
       for (const b of boxes || []) {
         const pad = 0.015, g = new THREE.EdgesGeometry(new THREE.BoxGeometry(b.w + pad * 2, b.h + pad * 2, b.d + pad * 2));
-        const ln = new THREE.LineSegments(g, b.group ? outlineMats.group : outlineMats.pick);
+        const ln = new THREE.LineSegments(g, outlineMats[b.tone] || (b.group ? outlineMats.group : outlineMats.pick));
         ln.position.set(b.xz[0], (b.y0 || 0) + b.h / 2, b.xz[1]);
         ln.rotation.y = rotY("placement", b.yaw);
         ln.renderOrder = 10;
         ln.userData.outlineOf = b.id;
         outlineG.add(ln);
       }
+    },
+    /** 여러 개 돌리기 기준점 표시 (xz 또는 null) */
+    setPivot(xz) {
+      pivotG.visible = !!xz && !walk;
+      if (xz) pivotG.position.set(xz[0], 0.02, xz[1]);
+    },
+    boxing: () => !!boxDrag,
+    cancelBoxSelection: cancelBox,
+    /** 화면에 비친 놓은 물건·스캔 가구: 물건마다 돌린 상자 8꼭짓점의 화면 좌표(clientX/Y)와 보이는지.
+     *  한 제품의 문·손잡이·다리는 한 상자로 묶는다. 보이는지: 물건 안쪽 몇 점으로 카메라에서 광선을 쏴서
+     *  처음 맞는 것이 그 물건인 점이 하나라도 있으면 보인다 (벽 뒤·다른 가구 밑에 완전히 가린 것은 빠진다). */
+    screenItems() {
+      const r = renderer.domElement.getBoundingClientRect();
+      cam.updateMatrixWorld();
+      const toPx = (v) => { const q = v.clone().project(cam); return [r.left + (q.x + 1) / 2 * r.width, r.top + (1 - q.y) / 2 * r.height, q.z]; };
+      const shown = (o) => { for (let n = o; n; n = n.parent) if (!n.visible) return false; return !o.material || (Array.isArray(o.material) ? o.material.some(m => m.visible !== false) : o.material.visible !== false); };
+      const ownerOf = (o) => { for (let n = o; n; n = n.parent) { if (n.userData?.placementId) return n.userData.placementId; if (n.userData?.objectId) return n.userData.objectId; if (n.userData?.kind === "object" && n.isMesh && !n.userData.shared) return n.name; } return null; };
+      const occ = [];
+      model?.traverse((o) => { if (o.isMesh && shown(o)) occ.push(o); });
+      products.traverse((o) => { if (o.isMesh && shown(o)) occ.push(o); });
+      openingDoors.group.traverse((o) => { if (o.isMesh && shown(o)) occ.push(o); });
+      curtainLayer.group.traverse((o) => { if (o.isMesh && shown(o)) occ.push(o); });
+      const rc = new THREE.Raycaster(), eye = cam.getWorldPosition(new THREE.Vector3());
+      const seen = (id, pts) => pts.some((p) => {
+        const dir = p.clone().sub(eye), dist = dir.length();
+        rc.set(eye, dir.normalize()); rc.far = dist + 0.01;
+        const h = rc.intersectObjects(occ, false)[0];
+        return !h || h.distance >= dist - 0.02 || ownerOf(h.object) === id;
+      });
+      const out = [];
+      const add = (kind, id, root, nodes) => {
+        const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), box = new THREE.Box3(), tmp = new THREE.Box3();
+        for (const n of nodes) n.traverse((o) => {
+          if (!o.isMesh || !shown(o) || !o.geometry) return;
+          if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+          tmp.copy(o.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+          box.union(tmp);
+        });
+        if (box.isEmpty()) return;
+        const { min: a, max: b } = box, c = box.getCenter(new THREE.Vector3());
+        const corners = [];
+        for (const x of [a.x, b.x]) for (const y of [a.y, b.y]) for (const z of [a.z, b.z]) corners.push(new THREE.Vector3(x, y, z).applyMatrix4(root.matrixWorld));
+        const px = corners.map(toPx);
+        if (px.some((q) => q[2] > 1 || q[2] < -1)) return; // 카메라 뒤
+        const inner = [c, new THREE.Vector3(c.x, b.y - 0.01, c.z), ...[[0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]].map(([u, w]) =>
+          new THREE.Vector3(c.x + (b.x - a.x) / 2 * u, b.y - 0.01, c.z + (b.z - a.z) / 2 * w))].map((v) => v.applyMatrix4(root.matrixWorld));
+        out.push({ kind, id, pts: px.map((q) => [q[0], q[1]]), visible: seen(id, inner) });
+      };
+      for (const g of products.children) if (g.userData.placementId && shown(g)) add("placement", g.userData.placementId, g, [g]);
+      const objs = new Map();
+      model?.traverse((o) => {
+        const id = o.userData.objectId || (o.isMesh && o.userData.kind === "object" && !o.userData.shared ? o.name : null);
+        if (id && shown(o)) { if (!objs.has(id)) objs.set(id, []); objs.get(id).push(o); }
+      });
+      for (const [id, nodes] of objs) add("object", id, nodes[0], nodes);
+      return out;
     },
     /** 집어 들기. item = {kind: "placement"|"object", id, xz, yaw}. grab = 누른 점과 물건 중심의 차이 */
     hold(item, grabPoint, members = []) {
@@ -2557,7 +2648,7 @@ export function makeViewer(el, handlers = {}) {
       placeStretch();
     },
     stretching: () => !!stretchDrag,
-    held: () => held && { kind: held.kind, id: held.id, xz: [...held.xz], yaw: held.yaw, surface: held.surface, y: held.nodes[0]?.node.position.y ?? 0 },
+    held: () => held && { kind: held.kind, id: held.id, xz: [...held.xz], start: [...held.start], group: held.group, yaw: held.yaw, surface: held.surface, y: held.nodes[0]?.node.position.y ?? 0 },
     /** E를 누르고 있는지 (잡은 물건을 마우스로 돌리는 중) */
     spinKey(on) { rotKey = !!on && !!held; },
     moveHeld(dx, dz) { if (held && held.surface !== "wall") { held.xz = blockHeld([held.xz[0] + dx, held.xz[1] + dz]); handlers.onHoldMove?.(held, held.xz); } },

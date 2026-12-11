@@ -1,7 +1,7 @@
 // 도면에서 스캔 자리 찾기 결과를 화면 말·요청으로 바꾸기 (apps/web/js/planmatch.js). 실행: node --test tests/web/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { badgeSpots, canTap, matchSay, matchState, missSentence, placeOf, shownCandidates, startPick, tapBody } from "../../apps/web/js/planmatch.js";
+import { badgeSpots, canResize, canTap, dimsUnchecked, matchSay, matchState, missSentence, placeOf, shownCandidates, sizeNote, startPick, tapBody } from "../../apps/web/js/planmatch.js";
 
 const cand = (tx) => ({ rot_deg: 90, scale: 1, tx, ty: -2.1, center: [5.5, 1.5], fit: 1, support: 1, doubts: [], sure: false });
 
@@ -90,4 +90,21 @@ test("번호 동그라미: 가운데가 겹치는 후보(같은 곳, 방향만 �
   // 셋이 겹치고 하나는 따로: 겹친 것끼리만 벌린다 (번호 차례가 왼쪽부터)
   assert.deepEqual(badgeSpots([at(2, 3), at(6, 3), at(2.1, 3), at(2, 3.1)], 0.4), [[1.6, 3], [6, 3], [2, 3], [2.4, 3]]);
   assert.deepEqual(badgeSpots([], 0.5), []);
+});
+
+test("치수 숫자를 확인하지 못한 도면은 크기 손잡이를 보이고, 문장이 크기를 맞추라고 말한다", () => {
+  assert.equal(canResize({ scale_from: "dimensions", dims_checked: true }), false);
+  assert.equal(canResize({ scale_from: "dimensions" }), false);                       // 이 표시가 없던 때 올린 도면
+  assert.equal(canResize({ scale_from: "dimensions", dims_checked: false }), true);
+  assert.equal(canResize({ scale_from: "door_width" }), true);
+  assert.equal(dimsUnchecked({ scale_from: "door_width", dims_checked: false }), false); // 치수 없는 도면은 원래 어림이다
+  assert.equal(dimsUnchecked({ scale_from: "dimensions", dims_checked: false }), true);
+  assert.match(missSentence({ status: "ambiguous" }, true), /치수를 확인하지 못했어요.*크기/);
+  assert.match(missSentence({ status: "none" }, true), /치수를 확인하지 못했어요.*크기/);
+  assert.match(matchSay({ state: "none", tap: true, unchecked: true }), /네모 손잡이로 크기/);
+  assert.match(matchSay({ state: "ambiguous", n: 2, shown: 2, tap: true, unchecked: true }), /네모 손잡이로 크기/);
+  assert.doesNotMatch(matchSay({ state: "ambiguous", n: 2, shown: 2, tap: true }), /네모 손잡이/);
+  assert.equal(sizeNote({ scale_from: "dimensions", applied: { size: "plan" } }), "");
+  assert.match(sizeNote({ scale_from: "dimensions", applied: { size: "scan" } }), /치수를 확인하지 못해 크기는 스캔/);
+  assert.match(sizeNote({ scale_from: "door_width", applied: { size: "scan" } }), /치수가 없어 크기는 스캔/);
 });

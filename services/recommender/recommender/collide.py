@@ -401,3 +401,43 @@ def sweep(movers: list[dict], delta, obstacles: list[dict], *, floors=()) -> dic
     # 벽을 따라 미끄러지는 2차 경로도 바닥 밖으로 나가지 않는다.
     clipped=_floor_sweep(movers,result['delta'],floors)
     return clipped or (boundary if boundary and result['hit'] is None else result)
+
+
+# ---- 선택 묶음 돌리기 (여러 개를 한 묶음으로, 기준점 둘레로) ----
+def turn_body(m: dict, pivot, angle: float) -> dict:
+    """상자 하나를 pivot 둘레로 angle만큼 돌린 모습. 자리는 돌리고 방향(yaw)은 같은 만큼 더한다."""
+    c, s = math.cos(angle), math.sin(angle)
+    dx, dy = m["xz"][0] - pivot[0], m["xz"][1] - pivot[1]
+    return {**m, "xz": [pivot[0] + dx * c - dy * s, pivot[1] + dx * s + dy * c], "yaw": m["yaw"] + angle}
+
+
+def turn_sweep(movers: list[dict], pivot, angle: float, obstacles: list[dict], *, floors=()) -> dict:
+    """movers를 pivot 둘레로 angle만큼 같이 돌릴 때 끝 자리와 도는 길을 본다 (옮기기 sweep과 같은 겹침 규칙).
+
+    - 구성원끼리는 같이 돌아 서로 막지 않는다. 처음부터 겹쳐 있던 바깥 상자는 그 구성원에게는 판정하지 않는다
+      (겹침 깊이 SAT는 돌리면 저절로 달라져서 제자리에서 돌기만 해도 막게 된다. 식탁 밑에 남긴 의자 같은 허용 겹침).
+    - 바닥 경계: 처음에 바닥 안이던 구성원이 도중이나 끝에 바닥 밖으로 나가면 막힌다 ('__floor__').
+    돌려주는 것: {ok, hits: [{by: 막힌 구성원, hit: 막은 것}]} — 구성원마다 처음 막힌 것 하나씩. 멈추지 않고 되돌린다는 뜻.
+    """
+    angle = float(angle)
+    if not movers or abs(angle) < 1e-12:
+        return {"ok": True, "hits": []}
+    reach = max(math.dist(m["xz"], pivot) + math.hypot(m["w"], m["d"]) / 2 for m in movers)
+    obs = [o for o in obstacles if math.dist(o["xz"], pivot) <= reach + math.hypot(o["w"], o["d"]) / 2 + 1e-6]
+    free = {m["id"]: [o for o in obs if penetration(m, o)[0] <= EPS_M] for m in movers}
+    inside = {m["id"] for m in movers if not floors or fits_floor([m], [0, 0], floors)}
+    n = min(MAX_STEPS, max(2, math.ceil(reach * abs(angle) / STEP_M)))
+    hits: dict[str, str] = {}
+    for i in range(1, n + 1):
+        a = angle * i / n
+        for m in movers:
+            if m["id"] in hits:
+                continue
+            t = turn_body(m, pivot, a)
+            o = next((o for o in free[m["id"]] if penetration(t, o)[0] > EPS_M), None)
+            if o is not None:
+                hits[m["id"]] = o["id"]
+            elif floors and m["id"] in inside and not fits_floor([t], [0, 0], floors):
+                hits[m["id"]] = "__floor__"
+    out = [{"by": m["id"], "hit": hits[m["id"]]} for m in movers if m["id"] in hits]
+    return {"ok": not out, "hits": out}
