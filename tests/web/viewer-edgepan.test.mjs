@@ -126,3 +126,8 @@ test('실제 프레임 루프·정지 이벤트·dispose에 자동 이동 처리
   const e = setup(); e.api.edgeDrag(true, pointer()); method('cancelHold', e)(); assert.equal(e.edgePan.active(), false);
   e.api.edgeDrag(true, pointer()); method('dropHold', e)(); assert.equal(e.edgePan.active(), false);
 });
+
+test('걷기 모드로 바꾸면 일반 프레임 루프가 쉬어도 외부 드래그 자동 이동을 종료한다', () => {
+  const e = setup(); e.api.edgeDrag(true, pointer()); e.walk = {}; e.isBlocked = () => false;
+  method('setWalk', e)({}); assert.equal(e.edgePan.active(), false); assert.equal(e.externalEdgeDrag, false);
+});
