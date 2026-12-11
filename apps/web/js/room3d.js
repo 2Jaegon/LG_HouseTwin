@@ -530,7 +530,7 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
   for (const f of Object.values(finishes.floors || {})) {
     if (!(f.polygon?.length >= 3)) continue;
     const xs = f.polygon.map((p) => p[0]), zs = f.polygon.map((p) => p[1]);
-    const zone = new THREE.Mesh(outlineGeometry(f.polygon), finishMaterial(f.finish, f.tone, Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)));
+    const zone = new THREE.Mesh(outlineGeometry(f.polygon), finishMaterial(f.finish, f.tone, Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs), { polygonOffset: true, polygonOffsetFactor: -1 })); // 집 바닥과 겹쳐 깜빡이지 않게
     zone.rotation.x = -Math.PI / 2;
     zone.position.y = 0.001;
     zone.receiveShadow = true;
