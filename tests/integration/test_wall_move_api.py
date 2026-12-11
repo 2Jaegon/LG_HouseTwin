@@ -117,3 +117,19 @@ def test_window_can_be_put_on_a_wall_from_the_editor(c, pid):
     assert (o["wall_id"], o["sill_m"], o["height_m"], o["style"]) == (wid, 0.9, 1.2, "sliding2")
     c.post(f"/api/projects/{pid}/walls/undo")
     assert not any(o["opening_id"] == oid for o in room(c, pid)["openings"])
+
+
+def test_pushing_past_the_sash_carries_it_out_in_one_undo(c, pid, svc):
+    # 지예: 벽을 끌 수 있는 길이가 딱 새시까지였다. 새시를 지나 밀면 새시와 합친 뒤 새시째 바깥으로, 되돌리기는 한 번에
+    from core.models import Room, ScannedDims, Wall
+    W = lambda i, a, b: Wall(wall_id=i, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=1.0, height_m=2.4))  # noqa: E731
+    svc._save_room(pid, Room(source="floorplan_image", walls=[
+        W("w1", (0, 0), (4, 0)), W("w2", (4, 0), (4, 3)), W("w3", (4, 3), (0, 3)), W("w4", (0, 3), (0, 0)),
+        W("w5", (0, 3), (0, 4.5)), W("w6", (4, 3), (4, 4.5)), W("w7", (0, 4.5), (4, 4.5))]))
+    before = room(c, pid)
+    r = c.post(f"/api/projects/{pid}/walls/w3/move", json={"distance_m": 2.0})
+    assert r.status_code == 200, r.text
+    assert r.json()["carried"] == "w7" and r.json()["merged"] and "legs" not in r.json()
+    assert wall_of(c, pid, "w7")["start"][1] == pytest.approx(5.0)
+    assert c.post(f"/api/projects/{pid}/walls/undo").status_code == 200
+    assert room(c, pid)["walls"] == before["walls"]

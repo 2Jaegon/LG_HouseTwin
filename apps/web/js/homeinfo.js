@@ -51,6 +51,8 @@ export const purposeChips = (cur) => `<div class="hp-chips" role="group" aria-la
   .map(([k, l]) => `<button type="button" class="hp-chip${k === cur ? " on" : ""}" data-purpose="${k}" aria-pressed="${k === cur}"><i class="zc ${k}"></i>${l}</button>`)
   .join("")}</div>`;
 const HP_TAB_NAME = Object.fromEntries(HP_TABS);
+// 고르기·옮기기 (손 모양, lucide 'hand' 모양을 따름)
+const HAND = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>`;
 const statusChips = (cur) => `<div class="hp-chips st" role="group" aria-label="새로 찍을 핀 상태">${Object.entries(PIN_STATUS)
   .map(([k, l]) => `<button type="button" class="hp-chip lg-chip s-${k}${k === cur ? " on" : ""}" data-status="${k}" aria-pressed="${k === cur}">${l}</button>`)
   .join("")}</div>`;
@@ -305,11 +307,12 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   // 영역 탭: 용도 칩은 늘 보인다. 고른 영역이 있으면 그 영역 용도를 바꾸고, 없으면 누른 용도로 그리기를 켠다
   const zoneSide = () => {
     const z = sel?.type === "zone" ? zones.find((q) => q.zone_id === sel.id) : null;
-    const tip = z ? "누르면 이 영역 용도가 바뀌어요. 새로 그리려면 고른 영역을 다시 눌러 풀어 주세요"
+    const tip = z ? "다른 용도를 누르면 이 영역이 바로 그 용도로 바뀌어요"
       : tool === "zone" ? `${draft.length >= 3 ? "첫 점을 누르면 영역이 닫혀요" : "도면에서 꼭짓점을 차례로 눌러 주세요"} · 벽·격자에 붙어요 (Alt: 자유롭게)`
       : "용도를 누르고 도면에 꼭짓점을 찍어 그려요";
-    return `<h3>${z ? `${esc(zoneName(z))} 용도` : "그릴 영역 용도"}</h3><p class="hint-sm">${tip}</p>
+    return `<h3>${z ? `${esc(zoneName(z))} 용도 바꾸기` : "그릴 영역 용도"}</h3><p class="hint-sm">${tip}</p>
     ${purposeChips(z ? z.purpose : tool === "zone" ? newPurpose : null)}
+    ${z ? `<button type="button" class="small ghost hp-znew" id="hpZNew">새 영역 그리기</button>` : ""}
     <h3>영역 <span class="count">${zones.length}</span></h3>
     ${zones.length ? `<ul class="hp-zones">${zones.map((z) => `<li><button type="button" class="hp-zone-btn${sel?.type === "zone" && sel.id === z.zone_id ? " on" : ""}" data-pick-zone="${esc(z.zone_id)}"><i class="zc ${esc(z.purpose)}"></i>${esc(zoneName(z))}${zoneName(z) === PURPOSE[z.purpose] ? "" : `<small>${esc(PURPOSE[z.purpose] || z.purpose)}</small>`}</button></li>`).join("")}</ul>`
       : `<p class="hint-sm">아직 영역이 없어요. 첫 점을 다시 누르면 영역이 닫혀요.</p>
@@ -387,7 +390,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         <button type="button" class="ghost small" id="hpClose">닫기</button>`}</header>
       <div class="hp-tools">${hpTabs(tab, { owned: showOwned, counts })}
         <div class="hp-acts">
-          <button type="button" class="${tool === "select" && !placing ? "on" : ""}" data-tool="select" aria-pressed="${tool === "select" && !placing}">고르기·옮기기</button>
+          <button type="button" class="hp-hand${tool === "select" && !placing ? " on" : ""}" data-tool="select" aria-pressed="${tool === "select" && !placing}" aria-label="고르기·옮기기" title="고르기·옮기기 (Esc)">${HAND}</button>
           <button type="button" id="hpUndo" title="되돌리기 (Ctrl+Z)"${undoTarget(draft, hist) ? "" : " disabled"}>${IC.undo}되돌리기</button>
         </div>
       </div>
@@ -443,7 +446,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       toast(r.zones.length ? `영역 ${r.zones.length}개를 도면 방 이름으로 만들었어요` : "이름으로 알 수 있는 방이 없어요. 직접 그려 주세요");
       await changed();
     }));
-    el.querySelectorAll("[data-pick-zone]").forEach((b) => (b.onclick = () => { pickZone(b.dataset.pickZone); render(); }));
+    el.querySelectorAll("[data-pick-zone]").forEach((b) => (b.onclick = () => { pickZone(b.dataset.pickZone); tool = "select"; draft = []; render(); })); // 고르면 그리기를 끝내고 용도 칩이 그 영역을 바꾼다
+    el.querySelector("#hpZNew")?.addEventListener("click", () => { sel = null; tool = "zone"; draft = []; render(); });
     el.querySelectorAll("[data-pick-own]").forEach((b) => (b.onclick = () => { sel = { type: "owned", id: b.dataset.pickOwn }; render(); }));
     el.querySelectorAll("[data-place-own]").forEach((b) => (b.onclick = () => { placing = b.dataset.placeOwn; tool = "select"; sel = { type: "owned", id: placing }; render(); }));
     const s = home.suggestions || { owned: [], pins: [] };
@@ -649,10 +653,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         if (!s.close) { draft.push(s.point); render(); return; }
         const r = await post(`/api/projects/${pid}/zones`, { purpose: newPurpose, polygon_m: draft });
         hist.push({ type: "zone", id: r.zone_id });
-        draft = [];
-        tool = "select";
-        sel = { type: "zone", id: r.zone_id };
-        toast(`${PURPOSE[newPurpose]} 영역을 만들었어요. 오른쪽에서 이름·용도를 고칠 수 있어요`);
+        draft = []; // 그리기는 그대로 둔다: 같은 용도로 다음 영역을 이어서 그린다 (끝내기는 손 모양·Esc)
+        toast(`${PURPOSE[newPurpose]} 영역을 만들었어요. 이어서 그리거나, 목록에서 골라 용도를 바꿀 수 있어요`);
         await changed();
         return;
       }

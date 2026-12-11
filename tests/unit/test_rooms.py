@@ -122,3 +122,38 @@ def test_without_closed_room_a_nearby_toilet_decides():
     kitchen = [("toilet", (1.8, 0)), ("stove", (0.8, 0))]  # 주방 가전이 더 가깝다
     assert bath_sinks([("s1", (0, 0))], [], [], kitchen) == set()
     assert bath_sinks([("s1", (0, 0))], [], [], [("toilet", (4, 0))]) == set()  # 너무 멀다
+
+
+def test_area_sides_follow_drawn_zones_not_closed_rooms():
+    """벽지를 영역(직접 그린 것) 단위로: 벽 면마다 앞에 있는 영역 구간. 벽으로 닫히지 않은 영역도 된다."""
+    from worker.rooms import area_sides
+    ws = walls(*BOX)  # 칸막이 없는 한 칸 집을 왼쪽 3 m 주방, 오른쪽 5 m 거실 영역으로 나눴다
+    zones = [{"id": "zk", "polygon": [[0, 0], [3, 0], [3, 5], [0, 5]]}, {"id": "zl", "polygon": [[3, 0], [8, 0], [8, 5], [3, 5]]}]
+    sides = area_sides(ws, zones)
+    (a0, a1, k), (b0, b1, l) = sides["w1"]["left"]
+    assert (k, l) == ("zk", "zl") and a0 == 0 and b1 == 1 and abs(a1 - 0.375) < 0.02 and abs(b0 - 0.375) < 0.02
+    assert sides["w1"]["right"] == []           # 집 밖
+    assert sides["w4"]["left"] == [[0, 1, "zk"]]
+    assert sides["w2"]["left"] == [[0, 1, "zl"]]
+
+
+def test_area_sides_leave_faces_outside_any_zone_empty():
+    from worker.rooms import area_sides
+    sides = area_sides(walls(*BOX), [{"id": "z", "polygon": [[0, 0], [3, 0], [3, 5], [0, 5]]}])
+    assert sides["w2"]["left"] == []
+
+
+def test_closet_strip_is_not_a_room():
+    """붙박이장처럼 깊이 60 cm 남짓한 좁은 칸은 방으로 치지 않는다 (영역 미리 채우기·벽지 방 목록에서 빠진다)."""
+    from worker.rooms import is_nook
+    assert is_nook({"polygon": [[0, 0], [2.4, 0], [2.4, 0.6], [0, 0.6]], "area_m2": 1.44})
+    assert is_nook({"polygon": [[0, 0], [3, 0], [3, 0.8], [0, 0.8]], "area_m2": 2.4})
+    assert not is_nook({"polygon": [[0, 0], [1.5, 0], [1.5, 2.1], [0, 2.1]], "area_m2": 3.15})   # 좁은 욕실
+    assert not is_nook({"polygon": [[0, 0], [1.2, 0], [1.2, 5], [0, 5]], "area_m2": 6.0})        # 복도
+
+
+def test_thin_strip_outside_balcony_is_not_a_room():
+    from worker.rooms import is_nook
+    assert is_nook({"polygon": [[0, 0], [6, 0], [6, 0.3], [0, 0.3]], "area_m2": 1.8})
+    assert is_nook({"polygon": [[0, 0], [9, 0], [9, 0.5], [0, 0.5]], "area_m2": 4.5})
+    assert not is_nook({"polygon": [[0, 0], [1.2, 0], [1.2, 1.5], [0, 1.5]], "area_m2": 1.8})   # 작은 현관

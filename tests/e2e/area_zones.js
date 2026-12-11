@@ -56,6 +56,17 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   const polys = await page.evaluate(() => [...document.querySelectorAll("#hpPlan polygon.zone")].map((g) => g.getAttribute("points")));
   console.log("그린 영역:", polys.join(" | "));
   if (!polys.includes("0.5,4.5 2,4.5 2,5.6 0.5,5.6")) fail("비뚤게 누른 점이 격자·수평·수직에 붙어야 한다");
+  // 영역을 닫아도 그리기는 그대로: 같은 용도 칩이 눌린 채, 고르기·옮기기로 넘어가지 않는다
+  if (!(await page.locator('[data-purpose="other"][aria-pressed="true"]').count()) || (await page.locator('[data-tool="select"].on').count())) fail("영역 하나를 닫은 뒤에도 영역 그리기가 이어져야 한다");
+  await page.screenshot({ path: path.join(SHOTS, "area_2b_keep_drawing.png") });
+  // 잘못 정한 용도는 영역을 골라 칩으로 바꾼다: 기타 → 욕실 → 다시 기타
+  await page.locator(".hp-zone-btn", { hasText: "기타" }).click();
+  if (await page.locator('[data-tool="select"]:not(.on)').count()) fail("목록에서 영역을 고르면 그리기를 끝내야 한다");
+  await page.click('[data-purpose="bathroom"]');
+  await page.waitForFunction(() => [...document.querySelectorAll(".hp-zone-btn")].some((b) => b.textContent.includes("욕실")), null, { timeout: 10000 });
+  await page.screenshot({ path: path.join(SHOTS, "area_2c_switched.png") });
+  await page.click('[data-purpose="other"]');
+  await page.waitForFunction(() => [...document.querySelectorAll(".hp-zone-btn")].some((b) => b.textContent.includes("기타")), null, { timeout: 10000 });
   // 이름 바꾸기
   await page.fill("#hpZName", "창고");
   await page.locator("#hpZName").dispatchEvent("change");
