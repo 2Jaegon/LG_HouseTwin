@@ -493,6 +493,12 @@ class MaterialIn(BaseModel):
     wall_id: Optional[str] = None
 
 
+class InstallationSurfaceIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["countertop", "wall", "ceiling", "opening"]
+    id: str = Field(min_length=1, max_length=100)
+
+
 class PlaceIn(BaseModel):
     """zone_id를 주면 영역 안 자동 배치, center_xz를 주면 그 자리에 놓기."""
     model_config = {"extra": "forbid"}
@@ -505,6 +511,8 @@ class PlaceIn(BaseModel):
     size_m: Optional[list[float]] = Field(None, min_length=3, max_length=3, description="꾸미기 가구 크기 (m, 폭·높이·깊이)")
     base_m: Optional[float] = Field(None, ge=0, le=10, description="벽걸이 제품을 거는 높이 (바닥에서 밑면까지, m)")
     slot: bool = Field(True, description="빌트인을 가까운 장 줄에 끼워 넣기 (겹친 장은 칸을 내준다)")
+    strict: bool = Field(False, strict=True)
+    installation_surface: Optional[InstallationSurfaceIn] = None
 
 
 class PoseIn(BaseModel):
@@ -517,6 +525,8 @@ class PoseIn(BaseModel):
     size_m: Optional[list[float]] = Field(None, min_length=3, max_length=3, description="꾸미기 가구 크기 (m, 폭·높이·깊이)")
     base_m: Optional[float] = Field(None, ge=0, le=10, description="벽걸이 제품을 거는 높이 (바닥에서 밑면까지, m)")
     slot: bool = Field(True, description="빌트인을 가까운 장 줄에 끼워 넣기 (겹친 장은 칸을 내준다)")
+    strict: bool = Field(False, strict=True)
+    installation_surface: Optional[InstallationSurfaceIn] = None
 
 
 class MoveIn(BaseModel):
@@ -914,7 +924,11 @@ def apply_material(pid: str, body: MaterialIn, s: Service = S):
 @app.post("/api/projects/{pid}/placements")
 def place(pid: str, body: PlaceIn, s: Service = S):
     if body.center_xz is not None:
-        return s.place_at(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.color, size_m=body.size_m, base_m=body.base_m, slot=body.slot)
+        exact = {"strict": True, "installation_surface": body.installation_surface.model_dump() if body.installation_surface else None} if body.strict else {}
+        return s.place_at(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.color, size_m=body.size_m, base_m=body.base_m, slot=body.slot,
+                          **exact)
+    if body.strict:
+        raise HTTPException(422, "확정할 위치를 먼저 선택해 주세요")
     if body.zone_id is None:
         raise HTTPException(422, "zone_id 또는 center_xz가 필요합니다")
     return s.place_product(pid, body.zone_id, body.sku, body.color)
@@ -1739,7 +1753,9 @@ def suggest(pid: str, body: SuggestIn, s: Service = S):
 
 @app.post("/api/projects/{pid}/pose-check")
 def pose_check(pid: str, body: PoseIn, s: Service = S):
-    return s.pose_check(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.placement_id, body.size_m, body.base_m, body.slot)
+    exact = {"strict": True, "installation_surface": body.installation_surface.model_dump() if body.installation_surface else None} if body.strict else {}
+    return s.pose_check(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.placement_id, body.size_m, body.base_m, body.slot,
+                        **exact)
 
 
 class InstallAnswerIn(BaseModel):
@@ -1796,7 +1812,7 @@ def move_many(pid: str, body: MoveManyIn, s: Service = S):
     return s.move_many(pid, body.ids, body.delta_xz, body.check == "end")
 
 
-class PoseIn(BaseModel):
+class SelectionPoseIn(BaseModel):
     model_config = {"extra": "forbid"}
     center_xz: list[float] = Field(min_length=2, max_length=2)
     yaw_rad: float
@@ -1805,8 +1821,8 @@ class PoseIn(BaseModel):
 
 class PosesIn(BaseModel):
     model_config = {"extra": "forbid"}
-    placements: dict[str, PoseIn] = Field(default_factory=dict, max_length=200)
-    objects: dict[str, Optional[PoseIn]] = Field(default_factory=dict, max_length=200, description="null이면 스캔 자리로")
+    placements: dict[str, SelectionPoseIn] = Field(default_factory=dict, max_length=200)
+    objects: dict[str, Optional[SelectionPoseIn]] = Field(default_factory=dict, max_length=200, description="null이면 스캔 자리로")
 
 
 class SelectionIn(BaseModel):
@@ -2620,6 +2636,61 @@ def stack_laundry(pid: str, body: LaundryStackIn, s: Service = S):
     if (body.upper_id is None) == (body.upper_sku is None):
         raise HTTPException(422, "놓은 건조기 또는 선택한 건조기 모델을 하나만 지정해 주세요")
     return s.laundry_stack(pid, **body.model_dump(exclude_none=True))
+
+
+class DoorPocketIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    length_mm: Optional[FiniteFloat] = Field(None, ge=100, le=6000)
+    depth_mm: Optional[FiniteFloat] = Field(None, ge=10, le=400)
+    structure_ok: bool = Field(False, strict=True)
+    services_ok: bool = Field(False, strict=True)
+    by: Optional[Literal["technician", "customer", "floorplan", "builder"]] = None
+    evidence: Optional[str] = Field(None, max_length=800)
+    confirmed: Optional[bool] = Field(None, strict=True)  # computed again by Service
+
+
+class DoorStateValueIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    value: FiniteFloat = Field(0, ge=0, strict=True)
+    unit: Optional[Literal["mm", "deg"]] = None
+
+
+class DoorPutIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    door_id: str = Field(min_length=1, max_length=20)
+    face: Literal["left", "right"]
+    operation: Literal["wall_slide", "pocket", "swing"]
+    open_to: Optional[Literal["start", "end"]] = None
+    hinge: Optional[Literal["start", "end"]] = None
+    operation_evidence: Optional[str] = Field(None, max_length=800)
+    pocket: Optional[DoorPocketIn] = None
+    state: Optional[DoorStateValueIn] = None
+    limit: Optional[dict] = None  # legacy preview hint, never trusted or persisted
+    dry_run: bool = Field(False, strict=True)
+
+
+class DoorStateIn(DoorStateValueIn):
+    limit: Optional[dict] = None
+
+
+@app.get("/api/doors/models")
+def door_models(s: Service = S):
+    return s.door_models()
+
+
+@app.put("/api/projects/{pid}/doors/{opening_id}")
+def put_door(pid: str, opening_id: str, body: DoorPutIn, s: Service = S):
+    return s.put_door(pid, opening_id, **body.model_dump(exclude_none=True))
+
+
+@app.patch("/api/projects/{pid}/doors/{install_id}/state")
+def set_door_state(pid: str, install_id: str, body: DoorStateIn, s: Service = S):
+    return s.set_door_state(pid, install_id, body.value, body.limit)
+
+
+@app.delete("/api/projects/{pid}/doors/{install_id}")
+def delete_door(pid: str, install_id: str, s: Service = S):
+    return s.delete_door(pid, install_id)
 
 
 if WEB_DIR.exists():

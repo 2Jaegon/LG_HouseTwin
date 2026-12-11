@@ -56,9 +56,11 @@ from .service_area import AreaMixin
 from .service_asm_edit import AsmEditMixin
 from .service_reference import ReferenceMixin
 from .service_cabinet import CabinetMixin
+from .service_catalog import CatalogPlacementMixin
 from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
 from .service_design import DesignMixin
+from .service_doors import DoorMixin
 from .service_groups import GroupMixin
 from .service_select import SelectionMixin
 from .service_home import HomeMixin, new_home
@@ -188,7 +190,7 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
+class Service(CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
@@ -493,7 +495,6 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
         # 프로젝트 상태
         p = {k: v for k, v in p.items() if k in self._KEEP}
         p.update(st["project"])
-        self._save_project(p)
         # 영역
         for z in self.db.list("zone", parent=pid):
             self.db.delete("zone", z["zone_id"])
@@ -505,6 +506,9 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
             m = st["measured"].get(w.wall_id)
             w.measured = MeasuredDims.model_validate(m) if m else None
         self._save_room(pid, room)
+        # 저장본의 가구·문은 저장본의 실측값과 함께 판정한다. 먼저 저장하면
+        # 복원 전 낮은 천장/주변 조건으로 열린 문을 줄인 뒤 되살릴 수 없다.
+        self._save_project(p)
         self._rebuild(pid)
         return self.get_project(pid)
 
@@ -533,6 +537,7 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
         self._model_review_placements(p)
         self._sync_lights(p)
         self._sync_curtains(p)
+        self._sync_doors(p)
         rt = (p.get("scene_state") or {}).get("router")
         if rt and p.get("scan"):  # 책상을 치우거나 옮기면 그 위 공유기도 같이 내려온다
             rt["height_m"] = self._surface_top(p, tuple(rt["center_xz"]))
@@ -570,6 +575,8 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
     def _save_room(self, pid: str, room: Room) -> None:
         p = self.get_project(pid)
         atomic_write_text(self.root / p["scan"]["room_json"], room.model_dump_json(indent=2), encoding="utf-8")
+        if self._sync_doors(p, room):
+            self._save_project(p)
 
     # ---- F3 실측 보정 ----
     @staticmethod
@@ -1824,7 +1831,9 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
             if c:
                 x["slot"] = c
 
-    CABINETS = frozenset({"decor:basecab", "decor:island", "decor:islandtable", "decor:cab_sink", "decor:cab_drawer", "decor:cab_counter"})
+    CABINETS = frozenset({"decor:basecab", "decor:island", "decor:islandtable", "decor:cab_sink", "decor:cab_drawer", "decor:cab_counter"}) | frozenset(
+        f"decor:cab_{kind}" for kind, spec in CAB_KINDS.items()
+        if spec.get("stage") == 1 and not spec.get("hang") and (kind == "counter" or (spec.get("parts") or {}).get("counter", 0) > 0))
     COUNTER_SCANNED = frozenset({"storage"})  # 스캔한 낮은 수납장(싱크대·하부장)은 조리대로 본다
 
     def _inset(self, sku: str | None) -> bool:
@@ -1969,7 +1978,7 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
 
     # 작은 가전을 올려 둘 수 있는 가구 (윗면이 SURFACE_MAX_M 이하일 때). 스캔 가구는 탁자·수납장
     HOSTS = frozenset({"decor:table", "decor:coffee", "decor:desk", "decor:dresser", "decor:basecab", "decor:island", "decor:islandtable",
-                       "decor:tvstand", "decor:cab_sink", "decor:cab_drawer", "decor:cab_dishwasher", "decor:cab_counter"})
+                       "decor:tvstand", "decor:cab_sink", "decor:cab_drawer", "decor:cab_dishwasher", "decor:cab_counter"}) | CABINETS
 
     def _tops(self, room: Room, p: dict, prod: Product, exclude: str | None = None) -> list[dict]:
         """이 제품을 올릴 수 있는 윗면. 인덕션은 조리대(하부장·아일랜드·스캔한 낮은 수납장)에만."""
@@ -1979,15 +1988,20 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
         """올려 둘 수 있는 윗면 목록 (놓은 가구 + 스캔한 탁자·수납장). yaw_rad는 폭 축 방향.
         counters=True면 조리대로 쓸 수 있는 것만."""
         out = []
+        hidden = set(self._blocked_off(p))
         hosts = self.CABINETS if counters else self.HOSTS
         scanned = self.COUNTER_SCANNED if counters else self.SURFACE_SCANNED
         for x in p["scene_state"].get("placements", []):
-            if x.get("sku") not in hosts or not x.get("size_m") or x.get("placement_id") == exclude:
+            if x.get("sku") not in hosts or not x.get("size_m") or x.get("placement_id") == exclude or x.get("placement_id") in hidden:
                 continue
+            cab = x.get("cab")
+            if counters and cab and cab.get("kind") != "counter" and not (cab.get("parts") or {}).get("counter"):
+                continue  # an edited cabinet without its worktop is not a cooktop support
             w, h, d = x["size_m"]
-            if h <= PRODUCT_SURFACE_MAX_M:
+            top = float(x.get("base_m") or 0) + h
+            if top <= PRODUCT_SURFACE_MAX_M:
                 out.append({"id": x["placement_id"], "center_xz": tuple(x["center_xz"]),
-                            "yaw_rad": x.get("yaw_rad", math.pi / 2) - math.pi / 2, "w": w, "d": d, "top_m": float(h)})
+                            "yaw_rad": x.get("yaw_rad", math.pi / 2) - math.pi / 2, "w": w, "d": d, "top_m": top})
         for x in p["scene_state"].get("placements", []):  # 식기세척기 위로 이어진 상판
             c = x.get("slot")
             if not c or c["look"] == "tallcab" or x.get("placement_id") == exclude or c["top_m"] > PRODUCT_SURFACE_MAX_M:
@@ -1997,7 +2011,6 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
                         "top_m": float(c["top_m"]),
                         "center_xz": (x["center_xz"][0] + math.cos(a) * u + math.cos(x["yaw_rad"]) * c["off_m"],
                                       x["center_xz"][1] + math.sin(a) * u + math.sin(x["yaw_rad"]) * c["off_m"])})
-        hidden = set(self._blocked_off(p))
         for o in room.objects:
             top = o.position[1] + o.bbox_m.h / 2
             if o.category in scanned and o.object_id not in hidden and top <= PRODUCT_SURFACE_MAX_M:
@@ -2093,7 +2106,7 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
         # 먼저 높이부터: 받치던 가구가 빠졌으면 바닥으로 내려온 것으로 보고 서로 판정한다
         # 바닥에 있다가 방금 책상 위로 올라간 것도 여기서 높이를 적어야, 받친 책상이 "겹침"으로 잘못 나오지 않는다
         for x in p["scene_state"]["placements"]:
-            if x.get("zone_id") or x.get("hung") or x.get("float") or x.get("stack_on"):
+            if x.get("zone_id") or x.get("hung") or x.get("float") or x.get("stack_on") or x.get("catalog_strict"):
                 continue
             if x.get("on"):
                 host = surface_under(tuple(x["center_xz"]), self._surfaces(room, p, x["placement_id"], counters=self._inset(x["sku"])))
@@ -2124,8 +2137,10 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
                 x["env_m"] = env
             else:
                 x.pop("env_m", None)
-            r = self._judge(room, p, prod, Pose(tuple(x["center_xz"]), x["yaw_rad"], x.get("wall_id")), x["placement_id"],
-                            base_m=x.get("base_m") if up and (x.get("hung") or x.get("float")) else None)
+            r = (self._catalog_pose_result(room, p, prod, x["center_xz"], x["yaw_rad"], x.get("base_m"), x.get("installation_surface"), x["placement_id"])
+                 if x.get("catalog_strict") else
+                 self._judge(room, p, prod, Pose(tuple(x["center_xz"]), x["yaw_rad"], x.get("wall_id")), x["placement_id"],
+                             base_m=x.get("base_m") if up and (x.get("hung") or x.get("float")) else None))
             self._seat(x, r)
             x["tabletop"] = can_sit(prod)
             if up:
@@ -2135,9 +2150,12 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
         self._model_review_placements(p)
 
     def pose_check(self, pid: str, sku: str, center_xz, yaw_rad: float = 0.0, snap: bool = True,
-                   placement_id: str | None = None, size_m=None, base_m: float | None = None, slot: bool = True) -> dict:
+                   placement_id: str | None = None, size_m=None, base_m: float | None = None, slot: bool = True,
+                   strict: bool = False, installation_surface: dict | None = None) -> dict:
         """저장하지 않고 판정만 (끌어서 옮기는 중 미리 보기)."""
         prod, room, p = self._item(sku, size_m), self.get_room(pid), self.get_project(pid)
+        if strict:
+            return self._catalog_preview(room, p, prod, center_xz, yaw_rad, base_m, installation_surface, placement_id)
         pose = self._settle(room, p, prod, self._pose(room, prod, center_xz, yaw_rad, snap, p), placement_id)
         cur = next((y for y in p["scene_state"]["placements"] if y.get("placement_id") == placement_id), None) if placement_id else None
         still = cur is not None and math.dist(pose.center_xz, cur["center_xz"]) < 1e-3  # 제자리 판정은 지금 자리 그대로
@@ -2155,8 +2173,10 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
 
     def place_at(self, pid: str, sku: str, center_xz, yaw_rad: float = 0.0, snap: bool = True,
                  color: str | None = None, wall_id: str | None = None, size_m=None, base_m: float | None = None,
-                 slot: bool = True) -> dict:
+                 slot: bool = True, strict: bool = False, installation_surface: dict | None = None) -> dict:
         prod, room, p = self._item(sku, size_m), self.get_room(pid), self.get_project(pid)
+        if strict:
+            return self._catalog_place(pid, p, room, prod, center_xz, yaw_rad, color, base_m, installation_surface)
         opt = self._color_option(prod, color)
         before=copy.deepcopy(p['scene_state']['placements'])
         pose = self._settle(room, p, prod, self._pose(room, prod, center_xz, yaw_rad, snap, p))

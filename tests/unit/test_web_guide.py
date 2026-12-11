@@ -98,7 +98,8 @@ def test_simple_layout_from_corrected_mockup():
     # 예외(지예, 2026-12-03): 도면에만 있는 벽 앞은 스캔이 못 본 곳이라 '확인 필요'로 보인다 (plan_only 줄에서만)
     # 예외(유민, 2026-12-09, 지예 규칙 변경): 설치 이격 자료가 없는 제품은 '몸체는 들어가요 · 설치 여유는 확인 필요' (clearanceOpen 줄에서만)
     lines = [ln for ln in (REMODEL + GUIDE).splitlines() if "확인 필요" in ln and "현장 확인" not in ln]
-    allowed = ("onPlanWall", "planOnly", "plan_only", "도면에만", "clearanceOpen", "CLEARANCE_OPEN", "설치 여유")
+    # 2026-12-11: 직접 배치 미리보기에서도 미확인 조건을 숨기거나 적합으로 바꾸지 않는다.
+    allowed = ("onPlanWall", "planOnly", "plan_only", "도면에만", "clearanceOpen", "CLEARANCE_OPEN", "설치 여유", "설치 확인 필요")
     assert 'badge rec' not in REMODEL and all(any(k in ln for k in allowed) for ln in lines), lines
     assert "채광" in GUIDE and "와이파이" in GUIDE and "설치 가능합니다!" in GUIDE
 
@@ -175,8 +176,9 @@ def test_toolbar_switches_and_one_button_toggles():
     assert 'class="icon-btn" id="furn"' in REMODEL and 'class="icon-btn" id="beforeBtn"' in REMODEL
     assert "가구 모두 지우기" not in REMODEL and "처음과 비교" not in REMODEL
     assert "#liveBtn, #liveBar, .studio #extraBtn { display: none !important; }" in css
-    # 손에 든 물건은 마우스를 따라오고 누르면 놓인다 (가구·가전·가벽·공유기 모두)
-    assert "follow = (p) =>" in REMODEL and "arm(b.dataset.decor)" in REMODEL and "viewer.routerFollow(p)" in REMODEL
+    # 카탈로그 가구는 중앙 미리보기 후 명시 확정. 가벽·공유기 등 기존 도구는 유지한다.
+    assert "beginCatalogPlacement(b.dataset.decor)" in REMODEL and 'id="draftConfirm"' in REMODEL
+    assert "follow = (p) =>" in REMODEL and "viewer.routerFollow(p)" in REMODEL
 
 
 def test_combo_panel_and_haeuni_use_server_combos():

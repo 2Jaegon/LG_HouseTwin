@@ -1,0 +1,1551 @@
+{
+ "version": 1,
+ "glb_contract": "housetwin-door-v1",
+ "units": "mm",
+ "axes": "GLB 원점 = 개구부 가운데·바닥·설치 면. +x = 설치 면에서 벽을 볼 때 오른쪽, +y = 위, +z = 설치 면 쪽 방, -z = 벽 속",
+ "nodes": {
+  "Leaf": "움직이는 문짝 (슬라이딩: position.x 이동 / 여닫이: rotation.y, 원점 = 힌지축)",
+  "LeafGeom": "문짝 크기 맞춤 전용 (scale). Leaf에 직접 scale하지 않는다 (회전과 섞이면 찌그러짐)",
+  "Rail": "벽면형 상부 레일 (고정). 원점 = 닫힘 쪽 끝·레일 아랫면·벽면, +x로 뻗음",
+  "Frame": "개구부 안 문틀 (고정, 벽 두께 방향 = -z, 깊이 150 mm 기준)",
+  "SidePanel": "여닫이 옆 칸 (고정으로 모델링 — 고정 여부 미확인)"
+ },
+ "note": "숫자는 사진 비례·기획 추정이다. 실측·공식 도면 값 없음. 레일 고정 위치·벽 내부 설비·하중은 현장 확인 사항.",
+ "models": [
+  {
+   "id": "D01",
+   "stem": "SlideSlatWalnut1",
+   "name": "월넛 세로살 슬라이딩 도어 (벽면형)",
+   "glb": "models/doors/SlideSlatWalnut1.glb",
+   "thumb": "img/doors/SlideSlatWalnut1.webp",
+   "photos": [
+    {
+     "no": 1,
+     "file": "1.webp",
+     "state": "closed"
+    },
+    {
+     "no": 2,
+     "file": "2.webp",
+     "state": "open_observed"
+    }
+   ],
+   "operations": [
+    "wall_slide"
+   ],
+   "operation_confirmed": {
+    "wall_slide": "user"
+   },
+   "nominal": {
+    "op_w": 930.0,
+    "op_h": 2200.0,
+    "wall_t": 150.0
+   },
+   "leaf": {
+    "w": 1030.0,
+    "h": 2230.0,
+    "t": 40.0,
+    "floor_gap": 10.0
+   },
+   "moving": [
+    {
+     "name": "Leaf_Body",
+     "x": [
+      -515.0,
+      515.0
+     ],
+     "y": [
+      10.0,
+      2240.0
+     ],
+     "z": [
+      20.0,
+      60.0
+     ]
+    },
+    {
+     "name": "Leaf_Hanger",
+     "x": [
+      -415.0,
+      415.0
+     ],
+     "y": [
+      2220.0,
+      2268.0
+     ],
+     "z": [
+      34.0,
+      46.0
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "name": "Rail_Body",
+     "x": [
+      -565.0,
+      1545.0
+     ],
+     "y": [
+      2248.0,
+      2283.0
+     ],
+     "z": [
+      0.0,
+      60.0
+     ]
+    }
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "fit_range": {
+    "w": [
+     0.85,
+     1.2
+    ],
+    "h": [
+     0.93,
+     1.07
+    ],
+    "note": "개구부 크기에 맞춰 늘리고 줄이는 허용 비율 (기획 값, 제품 규격 아님)"
+   },
+   "hardware_max": {
+    "travel_mm": null,
+    "angle_deg": null,
+    "note": "사진으로 알 수 없음 — 화면의 열림 한계는 공간 판정값이다"
+   },
+   "dims_basis": {
+    "measured": [],
+    "photo_ratio": [
+     "문짝 높이:폭 ≈ 2.2",
+     "세로살 17개 · 살:틈 ≈ 0.87:1"
+    ],
+    "planning_estimate": [
+     "개구부 폭·높이",
+     "문짝 두께",
+     "벽과의 간격",
+     "개구부 겹침",
+     "레일·문틀 단면",
+     "바닥 틈",
+     "손잡이 돌출"
+    ]
+   },
+   "unconfirmed": [
+    "레일 형식(천장 매입/노출)",
+    "손잡이 유무",
+    "하부 가이드",
+    "최대 이동거리",
+    "실제 치수"
+   ],
+   "wall_slide": {
+    "ovl": 50.0,
+    "ovl_top": 40.0,
+    "wall_gap": 20.0,
+    "travel": 980.0,
+    "rail": {
+     "x0": -565.0,
+     "len": 2110.0,
+     "y0": 2248.0,
+     "h": 35.0,
+     "d": 40.0,
+     "pre": 50.0,
+     "ext": 50.0
+    },
+    "rail_box": {
+     "x": [
+      -565.0,
+      1545.0
+     ],
+     "y": [
+      2248.0,
+      2283.0
+     ],
+     "z": [
+      0.0,
+      60.0
+     ]
+    },
+    "passage": [
+     -465.0,
+     465.0
+    ],
+    "fit": "leaf_w = op_w + 2·ovl, leaf top = op_h + ovl_top, travel = op_w + ovl, rail = pre + leaf_w + travel + ext"
+   },
+   "handle_proj": 0.0
+  },
+  {
+   "id": "D02",
+   "stem": "SlideOakPocket1",
+   "name": "러스틱 오크 평판 슬라이딩 도어 (포켓형 추정)",
+   "glb": "models/doors/SlideOakPocket1.glb",
+   "thumb": "img/doors/SlideOakPocket1.webp",
+   "photos": [
+    {
+     "no": 3,
+     "file": "3.webp",
+     "state": "closed"
+    }
+   ],
+   "operations": [
+    "pocket"
+   ],
+   "operation_confirmed": {
+    "pocket": null
+   },
+   "nominal": {
+    "op_w": 950.0,
+    "op_h": 2280.0,
+    "wall_t": 150.0
+   },
+   "leaf": {
+    "w": 951.0,
+    "h": 2285.0,
+    "t": 36.0,
+    "floor_gap": 10.0
+   },
+   "moving": [
+    {
+     "name": "Leaf_Body",
+     "x": [
+      -463.0,
+      488.0
+     ],
+     "y": [
+      10.0,
+      2295.0
+     ],
+     "z": [
+      -93.0,
+      -57.0
+     ]
+    },
+    {
+     "name": "Leaf_Pull",
+     "x": [
+      -428.0,
+      -408.0
+     ],
+     "y": [
+      882.0,
+      1038.0
+     ],
+     "z": [
+      -90.0,
+      -60.0
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "name": "Frame_Body",
+     "x": [
+      -475.0,
+      475.0
+     ],
+     "y": [
+      0.0,
+      2280.0
+     ],
+     "z": [
+      -150.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Frame_Track",
+     "x": [
+      -463.0,
+      475.0
+     ],
+     "y": [
+      2297.0,
+      2315.0
+     ],
+     "z": [
+      -99.0,
+      -51.0
+     ]
+    }
+   ],
+   "pivot": [
+    12.5,
+    0.0,
+    -75.0
+   ],
+   "fit_range": {
+    "w": [
+     0.85,
+     1.2
+    ],
+    "h": [
+     0.93,
+     1.07
+    ],
+    "note": "개구부 크기에 맞춰 늘리고 줄이는 허용 비율 (기획 값, 제품 규격 아님)"
+   },
+   "hardware_max": {
+    "travel_mm": null,
+    "angle_deg": null,
+    "note": "사진으로 알 수 없음 — 화면의 열림 한계는 공간 판정값이다"
+   },
+   "dims_basis": {
+    "measured": [],
+    "photo_ratio": [
+     "문짝 높이:폭 ≈ 2.40",
+     "손잡이 높이 ≈ 문짝 높이의 0.42"
+    ],
+    "planning_estimate": [
+     "개구부 폭·높이",
+     "문짝 두께",
+     "벽과의 간격",
+     "개구부 겹침",
+     "레일·문틀 단면",
+     "바닥 틈",
+     "손잡이 돌출"
+    ]
+   },
+   "unconfirmed": [
+    "벽 속 포켓 공간 유무·깊이·길이",
+    "들어가는 방향",
+    "벽 내부 설비",
+    "레일·하부 가이드",
+    "최대 이동거리"
+   ],
+   "pocket": {
+    "frame_t": 12.0,
+    "lap": 25.0,
+    "head_in": 15.0,
+    "slot_w": 48.0,
+    "wall_t0": 150.0,
+    "travel": 926.0,
+    "leaf_box": {
+     "x": [
+      -463.0,
+      488.0
+     ],
+     "y": [
+      10.0,
+      2295.0
+     ],
+     "z": [
+      -93.0,
+      -57.0
+     ]
+    },
+    "passage": [
+     -463.0,
+     463.0
+    ],
+    "side": "+x",
+    "fit": "leaf_w = op_w − 2·frame_t + lap, leaf top = op_h + head_in, travel = op_w − 2·frame_t, 문짝 두께 중심 = 벽 두께 가운데",
+    "pocket_len_needed": 939.0
+   },
+   "handle_proj": 0.0
+  },
+  {
+   "id": "D03",
+   "stem": "SlideGlassBlack1",
+   "name": "블랙 프레임 간유리 슬라이딩 도어",
+   "glb": "models/doors/SlideGlassBlack1.glb",
+   "thumb": "img/doors/SlideGlassBlack1.webp",
+   "photos": [
+    {
+     "no": 4,
+     "file": "4.webp",
+     "state": "closed"
+    }
+   ],
+   "operations": [
+    "wall_slide",
+    "pocket"
+   ],
+   "operation_confirmed": {
+    "wall_slide": null,
+    "pocket": null
+   },
+   "nominal": {
+    "op_w": 1100.0,
+    "op_h": 2250.0,
+    "wall_t": 150.0
+   },
+   "leaf": {
+    "w": 1160.0,
+    "h": 2280.0,
+    "t": 35.0,
+    "floor_gap": 10.0
+   },
+   "moving": [
+    {
+     "name": "Leaf_Body",
+     "x": [
+      -580.0,
+      580.0
+     ],
+     "y": [
+      10.0,
+      2290.0
+     ],
+     "z": [
+      20.0,
+      55.0
+     ]
+    },
+    {
+     "name": "Leaf_Glass",
+     "x": [
+      -564.0,
+      564.0
+     ],
+     "y": [
+      28.0,
+      2274.0
+     ],
+     "z": [
+      34.5,
+      40.5
+     ]
+    },
+    {
+     "name": "Leaf_Hanger",
+     "x": [
+      -495.0,
+      495.0
+     ],
+     "y": [
+      2270.0,
+      2314.0
+     ],
+     "z": [
+      31.5,
+      43.5
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "name": "Frame_Body",
+     "x": [
+      -550.0,
+      550.0
+     ],
+     "y": [
+      0.0,
+      2250.0
+     ],
+     "z": [
+      -150.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Frame_Track",
+     "x": [
+      -538.0,
+      550.0
+     ],
+     "y": [
+      2267.0,
+      2285.0
+     ],
+     "z": [
+      -98.5,
+      -51.5
+     ]
+    },
+    {
+     "name": "Rail_Body",
+     "x": [
+      -630.0,
+      1760.0
+     ],
+     "y": [
+      2290.0,
+      2326.0
+     ],
+     "z": [
+      0.0,
+      52.5
+     ]
+    }
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    37.5
+   ],
+   "fit_range": {
+    "w": [
+     0.85,
+     1.2
+    ],
+    "h": [
+     0.93,
+     1.07
+    ],
+    "note": "개구부 크기에 맞춰 늘리고 줄이는 허용 비율 (기획 값, 제품 규격 아님)"
+   },
+   "hardware_max": {
+    "travel_mm": null,
+    "angle_deg": null,
+    "note": "사진으로 알 수 없음 — 화면의 열림 한계는 공간 판정값이다"
+   },
+   "dims_basis": {
+    "measured": [],
+    "photo_ratio": [
+     "오른쪽 좁은 칸 2개 · 가는 검은 살"
+    ],
+    "planning_estimate": [
+     "개구부 폭·높이",
+     "문짝 두께",
+     "벽과의 간격",
+     "개구부 겹침",
+     "레일·문틀 단면",
+     "바닥 틈",
+     "손잡이 돌출"
+    ]
+   },
+   "unconfirmed": [
+    "벽면형/포켓형 (형식 확인 필요)",
+    "오른쪽 좁은 칸이 문짝 안 분할인지 고정창인지",
+    "손잡이",
+    "레일",
+    "최대 이동거리"
+   ],
+   "wall_slide": {
+    "ovl": 30.0,
+    "ovl_top": 40.0,
+    "wall_gap": 20.0,
+    "travel": 1130.0,
+    "rail": {
+     "x0": -630.0,
+     "len": 2390.0,
+     "y0": 2296.0,
+     "h": 30.0,
+     "d": 30.0,
+     "pre": 50.0,
+     "ext": 50.0
+    },
+    "rail_box": {
+     "x": [
+      -630.0,
+      1760.0
+     ],
+     "y": [
+      2290.0,
+      2326.0
+     ],
+     "z": [
+      0.0,
+      52.5
+     ]
+    },
+    "passage": [
+     -550.0,
+     550.0
+    ],
+    "fit": "leaf_w = op_w + 2·ovl, leaf top = op_h + ovl_top, travel = op_w + ovl, rail = pre + leaf_w + travel + ext"
+   },
+   "pocket": {
+    "frame_t": 12.0,
+    "lap": 25,
+    "head_in": 15.0,
+    "slot_w": 47.0,
+    "wall_t0": 150.0,
+    "travel": 1076.0,
+    "leaf_box": {
+     "x": [
+      -538.0,
+      563.0
+     ],
+     "y": [
+      10.0,
+      2265.0
+     ],
+     "z": [
+      -92.5,
+      -57.5
+     ]
+    },
+    "passage": [
+     -538.0,
+     538.0
+    ],
+    "side": "+x",
+    "fit": "leaf_w = op_w − 2·frame_t + lap, leaf top = op_h + head_in, travel = op_w − 2·frame_t, 문짝 두께 중심 = 벽 두께 가운데",
+    "pocket_len_needed": 1089.0
+   },
+   "handle_proj": 0.0
+  },
+  {
+   "id": "D04",
+   "stem": "SlideGlassOak1",
+   "name": "오크 프레임 간유리 슬라이딩 도어",
+   "glb": "models/doors/SlideGlassOak1.glb",
+   "thumb": "img/doors/SlideGlassOak1.webp",
+   "photos": [
+    {
+     "no": 5,
+     "file": "5.webp",
+     "state": "closed"
+    }
+   ],
+   "operations": [
+    "wall_slide",
+    "pocket"
+   ],
+   "operation_confirmed": {
+    "wall_slide": null,
+    "pocket": null
+   },
+   "nominal": {
+    "op_w": 1150.0,
+    "op_h": 2100.0,
+    "wall_t": 150.0
+   },
+   "leaf": {
+    "w": 1210.0,
+    "h": 2130.0,
+    "t": 38.0,
+    "floor_gap": 10.0
+   },
+   "moving": [
+    {
+     "name": "Leaf_Body",
+     "x": [
+      -605.0,
+      605.0
+     ],
+     "y": [
+      10.0,
+      2140.0
+     ],
+     "z": [
+      20.0,
+      58.0
+     ]
+    },
+    {
+     "name": "Leaf_Glass",
+     "x": [
+      -569.0,
+      569.0
+     ],
+     "y": [
+      46.0,
+      2104.0
+     ],
+     "z": [
+      36.0,
+      42.0
+     ]
+    },
+    {
+     "name": "Leaf_Hanger",
+     "x": [
+      -520.0,
+      520.0
+     ],
+     "y": [
+      2120.0,
+      2164.0
+     ],
+     "z": [
+      33.0,
+      45.0
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "name": "Frame_Body",
+     "x": [
+      -575.0,
+      575.0
+     ],
+     "y": [
+      0.0,
+      2100.0
+     ],
+     "z": [
+      -150.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Frame_Track",
+     "x": [
+      -563.0,
+      575.0
+     ],
+     "y": [
+      2117.0,
+      2135.0
+     ],
+     "z": [
+      -100.0,
+      -50.0
+     ]
+    },
+    {
+     "name": "Rail_Body",
+     "x": [
+      -655.0,
+      1835.0
+     ],
+     "y": [
+      2140.0,
+      2176.0
+     ],
+     "z": [
+      0.0,
+      54.0
+     ]
+    }
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    39.0
+   ],
+   "fit_range": {
+    "w": [
+     0.85,
+     1.2
+    ],
+    "h": [
+     0.93,
+     1.07
+    ],
+    "note": "개구부 크기에 맞춰 늘리고 줄이는 허용 비율 (기획 값, 제품 규격 아님)"
+   },
+   "hardware_max": {
+    "travel_mm": null,
+    "angle_deg": null,
+    "note": "사진으로 알 수 없음 — 화면의 열림 한계는 공간 판정값이다"
+   },
+   "dims_basis": {
+    "measured": [],
+    "photo_ratio": [
+     "가로 중간살 1개 · 왼쪽 좁은 칸"
+    ],
+    "planning_estimate": [
+     "개구부 폭·높이",
+     "문짝 두께",
+     "벽과의 간격",
+     "개구부 겹침",
+     "레일·문틀 단면",
+     "바닥 틈",
+     "손잡이 돌출"
+    ]
+   },
+   "unconfirmed": [
+    "벽면형/포켓형 (형식 확인 필요)",
+    "왼쪽 좁은 칸의 정체",
+    "손잡이",
+    "레일·포켓",
+    "최대 이동거리"
+   ],
+   "wall_slide": {
+    "ovl": 30.0,
+    "ovl_top": 40.0,
+    "wall_gap": 20.0,
+    "travel": 1180.0,
+    "rail": {
+     "x0": -655.0,
+     "len": 2490.0,
+     "y0": 2146.0,
+     "h": 30.0,
+     "d": 30.0,
+     "pre": 50.0,
+     "ext": 50.0
+    },
+    "rail_box": {
+     "x": [
+      -655.0,
+      1835.0
+     ],
+     "y": [
+      2140.0,
+      2176.0
+     ],
+     "z": [
+      0.0,
+      54.0
+     ]
+    },
+    "passage": [
+     -575.0,
+     575.0
+    ],
+    "fit": "leaf_w = op_w + 2·ovl, leaf top = op_h + ovl_top, travel = op_w + ovl, rail = pre + leaf_w + travel + ext"
+   },
+   "pocket": {
+    "frame_t": 12.0,
+    "lap": 25,
+    "head_in": 15.0,
+    "slot_w": 50.0,
+    "wall_t0": 150.0,
+    "travel": 1126.0,
+    "leaf_box": {
+     "x": [
+      -563.0,
+      588.0
+     ],
+     "y": [
+      10.0,
+      2115.0
+     ],
+     "z": [
+      -94.0,
+      -56.0
+     ]
+    },
+    "passage": [
+     -563.0,
+     563.0
+    ],
+    "side": "+x",
+    "fit": "leaf_w = op_w − 2·frame_t + lap, leaf top = op_h + head_in, travel = op_w − 2·frame_t, 문짝 두께 중심 = 벽 두께 가운데",
+    "pocket_len_needed": 1139.0
+   },
+   "handle_proj": 0.0
+  },
+  {
+   "id": "D05",
+   "stem": "SlideSlatOak1",
+   "name": "라이트 오크 세로살 슬라이딩 도어 (벽면형)",
+   "glb": "models/doors/SlideSlatOak1.glb",
+   "thumb": "img/doors/SlideSlatOak1.webp",
+   "photos": [
+    {
+     "no": 6,
+     "file": "6.webp",
+     "state": "closed"
+    }
+   ],
+   "operations": [
+    "wall_slide"
+   ],
+   "operation_confirmed": {
+    "wall_slide": "photo"
+   },
+   "nominal": {
+    "op_w": 860.0,
+    "op_h": 2100.0,
+    "wall_t": 150.0
+   },
+   "leaf": {
+    "w": 960.0,
+    "h": 2200.0,
+    "t": 40.0,
+    "floor_gap": 10.0
+   },
+   "moving": [
+    {
+     "name": "Leaf_Body",
+     "x": [
+      -480.0,
+      480.0
+     ],
+     "y": [
+      10.0,
+      2210.0
+     ],
+     "z": [
+      20.0,
+      60.0
+     ]
+    },
+    {
+     "name": "Leaf_Hanger",
+     "x": [
+      -405.0,
+      405.0
+     ],
+     "y": [
+      2190.0,
+      2257.0
+     ],
+     "z": [
+      34.0,
+      46.0
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "name": "Rail_Body",
+     "x": [
+      -530.0,
+      1440.0
+     ],
+     "y": [
+      2217.0,
+      2272.0
+     ],
+     "z": [
+      0.0,
+      55.0
+     ]
+    }
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "fit_range": {
+    "w": [
+     0.85,
+     1.2
+    ],
+    "h": [
+     0.93,
+     1.07
+    ],
+    "note": "개구부 크기에 맞춰 늘리고 줄이는 허용 비율 (기획 값, 제품 규격 아님)"
+   },
+   "hardware_max": {
+    "travel_mm": null,
+    "angle_deg": null,
+    "note": "사진으로 알 수 없음 — 화면의 열림 한계는 공간 판정값이다"
+   },
+   "dims_basis": {
+    "measured": [],
+    "photo_ratio": [
+     "세로살 16±1개 (원근)"
+    ],
+    "planning_estimate": [
+     "개구부 폭·높이",
+     "문짝 두께",
+     "벽과의 간격",
+     "개구부 겹침",
+     "레일·문틀 단면",
+     "바닥 틈",
+     "손잡이 돌출"
+    ]
+   },
+   "unconfirmed": [
+    "뒤가 개구부인지 조명 벽인지",
+    "레일 끝 위치",
+    "최대 이동거리",
+    "손잡이"
+   ],
+   "wall_slide": {
+    "ovl": 50.0,
+    "ovl_top": 110.0,
+    "wall_gap": 20.0,
+    "travel": 910.0,
+    "rail": {
+     "x0": -530.0,
+     "len": 1970.0,
+     "y0": 2232.0,
+     "h": 40.0,
+     "d": 30.0,
+     "pre": 50.0,
+     "ext": 50.0
+    },
+    "rail_box": {
+     "x": [
+      -530.0,
+      1440.0
+     ],
+     "y": [
+      2217.0,
+      2272.0
+     ],
+     "z": [
+      0.0,
+      55.0
+     ]
+    },
+    "passage": [
+     -430.0,
+     430.0
+    ],
+    "fit": "leaf_w = op_w + 2·ovl, leaf top = op_h + ovl_top, travel = op_w + ovl, rail = pre + leaf_w + travel + ext"
+   },
+   "handle_proj": 0.0
+  },
+  {
+   "id": "D06",
+   "stem": "SlideOakBarn1",
+   "name": "오크 평판 노출 레일 슬라이딩 도어 (벽면형)",
+   "glb": "models/doors/SlideOakBarn1.glb",
+   "thumb": "img/doors/SlideOakBarn1.webp",
+   "photos": [
+    {
+     "no": 7,
+     "file": "7.png",
+     "state": "open_observed"
+    }
+   ],
+   "operations": [
+    "wall_slide"
+   ],
+   "operation_confirmed": {
+    "wall_slide": "photo"
+   },
+   "nominal": {
+    "op_w": 680.0,
+    "op_h": 2200.0,
+    "wall_t": 150.0
+   },
+   "leaf": {
+    "w": 760.0,
+    "h": 2290.0,
+    "t": 36.0,
+    "floor_gap": 10.0
+   },
+   "moving": [
+    {
+     "name": "Leaf_Body",
+     "x": [
+      -380.0,
+      380.0
+     ],
+     "y": [
+      10.0,
+      2300.0
+     ],
+     "z": [
+      15.0,
+      51.0
+     ]
+    },
+    {
+     "name": "Leaf_Hanger",
+     "x": [
+      -307.0,
+      307.0
+     ],
+     "y": [
+      2280.0,
+      2336.0
+     ],
+     "z": [
+      27.0,
+      39.0
+     ]
+    },
+    {
+     "name": "Leaf_Pull",
+     "x": [
+      -344.0,
+      -326.0
+     ],
+     "y": [
+      922.0,
+      1048.0
+     ],
+     "z": [
+      18.0,
+      48.0
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "name": "Rail_Body",
+     "x": [
+      -430.0,
+      1150.0
+     ],
+     "y": [
+      2306.0,
+      2344.0
+     ],
+     "z": [
+      0.0,
+      38.0
+     ]
+    }
+   ],
+   "pivot": [
+    0.0,
+    0.0,
+    33.0
+   ],
+   "fit_range": {
+    "w": [
+     0.85,
+     1.2
+    ],
+    "h": [
+     0.93,
+     1.07
+    ],
+    "note": "개구부 크기에 맞춰 늘리고 줄이는 허용 비율 (기획 값, 제품 규격 아님)"
+   },
+   "hardware_max": {
+    "travel_mm": null,
+    "angle_deg": null,
+    "note": "사진으로 알 수 없음 — 화면의 열림 한계는 공간 판정값이다"
+   },
+   "dims_basis": {
+    "measured": [],
+    "photo_ratio": [
+     "문짝 높이:폭 ≈ 3.0",
+     "매입 손잡이 높이"
+    ],
+    "planning_estimate": [
+     "개구부 폭·높이",
+     "문짝 두께",
+     "벽과의 간격",
+     "개구부 겹침",
+     "레일·문틀 단면",
+     "바닥 틈",
+     "손잡이 돌출"
+    ]
+   },
+   "unconfirmed": [
+    "레일 끝 위치",
+    "최대 이동거리 (사진은 부분 열림 또는 열림)",
+    "반대 면 손잡이"
+   ],
+   "wall_slide": {
+    "ovl": 40.0,
+    "ovl_top": 100.0,
+    "wall_gap": 15.0,
+    "travel": 720.0,
+    "rail": {
+     "x0": -430.0,
+     "len": 1580.0,
+     "y0": 2306.0,
+     "h": 38.0,
+     "d": 10.0,
+     "pre": 50.0,
+     "ext": 50.0
+    },
+    "rail_box": {
+     "x": [
+      -430.0,
+      1150.0
+     ],
+     "y": [
+      2306.0,
+      2344.0
+     ],
+     "z": [
+      0.0,
+      38.0
+     ]
+    },
+    "passage": [
+     -340.0,
+     340.0
+    ],
+    "fit": "leaf_w = op_w + 2·ovl, leaf top = op_h + ovl_top, travel = op_w + ovl, rail = pre + leaf_w + travel + ext"
+   },
+   "handle_proj": 0.0
+  },
+  {
+   "id": "D07",
+   "stem": "SwingGlassOak1",
+   "name": "오크 프레임 간유리 여닫이 + 옆 칸",
+   "glb": "models/doors/SwingGlassOak1.glb",
+   "thumb": "img/doors/SwingGlassOak1.webp",
+   "photos": [
+    {
+     "no": 8,
+     "file": "8.webp",
+     "state": "closed"
+    }
+   ],
+   "operations": [
+    "swing"
+   ],
+   "operation_confirmed": {
+    "swing": "user"
+   },
+   "nominal": {
+    "op_w": 1240.0,
+    "op_h": 2300.0,
+    "wall_t": 150.0
+   },
+   "leaf": {
+    "w": 855.0,
+    "h": 2262.0,
+    "t": 40.0,
+    "floor_gap": 10.0
+   },
+   "moving": [
+    {
+     "name": "Leaf_Body",
+     "x": [
+      -592.0,
+      263.0
+     ],
+     "y": [
+      10.0,
+      2272.0
+     ],
+     "z": [
+      -40.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Leaf_Glass",
+     "x": [
+      -566.0,
+      237.0
+     ],
+     "y": [
+      68.0,
+      2242.0
+     ],
+     "z": [
+      -24.0,
+      -16.0
+     ]
+    },
+    {
+     "name": "Leaf_Handle",
+     "x": [
+      181.0,
+      221.0
+     ],
+     "y": [
+      240.0,
+      1560.0
+     ],
+     "z": [
+      40.0,
+      65.0
+     ]
+    },
+    {
+     "name": "Leaf_HandlePost",
+     "x": [
+      193.0,
+      209.0
+     ],
+     "y": [
+      412.0,
+      1388.0
+     ],
+     "z": [
+      -20.0,
+      40.0
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "name": "Frame_Body",
+     "x": [
+      -620.0,
+      620.0
+     ],
+     "y": [
+      0.0,
+      2300.0
+     ],
+     "z": [
+      -150.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Side_Body",
+     "x": [
+      294.0,
+      592.0
+     ],
+     "y": [
+      10.0,
+      2272.0
+     ],
+     "z": [
+      -40.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Side_Glass",
+     "x": [
+      320.0,
+      566.0
+     ],
+     "y": [
+      68.0,
+      2242.0
+     ],
+     "z": [
+      -24.0,
+      -16.0
+     ]
+    }
+   ],
+   "pivot": [
+    -592.0,
+    0.0,
+    0.0
+   ],
+   "fit_range": {
+    "w": [
+     0.85,
+     1.2
+    ],
+    "h": [
+     0.93,
+     1.07
+    ],
+    "note": "개구부 크기에 맞춰 늘리고 줄이는 허용 비율 (기획 값, 제품 규격 아님)"
+   },
+   "hardware_max": {
+    "travel_mm": null,
+    "angle_deg": null,
+    "note": "사진으로 알 수 없음 — 화면의 열림 한계는 공간 판정값이다"
+   },
+   "dims_basis": {
+    "measured": [],
+    "photo_ratio": [
+     "전체 폭:높이 ≈ 545:1010",
+     "큰 문짝:옆 칸 ≈ 387:155",
+     "손잡이 길이 ≈ 문짝 높이의 0.57"
+    ],
+    "planning_estimate": [
+     "개구부 폭·높이",
+     "문짝 두께",
+     "벽과의 간격",
+     "개구부 겹침",
+     "레일·문틀 단면",
+     "바닥 틈",
+     "손잡이 돌출"
+    ]
+   },
+   "unconfirmed": [
+    "안/밖 열림",
+    "힌지 좌우 (사진 면 기준 왼쪽 추정)",
+    "옆 칸이 고정인지 같이 열리는지",
+    "반대 면 손잡이",
+    "하드웨어 최대 각도·도어 스토퍼"
+   ],
+   "swing": {
+    "hinge_x": -592.0,
+    "hinge_side": "-x",
+    "leaf_x": [
+     -592.0,
+     263.0
+    ],
+    "jamb_w": 25.0,
+    "mull_w": 25.0,
+    "leaf_cl": 3.0,
+    "passage": [
+     -595.0,
+     266.0
+    ],
+    "opens_toward": "+z (설치 면 쪽 방)",
+    "fit": "전체를 op_w/op_h 비율로, 문틀 깊이는 벽 두께/150 mm. 문짝은 힌지 기준으로 늘린다 (LeafGeom)"
+   },
+   "handle_proj": 65.0
+  },
+  {
+   "id": "D08",
+   "stem": "SwingGlassBlack1",
+   "name": "블랙 프레임 간유리 여닫이 + 옆 칸",
+   "glb": "models/doors/SwingGlassBlack1.glb",
+   "thumb": "img/doors/SwingGlassBlack1.webp",
+   "photos": [
+    {
+     "no": 9,
+     "file": "9.webp",
+     "state": "closed"
+    }
+   ],
+   "operations": [
+    "swing"
+   ],
+   "operation_confirmed": {
+    "swing": "user"
+   },
+   "nominal": {
+    "op_w": 1200.0,
+    "op_h": 2300.0,
+    "wall_t": 150.0
+   },
+   "leaf": {
+    "w": 868.0,
+    "h": 2267.0,
+    "t": 40.0,
+    "floor_gap": 10.0
+   },
+   "moving": [
+    {
+     "name": "Leaf_Body",
+     "x": [
+      -291.0,
+      577.0
+     ],
+     "y": [
+      10.0,
+      2277.0
+     ],
+     "z": [
+      -40.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Leaf_Glass",
+     "x": [
+      -270.0,
+      556.0
+     ],
+     "y": [
+      34.0,
+      2256.0
+     ],
+     "z": [
+      -24.0,
+      -16.0
+     ]
+    },
+    {
+     "name": "Leaf_Handle",
+     "x": [
+      -213.5,
+      -188.5
+     ],
+     "y": [
+      330.0,
+      1670.0
+     ],
+     "z": [
+      47.0,
+      72.0
+     ]
+    },
+    {
+     "name": "Leaf_HandlePost",
+     "x": [
+      -209.0,
+      -193.0
+     ],
+     "y": [
+      547.0,
+      1453.0
+     ],
+     "z": [
+      -20.0,
+      59.5
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "name": "Frame_Body",
+     "x": [
+      -600.0,
+      600.0
+     ],
+     "y": [
+      0.0,
+      2300.0
+     ],
+     "z": [
+      -150.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Side_Body",
+     "x": [
+      -577.0,
+      -317.0
+     ],
+     "y": [
+      10.0,
+      2277.0
+     ],
+     "z": [
+      -40.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Side_Glass",
+     "x": [
+      -556.0,
+      -338.0
+     ],
+     "y": [
+      34.0,
+      2256.0
+     ],
+     "z": [
+      -24.0,
+      -16.0
+     ]
+    }
+   ],
+   "pivot": [
+    577.0,
+    0.0,
+    0.0
+   ],
+   "fit_range": {
+    "w": [
+     0.85,
+     1.2
+    ],
+    "h": [
+     0.93,
+     1.07
+    ],
+    "note": "개구부 크기에 맞춰 늘리고 줄이는 허용 비율 (기획 값, 제품 규격 아님)"
+   },
+   "hardware_max": {
+    "travel_mm": null,
+    "angle_deg": null,
+    "note": "사진으로 알 수 없음 — 화면의 열림 한계는 공간 판정값이다"
+   },
+   "dims_basis": {
+    "measured": [],
+    "photo_ratio": [
+     "손잡이 길이 ≈ 문짝 높이의 0.58",
+     "옆 칸 폭 ≈ 전체의 0.22"
+    ],
+    "planning_estimate": [
+     "개구부 폭·높이",
+     "문짝 두께",
+     "벽과의 간격",
+     "개구부 겹침",
+     "레일·문틀 단면",
+     "바닥 틈",
+     "손잡이 돌출"
+    ]
+   },
+   "unconfirmed": [
+    "안/밖 열림",
+    "힌지 좌우 (사진 면 기준 오른쪽 추정)",
+    "옆 칸 고정 여부",
+    "반대 면 손잡이",
+    "하드웨어 최대 각도·도어 스토퍼"
+   ],
+   "swing": {
+    "hinge_x": 577.0,
+    "hinge_side": "+x",
+    "leaf_x": [
+     -291.0,
+     577.0
+    ],
+    "jamb_w": 20.0,
+    "mull_w": 20.0,
+    "leaf_cl": 3.0,
+    "passage": [
+     -294.0,
+     580.0
+    ],
+    "opens_toward": "+z (설치 면 쪽 방)",
+    "fit": "전체를 op_w/op_h 비율로, 문틀 깊이는 벽 두께/150 mm. 문짝은 힌지 기준으로 늘린다 (LeafGeom)"
+   },
+   "handle_proj": 72.0
+  }
+ ]
+}

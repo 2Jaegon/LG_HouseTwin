@@ -7,6 +7,8 @@ setDoorWarn setDragVerdict setRotateRing setStretch setTurn setWallPick setWalke
 setSun setWifiHeat setWifiPins setWifiProbe setRouter routerFollow personFollow markKitchenArea
 markWall flagWall markRoom reframe lookAt cancelHold dropHold hold moveHeld rotateHeld holdVerdict
 camKey camKeysOff panCamera orbitCamera spinKey walkStop walkTo walkPlace dispose`.split(/\s+/);
+commands.push('setDoors');
+commands.push('edgeDrag','setPlacementPreview','cancelPlacementDrag');
 const noop = () => {};
 const empty = () => null;
 
@@ -21,6 +23,7 @@ export function planViewer({ viewTurn = () => 0, announce = announceScene } = {}
     drawnBoxes: () => [], drawnBox: empty, doorsOf: empty, doorNode: empty,
     roomDoors: () => [], lightInfo: empty, lightGlow: empty, routerInfo: empty,
     roomPointAt: empty, wallSpot: empty, toScreen: empty, held: empty,
+    previewOrigin:empty,previewFloorAt:empty,previewSurfaceAt:empty,placementPreviewInfo:empty,
     setDoorsOpen: () => false, setDoorPart: () => false, knockOn: () => false,
     setWalk: () => false, walking: () => false, walkInfo: empty,
     screenAxes() {

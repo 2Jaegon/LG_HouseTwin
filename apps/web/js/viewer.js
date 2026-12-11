@@ -35,6 +35,7 @@ import { makeKitchenAreaLayer } from "./kitchenarea3d.js";
 import { buildReferenceInterior } from "./referenceinterior3d.js";
 import { makeDiningHintLayer } from "./dininghint3d.js";
 import { createLightLayer } from "./pendant3d.js";
+import { makeDoorLayer } from "./door3d.js";
 import { createCurtainLayer } from "./curtain3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
@@ -42,6 +43,8 @@ import { ensureF2, f2Of } from "./furniture2.js";
 import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
 import { quietSkip } from "./framegate.js";
+import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
+import { createVisibleFloorOrigin } from "./previeworigin.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
@@ -269,6 +272,12 @@ export function makeViewer(el, handlers = {}) {
   let model = null, framed = false, keepCam = false, alive = true, walls = [], center = new THREE.Vector3();
   let sceneVisibility = { objects: new Set(), walls: new Set(), openings: new Set() }, sceneVisibilityKey = "";
   const hiddenVisibility = new WeakMap();
+  let doorSpots = [];
+  const openingDoors = makeDoorLayer({
+    onChange: ({cuts}) => { if (!alive) return; doorSpots = cuts; openWalls(last.list); openingDoors.attach(model); invalidateOcclusion(); wake(); },
+    onError: e => { if (alive) toast(e.message || '문 모델을 불러오지 못했어요. 기본 문을 유지합니다',true); },
+  });
+  scene.add(openingDoors.group);
   const isSceneNodeHidden = (node) => {
     const kind = node.userData?.kind ?? node.parent?.userData?.kind;
     if (node.userData?.objectId && sceneVisibility.objects.has(node.userData.objectId)) return true;
@@ -714,6 +723,50 @@ export function makeViewer(el, handlers = {}) {
   let grabbing = null, rotKey = false; // 누른 채 끌어 잡기, E를 누른 채 돌리기
   let boxDrag = null; // 선택 모드에서 빈 곳부터 끌어 사각형으로 고르기 ({id, x, y}). 화면(handlers.boxMode)이 켰을 때만
   const GRAB_PX = 6, SPIN_RAD_PER_PX = 0.012, SNAP_RAD = Math.PI / 4, WHEEL_RAD = Math.PI / 12;
+  const edgePan = createEdgePan();
+  const visibleFloorOrigin = createVisibleFloorOrigin(THREE);
+  let catalogPreview = null, catalogDrag = null;
+  let edgePointer = null, externalEdgeDrag = false;
+  const rememberEdgePointer = (e) => {
+    if (!e || !Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return false;
+    const point = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+    if (edgePan.active() && !edgePan.move(point)) return false;
+    edgePointer = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId, buttons: e.buttons,
+      pointerType: e.pointerType, shiftKey: !!e.shiftKey, altKey: !!e.altKey, ctrlKey: !!e.ctrlKey, metaKey: !!e.metaKey,
+      movementX: 0, movementY: 0 };
+    return true;
+  };
+  const stopEdgePan = () => {
+    edgePan.stop(); externalEdgeDrag = false; edgePointer = null;
+  };
+  const startEdgePan = (e) => {
+    stopEdgePan();
+    if (!rememberEdgePointer(e)) return false;
+    return edgePan.start({ x: edgePointer.clientX, y: edgePointer.clientY, pointerId: edgePointer.pointerId });
+  };
+  const edgePanTick = (dt) => {
+    if (!edgePan.active()) return false;
+    const moving = (held?.byDrag && !held.dropping) || dragging?.moved || externalEdgeDrag;
+    if (!alive || walk || !moving || rotKey || ringDrag || stretchDrag || lightDrag || wallDrag || opDrag) { stopEdgePan(); return false; }
+    if (!edgePointer) return false;
+    const full = renderer.domElement.getBoundingClientRect(), viewport = handlers.editorViewport?.(full) || {};
+    const usable = viewport.rect || viewport.usableRect || (viewport.left != null ? viewport : full);
+    const delta = edgePan.tick(dt, usable, { exclusions: Array.isArray(viewport.exclusions) ? viewport.exclusions : [] });
+    if (!delta.x && !delta.y) return false;
+    const scale = perspectiveWorldPerPixel(cam.position.distanceTo(ctl.target), cam.fov, full.height, cam.zoom);
+    if (!scale) return false;
+    camGlide = null;
+    api.panCamera(delta.x * scale, -delta.y * scale);
+    // NDC는 축소한 작업 영역이 아닌 원래 renderer 사각형으로 계산한다. 이동 직후의 행렬을 레이에 쓴다.
+    cam.updateMatrixWorld(true);
+    const item = held, previous = item?.edgePanning;
+    if (item) item.edgePanning = true;
+    try { onMove({ ...edgePointer, edgePanning: true }); }
+    finally { if (item) { if (previous === undefined) delete item.edgePanning; else item.edgePanning = previous; } }
+    renderer.shadowMap.needsUpdate = true;
+    wake();
+    return true;
+  };
   // 내장 그래픽처럼 느린 PC에서는 곱게 그린 한 장이 오래 걸려 둘러볼 때 뚝뚝 끊긴다.
   // 움직이는 동안에는 후처리(접촉 그림자)를 쉬고 가볍게 그리다가, 멈추면 다시 곱게 그린다. 빠른 PC는 늘 곱게 그린다.
   const SLOW_FRAME_MS = 28, SETTLE_MS = 220;
@@ -814,6 +867,7 @@ export function makeViewer(el, handlers = {}) {
       camVel = ease(camVel, wantVelocity(camKeys), dt);
       if (isMoving(camVel)) { api.panCamera(camVel[0] * dt, camVel[1] * dt); api.orbitCamera(camVel[2] * dt); }
       ctl.update();
+      edgePanTick(dt);
       cutaway();
     }
     // 브라우저 확대·축소나 모니터 이동으로 화면 배율만 바뀌면 크기 변화가 안 잡혀 일부만 그려진다 → 매 프레임 배율을 확인
@@ -841,11 +895,15 @@ export function makeViewer(el, handlers = {}) {
   let spotKey = "", lastSpots = [];
   const openWalls = (list, force = false) => {
     if (!model) return;
-    const spots = glazedSpots(list), key = JSON.stringify(spots);
+    const spots = [...glazedSpots(list),...doorSpots], key = JSON.stringify(spots);
     if (!force && key === spotKey) return;
     spotKey = key;
     lastSpots = spots;
     cutWalls(model, spots);
+    openingDoors.attach(model, id => {
+      const wall = model.getObjectByName(id);
+      return Array.isArray(wall?.material) ? wall.material[0] : wall?.material;
+    });
     if (shell) { model.remove(shell); shell.traverse((o) => o.geometry?.dispose()); }
     shell = shadowShell({ traverse: (visit) => model.traverse((node) => { if (!isSceneNodeHidden(node)) visit(node); }) }, spots.filter((s) => !s.door && !s.block));
     shell.visible = !!realSun;
@@ -1113,6 +1171,19 @@ export function makeViewer(el, handlers = {}) {
     g.position.set(x, y, z); g.rotation.y = ry;
     return true;
   };
+  const floorPreviewLift = (root) => {
+    root.updateMatrixWorld(true);
+    const inverse=new THREE.Matrix4().copy(root.matrixWorld).invert(),matrix=new THREE.Matrix4(),bounds=new THREE.Box3(),part=new THREE.Box3();
+    const visit=node=>{
+      if(!node.visible || node.isLineSegments || node.userData?.verdictPlate)return;
+      if(node.isMesh && node.geometry && [].concat(node.material).some(m=>m && m.visible!==false && (m.opacity ?? 1)>0)){
+        if(!node.geometry.boundingBox)node.geometry.computeBoundingBox();
+        if(node.geometry.boundingBox)bounds.union(part.copy(node.geometry.boundingBox).applyMatrix4(matrix.multiplyMatrices(inverse,node.matrixWorld)));
+      }
+      node.children.forEach(visit);
+    };
+    visit(root);return bounds.isEmpty() || !Number.isFinite(bounds.min.y)?0:-bounds.min.y;
+  };
   const productBox = (p, { selected = false, preview = false } = {}) => {
     const [w, h, d] = p.size_m;
     const g = new THREE.Group();
@@ -1255,6 +1326,21 @@ export function makeViewer(el, handlers = {}) {
     const snap = (v) => Math.round(v / step) * step;
     return [snap(hit.x), snap(hit.z)];
   };
+  const previewFloorTargets = () => {
+    const floors=[],opaqueWalls=[];
+    model?.traverse(o=>{if(!o.isMesh || !o.visible || isSceneNodeHidden(o))return;
+      if(o.userData.kind==='floor')floors.push(o);
+      else if(o.userData.kind==='wall')opaqueWalls.push(o);
+    });
+    for(const p of products.children)if(['decor:wall','decor:partition'].includes(p.userData.sku))opaqueWalls.push(p);
+    return {floors,walls:opaqueWalls};
+  };
+  const cancelPreviewDrag = (e) => {
+    if(!catalogDrag)return;
+    if(e?.pointerId!=null && catalogDrag.pointerId!=null && e.pointerId!==catalogDrag.pointerId)return;
+    const original=catalogDrag.original;catalogDrag=null;down=null;stopEdgePan();ctl.enabled=true;
+    handlers.onPreviewCancel?.({center_xz:original.pose.center_xz,yaw_rad:original.pose.yaw_rad,base_m:original.base_m || 0});
+  };
   // 벽 seg를 따라 커서가 가리키는 자리 (벽 시작에서 m). 벽 면(세로 판)을 맞히고, 벽을 거의 옆에서 보면 바닥 자리로
   const _wn = new THREE.Vector3(), _wp = new THREE.Plane(), _wh = new THREE.Vector3();
   const alongWall = (e, seg) => {
@@ -1298,11 +1384,11 @@ export function makeViewer(el, handlers = {}) {
   const pointFor = (e) => { const sf = handlers.onSurface?.(); return sf === "wall" ? wallPoint(e) : sf === "slot" ? cabPoint(e) || floorPoint(e) : sf ? surfacePoint(e, sf === true ? "router" : sf) : floorPoint(e); };
   const pick = (e) => {
     setNdc(e);
-    const targets = [...products.children,lightingLayer.group,curtainLayer.group];
+    const targets = [...products.children,lightingLayer.group,curtainLayer.group,openingDoors.group,...(catalogPreview?[ghost]:[])];
     if (routerG.visible) targets.push(routerG);
     if (model) model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object" && o.visible) targets.push(o); });
     // 스캔한 문·창도 눌러서 고른다 (폭 바꾸기). 원래 상자는 안 보이지만 고르는 데 쓴다
-    if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && (o.userData?.kind === "door" || o.userData?.kind === "window")) targets.push(o); });
+    if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && ['door','window','opening'].includes(o.userData?.kind)) targets.push(o); });
     if (wallPick && model) {
       // 벽 철거 고르기: 벽만 맞힌다
       // 큰 창·문이 달린 벽은 거의 구멍이라 벽 면을 맞히기 어렵다 → 문·창을 눌러도 그 벽 (handlers.openingWall)
@@ -1321,9 +1407,12 @@ export function makeViewer(el, handlers = {}) {
     });
     if (!hit) return null;
     let o = hit.object;
+    for(let node=o;node;node=node.parent)if(node===ghost && catalogPreview)return {type:'preview',id:'catalog-preview'};
+    const attachedOpening = openingDoors.openingOf(o);
+    if (attachedOpening) return {type:'opening',id:attachedOpening};
     if(o.userData.curtainId)return {type:'curtain',id:o.userData.curtainId};
     if(o.userData.lightId)return {type:'light',id:o.userData.lightId};
-    if (o.userData?.kind === "door" || o.userData?.kind === "window") return { type: "opening", id: o.name };
+    if (['door','window','opening'].includes(o.userData?.kind)) return { type: "opening", id: o.name };
     while (o && !o.userData?.placementId && o.userData?.kind !== "object" && !o.userData?.router) o = o.parent;
     if (!o) return null;
     if (o.userData.router) return { type: "router", id: "router" };
@@ -1560,6 +1649,8 @@ export function makeViewer(el, handlers = {}) {
   let look = null, lookFrom = null; // 마우스가 풀려 있을 때(Esc 뒤, 터치) 끌어서 둘러보기. lookFrom = 누른 자리
   const cancelBox = () => { if (!boxDrag) return; boxDrag = null; ctl.enabled = true; handlers.onBoxCancel?.(); };
   const onDown = (e) => {
+    if(catalogDrag?.pointerId!=null && e.pointerId!=null && e.pointerId!==catalogDrag.pointerId)return;
+    stopEdgePan();
     if (boxDrag && e.pointerId !== boxDrag.id) { cancelBox(); return; } // 두 손가락이면 고르기를 그만두고 화면을 돌린다
     if (walk) {
       e.stopPropagation(); // 둘러보기에서는 고르기·집어 들기·배치 없음
@@ -1588,6 +1679,15 @@ export function makeViewer(el, handlers = {}) {
       return;
     }
     down = { x: e.clientX, y: e.clientY, hit, p: floorPoint(e) };
+    if(hit?.type==='preview' && catalogPreview){
+      const base=catalogPreview.base_m || 0,at=planePoint(e,base);
+      if(at){
+        e.preventDefault();ctl.enabled=false;
+        catalogDrag={original:structuredClone(catalogPreview),grab:grabOffset(catalogPreview.pose.center_xz,at),moved:false,pointerId:e.pointerId};
+        renderer.domElement.setPointerCapture?.(e.pointerId);
+      }
+      return;
+    }
     if (e.ctrlKey || e.metaKey || e.shiftKey) return; // Ctrl(⌘)·Shift+클릭은 고르기에 더하기·빼기만 (잡거나 끌지 않는다)
     const opSeg = hit?.type === "opening" && handlers.openingDrag?.(hit.id);
     if (opSeg) { // 고른 창·문을 누른 채 끌면 벽을 따라 미끄러진다 (놓으면 저장)
@@ -1632,6 +1732,21 @@ export function makeViewer(el, handlers = {}) {
     }
   };
   const onMove = (e) => {
+    if (!rememberEdgePointer(e)) return;
+    if(catalogDrag && catalogPreview){
+      if(catalogDrag.pointerId!=null && e.pointerId!==catalogDrag.pointerId)return;
+      if(!catalogDrag.moved && Math.hypot(e.clientX-down.x,e.clientY-down.y)>CLICK_PX){catalogDrag.moved=true;api.edgeDrag(true,e);}
+      if(catalogDrag.moved){
+        const base=catalogPreview.base_m || 0,p=planePoint(e,base);
+        if(p){
+          const wanted=[p[0]+catalogDrag.grab[0],p[1]+catalogDrag.grab[1]],yaw=catalogPreview.pose.yaw_rad;
+          const target=e.altKey?wanted:handlers.previewSnap?.(wanted,yaw) || wanted;
+          const at=handlers.previewBlock?.(catalogPreview.pose.center_xz,target,yaw,base) || target;
+          handlers.onPreviewMove?.({center_xz:at,yaw_rad:yaw,base_m:base});
+        }
+      }
+      return;
+    }
     if (boxDrag) { if (e.pointerId === boxDrag.id) handlers.onBoxMove?.(e, boxDrag); return; }
     if (walk) {
       if (look) {
@@ -1665,6 +1780,7 @@ export function makeViewer(el, handlers = {}) {
       handlers.onGrab?.(g.hit, g.p);
       if (held) {
         held.byDrag = true;
+        startEdgePan(e);
         if (held.surface) held.grab = grabOffset(held.xz, planePoint({ clientX: down.x, clientY: down.y }, held.plane)); // 누른 자리 그대로 잡는다
       } else ctl.enabled = true;
     }
@@ -1725,11 +1841,11 @@ export function makeViewer(el, handlers = {}) {
     if (dragging && dragging.start) {
       const c = dragging.surface ? surfacePoint(e, dragging.surface, dragging.id) || p
         : [dragging.orig[0] + p[0] - dragging.start[0], dragging.orig[1] + p[1] - dragging.start[1]];
-      if (!dragging.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) dragging.moved = true;
+      if (!dragging.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) { dragging.moved = true; startEdgePan(e); }
       if (dragging.moved) {
         const sn = !dragging.surface && !e.altKey && handlers.snap?.({ kind: "placement", id: dragging.id }, c, undefined);
         const at0 = sn ? sn.xz : c;
-        const at = handlers.block ? handlers.block({ kind: "placement", id: dragging.id, surface: dragging.surface }, dragging.valid || dragging.orig, at0, sn ? sn.yaw : undefined, c) : at0;
+        const at = handlers.block ? handlers.block({ kind: "placement", id: dragging.id, surface: dragging.surface, edgePanning: !!e.edgePanning }, dragging.valid || dragging.orig, at0, sn ? sn.yaw : undefined, c) : at0;
         dragging.valid = at;
         setCarve(sn?.carve || null);
         dragging.yaw = sn ? sn.yaw : undefined;
@@ -1744,6 +1860,9 @@ export function makeViewer(el, handlers = {}) {
     if (handlers.wantHoverHit?.()) handlers.onHoverHit?.(hoverHit(e));
   };
   const onUp = (e) => {
+    if(catalogDrag?.pointerId!=null && e.pointerId!=null && e.pointerId!==catalogDrag.pointerId)return;
+    stopEdgePan();
+    if(catalogDrag){catalogDrag=null;down=null;ctl.enabled=true;return;}
     if (boxDrag) {
       if (e.pointerId !== boxDrag.id) return;
       const b = boxDrag; boxDrag = null; ctl.enabled = true;
@@ -1795,6 +1914,15 @@ export function makeViewer(el, handlers = {}) {
   el.addEventListener("pointerdown", onDown, { capture: true }); // OrbitControls보다 먼저
   dom.addEventListener("pointermove", onMove);
   dom.addEventListener("pointerup", onUp);
+  dom.addEventListener('pointercancel',cancelPreviewDrag);
+  dom.addEventListener('lostpointercapture',cancelPreviewDrag);
+  const stopEdgePointer = (e) => { if (edgePointer?.pointerId == null || e.pointerId === edgePointer.pointerId) stopEdgePan(); };
+  const stopEdgeKey = (e) => { if (e.key === 'Escape') stopEdgePan(); };
+  addEventListener("pointerup", stopEdgePointer, true);
+  addEventListener("pointercancel", stopEdgePointer, true);
+  addEventListener("blur", stopEdgePan);
+  dom.addEventListener("lostpointercapture", stopEdgePointer);
+  document.addEventListener("keydown", stopEdgeKey, true);
   dom.addEventListener("pointerleave", () => handlers.onLeave?.());
   dom.addEventListener("pointercancel", cancelBox);
   // 잡고 있는 동안 휠을 굴리면 15°씩 돈다 (화면 확대는 잠시 쉰다)
@@ -1872,16 +2000,17 @@ export function makeViewer(el, handlers = {}) {
         shell = null;
         openWalls(last.list, true); // 창 자리 벽을 뚫고 그림자용 벽을 만든다 (dressRoom이 창 두께를 바꾸기 전에)
         const mine = model;
+        openingDoors.attach(model);
         walls.push(...dressRoom(model, finishSet, () => alive && model === mine, (made) => {
           walls = walls.filter((w) => !w.userData.gone);
           walls.push(...made);
-          syncRoomVisibility(mine); invalidateOcclusion();
+          syncRoomVisibility(mine); openingDoors.attach(mine); invalidateOcclusion();
           if (flagLast[0]) { flagged = null; api.flagWall(...flagLast); } // 벽을 다시 입혔으면 강조도 다시
         }));
         furnish(model, () => {
           if (!alive || model !== mine) return false;
           // furnish는 이 확인 직후 동기적으로 메시를 붙인다. 같은 작업의 마이크로태스크에서 다음 그림 전에 숨김 상태를 적용한다.
-          queueMicrotask(() => { if (alive && model === mine) { syncRoomVisibility(mine); invalidateOcclusion(); } });
+          queueMicrotask(() => { if (alive && model === mine) { syncRoomVisibility(mine); openingDoors.attach(mine); invalidateOcclusion(); } });
           return true;
         }, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id], (id) => objectLooks[id]);
         syncRoomVisibility(model);
@@ -1896,6 +2025,7 @@ export function makeViewer(el, handlers = {}) {
     },
     /** 서버 GLB를 기다리지 않고 치운 스캔 가구·벽을 숨긴다. 새 GLB와 늦게 온 가구에도 같은 상태를 적용한다. */
     setSceneVisibility(state = {}) {
+      doorSpots = openingDoors.setVisibility(state);
       const next = { objects: new Set(state.hidden_objects || []), walls: new Set(state.hidden_walls || []), openings: new Set(state.hidden_openings || []) };
       const key = JSON.stringify(Object.values(next).map((ids) => [...ids].sort()));
       if (key === sceneVisibilityKey) return false;
@@ -1907,6 +2037,18 @@ export function makeViewer(el, handlers = {}) {
       return changed;
     },
     /** 놓은 제품을 다시 그린다. 끌고 있는 중이면 건너뛴다. */
+    setDoors(entries = []) {
+      doorSpots = openingDoors.set(entries);
+      openWalls(last.list);
+      invalidateOcclusion();
+    },
+    async prepareDoor(url, key) {
+      await openingDoors.prepare(url);
+      if (key) { openingDoors.retry(key); await openingDoors.awaitReady(key); }
+      return true;
+    },
+    openingDoorInfo: key => openingDoors.info(key),
+    openingDoorKeys: () => openingDoors.keys(),
     setPlacements(list, selectedId) {
       last = { ...last, list, selectedId };
       roomEnvDirty = true;
@@ -2079,6 +2221,49 @@ export function makeViewer(el, handlers = {}) {
     /** 지금 그려 둔 후드 후보의 인덕션 id들 (점검용) */
     hoodCandidates: () => hoodCandG.children.map((g) => g.userData.hoodCandidate),
     /** 미리 보기 상자 (pose-check 결과). null이면 지운다. */
+    previewOrigin() {
+      const full=renderer.domElement.getBoundingClientRect(),viewport=handlers.editorViewport?.(full) || {},targets=previewFloorTargets();
+      return visibleFloorOrigin(cam,full,targets.floors,targets.walls,viewport.exclusions || [],viewport.rect || viewport.usableRect || full);
+    },
+    previewFloorAt(event) {
+      const full=renderer.domElement.getBoundingClientRect(),viewport=handlers.editorViewport?.(full) || {},targets=previewFloorTargets(),r=viewport.rect || full;
+      if(event.clientX<r.left || event.clientX>r.left+r.width || event.clientY<r.top || event.clientY>r.top+r.height)return null;
+      return visibleFloorOrigin(cam,full,targets.floors,targets.walls,viewport.exclusions || [],{left:event.clientX-.25,top:event.clientY-.25,width:.5,height:.5});
+    },
+    setPlacementPreview(res) {
+      catalogPreview=res?structuredClone(res):null;
+      if(!res){catalogDrag=null;stopEdgePan();ctl.enabled=true;}
+      api.setGhost(res ? {...res,catalog_preview:true}:null);
+      if(res)ghost.visible=true;
+    },
+    cancelPlacementDrag() {
+      cancelPreviewDrag();
+    },
+    placementPreviewInfo() {
+      const g=ghost.children[0];return catalogPreview?{sku:catalogPreview.sku,pose:catalogPreview.pose,base_m:catalogPreview.base_m,
+        visible:ghost.visible,children:ghost.children.length,dragging:!!catalogDrag?.moved,position:g?.position.toArray(),yaw:g?.rotation.y,floorLift:g?.userData.floorPreviewLift,bodyBottomY:g?g.position.y-floorPreviewLift(g):null}:null;
+    },
+    previewSurfaceAt(event,kind) {
+      if(kind==='wall'){
+        const id=api.wallAt(event);if(!id)return null;setNdc(event);
+        return {wall_id:id,ray:{origin:ray.ray.origin.toArray(),direction:ray.ray.direction.toArray()}};
+      }
+      if(kind==='opening'){
+        const hit=pick(event);return hit?.type==='opening'?{surface:{kind:'opening',id:hit.id}}:null;
+      }
+      if(kind!=='countertop')return null;
+      setNdc(event);
+      const roots=products.children.filter(g=>{
+        const p=last.list.find(p=>p.placement_id===g.userData.placementId);
+        return p && (['decor:basecab','decor:island','decor:islandtable'].includes(p.sku) || (p.cab && p.size_m?.[1]<=1.2));
+      });
+      model?.traverse(o=>{if(o.isMesh && o.visible && o.userData.kind==='object' && !o.userData.shared && ['storage','table'].includes(o.userData.category || objectCats[o.name]))roots.push(o);});
+      const hit=ray.intersectObjects(roots,true).find(h=>h.object.isMesh && h.face && h.point.y<=1.3 && tmp.copy(h.face.normal).transformDirection(h.object.matrixWorld).y>.7);
+      if(!hit)return null;
+      let root=hit.object;while(root.parent && !root.userData.placementId && root.userData.kind!=='object')root=root.parent;
+      const id=root.userData.placementId || root.name;if(!id)return null;
+      return {center_xz:[hit.point.x,hit.point.z],base_m:hit.point.y,surface:{kind:'countertop',id}};
+    },
     setGhost(res) {
       last = { ...last, ghost: res };
       if (!res?.size_m) { clear(ghost); setCarve(null); return; }
@@ -2086,19 +2271,30 @@ export function makeViewer(el, handlers = {}) {
       // 카메라 바로 앞(화면 아래 끝)에 오면 반투명 상자가 화면을 하얗게 덮는다 → 그때는 그리지 않는다
       const [gx, gz] = res.pose.center_xz;
       const reach = Math.hypot(res.size_m[0], res.size_m[2]) / 2 + GHOST_NEAR_M;
-      ghost.visible = walk || Math.hypot(cam.position.x - gx, cam.position.z - gz) >= reach;
+      // 고정한 카탈로그 미리보기는 늦게 GLB를 받아 다시 그릴 때도 유지한다.
+      ghost.visible = res.catalog_preview === true || walk || Math.hypot(cam.position.x - gx, cam.position.z - gz) >= reach;
       // 마우스를 따라갈 때는 같은 모양이면 자리·방향만 옮긴다 (매번 새로 만들면 버벅인다)
-      const key = JSON.stringify([res.sku, res.size_m, res.verdict, res.hex, templates.has(modelKey(res))]);
+      const key = JSON.stringify([res.sku,res.size_m,res.verdict,res.hex,templates.has(modelKey(res)),res.floor_preview===true,res.drop_m,res.env_m,res.cab]);
       const cur = ghost.children[0];
       // 올려 두는 가전은 서버 답을 기다리지 않고 지금 가리키는 윗면 높이로 바로 올린다
       const gy = res.surface ? topY(res.surface, [gx, gz], null) : res.base_m || 0;
       if (cur && cur.userData.ghostKey === key) {
-        cur.position.set(gx, gy, gz);
+        cur.position.set(gx, gy+(cur.userData.floorPreviewLift || 0), gz);
         cur.rotation.y = -((res.pose.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
         return;
       }
       clear(ghost);
-      ghost.add(productBox({ center_xz: res.pose.center_xz, yaw_rad: res.pose.yaw_rad, size_m: res.size_m, verdict: res.verdict, hex: res.hex, sku: res.sku, base_m: gy }, { preview: true }));
+      const built=productBox({center_xz:res.pose.center_xz,yaw_rad:res.pose.yaw_rad,size_m:res.size_m,verdict:res.verdict,hex:res.hex,sku:res.sku,base_m:gy,drop_m:res.drop_m,env_m:res.env_m,cab:res.cab},{preview:true});
+      built.userData.floorPreviewLift=res.floor_preview===true?floorPreviewLift(built):0;
+      if(res.floor_preview===true){
+        const lift=built.userData.floorPreviewLift;
+        built.position.y=gy+lift;
+        for(const mark of built.children){
+          if(mark.userData.verdictPlate)mark.position.y-=lift;
+          else if(mark.isLineSegments)mark.position.y+=(res.drop_m || 0)-lift;
+        }
+      }
+      ghost.add(built);
       ghost.children[0].userData.ghostKey = key;
     },
     /** 끄는 동안 판정 색만 바꾼다 */
@@ -2347,6 +2543,7 @@ export function makeViewer(el, handlers = {}) {
       if (xz) pivotG.position.set(xz[0], 0.02, xz[1]);
     },
     boxing: () => !!boxDrag,
+    cancelBoxSelection: cancelBox,
     /** 화면에 비친 놓은 물건·스캔 가구: 물건마다 돌린 상자 8꼭짓점의 화면 좌표(clientX/Y)와 보이는지.
      *  한 제품의 문·손잡이·다리는 한 상자로 묶는다. 보이는지: 물건 안쪽 몇 점으로 카메라에서 광선을 쏴서
      *  처음 맞는 것이 그 물건인 점이 하나라도 있으면 보인다 (벽 뒤·다른 가구 밑에 완전히 가린 것은 빠진다). */
@@ -2354,11 +2551,13 @@ export function makeViewer(el, handlers = {}) {
       const r = renderer.domElement.getBoundingClientRect();
       cam.updateMatrixWorld();
       const toPx = (v) => { const q = v.clone().project(cam); return [r.left + (q.x + 1) / 2 * r.width, r.top + (1 - q.y) / 2 * r.height, q.z]; };
-      const shown = (o) => { for (let n = o; n; n = n.parent) if (!n.visible) return false; return true; };
+      const shown = (o) => { for (let n = o; n; n = n.parent) if (!n.visible) return false; return !o.material || (Array.isArray(o.material) ? o.material.some(m => m.visible !== false) : o.material.visible !== false); };
       const ownerOf = (o) => { for (let n = o; n; n = n.parent) { if (n.userData?.placementId) return n.userData.placementId; if (n.userData?.objectId) return n.userData.objectId; if (n.userData?.kind === "object" && n.isMesh && !n.userData.shared) return n.name; } return null; };
       const occ = [];
       model?.traverse((o) => { if (o.isMesh && shown(o)) occ.push(o); });
       products.traverse((o) => { if (o.isMesh && shown(o)) occ.push(o); });
+      openingDoors.group.traverse((o) => { if (o.isMesh && shown(o)) occ.push(o); });
+      curtainLayer.group.traverse((o) => { if (o.isMesh && shown(o)) occ.push(o); });
       const rc = new THREE.Raycaster(), eye = cam.getWorldPosition(new THREE.Vector3());
       const seen = (id, pts) => pts.some((p) => {
         const dir = p.clone().sub(eye), dist = dir.length();
@@ -2463,6 +2662,7 @@ export function makeViewer(el, handlers = {}) {
     }, // 직접 돌렸으면 벽이 다시 돌려놓지 않는다
     /** 내려놓기: 마지막 자리를 돌려준다 (저장은 부르는 쪽이) */
     dropHold() {
+      stopEdgePan();
       if (!held) return null;
       const out = { kind: held.kind, id: held.id, xz: [...held.xz], start: [...held.start], group: held.group, yaw: held.yaw, turned: !!held.turned, baseY: held.surface === "wall" ? held.y : held.surface === "product" ? productTopY(held.xz, held.id) : undefined };
       held.dropping = true;
@@ -2477,6 +2677,7 @@ export function makeViewer(el, handlers = {}) {
     },
     /** 취소: 원래 자리로 */
     cancelHold() {
+      stopEdgePan();
       if (!held) return;
       for (const { node, orig, rot } of held.nodes) { node.position.copy(orig); node.rotation.set(0, rot, 0); }
       held = null;
@@ -2491,6 +2692,15 @@ export function makeViewer(el, handlers = {}) {
     /** 화면 움직이는 키를 눌렀다·뗐다 (w a s d q e). 누르고 있는 동안 부드럽게 움직인다 */
     camKey(k, on) { camKeys = { ...camKeys, [k]: !!on }; if (on) camGlide = null; },
     camKeysOff() { camKeys = {}; },
+    /** 카탈로그에서 실제로 끄는 새 가구 등 외부 드래그. 선택만 했을 때는 false, 임계값을 넘긴 뒤 true. */
+    edgeDrag(active, event) {
+      if (!active || walk) { stopEdgePan(); return false; }
+      const point = event || edgePointer;
+      if (!edgePan.active()) { if (!startEdgePan(point)) return false; }
+      else if (event && !rememberEdgePointer(event)) return false;
+      externalEdgeDrag = true;
+      return true;
+    },
     panCamera(right, fwd) {
       const f = new THREE.Vector3().subVectors(ctl.target, cam.position).setY(0).normalize();
       const r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0));
@@ -2863,6 +3073,7 @@ export function makeViewer(el, handlers = {}) {
     },
     /** 1인칭 둘러보기 켜기/끄기. world = walk.buildWorld(room, placements, hidden), null이면 끄기 */
     setWalk(world) {
+      stopEdgePan();
       if (world && !walk) {
         if (held) api.cancelHold();
         walk = { world, keys: {}, vel: [0, 0], lookPend: [0, 0], saved: { pos: cam.position.clone(), target: ctl.target.clone(), fov: cam.fov } };
@@ -2987,7 +3198,7 @@ export function makeViewer(el, handlers = {}) {
       gtao.output = mode === "debug" ? GTAOPass.OUTPUT.Denoise : GTAOPass.OUTPUT.Default;
       return gtao.enabled;
     },
-    dispose() { alive = false; lightingLayer.dispose(); curtainLayer.dispose(); windowPickMat.dispose(); kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); document.removeEventListener("keydown", wake); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
+    dispose() { alive = false; stopEdgePan(); removeEventListener("pointerup", stopEdgePointer, true); removeEventListener("pointercancel", stopEdgePointer, true); removeEventListener("blur", stopEdgePan); dom.removeEventListener("lostpointercapture", stopEdgePointer); document.removeEventListener("keydown", stopEdgeKey, true); openingDoors.dispose(); lightingLayer.dispose(); curtainLayer.dispose(); windowPickMat.dispose(); kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); document.removeEventListener("keydown", wake); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
   };
   // 쉬던 3D를 깨운다: 화면을 바꾸는 것은 모두 이 API를 거치거나(편집기 상태) 손으로 하는 입력이다
   const wake = () => { wakeAt = Math.max(wakeAt, performance.now()); };
