@@ -2832,6 +2832,7 @@ export function makeViewer(el, handlers = {}) {
     },
     /** 1인칭 둘러보기 켜기/끄기. world = walk.buildWorld(room, placements, hidden), null이면 끄기 */
     setWalk(world) {
+      stopEdgePan();
       if (world && !walk) {
         if (held) api.cancelHold();
         walk = { world, keys: {}, vel: [0, 0], lookPend: [0, 0], saved: { pos: cam.position.clone(), target: ctl.target.clone(), fov: cam.fov } };
