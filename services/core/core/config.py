@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -21,6 +22,8 @@ def _load_dotenv() -> None:
             if not line or line.startswith("#") or "=" not in line:
                 continue
             k, v = line.split("=", 1)
+            if not v.strip().startswith(("'", '"')):
+                v = re.split(r"\s#", v, maxsplit=1)[0]  # 줄 끝 '  # 설명'은 값이 아니다
             if v.strip():
                 os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
