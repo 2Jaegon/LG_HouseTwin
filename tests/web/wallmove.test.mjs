@@ -199,3 +199,23 @@ test("옮길 자리: 나란하지 않은 벽은 그 벽을 고르고, 고른 벽
   assert.equal(moveTarget(inner[4], { wall: inner[4] }, inner), null);
   assert.equal(moveTarget(inner[4], { point: [3, 4.002] }, inner), null); // 제자리
 });
+
+// 벽 길이: 양 끝에 붙은 벽을 옮겨 늘이고 줄인다 (지예: 벽 길이도 양 옆으로)
+test("벽 길이 양 끝: 끝마다 붙은 수직 벽, 그 벽을 옮길 수 있는 만큼이 끝이 갈 수 있는 범위 (mm, 벽 시작에서)", async () => {
+  const { lengthEnds, lengthMove, moveRange } = await import("../../apps/web/js/wallmove.js");
+  const w1 = walls[0], e = lengthEnds(w1, walls, []);
+  assert.equal(e.a.wall_id, "w4"); assert.equal(e.a.s, -1);
+  assert.equal(e.b.wall_id, "w2"); assert.equal(e.b.s, 1);
+  const r4 = moveRange(walls[3], walls);
+  assert.equal(e.a.lo, Math.round(-r4.max * 1000));
+  assert.equal(e.a.hi, 4000 - 300); // 300 mm는 남긴다
+  assert.deepEqual(lengthMove(w1, e.a, -500), { wall_id: "w4", d: 0.5 }); // 시작 끝을 0.5 m 늘리면 w4가 바깥으로 0.5 m
+  assert.deepEqual(lengthMove(w1, e.b, 3600), { wall_id: "w2", d: -0.4 });
+});
+
+test("벽 길이: 끝이 문·창을 지나 줄지 않는다, 한 끝에 수직 벽이 둘이면 그 끝은 못 움직인다", async () => {
+  const { lengthEnds } = await import("../../apps/web/js/wallmove.js");
+  const e = lengthEnds(walls[0], walls, [{ opening_id: "o", wall_id: "w1", offset_m: 1, width_m: 1 }]);
+  assert.equal(e.a.hi, 950); assert.equal(e.b.lo, 2050);
+  assert.equal(lengthEnds(w3, walls, []).a, null); // w3 끝 (4,3)에는 w2와 w6이 같이 붙어 있다
+});

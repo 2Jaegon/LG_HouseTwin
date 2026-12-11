@@ -152,3 +152,13 @@ def test_slide_can_jump_past_the_next_window_to_free_wall():
     room = box([window("win1", "w1", 0.3, 1.2), window("win2", "w1", 2.2, 1.2)])
     w = by_id(resize_opening(room, "win1", offset_m=3.6))["win1"]
     assert w.offset_m >= 3.4 + 0.05 - 1e-9
+
+
+def test_dragging_one_end_keeps_the_other_end_where_it_was():
+    # 슬라이더로 창 왼쪽 끝만 끌어 넓히면 (offset·폭을 같이 보냄) 오른쪽 끝은 그대로
+    room = box([window("win1", "w1", 2.0, 1.2)])
+    w = by_id(resize_opening(room, "win1", 1.7, offset_m=1.5))["win1"]
+    assert w.offset_m == pytest.approx(1.5) and w.offset_m + w.width_m == pytest.approx(3.2)
+    # 위 끝만 내리면 창 아래 높이는 그대로
+    w = by_id(resize_opening(room, "win1", None, 1.0, sill_m=0.9))["win1"]
+    assert w.sill_m == pytest.approx(0.9) and w.height_m == pytest.approx(1.0)
