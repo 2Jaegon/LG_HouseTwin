@@ -95,9 +95,6 @@ class CatalogPlacementMixin:
             if not host:
                 add("surface_missing", "선택한 상판이 없어졌거나 이 제품을 받칠 수 없어요", key)
             else:
-                placement = next((x for x in ss.get("placements") or [] if x.get("placement_id") == key), None)
-                if placement and not placement.get("slot"):
-                    host["top_m"] += float(placement.get("base_m") or 0)
                 if base_m is not None and abs(base_m - host["top_m"]) > .002:
                     add("surface_height_changed", "선택한 상판 높이가 달라졌어요. 위치를 다시 확인해 주세요", key)
                 if not all(on_surface(host, q, 1e-6) for q in footprint):

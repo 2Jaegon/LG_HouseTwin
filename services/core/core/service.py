@@ -1764,7 +1764,9 @@ class Service(DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, Laundry
             if c:
                 x["slot"] = c
 
-    CABINETS = frozenset({"decor:basecab", "decor:island", "decor:islandtable", "decor:cab_sink", "decor:cab_drawer", "decor:cab_counter"})
+    CABINETS = frozenset({"decor:basecab", "decor:island", "decor:islandtable", "decor:cab_sink", "decor:cab_drawer", "decor:cab_counter"}) | frozenset(
+        f"decor:cab_{kind}" for kind, spec in CAB_KINDS.items()
+        if spec.get("stage") == 1 and not spec.get("hang") and (kind == "counter" or (spec.get("parts") or {}).get("counter", 0) > 0))
     COUNTER_SCANNED = frozenset({"storage"})  # 스캔한 낮은 수납장(싱크대·하부장)은 조리대로 본다
 
     def _inset(self, sku: str | None) -> bool:
@@ -1909,7 +1911,7 @@ class Service(DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, Laundry
 
     # 작은 가전을 올려 둘 수 있는 가구 (윗면이 SURFACE_MAX_M 이하일 때). 스캔 가구는 탁자·수납장
     HOSTS = frozenset({"decor:table", "decor:coffee", "decor:desk", "decor:dresser", "decor:basecab", "decor:island", "decor:islandtable",
-                       "decor:tvstand", "decor:cab_sink", "decor:cab_drawer", "decor:cab_dishwasher", "decor:cab_counter"})
+                       "decor:tvstand", "decor:cab_sink", "decor:cab_drawer", "decor:cab_dishwasher", "decor:cab_counter"}) | CABINETS
 
     def _tops(self, room: Room, p: dict, prod: Product, exclude: str | None = None) -> list[dict]:
         """이 제품을 올릴 수 있는 윗면. 인덕션은 조리대(하부장·아일랜드·스캔한 낮은 수납장)에만."""
@@ -1919,15 +1921,20 @@ class Service(DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, Laundry
         """올려 둘 수 있는 윗면 목록 (놓은 가구 + 스캔한 탁자·수납장). yaw_rad는 폭 축 방향.
         counters=True면 조리대로 쓸 수 있는 것만."""
         out = []
+        hidden = set(self._blocked_off(p))
         hosts = self.CABINETS if counters else self.HOSTS
         scanned = self.COUNTER_SCANNED if counters else self.SURFACE_SCANNED
         for x in p["scene_state"].get("placements", []):
-            if x.get("sku") not in hosts or not x.get("size_m") or x.get("placement_id") == exclude:
+            if x.get("sku") not in hosts or not x.get("size_m") or x.get("placement_id") == exclude or x.get("placement_id") in hidden:
                 continue
+            cab = x.get("cab")
+            if counters and cab and cab.get("kind") != "counter" and not (cab.get("parts") or {}).get("counter"):
+                continue  # an edited cabinet without its worktop is not a cooktop support
             w, h, d = x["size_m"]
-            if h <= PRODUCT_SURFACE_MAX_M:
+            top = float(x.get("base_m") or 0) + h
+            if top <= PRODUCT_SURFACE_MAX_M:
                 out.append({"id": x["placement_id"], "center_xz": tuple(x["center_xz"]),
-                            "yaw_rad": x.get("yaw_rad", math.pi / 2) - math.pi / 2, "w": w, "d": d, "top_m": float(h)})
+                            "yaw_rad": x.get("yaw_rad", math.pi / 2) - math.pi / 2, "w": w, "d": d, "top_m": top})
         for x in p["scene_state"].get("placements", []):  # 식기세척기 위로 이어진 상판
             c = x.get("slot")
             if not c or c["look"] == "tallcab" or x.get("placement_id") == exclude or c["top_m"] > PRODUCT_SURFACE_MAX_M:
@@ -1937,7 +1944,6 @@ class Service(DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, Laundry
                         "top_m": float(c["top_m"]),
                         "center_xz": (x["center_xz"][0] + math.cos(a) * u + math.cos(x["yaw_rad"]) * c["off_m"],
                                       x["center_xz"][1] + math.sin(a) * u + math.sin(x["yaw_rad"]) * c["off_m"])})
-        hidden = set(self._blocked_off(p))
         for o in room.objects:
             top = o.position[1] + o.bbox_m.h / 2
             if o.category in scanned and o.object_id not in hidden and top <= PRODUCT_SURFACE_MAX_M:

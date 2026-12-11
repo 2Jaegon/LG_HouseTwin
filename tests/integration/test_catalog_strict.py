@@ -279,3 +279,14 @@ def test_actual_worktop_surface_includes_existing_support_base_height(env):
                              installation_surface={"kind": "countertop", "id": "counter"}), True)
     assert r.status_code == 200 and r.json()["verdict"] != "no_fit", r.text
     assert r.json()["base_m"] == pytest.approx(.95)
+
+
+def test_removed_custom_worktop_is_not_accepted_as_induction_support(env):
+    cabinet = request(env, payload("decor:cab_island_storage", yaw_rad=math.pi/2)).json()["placement"]
+    p = state(env)
+    p["scene_state"]["placements"][0]["cab"]["parts"]["counter"] = 0
+    env[1]._save_project(p)
+    before = state(env)
+    body = payload("BEI3QKBLOE", yaw_rad=math.pi/2, base_m=.9,
+                   installation_surface={"kind": "countertop", "id": cabinet["placement_id"]})
+    assert request(env, body).status_code == 422 and state(env) == before
