@@ -51,6 +51,7 @@ const UP = Math.PI / 2, Y = 0;
   await page.reload();
   await page.waitForSelector("#libTabs", { state: "attached", timeout: 60000 });
   await page.waitForTimeout(5000);
+  await page.evaluate(async () => { for (const re of [/나중에 할게요/, /건너뛰기/]) { const b = [...document.querySelectorAll("button")].find((x) => re.test(x.textContent) && x.offsetParent); b?.click(); await new Promise((r) => setTimeout(r, 600)); } }); // 첫 안내를 닫고 시작
   // 장들이 크게 보이게 가까이 (아래 메뉴에 가리지 않게)
   const zoomIn = async () => { // 장 줄을 위에서 비스듬히 크게 (아래 메뉴·오른쪽 카드에 가리지 않게)
     await page.evaluate(() => document.getElementById("viewer").viewer.setCamera({ pos: [-3.2, 4.2, 3.6], target: [-3.2, 0, -0.4] }));

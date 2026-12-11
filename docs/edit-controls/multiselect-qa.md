@@ -78,10 +78,19 @@
 | 무엇 | 명령 | 결과 |
 |---|---|---|
 | 회전 충돌·선택 API·관련 회귀 | `uv run pytest tests/unit/test_collide_turn.py tests/integration/test_selection_edit.py …` | 통과 (RED: `/selection` 404 → GREEN) |
-| 웹 JS 전체 | `node --test tests/web/*.test.mjs` | 1137개 중 1133 통과, 실패 0 (나머지는 건너뜀) |
+| 웹 JS 전체 | `node --test tests/web/*.test.mjs` | 최신 jaegon 합친 뒤 1179개 중 1175 통과, 실패 0 (나머지는 건너뜀) |
 | 파이썬 기본 묶음 | `uv run pytest` | 5286 통과, 실패 1 → 고침 (`test_web_guide`: 새 안내 문구에 '확인 필요'가 들어가 '현장 확인할 것'으로 바꿈) |
-| 파이썬 전체 | `uv run pytest --all` | 아래 5장 |
-| e2e (Ctrl·Shift 여러 개, 그룹 충돌) | `node tests/e2e/multi_clear.js` · `collide_group.js` | 아래 5장 |
+| 파이썬 전체 | `uv run pytest --all` | 합치기 전 5615 통과·10 건너뜀·3 xfail / 합친 뒤 5701 통과·10 건너뜀·3 xfail, 실패 0 |
+| e2e 그룹 충돌 | `node tests/e2e/collide_group.js <주소>` | 21개 모두 통과 (밀착·상부장 밑·Ctrl+G 그룹 이동·해제·되돌리기) |
+| e2e Ctrl·Shift 여러 개 | `node tests/e2e/multi_clear.js <주소>` | 여러 개 선택 부분은 모두 통과: Shift+클릭 2개, 소파에 걸리면 둘 다 그대로, 빈 자리로 같이 이동, 되돌리기, Ctrl+클릭 넣고 빼기. 그 뒤 '모두 치우기' 단계에서 헤드리스 탭이 죽는다. 이 문제는 jaegon 기준 코드에서도 똑같이 나서 이번 작업과 무관하다 |
+
+코드 리뷰(ecc:code-reviewer)에서 나온 6가지도 고쳤다.
+- 되돌리기 목록이 꽉 차도 묶음 삭제가 한 단계로 남는다.
+- 삭제가 거부되면 상태를 그대로 둔다.
+- 방향키로 모아 둔 이동은 선택이 바뀌면 버린다.
+- 2D에서 모드를 끈 채 고른 것을 누르면 그것 하나만 고른다.
+- 조명·세탁 미리 보기, 벽지·방 칠하기, 커튼 다는 중에는 사각형을 그리지 않는다.
+- 다른 도구를 쓰는 중에는 Esc 한 번으로 선택 해제와 도구 취소가 같이 된다.
 
 ## 4. 개발용 편집기 실제 검수 (시험용 집)
 
