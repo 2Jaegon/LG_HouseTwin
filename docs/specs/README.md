@@ -3,6 +3,7 @@
 | 파일 | 대상 | 테스트 |
 |------|------|--------|
 | [doors.md](doors.md) | 기존 문·트인 곳에 문 8종 설치·미리보기·개폐 검사·저장 | `tests/unit/test_door_fit.py`, `tests/integration/test_doors.py`, `tests/web/door*.test.mjs` |
+| [catalog-placement.md](catalog-placement.md) | 카탈로그 중앙 미리보기·명시 확정·설치면·드래그 가장자리 이동 | `tests/integration/test_catalog_strict.py`, `tests/web/placementdraft.test.mjs`, `tests/web/viewer-edgepan.test.mjs` |
 | [room-json.md](room-json.md) | 내부 표준 방 데이터 `room.json` | `tests/unit/test_converter.py` |
 | [usdz-converter.md](usdz-converter.md) | USDZ → room.json 변환기, USDZ 구조 분석 절차 | `tests/unit/test_converter.py` |
 | [sim.md](sim.md) | 채광·와이파이·동선 근사 모델 | `tests/unit/test_solar.py` 외 |

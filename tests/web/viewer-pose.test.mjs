@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 const source=await readFile(new URL('../../apps/web/js/viewer.js',import.meta.url),'utf8');
 function method(name,env){const start=source.indexOf(`    ${name}(`),end=source.indexOf('\n    },',start);return vm.runInNewContext('({'+source.slice(start,end+6)+'})',env)[name];}
-function constant(name,env){const start=source.indexOf(`  const ${name} =`),end=source.indexOf('\n  };',start);return vm.runInNewContext(source.slice(start,end+5)+`;${name}`,env);}
+function constant(name,env){if(name==='onMove')Object.assign(env,{rememberEdgePointer:()=>true,catalogDrag:null,catalogPreview:null});const start=source.indexOf(`  const ${name} =`),end=source.indexOf('\n  };',start);return vm.runInNewContext(source.slice(start,end+5)+`;${name}`,env);}
 function ring(allowed){
   const seen=[],moved=[],node={rotation:{y:.05}},arm={rotation:{y:.05}};
   const env={ringPoint:()=>[1,1],pointerAngle:()=>.5,snapTurn:()=>.4,turnTo:()=>.4,wrap:x=>x,rotY:()=>.05,

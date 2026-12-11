@@ -42,6 +42,7 @@ import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
 import { quietSkip } from "./framegate.js";
 import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
+import { createVisibleFloorOrigin } from "./previeworigin.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
@@ -701,6 +702,8 @@ export function makeViewer(el, handlers = {}) {
   let grabbing = null, rotKey = false; // 누른 채 끌어 잡기, E를 누른 채 돌리기
   const GRAB_PX = 6, SPIN_RAD_PER_PX = 0.012, SNAP_RAD = Math.PI / 4, WHEEL_RAD = Math.PI / 12;
   const edgePan = createEdgePan();
+  const visibleFloorOrigin = createVisibleFloorOrigin(THREE);
+  let catalogPreview = null, catalogDrag = null;
   let edgePointer = null, externalEdgeDrag = false;
   const rememberEdgePointer = (e) => {
     if (!e || !Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return false;
@@ -1145,6 +1148,19 @@ export function makeViewer(el, handlers = {}) {
     g.position.set(x, y, z); g.rotation.y = ry;
     return true;
   };
+  const floorPreviewLift = (root) => {
+    root.updateMatrixWorld(true);
+    const inverse=new THREE.Matrix4().copy(root.matrixWorld).invert(),matrix=new THREE.Matrix4(),bounds=new THREE.Box3(),part=new THREE.Box3();
+    const visit=node=>{
+      if(!node.visible || node.isLineSegments || node.userData?.verdictPlate)return;
+      if(node.isMesh && node.geometry && [].concat(node.material).some(m=>m && m.visible!==false && (m.opacity ?? 1)>0)){
+        if(!node.geometry.boundingBox)node.geometry.computeBoundingBox();
+        if(node.geometry.boundingBox)bounds.union(part.copy(node.geometry.boundingBox).applyMatrix4(matrix.multiplyMatrices(inverse,node.matrixWorld)));
+      }
+      node.children.forEach(visit);
+    };
+    visit(root);return bounds.isEmpty() || !Number.isFinite(bounds.min.y)?0:-bounds.min.y;
+  };
   const productBox = (p, { selected = false, preview = false } = {}) => {
     const [w, h, d] = p.size_m;
     const g = new THREE.Group();
@@ -1287,6 +1303,21 @@ export function makeViewer(el, handlers = {}) {
     const snap = (v) => Math.round(v / step) * step;
     return [snap(hit.x), snap(hit.z)];
   };
+  const previewFloorTargets = () => {
+    const floors=[],opaqueWalls=[];
+    model?.traverse(o=>{if(!o.isMesh || !o.visible || isSceneNodeHidden(o))return;
+      if(o.userData.kind==='floor')floors.push(o);
+      else if(o.userData.kind==='wall')opaqueWalls.push(o);
+    });
+    for(const p of products.children)if(['decor:wall','decor:partition'].includes(p.userData.sku))opaqueWalls.push(p);
+    return {floors,walls:opaqueWalls};
+  };
+  const cancelPreviewDrag = (e) => {
+    if(!catalogDrag)return;
+    if(e?.pointerId!=null && catalogDrag.pointerId!=null && e.pointerId!==catalogDrag.pointerId)return;
+    const original=catalogDrag.original;catalogDrag=null;down=null;stopEdgePan();ctl.enabled=true;
+    handlers.onPreviewCancel?.({center_xz:original.pose.center_xz,yaw_rad:original.pose.yaw_rad,base_m:original.base_m || 0});
+  };
   // 벽 seg를 따라 커서가 가리키는 자리 (벽 시작에서 m). 벽 면(세로 판)을 맞히고, 벽을 거의 옆에서 보면 바닥 자리로
   const _wn = new THREE.Vector3(), _wp = new THREE.Plane(), _wh = new THREE.Vector3();
   const alongWall = (e, seg) => {
@@ -1330,7 +1361,7 @@ export function makeViewer(el, handlers = {}) {
   const pointFor = (e) => { const sf = handlers.onSurface?.(); return sf === "wall" ? wallPoint(e) : sf === "slot" ? cabPoint(e) || floorPoint(e) : sf ? surfacePoint(e, sf === true ? "router" : sf) : floorPoint(e); };
   const pick = (e) => {
     setNdc(e);
-    const targets = [...products.children,lightingLayer.group,openingDoors.group];
+    const targets = [...products.children,lightingLayer.group,openingDoors.group,...(catalogPreview?[ghost]:[])];
     if (routerG.visible) targets.push(routerG);
     if (model) model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object" && o.visible) targets.push(o); });
     // 스캔한 문·창도 눌러서 고른다 (폭 바꾸기). 원래 상자는 안 보이지만 고르는 데 쓴다
@@ -1353,6 +1384,7 @@ export function makeViewer(el, handlers = {}) {
     });
     if (!hit) return null;
     let o = hit.object;
+    for(let node=o;node;node=node.parent)if(node===ghost && catalogPreview)return {type:'preview',id:'catalog-preview'};
     const attachedOpening = openingDoors.openingOf(o);
     if (attachedOpening) return {type:'opening',id:attachedOpening};
     if(o.userData.lightId)return {type:'light',id:o.userData.lightId};
@@ -1592,6 +1624,7 @@ export function makeViewer(el, handlers = {}) {
   };
   let look = null, lookFrom = null; // 마우스가 풀려 있을 때(Esc 뒤, 터치) 끌어서 둘러보기. lookFrom = 누른 자리
   const onDown = (e) => {
+    if(catalogDrag?.pointerId!=null && e.pointerId!=null && e.pointerId!==catalogDrag.pointerId)return;
     stopEdgePan();
     if (walk) {
       e.stopPropagation(); // 둘러보기에서는 고르기·집어 들기·배치 없음
@@ -1611,6 +1644,15 @@ export function makeViewer(el, handlers = {}) {
     if (ringAt(e)) { e.preventDefault(); startRing(e); return; }
     const hit = pick(e);
     down = { x: e.clientX, y: e.clientY, hit, p: floorPoint(e) };
+    if(hit?.type==='preview' && catalogPreview){
+      const base=catalogPreview.base_m || 0,at=planePoint(e,base);
+      if(at){
+        e.preventDefault();ctl.enabled=false;
+        catalogDrag={original:structuredClone(catalogPreview),grab:grabOffset(catalogPreview.pose.center_xz,at),moved:false,pointerId:e.pointerId};
+        renderer.domElement.setPointerCapture?.(e.pointerId);
+      }
+      return;
+    }
     if (e.ctrlKey || e.metaKey || e.shiftKey) return; // Ctrl(⌘)·Shift+클릭은 고르기에 더하기·빼기만 (잡거나 끌지 않는다)
     const opSeg = hit?.type === "opening" && handlers.openingDrag?.(hit.id);
     if (opSeg) { // 고른 창·문을 누른 채 끌면 벽을 따라 미끄러진다 (놓으면 저장)
@@ -1656,6 +1698,20 @@ export function makeViewer(el, handlers = {}) {
   };
   const onMove = (e) => {
     if (!rememberEdgePointer(e)) return;
+    if(catalogDrag && catalogPreview){
+      if(catalogDrag.pointerId!=null && e.pointerId!==catalogDrag.pointerId)return;
+      if(!catalogDrag.moved && Math.hypot(e.clientX-down.x,e.clientY-down.y)>CLICK_PX){catalogDrag.moved=true;api.edgeDrag(true,e);}
+      if(catalogDrag.moved){
+        const base=catalogPreview.base_m || 0,p=planePoint(e,base);
+        if(p){
+          const wanted=[p[0]+catalogDrag.grab[0],p[1]+catalogDrag.grab[1]],yaw=catalogPreview.pose.yaw_rad;
+          const target=e.altKey?wanted:handlers.previewSnap?.(wanted,yaw) || wanted;
+          const at=handlers.previewBlock?.(catalogPreview.pose.center_xz,target,yaw,base) || target;
+          handlers.onPreviewMove?.({center_xz:at,yaw_rad:yaw,base_m:base});
+        }
+      }
+      return;
+    }
     if (walk) {
       if (look) {
         const perPx = lookRadPerPx(cam.fov, renderer.domElement.clientHeight); // 끈 만큼만 돈다
@@ -1768,7 +1824,9 @@ export function makeViewer(el, handlers = {}) {
     if (handlers.wantHoverHit?.()) handlers.onHoverHit?.(hoverHit(e));
   };
   const onUp = (e) => {
+    if(catalogDrag?.pointerId!=null && e.pointerId!=null && e.pointerId!==catalogDrag.pointerId)return;
     stopEdgePan();
+    if(catalogDrag){catalogDrag=null;down=null;ctl.enabled=true;return;}
     if (walk) {
       const click = !!look && clickLocks(lookFrom, { x: e.clientX, y: e.clientY }, e.pointerType);
       look = lookFrom = null;
@@ -1814,6 +1872,8 @@ export function makeViewer(el, handlers = {}) {
   el.addEventListener("pointerdown", onDown, { capture: true }); // OrbitControls보다 먼저
   dom.addEventListener("pointermove", onMove);
   dom.addEventListener("pointerup", onUp);
+  dom.addEventListener('pointercancel',cancelPreviewDrag);
+  dom.addEventListener('lostpointercapture',cancelPreviewDrag);
   const stopEdgePointer = (e) => { if (edgePointer?.pointerId == null || e.pointerId === edgePointer.pointerId) stopEdgePan(); };
   const stopEdgeKey = (e) => { if (e.key === 'Escape') stopEdgePan(); };
   addEventListener("pointerup", stopEdgePointer, true);
@@ -2118,6 +2178,49 @@ export function makeViewer(el, handlers = {}) {
     /** 지금 그려 둔 후드 후보의 인덕션 id들 (점검용) */
     hoodCandidates: () => hoodCandG.children.map((g) => g.userData.hoodCandidate),
     /** 미리 보기 상자 (pose-check 결과). null이면 지운다. */
+    previewOrigin() {
+      const full=renderer.domElement.getBoundingClientRect(),viewport=handlers.editorViewport?.(full) || {},targets=previewFloorTargets();
+      return visibleFloorOrigin(cam,full,targets.floors,targets.walls,viewport.exclusions || [],viewport.rect || viewport.usableRect || full);
+    },
+    previewFloorAt(event) {
+      const full=renderer.domElement.getBoundingClientRect(),viewport=handlers.editorViewport?.(full) || {},targets=previewFloorTargets(),r=viewport.rect || full;
+      if(event.clientX<r.left || event.clientX>r.left+r.width || event.clientY<r.top || event.clientY>r.top+r.height)return null;
+      return visibleFloorOrigin(cam,full,targets.floors,targets.walls,viewport.exclusions || [],{left:event.clientX-.25,top:event.clientY-.25,width:.5,height:.5});
+    },
+    setPlacementPreview(res) {
+      catalogPreview=res?structuredClone(res):null;
+      if(!res){catalogDrag=null;stopEdgePan();ctl.enabled=true;}
+      api.setGhost(res ? {...res,catalog_preview:true}:null);
+      if(res)ghost.visible=true;
+    },
+    cancelPlacementDrag() {
+      cancelPreviewDrag();
+    },
+    placementPreviewInfo() {
+      const g=ghost.children[0];return catalogPreview?{sku:catalogPreview.sku,pose:catalogPreview.pose,base_m:catalogPreview.base_m,
+        visible:ghost.visible,children:ghost.children.length,dragging:!!catalogDrag?.moved,position:g?.position.toArray(),yaw:g?.rotation.y,floorLift:g?.userData.floorPreviewLift,bodyBottomY:g?g.position.y-floorPreviewLift(g):null}:null;
+    },
+    previewSurfaceAt(event,kind) {
+      if(kind==='wall'){
+        const id=api.wallAt(event);if(!id)return null;setNdc(event);
+        return {wall_id:id,ray:{origin:ray.ray.origin.toArray(),direction:ray.ray.direction.toArray()}};
+      }
+      if(kind==='opening'){
+        const hit=pick(event);return hit?.type==='opening'?{surface:{kind:'opening',id:hit.id}}:null;
+      }
+      if(kind!=='countertop')return null;
+      setNdc(event);
+      const roots=products.children.filter(g=>{
+        const p=last.list.find(p=>p.placement_id===g.userData.placementId);
+        return p && (['decor:basecab','decor:island','decor:islandtable'].includes(p.sku) || (p.cab && p.size_m?.[1]<=1.2));
+      });
+      model?.traverse(o=>{if(o.isMesh && o.visible && o.userData.kind==='object' && !o.userData.shared && ['storage','table'].includes(o.userData.category || objectCats[o.name]))roots.push(o);});
+      const hit=ray.intersectObjects(roots,true).find(h=>h.object.isMesh && h.face && h.point.y<=1.3 && tmp.copy(h.face.normal).transformDirection(h.object.matrixWorld).y>.7);
+      if(!hit)return null;
+      let root=hit.object;while(root.parent && !root.userData.placementId && root.userData.kind!=='object')root=root.parent;
+      const id=root.userData.placementId || root.name;if(!id)return null;
+      return {center_xz:[hit.point.x,hit.point.z],base_m:hit.point.y,surface:{kind:'countertop',id}};
+    },
     setGhost(res) {
       last = { ...last, ghost: res };
       if (!res?.size_m) { clear(ghost); setCarve(null); return; }
@@ -2125,19 +2228,30 @@ export function makeViewer(el, handlers = {}) {
       // 카메라 바로 앞(화면 아래 끝)에 오면 반투명 상자가 화면을 하얗게 덮는다 → 그때는 그리지 않는다
       const [gx, gz] = res.pose.center_xz;
       const reach = Math.hypot(res.size_m[0], res.size_m[2]) / 2 + GHOST_NEAR_M;
-      ghost.visible = walk || Math.hypot(cam.position.x - gx, cam.position.z - gz) >= reach;
+      // 고정한 카탈로그 미리보기는 늦게 GLB를 받아 다시 그릴 때도 유지한다.
+      ghost.visible = res.catalog_preview === true || walk || Math.hypot(cam.position.x - gx, cam.position.z - gz) >= reach;
       // 마우스를 따라갈 때는 같은 모양이면 자리·방향만 옮긴다 (매번 새로 만들면 버벅인다)
-      const key = JSON.stringify([res.sku, res.size_m, res.verdict, res.hex, templates.has(modelKey(res))]);
+      const key = JSON.stringify([res.sku,res.size_m,res.verdict,res.hex,templates.has(modelKey(res)),res.floor_preview===true,res.drop_m,res.env_m,res.cab]);
       const cur = ghost.children[0];
       // 올려 두는 가전은 서버 답을 기다리지 않고 지금 가리키는 윗면 높이로 바로 올린다
       const gy = res.surface ? topY(res.surface, [gx, gz], null) : res.base_m || 0;
       if (cur && cur.userData.ghostKey === key) {
-        cur.position.set(gx, gy, gz);
+        cur.position.set(gx, gy+(cur.userData.floorPreviewLift || 0), gz);
         cur.rotation.y = -((res.pose.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
         return;
       }
       clear(ghost);
-      ghost.add(productBox({ center_xz: res.pose.center_xz, yaw_rad: res.pose.yaw_rad, size_m: res.size_m, verdict: res.verdict, hex: res.hex, sku: res.sku, base_m: gy }, { preview: true }));
+      const built=productBox({center_xz:res.pose.center_xz,yaw_rad:res.pose.yaw_rad,size_m:res.size_m,verdict:res.verdict,hex:res.hex,sku:res.sku,base_m:gy,drop_m:res.drop_m,env_m:res.env_m,cab:res.cab},{preview:true});
+      built.userData.floorPreviewLift=res.floor_preview===true?floorPreviewLift(built):0;
+      if(res.floor_preview===true){
+        const lift=built.userData.floorPreviewLift;
+        built.position.y=gy+lift;
+        for(const mark of built.children){
+          if(mark.userData.verdictPlate)mark.position.y-=lift;
+          else if(mark.isLineSegments)mark.position.y+=(res.drop_m || 0)-lift;
+        }
+      }
+      ghost.add(built);
       ghost.children[0].userData.ghostKey = key;
     },
     /** 끄는 동안 판정 색만 바꾼다 */

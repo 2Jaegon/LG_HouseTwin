@@ -361,6 +361,7 @@ export function evaluate(model, install, room, scene = {}) {
   const wall = (room.walls || []).find((w) => w.wall_id === opening.wall_id);
   if (!wall) return { ...base, status: "invalid", reason: "개구부가 걸린 벽을 찾을 수 없어요" };
   if (scene.hiddenOpenings?.includes(opening.opening_id) || scene.hidden?.includes(wall.wall_id)) return { ...base, status: "invalid", reason: "숨긴 벽·개구부의 문은 표시하지 않아요" };
+  if (!install.operation) return { ...base, status: "invalid", reason: '작동 방식을 선택하고 확인 근거를 입력해 주세요' };
   if (!model.operations.includes(install.operation)) return { ...base, status: "invalid", reason: `이 모델은 ${OP_KO[install.operation] || install.operation}으로 만들지 않았어요` };
   const F = frameOf(wall, opening, install, model);
   const fit = fitDoor(model, opening, install.operation, F.T);

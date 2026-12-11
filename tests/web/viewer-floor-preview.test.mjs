@@ -45,6 +45,16 @@ test('설치 기준점 아래 본체가 있는 인덕션 미리보기는 실제 
   close(body.geometry.parameters.height, .06); assert.deepEqual(env.last.ghost.size_m, [.6, .06, .5]);
 });
 
+test('설치 기준점을 보정해도 바닥 판과 본체 테두리가 함께 떠오르지 않는다',()=>{
+  for(const drop_m of [undefined,.055]){
+    const {env}=setup(),build=env.productBox;
+    env.productBox=p=>{const root=build(p);root.children.find(x=>x.userData.verdictPlate).position.y=.006;root.children.find(x=>x.isLineSegments).position.y=.03-(p.drop_m || 0);return root;};
+    env.set(preview({drop_m}));const root=env.ghost.children[0];root.updateMatrixWorld(true);
+    const y=o=>o.getWorldPosition(new THREE.Vector3()).y;
+    close(y(root.children.find(x=>x.userData.verdictPlate)),.0065);close(y(root.children.find(x=>x.isLineSegments)),.0305);
+  }
+});
+
 test('양수 높이 기준점인 모델도 밑면이 바닥에 닿게 내리고 판정판·선은 측정에 넣지 않는다', () => {
   const { env } = setup(.2); const res = preview({ base_m: .04 }); env.set(res); const root = env.ghost.children[0];
   close(bottom(root), .04); close(root.position.y, -.16); close(root.userData.floorPreviewLift, -.2);

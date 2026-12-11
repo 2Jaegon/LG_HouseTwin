@@ -1,0 +1,5817 @@
+{
+  "date": "2026-12-11",
+  "branch": "work/doors-editor",
+  "base": "832c0164d9576a0ddaee2eecee08bbb092027116",
+  "environment": {
+    "browser": "Ego Lite",
+    "server": "isolated local development API",
+    "projects": "Cloned QA samples p_002/p_003/p_004/p_005; no customer storage used"
+  },
+  "provenance": "Current-branch actual editor evidence; separate from ZIP verify/doors/editor/e2e_results.json",
+  "site_conditions": "Pocket/installation evidence in QA is an explicit fixture assumption, not field verification. Hardware travel/angles are not confirmed by these tests.",
+  "cases": {
+    "D01-preview.json": [
+      {
+        "label": "closed",
+        "node": {
+          "status": "ready",
+          "url": "models/doors/SlideSlatWalnut1.glb",
+          "leaf": [
+            1.2,
+            0,
+            4.51
+          ],
+          "leafLocalX_mm": 0,
+          "leafRotY_deg": 0,
+          "mirror": true,
+          "railScale": 0.972,
+          "defaultHidden": 8,
+          "pocketSkins": 0
+        },
+        "report": {
+          "status": "full",
+          "limit": 950,
+          "design": 950,
+          "unit": "mm",
+          "clear": 900,
+          "hit": null,
+          "text": "모델링 이동거리 950 mm 끝까지 열림 · 통과 폭 900 mm",
+          "basis": "1pnd3gh"
+        },
+        "saved": []
+      },
+      {
+        "label": "middle",
+        "node": {
+          "status": "ready",
+          "url": "models/doors/SlideSlatWalnut1.glb",
+          "leaf": [
+            1.675,
+            0,
+            4.51
+          ],
+          "leafLocalX_mm": 475,
+          "leafRotY_deg": 0,
+          "mirror": true,
+          "railScale": 0.972,
+          "defaultHidden": 8,
+          "pocketSkins": 0
+        },
+        "report": {
+          "status": "full",
+          "limit": 950,
+          "design": 950,
+          "unit": "mm",
+          "clear": 900,
+          "hit": null,
+          "text": "모델링 이동거리 950 mm 끝까지 열림 · 통과 폭 900 mm",
+          "basis": "1pnd3gh"
+        },
+        "saved": []
+      },
+      {
+        "label": "max",
+        "node": {
+          "status": "ready",
+          "url": "models/doors/SlideSlatWalnut1.glb",
+          "leaf": [
+            2.15,
+            0,
+            4.51
+          ],
+          "leafLocalX_mm": 950,
+          "leafRotY_deg": 0,
+          "mirror": true,
+          "railScale": 0.972,
+          "defaultHidden": 8,
+          "pocketSkins": 0
+        },
+        "report": {
+          "status": "full",
+          "limit": 950,
+          "design": 950,
+          "unit": "mm",
+          "clear": 900,
+          "hit": null,
+          "text": "모델링 이동거리 950 mm 끝까지 열림 · 통과 폭 900 mm",
+          "basis": "1pnd3gh"
+        },
+        "saved": []
+      },
+      {
+        "label": "cancel",
+        "keys": [],
+        "saved": [],
+        "active": false
+      }
+    ],
+    "D01-save-reload.json": {
+      "saved": [
+        {
+          "install_id": "door_a1fb2399",
+          "door_id": "D01",
+          "opening_id": "d1",
+          "wall_id": "w3",
+          "face": "left",
+          "operation": "wall_slide",
+          "operation_source": "user",
+          "operation_evidence": null,
+          "open_to": "end",
+          "hinge": null,
+          "pocket": null,
+          "state": {
+            "value": 950,
+            "unit": "mm"
+          },
+          "status": "installed",
+          "updated_at": "2026-12-11T12:22:26+09:00",
+          "notes": [
+            "공간상 작동 범위예요. 실제 하드웨어 최대값·고정·하중은 현장 확인이 필요해요."
+          ],
+          "warnings": [],
+          "leaf_mm": {
+            "w": 1000,
+            "h": 2130,
+            "t": 40
+          },
+          "limit": {
+            "value": 950,
+            "unit": "mm",
+            "design": 950,
+            "status": "full",
+            "blocked_by": null,
+            "hit": null,
+            "clear_mm": 900,
+            "basis": "71353e60ea7e8f14e278f6f873319dc3",
+            "rail_length_mm": 2050
+          }
+        }
+      ],
+      "reloaded": {
+        "saved": {
+          "install_id": "door_a1fb2399",
+          "door_id": "D01",
+          "opening_id": "d1",
+          "wall_id": "w3",
+          "face": "left",
+          "operation": "wall_slide",
+          "operation_source": "user",
+          "operation_evidence": null,
+          "open_to": "end",
+          "hinge": null,
+          "pocket": null,
+          "state": {
+            "value": 950,
+            "unit": "mm"
+          },
+          "status": "installed",
+          "updated_at": "2026-12-11T12:22:26+09:00",
+          "notes": [
+            "공간상 작동 범위예요. 실제 하드웨어 최대값·고정·하중은 현장 확인이 필요해요."
+          ],
+          "warnings": [],
+          "leaf_mm": {
+            "w": 1000,
+            "h": 2130,
+            "t": 40
+          },
+          "limit": {
+            "value": 950,
+            "unit": "mm",
+            "design": 950,
+            "status": "full",
+            "blocked_by": null,
+            "hit": null,
+            "clear_mm": 900,
+            "basis": "71353e60ea7e8f14e278f6f873319dc3",
+            "rail_length_mm": 2050
+          }
+        },
+        "node": {
+          "status": "ready",
+          "url": "models/doors/SlideSlatWalnut1.glb",
+          "leaf": [
+            2.15,
+            0,
+            4.51
+          ],
+          "leafLocalX_mm": 950,
+          "leafRotY_deg": 0,
+          "mirror": true,
+          "railScale": 0.972,
+          "defaultHidden": 3,
+          "pocketSkins": 0
+        }
+      }
+    },
+    "D01-2d-remove.json": {
+      "plan": {
+        "view": "plan",
+        "state": {
+          "value": 950,
+          "unit": "mm"
+        },
+        "leafPolygons": 1
+      },
+      "removed": true,
+      "roomUnchanged": true
+    },
+    "D02-hold-confirmed.json": {
+      "held": {
+        "report": {
+          "status": "hold",
+          "limit": 0,
+          "design": 926,
+          "unit": "mm",
+          "hit": null,
+          "text": "포켓 공간 확인 필요 — 벽 속 빈 공간·길이·깊이·벽 내부 설비를 확인하기 전에는 설치하지 않아요",
+          "reason": "포켓 공간 확인 필요 — 벽 속 빈 공간·길이·깊이·벽 내부 설비를 확인하기 전에는 설치하지 않아요"
+        },
+        "keys": []
+      },
+      "holdSaved": {
+        "saved": [
+          {
+            "install_id": "door_aeccadfc",
+            "door_id": "D02",
+            "opening_id": "O1",
+            "wall_id": "W1",
+            "face": "right",
+            "operation": "pocket",
+            "operation_source": "user_selected",
+            "operation_evidence": null,
+            "open_to": "end",
+            "hinge": null,
+            "pocket": {
+              "length_mm": null,
+              "depth_mm": null,
+              "structure_ok": false,
+              "services_ok": false,
+              "by": null,
+              "evidence": null,
+              "confirmed": false
+            },
+            "state": {
+              "value": 0,
+              "unit": "mm"
+            },
+            "status": "hold",
+            "updated_at": "2026-12-11T13:04:11+09:00",
+            "limit": null,
+            "hold_reason": "포켓 공간 확인 필요"
+          }
+        ],
+        "keys": []
+      },
+      "confirmed": {
+        "report": {
+          "status": "full",
+          "limit": 926,
+          "design": 926,
+          "unit": "mm",
+          "clear": 926,
+          "hit": null,
+          "text": "모델링 이동거리 926 mm 끝까지 열림 · 통과 폭 926 mm",
+          "basis": "9pkltf"
+        },
+        "node": {
+          "status": "ready",
+          "url": "models/doors/SlideOakPocket1.glb",
+          "leaf": [
+            2.941,
+            0,
+            0
+          ],
+          "leafLocalX_mm": 476,
+          "leafRotY_deg": 0,
+          "mirror": false,
+          "railScale": null,
+          "defaultHidden": 8,
+          "pocketSkins": 2
+        },
+        "room": {
+          "units": "m",
+          "source": "ugscan_roomplan_usdz",
+          "walls": [
+            {
+              "wall_id": "W1",
+              "start": [
+                0,
+                0
+              ],
+              "end": [
+                8,
+                0
+              ],
+              "thickness_m": 0.15,
+              "scanned": {
+                "length_m": 8,
+                "height_m": 2.6
+              },
+              "measured": null,
+              "seen_m": null,
+              "face_side": null
+            },
+            {
+              "wall_id": "W2",
+              "start": [
+                8,
+                0
+              ],
+              "end": [
+                8,
+                6
+              ],
+              "thickness_m": 0.15,
+              "scanned": {
+                "length_m": 6,
+                "height_m": 2.6
+              },
+              "measured": null,
+              "seen_m": null,
+              "face_side": null
+            },
+            {
+              "wall_id": "W3",
+              "start": [
+                8,
+                6
+              ],
+              "end": [
+                0,
+                6
+              ],
+              "thickness_m": 0.15,
+              "scanned": {
+                "length_m": 8,
+                "height_m": 2.6
+              },
+              "measured": null,
+              "seen_m": null,
+              "face_side": null
+            },
+            {
+              "wall_id": "W4",
+              "start": [
+                0,
+                6
+              ],
+              "end": [
+                0,
+                0
+              ],
+              "thickness_m": 0.15,
+              "scanned": {
+                "length_m": 6,
+                "height_m": 2.6
+              },
+              "measured": null,
+              "seen_m": null,
+              "face_side": null
+            }
+          ],
+          "openings": [
+            {
+              "opening_id": "O1",
+              "type": "door",
+              "wall_id": "W1",
+              "offset_m": 1.99,
+              "width_m": 0.95,
+              "height_m": 2.28,
+              "sill_m": 0,
+              "hinge": null,
+              "swing": null,
+              "operation": "swing",
+              "style": null
+            },
+            {
+              "opening_id": "O7",
+              "type": "opening",
+              "wall_id": "W3",
+              "offset_m": 3,
+              "width_m": 1.24,
+              "height_m": 2.3,
+              "sill_m": 0,
+              "hinge": null,
+              "swing": null,
+              "operation": "swing",
+              "style": null
+            },
+            {
+              "opening_id": "WIN1",
+              "type": "window",
+              "wall_id": "W2",
+              "offset_m": 2,
+              "width_m": 1.5,
+              "height_m": 1.2,
+              "sill_m": 0.9,
+              "hinge": null,
+              "swing": null,
+              "operation": "swing",
+              "style": null
+            }
+          ],
+          "objects": [],
+          "labels": [],
+          "floor": null,
+          "floors": null,
+          "beams": null,
+          "turned_deg": null
+        }
+      }
+    },
+    "all-eight-browser.json": {
+      "installedD02": {
+        "install_id": "door_aeccadfc",
+        "door_id": "D02",
+        "opening_id": "O1",
+        "wall_id": "W1",
+        "face": "right",
+        "operation": "pocket",
+        "operation_source": "user_selected",
+        "operation_evidence": "QA fixture: 포켓 방식 확인 조건 가정 (현장 근거 아님)",
+        "open_to": "end",
+        "hinge": null,
+        "pocket": {
+          "length_mm": 1200,
+          "depth_mm": 60,
+          "structure_ok": true,
+          "services_ok": true,
+          "by": "builder",
+          "evidence": "QA 1200×60 테스트 치수·구조·설비 가정",
+          "confirmed": true
+        },
+        "state": {
+          "value": 463,
+          "unit": "mm"
+        },
+        "status": "installed",
+        "updated_at": "2026-12-11T13:05:09+09:00",
+        "notes": [
+          "공간상 작동 범위예요. 실제 하드웨어 최대값·고정·하중은 현장 확인이 필요해요."
+        ],
+        "warnings": [],
+        "leaf_mm": {
+          "w": 951,
+          "h": 2285,
+          "t": 36
+        },
+        "limit": {
+          "value": 926,
+          "unit": "mm",
+          "design": 926,
+          "status": "full",
+          "blocked_by": null,
+          "hit": null,
+          "clear_mm": 926,
+          "basis": "49e469032c047ba7c0d62ede89c1bab9",
+          "rail_length_mm": null
+        }
+      },
+      "results": [
+        {
+          "id": "D01",
+          "operation": "wall_slide",
+          "explicitRequired": false,
+          "beforeChoiceHasModel": true,
+          "closed": {
+            "status": "ready",
+            "url": "models/doors/SlideSlatWalnut1.glb",
+            "leaf": [
+              2.465,
+              0,
+              0.115
+            ],
+            "leafLocalX_mm": 0,
+            "leafRotY_deg": 0,
+            "mirror": false,
+            "railScale": 1,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "middle": {
+            "status": "ready",
+            "url": "models/doors/SlideSlatWalnut1.glb",
+            "leaf": [
+              2.955,
+              0,
+              0.115
+            ],
+            "leafLocalX_mm": 490,
+            "leafRotY_deg": 0,
+            "mirror": false,
+            "railScale": 1,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "max": {
+            "node": {
+              "status": "ready",
+              "url": "models/doors/SlideSlatWalnut1.glb",
+              "leaf": [
+                3.445,
+                0,
+                0.115
+              ],
+              "leafLocalX_mm": 980,
+              "leafRotY_deg": 0,
+              "mirror": false,
+              "railScale": 1,
+              "defaultHidden": 8,
+              "pocketSkins": 0
+            },
+            "report": {
+              "status": "full",
+              "limit": 980,
+              "design": 980,
+              "unit": "mm",
+              "clear": 930,
+              "hit": null,
+              "text": "모델링 이동거리 980 mm 끝까지 열림 · 통과 폭 930 mm",
+              "basis": "1i92k2b"
+            }
+          }
+        },
+        {
+          "id": "D03",
+          "operation": "wall_slide",
+          "explicitRequired": true,
+          "beforeChoiceHasModel": false,
+          "closed": {
+            "status": "ready",
+            "url": "models/doors/SlideGlassBlack1.glb",
+            "leaf": [
+              2.465,
+              0,
+              0.112
+            ],
+            "leafLocalX_mm": 0,
+            "leafRotY_deg": 0,
+            "mirror": false,
+            "railScale": 1,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "middle": {
+            "status": "ready",
+            "url": "models/doors/SlideGlassBlack1.glb",
+            "leaf": [
+              3.03,
+              0,
+              0.112
+            ],
+            "leafLocalX_mm": 565,
+            "leafRotY_deg": 0,
+            "mirror": false,
+            "railScale": 1,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "max": {
+            "node": {
+              "status": "ready",
+              "url": "models/doors/SlideGlassBlack1.glb",
+              "leaf": [
+                3.595,
+                0,
+                0.112
+              ],
+              "leafLocalX_mm": 1130,
+              "leafRotY_deg": 0,
+              "mirror": false,
+              "railScale": 1,
+              "defaultHidden": 8,
+              "pocketSkins": 0
+            },
+            "report": {
+              "status": "full",
+              "limit": 1130,
+              "design": 1130,
+              "unit": "mm",
+              "clear": 1100,
+              "hit": null,
+              "text": "모델링 이동거리 1130 mm 끝까지 열림 · 통과 폭 1100 mm",
+              "basis": "1qb3j0u"
+            }
+          }
+        },
+        {
+          "id": "D04",
+          "operation": "wall_slide",
+          "explicitRequired": true,
+          "beforeChoiceHasModel": false,
+          "closed": {
+            "status": "ready",
+            "url": "models/doors/SlideGlassOak1.glb",
+            "leaf": [
+              2.465,
+              0,
+              0.114
+            ],
+            "leafLocalX_mm": 0,
+            "leafRotY_deg": 0,
+            "mirror": false,
+            "railScale": 1,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "middle": {
+            "status": "ready",
+            "url": "models/doors/SlideGlassOak1.glb",
+            "leaf": [
+              3.055,
+              0,
+              0.114
+            ],
+            "leafLocalX_mm": 590,
+            "leafRotY_deg": 0,
+            "mirror": false,
+            "railScale": 1,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "max": {
+            "node": {
+              "status": "ready",
+              "url": "models/doors/SlideGlassOak1.glb",
+              "leaf": [
+                3.645,
+                0,
+                0.114
+              ],
+              "leafLocalX_mm": 1180,
+              "leafRotY_deg": 0,
+              "mirror": false,
+              "railScale": 1,
+              "defaultHidden": 8,
+              "pocketSkins": 0
+            },
+            "report": {
+              "status": "full",
+              "limit": 1180,
+              "design": 1180,
+              "unit": "mm",
+              "clear": 1150,
+              "hit": null,
+              "text": "모델링 이동거리 1180 mm 끝까지 열림 · 통과 폭 1150 mm",
+              "basis": "att6si"
+            }
+          }
+        },
+        {
+          "id": "D05",
+          "operation": "wall_slide",
+          "explicitRequired": false,
+          "beforeChoiceHasModel": true,
+          "closed": {
+            "status": "ready",
+            "url": "models/doors/SlideSlatOak1.glb",
+            "leaf": [
+              2.465,
+              0,
+              0.115
+            ],
+            "leafLocalX_mm": 0,
+            "leafRotY_deg": 0,
+            "mirror": false,
+            "railScale": 1,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "middle": {
+            "status": "ready",
+            "url": "models/doors/SlideSlatOak1.glb",
+            "leaf": [
+              2.92,
+              0,
+              0.115
+            ],
+            "leafLocalX_mm": 455,
+            "leafRotY_deg": 0,
+            "mirror": false,
+            "railScale": 1,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "max": {
+            "node": {
+              "status": "ready",
+              "url": "models/doors/SlideSlatOak1.glb",
+              "leaf": [
+                3.375,
+                0,
+                0.115
+              ],
+              "leafLocalX_mm": 910,
+              "leafRotY_deg": 0,
+              "mirror": false,
+              "railScale": 1,
+              "defaultHidden": 8,
+              "pocketSkins": 0
+            },
+            "report": {
+              "status": "full",
+              "limit": 910,
+              "design": 910,
+              "unit": "mm",
+              "clear": 860,
+              "hit": null,
+              "text": "모델링 이동거리 910 mm 끝까지 열림 · 통과 폭 860 mm",
+              "basis": "u3rsp8"
+            }
+          }
+        },
+        {
+          "id": "D06",
+          "operation": "wall_slide",
+          "explicitRequired": false,
+          "beforeChoiceHasModel": true,
+          "closed": {
+            "status": "ready",
+            "url": "models/doors/SlideOakBarn1.glb",
+            "leaf": [
+              2.465,
+              0,
+              0.108
+            ],
+            "leafLocalX_mm": 0,
+            "leafRotY_deg": 0,
+            "mirror": false,
+            "railScale": 1,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "middle": {
+            "status": "ready",
+            "url": "models/doors/SlideOakBarn1.glb",
+            "leaf": [
+              2.825,
+              0,
+              0.108
+            ],
+            "leafLocalX_mm": 360,
+            "leafRotY_deg": 0,
+            "mirror": false,
+            "railScale": 1,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "max": {
+            "node": {
+              "status": "ready",
+              "url": "models/doors/SlideOakBarn1.glb",
+              "leaf": [
+                3.185,
+                0,
+                0.108
+              ],
+              "leafLocalX_mm": 720,
+              "leafRotY_deg": 0,
+              "mirror": false,
+              "railScale": 1,
+              "defaultHidden": 8,
+              "pocketSkins": 0
+            },
+            "report": {
+              "status": "full",
+              "limit": 720,
+              "design": 720,
+              "unit": "mm",
+              "clear": 680,
+              "hit": null,
+              "text": "모델링 이동거리 720 mm 끝까지 열림 · 통과 폭 680 mm",
+              "basis": "1jtrm58"
+            }
+          }
+        },
+        {
+          "id": "D07",
+          "operation": "swing",
+          "explicitRequired": false,
+          "beforeChoiceHasModel": true,
+          "closed": {
+            "status": "ready",
+            "url": "models/doors/SwingGlassOak1.glb",
+            "leaf": [
+              1.873,
+              0,
+              0.075
+            ],
+            "leafLocalX_mm": -592,
+            "leafRotY_deg": 0,
+            "mirror": false,
+            "railScale": null,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "middle": {
+            "status": "ready",
+            "url": "models/doors/SwingGlassOak1.glb",
+            "leaf": [
+              1.873,
+              0,
+              0.075
+            ],
+            "leafLocalX_mm": -592,
+            "leafRotY_deg": -78.4,
+            "mirror": false,
+            "railScale": null,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "max": {
+            "node": {
+              "status": "ready",
+              "url": "models/doors/SwingGlassOak1.glb",
+              "leaf": [
+                1.873,
+                0,
+                0.075
+              ],
+              "leafLocalX_mm": -592,
+              "leafRotY_deg": -156.9,
+              "mirror": false,
+              "railScale": null,
+              "defaultHidden": 8,
+              "pocketSkins": 0
+            },
+            "report": {
+              "status": "partial",
+              "limit": 156.9,
+              "design": 180,
+              "unit": "deg",
+              "clear": 842,
+              "hit": {
+                "part": "Leaf_Body",
+                "id": "W1:bb:0.000",
+                "kind": "baseboard",
+                "label": "걸레받이"
+              },
+              "text": "문짝이 걸레받이에 156.9°에서 닿아요 → 최대 156.9° · 그때 통과 폭 842 mm",
+              "basis": "1vr0yeo"
+            }
+          }
+        },
+        {
+          "id": "D08",
+          "operation": "swing",
+          "explicitRequired": false,
+          "beforeChoiceHasModel": true,
+          "closed": {
+            "status": "ready",
+            "url": "models/doors/SwingGlassBlack1.glb",
+            "leaf": [
+              1.888,
+              0,
+              0.075
+            ],
+            "leafLocalX_mm": 577,
+            "leafRotY_deg": 0,
+            "mirror": true,
+            "railScale": null,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "middle": {
+            "status": "ready",
+            "url": "models/doors/SwingGlassBlack1.glb",
+            "leaf": [
+              1.888,
+              0,
+              0.075
+            ],
+            "leafLocalX_mm": 577,
+            "leafRotY_deg": 76.3,
+            "mirror": true,
+            "railScale": null,
+            "defaultHidden": 8,
+            "pocketSkins": 0
+          },
+          "max": {
+            "node": {
+              "status": "ready",
+              "url": "models/doors/SwingGlassBlack1.glb",
+              "leaf": [
+                1.888,
+                0,
+                0.075
+              ],
+              "leafLocalX_mm": 577,
+              "leafRotY_deg": 152.6,
+              "mirror": true,
+              "railScale": null,
+              "defaultHidden": 8,
+              "pocketSkins": 0
+            },
+            "report": {
+              "status": "partial",
+              "limit": 152.6,
+              "design": 180,
+              "unit": "deg",
+              "clear": 852,
+              "hit": {
+                "part": "Leaf_Body",
+                "id": "W1:bb:0.000",
+                "kind": "baseboard",
+                "label": "걸레받이"
+              },
+              "text": "문짝이 걸레받이에 152.6°에서 닿아요 → 최대 152.6° · 그때 통과 폭 852 mm",
+              "basis": "zyztn9"
+            }
+          }
+        }
+      ]
+    },
+    "D07-mid-handle-opposite.json": {
+      "collision": {
+        "report": {
+          "status": "partial",
+          "limit": 125,
+          "design": 180,
+          "unit": "deg",
+          "clear": 825,
+          "hit": {
+            "part": "Leaf_Handle",
+            "id": "QA_CAB",
+            "kind": "object",
+            "label": "스캔 가구 (storage)"
+          },
+          "text": "손잡이가 스캔 가구 (storage)에 125°에서 닿아요 → 최대 125° · 그때 통과 폭 825 mm",
+          "basis": "1t8sqvm"
+        },
+        "node": {
+          "status": "ready",
+          "url": "models/doors/SwingGlassOak1.glb",
+          "leaf": [
+            2.028,
+            0,
+            0.075
+          ],
+          "leafLocalX_mm": -592,
+          "leafRotY_deg": -125,
+          "mirror": false,
+          "railScale": null,
+          "defaultHidden": 8,
+          "pocketSkins": 0
+        }
+      },
+      "opposite": {
+        "report": {
+          "status": "partial",
+          "limit": 156.9,
+          "design": 180,
+          "unit": "deg",
+          "clear": 842,
+          "hit": {
+            "part": "Leaf_Body",
+            "id": "W1:bb:3.240",
+            "kind": "baseboard",
+            "label": "걸레받이"
+          },
+          "text": "문짝이 걸레받이에 156.9°에서 닿아요 → 최대 156.9° · 그때 통과 폭 842 mm",
+          "basis": "85m2kj"
+        },
+        "node": {
+          "status": "ready",
+          "url": "models/doors/SwingGlassOak1.glb",
+          "leaf": [
+            3.212,
+            0,
+            0.075
+          ],
+          "leafLocalX_mm": -592,
+          "leafRotY_deg": 0,
+          "mirror": true,
+          "railScale": null,
+          "defaultHidden": 8,
+          "pocketSkins": 0
+        }
+      }
+    },
+    "D07-obstacle-away.json": {
+      "points": {
+        "from": [
+          728.3582477938932,
+          537.2560591701824
+        ],
+        "to": [
+          948.9979778198883,
+          504.2267405890015
+        ]
+      },
+      "away": {
+        "saved": [
+          {
+            "install_id": "door_b19b0d2a",
+            "door_id": "D07",
+            "opening_id": "O1",
+            "wall_id": "W1",
+            "face": "right",
+            "operation": "swing",
+            "operation_source": "user",
+            "operation_evidence": null,
+            "open_to": null,
+            "hinge": "start",
+            "pocket": null,
+            "state": {
+              "value": 125,
+              "unit": "deg"
+            },
+            "status": "installed",
+            "updated_at": "2026-12-11T13:14:55+09:00",
+            "notes": [
+              "공간상 작동 범위예요. 실제 하드웨어 최대값·고정·하중은 현장 확인이 필요해요."
+            ],
+            "warnings": [],
+            "leaf_mm": {
+              "w": 855,
+              "h": 2262,
+              "t": 40
+            },
+            "limit": {
+              "value": 156.9,
+              "unit": "deg",
+              "design": 180,
+              "status": "partial",
+              "blocked_by": "Leaf_Body · 걸레받이 (W1:0.000:bb)",
+              "hit": {
+                "part": "Leaf_Body",
+                "id": "W1:0.000:bb",
+                "kind": "baseboard",
+                "label": "걸레받이"
+              },
+              "clear_mm": 842,
+              "basis": "280ee9d9b032867355d39b88d78ff2c1",
+              "rail_length_mm": null
+            }
+          }
+        ],
+        "scene": []
+      }
+    },
+    "D07-obstacle-return-clamp.json": {
+      "points": {
+        "from": [
+          961.4720315524725,
+          503.76174250059717
+        ],
+        "to": [
+          728.3582477938932,
+          537.2560591701824
+        ],
+        "object": {
+          "center_xz": [
+            4.148,
+            1.585
+          ],
+          "yaw_rad": 0
+        }
+      },
+      "clamped": {
+        "install_id": "door_b19b0d2a",
+        "door_id": "D07",
+        "opening_id": "O1",
+        "wall_id": "W1",
+        "face": "right",
+        "operation": "swing",
+        "operation_source": "user",
+        "operation_evidence": null,
+        "open_to": null,
+        "hinge": "start",
+        "pocket": null,
+        "state": {
+          "value": 144.5,
+          "unit": "deg"
+        },
+        "status": "installed",
+        "updated_at": "2026-12-11T13:15:44+09:00",
+        "notes": [
+          "공간상 작동 범위예요. 실제 하드웨어 최대값·고정·하중은 현장 확인이 필요해요."
+        ],
+        "warnings": [],
+        "leaf_mm": {
+          "w": 855,
+          "h": 2262,
+          "t": 40
+        },
+        "limit": {
+          "value": 144.5,
+          "unit": "deg",
+          "design": 180,
+          "status": "partial",
+          "blocked_by": "Leaf_Handle · 스캔 가구 (storage) (QA_CAB)",
+          "hit": {
+            "part": "Leaf_Handle",
+            "id": "QA_CAB",
+            "kind": "object",
+            "label": "스캔 가구 (storage)"
+          },
+          "clear_mm": 834,
+          "basis": "e5e76ceef43a5b4d87cb20a8c5415636",
+          "rail_length_mm": null
+        },
+        "adjustment_reason": "개구부 또는 주변 가구 조건이 바뀌어 열림 156.9deg를 가능한 144.5deg로 줄였어요"
+      }
+    },
+    "D07-same-opening-resize-move.json": {
+      "before": {
+        "room": {
+          "units": "m",
+          "source": "ugscan_roomplan_usdz",
+          "walls": [
+            {
+              "wall_id": "W1",
+              "start": [
+                0,
+                0
+              ],
+              "end": [
+                8,
+                0
+              ],
+              "thickness_m": 0.15,
+              "scanned": {
+                "length_m": 8,
+                "height_m": 2.6
+              },
+              "measured": null,
+              "seen_m": null,
+              "face_side": null
+            },
+            {
+              "wall_id": "W2",
+              "start": [
+                8,
+                0
+              ],
+              "end": [
+                8,
+                6
+              ],
+              "thickness_m": 0.15,
+              "scanned": {
+                "length_m": 6,
+                "height_m": 2.6
+              },
+              "measured": null,
+              "seen_m": null,
+              "face_side": null
+            },
+            {
+              "wall_id": "W3",
+              "start": [
+                8,
+                6
+              ],
+              "end": [
+                0,
+                6
+              ],
+              "thickness_m": 0.15,
+              "scanned": {
+                "length_m": 8,
+                "height_m": 2.6
+              },
+              "measured": null,
+              "seen_m": null,
+              "face_side": null
+            },
+            {
+              "wall_id": "W4",
+              "start": [
+                0,
+                6
+              ],
+              "end": [
+                0,
+                0
+              ],
+              "thickness_m": 0.15,
+              "scanned": {
+                "length_m": 6,
+                "height_m": 2.6
+              },
+              "measured": null,
+              "seen_m": null,
+              "face_side": null
+            }
+          ],
+          "openings": [
+            {
+              "opening_id": "O1",
+              "type": "door",
+              "wall_id": "W1",
+              "offset_m": 2.12,
+              "width_m": 1,
+              "height_m": 2.2,
+              "sill_m": 0,
+              "hinge": null,
+              "swing": null,
+              "operation": "swing",
+              "style": null
+            },
+            {
+              "opening_id": "O7",
+              "type": "opening",
+              "wall_id": "W3",
+              "offset_m": 3,
+              "width_m": 1.24,
+              "height_m": 2.3,
+              "sill_m": 0,
+              "hinge": null,
+              "swing": null,
+              "operation": "swing",
+              "style": null
+            },
+            {
+              "opening_id": "WIN1",
+              "type": "window",
+              "wall_id": "W2",
+              "offset_m": 2,
+              "width_m": 1.5,
+              "height_m": 1.2,
+              "sill_m": 0.9,
+              "hinge": null,
+              "swing": null,
+              "operation": "swing",
+              "style": null
+            }
+          ],
+          "objects": [
+            {
+              "object_id": "QA_CAB",
+              "category": "storage",
+              "bbox_m": {
+                "w": 0.6,
+                "h": 0.9,
+                "d": 0.6
+              },
+              "position": [
+                1.0279999999999996,
+                0.45,
+                0.37501000000000007
+              ],
+              "yaw_rad": 0,
+              "scan_depth_m": null
+            }
+          ],
+          "labels": [],
+          "floor": null,
+          "floors": null,
+          "beams": null,
+          "turned_deg": null
+        },
+        "door": {
+          "install_id": "door_b19b0d2a",
+          "door_id": "D07",
+          "opening_id": "O1",
+          "wall_id": "W1",
+          "face": "right",
+          "operation": "swing",
+          "operation_source": "user",
+          "operation_evidence": null,
+          "open_to": null,
+          "hinge": "start",
+          "pocket": null,
+          "state": {
+            "value": 0,
+            "unit": "deg"
+          },
+          "status": "invalid",
+          "updated_at": "2026-12-11T13:18:48+09:00",
+          "notes": [
+            "공간상 작동 범위예요. 실제 하드웨어 최대값·고정·하중은 현장 확인이 필요해요."
+          ],
+          "warnings": [],
+          "leaf_mm": {
+            "w": 855,
+            "h": 2262,
+            "t": 40
+          },
+          "limit": null,
+          "adjustment_reason": "개구부 또는 주변 가구 조건이 바뀌어 열림 156.9deg를 가능한 144.5deg로 줄였어요",
+          "hold_reason": "이 문 모델은 현재 개구부 크기에 맞출 수 없어요"
+        }
+      },
+      "after": {
+        "room": {
+          "units": "m",
+          "source": "ugscan_roomplan_usdz",
+          "walls": [
+            {
+              "wall_id": "W1",
+              "start": [
+                0,
+                0
+              ],
+              "end": [
+                8,
+                0
+              ],
+              "thickness_m": 0.15,
+              "scanned": {
+                "length_m": 8,
+                "height_m": 2.6
+              },
+              "measured": null,
+              "seen_m": null,
+              "face_side": null
+            },
+            {
+              "wall_id": "W2",
+              "start": [
+                8,
+                0
+              ],
+              "end": [
+                8,
+                6
+              ],
+              "thickness_m": 0.15,
+              "scanned": {
+                "length_m": 6,
+                "height_m": 2.6
+              },
+              "measured": null,
+              "seen_m": null,
+              "face_side": null
+            },
+            {
+              "wall_id": "W3",
+              "start": [
+                8,
+                6
+              ],
+              "end": [
+                0,
+                6
+              ],
+              "thickness_m": 0.15,
+              "scanned": {
+                "length_m": 8,
+                "height_m": 2.6
+              },
+              "measured": null,
+              "seen_m": null,
+              "face_side": null
+            },
+            {
+              "wall_id": "W4",
+              "start": [
+                0,
+                6
+              ],
+              "end": [
+                0,
+                0
+              ],
+              "thickness_m": 0.15,
+              "scanned": {
+                "length_m": 6,
+                "height_m": 2.6
+              },
+              "measured": null,
+              "seen_m": null,
+              "face_side": null
+            }
+          ],
+          "openings": [
+            {
+              "opening_id": "O1",
+              "type": "door",
+              "wall_id": "W1",
+              "offset_m": 2.204,
+              "width_m": 1,
+              "height_m": 2.2,
+              "sill_m": 0,
+              "hinge": null,
+              "swing": null,
+              "operation": "swing",
+              "style": null
+            },
+            {
+              "opening_id": "O7",
+              "type": "opening",
+              "wall_id": "W3",
+              "offset_m": 3,
+              "width_m": 1.24,
+              "height_m": 2.3,
+              "sill_m": 0,
+              "hinge": null,
+              "swing": null,
+              "operation": "swing",
+              "style": null
+            },
+            {
+              "opening_id": "WIN1",
+              "type": "window",
+              "wall_id": "W2",
+              "offset_m": 2,
+              "width_m": 1.5,
+              "height_m": 1.2,
+              "sill_m": 0.9,
+              "hinge": null,
+              "swing": null,
+              "operation": "swing",
+              "style": null
+            }
+          ],
+          "objects": [
+            {
+              "object_id": "QA_CAB",
+              "category": "storage",
+              "bbox_m": {
+                "w": 0.6,
+                "h": 0.9,
+                "d": 0.6
+              },
+              "position": [
+                1.0279999999999996,
+                0.45,
+                0.37501000000000007
+              ],
+              "yaw_rad": 0,
+              "scan_depth_m": null
+            }
+          ],
+          "labels": [],
+          "floor": null,
+          "floors": null,
+          "beams": null,
+          "turned_deg": null
+        },
+        "door": {
+          "install_id": "door_b19b0d2a",
+          "door_id": "D07",
+          "opening_id": "O1",
+          "wall_id": "W1",
+          "face": "right",
+          "operation": "swing",
+          "operation_source": "user",
+          "operation_evidence": null,
+          "open_to": null,
+          "hinge": "start",
+          "pocket": null,
+          "state": {
+            "value": 0,
+            "unit": "deg"
+          },
+          "status": "invalid",
+          "updated_at": "2026-12-11T13:18:48+09:00",
+          "notes": [
+            "공간상 작동 범위예요. 실제 하드웨어 최대값·고정·하중은 현장 확인이 필요해요."
+          ],
+          "warnings": [],
+          "leaf_mm": {
+            "w": 855,
+            "h": 2262,
+            "t": 40
+          },
+          "limit": null,
+          "adjustment_reason": "개구부 또는 주변 가구 조건이 바뀌어 열림 156.9deg를 가능한 144.5deg로 줄였어요",
+          "hold_reason": "이 문 모델은 현재 개구부 크기에 맞출 수 없어요"
+        },
+        "node": null
+      }
+    },
+    "door-load-failure-preserved.json": {
+      "before": [
+        {
+          "install_id": "door_aeccadfc",
+          "door_id": "D02",
+          "opening_id": "O1",
+          "wall_id": "W1",
+          "face": "right",
+          "operation": "pocket",
+          "operation_source": "user_selected",
+          "operation_evidence": "QA fixture: 포켓 방식 확인 조건 가정 (현장 근거 아님)",
+          "open_to": "end",
+          "hinge": null,
+          "pocket": {
+            "length_mm": 1200,
+            "depth_mm": 60,
+            "structure_ok": true,
+            "services_ok": true,
+            "by": "builder",
+            "evidence": "QA 1200×60 테스트 치수·구조·설비 가정",
+            "confirmed": true
+          },
+          "state": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "status": "installed",
+          "updated_at": "2026-12-11T14:02:26+09:00",
+          "notes": [
+            "공간상 작동 범위예요. 실제 하드웨어 최대값·고정·하중은 현장 확인이 필요해요."
+          ],
+          "warnings": [],
+          "leaf_mm": {
+            "w": 931,
+            "h": 2205,
+            "t": 36
+          },
+          "limit": {
+            "value": 906,
+            "unit": "mm",
+            "design": 906,
+            "status": "full",
+            "blocked_by": null,
+            "hit": null,
+            "clear_mm": 906,
+            "basis": "a0635650344e2ed7566d3832fe3a17df",
+            "rail_length_mm": null
+          }
+        }
+      ],
+      "failed": {
+        "saved": [
+          {
+            "install_id": "door_aeccadfc",
+            "door_id": "D02",
+            "opening_id": "O1",
+            "wall_id": "W1",
+            "face": "right",
+            "operation": "pocket",
+            "operation_source": "user_selected",
+            "operation_evidence": "QA fixture: 포켓 방식 확인 조건 가정 (현장 근거 아님)",
+            "open_to": "end",
+            "hinge": null,
+            "pocket": {
+              "length_mm": 1200,
+              "depth_mm": 60,
+              "structure_ok": true,
+              "services_ok": true,
+              "by": "builder",
+              "evidence": "QA 1200×60 테스트 치수·구조·설비 가정",
+              "confirmed": true
+            },
+            "state": {
+              "value": 0,
+              "unit": "mm"
+            },
+            "status": "installed",
+            "updated_at": "2026-12-11T14:02:26+09:00",
+            "notes": [
+              "공간상 작동 범위예요. 실제 하드웨어 최대값·고정·하중은 현장 확인이 필요해요."
+            ],
+            "warnings": [],
+            "leaf_mm": {
+              "w": 931,
+              "h": 2205,
+              "t": 36
+            },
+            "limit": {
+              "value": 906,
+              "unit": "mm",
+              "design": 906,
+              "status": "full",
+              "blocked_by": null,
+              "hit": null,
+              "clear_mm": 906,
+              "basis": "a0635650344e2ed7566d3832fe3a17df",
+              "rail_length_mm": null
+            }
+          }
+        ],
+        "node": {
+          "status": "error",
+          "url": "models/doors/SlideSlatWalnut1.glb",
+          "error": "Failed to fetch"
+        }
+      },
+      "after": [
+        {
+          "install_id": "door_aeccadfc",
+          "door_id": "D02",
+          "opening_id": "O1",
+          "wall_id": "W1",
+          "face": "right",
+          "operation": "pocket",
+          "operation_source": "user_selected",
+          "operation_evidence": "QA fixture: 포켓 방식 확인 조건 가정 (현장 근거 아님)",
+          "open_to": "end",
+          "hinge": null,
+          "pocket": {
+            "length_mm": 1200,
+            "depth_mm": 60,
+            "structure_ok": true,
+            "services_ok": true,
+            "by": "builder",
+            "evidence": "QA 1200×60 테스트 치수·구조·설비 가정",
+            "confirmed": true
+          },
+          "state": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "status": "installed",
+          "updated_at": "2026-12-11T14:02:26+09:00",
+          "notes": [
+            "공간상 작동 범위예요. 실제 하드웨어 최대값·고정·하중은 현장 확인이 필요해요."
+          ],
+          "warnings": [],
+          "leaf_mm": {
+            "w": 931,
+            "h": 2205,
+            "t": 36
+          },
+          "limit": {
+            "value": 906,
+            "unit": "mm",
+            "design": 906,
+            "status": "full",
+            "blocked_by": null,
+            "hit": null,
+            "clear_mm": 906,
+            "basis": "a0635650344e2ed7566d3832fe3a17df",
+            "rail_length_mm": null
+          }
+        }
+      ],
+      "sameSaved": true,
+      "final": {
+        "door": {
+          "install_id": "door_aeccadfc",
+          "door_id": "D01",
+          "opening_id": "O1",
+          "wall_id": "W1",
+          "face": "right",
+          "operation": "wall_slide",
+          "operation_source": "user",
+          "operation_evidence": null,
+          "open_to": "end",
+          "hinge": null,
+          "pocket": null,
+          "state": {
+            "value": 0,
+            "unit": "mm"
+          },
+          "status": "installed",
+          "updated_at": "2026-12-11T14:06:37+09:00",
+          "notes": [
+            "공간상 작동 범위예요. 실제 하드웨어 최대값·고정·하중은 현장 확인이 필요해요."
+          ],
+          "warnings": [],
+          "leaf_mm": {
+            "w": 1030,
+            "h": 2230,
+            "t": 40
+          },
+          "limit": {
+            "value": 980,
+            "unit": "mm",
+            "design": 980,
+            "status": "full",
+            "blocked_by": null,
+            "hit": null,
+            "clear_mm": 930,
+            "basis": "797534fccfdd50566a6ace54bb76a382",
+            "rail_length_mm": 2110
+          }
+        },
+        "thumbs": [
+          {
+            "id": "D01",
+            "loaded": true
+          },
+          {
+            "id": "D02",
+            "loaded": true
+          },
+          {
+            "id": "D03",
+            "loaded": true
+          },
+          {
+            "id": "D04",
+            "loaded": true
+          },
+          {
+            "id": "D05",
+            "loaded": true
+          },
+          {
+            "id": "D06",
+            "loaded": true
+          },
+          {
+            "id": "D07",
+            "loaded": true
+          },
+          {
+            "id": "D08",
+            "loaded": true
+          }
+        ],
+        "count": 4
+      }
+    },
+    "DEE-initial.json": {
+      "state": {
+        "sku": "DEE6BGE",
+        "size_m": [
+          0.598,
+          0.815,
+          0.567
+        ],
+        "origin": {
+          "xz": [
+            4.436833333333316,
+            2.3174647963313513
+          ],
+          "point": [
+            4.436833333333316,
+            0.0005000000000001516,
+            2.3174647963313513
+          ],
+          "screen": [
+            1008,
+            559.5
+          ],
+          "distancePx": 0
+        },
+        "size_override": null,
+        "hex": "#E3DFD7",
+        "requiredSurface": null,
+        "pose": {
+          "center_xz": [
+            4.436833333333316,
+            2.3174647963313513
+          ],
+          "yaw_rad": 1.5707963267948966
+        },
+        "base_m": 0.0005000000000001516,
+        "surface": null,
+        "moved": false,
+        "checked": null,
+        "saving": false,
+        "committing": false,
+        "error": null
+      },
+      "render": {
+        "sku": "DEE6BGE",
+        "pose": {
+          "center_xz": [
+            4.436833333333316,
+            2.3174647963313513
+          ],
+          "yaw_rad": 1.5707963267948966
+        },
+        "base_m": 0.0005000000000001516,
+        "visible": true,
+        "children": 1,
+        "dragging": false,
+        "position": [
+          4.436833333333316,
+          0.0005000000000001516,
+          2.3174647963313513
+        ],
+        "yaw": 0
+      },
+      "camera": {
+        "pos": [
+          0.3,
+          12.411,
+          8.819
+        ],
+        "target": [
+          0.583,
+          11.561,
+          8.374
+        ],
+        "fov": 45
+      },
+      "viewport": {
+        "rect": {
+          "left": 337,
+          "top": 128,
+          "right": 1679,
+          "bottom": 991,
+          "width": 1342,
+          "height": 863
+        },
+        "exclusions": [
+          {
+            "left": 690.0234375,
+            "top": 934.40625,
+            "width": 635.953125,
+            "height": 42.59375,
+            "right": 1325.9765625,
+            "bottom": 977
+          },
+          {
+            "left": 349,
+            "top": 829,
+            "width": 200,
+            "height": 150,
+            "right": 549,
+            "bottom": 979
+          }
+        ]
+      },
+      "count": 0,
+      "screen": [
+        1008.000000000002,
+        559.5000000000045
+      ],
+      "actions": "LG 디오스 오브제컬렉션 식기세척기 (빌트인/14인용) 미리보기원하는 위치로 옮겨 주세요\n      회전\n      \n      벽에 붙이기\n      배치 확정\n      취소"
+    },
+    "DEE-confirm-reload.json": {
+      "finalPreview": {
+        "state": {
+          "sku": "DEE6BGE",
+          "size_m": [
+            0.598,
+            0.815,
+            0.567
+          ],
+          "origin": {
+            "xz": [
+              4.436833333333316,
+              2.3174647963313513
+            ],
+            "point": [
+              4.436833333333316,
+              0.0005000000000001516,
+              2.3174647963313513
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#E3DFD7",
+          "requiredSurface": null,
+          "pose": {
+            "center_xz": [
+              4.966449205111317,
+              3.048432607324351
+            ],
+            "yaw_rad": 3.141592653589793
+          },
+          "base_m": 0.0005000000000001516,
+          "surface": null,
+          "moved": true,
+          "checked": {
+            "verdict": "conditional",
+            "label": "조건부",
+            "pose": {
+              "center_xz": [
+                4.966449205111317,
+                3.048432607324351
+              ],
+              "yaw_rad": 3.141592653589793,
+              "wall_id": null
+            },
+            "reasons": [
+              {
+                "code": "builtin_support_unverified",
+                "label": "가전 크기를 비교하는 배치예요. 최종 벽·가구장 연결 조건은 확인이 필요해요",
+                "ref": null,
+                "verdict": "conditional"
+              }
+            ],
+            "footprint": [
+              [
+                5.2499,
+                2.7494
+              ],
+              [
+                5.2499,
+                3.3474
+              ],
+              [
+                4.6829,
+                3.3474
+              ],
+              [
+                4.6829,
+                2.7494
+              ]
+            ],
+            "required": [
+              [
+                5.2499,
+                2.7494
+              ],
+              [
+                5.2499,
+                3.3474
+              ],
+              [
+                4.6829,
+                3.3474
+              ],
+              [
+                4.6829,
+                2.7494
+              ]
+            ],
+            "size_m": [
+              0.598,
+              0.815,
+              0.567
+            ],
+            "base_m": 0,
+            "on": null,
+            "gaps": {
+              "left": {
+                "mm": 2674.4,
+                "need_mm": null,
+                "ok": null,
+                "kind": "wall",
+                "ref": "W1",
+                "line": [
+                  [
+                    4.9664,
+                    2.7494
+                  ],
+                  [
+                    4.9664,
+                    0.075
+                  ]
+                ]
+              },
+              "right": {
+                "mm": 2577.6,
+                "need_mm": null,
+                "ok": null,
+                "kind": "wall",
+                "ref": "W3",
+                "line": [
+                  [
+                    4.9664,
+                    3.3474
+                  ],
+                  [
+                    4.9664,
+                    5.925
+                  ]
+                ]
+              },
+              "back": {
+                "mm": 2675.1,
+                "need_mm": null,
+                "ok": null,
+                "kind": "wall",
+                "ref": "W2",
+                "line": [
+                  [
+                    5.2499,
+                    3.0484
+                  ],
+                  [
+                    7.925,
+                    3.0484
+                  ]
+                ]
+              },
+              "top": {
+                "mm": 1785,
+                "need_mm": null,
+                "ok": null,
+                "kind": "ceiling",
+                "ref": "W3",
+                "line": null
+              }
+            }
+          },
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "DEE6BGE",
+          "pose": {
+            "center_xz": [
+              4.966449205111317,
+              3.048432607324351
+            ],
+            "yaw_rad": 3.141592653589793
+          },
+          "base_m": 0.0005000000000001516,
+          "visible": true,
+          "children": 1,
+          "dragging": false,
+          "position": [
+            4.966449205111317,
+            0.0005000000000001516,
+            3.048432607324351
+          ],
+          "yaw": -1.5707963267948966
+        },
+        "camera": {
+          "pos": [
+            0.3,
+            12.411,
+            8.819
+          ],
+          "target": [
+            0.583,
+            11.561,
+            8.374
+          ],
+          "fov": 45
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 672.5,
+              "top": 915.8125,
+              "width": 671,
+              "height": 61.1875,
+              "right": 1343.5,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "applied": {
+        "preview": {
+          "state": null,
+          "render": null,
+          "camera": {
+            "pos": [
+              0.3,
+              12.411,
+              8.819
+            ],
+            "target": [
+              0.583,
+              11.561,
+              8.374
+            ],
+            "fov": 45
+          },
+          "viewport": {
+            "rect": {
+              "left": 337,
+              "top": 128,
+              "right": 1679,
+              "bottom": 991,
+              "width": 1342,
+              "height": 863
+            },
+            "exclusions": [
+              {
+                "left": 758.203125,
+                "top": 140,
+                "width": 499.59375,
+                "height": 57.515625,
+                "right": 1257.796875,
+                "bottom": 197.515625
+              },
+              {
+                "left": 804.875,
+                "top": 477.765625,
+                "width": 435.25,
+                "height": 53.265625,
+                "right": 1240.125,
+                "bottom": 531.03125
+              },
+              {
+                "left": 349,
+                "top": 829,
+                "width": 200,
+                "height": 150,
+                "right": 549,
+                "bottom": 979
+              }
+            ]
+          }
+        },
+        "placements": [
+          {
+            "placement_id": "pl_001",
+            "sku": "DEE6BGE",
+            "zone_id": null,
+            "center_xz": [
+              4.966449205111317,
+              3.048432607324351
+            ],
+            "yaw_rad": 3.141592653589793,
+            "size_m": [
+              0.598,
+              0.815,
+              0.567
+            ],
+            "wall_id": null,
+            "color": "네이처 베이지",
+            "hex": "#E3DFD7",
+            "verdict": "conditional",
+            "reasons": [
+              {
+                "code": "builtin_support_unverified",
+                "label": "가전 크기를 비교하는 배치예요. 최종 벽·가구장 연결 조건은 확인이 필요해요",
+                "ref": null,
+                "verdict": "conditional"
+              }
+            ],
+            "base_m": 0,
+            "on": null,
+            "tabletop": false,
+            "catalog_strict": true,
+            "installation_surface": null
+          }
+        ]
+      },
+      "restored": {
+        "preview": {
+          "state": null,
+          "render": null,
+          "camera": {
+            "pos": [
+              0.3,
+              12.411,
+              8.819
+            ],
+            "target": [
+              0.583,
+              11.561,
+              8.374
+            ],
+            "fov": 45
+          },
+          "viewport": {
+            "rect": {
+              "left": 337,
+              "top": 128,
+              "right": 1679,
+              "bottom": 991,
+              "width": 1342,
+              "height": 863
+            },
+            "exclusions": [
+              {
+                "left": 349,
+                "top": 829,
+                "width": 200,
+                "height": 150,
+                "right": 549,
+                "bottom": 979
+              }
+            ]
+          }
+        },
+        "placements": [
+          {
+            "placement_id": "pl_001",
+            "sku": "DEE6BGE",
+            "zone_id": null,
+            "center_xz": [
+              4.966449205111317,
+              3.048432607324351
+            ],
+            "yaw_rad": 3.141592653589793,
+            "size_m": [
+              0.598,
+              0.815,
+              0.567
+            ],
+            "wall_id": null,
+            "color": "네이처 베이지",
+            "hex": "#E3DFD7",
+            "verdict": "conditional",
+            "reasons": [
+              {
+                "code": "builtin_support_unverified",
+                "label": "가전 크기를 비교하는 배치예요. 최종 벽·가구장 연결 조건은 확인이 필요해요",
+                "ref": null,
+                "verdict": "conditional"
+              }
+            ],
+            "base_m": 0,
+            "on": null,
+            "tabletop": false,
+            "catalog_strict": true,
+            "installation_surface": null
+          }
+        ]
+      },
+      "exact": true,
+      "oneOnly": true,
+      "restoredSame": true
+    },
+    "furniture-preview-confirm.json": {
+      "initial": {
+        "state": {
+          "sku": "decor:chair",
+          "size_m": [
+            0.5,
+            0.85,
+            0.52
+          ],
+          "origin": {
+            "xz": [
+              4.295287224722117,
+              2.592255118864559
+            ],
+            "point": [
+              4.295287224722117,
+              0.0004999999999983142,
+              2.592255118864559
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": null,
+          "requiredSurface": null,
+          "pose": {
+            "center_xz": [
+              4.432949205111117,
+              2.9058036608965585
+            ],
+            "yaw_rad": 2.356194490192345
+          },
+          "base_m": 0.0004999999999983142,
+          "surface": null,
+          "moved": true,
+          "checked": {
+            "verdict": "no_fit",
+            "reason": "벽이나 다른 가구와 겹쳐요. 빈 곳으로 옮겨 주세요"
+          },
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "decor:chair",
+          "pose": {
+            "center_xz": [
+              4.432949205111117,
+              2.9058036608965585
+            ],
+            "yaw_rad": 2.356194490192345
+          },
+          "base_m": 0.0004999999999983142,
+          "visible": true,
+          "children": 1,
+          "dragging": false,
+          "position": [
+            4.432949205111117,
+            0.0004999999999983142,
+            2.9058036608965585
+          ],
+          "yaw": -0.7853981633974483
+        },
+        "camera": {
+          "pos": [
+            4.091,
+            11.566,
+            7.657
+          ],
+          "target": [
+            4.113,
+            10.649,
+            7.259
+          ],
+          "fov": 45
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 715.3828125,
+              "top": 934.40625,
+              "width": 585.234375,
+              "height": 42.59375,
+              "right": 1300.6171875,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "cameraChanged": {
+        "state": {
+          "sku": "decor:chair",
+          "size_m": [
+            0.5,
+            0.85,
+            0.52
+          ],
+          "origin": {
+            "xz": [
+              4.295287224722117,
+              2.592255118864559
+            ],
+            "point": [
+              4.295287224722117,
+              0.0004999999999983142,
+              2.592255118864559
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": null,
+          "requiredSurface": null,
+          "pose": {
+            "center_xz": [
+              4.432949205111117,
+              2.9058036608965585
+            ],
+            "yaw_rad": 2.356194490192345
+          },
+          "base_m": 0.0004999999999983142,
+          "surface": null,
+          "moved": true,
+          "checked": {
+            "verdict": "no_fit",
+            "reason": "벽이나 다른 가구와 겹쳐요. 빈 곳으로 옮겨 주세요"
+          },
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "decor:chair",
+          "pose": {
+            "center_xz": [
+              4.432949205111117,
+              2.9058036608965585
+            ],
+            "yaw_rad": 2.356194490192345
+          },
+          "base_m": 0.0004999999999983142,
+          "visible": true,
+          "children": 1,
+          "dragging": false,
+          "position": [
+            4.432949205111117,
+            0.0004999999999983142,
+            2.9058036608965585
+          ],
+          "yaw": -0.7853981633974483
+        },
+        "camera": {
+          "pos": [
+            4.221,
+            11.162,
+            7.507
+          ],
+          "target": [
+            4.244,
+            10.245,
+            7.109
+          ],
+          "fov": 45
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 715.3828125,
+              "top": 934.40625,
+              "width": 585.234375,
+              "height": 42.59375,
+              "right": 1300.6171875,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "before": {
+        "state": {
+          "sku": "decor:chair",
+          "size_m": [
+            0.5,
+            0.85,
+            0.52
+          ],
+          "origin": {
+            "xz": [
+              4.295287224722117,
+              2.592255118864559
+            ],
+            "point": [
+              4.295287224722117,
+              0.0004999999999983142,
+              2.592255118864559
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": null,
+          "requiredSurface": null,
+          "pose": {
+            "center_xz": [
+              3.033395429271117,
+              3.127828992954558
+            ],
+            "yaw_rad": 2.356194490192345
+          },
+          "base_m": 0.0004999999999983142,
+          "surface": null,
+          "moved": true,
+          "checked": null,
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "decor:chair",
+          "pose": {
+            "center_xz": [
+              3.033395429271117,
+              3.127828992954558
+            ],
+            "yaw_rad": 2.356194490192345
+          },
+          "base_m": 0.0004999999999983142,
+          "visible": true,
+          "children": 1,
+          "dragging": false,
+          "position": [
+            3.033395429271117,
+            0.0004999999999983142,
+            3.127828992954558
+          ],
+          "yaw": -0.7853981633974483
+        },
+        "camera": {
+          "pos": [
+            4.221,
+            11.162,
+            7.507
+          ],
+          "target": [
+            4.244,
+            10.245,
+            7.109
+          ],
+          "fov": 45
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 733.6171875,
+              "top": 934.40625,
+              "width": 548.765625,
+              "height": 42.59375,
+              "right": 1282.3828125,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "applied": {
+        "placement_id": "pl_002",
+        "sku": "decor:chair",
+        "zone_id": null,
+        "center_xz": [
+          3.033395429271117,
+          3.127828992954558
+        ],
+        "yaw_rad": 2.356194490192345,
+        "size_m": [
+          0.5,
+          0.85,
+          0.52
+        ],
+        "wall_id": null,
+        "color": null,
+        "hex": null,
+        "verdict": "fit",
+        "reasons": [],
+        "base_m": 0,
+        "on": null,
+        "tabletop": false,
+        "catalog_strict": true,
+        "installation_surface": null,
+        "kind": "decor"
+      },
+      "restored": {
+        "placement_id": "pl_002",
+        "sku": "decor:chair",
+        "zone_id": null,
+        "center_xz": [
+          3.033395429271117,
+          3.127828992954558
+        ],
+        "yaw_rad": 2.356194490192345,
+        "size_m": [
+          0.5,
+          0.85,
+          0.52
+        ],
+        "wall_id": null,
+        "color": null,
+        "hex": null,
+        "verdict": "fit",
+        "reasons": [],
+        "base_m": 0,
+        "on": null,
+        "tabletop": false,
+        "catalog_strict": true,
+        "installation_surface": null,
+        "kind": "decor"
+      },
+      "previewFixed": true,
+      "exact": true
+    },
+    "preview-camera-resize-cancel.json": {
+      "rotated": {
+        "state": {
+          "sku": "DEE6BGE",
+          "size_m": [
+            0.598,
+            0.815,
+            0.567
+          ],
+          "origin": {
+            "xz": [
+              4.295287224722117,
+              2.592255118864559
+            ],
+            "point": [
+              4.295287224722117,
+              0.0004999999999983142,
+              2.592255118864559
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#E3DFD7",
+          "requiredSurface": null,
+          "pose": {
+            "center_xz": [
+              4.295287224722117,
+              2.592255118864559
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0004999999999983142,
+          "surface": null,
+          "moved": false,
+          "checked": null,
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "DEE6BGE",
+          "pose": {
+            "center_xz": [
+              4.295287224722117,
+              2.592255118864559
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0004999999999983142,
+          "visible": true,
+          "children": 1,
+          "dragging": false,
+          "position": [
+            4.295287224722117,
+            0.0004999999999983142,
+            2.592255118864559
+          ],
+          "yaw": 0
+        },
+        "camera": {
+          "pos": [
+            3.987,
+            12.456,
+            7.998
+          ],
+          "target": [
+            4.009,
+            11.539,
+            7.6
+          ],
+          "fov": 45
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 690.0234375,
+              "top": 934.40625,
+              "width": 635.953125,
+              "height": 42.59375,
+              "right": 1325.9765625,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "resized": {
+        "state": {
+          "sku": "DEE6BGE",
+          "size_m": [
+            0.598,
+            0.815,
+            0.567
+          ],
+          "origin": {
+            "xz": [
+              4.295287224722117,
+              2.592255118864559
+            ],
+            "point": [
+              4.295287224722117,
+              0.0004999999999983142,
+              2.592255118864559
+            ],
+            "screen": [
+              794,
+              513.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#E3DFD7",
+          "requiredSurface": null,
+          "pose": {
+            "center_xz": [
+              4.295287224722117,
+              2.592255118864559
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0004999999999983142,
+          "surface": null,
+          "moved": false,
+          "checked": null,
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "DEE6BGE",
+          "pose": {
+            "center_xz": [
+              4.295287224722117,
+              2.592255118864559
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0004999999999983142,
+          "visible": true,
+          "children": 1,
+          "dragging": false,
+          "position": [
+            4.295287224722117,
+            0.0004999999999983142,
+            2.592255118864559
+          ],
+          "yaw": 0
+        },
+        "camera": {
+          "pos": [
+            3.987,
+            12.456,
+            7.998
+          ],
+          "target": [
+            4.009,
+            11.539,
+            7.6
+          ],
+          "fov": 45
+        },
+        "viewport": {
+          "rect": {
+            "left": 289,
+            "top": 128,
+            "right": 1299,
+            "bottom": 899,
+            "width": 1010,
+            "height": 771
+          },
+          "exclusions": [
+            {
+              "left": 541.5,
+              "top": 823.8125,
+              "width": 505,
+              "height": 61.1875,
+              "right": 1046.5,
+              "bottom": 885
+            },
+            {
+              "left": 301,
+              "top": 737,
+              "width": 200,
+              "height": 150,
+              "right": 501,
+              "bottom": 887
+            }
+          ]
+        }
+      },
+      "canceled": {
+        "preview": {
+          "state": null,
+          "render": null,
+          "camera": {
+            "pos": [
+              3.987,
+              12.456,
+              7.998
+            ],
+            "target": [
+              4.009,
+              11.539,
+              7.6
+            ],
+            "fov": 45
+          },
+          "viewport": {
+            "rect": {
+              "left": 289,
+              "top": 128,
+              "right": 1299,
+              "bottom": 899,
+              "width": 1010,
+              "height": 771
+            },
+            "exclusions": [
+              {
+                "left": 301,
+                "top": 737,
+                "width": 200,
+                "height": 150,
+                "right": 501,
+                "bottom": 887
+              }
+            ]
+          }
+        },
+        "count": 1
+      }
+    },
+    "cabinet-plan-preview.json": {
+      "initial": {
+        "preview": {
+          "state": {
+            "sku": "decor:cab_island_storage",
+            "size_m": [
+              1.8,
+              0.9,
+              0.9
+            ],
+            "origin": {
+              "xz": [
+                4.496871758508891,
+                2.662284896677516
+              ],
+              "point": [
+                4.496871758508891,
+                0.0005000000000018514,
+                2.662284896677516
+              ],
+              "screen": [
+                1008,
+                559.5
+              ],
+              "distancePx": 0
+            },
+            "size_override": null,
+            "hex": null,
+            "requiredSurface": null,
+            "pose": {
+              "center_xz": [
+                4.496871758508891,
+                2.662284896677516
+              ],
+              "yaw_rad": 1.5707963267948966
+            },
+            "base_m": 0.0005000000000018514,
+            "surface": null,
+            "moved": false,
+            "checked": null,
+            "saving": false,
+            "committing": false,
+            "error": null
+          },
+          "render": {
+            "sku": "decor:cab_island_storage",
+            "pose": {
+              "center_xz": [
+                4.496871758508891,
+                2.662284896677516
+              ],
+              "yaw_rad": 1.5707963267948966
+            },
+            "base_m": 0.0005000000000018514,
+            "visible": true,
+            "children": 1,
+            "dragging": false,
+            "position": [
+              4.496871758508891,
+              0.0005000000000018514,
+              2.662284896677516
+            ],
+            "yaw": 0
+          },
+          "camera": {
+            "pos": [
+              0.3,
+              12.418,
+              8.82
+            ],
+            "target": [
+              0.583,
+              11.568,
+              8.375
+            ],
+            "fov": 45
+          },
+          "viewport": {
+            "rect": {
+              "left": 337,
+              "top": 128,
+              "right": 1679,
+              "bottom": 991,
+              "width": 1342,
+              "height": 863
+            },
+            "exclusions": [
+              {
+                "left": 687.3046875,
+                "top": 934.40625,
+                "width": 641.390625,
+                "height": 42.59375,
+                "right": 1328.6953125,
+                "bottom": 977
+              },
+              {
+                "left": 349,
+                "top": 829,
+                "width": 200,
+                "height": 150,
+                "right": 549,
+                "bottom": 979
+              }
+            ]
+          }
+        },
+        "view": "3d"
+      },
+      "before": {
+        "state": {
+          "sku": "decor:cab_island_storage",
+          "size_m": [
+            1.8,
+            0.9,
+            0.9
+          ],
+          "origin": {
+            "xz": [
+              4.496871758508891,
+              2.662284896677516
+            ],
+            "point": [
+              4.496871758508891,
+              0.0005000000000018514,
+              2.662284896677516
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": null,
+          "requiredSurface": null,
+          "pose": {
+            "center_xz": [
+              6.05652116842889,
+              4.569102452689515
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000018514,
+          "surface": null,
+          "moved": true,
+          "checked": null,
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "decor:cab_island_storage",
+          "pose": {
+            "center_xz": [
+              6.05652116842889,
+              4.569102452689515
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000018514,
+          "visible": true,
+          "children": 1,
+          "dragging": false,
+          "position": [
+            6.05652116842889,
+            0.0005000000000018514,
+            4.569102452689515
+          ],
+          "yaw": 0
+        },
+        "camera": {
+          "pos": [
+            0.3,
+            12.418,
+            8.82
+          ],
+          "target": [
+            0.583,
+            11.568,
+            8.375
+          ],
+          "fov": 45
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 705.5390625,
+              "top": 934.40625,
+              "width": 604.921875,
+              "height": 42.59375,
+              "right": 1310.4609375,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "result": {
+        "placement_id": "pl_003",
+        "sku": "decor:cab_island_storage",
+        "zone_id": null,
+        "center_xz": [
+          6.05652116842889,
+          4.569102452689515
+        ],
+        "yaw_rad": 1.5707963267948966,
+        "size_m": [
+          1.8,
+          0.9,
+          0.9
+        ],
+        "wall_id": null,
+        "color": null,
+        "hex": null,
+        "verdict": "fit",
+        "reasons": [],
+        "base_m": 0,
+        "on": null,
+        "tabletop": false,
+        "catalog_strict": true,
+        "installation_surface": null,
+        "kind": "decor",
+        "cab": {
+          "kind": "island_storage",
+          "mode": "new",
+          "outer_mm": {
+            "w": 1800,
+            "h": 900,
+            "d": 900
+          },
+          "parts": {
+            "side_l": 18,
+            "side_r": 18,
+            "back": 0,
+            "filler_l": 0,
+            "filler_r": 0,
+            "end_l": 0,
+            "end_r": 0,
+            "counter": 30,
+            "toe_kick": 80,
+            "toe_recess": 50,
+            "overhang": 300,
+            "storage": "front",
+            "attach_wall": false,
+            "drawers": 3
+          },
+          "finish": {
+            "front": "warmwhite_matte",
+            "body": "warmwhite_matte",
+            "top": "stone_white",
+            "handle": "steel"
+          },
+          "base_mm": 0
+        },
+        "env_m": {
+          "front": 0.01
+        }
+      }
+    },
+    "cooktop-confirm-latest.json": {
+      "noSurface": {
+        "state": {
+          "sku": "BEI3QKBLOE",
+          "size_m": [
+            0.58,
+            0.059,
+            0.52
+          ],
+          "origin": {
+            "xz": [
+              4.438794707045287,
+              2.3155421010064847
+            ],
+            "point": [
+              4.438794707045287,
+              0.0005000000000019284,
+              2.3155421010064847
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#F8F6F7",
+          "requiredSurface": "countertop",
+          "pose": {
+            "center_xz": [
+              4.438794707045287,
+              2.3155421010064847
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000019284,
+          "surface": null,
+          "moved": false,
+          "checked": null,
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "disabled": true,
+        "count": 3
+      },
+      "chosen": {
+        "state": {
+          "sku": "BEI3QKBLOE",
+          "size_m": [
+            0.58,
+            0.059,
+            0.52
+          ],
+          "origin": {
+            "xz": [
+              4.438794707045287,
+              2.3155421010064847
+            ],
+            "point": [
+              4.438794707045287,
+              0.0005000000000019284,
+              2.3155421010064847
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#F8F6F7",
+          "requiredSurface": "countertop",
+          "pose": {
+            "center_xz": [
+              6.056521662578693,
+              4.569103017576235
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.8999999996647257,
+          "surface": {
+            "kind": "countertop",
+            "id": "pl_003"
+          },
+          "moved": true,
+          "checked": {
+            "verdict": "conditional",
+            "label": "조건부",
+            "pose": {
+              "center_xz": [
+                6.056521662578693,
+                4.569103017576235
+              ],
+              "yaw_rad": 1.5707963267948966,
+              "wall_id": null
+            },
+            "reasons": [
+              {
+                "code": "clearance_unknown",
+                "label": "옆·위·뒤 여유 정보 없음 (제품 크기만으로 판단)",
+                "ref": null,
+                "verdict": "conditional"
+              },
+              {
+                "code": "countertop_installation_unverified",
+                "label": "상판 타공·하부 설비·전원·후드는 설치 전에 확인해야 해요",
+                "ref": "pl_003",
+                "verdict": "conditional"
+              }
+            ],
+            "footprint": [
+              [
+                5.7665,
+                4.3091
+              ],
+              [
+                6.3465,
+                4.3091
+              ],
+              [
+                6.3465,
+                4.8291
+              ],
+              [
+                5.7665,
+                4.8291
+              ]
+            ],
+            "required": [
+              [
+                5.7665,
+                4.3091
+              ],
+              [
+                6.3465,
+                4.3091
+              ],
+              [
+                6.3465,
+                4.8291
+              ],
+              [
+                5.7665,
+                4.8291
+              ]
+            ],
+            "size_m": [
+              0.58,
+              0.059,
+              0.52
+            ],
+            "base_m": 0.9,
+            "on": "pl_003",
+            "gaps": {
+              "left": {
+                "mm": 5691.5,
+                "need_mm": null,
+                "ok": null,
+                "kind": "wall",
+                "ref": "W4",
+                "line": [
+                  [
+                    5.7665,
+                    4.5691
+                  ],
+                  [
+                    0.075,
+                    4.5691
+                  ]
+                ]
+              },
+              "right": {
+                "mm": 1578.5,
+                "need_mm": null,
+                "ok": null,
+                "kind": "wall",
+                "ref": "W2",
+                "line": [
+                  [
+                    6.3465,
+                    4.5691
+                  ],
+                  [
+                    7.925,
+                    4.5691
+                  ]
+                ]
+              },
+              "back": {
+                "mm": 4234.1,
+                "need_mm": null,
+                "ok": null,
+                "kind": "wall",
+                "ref": "W1",
+                "line": [
+                  [
+                    6.0565,
+                    4.3091
+                  ],
+                  [
+                    6.0565,
+                    0.075
+                  ]
+                ]
+              },
+              "top": {
+                "mm": 1641,
+                "need_mm": null,
+                "ok": null,
+                "kind": "ceiling",
+                "ref": "W3",
+                "line": null
+              }
+            }
+          },
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "BEI3QKBLOE",
+          "pose": {
+            "center_xz": [
+              6.056521662578693,
+              4.569103017576235
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.8999999996647257,
+          "visible": true,
+          "children": 1,
+          "dragging": false,
+          "position": [
+            6.056521662578693,
+            0.8999999996647257,
+            4.569103017576235
+          ],
+          "yaw": 0
+        },
+        "camera": {
+          "pos": [
+            0.3,
+            12.418,
+            8.82
+          ],
+          "target": [
+            0.583,
+            11.568,
+            8.375
+          ],
+          "fov": 45
+        },
+        "drag": null,
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 672.5,
+              "top": 915.8125,
+              "width": 671,
+              "height": 61.1875,
+              "right": 1343.5,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "applied": {
+        "placements": [
+          {
+            "placement_id": "pl_001",
+            "sku": "DEE6BGE",
+            "zone_id": null,
+            "center_xz": [
+              4.966449205111317,
+              3.048432607324351
+            ],
+            "yaw_rad": 3.141592653589793,
+            "size_m": [
+              0.598,
+              0.815,
+              0.567
+            ],
+            "wall_id": null,
+            "color": "네이처 베이지",
+            "hex": "#E3DFD7",
+            "verdict": "conditional",
+            "reasons": [
+              {
+                "code": "builtin_support_unverified",
+                "label": "가전 크기를 비교하는 배치예요. 최종 벽·가구장 연결 조건은 확인이 필요해요",
+                "ref": null,
+                "verdict": "conditional"
+              }
+            ],
+            "base_m": 0,
+            "on": null,
+            "tabletop": false,
+            "catalog_strict": true,
+            "installation_surface": null
+          },
+          {
+            "placement_id": "pl_002",
+            "sku": "decor:chair",
+            "zone_id": null,
+            "center_xz": [
+              3.033395429271117,
+              3.127828992954558
+            ],
+            "yaw_rad": 2.356194490192345,
+            "size_m": [
+              0.5,
+              0.85,
+              0.52
+            ],
+            "wall_id": null,
+            "color": null,
+            "hex": null,
+            "verdict": "fit",
+            "reasons": [],
+            "base_m": 0,
+            "on": null,
+            "tabletop": false,
+            "catalog_strict": true,
+            "installation_surface": null,
+            "kind": "decor"
+          },
+          {
+            "placement_id": "pl_003",
+            "sku": "decor:cab_island_storage",
+            "zone_id": null,
+            "center_xz": [
+              6.05652116842889,
+              4.569102452689515
+            ],
+            "yaw_rad": 1.5707963267948966,
+            "size_m": [
+              1.8,
+              0.9,
+              0.9
+            ],
+            "wall_id": null,
+            "color": null,
+            "hex": null,
+            "verdict": "fit",
+            "reasons": [],
+            "base_m": 0,
+            "on": null,
+            "tabletop": false,
+            "catalog_strict": true,
+            "installation_surface": null,
+            "kind": "decor",
+            "cab": {
+              "kind": "island_storage",
+              "mode": "new",
+              "outer_mm": {
+                "w": 1800,
+                "h": 900,
+                "d": 900
+              },
+              "parts": {
+                "side_l": 18,
+                "side_r": 18,
+                "back": 0,
+                "filler_l": 0,
+                "filler_r": 0,
+                "end_l": 0,
+                "end_r": 0,
+                "counter": 30,
+                "toe_kick": 80,
+                "toe_recess": 50,
+                "overhang": 300,
+                "storage": "front",
+                "attach_wall": false,
+                "drawers": 3
+              },
+              "finish": {
+                "front": "warmwhite_matte",
+                "body": "warmwhite_matte",
+                "top": "stone_white",
+                "handle": "steel"
+              },
+              "base_mm": 0
+            },
+            "env_m": {
+              "front": 0.01
+            }
+          },
+          {
+            "placement_id": "pl_005",
+            "sku": "BEI3QKBLOE",
+            "zone_id": null,
+            "center_xz": [
+              6.056521662578693,
+              4.569103017576235
+            ],
+            "yaw_rad": 1.5707963267948966,
+            "size_m": [
+              0.58,
+              0.059,
+              0.52
+            ],
+            "wall_id": null,
+            "color": "화이트 (조작부: 미스트 베이지)",
+            "hex": "#F8F6F7",
+            "verdict": "conditional",
+            "reasons": [
+              {
+                "code": "clearance_unknown",
+                "label": "옆·위·뒤 여유 정보 없음 (제품 크기만으로 판단)",
+                "ref": null,
+                "verdict": "conditional"
+              },
+              {
+                "code": "countertop_installation_unverified",
+                "label": "상판 타공·하부 설비·전원·후드는 설치 전에 확인해야 해요",
+                "ref": "pl_003",
+                "verdict": "conditional"
+              }
+            ],
+            "base_m": 0.9,
+            "on": "pl_003",
+            "tabletop": true,
+            "catalog_strict": true,
+            "installation_surface": {
+              "kind": "countertop",
+              "id": "pl_003"
+            },
+            "drop_m": 0.055
+          }
+        ],
+        "hintHidden": true
+      },
+      "hintHidden": true
+    },
+    "preview-actual-model-anchor.json": {
+      "grounded": {
+        "state": {
+          "sku": "BEI3QKBLOE",
+          "size_m": [
+            0.58,
+            0.059,
+            0.52
+          ],
+          "origin": {
+            "xz": [
+              4.438794707045287,
+              2.3155421010064847
+            ],
+            "point": [
+              4.438794707045287,
+              0.0005000000000019284,
+              2.3155421010064847
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#F8F6F7",
+          "requiredSurface": "countertop",
+          "pose": {
+            "center_xz": [
+              4.438794707045287,
+              2.3155421010064847
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000019284,
+          "surface": null,
+          "moved": false,
+          "checked": null,
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "BEI3QKBLOE",
+          "pose": {
+            "center_xz": [
+              4.438794707045287,
+              2.3155421010064847
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000019284,
+          "visible": true,
+          "children": 1,
+          "dragging": false,
+          "position": [
+            4.438794707045287,
+            0.055500003427269004,
+            2.3155421010064847
+          ],
+          "yaw": 0,
+          "floorLift": 0.055000003427267075,
+          "bodyBottomY": 0.0005000000000019295
+        },
+        "camera": {
+          "pos": [
+            0.3,
+            12.418,
+            8.82
+          ],
+          "target": [
+            0.583,
+            11.568,
+            8.375
+          ],
+          "fov": 45
+        },
+        "drag": null,
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 672.5,
+              "top": 915.8125,
+              "width": 671,
+              "height": 61.1875,
+              "right": 1343.5,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "checked": {
+        "state": {
+          "sku": "BEI3QKBLOE",
+          "size_m": [
+            0.58,
+            0.059,
+            0.52
+          ],
+          "origin": {
+            "xz": [
+              4.438794707045287,
+              2.3155421010064847
+            ],
+            "point": [
+              4.438794707045287,
+              0.0005000000000019284,
+              2.3155421010064847
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#F8F6F7",
+          "requiredSurface": "countertop",
+          "pose": {
+            "center_xz": [
+              4.438794707045287,
+              2.3155421010064847
+            ],
+            "yaw_rad": 2.356194490192345
+          },
+          "base_m": 0.0005000000000019284,
+          "surface": null,
+          "moved": true,
+          "checked": {
+            "verdict": "no_fit",
+            "label": "불가",
+            "pose": {
+              "center_xz": [
+                4.438794707045287,
+                2.3155421010064847
+              ],
+              "yaw_rad": 2.356194490192345,
+              "wall_id": null
+            },
+            "reasons": [
+              {
+                "code": "needs_counter",
+                "label": "하부장이나 아일랜드 위에 놓아야 해요",
+                "ref": null,
+                "verdict": "no_fit"
+              },
+              {
+                "code": "clearance_unknown",
+                "label": "옆·위·뒤 여유 정보 없음 (제품 크기만으로 판단)",
+                "ref": null,
+                "verdict": "conditional"
+              },
+              {
+                "code": "installation_surface_required",
+                "label": "인덕션을 넣을 실제 상판을 선택해 주세요",
+                "ref": null,
+                "verdict": "no_fit"
+              }
+            ],
+            "footprint": [
+              [
+                4.4176,
+                1.9266
+              ],
+              [
+                4.8277,
+                2.3368
+              ],
+              [
+                4.46,
+                2.7045
+              ],
+              [
+                4.0499,
+                2.2943
+              ]
+            ],
+            "required": [
+              [
+                4.4176,
+                1.9266
+              ],
+              [
+                4.8277,
+                2.3368
+              ],
+              [
+                4.46,
+                2.7045
+              ],
+              [
+                4.0499,
+                2.2943
+              ]
+            ],
+            "size_m": [
+              0.58,
+              0.059,
+              0.52
+            ],
+            "base_m": 0,
+            "on": null,
+            "drop_m": 0.055,
+            "gaps": {
+              "left": {
+                "mm": 2620.6,
+                "need_mm": null,
+                "ok": null,
+                "kind": "wall",
+                "ref": "W1",
+                "line": [
+                  [
+                    4.2337,
+                    2.1105
+                  ],
+                  [
+                    2.3807,
+                    0.2574
+                  ]
+                ]
+              },
+              "right": {
+                "mm": 189.5,
+                "need_mm": null,
+                "ok": null,
+                "kind": "placement",
+                "ref": "pl_001",
+                "line": [
+                  [
+                    4.6439,
+                    2.5206
+                  ],
+                  [
+                    4.7778,
+                    2.6546
+                  ]
+                ]
+              },
+              "back": {
+                "mm": 2620.6,
+                "need_mm": null,
+                "ok": null,
+                "kind": "wall",
+                "ref": "W1",
+                "line": [
+                  [
+                    4.6226,
+                    2.1317
+                  ],
+                  [
+                    6.4757,
+                    0.2786
+                  ]
+                ]
+              },
+              "top": {
+                "mm": 2541,
+                "need_mm": null,
+                "ok": null,
+                "kind": "ceiling",
+                "ref": "W1",
+                "line": null
+              }
+            }
+          },
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "BEI3QKBLOE",
+          "pose": {
+            "center_xz": [
+              4.438794707045287,
+              2.3155421010064847
+            ],
+            "yaw_rad": 2.356194490192345
+          },
+          "base_m": 0.0005000000000019284,
+          "visible": true,
+          "children": 1,
+          "dragging": false,
+          "position": [
+            4.438794707045287,
+            0.055500003427269004,
+            2.3155421010064847
+          ],
+          "yaw": -0.7853981633974483,
+          "floorLift": 0.055000003427267075,
+          "bodyBottomY": 0.0005000000000019295
+        },
+        "camera": {
+          "pos": [
+            0.3,
+            12.418,
+            8.82
+          ],
+          "target": [
+            0.583,
+            11.568,
+            8.375
+          ],
+          "fov": 45
+        },
+        "drag": null,
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 672.5,
+              "top": 915.8125,
+              "width": 671,
+              "height": 61.1875,
+              "right": 1343.5,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "surface": {
+        "state": {
+          "sku": "BEI3QKBLOE",
+          "size_m": [
+            0.58,
+            0.059,
+            0.52
+          ],
+          "origin": {
+            "xz": [
+              4.438794707045287,
+              2.3155421010064847
+            ],
+            "point": [
+              4.438794707045287,
+              0.0005000000000019284,
+              2.3155421010064847
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#F8F6F7",
+          "requiredSurface": "countertop",
+          "pose": {
+            "center_xz": [
+              6.056521662578693,
+              4.569103017576235
+            ],
+            "yaw_rad": 2.356194490192345
+          },
+          "base_m": 0.8999999996647257,
+          "surface": {
+            "kind": "countertop",
+            "id": "pl_003"
+          },
+          "moved": true,
+          "checked": {
+            "verdict": "no_fit",
+            "reason": "벽이나 다른 가구와 겹쳐요. 빈 곳으로 옮겨 주세요"
+          },
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "BEI3QKBLOE",
+          "pose": {
+            "center_xz": [
+              6.056521662578693,
+              4.569103017576235
+            ],
+            "yaw_rad": 2.356194490192345
+          },
+          "base_m": 0.8999999996647257,
+          "visible": true,
+          "children": 1,
+          "dragging": false,
+          "position": [
+            6.056521662578693,
+            0.8999999996647257,
+            4.569103017576235
+          ],
+          "yaw": -0.7853981633974483,
+          "floorLift": 0,
+          "bodyBottomY": 0.8449999962374586
+        },
+        "camera": {
+          "pos": [
+            0.3,
+            12.418,
+            8.82
+          ],
+          "target": [
+            0.583,
+            11.568,
+            8.375
+          ],
+          "fov": 45
+        },
+        "drag": null,
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 672.5,
+              "top": 915.8125,
+              "width": 671,
+              "height": 61.1875,
+              "right": 1343.5,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "replaced": {
+        "preview": {
+          "state": {
+            "sku": "DEE6BGE",
+            "size_m": [
+              0.598,
+              0.815,
+              0.567
+            ],
+            "origin": {
+              "xz": [
+                4.438794707045287,
+                2.3155421010064847
+              ],
+              "point": [
+                4.438794707045287,
+                0.0005000000000019284,
+                2.3155421010064847
+              ],
+              "screen": [
+                1008,
+                559.5
+              ],
+              "distancePx": 0
+            },
+            "size_override": null,
+            "hex": "#E3DFD7",
+            "requiredSurface": null,
+            "pose": {
+              "center_xz": [
+                4.438794707045287,
+                2.3155421010064847
+              ],
+              "yaw_rad": 1.5707963267948966
+            },
+            "base_m": 0.0005000000000019284,
+            "surface": null,
+            "moved": false,
+            "checked": null,
+            "saving": false,
+            "committing": false,
+            "error": null
+          },
+          "render": {
+            "sku": "DEE6BGE",
+            "pose": {
+              "center_xz": [
+                4.438794707045287,
+                2.3155421010064847
+              ],
+              "yaw_rad": 1.5707963267948966
+            },
+            "base_m": 0.0005000000000019284,
+            "visible": true,
+            "children": 1,
+            "dragging": false,
+            "position": [
+              4.438794707045287,
+              0.0005000000000019284,
+              2.3155421010064847
+            ],
+            "yaw": 0,
+            "floorLift": 0,
+            "bodyBottomY": 0.0005000000000019284
+          },
+          "camera": {
+            "pos": [
+              0.3,
+              12.418,
+              8.82
+            ],
+            "target": [
+              0.583,
+              11.568,
+              8.375
+            ],
+            "fov": 45
+          },
+          "drag": null,
+          "viewport": {
+            "rect": {
+              "left": 337,
+              "top": 128,
+              "right": 1679,
+              "bottom": 991,
+              "width": 1342,
+              "height": 863
+            },
+            "exclusions": [
+              {
+                "left": 690.0234375,
+                "top": 934.40625,
+                "width": 635.953125,
+                "height": 42.59375,
+                "right": 1325.9765625,
+                "bottom": 977
+              },
+              {
+                "left": 349,
+                "top": 829,
+                "width": 200,
+                "height": 150,
+                "right": 549,
+                "bottom": 979
+              }
+            ]
+          }
+        },
+        "count": 4
+      },
+      "canceled": {
+        "preview": {
+          "state": null,
+          "render": null,
+          "camera": {
+            "pos": [
+              0.3,
+              12.418,
+              8.82
+            ],
+            "target": [
+              0.583,
+              11.568,
+              8.375
+            ],
+            "fov": 45
+          },
+          "drag": null,
+          "viewport": {
+            "rect": {
+              "left": 337,
+              "top": 128,
+              "right": 1679,
+              "bottom": 991,
+              "width": 1342,
+              "height": 863
+            },
+            "exclusions": [
+              {
+                "left": 349,
+                "top": 829,
+                "width": 200,
+                "height": 150,
+                "right": 549,
+                "bottom": 979
+              }
+            ]
+          }
+        },
+        "count": 4
+      }
+    },
+    "nearest-floor-no-floor.json": {
+      "before": {
+        "view": {
+          "state": null,
+          "render": null,
+          "camera": {
+            "pos": [
+              0.3,
+              12.418,
+              8.82
+            ],
+            "target": [
+              0.583,
+              11.568,
+              8.375
+            ],
+            "fov": 45
+          },
+          "drag": null,
+          "viewport": {
+            "rect": {
+              "left": 337,
+              "top": 128,
+              "right": 1679,
+              "bottom": 991,
+              "width": 1342,
+              "height": 863
+            },
+            "exclusions": [
+              {
+                "left": 349,
+                "top": 829,
+                "width": 200,
+                "height": 150,
+                "right": 549,
+                "bottom": 979
+              }
+            ]
+          }
+        },
+        "count": 4
+      },
+      "steps": [
+        {
+          "cameraBefore": {
+            "pos": [
+              3.193,
+              12.418,
+              13.642
+            ],
+            "target": [
+              3.476,
+              11.568,
+              13.197
+            ],
+            "fov": 45
+          },
+          "preview": {
+            "state": {
+              "sku": "DEE6BGE",
+              "size_m": [
+                0.598,
+                0.815,
+                0.567
+              ],
+              "origin": {
+                "xz": [
+                  4.999592724920431,
+                  5.939277298601196
+                ],
+                "point": [
+                  4.999592724920431,
+                  0.0005000000000011237,
+                  5.939277298601196
+                ],
+                "screen": [
+                  820.2747921963027,
+                  574.2526797007498
+                ],
+                "distancePx": 188.3039967799257
+              },
+              "size_override": null,
+              "hex": "#E3DFD7",
+              "requiredSurface": null,
+              "pose": {
+                "center_xz": [
+                  4.999592724920431,
+                  5.939277298601196
+                ],
+                "yaw_rad": 1.5707963267948966
+              },
+              "base_m": 0.0005000000000011237,
+              "surface": null,
+              "moved": false,
+              "checked": null,
+              "saving": false,
+              "committing": false,
+              "error": null
+            },
+            "render": {
+              "sku": "DEE6BGE",
+              "pose": {
+                "center_xz": [
+                  4.999592724920431,
+                  5.939277298601196
+                ],
+                "yaw_rad": 1.5707963267948966
+              },
+              "base_m": 0.0005000000000011237,
+              "visible": true,
+              "children": 1,
+              "dragging": false,
+              "position": [
+                4.999592724920431,
+                0.0005000000000011237,
+                5.939277298601196
+              ],
+              "yaw": 0
+            },
+            "camera": {
+              "pos": [
+                3.193,
+                12.418,
+                13.642
+              ],
+              "target": [
+                3.476,
+                11.568,
+                13.197
+              ],
+              "fov": 45
+            },
+            "drag": null,
+            "viewport": {
+              "rect": {
+                "left": 337,
+                "top": 128,
+                "right": 1679,
+                "bottom": 991,
+                "width": 1342,
+                "height": 863
+              },
+              "exclusions": [
+                {
+                  "left": 672.5,
+                  "top": 915.8125,
+                  "width": 671,
+                  "height": 61.1875,
+                  "right": 1343.5,
+                  "bottom": 977
+                },
+                {
+                  "left": 349,
+                  "top": 829,
+                  "width": 200,
+                  "height": 150,
+                  "right": 549,
+                  "bottom": 979
+                }
+              ]
+            }
+          },
+          "disabled": true,
+          "hint": "원하는 위치로 옮겨 주세요 · R 회전 · 배치 확정 / 취소"
+        },
+        {
+          "cameraBefore": {
+            "pos": [
+              6.087,
+              12.418,
+              18.463
+            ],
+            "target": [
+              6.37,
+              11.568,
+              18.018
+            ],
+            "fov": 45
+          },
+          "preview": {
+            "state": {
+              "sku": "DEE6BGE",
+              "size_m": [
+                0.598,
+                0.815,
+                0.567
+              ],
+              "origin": {
+                "xz": [
+                  7.924222209360941,
+                  2.603397849695357
+                ],
+                "point": [
+                  7.924222209360941,
+                  0.000500000000000088,
+                  2.603397849695357
+                ],
+                "screen": [
+                  607.823068489459,
+                  234.4620684782531
+                ],
+                "distancePx": 515.5494481047652
+              },
+              "size_override": null,
+              "hex": "#E3DFD7",
+              "requiredSurface": null,
+              "pose": {
+                "center_xz": [
+                  7.924222209360941,
+                  2.603397849695357
+                ],
+                "yaw_rad": 1.5707963267948966
+              },
+              "base_m": 0.000500000000000088,
+              "surface": null,
+              "moved": false,
+              "checked": null,
+              "saving": false,
+              "committing": false,
+              "error": null
+            },
+            "render": {
+              "sku": "DEE6BGE",
+              "pose": {
+                "center_xz": [
+                  7.924222209360941,
+                  2.603397849695357
+                ],
+                "yaw_rad": 1.5707963267948966
+              },
+              "base_m": 0.000500000000000088,
+              "visible": true,
+              "children": 1,
+              "dragging": false,
+              "position": [
+                7.924222209360941,
+                0.000500000000000088,
+                2.603397849695357
+              ],
+              "yaw": 0
+            },
+            "camera": {
+              "pos": [
+                6.087,
+                12.418,
+                18.463
+              ],
+              "target": [
+                6.37,
+                11.568,
+                18.018
+              ],
+              "fov": 45
+            },
+            "drag": null,
+            "viewport": {
+              "rect": {
+                "left": 337,
+                "top": 128,
+                "right": 1679,
+                "bottom": 991,
+                "width": 1342,
+                "height": 863
+              },
+              "exclusions": [
+                {
+                  "left": 672.5,
+                  "top": 915.8125,
+                  "width": 671,
+                  "height": 61.1875,
+                  "right": 1343.5,
+                  "bottom": 977
+                },
+                {
+                  "left": 349,
+                  "top": 829,
+                  "width": 200,
+                  "height": 150,
+                  "right": 549,
+                  "bottom": 979
+                }
+              ]
+            }
+          },
+          "disabled": true,
+          "hint": "원하는 위치로 옮겨 주세요 · R 회전 · 배치 확정 / 취소"
+        },
+        {
+          "cameraBefore": {
+            "pos": [
+              8.98,
+              12.418,
+              23.285
+            ],
+            "target": [
+              9.263,
+              11.568,
+              22.84
+            ],
+            "fov": 45
+          },
+          "preview": {
+            "state": {
+              "sku": "DEE6BGE",
+              "size_m": [
+                0.598,
+                0.815,
+                0.567
+              ],
+              "origin": null,
+              "size_override": null,
+              "hex": "#E3DFD7",
+              "requiredSurface": null,
+              "pose": null,
+              "base_m": 0,
+              "surface": null,
+              "moved": false,
+              "checked": null,
+              "saving": false,
+              "committing": false,
+              "error": "바닥이 보이도록 화면을 돌리거나 배치할 바닥을 선택해 주세요"
+            },
+            "render": null,
+            "camera": {
+              "pos": [
+                8.98,
+                12.418,
+                23.285
+              ],
+              "target": [
+                9.263,
+                11.568,
+                22.84
+              ],
+              "fov": 45
+            },
+            "drag": null,
+            "viewport": {
+              "rect": {
+                "left": 337,
+                "top": 128,
+                "right": 1679,
+                "bottom": 991,
+                "width": 1342,
+                "height": 863
+              },
+              "exclusions": [
+                {
+                  "left": 672.5,
+                  "top": 915.8125,
+                  "width": 671,
+                  "height": 61.1875,
+                  "right": 1343.5,
+                  "bottom": 977
+                },
+                {
+                  "left": 349,
+                  "top": 829,
+                  "width": 200,
+                  "height": 150,
+                  "right": 549,
+                  "bottom": 979
+                }
+              ]
+            }
+          },
+          "disabled": true,
+          "hint": "바닥이 보이도록 화면을 돌리거나 배치할 바닥을 선택해 주세요"
+        }
+      ],
+      "after": {
+        "view": {
+          "state": null,
+          "render": null,
+          "camera": {
+            "pos": [
+              0.3,
+              12.418,
+              8.82
+            ],
+            "target": [
+              0.583,
+              11.568,
+              8.375
+            ],
+            "fov": 45
+          },
+          "drag": null,
+          "viewport": {
+            "rect": {
+              "left": 337,
+              "top": 128,
+              "right": 1679,
+              "bottom": 991,
+              "width": 1342,
+              "height": 863
+            },
+            "exclusions": [
+              {
+                "left": 349,
+                "top": 829,
+                "width": 200,
+                "height": 150,
+                "right": 549,
+                "bottom": 979
+              }
+            ]
+          }
+        },
+        "count": 4
+      }
+    },
+    "fridge-preview-edge-2s.json": {
+      "start": {
+        "state": {
+          "sku": "G646GBB031",
+          "size_m": [
+            0.914,
+            1.86,
+            0.709
+          ],
+          "origin": {
+            "xz": [
+              15.41675382688205,
+              11.345101129185375
+            ],
+            "point": [
+              15.41675382688205,
+              0.0005000000000001454,
+              11.345101129185375
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#F1EEE9",
+          "requiredSurface": null,
+          "pose": {
+            "center_xz": [
+              15.41675382688205,
+              11.345101129185375
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000001454,
+          "surface": null,
+          "moved": false,
+          "checked": null,
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "G646GBB031",
+          "pose": {
+            "center_xz": [
+              15.41675382688205,
+              11.345101129185375
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000001454,
+          "visible": true,
+          "children": 1,
+          "dragging": false,
+          "position": [
+            15.41675382688205,
+            0.0005000000000001454,
+            11.345101129185375
+          ],
+          "yaw": 0
+        },
+        "camera": {
+          "pos": [
+            13.639,
+            5.333,
+            14.138
+          ],
+          "target": [
+            13.922,
+            4.484,
+            13.693
+          ],
+          "fov": 45
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 690.0234375,
+              "top": 934.40625,
+              "width": 635.953125,
+              "height": 42.59375,
+              "right": 1325.9765625,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "before": {
+        "state": {
+          "sku": "G646GBB031",
+          "size_m": [
+            0.914,
+            1.86,
+            0.709
+          ],
+          "origin": {
+            "xz": [
+              15.41675382688205,
+              11.345101129185375
+            ],
+            "point": [
+              15.41675382688205,
+              0.0005000000000001454,
+              11.345101129185375
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#F1EEE9",
+          "requiredSurface": null,
+          "pose": {
+            "center_xz": [
+              18.42159347511105,
+              14.090460952342374
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000001454,
+          "surface": null,
+          "moved": true,
+          "checked": null,
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "G646GBB031",
+          "pose": {
+            "center_xz": [
+              18.42159347511105,
+              14.090460952342374
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000001454,
+          "visible": true,
+          "children": 1,
+          "dragging": true,
+          "position": [
+            18.42159347511105,
+            0.0005000000000001454,
+            14.090460952342374
+          ],
+          "yaw": 0
+        },
+        "camera": {
+          "pos": [
+            13.672,
+            5.333,
+            14.16
+          ],
+          "target": [
+            13.956,
+            4.484,
+            13.715
+          ],
+          "fov": 45
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 672.5,
+              "top": 915.8125,
+              "width": 671,
+              "height": 61.1875,
+              "right": 1343.5,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        },
+        "grab": [
+          1816.291188019255,
+          581.2125681916376
+        ]
+      },
+      "after": {
+        "state": {
+          "sku": "G646GBB031",
+          "size_m": [
+            0.914,
+            1.86,
+            0.709
+          ],
+          "origin": {
+            "xz": [
+              15.41675382688205,
+              11.345101129185375
+            ],
+            "point": [
+              15.41675382688205,
+              0.0005000000000001454,
+              11.345101129185375
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#F1EEE9",
+          "requiredSurface": null,
+          "pose": {
+            "center_xz": [
+              20.17106729647105,
+              15.20376247502636
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000001454,
+          "surface": null,
+          "moved": true,
+          "checked": null,
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "G646GBB031",
+          "pose": {
+            "center_xz": [
+              20.17106729647105,
+              15.20376247502636
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000001454,
+          "visible": true,
+          "children": 1,
+          "dragging": true,
+          "position": [
+            20.17106729647105,
+            0.0005000000000001454,
+            15.20376247502636
+          ],
+          "yaw": 0
+        },
+        "camera": {
+          "pos": [
+            15.422,
+            5.333,
+            15.273
+          ],
+          "target": [
+            15.705,
+            4.484,
+            14.828
+          ],
+          "fov": 45
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 672.5,
+              "top": 915.8125,
+              "width": 671,
+              "height": 61.1875,
+              "right": 1343.5,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        },
+        "grab": [
+          1816.291188019303,
+          581.2125681916903
+        ]
+      },
+      "center": {
+        "state": {
+          "sku": "G646GBB031",
+          "size_m": [
+            0.914,
+            1.86,
+            0.709
+          ],
+          "origin": {
+            "xz": [
+              15.41675382688205,
+              11.345101129185375
+            ],
+            "point": [
+              15.41675382688205,
+              0.0005000000000001454,
+              11.345101129185375
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#F1EEE9",
+          "requiredSurface": null,
+          "pose": {
+            "center_xz": [
+              16.85258186824405,
+              13.09199902070036
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000001454,
+          "surface": null,
+          "moved": true,
+          "checked": null,
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "G646GBB031",
+          "pose": {
+            "center_xz": [
+              16.85258186824405,
+              13.09199902070036
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000001454,
+          "visible": true,
+          "children": 1,
+          "dragging": true,
+          "position": [
+            16.85258186824405,
+            0.0005000000000001454,
+            13.09199902070036
+          ],
+          "yaw": 0
+        },
+        "camera": {
+          "pos": [
+            15.452,
+            5.333,
+            15.292
+          ],
+          "target": [
+            15.736,
+            4.484,
+            14.847
+          ],
+          "fov": 45
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 672.5,
+              "top": 915.8125,
+              "width": 671,
+              "height": 61.1875,
+              "right": 1343.5,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "stopped": {
+        "state": {
+          "sku": "G646GBB031",
+          "size_m": [
+            0.914,
+            1.86,
+            0.709
+          ],
+          "origin": {
+            "xz": [
+              15.41675382688205,
+              11.345101129185375
+            ],
+            "point": [
+              15.41675382688205,
+              0.0005000000000001454,
+              11.345101129185375
+            ],
+            "screen": [
+              1008,
+              559.5
+            ],
+            "distancePx": 0
+          },
+          "size_override": null,
+          "hex": "#F1EEE9",
+          "requiredSurface": null,
+          "pose": {
+            "center_xz": [
+              16.85258186824405,
+              13.09199902070036
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000001454,
+          "surface": null,
+          "moved": true,
+          "checked": {
+            "verdict": "conditional",
+            "label": "조건부",
+            "pose": {
+              "center_xz": [
+                16.85258186824405,
+                13.09199902070036
+              ],
+              "yaw_rad": 1.5707963267948966,
+              "wall_id": null
+            },
+            "reasons": [
+              {
+                "code": "builtin_support_unverified",
+                "label": "가전 크기를 비교하는 배치예요. 최종 벽·가구장 연결 조건은 확인이 필요해요",
+                "ref": null,
+                "verdict": "conditional"
+              }
+            ],
+            "footprint": [
+              [
+                16.3956,
+                12.7375
+              ],
+              [
+                17.3096,
+                12.7375
+              ],
+              [
+                17.3096,
+                13.4465
+              ],
+              [
+                16.3956,
+                13.4465
+              ]
+            ],
+            "required": [
+              [
+                16.3916,
+                12.7375
+              ],
+              [
+                17.3136,
+                12.7375
+              ],
+              [
+                17.3136,
+                13.4465
+              ],
+              [
+                16.3916,
+                13.4465
+              ]
+            ],
+            "size_m": [
+              0.914,
+              1.86,
+              0.709
+            ],
+            "base_m": 0,
+            "on": null,
+            "gaps": {
+              "left": {
+                "mm": 16320.6,
+                "need_mm": 4,
+                "ok": true,
+                "kind": "wall",
+                "ref": "W4",
+                "line": [
+                  [
+                    16.3956,
+                    13.092
+                  ],
+                  [
+                    0.075,
+                    13.092
+                  ]
+                ]
+              },
+              "right": {
+                "mm": 12615.4,
+                "need_mm": 4,
+                "ok": true,
+                "kind": "wall",
+                "ref": "W2",
+                "line": [
+                  [
+                    17.3096,
+                    13.092
+                  ],
+                  [
+                    29.925,
+                    13.092
+                  ]
+                ]
+              },
+              "back": {
+                "mm": 12662.5,
+                "need_mm": null,
+                "ok": null,
+                "kind": "wall",
+                "ref": "W1",
+                "line": [
+                  [
+                    16.8526,
+                    12.7375
+                  ],
+                  [
+                    16.8526,
+                    0.075
+                  ]
+                ]
+              },
+              "top": {
+                "mm": 740,
+                "need_mm": 9,
+                "ok": true,
+                "kind": "ceiling",
+                "ref": "W3",
+                "line": null
+              }
+            }
+          },
+          "saving": false,
+          "committing": false,
+          "error": null
+        },
+        "render": {
+          "sku": "G646GBB031",
+          "pose": {
+            "center_xz": [
+              16.85258186824405,
+              13.09199902070036
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "base_m": 0.0005000000000001454,
+          "visible": true,
+          "children": 1,
+          "dragging": true,
+          "position": [
+            16.85258186824405,
+            0.0005000000000001454,
+            13.09199902070036
+          ],
+          "yaw": 0
+        },
+        "camera": {
+          "pos": [
+            15.452,
+            5.333,
+            15.292
+          ],
+          "target": [
+            15.736,
+            4.484,
+            14.847
+          ],
+          "fov": 45
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 672.5,
+              "top": 915.8125,
+              "width": 671,
+              "height": 61.1875,
+              "right": 1343.5,
+              "bottom": 977
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "edge": {
+        "x": 1667,
+        "y": 560
+      },
+      "cameraMoved": true,
+      "grabDriftPx": 7.122033515549139e-11,
+      "centerStops": true,
+      "count": 0
+    },
+    "fridge-existing-edge-esc.json": {
+      "saved": {
+        "placement_id": "pl_004",
+        "sku": "G646GBB031",
+        "zone_id": null,
+        "center_xz": [
+          16.85258186824405,
+          13.09199902070036
+        ],
+        "yaw_rad": 1.5707963267948966,
+        "size_m": [
+          0.914,
+          1.86,
+          0.709
+        ],
+        "wall_id": null,
+        "color": "오브제컬렉션 베이지",
+        "hex": "#F1EEE9",
+        "verdict": "conditional",
+        "reasons": [
+          {
+            "code": "builtin_support_unverified",
+            "label": "가전 크기를 비교하는 배치예요. 최종 벽·가구장 연결 조건은 확인이 필요해요",
+            "ref": null,
+            "verdict": "conditional"
+          }
+        ],
+        "base_m": 0,
+        "on": null,
+        "tabletop": false,
+        "catalog_strict": true,
+        "installation_surface": null
+      },
+      "before": {
+        "state": null,
+        "render": null,
+        "camera": {
+          "pos": [
+            15.485,
+            5.333,
+            15.313
+          ],
+          "target": [
+            15.768,
+            4.483,
+            14.868
+          ],
+          "fov": 45
+        },
+        "drag": {
+          "id": "pl_004",
+          "xz": [
+            20.462581868244055,
+            14.891999020700354
+          ],
+          "yaw": 1.5707963267948966
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 850.875,
+              "top": 322.96875,
+              "width": 389.25,
+              "height": 53.265625,
+              "right": 1240.125,
+              "bottom": 376.234375
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        },
+        "grab": [
+          1733.7067566812068,
+          555.369259626221
+        ]
+      },
+      "after": {
+        "state": null,
+        "render": null,
+        "camera": {
+          "pos": [
+            16.855,
+            5.333,
+            16.185
+          ],
+          "target": [
+            17.138,
+            4.483,
+            15.74
+          ],
+          "fov": 45
+        },
+        "drag": {
+          "id": "pl_004",
+          "xz": [
+            21.832581868244088,
+            15.771999020700335
+          ],
+          "yaw": 1.5707963267948966
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 850.875,
+              "top": 324.15625,
+              "width": 389.25,
+              "height": 53.265625,
+              "right": 1240.125,
+              "bottom": 377.421875
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        },
+        "grab": [
+          1735.0338094750557,
+          556.423029466637
+        ]
+      },
+      "canceled": {
+        "preview": {
+          "state": null,
+          "render": null,
+          "camera": {
+            "pos": [
+              16.903,
+              5.333,
+              16.215
+            ],
+            "target": [
+              17.186,
+              4.483,
+              15.77
+            ],
+            "fov": 45
+          },
+          "drag": null,
+          "viewport": {
+            "rect": {
+              "left": 337,
+              "top": 128,
+              "right": 1679,
+              "bottom": 991,
+              "width": 1342,
+              "height": 863
+            },
+            "exclusions": [
+              {
+                "left": 758.203125,
+                "top": 140,
+                "width": 499.59375,
+                "height": 57.515625,
+                "right": 1257.796875,
+                "bottom": 197.515625
+              },
+              {
+                "left": 399.328125,
+                "top": 400.15625,
+                "width": 389.25,
+                "height": 53.265625,
+                "right": 788.578125,
+                "bottom": 453.421875
+              },
+              {
+                "left": 349,
+                "top": 829,
+                "width": 200,
+                "height": 150,
+                "right": 549,
+                "bottom": 979
+              }
+            ]
+          }
+        },
+        "placements": [
+          {
+            "placement_id": "pl_004",
+            "sku": "G646GBB031",
+            "zone_id": null,
+            "center_xz": [
+              16.85258186824405,
+              13.09199902070036
+            ],
+            "yaw_rad": 1.5707963267948966,
+            "size_m": [
+              0.914,
+              1.86,
+              0.709
+            ],
+            "wall_id": null,
+            "color": "오브제컬렉션 베이지",
+            "hex": "#F1EEE9",
+            "verdict": "conditional",
+            "reasons": [
+              {
+                "code": "builtin_support_unverified",
+                "label": "가전 크기를 비교하는 배치예요. 최종 벽·가구장 연결 조건은 확인이 필요해요",
+                "ref": null,
+                "verdict": "conditional"
+              }
+            ],
+            "base_m": 0,
+            "on": null,
+            "tabletop": false,
+            "catalog_strict": true,
+            "installation_surface": null
+          }
+        ]
+      },
+      "stopped": {
+        "state": null,
+        "render": null,
+        "camera": {
+          "pos": [
+            16.903,
+            5.333,
+            16.215
+          ],
+          "target": [
+            17.186,
+            4.483,
+            15.77
+          ],
+          "fov": 45
+        },
+        "drag": null,
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 758.203125,
+              "top": 140,
+              "width": 499.59375,
+              "height": 57.515625,
+              "right": 1257.796875,
+              "bottom": 197.515625
+            },
+            {
+              "left": 399.328125,
+              "top": 400.15625,
+              "width": 389.25,
+              "height": 53.265625,
+              "right": 788.578125,
+              "bottom": 453.421875
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "cameraMoved": true,
+      "grabDriftPx": 1.6945500860796212,
+      "stopAfterEsc": true,
+      "restored": true
+    },
+    "fridge-existing-release-reload.json": {
+      "old": {
+        "placement_id": "pl_004",
+        "sku": "G646GBB031",
+        "zone_id": null,
+        "center_xz": [
+          16.85258186824405,
+          13.09199902070036
+        ],
+        "yaw_rad": 1.5707963267948966,
+        "size_m": [
+          0.914,
+          1.86,
+          0.709
+        ],
+        "wall_id": null,
+        "color": "오브제컬렉션 베이지",
+        "hex": "#F1EEE9",
+        "verdict": "conditional",
+        "reasons": [
+          {
+            "code": "builtin_support_unverified",
+            "label": "가전 크기를 비교하는 배치예요. 최종 벽·가구장 연결 조건은 확인이 필요해요",
+            "ref": null,
+            "verdict": "conditional"
+          }
+        ],
+        "base_m": 0,
+        "on": null,
+        "tabletop": false,
+        "catalog_strict": true,
+        "installation_surface": null
+      },
+      "held": {
+        "state": null,
+        "render": null,
+        "camera": {
+          "pos": [
+            15.66,
+            5.333,
+            15.424
+          ],
+          "target": [
+            15.943,
+            4.483,
+            14.979
+          ],
+          "fov": 45
+        },
+        "drag": {
+          "id": "pl_004",
+          "xz": [
+            14.09258186824409,
+            10.841999020700376
+          ],
+          "yaw": 1.5707963267948966
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 344.875,
+              "top": 323.65625,
+              "width": 389.25,
+              "height": 53.265625,
+              "right": 734.125,
+              "bottom": 376.921875
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "released": {
+        "state": null,
+        "render": null,
+        "camera": {
+          "pos": [
+            15.629,
+            5.333,
+            15.404
+          ],
+          "target": [
+            15.912,
+            4.483,
+            14.959
+          ],
+          "fov": 45
+        },
+        "drag": {
+          "id": "pl_004",
+          "xz": [
+            14.062581868244092,
+            10.821999020700376
+          ],
+          "yaw": 1.5707963267948966
+        },
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 758.203125,
+              "top": 140,
+              "width": 499.59375,
+              "height": 57.515625,
+              "right": 1257.796875,
+              "bottom": 197.515625
+            },
+            {
+              "left": 344.875,
+              "top": 323.515625,
+              "width": 389.25,
+              "height": 53.265625,
+              "right": 734.125,
+              "bottom": 376.78125
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "stopped": {
+        "state": null,
+        "render": null,
+        "camera": {
+          "pos": [
+            15.629,
+            5.333,
+            15.404
+          ],
+          "target": [
+            15.912,
+            4.483,
+            14.959
+          ],
+          "fov": 45
+        },
+        "drag": null,
+        "viewport": {
+          "rect": {
+            "left": 337,
+            "top": 128,
+            "right": 1679,
+            "bottom": 991,
+            "width": 1342,
+            "height": 863
+          },
+          "exclusions": [
+            {
+              "left": 758.203125,
+              "top": 140,
+              "width": 499.59375,
+              "height": 57.515625,
+              "right": 1257.796875,
+              "bottom": 197.515625
+            },
+            {
+              "left": 344.875,
+              "top": 323.515625,
+              "width": 389.25,
+              "height": 53.265625,
+              "right": 734.125,
+              "bottom": 376.78125
+            },
+            {
+              "left": 349,
+              "top": 829,
+              "width": 200,
+              "height": 150,
+              "right": 549,
+              "bottom": 979
+            }
+          ]
+        }
+      },
+      "applied": {
+        "placement_id": "pl_004",
+        "sku": "G646GBB031",
+        "zone_id": null,
+        "center_xz": [
+          14.062581868244092,
+          10.821999020700376
+        ],
+        "yaw_rad": 1.5707963267948966,
+        "size_m": [
+          0.914,
+          1.86,
+          0.709
+        ],
+        "wall_id": null,
+        "color": "오브제컬렉션 베이지",
+        "hex": "#F1EEE9",
+        "verdict": "conditional",
+        "reasons": [
+          {
+            "code": "builtin_support_unverified",
+            "label": "가전 크기를 비교하는 배치예요. 최종 벽·가구장 연결 조건은 확인이 필요해요",
+            "ref": null,
+            "verdict": "conditional"
+          }
+        ],
+        "base_m": 0,
+        "on": null,
+        "tabletop": false,
+        "catalog_strict": true,
+        "installation_surface": null
+      },
+      "restored": {
+        "placement_id": "pl_004",
+        "sku": "G646GBB031",
+        "zone_id": null,
+        "center_xz": [
+          14.062581868244092,
+          10.821999020700376
+        ],
+        "yaw_rad": 1.5707963267948966,
+        "size_m": [
+          0.914,
+          1.86,
+          0.709
+        ],
+        "wall_id": null,
+        "color": "오브제컬렉션 베이지",
+        "hex": "#F1EEE9",
+        "verdict": "conditional",
+        "reasons": [
+          {
+            "code": "builtin_support_unverified",
+            "label": "가전 크기를 비교하는 배치예요. 최종 벽·가구장 연결 조건은 확인이 필요해요",
+            "ref": null,
+            "verdict": "conditional"
+          }
+        ],
+        "base_m": 0,
+        "on": null,
+        "tabletop": false,
+        "catalog_strict": true,
+        "installation_surface": null
+      },
+      "releaseStops": true,
+      "restoredSame": true
+    }
+  }
+}

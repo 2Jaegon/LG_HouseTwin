@@ -61,6 +61,7 @@ export function createVisibleFloorOrigin(THREE) {
       [0,-1,0,1 - 2 * (top - rect.top) / rect.height],
     ];
     const excluded = new Set(exclusions);
+    const screenExcluded = exclusions.filter(b=>b && [b.left,b.top,b.width,b.height].every(Number.isFinite));
     const shown = node => {
       for (let p = node; p; p = p.parent) if (!p.visible || excluded.has(p) || excluded.has(p.id) || excluded.has(p.uuid)) return false;
       return true;
@@ -90,6 +91,7 @@ export function createVisibleFloorOrigin(THREE) {
     let calls = 0, best = null;
     const seen = new Set();
     const query = screen => {
+      if(screenExcluded.some(b=>screen[0]>=b.left && screen[0]<=b.left+b.width && screen[1]>=b.top && screen[1]<=b.top+b.height))return null;
       if (calls >= MAX_RAYS || screen[0] < left || screen[0] > right
           || screen[1] < top || screen[1] > bottom) return null;
       if (best && squared(screen, center) >= best.distancePx ** 2) return null;

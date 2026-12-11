@@ -239,3 +239,8 @@ test("못 다는 경우: 창 자리, 맞춤 범위 밖 크기, 모델에 없는 
   assert.match(small.reason, /맞출 수 없어요/);
   assert.equal(evaluate(M("D01"), { ...slide("O1"), operation: "swing" }, R1).status, "invalid");
 });
+
+test('방식 미정 모델은 작동 방식을 선택하도록 안내한다',()=>{
+  const r=evaluate(M('D03'),{...slide('O1'),door_id:'D03',operation:null},R1);
+  assert.equal(r.status,'invalid');assert.match(r.reason,/작동 방식을 선택/);assert.doesNotMatch(r.reason,/null/);
+});

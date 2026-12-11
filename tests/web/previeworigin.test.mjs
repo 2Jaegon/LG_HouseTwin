@@ -183,3 +183,9 @@ test('오버레이 밑에만 바닥이 남으면 숨은 영역을 고르지 않�
   const visibleRect = {left: 0, top: 0, width: 600, height: 600};
   assert.equal(find(camera, rect, [floor(1, 1, 4, 0)], [], [], visibleRect), null);
 });
+test('화면 중앙 도구에 가려진 바닥은 선택하지 않는다',()=>{
+  const {camera,rect}=top(),b={left:rect.left+rect.width/2-30,top:rect.top+rect.height/2-30,width:60,height:60};
+  const r=find(camera,rect,[floor(20,20)],[],[b]);
+  assert.ok(r);assert.ok(r.distancePx>=29.9);
+  assert.equal(find(camera,rect,[floor(20,20)],[],[rect]),null);
+});

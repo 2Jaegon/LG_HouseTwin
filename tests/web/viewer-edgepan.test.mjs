@@ -28,7 +28,7 @@ function setup() {
   const cam = new THREE.PerspectiveCamera(45, 4 / 3, .05, 200); cam.position.set(0, 8, 8); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(true);
   const calls = [];
   const env = { THREE, createEdgePan, perspectiveWorldPerPixel, alive: true, walk: null, cam, ctl: { target: new THREE.Vector3(), enabled: false },
-    edgePan: createEdgePan(), edgePointer: null, externalEdgeDrag: false, camGlide: null, held: null, dragging: null, down: null, grabbing: null,
+    edgePan: createEdgePan(), edgePointer: null, externalEdgeDrag: false, camGlide: null, held: null, dragging: null, down: null, grabbing: null,catalogDrag:null,catalogPreview:null,
     stretchDrag: null, ringDrag: null, lightDrag: null, opDrag: null, wallDrag: null, rotKey: false, wallHoverMode: false, model: null,
     GRAB_PX: 6, CLICK_PX: 6, SPIN_RAD_PER_PX: .012, SNAP_RAD: Math.PI / 4,
     renderer: { domElement: { style: {}, getBoundingClientRect: () => rect, clientHeight: 600 }, shadowMap: { needsUpdate: false } },
@@ -41,10 +41,22 @@ function setup() {
   // 바닥 레이 교차 대신 움직인 카메라에 따른 같은 화면점의 바닥 좌표를 준다.
   env.floorPoint = e => [env.cam.position.x + e.clientX / 100, env.cam.position.z + e.clientY / 100];
   env.pointFor = e => env.floorPoint(e);
+  env.planePoint=(e)=>env.floorPoint(e);
   for (const name of ['rememberEdgePointer', 'stopEdgePan', 'startEdgePan', 'blockHeld', 'placeHeld', 'onMove', 'edgePanTick']) env[name] = constant(name, env);
   env.api = { panCamera: method('panCamera', env), edgeDrag: method('edgeDrag', env) };
   return env;
 }
+test('새 모델 미리보기는 선택만으로 움직이지 않고 실제 드래그 중에는 고정 포인터와 함께 이동한다',()=>{
+  const e=setup(),original={sku:'DEE6BGE',size_m:[.6,.8,.6],pose:{center_xz:[2,3],yaw_rad:Math.PI/2},base_m:0};
+  e.catalogPreview=structuredClone(original);e.onMove(pointer());assert.deepEqual(e.catalogPreview.pose.center_xz,[2,3]);assert.equal(e.edgePan.active(),false);
+  e.catalogDrag={pointerId:1,original:structuredClone(original),grab:[0,0],moved:false};e.down={x:780,y:300};
+  e.handlers.previewBlock=(from,to)=>to;
+  e.handlers.onPreviewMove=p=>{e.catalogPreview={...e.catalogPreview,pose:{center_xz:p.center_xz,yaw_rad:p.yaw_rad}};};
+  e.onMove(pointer());assert.equal(e.edgePan.active(),true);const before=[...e.catalogPreview.pose.center_xz];
+  for(let i=0;i<120;i++)e.edgePanTick(1/60);
+  assert.ok(e.catalogPreview.pose.center_xz[0]>before[0]);assert.equal(e.catalogPreview.pose.yaw_rad,Math.PI/2);
+  e.api.edgeDrag(false);const last=[...e.catalogPreview.pose.center_xz];e.edgePanTick(1/60);assert.deepEqual([...e.catalogPreview.pose.center_xz],last);
+});
 
 test('실제 드래그가 없는 hover·선택·클릭해서 들기에서는 가장자리에서도 카메라가 고정된다', () => {
   const e = setup(), before = e.cam.position.clone(); e.onMove(pointer()); e.edgePanTick(.016); assert.deepEqual(e.cam.position.toArray(), before.toArray());
