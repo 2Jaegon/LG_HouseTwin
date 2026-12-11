@@ -11,6 +11,9 @@ from recommender.pose import LABELS
 WEB = Path(__file__).resolve().parents[2] / "apps" / "web"
 GUIDE = (WEB / "js" / "guide.js").read_text(encoding="utf-8")
 REMODEL = (WEB / "js" / "remodel.js").read_text(encoding="utf-8")
+CATALOG_SECTIONS = (WEB / "js" / "catalogsections.js").read_text(encoding="utf-8")
+LIBRARY_TABS = re.findall(r"\['([^']+)','([^']+)'\]", CATALOG_SECTIONS.split("LIBRARY_TABS=", 1)[1].split(";", 1)[0])
+APPLIANCE_ENTRY = (WEB / "js" / "applianceentry.js").read_text(encoding="utf-8")
 
 
 def test_no_step_indicator_and_familiar_file_buttons():
@@ -85,11 +88,14 @@ def test_selected_product_shows_needed_space_without_size_labels():
 
 def test_simple_layout_from_corrected_mockup():
     """지예: 탭·토글이 많아 지저분하다 → 오른쪽 탭 없음, 3D 위·아래 조작 버튼, 살아 보기는 버튼 하나."""
-    # 탭은 왼쪽 라이브러리(전체/LG 가전/가구/수납/소품/벽지·바닥) 하나뿐, 오른쪽은 탭 없음
-    assert "side-tabs" not in REMODEL and REMODEL.count('data-tab="') == 7  # 빌트인 주방 탭이 늘었다
+    # 상단 여섯 탭은 목록 스크롤 밖에 두고, 오른쪽은 탭 없음.
+    assert "side-tabs" not in REMODEL and len(LIBRARY_TABS) == 6
+    assert '${libraryTabsHtml()}' in REMODEL
+    assert REMODEL.index('id="libTabs"') < REMODEL.index('class="lib-side"')
     assert 'id="guideBar"' not in REMODEL and 'data-view="split"' not in REMODEL
+    assert ('finish', '벽지·바닥') in LIBRARY_TABS
     for el in ('id="undo"', 'id="redo"', 'id="fullBtn"', 'id="actBar"', 'id="fitBadge"', 'id="liveBtn"',
-               'data-tab="finish"', 'id="extraBtn"', 'id="saveBtn"', 'id="sugg"', 'id="moreFilter"', 'id="resetFilter"'):
+               'id="extraBtn"', 'id="saveBtn"', 'id="sugg"', 'id="moreFilter"', 'id="resetFilter"'):
         assert el in REMODEL, el
     # 조작은 서버 계산을 그대로: 자동 정렬, 알맞은 자리, 이 집에 들어가는 제품
     for path in ("/auto-align", "/auto-place", "/suggest"):
@@ -150,10 +156,10 @@ def test_three_areas_layout_and_feedback():
 
 
 def test_space_library_tabs_decor_and_wall_edit():
-    """왼쪽 라이브러리: 전체/LG 가전/가구/수납/소품 + 벽 추가·제거·파티션, 가구는 정보 없이 모양만, 신청은 LG만."""
+    """여섯 상단 탭과 기존 벽·가구·신청 도구를 유지한다. 수납은 가구 안, 주방 설계는 빌트인이다."""
     js = (WEB / "js" / "remodel.js").read_text(encoding="utf-8")
-    for tab in ('data-tab="all"', 'data-tab="lg"', 'data-tab="furniture"', 'data-tab="storage"', 'data-tab="kitchen"', 'data-tab="decor"'):
-        assert tab in js
+    assert LIBRARY_TABS == [('all', '전체'), ('lg', 'LG 가전'), ('furniture', '가구'), ('builtin', '빌트인'), ('decor', '소품'), ('finish', '벽지·바닥')]
+    assert 'id="builtinGroups"' in js and 'id="furnitureGroups"' in js
     assert "/api/decor" in js and "벽체 & 구조 변경" in js and 'id="wallRm"' in js
     assert "/walls/${wid}/hidden" in js and "setWallPick" in js
     # 벽 추가는 바닥에서 시작점 → 끝점, 철거·가벽은 가상 체험이라고 알린다
@@ -186,7 +192,9 @@ def test_combo_panel_and_haeuni_use_server_combos():
     js = (WEB / "js" / "combos.js").read_text(encoding="utf-8")
     assert "/combos" in js and "/apply" in js and "comboPopHtml" not in js
     assert 'id="comboBtn"' not in REMODEL and "comboPopHtml()" not in REMODEL and "배치 추천</button>" not in REMODEL
-    assert "하우니에게 맡기기" in REMODEL and "하우니와 설계하기" in REMODEL and "직접 설계하기" not in REMODEL  # 진입은 하우니와 설계하기 하나로
+    assert "하우니에게 맡기기" in REMODEL and "직접 설계하기" in APPLIANCE_ENTRY
+    assert 'id="builtinEntry"' in REMODEL and "catalogSelection:true" in REMODEL
+    assert "하우니와 설계하기" in REMODEL and "직접 설계하기" not in REMODEL
     assert "/assist" in REMODEL and "/style/ai`, { prompt })" not in REMODEL.split("botForm.onsubmit", 1)[1]
     css = (WEB / "studio.css").read_text(encoding="utf-8")
     assert ".canvas > .sim-switches" in css
@@ -245,7 +253,7 @@ def test_left_filter_order_and_wide_3d():
 
 def test_finish_tab_shows_only_color_chips():
     """지예: 벽지 파는 곳이 아니다 → 벽지·바닥은 왼쪽 탭에서 색깔만 고른다. 상표·품명·출처·말로 꾸미기 상자는 없다."""
-    assert 'data-tab="finish">벽지·바닥</button>' in REMODEL
+    assert ('finish', '벽지·바닥') in LIBRARY_TABS
     for gone in ('id="finBtn"', 'id="finishPop"', "aiBoxHtml", "f.brand", "f.trend", "f.source_url", "2026 트렌드", "말로 꾸미기 <span"):
         assert gone not in REMODEL, gone
     assert 'class="fin-sw' in REMODEL and "/finishes`" in REMODEL

@@ -38,15 +38,29 @@ test('가전 전용 장과 거실 붙박이·싱크·팬트리를 분류하되 �
   const section=fn('cabinetSection');
   for(const kind of ['fridge','dishwasher','oven_tall','cooktop_base','hood_cab','appliance_tall'])assert.equal(section({kind}),'cabinets');
   for(const kind of ['sink','base','pantry','glass_tall','low','low_wall','tvwall','filler'])assert.equal(section({kind}),'furniture');
+  assert.equal(section({kind:'sink',host:[]}), 'furniture');assert.equal(section({kind:'oven_tall',host:['oven']}),'cabinets');
   const kinds=['fridge','sink','pantry','tvwall','appliance_tall','filler'].map(kind=>({kind,label:kind,stage:1}));
   const furniture=kitchenLibHtml(kinds,'furniture'),cabinets=kitchenLibHtml(kinds,'cabinets');
   assert.match(furniture,/빌트인 가구/);assert.match(furniture,/decor:cab_sink/);assert.match(furniture,/decor:cab_pantry/);assert.match(furniture,/decor:cab_tvwall/);
   assert.doesNotMatch(furniture,/주방 가구|가전 맞춤장|decor:cab_fridge/);assert.match(cabinets,/decor:cab_fridge/);assert.match(cabinets,/decor:cab_appliance_tall/);assert.doesNotMatch(cabinets,/decor:cab_sink/);
 });
+
+test('실제 카탈로그의 CMF 색상도 선택 요약과 변경 목록에 표시한다',()=>{
+  const p={...products.A,color:undefined,cmf_options:[{color:'네이처 베이지'}]};
+  const html=entry.inlineApplianceEntryHtml({skus:['A'],ready:true},s=>s,{mode:'builtin',productOf:()=>p,variantsOf:()=>[p,products.BLUE]});
+  assert.match(html,/A · 네이처 베이지/);assert.match(html,/네이처 베이지 · A/);
+});
 test('공통 선택 A×2+B+C는 4대·700원이며 상품 참조와 미확인 모델 수량도 보존한다',()=>{
   const summarize=fn('selectionSummary'),skus=Object.freeze(['A','A','B','C']),s=summarize(skus,options.productOf);
   assert.equal(s.quantity,4);assert.equal(s.totalKrw,700);assert.equal(s.rows.length,3);assert.equal(s.rows[0].quantity,2);assert.equal(s.rows[0].product,products.A);
   assert.deepEqual(skus,['A','A','B','C']);const unknown=summarize(['MISSING','MISSING','A'],options.productOf);assert.equal(unknown.quantity,3);assert.equal(unknown.rows[0].quantity,2);assert.equal(unknown.totalKrw,null);
+});
+
+test('기존 싱크·하부장·후드는 빌트인으로 옮기고 일반·디자인 수납의 원본 분류는 보존한다',()=>{
+  const group=fn('decorLibraryGroup');
+  for(const sku of ['decor:sink','decor:basecab','decor:island','decor:hood'])assert.equal(group({sku,group:'storage'}),'builtin');
+  for(const sku of ['decor:dresser','decor:storage','decor:shelf','decor:tvstand'])assert.equal(group({sku,group:'storage'}),'storage');
+  const d=Object.freeze({sku:'decor:f2_storage',group:'storage',v2:{category:'storage'}});assert.equal(group(d),'storage');assert.equal(d.group,'storage');
 });
 test('직접 설계하기는 빌트인에만 표시하고 LG는 같은 목록으로 이동하는 링크를 쓴다',()=>{
   const st=model().state(),lg=entry.inlineApplianceEntryHtml(st,s=>products[s].name,{...options,mode:'lg'}),builtin=entry.inlineApplianceEntryHtml(st,s=>products[s].name,{...options,mode:'builtin'});
@@ -72,10 +86,21 @@ test('다른 선택 모델로 치환하면 합쳐진 수량을 유지하고 취�
   assert.equal(m.replaceSku('A','MISSING'),false);assert.deepEqual(m.state().skus,['A','A','B','C']);
 });
 test('탭 전환과 기존 탭 마이그레이션은 설계를 실행하거나 공통 가전 목록을 고치지 않는다',()=>{
-  const m=model(),calls=[],env={libraryLocation:fn('libraryLocation'),libTab:'lg',furnitureGroup:'all',builtinGroup:'cabinets',libAside:{dataset:{}},selectedLightId:null,lightArm:null,lightRealState:null,curtains:null,
+  const m=model(),calls=[],env={libraryLocation:fn('libraryLocation'),libTab:'lg',furnitureGroup:'all',builtinGroup:'cabinets',libAside:{dataset:{}},selectedLightId:null,lightArm:null,lightRealState:null,curtainArm:null,curtains:null,
     document:{querySelectorAll:()=>[]},pid:'test',saveUiState:()=>{},renderDecorLib(){},renderLib(){},renderLibraryGroups(){},markPaintRoom(){},syncCatsMore(){},openLib(){},openRun:()=>calls.push('run'),api:()=>calls.push('write')};
   const begin=source.indexOf('const setLibTab = '),end=source.indexOf('\n  };',begin);
   const set=vm.runInNewContext('('+source.slice(begin+'const setLibTab = '.length,end+4)+')',env);
   for(const tab of ['builtin','furniture','lg','storage','kitchen'])set(tab);
   assert.equal(env.libTab,'builtin');assert.equal(env.furnitureGroup,'storage');assert.deepEqual(calls,[]);assert.deepEqual(m.state().skus,['A','A','B','C']);
+});
+
+test('카탈로그 가족·혜택 요청을 기다리는 중에도 탭을 선택하고 준비 뒤 선택한 탭을 그린다',()=>{
+  const init=source.match(/let renderLib\s*=\s*\(\)\s*=>\s*\{\s*\};/);
+  assert.ok(init,'비동기 카탈로그 로딩 전에 안전한 목록 렌더러를 둔다');
+  assert.ok(source.indexOf(init[0])<source.indexOf('const setLibTab = '));
+  assert.ok(source.includes('catalogViewReady?')||source.includes('catalogViewReady ?'),'선택 요약도 가족 데이터 준비 후 변형을 읽는다');
+  const begin=source.indexOf('const setLibTab = '),end=source.indexOf('\n  };',begin),calls=[];
+  const env={libraryLocation:fn('libraryLocation'),libTab:'lg',furnitureGroup:'all',builtinGroup:'cabinets',libAside:{dataset:{}},selectedLightId:null,lightArm:null,lightRealState:null,curtainArm:null,curtains:null,document:{querySelectorAll:()=>[]},pid:'test',saveUiState(){},renderDecorLib(){},markPaintRoom(){},syncCatsMore(){},openLib(){}};
+  vm.runInNewContext(init[0]+'\n'+source.slice(begin,end+5)+'\nsetLibTab("builtin");renderLib=()=>calls.push(libTab);renderLib();',{...env,calls});
+  assert.deepEqual(calls,['builtin']);
 });

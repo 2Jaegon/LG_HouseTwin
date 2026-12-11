@@ -9,18 +9,18 @@ const products={F:{sku:'F',name:'냉장고',category:'refrigerator',listed:true,
 
 test('선택 요약은 대수만 짧게 보여 주고 모델 내역은 접어서 추천 목록 자리를 확보한다',()=>{
   const html=entry.inlineApplianceEntryHtml({skus:['F','F','D'],ready:true},s=>products[s].name);
-  assert.match(html,/<details class="design-picked"><summary>선택한 가전 3대<\/summary>/);
+  assert.match(html,/<details class="design-picked" id="lgPicked"><summary>선택한 가전 3대<\/summary>/);
   assert.doesNotMatch(html,/<h3>|직접 설계하기|아래에서 사용할 가전/);
   assert.doesNotMatch(html,/<details open|모델별 수량을 LG 제품 목록에서 골라 주세요/);
-  assert.match(html,/냉장고 2대/);assert.match(html,/식세기 1대/);assert.match(html,/data-run-new/);
+  assert.match(html,/냉장고 2대/);assert.match(html,/식세기 1대/);assert.match(html,/data-design-view/);assert.doesNotMatch(html,/data-run-new/);
 });
 
-test('설계 칸은 한 줄 띠: 고르기 전엔 짧은 안내와 흐린 버튼, 저장이 끝나야 빨간 주 버튼',()=>{
-  const empty=entry.inlineApplianceEntryHtml({skus:[],ready:false});
-  assert.match(empty,/class="design-row"/);assert.match(empty,/가전을 담아 주세요/);
+test('빌트인 설계 칸은 고르기 전엔 선택 안내와 흐린 버튼, 저장이 끝나야 빨간 주 버튼',()=>{
+  const empty=entry.inlineApplianceEntryHtml({skus:[],ready:false},s=>s,{mode:'builtin'});
+  assert.match(empty,/class="design-row"/);assert.match(empty,/설계할 가전 고르기/);
   assert.match(empty,/class="ghost small" data-run-new disabled/);assert.doesNotMatch(empty,/class="primary/);
-  const ready=entry.inlineApplianceEntryHtml({skus:['F'],ready:true},s=>products[s].name);
-  assert.match(ready,/class="primary small" data-run-new>맞춤가구 설계</);
+  const ready=entry.inlineApplianceEntryHtml({skus:['F'],ready:true},s=>products[s].name,{mode:'builtin'});
+  assert.match(ready,/class="primary small" data-run-new>직접 설계하기</);
   const editing=entry.inlineApplianceEntryHtml({skus:['F'],editing:true,ready:false},s=>s);
   assert.match(editing,/data-design-cancel/);assert.match(editing,/class="primary small" data-design-commit/);assert.doesNotMatch(editing,/data-run-new/);
 });
@@ -29,7 +29,7 @@ test('목록 수량을 직접 고르고 서버가 같은 모델·수량을 저�
   assert.equal(typeof entry.createInlineApplianceSelection,'function');const pending=wait(),writes=[];
   const model=entry.createInlineApplianceSelection({initial:{skus:[],confirmed:false},productOf:s=>products[s],save:skus=>{writes.push(skus);return pending.promise;}});
   assert.equal(model.state().ready,false);model.setQuantity('F',2);assert.deepEqual(writes,[['F','F']]);assert.equal(model.state().ready,false);
-  assert.match(entry.inlineApplianceEntryHtml(model.state(),s=>s),/disabled/);assert.match(entry.inlineApplianceCardHtml(products.F,model.state()),/data-design-qty="F"/);
+  assert.match(entry.inlineApplianceEntryHtml(model.state(),s=>s,{mode:'builtin'}),/data-run-new disabled/);assert.match(entry.inlineApplianceCardHtml(products.F,model.state()),/data-design-qty="F"/);
   pending.resolve({skus:['F','F'],confirmed:true});await tick();assert.equal(model.state().ready,true);assert.deepEqual(model.state().skus,['F','F']);
 });
 
