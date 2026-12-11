@@ -44,7 +44,7 @@ const SAVE = "'이 자리로 맞추기'";
 
 /** 맞추기 화면 맨 위 한 문장. 하는 중인 일(찾는 중·짚는 중·옮기는 중)이 상태보다 먼저다.
  *  state: matchState 값, n: 남은 자리 수, shown: 번호로 보여 준 후보 수 (확인 필요인데 둘 이상이면 한 곳에서 방향만 못 가린 것), tap: 짚기 버튼이 있는 도면인가, picked: 고른 후보 (0부터) */
-export function matchSay({ state, n = 0, shown = n, tap = false, dirty = false, tapping = false, working = false, picked = null }) {
+export function matchSay({ state, n = 0, shown = n, tap = false, dirty = false, tapping = false, working = false, picked = null, unchecked = false }) {
   if (working) return "스캔한 곳을 도면에서 찾고 있어요";
   if (tapping) return "도면에서 스캔한 곳 가운데쯤을 눌러 주세요";
   if (dirty && picked != null) return `${picked + 1}번 자리예요. 맞으면 ${SAVE}를, 아니면 다른 번호를 눌러 주세요`;
@@ -53,16 +53,35 @@ export function matchSay({ state, n = 0, shown = n, tap = false, dirty = false, 
   if (state === "manual") return "직접 맞춘 자리예요. 다르면 빨간 평면을 끌어 옮겨 주세요";
   if (state === "unsure" && shown >= 2) return `스캔한 곳이 여기로 보여요. 맞으면 ${SAVE}를, 방향이나 자리가 다르면 다른 번호를 눌러 주세요`;
   if (state === "unsure") return `스캔한 곳이 여기로 보여요. 맞으면 ${SAVE}를${tap ? `, 다르면 ${TAP}를` : ""} 눌러 주세요`;
+  const size = unchecked ? ". 도면 치수를 확인하지 못했어요. 스캔과 크기가 다르면 네모 손잡이로 크기도 맞춰 주세요" : "";
   if (state === "ambiguous") {
     const many = n > shown ? "여러 곳" : `${n}곳`;
-    return `비슷한 자리가 ${many}이에요. 번호를 눌러 맞는 자리를 고르거나${tap ? ` ${TAP}로 도면에서 스캔한 곳을 눌러 주세요` : " 빨간 평면을 끌어 놓아 주세요"}`;
+    return `비슷한 자리가 ${many}이에요. 번호를 눌러 맞는 자리를 고르거나${tap ? ` ${TAP}로 도면에서 스캔한 곳을 눌러 주세요` : " 빨간 평면을 끌어 놓아 주세요"}${size}`;
   }
-  return tap ? `스캔한 곳을 도면에서 찾지 못했어요. ${TAP}로 스캔한 곳을 누르거나 빨간 평면을 끌어 놓아 주세요`
-    : "스캔한 곳을 도면에서 찾지 못했어요. 빨간 평면을 끌어 스캔한 자리에 놓아 주세요";
+  return (tap ? `스캔한 곳을 도면에서 찾지 못했어요. ${TAP}로 스캔한 곳을 누르거나 빨간 평면을 끌어 놓아 주세요`
+    : "스캔한 곳을 도면에서 찾지 못했어요. 빨간 평면을 끌어 스캔한 자리에 놓아 주세요") + size;
 }
 
 /** 도면을 올린 뒤 알림 한 문장: 자리를 정하지 못해 3D가 스캔 그대로일 때 */
-export function missSentence(match) {
-  if (match?.status === "ambiguous") return "스캔한 곳과 비슷한 자리가 여러 곳이에요. '도면에 맞추기'에서 맞는 자리를 골라 주세요";
-  return "스캔한 곳을 도면에서 찾지 못했어요. '도면에 맞추기'에서 자리를 놓아 주세요";
+export function missSentence(match, unchecked = false) {
+  const size = unchecked ? ". 도면 치수를 확인하지 못했어요. 스캔과 크기가 다르면 그 창에서 크기도 맞춰 주세요" : "";
+  if (match?.status === "ambiguous") return `스캔한 곳과 비슷한 자리가 여러 곳이에요. '도면에 맞추기'에서 맞는 자리를 골라 주세요${size}`;
+  return `스캔한 곳을 도면에서 찾지 못했어요. '도면에 맞추기'에서 자리를 놓아 주세요${size}`;
+}
+
+/** 치수가 적힌 도면인데 숫자를 그림 눈금과 맞춰 보지 못했다 (AI가 그림 전체를 보고 어림한 좌표). 이 표시가 없던 때 올린 도면은 믿는다 */
+export function dimsUnchecked(v) {
+  return v?.scale_from === "dimensions" && v?.dims_checked === false;
+}
+
+/** 맞추기 화면에 크기 손잡이를 보일지: 치수 없는 도면과 치수를 확인하지 못한 도면 */
+export function canResize(v) {
+  return v?.scale_from !== "dimensions" || dimsUnchecked(v);
+}
+
+/** 합친 결과 문장 끝에 붙일 크기 안내. 크기를 스캔에 맞췄을 때만 (applied.size가 없던 때는 치수 없는 도면이 그랬다) */
+export function sizeNote(fp) {
+  const size = fp?.applied?.size ?? (fp?.scale_from === "dimensions" ? "plan" : "scan");
+  if (size !== "scan") return "";
+  return fp?.scale_from === "dimensions" ? ". 도면 치수를 확인하지 못해 크기는 스캔에 맞췄어요" : ". 도면에 치수가 없어 크기는 스캔에 맞췄어요";
 }
