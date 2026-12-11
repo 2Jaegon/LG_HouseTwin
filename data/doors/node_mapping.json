@@ -1,0 +1,566 @@
+{
+ "glb_contract": "housetwin-door-v1",
+ "axes": "GLB 원점 = 개구부 가운데·바닥·설치 면. +x = 설치 면에서 벽을 볼 때 오른쪽, +y = 위, +z = 설치 면 쪽 방, -z = 벽 속",
+ "nodes": {
+  "Leaf": "움직이는 문짝 (슬라이딩: position.x 이동 / 여닫이: rotation.y, 원점 = 힌지축)",
+  "LeafGeom": "문짝 크기 맞춤 전용 (scale). Leaf에 직접 scale하지 않는다 (회전과 섞이면 찌그러짐)",
+  "Rail": "벽면형 상부 레일 (고정). 원점 = 닫힘 쪽 끝·레일 아랫면·벽면, +x로 뻗음",
+  "Frame": "개구부 안 문틀 (고정, 벽 두께 방향 = -z, 깊이 150 mm 기준)",
+  "SidePanel": "여닫이 옆 칸 (고정으로 모델링 — 고정 여부 미확인)"
+ },
+ "models": {
+  "D01": {
+   "glb": "models/doors/SlideSlatWalnut1.glb",
+   "stem": "SlideSlatWalnut1",
+   "operations": [
+    "wall_slide"
+   ],
+   "operation_confirmed": {
+    "wall_slide": "user"
+   },
+   "tree": {
+    "name": "DoorAnchor",
+    "children": [
+     {
+      "name": "Leaf",
+      "children": [
+       {
+        "name": "LeafGeom",
+        "children": [
+         {
+          "name": "Leaf_Body",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Hanger",
+          "mesh": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Rail",
+      "children": [
+       {
+        "name": "Rail_Body",
+        "mesh": true
+       }
+      ]
+     }
+    ]
+   },
+   "node_names": [
+    "DoorAnchor",
+    "Leaf",
+    "LeafGeom",
+    "Leaf_Body",
+    "Leaf_Hanger",
+    "Rail",
+    "Rail_Body"
+   ],
+   "web": {
+    "Leaf.position.x (m)": "슬라이딩 열림 값 (+X), 반대 방향은 루트 scale.x = -1",
+    "LeafGeom.scale": "개구부에 맞춘 문짝 크기 (doorfit.js fitDoor)",
+    "Rail.scale.x": "필요한 레일 길이 / 모델 레일 길이 (벽면형만 보임)"
+   }
+  },
+  "D02": {
+   "glb": "models/doors/SlideOakPocket1.glb",
+   "stem": "SlideOakPocket1",
+   "operations": [
+    "pocket"
+   ],
+   "operation_confirmed": {
+    "pocket": null
+   },
+   "tree": {
+    "name": "DoorAnchor",
+    "children": [
+     {
+      "name": "Frame",
+      "children": [
+       {
+        "name": "Frame_Body",
+        "mesh": true
+       },
+       {
+        "name": "Frame_Track",
+        "mesh": true
+       }
+      ]
+     },
+     {
+      "name": "Leaf",
+      "children": [
+       {
+        "name": "LeafGeom",
+        "children": [
+         {
+          "name": "Leaf_Body",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Pull",
+          "mesh": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "node_names": [
+    "DoorAnchor",
+    "Frame",
+    "Frame_Body",
+    "Frame_Track",
+    "Leaf",
+    "LeafGeom",
+    "Leaf_Body",
+    "Leaf_Pull"
+   ],
+   "web": {
+    "Leaf.position.x (m)": "슬라이딩 열림 값 (+X), 반대 방향은 루트 scale.x = -1",
+    "LeafGeom.scale": "개구부에 맞춘 문짝 크기 (doorfit.js fitDoor)"
+   }
+  },
+  "D03": {
+   "glb": "models/doors/SlideGlassBlack1.glb",
+   "stem": "SlideGlassBlack1",
+   "operations": [
+    "wall_slide",
+    "pocket"
+   ],
+   "operation_confirmed": {
+    "wall_slide": null,
+    "pocket": null
+   },
+   "tree": {
+    "name": "DoorAnchor",
+    "children": [
+     {
+      "name": "Frame",
+      "children": [
+       {
+        "name": "Frame_Body",
+        "mesh": true
+       },
+       {
+        "name": "Frame_Track",
+        "mesh": true
+       }
+      ]
+     },
+     {
+      "name": "Leaf",
+      "children": [
+       {
+        "name": "LeafGeom",
+        "children": [
+         {
+          "name": "Leaf_Body",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Glass",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Hanger",
+          "mesh": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Rail",
+      "children": [
+       {
+        "name": "Rail_Body",
+        "mesh": true
+       }
+      ]
+     }
+    ]
+   },
+   "node_names": [
+    "DoorAnchor",
+    "Frame",
+    "Frame_Body",
+    "Frame_Track",
+    "Leaf",
+    "LeafGeom",
+    "Leaf_Body",
+    "Leaf_Glass",
+    "Leaf_Hanger",
+    "Rail",
+    "Rail_Body"
+   ],
+   "web": {
+    "Leaf.position.x (m)": "슬라이딩 열림 값 (+X), 반대 방향은 루트 scale.x = -1",
+    "LeafGeom.scale": "개구부에 맞춘 문짝 크기 (doorfit.js fitDoor)",
+    "Rail.scale.x": "필요한 레일 길이 / 모델 레일 길이 (벽면형만 보임)"
+   }
+  },
+  "D04": {
+   "glb": "models/doors/SlideGlassOak1.glb",
+   "stem": "SlideGlassOak1",
+   "operations": [
+    "wall_slide",
+    "pocket"
+   ],
+   "operation_confirmed": {
+    "wall_slide": null,
+    "pocket": null
+   },
+   "tree": {
+    "name": "DoorAnchor",
+    "children": [
+     {
+      "name": "Frame",
+      "children": [
+       {
+        "name": "Frame_Body",
+        "mesh": true
+       },
+       {
+        "name": "Frame_Track",
+        "mesh": true
+       }
+      ]
+     },
+     {
+      "name": "Leaf",
+      "children": [
+       {
+        "name": "LeafGeom",
+        "children": [
+         {
+          "name": "Leaf_Body",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Glass",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Hanger",
+          "mesh": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Rail",
+      "children": [
+       {
+        "name": "Rail_Body",
+        "mesh": true
+       }
+      ]
+     }
+    ]
+   },
+   "node_names": [
+    "DoorAnchor",
+    "Frame",
+    "Frame_Body",
+    "Frame_Track",
+    "Leaf",
+    "LeafGeom",
+    "Leaf_Body",
+    "Leaf_Glass",
+    "Leaf_Hanger",
+    "Rail",
+    "Rail_Body"
+   ],
+   "web": {
+    "Leaf.position.x (m)": "슬라이딩 열림 값 (+X), 반대 방향은 루트 scale.x = -1",
+    "LeafGeom.scale": "개구부에 맞춘 문짝 크기 (doorfit.js fitDoor)",
+    "Rail.scale.x": "필요한 레일 길이 / 모델 레일 길이 (벽면형만 보임)"
+   }
+  },
+  "D05": {
+   "glb": "models/doors/SlideSlatOak1.glb",
+   "stem": "SlideSlatOak1",
+   "operations": [
+    "wall_slide"
+   ],
+   "operation_confirmed": {
+    "wall_slide": "photo"
+   },
+   "tree": {
+    "name": "DoorAnchor",
+    "children": [
+     {
+      "name": "Leaf",
+      "children": [
+       {
+        "name": "LeafGeom",
+        "children": [
+         {
+          "name": "Leaf_Body",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Hanger",
+          "mesh": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Rail",
+      "children": [
+       {
+        "name": "Rail_Body",
+        "mesh": true
+       }
+      ]
+     }
+    ]
+   },
+   "node_names": [
+    "DoorAnchor",
+    "Leaf",
+    "LeafGeom",
+    "Leaf_Body",
+    "Leaf_Hanger",
+    "Rail",
+    "Rail_Body"
+   ],
+   "web": {
+    "Leaf.position.x (m)": "슬라이딩 열림 값 (+X), 반대 방향은 루트 scale.x = -1",
+    "LeafGeom.scale": "개구부에 맞춘 문짝 크기 (doorfit.js fitDoor)",
+    "Rail.scale.x": "필요한 레일 길이 / 모델 레일 길이 (벽면형만 보임)"
+   }
+  },
+  "D06": {
+   "glb": "models/doors/SlideOakBarn1.glb",
+   "stem": "SlideOakBarn1",
+   "operations": [
+    "wall_slide"
+   ],
+   "operation_confirmed": {
+    "wall_slide": "photo"
+   },
+   "tree": {
+    "name": "DoorAnchor",
+    "children": [
+     {
+      "name": "Leaf",
+      "children": [
+       {
+        "name": "LeafGeom",
+        "children": [
+         {
+          "name": "Leaf_Body",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Hanger",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Pull",
+          "mesh": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Rail",
+      "children": [
+       {
+        "name": "Rail_Body",
+        "mesh": true
+       }
+      ]
+     }
+    ]
+   },
+   "node_names": [
+    "DoorAnchor",
+    "Leaf",
+    "LeafGeom",
+    "Leaf_Body",
+    "Leaf_Hanger",
+    "Leaf_Pull",
+    "Rail",
+    "Rail_Body"
+   ],
+   "web": {
+    "Leaf.position.x (m)": "슬라이딩 열림 값 (+X), 반대 방향은 루트 scale.x = -1",
+    "LeafGeom.scale": "개구부에 맞춘 문짝 크기 (doorfit.js fitDoor)",
+    "Rail.scale.x": "필요한 레일 길이 / 모델 레일 길이 (벽면형만 보임)"
+   }
+  },
+  "D07": {
+   "glb": "models/doors/SwingGlassOak1.glb",
+   "stem": "SwingGlassOak1",
+   "operations": [
+    "swing"
+   ],
+   "operation_confirmed": {
+    "swing": "user"
+   },
+   "tree": {
+    "name": "DoorAnchor",
+    "children": [
+     {
+      "name": "Frame",
+      "children": [
+       {
+        "name": "Frame_Body",
+        "mesh": true
+       }
+      ]
+     },
+     {
+      "name": "Leaf",
+      "children": [
+       {
+        "name": "LeafGeom",
+        "children": [
+         {
+          "name": "Leaf_Body",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Glass",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Handle",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_HandlePost",
+          "mesh": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "SidePanel",
+      "children": [
+       {
+        "name": "Side_Body",
+        "mesh": true
+       },
+       {
+        "name": "Side_Glass",
+        "mesh": true
+       }
+      ]
+     }
+    ]
+   },
+   "node_names": [
+    "DoorAnchor",
+    "Frame",
+    "Frame_Body",
+    "Leaf",
+    "LeafGeom",
+    "Leaf_Body",
+    "Leaf_Glass",
+    "Leaf_Handle",
+    "Leaf_HandlePost",
+    "SidePanel",
+    "Side_Body",
+    "Side_Glass"
+   ],
+   "web": {
+    "Leaf.rotation.y (rad)": "여닫이 각도 (+Z 쪽으로 열림, 원점 = 힌지축). 반대 힌지는 루트 scale.x = -1",
+    "LeafGeom.scale": "개구부에 맞춘 문짝 크기 (doorfit.js fitDoor)"
+   }
+  },
+  "D08": {
+   "glb": "models/doors/SwingGlassBlack1.glb",
+   "stem": "SwingGlassBlack1",
+   "operations": [
+    "swing"
+   ],
+   "operation_confirmed": {
+    "swing": "user"
+   },
+   "tree": {
+    "name": "DoorAnchor",
+    "children": [
+     {
+      "name": "Frame",
+      "children": [
+       {
+        "name": "Frame_Body",
+        "mesh": true
+       }
+      ]
+     },
+     {
+      "name": "Leaf",
+      "children": [
+       {
+        "name": "LeafGeom",
+        "children": [
+         {
+          "name": "Leaf_Body",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Glass",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_Handle",
+          "mesh": true
+         },
+         {
+          "name": "Leaf_HandlePost",
+          "mesh": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "SidePanel",
+      "children": [
+       {
+        "name": "Side_Body",
+        "mesh": true
+       },
+       {
+        "name": "Side_Glass",
+        "mesh": true
+       }
+      ]
+     }
+    ]
+   },
+   "node_names": [
+    "DoorAnchor",
+    "Frame",
+    "Frame_Body",
+    "Leaf",
+    "LeafGeom",
+    "Leaf_Body",
+    "Leaf_Glass",
+    "Leaf_Handle",
+    "Leaf_HandlePost",
+    "SidePanel",
+    "Side_Body",
+    "Side_Glass"
+   ],
+   "web": {
+    "Leaf.rotation.y (rad)": "여닫이 각도 (+Z 쪽으로 열림, 원점 = 힌지축). 반대 힌지는 루트 scale.x = -1",
+    "LeafGeom.scale": "개구부에 맞춘 문짝 크기 (doorfit.js fitDoor)"
+   }
+  }
+ }
+}

@@ -12,6 +12,7 @@ import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchen
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { mountLighting } from "./pendant.js";
 import { mountLaundryPanel } from "./laundrypanel.js";
+import { mountDoors } from "./doors.js";
 import { applianceSelection, confirmedApplianceSelection, createApplianceEntry, createInlineApplianceSelection, inlineApplianceCardHtml, inlineApplianceEntryHtml, hasConfirmedAppliances, plannedApplianceProfile, planningEntryStart } from "./applianceentry.js";
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
@@ -668,6 +669,9 @@ export async function customer(pid) {
       else if (hit?.type === "object") { selObj = hit.id; selPl = null; setTab("sel"); }
       else { selPl = null; selObj = null; if (hit?.type === "opening" && mode === "move" && !armed && !furnPick) selOp = hit.id; }
       // 빈 곳이 아니라 벽을 눌렀으면 그 벽 카드(옮기기·높이·창 넣기)를 바로 연다 (지예: 3D에서 벽·창을 눌러 고치기)
+      const pickedOpening = selOp && room.openings.find(o => o.opening_id === selOp);
+      if (pickedOpening && ['door','opening'].includes(pickedOpening.type) && (openingDoors?.active() || openingDoors?.has(selOp))) openingDoors.open(selOp);
+      else if (openingDoors?.active()) openingDoors.close();
       const wallHit = !hit && mode === "move" && !armed && !furnPick && !viewer.held() && viewer.wallAt?.(event);
       if (wallHit && wallById(wallHit)) { moveWallHandlers.set(true); moveWallHandlers.pick(wallHit); return; }
       // 빈 바닥: 누른 자리 영역(없으면 방) 범위와 이름을 보여 준다. 같은 곳을 다시 누르거나 영역 밖·다른 것을 누르면 지운다 (지예 2026-12-10)
@@ -804,6 +808,7 @@ export async function customer(pid) {
   let selOp = null; // 고른 스캔 문·창 (폭·높이 바꾸기)
   let armed = null, selPl = null, selObj = null, drag = null, cat = typeof saved.cat === "string" ? saved.cat : "", catalog = [];
   const sims = new Set(); // 켜 둔 살아 보기 (채광·와이파이·동선을 같이 켤 수 있다)
+  let openingDoors = null;
   const SIM_ORDER = ["daylight", "wifi", "flow"], SIM_KO = { daylight: "채광", wifi: "와이파이", flow: "동선" };
   const simOn = (k) => sims.has(k);
   const saveSims = () => saveUiState(pid, { sims: [...sims] });
@@ -1161,6 +1166,12 @@ export async function customer(pid) {
   const BAY_PRESET = { fridge: "bay_fridge", dishwasher: "bay_dishwasher", oven_tall: "bay_oven", cooktop_base: "bay_cooktop", tvwall: "tvwall" };
   // 브라우저 점검(tests/e2e)용: 지금 화면 장면과 고르기
   window.__lgbScene = () => project?.scene_state.placements || [];
+  window.__lgbOpeningDoor = {
+    saved:()=>project?.scene_state.doors || [],
+    report:oid=>openingDoors?.report(oid),
+    node:key=>viewer.openingDoorInfo?.(key),
+    keys:()=>viewer.openingDoorKeys?.() || [],
+  };
   window.__lgbToScreen = (xz,y=0) => viewer.toScreen(xz,y);
   window.__lgbFloorArea = () => floorArea?.name || null; // 점검용: 바닥 눌러 보여 주는 영역 이름
   window.__lgbBounds = id => viewer.drawnBox(id);
@@ -3200,6 +3211,8 @@ export async function customer(pid) {
       <div class="sz-presets" role="group" aria-label="추천 창">${WIN_PRESETS.map((x, i) => `<button class="chip" data-wpreset="${i}" title="${esc(presetTitle(x, top))}">${x.label}</button>`).join("")}</div>` : ""}
       ${w0 ? `<div class="sz-presets"><button class="chip" id="szWall" title="이 문·창이 달린 벽을 옮기거나(발코니 확장) 높이를 바꿔요">이 벽 옮기기·높이</button></div>
       <p class="hint-sm">3D에서 누른 채 끌거나 방향키로 벽을 따라 옮겨요 (Shift 1 cm)</p>` : ""}`;
+    if (!win) actBar.insertAdjacentHTML('beforeend', `<button class="chip" id="opDoor">문 ${openingDoors?.has(op.opening_id) ? '바꾸기' : '달기'}</button>`);
+    actBar.querySelector('#opDoor')?.addEventListener('click', () => openingDoors?.open(op.opening_id));
     actBar.querySelectorAll("[data-flip]").forEach((b) => (b.onclick = () => turnDoor(op, b.dataset.flip)));
     actBar.querySelectorAll("[data-style]").forEach((b) => (b.onclick = () => b.dataset.style !== style && resizeOpening(op, { w: cur.w, h: cur.h, style: b.dataset.style })));
     actBar.querySelectorAll("[data-wpreset]").forEach((b) => (b.onclick = () => {
@@ -3496,6 +3509,13 @@ export async function customer(pid) {
     laundryPanel?.dispose();laundryPanel=null;
     studio.classList.remove("cab-sel"); // 맞춤장 패널을 띄웠을 때만 다시 붙인다
     const box = document.getElementById("insp");
+    if (openingDoors?.active()) {
+      studio.classList.remove('alt-sel','wall-sel','laundry-sel');
+      studio.classList.add('has-sel','cab-sel');
+      document.getElementById('plBox').hidden = true;
+      document.getElementById('chkBox').hidden = true;
+      openingDoors.panel(box); renderAct(); return;
+    }
     const sel0 = selPl && project.scene_state.placements.find((q) => q.placement_id === selPl);
     // 지예: 가구·가벽을 골라도 오른쪽은 그대로. 조절은 3D 위 메뉴에서만 (이동·회전·크기·복사·삭제)
     const x = sel0 && !isDecor(sel0.sku) ? sel0 : null;
@@ -4241,6 +4261,8 @@ export async function customer(pid) {
     pv.layer.insertAdjacentHTML("beforeend", `<g id="stopDots"></g><defs><radialGradient id="camFade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#a50034" stop-opacity=".5"/><stop offset=".55" stop-color="#a50034" stop-opacity=".2"/><stop offset="1" stop-color="#a50034" stop-opacity="0"/></radialGradient></defs><polygon class="cam-mark" id="camMark" points="0,0 0,0 0,0" style="fill:url(#camFade);stroke:none"/><circle class="cam-dot" id="camDot" r="${pv.sw(5)}"/>`);
     drawStopDots();
     viewer.setSceneVisibility?.(project.scene_state);
+    openingDoors?.sync();
+    openingDoors?.plan(pv.layer,pv.sw);
     if (!drag3d) viewer.setPlacements(project.scene_state.placements, selPl);
     viewer.setAssembly(project.scene_state.kitchen_assembly || null, project.scene_state.placements);
     viewer.setCeilingLights(project.scene_state.ceiling_lights||[],lightModels);
@@ -4893,6 +4915,9 @@ export async function customer(pid) {
   };
   setHint();
   setLibTab(libTab);
+  openingDoors = mountDoors({pid,viewer,project:()=>project,room:()=>room,refresh,draw,renderInspector,
+    labelOf:x=>x.placement_id ? nameOf(x.sku) : `스캔 가구 (${x.category || x.object_id})`,
+    closed:()=>renderAct()});
   try { await refresh(true);finishDesignReady(!!project&&!!room&&studio.isConnected); }
   catch (e) {
     finishDesignReady(false);

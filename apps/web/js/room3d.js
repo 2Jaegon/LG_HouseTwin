@@ -320,6 +320,7 @@ function holesOn(w, spots, inv, p) {
   const L = w.scale.x, T = w.scale.z, holes = [];
   inv.compose(w.position, w.quaternion, ONE).invert();
   for (const s of spots) {
+    if (s.visualPocket && s.wall_id !== w.name) continue;
     p.set(s.x, s.y, s.z).applyMatrix4(inv);
     if (Math.abs(p.z) > T / 2 + 0.06 || Math.abs(p.x) > L / 2 + s.w / 2) continue;
     holes.push([p.x - s.w / 2, p.x + s.w / 2, p.y - s.h / 2, p.y + s.h / 2]);
@@ -373,13 +374,15 @@ export function cutWalls(model, extra = []) {
     inv.compose(o.position, o.quaternion, ONE).invert();
     ax.set(1, 0, 0).applyQuaternion(o.quaternion);
     const r = extra.some((s) => {
+      if (s.visualPocket) return false;
       if (s.along && Math.abs(s.along[0] * ax.x + s.along[1] * ax.z) < 0.9) return false; // 그 벽에 나란히 단 것만
       p.set(s.x, s.y, s.z).applyMatrix4(inv);
       return Math.abs(p.z) < o.scale.z / 2 + 0.2 && (o.scale.x + s.w) / 2 - Math.abs(p.x) > REPLACE_MIN_M && (o.scale.y + s.h) / 2 - Math.abs(p.y) > REPLACE_MIN_M;
     });
     o.userData.replaced = r;
-    for (const m of o.userData.drawn || []) m.visible = !r && !m.userData.gone;
-    if (o.userData.drawn) o.material.visible = !r && !o.userData.fitted; // 모델이 오기 전 상자 (plainOpening)
+    const doorReplaced = model.userData.replacedOpenings?.has(o.name);
+    for (const m of o.userData.drawn || []) m.visible = !r && !doorReplaced && !m.userData.gone;
+    if (o.userData.drawn) o.material.visible = !r && !doorReplaced && !o.userData.fitted;
   }
   const kept = (list) => spotsOf(list.filter((o) => !o.userData.replaced)), cuts = extra.filter((s) => !s.block);
   // 문 자리도 벽을 뚫는다 (문짝이 그 자리를 채운다)
@@ -549,13 +552,14 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
   for (const o of openings) {
     const look = openingLook(o);
     const plain = plainOpening(o, trim); // 모델이 오기 전, 또는 못 받았을 때. 고정창·통창은 이것 그대로 (유리 한 장 + 틀)
-    plain.forEach((m) => model.add(m));
+    plain.forEach((m) => { m.userData.openingId = o.name; m.visible = !model.userData.replacedOpenings?.has(o.name); model.add(m); });
     extra.push(...plain);
     o.userData.drawn = [...plain]; // 이 문·창을 그린 것들: 새 문으로 바뀌면 cutWalls가 숨긴다
     if (!look) continue;
     furnitureTemplate(look).then((t) => {
       if (!t || !isCurrent() || !o.parent) return;
       const made = fittedOpening(o, t, mid, house, model.userData.doors);
+      made.forEach(m => { m.userData.openingId = o.name; if (model.userData.replacedOpenings?.has(o.name)) m.visible = false; });
       plain.forEach((m) => { m.visible = false; m.userData.gone = true; });
       o.material.visible = false;
       o.userData.fitted = true;

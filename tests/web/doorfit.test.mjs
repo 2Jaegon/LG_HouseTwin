@@ -55,6 +55,16 @@ test("같은 줄로 이어진 벽은 레일 고정면으로 잇는다", () => {
   assert.equal(r.status, "full");
 });
 
+test('철거한 연장 벽을 레일 고정면으로 사용하지 않는다',()=>{
+  const R=room([wall('W1',[0,0],[3.5,0]),wall('W1b',[3.5,0],[7,0])],[door('O1',2,.93,2.2)]);
+  assert.equal(evaluate(M('D01'),slide('O1'),R,{hidden:['W1b']}).limit,470);
+});
+test('스캔에 있는 보도 레일의 중간 경로를 막는다',()=>{
+  const R={...R1,beams:[{beam_id:'beam1',start:[3.4,-.2],end:[3.4,1],thickness_m:.2,bottom_m:2.26,top_m:2.6}]};
+  const r=evaluate(M('D01'),slide('O1'),R);
+  assert.equal(r.hit?.kind,'beam');assert.equal(r.limit,270);
+});
+
 test("안쪽 코너: 직각 벽에 레일 끝이 먼저 닿는다 (495 mm)", () => {
   const r = evaluate(M("D01"), slide("O1"), room([wall("W1", [0, 0], [6, 0]), wall("W2", [3.6, 0], [3.6, 3])], [door("O1", 2.0, 0.93, 2.2)]));
   assert.equal(r.limit, 495);
@@ -176,8 +186,9 @@ test("포켓 confirmed 플래그만으로 확인값을 대신하지 않는다", 
 
 test("D03·D04는 방식과 확인 근거를 고르기 전에는 그리지 않는다", () => {
   for(const id of ['D03','D04']) {
-    assert.equal(evaluate(M(id),{...slide('O1'),door_id:id,operation:null},R1).status,'invalid');
-    assert.equal(evaluate(M(id),{...slide('O1'),door_id:id},R1).status,'hold');
+    const m=M(id), R=room(R1.walls,[door('O1',2,m.nominal.op_w/1000,m.nominal.op_h/1000)]);
+    assert.equal(evaluate(m,{...slide('O1'),door_id:id,operation:null},R).status,'invalid');
+    assert.equal(evaluate(m,{...slide('O1'),door_id:id},R).status,'hold');
   }
 });
 

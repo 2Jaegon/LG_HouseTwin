@@ -47,6 +47,7 @@ test('one dirty geometry frame refreshes GTAO even in forced lite mode and then 
 function loadEnv(){
   const jobs=[],announced=[];const env={THREE,last:{list:[]},loader:{load(url,done,progress,fail){jobs.push({url,done,fail});}},scene:new THREE.Scene(),model:null,held:null,grid:null,walls:[],shell:null,finishSet:{},alive:true,sceneLoadGeneration:0,
     center:new THREE.Vector3(),framed:true,keepCam:false,openWalls(){},dressRoom:()=>[],furnish(){},applySun(){},flagLast:[],assetsLoading:false,announceScene:(url,ok)=>announced.push([url,ok]),toast(){},clear:g=>g.clear(),syncRoomVisibility:()=>false,invalidateOcclusion(){},roomEnvDirty:false,warmNeeded:false,queueMicrotask};
+  env.openingDoors={attach(){}};
   env.api={load:method('load',env)};return {env,jobs,announced};
 }
 test('a slower old scene.glb response cannot resurrect deleted furniture',()=>{
@@ -59,7 +60,9 @@ test('late scene load success and failure after disposal do not mutate or announ
   jobs[0].done({scene:new THREE.Group()});jobs[0].fail();assert.equal(env.scene.children.length,0);assert.equal(announced.length,0);
 });
 function visibilityEnv(){
+  const openingDoors={attach(){},setVisibility(){return [];}};
   const env=placementsEnv();env.model=new THREE.Group();env.sceneVisibility={objects:new Set(),walls:new Set(),openings:new Set()};env.sceneVisibilityKey='';env.hiddenVisibility=new WeakMap();
+  Object.assign(env,{openingDoors,doorSpots:[]});
   env.isSceneNodeHidden=constant('isSceneNodeHidden',env);env.syncRoomVisibility=constant('syncRoomVisibility',env);return env;
 }
 test('hidden scan furniture and its late fitted mesh disappear without waiting for scene.glb',()=>{
@@ -84,6 +87,13 @@ test('a late furnish job applies current hidden IDs before the next animation fr
   let current;env.furnish=(root,isCurrent)=>{current=isCurrent;};env.api.load('room.glb');const root=new THREE.Group();jobs[0].done({scene:root});
   assert.equal(current(),true);const fitted=new THREE.Group();fitted.userData.objectId='scan';root.add(fitted);
   await Promise.resolve();assert.equal(fitted.visible,false);
+});
+test('a late fitted opening is registered for restoring its default door',()=>{
+  const {env,jobs}=loadEnv();let later,attached=[];
+  env.dressRoom=(root,fin,isCurrent,callback)=>{later=callback;return [];};
+  env.openingDoors={attach:root=>attached.push(root)};
+  env.api.load('room.glb');const root=new THREE.Group();jobs[0].done({scene:root});
+  const before=attached.length;later([new THREE.Mesh()]);assert.equal(attached.length,before+1);assert.equal(attached.at(-1),root);
 });
 function lightsEnv(){
   let info=[];const env={alive:true,lightSetGeneration:0,lightGeometrySig:'[]',invalidations:0};

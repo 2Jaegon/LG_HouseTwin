@@ -1,10 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pocketBody, confirmedPocket, sameConfig, modelDraft, editDraft, previewEntries } from '../../apps/web/js/doors-state.js';
+import { pocketBody, confirmedPocket, sameConfig, modelDraft, editDraft, previewEntries, doorCeiling, commitDoorDraft } from '../../apps/web/js/doors-state.js';
 
 const known = { id: 'D01', operations: ['wall_slide'], operation_confirmed: {wall_slide:'user'} };
 const unknown = { id: 'D03', operations: ['wall_slide','pocket'], operation_confirmed: {} };
 const saved = {install_id:'d1',door_id:'D01',opening_id:'o1',face:'right',operation:'wall_slide',open_to:'end',state:{value:800}};
+
+test('mm 천장·보와 스캔 출처를 보존해서 문 검사에 전달한다',()=>{
+  const c=doorCeiling({ceiling:{base:{mm:2450,src:'scan',confirmed:false},zones:[{id:'b',kind:'beam',height_mm:2200,polygon_m:[[0,0],[1,0],[1,1]],confirmed:true}]}},{walls:[]});
+  assert.equal(c.height_m,2.45);assert.equal(c.confirmed,false);assert.equal(c.source,'scan');
+  assert.equal(c.zones[0].height_m,2.2);
+  assert.equal(doorCeiling({}, {walls:[]}).height_m,null);
+});
 
 test('미확정 방식은 모델 선택만으로 정해지지 않는다', () => {
   const d = modelDraft(unknown, saved);
@@ -28,6 +35,18 @@ test('포켓 확인은 실제 치수·구조·설비·사람·근거가 모두 �
 });
 test('방식 확인 근거까지 달라지면 적용 전 사본이다', () => {
   assert.equal(sameConfig({...saved,operation_evidence:'A'},{...saved,operation_evidence:'B'}),false);
+});
+test('느린 미리보기 중 다른 개구부를 선택하거나 취소하면 새 문을 저장하지 않는다',async()=>{
+  let release,active={openingId:'o1',draft:editDraft(saved)},writes=[];
+  const done=commitDoorDraft({openingId:'o1',draft:active.draft,current:()=>active,prepare:()=>new Promise(r=>release=r),save:async(...args)=>writes.push(args)});
+  active={openingId:'o2',draft:{...editDraft(saved),opening_id:'o2'}};release();
+  await assert.rejects(done,/미리보기.*바뀌/);assert.equal(writes.length,0);
+});
+test('적용은 버튼을 눌렀던 사본만 저장한다',async()=>{
+  const draft=editDraft(saved),written=[];
+  const result=await commitDoorDraft({openingId:'o1',draft,current:()=>({openingId:'o1',draft}),prepare:async()=>{},save:async(oid,d)=>{written.push([oid,d]);return 'saved';}});
+  draft.state=20;
+  assert.equal(result,'saved');assert.equal(written[0][0],'o1');assert.equal(written[0][1].state,800);
 });
 test('숨김·창으로 변경·삭제된 같은 ID의 문은 다른 개구부에 붙지 않는다', () => {
   const room={walls:[{wall_id:'w1'}],openings:[{opening_id:'o1',wall_id:'w1',type:'door'}]};

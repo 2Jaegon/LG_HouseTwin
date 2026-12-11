@@ -7,6 +7,7 @@ setDoorWarn setDragVerdict setRotateRing setStretch setTurn setWallPick setWalke
 setSun setWifiHeat setWifiPins setWifiProbe setRouter routerFollow personFollow markKitchenArea
 markWall flagWall markRoom reframe lookAt cancelHold dropHold hold moveHeld rotateHeld holdVerdict
 camKey camKeysOff panCamera orbitCamera spinKey walkStop walkTo walkPlace dispose`.split(/\s+/);
+commands.push('setDoors');
 const noop = () => {};
 const empty = () => null;
 

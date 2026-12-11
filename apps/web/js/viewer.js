@@ -34,6 +34,7 @@ import { makeKitchenAreaLayer } from "./kitchenarea3d.js";
 import { buildReferenceInterior } from "./referenceinterior3d.js";
 import { makeDiningHintLayer } from "./dininghint3d.js";
 import { createLightLayer } from "./pendant3d.js";
+import { makeDoorLayer } from "./door3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
 import { ensureF2, f2Of } from "./furniture2.js";
@@ -267,6 +268,12 @@ export function makeViewer(el, handlers = {}) {
   let model = null, framed = false, keepCam = false, alive = true, walls = [], center = new THREE.Vector3();
   let sceneVisibility = { objects: new Set(), walls: new Set(), openings: new Set() }, sceneVisibilityKey = "";
   const hiddenVisibility = new WeakMap();
+  let doorSpots = [];
+  const openingDoors = makeDoorLayer({
+    onChange: ({cuts}) => { if (!alive) return; doorSpots = cuts; openWalls(last.list); openingDoors.attach(model); invalidateOcclusion(); wake(); },
+    onError: e => { if (alive) toast(e.message || '문 모델을 불러오지 못했어요. 기본 문을 유지합니다',true); },
+  });
+  scene.add(openingDoors.group);
   const isSceneNodeHidden = (node) => {
     const kind = node.userData?.kind ?? node.parent?.userData?.kind;
     if (node.userData?.objectId && sceneVisibility.objects.has(node.userData.objectId)) return true;
@@ -818,11 +825,15 @@ export function makeViewer(el, handlers = {}) {
   let spotKey = "", lastSpots = [];
   const openWalls = (list, force = false) => {
     if (!model) return;
-    const spots = glazedSpots(list), key = JSON.stringify(spots);
+    const spots = [...glazedSpots(list),...doorSpots], key = JSON.stringify(spots);
     if (!force && key === spotKey) return;
     spotKey = key;
     lastSpots = spots;
     cutWalls(model, spots);
+    openingDoors.attach(model, id => {
+      const wall = model.getObjectByName(id);
+      return Array.isArray(wall?.material) ? wall.material[0] : wall?.material;
+    });
     if (shell) { model.remove(shell); shell.traverse((o) => o.geometry?.dispose()); }
     shell = shadowShell({ traverse: (visit) => model.traverse((node) => { if (!isSceneNodeHidden(node)) visit(node); }) }, spots.filter((s) => !s.door && !s.block));
     shell.visible = !!realSun;
@@ -1275,11 +1286,11 @@ export function makeViewer(el, handlers = {}) {
   const pointFor = (e) => { const sf = handlers.onSurface?.(); return sf === "wall" ? wallPoint(e) : sf === "slot" ? cabPoint(e) || floorPoint(e) : sf ? surfacePoint(e, sf === true ? "router" : sf) : floorPoint(e); };
   const pick = (e) => {
     setNdc(e);
-    const targets = [...products.children,lightingLayer.group];
+    const targets = [...products.children,lightingLayer.group,openingDoors.group];
     if (routerG.visible) targets.push(routerG);
     if (model) model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object" && o.visible) targets.push(o); });
     // 스캔한 문·창도 눌러서 고른다 (폭 바꾸기). 원래 상자는 안 보이지만 고르는 데 쓴다
-    if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && (o.userData?.kind === "door" || o.userData?.kind === "window")) targets.push(o); });
+    if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && ['door','window','opening'].includes(o.userData?.kind)) targets.push(o); });
     if (wallPick && model) {
       // 벽 철거 고르기: 벽만 맞힌다
       // 큰 창·문이 달린 벽은 거의 구멍이라 벽 면을 맞히기 어렵다 → 문·창을 눌러도 그 벽 (handlers.openingWall)
@@ -1298,8 +1309,10 @@ export function makeViewer(el, handlers = {}) {
     });
     if (!hit) return null;
     let o = hit.object;
+    const attachedOpening = openingDoors.openingOf(o);
+    if (attachedOpening) return {type:'opening',id:attachedOpening};
     if(o.userData.lightId)return {type:'light',id:o.userData.lightId};
-    if (o.userData?.kind === "door" || o.userData?.kind === "window") return { type: "opening", id: o.name };
+    if (['door','window','opening'].includes(o.userData?.kind)) return { type: "opening", id: o.name };
     while (o && !o.userData?.placementId && o.userData?.kind !== "object" && !o.userData?.router) o = o.parent;
     if (!o) return null;
     if (o.userData.router) return { type: "router", id: "router" };
@@ -1829,16 +1842,17 @@ export function makeViewer(el, handlers = {}) {
         shell = null;
         openWalls(last.list, true); // 창 자리 벽을 뚫고 그림자용 벽을 만든다 (dressRoom이 창 두께를 바꾸기 전에)
         const mine = model;
+        openingDoors.attach(model);
         walls.push(...dressRoom(model, finishSet, () => alive && model === mine, (made) => {
           walls = walls.filter((w) => !w.userData.gone);
           walls.push(...made);
-          syncRoomVisibility(mine); invalidateOcclusion();
+          syncRoomVisibility(mine); openingDoors.attach(mine); invalidateOcclusion();
           if (flagLast[0]) { flagged = null; api.flagWall(...flagLast); } // 벽을 다시 입혔으면 강조도 다시
         }));
         furnish(model, () => {
           if (!alive || model !== mine) return false;
           // furnish는 이 확인 직후 동기적으로 메시를 붙인다. 같은 작업의 마이크로태스크에서 다음 그림 전에 숨김 상태를 적용한다.
-          queueMicrotask(() => { if (alive && model === mine) { syncRoomVisibility(mine); invalidateOcclusion(); } });
+          queueMicrotask(() => { if (alive && model === mine) { syncRoomVisibility(mine); openingDoors.attach(mine); invalidateOcclusion(); } });
           return true;
         }, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id], (id) => objectLooks[id]);
         syncRoomVisibility(model);
@@ -1853,6 +1867,7 @@ export function makeViewer(el, handlers = {}) {
     },
     /** 서버 GLB를 기다리지 않고 치운 스캔 가구·벽을 숨긴다. 새 GLB와 늦게 온 가구에도 같은 상태를 적용한다. */
     setSceneVisibility(state = {}) {
+      doorSpots = openingDoors.setVisibility(state);
       const next = { objects: new Set(state.hidden_objects || []), walls: new Set(state.hidden_walls || []), openings: new Set(state.hidden_openings || []) };
       const key = JSON.stringify(Object.values(next).map((ids) => [...ids].sort()));
       if (key === sceneVisibilityKey) return false;
@@ -1864,6 +1879,18 @@ export function makeViewer(el, handlers = {}) {
       return changed;
     },
     /** 놓은 제품을 다시 그린다. 끌고 있는 중이면 건너뛴다. */
+    setDoors(entries = []) {
+      doorSpots = openingDoors.set(entries);
+      openWalls(last.list);
+      invalidateOcclusion();
+    },
+    async prepareDoor(url, key) {
+      await openingDoors.prepare(url);
+      if (key) { openingDoors.retry(key); await openingDoors.awaitReady(key); }
+      return true;
+    },
+    openingDoorInfo: key => openingDoors.info(key),
+    openingDoorKeys: () => openingDoors.keys(),
     setPlacements(list, selectedId) {
       last = { ...last, list, selectedId };
       roomEnvDirty = true;
@@ -2863,7 +2890,7 @@ export function makeViewer(el, handlers = {}) {
       gtao.output = mode === "debug" ? GTAOPass.OUTPUT.Denoise : GTAOPass.OUTPUT.Default;
       return gtao.enabled;
     },
-    dispose() { alive = false; lightingLayer.dispose(); kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); document.removeEventListener("keydown", wake); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
+    dispose() { alive = false; openingDoors.dispose(); lightingLayer.dispose(); kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); document.removeEventListener("keydown", wake); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
   };
   // 쉬던 3D를 깨운다: 화면을 바꾸는 것은 모두 이 API를 거치거나(편집기 상태) 손으로 하는 입력이다
   const wake = () => { wakeAt = Math.max(wakeAt, performance.now()); };
