@@ -85,7 +85,13 @@ def test_names_written_on_the_plan_win_over_guesses():
     rooms, _ = find_rooms(walls(*BOX, ((3, 0), (3, 5))))  # 왼쪽 3×5, 오른쪽 5×5
     labels = [W(text="침실", at=(1.5, 2.5)), W(text="거실", at=(6, 1)), W(text="주방 및 식당", at=(6, 4))]
     named = {round(r["area_m2"]): r["name"] for r in name_rooms(rooms, [], labels)}
-    assert named == {15: "침실", 25: "거실·주방 및 식당"}
+    assert named == {15: "침실", 25: "거실"}  # 한 칸에 도면 이름이 여럿이면 이어 붙이지 않고 하나만 (거실 > 주방 > 침실 …)
+
+
+def test_open_plan_cell_with_balcony_kitchen_living_labels_is_named_living():
+    rooms, _ = find_rooms(walls(*BOX))
+    labels = [W(text="발코니", at=(1, 1)), W(text="주방 및 식당", at=(4, 2)), W(text="거실", at=(6, 4))]
+    assert [r["name"] for r in name_rooms(rooms, [], labels)] == ["거실"]
 
 
 def test_same_plan_name_gets_numbers_and_unlabelled_room_stays_plain():

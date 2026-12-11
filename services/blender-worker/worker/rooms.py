@@ -202,14 +202,14 @@ def _rank(name: str) -> int:
 
 
 def name_rooms(rooms, things, labels=()):
-    """방 이름을 붙인다. labels = 도면에 적힌 방 이름(text, at). 글자가 있는 방은 그 글자를 쓰고(여럿이면 ·로 잇는다),
+    """방 이름을 붙인다. labels = 도면에 적힌 방 이름(text, at). 글자가 있는 방은 그 글자를 쓰고(여럿이면 ORDER 차례로 앞선 하나),
     없으면 안에 있는 것(things = [(종류, (x, y))])으로 정한다. 단서가 없으면 가장 큰 방이 거실, 나머지는 방.
     도면 이름이 하나라도 있으면 이름 없는 방을 거실로 짐작하지 않는다 (도면 글자가 더 정확하다)."""
     got: dict[str, str] = {}
     for r in rooms:
         texts = [lb.text.strip() for lb in labels if lb.text.strip() and _inside(lb.at, r["polygon"])]
         if texts:
-            got[r["room_id"]] = "·".join(dict.fromkeys(texts))
+            got[r["room_id"]] = min(texts, key=_rank)  # 트인 칸(발코니·주방·거실)은 이어 붙이지 않고 거실 하나로
             continue
         cats = {c for c, p in things if _inside(p, r["polygon"])}
         for name, keys in CLUES:
