@@ -19,6 +19,8 @@ const UP = Math.PI / 2, Y = 0;
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => { try { localStorage.setItem("lgb.tour.v1", "1"); } catch { /* 안내만 건너뛴다 */ } });
+  // 처음 여는 집이면 늦게 뜨는 첫 안내(몇 인 가구인가요? 등)가 캔버스를 가린다 → 뜨는 대로 닫는다
+  await ctx.addInitScript(() => { setInterval(() => { for (const re of [/나중에 할게요/, /건너뛰기/]) { const b = [...document.querySelectorAll("button")].find((x) => re.test(x.textContent) && x.offsetParent); b?.click(); } }, 300); });
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e.stack || e).split("\n").slice(0, 3).join(" ")));
@@ -29,11 +31,13 @@ const UP = Math.PI / 2, Y = 0;
   const toasts = () => page.evaluate(() => document.getElementById("toast")?.textContent || "");
   const onCanvas = (p) => page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName === "CANVAS", p);
 
-  await page.goto(BASE + "/#/");
-  await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
-  await page.click("#go");
-  await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 60000 });
-  const pid = page.url().split("#/c/")[1].split("?")[0];
+  // 시험용 집은 API로 바로 만든다 (스캔 올리기 화면은 기사 로그인 뒤로 옮겨졌다)
+  const fd = new FormData();
+  fd.append("file", new Blob([require("fs").readFileSync(path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"))]), "home.usdz");
+  fd.append("scanned_by", "customer");
+  const pid = (await (await fetch(BASE + "/api/projects", { method: "POST", body: fd })).json()).project_id;
+  await page.goto(`${BASE}/#/c/${pid}`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.getElementById("viewer")?.viewer, null, { timeout: 60000 });
   const state = async () => (await api(`/api/projects/${pid}`, null, "GET")).scene_state;
   const pl = async (id) => (await state()).placements.find((q) => q.placement_id === id);
   const room = await api(`/api/projects/${pid}/room`, null, "GET");

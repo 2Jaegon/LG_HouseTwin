@@ -82,11 +82,38 @@
   - `POST /api/projects/{pid}/furniture/restore {token}` 같은 번호·색·그룹으로 되돌린다. 되돌리기 한 번(`furnClear` 단계), 다시 실행하면 또 치운다.
   - 치울 게 없으면 422. 다 치운 뒤에는 버튼이 '모두 되돌리기'.
 
+## 4. 선택 묶음 편집 (여러 개 선택 모드)
+
+따로 고르기 상태나 두 번째 편집기를 두지 않는다. 사각형으로 고른 것도 Ctrl·Shift+클릭과 같은 `multi`(remodel.js)에 들어가고, 스캔 가구 `object_id`도 같이 담는다.
+
+- 상단 툴바 '여러 개 선택'을 켰을 때만 빈 곳(바닥·벽)부터 끌면 사각형이 나온다. 기본 모드의 화면 돌리기, 벽 고치기, 벽 길이 재기, 영역 그리기와 겹치지 않게 그 모드를 켜면 서로 끈다. 폰도 이 모드를 켠 때만 사각형이 나온다.
+- 고르는 기준: 물건 바깥 윤곽이 사각형 안에 다 들어와야 한다. 가운데만 들어오거나 테두리에 걸친 것은 빠진다.
+  - 3D: 물건마다 돌린 상자 8꼭짓점을 화면에 비춘 점(`viewer.screenItems`). 문·손잡이·다리 같은 부품은 제품 하나로 묶는다. 물건 안쪽 몇 점에 카메라에서 광선을 쏴서 처음 맞는 것이 그 물건인 점이 없으면(벽 뒤·다른 가구에 다 가림) 빠진다.
+  - 2D: 도면 바닥 윤곽 네 꼭짓점을 화면 좌표로 바꿔 본다(`planView.toScreen`). 치운 스캔 가구는 안 그리므로 안 들어간다.
+- 고를 수 있는 것: 놓은 가구·가전, 옮기고 숨길 수 있는 스캔 가구. 벽·바닥·천장·문·창·영역선·방 이름·치수선·설비 핀은 처음부터 후보가 아니다. 숨긴 것은 빠지고, 고정한 것과 아래는 이유를 목록에 보여 주고 뺀다(`refuseReason`, 서버 `_sel_refuse`와 같은 규칙).
+  - 벽·파티션, 벽면 맞춤가구 세트(`cab.run`), 주방 영역에 넣은 제품, 벽에 걸거나 매단 것, 적층 세탁·건조기, 아래 가구 없이 고른 위에 올린 물건.
+  - 같이 골라야 하는 것은 한 묶음: 장 속 가전은 그 장, 빌트인 정수기와 하부장은 둘 다, 저장한 그룹은 그룹 전체(`unitOf`).
+- 넣고 빼기: 선택 모드에서는 그냥 누르기, 기본 모드에서는 Ctrl·Shift+클릭. 고른 것을 누르면 그 묶음만 빠지고, 안 고른 것을 누르면 더한다. 가려 누르기 어려우면 '선택 n개' 목록의 '빼기'. Esc는 고르기만 풀고 물건은 그대로.
+- 드래그 선택은 임시 묶음이다. 그룹은 '그룹 만들기'(Ctrl+G)를 눌렀을 때만 저장한다. 고른 구성이 저장한 그룹과 똑같으면 예전 그룹 규칙(닿은 자리에서 멈춤)을 그대로 쓴다.
+
+### 함께 옮기기·돌리기·지우기
+
+`POST /api/projects/{pid}/selection {op, ids, objects, delta_xz?, turn_rad?, poses?, dry_run?}` (`core/service_select.py`, 서비스 계층 `edit_selection`).
+
+- `op=move`: 고른 것(위에 올린 것·장 속 가전·같이 놓은 하부장 포함)을 모두 같은 거리만큼. 간격·방향·바닥 높이 그대로, 하나씩 붙이기(스냅)를 하지 않는다.
+- `op=turn`: 고른 것 전체 바닥 윤곽을 감싸는 사각형의 가운데(`pivot`)를 기준으로 한 묶음으로 돈다. 3D 바닥과 도면에 기준점을 표시한다. 90° 버튼(⟲·⟳)과 R·./, 키(45°, Alt 15°). 도는 길도 조금씩 나눠 검사한다(`collide.turn_sweep`).
+- 막힘 판정은 예전 편집 규칙 그대로: 벽·문 자리, 고르지 않은 가구·가전, 도면 바깥. 구성원끼리는 서로 막지 않고, 스캔 식탁 밑 의자처럼 허용하던 겹침(`tucks`, 처음부터 겹쳐 있던 것)은 그대로 둔다. 문을 막게 되면 막는다.
+- 하나라도 막히면 아무것도 옮기지 않고 저장도 안 한다(`applied: false`, `blocked: [{id, label, hit, reason}]`). 화면은 막힌 것을 빨간 윤곽으로, 이유를 목록에 보여 준다. 설치 조건이 '확인 필요'로 바뀌는 것은 막지 않고 `warnings`로 따로 알린다.
+- `dry_run`: 검사만 한다. 화면은 끄는 동안 같은 계산(`boxselect.moveBlocked`)으로 미리 보여 주고, 놓을 때 서버가 다시 본다.
+- `op=remove`: 먼저 `dry_run`으로 대상(`targets`)과 같이 바뀌는 것(`affected`: 같이 빠지는 하부장, 장에서 꺼내는 가전, 바닥으로 내려오는 물건, 식탁에 맞춘 조명)을 받아 '선택한 n개를 삭제할까요?' 확인창에 보여 준다. 놓은 것은 원래 빼기 규칙(`_drop_placement`), 스캔 가구는 숨기기만 한다(스캔 원본은 그대로).
+- 되돌리기: 옮기기·돌리기는 `before`(전 자리)를 `selPoses` 한 단계로 적고 `op=restore`로 한 번에 돌린다. 지우기는 다시 놓기·다시 보이기를 묶은 `multi` 한 단계. 실패하거나 취소하면 저장값은 그대로다.
+
 ## 점검
 
 - `uv run pytest tests/unit/test_collide.py tests/integration/test_collide_group.py tests/integration/test_move_through.py`
 - `node --test tests/web/collide.test.mjs` (벽 넘어가기, 문 자리)
 - `uv run pytest tests/integration/test_multi_clear.py` (여러 개 이동, 모두 치우기·되돌리기)
+- `uv run pytest tests/unit/test_collide_turn.py tests/integration/test_selection_edit.py` · `node --test tests/web/boxselect.test.mjs` (선택 묶음 편집)
 - 실제 편집기: `node tests/e2e/collide_group.js`, `node tests/e2e/multi_clear.js` (서버를 켠 뒤. 헤드리스로 5분쯤)
 - 우리 집에서 벽 넘어가기·문 자리 끌기: `node tests/e2e/move_through_home.js <웹 주소> <집 id>` (도면 집. 스캔 집은 `HOUSE=scan`, 배포본은 `TOKEN=<고객 링크 토큰>`. 놓인 제품을 다 지우니 시험용 집에서만)
 
