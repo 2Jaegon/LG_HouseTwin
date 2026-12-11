@@ -60,7 +60,10 @@ def run(job_path):
         design = adsk.fusion.Design.cast(app.activeProduct)
         design.designType = adsk.fusion.DesignTypes.ParametricDesignType
         root = design.rootComponent
-        root.name = job.get("job_id", "cabinet")
+        try:  # Fusion 2706부터 루트 부품 이름(= 문서 이름)은 못 바꾼다. 이름은 표시용이라 못 바꾸면 그대로 둔다.
+            root.name = job.get("job_id", "cabinet")
+        except RuntimeError:
+            pass
         for key, value in (job.get("params") or {}).items():
             design.userParameters.add(key, adsk.core.ValueInput.createByString(f"{value} mm"), "mm",
                                       "HouseTwin 기준값 (코드와 같은 값)")
@@ -100,7 +103,7 @@ def run(job_path):
         overall = None
         if live:
             boxes = [_bbox_mm(b.boundingBox, zup) for b in live]
-            overall = [min(b[i] for b in boxes) for i in range(3)] + [max(b[i] for b in boxes) for i in range(3)]
+            overall = [min(b[i] for b in boxes) for i in range(3)] + [max(b[i + 3] for b in boxes) for i in range(3)]
 
         exports = {}
         em = design.exportManager
