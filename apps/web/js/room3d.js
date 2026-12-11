@@ -349,7 +349,7 @@ export const GLASS_OPACITY = 0.07;
 export function glassLook(m) {
   if (m.map) { m.map = null; m.needsUpdate = true; } // 유리에는 그림을 두지 않는다
   m.color.set(0x56707a); // 어두운 청록: 밝은 조명에서도 유리가 하얗게 뜨지 않는다
-  Object.assign(m, { transparent: true, opacity: GLASS_OPACITY, roughness: 0.85, metalness: 0, depthWrite: false, envMapIntensity: 0.2 }); // 매끈하게 두면 조명이 흰 점으로 맺힌다
+  Object.assign(m, { transparent: true, opacity: GLASS_OPACITY, roughness: 0.85, metalness: 0, depthWrite: false, envMapIntensity: 0.2, forceSinglePass: true }); // 매끈하게 두면 조명이 흰 점으로 맺힌다
   return m;
 }
 

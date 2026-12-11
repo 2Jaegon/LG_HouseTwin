@@ -151,3 +151,13 @@ test("paintPlaces: 영역을 그렸으면 벽지·바닥은 영역 단위로, �
   // 영역 이름이 용도와 달라도 용도로 묶는다
   assert.deepEqual(roomGroups(got.places).map((g) => [g.key, g.items.map((i) => i.room_id)]), [["bedroom", ["z_a", "z_b"]]]);
 });
+
+test("paintPlaces: 다른 영역이 대부분 덮은 큰 영역(도면 방 이름으로 미리 만든 것)은 칠할 곳에서 뺀다", () => {
+  const big = { zone_id: "z_auto", purpose: "veranda", name: "발코니·주방 및 식당·거실", polygon_m: [[0, 0], [8, 0], [8, 5], [0, 5]] };
+  const kitchen = { zone_id: "z_k", purpose: "kitchen", polygon_m: [[0, 0], [4, 0], [4, 5], [0, 5]] };
+  const living = { zone_id: "z_l", purpose: "living", polygon_m: [[4, 0], [8, 0], [8, 4], [4, 4]] };
+  assert.deepEqual(paintPlaces({}, [big, kitchen, living]).places.map((p) => p.room_id), ["z_k", "z_l"]);
+  // 큰 영역 안 한 귀퉁이에만 영역을 그리면 큰 영역은 그대로 남는다
+  const corner = { zone_id: "z_c", purpose: "other", polygon_m: [[0, 0], [1, 0], [1, 1], [0, 1]] };
+  assert.deepEqual(paintPlaces({}, [big, corner]).places.map((p) => p.room_id), ["z_auto", "z_c"]);
+});

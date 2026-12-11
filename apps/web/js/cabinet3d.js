@@ -121,7 +121,7 @@ function finishMat(f, role) {
   const base = { color: spec.map === "vein" ? "#ffffff" : hex, roughness: spec.roughness, metalness: spec.metalness, ...(map ? { map } : {}) };
   let m;
   if (spec.transparent) {
-    m = new THREE.MeshPhysicalMaterial({ ...base, transparent: true, opacity: spec.opacity, depthWrite: false, envMapIntensity: 0.8, side: THREE.DoubleSide });
+    m = new THREE.MeshPhysicalMaterial({ ...base, transparent: true, opacity: spec.opacity, depthWrite: false, envMapIntensity: 0.8, side: THREE.DoubleSide, forceSinglePass: true }); // 양면 반투명을 두 번에 나눠 그리면 매 장 재질을 다시 맞춘다 (glass.js)
   } else if (spec.emissive) {
     m = new THREE.MeshStandardMaterial({ ...base, emissive: hex, emissiveIntensity: 0.65 });
   } else if (spec.type === "physical") {

@@ -85,7 +85,13 @@ def test_names_written_on_the_plan_win_over_guesses():
     rooms, _ = find_rooms(walls(*BOX, ((3, 0), (3, 5))))  # 왼쪽 3×5, 오른쪽 5×5
     labels = [W(text="침실", at=(1.5, 2.5)), W(text="거실", at=(6, 1)), W(text="주방 및 식당", at=(6, 4))]
     named = {round(r["area_m2"]): r["name"] for r in name_rooms(rooms, [], labels)}
-    assert named == {15: "침실", 25: "거실·주방 및 식당"}
+    assert named == {15: "침실", 25: "거실"}  # 한 칸에 도면 이름이 여럿이면 이어 붙이지 않고 하나만 (거실 > 주방 > 침실 …)
+
+
+def test_open_plan_cell_with_balcony_kitchen_living_labels_is_named_living():
+    rooms, _ = find_rooms(walls(*BOX))
+    labels = [W(text="발코니", at=(1, 1)), W(text="주방 및 식당", at=(4, 2)), W(text="거실", at=(6, 4))]
+    assert [r["name"] for r in name_rooms(rooms, [], labels)] == ["거실"]
 
 
 def test_same_plan_name_gets_numbers_and_unlabelled_room_stays_plain():
@@ -157,3 +163,43 @@ def test_thin_strip_outside_balcony_is_not_a_room():
     assert is_nook({"polygon": [[0, 0], [6, 0], [6, 0.3], [0, 0.3]], "area_m2": 1.8})
     assert is_nook({"polygon": [[0, 0], [9, 0], [9, 0.5], [0, 0.5]], "area_m2": 4.5})
     assert not is_nook({"polygon": [[0, 0], [1.2, 0], [1.2, 1.5], [0, 1.5]], "area_m2": 1.8})   # 작은 현관
+
+
+def _house_with_balcony():
+    """6 × 4 m 방 + 아래 1.5 m 폭 발코니(바깥벽 전체가 새시). 발코니와 방 사이 벽에도 창이 있다."""
+    ws = walls(((0, 0), (6, 0)), ((6, 0), (6, 5.5)), ((6, 5.5), (0, 5.5)), ((0, 5.5), (0, 0)), ((0, 4), (6, 4)))
+    ops = [W(type="window", wall_id="w3", offset_m=0.3, width_m=5.4), W(type="window", wall_id="w5", offset_m=1, width_m=2.4),
+           W(type="window", wall_id="w1", offset_m=2, width_m=1.5)]
+    return ws, ops
+
+
+def test_cell_along_a_long_sash_is_a_balcony_not_a_room():
+    from worker.rooms import balconies
+    ws, ops = _house_with_balcony()
+    rooms, sides = find_rooms(ws)
+    bal = balconies(rooms, sides, ws, ops)
+    assert [round(r["area_m2"], 1) for r in rooms if r["room_id"] in bal] == [9.0]
+    names = sorted(r["name"] for r in name_rooms(rooms, [], (), bal))
+    assert names == ["거실", "발코니"]
+
+
+def test_narrow_unnamed_cell_is_a_hallway_not_a_room():
+    rooms, _ = find_rooms(walls(*BOX, ((3, 0), (3, 5)), ((4.2, 0), (4.2, 5))))  # 가운데 1.2 m 폭 칸
+    names = {round(r["area_m2"]): r["name"] for r in name_rooms(rooms, [], ())}
+    assert names[6] == "복도" and "방" in names[15]
+
+
+def test_auto_zone_fixes_for_houses_made_before():
+    """예전에 도면 이름으로 미리 만든 영역: 붙박이장·좁은 칸의 '방'은 지우고, 발코니 칸의 '방'은 발코니로, 이어 붙인 이름은 하나로."""
+    from worker.rooms import auto_zone_fixes
+    closet = {"room_id": "c", "polygon": [[0, 0], [2.4, 0], [2.4, 0.6], [0, 0.6]], "area_m2": 1.44}
+    bal = {"room_id": "b", "polygon": [[0, 4], [6, 4], [6, 5.5], [0, 5.5]], "area_m2": 9.0}
+    big = {"room_id": "g", "polygon": [[10, 0], [18, 0], [18, 5], [10, 5]], "area_m2": 40.0}
+    labels = [W(text="발코니", at=(11, 1)), W(text="주방 및 식당", at=(14, 2)), W(text="거실", at=(16, 4))]
+    zones = [{"zone_id": "z1", "name": "방", "polygon_m": closet["polygon"]},
+             {"zone_id": "z2", "name": "방 2", "polygon_m": bal["polygon"]},
+             {"zone_id": "z3", "name": "발코니·주방 및 식당·거실", "polygon_m": big["polygon"]},
+             {"zone_id": "z4", "name": "우리 방", "polygon_m": closet["polygon"]},   # 직접 이름을 바꾼 것은 그대로
+             {"zone_id": "z5", "name": "방", "polygon_m": [[0, 0], [1, 0], [1, 1], [0, 1]]}]  # 칸과 모양이 다르면 그대로
+    got = auto_zone_fixes(zones, [closet, bal, big], labels, nooks={"c"}, balcony_ids={"b"})
+    assert got == [("z1", None), ("z2", "발코니"), ("z3", "거실")]

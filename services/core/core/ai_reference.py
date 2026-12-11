@@ -15,7 +15,7 @@ import os
 
 from recommender.style_ref import ReferenceAnalysis, validate
 
-from .ai_style import CHAT_PROVIDERS, GEMINI_MODEL, chat_client
+from .ai_style import CHAT_PROVIDERS, GEMINI_MODEL, chat_client, gemini_keys
 
 log = logging.getLogger(__name__)
 PROMPT_VERSION = "ref-v1"
@@ -37,7 +37,7 @@ class RefAIFailed(RuntimeError):
 
 def provider() -> str | None:
     has = {"claude": bool(os.getenv("ANTHROPIC_API_KEY")), "openai": bool(os.getenv("OPENAI_API_KEY")),
-           "gemini": bool(os.getenv("GEMINI_API_KEY"))}
+           "gemini": bool(gemini_keys())}
     want = (os.getenv("REF_AI_PROVIDER") or os.getenv("STYLE_AI_PROVIDER") or "").strip().lower()
     if want in has and has[want]:
         return want
