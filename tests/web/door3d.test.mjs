@@ -191,3 +191,16 @@ test('잘못된 위치·포켓 폭은 기본 문을 가리지 않고 적용 전 
   assert.equal(drawn.visible, true); assert.deepEqual(layer.cuts(), []);
   layer.dispose(); await assert.rejects(layer.prepare('/later.glb'), /닫혔어요/);
 });
+
+test('기본 문 모델이 늦게 도착한 뒤 문을 빼면 최신 기본 모델만 복원한다', async () => {
+  const { model, source, drawn } = room(), layer = make({ load: async () => asset() }); layer.attach(model);
+  layer.set([entry()]); await flush();
+  // room3d는 새 기본 모델이 로딩되면 plain을 폐기하고 source를 숨긴다.
+  drawn.userData.gone = true; source.userData.fitted = true; source.material.visible = false;
+  const fitted = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial()); fitted.userData.openingId = 'd1';
+  fitted.visible = false; model.add(fitted); // replacedOpenings를 보고 처음부터 숨겨 붙인다.
+  layer.attach(model); layer.set([]);
+  assert.equal(source.material.visible, false, '스캔 원본 상자는 최신 기본 문을 가리면 안 된다');
+  assert.equal(drawn.visible, false, '폐기한 임시 문선은 다시 보이면 안 된다');
+  assert.equal(fitted.visible, true, '늦게 온 기본 문 모델이 복원되어야 한다');
+});
