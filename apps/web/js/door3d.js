@@ -69,30 +69,38 @@ export function makeDoorLayer({ load = (url) => new GLTFLoader().loadAsync(url),
   const restore = () => {
     for (const [o, prior] of hidden) {
       if (prior.material !== undefined) {
-        if (o.material === prior.hiddenMaterial) o.material = prior.material;
+        if (o.material === prior.hiddenMaterial) {
+          o.material = prior.material;
+          // 기본 GLB가 늦게 온 경우 원본 스캔 상자는 계속 숨기고 새 기본 모델만 복원한다.
+          if (o.userData.fitted) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { m.visible = false; });
+        }
         const mats = Array.isArray(prior.hiddenMaterial) ? prior.hiddenMaterial : [prior.hiddenMaterial]; mats.forEach((m) => m.dispose());
       } else o.visible = hiddenSource(o) ? false : prior.visible;
     }
     hidden.clear();
   };
-  const hide = (o, materialOnly) => {
+  const hide = (o, materialOnly, newlyHidden = false) => {
     if (hidden.has(o)) return;
     if (materialOnly) {
       const original = o.material, copy = Array.isArray(original) ? original.map((m) => m.clone()) : original.clone();
       (Array.isArray(copy) ? copy : [copy]).forEach((m) => { m.visible = false; });
       hidden.set(o, { material: original, hiddenMaterial: copy }); o.material = copy;
-    } else { hidden.set(o, { visible: o.visible }); o.visible = false; }
+    } else { hidden.set(o, { visible: newlyHidden || o.visible }); o.visible = false; }
   };
   const mark = () => {
     restore();
     if (!model) return;
+    const previous = model.userData.replacedOpenings || new Set();
     const active = new Set([...live.values()].filter((v) => v.root && !invisible(v.entry)).map((v) => v.entry.opening_id));
     const blocked = new Set([...live.values()].filter((v) => invisible(v.entry)).map((v) => v.entry.opening_id));
     model.userData.replacedOpenings = active;
     model.traverse((o) => {
       if (o === model) return;
       const id = o.userData?.openingId;
-      if (id && (active.has(id) || blocked.has(id) || visibility.openings.has(id))) hide(o, false);
+      if (id && (active.has(id) || blocked.has(id) || visibility.openings.has(id))) {
+        // room3d가 replacedOpenings를 보고 처음부터 숨겨 붙인 기본 GLB도 제거 시 되살린다.
+        hide(o, false, previous.has(id) && !hiddenSource(o) && !visibility.openings.has(id));
+      }
       else if (source(o) && (blocked.has(o.name) || visibility.openings.has(o.name))) hide(o, false);
       else if (source(o) && active.has(o.name)) hide(o, true);
     });
