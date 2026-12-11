@@ -34,8 +34,8 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     await page.waitForSelector("#libTabs", { state: "attached", timeout: 60000 });
     await wait(3500);
     await page.$eval('#libTabs [data-tab="kitchen"]', (b) => b.click());
-    await page.waitForSelector("[data-run-new]", { timeout: 60000 }); // 맞춤가구 목록을 다 불러온 뒤에 생긴다
-    for (let i = 0; i < 5 && !(await page.$(".pfl")); i++) { await page.$eval("[data-run-new]", (b) => b.click()).catch(() => {}); await wait(1000); }
+    await page.waitForSelector("[data-hd-open]", { timeout: 60000 }); // 맞춤가구 목록을 다 불러온 뒤에 생긴다
+    for (let i = 0; i < 5 && !(await page.$(".pfl")); i++) { await page.$eval("[data-hd-open]", (b) => b.click()).catch(() => {}); await wait(1000); }
   };
   const clickWall = async (pid, wid) => {
     const room = await get(`/api/projects/${pid}/room`);

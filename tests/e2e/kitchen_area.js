@@ -33,9 +33,9 @@ async function openKitchen(ctx, label) {
   await wait(3500);
   for (const b of await page.$$("text=나중에 할게요")) await b.click().catch(() => {});
   await page.$eval('#libTabs [data-tab="kitchen"]', (b) => b.click());
-  await page.waitForSelector("[data-run-new]", { timeout: 60000 });
+  await page.waitForSelector("[data-hd-open]", { timeout: 60000 });
   for (let i = 0; i < 4 && !(await page.$(".pfl")); i++) { // 패널이 늦게 열리면 한 번 더 누르다 닫히지 않게 열릴 때까지 기다린다
-    await page.$eval("[data-run-new]", (b) => b.click()).catch(() => {});
+    await page.$eval("[data-hd-open]", (b) => b.click()).catch(() => {});
     await page.waitForSelector(".pfl", { timeout: 10000 }).catch(() => {});
   }
   // 설계 범위 → 한 주방 영역 → 기존 가구·설비 → 가전. 시작 벽은 선택하지 않는다.

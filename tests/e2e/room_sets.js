@@ -75,7 +75,7 @@ const check = (name, ok, info = "") => {
   const openEditor = async () => {
     await page.$eval('#libTabs [data-tab="furniture"]', (b) => b.click()); await wait(400);
     for (let i = 0; i < 10; i++) {
-      await page.$eval("[data-run-new]", (b) => b.click()).catch(() => {});
+      await page.$eval("[data-hd-open]", (b) => b.click()).catch(() => {});
       await wait(800);
       await page.$eval("[data-pf-manual]", (b) => b.click()).catch(() => {});
       if (await page.waitForSelector(".run-ed.compact .re-step", { timeout: 3000 }).catch(() => null)) return;

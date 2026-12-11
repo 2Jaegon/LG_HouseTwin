@@ -6,6 +6,7 @@ import { esc } from "./core.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
 import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
+import { applyPatch, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, draftOf, existingAppliances, restoreDraft, setExisting, touch } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
 import { wireReferenceGallery } from "./referencegallery.js";
 import { paletteCardsHtml, wirePalettePicker } from "./palettepicker.js";
@@ -157,8 +158,19 @@ export function openRunEditor(mount, ctx, start = {}) {
   const P = ctx.presets, byId = Object.fromEntries(P.presets.map((p) => [p.id, p]));
   const externalAppliances = typeof ctx.selectedSkus === "function" && typeof ctx.changeAppliances === "function";
   let selectedSkus = externalAppliances ? [...ctx.selectedSkus()] : null;
+  // 하우니와 설계하기 (ctx.hauni): 왼쪽 패널과 채팅이 같은 초안 하나를 고친다 (designdraft.js). 프로젝트마다 저장해 두고 다시 열면 이어 간다
+  const hauni = ctx.hauni || null;
+  const kitchenZones = () => (ctx.zones?.() || []).filter(z => z.purpose === "kitchen" && z.zone_id && z.polygon_m?.length >= 3);
   const newSelectedFlow = () => {
-    const flow=newFlow({ ...ctx.planned?.(), ...(externalAppliances ? {skus:[...selectedSkus],externalAppliances:true} : {}) });
+    const flow=newFlow({ ...ctx.planned?.(), ...(externalAppliances ? {skus:[...selectedSkus],externalAppliances:true} : {}), ...(ctx.hauni ? {skus:[],externalAppliances:false} : {}) });
+    if (ctx.hauni) {
+      flow.hauni = true; flow.existing = {}; flow.pickMode = null;
+      const live = new Set(ctx.placed().map(p => p.placement_id));
+      const restored = restoreDraft(flow, ctx.hauni.load?.(), { zones: kitchenZones(), alive: id => live.has(id) });
+      const zs = kitchenZones();
+      if (!restored && zs.length === 1) { setScope(flow, "kitchen"); setZone(flow, zs[0]); } // 주방 영역이 없거나 여럿이면 추측하지 않는다
+      return flow;
+    }
     const zone=ctx.initialZone?.();
     if(zone?.purpose==='kitchen'&&zone.zone_id&&zone.polygon_m?.length>=3){setScope(flow,'kitchen');setZone(flow,zone);}
     return flow;
@@ -560,6 +572,16 @@ export function openRunEditor(mount, ctx, start = {}) {
     nameOf: (s) => ctx.nameOf(s), wallNo: (w) => ctx.room.walls.findIndex((q) => q.wall_id === w) + 1,
     allWalls: () => ctx.room.walls.map((w) => w.wall_id), room: () => ctx.room,
     products: (cat) => ctx.planProducts?.([cat]) || [], product: (s) => (ctx.planProducts?.(["refrigerator", "kimchi_refrigerator", "freezer", "dishwasher", "cooktop"]) || []).find((p) => p.sku === s),
+    // 하우니와 설계하기: 내 설계 요약·가전 상세·기존 가전 고르기·원하는 구성
+    category: (s) => ctx.category(s), price: (s) => hauni?.info?.(s)?.price_krw ?? null, info: (s) => hauni?.info?.(s) || null, thumb: (s) => hauni?.thumb?.(s) || null,
+    previous: () => hauni?.previous?.() || [],
+    existingList: () => {
+      const fs = st.flow, wall = fs?.scope === "wall" && fs.wall_id;
+      return existingAppliances(ctx.placed(), ctx.room.objects || [], { category: ctx.category, polygon: fs?.scope === "kitchen" ? fs.zone?.polygon_m : null,
+        inside: wall ? (xz) => nearWalls(ctx.room, xz).some((n) => n.w.wall_id === wall && n.d < 0.9) : null });
+    },
+    designApps: (manual) => st.flow ? designAppsHtml(st.flow, flowH, manual) : "",
+    designPrefs: () => st.flow ? designPrefsHtml(st.flow) : "",
     placed: () => ctx.placed().filter((p) => !p.cab && ["refrigerator", "kimchi_refrigerator", "freezer"].includes(ctx.category(p.sku))).map((p) => {
       const xz = p.center_xz;
       const near = Array.isArray(xz) && nearWalls(ctx.room, xz)[0];
@@ -704,7 +726,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const flowApply = async (id) => {
     const fs = st.flow, c = findPlan(fs, id);
-    if (!c || c.can_apply === false || fs.busy || fs.previewId !== id) return;
+    if (!c || c.can_apply === false || fs.busy || st.busy || fs.previewId !== id) return; // 두 번 눌러도 한 번만
     const seq = fs.requestSeq, req = planRequest(fs);
     st.busy = true; st.writing = true; render();
     try {
@@ -714,6 +736,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       ctx.saved(r); st.savedAny = true; st.selectionNeedsRecheck=false;
       fs.previewId = null; fs.plans = null;
       st.flowKeep = fs; st.flow = null; ctx.markWall?.(null);
+      if (fs.hauni) { ctx.applied?.(); ctx.toast(`${c.layout_ko} 안을 적용했어요. 되돌리기 한 번이면 적용 전으로 돌아가요`); close(); return; } // 설계 초안은 남는다
       ctx.toast(`${c.layout_ko} 배치안을 적용했어요. 이제 장·가전을 하나씩 고칠 수 있어요`);
       if (fs.scope === "kitchen") { close(); return; }
       await loadWall(fs.wall_id);
@@ -807,7 +830,32 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelectorAll("[data-pf-apply]").forEach((b) => b.addEventListener("click", () => flowApply(b.dataset.pfApply)));
     mount.querySelector("[data-pf-off]")?.addEventListener("click", () => { flowOff(); render(); });
     mount.querySelector("[data-pf-manual]")?.addEventListener("click", () => { flowOff(); st.flowKeep = fs; st.flow = null; ctx.markWall?.(null); render(); });
+    if (fs.hauni) hauniWire(fs);
   };
+  // 하우니와 설계하기: 왼쪽에서 고친 것은 touch로 적어 늦게 온 채팅 답이 덮지 않게 한다
+  const hauniWire = (fs) => {
+    const on = (sel, ev, fn) => mount.querySelectorAll(sel).forEach((el) => el.addEventListener(ev, (e) => fn(el, e)));
+    on("[data-hd-detail]", "click", (el) => { fs.detail = el.dataset.hdDetail; render(); mount.querySelector(".hd-detail")?.scrollIntoView?.({ block: "nearest" }); });
+    on("[data-hd-detail-close]", "click", () => { fs.detail = null; render(); });
+    on("[data-hd-pick]", "click", (el) => { flowOff(); touch(fs, "skus"); addSku(fs, el.dataset.hdPick); render(); });
+    on("[data-hd-pickmode]", "click", (el) => { fs.pickMode = el.dataset.hdPickmode; touch(fs, "pickMode"); render(); });
+    on("[data-hd-existing]", "change", (el) => { flowOff(); touch(fs, "existing"); setExisting(fs, { id: el.dataset.hdExisting, sku: el.dataset.sku }, el.checked); render(); });
+    on("[data-hd-move]", "change", (el) => { flowOff(); touch(fs, "existing"); const e = fs.existing[el.dataset.hdMove]; if (e) setExisting(fs, { id: el.dataset.hdMove, sku: e.sku }, true, el.value); render(); });
+    const pick = (field, value) => { touch(fs, field); fs[field] = fs[field] === value ? null : value; fs.skipped = (fs.skipped || []).filter((k) => k !== field); render(); };
+    on("[data-hd-construction]", "click", (el) => pick("construction", el.dataset.hdConstruction));
+    on("[data-hd-priority]", "click", (el) => pick("priority", el.dataset.hdPriority));
+    on("[data-hd-finish]", "click", (el) => { touch(fs, "finish"); const f = el.dataset.hdFinish, cur = fs.finish || []; fs.finish = cur.includes(f) ? cur.filter((x) => x !== f) : [...cur, f]; fs.skipped = (fs.skipped || []).filter((k) => k !== "finish"); render(); });
+    on("[data-hd-later]", "click", (el) => { const k = el.dataset.hdLater, cur = fs.skipped || []; touch(fs, k); fs.skipped = cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k]; render(); });
+    on("[data-hd-prev]", "click", () => { flowOff(); touch(fs, "skus"); for (const s of hauni?.previous?.() || []) if (!fs.skus.includes(s)) addSku(fs, s); render(); });
+    on("[data-hd-reset]", "click", () => { flowOff(); applyPatch(fs, { reset: true }, fs.draftRev || 0, flowH); touch(fs, "reset"); ctx.markWall?.(null); render(); hauni?.reset?.(); });
+  };
+  // 왼쪽에서 범위·영역·가전·카테고리를 바꾸면 그 항목을 touch로 적는다 (planflow의 기존 버튼들)
+  if (hauni) mount.addEventListener("click", (e) => {
+    const fs = st.flow; if (!fs?.hauni) return;
+    const el = e.target.closest?.("[data-pf-scope],[data-pf-zone],[data-pf-add],[data-pf-drop],[data-pf-cat],[data-ka-ok]");
+    if (!el) return;
+    touch(fs, el.matches("[data-pf-add],[data-pf-drop]") ? "skus" : el.matches("[data-pf-cat]") ? "cat" : "scope");
+  }, true);
   const leaveHtml = () => (st.leaving ? `<div class="re-leave" role="alertdialog" aria-label="저장하지 않은 변경"><span>저장하지 않은 변경이 있어요</span>
     <button class="primary small" id="reLeaveSave">저장하고 닫기</button><button class="ghost small" id="reLeaveDrop">저장하지 않고 닫기</button><button class="ghost small" id="reLeaveBack">계속 고치기</button></div>` : "");
 
@@ -1022,7 +1070,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.onclick = null;
     const empty = rep && !rep.modules.length && !st.pending;
     const ceil = rep ? (rep.kitchen.ceiling.mm || rep.kitchen.ceiling.suggest_mm || 2400) : 2400;
-    mount.innerHTML = `<div class="re-head"><div><span class="cab-kicker">벽면 맞춤가구</span><h2>${st.flow ? "배치안 만들기" : st.wall_id ? `벽 ${wn}` : "벽 고르기"}${st.dirty ? ` <small class="re-dirty">저장 안 됨</small>` : ""}</h2></div>
+    mount.innerHTML = `<div class="re-head"><div><span class="cab-kicker">${st.flow?.hauni ? "빌트인 설계" : "벽면 맞춤가구"}</span><h2>${st.flow?.hauni ? "하우니와 설계하기" : st.flow ? "배치안 만들기" : st.wall_id ? `벽 ${wn}` : "벽 고르기"}${st.dirty ? ` <small class="re-dirty">저장 안 됨</small>` : ""}</h2></div>
         <div class="re-headbtn"><button class="ghost re-fold" id="reFold" aria-expanded="true" aria-label="패널 접기" title="패널 접기 (3D를 넓게)">${FOLD_IC(true)}</button>${st.wall_id && !st.flow ? `<button class="ghost small" id="rePlans">배치안</button><button class="ghost small" id="reWall">다른 벽</button>` : ""}
         ${st.wall_id && rep && !st.flow ? `<button class="ghost small" id="reCeilEdit">${rep.kitchen.ceiling.ok ? `천장 ${n0(rep.kitchen.ceiling.mm)} mm` : "천장 높이"}</button>` : ""}
         <button class="ghost small" id="reCancel">닫기</button>
@@ -1031,6 +1079,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       ${!st.flow && st.wall_id ? setHtml() : ""}
       ${!st.flow ? selectedSummary() : ""}
       ${st.note && !rep?.modules.length ? `<p class="re-note">${esc(st.note)}</p>` : ""}
+      ${st.flow?.hauni ? designPanelHtml(st.flow, flowH) : ""}
       ${st.flow ? flowHtml(st.flow, flowH) : !st.wall_id ? wallStep() : `
       ${rep ? (roomWall() ? "" : reqHtml(rep)) + ceilHtml(rep) : ""}
       <div class="re-body">
@@ -1051,6 +1100,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (st.busy) mount.querySelectorAll("input, select, button").forEach((el) => { el.disabled = true; });
     wire();
     restorePanelState(mount,panelState);
+    if (st.flow?.hauni) hauni?.save?.(draftOf(st.flow));
+    ctx.drafted?.();
   };
   const H = () => 2400;
 
@@ -1338,6 +1389,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (closed || selectionChange || !ctx.room.walls.some((w) => w.wall_id === wid) || st.busy) return;
     if (st.flow) { // 배치안 흐름: 벽만 정하고 표시한다. 장을 만들거나 옮기지 않는다
       flowOff();
+      if (st.flow.hauni) touch(st.flow, "scope");
       if (setWall(st.flow, wid)) { ctx.markWall?.(wid); render(); }
       return;
     }
@@ -1416,6 +1468,21 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (fridgeOf(pid)) selectFridge(pid);
     },
     picking: () => st.picking,
+    // 하우니와 설계하기: 채팅이 쓰는 초안 창구
+    hauni: () => !!st.flow?.hauni,
+    designSummary: () => st.flow?.hauni ? designSummary(st.flow) : null,
+    draftRev: () => st.flow?.draftRev || 0,
+    asked: (key) => { if (st.flow?.hauni) st.flow.asked = key || null; },
+    applyPatch: (patch, sentRev) => {
+      const fs = st.flow;
+      if (!fs?.hauni || closed) return null;
+      flowOff();
+      const r = applyPatch(fs, patch, sentRev, flowH);
+      if (r.changed.includes("scope")) ctx.markWall?.(null);
+      render();
+      if (r.actions.includes("preview") && planReady(fs)) flowRun();
+      return { ...r, ready: planReady(fs) };
+    },
     planningRequest: () => st.flow ? planRequest(st.flow) : null,
     refreshPlanningContext:()=>{if(st.flow){flowOff();invalidateFlow(st.flow);st.flow.recommendation_key=null;render();}},
     has: (pid) => !!modOf(pid) || !!fridgeOf(pid),

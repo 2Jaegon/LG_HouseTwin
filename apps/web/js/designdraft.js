@@ -152,6 +152,7 @@ export function designPanelHtml(fs, h) {
   const cs = checks(fs);
   const mine = `<section class="hd-mine" aria-label="내 설계"><header><b>내 설계</b><button type="button" class="link" data-hd-reset>처음부터</button></header><dl>
     ${row("공간", placeText(fs, h))}
+    ${fs.wanted?.length ? row("찾는 가전", esc(fs.wanted.map((c) => CAT_KO[c] || c).join(" · "))) : ""}
     ${ex.length ? row("기존 가전", `<ul>${ex.map(([, e]) => `<li>${esc(h.nameOf?.(e.sku) || e.sku)} <small>${MODE_KO[e.mode]}</small></li>`).join("")}</ul><small>이미 있는 가전이라 구매 금액에 넣지 않아요</small>`) : ""}
     ${row("새로 살 가전", news.length ? `<ul>${news.map((s) => `<li>${esc(h.nameOf?.(s) || s)} ${fs.skus.filter((x) => x === s).length}대${Number.isFinite(h.price?.(s)) ? ` <small>${won(h.price(s))}</small>` : ""}</li>`).join("")}</ul><small>합계 ${won(price.total)}${price.unknown ? ` · 가격 확인 필요 ${price.unknown}대` : ""}</small>` : "없음")}
     ${row("공사 범위", fs.construction ? CONSTRUCTION.find(([k]) => k === fs.construction)[1] : "정하지 않음")}

@@ -70,7 +70,7 @@ const deadline = setTimeout(() => {
     finally {clearTimeout(timeout);}
     stage = '조기 CTA 클릭';
     await page.locator('#libTabs [data-tab="kitchen"]').click();
-    await page.locator('[data-run-new]:visible').first().click();
+    await page.locator('[data-hd-open]:visible').first().click();
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const toast = await page.locator('#toast').textContent().catch(() => '');
     const early = {baseline:baseline || 'working-tree',refresh_tdz:/refresh.*initialization|initialization.*refresh/.test(toast || ''),
