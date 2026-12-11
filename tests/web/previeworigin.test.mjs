@@ -136,3 +136,35 @@ test('잘못된 편집영역 크기는 null', () => {
   assert.equal(find(camera, {...rect, width: 0}, [floor()]), null);
   assert.equal(find(camera, {...rect, height: NaN}, [floor()]), null);
 });
+
+test('카메라 far 면 뒤와 near 면 앞 바닥은 렌더에 안 보이므로 null', () => {
+  const {camera, rect} = top();
+  camera.far = 5; camera.updateProjectionMatrix();
+  assert.equal(find(camera, rect, [floor()]), null);
+  camera.far = 40; camera.near = 11; camera.updateProjectionMatrix();
+  assert.equal(find(camera, rect, [floor()]), null);
+});
+
+test('near 면 앞 벽과 바닥 뒤 벽은 보이는 바닥을 가리지 않는다', () => {
+  const {camera, rect} = top(), f = floor();
+  const nearWall = box(30, 30); nearWall.position.y = 9.9;
+  camera.near = 1; camera.updateProjectionMatrix();
+  near(find(camera, rect, [f], [nearWall]).distancePx, 0);
+  const below = box(30, 30); below.position.y = -2;
+  near(find(camera, rect, [f], [below]).distancePx, 0);
+});
+
+test('바닥의 실제 높이를 보존하고 바닥 메시가 아주 좁게 보여도 찾는다', () => {
+  const {camera, rect} = top(), narrow = floor(.01, 1, 3.33, .2);
+  narrow.position.y = .75;
+  const r = find(camera, rect, [narrow]);
+  assert.ok(r); near(r.point[1], .75); assert.ok(r.xz[0] >= 3.325 && r.xz[0] <= 3.335);
+});
+
+test('카메라 레이어에서 제외한 바닥과 벽은 검사하지 않는다', () => {
+  const {camera, rect} = top(), f = floor(), wall = box(30, 30);
+  wall.layers.set(2);
+  near(find(camera, rect, [f], [wall]).distancePx, 0);
+  f.layers.set(3);
+  assert.equal(find(camera, rect, [f]), null);
+});
