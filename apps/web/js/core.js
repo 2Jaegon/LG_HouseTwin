@@ -107,7 +107,21 @@ export function toast(msg, err = false) {
   clearTimeout(toastT);
   toastT = setTimeout(() => (t.className = ""), 2800);
 }
-export const guard = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message, true); } };
+// 서버를 기다리는 동안: 방금 누른 버튼은 '처리 중'(aria-busy)이고 또 눌러도 한 번 더 보내지 않는다, 화면 전체는 기다림 커서
+// (지예: 배치하기·수정하기가 잘 안 먹는다. 몇 초 동안 아무 표시가 없어 안 눌린 줄 알고, 또 누르면 두 번 놓였다)
+let pressed = null, busyN = 0;
+document.addEventListener?.("click", (e) => { pressed = { el: e.target?.closest?.("button") || null, t: Date.now() }; }, true);
+export const guard = (fn) => async (...a) => {
+  const b = pressed && Date.now() - pressed.t < 500 ? pressed.el : null;
+  pressed = null;
+  if (b?.getAttribute("aria-busy") === "true") return;
+  b?.setAttribute("aria-busy", "true");
+  if (busyN++ === 0) document.documentElement?.classList.add("busy");
+  try { await fn(...a); } catch (e) { toast(e.message, true); } finally {
+    b?.removeAttribute("aria-busy");
+    if (--busyN === 0) document.documentElement?.classList.remove("busy");
+  }
+};
 
 
 // ---------- 내 집 기억하기: 다른 화면에 다녀와도 스캔한 집과 보던 화면을 그대로 이어 간다 ----------
