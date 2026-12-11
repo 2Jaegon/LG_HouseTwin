@@ -12,10 +12,11 @@ const curtain = (extra = {}) => ({curtain_id: 'ct_a', model: 'double_wave', targ
   rail: {y_mm: 2600}, panels: {}, issues: [{code: 'sash_unknown', level: 'check', label: '창짝 여는 방향·손잡이 위치 확인 필요'}], ...extra});
 const STATES = ['ok', 'limited', 'conflict', 'relink', 'need_ceiling'];
 
-test('panel has 8 open/close buttons and 6 swatches with the current colour pressed', async () => {
+test('panel has just open and close plus 6 swatches with the current colour pressed and named', async () => {
   const {curtainPanelHtml} = await ui();
   const html = curtainPanelHtml({curtain: curtain({outer_color: 'greige'}), model: spec, windows});
-  assert.equal((html.match(/data-ct="(inner|outer|both)-(open|close|half)"/g) || []).length, 8);
+  assert.deepEqual([...html.matchAll(/data-ct="([^"]+)"[^>]*>([^<]*)</g)].map((m) => [m[1], m[2]]), [['open', '커튼 열기'], ['close', '커튼 닫기']]);
+  assert.match(html, /커튼 색 · 그레이지/);
   assert.equal((html.match(/data-ct-color="/g) || []).length, 6);
   assert.match(html, /data-ct-color="greige"[^>]*aria-pressed="true"/);
   assert.equal((html.match(/aria-pressed="true"/g) || []).length, 1);
@@ -121,12 +122,12 @@ test('arming picks windows only, offers replace on a window that has a curtain',
 test('rapid open/close moves the 3D at once and applies only the newest server answer', async () => {
   const {mountCurtains} = await ui(), host = new Host(), h = harness();
   const panel = mountCurtains(host, h.ctx); await panel.ready; panel.select('ct_a');
-  host.querySelector('[data-ct="inner-open"]').handlers.click();
-  host.querySelector('[data-ct="both-close"]').handlers.click();
-  assert.deepEqual(h.opens, [['ct_a', {inner: 1}], ['ct_a', {inner: 0, outer: 0}]]);
-  await tick(); h.resolvers.shift()({applied: true, curtain: curtain({inner_open: 1}), scene_state: {curtains: [curtain({inner_open: 1})]}});
+  host.querySelector('[data-ct="open"]').handlers.click();  // 커튼 열기 = 속 반 + 겉 다
+  host.querySelector('[data-ct="close"]').handlers.click();
+  assert.deepEqual(h.opens, [['ct_a', {inner: 0.5, outer: 1}], ['ct_a', {inner: 0, outer: 0}]]);
+  await tick(); h.resolvers.shift()({applied: true, curtain: curtain({inner_open: 0.5, outer_open: 1}), scene_state: {curtains: [curtain({inner_open: 0.5, outer_open: 1})]}});
   await tick(); await tick();
-  assert.deepEqual(h.calls.filter(([m]) => m === 'PATCH').map((c) => c[2]), [{inner_open: 1}, {inner_open: 0, outer_open: 0}]);
+  assert.deepEqual(h.calls.filter(([m]) => m === 'PATCH').map((c) => c[2]), [{inner_open: 0.5, outer_open: 1}, {inner_open: 0, outer_open: 0}]);
   h.resolvers.shift()({applied: true, curtain: curtain(), scene_state: {curtains: [curtain()]}}); await tick(); await tick();
   assert.equal(h.scenes.length, 1); assert.equal(h.scenes[0].scene_state.curtains[0].inner_open, 0);
   panel.dispose(); assert.equal(host.innerHTML, '');
@@ -136,13 +137,13 @@ test('busy while a curtain change is on its way, so the 2 s reload does not show
   const {mountCurtains} = await ui(), host = new Host(), h = harness();
   const panel = mountCurtains(host, h.ctx); h.panelRef.current = panel; await panel.ready; panel.select('ct_a');
   assert.equal(panel.busy(), false);
-  host.querySelector('[data-ct="outer-half"]').handlers.click();
+  host.querySelector('[data-ct="open"]').handlers.click();
   assert.equal(panel.busy(), true);
-  await tick(); h.resolvers.shift()({applied: true, curtain: curtain({outer_open: 0.5}), scene_state: {curtains: [curtain({outer_open: 0.5})]}});
+  await tick(); h.resolvers.shift()({applied: true, curtain: curtain({inner_open: 0.5, outer_open: 1}), scene_state: {curtains: [curtain({inner_open: 0.5, outer_open: 1})]}});
   await tick(); await tick();
   assert.equal(panel.busy(), false);
   assert.equal(h.scenes[0].busy, false, 'the answer is applied after busy clears, so the editor reload is not skipped');
-  assert.deepEqual(h.opens, [['ct_a', {outer: 0.5}]]);
+  assert.deepEqual(h.opens, [['ct_a', {inner: 0.5, outer: 1}]]);
 });
 
 test('curtains that are not drawn (relink, need_ceiling) stay reachable from the empty panel', async () => {
