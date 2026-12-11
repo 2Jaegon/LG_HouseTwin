@@ -162,7 +162,7 @@ class CatalogPlacementMixin:
         result = self._model_pose_result(prod, result, shift)
         if base_m is not None and floats(prod) and abs(base_m-result.base_m) > 1e-6:
             add("installation_height_invalid", "선택한 높이가 바닥·천장 설치 범위를 벗어나요")
-        if not host and not floats(prod) and required != "opening" and base_m not in (None, 0):
+        if not host and not floats(prod) and required != "opening" and base_m is not None and abs(base_m) > .002:
             add("surface_required", "제품을 띄워 놓을 실제 지지 면을 선택해 주세요")
         if needs_counter(prod) and host:
             add("countertop_installation_unverified", "상판 타공·하부 설비·전원·후드는 설치 전에 확인해야 해요", host["id"], "conditional")
