@@ -92,10 +92,11 @@ x = 0.0
 # 냉장고 + 김치냉장고 붙박이, 위는 수납장
 w, h = place("G646GBB031", x + 0.01); x += w + 0.02
 w2, h2 = place("Z386GBB281", x + 0.01); x += w2 + 0.02
-box("upper", -0.1, x, D0, 2.2, 1.88, 2.5, cab)
-box("upgap", -0.1, x, D0-0.002, D0, 1.865, 1.875, shadowgap)
-box("tallR", x, x + 0.04, D0, 2.2, 0, 1.88, cab)
-x += 0.04
+frame_right = x + 0.04  # 상부장과 오른쪽 측판의 바깥 끝선을 맞춘다.
+box("upper", -0.1, frame_right, D0, 2.2, 1.88, 2.5, cab)
+box("upgap", -0.1, frame_right, D0-0.002, D0, 1.865, 1.875, shadowgap)
+box("tallR", x, frame_right, D0, 2.2, 0, 1.88, cab)
+x = frame_right
 # 하부장 + 식기세척기 + 상판, 위 오픈 선반 대신 민벽
 xs = x
 place("DUE6BGE", x + 0.02, z0=0.1, y_front=D0 + 0.03); x += 0.62
