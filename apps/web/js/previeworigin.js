@@ -70,6 +70,10 @@ export function createVisibleFloorOrigin(THREE) {
     const floors = meshes(floorMeshes), walls = meshes(occluders, true);
     if (!floors.length) return null;
     const center = [rect.left + rect.width / 2, rect.top + rect.height / 2];
+    const inCamera = hit => {
+      const p = hit.point.clone().project(camera);
+      return p.z >= -1 - 1e-7 && p.z <= 1 + 1e-7;
+    };
     let calls = 0, best = null;
     const seen = new Set();
     const query = screen => {
@@ -81,8 +85,8 @@ export function createVisibleFloorOrigin(THREE) {
       seen.add(key); calls++;
       ndc.set((screen[0] - rect.left) / rect.width * 2 - 1, 1 - (screen[1] - rect.top) / rect.height * 2);
       ray.setFromCamera(ndc, camera);
-      const hit = ray.intersectObjects(floors, false).find(h => visibleMaterial(materialAt(h)));
-      if (!hit || ray.intersectObjects(walls, false).some(h => h.distance < hit.distance - 1e-6 && opaque(materialAt(h)))) return null;
+      const hit = ray.intersectObjects(floors, false).find(h => inCamera(h) && visibleMaterial(materialAt(h)));
+      if (!hit || ray.intersectObjects(walls, false).some(h => h.distance < hit.distance - 1e-6 && inCamera(h) && opaque(materialAt(h)))) return null;
       best = {xz: [hit.point.x, hit.point.z], point: hit.point.toArray(), screen: [...screen], distancePx: Math.sqrt(squared(screen, center))};
       return best;
     };
