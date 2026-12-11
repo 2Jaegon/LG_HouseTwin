@@ -2527,6 +2527,7 @@ export async function customer(pid) {
   const BADGE = { fit: "배치가 가능합니다!", conditional: "현장 확인이 필요해요", no_fit: "이 자리에는 안 들어가요", unknown: "판정할 정보가 부족해요" };
   const autoPlace = guard(async (sku, size_m = null) => {
     if (cabKindOf(sku)) { const r = await placeCab(sku, null); viewer.lookAt(r.placement.center_xz); return; }
+    toast(`${nameOf(sku)} 놓을 자리를 찾고 있어요…`); // 목록이 닫혀 누른 버튼이 안 보이니, 기다리는 동안 알림으로
     const r = await post(`/api/projects/${pid}/auto-place`, { sku, ...(size_m ? { size_m } : {}) });
     remember(withSlot({ kind: "remove", id: r.placement.placement_id }, r));
     selPl = r.placement.placement_id; selObj = null; armed = null; ghost(null);

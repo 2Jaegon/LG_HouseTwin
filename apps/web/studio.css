@@ -2234,3 +2234,9 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 /* 3D 오른쪽에 붙인 문·창 크기 막대: 폭 340px 안에서 줄을 바꿔 '완료'가 잘리지 않게 */
 .studio:not(.app) .act-bar.docked.sizing .sz-row { flex-wrap: wrap; }
 .studio:not(.app) .act-bar.docked.sizing .sz-presets { justify-content: flex-start; max-width: none; }
+
+/* 서버를 기다리는 동안 (core.js guard): 누른 버튼에 도는 표시, 화면 전체는 기다림 커서 */
+html.busy, html.busy * { cursor: progress !important; }
+button[aria-busy="true"] { opacity: .65; }
+button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85em; height: .85em; margin-left: 6px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: render-spin .7s linear infinite; }
+@media (prefers-reduced-motion: reduce) { button[aria-busy="true"]::after { animation: none; } }
