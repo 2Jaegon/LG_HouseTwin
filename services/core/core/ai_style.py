@@ -3,7 +3,7 @@
 생성형 AI(Claude)는 말을 스타일로 '옮기는' 일만 한다. 어떤 벽지·바닥재·가전 색이 맞는지
 점수는 recommender(finishes.py, cmf.py)가 계산한다 (CLAUDE.md: 판정·점수는 코드가 계산).
 
-API 키는 서버 .env에만 둔다. ANTHROPIC_API_KEY가 있으면 Claude, 없으면 OpenAI, 그다음 Gemini(GEMINI_API_KEY)를 쓴다
+API 키는 서버 .env에만 둔다. ANTHROPIC_API_KEY가 있으면 Claude, 없으면 OpenAI, 그다음 Gemini(GEMINI_API_KEY 또는 GEMINI_API_KEY_1·_2·…, 한도에 걸리면 다음 키)를 쓴다
 (여럿 있으면 STYLE_AI_PROVIDER=claude|openai|gemini로 고른다). 키가 없거나 호출이 실패하면
 키워드 규칙(rule_based_style)으로 대신 해석하고 engine="rules"로 알려 준다.
 """
@@ -12,6 +12,7 @@ from __future__ import annotations
 import logging
 import os
 import re
+import time
 from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
@@ -30,8 +31,8 @@ def openai_extra(model: str = OPENAI_MODEL) -> dict:
 
 # Gemini는 OpenAI 호환 주소로 같은 openai 라이브러리에 붙는다 (새 의존성 없음). 무료 등급에서도 그림을 읽는다.
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-# 가벼운 모델이 기본 (하우니 1~2초, 도면 7초). 무료 등급 큰 모델은 혼잡하면 시간 초과까지 기다리다 끝난다 (2026-12-06 실측)
-GEMINI_MODEL = os.getenv("STYLE_AI_GEMINI_MODEL", "gemini-3.5-flash-lite")
+# 기본은 gemini-4-hydrogen (2026-12-11 지예 결정, 짧은 답 4.8초 실측). 혼잡·한도면 아래 가벼운 모델(하우니 1~2초, 도면 7초)로 한 번 더
+GEMINI_MODEL = os.getenv("STYLE_AI_GEMINI_MODEL", "gemini-4-hydrogen")
 # Gemini 3·4 일부 모델은 minimal을 거절한다. low는 모든 모델이 받는다
 GEMINI_EFFORT = os.getenv("STYLE_AI_GEMINI_EFFORT", "low")
 # 무료 등급은 큰 모델이 자주 혼잡(503)하다. 그때는 가벼운 모델로 한 번 더 보낸다 (2026-12-06 실측: 3.8 flash 503, flash-lite 1초)
@@ -44,33 +45,77 @@ def _gemini_busy(e: Exception) -> bool:
     return isinstance(e, (openai.InternalServerError, openai.RateLimitError, openai.APITimeoutError, openai.APIConnectionError))
 
 
-class GeminiChat:
-    """openai 클라이언트를 감싸 chat.completions.parse가 혼잡하면 가벼운 모델로 다시 보낸다. 나머지는 그대로 넘긴다."""
+# 한도(429)·잘못된 키(401·403·400 "API key")에 걸린 키는 이만큼 쉬게 하고 다음 키로 넘긴다
+GEMINI_KEY_REST_S = float(os.getenv("GEMINI_KEY_REST_S", "60"))
+_RESTING: dict[tuple[str, str], float] = {}  # (키, 모델) → 다시 써 볼 시각. 한도는 모델마다 따로라 모델까지 묶는다
 
-    def __init__(self, client, fallback: str = GEMINI_FALLBACK_MODEL):
+
+def _key_spent(e: Exception) -> bool:
+    import openai
+    if isinstance(e, (openai.RateLimitError, openai.AuthenticationError, openai.PermissionDeniedError)):
+        return True
+    return isinstance(e, openai.BadRequestError) and "api key" in str(e).lower()
+
+
+def gemini_keys() -> list[str]:
+    """GEMINI_API_KEY, GEMINI_API_KEYS(콤마), GEMINI_API_KEY_1·_2·…(번호 순, 개수 제한 없음)을 이 순서로, 겹치면 한 번만."""
+    numbered = sorted((int(k.rsplit("_", 1)[1]), v) for k, v in os.environ.items() if re.fullmatch(r"GEMINI_API_KEY_\d+", k))
+    keys = [os.getenv("GEMINI_API_KEY", ""), *os.getenv("GEMINI_API_KEYS", "").split(","), *(v for _, v in numbered)]
+    return list(dict.fromkeys(k.strip() for k in keys if k.strip()))
+
+
+class GeminiChat:
+    """키마다 만든 openai 클라이언트를 감싼다. chat.completions.parse가 한도에 걸리면 다음 키로,
+    혼잡(503)하면 가벼운 모델로 다시 보낸다. 나머지는 첫 클라이언트로 그대로 넘긴다."""
+
+    def __init__(self, clients, fallback: str = GEMINI_FALLBACK_MODEL):
         from types import SimpleNamespace
-        self._client, self._fallback = client, fallback
+        self._keyed = clients if isinstance(clients, list) else [("", clients)]  # [(키, 클라이언트)]
+        self.clients = [c for _, c in self._keyed]
+        self._fallback = fallback
         self.chat = SimpleNamespace(completions=SimpleNamespace(parse=self._parse))
 
     def __getattr__(self, name):
-        return getattr(self._client, name)
+        return getattr(self.clients[0], name)
+
+    def _ready(self, model: str) -> list:
+        """쉬지 않는 키들. 다 쉬는 중이면 가장 먼저 풀리는 키 하나만 써 본다."""
+        now = time.monotonic()
+        ready = [(n, kc) for n, kc in enumerate(self._keyed, 1) if _RESTING.get((kc[0], model), 0) <= now]
+        return ready or [min(enumerate(self._keyed, 1), key=lambda nk: _RESTING.get((nk[1][0], model), 0))]
 
     def _parse(self, **kw):
-        try:
-            return self._client.chat.completions.parse(**kw)
-        except Exception as e:
-            if not self._fallback or kw.get("model") == self._fallback or not _gemini_busy(e):
-                raise
-            log.warning("Gemini %s 혼잡 → %s로 다시: %s", kw.get("model"), self._fallback, e)
-            return self._client.chat.completions.parse(**{**kw, "model": self._fallback})
+        import openai
+        model = kw.get("model")
+        models = [model] + ([self._fallback] if self._fallback and self._fallback != model else [])
+        last = None
+        for m in models:
+            for n, (key, client) in self._ready(m):
+                try:
+                    return client.chat.completions.parse(**{**kw, "model": m})
+                except Exception as e:
+                    last = e
+                    if len(self._keyed) > 1 and _key_spent(e):
+                        _RESTING[(key, m)] = time.monotonic() + GEMINI_KEY_REST_S
+                        log.warning("Gemini 키 %d번 %s 한도·거절 → 다음 키로 (%s)", n, m, type(e).__name__)  # 키 값은 남기지 않는다
+                        continue
+                    if isinstance(e, openai.InternalServerError):
+                        continue  # 503 혼잡은 키마다 달랐다 (2026-12-11 실측). 다음 키로, 쉬게 하지는 않는다
+                    if not _gemini_busy(e):
+                        raise
+                    break
+            if m != models[-1]:
+                log.warning("Gemini %s 혼잡 → %s로 다시: %s", m, models[-1], type(last).__name__)
+        raise last
 
 
 def chat_client(provider: str, *, timeout: float, max_retries: int):
-    """OpenAI 또는 Gemini(호환 주소) 클라이언트. 키는 .env에서만 읽는다."""
+    """OpenAI 또는 Gemini(호환 주소) 클라이언트. 키는 .env·.env.ai에서만 읽는다. Gemini는 키마다 하나씩 만든다."""
     import openai
     if provider == "gemini":
-        return GeminiChat(openai.OpenAI(api_key=os.getenv("GEMINI_API_KEY"), base_url=os.getenv("GEMINI_BASE_URL") or GEMINI_BASE_URL,
-                                        timeout=timeout, max_retries=max_retries))
+        base = os.getenv("GEMINI_BASE_URL") or GEMINI_BASE_URL
+        return GeminiChat([(k, openai.OpenAI(api_key=k, base_url=base, timeout=timeout, max_retries=max_retries))
+                           for k in gemini_keys() or [""]])
     return openai.OpenAI(timeout=timeout, max_retries=max_retries)
 
 
@@ -134,7 +179,7 @@ SYSTEM = """너는 LG HouseTwin의 인테리어 스타일 해석기다.
 
 def pick_provider() -> Optional[str]:
     has = {"claude": bool(os.getenv("ANTHROPIC_API_KEY")), "openai": bool(os.getenv("OPENAI_API_KEY")),
-           "gemini": bool(os.getenv("GEMINI_API_KEY"))}
+           "gemini": bool(gemini_keys())}
     want = (os.getenv("STYLE_AI_PROVIDER") or "").strip().lower()
     if want in has and has[want]:
         return want

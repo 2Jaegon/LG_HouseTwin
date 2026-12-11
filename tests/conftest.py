@@ -32,4 +32,7 @@ def pytest_configure(config):
 @pytest.fixture(autouse=True)
 def _no_real_gemini(monkeypatch):
     """PC의 .env.ai에 Gemini 키가 있어도 테스트가 실제로 부르지 않게 한다. Gemini를 보는 테스트는 직접 넣는다."""
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    import os
+    import re
+    for k in [k for k in os.environ if re.fullmatch(r"GEMINI_API_KEYS?(_\d+)?", k)]:  # GEMINI_API_KEY, _KEYS, _KEY_1·_2·…
+        monkeypatch.delenv(k, raising=False)
