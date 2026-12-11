@@ -25,8 +25,8 @@ export function createVisibleFloorOrigin(THREE) {
     return poly.map((a, i) => segmentPoint(p, a, poly[(i + 1) % poly.length]))
       .sort((a, b) => squared(a, p) - squared(b, p))[0];
   };
-  const clip = vertices => {
-    for (const plane of clipPlanes) {
+  const clip = (vertices, searchPlanes) => {
+    for (const plane of [...clipPlanes, ...searchPlanes]) {
       const out = [], distance = p => plane[0] * p.x + plane[1] * p.y + plane[2] * p.z + plane[3] * p.w;
       for (let i = 0; i < vertices.length; i++) {
         const a = vertices[i], b = vertices[(i + 1) % vertices.length], da = distance(a), db = distance(b);
@@ -39,14 +39,27 @@ export function createVisibleFloorOrigin(THREE) {
     return vertices;
   };
 
-  /** rect is the renderer's actual client rectangle, after any docked catalog.
+  /** rect is the renderer's actual client rectangle (the camera projection).
+   * visibleRect is its unobscured part when a catalog overlays the renderer.
    * Returns {xz, point, screen, distancePx}, or null if no visible floor exists.
    * Closest projected triangle edges seed a bounded subpixel screen search.
    * exclusions accepts nodes (including parents), node IDs or UUIDs.
    */
-  return function visibleFloorOrigin(camera, rect, floorMeshes, occluders = [], exclusions = []) {
+  return function visibleFloorOrigin(camera, rect, floorMeshes, occluders = [], exclusions = [], visibleRect = rect) {
     if (!camera || !rect || ![rect.left, rect.top, rect.width, rect.height].every(Number.isFinite)
-        || rect.width <= 0 || rect.height <= 0) return null;
+        || rect.width <= 0 || rect.height <= 0 || !visibleRect
+        || ![visibleRect.left, visibleRect.top, visibleRect.width, visibleRect.height].every(Number.isFinite)) return null;
+    const left = Math.max(rect.left, visibleRect.left), top = Math.max(rect.top, visibleRect.top);
+    const right = Math.min(rect.left + rect.width, visibleRect.left + visibleRect.width);
+    const bottom = Math.min(rect.top + rect.height, visibleRect.top + visibleRect.height);
+    if (right <= left || bottom <= top) return null;
+    const search = {left, top, width: right - left, height: bottom - top};
+    const searchPlanes = [
+      [1,0,0,1 - 2 * (left - rect.left) / rect.width],
+      [-1,0,0,2 * (right - rect.left) / rect.width - 1],
+      [0,1,0,2 * (bottom - rect.top) / rect.height - 1],
+      [0,-1,0,1 - 2 * (top - rect.top) / rect.height],
+    ];
     const excluded = new Set(exclusions);
     const shown = node => {
       for (let p = node; p; p = p.parent) if (!p.visible || excluded.has(p) || excluded.has(p.id) || excluded.has(p.uuid)) return false;
@@ -69,7 +82,7 @@ export function createVisibleFloorOrigin(THREE) {
     ray.layers.mask = camera.layers.mask;
     const floors = meshes(floorMeshes), walls = meshes(occluders, true);
     if (!floors.length) return null;
-    const center = [rect.left + rect.width / 2, rect.top + rect.height / 2];
+    const center = [left + search.width / 2, top + search.height / 2];
     const inCamera = hit => {
       const p = hit.point.clone().project(camera);
       return p.z >= -1 - 1e-7 && p.z <= 1 + 1e-7;
@@ -77,8 +90,8 @@ export function createVisibleFloorOrigin(THREE) {
     let calls = 0, best = null;
     const seen = new Set();
     const query = screen => {
-      if (calls >= MAX_RAYS || screen[0] < rect.left || screen[0] > rect.left + rect.width
-          || screen[1] < rect.top || screen[1] > rect.top + rect.height) return null;
+      if (calls >= MAX_RAYS || screen[0] < left || screen[0] > right
+          || screen[1] < top || screen[1] > bottom) return null;
       if (best && squared(screen, center) >= best.distancePx ** 2) return null;
       const key = screen.map(v => v.toFixed(3)).join(',');
       if (seen.has(key)) return null;
@@ -105,7 +118,7 @@ export function createVisibleFloorOrigin(THREE) {
             const k = index ? index.getX(i + j) : i + j;
             return new THREE.Vector4(positions.getX(k), positions.getY(k), positions.getZ(k), 1).applyMatrix4(transform);
           });
-          const poly = clip(vertices).filter(p => p.w > 1e-9).map(p => [rect.left + (p.x / p.w + 1) * rect.width / 2,
+          const poly = clip(vertices, searchPlanes).filter(p => p.w > 1e-9).map(p => [rect.left + (p.x / p.w + 1) * rect.width / 2,
             rect.top + (1 - p.y / p.w) * rect.height / 2]);
           if (poly.length >= 3) out.push(poly);
         }
@@ -148,11 +161,11 @@ export function createVisibleFloorOrigin(THREE) {
     // independent of device pixels and never projects onto a hidden plane.
     const grid = [];
     for (let y = 0; y < GRID; y++) for (let x = 0; x < GRID; x++) grid.push([
-      rect.left + (x + .5) * rect.width / GRID, rect.top + (y + .5) * rect.height / GRID]);
+      left + (x + .5) * search.width / GRID, top + (y + .5) * search.height / GRID]);
     grid.sort((a, b) => squared(a, center) - squared(b, center) || a[0] - b[0] || a[1] - b[1]);
     for (const p of grid) query(p);
     if (!best) return null;
-    for (let step = Math.max(rect.width, rect.height) / GRID; step >= .125; step /= 2) {
+    for (let step = Math.max(search.width, search.height) / GRID; step >= .125; step /= 2) {
       const at = best.screen;
       for (const [x,y] of [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]]) query([at[0] + x * step, at[1] + y * step]);
     }
