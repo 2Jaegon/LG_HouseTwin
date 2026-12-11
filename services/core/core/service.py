@@ -40,7 +40,7 @@ from . import config
 from .ai_products import chat_message, interpret_products
 from .ai_style import interpret_style
 from .accounts import Accounts, Conflict, Forbidden, is_approved_tech
-from .store import Store, atomic_write_text
+from .store import Store, atomic_write_text, open_store
 from .decor import MAX_MM as MAX_DECOR_MM, TOP_COLOUR_SKUS, cab_kind, decor_product, is_decor, is_flat
 from .model_datum import drop_m as model_drop_m, env_m as model_env_m, review_for as model_review_for, review_product as model_review_product
 from recommender.cabinet import KINDS as CAB_KINDS
@@ -62,6 +62,7 @@ from .service_design import DesignMixin
 from .service_groups import GroupMixin
 from .service_home import HomeMixin, new_home
 from .service_lights import LightMixin
+from .service_curtains import CurtainMixin
 from .service_kitchen import KitchenMixin
 from .service_life import LifeMixin
 from .service_laundry import LaundryMixin
@@ -186,14 +187,14 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
+class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
         self.root.mkdir(parents=True, exist_ok=True)
-        self.db = Store(self.root / "app.sqlite3")
+        self.db = open_store(self.root)
         self.catalog = catalog or Catalog(config.catalog_paths(), config.catalog_lineup())
         self.fit_cfg = fit_cfg or FitConfig.from_env()
         self.finishes = load_finishes(config.ROOT / "data" / "finishes" / "finishes.json")
@@ -530,6 +531,7 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         p = {k: v for k, v in p.items() if k not in ("customer_url", "technician_url")}
         self._model_review_placements(p)
         self._sync_lights(p)
+        self._sync_curtains(p)
         rt = (p.get("scene_state") or {}).get("router")
         if rt and p.get("scan"):  # 책상을 치우거나 옮기면 그 위 공유기도 같이 내려온다
             rt["height_m"] = self._surface_top(p, tuple(rt["center_xz"]))

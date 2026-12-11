@@ -8,6 +8,8 @@ os.environ["CATALOG_INCLUDE_DEMO"] = "1"
 os.environ["CATALOG_LINEUP"] = "all"
 # 집을 바꾸는 API의 링크 확인(api/gate.py)은 test_share_gate.py에서 켜고 본다. 다른 테스트는 예전처럼 끈다
 os.environ.setdefault("SHARE_GATE", "0")
+# 테스트는 운영 DB(Supabase)를 절대 쓰지 않는다. .env보다 먼저 비워 둔다 (config는 setdefault로 읽음)
+os.environ["DATABASE_URL"] = ""
 os.environ.setdefault("PLAN_AI_PER_HOUR", "100000")  # 도면 올리기 횟수 제한도 test_share_gate.py에서만 본다
 
 
@@ -32,4 +34,7 @@ def pytest_configure(config):
 @pytest.fixture(autouse=True)
 def _no_real_gemini(monkeypatch):
     """PC의 .env.ai에 Gemini 키가 있어도 테스트가 실제로 부르지 않게 한다. Gemini를 보는 테스트는 직접 넣는다."""
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    import os
+    import re
+    for k in [k for k in os.environ if re.fullmatch(r"GEMINI_API_KEYS?(_\d+)?", k)]:  # GEMINI_API_KEY, _KEYS, _KEY_1·_2·…
+        monkeypatch.delenv(k, raising=False)
