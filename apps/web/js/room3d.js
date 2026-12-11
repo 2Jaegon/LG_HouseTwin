@@ -461,8 +461,8 @@ export function outlineGeometry(outline) {
 }
 
 /** 바닥 마루, 벽 걸레받이, 창 유리·창틀, 문 나무·문틀. 반환: 컷어웨이(앞쪽 벽 흐리게)에 넣을 메시들
- *  finishes = { wall?: 마감재, floor?: 마감재, rooms?: {room_id: {finish, tone}}, sides?: {wall_id: {left, right}} }
- *  (마감재 = data/finishes의 항목. rooms·sides는 방마다 칠한 벽지: GET /rooms)
+ *  finishes = { wall?: 마감재, floor?: 마감재, rooms?: {room_id: {finish, tone}}, sides?: {wall_id: {left, right}}, floors?: {id: {finish, tone, polygon}} }
+ *  (마감재 = data/finishes의 항목. rooms·sides는 방·영역마다 칠한 벽지: GET /rooms, floors는 방·영역마다 깐 바닥재)
  *  문·창 모델은 늦게 온다: 오면 later(메시들)로 알려 준다 (컷어웨이에 넣게) */
 export function dressRoom(model, finishes = {}, isCurrent = () => true, later = () => {}) {
   const extra = [], add = [], openings = [];
@@ -526,6 +526,17 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
       o.material.visible = false; // 문 없이 트인 곳: 벽만 뚫고(cutWalls) 아무것도 안 단다. 상자는 고르기에만
     }
   });
+  // 영역(방)마다 깐 바닥재: 그 모양대로 집 바닥 바로 위에 한 장 더 (finishes.floors = {id: {finish, tone, polygon}})
+  for (const f of Object.values(finishes.floors || {})) {
+    if (!(f.polygon?.length >= 3)) continue;
+    const xs = f.polygon.map((p) => p[0]), zs = f.polygon.map((p) => p[1]);
+    const zone = new THREE.Mesh(outlineGeometry(f.polygon), finishMaterial(f.finish, f.tone, Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)));
+    zone.rotation.x = -Math.PI / 2;
+    zone.position.y = 0.001;
+    zone.receiveShadow = true;
+    zone.userData.kind = "floor";
+    add.push(zone);
+  }
   add.forEach((m) => model.add(m));
   // 스캔한 문·창: 꾸미기의 문·창과 같은 모델을 그 자리 크기에 맞춰 단다. 원래 상자는 안 그리고 고르기에만 쓴다
   const mid = new THREE.Vector3(), house = new THREE.Vector3();
