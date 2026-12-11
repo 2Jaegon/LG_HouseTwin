@@ -1226,16 +1226,18 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
                 z["style_tags"] = {"palette": st["palette"], "materials": st["materials"]}
                 self.db.put("zone", zid, z, parent=pid)
 
-    ZONES_TIDY = 1  # 예전 자동 영역 바로잡기 차례. 규칙을 바꾸면 올린다 (집마다 한 번 다시 돈다)
-
     def list_zones(self, pid: str) -> list[dict]:
         p = self.get_project(pid)
         zones = self.db.list("zone", parent=pid)
-        if zones and p["scene_state"].get("zones_tidy") != self.ZONES_TIDY:
-            p["scene_state"]["zones_tidy"] = self.ZONES_TIDY  # 먼저 적어 둔다 (바로잡는 중에 다시 부르지 않게)
-            self._save_project(p)
+        # 예전 자동 영역 바로잡기: 고칠 게 있을 때만 저장한다 (읽기만 하는 요청이 집을 바꾸지 않게).
+        # shortcut: 같은 영역 모양이면 다시 보지 않는다. 벽만 고쳐 새로 생긴 좁은 칸은 영역을 고칠 때까지 그대로
+        seen = self.__dict__.setdefault("_tidy_seen", {})
+        key = tuple((z["zone_id"], z.get("name"), len(z.get("polygon_m") or [])) for z in zones)
+        if zones and seen.get(pid) != key:
+            seen[pid] = key
             if self._tidy_auto_zones(pid, p, zones):
                 zones = self.db.list("zone", parent=pid)
+                seen[pid] = tuple((z["zone_id"], z.get("name"), len(z.get("polygon_m") or [])) for z in zones)
         return zones
 
     def _tidy_auto_zones(self, pid: str, p: dict, zones: list[dict]) -> bool:

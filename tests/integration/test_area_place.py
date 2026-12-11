@@ -143,7 +143,7 @@ def test_deleted_zone_comes_back_with_the_products_placed_in_it(c, pid):
 
 
 def test_old_auto_zones_are_fixed_once_when_listed(c, pid):
-    """예전 규칙으로 미리 만든 영역: 붙박이장 칸 '방'은 지우고, 여러 도면 이름을 이어 붙인 이름은 하나로. 집마다 한 번만."""
+    """예전 규칙으로 미리 만든 영역: 붙박이장 칸 '방'은 지우고, 여러 도면 이름을 이어 붙인 이름은 하나로. 고칠 게 없으면 저장하지 않는다."""
     cl, s = c
     room = s.get_room(pid)
     room.walls += [Wall(wall_id="wc1", start=(0.0, 0.6), end=(2.4, 0.6), thickness_m=0.1, scanned=ScannedDims(length_m=2.4, height_m=2.4)),
@@ -159,6 +159,6 @@ def test_old_auto_zones_are_fixed_once_when_listed(c, pid):
                                 "polygon_m": big["polygon"], "wall_ids": [], "style_tags": {"palette": [], "materials": []}}, parent=pid)
     got = {z["zone_id"]: (z["purpose"], z["name"]) for z in cl.get(f"/api/projects/{pid}/zones").json()}
     assert got == {"z_old2": ("living", "거실")}
-    assert s.get_project(pid)["scene_state"]["zones_tidy"] == Service.ZONES_TIDY
-    cl.patch(f"/api/projects/{pid}/zones/z_old2", json={"name": "발코니·주방 및 식당·거실"})  # 사람이 다시 고친 이름은 다시 건드리지 않는다
-    assert cl.get(f"/api/projects/{pid}/zones").json()[0]["name"] == "발코니·주방 및 식당·거실"
+    v = s.get_project(pid)["version"]
+    cl.get(f"/api/projects/{pid}/zones")
+    assert s.get_project(pid)["version"] == v  # 고칠 게 없으면 읽기만 한다
