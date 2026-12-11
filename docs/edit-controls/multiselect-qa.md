@@ -65,7 +65,7 @@
 | `apps/web/js/plan.js` | 고른 스캔 가구 강조, `toScreen` |
 | `apps/web/js/remodel.js` | 툴바 버튼, 선택 목록 카드, 넣고 빼기, 2D·3D 사각형, 같이 이동·회전·삭제, 되돌리기(`selPoses`·`multi`), Esc·Delete·방향키 |
 | `apps/web/studio.css` | 사각형·선택 목록·막힘 표시·모바일 접기 |
-| `apps/web/sw.js` | `VERSION` v280, `boxselect.js` 캐시 |
+| `apps/web/sw.js` | `VERSION` v286 (최신 jaegon v285 합친 뒤), `boxselect.js` 캐시 |
 | `docs/specs/collide.md` | 4장 "선택 묶음 편집" 규칙 |
 | `tests/unit/test_collide_turn.py` (새 파일) | 회전 도중 충돌 |
 | `tests/integration/test_selection_edit.py` (새 파일) | API 이동·회전·삭제·되돌리기, 막히면 저장 안 함, tucks 허용, 스캔 숨김 |

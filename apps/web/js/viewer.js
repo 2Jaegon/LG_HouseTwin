@@ -28,12 +28,14 @@ import { announceScene } from "./sceneready.js";
 import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.js";
 import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
+import { cheapGlass } from "./glass.js";
 import { counterHoles } from "./cabinet.js";
 import { ceilingSurface, ceilingRings, ceilingGeometry } from "./ceiling.js";
 import { makeKitchenAreaLayer } from "./kitchenarea3d.js";
 import { buildReferenceInterior } from "./referenceinterior3d.js";
 import { makeDiningHintLayer } from "./dininghint3d.js";
 import { createLightLayer } from "./pendant3d.js";
+import { createCurtainLayer } from "./curtain3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
 import { ensureF2, f2Of } from "./furniture2.js";
@@ -153,7 +155,7 @@ function loadModel(sku) {
       const f2 = f2Of(sku);
       if (!f2) return false;
       const g = await gltf.loadAsync(f2.v2.glb);
-      templates.set(sku, { f2, scene: g.scene });
+      templates.set(sku, { f2, scene: cheapGlass(g.scene) });
       return true;
     }).catch((e) => { console.warn(`가구 모델을 못 불러와 치수 상자로 그려요: ${sku}`, e); return false; });
     pending.set(sku, job);
@@ -178,7 +180,7 @@ function loadModel(sku) {
         part.userData.companion = true;
         scene.add(part);
       }
-      dressModel(sku, scene);
+      dressModel(sku, cheapGlass(scene)); // 유리 투과를 끈다: 들고 옮기는 동안 매 장 장면을 두 번 그려 마우스를 늦게 따라왔다
       templates.set(sku, scene);
       return true;
     }).catch((e) => { console.warn(`제품 모델을 못 불러와 치수 상자로 그려요: ${sku}`, e); return false; });
@@ -501,6 +503,10 @@ export function makeViewer(el, handlers = {}) {
   };
   let wakeAt = 0; // 이때까지는 서 있어도 계속 그린다 (화면 크기가 바뀌었거나 문이 움직일 때)
   const lightingLayer=createLightLayer(scene,{loadModel:loadAsset,wake:()=>{wakeAt=performance.now()+1000;warmNeeded=true;},onError:()=>toast('조명 3D 모델을 불러오지 못했어요',true)});
+  // 커튼: 창에 단 이중 커튼. 움직이는 동안만 다시 그린다 (wake)
+  const curtainLayer = createCurtainLayer(scene, { loadModel: loadAsset, wake: () => { wakeAt = performance.now() + 1000; }, onError: () => toast("커튼 3D 모델을 불러오지 못했어요", true) });
+  const windowPickG = new THREE.Group(); windowPickG.name = "window-pick"; scene.add(windowPickG);
+  const windowPickMat = new THREE.MeshBasicMaterial({ color: 0x1f7a8c, transparent: true, opacity: 0.28, depthWrite: false });
   let lightSetGeneration = 0, lightGeometrySig = "[]";
   const updateLightOcclusion = (lights) => {
     const models = new Map((lights || []).map((light) => [light.light_id, light.model]));
@@ -815,6 +821,7 @@ export function makeViewer(el, handlers = {}) {
     animateHeld();
     stepWalkers(dt);
     for (const r of rigs.values()) r.d.update(dt);
+    curtainLayer.update(dt);
     if (starter.visible) starterMixer?.update(dt);
     stepSunFn?.(dt);
     lightingLayer.follow(cam.position); // 조명이 빛 수보다 많으면 보는 자리 가까운 것부터 비춘다
@@ -1291,7 +1298,7 @@ export function makeViewer(el, handlers = {}) {
   const pointFor = (e) => { const sf = handlers.onSurface?.(); return sf === "wall" ? wallPoint(e) : sf === "slot" ? cabPoint(e) || floorPoint(e) : sf ? surfacePoint(e, sf === true ? "router" : sf) : floorPoint(e); };
   const pick = (e) => {
     setNdc(e);
-    const targets = [...products.children,lightingLayer.group];
+    const targets = [...products.children,lightingLayer.group,curtainLayer.group];
     if (routerG.visible) targets.push(routerG);
     if (model) model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object" && o.visible) targets.push(o); });
     // 스캔한 문·창도 눌러서 고른다 (폭 바꾸기). 원래 상자는 안 보이지만 고르는 데 쓴다
@@ -1314,6 +1321,7 @@ export function makeViewer(el, handlers = {}) {
     });
     if (!hit) return null;
     let o = hit.object;
+    if(o.userData.curtainId)return {type:'curtain',id:o.userData.curtainId};
     if(o.userData.lightId)return {type:'light',id:o.userData.lightId};
     if (o.userData?.kind === "door" || o.userData?.kind === "window") return { type: "opening", id: o.name };
     while (o && !o.userData?.placementId && o.userData?.kind !== "object" && !o.userData?.router) o = o.parent;
@@ -2252,6 +2260,34 @@ export function makeViewer(el, handlers = {}) {
     },
     selectCeilingLight(id){lightingLayer.select(id);},
     lightInfo(id){return lightingLayer.info(id);},
+    /** 이중 커튼 (scene_state.curtains, /api/curtains/models). 이미 있는 커튼은 저장값 쪽으로 천천히 움직인다 */
+    setCurtains(curtains, models) { return Promise.resolve(curtainLayer.set(curtains, models)).then(() => { warmNeeded = true; }); },
+    setCurtainOpen(id, v) { curtainLayer.setOpen(id, v); },
+    selectCurtain(id) { curtainLayer.select(id); },
+    curtainInfo(id) { return curtainLayer.info(id); },
+    curtainNode(id, name) { return curtainLayer.node(id, name); },
+    /** 커튼 달 창 고르기: 스캔 창과 직접 넣은 창(decor:window)에 옅은 상자를 씌운다. 끄면 지운다 */
+    setWindowPick(on) {
+      windowPickG.children.forEach((c) => c.geometry.dispose());
+      windowPickG.clear();
+      dom.style.cursor = on ? "crosshair" : "";
+      wakeAt = performance.now() + 1000;
+      if (!on) return;
+      const up = new THREE.Vector3(0, 1, 0);
+      const mark = (o) => {
+        const rot = o.rotation.y, at = o.getWorldPosition(new THREE.Vector3());
+        o.rotation.y = 0; o.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(o);
+        o.rotation.y = rot; o.updateMatrixWorld(true);
+        if (box.isEmpty()) return;
+        const size = box.getSize(new THREE.Vector3()), off = box.getCenter(new THREE.Vector3()).sub(at).applyAxisAngle(up, rot);
+        const m = new THREE.Mesh(new THREE.BoxGeometry(size.x + 0.03, size.y + 0.03, size.z + 0.03), windowPickMat);
+        m.position.copy(at).add(off); m.rotation.y = rot; m.raycast = () => {}; m.renderOrder = 40;
+        windowPickG.add(m);
+      };
+      model?.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && o.userData?.kind === "window") mark(o); });
+      for (const g of products.children) if (g.visible && g.userData.sku === "decor:window") mark(g);
+    },
     lightGlow(){return lightingLayer.glow();},
     /** 문 모두 열기·닫기 (천천히). 각도는 모델마다 전달본 사양대로 (공식 각도 또는 임시 상한) */
     setDoorsOpen(id, open) {
@@ -2951,7 +2987,7 @@ export function makeViewer(el, handlers = {}) {
       gtao.output = mode === "debug" ? GTAOPass.OUTPUT.Denoise : GTAOPass.OUTPUT.Default;
       return gtao.enabled;
     },
-    dispose() { alive = false; lightingLayer.dispose(); kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); document.removeEventListener("keydown", wake); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
+    dispose() { alive = false; lightingLayer.dispose(); curtainLayer.dispose(); windowPickMat.dispose(); kitchenAreaLayer.dispose(); diningHintLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); document.removeEventListener("keydown", wake); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
   };
   // 쉬던 3D를 깨운다: 화면을 바꾸는 것은 모두 이 API를 거치거나(편집기 상태) 손으로 하는 입력이다
   const wake = () => { wakeAt = Math.max(wakeAt, performance.now()); };

@@ -63,6 +63,7 @@ from .service_groups import GroupMixin
 from .service_select import SelectionMixin
 from .service_home import HomeMixin, new_home
 from .service_lights import LightMixin
+from .service_curtains import CurtainMixin
 from .service_kitchen import KitchenMixin
 from .service_life import LifeMixin
 from .service_laundry import LaundryMixin
@@ -187,7 +188,7 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
+class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
@@ -531,6 +532,7 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         p = {k: v for k, v in p.items() if k not in ("customer_url", "technician_url")}
         self._model_review_placements(p)
         self._sync_lights(p)
+        self._sync_curtains(p)
         rt = (p.get("scene_state") or {}).get("router")
         if rt and p.get("scan"):  # 책상을 치우거나 옮기면 그 위 공유기도 같이 내려온다
             rt["height_m"] = self._surface_top(p, tuple(rt["center_xz"]))
@@ -1228,8 +1230,41 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
                 self.db.put("zone", zid, z, parent=pid)
 
     def list_zones(self, pid: str) -> list[dict]:
-        self.get_project(pid)
-        return self.db.list("zone", parent=pid)
+        p = self.get_project(pid)
+        zones = self.db.list("zone", parent=pid)
+        # 예전 자동 영역 바로잡기: 고칠 게 있을 때만 저장한다 (읽기만 하는 요청이 집을 바꾸지 않게).
+        # shortcut: 같은 영역 모양이면 다시 보지 않는다. 벽만 고쳐 새로 생긴 좁은 칸은 영역을 고칠 때까지 그대로
+        seen = self.__dict__.setdefault("_tidy_seen", {})
+        key = tuple((z["zone_id"], z.get("name"), len(z.get("polygon_m") or [])) for z in zones)
+        if zones and seen.get(pid) != key:
+            seen[pid] = key
+            if self._tidy_auto_zones(pid, p, zones):
+                zones = self.db.list("zone", parent=pid)
+                seen[pid] = tuple((z["zone_id"], z.get("name"), len(z.get("polygon_m") or [])) for z in zones)
+        return zones
+
+    def _tidy_auto_zones(self, pid: str, p: dict, zones: list[dict]) -> bool:
+        """도면 방 이름으로 미리 만든 예전 영역 바로잡기 (worker.rooms.auto_zone_fixes): 붙박이장·좁은 칸의 '방'은 지우고(되돌리기로 살림),
+        발코니 칸의 '방'은 발코니로, 여러 방 이름을 이어 붙인 이름은 하나로. 바꾼 게 있으면 True"""
+        from recommender.areas import purposes_of_name
+        from worker.rooms import auto_zone_fixes, balconies, find_rooms, is_nook
+
+        try:
+            room = self._standing(self.get_room(pid), p)
+            cells, sides = find_rooms(room.walls)
+            fixes = auto_zone_fixes(zones, cells, room.labels, {c["room_id"] for c in cells if is_nook(c)},
+                                    balconies(cells, sides, room.walls, room.openings))
+        except Exception:  # 벽이 열린 스캔 등은 칸을 못 나눈다
+            return False
+        for zid, name in fixes:
+            try:
+                if name is None:
+                    self.delete_zone(pid, zid)
+                else:
+                    self.update_zone(pid, zid, name=name, purpose=(purposes_of_name(name) or ["other"])[0])
+            except (Invalid, NotFound):
+                continue
+        return bool(fixes)
 
     def get_zone(self, pid: str, zid: str) -> dict:
         z = self.db.get("zone", zid)
@@ -1356,7 +1391,7 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         sides = 벽마다 왼쪽·오른쪽 면이 보는 방 (벽 start→end 방향 기준)
         zone_sides = 같은 모양으로 벽면마다 닿은 그린 영역 (영역 단위로 벽지 칠하기)
         bath_sinks = 개수대 가운데 욕실 세면대인 것 (주방 싱크대로 셈하지 않는다)"""
-        from worker.rooms import area_sides, bath_sinks, find_rooms, is_nook, name_rooms
+        from worker.rooms import area_sides, balconies, bath_sinks, find_rooms, is_nook, name_rooms
 
         p = self.get_project(pid)
         room = self._standing(self.get_room(pid), p)
@@ -1372,7 +1407,7 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         rooms = [r for r in rooms if not is_nook(r)]
         keep = {r["room_id"] for r in rooms}
         sides = {w: {k: [g for g in segs if g[2] in keep] for k, segs in s.items()} for w, s in sides.items()}
-        named = name_rooms(rooms, things, room.labels)
+        named = name_rooms(rooms, things, room.labels, balconies(rooms, sides, room.walls, room.openings))
         zones = [z for z in self.list_zones(pid) if len(z.get("polygon_m") or []) >= 3]
         zone_sides = area_sides(room.walls, [{"id": z["zone_id"], "polygon": z["polygon_m"]} for z in zones]) if zones else {}
         sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
@@ -1381,11 +1416,13 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
 
     def _raw_bath_sinks(self, pid: str, room) -> set[str]:
         """불러오는 중인 스캔 그대로의 room에서 욕실 세면대 id (get_room을 다시 부르지 않는다). 못 나누면 빈 집합"""
-        from worker.rooms import bath_sinks, find_rooms, is_nook, name_rooms
+        from worker.rooms import balconies, bath_sinks, find_rooms, is_nook, name_rooms
 
         try:
             things = [(o.category, (o.position[0], o.position[2])) for o in room.objects]
-            named = name_rooms([r for r in find_rooms(room.walls)[0] if not is_nook(r)], things, room.labels)
+            cells, sides = find_rooms(room.walls)
+            cells = [r for r in cells if not is_nook(r)]
+            named = name_rooms(cells, things, room.labels, balconies(cells, sides, room.walls, room.openings))
             sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
             return bath_sinks(sinks, named, self.list_zones(pid), things)
         except Exception:
