@@ -492,7 +492,6 @@ class Service(DesignMixin, DoorMixin, LightMixin, LaundryMixin, ComboMixin, Phot
         # 프로젝트 상태
         p = {k: v for k, v in p.items() if k in self._KEEP}
         p.update(st["project"])
-        self._save_project(p)
         # 영역
         for z in self.db.list("zone", parent=pid):
             self.db.delete("zone", z["zone_id"])
@@ -504,6 +503,9 @@ class Service(DesignMixin, DoorMixin, LightMixin, LaundryMixin, ComboMixin, Phot
             m = st["measured"].get(w.wall_id)
             w.measured = MeasuredDims.model_validate(m) if m else None
         self._save_room(pid, room)
+        # 저장본의 가구·문은 저장본의 실측값과 함께 판정한다. 먼저 저장하면
+        # 복원 전 낮은 천장/주변 조건으로 열린 문을 줄인 뒤 되살릴 수 없다.
+        self._save_project(p)
         self._rebuild(pid)
         return self.get_project(pid)
 
