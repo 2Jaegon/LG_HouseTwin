@@ -2809,7 +2809,7 @@ export async function customer(pid) {
     d = fitMove(w, Math.round(d * 1000) / 1000).d;
     if (Math.abs(d) < 0.001) { toast("옮길 거리를 mm로 적어 주세요", true); return; }
     const r = await wallOp(`${w.wall_id}/move`, { distance_m: d });
-    wallMove.d = 0; wallMove.stop = null; peekKey = "";
+    wallMove.d = 0; wallMove.stop = null; peekKey = ""; peek = null;
     if (r.removed?.includes(w.wall_id)) { wallMove.id = null; viewer.markWall(null); } // 합쳐 없어진 벽의 바닥 표시가 남지 않게
     toast(r.carried ? `벽을 새시와 합친 뒤 새시째 바깥으로 옮겼어요 (발코니 확장). 그 벽의 문·창은 없앴어요`
       : r.merged ? "벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 문·창은 없앴어요"
@@ -2819,7 +2819,7 @@ export async function customer(pid) {
     if (wallMove) { viewer.setTape(null); renderInspector(); if (!wallMove.id) setHint(MOVE_HINT); }
   });
   const PICKED_HINT = "옮길 자리(나란한 벽이나 바닥)를 누르면 그리로 옮겨요 · 벽을 누른 채 끌어도 돼요 · 오른쪽에 mm로 적어도 돼요 · Esc 그만";
-  let peekKey = ""; // 같은 자리 위에서는 미리 보기를 다시 그리지 않는다
+  let peekKey = "", peek = null; // 같은 자리 위에서는 미리 보기를 다시 그리지 않는다. peek: 지금 미리 보여 주는 옮길 자리
   moveWallHandlers = {
     set: (on) => {
       if (on) {
@@ -2840,9 +2840,11 @@ export async function customer(pid) {
     pick: (id) => {
       if (!wallMove || !wallById(id)) return;
       // 벽을 고른 채 나란한 다른 벽을 누르면 고른 벽을 그 벽 줄까지 옮긴다 (지예: 옮길 벽을 고르고 어디로 옮길지 누르면 이동). 같은 줄이거나 나란하지 않으면 그 벽을 고른다
-      const cur = wallMove.id && wallById(wallMove.id), t = cur && moveTarget(cur, { wall: wallById(id) }, room.walls);
+      const cur = wallMove.id && wallById(wallMove.id);
+      // 미리 보기로 옮겨 그린 그 벽을 누른 것: 보여 준 자리로 옮긴다 (벽이 커서 밑으로 와 있다)
+      const t = cur && id === cur.wall_id && peek?.act === "move" ? peek : cur && moveTarget(cur, { wall: wallById(id) }, room.walls);
       if (t?.act === "move") { wallMove.d = t.d; wallMove.stop = t.stop; showMove(); moveTo(t.d); return true; }
-      wallMove.id = id; wallMove.d = 0; wallMove.stop = null; selOp = null; peekKey = ""; // 방금 넣은 창 막대는 닫는다
+      wallMove.id = id; wallMove.d = 0; wallMove.stop = null; selOp = null; peekKey = ""; peek = null; // 방금 넣은 창 막대는 닫는다
       showMove();
       setHint(PICKED_HINT);
       renderInspector(); draw();
@@ -2856,10 +2858,12 @@ export async function customer(pid) {
     hover: (p) => {
       const w = wallMove?.id && wallById(wallMove.id);
       if (!w) return;
-      const t = p ? moveTarget(w, hoverWallId ? { wall: wallById(hoverWallId) } : { point: p }, room.walls) : null;
+      // 미리 보기로 옮겨 그린 고른 벽 위에 있으면 그 밑 바닥 자리로 본다 (안 그러면 미리 보기가 켜졌다 꺼졌다 한다)
+      const self = hoverWallId === w.wall_id, over = hoverWallId && !self ? { wall: wallById(hoverWallId) } : { point: p };
+      const t = p && !(self && peek?.act !== "move") ? moveTarget(w, over, room.walls) : null;
       const key = t ? `${t.act}:${t.d ?? t.wall_id}` : "";
       if (key === peekKey) return;
-      peekKey = key;
+      peekKey = key; peek = t;
       if (t?.act === "move") { showMove(t.d, t.stop, true); setHint(`누르면 여기로 옮겨요 · ${moveNote(w, t.d, t.stop)}`); return; }
       showMove();
       setHint(t?.act === "pick" ? "누르면 이 벽을 골라요" : PICKED_HINT);

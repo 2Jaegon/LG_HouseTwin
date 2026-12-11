@@ -39,3 +39,12 @@ test("벽 카드: '옮기기' 아래 '바깥쪽으로'와 '단면' 아래 '벽 �
   assert.doesNotMatch(src, /class="sz-f">바깥쪽으로</);
   assert.doesNotMatch(src, /wsRow\("h", "벽 높이"/);
 });
+
+test("벽 고치기 중에는 3D 위 안내 한 줄이 보인다 (평소엔 숨김)", () => {
+  const css = fs.readFileSync(new URL('../../apps/web/studio.css', import.meta.url), 'utf8');
+  assert.match(css, /\.studio:not\(\.app\)\.wall-sel \.canvas \.hint:not\(:empty\) \{ display: block; \}/);
+});
+
+test("미리 보기로 옮겨 그린 고른 벽을 누르면 보여 준 자리로 옮긴다 (벽이 커서 밑에 와 있다)", () => {
+  assert.match(src, /id === cur\.wall_id && peek\?\.act === "move" \? peek/);
+});

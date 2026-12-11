@@ -1608,11 +1608,12 @@ export function makeViewer(el, handlers = {}) {
     }
     if (wallHoverMode && model && !e.buttons) {
       setNdc(e);
-      const walls = [];
-      model.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible) walls.push(o); });
-      const o = ray.intersectObjects(walls, false)[0]?.object || null;
-      hoverWall(o);
-      handlers.onWallHover?.(o ? (wallChainMode ? wallChainInfo().byId.get(o.name)?.wall_id || o.name : o.name) : null);
+      // 누를 때(pick)와 같이 문·창도 그 벽으로 본다: 새시처럼 거의 창인 벽도 가리키면 그 벽 (안 그러면 미리 보기와 누른 결과가 다르다)
+      const walls = [], nameOf = (o) => (o.userData.kind === "wall" ? o.name : handlers.openingWall?.(o.name));
+      model.traverse((o) => { if (o.isMesh && o.visible && (o.userData?.kind === "wall" || (handlers.openingWall && !o.userData.shared && (o.userData?.kind === "door" || o.userData?.kind === "window")))) walls.push(o); });
+      const h = ray.intersectObjects(walls, false).find((q) => nameOf(q.object)), name = h && nameOf(h.object);
+      hoverWall(h?.object.userData.kind === "wall" ? h.object : null);
+      handlers.onWallHover?.(name ? (wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name) : null);
     }
     if (stretchDrag) { moveStretch(e); return; }
     if (ringDrag) { moveRing(e); return; }

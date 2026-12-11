@@ -509,6 +509,7 @@
 .fit-badge b { font-weight: 700; }
 .fit-badge span { font-size: 12px; font-weight: 500; }
 .studio:not(.app) .hint { display: none; }
+.studio:not(.app).wall-sel .canvas .hint:not(:empty) { display: block; } /* 벽 고치기: 누르면 어디로 갈지 한 줄 (지예: 눌러도 아무 표시가 없었다) */
 
 /* 오른쪽 작업 정보 */
 .studio:not(.app) .side .side-body { display: flex; flex-direction: column; gap: 16px; }

@@ -90,7 +90,7 @@ test("옮긴 벽과 따라 늘고 주는 옆 벽 자리 (3D 미리 보기)", asy
 
 test("범위 끝에서 멈추면 안내에 그만큼이 끝이라고 쓴다", async () => {
   const { moveNote } = await import("../../apps/web/js/wallmove.js");
-  assert.match(moveNote(w3, -3, { kind: "limit" }, walls), /안쪽으로 3,000 mm · 더 옮기면 옆 벽 끝을 넘어가요/);
+  assert.match(moveNote(w3, -3, { kind: "limit" }, walls), /안쪽으로 3,000 mm · 여기가 끝이에요 \(더 옮기면 옆 벽 끝을 넘어가요\)/);
 });
 
 // 창·문을 벽 따라 옮기기 (서버 worker/tidy.resize_opening offset_m과 같은 규칙)
@@ -126,6 +126,7 @@ test("나란한 벽 줄에 붙으면 안내는 '하나로 합쳐요', 지나가�
   assert.equal(r.stop.kind, "line");
   assert.match(moveNote(jog[3], r.d, r.stop, jog), /하나로 합쳐요/);
   assert.match(moveNote(jog[3], 2.4, null, jog), /새시와 합친 뒤 새시째 바깥으로 900 mm/);
+  assert.match(moveNote(jog[3], 2.4, { kind: "limit", end: "max" }, jog), /새시째 바깥으로 900 mm.*끝/); // 끝에 닿아도 새시째 간다는 것은 말한다
 });
 
 test("몇 cm 어긋나 겹친 스캔 벽은 '지나갈 수 없는 벽'이 아니다", async () => {
