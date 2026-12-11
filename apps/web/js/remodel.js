@@ -11,6 +11,7 @@ import { doorSupport } from "./rigs/parts.js";
 import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { mountLighting } from "./pendant.js";
+import { mountCurtains } from "./curtain.js";
 import { mountLaundryPanel } from "./laundrypanel.js";
 import { applianceSelection, confirmedApplianceSelection, createApplianceEntry, createInlineApplianceSelection, inlineApplianceCardHtml, inlineApplianceEntryHtml, hasConfirmedAppliances, plannedApplianceProfile, planningEntryStart } from "./applianceentry.js";
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
@@ -86,6 +87,7 @@ export async function customer(pid) {
   const token = new URLSearchParams(location.hash.split("?")[1] || "").get("t");
   const saved = uiState(pid); // 다른 화면에 다녀와도 보던 그대로
   let lighting=null,lightModels=[],lightArm=null,lightRealState=null,selectedLightId=null;
+  let curtains=null,curtainModels=[],curtainArm=null; // 이중 커튼 패널(curtain.js)·창 고르기 중이면 고른 창을 넘길 함수
   let laundryPanel=null,laundryRealState=null;
   function previewStyle(){studio.classList.toggle('scene-preview',!!(lightRealState||laundryRealState));}
   function restoreLightPreview(){if(lightRealState){project.scene_state=lightRealState;lightRealState=null;previewStyle();draw();}}
@@ -116,6 +118,7 @@ export async function customer(pid) {
           <nav class="lib-tabs" id="libTabs" role="tablist" aria-label="카테고리">
             <button role="tab" data-tab="all">전체</button><button role="tab" data-tab="lg">LG 가전</button><button role="tab" data-tab="furniture">가구</button><button role="tab" data-tab="storage">수납</button><button role="tab" data-tab="kitchen" title="빌트인 주방">주방</button><button role="tab" data-tab="decor">소품</button><button role="tab" data-tab="finish">벽지·바닥</button></nav>
           <section id="lightingLib" aria-label="조명 배치" hidden></section>
+          <section id="curtainLib" aria-label="커튼" hidden></section>
           <section class="decor-lib" id="decorLib" aria-label="벽체·가구·수납·소품·벽지·바닥"></section>
           <!-- 대분류(주방·세탁·TV·공기)를 먼저 고르고, 그 안의 품목을 바로 아래 줄에서 고른다 (LGE.COM·삼성닷컴·다나와와 같은 순서) -->
           <section class="grp-pick lg-part" id="grpPick" aria-label="가전 대분류"></section>
@@ -564,10 +567,10 @@ export async function customer(pid) {
   };
   const viewer = startEditorViewer(makeViewer, document.getElementById("viewer"), {
     onWalkStop: () => setTouring(false), // 직접 걷거나 화면을 누르면 이어 보기를 멈춘다
-    canDrag: (id) => !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && id === selPl && !isLocked(id) && !hungId(id),
+    canDrag: (id) => !curtainArm && !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && id === selPl && !isLocked(id) && !hungId(id),
     // 고른 물건만 누른 채 끌면 잡힌다 (IKEA·Planner 5D처럼 먼저 눌러 고르고 옮긴다). 안 고른 물건 위에서 끌면 화면이 돈다
     // 고정한 물건은 끌어도 안 움직인다. 잡은 채 휠이나 E+마우스로 돌린다
-    canGrab: (hit) => !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && !wallDraw && !wallPicking && !wallMove && !measuring && !furnPick
+    canGrab: (hit) => !curtainArm && !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && !wallDraw && !wallPicking && !wallMove && !measuring && !furnPick
       && (hit.type === "placement" ? hit.id === selPl || (multi.size >= 2 && multi.has(cabHost(hit).id)) : hit.id === selObj) && !isLocked(hit.id),
     onGrab: (hit, point) => {
       hit = cabHost(hit);
@@ -624,12 +627,18 @@ export async function customer(pid) {
     },
     onClick: ({ hit, point, event }) => {
       if (!project || !room) return; // 집을 다 받기 전에 누른 것은 넘긴다
+      if(curtainArm){curtainArm(hit||{});return;} // 커튼 달 창 고르기: 창이 아니면 패널이 '창문을 골라 주세요'
       if(lightArm&&point){lightArm(point,hit||{});return;}
       if(laundryRealState){laundryPanel?.dispose();laundryPanel=null;}
       if(hit?.type==='light'){
         laundryPanel?.dispose();laundryPanel=null;selPl=null;selObj=null;
         setLibTab('decor');openLib(true);lighting?.select(hit.id);draw();renderInspector();return;
       }
+      if(hit?.type==='curtain'){
+        laundryPanel?.dispose();laundryPanel=null;selPl=null;selObj=null;lighting?.select(null);
+        setLibTab('decor');openLib(true);curtains?.select(hit.id);draw();renderInspector();return;
+      }
+      if(!runEd&&curtains?.selected())curtains.select(null);
       if(!runEd&&(selectedLightId||lightRealState))lighting?.select(null);
       if (measuring) { if (hit?.type === "wall") measureWall(hit.id); return; }
       if (wallMove) { if (hit?.type === "wall") moveWallHandlers.pick?.(hit.id); else if (point) moveWallHandlers.to(point); return; } // 바닥을 누르면 고른 벽을 그 자리로 (지예: 전에는 닫혀 아무 일도 없어 보였다). 그만은 Esc·닫기
@@ -1167,6 +1176,9 @@ export async function customer(pid) {
   window.__lgbDoorNode = (id,part) => viewer.doorNode(id,part);
   window.__lgbLights = () => project?.scene_state.ceiling_lights || [];
   window.__lgbLightInfo = id => viewer.lightInfo(id);
+  window.__lgbCurtains = () => project?.scene_state.curtains || [];
+  window.__lgbCurtainInfo = id => viewer.curtainInfo(id);
+  window.__lgbCurtainNode = (id, name) => viewer.curtainNode(id, name);
   window.__lgbLightGlow = () => viewer.lightGlow();
   window.__lgbWalkAt = (pos, yaw, pitch) => viewer.walkPlace(pos, yaw, pitch);
   window.__lgbDoors = id => viewer.doorsOf(id);
@@ -1336,6 +1348,7 @@ export async function customer(pid) {
   function renderDecorLib() {
     const box = document.getElementById("decorLib");
     document.getElementById('lightingLib').hidden=!['all','decor'].includes(libTab);
+    document.getElementById('curtainLib').hidden=!['all','decor'].includes(libTab);
     renderDesignEntry();
     if (libTab === "finish") { renderFinishes(); return; }
     const groups = libTab === "all" ? SECTION : SECTION.filter(([g]) => g === libTab);
@@ -1373,6 +1386,7 @@ export async function customer(pid) {
   let benefitMeta = null;
   const setLibTab = (t) => {
     if(!['all','decor'].includes(t)&&(selectedLightId||lightArm||lightRealState))lighting?.select(null);
+    if(!['all','decor'].includes(t)&&(curtains?.selected()||curtainArm))curtains?.select(null);
     libTab = t;
     libAside.dataset.tab = t;
     document.querySelectorAll("#libTabs [data-tab]").forEach((b) => { const on = b.dataset.tab === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
@@ -2174,6 +2188,7 @@ export async function customer(pid) {
   svg.onpointerdown = (e) => {
     if (!pv) return;
     const p = pv.toWorld(e);
+    if(curtainArm){const placed=e.target.closest('[data-pl]');curtainArm(placed?{type:'placement',id:placed.dataset.pl}:{});return;} // 평면도에서는 직접 넣은 창만 (스캔 창은 패널 목록·3D에서)
     if(lightArm){const placed=e.target.closest('[data-pl]'),object=e.target.closest('[data-obj]');lightArm(p,placed?{type:'placement',id:placed.dataset.pl}:object?{type:'object',id:object.dataset.obj}:{});return;}
     if (wallMove) { // 확장: 평면에서도 벽을 눌러 고르고, 누른 채 끌어 옮긴다
       const l = e.target.closest("[data-wall]");
@@ -4244,6 +4259,7 @@ export async function customer(pid) {
     if (!drag3d) viewer.setPlacements(project.scene_state.placements, selPl);
     viewer.setAssembly(project.scene_state.kitchen_assembly || null, project.scene_state.placements);
     viewer.setCeilingLights(project.scene_state.ceiling_lights||[],lightModels);
+    viewer.setCurtains(project.scene_state.curtains||[],curtainModels);
     viewer.selectCeilingLight(selectedLightId);
     viewer.setHoodCandidates(drag3d ? [] : hoodCands());
     syncBanner();
@@ -4841,20 +4857,21 @@ export async function customer(pid) {
     return (chain = chain.catch((e) => console.error("다시 읽기 실패", e)).then(() => load(force)));
   };
   const load = async (force) => {
-    if (drag || drag3d || runEd || lightRealState || laundryRealState) return; // 미리보기 중에는 저장된 장면으로 덮지 않는다
+    if (drag || drag3d || runEd || lightRealState || laundryRealState || curtains?.busy()) return; // 미리보기 중에는 저장된 장면으로 덮지 않는다
     const seen = editSeq;
     const v = (await api(`/api/projects/${pid}/version`)).version;
     if (!force && v === version) return;
     const got = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`),
       api(`/api/projects/${pid}/rooms`).catch(() => ({ rooms: [], sides: {} })), api(`/api/projects/${pid}/home`).catch(() => null),
       api(`/api/projects/${pid}/floorplan/compare`).catch(() => null)]);
-    if (seen !== editSeq || drag || drag3d || runEd || lightRealState || laundryRealState || inlineAppliances?.state().saving) return; // await 동안 시작한 편집·미리보기는 덮지 않는다
+    if (seen !== editSeq || drag || drag3d || runEd || lightRealState || laundryRealState || curtains?.busy() || inlineAppliances?.state().saving) return; // await 동안 시작한 편집·미리보기는 덮지 않는다
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
     [project, room, zones, ROOMS, homeInfo, dims] = got;
     refreshDesignRecommendations();
     inlineAppliances?.sync(applianceSelection(homeInfo?.profile,project.scene_state?.kitchen_assembly));
     lighting?.refreshContext();
+    curtains?.refresh(); // 창 목록(커튼 있음·크기)과 고른 커튼 상태(열림·이슈)를 새 장면으로 다시 그린다
     if(!appliancePickPromise)renderDecorLib();
     viewer.setTurn(viewTurnDeg(project, room)); // 스캔 + 도면 집: 3D 첫 시점도 올린 도면 방향으로
     viewer.setHomeMarks(homeMarks(homeInfo));
@@ -4924,6 +4941,14 @@ export async function customer(pid) {
       },
     });
     cleanup.push(()=>{laundryPanel?.dispose();lighting?.dispose();});
+    curtains=mountCurtains(document.getElementById('curtainLib'),{
+      pid,api,toast,viewer,getScene:()=>project.scene_state,
+      onModels:rows=>{curtainModels=rows;draw();},
+      arm:fn=>{arm(null);viewer.cancelHold();lighting?.select(null);curtainArm=fn;viewer.setWindowPick(true);setHint('커튼을 달 창을 눌러 주세요');},
+      disarm:()=>{curtainArm=null;viewer.setWindowPick(false);setHint();},
+      onScene:async response=>{if(response?.scene_state){project.scene_state=response.scene_state;draw();}await refresh(true);},
+    });
+    cleanup.push(()=>{curtains?.dispose();curtains=null;});
     rememberHome(pid, token || project.share_token);
     // 저장 · 불러오기: 로그인을 안 했으면 누를 때 로그인을 안내한다
     const file = mountSaveBar(document.getElementById("savebar"), pid, () => token || project.share_token);
