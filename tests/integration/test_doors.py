@@ -263,3 +263,24 @@ def test_other_confirmed_models_keep_their_supported_operation(env, did):
     d = r.json()["door"]
     assert d["status"] == "installed" and d["operation"] == operation
     assert d["limit"]["unit"] == ("deg" if operation == "swing" else "mm")
+
+
+def test_restore_snapshot_uses_restored_measurements_before_clamping_saved_door(env):
+    _, svc, pid, _ = env
+    user = {"user_id": "audit", "role": "admin", "name": "문 검수"}
+    original_zone = svc.create_zone(pid, "living", [[.2, .2], [2, .2], [2, 2], [.2, 2]], name="저장한 영역")
+    installed = put(env, body(state={"value": 980})).json()["door"]
+    snapshot = svc.save_snapshot(pid, user, label="높은 천장과 열린 문")
+    from core.models import MeasuredDims
+    room = svc._load_room(pid)
+    room.walls[0].measured = MeasuredDims(height_m=2.27, by="technician")
+    svc._save_room(pid, room)
+    assert saved(env)[0]["state"]["value"] == 0
+    svc.create_zone(pid, "living", [[3, 2], [4, 2], [4, 3], [3, 3]], name="나중 영역")
+    svc.restore_save(pid, snapshot["save_id"], user)
+    restored = saved(env)[0]
+    assert restored["install_id"] == installed["install_id"]
+    assert restored["state"]["value"] == 980  # not clamped against the pre-restore 2270mm ceiling
+    assert restored["limit"]["value"] == 980
+    assert svc._load_room(pid).walls[0].measured is None
+    assert [z["zone_id"] for z in svc.list_zones(pid)] == [original_zone["zone_id"]]
