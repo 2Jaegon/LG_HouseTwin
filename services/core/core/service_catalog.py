@@ -55,6 +55,20 @@ class CatalogPlacementMixin:
             raise _invalid("선택한 장 크기를 임의로 바꾸지 않아요. 유효한 부재 치수를 골라 주세요")
         return cfg
 
+    def _catalog_model_metadata(self, prod, size, base_m):
+        """판정·미리보기·실제 적용에서 같은 GLB 기준 높이와 장 부재를 쓴다."""
+        metadata = {}
+        cabinet = self._catalog_cabinet(prod, size, base_m)
+        if cabinet:
+            metadata["cab"] = cabinet
+        lowered = drop_m(prod.sku)
+        if lowered:
+            metadata["drop_m"] = lowered
+        envelope = self._env_m({"sku": prod.sku, "size_m": list(size), **metadata})
+        if envelope:
+            metadata["env_m"] = envelope
+        return metadata
+
     def _catalog_pose_result(self, room, p, prod, center_xz, yaw_rad, base_m=None, installation_surface=None, exclude=None):
         if not isinstance(center_xz, (tuple, list)) or len(center_xz) != 2 or not all(_number(v) for v in center_xz) or not _number(yaw_rad):
             raise _invalid("위치와 방향은 유한한 숫자로 입력해 주세요")
@@ -170,12 +184,7 @@ class CatalogPlacementMixin:
                 reason["verdict"] = "no_fit"
         candidate = {"placement_id": exclude or "__catalog_preview__", "sku": prod.sku, "center_xz": list(pose.center_xz),
                      "yaw_rad": pose.yaw_rad, "size_m": list(result.size_m or size), "base_m": result.base_m}
-        cab = self._catalog_cabinet(prod, result.size_m or size, result.base_m)
-        if cab:
-            candidate["cab"] = cab
-        if drop_m(prod.sku):
-            candidate["drop_m"] = drop_m(prod.sku)
-        candidate["env_m"] = self._env_m(candidate) or {}
+        candidate.update(self._catalog_model_metadata(prod, result.size_m or size, result.base_m))
         omitted = [i for i in (exclude, host.get("id") if host else None) if i]
         mine = body(candidate)
         wall_ids = {w.wall_id for w in room.walls} | {x["placement_id"] for x in ss.get("placements") or [] if x.get("sku") in ("decor:wall", "decor:partition")}
@@ -189,7 +198,7 @@ class CatalogPlacementMixin:
                 break
         if kind != "opening" and not fits_floor([body(candidate)], [0, 0], floors_from(room)):
             add("outside_floor", "제품 전체가 도면 안에 들어와야 해요")
-        top = result.base_m + height + candidate["env_m"].get("top", 0)
+        top = result.base_m + height + candidate.get("env_m", {}).get("top", 0)
         ceiling = self._ceiling_data(p, room)
         base = (ceiling.get("base") or {}).get("mm")
         if base and top > base/1000 + 1e-6:
@@ -211,6 +220,8 @@ class CatalogPlacementMixin:
         out = r.to_dict()
         out["pose"] = {"center_xz": list(r.pose.center_xz), "yaw_rad": r.pose.yaw_rad, "wall_id": r.pose.wall_id}
         out["base_m"] = r.base_m
+        if r.size_m:
+            out.update(self._catalog_model_metadata(prod, r.size_m, r.base_m))
         out["gaps"] = self._gaps(room, p, prod, r.pose, exclude, r.base_m)
         return out
 
@@ -220,25 +231,18 @@ class CatalogPlacementMixin:
             problems = [x["label"] for x in r.reasons if x["verdict"] == "no_fit"]
             raise _invalid(" · ".join(problems) or "제품 치수와 설치 면을 확인해 주세요")
         opt = self._color_option(prod, color)
-        cab = self._catalog_cabinet(prod, r.size_m, r.base_m)
+        metadata = self._catalog_model_metadata(prod, r.size_m, r.base_m)
         x = {"placement_id": self.db.next_id("pl"), "sku": prod.sku, "zone_id": None, "center_xz": list(r.pose.center_xz),
              "yaw_rad": r.pose.yaw_rad, "size_m": list(r.size_m), "wall_id": r.pose.wall_id, "color": opt.color if opt else None,
              "hex": opt.hex_approx if opt else None, "verdict": r.verdict.value, "reasons": r.reasons,
              "base_m": r.base_m, "on": r.on, "tabletop": can_sit(prod), "catalog_strict": True,
-             "installation_surface": copy.deepcopy(installation_surface)}
+             "installation_surface": copy.deepcopy(installation_surface), **metadata}
         if floats(prod):
             x["float" if prod.category == ISLAND_HOOD else "hung"] = True
         if is_decor(prod.sku):
             x["kind"] = "decor"
-        if cab:
-            x["cab"] = cab
-            if cab["kind"] == "counter":
-                x["float"] = True
-        if drop_m(prod.sku):
-            x["drop_m"] = drop_m(prod.sku)
-        env = self._env_m(x)
-        if env:
-            x["env_m"] = env
+        if (metadata.get("cab") or {}).get("kind") == "counter":
+            x["float"] = True
         p["scene_state"]["placements"].append(x)
         self._save_project(p)
         out = self._rebuild(pid)
