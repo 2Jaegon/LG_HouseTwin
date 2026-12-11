@@ -303,6 +303,21 @@ def test_walk_plan_is_calm():
     assert "#c99a6b" not in base and "#86bde3" not in base
 
 
+def test_walk_plan_stays_when_a_sim_is_on():
+    """지예: 걸어 보기에서 채광·와이파이·동선을 켜면 왼쪽 큰 도면이 사라졌다.
+    정보 칸이 차도 걸어 보기 도면은 그대로 두고, 칸과 접기 단추는 도면 칸 안 아래에 둔다 (3D 가운데·들를 곳 줄을 안 가리게)."""
+    css = (WEB / "studio.css").read_text(encoding="utf-8")
+    assert "\n.canvas:has(.sheet:not(:empty)) .minimap { display: none; }" not in css
+    assert ".studio:not(.walking) .canvas:has(.sheet:not(:empty)) .minimap { display: none; }" in css
+    for sel in (".sheet:not(:empty)", ".sheet-fold"):
+        rule = css.split(f".studio.walking:not(.app) .canvas {sel} {{")[1].split("}")[0]
+        assert "var(--wt-side)" in rule and "var(--wt-bottom)" in rule, sel
+    # 도면은 정보 칸 위까지만 줄어든다 (겹치지 않게). 칸 높이는 켠 것마다 달라 화면에서 재서 넘긴다
+    rule = css.split(".studio.walking:not(.app) .canvas:has(.sheet:not(:empty)) .minimap {")[1].split("}")[0]
+    assert "var(--sheet-h" in rule
+    assert '"--sheet-h"' in REMODEL and "ResizeObserver" in REMODEL
+
+
 def test_plan_draws_furniture_as_symbols():
     """지예: 네모만 있는 도면은 성의 없어 보인다. 가구는 평면도 기호로, 들를 곳 점은 빨간 테두리 없이."""
     plan = (WEB / "js" / "plan.js").read_text(encoding="utf-8")

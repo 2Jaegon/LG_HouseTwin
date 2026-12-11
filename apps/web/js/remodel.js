@@ -306,6 +306,8 @@ export async function customer(pid) {
     simFold.textContent = on ? "정보 펼치기" : "정보 접기";
     simFold.setAttribute("aria-expanded", !on);
   };
+  // 걸어 보기의 큰 도면은 정보 칸 위까지만 (칸 높이는 켠 것마다 달라 재서 CSS로 넘긴다)
+  new ResizeObserver(([e]) => studio.querySelector(".canvas").style.setProperty("--sheet-h", `${e.target.offsetHeight}px`)).observe(document.getElementById("simctl"));
   if (saved.libFolded) foldLib(true);
   studio.addEventListener("click", (e) => { if (e.target === studio) openLib(false); }); // 서랍 바깥 어두운 곳
   document.getElementById("q").addEventListener("focus", () => { if (studio.classList.contains("app")) openLib(true); });
