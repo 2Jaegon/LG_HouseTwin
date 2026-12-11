@@ -33,6 +33,10 @@ PLAN_GEMINI_EFFORT = os.getenv("PLAN_AI_GEMINI_EFFORT") or "low"
 # 무료 Gemini는 혼잡하면 503을 자주 준다 (2026-12-07 실측: 4번 중 3번). 숫자 읽기가 503 한 번에 다음 길로 넘어가지 않게
 # 이만큼 쉬고 한 번 더 묻는다. 시간 초과는 다시 묻지 않는다 (위 TIMEOUT_S)
 BUSY_WAIT_S = float(os.getenv("PLAN_AI_BUSY_WAIT_S") or 3)
+# 방 이름은 덤이 아니다: 못 읽으면 발코니를 몰라 바깥 턱이 천장까지 막히고 영역이 전부 '방 N'이 된다
+# (젼집 도면, 2026-12-10 Gemini 503 두 번). 혼잡이면 3·6·9초 쉬며 네 번까지 묻는다
+SPACE_TRIES = 4
+NAMES_FAILED_NOTE = "방 이름을 읽지 못해 발코니·방 구분 없이 만들었어요. 발코니 바깥 턱이 천장까지 막혀 보일 수 있으니 잠시 뒤 도면으로 다시 만들어 주세요"
 
 SYSTEM = """집 평면도 한 장을 보고 벽, 문, 창의 위치를 mm 좌표로 옮겨 적는다.
 
@@ -194,15 +198,16 @@ def _busy(e: Exception) -> bool:
     return code == 429 or (isinstance(code, int) and code >= 500)
 
 
-def _ask(client, provider: str, system: str, content: list[dict], schema=PlanRead):
-    try:
-        return _ask_once(client, provider, system, content, schema)
-    except Exception as e:
-        if not _busy(e):
-            raise
-        log.warning("도면 읽기 AI 혼잡, %.0f초 뒤 한 번 더 (%s): %s", BUSY_WAIT_S, provider, e)
-        time.sleep(BUSY_WAIT_S)
-        return _ask_once(client, provider, system, content, schema)
+def _ask(client, provider: str, system: str, content: list[dict], schema=PlanRead, tries: int = 2):
+    for i in range(1, tries):
+        try:
+            return _ask_once(client, provider, system, content, schema)
+        except Exception as e:
+            if not _busy(e):
+                raise
+            log.warning("도면 읽기 AI 혼잡, %.0f초 뒤 한 번 더 (%s): %s", BUSY_WAIT_S * i, provider, e)
+            time.sleep(BUSY_WAIT_S * i)
+    return _ask_once(client, provider, system, content, schema)
 
 
 def _ask_once(client, provider: str, system: str, content: list[dict], schema=PlanRead):
@@ -380,7 +385,7 @@ def _read_spaces(img, res, filename: str, client, provider: str) -> list[PlanSpa
         content.append({"type": "text", "text": f"그림 {i}"})
         content.append(_image_parts(_png(c), "image/png", filename, provider)[0])
     content.append({"type": "text", "text": SPACE_ASK})
-    got = _ask(client, provider, SPACE_SYSTEM, content, schema=SpaceRead)
+    got = _ask(client, provider, SPACE_SYSTEM, content, schema=SpaceRead, tries=SPACE_TRIES)
     cells = getattr(got, "cells", None)  # 거절·빈 답이면 없다 (isinstance는 모듈을 다시 읽으면 어긋난다)
     if not cells:
         return []
@@ -483,8 +488,9 @@ def _from_pixels_inner(data: bytes, content_type: str, filename: str, client, pr
     spaces: list[PlanSpace] = []
     try:
         spaces = _read_spaces(img, res, filename, client, provider)
-    except Exception as e:  # noqa: BLE001 - 방 이름·기호는 덤이다. 못 읽어도 벽은 그대로 쓴다
+    except Exception as e:  # noqa: BLE001 - 못 읽어도 벽은 그대로 쓰되, 조용히 넘기지 않는다
         log.warning("도면 방 이름 읽기 실패 (%s): %s", provider, e)
+        res.warnings.append(NAMES_FAILED_NOTE)
     return res.plan.model_copy(update={"notes": res.warnings, "dim_values": values, "spaces": spaces})
 
 
@@ -560,7 +566,7 @@ def read_plan_cached(data: bytes, content_type: str, filename: str = "floorplan"
         READ_CACHE.move_to_end(key)
         return READ_CACHE[key].model_copy(deep=True)
     out = read_plan(data, content_type, filename)
-    if out.readable and out.walls:
+    if out.readable and out.walls and NAMES_FAILED_NOTE not in out.notes:  # 혼잡으로 못 읽은 방 이름은 다음에 다시 묻는다
         READ_CACHE[key] = out.model_copy(deep=True)
         while len(READ_CACHE) > READ_CACHE_MAX:
             READ_CACHE.popitem(last=False)
