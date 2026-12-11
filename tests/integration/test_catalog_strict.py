@@ -163,3 +163,71 @@ def test_flags_and_surface_contract_are_strict_and_finite(env):
     assert request(env, payload(strict="true")).status_code == 422
     assert request(env, payload(installation_surface={"kind": "ceiling", "id": "ceiling", "confirmed": True})).status_code == 422
     assert request(env, payload(center_xz=["NaN", 3])).status_code == 422
+
+
+def test_rejudge_keeps_catalog_floor_comparison_pose_and_condition(env):
+    body = payload()
+    placed = request(env, body).json()["placement"]
+    p = state(env)
+    env[1]._rejudge_all(env[1].get_room(env[2]), p)
+    env[1]._save_project(p)
+    again = state(env)["scene_state"]["placements"]
+    assert len(again) == 1 and again[0]["sku"] == placed["sku"]
+    assert again[0]["center_xz"] == body["center_xz"] and again[0]["yaw_rad"] == body["yaw_rad"]
+    assert again[0]["base_m"] == 0 and again[0]["verdict"] in ("conditional", "unknown")
+
+
+def test_selected_counter_moving_after_preview_is_rechecked_at_confirmation(env):
+    host(env)
+    body = payload("STRICT-CT", yaw_rad=math.pi/2, base_m=.85, installation_surface={"kind": "countertop", "id": "counter"})
+    assert request(env, body, True).json()["verdict"] != "no_fit"
+    p = state(env)
+    p["scene_state"]["placements"][0]["center_xz"] = [4, 4]
+    env[1]._save_project(p)
+    before = state(env)
+    assert request(env, body).status_code == 422 and state(env) == before
+
+
+def test_finite_actual_beam_obstruction_cannot_be_bypassed_by_scan_ceiling(env):
+    from core.models import Beam
+    room = env[1]._load_room(env[2])
+    room.beams = [Beam(beam_id="B", start=[2, 3], end=[4, 3], thickness_m=.3, bottom_m=1, top_m=2.6)]
+    env[1]._save_room(env[2], room)
+    r = request(env, payload("DEMO-RF-01"))
+    assert r.status_code == 422 and state(env)["scene_state"]["placements"] == []
+
+
+def test_strict_commit_does_not_fall_back_to_automatic_zone_placement(env):
+    before = state(env)
+    r = env[0].post(f"/api/projects/{env[2]}/placements", json={"sku": "DEMO-DW-01", "zone_id": "zone", "strict": True})
+    assert r.status_code == 422 and state(env) == before
+
+
+def test_custom_cabinet_keeps_generated_parts_without_adding_an_appliance(env):
+    r = request(env, payload("decor:cab_drawer"))
+    assert r.status_code == 200, r.text
+    x = r.json()["placement"]
+    assert x["cab"]["kind"] == "drawer" and x["cab"]["parts"]
+    assert [x["cab"]["outer_mm"][k] for k in "whd"] == [round(v*1000) for v in x["size_m"]]
+    assert len(state(env)["scene_state"]["placements"]) == 1
+
+
+def test_continuous_countertop_slab_requires_existing_support(env):
+    assert request(env, payload("decor:cab_counter")).status_code == 422
+    host(env)
+    r = request(env, payload("decor:cab_counter", yaw_rad=math.pi/2, base_m=.85,
+                             installation_surface={"kind": "countertop", "id": "counter"}))
+    assert r.status_code == 200, r.text
+    x = r.json()["placement"]
+    assert x["cab"]["kind"] == "counter" and x["cab"]["base_mm"] == 850
+    assert len(state(env)["scene_state"]["placements"]) == 2
+
+
+def test_rug_can_overlap_furniture_but_cannot_cross_walls_or_floor_boundary(env):
+    host(env)
+    r = request(env, payload("decor:rug", yaw_rad=math.pi/2, size_m=[1.2, .01, .8]))
+    assert r.status_code == 200, r.text
+    assert len(state(env)["scene_state"]["placements"]) == 2
+    before = state(env)
+    assert request(env, payload("decor:rug", center_xz=[3, .05], yaw_rad=math.pi/2, size_m=[1.2, .01, .8])).status_code == 422
+    assert state(env) == before

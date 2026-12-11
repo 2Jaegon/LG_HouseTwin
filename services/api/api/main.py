@@ -492,6 +492,12 @@ class MaterialIn(BaseModel):
     wall_id: Optional[str] = None
 
 
+class InstallationSurfaceIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["countertop", "wall", "ceiling", "opening"]
+    id: str = Field(min_length=1, max_length=100)
+
+
 class PlaceIn(BaseModel):
     """zone_id를 주면 영역 안 자동 배치, center_xz를 주면 그 자리에 놓기."""
     model_config = {"extra": "forbid"}
@@ -504,6 +510,8 @@ class PlaceIn(BaseModel):
     size_m: Optional[list[float]] = Field(None, min_length=3, max_length=3, description="꾸미기 가구 크기 (m, 폭·높이·깊이)")
     base_m: Optional[float] = Field(None, ge=0, le=10, description="벽걸이 제품을 거는 높이 (바닥에서 밑면까지, m)")
     slot: bool = Field(True, description="빌트인을 가까운 장 줄에 끼워 넣기 (겹친 장은 칸을 내준다)")
+    strict: bool = Field(False, strict=True)
+    installation_surface: Optional[InstallationSurfaceIn] = None
 
 
 class PoseIn(BaseModel):
@@ -516,6 +524,8 @@ class PoseIn(BaseModel):
     size_m: Optional[list[float]] = Field(None, min_length=3, max_length=3, description="꾸미기 가구 크기 (m, 폭·높이·깊이)")
     base_m: Optional[float] = Field(None, ge=0, le=10, description="벽걸이 제품을 거는 높이 (바닥에서 밑면까지, m)")
     slot: bool = Field(True, description="빌트인을 가까운 장 줄에 끼워 넣기 (겹친 장은 칸을 내준다)")
+    strict: bool = Field(False, strict=True)
+    installation_surface: Optional[InstallationSurfaceIn] = None
 
 
 class MoveIn(BaseModel):
@@ -913,7 +923,11 @@ def apply_material(pid: str, body: MaterialIn, s: Service = S):
 @app.post("/api/projects/{pid}/placements")
 def place(pid: str, body: PlaceIn, s: Service = S):
     if body.center_xz is not None:
-        return s.place_at(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.color, size_m=body.size_m, base_m=body.base_m, slot=body.slot)
+        exact = {"strict": True, "installation_surface": body.installation_surface.model_dump() if body.installation_surface else None} if body.strict else {}
+        return s.place_at(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.color, size_m=body.size_m, base_m=body.base_m, slot=body.slot,
+                          **exact)
+    if body.strict:
+        raise HTTPException(422, "확정할 위치를 먼저 선택해 주세요")
     if body.zone_id is None:
         raise HTTPException(422, "zone_id 또는 center_xz가 필요합니다")
     return s.place_product(pid, body.zone_id, body.sku, body.color)
@@ -1738,7 +1752,9 @@ def suggest(pid: str, body: SuggestIn, s: Service = S):
 
 @app.post("/api/projects/{pid}/pose-check")
 def pose_check(pid: str, body: PoseIn, s: Service = S):
-    return s.pose_check(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.placement_id, body.size_m, body.base_m, body.slot)
+    exact = {"strict": True, "installation_surface": body.installation_surface.model_dump() if body.installation_surface else None} if body.strict else {}
+    return s.pose_check(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.placement_id, body.size_m, body.base_m, body.slot,
+                        **exact)
 
 
 class InstallAnswerIn(BaseModel):
