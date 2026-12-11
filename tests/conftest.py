@@ -10,6 +10,8 @@ os.environ["CATALOG_LINEUP"] = "all"
 os.environ.setdefault("SHARE_GATE", "0")
 # 테스트는 운영 DB(Supabase)를 절대 쓰지 않는다. .env보다 먼저 비워 둔다 (config는 setdefault로 읽음)
 os.environ["DATABASE_URL"] = ""
+os.environ["DATABASE_PASSWORD"] = ""
+os.environ["DB_BACKEND"] = ""
 os.environ.setdefault("PLAN_AI_PER_HOUR", "100000")  # 도면 올리기 횟수 제한도 test_share_gate.py에서만 본다
 
 

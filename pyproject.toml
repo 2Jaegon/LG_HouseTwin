@@ -15,6 +15,8 @@ dependencies = [
   "anthropic>=0.70",
   "openai>=1.60",
   "psycopg[binary,pool]>=3.2",
+  "alembic>=1.13",
+  "sqlalchemy>=2.0",
 ]
 
 [project.optional-dependencies]

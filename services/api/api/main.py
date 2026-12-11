@@ -2699,6 +2699,11 @@ if WEB_DIR.exists():
 
 def run():
     import uvicorn
+    from core.store_pg import DatabaseSetupError
+    try:
+        get_service()  # 저장소 설정이 틀렸으면 첫 요청이 아니라 켤 때 확인할 점을 보이고 멈춘다
+    except DatabaseSetupError as e:
+        raise SystemExit(str(e)) from None
     uvicorn.run("api.main:app", host=os.getenv("API_HOST", "127.0.0.1"), port=int(os.getenv("API_PORT", 8000)))
 
 

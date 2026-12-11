@@ -1,6 +1,6 @@
 """SQLite 저장소. 행마다 JSON 문서 1개. api와 mcp-server가 같은 파일을 공유한다 (plan.md ADR-7).
 
-DATABASE_URL이 있으면 같은 모양의 Postgres 저장소(store_pg.PgStore)를 쓴다.
+DB_BACKEND=postgres이거나 DATABASE_URL이 있으면 같은 모양의 Postgres 저장소(store_pg.PgStore)를 쓴다.
 """
 from __future__ import annotations
 
@@ -167,11 +167,36 @@ class Store:
         return [{"ts": r[0], "event": r[1], "actor": r[2], "detail": json.loads(r[3])} for r in rows]
 
 
+_PG: dict[str, Any] = {}  # 연결 정보별 PgStore. api는 요청마다 Service()를 만들어서 풀을 프로세스에 하나만 둔다
+_ANNOUNCED: set[str] = set()
+
+
+def _announce(line: str) -> None:
+    """어느 저장소를 쓰는지 프로세스마다 한 번 stderr에 (MCP stdio는 stdout을 쓰므로)."""
+    if line not in _ANNOUNCED:
+        _ANNOUNCED.add(line)
+        import sys
+        print(line, file=sys.stderr, flush=True)
+
+
 def open_store(root: Path):
-    """DATABASE_URL이 있으면 Postgres(Supabase), 없으면 root/app.sqlite3."""
+    """DB_BACKEND=postgres이거나 DATABASE_URL이 있으면 Postgres(Supabase), 아니면 root/app.sqlite3.
+
+    Postgres를 고른 뒤 설정이 비었거나 틀리면 SQLite로 넘어가지 않고 확인할 점을 담아 멈춘다.
+    DB_BACKEND를 비워 두고 DATABASE_URL도 없으면 예전처럼 SQLite (팀 PC·테스트·아직 안 옮긴 서버).
+    """
     from core import config
-    url = config.database_url()
-    if url:
+    backend = os.getenv("DB_BACKEND", "").strip().lower()
+    if backend not in ("", "postgres", "sqlite"):
+        from core.store_pg import _fail
+        raise _fail(f"DB_BACKEND 값 '{backend}'을 모릅니다", "postgres 로 쓰거나, SQLite를 쓰려면 비우기")
+    if backend == "postgres" or (backend == "" and config.database_url()):
         from core import store_pg
-        return store_pg.PgStore(url)
-    return Store(Path(root) / "app.sqlite3")
+        info = store_pg.conninfo()
+        if info not in _PG:
+            _PG[info] = store_pg.PgStore(info)
+            _announce(f"[저장소] Postgres {store_pg.describe(info)} (스키마 {_PG[info].schema})")
+        return _PG[info]
+    path = Path(root) / "app.sqlite3"
+    _announce(f"[저장소] SQLite {path}")
+    return Store(path)
