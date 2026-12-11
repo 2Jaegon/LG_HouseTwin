@@ -42,6 +42,9 @@ ROOMS = {
     # 스캔 벽(s)이 도면 벽(w2) 위에 3 cm 어긋나 겹쳐 있다: 서로를 '지나갈 수 없는 새시'로 보면 안 된다
     "dup": [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3), t=0.1), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0)),
             wall("s", (4.03, -0.5), (4.03, 3.5), t=0.1)],
+    # 칸막이 p 안쪽에 짧은 나란한 벽 q: q는 집 안 벽이라 지나가고, 바깥벽(w1·w3) 줄에서 멈춘다
+    "inner": [wall("w1", (0, 0), (8, 0)), wall("w2", (8, 0), (8, 6)), wall("w3", (8, 6), (0, 6)), wall("w4", (0, 6), (0, 0)),
+              wall("p", (0, 4), (8, 4)), wall("q", (2, 2), (6, 2))],
     # 방 가운데로 들어온 칸막이(T자): 칸막이 끝이 벽 중간에 닿아 있다
     "partition": [wall("p1", (0, 0), (5, 0)), wall("p2", (5, 0), (5, 3)), wall("p3", (5, 3), (0, 3)), wall("p4", (0, 3), (0, 0)),
                   wall("p5", (2, 0), (2, 1.2), t=0.1)],
@@ -75,3 +78,12 @@ def test_near_duplicate_scan_wall_is_not_a_barrier():
     r = js_range(room, "s")
     assert r["maxBy"] != "w2" and r["minBy"] != "w2"
     move_wall(room, "s", -0.5)  # 겹쳐 있던 도면 벽을 건너 안쪽으로 옮길 수 있다
+
+
+def test_wall_passes_an_inner_parallel_wall_but_not_the_outer_wall():
+    room = Room(source="floorplan_image", walls=ROOMS["inner"])
+    assert js_range(room, "p") == {"min": -4, "max": 2, "minBy": "w1", "maxBy": "w3"}
+    fixed, info = move_wall(room, "p", -3)  # 사이에 있던 q를 지나 안쪽으로 (지예: 일정 거리 이상 안 끌렸다)
+    assert fixed.wall("p").start == (0, 1) and fixed.wall("q").start == (2, 2)
+    with pytest.raises(ValueError, match="through"):
+        move_wall(room, "p", 2.1)  # 바깥벽 w3을 지나 집 밖으로는 못 간다

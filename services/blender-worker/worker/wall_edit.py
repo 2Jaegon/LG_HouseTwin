@@ -305,6 +305,33 @@ def _seg_wall(w: Wall, a, b, **extra) -> Wall:
                                 "scanned": w.scanned.model_copy(update={"length_m": round(math.dist(a, b), 3)}), **extra})
 
 
+BEYOND_MIN_M, BEYOND_MAX_M = 0.3, 30.0  # 너머를 볼 때 몇 cm 어긋나 겹친 벽(스캔·도면)은 건너뛴다
+
+
+def _outer_wall(walls: list[Wall], w: Wall, s: Wall, c: float, n) -> bool:
+    """나란한 벽 s(w에서 바깥쪽 n으로 c m)를 지나면 집 밖인가: 겹친 구간 가운데에서 더 나아가 만나는 벽이 없으면 바깥벽(새시).
+    만나는 벽이 있으면 집 안 벽이라 지나갈 수 있다 (웹 wallmove.isOuterWall과 같다)."""
+    L = math.dist(w.start, w.end)
+    ux, uy = _unit(w)
+    ta, tb = _off(s.start, w.start, w.end)[0], _off(s.end, w.start, w.end)[0]
+    t = (max(0.0, min(ta, tb)) + min(L, max(ta, tb))) / 2
+    k = 1.0 if c > 0 else -1.0
+    px, py = w.start[0] + ux * t + n[0] * c, w.start[1] + uy * t + n[1] * c
+    dx, dy = n[0] * k, n[1] * k
+    for x in walls:
+        if x.wall_id in (w.wall_id, s.wall_id):
+            continue
+        ex, ey = x.end[0] - x.start[0], x.end[1] - x.start[1]
+        den = dx * ey - dy * ex
+        if abs(den) < 1e-9:
+            continue
+        qx, qy = x.start[0] - px, x.start[1] - py
+        r, v = (qx * ey - qy * ex) / den, (qx * dy - qy * dx) / den  # 반직선 위 거리, 벽 위 비율
+        if BEYOND_MIN_M < r <= BEYOND_MAX_M and 0 <= v <= 1:
+            return False
+    return True
+
+
 def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     """벽 하나를 수직으로 distance_m 옮긴다 (+ = 바깥쪽, outward). 벽 id는 그대로.
 
@@ -324,7 +351,7 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     walls[wall_id] = _seg_wall(w, shift(w.start), shift(w.end), measured=w.measured)
     stays = [x for x in others if _parallel(x, w)]
     L = math.dist(w.start, w.end)
-    for s in stays:  # 나란히 겹친 벽(새시)은 그 줄까지만. 지나가면 집 밖으로 나간다 (웹 wallmove.moveRange와 같다)
+    for s in stays:  # 나란히 겹친 바깥벽(새시)은 그 줄까지만. 지나가면 집 밖으로 나간다. 집 안 벽은 지나간다 (웹 wallmove.moveRange와 같다)
         ta, tb = _off(s.start, w.start, w.end)[0], _off(s.end, w.start, w.end)[0]
         if min(L, max(ta, tb)) - max(0.0, min(ta, tb)) < MIN_OVERLAP_M:
             continue
@@ -332,7 +359,7 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
         c = (mid[0] - w.start[0]) * nx + (mid[1] - w.start[1]) * ny
         if abs(c) <= ((w.thickness_m or DEFAULT_T) + (s.thickness_m or DEFAULT_T)) / 2:
             continue  # 몇 cm 어긋나 겹친 벽(스캔·도면)은 막지 않는다
-        if (c > 0 and d > c + MERGE_M) or (c < 0 and d < c - MERGE_M):
+        if ((c > 0 and d > c + MERGE_M) or (c < 0 and d < c - MERGE_M)) and _outer_wall(room.walls, w, s, c, (nx, ny)):
             raise ValueError("through")
     stretched, gone = [], []
     for x in others:

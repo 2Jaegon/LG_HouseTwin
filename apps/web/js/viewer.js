@@ -1610,7 +1610,9 @@ export function makeViewer(el, handlers = {}) {
       setNdc(e);
       const walls = [];
       model.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible) walls.push(o); });
-      hoverWall(ray.intersectObjects(walls, false)[0]?.object || null);
+      const o = ray.intersectObjects(walls, false)[0]?.object || null;
+      hoverWall(o);
+      handlers.onWallHover?.(o ? (wallChainMode ? wallChainInfo().byId.get(o.name)?.wall_id || o.name : o.name) : null);
     }
     if (stretchDrag) { moveStretch(e); return; }
     if (ringDrag) { moveRing(e); return; }
