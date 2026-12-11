@@ -148,11 +148,14 @@ BLENDER_SAMPLES=16
 서버 `.env`에 `DATABASE_URL`이 있으면 집·계정·저장본을 Postgres(`lgb` 스키마)에 쓰고, 없으면 `storage/app.sqlite3`를 쓴다.
 glb·room.json 같은 파일은 그대로 `storage/projects/`에 남는다. 팀 PC는 `DATABASE_URL`을 비워 둔다 (운영 데이터와 섞이지 않게).
 
-1. 서버 `.env`에 `DATABASE_URL=postgresql://postgres.<프로젝트>:<비밀번호>@aws-0-ap-northeast-2.pooler.supabase.com:5432/postgres`를 넣는다.
-   Lightsail은 IPv4라 Direct 주소가 아니라 Session pooler 주소를 쓴다.
-2. `uv run python -m core.store_migrate`로 복사한다. 시작 전에 `storage/app.sqlite3.pre-postgres-<시각>` 백업을 만들고,
-   SQLite 파일은 고치지 않는다. 여러 번 돌려도 같은 결과다.
-3. API를 다시 띄운다. 되돌릴 때는 `.env`에서 `DATABASE_URL`을 지우고 다시 띄우면 SQLite로 돌아간다
+옮기는 동안 API가 빈 Postgres로 뜨면 새 집 번호(p_001…)가 옮길 데이터와 겹친다. 그래서 아래 순서를 지킨다.
+
+1. API와 MCP HTTP를 멈춘다 (`sudo systemctl stop lgb-api` 등). 둘 다 같은 저장소를 쓴다.
+2. 서버 `.env`에 `DATABASE_URL=postgresql://postgres.<프로젝트>:<비밀번호>@aws-0-ap-northeast-2.pooler.supabase.com:5432/postgres`를 넣는다.
+   Lightsail은 IPv4라 Direct 주소가 아니라 Session pooler 주소를 쓴다. 비밀번호의 특수문자는 URL 인코딩(%XX)으로 적는다.
+3. `uv run python -m core.store_migrate`로 복사한다. 시작 전에 `storage/app.sqlite3.pre-postgres-<시각>` 백업을 만들고,
+   SQLite 파일은 고치지 않는다. Postgres에 문서가 이미 있으면 멈춘다 (전환 뒤 다시 돌려 운영 데이터를 덮지 않게).
+4. API와 MCP를 다시 띄운다. 되돌릴 때는 `.env`에서 `DATABASE_URL`을 지우고 다시 띄우면 SQLite로 돌아간다
    (옮긴 뒤에 생긴 데이터는 Postgres에만 있다).
 
 ## 2. 웹 (Cloudflare Pages)

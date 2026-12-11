@@ -11,6 +11,7 @@ import re
 from datetime import datetime, timezone
 from typing import Any
 
+import psycopg
 from psycopg.types.json import Json
 from psycopg_pool import ConnectionPool
 
@@ -47,12 +48,16 @@ class PgStore:
             raise ValueError("schema 이름이 올바르지 않습니다")
         self.schema = schema
         self.path = None  # SQLite 파일 경로 자리. Postgres에는 없다
+        # 먼저 한 번만 붙어 본다. 주소가 틀렸을 때 풀이 계속 다시 붙으면 Supabase가 이 IP를 잠시 막는다
+        try:
+            with psycopg.connect(url, prepare_threshold=None, connect_timeout=10, autocommit=True) as c:
+                c.execute(_schema_sql(schema))
+        except psycopg.Error as e:
+            raise RuntimeError(f"Postgres에 연결하지 못했습니다 ({type(e).__name__}). DATABASE_URL을 확인하세요") from None
         # 무료 플랜 pooler 연결 수가 적다: api·mcp 프로세스마다 최대 4개
         self._pool = ConnectionPool(url, min_size=1, max_size=max_size, open=True, timeout=15,
                                     kwargs={"prepare_threshold": None, "connect_timeout": 10},
                                     check=ConnectionPool.check_connection)
-        with self._pool.connection() as c:
-            c.execute(_schema_sql(schema))
         self._t = lambda name: f'"{schema}".{name}'
 
     def close(self) -> None:

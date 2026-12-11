@@ -158,8 +158,14 @@ def test_migrate_copies_everything_and_keeps_sqlite(tmp_path):
         assert dst.list("zone", parent="p_001") == [{"k": 1}]
         assert dst.next_id("p") == "p_003"  # 번호가 이어진다
         assert [a["event"] for a in dst.list_audits()] == ["logout", "login"]
-        # 한 번 더 돌려도 늘지 않는다
-        report2 = migrate(tmp_path / "app.sqlite3", dst)
+        # 전환 뒤 실수로 다시 돌리면 멈춘다 (운영에서 고친 내용을 옛 값으로 덮지 않게)
+        dst.put("project", "p_001", {"name": "운영에서 고침"})
+        from core.store_migrate import TargetNotEmpty
+        with pytest.raises(TargetNotEmpty):
+            migrate(tmp_path / "app.sqlite3", dst)
+        assert dst.get("project", "p_001") == {"name": "운영에서 고침"}
+        # --force면 다시 넣어도 늘지 않는다
+        report2 = migrate(tmp_path / "app.sqlite3", dst, force=True)
         assert report2["docs"] == (3, 3) and report2["audit_logs"] == (2, 2)
         assert dst.next_id("p") == "p_004"
         assert Path(report["backup"]).exists()
@@ -168,6 +174,15 @@ def test_migrate_copies_everything_and_keeps_sqlite(tmp_path):
         _drop_schema(schema)
     assert src.get("project", "p_001") == {"name": "하나"}
     assert sqlite3.connect(tmp_path / "app.sqlite3").execute("SELECT count(*) FROM docs").fetchone()[0] == 3
+
+
+def test_bad_database_url_fails_once_without_leaking_url():
+    from core.store_pg import PgStore
+    url = "postgresql://postgres:secret-pw@127.0.0.1:1/postgres"
+    with pytest.raises(RuntimeError) as e:
+        PgStore(url)
+    assert "secret-pw" not in str(e.value) and "127.0.0.1" not in str(e.value)
+    assert e.value.__cause__ is None
 
 
 def test_backup_sqlite_makes_a_readable_copy(tmp_path):
