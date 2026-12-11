@@ -83,7 +83,7 @@ const safe = (s) => String(s).replace(/([?&]t=)[^&\s"']+/g, "$1[redacted]");
     for (let k = 1; k < rec.length; k++) jump = Math.max(jump, Math.abs(rec[k][key] - rec[k - 1][key]));
     return { ms: k0 < 0 ? 0 : rec[k1].t - rec[k0 - 1 < 0 ? 0 : k0 - 1].t, jump, fps: (rec.length - 1) / ((rec.at(-1).t - rec[0].t) / 1000) };
   };
-  const calm = (m) => m.ms >= 900 && m.jump <= 0.35;
+  const calm = (m, minMs = 900) => m.ms >= minMs && m.jump <= 0.35; // 속 반 열기는 끝까지의 반이라 0.6초
   const say = (m, s) => `${m.fps.toFixed(0)} fps, ${(m.ms / 1000).toFixed(2)}초에 걸쳐, 한 프레임 최대 ${m.jump.toFixed(2)}, 노드 되돌아감 ${s.flips}`;
 
   await open();
@@ -101,23 +101,19 @@ const safe = (s) => String(s).replace(/([?&]t=)[^&\s"']+/g, "$1[redacted]");
   check("① 2.8 m 창을 누르면 그 창에 달린다", A.target.kind === "opening" && A.target.id === "win1" && A.rail?.length_mm > 2800, `레일 ${A.rail?.length_mm} mm`);
   check("① 시공 확인 전으로 표시", A.installation_state === "unverified" && /시공 확인 전/.test(await page.textContent("#curtainLib")));
 
-  // ② 속·겉·모두 여닫기: 실제 노드가 움직이고 저장 상태도 따로 남는다
+  // ② 커튼 열기(속 반 + 겉 다)·커튼 닫기: 실제 노드가 순간이동 없이 움직이고 저장된다
   const press = async (key, ms = 3500) => { const rec = record(A.curtain_id, ms); await page.click(`#curtainLib [data-ct="${key}"]`); return rec; };
-  let rec = await press("inner-open");
-  let s = smooth(rec, "xi");
-  let m = travel(rec, "fi");
-  check("② 속만 열기: 속 노드만 순간이동 없이 움직인다", rec.at(-1).fi === 1 && rec.at(-1).fo === 0 && smooth(rec, "xo").step === 0 && s.flips === 0 && calm(m), say(m, s));
+  let rec = await press("open");
+  const si = smooth(rec, "xi"), so = smooth(rec, "xo"), mi = travel(rec, "fi"), mo = travel(rec, "fo");
+  check("② 커튼 열기: 속 반·겉 다 순간이동 없이 열린다", rec.at(-1).fi === 0.5 && rec.at(-1).fo === 1 && si.flips === 0 && so.flips === 0 && calm(mi, 450) && calm(mo),
+    `속 ${say(mi, si)} / 겉 ${say(mo, so)}`);
   check("② 높이·깊이 그대로, 숨김 없음", rec.every((r) => r.yi === rec[0].yi && r.zi === rec[0].zi && r.v));
-  rec = await press("outer-open");
-  s = smooth(rec, "xo");
-  m = travel(rec, "fo");
-  check("② 겉만 열기: 겉 노드만 순간이동 없이 움직인다", rec.at(-1).fo === 1 && smooth(rec, "xi").step === 0 && s.flips === 0 && calm(m), say(m, s));
-  rec = await press("both-close");
-  check("② 모두 닫기: 둘 다 끝까지", rec.at(-1).fi === 0 && rec.at(-1).fo === 0 && smooth(rec, "xi").flips === 0 && smooth(rec, "xo").flips === 0);
-  rec = await press("outer-half");
+  rec = await press("close");
+  check("② 커튼 닫기: 둘 다 끝까지", rec.at(-1).fi === 0 && rec.at(-1).fo === 0 && smooth(rec, "xi").flips === 0 && smooth(rec, "xo").flips === 0);
+  rec = await press("open");
   await wait(800);
   [A] = await curtains();
-  check("② 겉 반 열기 저장", A.inner_open === 0 && A.outer_open === 0.5 && rec.at(-1).fo === 0.5);
+  check("② 열기 저장 (속 0.5·겉 1)", A.inner_open === 0.5 && A.outer_open === 1 && rec.at(-1).fo === 1);
 
   // ③ 폭이 다른 창 두 개: 1.0 m 창은 목록에서 고른다 (레일 길이·칸 수가 바뀐다, 늘리지 않는다)
   await page.click("#curtainLib [data-ct-close]");
@@ -148,7 +144,7 @@ const safe = (s) => String(s).replace(/([?&]t=)[^&\s"']+/g, "$1[redacted]");
   const first = await page.evaluate((id) => window.__lgbCurtainInfo(id), A.curtain_id);
   const after = JSON.stringify((await curtains()).map((c) => [c.curtain_id, c.target, c.inner_open, c.outer_open, c.outer_color, c.rail?.length_mm]));
   check("⑥ 새로 고침 뒤 저장 상태 그대로", after === before);
-  check("⑥ 처음 그림부터 저장한 열림·색", first.outer === 0.5 && first.inner === 0 && first.outer_color === "#4b4946");
+  check("⑥ 처음 그림부터 저장한 열림·색", first.outer === 1 && first.inner === 0.5 && first.outer_color === "#4b4946");
 
   check("콘솔 오류 없음", errors.length === 0, errors.slice(0, 3).map(safe).join(" | "));
   await browser.close();

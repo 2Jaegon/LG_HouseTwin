@@ -1,4 +1,4 @@
-// 이중 커튼 패널: 창만 골라 달고, 속·겉을 따로·같이 여닫고, 겉 색만 바꾼다. 판정·치수는 서버가 정한다.
+// 이중 커튼 패널: 창만 골라 달고, 열기·닫기 두 버튼으로 여닫고, 겉 색만 바꾼다. 판정·치수는 서버가 정한다.
 // 웹에 놓을 수 있는지(geometry_state)와 실제 시공 가능(installation_state, 늘 확인 전)을 나눠 보여 준다.
 import {capturePanelState, restorePanelState} from './panelstate.js';
 
@@ -6,8 +6,8 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<
 const STATE = {ok: '웹 배치 가능', limited: '완전 개방 어려움', conflict: '간섭 있음', relink: '다시 연결 필요',
   need_ceiling: '천장 높이 입력 필요', blocked: '놓을 수 없음'};
 const HIDDEN = new Set(['relink', 'need_ceiling', 'blocked']);
-const OPEN_BUTTONS = [['inner-open', '속 열기'], ['inner-half', '속 반'], ['inner-close', '속 닫기'],
-  ['outer-open', '겉 열기'], ['outer-half', '겉 반'], ['outer-close', '겉 닫기'], ['both-open', '모두 열기'], ['both-close', '모두 닫기']];
+// 열기는 속 반 + 겉 다(낮에 빛은 들이고 시선은 가리는 모습), 닫기는 둘 다 닫는다. 속·겉 따로 여닫기는 화면에서 뺐다
+const OPEN_BUTTONS = [['open', '커튼 열기', {inner: 0.5, outer: 1}], ['close', '커튼 닫기', {inner: 0, outer: 0}]];
 const MOUNTS = [['ceiling', '천장형 (천장 바로 아래)'], ['wall_top', '벽 상단형 (창 위 150 mm)']];
 const NOTE = '<p class="ct-note"><span class="ct-badge check">시공 확인 전</span> 웹 배치 계획이에요. 레일 고정 바탕·창짝 여는 방향은 현장에서 확인해 주세요.</p>';
 const key = (t) => (t ? `${t.kind}:${t.id}` : '');
@@ -50,6 +50,7 @@ export function curtainPanelHtml({curtain = null, model = null, windows = [], pe
   const st = curtain.geometry_state, drawable = !HIDDEN.has(st), off = drawable ? '' : ' disabled';
   const w = windows.find((x) => key(x) === key(curtain.target));
   const pct = (v) => `${Math.round((v ?? 0) * 100)}%`;
+  const colorName = (model?.colors || []).find((c) => c.id === curtain.outer_color)?.label || curtain.outer_color;
   const colors = (model?.colors || []).map((c) => `<button class="ct-swatch" data-ct-color="${esc(c.id)}" aria-pressed="${c.id === curtain.outer_color}" title="${esc(c.label)}" style="--sw:${esc(c.hex)}"><span>${esc(c.label)}</span></button>`).join('');
   const issues = issueLines(curtain).map((i) => `<li class="ct-issue ${i.level}">${esc(i.text)}</li>`).join('');
   const relink = `<div class="ct-relink"${st === 'relink' ? ' data-ct-attention' : ''}><label>${st === 'relink' ? '다시 연결할 창' : '다른 창으로 옮기기'}<select data-ct-relink-to><option value="">창을 골라 주세요</option>${windowOptions(windows.filter((x) => !x.curtain_id || x.curtain_id === curtain.curtain_id), key(curtain.target), false)}</select></label><button class="btn ghost" data-ct-relink>다시 연결</button></div>`;
@@ -59,6 +60,7 @@ export function curtainPanelHtml({curtain = null, model = null, windows = [], pe
     <p class="ct-badges"><span class="ct-badge ${esc(st)}">${esc(STATE[st] || st)}</span> <span class="ct-badge check">시공 확인 전</span></p>
     ${drawable ? `<p class="hint-sm">속 ${pct(curtain.inner_open)} 열림 · 겉 ${pct(curtain.outer_open)} 열림</p>` : ''}
     <div class="ct-open" role="group" aria-label="여닫기">${OPEN_BUTTONS.map(([k, label]) => `<button class="btn ghost" data-ct="${k}"${off}>${label}</button>`).join('')}</div>
+    <p class="hint-sm">커튼 색 · ${esc(colorName)}</p>
     <div class="ct-colors" role="group" aria-label="겉커튼 색 (속커튼은 아이보리 고정)">${colors}</div>
     <label>레일 설치 방식<select data-ct-mount>${MOUNTS.map(([k, label]) => `<option value="${k}"${curtain.mount === k ? ' selected' : ''}>${label}</option>`).join('')}</select></label>
     ${issues ? `<ul class="ct-issues">${issues}</ul>` : ''}${ceiling}${relink}
@@ -115,10 +117,8 @@ export function mountCurtains(host, ctx) {
     on('[data-ct-replace]', 'click', (el) => { const p = pending; if (!p) return; if (el.dataset.ctReplace === 'yes') place(p.target, true); else { pending = null; render(); } });
     on('[data-ct]', 'click', (el) => {
       if (el.disabled) return;
-      const [layer, act] = el.dataset.ct.split('-'), v = act === 'open' ? 1 : act === 'close' ? 0 : 0.5;
-      const body = {}, open = {};
-      for (const k of layer === 'both' ? ['inner', 'outer'] : [layer]) { body[k + '_open'] = v; open[k] = v; }
-      patch(body, open);
+      const open = OPEN_BUTTONS.find(([k]) => k === el.dataset.ct)?.[2];
+      if (open) patch({inner_open: open.inner, outer_open: open.outer}, {...open});
     });
     on('[data-ct-color]', 'click', (el) => patch({outer_color: el.dataset.ctColor}));
     on('[data-ct-mount]', 'change', (el) => patch({mount: el.value}));

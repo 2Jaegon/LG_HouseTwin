@@ -6399,6 +6399,14 @@
           }
         ]
       }
-    }
+    },
+    "final_base": "8762324351fa460021bff05925e951594c6dc4f7",
+    "storage_related": {
+      "passed": 118,
+      "skipped": 11,
+      "seconds": 94.36,
+      "postgres_live_tested": false
+    },
+    "cache_version": "lgb-shell-v288"
   }
 }
