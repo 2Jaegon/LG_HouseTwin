@@ -290,3 +290,26 @@ def test_removed_custom_worktop_is_not_accepted_as_induction_support(env):
     body = payload("BEI3QKBLOE", yaw_rad=math.pi/2, base_m=.9,
                    installation_surface={"kind": "countertop", "id": cabinet["placement_id"]})
     assert request(env, body).status_code == 422 and state(env) == before
+
+
+@pytest.mark.parametrize("sku", ["BEI3QKBLOE", "decor:cab_island_storage"])
+def test_preview_and_saved_visual_metadata_match_without_changing_body_dimensions(env, sku):
+    if sku == "BEI3QKBLOE":
+        cabinet = request(env, payload("decor:cab_island_storage", yaw_rad=math.pi/2)).json()["placement"]
+        body = payload(sku, yaw_rad=math.pi/2, base_m=.9,
+                       installation_surface={"kind": "countertop", "id": cabinet["placement_id"]})
+    else:
+        body = payload(sku, yaw_rad=math.pi/2, base_m=.0005)
+    checked = request(env, body, True)
+    assert checked.status_code == 200 and checked.json()["verdict"] != "no_fit", checked.text
+    checked = checked.json()
+    placed = request(env, body)
+    assert placed.status_code == 200, placed.text
+    placed = placed.json()["placement"]
+    assert checked["size_m"] == placed["size_m"]
+    for key in ("drop_m", "env_m", "cab"):
+        assert checked.get(key) == placed.get(key), (key, checked.get(key), placed.get(key))
+    if sku == "BEI3QKBLOE":
+        assert checked["drop_m"] > 0 and checked["size_m"] == [.58, .059, .52]
+    else:
+        assert checked["cab"]["kind"] == "island_storage"
