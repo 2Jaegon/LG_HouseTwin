@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import re
 
 from .outline import MIN_AREA, TOL, _area, crossings
 
@@ -153,6 +154,105 @@ def find_rooms(walls, tol: float = TOL):
     return rooms, sides
 
 
+NOOK_SHORT_M = 0.9  # 짧은 쪽이 이보다 좁고
+NOOK_MAX_M2 = 6.0   # 이보다 작은 칸은 방이 아니다 (붙박이장·벽장, 발코니 밖 좁은 바닥 띠)
+NOOK_MIN_M2 = 1.2   # 이보다 작으면 모양과 상관없이 방이 아니다
+
+
+def is_nook(room) -> bool:
+    """붙박이장·벽장처럼 좁은 칸, 발코니 바깥 얇은 바닥 띠. 짧은 쪽 폭 ≈ 넓이 ÷ 가장 긴 변."""
+    poly, a = room["polygon"], room.get("area_m2") or _area([tuple(p) for p in room["polygon"]])
+    longest = max((math.dist(p, q) for p, q in zip(poly, poly[1:] + poly[:1])), default=0) or 1
+    return a < NOOK_MIN_M2 or (a < NOOK_MAX_M2 and a / longest < NOOK_SHORT_M)
+
+
+def _width(room) -> float:
+    """짧은 쪽 폭 ≈ 넓이 ÷ 가장 긴 변"""
+    poly, a = room["polygon"], room.get("area_m2") or _area([tuple(p) for p in room["polygon"]])
+    return a / (max((math.dist(p, q) for p, q in zip(poly, poly[1:] + poly[:1])), default=0) or 1)
+
+
+HALL_MAX_W = 1.3      # 이름 없는 칸이 이보다 좁으면 방이 아니라 복도
+BALCONY_MAX_W = 2.4   # 발코니 폭 상한
+BALCONY_SASH = 0.25   # 둘레 가운데 창(새시)이 이만큼 넘으면 발코니
+
+
+def balconies(rooms, sides, walls, openings) -> set[str]:
+    """긴 새시를 따라 놓인 좁은 칸 = 발코니. 보통 방은 둘레 가운데 창이 20 %를 넘기 어렵다 (3 × 3.5 m 방에 1.5 m 창이면 12 %)."""
+    length = {w.wall_id: math.dist(w.start, w.end) for w in walls}
+    wins: dict[str, list] = {}
+    for o in openings:
+        if o.type == "window" and o.wall_id:
+            wins.setdefault(o.wall_id, []).append((o.offset_m, o.offset_m + o.width_m))
+    edge: dict[str, float] = {}
+    sash: dict[str, float] = {}
+    for wid, faces in sides.items():
+        L = length.get(wid, 0)
+        for segs in faces.values():
+            for t0, t1, rid in segs:
+                a, b = t0 * L, t1 * L
+                edge[rid] = edge.get(rid, 0) + b - a
+                sash[rid] = sash.get(rid, 0) + sum(max(0.0, min(b, e) - max(a, s0)) for s0, e in wins.get(wid, []))
+    return {r["room_id"] for r in rooms
+            if _width(r) <= BALCONY_MAX_W and edge.get(r["room_id"]) and sash.get(r["room_id"], 0) / edge[r["room_id"]] >= BALCONY_SASH}
+
+
+AUTO_ROOM = re.compile(r"방( \d+)?")
+
+
+def auto_zone_fixes(zones, cells, labels, nooks=(), balcony_ids=()):
+    """예전 집에서 도면 방 이름으로 미리 만든 영역 바로잡기. cells = find_rooms 칸 전부(좁은 칸 포함).
+    → [(zone_id, None)] 지울 것, [(zone_id, 새 이름)] 이름 바꿀 것. 칸과 모양이 같고 이름이 자동 이름 그대로인 영역만 건드린다."""
+    out = []
+    for z in zones:
+        poly, name = z.get("polygon_m") or [], z.get("name") or ""
+        if len(poly) < 3:
+            continue
+        a = abs(_area([tuple(p) for p in poly]))
+        mid = (sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly))
+        c = next((c for c in cells if abs(a - c["area_m2"]) <= 0.05 * c["area_m2"] and _inside(mid, c["polygon"])), None)
+        if c is None:
+            continue
+        texts = list(dict.fromkeys(lb.text.strip() for lb in labels if lb.text.strip() and _inside(lb.at, c["polygon"])))
+        auto = AUTO_ROOM.fullmatch(name)
+        if auto and (c["room_id"] in nooks or (not texts and _width(c) < HALL_MAX_W)):
+            out.append((z["zone_id"], None))
+        elif auto and c["room_id"] in balcony_ids:
+            out.append((z["zone_id"], "발코니"))
+        elif len(texts) > 1 and name == "·".join(texts):
+            out.append((z["zone_id"], min(texts, key=_rank)))
+    return out
+
+
+AREA_STEP_M = 0.05  # 영역 경계를 이 간격으로 찾는다
+
+
+def area_sides(walls, areas):
+    """벽 면마다 앞에 있는 영역 구간. areas = [{id, polygon}] (직접 그린 영역, 벽으로 닫히지 않아도 된다).
+    → {wall_id: {"left": [[t0, t1, id]...], "right": [...]}} (find_rooms의 sides와 같은 모양). 영역 밖 면은 빈 목록."""
+    areas = [a for a in areas if len(a.get("polygon") or []) >= 3]
+    size = {a["id"]: abs(_area([tuple(p) for p in a["polygon"]])) for a in areas}
+    out = {}
+    for w in walls:
+        dx, dy = w.end[0] - w.start[0], w.end[1] - w.start[1]
+        L = math.hypot(dx, dy) or 1
+        off = (getattr(w, "thickness_m", None) or 0.1) / 2 + 0.1
+        n = max(2, math.ceil(L / AREA_STEP_M))
+        s = {}
+        for side, k in (("left", 1), ("right", -1)):
+            segs = []
+            for i in range(n):
+                t0, t1 = i / n, (i + 1) / n
+                m = (t0 + t1) / 2
+                p = (w.start[0] + dx * m - k * dy / L * off, w.start[1] + dy * m + k * dx / L * off)
+                hit = [a for a in areas if _inside(p, a["polygon"])]
+                if hit:
+                    segs.append([t0, t1, min(hit, key=lambda a: size[a["id"]])["id"]])
+            s[side] = [[round(a, 4), round(b, 4), z] for a, b, z in _merge(segs)]
+        out[w.wall_id] = s
+    return out
+
+
 ORDER = ["거실", "주방", "침실", "욕실", "방"]  # 방 고르는 목록에서 보기 좋은 차례 (이 말이 들어간 이름끼리)
 
 
@@ -160,15 +260,18 @@ def _rank(name: str) -> int:
     return next((i for i, k in enumerate(ORDER) if k in name), len(ORDER))
 
 
-def name_rooms(rooms, things, labels=()):
-    """방 이름을 붙인다. labels = 도면에 적힌 방 이름(text, at). 글자가 있는 방은 그 글자를 쓰고(여럿이면 ·로 잇는다),
+def name_rooms(rooms, things, labels=(), balcony_ids=()):
+    """방 이름을 붙인다. labels = 도면에 적힌 방 이름(text, at). 글자가 있는 방은 그 글자를 쓰고(여럿이면 ORDER 차례로 앞선 하나),
     없으면 안에 있는 것(things = [(종류, (x, y))])으로 정한다. 단서가 없으면 가장 큰 방이 거실, 나머지는 방.
     도면 이름이 하나라도 있으면 이름 없는 방을 거실로 짐작하지 않는다 (도면 글자가 더 정확하다)."""
     got: dict[str, str] = {}
     for r in rooms:
         texts = [lb.text.strip() for lb in labels if lb.text.strip() and _inside(lb.at, r["polygon"])]
         if texts:
-            got[r["room_id"]] = "·".join(dict.fromkeys(texts))
+            got[r["room_id"]] = min(texts, key=_rank)  # 트인 칸(발코니·주방·거실)은 이어 붙이지 않고 거실 하나로
+            continue
+        if r["room_id"] in balcony_ids:  # 긴 새시를 따라 놓인 좁은 칸 (balconies)
+            got[r["room_id"]] = "발코니"
             continue
         cats = {c for c, p in things if _inside(p, r["polygon"])}
         for name, keys in CLUES:
@@ -179,7 +282,7 @@ def name_rooms(rooms, things, labels=()):
     if rest and not labels and "거실" not in got.values():
         got[rest.pop(0)["room_id"]] = "거실" if len(rooms) > 1 else "방"
     for r in rest:
-        got[r["room_id"]] = "방"
+        got[r["room_id"]] = "복도" if _width(r) < HALL_MAX_W else "방"
     count: dict[str, int] = {}
     for n in got.values():
         count[n] = count.get(n, 0) + 1

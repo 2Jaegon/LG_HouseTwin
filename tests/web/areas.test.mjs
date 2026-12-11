@@ -1,7 +1,7 @@
 // 영역 화면 도움 함수 (apps/web/js/areas.js)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { placedText, zoneName, closesAt, centroid } from "../../apps/web/js/areas.js";
+import { placedText, zoneName, closesAt, centroid, paintPlaces, roomGroups } from "../../apps/web/js/areas.js";
 
 test("배치하기 알림: 맞는 영역에 놓으면 그 영역 이름", () => {
   assert.match(placedText("냉장고를", { kind: "in", name: "주방" }), /^주방에 놓았어요/);
@@ -93,7 +93,7 @@ test("영역 용도: 침실 말고 방·욕실·드레스룸·식당·세탁실�
 });
 
 test("벽지 칠할 방: 지정한 영역 이름을 쓰고 같은 종류끼리 묶는다", async () => {
-  const { roomGroups } = await import("../../apps/web/js/areas.js");
+
   const sq = (x, y, s = 3) => [[x, y], [x + s, y], [x + s, y + s], [x, y + s]];
   const rooms = [
     { room_id: "r1", name: "거실", polygon: sq(0, 0, 6) },
@@ -131,10 +131,33 @@ test("영역 용도를 바꾸면 용도 이름 그대로인 이름(주방·주�
 });
 
 test("예전에 '기타'로 만든 욕실·드레스룸 영역도 이름으로 묶는다", async () => {
-  const { roomGroups } = await import("../../apps/web/js/areas.js");
+
   const sq = (x) => [[x, 0], [x + 3, 0], [x + 3, 3], [x, 3]];
   const rooms = [0, 4, 8].map((x, i) => ({ room_id: `r${i}`, name: "방", polygon: sq(x) }));
   const zones = [{ zone_id: "a", purpose: "other", name: "욕실 1", polygon_m: sq(0) }, { zone_id: "b", purpose: "other", name: "욕실 2", polygon_m: sq(4) },
     { zone_id: "c", purpose: "other", name: "창고", polygon_m: sq(8) }];
   assert.deepEqual(roomGroups(rooms, zones).map((g) => [g.label, g.items.map((i) => i.short)]), [["욕실", ["1", "2"]], ["기타", ["창고"]]]);
+});
+
+test("paintPlaces: 영역을 그렸으면 벽지·바닥은 영역 단위로, 없으면 벽으로 닫힌 방으로", () => {
+  const rs = { rooms: [{ room_id: "rm_1", name: "방 1", polygon: [[0, 0], [3, 0], [3, 3], [0, 3]], area_m2: 9 }], sides: { w1: { left: [[0, 1, "rm_1"]], right: [] } }, zone_sides: { w1: { left: [[0, 1, "z_a"]], right: [] } } };
+  assert.deepEqual(paintPlaces(rs, []).places.map((p) => p.room_id), ["rm_1"]);
+  assert.equal(paintPlaces(rs, []).sides, rs.sides);
+  const zones = [{ zone_id: "z_a", purpose: "bedroom", name: "안방", polygon_m: [[0, 0], [2, 0], [2, 2], [0, 2]] }, { zone_id: "z_b", purpose: "bedroom", name: "bedroom", polygon_m: [[2, 0], [3, 0], [3, 2], [2, 2]] }, { zone_id: "z_c", purpose: "kitchen", polygon_m: [] }];
+  const got = paintPlaces(rs, zones);
+  assert.equal(got.zoned, true);
+  assert.equal(got.sides, rs.zone_sides);
+  assert.deepEqual(got.places.map((p) => [p.room_id, p.name, p.area_m2]), [["z_a", "안방", 4], ["z_b", "침실", 2]]);
+  // 영역 이름이 용도와 달라도 용도로 묶는다
+  assert.deepEqual(roomGroups(got.places).map((g) => [g.key, g.items.map((i) => i.room_id)]), [["bedroom", ["z_a", "z_b"]]]);
+});
+
+test("paintPlaces: 다른 영역이 대부분 덮은 큰 영역(도면 방 이름으로 미리 만든 것)은 칠할 곳에서 뺀다", () => {
+  const big = { zone_id: "z_auto", purpose: "veranda", name: "발코니·주방 및 식당·거실", polygon_m: [[0, 0], [8, 0], [8, 5], [0, 5]] };
+  const kitchen = { zone_id: "z_k", purpose: "kitchen", polygon_m: [[0, 0], [4, 0], [4, 5], [0, 5]] };
+  const living = { zone_id: "z_l", purpose: "living", polygon_m: [[4, 0], [8, 0], [8, 4], [4, 4]] };
+  assert.deepEqual(paintPlaces({}, [big, kitchen, living]).places.map((p) => p.room_id), ["z_k", "z_l"]);
+  // 큰 영역 안 한 귀퉁이에만 영역을 그리면 큰 영역은 그대로 남는다
+  const corner = { zone_id: "z_c", purpose: "other", polygon_m: [[0, 0], [1, 0], [1, 1], [0, 1]] };
+  assert.deepEqual(paintPlaces({}, [big, corner]).places.map((p) => p.room_id), ["z_auto", "z_c"]);
 });

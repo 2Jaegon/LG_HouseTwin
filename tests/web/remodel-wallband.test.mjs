@@ -21,7 +21,7 @@ test('벽을 고르기만 하면 범위 띠가 없다',()=>{
 });
 test('옮기는 동안은 범위 띠가 보인다',()=>{
   const p=showMove(0.5);
-  assert.equal(p.band.max,1.5);
+  assert.equal(p.band.max,6); // 새시를 지나면 새시째 바깥으로 (6 m까지)
 });
 
 // 지예: 벽 높이를 바꿔도 3D가 그대로였다. 높이는 scanned.height_m에 적히는데 3D를 다시 그릴지 정하는 키에 없었다.

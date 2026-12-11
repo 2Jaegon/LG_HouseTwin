@@ -9,10 +9,20 @@ const products={F:{sku:'F',name:'냉장고',category:'refrigerator',listed:true,
 
 test('선택 요약은 대수만 짧게 보여 주고 모델 내역은 접어서 추천 목록 자리를 확보한다',()=>{
   const html=entry.inlineApplianceEntryHtml({skus:['F','F','D'],ready:true},s=>products[s].name);
-  assert.match(html,/선택한 가전 3대/);
-  assert.match(html,/<details><summary>선택 내역<\/summary>/);
+  assert.match(html,/<details class="design-picked"><summary>선택한 가전 3대<\/summary>/);
+  assert.doesNotMatch(html,/<h3>|직접 설계하기|아래에서 사용할 가전/);
   assert.doesNotMatch(html,/<details open|모델별 수량을 LG 제품 목록에서 골라 주세요/);
   assert.match(html,/냉장고 2대/);assert.match(html,/식세기 1대/);assert.match(html,/data-run-new/);
+});
+
+test('설계 칸은 한 줄 띠: 고르기 전엔 짧은 안내와 흐린 버튼, 저장이 끝나야 빨간 주 버튼',()=>{
+  const empty=entry.inlineApplianceEntryHtml({skus:[],ready:false});
+  assert.match(empty,/class="design-row"/);assert.match(empty,/가전을 담아 주세요/);
+  assert.match(empty,/class="ghost small" data-run-new disabled/);assert.doesNotMatch(empty,/class="primary/);
+  const ready=entry.inlineApplianceEntryHtml({skus:['F'],ready:true},s=>products[s].name);
+  assert.match(ready,/class="primary small" data-run-new>맞춤가구 설계</);
+  const editing=entry.inlineApplianceEntryHtml({skus:['F'],editing:true,ready:false},s=>s);
+  assert.match(editing,/data-design-cancel/);assert.match(editing,/class="primary small" data-design-commit/);assert.doesNotMatch(editing,/data-run-new/);
 });
 
 test('목록 수량을 직접 고르고 서버가 같은 모델·수량을 저장한 뒤만 설계 버튼을 연다',async()=>{
@@ -68,8 +78,15 @@ for(const key of ['drag','drag3d','runEd','lightRealState','laundryRealState'])t
 
 for(const hit of [null,{type:'placement',id:'table'},{type:'object',id:'scanned-table'}])test(`평면 조명 arm은 ${hit?.type||'바닥'} hit를 서버 preview 경로에 먼저 전달하고 drag를 시작하지 않는다`,()=>{
   const begin=source.indexOf('svg.onpointerdown = (e) => {'),end=source.indexOf('\n  svg.onpointermove',begin),calls=[];
-  const scope={pv:{toWorld:()=>[1,2]},lightArm:(p,h)=>calls.push([p,h]),mode:'move',floorAction:()=>false,project:{scene_state:{placements:[{placement_id:'table',sku:'decor:table',center_xz:[1,2]}]}},multi:new Set(),selPl:null,selObj:null,drag:null,armed:null,groupOf:()=>null,moveSet:()=>[],setTab(){},renderInspector(){},draw(){},svg:{setPointerCapture(){}}};
+  const scope={pv:{toWorld:()=>[1,2]},curtainArm:null,lightArm:(p,h)=>calls.push([p,h]),mode:'move',floorAction:()=>false,project:{scene_state:{placements:[{placement_id:'table',sku:'decor:table',center_xz:[1,2]}]}},multi:new Set(),selPl:null,selObj:null,drag:null,armed:null,groupOf:()=>null,moveSet:()=>[],setTab(){},renderInspector(){},draw(){},svg:{setPointerCapture(){}}};
   const fn=vm.runInNewContext('('+source.slice(begin+'svg.onpointerdown = '.length,end).trim().replace(/;$/,'')+')',scope);
   fn({target:{closest:s=>hit?.type==='placement'&&s==='[data-pl]'?{dataset:{pl:hit.id}}:hit?.type==='object'&&s==='[data-obj]'?{dataset:{obj:hit.id}}:null}});
   assert.equal(calls.length,1);assert.deepEqual(JSON.parse(JSON.stringify(calls[0])),[[1,2],hit||{}]);assert.equal(scope.drag,null);
+});
+for(const hit of [null,{type:'placement',id:'win'},{type:'object',id:'scanned-table'}])test(`평면 커튼 arm은 ${hit?.type||'바닥'}을 눌러도 직접 넣은 창(data-pl)만 넘기고 조명·끌기로 가지 않는다`,()=>{
+  const begin=source.indexOf('svg.onpointerdown = (e) => {'),end=source.indexOf('\n  svg.onpointermove',begin),picked=[],lights=[];
+  const scope={pv:{toWorld:()=>[1,2]},curtainArm:(h)=>picked.push(h),lightArm:(p,h)=>lights.push([p,h]),mode:'move',floorAction:()=>false,project:{scene_state:{placements:[]}},multi:new Set(),selPl:null,selObj:null,drag:null,armed:null,groupOf:()=>null,moveSet:()=>[],setTab(){},renderInspector(){},draw(){},svg:{setPointerCapture(){}}};
+  const fn=vm.runInNewContext('('+source.slice(begin+'svg.onpointerdown = '.length,end).trim().replace(/;$/,'')+')',scope);
+  fn({target:{closest:s=>hit?.type==='placement'&&s==='[data-pl]'?{dataset:{pl:hit.id}}:hit?.type==='object'&&s==='[data-obj]'?{dataset:{obj:hit.id}}:null}});
+  assert.deepEqual(JSON.parse(JSON.stringify(picked)),[hit?.type==='placement'?hit:{}]);assert.equal(lights.length,0);assert.equal(scope.drag,null);
 });

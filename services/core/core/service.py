@@ -40,7 +40,7 @@ from . import config
 from .ai_products import chat_message, interpret_products
 from .ai_style import interpret_style
 from .accounts import Accounts, Conflict, Forbidden, is_approved_tech
-from .store import Store, atomic_write_text
+from .store import Store, atomic_write_text, open_store
 from .decor import MAX_MM as MAX_DECOR_MM, TOP_COLOUR_SKUS, cab_kind, decor_product, is_decor, is_flat
 from .model_datum import drop_m as model_drop_m, env_m as model_env_m, review_for as model_review_for, review_product as model_review_product
 from recommender.cabinet import KINDS as CAB_KINDS
@@ -62,6 +62,7 @@ from .service_design import DesignMixin
 from .service_groups import GroupMixin
 from .service_home import HomeMixin, new_home
 from .service_lights import LightMixin
+from .service_curtains import CurtainMixin
 from .service_kitchen import KitchenMixin
 from .service_life import LifeMixin
 from .service_laundry import LaundryMixin
@@ -186,14 +187,14 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
+class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
         self.root.mkdir(parents=True, exist_ok=True)
-        self.db = Store(self.root / "app.sqlite3")
+        self.db = open_store(self.root)
         self.catalog = catalog or Catalog(config.catalog_paths(), config.catalog_lineup())
         self.fit_cfg = fit_cfg or FitConfig.from_env()
         self.finishes = load_finishes(config.ROOT / "data" / "finishes" / "finishes.json")
@@ -530,6 +531,7 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         p = {k: v for k, v in p.items() if k not in ("customer_url", "technician_url")}
         self._model_review_placements(p)
         self._sync_lights(p)
+        self._sync_curtains(p)
         rt = (p.get("scene_state") or {}).get("router")
         if rt and p.get("scan"):  # 책상을 치우거나 옮기면 그 위 공유기도 같이 내려온다
             rt["height_m"] = self._surface_top(p, tuple(rt["center_xz"]))
@@ -1256,8 +1258,41 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
                 self.db.put("zone", zid, z, parent=pid)
 
     def list_zones(self, pid: str) -> list[dict]:
-        self.get_project(pid)
-        return self.db.list("zone", parent=pid)
+        p = self.get_project(pid)
+        zones = self.db.list("zone", parent=pid)
+        # 예전 자동 영역 바로잡기: 고칠 게 있을 때만 저장한다 (읽기만 하는 요청이 집을 바꾸지 않게).
+        # shortcut: 같은 영역 모양이면 다시 보지 않는다. 벽만 고쳐 새로 생긴 좁은 칸은 영역을 고칠 때까지 그대로
+        seen = self.__dict__.setdefault("_tidy_seen", {})
+        key = tuple((z["zone_id"], z.get("name"), len(z.get("polygon_m") or [])) for z in zones)
+        if zones and seen.get(pid) != key:
+            seen[pid] = key
+            if self._tidy_auto_zones(pid, p, zones):
+                zones = self.db.list("zone", parent=pid)
+                seen[pid] = tuple((z["zone_id"], z.get("name"), len(z.get("polygon_m") or [])) for z in zones)
+        return zones
+
+    def _tidy_auto_zones(self, pid: str, p: dict, zones: list[dict]) -> bool:
+        """도면 방 이름으로 미리 만든 예전 영역 바로잡기 (worker.rooms.auto_zone_fixes): 붙박이장·좁은 칸의 '방'은 지우고(되돌리기로 살림),
+        발코니 칸의 '방'은 발코니로, 여러 방 이름을 이어 붙인 이름은 하나로. 바꾼 게 있으면 True"""
+        from recommender.areas import purposes_of_name
+        from worker.rooms import auto_zone_fixes, balconies, find_rooms, is_nook
+
+        try:
+            room = self._standing(self.get_room(pid), p)
+            cells, sides = find_rooms(room.walls)
+            fixes = auto_zone_fixes(zones, cells, room.labels, {c["room_id"] for c in cells if is_nook(c)},
+                                    balconies(cells, sides, room.walls, room.openings))
+        except Exception:  # 벽이 열린 스캔 등은 칸을 못 나눈다
+            return False
+        for zid, name in fixes:
+            try:
+                if name is None:
+                    self.delete_zone(pid, zid)
+                else:
+                    self.update_zone(pid, zid, name=name, purpose=(purposes_of_name(name) or ["other"])[0])
+            except (Invalid, NotFound):
+                continue
+        return bool(fixes)
 
     def get_zone(self, pid: str, zid: str) -> dict:
         z = self.db.get("zone", zid)
@@ -1380,9 +1415,11 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
 
     def rooms(self, pid: str) -> dict:
         """벽으로 닫힌 칸 = 방. 이름은 안에 있는 가구·가전으로 붙인다 (침실·주방·거실·욕실·방).
+        붙박이장·발코니 밖 띠처럼 좁고 작은 칸(is_nook)은 방으로 치지 않는다.
         sides = 벽마다 왼쪽·오른쪽 면이 보는 방 (벽 start→end 방향 기준)
+        zone_sides = 같은 모양으로 벽면마다 닿은 그린 영역 (영역 단위로 벽지 칠하기)
         bath_sinks = 개수대 가운데 욕실 세면대인 것 (주방 싱크대로 셈하지 않는다)"""
-        from worker.rooms import bath_sinks, find_rooms, name_rooms
+        from worker.rooms import area_sides, balconies, bath_sinks, find_rooms, is_nook, name_rooms
 
         p = self.get_project(pid)
         room = self._standing(self.get_room(pid), p)
@@ -1395,18 +1432,25 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
             if prod and x.get("center_xz"):
                 things.append((prod.category, tuple(x["center_xz"])))
         rooms, sides = find_rooms(room.walls)
-        named = name_rooms(rooms, things, room.labels)
+        rooms = [r for r in rooms if not is_nook(r)]
+        keep = {r["room_id"] for r in rooms}
+        sides = {w: {k: [g for g in segs if g[2] in keep] for k, segs in s.items()} for w, s in sides.items()}
+        named = name_rooms(rooms, things, room.labels, balconies(rooms, sides, room.walls, room.openings))
+        zones = [z for z in self.list_zones(pid) if len(z.get("polygon_m") or []) >= 3]
+        zone_sides = area_sides(room.walls, [{"id": z["zone_id"], "polygon": z["polygon_m"]} for z in zones]) if zones else {}
         sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
         basins = bath_sinks(sinks, named, self.list_zones(pid), things) if sinks else set()
-        return {"rooms": named, "sides": sides, "bath_sinks": sorted(basins)}
+        return {"rooms": named, "sides": sides, "zone_sides": zone_sides, "bath_sinks": sorted(basins)}
 
     def _raw_bath_sinks(self, pid: str, room) -> set[str]:
         """불러오는 중인 스캔 그대로의 room에서 욕실 세면대 id (get_room을 다시 부르지 않는다). 못 나누면 빈 집합"""
-        from worker.rooms import bath_sinks, find_rooms, name_rooms
+        from worker.rooms import balconies, bath_sinks, find_rooms, is_nook, name_rooms
 
         try:
             things = [(o.category, (o.position[0], o.position[2])) for o in room.objects]
-            named = name_rooms(find_rooms(room.walls)[0], things, room.labels)
+            cells, sides = find_rooms(room.walls)
+            cells = [r for r in cells if not is_nook(r)]
+            named = name_rooms(cells, things, room.labels, balconies(cells, sides, room.walls, room.openings))
             sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
             return bath_sinks(sinks, named, self.list_zones(pid), things)
         except Exception:
@@ -1433,8 +1477,9 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         return [o for o in sinks if o.object_id not in basins]
 
     def apply_finish(self, pid: str, finish_id: str, tone: str | None = None, room_id: str | None = None) -> dict:
-        """실제 벽지·바닥재를 집 전체(벽·바닥) 또는 방 하나의 벽에 적용. 3D 색은 그 톤(근사색), 질감은 웹이 finish_ids로 그린다.
-        room_id가 있으면 그 방 벽만 (scene_state.room_finishes). 집 전체로 칠하면 방마다 칠한 것은 지운다."""
+        """실제 벽지·바닥재를 집 전체(벽·바닥) 또는 방·그린 영역 하나에 적용. 3D 색은 그 톤(근사색), 질감은 웹이 finish_ids로 그린다.
+        room_id(방 또는 영역 id)가 있으면 벽지는 그곳 벽면만(scene_state.room_finishes), 바닥재는 그곳 바닥만(room_floors).
+        집 전체로 칠하면 방마다 칠한 것은 지운다."""
         f = self.get_finish(finish_id)
         try:
             t = f.tone(tone)
@@ -1443,11 +1488,11 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         p = self.get_project(pid)
         st = p["scene_state"]
         if room_id:
-            if f.kind != "wall":
-                raise Invalid("방마다 칠하는 것은 벽지만")
-            if room_id not in {r["room_id"] for r in self.rooms(pid)["rooms"]}:
-                raise NotFound(f"방 없음: {room_id}")
-            st.setdefault("room_finishes", {})[room_id] = {"id": f.id, "tone": t.hex}
+            ids = {r["room_id"] for r in self.rooms(pid)["rooms"]} | {z["zone_id"] for z in self.list_zones(pid)}
+            if room_id not in ids:
+                raise NotFound(f"방·영역 없음: {room_id}")
+            key = "room_finishes" if f.kind == "wall" else "room_floors"
+            st.setdefault(key, {})[room_id] = {"id": f.id, "tone": t.hex}
             self._save_project(p)
             return self._rebuild(pid)
         st.setdefault("finish_ids", {})[f.kind] = {"id": f.id, "tone": t.hex}
@@ -1455,6 +1500,8 @@ class Service(DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin,
         if f.kind == "wall":
             st.pop("wall_colors", None)  # 벽마다 칠한 색보다 벽지가 우선
             st.pop("room_finishes", None)  # 집 전체로 칠하면 방마다 칠한 것도 같이 바뀐다
+        else:
+            st.pop("room_floors", None)
         self._save_project(p)
         return self._rebuild(pid)
 

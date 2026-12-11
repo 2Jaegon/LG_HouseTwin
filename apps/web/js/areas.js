@@ -83,7 +83,31 @@ export function areaAt(p, zones = [], rooms = []) {
   return r ? { key: `room:${r.room_id}`, name: r.name, polygon: r.polygon } : null;
 }
 
-/** 벽지 칠할 방(GET /rooms)을 종류별로 묶는다. 영역을 지정한 방은 영역 이름·용도를 쓰고, 없으면 도면 이름(번호 뗀 것)으로.
+/** 벽지·바닥을 칠할 곳. 영역을 그렸으면 그린 영역 그대로(벽면은 zone_sides), 없으면 벽으로 닫힌 방(GET /rooms의 rooms·sides).
+ *  돌려줌 { places: [{room_id, name, polygon, area_m2, purpose?}], sides, zoned } (영역이면 room_id = zone_id) */
+export function paintPlaces(rs = {}, zones = []) {
+  const ok = zones.filter((z) => z.polygon_m?.length >= 3);
+  if (!ok.length) return { places: rs.rooms || [], sides: rs.sides || {}, zoned: false };
+  const places = ok.map((z) => ({ room_id: z.zone_id, name: zoneName(z), purpose: z.purpose, polygon: z.polygon_m, area_m2: polyArea(z.polygon_m) }));
+  return { places: places.filter((p) => covered(p, places) < 0.5), sides: rs.zone_sides || {}, zoned: true };
+}
+
+/** 영역 p 넓이 가운데 그보다 작은 다른 영역들이 덮은 몫 (0~1). 20 cm 격자로 센다. 도면 이름으로 미리 만든 큰 영역 안에 주방·거실을 따로 그리면 큰 것은 칠할 곳에서 뺀다 */
+function covered(p, all) {
+  const others = all.filter((q) => q !== p && q.area_m2 < p.area_m2);
+  if (!others.length) return 0;
+  const xs = p.polygon.map((v) => v[0]), ys = p.polygon.map((v) => v[1]);
+  let n = 0, hit = 0;
+  for (let x = Math.min(...xs) + 0.1; x < Math.max(...xs); x += 0.2)
+    for (let y = Math.min(...ys) + 0.1; y < Math.max(...ys); y += 0.2) {
+      if (!inPoly([x, y], p.polygon)) continue;
+      n += 1;
+      if (others.some((q) => inPoly([x, y], q.polygon))) hit += 1;
+    }
+  return n ? hit / n : 0;
+}
+
+/** 벽지 칠할 방(GET /rooms)을 종류별로 묶는다. 방 대신 영역(paintPlaces, purpose가 있음)을 주면 그 용도로 묶는다. 영역을 지정한 방은 영역 이름·용도를 쓰고, 없으면 도면 이름(번호 뗀 것)으로.
  *  돌려줌 [{key, label, items: [{room_id, name, short}]}], 묶음은 PURPOSE 차례. short = 묶음 안에서 보일 짧은 이름 */
 export function roomGroups(rooms, zones = []) {
   const inside = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
@@ -92,9 +116,9 @@ export function roomGroups(rooms, zones = []) {
   const groups = new Map();
   for (const r of rooms) {
     const c = centroid(r.polygon);
-    const z = ok.find((q) => inside(c, q.polygon_m)) || ok.find((q) => inside(centroid(q.polygon_m), r.polygon));
+    const z = r.purpose ? null : ok.find((q) => inside(c, q.polygon_m)) || ok.find((q) => inside(centroid(q.polygon_m), r.polygon));
     const name = z ? zoneName(z) : r.name, base = name.replace(/\s*\d+$/, "");
-    const key = byLabel[base] || (z ? z.purpose : base); // 이름이 용도 이름이면(예전에 '기타'로 만든 욕실 등) 이름 쪽으로
+    const key = byLabel[base] || (z ? z.purpose : r.purpose || base); // 이름이 용도 이름이면(예전에 '기타'로 만든 욕실 등) 이름 쪽으로
     if (!groups.has(key)) groups.set(key, { key, label: PURPOSE[key] || base, items: [] });
     groups.get(key).items.push({ room_id: r.room_id, name });
   }
