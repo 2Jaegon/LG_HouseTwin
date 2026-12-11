@@ -104,7 +104,7 @@ test('닫힘·중간·최대 갱신은 Leaf만 이동하고 고정 노드는 제
     assert.equal(root.getObjectByName('Leaf').position.x, x);
     assert.deepEqual(root.getObjectByName('Leaf').scale.toArray(), [1, 1, 1]);
     assert.deepEqual(root.getObjectByName('LeafGeom').scale.toArray(), [1.1, 1.2, 1]);
-    assert.equal(rail.position.x, -.6); assert.equal(rail.scale.x, 1); assert.equal(frame.visible, false);
+    assert.equal(rail.position.x, -.6); assert.ok(Math.abs(rail.scale.x - 1) < 1e-12); assert.equal(frame.visible, false);
     assert.deepEqual(side.position.toArray(), [.1, .2, .3]);
   }
   assert.equal(before.length, 3);
@@ -155,4 +155,39 @@ test('dispose 뒤 늦게 도착한 모델은 부착하지 않고 기본 문을 �
   const wait = deferred(), { model, drawn } = room(), layer = make({ load: () => wait.promise });
   layer.attach(model); layer.set([entry()]); layer.dispose(); wait.resolve(asset()); await flush();
   assert.equal(drawn.visible, true); assert.equal(layer.group.children.length, 0); assert.equal(model.userData.replacedOpenings.size, 0);
+});
+
+test('적용 전 prepare와 awaitReady가 모델 계약 성공을 보증한다', async () => {
+  let count = 0; const layer = make({ load: async () => { count++; return asset(); } });
+  await layer.prepare('/models/doors/d1.glb', 'wall_slide');
+  layer.set([entry()]); await layer.awaitReady('custom1'); assert.equal(count, 1);
+  assert.equal(layer.info('custom1').status, 'ready');
+  await assert.rejects(layer.awaitReady('gone'), /없어요/);
+  const bad = make({ load: async () => asset({ rail: false }) });
+  await assert.rejects(bad.prepare('/bad.glb', 'wall_slide'), /Rail/);
+});
+
+test('문 숨김 뒤 문을 빼고 다시 개구부를 켜면 원래 문이 복원된다', async () => {
+  const { model, drawn } = room(), layer = make({ load: async () => asset() }); layer.attach(model);
+  layer.set([entry()]); await flush(); layer.setVisibility({ hidden_openings: ['d1'] }); layer.set([]);
+  assert.equal(drawn.visible, false); layer.setVisibility({}); assert.equal(drawn.visible, true);
+});
+
+test('움직이는 문짝 아래 고정 레일이나 잘못된 기준점을 둔 GLB도 거부한다', async () => {
+  const moved = asset(); moved.scene.getObjectByName('DoorAnchor').position.x = 1;
+  await assert.rejects(make({ load: async () => moved }).prepare('/moved.glb'), /DoorAnchor/);
+  const nested = asset(), rail = nested.scene.getObjectByName('Rail'); nested.scene.getObjectByName('Leaf').add(rail);
+  await assert.rejects(make({ load: async () => nested }).prepare('/nested.glb'), /Rail/);
+  const repeated = asset(), duplicate = new THREE.Group(); duplicate.name = 'Leaf'; repeated.scene.add(duplicate);
+  await assert.rejects(make({ load: async () => repeated }).prepare('/duplicate.glb'), /중복/);
+});
+
+test('잘못된 위치·포켓 폭은 기본 문을 가리지 않고 적용 전 검수에서 실패한다', async () => {
+  const { model, drawn } = room(), layer = make({ load: async () => asset() }); layer.attach(model);
+  const bad = entry(); bad.pose.root.x = NaN; layer.set([bad]); await flush(); assert.equal(drawn.visible, true);
+  await assert.rejects(layer.awaitReady('custom1'), /위치/);
+  const pocket = pocketEntry(); pocket.pocket.depth_mm = 200;
+  layer.set([pocket]); await flush(); await assert.rejects(layer.awaitReady('custom1'), /포켓/);
+  assert.equal(drawn.visible, true); assert.deepEqual(layer.cuts(), []);
+  layer.dispose(); await assert.rejects(layer.prepare('/later.glb'), /닫혔어요/);
 });
