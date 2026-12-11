@@ -289,3 +289,31 @@ export const WIN_PRESETS = [
 export const wallTopMm = (w) => Math.round(((w?.measured?.height_m || w?.scanned?.height_m || w?.height_m || 2.4) - 0.05) * 1000);
 export const presetMm = (x, top) => ({ sill: x.sill, h: x.h === "top" ? top - x.sill : Math.min(x.h, top - x.sill) });
 export const presetTitle = (x, top) => { const v = presetMm(x, top); return `창 아래 ${mmText(v.sill)} · 높이 ${mmText(v.h)} mm`; };
+
+const MIN_LEN_MM = 300;
+
+/** 벽 길이 양 끝: 끝마다 붙은 수직 벽 하나와, 그 벽을 옮겨 이 끝이 갈 수 있는 범위 (mm, 벽 시작에서).
+ *  {a: 시작 끝, b: 끝 끝}. 끝마다 {wall_id, s: 그 벽 바깥쪽과 이 벽 방향의 부호, lo, hi}. 붙은 수직 벽이 없거나 둘 이상이면 null.
+ *  끝은 이 벽의 문·창 5 cm 앞까지만, 벽은 300 mm는 남긴다 */
+export function lengthEnds(w, walls, openings = []) {
+  const L = Math.round(Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) * 1000), u = unit(w);
+  const ops = openings.filter((o) => o.wall_id === w.wall_id);
+  const opLo = ops.length ? Math.round(Math.min(...ops.map((o) => o.offset_m)) * 1000) - OP_GAP_M * 1000 : L - MIN_LEN_MM;
+  const opHi = ops.length ? Math.round(Math.max(...ops.map((o) => o.offset_m + o.width_m)) * 1000) + OP_GAP_M * 1000 : MIN_LEN_MM;
+  const end = (at) => {
+    const tol = (w.thickness_m || DEFAULT_T) + 0.05;
+    const qs = walls.filter((q) => q.wall_id !== w.wall_id && Math.abs(unit(q)[0] * u[0] + unit(q)[1] * u[1]) < 0.3
+      && touchAt(w, q).some((x) => Math.abs(x * 1000 - at) <= tol * 1000));
+    if (qs.length !== 1) return null;
+    const q = qs[0], n = outward(q, walls), s = Math.sign(n[0] * u[0] + n[1] * u[1]) || 1, r = moveRange(q, walls);
+    const a = at + r.min * s * 1000, b = at + r.max * s * 1000;
+    return { wall_id: q.wall_id, s, at, lo: Math.round(Math.min(a, b)), hi: Math.round(Math.max(a, b)) };
+  };
+  const a = end(0), b = end(L);
+  if (a) a.hi = Math.min(a.hi, opLo, L - MIN_LEN_MM);
+  if (b) b.lo = Math.max(b.lo, opHi, MIN_LEN_MM);
+  return { a, b };
+}
+
+/** 끝 e(lengthEnds의 a 또는 b)를 벽 시작에서 pos mm 자리로: 옮길 벽과 거리(m, + 그 벽 바깥쪽) */
+export const lengthMove = (w, e, pos) => ({ wall_id: e.wall_id, d: Math.round((pos - e.at) * e.s) / 1000 });

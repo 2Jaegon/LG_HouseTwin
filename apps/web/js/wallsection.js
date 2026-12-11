@@ -53,7 +53,7 @@ export function sectionInset(w, openings, { heightMm, W = 296, H = 150 } = {}) {
   return [x0 / W, x0 / W];
 }
 
-export function sectionSvg(w, openings, { heightMm, sel = null, over = {}, W = 296, H = 150 } = {}) {
+export function sectionSvg(w, openings, { heightMm, sel = null, over = {}, was = null, W = 296, H = 150 } = {}) {
   const { L, k, x0, y0 } = frame(w, openings, heightMm, W, H);
   const rect = (x, y, wd, ht, attrs, inner = "") => `<rect ${attrs} x="${r1(x0 + x * k)}" y="${r1(y0 - (y + ht) * k)}" width="${r1(wd * k)}" height="${r1(ht * k)}"${inner ? `>${inner}</rect>` : "/>"}`;
   // 끄는 중이면 원래 크기를 반투명하게 깔아 둔다 (지예: 기존 크기는 반투명하게)
@@ -66,7 +66,8 @@ export function sectionSvg(w, openings, { heightMm, sel = null, over = {}, W = 2
   const h0 = (w.measured?.height_m || w.scanned?.height_m || 0) * 1000;
   return `<svg class="ws-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="고른 벽 단면">`
     + `<line class="ws-floor" x1="0" y1="${y0}" x2="${W}" y2="${y0}"/>`
-    + rect(0, 0, L, heightMm, `class="ws-wall"`) + (h0 && Math.abs(h0 - heightMm) >= 1 ? rect(0, 0, L, h0, `class="ws-ghost"`) : "") + ops + `</svg>`;
+    + rect(0, 0, L, heightMm, `class="ws-wall"`)
+    + (was ? rect(was.x, 0, was.w, h0 || heightMm, `class="ws-ghost"`) : h0 && Math.abs(h0 - heightMm) >= 1 ? rect(0, 0, L, h0, `class="ws-ghost"`) : "") + ops + `</svg>`; // was: 길이를 바꾸기 전 벽 자리 (mm)
 }
 
 const pct = (v, [lo, hi]) => `${r1(((v - lo) / Math.max(hi - lo, 1)) * 1000) / 10}%`;
@@ -80,14 +81,22 @@ export function endsHtml(id, label, track, [a, b], { keys = ["l", "r"], only = n
     + (only !== keys[1] ? thumb(keys[0], a, names[0]) : "") + (only !== keys[0] ? thumb(keys[1], b, names[1]) : "") + `</div></div>`;
 }
 
+/** 양 끝 슬라이더 줄의 진한 띠를 a~b mm로 */
+export function endsBand(row, a, b) {
+  const track = [+row.dataset.lo, +row.dataset.hi];
+  row.style.setProperty("--a", pct(a, track)); row.style.setProperty("--b", pct(b, track));
+}
+
+const OP_ROWS = '[data-ends="x"], [data-ends="y"]'; // 문·창 줄 (벽 길이 줄 data-ends="len"은 편집기가 따로 묶는다)
+
 /** 양 끝 슬라이더와 mm 칸(data-endmm = w 폭 · h 높이 · s 창 아래)을 묶는다. 끄는 동안 onInput(ends), 놓거나 칸을 고치면 onCommit(ends) */
 export function wireEnds(root, ends0, lim, { onInput = () => {}, onCommit = () => {} } = {}) {
   let e = { ...ends0 };
   const sync = () => {
-    for (const row of root.querySelectorAll("[data-ends]")) {
+    for (const row of root.querySelectorAll(OP_ROWS)) {
       const track = [+row.dataset.lo, +row.dataset.hi], ins = [...row.querySelectorAll("[data-end]")];
       const [k0, k1] = row.dataset.ends === "x" ? ["l", "r"] : ["b", "t"];
-      row.style.setProperty("--a", pct(e[k0], track)); row.style.setProperty("--b", pct(e[k1], track));
+      endsBand(row, e[k0], e[k1]);
       for (const inp of ins) {
         inp.value = e[inp.dataset.end];
         // 두 손잡이가 겹치면 끝 쪽으로 간 손잡이가 위에 (안 그러면 못 잡는다)
@@ -97,7 +106,7 @@ export function wireEnds(root, ends0, lim, { onInput = () => {}, onCommit = () =
     const mmv = { w: e.r - e.l, h: e.t - e.b, s: e.b };
     for (const n of root.querySelectorAll("[data-endmm]")) n.value = mmv[n.dataset.endmm];
   };
-  for (const inp of root.querySelectorAll("[data-end]")) {
+  for (const inp of [...root.querySelectorAll(OP_ROWS)].flatMap((row) => [...row.querySelectorAll("[data-end]")])) {
     inp.oninput = () => { e = moveEnd(e, inp.dataset.end, +inp.value, lim); sync(); onInput(e); };
     inp.onchange = () => onCommit(e);
     inp.onkeydown = (ev) => ev.stopPropagation();       // 방향키는 이 손잡이만 (3D 창 옮기기·편집기 단축키 없음)

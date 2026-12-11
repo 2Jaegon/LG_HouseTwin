@@ -96,3 +96,17 @@ test("단면 그림에서 벽이 차지하는 가로 자리: 좌우 슬라이더
   assert.ok(Math.abs(c - 6 / 296) < 1e-9);
   assert.match(endsHtml("x", "", [0, 4000], [1000, 2500], { inset: [0.1, 0.2] }), /--l0:10%;--r0:20%/);
 });
+
+test("양 끝 슬라이더 묶기는 창·문 줄(x·y)만 건드린다 (벽 길이 줄은 따로)", async () => {
+  const src = (await import("node:fs")).readFileSync(new URL("../../apps/web/js/wallsection.js", import.meta.url), "utf8");
+  assert.match(src, /const OP_ROWS = '\[data-ends="x"\], \[data-ends="y"\]'/);
+  const { endsBand } = await import("../../apps/web/js/wallsection.js");
+  const set = {}, row = { dataset: { lo: "-1000", hi: "3000" }, style: { setProperty: (k, v) => (set[k] = v) } };
+  endsBand(row, 0, 2000);
+  assert.deepEqual(set, { "--a": "25%", "--b": "75%" });
+});
+
+test("단면 그림: 벽 길이를 바꾸는 중이면 원래 벽 자리를 반투명하게", () => {
+  const svg = sectionSvg(wall, [], { heightMm: 2400, was: { x: 500, w: 3000 } });
+  assert.equal((svg.match(/class="ws-ghost"/g) || []).length, 1);
+});

@@ -2252,6 +2252,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .ws-ends-track input.ws-thumb:focus { outline: none; box-shadow: none; }
 .ws-thumb:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--lg); outline-offset: 2px; }
 .ws-mm { display: flex; align-items: flex-end; gap: 8px; }
+.wm-range { display: block; width: 100%; margin: 4px 0 8px; accent-color: var(--lg); }
 .ws-box .ws-ends { display: block; margin: 4px 0 0; line-height: normal; }
 .ws-box .ws-ends-track { margin: 0 calc(var(--r0, 0%) - 7px) 0 calc(var(--l0, 0%) - 7px); } /* 손잡이 가운데가 그림 속 벽 양 끝에 오게 */
 .act-bar .ws-box { min-width: 280px; margin: 0; }

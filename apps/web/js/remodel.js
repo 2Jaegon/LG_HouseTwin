@@ -37,8 +37,8 @@ import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView } from "./measureview.js";
 import { openWallCheck } from "./wallcheck.js";
-import { moveTarget, pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, fitMove as fitMoveTo, slideOpening, openingSpan, moveNote as sharedMoveNote, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
-import { sectionSvg, sectionInset, wallHeightLimits, opEnds, endsHtml, wireEnds, opFromEnds } from "./wallsection.js";
+import { moveTarget, pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, fitMove as fitMoveTo, slideOpening, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
+import { sectionSvg, sectionInset, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
@@ -667,9 +667,7 @@ export async function customer(pid) {
       if (hit?.type === "placement") { selPl = hit.id; selObj = null; setTab("sel"); }
       else if (hit?.type === "object") { selObj = hit.id; selPl = null; setTab("sel"); }
       else { selPl = null; selObj = null; if (hit?.type === "opening" && mode === "move" && !armed && !furnPick) selOp = hit.id; }
-      // 빈 곳이 아니라 벽을 눌렀으면 그 벽 카드(옮기기·높이·창 넣기)를 바로 연다 (지예: 3D에서 벽·창을 눌러 고치기)
-      const wallHit = !hit && mode === "move" && !armed && !furnPick && !viewer.held() && viewer.wallAt?.(event);
-      if (wallHit && wallById(wallHit)) { moveWallHandlers.set(true); moveWallHandlers.pick(wallHit); return; }
+      // 벽을 눌러도 벽 고치기로 들어가지 않는다. 벽은 위 '벽 고치기'를 켰을 때만 고른다 (지예 12-11)
       // 빈 바닥: 누른 자리 영역(없으면 방) 범위와 이름을 보여 준다. 같은 곳을 다시 누르거나 영역 밖·다른 것을 누르면 지운다 (지예 2026-12-10)
       const area = !hit && mode === "move" && !armed && !furnPick && !viewer.held() && !roomPicking() ? areaAt(viewer.roomPointAt(event), zones, ROOMS.rooms) : null;
       if (area || floorArea) showFloorArea(area?.key === floorArea?.key ? null : area);
@@ -2788,8 +2786,7 @@ export async function customer(pid) {
   };
   // 옮길 수 있는 범위 안으로: 끝을 넘으면 그 끝에 멈추고 안내 (전에는 놓은 뒤에야 '옆 벽 끝을 넘어가요'로 막혔다)
   const fitMove = (w, d, stop = null) => fitMoveTo(w, d, room.walls, stop);
-  // peek: 마우스를 올린 자리 미리 보기 (mm 칸·안내 글은 그대로 둔다)
-  const showMove = (d = wallMove?.d || 0, stop = wallMove?.stop, peek = false) => {
+  const showMove = (d = wallMove?.d || 0, stop = wallMove?.stop) => {
     const w = wallMove?.id && wallById(wallMove.id);
     viewer.setTape(null);
     if (w) {
@@ -2804,9 +2801,10 @@ export async function customer(pid) {
       const q = moveSeg(w, d);
       g.innerHTML = `<line class="wm-ghost" x1="${q.start[0]}" y1="${q.start[1]}" x2="${q.end[0]}" y2="${q.end[1]}" stroke-width="${Math.max(w.thickness_m || 0.1, pv.sw(3))}"/>`;
     } else if (g && wallMove) g.innerHTML = "";
-    if (peek) return;
     const inp = document.getElementById("wmD"), note = document.getElementById("wmNote");
     if (inp && document.activeElement !== inp) inp.value = Math.round(d * 1000);
+    const rng = document.getElementById("wmR");
+    if (rng && document.activeElement !== rng) rng.value = Math.round(d * 1000);
     if (note && w) note.textContent = moveNote(w, d, stop);
     const rg = document.getElementById("wmRange");
     if (rg && w) { const r = moveRange(w, room.walls); rg.textContent = `옮길 수 있는 범위: 안쪽 ${mm(-r.min * 1000)} ~ 바깥쪽 ${mm(r.max * 1000)} mm (끄는 동안 바닥에 옅은 띠로 보여요)`; }
@@ -2818,7 +2816,7 @@ export async function customer(pid) {
     d = fitMove(w, Math.round(d * 1000) / 1000).d;
     if (Math.abs(d) < 0.001) { toast("옮길 거리를 mm로 적어 주세요", true); return; }
     const r = await wallOp(`${w.wall_id}/move`, { distance_m: d });
-    wallMove.d = 0; wallMove.stop = null; peekKey = ""; peek = null;
+    wallMove.d = 0; wallMove.stop = null; peekKey = "";
     if (r.removed?.includes(w.wall_id)) { wallMove.id = null; viewer.markWall(null); } // 합쳐 없어진 벽의 바닥 표시가 남지 않게
     toast(r.carried ? `벽을 새시와 합친 뒤 새시째 바깥으로 옮겼어요 (발코니 확장). 그 벽의 문·창은 없앴어요`
       : r.merged ? "벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 문·창은 없앴어요"
@@ -2828,7 +2826,7 @@ export async function customer(pid) {
     if (wallMove) { viewer.setTape(null); renderInspector(); if (!wallMove.id) setHint(MOVE_HINT); }
   });
   const PICKED_HINT = "옮길 자리(나란한 벽이나 바닥)를 누르면 그리로 옮겨요 · 벽을 누른 채 끌어도 돼요 · 오른쪽에 mm로 적어도 돼요 · Esc 그만";
-  let peekKey = "", peek = null; // 같은 자리 위에서는 미리 보기를 다시 그리지 않는다. peek: 지금 미리 보여 주는 옮길 자리
+  let peekKey = ""; // 같은 자리 위에서는 안내 글을 다시 쓰지 않는다
   moveWallHandlers = {
     set: (on) => {
       if (on) {
@@ -2851,9 +2849,9 @@ export async function customer(pid) {
       // 벽을 고른 채 나란한 다른 벽을 누르면 고른 벽을 그 벽 줄까지 옮긴다 (지예: 옮길 벽을 고르고 어디로 옮길지 누르면 이동). 같은 줄이거나 나란하지 않으면 그 벽을 고른다
       const cur = wallMove.id && wallById(wallMove.id);
       // 미리 보기로 옮겨 그린 그 벽을 누른 것: 보여 준 자리로 옮긴다 (벽이 커서 밑으로 와 있다)
-      const t = cur && id === cur.wall_id && peek?.act === "move" ? peek : cur && moveTarget(cur, { wall: wallById(id) }, room.walls);
+      const t = cur && moveTarget(cur, { wall: wallById(id) }, room.walls);
       if (t?.act === "move") { wallMove.d = t.d; wallMove.stop = t.stop; showMove(); moveTo(t.d); return true; }
-      wallMove.id = id; wallMove.d = 0; wallMove.stop = null; selOp = null; peekKey = ""; peek = null; // 방금 넣은 창 막대는 닫는다
+      wallMove.id = id; wallMove.d = 0; wallMove.stop = null; selOp = null; peekKey = ""; // 방금 넣은 창 막대는 닫는다
       showMove();
       setHint(PICKED_HINT);
       renderInspector(); draw();
@@ -2867,15 +2865,12 @@ export async function customer(pid) {
     hover: (p) => {
       const w = wallMove?.id && wallById(wallMove.id);
       if (!w) return;
-      // 미리 보기로 옮겨 그린 고른 벽 위에 있으면 그 밑 바닥 자리로 본다 (안 그러면 미리 보기가 켜졌다 꺼졌다 한다)
-      const self = hoverWallId === w.wall_id, over = hoverWallId && !self ? { wall: wallById(hoverWallId) } : { point: p };
-      const t = p && !(self && peek?.act !== "move") ? moveTarget(w, over, room.walls) : null;
+      // 안내 글만 바꾼다. 고른 벽을 커서 자리로 옮겨 그리지 않는다 (지예 12-11: 벽이 마우스를 따라오는 것 빼기)
+      const t = p && hoverWallId !== w.wall_id ? moveTarget(w, hoverWallId ? { wall: wallById(hoverWallId) } : { point: p }, room.walls) : null;
       const key = t ? `${t.act}:${t.d ?? t.wall_id}` : "";
       if (key === peekKey) return;
-      peekKey = key; peek = t;
-      if (t?.act === "move") { showMove(t.d, t.stop, true); setHint(`누르면 여기로 옮겨요 · ${moveNote(w, t.d, t.stop)}`); return; }
-      showMove();
-      setHint(t?.act === "pick" ? "누르면 이 벽을 골라요" : PICKED_HINT);
+      peekKey = key;
+      setHint(t?.act === "move" ? `누르면 여기로 옮겨요 · ${moveNote(w, t.d, t.stop)}` : t?.act === "pick" ? "누르면 이 벽을 골라요" : PICKED_HINT);
     },
     drag: (p, o = {}) => {
       const w = wallMove?.id && wallById(wallMove.id);
@@ -2904,6 +2899,8 @@ export async function customer(pid) {
       const wsOps = room.openings.filter((o) => o.wall_id === w.wall_id);
       if (!wsOps.some((o) => o.opening_id === wallMove.op)) wallMove.op = null;
       const wsSel = wsOps.find((o) => o.opening_id === wallMove.op), wsE = wsSel && opEnds(wsSel), wsSpan = wsSel && openingSpan(wsSel, room.walls, room.openings);
+      // 벽 길이: 양 끝에 붙은 수직 벽을 옮겨 늘이고 줄인다 (지예: 벽 길이도 양 옆으로)
+      const Lmm = Math.round(L * 1000), lenE = lengthEnds(w, room.walls, room.openings);
       const wsLim = wsSel && { span: wsSpan ? wsSpan.map((v) => Math.round(v * 1000)) : [0, Math.round(L * 1000)], top: Math.round(H * 1000), door: wsSel.type === "door" };
       const wsRow = (k, label, [lo, hi], v, aria = label) => `<div class="ws-row${label ? "" : " bare"}">${label ? `<label for="ws_${k}">${label}</label>` : ""}<input type="range" id="ws_${k}" data-ws="${k}" min="${lo}" max="${hi}" step="1" value="${v}" aria-label="${aria}"><input type="number" inputmode="numeric" data-wsn="${k}" min="${lo}" max="${hi}" step="1" value="${v}" aria-label="${aria} (mm)"><span class="sz-unit">mm</span></div>`;
       box.innerHTML = `<div class="wm">
@@ -2912,6 +2909,7 @@ export async function customer(pid) {
         <section class="wm-sec" aria-labelledby="wmHT"><h3 id="wmHT">단면</h3>
           <div class="ws-box"><div id="wsBox"></div>${wsSel ? endsHtml("x", "", [0, Math.round(L * 1000)], [wsE.l, wsE.r], { names: ["왼쪽 끝", "오른쪽 끝"], inset: sectionInset(w, wsOps, { heightMm: Math.round(H * 1000) }) }) : ""}</div>
           <p class="hint-sm">${wsOps.length ? "그림에서 창·문을 누르면 크기와 자리도 바꿀 수 있어요. " : ""}슬라이더를 놓거나 칸에 적고 Enter를 누르면 3D에 반영돼요.</p>
+          ${lenE.a || lenE.b ? endsHtml("len", "길이", [Math.min(0, lenE.a?.lo ?? 0), Math.max(Lmm, lenE.b?.hi ?? Lmm)], [0, Lmm], { keys: ["a", "b"], only: !lenE.a ? "b" : !lenE.b ? "a" : null, names: ["시작 쪽 끝", "끝 쪽 끝"] }) : ""}
           ${wsRow("h", "", wallHeightLimits(), Math.round(H * 1000), "벽 높이")}
           <div class="sz-presets"><button class="chip" data-wm-h="900">난간벽 900</button><button class="chip" data-wm-h="1200">허리벽 1,200</button><button class="chip" data-wm-h="${top}">천장까지 ${mm(top)}</button></div>
           ${wsSel ? `<h4 class="ws-sub">고른 ${wsSel.type === "door" ? "문" : "창"} · 그림 아래 손잡이로 양 끝을 따로 늘리고 줄여요</h4>
@@ -2919,6 +2917,7 @@ export async function customer(pid) {
             <div class="sz-row ws-mm">${(wsLim.door ? ["w", "h"] : ["w", "h", "s"]).map((k) => `<label class="sz-f">${{ w: "폭", h: "높이", s: "창 아래" }[k]}<input type="number" inputmode="numeric" data-endmm="${k}" step="10" aria-label="${{ w: "폭", h: "높이", s: "창 아래" }[k]} (mm)"></label>`).join("")}<span class="sz-unit">mm</span></div>` : ""}</section>
         <section class="wm-sec" aria-labelledby="wmMoveT"><h3 id="wmMoveT">옮기기</h3>
           <p class="hint-sm">벽을 누른 채 끌거나, 맞추고 싶은 나란한 벽을 누르면 그 줄까지 옮겨요. 닿은 벽은 따라 늘고 줄어요.</p>
+          <input type="range" class="wm-range" id="wmR" min="${Math.round(rng.min * 1000)}" max="${Math.round(rng.max * 1000)}" step="10" value="${Math.round((wallMove.d || 0) * 1000)}" aria-label="옮길 거리 (왼쪽 안쪽, 오른쪽 바깥쪽)">
           <div class="sz-row"><label class="sz-f"><input type="number" inputmode="numeric" id="wmD" step="10" min="${Math.round(rng.min * 1000)}" max="${Math.round(rng.max * 1000)}" value="${Math.round((wallMove.d || 0) * 1000)}" aria-label="바깥쪽으로 옮길 거리 (mm, 안쪽은 -)"></label><span class="sz-unit">mm</span><button class="primary small" id="wmGo">옮기기</button></div>
           <div class="sz-presets"><button class="chip" data-wm-step="-100">안쪽 100</button><button class="chip" data-wm-step="100">바깥쪽 100</button>${sash && sash <= rng.max + 0.001 ? `<button class="chip" id="wmSash" title="나란한 바깥 벽까지 밀어 하나로 합쳐요">새시까지 ${mm(sash * 1000)}</button>` : ""}</div>
           <p class="hint-sm" id="wmRange"></p>
@@ -2935,6 +2934,10 @@ export async function customer(pid) {
       dIn.onchange = () => { dIn.value = Math.round(wallMove.d * 1000); }; // 범위 밖으로 적었으면 끝 값으로 고쳐 보인다
       dIn.onkeydown = (e) => { e.stopPropagation(); if (e.key === "Enter") moveTo(wallMove.d); };
       $("wmGo").onclick = () => moveTo(wallMove.d);
+      const rIn = $("wmR"); // 옮길 거리 슬라이더: 끄는 동안 3D에 미리 보이고, 놓으면 옮긴다
+      rIn.oninput = () => { Object.assign(wallMove, fitMove(w, (+rIn.value || 0) / 1000)); showMove(); };
+      rIn.onchange = () => moveTo(wallMove.d);
+      rIn.onkeydown = (e) => e.stopPropagation();
       box.querySelectorAll("[data-wm-step]").forEach((b) => (b.onclick = () => { Object.assign(wallMove, fitMove(w, Math.round((wallMove.d || 0) * 1000 + +b.dataset.wmStep) / 1000)); showMove(); }));
       $("wmSash")?.addEventListener("click", () => moveTo(sash));
       const setH = guard(async (h) => {
@@ -2945,20 +2948,44 @@ export async function customer(pid) {
       });
       box.querySelectorAll("[data-wm-h]").forEach((b) => (b.onclick = () => setH(+b.dataset.wmH)));
       const val = (k) => Math.round(+box.querySelector(`[data-wsn="${k}"]`)?.value);
-      let wsCur = wsE; // 고른 문·창의 지금 양 끝 (끄는 중)
+      let wsCur = wsE, len = { a: 0, b: Lmm }; // 고른 문·창의 지금 양 끝, 벽 길이 양 끝 (끄는 중)
       const drawSection = () => {
         const over = wsSel ? { [wsSel.opening_id]: { w: wsCur.r - wsCur.l, h: wsCur.t - wsCur.b, off: wsCur.l, sill: wsCur.b } } : {};
-        $("wsBox").innerHTML = sectionSvg(w, wsOps, { heightMm: val("h"), sel: wallMove.op, over });
+        // 길이를 끄는 중이면 늘고 준 벽으로 그린다 (문·창은 제자리)
+        const u = [(w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L], at = (mmv) => [w.start[0] + (u[0] * mmv) / 1000, w.start[1] + (u[1] * mmv) / 1000];
+        const wd = len.a || len.b !== Lmm ? { ...w, start: at(len.a), end: at(len.b) } : w;
+        const od = len.a ? wsOps.map((o) => ({ ...o, offset_m: o.offset_m - len.a / 1000 })) : wsOps;
+        $("wsBox").innerHTML = sectionSvg(wd, od, { heightMm: val("h"), sel: wallMove.op, was: wd === w ? null : { x: -len.a, w: Lmm }, over: len.a && wsSel ? { [wsSel.opening_id]: { ...over[wsSel.opening_id], off: wsCur.l - len.a } } : over });
         $("wsBox").querySelectorAll("[data-op]").forEach((r) => (r.onclick = () => { wallMove.op = wallMove.op === r.dataset.op ? null : r.dataset.op; renderInspector(); }));
       };
       const saveOp = guard(async (e) => {
-        if (["l", "r", "b", "t"].every((k) => e[k] === wsE[k])) return;
+        if (["l", "r", "b", "t"].every((k) => Math.abs(e[k] - wsE[k]) < 5)) return;
         const before = opBody(wsSel);
         await put(`/api/projects/${pid}/openings/${wsSel.opening_id}/size`, opFromEnds(wsLim.door ? { ...e, b: 0 } : e));
         remember({ kind: "opSize", id: wsSel.opening_id, body: before });
         await refresh(true);
       });
       if (wsSel) wireEnds(box, wsE, wsLim, { onInput: (e) => { wsCur = e; drawSection(); }, onCommit: saveOp });
+      const lenRow = box.querySelector('[data-ends="len"]');
+      lenRow?.querySelectorAll("[data-end]").forEach((inp) => {
+        const k = inp.dataset.end, e = lenE[k];
+        inp.oninput = () => {
+          const v = Math.min(Math.max(+inp.value, e.lo), e.hi);
+          len = { ...len, [k]: k === "a" ? Math.min(v, len.b - 300) : Math.max(v, len.a + 300) };
+          inp.value = len[k]; endsBand(lenRow, len.a, len.b); drawSection();
+          setHint(`벽 ${k === "a" ? "시작" : "끝"} 쪽 끝을 ${mm(Math.abs(len[k] - (k === "a" ? 0 : Lmm)))} mm ${(k === "a" ? -len.a : len.b - Lmm) >= 0 ? "늘여요" : "줄여요"} · 그 끝에 붙은 벽이 같이 옮겨져요`);
+        };
+        inp.onchange = guard(async () => {
+          const m = lengthMove(w, e, len[k]);
+          if (Math.abs(m.d) < 0.01) { len = { a: 0, b: Lmm }; inp.value = k === "a" ? 0 : Lmm; endsBand(lenRow, 0, Lmm); drawSection(); setHint(PICKED_HINT); return; } // 제자리로 돌려놓았으면 그대로
+          await wallOp(`${m.wall_id}/move`, { distance_m: m.d });
+          toast(`벽 길이를 ${mm(len.b - len.a)} mm로 바꿨어요 (끝에 붙은 벽을 옮겼어요)`);
+          await refresh(true);
+          if (wallMove) renderInspector();
+        });
+        inp.onkeydown = (ev) => ev.stopPropagation();
+        inp.onpointerdown = (ev) => ev.stopPropagation();
+      });
       const commit = () => setH(val("h"));
       box.querySelectorAll("[data-ws]").forEach((r) => {
         const n = box.querySelector(`[data-wsn="${r.dataset.ws}"]`);
@@ -3234,7 +3261,7 @@ export async function customer(pid) {
     if (w0) wireEnds(actBar, e0, lim, { // 끄는 동안은 그림만, 놓으면 저장 (한쪽 끝만 움직였으면 다른 끝은 그대로)
       onInput: (e) => { actBar.querySelector("#opSec").innerHTML = svgAt(e); },
       onCommit: (e) => {
-        if (["l", "r", "b", "t"].every((k) => e[k] === e0[k])) return;
+        if (["l", "r", "b", "t"].every((k) => Math.abs(e[k] - e0[k]) < 5)) return;
         const v = opFromEnds(e);
         resizeOpening(op, { w: Math.round(v.width_m * 1000), h: Math.round(v.height_m * 1000), off: e.l, ...(win ? { sill: e.b } : {}) });
       },
