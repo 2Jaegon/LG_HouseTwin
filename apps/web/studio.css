@@ -1487,10 +1487,8 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .lib.appliance-picking .lib-side > :not(#designAppliances), .lib.appliance-picking > #lib { display: none !important; }
 .lib.appliance-picking .lib-side { flex: 1 1 auto; min-height: 0; overflow-y: auto; border: 0; }
 #designAppliances[hidden] { display: none; }
-.design-entry { padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
-.design-entry h3 { margin: 0 0 6px; font-size: 14px; }
-.design-entry p { font-size: 12px; overflow-wrap: anywhere; }
-.design-entry > button { margin: 4px 4px 0 0; }
+.design-entry { display: grid; gap: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.design-entry p { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
 .appliance-picker header h2 { margin: 0 0 8px; font-size: 20px; }
 .appliance-picker header p, .appliance-picker .hint-sm { font-size: 12px; color: var(--muted); }
 .appliance-picker .pfl-list { max-height: 360px; overflow-y: auto; overscroll-behavior: contain; }
@@ -1965,13 +1963,21 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .pfl-recommendations p { margin: 5px 0; }
 .pfl-recommendations small { color: var(--graphite); }
 .comparison-summary { background: #fff; }
-/* 맞춤가구 설계 칸 안에서는 상자 안 상자·위쪽 선을 빼고 제목과 띄운다 */
-.design-entry .comparison-summary { border-top: 0; padding: 0; margin: 0 0 4px; }
-.design-entry h3 { margin-top: 12px; }
-.design-entry > h3:first-child { margin-top: 0; }
-.comparison-summary .comparison-facts { display: flex; flex-wrap: wrap; gap: 5px 12px; margin: 8px 0 4px; }
-.comparison-summary .comparison-facts span { white-space: nowrap; }
-.comparison-summary > button { margin-top: 8px; }
+/* 가전 탭 설계 칸은 두 줄 띠: 비교 기준 칩 + 편집 / 담은 가전 + 설계 버튼 */
+.design-entry .comparison-summary { display: flex; align-items: center; gap: 8px; border-top: 0; padding: 0; margin: 0; background: none; }
+.comparison-summary .comparison-facts { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; margin: 0; }
+.comparison-summary .comparison-facts span { padding: 2px 8px; border-radius: 999px; background: var(--warm-grey); font-size: 12px; white-space: nowrap; }
+.comparison-summary .comparison-facts small { font-size: 11px; }
+.comparison-facts + button { margin-left: auto; }
+.design-entry .link { min-height: 0; padding: 4px 0; border: 0; background: none; box-shadow: none; color: var(--graphite); font-size: 12px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.design-row { display: flex; align-items: center; gap: 8px; padding-top: 6px; border-top: 1px solid var(--line-soft); }
+.design-picked, .design-hint { flex: 1; min-width: 0; font-size: 12.5px; }
+.design-hint { color: var(--graphite); }
+.design-picked summary { cursor: pointer; font-weight: 600; }
+.design-picked p { margin-top: 4px; color: var(--graphite); }
+.design-row > button, .design-acts { flex: none; margin-left: auto; }
+.design-acts { display: flex; gap: 6px; }
+@media (pointer: coarse) { .design-entry .link { min-height: 36px; } }
 .comparison-brief .onb-card { width: min(640px, calc(100vw - 24px)); }
 .comparison-brief .ka-plan { max-height: 38vh; }
 .comparison-brief .onb-model input { width: 100px; }
@@ -2166,8 +2172,6 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .studio.app .diff-bar button { padding: 5px 10px; font-size: 12px; }
 /* 폰: 아래 서랍을 조금 낮춰 3D 높이를 지킨다. 서랍 안은 스크롤 */
 @media (max-width: 699px) { .studio.app:not(.lib-open) .lib { max-height: 34dvh; overflow-y: auto; overscroll-behavior: contain; } }
-.studio.app .design-entry { padding: 10px; }
-.studio.app .design-entry h3 { font-size: 13.5px; }
 /* 빈 구매·설치 창은 글 높이만큼만 (3D를 반이나 가리지 않게) */
 .order-sheet:has(.order-empty) { bottom: auto; }
 
