@@ -67,3 +67,61 @@ test("방·영역 고르기: 다른 것을 누르면 바꾸고, 같은 것을 �
   assert.equal(pickAgain("r1", null), null);
   assert.equal(pickAgain(null, null), null);
 });
+
+test("영역 용도: 침실 말고 방·욕실·드레스룸·식당·세탁실도 있다", async () => {
+  const { PURPOSE } = await import("../../apps/web/js/areas.js");
+  const core = await import("../../apps/web/js/core.js").catch(() => null);
+  assert.equal(PURPOSE.room, "방");
+  assert.equal(PURPOSE.bathroom, "욕실");
+  assert.equal(PURPOSE.dressroom, "드레스룸");
+  assert.equal(PURPOSE.dining, "식당");
+  assert.equal(PURPOSE.laundry, "세탁실");
+  if (core) assert.deepEqual(core.PURPOSE, PURPOSE); // 평면도(plan.js)도 같은 표
+});
+
+test("벽지 칠할 방: 지정한 영역 이름을 쓰고 같은 종류끼리 묶는다", async () => {
+  const { roomGroups } = await import("../../apps/web/js/areas.js");
+  const sq = (x, y, s = 3) => [[x, y], [x + s, y], [x + s, y + s], [x, y + s]];
+  const rooms = [
+    { room_id: "r1", name: "거실", polygon: sq(0, 0, 6) },
+    { room_id: "r2", name: "방 1", polygon: sq(10, 0) },
+    { room_id: "r3", name: "방 2", polygon: sq(14, 0) },
+    { room_id: "r4", name: "방 3", polygon: sq(18, 0) },
+    { room_id: "r5", name: "방 4", polygon: sq(22, 0) },
+  ];
+  const zones = [
+    { zone_id: "z1", purpose: "bedroom", name: "안방", polygon_m: sq(10, 0) },
+    { zone_id: "z2", purpose: "bathroom", name: "bathroom", polygon_m: sq(14, 0) },
+    { zone_id: "z3", purpose: "bedroom", name: "bedroom", polygon_m: sq(18, 0) },
+  ];
+  const g = roomGroups(rooms, zones);
+  const flat = g.flatMap((x) => x.items.map((i) => [x.label, i.room_id, i.name, i.short]));
+  // 영역을 지정한 방은 영역 이름, 종류는 영역 용도. 영역 없는 방은 도면 이름 그대로, 묶음은 용도 차례
+  assert.deepEqual(flat, [
+    ["거실", "r1", "거실", "거실"],
+    ["침실", "r2", "안방", "안방"], ["침실", "r4", "침실", "침실"],
+    ["방", "r5", "방 4", "방 4"],
+    ["욕실", "r3", "욕실", "욕실"],
+  ]);
+  // 같은 이름이 여럿이면 번호만 짧게
+  const many = roomGroups([{ room_id: "a", name: "방 1", polygon: sq(0, 0) }, { room_id: "b", name: "방 2", polygon: sq(4, 0) }], []);
+  assert.deepEqual(many.map((x) => [x.label, x.items.map((i) => i.short)]), [["방", ["1", "2"]]]);
+});
+
+test("영역 용도를 바꾸면 용도 이름 그대로인 이름(주방·주방 2)은 새 용도 이름으로, 직접 붙인 이름은 그대로", async () => {
+  const { nameForPurpose } = await import("../../apps/web/js/areas.js");
+  assert.equal(nameForPurpose({ purpose: "kitchen", name: "kitchen" }, "bathroom"), "bathroom");
+  assert.equal(nameForPurpose({ purpose: "kitchen", name: "주방" }, "bathroom"), "bathroom");
+  assert.equal(nameForPurpose({ purpose: "kitchen", name: "주방 2" }, "bathroom"), "욕실 2");
+  assert.equal(nameForPurpose({ purpose: "bedroom", name: "침실1" }, "room"), "방 1");
+  assert.equal(nameForPurpose({ purpose: "bedroom", name: "안방" }, "room"), null); // 직접 붙인 이름은 두기
+});
+
+test("예전에 '기타'로 만든 욕실·드레스룸 영역도 이름으로 묶는다", async () => {
+  const { roomGroups } = await import("../../apps/web/js/areas.js");
+  const sq = (x) => [[x, 0], [x + 3, 0], [x + 3, 3], [x, 3]];
+  const rooms = [0, 4, 8].map((x, i) => ({ room_id: `r${i}`, name: "방", polygon: sq(x) }));
+  const zones = [{ zone_id: "a", purpose: "other", name: "욕실 1", polygon_m: sq(0) }, { zone_id: "b", purpose: "other", name: "욕실 2", polygon_m: sq(4) },
+    { zone_id: "c", purpose: "other", name: "창고", polygon_m: sq(8) }];
+  assert.deepEqual(roomGroups(rooms, zones).map((g) => [g.label, g.items.map((i) => i.short)]), [["욕실", ["1", "2"]], ["기타", ["창고"]]]);
+});

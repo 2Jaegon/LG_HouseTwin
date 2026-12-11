@@ -11,8 +11,16 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
-PURPOSES = {"kitchen": "주방", "living": "거실", "bedroom": "침실", "utility": "다용도실",
+PURPOSES = {"kitchen": "주방", "dining": "식당", "living": "거실", "bedroom": "침실", "room": "방",
+            "dressroom": "드레스룸", "bathroom": "욕실", "utility": "다용도실", "laundry": "세탁실",
             "entrance": "현관", "veranda": "베란다", "other": "기타"}
+# 세분한 용도 → 자리 찾기·세트에서 같이 보는 큰 용도 (방은 침실처럼, 식당은 주방처럼)
+PARENT = {"room": "bedroom", "dressroom": "bedroom", "dining": "kitchen", "laundry": "utility"}
+
+
+def kind_of(purpose: str | None) -> str | None:
+    """용도 → 추천·비교·세트에서 보는 큰 용도 (방 → 침실, 세탁실 → 다용도실). 나머지는 그대로."""
+    return PARENT.get(purpose, purpose)
 
 # 도면에 적힌 방 이름 → 용도. 앞에서부터 본다 ('주방'에 '방'이 들어 있어 침실은 맨 뒤)
 NAME_WORDS: list[tuple[str, tuple[str, ...]]] = [
@@ -21,8 +29,11 @@ NAME_WORDS: list[tuple[str, tuple[str, ...]]] = [
     ("living", ("거실", "living")),
     ("utility", ("다용도", "세탁", "보일러", "utility", "laundry")),
     ("entrance", ("현관", "entrance")),
-    ("other", ("욕실", "화장실", "드레스", "파우더", "창고", "팬트리", "알파", "bath", "dress")),
-    ("bedroom", ("침실", "방", "bed")),
+    ("bathroom", ("욕실", "화장실", "bath")),
+    ("dressroom", ("드레스", "파우더", "dress")),
+    ("other", ("창고", "팬트리", "알파")),
+    ("bedroom", ("침실", "안방", "bed")),
+    ("room", ("방",)),
 ]
 
 # 꾸미기 가구 → 어울리는 용도. 빈 집합 = 어디든(베란다·현관만 피함), None = 영역을 보지 않음
@@ -71,6 +82,9 @@ class Area:
     name: str
     purposes: set[str]
     polygon: list = field(default_factory=list)
+
+    def __post_init__(self):
+        self.purposes = {*self.purposes, *(PARENT[p] for p in self.purposes if p in PARENT)}
 
     def has(self, p) -> bool:
         return _inside(p, self.polygon)
@@ -131,7 +145,7 @@ def room_for(purpose: str | None, name: str | None = None) -> str | None:
     """영역 용도·이름 → 세트 방. 세트가 없는 곳(욕실 등)은 None."""
     if purpose == "other":
         return "bedroom" if is_dress(name) else None
-    return SET_ROOM.get(purpose or "")
+    return SET_ROOM.get(PARENT.get(purpose, purpose or ""))
 
 
 def wall_side(start, end, zones: list[dict]) -> dict | None:
@@ -149,7 +163,8 @@ def wall_side(start, end, zones: list[dict]) -> dict | None:
         for z in zones:
             poly = z.get("polygon_m") or []
             if len(poly) >= 3 and sum(_inside(p, poly) for p in pts) >= 2:
-                rank = SIDE_RANK.index(z.get("purpose")) if z.get("purpose") in SIDE_RANK else len(SIDE_RANK)
+                kind = PARENT.get(z.get("purpose"), z.get("purpose"))
+                rank = SIDE_RANK.index(kind) if kind in SIDE_RANK else len(SIDE_RANK)
                 found.append((rank, sign, z, pts[1]))
                 break
     if not found:
