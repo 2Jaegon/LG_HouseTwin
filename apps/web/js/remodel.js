@@ -10,7 +10,7 @@ import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
 import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
-import { mountLighting } from "./pendant.js";
+import { DECOR_PICKS, mountLighting } from "./pendant.js";
 import { mountCurtains } from "./curtain.js";
 import { mountLaundryPanel } from "./laundrypanel.js";
 import { applianceSelection, confirmedApplianceSelection, createApplianceEntry, createInlineApplianceSelection, inlineApplianceCardHtml, inlineApplianceEntryHtml, hasConfirmedAppliances, plannedApplianceProfile, planningEntryStart } from "./applianceentry.js";
@@ -636,6 +636,7 @@ export async function customer(pid) {
       }
       if(hit?.type==='curtain'){
         laundryPanel?.dispose();laundryPanel=null;selPl=null;selObj=null;lighting?.select(null);
+        if(decorPick&&decorPick!=='curtain'){decorPick='curtain';saveUiState(pid,{decorPick});}
         setLibTab('decor');openLib(true);curtains?.select(hit.id);draw();renderInspector();return;
       }
       if(!runEd&&curtains?.selected())curtains.select(null);
@@ -1314,6 +1315,9 @@ export async function customer(pid) {
   const libAside = studio.querySelector(".lib");
   const TABS = ["all", "lg", "furniture", "storage", "kitchen", "decor", "finish"];
   let libTab = TABS.includes(saved.libTab) ? saved.libTab : "lg"; // 가전을 사러 온 사람이 먼저 보는 것은 가전
+  // 소품 탭 분류 버튼 (pendant.js DECOR_PICKS): "" 전체, 조명 종류면 그 조명만, "curtain"이면 커튼만, "items"면 인테리어 소품만
+  let decorPick = DECOR_PICKS.some(([k]) => k === saved.decorPick) ? saved.decorPick : "";
+  const syncLightView = () => lighting?.setView({ chips: libTab === "decor", place: libTab === "decor" ? decorPick : "" });
   const SECTION = [["structure", "벽체 & 구조 변경"], ["furniture", "가구"], ["storage", "수납 & 선반"], ["decor", "인테리어 소품"]];
   const tileHtml = (d) => `<button class="dtile" data-decor="${esc(d.sku)}" draggable="true" title="${esc(d.label)} 놓기">
       <span class="dimg"><img src="img/decor/${esc(d.model)}.webp" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()"></span><span>${esc(d.label)}</span></button>`;
@@ -1346,10 +1350,11 @@ export async function customer(pid) {
   function renderDecorLib() {
     const box = document.getElementById("decorLib");
     document.getElementById('lightingLib').hidden=!['all','decor'].includes(libTab);
-    document.getElementById('curtainLib').hidden=!['all','decor'].includes(libTab);
+    document.getElementById('curtainLib').hidden=!['all','decor'].includes(libTab)||(libTab==='decor'&&!!decorPick&&decorPick!=='curtain'&&!curtains?.selected()); // 고른 커튼 편집 칸은 분류와 상관없이 보인다
     renderDesignEntry();
     if (libTab === "finish") { renderFinishes(); return; }
-    const groups = libTab === "all" ? SECTION : SECTION.filter(([g]) => g === libTab);
+    syncLightView();
+    const groups = libTab === "all" ? SECTION : SECTION.filter(([g]) => g === libTab && !(g === "decor" && decorPick && decorPick !== "items"));
     const kitchenHtml = libTab === "kitchen" || libTab === "all" ? kitchenLibHtml(cabInfo.kinds) : "";
     box.innerHTML = libTab === "lg" ? "" : libTab === "kitchen" ? kitchenHtml : (libTab === "all" ? `<button class="dsec-lg" data-go="lg">LG 가전 고르러 가기 <span aria-hidden="true">›</span></button>` : "") + groups.map(([g, title]) => {
       const items = decorList.filter((d) => d.group === g && d.listed !== false);
@@ -4981,7 +4986,7 @@ export async function customer(pid) {
   if (project) {
     lighting=mountLighting(document.getElementById('lightingLib'),{
       pid,api,toast,getScene:()=>project.scene_state,
-      onModels:rows=>{lightModels=rows;draw();},restore:()=>{restoreLightPreview();viewer.setCeilingLights(project.scene_state.ceiling_lights||[],lightModels);}, // 끌다 놓은 자리가 안 되면 제자리로
+      onModels:rows=>{lightModels=rows;draw();},onPlace:k=>{decorPick=k;saveUiState(pid,{decorPick:k});renderDecorLib();},restore:()=>{restoreLightPreview();viewer.setCeilingLights(project.scene_state.ceiling_lights||[],lightModels);}, // 끌다 놓은 자리가 안 되면 제자리로
       onSelect:id=>{selectedLightId=id;selPl=null;selObj=null;multi=new Set();draw();renderInspector();},
       arm:fn=>{arm(null);viewer.cancelHold();lightArm=fn;setHint('조명을 달 위치 또는 실제 벽·가구 면을 눌러 주세요');},
       disarm:()=>{lightArm=null;setHint();},
@@ -4990,6 +4995,7 @@ export async function customer(pid) {
         else if(response.scene_state){lightRealState ||= project.scene_state;project.scene_state=response.scene_state;previewStyle();draw();}
       },
     });
+    syncLightView();
     cleanup.push(()=>{laundryPanel?.dispose();lighting?.dispose();});
     curtains=mountCurtains(document.getElementById('curtainLib'),{
       pid,api,toast,viewer,getScene:()=>project.scene_state,
