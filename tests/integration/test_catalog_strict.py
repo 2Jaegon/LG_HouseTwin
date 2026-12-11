@@ -248,3 +248,34 @@ def test_floor_display_offset_does_not_require_a_selected_support(env, base):
 def test_floor_height_above_display_tolerance_still_requires_support(env):
     assert request(env, payload(base_m=.00201)).status_code == 422
     assert state(env)["scene_state"]["placements"] == []
+
+
+@pytest.mark.parametrize("kind", ["island_storage", "base", "cooktop_base"])
+def test_actual_worktop_cabinet_supports_selected_real_lg_induction(env, kind):
+    from recommender.cabinet import KINDS
+    top_m = KINDS[kind]["outer"][1] / 1000
+    cabinet = request(env, payload("decor:cab_"+kind, yaw_rad=math.pi/2, base_m=.0005))
+    assert cabinet.status_code == 200, cabinet.text
+    cabinet = cabinet.json()["placement"]
+    body = payload("BEI3QKBLOE", yaw_rad=math.pi/2, base_m=top_m,
+                   installation_surface={"kind": "countertop", "id": cabinet["placement_id"]})
+    checked = request(env, body, True)
+    assert checked.status_code == 200 and checked.json()["verdict"] != "no_fit", checked.text
+    assert checked.json()["on"] == cabinet["placement_id"] and checked.json()["base_m"] == top_m
+    r = request(env, body)
+    assert r.status_code == 200, r.text
+    added = r.json()["placement"]
+    assert added["sku"] == "BEI3QKBLOE" and added["size_m"] == [.58, .059, .52]
+    assert added["on"] == cabinet["placement_id"] and added["base_m"] == top_m
+    assert [x["sku"] for x in state(env)["scene_state"]["placements"]] == ["decor:cab_"+kind, "BEI3QKBLOE"]
+
+
+def test_actual_worktop_surface_includes_existing_support_base_height(env):
+    host(env)
+    p = state(env)
+    p["scene_state"]["placements"][0]["base_m"] = .1
+    env[1]._save_project(p)
+    r = request(env, payload("STRICT-CT", yaw_rad=math.pi/2, base_m=.95,
+                             installation_surface={"kind": "countertop", "id": "counter"}), True)
+    assert r.status_code == 200 and r.json()["verdict"] != "no_fit", r.text
+    assert r.json()["base_m"] == pytest.approx(.95)
