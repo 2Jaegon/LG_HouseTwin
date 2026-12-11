@@ -65,10 +65,11 @@ export function planView(svg, room, opts = {}) {
   for (const o of room.objects) {
     const [x, , zz] = o.position;
     const deg = (o.yaw_rad * 180) / Math.PI;
-    const cls = `obj${hidden.has(o.object_id) ? " gone" : ""}${opts.selectedObj === o.object_id ? " sel" : ""}`;
+    const picked = opts.selectedObj === o.object_id || (opts.selectedMany || []).includes(o.object_id); // 여러 개 고른 스캔 가구도
+    const cls = `obj${hidden.has(o.object_id) ? " gone" : ""}${picked ? " sel" : ""}`;
     const kind = lookOf(o.category, o.bbox_m.h), drawn = hasSymbol(kind) && !hidden.has(o.object_id);
     html += `<rect class="${cls}${drawn ? " has-sym" : ""}" data-obj="${esc(o.object_id)}" x="${x - o.bbox_m.w / 2}" y="${zz - o.bbox_m.d / 2}" width="${o.bbox_m.w}" height="${o.bbox_m.d}" transform="rotate(${deg} ${x} ${zz})" stroke-width="${sw(1)}"/>`;
-    if (drawn) html += symbolAt(kind, x, zz, deg, o.bbox_m.w, o.bbox_m.d, opts.selectedObj === o.object_id ? " sel" : "");
+    if (drawn) html += symbolAt(kind, x, zz, deg, o.bbox_m.w, o.bbox_m.d, picked ? " sel" : "");
     else if (!hidden.has(o.object_id)) {
       const name = OBJ[o.category] || o.category;
       html += T(x, zz, sw(10), esc(name), `text-anchor="middle" dominant-baseline="middle" fill="#6b6f76"`, "pointer-events:none");
@@ -166,8 +167,15 @@ export function planView(svg, room, opts = {}) {
     const snap = (v) => Math.round(v / 0.05) * 0.05;
     return [snap(p.x), snap(p.y)];
   };
+  // 집 좌표 → 화면 좌표(clientX/Y). 돌려 그린 평면도도 화면에 보이는 그대로 (드래그 사각형 고르기가 쓴다)
+  const toScreen = ([x, y]) => {
+    const pt = svg.createSVGPoint();
+    pt.x = x; pt.y = y;
+    const q = pt.matrixTransform(layer.getScreenCTM());
+    return [q.x, q.y];
+  };
   // worldBox: 집 좌표로 본 평면도 범위 [x, y, w, h] (3D 바닥에 겹쳐 그리는 그림이 쓴다)
-  return { toWorld, sw, layer, tip, worldBox: [wx0 - pad, wy0 - pad, wx1 - wx0 + 2 * pad, wy1 - wy0 + 2 * pad] };
+  return { toWorld, toScreen, sw, layer, tip, worldBox: [wx0 - pad, wy0 - pad, wx1 - wx0 + 2 * pad, wy1 - wy0 + 2 * pad] };
 }
 
 /** 벽에 올리거나 누르면 그 벽의 이름·길이·양 끝을 띄운다. 평면도를 다시 그려도 듣는 것은 한 번만 붙이고,

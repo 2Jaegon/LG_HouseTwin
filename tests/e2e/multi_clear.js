@@ -15,6 +15,8 @@ const UP = Math.PI / 2, Y = 0;
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => { try { localStorage.setItem("lgb.tour.v1", "1"); } catch { /* 안내만 건너뛴다 */ } });
+  // 처음 여는 집이면 늦게 뜨는 첫 안내(몇 인 가구인가요? 등)가 캔버스를 가린다 → 뜨는 대로 닫는다
+  await ctx.addInitScript(() => { setInterval(() => { for (const re of [/나중에 할게요/, /건너뛰기/]) { const b = [...document.querySelectorAll("button")].find((x) => re.test(x.textContent) && x.offsetParent); b?.click(); } }, 300); });
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e.stack || e).split("\n").slice(0, 3).join(" ")));
@@ -26,11 +28,13 @@ const UP = Math.PI / 2, Y = 0;
   const toasts = () => page.evaluate(() => document.getElementById("toast")?.textContent || "");
   const onCanvas = (p) => page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName === "CANVAS", p);
 
-  await page.goto(BASE + "/#/new");
-  await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
-  await page.click("#go");
-  await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 60000 });
-  const pid = page.url().split("#/c/")[1].split("?")[0];
+  // 시험용 집은 API로 바로 만든다 (스캔 올리기 화면은 기사 로그인 뒤로 옮겨졌다)
+  const fd = new FormData();
+  fd.append("file", new Blob([require("fs").readFileSync(path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"))]), "home.usdz");
+  fd.append("scanned_by", "customer");
+  const pid = (await (await fetch(BASE + "/api/projects", { method: "POST", body: fd })).json()).project_id;
+  await page.goto(`${BASE}/#/c/${pid}`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.getElementById("viewer")?.viewer, null, { timeout: 60000 });
   const state = async () => (await api(`/api/projects/${pid}`, null, "GET")).scene_state;
   const pl = async (id) => (await state()).placements.find((q) => q.placement_id === id);
   const room = await api(`/api/projects/${pid}/room`, null, "GET");
@@ -75,14 +79,21 @@ const UP = Math.PI / 2, Y = 0;
   check("Shift+클릭으로 2개가 골라진다", (await menuText()).includes("2개 고름"), await menuText());
   if (SHOT) await page.screenshot({ path: path.join(SHOT, "1-two-selected.png") });
   const a0 = (await pl(A)).center_xz, b0 = (await pl(B)).center_xz;
-  await page.mouse.move(...(await toScreen([-3.4, Y], 0.85)));
-  await page.mouse.down();
-  await page.mouse.move(...(await toScreen([-3.35, Y], 0.85)), { steps: 3 });
-  await page.waitForTimeout(300);
-  await page.mouse.move(...(await toScreen([-3.4, Y + 0.6], 0.85)), { steps: 8 });
-  await page.waitForTimeout(400);
-  await page.mouse.up();
-  await page.waitForTimeout(3000);
+  const dragA = async (dy) => {
+    await page.mouse.move(...(await toScreen([-3.4, Y], 0.85)));
+    await page.mouse.down();
+    await page.mouse.move(...(await toScreen([-3.35, Y], 0.85)), { steps: 3 });
+    await page.waitForTimeout(300);
+    await page.mouse.move(...(await toScreen([-3.4, Y + dy], 0.85)), { steps: 8 });
+    await page.waitForTimeout(400);
+    await page.mouse.up();
+    await page.waitForTimeout(3000);
+  };
+  // 여러 개 고른 묶음은 하나라도 막히면 아무것도 안 옮긴다 (닿는 데까지 밀지 않는다): 소파 쪽으로 끌면 그대로
+  await dragA(0.8);
+  const a9 = (await pl(A)).center_xz, b9 = (await pl(B)).center_xz;
+  check("소파에 걸리는 자리로 끌면 둘 다 그대로", Math.hypot(a9[0] - a0[0], a9[1] - a0[1]) < 1e-6 && Math.hypot(b9[0] - b0[0], b9[1] - b0[1]) < 1e-6, await toasts());
+  await dragA(-0.6); // 파티션 앞 빈 자리
   const a1 = (await pl(A)).center_xz, b1 = (await pl(B)).center_xz;
   const dA = [a1[0] - a0[0], a1[1] - a0[1]], dB = [b1[0] - b0[0], b1[1] - b0[1]];
   check("고른 둘이 같이 움직인다", Math.hypot(...dA) > 0.3 && Math.abs(dA[0] - dB[0]) < 1e-6 && Math.abs(dA[1] - dB[1]) < 1e-6, `A ${dA.map((q) => q.toFixed(3))} B ${dB.map((q) => q.toFixed(3))}`);

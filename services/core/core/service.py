@@ -60,6 +60,7 @@ from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
 from .service_design import DesignMixin
 from .service_groups import GroupMixin
+from .service_select import SelectionMixin
 from .service_home import HomeMixin, new_home
 from .service_lights import LightMixin
 from .service_curtains import CurtainMixin
@@ -187,7 +188,7 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
+class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
@@ -2614,6 +2615,13 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
 
     def delete_placement(self, pid: str, placement_id: str) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
+        self._drop_placement(p, placement_id)
+        self._rejudge_all(room, p)
+        self._save_project(p)
+        return self._rebuild(pid)
+
+    def _drop_placement(self, p: dict, placement_id: str) -> None:
+        """놓은 것 하나 빼기 (저장은 부른 쪽이). 여러 개 지우기(service_select)도 같은 규칙을 쓴다."""
         self._find_placement(p, placement_id)
         if self._laundry_linked(p,placement_id):
             raise Invalid("적층 건조기를 먼저 분리하거나 빼 주세요")
@@ -2626,9 +2634,6 @@ class Service(CurtainMixin, DesignMixin, LightMixin, LaundryMixin, ComboMixin, P
                                           and y.get("in_cab") != placement_id]
         if "locked" in p["scene_state"]:  # 지운 물건은 고정 목록에서도 뺀다
             p["scene_state"]["locked"] = [i for i in p["scene_state"]["locked"] if i != placement_id]
-        self._rejudge_all(room, p)
-        self._save_project(p)
-        return self._rebuild(pid)
 
     def set_locked(self, pid: str, item_id: str, locked: bool = True) -> dict:
         """고정: 놓은 물건이나 스캔 가구를 화면에서 끌어도 안 움직이게 한다. 목록만 적고 자리는 건드리지 않는다."""

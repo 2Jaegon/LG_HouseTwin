@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import logging
 import mimetypes
 import os
@@ -1793,6 +1794,37 @@ class MoveManyIn(GroupMoveIn):
 @app.post("/api/projects/{pid}/move-many")
 def move_many(pid: str, body: MoveManyIn, s: Service = S):
     return s.move_many(pid, body.ids, body.delta_xz, body.check == "end")
+
+
+class PoseIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    center_xz: list[float] = Field(min_length=2, max_length=2)
+    yaw_rad: float
+    size_m: Optional[list[float]] = Field(None, min_length=3, max_length=3)
+
+
+class PosesIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    placements: dict[str, PoseIn] = Field(default_factory=dict, max_length=200)
+    objects: dict[str, Optional[PoseIn]] = Field(default_factory=dict, max_length=200, description="null이면 스캔 자리로")
+
+
+class SelectionIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    op: Literal["move", "turn", "remove", "restore"]
+    ids: list[str] = Field(default_factory=list, max_length=60, description="고른 놓은 물건 placement_id")
+    objects: list[str] = Field(default_factory=list, max_length=60, description="고른 스캔 가구 object_id")
+    delta_xz: Optional[list[float]] = Field(None, min_length=2, max_length=2, description="move: 옮길 거리 (m)")
+    turn_rad: Optional[float] = Field(None, ge=-2 * math.pi, le=2 * math.pi, description="turn: 고른 것 전체 바닥 외곽 가운데 둘레로 돌릴 각도")
+    poses: Optional[PosesIn] = Field(None, description="restore: 되돌릴 자리 (move·turn 응답의 before)")
+    dry_run: bool = Field(False, description="검사만 하고 저장하지 않는다 (미리 보기)")
+
+
+@app.post("/api/projects/{pid}/selection")
+def edit_selection(pid: str, body: SelectionIn, s: Service = S):
+    """드래그·Ctrl+클릭으로 고른 것 한꺼번에: 하나라도 막히면 아무것도 바꾸지 않는다 (docs/specs/collide.md)."""
+    return s.edit_selection(pid, body.op, body.ids, body.objects, body.delta_xz, body.turn_rad,
+                            body.poses.model_dump() if body.poses else None, body.dry_run)
 
 
 class RestoreIn(BaseModel):
