@@ -2364,3 +2364,41 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
   .studio.hd-on.hd-chat .bot { top: calc(var(--topbar) + 56px); left: 6px; right: 6px; bottom: 6px; }
   .studio.hd-on.hd-chat .bot .bot-panel { width: 100%; height: 100%; max-height: none; }
 }
+
+/* 카탈로그의 상단 분류·설계 진입은 고정하고 목록만 아래에서 스크롤한다. */
+.studio .lib > #libTabs { display: flex; flex-wrap: wrap; flex: 0 0 auto; gap: 2px; margin-bottom: 4px; }
+.studio .lib > #libTabs button { flex: 1 0 auto; }
+.catalog-groups { display: flex; flex-wrap: wrap; flex: 0 0 auto; gap: 5px; }
+.catalog-groups button { flex: 1 0 auto; min-height: 36px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); font-size: 12px; }
+.catalog-groups button.on { border-color: var(--lg); color: var(--lg); background: var(--lg-wash); }
+#builtinEntry, #builtinGroups, #builtinControls, #furnitureGroups { flex-shrink: 0; }
+#builtinEntry[hidden], #builtinGroups[hidden], #builtinControls[hidden], #furnitureGroups[hidden] { display: none !important; }
+.studio .lib[data-tab="builtin"] { overflow: hidden; gap: 8px; }
+.studio .lib[data-tab="builtin"] .lib-side,
+.studio:not(.app) .lib[data-tab="builtin"] .lib-side { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+.studio .lib[data-tab="builtin"] #libTabs { position: static; }
+.studio .lib[data-tab="builtin"] #lib { display: none !important; }
+.studio .lib[data-tab="builtin"][data-builtin-group="appliances"] .lib-side { display: none !important; }
+.studio .lib[data-tab="builtin"][data-builtin-group="appliances"] #lib { display: grid !important; flex: 1 1 0; min-height: 0; max-height: none; overflow-y: auto; }
+.studio .lib:not([data-tab="lg"]) #sugg { display: none !important; }
+#builtinControls h3 { margin: 0 0 6px; font-size: 14px; }
+#builtinQ { width: 100%; min-width: 0; }
+#builtinEntry .design-row { flex-wrap: wrap; align-items: flex-start; border: 0; padding: 0; }
+#builtinEntry .design-row > :first-child { flex: 1 1 130px; min-width: 0; }
+#builtinEntry [data-run-new] { min-height: 38px; flex-shrink: 0; }
+.design-picked ul { list-style: none; margin: 8px 0; padding: 0; max-height: 190px; overflow-y: auto; overscroll-behavior: contain; }
+.design-picked li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.design-picked li b, .design-picked li small { display: block; overflow-wrap: anywhere; }
+.design-picked li small { font-size: 12px; color: var(--graphite); margin-top: 3px; }
+.picked-controls { display: grid; grid-template-columns: 1fr auto; gap: 5px; margin-top: 5px; }
+.picked-controls select { grid-column: 1 / -1; min-width: 0; width: 100%; }
+.picked-controls label { display: flex; align-items: center; gap: 6px; }
+.picked-controls input { width: 66px; padding: 5px; }
+.studio.appliance-picking .lib > :is(#libTabs, #builtinEntry, #builtinGroups, #builtinControls, #furnitureGroups) { display: none !important; }
+@media (max-width: 700px) {
+  .picked-controls input, .picked-controls select, #builtinQ { font-size: 16px; }
+}
+@media (max-width: 699px) {
+  .studio.app.lib-open .lib[data-tab="builtin"] { height: 78dvh; overflow: hidden; }
+  #builtinEntry .design-picked[open] ul { max-height: min(190px, 18dvh); }
+}

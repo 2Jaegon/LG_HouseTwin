@@ -4,6 +4,7 @@ import { boxObstacle, cabObstacles, doorCheck, doorsOf, leafCorners, KIND_LABEL,
 import { bayCardHtml } from "./baycard.js";
 import { span } from "./collide.js";
 import { esc } from "./core.js";
+import { cabinetSection } from "./catalogsections.js";
 
 export const CAB_PREFIX = "decor:cab_";
 export const cabKindOf = (sku) => (typeof sku === "string" && sku.startsWith(CAB_PREFIX) ? sku.slice(CAB_PREFIX.length) : null);
@@ -38,17 +39,14 @@ const ICON = {
   cooktop_base: `<path d="M6 16h36"/><rect x="9" y="18" width="30" height="22" rx="1"/><circle cx="18" cy="14" r="2.5"/><circle cx="30" cy="14" r="2.5"/><path d="M9 29h30"/>`,
   hood_cab: `<rect x="12" y="6" width="24" height="12" rx="1"/><path d="M16 18h16l6 10H10z"/>`,
 };
-export function kitchenLibHtml(kinds) {
+export function kitchenLibHtml(kinds, section = "all") {
   const tile = (k) => `<button class="dtile cab-tile" data-decor="${CAB_PREFIX}${k.kind}" title="${esc(k.label)} 놓기">
-      <span class="dimg"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k.kind] || ""}</svg></span><span>${esc(k.label)}</span></button>`;
+      <span class="dimg"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k.kind] || (k.kind === "appliance_tall" ? ICON.oven_tall : "")}</svg></span><span>${esc(k.label)}</span></button>`;
   const one = kinds.filter((k) => k.stage === 1);
   const sec = (title, list, note = "") => `<section class="dsec"><h3>${title}</h3>${note}<div class="dgrid">${list.map(tile).join("")}</div></section>`;
   const next = kinds.filter((k) => k.stage === 2).map((k) => k.label).join(" · ");
-  const pick = (ids) => ids.map((id) => one.find((k) => k.kind === id)).filter(Boolean);
-  return sec("가전 맞춤장", pick(["fridge", "dishwasher", "oven_tall", "cooktop_base", "hood_cab"]), `<p class="hint-sm cab-lead">LG 가전을 고르면 그 가전이 들어갈 빈 공간을 가진 장을 만들어요</p>`)
-    + sec("주방 가구", pick(["base", "sink", "drawer", "wall", "glass_wall", "pantry", "tall", "glass_tall", "corner", "island_storage", "counter"]))
-    + sec("거실 가구", pick(["low", "low_wall", "tvwall"]))
-    + sec("마감 부재", pick(["filler", "end_panel"]))
+  return (section === "all" || section === "cabinets" ? sec("가전 맞춤장", one.filter(k => cabinetSection(k) === "cabinets")) : "")
+    + (section === "all" || section === "furniture" ? sec("빌트인 가구", one.filter(k => cabinetSection(k) === "furniture")) : "")
     + (next ? `<p class="hint-sm cab-next">다음 단계: ${esc(next)}</p>` : "");
 }
 

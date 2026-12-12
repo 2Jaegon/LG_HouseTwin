@@ -1,4 +1,5 @@
 import { recommendationBadge } from './kitchenrecommendations.js';
+import { selectionSummary } from './catalogsections.js';
 
 // 앞 단계에서 확정한 SKU 배열이 설계의 원본이다. 반복 SKU는 수량이며 자동 정리하지 않는다.
 const validList=skus=>Array.isArray(skus)&&skus.length>0&&skus.length<=12&&skus.every(s=>typeof s==='string'&&s.trim().length>0&&s.length<=40);
@@ -92,11 +93,18 @@ export function inlineApplianceCardHtml(product,state,recommendations={}){
   const badge=rec?.label==='인원수 기반 추천'?recommendationBadge(recommendations):rec?.label||recommendationBadge(recommendations);
   return `<div class="design-model" data-design-model="${htmlEsc(sku)}">${rec?`<span class="kit-tag rec">${htmlEsc(badge)}</span>${check?`<small class="design-install-status">${check}</small>`:''}`:''}<button type="button" class="small ghost" data-design-add="${htmlEsc(sku)}"${blocked||state.skus.length>=12?' disabled':''}>${n?'1대 더':'설계에 담기'}</button><label>수량 <input type="number" min="0" max="12" step="1" data-design-qty="${htmlEsc(sku)}" aria-label="${htmlEsc(sku)} 설계 수량" value="${n}"${blocked?' disabled':''}></label>${!selectable(product)?'<small>실제 판매 모델·제품 치수 확인 필요</small>':''}</div>`;
 }
-export function inlineApplianceEntryHtml(state,nameOf=s=>s){
-  // 한 줄 띠: 왼쪽은 담은 대수(눌러 내역), 오른쪽은 버튼. 빨간 주 버튼은 설계할 수 있을 때만.
-  const n=state.skus.length,picked=n?`<details class="design-picked"><summary>선택한 가전 ${n}대</summary><p>${[...new Set(state.skus)].map(s=>`${htmlEsc(nameOf(s))} ${state.skus.filter(x=>x===s).length}대`).join(', ')}</p></details>`:'<span class="design-hint">가전을 담아 주세요</span>';
-  const acts=state.editing?`<span class="design-acts"><button type="button" class="ghost small" data-design-cancel${state.saving?' disabled':''}>변경 취소</button><button type="button" class="primary small" data-design-commit${state.saving||!n?' disabled':''}>변경 완료</button></span>`:`<button type="button" class="${state.ready?'primary':'ghost'} small" data-run-new${state.ready?'':' disabled'}>맞춤가구 설계</button>`;
-  return `<div class="design-row">${picked}${acts}</div>${state.saving?'<p class="design-note" role="status">선택을 저장하는 중…</p>':''}${state.error?`<p class="pfl-err design-note" role="alert">${htmlEsc(state.error)} <button type="button" class="link" data-design-retry>다시 저장</button></p>`:''}`;
+export function inlineApplianceEntryHtml(state,nameOf=s=>s,{mode='lg',productOf=()=>null,variantsOf=()=>[]}={}){
+  const summary=selectionSummary(state.skus,productOf),n=summary.quantity,builtin=mode==='builtin',disabled=state.saving&&state.editing?' disabled':'';
+  const color=p=>p?.color||(p?.cmf_options||[]).map(c=>c.color).filter(Boolean).join(' / ');
+  const rows=summary.rows.map(({sku,quantity,product:p,unitKrw})=>{
+    const variants=variantsOf(sku).filter(selectable);
+    const edit=builtin?`<div class="picked-controls">${variants.length>1?`<select data-picked-variant="${htmlEsc(sku)}" aria-label="${htmlEsc(sku)} 모델·색상 변경"${disabled}>${variants.map(v=>`<option value="${htmlEsc(v.sku)}"${v.sku===sku?' selected':''}>${htmlEsc(color(v)||v.sku)} · ${htmlEsc(v.sku)}</option>`).join('')}</select>`:''}<label>수량 <input type="number" min="0" max="12" step="1" data-picked-qty="${htmlEsc(sku)}" aria-label="${htmlEsc(sku)} 선택 수량" value="${quantity}"${disabled}></label><button type="button" class="ghost small" data-picked-remove="${htmlEsc(sku)}" aria-label="${htmlEsc(sku)} 선택에서 빼기"${disabled}>빼기</button></div>`:'';
+    return `<li><b>${htmlEsc(p?.name||nameOf(sku))} ${quantity}대</b><small>${htmlEsc(sku)}${color(p)?` · ${htmlEsc(color(p))}`:''} · ${unitKrw===null?'가격 확인 필요':`${unitKrw.toLocaleString('ko-KR')}원`}</small>${edit}</li>`;
+  }).join('');
+  const picked=n?`<details class="design-picked" id="${builtin?'builtinPicked':'lgPicked'}"><summary>선택한 가전 ${n}대</summary><ul>${rows}</ul><p>제품 가격 합계 ${summary.totalKrw===null?'확인 필요':`${summary.totalKrw.toLocaleString('ko-KR')}원`}</p></details>`:`<span class="design-hint">선택한 가전 0대</span>`;
+  const acts=state.editing?`<span class="design-acts"><button type="button" class="ghost small" data-design-cancel${state.saving?' disabled':''}>변경 취소</button><button type="button" class="primary small" data-design-commit${state.saving||!n?' disabled':''}>변경 완료</button></span>`:builtin?`<button type="button" class="${state.ready?'primary':'ghost'} small" data-run-new${state.ready?'':' disabled'}>직접 설계하기</button>`:`<button type="button" class="ghost small" data-design-view>빌트인에서 보기</button>`;
+  const hint=builtin?(n?'<p class="design-note">설계 선택이며, 공간 배치는 별도예요.</p>':'<button type="button" class="linklike" data-design-browse>설계할 가전 고르기</button>'):'';
+  return `<div class="design-row">${picked}${acts}</div>${hint}${state.saving?'<p class="design-note" role="status">선택을 저장하는 중…</p>':''}${state.error?`<p class="pfl-err design-note" role="alert">${htmlEsc(state.error)} <button type="button" class="link" data-design-retry>다시 저장</button></p>`:''}`;
 }
 
 /** 일반 목록은 직렬 자동 저장, 설계에서 돌아온 변경은 완료 전까지 로컬 초안이다. */
@@ -131,6 +139,12 @@ export function createInlineApplianceSelection({initial={},productOf,save,onChan
       if(!Number.isInteger(n)||n<0||st.skus.length-old+n>12||n>old&&!selectable(productOf(sku))){st.error='실제 모델의 수량을 0~12대, 전체 12대 이내로 골라 주세요';st.confirmed=false;emit();return false;}
       if(n>old)st.skus.push(...Array(n-old).fill(sku));else{let remove=old-n;st.skus=st.skus.filter(s=>s!==sku||remove--<=0);}
       seq++;dirty=true;st.confirmed=false;st.error=null;emit();if(!st.editing)flush();return true;
+    },
+    replaceSku(from,to){
+      if(disposed||st.editing&&st.saving||!st.skus.includes(from))return false;
+      if(from===to)return true;
+      if(!selectable(productOf(to))){st.error='변경할 모델의 판매 상태·치수를 확인해 주세요';emit();return false;}
+      st.skus=st.skus.map(s=>s===from?to:s);seq++;dirty=true;st.confirmed=false;st.error=null;emit();if(!st.editing)flush();return true;
     },
     beginEdit(){if(disposed||st.saving)return false;baseline={...st,skus:[...st.skus]};st.editing=true;emit();return true;},
     async commit(){if(!st.editing||!st.skus.length)return null;dirty=true;const saved=await flush();if(saved&&!disposed){st.editing=false;baseline=null;emit();}return saved;},
