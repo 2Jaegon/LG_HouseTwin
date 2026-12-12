@@ -23,6 +23,7 @@ const textW = (text, size) => [...text].reduce((a, c) => a + (KO.test(c) ? 1 : C
 /** opts.viewDeg(°): 집 좌표를 그만큼 돌려서 그린다 (화면 = R(viewDeg)·집). 스캔 + 도면 집을 올린 도면 방향으로 보여 줄 때 쓴다.
  *  room.json은 그대로이고 그림만 돈다: 글자·격자·나침반·축척은 똑바로, 누른 자리(toWorld)는 집 좌표로 돌아온다.
  *  opts.edgePx: 바깥 여백(화면 px). 치수줄을 덧그릴 때 넓힌다.
+ *  opts.labelText(text, kind): 이 그림의 자동 방·벽 이름만 바꾼다. 원본·벽 치수와 다른 화면에는 영향 없음.
  *  돌렸을 때는 집 좌표로 그리는 것들이 <g id="planLayer"> 안에 있다. 뒤에 덧그릴 것은 반환한 layer에 넣는다 */
 export function planView(svg, room, opts = {}) {
   const deg = opts.viewDeg || 0, rad = (deg * Math.PI) / 180, cs = Math.cos(rad), sn = Math.sin(rad);
@@ -38,7 +39,9 @@ export function planView(svg, room, opts = {}) {
   const k = opts.size ? 1 / Math.min(opts.size[0] / across, opts.size[1] / down) : across / 600; // 화면 1px ≈ k m (opts.size = 그릴 칸 [가로, 세로] px)
   const sw = (px) => px * k;
   const T = (x, y, size, body, attrs, style) => svgText(x, y, size, body, attrs, style, -deg); // 집 좌표에 쓰는 글자: 똑바로 세운다
-  const names = wallNames(room, deg); // 방향 말(위·왼쪽…)은 돌려 그린 화면 기준
+  const originals = wallNames(room, deg); // 방향 말(위·왼쪽…)은 돌려 그린 화면 기준
+  const names = opts.labelText ? Object.fromEntries(Object.entries(originals).map(([id,n])=>[id,{...n,
+    name:opts.labelText(n.name,'wall'),ends:n.ends.map(s=>s==null?s:opts.labelText(s,'wall'))}])) : originals;
   // 바닥: 벽이 이어져 방을 이루면 그 안을 밝게 칠해 방 모양이 먼저 보이게 한다
   const outline = roomOutline(room.walls);
   const floor = outline ? `<polygon class="floor" points="${outline.map((p) => p.join(",")).join(" ")}"/>` : "";
@@ -78,7 +81,8 @@ export function planView(svg, room, opts = {}) {
   }
   // 방 이름: 벽 이름이 "거실 …"로 시작하니 평면도에 방이 보여야 한다. 직접 정한 영역 이름이 있는 자리는 그것을 쓴다
   let roomText = zoneText;
-  for (const r of roomNames(room, deg)) {
+  for (const saved of roomNames(room, deg)) {
+    const r = opts.labelText ? {...saved,text:opts.labelText(saved.text,'room')} : saved;
     const c = V(r.at), size = sw(11), width = textW(r.text, size);
     if ((opts.zones || []).some((z) => inPoly(r.at, z.polygon_m))) continue; // 영역으로 정한 자리는 영역 이름이 대신한다 (영역을 지우면 다시 나온다)
     if (zoneNames.some((z) => Math.abs(z.x - c[0]) < (z.w + width) / 2 + sw(8) && Math.abs(z.y - c[1]) < size + sw(14))) continue;
