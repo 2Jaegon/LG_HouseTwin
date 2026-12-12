@@ -130,3 +130,13 @@ def test_demo_parts_never_say_installable():
     r = ca.review(cab)
     assert r["status"] == "check" and any("데모" in c["reason"] for c in r["checks"])
     assert ca.review(base("drawer")) == {"status": None, "checks": []}
+
+
+def test_resizing_a_cabinet_for_its_appliance_keeps_the_addons():
+    from recommender.cabinet import suggest
+    cab = with_addon(normalize({"kind": "fridge", "mode": "new"}), "05_panel_ready")
+    rule = {"axes": {a: {"recommend": v} for a, v in zip("whd", (640, 1900, 700))}}
+    out = suggest("fridge", rule, cab)
+    assert out["outer_mm"] != cab["outer_mm"]
+    assert out["addons"] == cab["addons"] and out["addon_parts"] and out["reserved_volumes"]
+    assert len(out["addon_parts"]) == len(cab["addon_parts"])  # 다시 만들 때 겹쳐 쌓이지 않는다

@@ -289,3 +289,12 @@ test("공사 범위와 먼저 볼 것을 요청에 넣고, 바꾸면 다시 계�
   fs.plans.conditions = { construction: null, priority: null };
   assert.match(flowHtml(fs, h), /설치 → 통행 → 동선 → 수납·작업대/);
 });
+
+test("고른 까닭에 이미 적은 계산값은 아래 줄에 다시 쓰지 않는다", () => {
+  const fs = ready();
+  fs.plans = result([picked("p1", "primary", "주 추천", { pick: { role: "primary", role_ko: "주 추천", verification: "checked",
+    why: ["동선을 먼저 비교한 순서에서 가장 앞이에요", "걷는 거리 합계 10 m", "수납 800 L · 빈 작업대 길이 900 mm"] } })]);
+  const html = flowHtml(fs, h);
+  for (const text of ["걷는 거리 합계 10 m", "수납 800 L", "빈 작업대 길이 900 mm"]) assert.equal(html.split(text).length - 1, 1, text);
+  assert.match(html, /폭 900 mm 미만 구간 없음/); // 까닭에 없는 값은 그대로 보인다
+});

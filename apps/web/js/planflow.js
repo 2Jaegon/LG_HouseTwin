@@ -217,8 +217,9 @@ function assessmentHtml(assessment) {
 function pickHtml(c) {
   const f = c.facts, p = c.pick;
   const why = p?.why?.length ? `<ul class="pfl-why-list">${p.why.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "";
-  const line = keys => keys.map(k=>f?.[k]?.text).filter(Boolean).map(esc).join(" · ");
-  const numbers = !f ? "" : `<p class="pfl-facts">${line(["walk_m","prep_mm","storage_l"])}</p><p class="pfl-facts">${line(["narrow","unreachable","min_width_mm","island_aisle_mm"])}</p>`;
+  const said = asList(p?.why).join(" · "); // 고른 까닭에 이미 적은 값은 다시 쓰지 않는다
+  const line = keys => { const t = keys.map(k=>f?.[k]?.text).filter(x=>x && !said.includes(x)).map(esc).join(" · "); return t ? `<p class="pfl-facts">${t}</p>` : ""; };
+  const numbers = !f ? "" : line(["walk_m","prep_mm","storage_l"]) + line(["narrow","unreachable","min_width_mm","island_aisle_mm"]);
   const advice = asList(c.advice).map(a=>`<p class="pfl-note pfl-advice">${esc(a.label)}</p>`).join("");
   const ch = c.changes;
   const group = (label, items) => `<li><b>${label}</b> ${asList(items).length ? asList(items).map(esc).join(", ") : "없음"}</li>`;

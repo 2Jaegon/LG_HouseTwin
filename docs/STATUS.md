@@ -1,9 +1,12 @@
 # 진행 상황 (최근 한 일 · 진행 중 · 남은 일)
 
-마지막 정리: 2026-12-12. 열린 PR은 `gh pr list --base jaegon`이 가장 정확하다. 이 문서와 다르면 그쪽을 믿고 이 문서를 고친다.
+마지막 정리: 2026-12-13. 열린 PR은 `gh pr list --base jaegon`이 가장 정확하다. 이 문서와 다르면 그쪽을 믿고 이 문서를 고친다.
 프로젝트 전체 안내는 [PROJECT_GUIDE.md](../PROJECT_GUIDE.md).
 
 ## 최근 끝낸 일
+
+### 2026-12-13
+- **배치안 엔진 개편 + 추가 부품 1단계** (`taeboshim-layout-engine`, PR #159 초안, 웹 `lgb-shell-v294`, 서버도 바뀜. 아직 머지 전): 배치안은 가장 좋은 2~3개만 먼저 보이고 나머지는 '더 보기'로 접힌다. 안마다 역할 이름·계산값·바뀌는 것을 적고, 안이 없으면 부딪치는 조건을 알려 준다. 공사 범위·먼저 볼 것을 엔진이 쓴다. 팀원 통로 값은 "권장보다 좁아요" 안내로만 쓴다. 고객 문장은 LLM이 읽고 실패하면 규칙으로 읽는다. 맞춤장에 추가 부품 12종·검사 공간을 붙여 저장·복원한다(개발용 데모, `CAB_ADDON_DEMO=1`일 때만). 레퍼런스 사진 태깅·추천은 팀원 자료를 받은 뒤에 한다. 기록: [hauni-flow/LAYOUT_PLAN.md](hauni-flow/LAYOUT_PLAN.md), [hauni-flow/ADDON_STAGE1.md](hauni-flow/ADDON_STAGE1.md), [hauni-flow/RULE_MAP.md](hauni-flow/RULE_MAP.md).
 
 ### 2026-12-12
 - **영역·설비 창의 식당 자동 표기 정리** (PR #157): 이 창의 식당 버튼과 자동 이름만 정리하고 치수·영역·내부 dining 데이터·다른 화면을 유지했다. 최신 하우니 코드와 통합해 영역 단독 웹 1,350건·Python UI 47건 검수 후 일반 머지했다. [검수 기록](qa/2026-12-12-area-panel-labels.md).
