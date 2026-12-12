@@ -393,7 +393,8 @@ class AssemblyMixin:
             p["scene_state"]["kitchen_assembly"] = asm
         wr = wall_run(rid, wall_id, plan, keys)
         wr["apps"] = apps
-        wr["fill_spec"] = spec
+        # reuse_ids(이동 허용한 가전)는 이 안을 만들 때만 쓴다. 남겨 두면 나중에 모델을 바꿀 때 옛 가전이 장 밖에 남는다
+        wr["fill_spec"] = {k: v for k, v in spec.items() if k != "reuse_ids"} if spec else spec
         if plan.get("composition"):
             wr["composition"] = copy.deepcopy(plan["composition"])
         locks = {c["placement_id"] for c in (old_ar or {}).get("cabinets", []) if c.get("locked")}

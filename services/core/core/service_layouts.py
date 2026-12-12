@@ -31,8 +31,9 @@ def _d(key: str) -> float:
 
 
 class LayoutMixin:
-    def _clear_planned_zone(self,q,zone_id):
-        """동일 영역의 이전 자동 설계만 교체한다. 다른 영역·수동 세트는 유지한다."""
+    def _clear_planned_zone(self,q,zone_id,keep_apps=False):
+        """동일 영역의 이전 자동 설계만 교체한다. 다른 영역·수동 세트는 유지한다.
+        keep_apps: 하우니와 설계하기에서는 그 장 안의 고객 가전을 지우지 않고 지금 자리에 세워 둔다 (_asm_free_apps)."""
         ss=q["scene_state"]
         asm=ss.get("kitchen_assembly") or {}
         owned=[r for r in asm.get("runs",[]) if (r.get("planning_zone_id") or (r.get("fill_spec") or {}).get("zone_id"))==zone_id]
@@ -44,6 +45,8 @@ class LayoutMixin:
         island=asm.get("island") or {}
         if island.get("placement_id") in ids:
             asm.pop("island",None)
+        if keep_apps:
+            self._asm_free_apps(q,ids)
         self._drop_cabs(q,ids)
         ss["cab_runs"]=[r for r in self._runs(q) if r["run_id"] not in rids]
         if asm:
@@ -181,12 +184,15 @@ class LayoutMixin:
         q = copy.deepcopy(p0)
         # 새 후보가 기존 아일랜드를 이어 쓰거나 중복 생성하지 않게 소유 부재만 교체한다.
         if spec.get("scope")=="kitchen" and spec.get("zone_id"):
-            if not self._clear_planned_zone(q,spec["zone_id"]):
+            if not self._clear_planned_zone(q,spec["zone_id"],keep_apps=spec.get("reuse_ids") is not None):
                 return {"ok":False,"issues":[{"code":"locked","level":"no","label":"선택 주방의 이전 설계에 잠근 장이 있어요. 잠금을 확인한 뒤 다시 설계해 주세요"}]},None
         elif spec.get("scope")=="kitchen":
             previous=(q["scene_state"].get("kitchen_assembly") or {}).pop("island",None)
             if previous:
-                self._drop_cabs(q,set(previous.get("placement_ids") or [previous["placement_id"]]))
+                gone=set(previous.get("placement_ids") or [previous["placement_id"]])
+                if spec.get("reuse_ids") is not None:
+                    self._asm_free_apps(q,gone)
+                self._drop_cabs(q,gone)
         if spec.get("clear_objects"):  # 주방 영역에서 '치우기'로 고른 스캔 가구: 지우지 않고 숨긴다 (service_area)
             self._area_check_clear(room, spec["clear_objects"])
             hs = self._hidden(q)
