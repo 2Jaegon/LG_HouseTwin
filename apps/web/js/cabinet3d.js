@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { layout } from "./cabinet.js";
 import { finishRole, matSpec } from "./cabinetfinish.js";
+import { ADDON_HEX, VOLUME_HEX, cylinderPose, motionAt, movesWith } from "./cabaddons.js";
 
 let palette = { panel: [], top: [], handle: [], glass: [] };
 let kinds = {};
@@ -165,17 +166,20 @@ export function buildCabinet(cab, { preview = false } = {}) {
   for (const p of parts) {
     const [x0, y0, z0, x1, y1, z1] = p.box.map((v) => v / 1000);
     const w = Math.max(x1 - x0, 0.001), h = Math.max(y1 - y0, 0.001), d = Math.max(z1 - z0, 0.001);
-    const geo = new THREE.BoxGeometry(w, h, d);
-    scaleUv(geo, w, h, d);
-    let mat = matFor(cab, p.role);
+    const pose = p.cyl ? cylinderPose(p.cyl) : null; // 관: 두 끝점을 잇는 원통 (추가 부품)
+    const geo = pose ? new THREE.CylinderGeometry(pose.radius, pose.radius, pose.length, 16) : new THREE.BoxGeometry(w, h, d);
+    if (!pose) scaleUv(geo, w, h, d);
+    let mat = p.role === "addon" ? finishMat({ id: `addon_${p.material}`, hex: ADDON_HEX[p.material] || ADDON_HEX.steel, kind: p.material === "steel" || p.material === "brass" ? "metal" : "matte" }, "addon") : matFor(cab, p.role);
     if (preview) { mat = mat.clone(); Object.assign(mat, { transparent: true, opacity: Math.min(mat.opacity ?? 1, 0.5), depthWrite: false }); }
     const m = new THREE.Mesh(geo, mat);
     m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    if (pose) { m.position.fromArray(pose.center); m.quaternion.setFromUnitVectors(Y_UP, new THREE.Vector3().fromArray(pose.dir)); }
     const glassy = p.role === "glass";
     m.castShadow = !preview && !glassy;
     m.receiveShadow = !glassy;
     if (glassy) m.renderOrder = 2;
-    m.userData = { cabPart: p.name, role: p.role, shared: false, ownMaterial: preview };
+    m.userData = p.role === "addon" ? { role: "addon", addon: p.addon_id, addonGroup: p.group, shared: false, ownMaterial: preview }
+      : { cabPart: p.name, role: p.role, shared: false, ownMaterial: preview };
     g.add(m);
   }
   // 문짝 사이 그림자 줄: 문짝마다 바로 뒤에 조금 큰 어두운 판 (유리문·옆을 보는 문은 빼고). TV월 빈 칸처럼 문 사이가 넓어도 칸을 덮지 않는다
@@ -190,7 +194,49 @@ export function buildCabinet(cab, { preview = false } = {}) {
     g.add(back);
   }
   g.userData.cab = true;
+  g.userData.cabCfg = cab;
   return g;
+}
+
+const Y_UP = new THREE.Vector3(0, 1, 0);
+/** 검사 공간(빈 자리)을 반투명 상자로. 개발용 '검사 공간 보기'에서만 붙인다. 고르기(raycast)에 걸리지 않는다 */
+function addonVolumes(cab) {
+  const g = new THREE.Group();
+  g.name = "reservedVolumes";
+  for (const v of cab.reserved_volumes || []) {
+    const [x0, y0, z0, x1, y1, z1] = v.box.map((n) => n / 1000);
+    const geo = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), colour = VOLUME_HEX[v.kind] || "#888888";
+    const fill = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.14, depthWrite: false }));
+    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: colour }));
+    for (const o of [fill, edge]) {
+      o.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+      o.raycast = () => {};
+      o.renderOrder = 30;
+      o.userData = { reserved: v.id, kind: v.kind, ownMaterial: true };
+      g.add(o);
+    }
+  }
+  return g;
+}
+
+/** 개발용 보기: 검사 공간 켜기·끄기, 움직임(open 0~1). 장 하나(buildCabinet 결과)에만 쓴다. 부재를 새로 만들지 않고 자리만 옮긴다 */
+export function setAddonView(g, { volumes = false, open = 0 } = {}) {
+  const cab = g.userData.cabCfg;
+  if (!cab?.addons?.length) return;
+  let vg = g.getObjectByName("reservedVolumes");
+  if (volumes && !vg) { vg = addonVolumes(cab); g.add(vg); }
+  if (vg) vg.visible = !!volumes;
+  for (const o of g.children) {
+    if (o === vg) continue;
+    const u = o.userData, motion = (cab.addon_motions || []).find((x) => movesWith(x, u));
+    if (!motion) continue;
+    u.rest ||= { p: o.position.clone(), q: o.quaternion.clone() };
+    const at = motionAt(motion, open);
+    if (at.type === "translation") { o.position.copy(u.rest.p).add(new THREE.Vector3().fromArray(at.offset)); continue; }
+    const turn = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3().fromArray(at.axis), at.angle), pivot = new THREE.Vector3().fromArray(at.pivot);
+    o.position.copy(u.rest.p).sub(pivot).applyQuaternion(turn).add(pivot);
+    o.quaternion.copy(turn).multiply(u.rest.q);
+  }
 }
 
 /** 문 열림 경고: 꼭짓점 8개(아래 넷 → 위 넷)로 된 문짝 모양 */

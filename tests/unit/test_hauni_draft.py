@@ -4,7 +4,7 @@
 - 이미 아는 것은 다시 묻지 않고, 한 번에 하나만 묻는다 (공간 → 가전 → 공사 범위 → 수납·동선 → 색·마감).
 - '나중에'로 넘긴 것은 다시 묻지 않는다. 설비를 옮긴다고 가정하지 않는다.
 """
-from core.hauni_draft import read_design_turn, wants_design_mode
+from core.hauni_draft import read_design_turn, read_patch, wants_design_mode
 
 
 def test_space_words_set_the_scope():
@@ -88,3 +88,10 @@ def test_design_mode_phrases():
     assert wants_design_mode("부엌 설계 좀 해 줄래?")
     assert not wants_design_mode("냉장고 추천해 줘")
     assert not wants_design_mode("화이트 톤으로 주방 꾸며 줘")
+
+
+def test_not_wanting_utility_work_is_not_read_as_moving_utilities():
+    # LLM이 한도에 걸리면 규칙으로 읽는다. 공사를 하기 싫다는 말을 '설비 변경 검토'로 적으면 안 된다
+    for said in ("전기 공사는 하기 싫어요", "배관 공사는 안 할래요", "콘센트 옮기는 건 하지 않을게요"):
+        assert read_patch(said).get("construction") == "keep", said
+    assert read_patch("콘센트 위치 바꾸는 것도 검토해 주세요")["construction"] == "utilities"

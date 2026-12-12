@@ -27,7 +27,7 @@ import { toast } from "./core.js";
 import { announceScene } from "./sceneready.js";
 import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.js";
 import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
-import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
+import { buildCabinet, leafMesh, cabOf, setAddonView } from "./cabinet3d.js";
 import { cheapGlass } from "./glass.js";
 import { counterHoles } from "./cabinet.js";
 import { ceilingSurface, ceilingRings, ceilingGeometry } from "./ceiling.js";
@@ -1184,6 +1184,7 @@ export function makeViewer(el, handlers = {}) {
     };
     visit(root);return bounds.isEmpty() || !Number.isFinite(bounds.min.y)?0:-bounds.min.y;
   };
+  let addonView = { volumes: false, open: 0 };
   const productBox = (p, { selected = false, preview = false } = {}) => {
     const [w, h, d] = p.size_m;
     const g = new THREE.Group();
@@ -1193,6 +1194,7 @@ export function makeViewer(el, handlers = {}) {
     if (cab) {
       const m = buildCabinet(cab, { preview });
       m.traverse((o) => { if (o.isMesh) o.userData.placementId = p.placement_id; });
+      if (!preview) setAddonView(m, addonView); // 추가 부품(개발용 데모): 검사 공간 보기·움직임 보기 상태를 다시 그릴 때도 지킨다
       g.add(m);
     } else if (tmpl) {
       // Blender로 만든 제품 모델 (models/products/<sku>.glb, 바닥 가운데 원점, 정면 +Z). 꾸미기 가구는 크기에 맞춰 늘린다
@@ -2444,6 +2446,12 @@ export function makeViewer(el, handlers = {}) {
     },
     shownPlates() { let n = 0; products.traverse((o) => { if (o.userData.verdictPlate && o.visible) n += 1; }); return n; },
     /** 문이 열리는 모델인지, 지금 열려 있는지, 조작할 부위(문·서랍)와 열린 정도. 아니면 null */
+    /** 추가 부품(개발용 데모) 보기: {volumes: 검사 공간, open: 움직임 0~1}. 추가 부품이 붙은 장만 바뀐다 */
+    setAddonView(view = {}) {
+      addonView = { volumes: !!view.volumes, open: +view.open || 0 };
+      products.traverse((o) => { if (o.userData.cab && o.userData.cabCfg) setAddonView(o, addonView); });
+      wakeAt = performance.now() + 500;
+    },
     doorsOf(id) {
       const r = rigs.get(id);
       return r ? { open: r.d.anyOpen(), knock: typeof r.c.setKnockOn === "function", parts: r.d.parts, state: r.d.state() } : null;
@@ -3150,7 +3158,7 @@ export function makeViewer(el, handlers = {}) {
     /** 화면에 실제로 그린 크기 (점검용). 배치마다 모델 부재만 모아 배치 기준(가운데·정면 +Z)으로 잰 폭·높이·깊이(m)와 바닥에서 잰 밑·윗면.
      *  판정 테두리·바닥 판·장 칸 덮개는 빼고, 숨긴 부재(연속 상판이 대신 그리는 장 상판 등)도 뺀다 */
     drawnBoxes() {
-      const out = [], inv = new THREE.Matrix4(), m = new THREE.Matrix4(), part = new THREE.Box3();
+      const out = [], inv = new THREE.Matrix4(), m = new THREE.Matrix4(), restM = new THREE.Matrix4(), part = new THREE.Box3();
       for (const g of products.children) {
         if (!g.userData.placementId || g.userData.placeholder) continue;
         g.updateMatrixWorld(true);
@@ -3158,9 +3166,12 @@ export function makeViewer(el, handlers = {}) {
         const box = new THREE.Box3();
         const walk = (o) => {
           if (!o.visible || o.isLineSegments || o.userData.verdictPlate || o.userData.cover) return;
+          if (o.userData.reserved || o.userData.addon || o.name === "reservedVolumes") return; // 추가 부품·검사 공간(개발용 데모)은 장 외곽이 아니다
           if (o.isMesh && o.geometry) {
             if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
-            box.union(part.copy(o.geometry.boundingBox).applyMatrix4(m.multiplyMatrices(inv, o.matrixWorld)));
+            const rest = o.userData.rest; // '움직임 보기'로 빼 둔 서랍 앞판은 닫힌 자리로 잰다
+            const world = rest ? restM.compose(rest.p, rest.q, o.scale).premultiply(o.parent.matrixWorld) : o.matrixWorld;
+            box.union(part.copy(o.geometry.boundingBox).applyMatrix4(m.multiplyMatrices(inv, world)));
           }
           o.children.forEach(walk);
         };

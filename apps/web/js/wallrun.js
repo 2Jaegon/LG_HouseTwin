@@ -601,7 +601,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     try {
       const r = await requestPlans(ctx.api, ctx.pid, req, { product: sku => ({ ...flowH.product(sku), category: ctx.category(sku) }) });
       if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)) return;
-      fs.plans = r;
+      fs.plans = r; fs.moreOpen = false;
       fs.area = { auto: r.walls_auto || r.walls_allowed || [], allowed: r.walls_allowed || [], items: r.items || [] };
       console.info("[배치안]", req, `전체 ${r.candidates.length}개 · 일부 ${r.partial.length}개 · 시도 ${r.tried}개`, r.excluded); // 개발 로그: 막힌 까닭
     } catch (e) {
@@ -829,6 +829,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     });
     mount.querySelectorAll("[data-pf-apply]").forEach((b) => b.addEventListener("click", () => flowApply(b.dataset.pfApply)));
     mount.querySelector("[data-pf-off]")?.addEventListener("click", () => { flowOff(); render(); });
+    mount.querySelector("[data-pf-more]")?.addEventListener("click", () => { fs.moreOpen = !fs.moreOpen; render(); });
     mount.querySelector("[data-pf-manual]")?.addEventListener("click", () => { flowOff(); st.flowKeep = fs; st.flow = null; ctx.markWall?.(null); render(); });
     if (fs.hauni) hauniWire(fs);
   };
@@ -841,7 +842,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     on("[data-hd-pickmode]", "click", (el) => { fs.pickMode = el.dataset.hdPickmode; touch(fs, "pickMode"); render(); });
     on("[data-hd-existing]", "change", (el) => { flowOff(); touch(fs, "existing"); setExisting(fs, { id: el.dataset.hdExisting, sku: el.dataset.sku }, el.checked); render(); });
     on("[data-hd-move]", "change", (el) => { flowOff(); touch(fs, "existing"); const e = fs.existing[el.dataset.hdMove]; if (e) setExisting(fs, { id: el.dataset.hdMove, sku: e.sku }, true, el.value); render(); });
-    const pick = (field, value) => { touch(fs, field); fs[field] = fs[field] === value ? null : value; fs.skipped = (fs.skipped || []).filter((k) => k !== field); render(); };
+    // 공사 범위·먼저 볼 것은 배치안 순서와 앞 3개를 바꾼다: 이미 만든 미리보기는 지우고 다시 만들게 한다
+    const pick = (field, value) => { touch(fs, field); fs[field] = fs[field] === value ? null : value; fs.skipped = (fs.skipped || []).filter((k) => k !== field); if (fs.plans && ["construction", "priority"].includes(field)) { flowOff(); invalidateFlow(fs); } render(); };
     on("[data-hd-construction]", "click", (el) => pick("construction", el.dataset.hdConstruction));
     on("[data-hd-priority]", "click", (el) => pick("priority", el.dataset.hdPriority));
     on("[data-hd-finish]", "click", (el) => { touch(fs, "finish"); const f = el.dataset.hdFinish, cur = fs.finish || []; fs.finish = cur.includes(f) ? cur.filter((x) => x !== f) : [...cur, f]; fs.skipped = (fs.skipped || []).filter((k) => k !== "finish"); render(); });

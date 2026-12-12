@@ -66,7 +66,8 @@ class AssemblyMixin:
     def _asm_ctx(self, room, p: dict, wall_id: str, apps: dict, tall_side: str | None, skip: set,
                  ends: dict | None = None, spec: dict | None = None) -> tuple[dict, dict]:
         """spec: 이 벽이 맡을 기능(roles: tall·sink·dishwasher·cooktop, 없으면 전부), 코너(corner: {l|r: 옆 벽 장이 차지한 mm}),
-        코너에서 시작하는 줄이면 lead. 여러 벽 레이아웃(ㄱ·ㄷ·11자)은 벽마다 이 spec으로 나눠 채운다."""
+        코너에서 시작하는 줄이면 lead. 여러 벽 레이아웃(ㄱ·ㄷ·11자)은 벽마다 이 spec으로 나눠 채운다.
+        fridges: 이 벽이 맡을 냉장고 번호(apps.fridges의 순서, 없으면 전부). 보관 구역을 두 벽으로 나눌 때 쓴다. dw_first: 식세기를 싱크 앞에."""
         ends, spec = ends or {}, spec or {}
         roles = set(ROLES if spec.get("roles") is None else spec["roles"])
         corner = spec.get("corner") or {}
@@ -79,7 +80,7 @@ class AssemblyMixin:
         obstacles += self._scan_things(room, p, fr, lay["length_mm"])
         ceil = wall.get("ceiling") or {}
         talls = [self._asm_item(f"fridge{i + 1}", "bay_fridge", f.get("sku"), bool(f.get("recommended")), ends.get(f"fridge{i + 1}"))
-                 for i, f in enumerate(apps.get("fridges") or []) if f] if "tall" in roles else []
+                 for i, f in enumerate(apps.get("fridges") or []) if f and (spec.get("fridges") is None or i in spec["fridges"])] if "tall" in roles else []
         if "tall" in roles:  # 키큰장 블록: 냉장고 → 팬트리(냉장고 옆) → 오븐장
             if apps.get("pantry"):
                 talls.append(self._asm_item("pantry", "tall_pantry", None, False, ends.get("pantry")))
@@ -102,7 +103,7 @@ class AssemblyMixin:
         ctx = {"length_mm": L, "openings": lay["openings"], "obstacles": obstacles,
                "ends": {s: "corner" if s in corner else "open" if lim and (lim[0] > LIMIT_END_MM if s == "l" else lim[1] < L - LIMIT_END_MM)
                         else "wall" if fr["left" if s == "l" else "right"] > 0 else "open" for s in ("l", "r")},
-               "corner_mm": corner, "lead": bool(spec.get("lead")),
+               "corner_mm": corner, "lead": bool(spec.get("lead")), "dw_first": bool(spec.get("dw_first")),
                "ceiling": {"mm": ceil.get("mm"), "ok": bool(ceil.get("ok")), "confirmed": ceil.get("confirmed", True)}, "tall": talls, "base": base, "tall_side": tall_side}
         if spec.get("composition") is not None:
             ctx["composition"] = copy.deepcopy(spec["composition"])

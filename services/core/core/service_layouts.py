@@ -203,7 +203,7 @@ class LayoutMixin:
         areas = [a for a in spec.get("area") or [] if len(a) >= 3]  # 주방 영역 (service_plans가 넣는다)
         before = {x.get("placement_id") for x in q["scene_state"]["placements"]}
         for w in spec["walls"]:
-            fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve") if w.get(k) is not None}
+            fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve", "dw_first", "fridges") if w.get(k) is not None}
             if spec.get("composition") is not None:
                 fs["composition"] = copy.deepcopy(spec["composition"])
             if spec.get("reuse_ids") is not None:

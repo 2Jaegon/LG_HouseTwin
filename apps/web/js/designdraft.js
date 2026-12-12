@@ -94,6 +94,7 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
     else for (const s of patch.skus) if (h.product?.(s) && !fs.skus.includes(s) && addSku(fs, s)) changed.push("skus");
   }
   for (const f of ["construction", "priority", "budget_krw"]) if (patch[f] != null) set(f, patch[f]);
+  if (fs.plans && changed.some((f) => f === "construction" || f === "priority")) invalidateFlow(fs); // 순서와 앞 3개가 달라지니 다시 만든다
   if (patch.finish?.length) set("finish", [...patch.finish]);
   if (patch.skipped?.length) fs.skipped = [...new Set([...(fs.skipped || []), ...patch.skipped])];
   if (patch.recommend) { fs.pickMode = "recommend"; actions.push("recommend"); }

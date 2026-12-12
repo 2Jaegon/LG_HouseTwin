@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import copy
 import math
+import os
 
-from recommender import bay
+from recommender import bay, cab_addons
 from recommender.cabinet import KINDS, cavity_floor_mm, leg_lift_mm, kinds_list, normalize, palette, suggest
 from recommender.cabinet_fit import judge, load_rules
 from recommender.fronts import door_front_z, handles
@@ -417,6 +418,43 @@ class CabinetMixin:
         self._save_project(p)
         out = self._rebuild(pid)
         out["placements"] = [self._find_placement(self.get_project(pid), i) for i in ids]
+        return out
+
+    # ---- 추가 부품·검사 공간 (팀원 키트 1단계, 개발용 데모) ----
+    @staticmethod
+    def _addon_demo_on() -> bool:
+        return os.getenv("CAB_ADDON_DEMO", "0") == "1"
+
+    def cabinet_addons(self) -> dict:
+        """붙일 수 있는 추가 부품 목록. enabled가 False면 붙이기는 꺼져 있다 (저장된 부품은 계속 보인다)."""
+        return {"enabled": self._addon_demo_on(), "addons": cab_addons.catalog(),
+                "note": "검사용 데모 치수예요. 실제 제품 설치 치수가 아니라서 설치 가능 여부는 말하지 않아요."}
+
+    def set_cabinet_addon(self, pid: str, placement_id: str, addon: str, on: bool = True, mirror: bool = False) -> dict:
+        """기존 장에 추가 부품을 붙이거나 뗀다. 장 자체(외경·부재·마감)는 바꾸지 않고 기록만 더한다.
+        부품·검사 공간은 놓인 물건이 아니라서 구매 목록·금액에 들어가지 않는다. 실패하면 아무것도 바꾸지 않는다."""
+        if not self._addon_demo_on():
+            raise self._invalid("추가 부품은 개발용 데모예요. 서버 설정 CAB_ADDON_DEMO=1에서만 붙이거나 뗄 수 있어요")
+        p = self.get_project(pid)
+        x = self._find_placement(p, placement_id)
+        if not x.get("cab"):
+            raise self._invalid("맞춤장이 아니에요")
+        cur = copy.deepcopy(x["cab"])
+        recs = list(cur.get("addons") or [])
+        if on:
+            try:
+                recs.append(cab_addons.attach(cur, addon, host_id=placement_id, mirror=mirror))
+            except ValueError as e:
+                raise self._invalid(str(e)) from None
+        else:
+            left = [r for r in recs if r["addon"] != addon]
+            if len(left) == len(recs):
+                raise self._invalid("이 장에 붙어 있지 않은 부품이에요")
+            recs = left
+        x["cab"] = self._cab_cfg({**cur, "addons": recs})
+        self._save_project(p)
+        out = self._cab_done(pid, placement_id)
+        out["addon_review"] = cab_addons.review(out["placement"]["cab"])
         return out
 
     def _cab_done(self, pid: str, placement_id: str) -> dict:
