@@ -1067,6 +1067,13 @@ class CabApplianceIn(BaseModel):
     resize: bool = Field(False, description="새 장 설계에서 이 모델의 공식 권장 안쪽 치수로 다시 맞추기")
 
 
+class CabAddonIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    addon: str = Field(max_length=40, description="추가 부품 id (GET /api/cabinet/addons)")
+    on: bool = Field(True, description="False면 뗀다")
+    mirror: bool = Field(False, description="좌우를 뒤집어 붙인다")
+
+
 class CabFinishAll(BaseModel):
     model_config = {"extra": "forbid"}
     ids: list[str] = Field(min_length=1, max_length=50)
@@ -1163,6 +1170,16 @@ def add_cooktop_hood(pid: str, plid: str, body: HoodAddIn, s: Service = S):
 @app.put("/api/projects/{pid}/cabinets/{plid}/appliance")
 def cabinet_appliance(pid: str, plid: str, body: CabApplianceIn, s: Service = S):
     return s.set_cabinet_appliance(pid, plid, body.sku, body.resize)
+
+
+@app.get("/api/cabinet/addons")
+def cabinet_addons(s: Service = S):
+    return s.cabinet_addons()
+
+
+@app.post("/api/projects/{pid}/cabinets/{plid}/addons")
+def cabinet_addon(pid: str, plid: str, body: CabAddonIn, s: Service = S):
+    return s.set_cabinet_addon(pid, plid, body.addon, body.on, body.mirror)
 
 
 @app.post("/api/projects/{pid}/cabinets/finish")

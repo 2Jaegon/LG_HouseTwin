@@ -276,6 +276,9 @@ def normalize(cfg: dict) -> dict:
     if "rear_finish" in cfg:
         from .island_finish import validate_rear_finish
         out["rear_finish"] = validate_rear_finish(cfg["rear_finish"])
+    if cfg.get("addons"):  # 추가 부품(팀원 키트 데모): 기록만 저장하고 부재·검사 공간은 지금 장 치수로 다시 만든다
+        from .cab_addons import apply
+        apply(out, cfg["addons"])
     return out
 
 
