@@ -169,7 +169,7 @@ export function buildCabinet(cab, { preview = false } = {}) {
     const pose = p.cyl ? cylinderPose(p.cyl) : null; // 관: 두 끝점을 잇는 원통 (추가 부품)
     const geo = pose ? new THREE.CylinderGeometry(pose.radius, pose.radius, pose.length, 16) : new THREE.BoxGeometry(w, h, d);
     if (!pose) scaleUv(geo, w, h, d);
-    let mat = p.role === "addon" ? finishMat({ id: `addon_${p.material}`, hex: ADDON_HEX[p.material] || ADDON_HEX.steel, kind: p.material === "wood" ? "matte" : "metal" }, "addon") : matFor(cab, p.role);
+    let mat = p.role === "addon" ? finishMat({ id: `addon_${p.material}`, hex: ADDON_HEX[p.material] || ADDON_HEX.steel, kind: p.material === "steel" || p.material === "brass" ? "metal" : "matte" }, "addon") : matFor(cab, p.role);
     if (preview) { mat = mat.clone(); Object.assign(mat, { transparent: true, opacity: Math.min(mat.opacity ?? 1, 0.5), depthWrite: false }); }
     const m = new THREE.Mesh(geo, mat);
     m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
