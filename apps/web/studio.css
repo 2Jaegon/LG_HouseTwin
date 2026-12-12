@@ -1328,6 +1328,10 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .cab-panel { display: flex; flex-direction: column; gap: 12px; }
 .cab-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .cab-head .insp-name { margin: 2px 0 0; }
+.ad-box { margin-top: 10px; padding: 8px 10px; border: 1px dashed var(--line, #d6d3cd); border-radius: 10px; font-size: 12.5px; }
+.ad-box summary { cursor: pointer; font-weight: 600; } .ad-row, .ad-view label { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+.ad-view { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line, #e4e1db); } .ad-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 4px 0 0; }
+.ad-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 2px; vertical-align: -1px; } .ad-note { color: #6b4a00; }
 .cab-kicker { font-size: 12px; font-weight: 600; color: var(--lg); }
 .cab-modehint { margin: -4px 0 0; }
 .cab-app { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--drafting); }

@@ -6,6 +6,7 @@ import { wants } from "./prefs.js";
 import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
 import { startEditorViewer, planFallbackHtml } from "./viewerstart.js";
 import { setCabinetKinds } from "./cabinet3d.js";
+import { addonPanelHtml } from "./cabaddons.js";
 import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
 import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
@@ -1423,6 +1424,8 @@ export async function customer(pid) {
   const cabKind = (k) => cabInfo.kinds.find((q) => q.kind === k);
   // 벽면 맞춤가구: 프리셋(IKEA 공개 치수 / HouseTwin 시작값)과 시작 세트
   const cabPresets = await api("/api/cabinet/presets").catch(() => null);
+  const cabAddons = await api("/api/cabinet/addons").catch(() => ({ enabled: false, addons: [] })); // 추가 부품(개발용 데모): 서버에서 켠 곳에서만 붙인다
+  let addonView = { volumes: false, open: 0 };
   if (!studio.isConnected) return;
   runEd = null; realState = null; // 편집 중인 세트와 편집 전 장면 (취소하면 이것으로 돌아간다)
   let cabSku = null; // 제품 상세에서 '맞춤장 만들기'로 고른 가전: 장을 놓으면 그 안에 넣는다
@@ -4147,6 +4150,13 @@ export async function customer(pid) {
     // 검사 치수: 장 본체와 본체 밖 부재(손잡이·천장 마감판·수전), 장에 든 가전은 그 모델과 견준다 (⑥)
     box.querySelector(".cab-head")?.insertAdjacentHTML("afterend", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab))
       + (app ? dimsHtml(dimsBasis(app, product, viewer.drawnBox?.(app.placement_id))).replace("<b>검사 치수</b>", `<b>${esc(nameOf(app.sku))} 검사 치수</b>`) : ""));
+    box.insertAdjacentHTML("beforeend", addonPanelHtml({ cab: x.cab, catalog: cabAddons, view: addonView }));
+    box.querySelectorAll("[data-ad-toggle]").forEach((el) => el.addEventListener("change", () => cabCall(
+      () => post(`/api/projects/${pid}/cabinets/${x.placement_id}/addons`, { addon: el.dataset.adToggle, on: el.checked }),
+      el.checked ? "추가 부품을 붙였어요 (검사용 데모 치수)" : "추가 부품을 뗐어요").catch(() => renderInspector())));
+    const setView = (patch) => { addonView = { ...addonView, ...patch }; viewer.setAddonView(addonView); renderInspector(); };
+    box.querySelector("[data-ad-volumes]")?.addEventListener("change", (e) => setView({ volumes: e.target.checked }));
+    box.querySelector("[data-ad-open]")?.addEventListener("change", (e) => setView({ open: e.target.checked ? 1 : 0 }));
     wireCabPanel(box, x, {
       close: () => { selPl = null; draw(); renderInspector(); renderPlacements(); },
       patch: (body) => cabCall(() => { rememberPlacement(x.placement_id); return api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(body) }); }),
