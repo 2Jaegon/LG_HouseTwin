@@ -144,3 +144,62 @@ def test_an_appliance_inside_a_replaced_cabinet_moves_once_when_allowed(env):
     fr = [x for x in preview(c, pid, cand) if x["sku"] == FRIDGE]
     assert [x["placement_id"] for x in fr] == [mine["placement_id"]]  # 같은 모델을 새로 하나 더 만들지 않는다
     assert fr[0].get("in_cab")
+
+
+OTHER_FRIDGE = "M616GBB0M1"
+
+
+def kitchen_home(c, home):
+    """주방 영역 하나에 '주방 전체' 설계안을 적용한 집. 냉장고는 그 설계 장 안에 있다."""
+    pid = home("mid")
+    xs, ys = zip(*[pt for w in c.get(f"/api/projects/{pid}/room").json()["walls"] for pt in (w["start"], w["end"])], strict=True)
+    poly = [[min(xs), min(ys)], [max(xs), min(ys)], [max(xs), max(ys)], [min(xs), max(ys)]]
+    z = c.post(f"/api/projects/{pid}/zones", json={"purpose": "kitchen", "polygon_m": poly})
+    assert z.status_code in (200, 201), z.text
+    zid = z.json()["zone_id"]
+    apply(c, pid, plan_kitchen(c, pid, zid, [FRIDGE], None))
+    mine = next(x for x in placements(c, pid) if x["sku"] == FRIDGE)
+    assert mine.get("in_cab")
+    return pid, zid, mine
+
+
+def plan_kitchen(c, pid, zid, skus, reuse_ids):
+    r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "kitchen", "zone_id": zid, "skus": skus, "reuse_ids": reuse_ids})
+    assert r.status_code == 200, r.text
+    good = [x for x in r.json()["candidates"] if x.get("can_apply") is not False]
+    assert good, r.json()
+    return good[0]
+
+
+def apply(c, pid, cand):
+    r = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": cand["spec"], "apps": cand["apps"]})
+    assert r.status_code == 200 and r.json().get("ok") is not False, r.text
+
+
+def test_redesigning_the_whole_kitchen_keeps_the_kept_fridge(env):
+    c, home = env
+    pid, zid, mine = kitchen_home(c, home)
+    cand = plan_kitchen(c, pid, zid, [DISHWASHER], reuse_ids=[])
+    fr = [x for x in preview(c, pid, cand) if x["sku"] == FRIDGE]
+    assert [x["placement_id"] for x in fr] == [mine["placement_id"]]
+    assert fr[0]["center_xz"] == mine["center_xz"] and not fr[0].get("in_cab")
+
+
+def test_redesigning_the_whole_kitchen_moves_the_allowed_fridge_once(env):
+    c, home = env
+    pid, zid, mine = kitchen_home(c, home)
+    cand = plan_kitchen(c, pid, zid, [FRIDGE], reuse_ids=[mine["placement_id"]])
+    fr = [x for x in preview(c, pid, cand) if x["sku"] == FRIDGE]
+    assert [x["placement_id"] for x in fr] == [mine["placement_id"]] and fr[0].get("in_cab")
+
+
+def test_swapping_a_model_after_applying_does_not_leave_the_old_one_behind(env):
+    """reuse_ids는 그 설계안을 만들 때만 쓴다. 적용한 뒤 모델을 바꾸면 옛 모델이 장 밖에 남으면 안 된다."""
+    c, home = env
+    pid = home("mid")
+    apply(c, pid, first_plan(c, pid, [FRIDGE], reuse_ids=[]))
+    run = c.get(f"/api/projects/{pid}").json()["scene_state"]["kitchen_assembly"]["runs"][0]
+    slot = next(s["slot_id"] for s in run["slots"] if s["module_id"].startswith("fridge"))
+    r = c.post(f"/api/projects/{pid}/assembly/swap", json={"run_id": run["run_id"], "slot_id": slot, "sku": OTHER_FRIDGE})
+    assert r.status_code == 200 and r.json().get("ok") is not False, r.text[:600]
+    assert [x["sku"] for x in placements(c, pid) if x["sku"] in (FRIDGE, OTHER_FRIDGE)] == [OTHER_FRIDGE]
