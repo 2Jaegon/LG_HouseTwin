@@ -75,18 +75,19 @@ def wall_point(c, pid, wid, t=0.5, inward=0.35):
 
 
 def keep_fridge(c, pid):
-    """냉장고를 벽 2 끝에 놓아 둔다 (설계에 넣지 않고 그 자리 그대로)."""
-    at, yaw = wall_point(c, pid, "w2", 0.82, 0.5)
+    """냉장고를 벽 2 앞쪽 끝에 놓아 둔다 (설계에 넣지 않고 그 자리 그대로). 출입문(벽 3 시작 쪽) 앞은 피한다."""
+    at, yaw = wall_point(c, pid, "w2", 0.22, 0.42)
     r = c.post(f"/api/projects/{pid}/placements", json={"sku": F, "center_xz": at, "yaw_rad": yaw, "snap": False})
     assert r.status_code == 200, r.text
 
 
 def pins_on_w1(c, pid):
-    """벽 1 가운데에 기존 전기·급수·배수."""
-    at, _ = wall_point(c, pid, "w1", 0.5, 0.05)
-    for kind in ("power", "water", "drain"):
-        r = c.post(f"/api/projects/{pid}/pins", json={"kind": kind, "status": "existing", "source": "user", "xz": at, "wall_id": "w1"})
-        assert r.status_code == 200, r.text
+    """벽 1 가운데에 기존 전기·급수·배수, 벽 3 가운데에 신설 후보 (그쪽에 놓는 안은 공사가 필요하다)."""
+    for wid, status in (("w1", "existing"), ("w3", "candidate")):
+        at, _ = wall_point(c, pid, wid, 0.5, 0.05)
+        for kind in ("power", "water", "drain"):
+            r = c.post(f"/api/projects/{pid}/pins", json={"kind": kind, "status": status, "source": "user", "xz": at, "wall_id": wid})
+            assert r.status_code == 200, r.text
 
 
 # ---- 사례마다 기대하는 것. 돌려줌: (지켜졌는지, 본 것) ----

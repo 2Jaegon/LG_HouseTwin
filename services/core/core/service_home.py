@@ -486,11 +486,14 @@ class HomeMixin:
                 for o in h["owned"] if not o.get("place") and (not kitchen_only or o["category"] in KITCHEN_CATS)]
 
     # ---- 배치안에 설비·보유 가전 표시 (service_plans가 부른다) ----
-    def _plan_home_notes(self, room, p: dict, c: dict) -> tuple[list[str], bool, bool]:
-        """배치안 하나 → (덧붙일 문구, 기본 추천에서 뺄지, 유지 가전과 겹치는지)."""
+    def _plan_home_notes(self, room, p: dict, c: dict, construction: str | None = None) -> tuple[list[str], bool, bool]:
+        """배치안 하나 → (덧붙일 문구, 기본 추천에서 뺄지, 유지 가전과 겹치는지).
+        construction: 이번 요청에서 고른 공사 범위. keep·furniture면 설비를 그대로 쓰는 것이라 공사가 필요한 안을 기본 추천에서 빼고,
+        utilities면 넣는다 (검토에 동의한 것이지 가능하다는 판정이 아니다). 없으면 우리 집 정보에 적은 대로.
+        c["_home"]에 설비 구분·필요한 공사·옮겨야 하는 보유 가전을 남긴다 (바뀌는 것 표시용)."""
         h = self._home(p)
         prof = h["profile"]["spaces"]["kitchen"]
-        notes, kinds, works, lines, blocked = [], [], [], [], False
+        notes, kinds, works, lines, blocked, moves = [], [], [], [], False, []
         res = c["_res"]
         sinks = self._kitchen_sinks(p.get("project_id"), room)
         for (wid, plan) in res["plans"]:
@@ -507,6 +510,7 @@ class HomeMixin:
                         notes.append(f"현재 위치를 유지하는 기존 {ko}와 겹쳐요")
                     else:
                         notes.append(f"기존 {ko}를 옮겨야 이 안을 쓸 수 있어요")
+                        moves.append(f"보유 {ko}")
                 if m["role"] == "sink":
                     if sinks and min(math.dist(at["center_xz"], (s.position[0], s.position[2])) for s in sinks) > SINK_MOVED_M:
                         works.append("싱크대 위치 변경")
@@ -533,5 +537,11 @@ class HomeMixin:
             notes.append("기존 가전 위치 확인 필요: " + ", ".join(CAT_KO.get(o["category"], o["category"]) for o in unl)
                          + " 자리를 몰라 이 안과 겹치는지 아직 못 봤어요")
         notes += lines
-        hidden = kind == "work" and (prof.get("utility") == "existing" or (prof.get("sink") == "keep" and "싱크대 위치 변경" in works))
+        c["_home"] = {"kind": kind, "works": list(dict.fromkeys(works)), "moves": list(dict.fromkeys(moves))}
+        if construction == "utilities":
+            hidden = False
+        elif construction in ("keep", "furniture"):
+            hidden = kind == "work"
+        else:
+            hidden = kind == "work" and (prof.get("utility") == "existing" or (prof.get("sink") == "keep" and "싱크대 위치 변경" in works))
         return list(dict.fromkeys(notes)), hidden, blocked

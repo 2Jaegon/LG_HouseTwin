@@ -1337,6 +1337,8 @@ class CandWallIn(BaseModel):
     corner: dict[Literal["l", "r"], float] = Field(default_factory=dict)
     reserve: dict[Literal["l", "r"], float] = Field(default_factory=dict)
     lead: bool = False
+    dw_first: bool = False  # 식기세척기를 싱크 앞(키큰장 쪽)에
+    fridges: Optional[list[Annotated[int, Field(ge=0, lt=12)]]] = Field(None, max_length=12)  # 이 벽이 맡을 냉장고 번호 (보관 구역 분리)
 
 
 class PeninsulaIn(BaseModel):
@@ -1380,6 +1382,7 @@ class CandSpecIn(BaseModel):
     island: bool = False
     peninsula: Optional[PeninsulaIn] = None
     pantry: bool = False
+    storage_split: bool = False  # 냉장고·김치냉장고를 두 벽으로 나눈 안
     composition: Optional[CompositionIn] = None
     dropped: list[Literal["dishwasher"]] = Field(default_factory=list)
     aisle_mm: Optional[float] = None
@@ -1440,6 +1443,8 @@ class PlansIn(BaseModel):
     dining_seats: Optional[int] = Field(None,ge=1,le=6)
     display_tall: Optional[Literal["off","prefer"]] = None
     hood_style: Optional[Literal["hidden","chimney"]] = None
+    construction: Optional[Literal["keep", "furniture", "utilities"]] = None  # 공사 범위: 설비 유지(keep·furniture)면 공사가 필요한 안은 따로
+    priority: Optional[Literal["flow", "storage"]] = None  # 먼저 볼 것: 동선(기본) | 수납·작업대
     reuse_ids: Optional[list[str]] = Field(None, max_length=50)  # 하우니와 설계하기: 장에 넣어도 되는 이미 놓은 가전 (None = 같은 모델 자동)
 
 
@@ -1466,7 +1471,8 @@ def assembly_plans(pid: str, body: PlansIn, s: Service = S):
                                 zone_id=body.zone_id, wall_range_mm=body.wall_range_mm,
                                 island_functions=body.island_functions, island_seating=body.island_seating,reference_id=body.reference_id,
                                 island_shapes=body.island_shapes,dining_mode=body.dining_mode,dining_seats=body.dining_seats,
-                                display_tall=body.display_tall,hood_style=body.hood_style,reuse_ids=body.reuse_ids)
+                                display_tall=body.display_tall,hood_style=body.hood_style,reuse_ids=body.reuse_ids,
+                                construction=body.construction,priority=body.priority)
     except NotFound:
         raise
     except KeyError:

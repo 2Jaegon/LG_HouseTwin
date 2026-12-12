@@ -61,6 +61,14 @@ def test_top_is_at_most_three_distinct_arrangements_with_roles():
     assert sorted(ids(ordered)) == ["a", "a2", "b", "c", "d"] and all("pick" not in c for c in ordered[n:])
 
 
+def test_dishwasher_side_alone_is_not_a_different_arrangement():
+    a = cand("a", walk=8, walls=(("w1", ("tall", "sink", "dishwasher", "cooktop")),))
+    flipped = cand("f", walk=8.2, walls=(("w1", ("tall", "dishwasher", "sink", "cooktop")),))
+    other = cand("o", walk=12, walls=(("w2", ALL),))
+    ordered, n = ps.choose([a, flipped, other], "flow")
+    assert ids(ordered[:n]) == ["a", "o"] and ids(ordered[n:]) == ["f"]
+
+
 def test_only_one_valid_candidate_shows_one():
     ordered, n = ps.choose([cand("a"), cand("x", status="blocked", walls=(("w2", ALL),))], None)
     assert n == 1 and ids(ordered) == ["a"]
@@ -82,7 +90,9 @@ def test_better_role_is_stronger_on_the_other_group():
     roomy = cand("roomy", walk=12, storage=1500, walls=(("w2", ALL),))
     ordered, n = ps.choose([main, roomy], "flow")
     top = ordered[:n]
-    assert ids(top) == ["main", "roomy"] and top[1]["pick"]["role"] == "better"
+    assert ids(top) == ["main", "roomy"] and top[1]["pick"]["role"] == "better" and top[1]["pick"]["role_ko"] == "수납 우선안"
+    swapped, _ = ps.choose([main, roomy], "storage")
+    assert ids(swapped[:2]) == ["roomy", "main"] and swapped[1]["pick"]["role_ko"] == "동선 우선안"
     assert any("수납" in w and "+900" in w for w in top[1]["pick"]["why"])
 
 

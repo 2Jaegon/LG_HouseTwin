@@ -3,7 +3,8 @@
 - 순서: 설치 → 못 가는 곳 → 좁은 곳은 늘 앞. 그 뒤 동선 묶음(작업 순서·걷는 거리)과 수납·작업대 묶음의 순서만
   고객이 고른 우선에 따라 바뀐다. 색·무늬는 쓰지 않고, 앞선·높이 맞춤은 마지막 동점 처리에만 쓴다.
 - 걷는 거리 1 m, 수납 50 L, 작업대 300 mm보다 작은 차이는 같은 칸으로 본다. 그래야 뒤 묶음이 순서에 쓰인다 (프로젝트 계획값).
-- 처음에 보이는 것은 최대 3개: 주 추천, 설비 유지안, 편의 개선안. 서로 다른 배치(벽 역할·가전 순서·아일랜드 유무)여야 하고,
+- 처음에 보이는 것은 최대 3개: 주 추천, 설비 유지안, 편의 개선안(주 추천이 덜 본 쪽이 더 나은 안: 수납 우선안 또는 동선 우선안).
+  서로 다른 배치(벽 역할·가전 순서·아일랜드 유무)여야 하고,
   역할에 맞는 안이 없으면 다른 배치로 채우되 억지로 만들지 않는다.
 - 설명은 계산값에서만 만든다. 권장 통로 폭(data/rules/builtin_layout.json advice)은 안내에만 쓰고 후보를 떨어뜨리지 않는다.
 """
@@ -26,13 +27,17 @@ def _n(value, digits=0) -> str:
 
 
 def arrangement(c: dict) -> tuple:
-    """배치의 뼈대: 벽마다 가전 순서 + 아일랜드. 수납장 수나 몇 cm 차이는 넣지 않는다."""
+    """배치의 뼈대: 벽마다 가전 순서 + 아일랜드. 수납장 수나 몇 cm 차이는 넣지 않는다.
+    식기세척기가 싱크 왼쪽인지 오른쪽인지는 같은 배치로 본다 (둘 중 나은 쪽만 앞에 보이게)."""
     walls = []
     for w in c.get("_walls") or c.get("walls") or []:
-        order = tuple((m["role"], m.get("sku")) for m in w.get("modules") or []
-                      if m.get("tier", "base") == "base" and (m["role"] in ("sink", "dishwasher", "cooktop") or m["role"] == "tall" and m.get("sku")))
+        order = [(m["role"], m.get("sku")) for m in w.get("modules") or []
+                 if m.get("tier", "base") == "base" and (m["role"] in ("sink", "dishwasher", "cooktop") or m["role"] == "tall" and m.get("sku"))]
+        for i in range(len(order) - 1):
+            if {order[i][0], order[i + 1][0]} == {"sink", "dishwasher"}:
+                order[i:i + 2] = sorted(order[i:i + 2], reverse=True)
         if order or not w.get("modules"):
-            walls.append((w["wall_id"], order or tuple(sorted(w.get("roles") or []))))
+            walls.append((w["wall_id"], tuple(order) or tuple(sorted(w.get("roles") or []))))
     spec = c.get("spec") or {}
     return (tuple(sorted(walls)), bool(c.get("island")), spec.get("island_function"), c.get("layout") == "peninsula")
 
@@ -65,12 +70,18 @@ def _room(c: dict) -> tuple:
     return (-math.floor((m.get("storage_l") or 0) / STORAGE_STEP_L), -math.floor((m.get("prep_mm") or 0) / PREP_STEP_MM))
 
 
-def order_key(c: dict, priority: str | None = None) -> tuple:
-    """작은 값이 앞. priority: 'flow'(기본) | 'storage'."""
+def order_key(c: dict, priority: str | None = None, settled: bool = False) -> tuple:
+    """작은 값이 앞. priority: 'flow'(기본) | 'storage'.
+    settled: 설비를 그대로 쓰기로 한 요청. 설치·통행이 같으면 표시한 기존 설비를 쓰는 안을 먼저 본다."""
     groups = _room(c) + _flow(c) if priority == "storage" else _flow(c) + _room(c)
     aesthetics = ((c.get("assessment") or {}).get("aesthetics") or {}).get("score") or 0
     # 냉장고와 김치냉장고는 붙여 두는 쪽을 먼저 본다 (강제는 아님): 보관 구역을 나눈 안은 같은 조건에서 뒤
-    return (*_passage(c), *groups, bool((c.get("spec") or {}).get("storage_split")), round(_walk(c), 2), -aesthetics, c["id"])
+    return (*_passage(c), _utility(c) if settled else 0, *groups, bool((c.get("spec") or {}).get("storage_split")),
+            round(_walk(c), 2), -aesthetics, c["id"])
+
+
+def _utility(c: dict) -> int:
+    return {"existing": 0, "work": 2}.get((c.get("_home") or {}).get("kind"), 1)
 
 
 def facts(c: dict) -> dict:
@@ -113,7 +124,7 @@ def advice(f: dict) -> list[dict]:
 
 def _change(c: dict) -> tuple:
     home = c.get("_home") or {}
-    return (len(set(home.get("works") or [])), len(c.get("replaces") or []), len(c.get("clears") or []), len(home.get("moves") or []))
+    return (len(set(home.get("works") or [])), _utility(c), len(c.get("replaces") or []), len(c.get("clears") or []), len(home.get("moves") or []))
 
 
 def _delta(value: float, unit: str, digits=0) -> str:
@@ -133,14 +144,16 @@ def compare(c: dict, main: dict) -> list[str]:
 
 def _kept(c: dict, main: dict) -> str:
     def say(x):
-        works, n = (x.get("_home") or {}).get("works") or [], len(x.get("replaces") or [])
-        return f"바꾸는 기존 장 {n}곳, " + ("공사 " + "·".join(dict.fromkeys(works)) if works else "공사 없음")
+        home, n = x.get("_home") or {}, len(x.get("replaces") or [])
+        works = home.get("works") or []
+        return f"바꾸는 기존 장 {n}곳, " + ("공사 " + "·".join(dict.fromkeys(works)) if works
+                                        else "표시한 기존 설비 사용" if home.get("kind") == "existing" else "설비 위치 확인 필요")
     return f"기존 것을 더 남겨요: {say(c)} (주 추천: {say(main)})"
 
 
-def choose(cands: list[dict], priority: str | None = None, limit: int = 3) -> tuple[list[dict], int]:
+def choose(cands: list[dict], priority: str | None = None, limit: int = 3, settled: bool = False) -> tuple[list[dict], int]:
     """돌려줌: (앞에 보일 안 + 나머지, 앞에 보일 수). 설치 불가 안은 뺀다. 입력은 바꾸지 않는다."""
-    ok = sorted((c for c in cands if not c.get("blocking") and _status(c) != "blocked"), key=lambda c: order_key(c, priority))
+    ok = sorted((c for c in cands if not c.get("blocking") and _status(c) != "blocked"), key=lambda c: order_key(c, priority, settled))
     if not ok:
         return [], 0
     main = ok[0]
@@ -153,7 +166,7 @@ def choose(cands: list[dict], priority: str | None = None, limit: int = 3) -> tu
         return [c for c in ok if arrangement(c) not in used]
     rest = others()
     if rest:  # 설비 유지안: 주 추천보다 기존 것을 덜 바꾸는 안
-        k = min(rest, key=lambda c: (_change(c), order_key(c, priority)))
+        k = min(rest, key=lambda c: (_change(c), order_key(c, priority, settled)))
         if _change(k) < _change(main):
             picked.append((k, "keep", [_kept(k, main)] + compare(k, main)))
             used.add(arrangement(k))
@@ -162,7 +175,7 @@ def choose(cands: list[dict], priority: str | None = None, limit: int = 3) -> tu
     better = [c for c in others() if _passage(c) == _passage(main) and any(x < y for x, y in zip(measure(c), measure(main)))]
     if better and len(picked) < limit:  # 편의 개선안: 설치·통행은 같은 수준이고 다른 쪽(수납·작업대 또는 동선)이 더 나은 안
         b = min(better, key=lambda c: order_key(c, other_priority))
-        picked.append((b, "better", compare(b, main)))
+        picked.append((b, "better", [("동선이" if priority == "storage" else "수납·작업대가") + " 주 추천보다 나은 안이에요"] + compare(b, main)))
         used.add(arrangement(b))
     for c in ok:  # 남은 자리는 서로 다른 배치로 (같은 배치의 수납만 다른 안은 넣지 않는다)
         if len(picked) >= limit:
@@ -170,7 +183,8 @@ def choose(cands: list[dict], priority: str | None = None, limit: int = 3) -> tu
         if arrangement(c) not in used:
             picked.append((c, "other", [f"형태: {LAYOUT_KO.get(c.get('layout'), c.get('layout'))}"] + compare(c, main)))
             used.add(arrangement(c))
-    top = [{**c, "pick": {"role": role, "role_ko": ROLE_KO[role], "why": why,
+    better = "동선 우선안" if priority == "storage" else "수납 우선안"
+    top = [{**c, "pick": {"role": role, "role_ko": better if role == "better" else ROLE_KO[role], "why": why,
                           "verification": "checked" if _status(c) == "pass" else "conditional"}} for c, role, why in picked]
     ids = {c["id"] for c in top}
     return top + [c for c in ok if c["id"] not in ids], len(top)

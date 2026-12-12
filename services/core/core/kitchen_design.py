@@ -50,8 +50,10 @@ def rank_key(installation, movement, aesthetics):
         round((movement.get("length_m") or 0)+(movement.get("operation_length_m") or 0),2),-(aesthetics.get("score") or 0))
 
 
-def movement_review(room, placements, points, hidden=(), door_spaces=(), work_options=None, extra_obstacles=()):
-    """같은 점유 격자를 출입구·세척→손질→조리에 재사용한다. 집 밖과 대각선 틈은 통과하지 않는다."""
+def movement_review(room, placements, points, hidden=(), door_spaces=(), work_options=None, extra_obstacles=(), point_options=None, required=()):
+    """같은 점유 격자를 출입구·세척→손질→조리에 재사용한다. 집 밖과 대각선 틈은 통과하지 않는다.
+    point_options: {역할: [서 있을 자리 후보]}. 후보 안에 없는 역할(그 자리에 둔 기존 가전·싱크)을 설 수 있는 첫 자리로 채운다.
+    required에 든 역할은 설 자리가 하나도 없어도 첫 자리(앞쪽)를 지점으로 삼는다: 새 가구가 그 가전 앞을 막은 안이 '갈 수 없음'으로 세어지게."""
     from recommender.pose import rect
     from sim.flow import FlowConfig, _Grid, _astar, _entrance
     cfg=FlowConfig(cell_m=.10)
@@ -96,6 +98,10 @@ def movement_review(room, placements, points, hidden=(), door_spaces=(), work_op
                 "min_width_m":round(min(2*grid.clear[j][i] for i,j in path[3:-3] or path),2),
                 "path":[[round(x,3),round(y,3)] for x,y in world]}
     points=dict(points)
+    for key,options in (point_options or {}).items():
+        spot=None if key in points else next((p for p in options if locate(p,g)),options[0] if key in required and options else None)
+        if spot is not None:
+            points[key]=list(spot)
     if (work_options or {}).get("prep") and points.get("sink") and points.get("cooktop"):
         def prep_rank(point):
             trials=[route(points["sink"],point,"sink → prep"),route(point,points["cooktop"],"prep → cooktop")]
