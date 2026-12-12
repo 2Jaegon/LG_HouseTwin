@@ -53,7 +53,7 @@ const check = (name, ok, info = "") => {
   const openEditor = async () => {
     await page.$eval('#libTabs [data-tab="furniture"]', (b) => b.click()); await wait(400);
     for (let i = 0; i < 10; i++) { // 맞춤가구 목록을 다 불러오기 전에 누르면 안 열린다
-      await page.$eval("[data-run-new]", (b) => b.click()).catch(() => {});
+      await page.$eval("[data-hd-open]", (b) => b.click()).catch(() => {});
       if (await page.waitForSelector(".run-ed.compact .re-step", { timeout: 3000 }).catch(() => null)) return;
       await page.$eval('#libTabs [data-tab="furniture"]', (b) => b.click()).catch(() => {});
     }

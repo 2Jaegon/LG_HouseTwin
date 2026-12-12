@@ -51,8 +51,8 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
 
   // 2. 맞춤가구 → 주방 전체 → 한 영역 → 가전 고르기
   await page.$eval('#libTabs [data-tab="kitchen"]', (b) => b.click());
-  await page.waitForSelector("[data-run-new]", { timeout: 60000 });
-  for (let i = 0; i < 5 && !(await page.$(".pfl")); i++) { await page.$eval("[data-run-new]", (b) => b.click()).catch(() => {}); await wait(1000); }
+  await page.waitForSelector("[data-hd-open]", { timeout: 60000 });
+  for (let i = 0; i < 5 && !(await page.$(".pfl")); i++) { await page.$eval("[data-hd-open]", (b) => b.click()).catch(() => {}); await wait(1000); }
   // 설계 범위 → 한 주방 영역 → 기존 가구·설비 → 가전. 시작 벽은 선택하지 않는다.
   await page.$eval('[data-pf-scope="kitchen"]', b=>b.click());
   await page.waitForSelector('[data-ka-new]', {timeout:30000});

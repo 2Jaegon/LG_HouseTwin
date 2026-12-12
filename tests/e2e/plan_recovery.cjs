@@ -34,7 +34,7 @@ fs.mkdirSync(out, { recursive: true });
     const onboarding = page.locator('#onbSkip');
     if (await onboarding.waitFor({ state: 'visible', timeout: 8000 }).then(() => true).catch(() => false)) await onboarding.click();
     await page.locator('#libTabs [data-tab="kitchen"]').click();
-    await page.locator('[data-run-new]').first().click();
+    await page.locator('[data-hd-open]').first().click();
     await page.waitForSelector('.pfl');
     await page.locator('[data-pf-cat="cooktop"]').click();
     await page.locator('#pfQ').fill('BEI3HRBLE');

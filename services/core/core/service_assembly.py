@@ -74,7 +74,8 @@ class AssemblyMixin:
         fr = frame(wall)
         lay = layout(wall, {"start_mm": {"base": 0, "wall": 0}, "rows": {}}, {})
         obstacles = [{"s0": x["s0"], "s1": x["s1"], "y0": x["y0"], "y1": x["y1"]}
-                     for x in self._wall_things(p, fr, lay, skip) if x.get("in_cab") not in skip]
+                     for x in self._wall_things(p, fr, lay, skip) if x.get("in_cab") not in skip
+                     and x["id"] not in (spec.get("reuse_ids") or ())]  # 새 장으로 옮길 가전은 제 자리를 막지 않는다
         obstacles += self._scan_things(room, p, fr, lay["length_mm"])
         ceil = wall.get("ceiling") or {}
         talls = [self._asm_item(f"fridge{i + 1}", "bay_fridge", f.get("sku"), bool(f.get("recommended")), ends.get(f"fridge{i + 1}"))
@@ -156,12 +157,24 @@ class AssemblyMixin:
         return out
 
     @staticmethod
-    def _asm_reuse_apps(p: dict, rows: dict) -> None:
+    def _asm_free_apps(p: dict, cab_ids: set) -> None:
+        """하우니와 설계하기: 다시 짜는 벽의 장 안 가전도 고객이 가진 가전이다. 장을 바꿔도 지우지 않고 지금 자리에 따로 세워 둔다.
+        '현재 자리 유지'면 그대로 장애물이 되고, '이동 허용'(reuse_ids)이면 _asm_reuse_apps가 새 장에 넣는다."""
+        for y in p["scene_state"]["placements"]:
+            if y.get("in_cab") in cab_ids and not y.get("cab"):
+                y.pop("in_cab")
+                y.pop("cab_home", None)
+                y["cab_made"] = False
+
+    @staticmethod
+    def _asm_reuse_apps(p: dict, rows: dict, allow: list[str] | None = None) -> None:
         """설계안 가전 자리에 같은 모델을 이미 따로 놓았으면 하나 더 만들지 않고 그 가전을 장에 넣는다 (한 대에 한 자리씩).
-        다시 채우는 장에 이미 같은 모델이 들어 있으면 그대로 둔다. 연결만 한 가전이라 장을 지워도 남고, 처음 자리로 돌아간다 (app_out)."""
+        다시 채우는 장에 이미 같은 모델이 들어 있으면 그대로 둔다. 연결만 한 가전이라 장을 지워도 남고, 처음 자리로 돌아간다 (app_out).
+        allow: 하우니와 설계하기에서 고객이 '설계 안에서 이동 허용'을 고른 가전만 (없으면 예전처럼 같은 모델 아무거나)."""
         pls = p["scene_state"]["placements"]
         held = {(y["in_cab"], y.get("sku")) for y in pls if y.get("in_cab")}
-        free = [y for y in pls if not y.get("in_cab") and not y.get("cab") and not str(y.get("sku", "")).startswith(PREFIX)]
+        free = [y for y in pls if not y.get("in_cab") and not y.get("cab") and not str(y.get("sku", "")).startswith(PREFIX)
+                and (allow is None or y["placement_id"] in allow)]
         for t in TIERS:
             for row in rows[t]:
                 sku = (row.get("app") or {}).get("sku")
@@ -349,6 +362,8 @@ class AssemblyMixin:
             return {"ok": False, "apps": apps, "plan": {"issues": [{"code": "out_of_area", "level": "no",
                     "label": "이 벽이 지금 주방 영역에 닿지 않아요 (주방 영역을 고친 뒤 그대로 둔 벽)"}]}}
         skip = {r["id"] for t in TIERS for r in old["rows"][t]} if old else set()
+        if (spec or {}).get("reuse_ids") is not None:
+            self._asm_free_apps(p, skip)
         ctx, wall = self._asm_ctx(room, p, wall_id, apps, tall_side, skip, spec=spec)
         plan = fill_wall(ctx)
         # 가전 장에 측면 마감판이 붙으면 외경이 그만큼 커진다: 그 폭으로 한 번 더 채운다 (같은 쪽·같은 순서)
@@ -364,7 +379,7 @@ class AssemblyMixin:
         by = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
         old_cabs = {i: (by.get(i) or {}).get("cab") or {} for i in old_ids.values()}
         rows = self._asm_rows(plan, old_ids, old_cabs)
-        self._asm_reuse_apps(p, rows)
+        self._asm_reuse_apps(p, rows, (spec or {}).get("reuse_ids"))
         rspec = {"run_id": old["run_id"] if old else None, "wall_id": wall_id, "absolute": True, "room": "kitchen", "rows": rows}
         rep = self._run_apply(room, p, rspec, commit)
         rid = rep["run"]["run_id"]
@@ -378,7 +393,8 @@ class AssemblyMixin:
             p["scene_state"]["kitchen_assembly"] = asm
         wr = wall_run(rid, wall_id, plan, keys)
         wr["apps"] = apps
-        wr["fill_spec"] = spec
+        # reuse_ids(이동 허용한 가전)는 이 안을 만들 때만 쓴다. 남겨 두면 나중에 모델을 바꿀 때 옛 가전이 장 밖에 남는다
+        wr["fill_spec"] = {k: v for k, v in spec.items() if k != "reuse_ids"} if spec else spec
         if plan.get("composition"):
             wr["composition"] = copy.deepcopy(plan["composition"])
         locks = {c["placement_id"] for c in (old_ar or {}).get("cabinets", []) if c.get("locked")}

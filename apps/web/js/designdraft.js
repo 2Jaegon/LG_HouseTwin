@@ -1,0 +1,223 @@
+// 하우니와 설계하기: 왼쪽 설계 패널과 하우니 채팅이 같이 고치는 설계 초안 하나 (planflow.js의 흐름 상태 fs에 붙인다).
+// 공간 → 가전(기존·새로) → 원하는 구성(공사 범위·수납/동선·색) → 미리보기. 배치·판정·가격 계산은 서버와 기존 코드가 한다.
+// 채팅 답이 늦게 오면, 그 사이 왼쪽에서 바꾼 항목은 덮지 않는다 (touch로 고친 시점을 적어 둔다).
+// 여기는 상태 → HTML과 상태 바꾸기만 (순수 함수, node 테스트용). 서버 호출·3D는 wallrun.js·remodel.js가 한다.
+import { addSku, invalidateFlow, locationReady, planSkus, reuseIds, setScope, setWall, setWallRange, setZone } from "./planflow.js";
+import { recommendationsHtml } from "./kitchenrecommendations.js";
+
+export { planSkus, reuseIds };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const won = (n) => `${Math.round(n).toLocaleString("ko-KR")}원`;
+
+export const DESIGN_CATS = [["refrigerator", "냉장고"], ["kimchi_refrigerator", "김치냉장고"], ["dishwasher", "식기세척기"], ["cooktop", "인덕션"]];
+const CAT_KO = Object.fromEntries(DESIGN_CATS);
+// 이미 놓은 가전 중 빌트인 설계에서 쓸 수 있는 것 (장에 넣거나 장애물로 보는 주방 가전)
+const KITCHEN_APPS = new Set(["refrigerator", "kimchi_refrigerator", "freezer", "wine_cellar", "dishwasher", "cooktop", "oven", "microwave", "water_purifier"]);
+export const CONSTRUCTION = [["keep", "기존 설비 그대로"], ["furniture", "가구 변경만"], ["utilities", "전기·급배수 변경 검토"]];
+export const PRIORITY = [["storage", "수납"], ["flow", "동선"]];
+export const FINISHES = ["화이트", "우드", "그레이", "베이지", "블랙"];
+const ASK_KO = { scope: "설계할 공간", appliances: "넣을 가전", construction: "공사 범위", priority: "수납·동선 우선", finish: "색·마감" };
+const MODE_KO = { keep: "현재 자리 유지", move: "설계 안에서 이동 허용" };
+
+/** 왼쪽에서 고친 항목과 그때의 초안 번호. 이보다 먼저 보낸 채팅의 답은 이 항목을 덮지 않는다 */
+export function touch(fs, field) {
+  fs.draftRev = (fs.draftRev || 0) + 1;
+  fs.touched = { ...(fs.touched || {}), [field]: fs.draftRev };
+  return fs.draftRev;
+}
+
+/** 이미 놓은 가전을 설계에 쓰기(on)·빼기. 쓰면 기본은 '현재 자리 유지'. 같은 모델 여러 대는 놓인 물건(placement)마다 따로 */
+export function setExisting(fs, item, on, mode) {
+  const cur = { ...(fs.existing || {}) };
+  if (!on) delete cur[item.id];
+  else cur[item.id] = { sku: item.sku, mode: mode || cur[item.id]?.mode || "keep" };
+  const changed = JSON.stringify(cur) !== JSON.stringify(fs.existing || {});
+  fs.existing = cur;
+  if (changed) invalidateFlow(fs);
+  return changed;
+}
+
+const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
+
+/** 이미 놓은 주방 가전: 설계 공간 안(target) 먼저, 다른 곳(other)은 따로. 스캔에서만 찾은 가전(모델 미확인)은 unverified.
+ *  opts: {polygon?: 주방 영역, inside?(xz): 벽 한 면이면 그 벽 앞인지, category(sku)} */
+export function existingAppliances(placements = [], objects = [], { polygon = null, inside = null, category = () => null } = {}) {
+  const near = (xz) => Array.isArray(xz) && (inside ? inside(xz) : polygon?.length >= 3 ? inPoly(xz, polygon) : false);
+  const apps = placements.filter((p) => !p.cab && typeof p.sku === "string" && !/^(decor|cab):/.test(p.sku) && KITCHEN_APPS.has(category(p.sku)))
+    .map((p) => ({ id: p.placement_id, sku: p.sku, xz: p.center_xz, in_cab: !!p.in_cab }));
+  return {
+    target: apps.filter((a) => near(a.xz)),
+    other: apps.filter((a) => !near(a.xz)),
+    unverified: objects.filter((o) => KITCHEN_APPS.has(o.category)).map((o) => ({ id: o.object_id, category: o.category })),
+  };
+}
+
+/** 새로 살 가전 금액만 (이미 있는 가전은 재사용이라 넣지 않는다). 가격을 모르는 모델은 0원으로 치지 않고 따로 센다 */
+export function priceSplit(fs, h) {
+  let total = 0, unknown = 0;
+  for (const s of fs.skus) { const p = h.price?.(s); if (Number.isFinite(p) && p > 0) total += p; else unknown++; }
+  return { total, count: fs.skus.length, unknown, existing: Object.keys(fs.existing || {}).length };
+}
+
+/** 하우니에 보낼 지금 초안 요약 (아는 것은 다시 묻지 않게) */
+export function designSummary(fs) {
+  return { scope: fs.scope || null, skus: [...fs.skus], existing: Object.keys(fs.existing || {}).length, categories: [...(fs.wanted || [])],
+    construction: fs.construction || null, priority: fs.priority || null, finish: [...(fs.finish || [])], skipped: [...(fs.skipped || [])], asked: fs.asked || null };
+}
+
+function resetDraft(fs) {
+  setScope(fs, null);
+  Object.assign(fs, { skus: [], existing: {}, wanted: [], construction: null, priority: null, finish: [], skipped: [], budget_krw: null,
+    detail: null, pickMode: null, asked: null, zone: undefined });
+  invalidateFlow(fs);
+}
+
+/** 하우니가 읽은 조건(patch)을 초안에 넣는다. sentRev 뒤에 왼쪽에서 고친 항목은 그대로 둔다 (kept).
+ *  돌려줌 {changed:[항목], kept:[항목], actions:['preview'|'recommend']} */
+export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
+  const changed = [], kept = [], actions = [];
+  const stale = (f) => (fs.touched?.[f] || 0) > sentRev;
+  const set = (f, v) => { if (stale(f)) kept.push(f); else if (JSON.stringify(fs[f] ?? null) !== JSON.stringify(v)) { fs[f] = v; changed.push(f); } };
+  if (patch.reset) {
+    if (Object.values(fs.touched || {}).some((r) => r > sentRev)) kept.push("reset");
+    else { resetDraft(fs); changed.push("reset"); }
+  }
+  if (patch.scope) { if (stale("scope")) kept.push("scope"); else if (setScope(fs, patch.scope)) changed.push("scope"); }
+  if (patch.categories?.length) {
+    fs.wanted = [...new Set([...(fs.wanted || []), ...patch.categories.filter((c) => CAT_KO[c])])];
+    if (!stale("cat") && CAT_KO[patch.categories[0]]) fs.cat = patch.categories[0];
+    if (!fs.pickMode) fs.pickMode = "recommend";
+    changed.push("categories");
+  }
+  if (patch.skus?.length) {
+    if (stale("skus")) kept.push("skus");
+    else for (const s of patch.skus) if (h.product?.(s) && !fs.skus.includes(s) && addSku(fs, s)) changed.push("skus");
+  }
+  for (const f of ["construction", "priority", "budget_krw"]) if (patch[f] != null) set(f, patch[f]);
+  if (patch.finish?.length) set("finish", [...patch.finish]);
+  if (patch.skipped?.length) fs.skipped = [...new Set([...(fs.skipped || []), ...patch.skipped])];
+  if (patch.recommend) { fs.pickMode = "recommend"; actions.push("recommend"); }
+  if (patch.manual) fs.pickMode = "manual";
+  if (patch.preview) actions.push("preview");
+  if (changed.length) fs.draftRev = (fs.draftRev || 0) + 1;
+  return { changed: [...new Set(changed)], kept, actions };
+}
+
+/** 저장할 초안 (프로젝트마다 하나. 명시적으로 '처음부터'를 누를 때만 지운다) */
+export function draftOf(fs) {
+  return { v: 1, scope: fs.scope || null, zone_id: fs.zone?.zone_id || null, wall_id: fs.wall_id || null, wall_range_mm: fs.wall_range_mm || null,
+    skus: [...fs.skus], existing: { ...(fs.existing || {}) }, wanted: [...(fs.wanted || [])], construction: fs.construction || null,
+    priority: fs.priority || null, finish: [...(fs.finish || [])], skipped: [...(fs.skipped || [])], budget_krw: fs.budget_krw || null, pickMode: fs.pickMode || null };
+}
+
+/** 저장한 초안 되살리기. zones: 주방 영역들 (저장한 영역만 고른다, 추측하지 않는다). alive(id): 아직 놓여 있는 가전인지 */
+export function restoreDraft(fs, saved, { zones = [], alive = () => true } = {}) {
+  if (!saved || saved.v !== 1) return false;
+  if (["kitchen", "wall"].includes(saved.scope)) setScope(fs, saved.scope);
+  if (saved.scope === "kitchen" && saved.zone_id) { const z = zones.find((x) => x.zone_id === saved.zone_id); if (z) setZone(fs, z); }
+  if (saved.scope === "wall" && saved.wall_id) { setWall(fs, saved.wall_id); if (saved.wall_range_mm) setWallRange(fs, saved.wall_range_mm); }
+  fs.skus = (saved.skus || []).filter((s) => typeof s === "string" && s && s.length <= 40).slice(0, 12);
+  fs.existing = Object.fromEntries(Object.entries(saved.existing || {}).filter(([id, e]) => alive(id) && e?.sku && ["keep", "move"].includes(e.mode)));
+  Object.assign(fs, { wanted: saved.wanted || [], construction: saved.construction || null, priority: saved.priority || null,
+    finish: saved.finish || [], skipped: saved.skipped || [], budget_krw: saved.budget_krw || null, pickMode: saved.pickMode || null });
+  invalidateFlow(fs);
+  return true;
+}
+
+/** 아직 정하지 않았거나 현장에서 확인할 것 */
+function checks(fs) {
+  const out = [];
+  if (!fs.scope) out.push("설계할 공간을 골라 주세요");
+  else if (fs.scope === "kitchen" && !fs.zone?.zone_id) out.push("주방 영역을 골라 주세요");
+  else if (fs.scope === "wall" && !fs.wall_id) out.push("꾸밀 벽을 3D에서 눌러 주세요");
+  if (!fs.skus.length && !Object.keys(fs.existing || {}).length) out.push("넣을 가전을 골라 주세요");
+  if (fs.construction === "utilities") out.push("전기·급배수 변경은 현장 확인이 필요해요");
+  if (!fs.construction && !(fs.skipped || []).includes("construction")) out.push("공사 범위를 알려 주세요");
+  for (const k of fs.skipped || []) out.push(`${ASK_KO[k] || k}: 나중에 확인`);
+  return out;
+}
+
+function placeText(fs, h) {
+  if (!fs.scope) return "아직 정하지 않았어요";
+  if (fs.scope === "kitchen") return `주방 전체${fs.zone?.zone_id ? ` · ${esc(fs.zone.name || "주방 영역")}` : ""}`;
+  return `벽 한 면${fs.wall_id ? ` · 벽 ${h.wallNo?.(fs.wall_id) || "?"}` : ""}${fs.wall_range_mm ? ` · ${fs.wall_range_mm.map((n) => Math.round(n).toLocaleString("ko-KR")).join("–")} mm` : ""}`;
+}
+
+/** '내 설계' 요약 (늘 맨 위) + 열려 있으면 가전 상세. 상세를 열어도 요약은 남는다 */
+export function designPanelHtml(fs, h) {
+  const ex = Object.entries(fs.existing || {});
+  const price = priceSplit(fs, h);
+  const news = [...new Set(fs.skus)];
+  const row = (t, v) => `<div><dt>${t}</dt><dd>${v}</dd></div>`;
+  const cs = checks(fs);
+  const mine = `<section class="hd-mine" aria-label="내 설계"><header><b>내 설계</b><button type="button" class="link" data-hd-reset>처음부터</button></header><dl>
+    ${row("공간", placeText(fs, h))}
+    ${fs.wanted?.length ? row("찾는 가전", esc(fs.wanted.map((c) => CAT_KO[c] || c).join(" · "))) : ""}
+    ${ex.length ? row("기존 가전", `<ul>${ex.map(([, e]) => `<li>${esc(h.nameOf?.(e.sku) || e.sku)} <small>${MODE_KO[e.mode]}</small></li>`).join("")}</ul><small>이미 있는 가전이라 구매 금액에 넣지 않아요</small>`) : ""}
+    ${row("새로 살 가전", news.length ? `<ul>${news.map((s) => `<li>${esc(h.nameOf?.(s) || s)} ${fs.skus.filter((x) => x === s).length}대${Number.isFinite(h.price?.(s)) ? ` <small>${won(h.price(s))}</small>` : ""}</li>`).join("")}</ul><small>합계 ${won(price.total)}${price.unknown ? ` · 가격 확인 필요 ${price.unknown}대` : ""}</small>` : "없음")}
+    ${row("공사 범위", fs.construction ? CONSTRUCTION.find(([k]) => k === fs.construction)[1] : "정하지 않음")}
+    ${row("먼저 볼 것", fs.priority ? PRIORITY.find(([k]) => k === fs.priority)[1] : "정하지 않음")}
+    ${row("색·마감", fs.finish?.length ? esc(fs.finish.join(" · ")) : "정하지 않음")}
+    ${fs.budget_krw ? row("예산", won(fs.budget_krw)) : ""}
+  </dl>${cs.length ? `<div class="hd-check"><b>확인 필요</b><ul>${cs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</section>`;
+  return mine + (fs.detail ? detailHtml(fs, h, fs.detail) : "");
+}
+
+/** 가전 상세: 보기만. '이 가전 선택'을 눌러야 설계에 담고, 실제 3D 배치는 미리보기·적용에서 */
+function detailHtml(fs, h, sku) {
+  const p = h.info?.(sku) || h.product?.(sku) || { sku, name: sku };
+  const rec = (fs.recommendations || []).find((r) => r.sku === sku);
+  const d = p.product_dims_mm, thumb = h.thumb?.(sku);
+  const install = { built_in: "빌트인", built_in_look: "빌트인 핏", freestanding: "일반 설치" }[p.install_type] || "확인 필요";
+  const reason = (rec?.reasons || []).map((r) => (typeof r === "string" ? r : r.label || r.reason || "")).filter(Boolean).join(" · ");
+  const status = rec?.installation_status || rec?.status;
+  const statusText = ["no_fit", "blocked", "not_installable"].includes(status) ? "이 공간에는 설치가 어려워요" : status === "fit" || status === "pass" ? "치수 기준 설치 가능 (현장 확인 필요)" : "설치 조건 확인 필요";
+  const color = (p.cmf_options || []).map((c) => c.color).filter(Boolean).join(" / ") || p.color;
+  const n = fs.skus.filter((s) => s === sku).length;
+  return `<section class="hd-detail" aria-label="가전 상세"><header><b>가전 상세</b><button type="button" class="ghost small" data-hd-detail-close>닫기</button></header>
+    <div class="hd-detail-img">${thumb ? `<img src="${esc(thumb)}" alt="${esc(p.name)}" loading="lazy">` : `<span>${esc(CAT_KO[h.category?.(sku)] || "가전")}</span>`}</div>
+    <h3>${esc(p.name)}</h3><p class="hint-sm">${esc(sku)}${color ? ` · ${esc(color)}` : ""}</p>
+    <dl>${d ? `<div><dt>치수</dt><dd>${[d.w, d.h, d.d].map((x) => (Number.isFinite(x) ? Math.round(x).toLocaleString("ko-KR") : "?")).join(" × ")} mm</dd></div>` : ""}
+      <div><dt>설치 방식</dt><dd>${install}</dd></div>
+      <div><dt>가격</dt><dd>${Number.isFinite(p.price_krw) ? won(p.price_krw) : "공개 정보 없음"}</dd></div>
+      ${reason ? `<div><dt>추천 이유</dt><dd>${esc(reason)}</dd></div>` : ""}
+      <div><dt>설치 조건</dt><dd>${statusText}</dd></div></dl>
+    <button type="button" class="primary" data-hd-pick="${esc(sku)}"${fs.skus.length >= 12 ? " disabled" : ""}>${n ? `선택됨 ${n}대 · 1대 더` : "이 가전 선택"}</button></section>`;
+}
+
+const recLine = (r) => (r.reasons || []).map((x) => (typeof x === "string" ? x : x.label || x.reason || "")).find(Boolean) || r.label || "";
+
+/** 가전 단계: 이미 놓은 가전 고르기(유지·이동) + 추천받기 / 직접 고르기 + 담은 가전. h.existingList() → existingAppliances 결과 */
+export function designAppsHtml(fs, h, manual = "") {
+  const list = h.existingList?.() || { target: [], other: [], unverified: [] };
+  const exItem = (a) => {
+    const on = fs.existing?.[a.id];
+    return `<li><label><input type="checkbox" data-hd-existing="${esc(a.id)}" data-sku="${esc(a.sku)}"${on ? " checked" : ""}> ${esc(h.nameOf?.(a.sku) || a.sku)} <small>${esc(a.sku)}${a.in_cab ? " · 장 안" : ""}</small></label>${on ? `<select data-hd-move="${esc(a.id)}" aria-label="${esc(a.sku)} 자리">${Object.entries(MODE_KO).map(([k, t]) => `<option value="${k}"${on.mode === k ? " selected" : ""}>${t}</option>`).join("")}</select>` : ""}</li>`;
+  };
+  const existing = list.target.length || list.other.length || list.unverified.length ? `<div class="hd-existing"><p><b>이미 놓은 가전</b> <small>설계에 쓸 것만 고르세요. 고르지 않은 가전과 가구는 그 자리 그대로 둬요</small></p>
+    ${list.target.length ? `<ul>${list.target.map(exItem).join("")}</ul>` : '<p class="hint-sm">이 공간에 놓은 가전은 없어요</p>'}
+    ${list.other.length ? `<details><summary>다른 공간의 가전 ${list.other.length}개</summary><ul>${list.other.map(exItem).join("")}</ul></details>` : ""}
+    ${list.unverified.length ? `<p class="hint-sm">스캔에서 찾은 가전 ${list.unverified.length}개 (${esc([...new Set(list.unverified.map((u) => CAT_KO[u.category] || "가전"))].join("·"))})는 모델을 확인하지 못해 설계에 쓰지 않아요.</p>` : ""}</div>` : "";
+  const modes = `<div class="hd-modes" role="group" aria-label="가전 고르는 방법">${[["recommend", "우리 집에 맞는 가전 추천"], ["manual", "내가 직접 모델 고르기"]].map(([k, t]) => `<button type="button" class="${fs.pickMode === k ? "primary" : "ghost"} small" data-hd-pickmode="${k}" aria-pressed="${fs.pickMode === k}">${t}</button>`).join("")}</div>`;
+  const cats = fs.wanted?.length ? fs.wanted : DESIGN_CATS.map(([c]) => c);
+  const recs = fs.pickMode !== "recommend" ? "" : !locationReady(fs) ? '<p class="hint-sm">공간을 고르면 그 공간의 크기·설치 방식에 맞춰 추천해요.</p>'
+    : `${recommendationsHtml(fs)}<p class="hint-sm">주방 크기·벽 치수·설치 방식을 먼저 보고, 가구원 수는 용량 참고로만 써요. 모르면 건너뛰어도 돼요.</p>${fs.recommendationsLoading ? "" : cats.map((c) => {
+      const rs = (fs.recommendations || []).filter((r) => h.category?.(r.sku) === c).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)).slice(0, 3);
+      return `<div class="hd-rec"><b>${CAT_KO[c] || c}</b>${rs.length ? `<ul>${rs.map((r) => `<li><span><button type="button" class="link" data-hd-detail="${esc(r.sku)}">${esc(h.nameOf?.(r.sku) || r.sku)}</button><small>${esc(recLine(r) || "공간 기준 추천")}${Number.isFinite(h.price?.(r.sku)) ? ` · ${won(h.price(r.sku))}` : ""}</small></span><button type="button" class="ghost small" data-pf-add="${esc(r.sku)}"${fs.skus.length >= 12 ? " disabled" : ""}>선택</button></li>`).join("")}</ul>` : '<p class="hint-sm">추천할 모델을 찾지 못했어요. 직접 고르기를 써 주세요.</p>'}</div>`;
+    }).join("")}`;
+  const picked = fs.skus.length ? `<div class="pfl-picked"><b>새로 살 가전 ${fs.skus.length}대</b><ul>${[...new Set(fs.skus)].map((s) => `<li><span><button type="button" class="link" data-hd-detail="${esc(s)}">${esc(h.nameOf?.(s) || s)}</button><small>${esc(s)} · ${fs.skus.filter((x) => x === s).length}대</small></span><button class="ghost small" data-pf-drop="${esc(s)}" aria-label="${esc(s)} 한 대 빼기">− 1대</button><button class="ghost small" data-pf-add="${esc(s)}"${fs.skus.length >= 12 ? " disabled" : ""}>+ 1대</button></li>`).join("")}</ul></div>` : "";
+  const prev = (h.previous?.() || []).filter((s) => !fs.skus.includes(s));
+  const previous = prev.length ? `<p class="hint-sm hd-prev">이전 선택: ${esc([...new Set(prev)].map((s) => h.nameOf?.(s) || s).join(", "))} <small>(아직 놓은 가전이 아니에요)</small> <button type="button" class="link" data-hd-prev>설계에 담기</button></p>` : "";
+  return `<section class="pfl-step" data-panel-section="appliances"><h4>3. 넣을 가전</h4>${existing}${modes}${recs}${manual}${picked}${previous}</section>`;
+}
+
+/** 원하는 구성: 공사 범위 → 수납·동선 → 색·마감. 하나씩 고르거나 하우니에게 말해도 된다 */
+export function designPrefsHtml(fs) {
+  const chip = (attr, k, t, on) => `<button type="button" class="re-chip${on ? " on" : ""}" ${attr}="${esc(k)}" aria-pressed="${on}">${esc(t)}</button>`;
+  const later = (k) => chip("data-hd-later", k, "나중에", (fs.skipped || []).includes(k));
+  return `<section class="pfl-step" data-panel-section="wishes"><h4>원하는 구성</h4>
+    <p class="pfl-sub"><b>공사 범위</b> <small>설비는 옮긴다고 가정하지 않아요</small></p><div class="re-chips">${CONSTRUCTION.map(([k, t]) => chip("data-hd-construction", k, t, fs.construction === k)).join("")}${later("construction")}</div>
+    <p class="pfl-sub"><b>먼저 볼 것</b></p><div class="re-chips">${PRIORITY.map(([k, t]) => chip("data-hd-priority", k, t, fs.priority === k)).join("")}${later("priority")}</div>
+    <p class="pfl-sub"><b>색·마감</b></p><div class="re-chips">${FINISHES.map((t) => chip("data-hd-finish", t, t, (fs.finish || []).includes(t))).join("")}${later("finish")}</div>
+    <p class="hint-sm">비교 순서는 설치 제약 → 동선·사용 편의 → 색·마감이에요. 모르는 것은 '확인 필요'로 남겨요.</p></section>`;
+}

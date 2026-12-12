@@ -1,0 +1,154 @@
+"""하우니와 설계하기: 설계 모드에서 한 말 → 설계 초안 조건(patch) + 다음에 물을 것 하나.
+
+왼쪽 설계 패널과 채팅이 같은 초안 하나를 고친다. 여기서는 말을 조건으로만 바꾼다.
+모델 찾기·배치·충돌·설치 판정·가격·할인은 기존 코드(배치안 엔진·카탈로그)가 한다.
+묻는 순서: 공간 → 가전 → 공사 범위 → 수납·동선 → 색·마감. 이미 아는 것과 '나중에'로 넘긴 것은 묻지 않는다.
+설비(전기·급배수)를 옮긴다고 가정하지 않는다. 고객이 '변경 검토'를 말해야 그렇게 적는다.
+규칙만 쓴다. 같은 말은 늘 같은 결과다.
+"""
+from __future__ import annotations
+
+import re
+
+from recommender.styles import style_words
+
+from .ai_products import categories_named
+from .hauni_intent import SKU, _budget
+
+KITCHEN_CATS = ("refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop")  # 빌트인 설계에 넣는 가전 (planflow APP_CATS)
+CAT_KO = {"refrigerator": "냉장고", "kimchi_refrigerator": "김치냉장고", "dishwasher": "식기세척기", "cooktop": "인덕션"}
+SCOPE_KO = {"kitchen": "주방 전체", "wall": "벽 한 면"}
+CONSTRUCTION_KO = {"keep": "기존 설비 그대로", "furniture": "가구 변경만", "utilities": "전기·급배수 변경 검토"}
+PRIORITY_KO = {"storage": "수납", "flow": "동선"}
+
+WALL = re.compile(r"(벽\s*(한|하나|1)\s*(면|쪽|개)?|한\s*(쪽|면)\s*벽|이\s*벽|그\s*벽|벽\s*만|한쪽\s*벽)")
+KITCHEN = re.compile(r"(주방|부엌|키친)\s*(전체|전부|다|모두|통째)|전체\s*(주방|부엌)")
+UTILITIES = re.compile(r"(전기|급배수|배관|수도|콘센트|배수).{0,12}(옮|이동|변경|바꾸|바꿔|검토|공사)")
+KEEP = re.compile(r"(기존\s*)?(설비|배관|급배수|수도|전기)\S*\s*(는|은)?\s*(그대로|유지)|공사\s*없이|그대로\s*쓸")
+FURNITURE = re.compile(r"가구\s*(변경|교체)?\s*만|장\s*만\s*(바꾸|바꿔|교체)")
+LATER = re.compile(r"나중에|건너뛰|넘어가|상관\s*없|아무거나|모르겠|몰라|패스|확인\s*필요")
+PREVIEW = re.compile(r"미리\s*보기|배치안|보여\s*줘|보여줘|만들어\s*봐")
+RECOMMEND = re.compile(r"추천")
+RESET = re.compile(r"처음부터|초기화|새로\s*설계|다시\s*설계")
+MANUAL = re.compile(r"직접\s*(고를|골라|고르)")
+DESIGN_MODE = re.compile(r"(빌트인|주방|부엌|키친)[^.?!\n]{0,12}설계|하우니(와|랑)\s*설계|설계\s*모드")
+
+QUESTIONS = {
+    "scope": ("어디를 설계할까요? 주방 전체와 벽 한 면 중에 골라 주세요.",
+              [("주방 전체", "주방 전체 설계해 줘"), ("벽 한 면", "벽 한 면만 설계해 줘")]),
+    "appliances": ("넣을 가전을 정해 볼까요? 우리 집에 맞게 추천받거나 직접 고를 수 있어요.",
+                   [("우리 집에 맞는 가전 추천", "우리 집에 맞는 가전 추천해 줘"), ("내가 직접 고를게요", "직접 고를게요")]),
+    "construction": ("공사는 어디까지 생각하세요?",
+                     [("기존 설비 그대로", "기존 설비 그대로 쓸게요"), ("가구 변경만", "가구 변경만 할게요"),
+                      ("전기·급배수 변경 검토", "전기·급배수 변경도 검토해 줘")]),
+    "priority": ("수납과 동선 중 어느 쪽이 더 중요해요?",
+                 [("수납", "수납이 더 중요해요"), ("동선", "동선이 더 중요해요"), ("나중에", "나중에 확인할게요")]),
+    "finish": ("색·마감은 어떻게 할까요?",
+               [("화이트", "화이트 톤으로 해 줘"), ("우드", "우드 톤으로 해 줘"), ("나중에 확인", "나중에 확인할게요")]),
+}
+ORDER = ("scope", "appliances", "construction", "priority", "finish")
+
+
+def wants_design_mode(text: str) -> bool:
+    """일반 하우니에서 빌트인 설계 모드를 여는 말 ('빌트인 주방 설계해줘')."""
+    return bool(DESIGN_MODE.search(text or ""))
+
+
+def _first(t: str, pats: dict[str, re.Pattern]) -> str | None:
+    hits = [(m.start(), k) for k, p in pats.items() for m in [p.search(t)] if m]
+    return min(hits)[1] if hits else None
+
+
+def read_patch(text: str) -> dict:
+    """한 말에서 읽은 조건. 말하지 않은 것은 넣지 않는다."""
+    t = (text or "").strip()
+    patch: dict = {}
+    scope = _first(t, {"wall": WALL, "kitchen": KITCHEN})
+    if scope:
+        patch["scope"] = scope
+    cats = [c for c in categories_named(t) if c in KITCHEN_CATS]
+    if cats:
+        patch["categories"] = cats
+    skus = SKU.findall(t.upper())
+    if skus:
+        patch["skus"] = skus
+    construction = "utilities" if UTILITIES.search(t) else _first(t, {"keep": KEEP, "furniture": FURNITURE})
+    if construction:
+        patch["construction"] = construction
+    priority = _first(t, {"storage": re.compile(r"수납"), "flow": re.compile(r"동선|움직임|작업\s*공간")})
+    if priority:
+        patch["priority"] = priority
+    finish = style_words(t)
+    if finish:
+        patch["finish"] = finish
+    budget = _budget(t)
+    if budget:
+        patch["budget_krw"] = budget
+    for key, pat in (("preview", PREVIEW), ("recommend", RECOMMEND), ("reset", RESET), ("manual", MANUAL)):
+        if pat.search(t):
+            patch[key] = True
+    return patch
+
+
+def _known(d: dict, key: str) -> bool:
+    if key in (d.get("skipped") or []):
+        return True
+    if key == "appliances":
+        return bool(d.get("skus")) or (d.get("existing") or 0) > 0
+    return bool(d.get(key))
+
+
+def next_question(draft: dict) -> dict | None:
+    """아직 모르는 것 중 맨 앞 하나. 다 알면 None (미리보기를 권한다)."""
+    for key in ORDER:
+        if not _known(draft, key):
+            q, choices = QUESTIONS[key]
+            return {"key": key, "question": q, "choices": [{"label": a, "say": b} for a, b in choices]}
+    return None
+
+
+def _said(patch: dict) -> str:
+    parts = []
+    if patch.get("scope"):
+        parts.append(f"{SCOPE_KO[patch['scope']]}{'으로' if patch['scope'] == 'wall' else '로'} 정했어요")
+    if patch.get("categories"):
+        parts.append(f"{'·'.join(CAT_KO[c] for c in patch['categories'])} 후보를 왼쪽에 올렸어요")
+    if patch.get("skus"):
+        parts.append(f"{', '.join(patch['skus'])} 모델을 설계에 담았어요")
+    if patch.get("construction"):
+        parts.append(f"공사 범위는 '{CONSTRUCTION_KO[patch['construction']]}'로 적었어요")
+    if patch.get("priority"):
+        parts.append(f"{PRIORITY_KO[patch['priority']]}을 먼저 볼게요")
+    if patch.get("finish"):
+        parts.append(f"마감은 {'·'.join(patch['finish'])} 쪽으로 적었어요")
+    if patch.get("budget_krw"):
+        parts.append(f"예산 {patch['budget_krw'] // 10_000:,}만 원을 기억할게요")
+    if patch.get("skipped"):
+        parts.append("그건 나중에 확인할게요")
+    return ". ".join(parts) + ("." if parts else "")
+
+
+def read_design_turn(text: str, draft: dict | None = None) -> dict:
+    """draft: 지금 초안 요약 {scope, skus, existing(쓰기로 고른 기존 가전 수), categories, construction, priority, finish,
+    skipped, asked(바로 전에 물은 것)}. 돌려줌: {patch, ask, message}. 집은 바꾸지 않는다."""
+    d = dict(draft or {})
+    patch = read_patch(text)
+    asked = d.get("asked")
+    if asked in QUESTIONS and LATER.search(text or "") and asked not in patch:
+        patch["skipped"] = [asked]
+    if patch.get("reset"):
+        merged = {}
+    else:
+        merged = {**d, **{k: v for k, v in patch.items() if k not in ("skipped", "categories", "skus")}}
+        merged["skus"] = [*(d.get("skus") or []), *(patch.get("skus") or [])]
+        merged["skipped"] = [*(d.get("skipped") or []), *(patch.get("skipped") or [])]
+    ask = next_question(merged)
+    said = "설계 초안을 처음부터 다시 시작할게요." if patch.get("reset") else _said(patch)
+    if patch.get("preview"):
+        tail = ("미리보기를 만들려면 먼저 정할 것이 있어요." if ask and ask["key"] in ("scope", "appliances")
+                else "왼쪽에서 미리보기를 만들게요. 집은 '이 안 적용'을 눌러야 바뀌어요.")
+        said = f"{said} {tail}".strip()
+    done = "필요한 건 다 들었어요. 왼쪽에서 '미리보기 만들기'를 누르거나 '미리보기 만들어 줘'라고 말해 주세요."
+    question = ask["question"] if ask else ("" if patch.get("preview") else done)
+    message = " ".join(x for x in (said, question) if x)
+    return {"patch": patch, "ask": ask, "message": message or "알겠어요."}
