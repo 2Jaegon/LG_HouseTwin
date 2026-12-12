@@ -21,3 +21,14 @@
 증거는 체크아웃 옆 `../area-panel-qa/`의 전후 JSON, `legacy-result.json`, 스크린샷과 실행 로그에 있다. 운영 정적 파일로 복사하지 않았다. 로컬 개발 브랜치 `work/area-panel-labels`의 변경이며 원격 병합·배포는 하지 않았다.
 
 사용 스킬: ECC `tdd-workflow`, `verification-loop`, `ego-browser`.
+
+## 2026-12-12 머지 검수
+
+사용자 승인 후 최신 `jaegon`의 하우니 설계를 보존해 영역 표기 변경만 PR #157로 합쳤다(머지 `029494d9`). 개발 검수 위의 기록과 이번 통합 검수를 구분한다.
+
+- 영역 변경 단독 웹 전체 1,350건, Python UI 계약 47건 통과.
+- 이어서 빌트인 통합 소스 전체 웹 1,366건 통과. 전체 Python 301개 파일을 31개 새 워커 묶음에 `--all`로 실행해 5,807 통과 / 실패 0 / 12 건너뜀 / 3 예상 실패. 합계 5,822건이며 실제 Blender 렌더 1건도 포함한다.
+- 최초 장시간 단일 Python 검수는 메모리·디스크 부족으로 중단되어 성공으로 집계하지 않는다. 새 프로세스를 쓰는 분할 검수는 전부 종료 코드 0이었다.
+- 원본 작업 폴더의 기존 10개 미커밋 변경·환경파일을 보존했다. 식당 내부 타입과 데이터, 다른 화면의 이름을 바꾸는 서버 변경은 없다.
+
+증거: `../area-panel-qa/full-batches-results.json`, `full-batch-*.log`, `area-release-ui-final.log`, `merge-web-all.log`, `builtin-merge-web-final.log`.
