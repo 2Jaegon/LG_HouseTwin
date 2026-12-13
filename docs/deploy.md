@@ -147,7 +147,8 @@ BLENDER_SAMPLES=16
 
 `.env`에 `DB_BACKEND=postgres`와 `DATABASE_URL`(Session pooler 주소)이 있으면 집·계정·저장본·기록을 Postgres(`lgb` 스키마)에 쓴다.
 셋 다 비우면 `storage/app.sqlite3`를 쓴다. glb·room.json 같은 파일은 그대로 `storage/projects/`에 남는다.
-팀 PC는 비워 둔다 (운영 데이터와 섞이지 않게). 넣을 값과 비밀번호 적는 법은 `.env.example`의 '저장소' 부분.
+팀 PC는 비워 둔다 (운영 데이터와 섞이지 않게). PC에서도 같은 Supabase를 쓰려면 `DB_SCHEMA=lgb_pc`처럼 스키마를 따로 둔다
+(집의 glb·room.json은 컴퓨터마다 따로 있어서, 표를 같이 쓰면 다른 컴퓨터에서 만든 집이 파일 없이 보인다). 넣을 값과 비밀번호 적는 법은 `.env.example`의 '저장소' 부분.
 
 `DB_BACKEND=postgres`인데 연결 정보가 없거나 틀리면 서버는 SQLite로 대신 켜지지 않는다. 확인할 점을 보여 주고 멈춘다.
 Lightsail은 IPv4라 Direct 주소(`db.<ID>.supabase.co`)가 아니라 Session pooler 주소(`…pooler.supabase.com:5432`)를 쓴다.

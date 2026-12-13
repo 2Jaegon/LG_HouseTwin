@@ -84,6 +84,11 @@ def conninfo() -> str:
     return make_conninfo(url, password=pw) if pw else url
 
 
+def schema_name() -> str:
+    """표를 둘 스키마. 비우면 lgb (운영). 같은 Supabase를 쓰는 PC는 lgb_pc처럼 따로 둔다."""
+    return os.getenv("DB_SCHEMA", "").strip() or "lgb"
+
+
 def describe(info: str) -> str:
     """로그용: 서버 주소·포트·사용자만 (비밀번호 없이)."""
     d = conninfo_to_dict(info)

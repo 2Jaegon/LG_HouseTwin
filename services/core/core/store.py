@@ -167,7 +167,7 @@ class Store:
         return [{"ts": r[0], "event": r[1], "actor": r[2], "detail": json.loads(r[3])} for r in rows]
 
 
-_PG: dict[str, Any] = {}  # 연결 정보별 PgStore. api는 요청마다 Service()를 만들어서 풀을 프로세스에 하나만 둔다
+_PG: dict[tuple[str, str], Any] = {}  # (연결 정보, 스키마)별 PgStore. api는 요청마다 Service()를 만들어서 풀을 프로세스에 하나만 둔다
 _ANNOUNCED: set[str] = set()
 
 
@@ -192,11 +192,11 @@ def open_store(root: Path):
         raise _fail(f"DB_BACKEND 값 '{backend}'을 모릅니다", "postgres 로 쓰거나, SQLite를 쓰려면 비우기")
     if backend == "postgres" or (backend == "" and config.database_url()):
         from core import store_pg
-        info = store_pg.conninfo()
-        if info not in _PG:
-            _PG[info] = store_pg.PgStore(info)
-            _announce(f"[저장소] Postgres {store_pg.describe(info)} (스키마 {_PG[info].schema})")
-        return _PG[info]
+        info, schema = store_pg.conninfo(), store_pg.schema_name()
+        if (info, schema) not in _PG:
+            _PG[info, schema] = store_pg.PgStore(info, schema=schema)
+            _announce(f"[저장소] Postgres {store_pg.describe(info)} (스키마 {schema})")
+        return _PG[info, schema]
     path = Path(root) / "app.sqlite3"
     _announce(f"[저장소] SQLite {path}")
     return Store(path)

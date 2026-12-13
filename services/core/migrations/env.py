@@ -20,7 +20,9 @@ if cfg.config_file_name and not cfg.attributes.get("conninfo"):
 if context.is_offline_mode():
     raise SystemExit("--sql(오프라인) 모드는 쓰지 않습니다. uv run alembic upgrade head 로 실행하세요")
 
-SCHEMA = cfg.attributes.get("schema", "lgb")  # 테스트만 다른 스키마를 넘긴다
+SCHEMA = cfg.attributes.get("schema") or store_pg.schema_name()  # .env의 DB_SCHEMA (비우면 lgb). 테스트는 따로 넘긴다
+if not __import__("re").fullmatch(r"[a-z_][a-z0-9_]*", SCHEMA):
+    raise SystemExit("DB_SCHEMA는 영문 소문자·숫자·_만 (예: lgb_pc)")
 
 
 def run() -> None:
