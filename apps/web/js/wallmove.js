@@ -10,6 +10,13 @@ const unit = (w) => {
   return [dx / L, dz / L];
 };
 
+/** 나란한 벽 s가 w와 길이 방향으로 겹친 길이 m (서버 _overlap과 같다) */
+function overlap(w, s) {
+  const [ux, uz] = unit(w), L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]);
+  const a = (s.start[0] - w.start[0]) * ux + (s.start[1] - w.start[1]) * uz, b = (s.end[0] - w.start[0]) * ux + (s.end[1] - w.start[1]) * uz;
+  return Math.min(L, Math.max(a, b)) - Math.max(0, Math.min(a, b));
+}
+
 /** 벽에 수직이고 집 가운데(모든 벽 끝점의 평균)에서 멀어지는 쪽. 서버 wall_edit.outward와 같은 식 */
 export function outward(w, walls) {
   const [ux, uz] = unit(w), n = [-uz, ux];
@@ -27,15 +34,13 @@ export function pullDistance(w, p, walls) {
 
 /** 끌다가 멈출 곳: 나란하고 길이가 겹치는 다른 벽의 가운데 줄(합치기)과 맞닿는 면. [{d, kind: "line" | "face", wall_id}] */
 export function moveStops(w, walls) {
-  const [ux, uz] = unit(w), n = outward(w, walls), L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]);
-  const along = (p) => (p[0] - w.start[0]) * ux + (p[1] - w.start[1]) * uz;
+  const [ux, uz] = unit(w), n = outward(w, walls);
   const out = [];
   for (const x of walls) {
     if (x.wall_id === w.wall_id) continue;
     const [vx, vz] = unit(x);
     if (Math.abs(ux * vz - uz * vx) > PARALLEL_SIN) continue;
-    const a = along(x.start), b = along(x.end);
-    if (Math.min(L, Math.max(a, b)) - Math.max(0, Math.min(a, b)) < MIN_OVERLAP_M) continue;
+    if (overlap(w, x) < MIN_OVERLAP_M) continue;
     const mid = [(x.start[0] + x.end[0]) / 2, (x.start[1] + x.end[1]) / 2];
     const d = (mid[0] - w.start[0]) * n[0] + (mid[1] - w.start[1]) * n[1];
     const gap = ((w.thickness_m || 0.1) + (x.thickness_m || 0.1)) / 2;
@@ -119,10 +124,23 @@ export function moveRange(w, walls, depth = 0) {
   const ends = { 1: [], [-1]: [] }; // 쪽마다 {v, by, kind: "follow" | "line" | "carry"}
   for (const { x, move } of followers(w, walls)) {
     if (move === "both") continue;
-    const p = move === "start" ? x.start : x.end, q = move === "start" ? x.end : x.start;
-    const vx = q[0] - p[0], vz = q[1] - p[1], c = vx * n[0] + vz * n[1];
+    const p = move === "start" ? x.start : x.end;
+    let q = move === "start" ? x.end : x.start, vx = q[0] - p[0], vz = q[1] - p[1], c = vx * n[0] + vz * n[1];
     if (Math.abs(c) < 1e-9) continue;
-    const t0 = (vx * vx + vz * vz) / c, left = Math.hypot(vx - n[0] * t0, vz - n[1] * t0);
+    let t0 = (vx * vx + vz * vz) / c, left = Math.hypot(vx - n[0] * t0, vz - n[1] * t0);
+    // 옆 벽이 같은 줄로 이어지면(옆 발코니 벽이 닿는 자리에서 토막 난 옆 벽) 벽 끝은 그 줄 끝까지 간다 (서버 move_wall onward와 같다)
+    for (let prev = x, seen = [x.wall_id]; left < GONE_M;) {
+      // 안쪽으로 가다 이음매에 나란한 벽이 붙어 있으면 거기까지 (지나가면 그 벽이 집 밖에 남는다. 서버와 같다)
+      if (c < 0 && walls.some((s) => s.wall_id !== w.wall_id && parallel(s, w) && near(q, s) && overlap(w, s) >= MIN_OVERLAP_M)) break;
+      const nx = walls.filter((y) => y.wall_id !== w.wall_id && !seen.includes(y.wall_id) && !parallel(y, w) && parallel(y, prev))
+        .flatMap((y) => [[y, y.start, y.end], [y, y.end, y.start]])
+        .find(([y, e, f]) => Math.hypot(e[0] - q[0], e[1] - q[1]) <= SAME_LINE_M && (f[0] - q[0]) * (q[0] - p[0]) + (f[1] - q[1]) * (q[1] - p[1]) > 0
+          && Math.abs(-(p[0] - y.start[0]) * unit(y)[1] + (p[1] - y.start[1]) * unit(y)[0]) <= SAME_LINE_M);
+      if (!nx) break;
+      [prev, , q] = nx; seen.push(prev.wall_id);
+      vx = q[0] - p[0]; vz = q[1] - p[1]; c = vx * n[0] + vz * n[1];
+      t0 = (vx * vx + vz * vz) / c; left = Math.hypot(vx - n[0] * t0, vz - n[1] * t0);
+    }
     const lim = left < GONE_M ? t0 : t0 - Math.sign(t0) * 0.001; // 0이 되면 그 벽은 없어지고, 아니면 넘기 전에 멈춘다
     const mm = (c > 0 ? Math.floor : Math.ceil)(Math.round(lim * 1e6) / 1e3) / 1000; // 덜 옮기는 쪽으로 mm
     ends[Math.sign(c)].push({ v: mm, by: x.wall_id, kind: "follow" });
@@ -267,7 +285,11 @@ const mmText = (v) => Math.round(v).toLocaleString("ko-KR");
 export function moveNote(w, d, stop, walls) {
   if (Math.abs(d) < 0.001) return "";
   const head = `${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mmText(Math.abs(d) * 1000)} mm`;
-  if (stop?.kind === "line") return `${head} · 나란한 벽과 겹쳐 하나로 합쳐요. 이 벽의 문·창은 없어져요`;
+  if (stop?.kind === "line") {
+    const x = walls.find((q) => q.wall_id === stop.wall_id);
+    if (x && !covers(w, x)) return `${head} · 나란한 벽 줄에 맞춰요. 그 벽이 이 벽을 다 덮지 않아 하나로 합치지는 않아요`; // 서버 move_wall merged와 같다
+    return `${head} · 나란한 벽과 겹쳐 하나로 합쳐요. 이 벽의 문·창은 없어져요`;
+  }
   if (stop?.kind === "face") return `${head} · 나란한 벽에 맞닿아요`;
   if (stop?.kind === "align") return `${head} · 누른 벽과 줄을 맞춰요`;
   const sash = passedSash(w, d, walls), carry = sash && `새시와 합친 뒤 새시째 바깥으로 ${mmText(Math.round((Math.abs(d) - Math.abs(sash.d)) * 1000))} mm 더 나가요`;
