@@ -203,3 +203,96 @@
 
 /* 3D 위 살아 보기 스위치: 한 줄 */
 .sim-switches { flex-wrap: nowrap; }
+
+/* ===================== 하우니와 설계하기 (docs/ui-rules.md) =====================
+   왼쪽 설계 판 · 가운데 3D · 오른쪽 대화를 틈 없는 작업대 한 장으로. 판은 화면 끝까지 붙고,
+   머리 아래 전체가 한 번에 스크롤된다. 접으면 48px 띠만 남고 3D가 넓어진다. */
+.run-ed { counter-reset: restep; }
+.run-ed .pfl-step[data-panel-section]:not(.pfl-manual-pick, .pfl-unnumbered) > h4::before { counter-increment: restep; content: counter(restep) ". "; }
+.hd-open { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--graphite); word-break: keep-all; }
+
+@media (min-width: 901px) {
+  .studio.hd-on { --hd-w: clamp(340px, 27vw, 400px); }
+  .studio.hd-on .stage { grid-template-columns: auto minmax(0, 1fr) var(--hd-w); }
+  .studio.hd-on .stage > .toolbar { grid-column: 1 / 3; }
+  .studio.hd-on .run-ed {
+    width: var(--hd-w); margin: 0; padding: 0; gap: 0; border-radius: 0; box-shadow: none;
+    border-right: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .studio.hd-on .run-ed > * { flex-shrink: 0; }
+  .studio.hd-on .run-ed.folded { width: 48px; padding: 8px 0; gap: 8px; }
+  .studio.hd-on .run-ed.folded .re-fold { width: 36px; height: 36px; }
+  /* 대화: 오른쪽 칸에 위(머리 아래)부터 끝까지 붙인다. 동그라미 버튼과 구매·설치 띠는 숨긴다 */
+  .studio.run-on.hd-on .bot { top: var(--topbar); right: 0; bottom: 0; width: var(--hd-w); gap: 0; }
+  .studio.hd-on .bot .bot-panel {
+    width: 100%; height: 100%; max-height: none; border-radius: 0; box-shadow: none; animation: none;
+    border-left: 1px solid var(--line);
+  }
+  .studio.hd-on .bot .bot-btn, .studio.hd-on .bot .bot-hint, .studio.hd-on .side { display: none !important; }
+  .studio.hd-on:not(.hd-chat) .bot:not(.open) { display: none !important; }
+}
+
+/* 판 머리: 이름 + 접기·닫기 한 줄, 판 맨 위에 붙어 있다 */
+.studio.hd-on .run-ed:not(.folded) > .re-head {
+  position: sticky; top: 0; z-index: 2; flex-wrap: nowrap; margin: 0;
+  padding: 12px 16px; background: var(--sheet); border-bottom: 1px solid var(--line);
+}
+.studio.hd-on .run-ed .re-head h2 { font-size: 16px; font-weight: 700; }
+.studio.hd-on .run-ed .re-headbtn { flex-wrap: nowrap; gap: 8px; }
+.studio.hd-on .run-ed .re-headbtn > button { height: 36px; min-height: 36px; }
+.studio.hd-on .run-ed .re-fold { width: 36px; height: 36px; }
+.studio.hd-on .run-ed:not(.folded) > :not(.re-head) { margin-left: 16px; margin-right: 16px; }
+.studio.hd-on .run-ed .pfl { overflow: visible; flex: none; min-height: auto; padding: 0 0 24px; }
+.studio.hd-on .run-ed .pfl-step { padding-top: 16px; }
+.studio.hd-on .run-ed .pfl-step + .pfl-step { border-top: 1px solid var(--line-soft); margin-top: 16px; }
+.studio.hd-on .run-ed .pfl-step h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+.studio.hd-on .run-ed :is(p, li, dd, small, label, button) { word-break: keep-all; }
+
+/* 내 설계 요약: 연한 바탕 상자 하나, 정한 것만 줄로. '처음부터'는 작은 글자 단추 */
+.studio.hd-on .hd-mine { margin-top: 16px; margin-bottom: 0; padding: 12px 14px; border: 0; border-radius: 12px; background: var(--drafting); }
+.studio.hd-on .hd-mine header { margin-bottom: 4px; }
+.studio.hd-on .hd-mine header b { font-size: 14px; }
+.studio.hd-on .hd-mine dl > div { grid-template-columns: 104px minmax(0, 1fr); font-size: 13px; }
+.studio.hd-on .hd-mine dl:empty { display: none; }
+.studio.hd-on .hd-mine [data-hd-reset] {
+  min-height: 0; height: auto; padding: 4px 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  font-size: 13px; font-weight: 500; color: var(--graphite); text-decoration: underline; text-underline-offset: 3px;
+}
+.studio.hd-on .hd-mine [data-hd-reset]:hover { color: var(--ink); }
+.studio.hd-on .hd-check { margin-top: 8px; padding: 8px 0 0; border-radius: 0; background: none; border-top: 1px solid var(--line); }
+.studio.hd-on .hd-detail { margin-top: 16px; border-radius: 12px; }
+
+/* 고르는 단추는 칩 하나의 모양: 고른 것은 잉크 테두리·굵은 글자·연한 바탕 (빨강 아님) */
+.studio.hd-on .run-ed :is(.hd-modes, .re-chips) button,
+.studio.hd-on .run-ed .re-chip {
+  min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--sheet); color: var(--ink); font-size: 13px; font-weight: 500; box-shadow: none; white-space: nowrap;
+}
+.studio.hd-on .run-ed :is(.hd-modes, .re-chips) button:is([aria-pressed="true"], .on),
+.studio.hd-on .run-ed .re-chip.on {
+  border-color: var(--ink); background: var(--drafting); color: var(--ink); font-weight: 700;
+}
+.studio.hd-on .run-ed :is(.hd-modes, .re-chips) { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.studio.hd-on .run-ed .pfl-scope.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+/* 보조 단추는 글자 폭만큼 (판을 꽉 채우는 건 주 단추만) */
+.studio.hd-on .run-ed .pfl-step > button.ghost { width: auto; max-width: 100%; align-self: flex-start; min-height: 36px; margin: 8px 8px 0 0; }
+.studio.hd-on .run-ed .pfl-step button.primary { width: 100%; min-height: 40px; margin-top: 8px; }
+.studio.hd-on .run-ed button:disabled { opacity: .45; cursor: not-allowed; }
+.studio.hd-on .run-ed details > summary { min-height: 40px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.studio.hd-on .bot #botIn:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; box-shadow: none; }
+
+/* 휴대폰: 판과 대화 모두 아래에서 올라오는 같은 높이 시트, 위에는 3D가 보인다 */
+@media (max-width: 900px) {
+  .studio.hd-on .stage > .toolbar, .studio.hd-on .live-bar, .studio.hd-on .sim-switches, .studio.hd-on .view-stack, .studio.hd-on .minimap { display: none !important; }
+  .studio.hd-on #extraBtn { display: none !important; }
+  .hd-toggle { left: 8px; transform: none; }
+  .studio.hd-on .run-ed:not(.folded) { max-height: 56dvh; height: 56dvh; padding: 0; gap: 0; overflow-y: auto; border-radius: 16px 16px 0 0; left: 0; right: 0; bottom: 0; }
+  .studio.hd-on .run-ed.folded { left: 0; right: 0; bottom: 0; height: 52px; border-radius: 16px 16px 0 0; padding: 0 12px; gap: 8px; }
+  .studio.hd-on.hd-chat .bot { top: auto; left: 0; right: 0; bottom: 0; height: 56dvh; }
+  .studio.hd-on.hd-chat .bot .bot-panel { border-radius: 16px 16px 0 0; }
+  .studio.hd-on .bot .bot-btn { display: none !important; }
+  .studio.hd-on .run-ed .re-headbtn > button, .studio.hd-on .run-ed .re-fold,
+  .studio.hd-on .run-ed :is(.hd-modes, .re-chips) button, .studio.hd-on .run-ed .pfl-step button { min-height: 44px; }
+  .studio.hd-on .run-ed .re-fold { width: 44px; height: 44px; }
+}
+@media (max-width: 900px) { .studio.hd-on .run-ed .re-fold .ic { transform: rotate(-90deg); } } /* 아래 시트: 접기는 아래, 펼치기는 위 */

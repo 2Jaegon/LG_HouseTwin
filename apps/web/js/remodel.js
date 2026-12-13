@@ -1584,7 +1584,9 @@ export async function customer(pid) {
   window.__lgbCam = (c) => viewer.setCamera(c);
   window.__lgbRoomDoors = () => viewer.roomDoors();
   window.__lgbSelect = (id) => { if (!project) return; selPl = id; selObj = null; draw(); renderInspector(); };
-  const endRun = () => { runEd = null; realState = null; viewer.markWall(null); studio.classList.remove("run-on", "hd-on", "hd-chat"); document.getElementById("hdToggle")?.remove(); syncHauniPrompt();setHint(); syncUndo(); };
+  const endRun = () => { const hd = studio.classList.contains("hd-on"); runEd = null; realState = null; viewer.markWall(null); studio.classList.remove("run-on", "hd-on", "hd-chat");
+    if (hd && document.getElementById("bot")?.classList.contains("open")) document.getElementById("botClose")?.click(); /* 설계 판이 같이 연 대화창도 같이 닫는다 (닫은 뒤 화면은 열기 전과 같게) */
+    document.getElementById("hdToggle")?.remove(); syncHauniPrompt();setHint(); syncUndo(); };
   // 하우니와 설계하기: 설계 초안은 프로젝트마다 하나 (닫았다 열어도 이어 간다. 지우는 건 '처음부터'만)
   const DRAFT_KEY = `lgb-design-draft:${pid}`;
   const hauniDraft = {

@@ -5,7 +5,7 @@
 import { addSku, invalidateFlow, locationReady, planSkus, reuseIds, setScope, setWall, setWallRange, setZone } from "./planflow.js";
 import { recommendationsHtml } from "./kitchenrecommendations.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
-import { areaDraftOf, restoreAreaDraft, selectDesignZone, clearDesignZone, designRegionToken, zoneMeasurements } from './areadesign.js';
+import { areaDraftOf, restoreAreaDraft, selectDesignZone, clearDesignZone, designRegionToken, zoneMeasurements, zoneName } from './areadesign.js';
 export { selectDesignZone, designRegionToken, designZoneAt, designWallOverlaps } from './areadesign.js';
 
 export { planSkus, reuseIds };
@@ -64,7 +64,7 @@ export function priceSplit(fs, h) {
 
 /** 하우니에 보낼 지금 초안 요약 (아는 것은 다시 묻지 않게) */
 export function designSummary(fs) {
-  return { ...(fs.areaFirst?{area_first:true,zone_id:fs.zone?.zone_id||null,zone_name:fs.zone?.name||null,zone_purpose:fs.zone?.purpose||null,zones:(fs.zones||[]).map(z=>({zone_id:z.zone_id,name:z.name||'',purpose:z.purpose})),no_appliances:!!fs.no_appliances,needs_wall:!!fs.needs_wall,interests:[...(fs.interests||[])]}:{}),scope: fs.scope || null, skus: [...fs.skus], existing: Object.keys(fs.existing || {}).length, categories: [...(fs.wanted || [])],
+  return { ...(fs.areaFirst?{area_first:true,zone_id:fs.zone?.zone_id||null,zone_name:fs.zone?zoneName(fs.zone):null,zone_purpose:fs.zone?.purpose||null,zones:(fs.zones||[]).map(z=>({zone_id:z.zone_id,name:z.name||'',purpose:z.purpose})),no_appliances:!!fs.no_appliances,needs_wall:!!fs.needs_wall,interests:[...(fs.interests||[])]}:{}),scope: fs.scope || null, skus: [...fs.skus], existing: Object.keys(fs.existing || {}).length, categories: [...(fs.wanted || [])],
     construction: fs.construction || null, priority: fs.priority || null, finish: fs.finish?.length?[...fs.finish]:Object.values(fs.selected_finishes||{}).map(v=>v.tone).filter(Boolean), skipped: [...(fs.skipped || [])], asked: fs.asked || null };
 }
 
@@ -153,7 +153,7 @@ function checks(fs) {
 }
 
 function placeText(fs, h) {
-  if(fs.areaFirst)return fs.zone?`${esc(fs.zone.name||fs.zone.purpose)} · ${esc(zoneMeasurements(fs.zone))}`:'아직 정하지 않았어요';
+  if(fs.areaFirst)return fs.zone?`${esc(zoneName(fs.zone))} · ${esc(zoneMeasurements(fs.zone))}`:'아직 정하지 않았어요';
   if (!fs.scope) return "아직 정하지 않았어요";
   if (fs.scope === "kitchen") return `주방 전체${fs.zone?.zone_id ? ` · ${esc(fs.zone.name || "주방 영역")}` : ""}`;
   return `벽 한 면${fs.wall_id ? ` · 벽 ${h.wallNo?.(fs.wall_id) || "?"}` : ""}${fs.wall_range_mm ? ` · ${fs.wall_range_mm.map((n) => Math.round(n).toLocaleString("ko-KR")).join("–")} mm` : ""}`;
@@ -164,7 +164,9 @@ export function designPanelHtml(fs, h) {
   const ex = Object.entries(fs.existing || {});
   const price = priceSplit(fs, h);
   const news = [...new Set(fs.skus)];
-  const row = (t, v) => `<div><dt>${t}</dt><dd>${v}</dd></div>`;
+  // 정한 것만 줄로 보이고, 아직 안 정한 것은 맨 아래 한 줄로 모은다 (docs/ui-rules.md 3장)
+  const open = [];
+  const row = (t, v) => { if (v === "정하지 않음" || v === "없음" || v === "아직 정하지 않았어요") { open.push(t); return ""; } return `<div><dt>${t}</dt><dd>${v}</dd></div>`; };
   const cs = checks(fs);
   const kitchen=!fs.areaFirst||fs.zone?.purpose==='kitchen',furniture=h.areaExisting?.()||[];
   const mine = `<section class="hd-mine" aria-label="내 설계"><header><b>내 설계</b><button type="button" class="link" data-hd-reset>처음부터</button></header><dl>
@@ -178,7 +180,7 @@ export function designPanelHtml(fs, h) {
     ${row("먼저 볼 것", fs.priority ? PRIORITY.find(([k]) => k === fs.priority)[1] : "정하지 않음")}
     ${row("색·마감", fs.finish?.length ? esc(fs.finish.join(" · ")) : Object.keys(fs.selected_finishes||{}).length?esc(Object.entries(fs.selected_finishes).map(([kind,v])=>`${kind==='wall'?'벽지':'바닥'} ${h.areaFinishes?.().find(f=>f.id===v.id)?.tones?.find(t=>t.hex===v.tone)?.name||v.tone}`).join(' · ')):"정하지 않음")}
     ${fs.budget_krw ? row("예산", won(fs.budget_krw)) : ""}
-  </dl>${cs.length ? `<div class="hd-check"><b>확인 필요</b><ul>${cs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</section>`;
+  </dl>${open.length ? `<p class="hd-open">아직 안 정함: ${open.join(" · ")}</p>` : ""}${cs.length ? `<div class="hd-check"><b>확인 필요</b><ul>${cs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</section>`;
   return mine + (fs.detail ? detailHtml(fs, h, fs.detail) : "");
 }
 
@@ -228,7 +230,7 @@ export function designAppsHtml(fs, h, manual = "") {
   const picked = fs.skus.length ? `<div class="pfl-picked"><b>새로 살 가전 ${fs.skus.length}대</b><ul>${[...new Set(fs.skus)].map((s) => `<li><span><button type="button" class="link" data-hd-detail="${esc(s)}">${esc(h.nameOf?.(s) || s)}</button><small>${esc(s)} · ${fs.skus.filter((x) => x === s).length}대</small></span><button class="ghost small" data-pf-drop="${esc(s)}" aria-label="${esc(s)} 한 대 빼기">− 1대</button><button class="ghost small" data-pf-add="${esc(s)}"${fs.skus.length >= 12 ? " disabled" : ""}>+ 1대</button></li>`).join("")}</ul></div>` : "";
   const prev = mergeApplianceSeeds(fs.skus, h.previous?.() || []).slice(fs.skus.length);
   const previous = prev.length ? `<p class="hint-sm hd-prev">이전 선택: ${esc([...new Set(prev)].map((s) => h.nameOf?.(s) || s).join(", "))} <small>(아직 놓은 가전이 아니에요)</small> <button type="button" class="link" data-hd-prev>설계에 담기</button></p>` : "";
-  return `<section class="pfl-step" data-panel-section="appliances"><h4>3. 넣을 가전</h4>${existing}${modes}${recs}${manual}${picked}${previous}</section>`;
+  return `<section class="pfl-step" data-panel-section="appliances"><h4>넣을 가전</h4>${existing}${modes}${recs}${manual}${picked}${previous}</section>`;
 }
 
 /** 원하는 구성: 공사 범위 → 수납·동선 → 색·마감. 하나씩 고르거나 하우니에게 말해도 된다 */
