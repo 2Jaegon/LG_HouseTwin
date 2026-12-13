@@ -59,3 +59,17 @@ test("문 옆·위 벽 조각을 눌러도 그 벽, 벽 밖은 없음, 숨긴(�
   model.getObjectByName("w1").visible = false;
   assert.equal(wallUnderRay(model, rayAt(0, 1))?.name, "w2");
 });
+
+test("나란히 겹친 벽: 창을 누르면 그 창이 달린 벽 (안쪽 벽 상자가 가로채지 않게)", () => {
+  const model = house();
+  const sash = model.getObjectByName("w2");
+  sash.position.z = -0.1; sash.scale.z = 0.1; // 안쪽 벽 w1 바로 뒤에 겹친 새시
+  model.getObjectByName("w1").scale.z = 0.1;
+  const win = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial());
+  win.name = "win1"; win.userData.kind = "window"; win.scale.set(1.5, 1.2, 0.1); win.position.set(0, 1.5, -0.1);
+  model.add(win); model.updateMatrixWorld(true);
+  cutWalls(model, []);
+  const openingWall = (id) => (id === "win1" ? "w2" : null);
+  assert.equal(wallUnderRay(model, rayAt(0, 1.5), openingWall)?.name, "w2");
+  assert.equal(wallUnderRay(model, rayAt(1.5, 1.5), openingWall)?.name, "w1", "창 밖 벽 면은 안쪽 벽");
+});

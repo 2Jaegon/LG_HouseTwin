@@ -1397,8 +1397,8 @@ export function makeViewer(el, handlers = {}) {
     // 스캔한 문·창도 눌러서 고른다 (폭 바꾸기). 원래 상자는 안 보이지만 고르는 데 쓴다
     if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && ['door','window','opening'].includes(o.userData?.kind)) targets.push(o); });
     if (wallPick && model) {
-      // 벽 철거 고르기: 벽만 맞힌다. 문·창·트인 곳 구멍을 눌러도 그 벽 (room3d.wallUnderRay)
-      const name = wallUnderRay(model, ray.ray)?.name;
+      // 벽 철거 고르기: 벽만 맞힌다. 문·창·트인 곳 구멍을 눌러도 그 벽, 문·창 상자는 handlers.openingWall로 그 벽 (room3d.wallUnderRay)
+      const name = wallUnderRay(model, ray.ray, handlers.openingWall)?.name;
       return name ? { type: "wall", id: wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name } : null;
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
@@ -1772,7 +1772,7 @@ export function makeViewer(el, handlers = {}) {
     if (wallHoverMode && model && !e.buttons) {
       setNdc(e);
       // 누를 때(pick)와 같이 문·창 구멍도 그 벽으로 본다: 새시처럼 거의 창인 벽도 가리키면 그 벽 (안 그러면 미리 보기와 누른 결과가 다르다)
-      const w = wallUnderRay(model, ray.ray), name = w?.name;
+      const w = wallUnderRay(model, ray.ray, handlers.openingWall), name = w?.name;
       hoverWall(w);
       handlers.onWallHover?.(name ? (wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name) : null);
     }

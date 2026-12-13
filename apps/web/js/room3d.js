@@ -438,13 +438,21 @@ export function cutWalls(model, extra = []) {
   });
 }
 
-/** 벽 고르기(철거·고치기)에서 광선이 처음 닿는 벽. 문·창·트인 곳 구멍도 그 벽으로 친다:
- *  뚫기 전 벽 상자(userData.solid)로 맞혀서, 구멍으로 빠져나가 뒤쪽 먼 벽이 골라지지 않게 한다 */
-const wallRay = new THREE.Ray(), wallInv = new THREE.Matrix4(), wallHitP = new THREE.Vector3();
-export function wallUnderRay(model, ray) {
+/** 벽 고르기(철거·고치기)에서 광선이 처음 닿는 벽 메시. 문·창·트인 곳 구멍도 그 벽으로 친다:
+ *  뚫기 전 벽 상자(userData.solid)로도 맞혀서, 구멍으로 빠져나가 뒤쪽 먼 벽이 골라지지 않게 한다.
+ *  벽 조각이나 문·창 상자(openingWall(id) = 그 문·창이 달린 벽)가 상자 자리 바로 뒤에서 맞으면 그쪽:
+ *  나란히 겹친 새시의 창을 누르면 안쪽 벽이 아니라 새시 */
+const wallRay = new THREE.Ray(), wallInv = new THREE.Matrix4(), wallHitP = new THREE.Vector3(), wallCaster = new THREE.Raycaster();
+const NEAR_HIT_M = 0.5;
+export function wallUnderRay(model, ray, openingWall = null) {
   let best = null, bestD = Infinity;
+  const walls = [], boxes = [];
   model?.traverse((o) => {
-    if (!o.isMesh || !o.visible || o.userData?.kind !== "wall" || !o.name) return;
+    if (!o.isMesh || !o.visible) return;
+    const k = o.userData?.kind;
+    if (openingWall && !o.userData.shared && (k === "door" || k === "window" || k === "opening")) boxes.push(o);
+    if (k !== "wall" || !o.name) return;
+    walls.push(o);
     const g = o.userData.solid || o.geometry;
     if (!g.boundingBox) g.computeBoundingBox();
     wallRay.copy(ray).applyMatrix4(wallInv.copy(o.matrixWorld).invert());
@@ -452,7 +460,11 @@ export function wallUnderRay(model, ray) {
     const d = wallHitP.applyMatrix4(o.matrixWorld).distanceTo(ray.origin);
     if (d < bestD) { bestD = d; best = o; }
   });
-  return best;
+  if (!best) return null;
+  wallCaster.ray.copy(ray);
+  const wallOf = (o) => (o.userData.kind === "wall" ? o : walls.find((w) => w.name === openingWall(o.name)));
+  const h = wallCaster.intersectObjects([...walls, ...boxes], false).find((q) => wallOf(q.object));
+  return h && h.distance <= bestD + NEAR_HIT_M ? wallOf(h.object) : best;
 }
 
 export function shadowShell(model, extra = []) {
