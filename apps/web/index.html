@@ -22,6 +22,19 @@
   <link rel="stylesheet" href="doors.css" />
   <link rel="stylesheet" href="make.css" />
   <link rel="stylesheet" href="redesign.css" />
+  <script>
+    // 새 화면 시험본: 주소에 ?ui=next 를 붙이면 켜지고 ?ui=live 로 끈다. 한 번 고르면 이 기기에서 계속 그 화면.
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("ui");
+        if (q === "next" || q === "live") localStorage.setItem("lgb.ui", q);
+        if (localStorage.getItem("lgb.ui") === "next") {
+          document.documentElement.dataset.ui = "next";
+          document.write('<link rel="stylesheet" href="next.css" /><script src="next.js"><\/script>');
+        }
+      } catch (e) { /* 저장소를 못 쓰면 지금 화면 그대로 */ }
+    })();
+  </script>
   <script src="config.js"></script>
   <script type="importmap">
     {
@@ -49,5 +62,21 @@
   <main id="app"></main>
   <div id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="app.js"></script>
+  <script>
+    // 시험본을 써 본 기기에서만 두 화면을 오가는 버튼을 머리 줄에 단다. 처음 온 사람에게는 지금 화면 그대로.
+    (function () {
+      var mode = null;
+      try { mode = localStorage.getItem("lgb.ui"); } catch (e) { return; }
+      if (mode !== "next" && mode !== "live") return;
+      var a = document.createElement("a");
+      a.className = "ui-switch";
+      a.href = "?ui=" + (mode === "next" ? "live" : "next") + location.hash;
+      a.textContent = mode === "next" ? "지금 화면 보기" : "새 화면 시험";
+      if (mode === "live") a.style.cssText = "margin-left:auto;margin-right:8px;font-size:13px;color:inherit;text-underline-offset:3px";
+      a.addEventListener("click", function () { a.href = "?ui=" + (mode === "next" ? "live" : "next") + location.hash; });
+      var top = document.querySelector("header.top");
+      top.insertBefore(a, document.getElementById("acct"));
+    })();
+  </script>
 </body>
 </html>

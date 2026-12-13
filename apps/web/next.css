@@ -1,0 +1,313 @@
+/* Hallmark · v2.0.0 · redesign: full · shape: app screen · theme: brand (LG HouseTwin: 레드 #A50034, 따뜻한 회색, Pretendard) · built: the project · scope: app */
+/* critique: 편집기는 위 머리 두 줄과 둥근 판이 3D를 좁히고, 폰에서는 도구줄이 화면 절반을 먹는다. 3D를 가장 크게, 도구는 3D 위에 떠 있게, 제품은 왼쪽 세로 탭 공구함으로. */
+/* waive 24b · 간격 몇 곳(5·6·10·14px)은 지금 화면의 버튼·제품 카드 크기에 맞춘 값이라 4px 눈금에서 벗어난다 */
+/* answered 56 · 위에 붙는 탭이 둘이지만 PC(.studio:not(.app))와 폰(.studio.app)에서 하나씩만 뜬다 */
+/* waive 80 · 빈 화면 선 그림(Hairline)은 지예가 써 달라고 한 스킬이라 한 곳(최근에 만든 집이 빈 때)에만 둔다 */
+
+/* 새 화면 시험본 (?ui=next). 모든 규칙은 html[data-ui="next"] 아래에만 있어서
+   이 파일이 실려도 지금 화면은 한 글자도 바뀌지 않는다. 마크업·스크립트는 그대로 두고 판의 배치만 바꾼다.
+   - 머리 줄 56px 흰 막대 하나 (제목·저장까지)
+   - 편집기 PC: 왼쪽 세로 탭(공구함) + 제품 목록, 3D는 남은 자리 전부, 도구는 3D 위 떠 있는 막대
+   - 편집기 폰: 3D를 화면의 절반 넘게, 도구는 한 줄 가로 넘김, 제품은 아래 서랍
+   - 첫 화면: 왼쪽 글·올리기, 오른쪽 실제 주방 사진 액자, 샘플 집은 아래 넓은 줄 */
+
+:root { /* 이 파일은 ?ui=next 일 때만 실리므로 토큰은 :root 에 둔다. 지금 화면 변수 덮기는 아래 html[data-ui] 블록 */
+  --nx-paper: #f3f1ed;   /* 작업대 바닥 (따뜻한 회색, 60) */
+  --nx-sheet: #fefdfb;   /* 판 (아주 조금 따뜻한 흰색) */
+  --nx-stone: #e8e4dd;   /* 세로 탭·도구 막대 같은 두 번째 바탕 (30) */
+  --nx-ink: #1d1c1a;
+  --nx-mute: #6b655d;
+  --nx-line: #dcd6cc;
+  --nx-red: #a50034;     /* 주요 동작·고른 것만 (10 이하) */
+  --nx-red-deep: #860029;
+  --nx-red-soft: #f6e6eb;
+  --nx-on-ink: #fbfaf7;  /* 진한 바탕 위 글자 */
+  --nx-slot: #c9c2b6;    /* 비어 있는 칸 점선 */
+  --nx-hover: rgba(255, 255, 255, .6);
+  --nx-shadow: 29, 28, 26; /* 그림자 색 (rgb) */
+  --nx-focus: 2px solid #1d1c1a;
+  --nx-r1: 8px;          /* 버튼·칸 */
+  --nx-r2: 12px;         /* 떠 있는 막대·창 */
+  --nx-dur: 120ms;
+  --nx-ease-out: cubic-bezier(0.23, 1, 0.32, 1);  /* 누르고 떼는 반응: 빨리 시작해서 부드럽게 멈춤 */
+  --nx-lift: 0 1px 2px rgba(var(--nx-shadow), .10), 0 10px 28px -14px rgba(var(--nx-shadow), .38); /* 3D 위에 떠 있는 것 하나의 그림자 */
+}
+html[data-ui="next"] {
+  --topbar: 56px;
+  --warm-grey: var(--nx-paper);
+  --line: var(--nx-line);
+  --lg: var(--nx-red);
+  --lg-deep: var(--nx-red-deep);
+  --lg-soft: var(--nx-red-soft);
+  overflow-x: clip;
+}
+html[data-ui="next"] body { background: var(--nx-paper); overflow-x: clip; }
+
+/* ===================== 머리 줄 ===================== */
+html[data-ui="next"] .top {
+  height: var(--topbar); padding: 0 16px 0 20px; gap: 12px;
+  background: var(--nx-sheet); border-bottom: 1px solid var(--nx-line); box-shadow: none;
+}
+html[data-ui="next"] body[data-route="home"] .top { background: var(--nx-sheet); border-bottom-color: var(--nx-line); }
+html[data-ui="next"] .top .brand img { width: 26px; height: 26px; }
+html[data-ui="next"] .top .acct button, html[data-ui="next"] .top .install {
+  height: 34px; padding: 0 14px; border-radius: var(--nx-r1); font-size: 13px;
+  background: transparent; border: 1px solid var(--nx-line); box-shadow: none;
+}
+html[data-ui="next"] .ui-switch {
+  margin-left: auto; height: 34px; display: inline-flex; align-items: center; padding: 0 12px;
+  border-radius: var(--nx-r1); font-size: 13px; font-weight: 600; color: var(--nx-mute); text-decoration: none;
+}
+html[data-ui="next"] .ui-switch:hover { color: var(--nx-ink); background: var(--nx-paper); }
+html[data-ui="next"] .ui-switch:focus-visible { outline: var(--nx-focus); outline-offset: 2px; }
+html[data-ui="next"] .ui-switch ~ .acct { margin-left: 0; }
+
+/* ===================== 편집기 · 넓은 화면 ===================== */
+html[data-ui="next"] .studio:not(.app) {
+  height: calc(100dvh - var(--topbar));
+  grid-template-columns: 388px minmax(0, 1fr);
+  background: var(--nx-paper);
+}
+html[data-ui="next"] .studio:not(.app).lib-folded { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1279px) { html[data-ui="next"] .studio:not(.app) { grid-template-columns: 352px minmax(0, 1fr); } }
+
+/* 제목·저장은 머리 줄 안 가운데 자리로 (브랜드 다음) */
+html[data-ui="next"] .studio:not(.app) .studio-head {
+  left: 196px; right: 340px; height: var(--topbar); padding: 0 0 0 16px;
+  border-left: 1px solid var(--nx-line); background: transparent;
+}
+html[data-ui="next"] .studio:not(.app) .studio-title h1 { font-size: 15px; font-weight: 700; text-wrap: balance; }
+html[data-ui="next"] .studio:not(.app) .studio-title .sub { display: none; }
+html[data-ui="next"] .studio .fbtn { border-radius: var(--nx-r1); }
+html[data-ui="next"] .studio:not(.app) .fbtn.primary { height: 34px; padding: 0 16px; background: var(--nx-red); border-color: var(--nx-red); }
+html[data-ui="next"] .studio:not(.app) .fbtn.primary:hover { background: var(--nx-red-deep); }
+
+/* ---- 공구함: 세로 탭 + 목록 ---- */
+html[data-ui="next"] .studio:not(.app) .lib {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-auto-rows: max-content;
+  align-content: start; column-gap: 0; row-gap: 12px;
+  padding: 0; background: var(--nx-sheet); border-right: 1px solid var(--nx-line);
+}
+html[data-ui="next"] .studio:not(.app) .lib > * { grid-column: 2; margin-left: 14px; margin-right: 14px; min-width: 0; }
+html[data-ui="next"] .studio:not(.app) .lib > #libTabs.lib-tabs {
+  grid-column: 1; grid-row: 1 / span 40; margin: 0; align-self: stretch;
+  position: sticky; top: 0; height: calc(100dvh - var(--topbar));
+  display: flex; flex-direction: column; gap: 2px; padding: 12px 6px;
+  background: var(--nx-stone); border: 0; border-right: 1px solid var(--nx-line); border-radius: 0;
+  justify-content: flex-start; overflow: visible;
+}
+html[data-ui="next"] .studio:not(.app) .lib > #libTabs.lib-tabs button {
+  flex: none; width: 100%; min-height: 52px; padding: 6px 2px; margin: 0;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  white-space: normal; word-break: keep-all; line-height: 1.25;
+  border: 0; border-radius: var(--nx-r1); background: transparent;
+  color: var(--nx-mute); font-size: 12.5px; font-weight: 600; box-shadow: none;
+}
+html[data-ui="next"] .studio:not(.app) .lib > #libTabs.lib-tabs button::after { display: none; }
+html[data-ui="next"] .studio:not(.app) .lib > #libTabs.lib-tabs button:hover { color: var(--nx-ink); background: var(--nx-hover); }
+html[data-ui="next"] .studio:not(.app) .lib > #libTabs.lib-tabs button.on { background: var(--nx-red-soft); color: var(--nx-red); border: 0; box-shadow: none; }
+html[data-ui="next"] .studio .lib-tabs button:focus-visible { outline: var(--nx-focus); outline-offset: -2px; }
+html[data-ui="next"] .studio:not(.app) .lib > .catalog-design-entry { margin-top: 14px; }
+
+/* 하우니와 설계하기: 큰 상자 대신 한 줄 띠 */
+html[data-ui="next"] .studio .catalog-design-entry .run-cta {
+  border-radius: var(--nx-r1); border: 1px solid var(--nx-line); background: var(--nx-paper); box-shadow: none; padding: 10px 12px;
+}
+
+/* 제품 카드: 사진 크게, 테두리 대신 아래 줄 */
+html[data-ui="next"] .studio:not(.app) .lib #lib { gap: 0; }
+html[data-ui="next"] .studio:not(.app) .lib .prod {
+  border: 0; border-bottom: 1px solid var(--nx-line); border-radius: 0; padding: 14px 2px; box-shadow: none; background: transparent;
+}
+html[data-ui="next"] .studio:not(.app) .lib .prod:hover { background: var(--nx-paper); }
+html[data-ui="next"] .studio .lib .prod .dot.tile { border-radius: var(--nx-r1); background: var(--nx-paper); border: 0; }
+html[data-ui="next"] .studio .lib .chip, html[data-ui="next"] .studio .lib .catalog-groups button { border-radius: var(--nx-r1); }
+html[data-ui="next"] .studio .lib .chip.on, html[data-ui="next"] .studio .lib .catalog-groups button.on { background: var(--nx-ink); border-color: var(--nx-ink); color: var(--nx-on-ink); }
+html[data-ui="next"] .studio .lib input#q, html[data-ui="next"] .studio .lib .fbox { border-radius: var(--nx-r1); }
+html[data-ui="next"] .studio .lib .place-btn { border-radius: var(--nx-r1); }
+
+/* ---- 3D 칸: 도구는 위에 떠 있는 막대 ---- */
+html[data-ui="next"] .studio:not(.app) .stage { background: var(--nx-paper); }
+html[data-ui="next"] .studio:not(.app) .stage .toolbar {
+  position: absolute; z-index: 8; top: 12px; left: 12px; right: auto;
+  max-width: calc(100% - 132px); min-height: 0; padding: 5px; gap: 2px; flex-wrap: wrap;
+  background: var(--nx-sheet); border: 0; border-radius: var(--nx-r2);
+  box-shadow: var(--nx-lift);
+}
+html[data-ui="next"] .studio:not(.app) .stage .toolbar .spacer { flex: 0 0 1px; align-self: stretch; margin: 6px 4px; background: var(--nx-line); }
+html[data-ui="next"] .studio:not(.app) .toolbar .furn-btn {
+  height: 44px; padding: 0 10px; border: 0; border-radius: var(--nx-r1);
+  background: transparent; color: var(--nx-ink); font-size: 13.5px; font-weight: 600; box-shadow: none;
+}
+html[data-ui="next"] .studio:not(.app) .toolbar .furn-btn:hover { background: var(--nx-paper); }
+html[data-ui="next"] .studio:not(.app) .toolbar .furn-btn.on,
+html[data-ui="next"] .studio:not(.app) .toolbar .furn-btn[aria-pressed="true"] { background: var(--nx-ink); color: var(--nx-on-ink); }
+html[data-ui="next"] .studio:not(.app) .toolbar .icon-row { gap: 0; border: 0; padding: 0; margin: 0; }
+/* 아이콘 아래 이름은 남긴다 (이름 없는 아이콘은 알아보기 어렵다), 대신 작고 촘촘하게 */
+html[data-ui="next"] .studio:not(.app) .toolbar .icon-btn {
+  min-width: 44px; height: 44px; padding: 3px 5px 2px; border: 0; border-radius: var(--nx-r1); background: transparent;
+}
+html[data-ui="next"] .studio:not(.app) .toolbar .icon-btn[data-l]::after { font-size: 11px; font-weight: 600; color: var(--nx-mute); }
+html[data-ui="next"] .studio:not(.app) .toolbar .icon-btn .ic { width: 18px; height: 18px; }
+html[data-ui="next"] .studio:not(.app) .toolbar .icon-btn.on { background: var(--nx-ink); color: var(--nx-on-ink); }
+html[data-ui="next"] .studio:not(.app) .toolbar .icon-btn.on::after { color: var(--nx-on-ink); }
+html[data-ui="next"] .studio:not(.app) .toolbar .icon-btn:hover { background: var(--nx-paper); }
+html[data-ui="next"] .studio .toolbar button:focus-visible { outline: var(--nx-focus); outline-offset: -2px; }
+
+/* 3D는 칸 전체: 위 도구 막대가 흐름에서 빠졌다 */
+html[data-ui="next"] .studio:not(.app) .canvas { background: var(--nx-paper); }
+
+/* 채광·와이파이·동선: 도구 막대 아래 왼쪽 */
+html[data-ui="next"] .studio:not(.app) .canvas > .sim-switches {
+  top: 76px; left: 12px; right: auto; padding: 3px; border-radius: var(--nx-r2);
+  border: 0; box-shadow: var(--nx-lift);
+}
+/* 보는 방식(위에서·걸어 보기·실사): 오른쪽 위 세로 판 */
+html[data-ui="next"] .studio:not(.app) .view-stack {
+  border-radius: var(--nx-r2); border: 0; box-shadow: var(--nx-lift); padding: 4px;
+}  /* 3D 위에 뜬 것(도구 막대·채광 줄·보기 판·선택 막대)은 그림자 하나, 판 안에 박힌 것은 테두리 하나 */
+html[data-ui="next"] .studio .view-stack .vbtn { border-radius: var(--nx-r1); }
+html[data-ui="next"] .studio .view-stack .vbtn.on { background: var(--nx-ink); color: var(--nx-on-ink); }
+html[data-ui="next"] .studio .view-stack .vbtn:focus-visible { outline: var(--nx-focus); outline-offset: -2px; }
+
+/* 작은 도면·고른 제품 막대·창: 모서리와 그림자만 맞춤 */
+html[data-ui="next"] .studio .canvas .mini,
+html[data-ui="next"] .studio .minimap { border-radius: var(--nx-r2); }
+html[data-ui="next"] .studio .act-bar { border-radius: var(--nx-r2); border: 0; box-shadow: var(--nx-lift); }
+html[data-ui="next"] .studio .pd-modal, html[data-ui="next"] .studio .order-sheet { border-radius: var(--nx-r2); }
+
+/* 걸어 보기·투어: 떠 있는 도구는 그대로 두고 3D만 */
+html[data-ui="next"] .studio.walking:not(.app) { grid-template-columns: minmax(0, 1fr); }
+
+/* ===================== 편집기 · 폰 (.studio.app) ===================== */
+html[data-ui="next"] .studio.app {
+  padding: 0 0 env(safe-area-inset-bottom); gap: 0; background: var(--nx-paper);
+  grid-template-rows: auto minmax(58dvh, 1fr) auto;
+}
+html[data-ui="next"] .studio.app .studio-head {
+  padding: 6px 10px; gap: 6px; background: var(--nx-sheet); border-bottom: 1px solid var(--nx-line); border-radius: 0;
+}
+html[data-ui="next"] .studio.app .studio-title { display: none; }
+html[data-ui="next"] .studio.app .file-bar { width: 100%; justify-content: flex-end; gap: 6px; }
+html[data-ui="next"] .studio.app .fbtn { height: 36px; min-height: 36px; padding: 0 12px; border-radius: var(--nx-r1); font-size: 14px; }
+html[data-ui="next"] .studio.app .fbtn.primary { background: var(--nx-red); border-color: var(--nx-red); color: var(--nx-on-ink); }
+html[data-ui="next"] .studio.app .stage { border-radius: 0; border: 0; box-shadow: none; background: var(--nx-paper); }
+/* 도구줄: 한 줄 가로 넘김 (두 줄로 쌓여 3D를 덮지 않게) */
+html[data-ui="next"] .studio.app .stage .toolbar {
+  flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  gap: 4px; padding: 6px 8px; min-height: 0; background: var(--nx-sheet); border-bottom: 1px solid var(--nx-line);
+}
+html[data-ui="next"] .studio.app .stage .toolbar::-webkit-scrollbar { display: none; }
+html[data-ui="next"] .studio.app .toolbar .furn-btn {
+  flex: none; height: 44px; padding: 0 12px; border-radius: var(--nx-r1); border: 1px solid var(--nx-line);
+  background: var(--nx-sheet); font-size: 14px; white-space: nowrap; box-shadow: none;
+}
+html[data-ui="next"] .studio.app .toolbar .spacer { display: none; }
+html[data-ui="next"] .studio.app .toolbar .icon-row { flex: none; flex-wrap: nowrap; width: auto; gap: 0; border: 0; padding: 0; margin: 0; }
+/* 손가락으로 누르기 쉽게 44px. 되돌리기 두 개는 원래 규칙이 id로 40px을 줘서 같은 무게로 덮는다 */
+html[data-ui="next"] .studio.app .stage .toolbar :is(.icon-btn, #undo, #redo) { flex: none; width: auto; min-width: 48px; height: 44px; border: 0; background: transparent; }
+/* 채광·와이파이·동선: 3D 위 왼쪽 위 작은 줄 */
+html[data-ui="next"] .studio.app .canvas > .sim-switches { top: 8px; left: 8px; right: auto; border-radius: var(--nx-r2); box-shadow: none; }
+html[data-ui="next"] .studio.app .sim-switches .simsw { font-size: 13px; }
+/* 보는 방식: 3D 오른쪽 아래 가로 판 */
+html[data-ui="next"] .studio.app .view-stack {
+  top: auto; bottom: 10px; left: auto; right: 10px; width: auto; height: auto; flex-direction: row; border-radius: var(--nx-r2); padding: 3px; box-shadow: none; border: 1px solid var(--nx-line);
+}
+html[data-ui="next"] .studio.app .view-stack .vbtn { flex-direction: row; gap: 4px; width: auto; min-width: 0; height: 36px; padding: 0 10px; font-size: 13px; white-space: nowrap; }
+/* 제품 서랍 */
+html[data-ui="next"] .studio.app .lib { border-radius: 0; border: 0; border-top: 1px solid var(--nx-line); box-shadow: none; background: var(--nx-sheet); }
+html[data-ui="next"] .studio.app .lib-tabs { position: sticky; top: 0; z-index: 3; background: var(--nx-sheet); }
+html[data-ui="next"] .studio.app .lib > #libTabs.lib-tabs button.on { color: var(--nx-red); }
+
+/* ===================== 첫 화면 ===================== */
+html[data-ui="next"] .hero {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-areas: "copy photo" "up photo" "samples samples";
+  column-gap: 48px; row-gap: 28px; align-items: start;
+  min-height: 0; max-width: 1360px; margin: 0 auto;
+  padding: calc(var(--topbar) + 48px) 48px 40px; background: none;
+}
+html[data-ui="next"] .hero-inner, html[data-ui="next"] .hero .start { display: contents; }
+html[data-ui="next"] .hero::before, html[data-ui="next"] .hero::after { display: none; }
+html[data-ui="next"] .hero-copy { grid-area: copy; max-width: none; }
+html[data-ui="next"] .hero-copy h1 { font-size: clamp(36px, 2.6vw + 12px, 52px); line-height: 1.18; letter-spacing: -.02em; overflow-wrap: break-word; min-width: 0; color: var(--nx-ink); }
+html[data-ui="next"] .hero-copy .lede { margin-top: 16px; color: var(--nx-mute); font-size: 16px; line-height: 1.7; }
+html[data-ui="next"] .hero-copy .lede span { display: block; }
+/* 첫 화면은 열릴 때 한 번만: 글 → 올리기 → 사진 순으로 살짝 떠오른다 (그 뒤로는 안 움직임) */
+@keyframes nx-enter { from { opacity: 0; transform: translateY(10px); } }
+html[data-ui="next"] .hero-copy { animation: nx-enter 520ms var(--nx-ease-out) both; }
+html[data-ui="next"] .hero .start-box { animation: nx-enter 520ms 80ms var(--nx-ease-out) both; }
+html[data-ui="next"] .hero-bg { animation: nx-enter 640ms 140ms var(--nx-ease-out) both; }
+/* 사진: 화면 전체 뒷배경 대신 오른쪽 액자 */
+html[data-ui="next"] .hero-bg {
+  grid-area: photo; position: relative; inset: auto; width: 100%; height: 100%; min-height: 520px;
+  border-radius: var(--nx-r2); overflow: clip; z-index: 0; opacity: 1;
+}
+html[data-ui="next"] .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; opacity: 1; filter: none; mask-image: none; -webkit-mask-image: none; }
+html[data-ui="next"] .hero .start-box {
+  border-radius: var(--nx-r2); border: 1px solid var(--nx-line); box-shadow: none; background: var(--nx-sheet); padding: 22px;
+}
+html[data-ui="next"] .hero .start-box:first-of-type { grid-area: up; }
+html[data-ui="next"] .hero .start-box + .start-box { grid-area: samples; background: transparent; border: 0; padding: 8px 0 0; }
+html[data-ui="next"] .hero .start-box h2 { font-size: 17px; font-weight: 700; }
+html[data-ui="next"] .hero .slot { border-radius: var(--nx-r1); border: 1px dashed var(--nx-slot); background: var(--nx-paper); box-shadow: none; }
+html[data-ui="next"] .hero .slot:hover { border-color: var(--nx-ink); background: var(--nx-sheet); }
+html[data-ui="next"] .hero .slot:focus-within { outline: var(--nx-focus); outline-offset: 2px; }
+html[data-ui="next"] .hero #go { border-radius: var(--nx-r1); height: 44px; padding: 0 20px; }
+html[data-ui="next"] .hero .samples { gap: 16px; }
+html[data-ui="next"] .hero .sample { border-radius: var(--nx-r2); border: 1px solid var(--nx-line); background: var(--nx-sheet); box-shadow: none; overflow: clip; }
+html[data-ui="next"] .hero .sample { transition: transform 200ms var(--nx-ease-out), border-color var(--nx-dur) ease; }
+html[data-ui="next"] .hero .sample:hover { border-color: var(--nx-ink); transform: translateY(-2px); }
+html[data-ui="next"] .hero .sample:active { transform: translateY(0); }
+html[data-ui="next"] .hero .sample:focus-visible { outline: var(--nx-focus); outline-offset: 2px; }
+html[data-ui="next"] .recent { max-width: 1360px; margin: 0 auto; padding: 8px 48px 64px; }
+
+@media (max-width: 900px) {
+  html[data-ui="next"] .hero {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "up" "photo" "samples";
+    padding: calc(var(--topbar) + 24px) 16px 24px; column-gap: 0; row-gap: 20px;
+  }
+  html[data-ui="next"] .hero-bg { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+  html[data-ui="next"] .hero-copy h1 { font-size: 32px; }
+  html[data-ui="next"] .hero-copy .lede { font-size: 15px; }
+  html[data-ui="next"] .recent { padding: 8px 16px 48px; }
+}
+
+/* 최근에 만든 집이 없을 때: 빈 빌트인 장 그림 (Hairline, next.js가 붙인다) */
+html[data-ui="next"] .nx-niche {
+  position: relative; width: 280px; margin: 4px 0 12px; overflow: clip;
+  border: 1px solid var(--nx-line); border-radius: var(--nx-r2); background: var(--nx-sheet);
+}
+html[data-ui="next"] .nx-niche-read { position: absolute; top: 10px; right: 12px; z-index: 1; font-size: 12px; color: var(--nx-mute); font-variant-numeric: tabular-nums; pointer-events: none; }
+@media (max-width: 900px) { html[data-ui="next"] .nx-niche { margin-inline: auto; } }
+
+/* 3D로 만드는 중 화면(아나토미 작업대 그림): 카드 틀만 새 판에 맞춘다. 그림은 그대로 */
+html[data-ui="next"] .mk-card, html[data-ui="next"] .wc-card {
+  border-radius: var(--nx-r2); border: 1px solid var(--nx-line); box-shadow: none;
+}
+
+/* ===================== 그 밖의 화면 (내 집·방문 신청) ===================== */
+html[data-ui="next"] .card, html[data-ui="next"] .sheet-card { border-radius: var(--nx-r2); box-shadow: none; border: 1px solid var(--nx-line); }
+html[data-ui="next"] button.primary, html[data-ui="next"] a.primary { border-radius: var(--nx-r1); }
+
+/* 누르는 순간: 바탕만 한 단계 진하게 (움직임 없음) */
+html[data-ui="next"] :is(.studio .toolbar .furn-btn, .studio .toolbar .icon-btn, .studio .vbtn, .studio #libTabs button, .studio .fbtn, .hero #go, .hero .slot, .top .acct button, .top .install) {
+  transition: transform 160ms var(--nx-ease-out), background-color var(--nx-dur) ease, color var(--nx-dur) ease;
+}
+html[data-ui="next"] :is(.studio .toolbar .furn-btn, .studio .toolbar .icon-btn, .studio .vbtn, .studio #libTabs button, .studio .fbtn, .hero #go, .top .acct button, .top .install):active:not(:disabled) { transform: scale(.97); }
+html[data-ui="next"] .hero .slot:active { transform: scale(.99); }
+/* 손가락 화면에서는 눌렀다 뗀 뒤 hover 색이 남지 않게 */
+@media (hover: none) {
+  html[data-ui="next"] .studio :is(.toolbar .furn-btn, .toolbar .icon-btn):hover:not(.on):not([aria-pressed="true"]) { background: transparent; }
+}
+
+/* 브라우저가 그리는 것도 판 색으로: 고른 글자, 입력 커서, 체크·슬라이더, 스크롤 막대 */
+html[data-ui="next"] ::selection { background: var(--nx-red-soft); color: var(--nx-ink); }
+html[data-ui="next"] { caret-color: var(--nx-red); accent-color: var(--nx-red); scrollbar-color: var(--nx-line) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui="next"] * { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+  html[data-ui="next"] :active { transform: none !important; }
+  html[data-ui="next"] :is(.hero-copy, .hero .start-box, .hero-bg) { animation: none; }
+  html[data-ui="next"] .hero .sample:hover { transform: none; }
+}
