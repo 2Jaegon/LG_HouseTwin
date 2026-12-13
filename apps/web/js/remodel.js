@@ -2551,6 +2551,7 @@ export async function customer(pid) {
   };
   const placeAt = guard(async (sku, p) => {
     const yaw0 = armed === sku ? armedYaw : Math.PI / 2;
+    if(manualDesignZone){await beginCatalogPlacement(sku);if(catalogDraft?.state()?.sku===sku)updateCatalog({center_xz:p,yaw_rad:yaw0,base_m:0});return;}
     if (cabKindOf(sku)) {
       showGaps(null);
       if (hangs(sku)) {

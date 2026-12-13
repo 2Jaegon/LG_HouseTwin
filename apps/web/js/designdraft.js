@@ -70,6 +70,7 @@ export function designSummary(fs) {
 
 function resetDraft(fs) {
   setScope(fs, null);
+  if(fs.hauni){fs.areaFirst=true;fs.legacyWall=false;}
   Object.assign(fs, { skus: [], existing: {}, wanted: [], construction: null, priority: null, finish: [], skipped: [], budget_krw: null,
     detail: null, pickMode: null, asked: null, zone: undefined,areaDrafts:{},regionEpoch:(fs.regionEpoch||0)+1 });
   invalidateFlow(fs);
