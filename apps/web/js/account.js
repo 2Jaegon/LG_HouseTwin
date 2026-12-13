@@ -1,10 +1,12 @@
 // 계정: 로그인 창(고객·기사), 상단 계정 버튼, 내 집 목록, 관리자(방문 신청 배정·기사 관리), 리모델링 저장 막대(자동·수동 저장)
-import { $app, cleanup, esc, api, post, toast, guard, currentUser, authToken, setAuth, onAuth, CATEGORY, CATEGORY_GROUP } from "./core.js";
+import { $app, cleanup, esc, api, post, toast, guard, currentUser, authToken, setAuth, onAuth, CATEGORY, CATEGORY_GROUP, homeThumb } from "./core.js";
 import { josa } from "./josa.js";
 import { VISIT_STATUS, formatPreferred, formatVisitTime, scopeLabel } from "./visit.js";
 import { authHtml, authShell, checkAuth } from "./authview.js";
 import { needsSurvey, surveyHtml, pickAnswer, paintChips } from "./prefs.js";
 
+// 썸네일이 없는 집 자리 (pages.js와 같은 스캔 아이콘. pages.js가 이 파일을 불러서 거기서 가져오지 않는다)
+const ICON_SCAN = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M12 7.5 16 9.8v4.4L12 16.5 8 14.2V9.8zM12 12v4.5M8 9.8l4 2.2 4-2.2"/></svg>`;
 const ROLE = { customer: "고객", technician: "기사", admin: "관리자" };
 const TECH_STATUS = { pending: "승인 대기", approved: "승인됨", suspended: "이용 중지", rejected: "거절됨" };
 const timeKo = (iso) => {
@@ -276,10 +278,12 @@ export async function myHomes() {
     <ul class="homes" id="homes"><li class="muted">불러오는 중…</li></ul>`;
   const ps = await api("/api/me/projects");
   const box = document.getElementById("homes");
+  // 이름은 사람이 붙인 이름 (내부 번호는 보이지 않는다), 그림은 첫 화면 '최근에 만든 집'과 같은 썸네일
   box.innerHTML = ps.length ? ps.slice().reverse().map((p) => `
     <li><a href="#/c/${esc(p.project_id)}?t=${esc(p.share_token)}">
-      <b>${esc(p.style?.prompt || "스캔한 집")} <small class="muted">${esc(p.project_id)}</small></b>
-      <span>${p.scan.source === "floorplan_image" ? "도면으로 만든 집" : p.scan.scanned_by === "customer" ? "셀프 스캔" : "기사 방문 스캔"} · 제품 ${p.scene_state.placements.length}개${p.updated_at ? ` · ${timeKo(p.updated_at)} 수정` : ""}</span>
+      <span class="sample-img">${homeThumb(p.project_id) ? `<img src="${homeThumb(p.project_id)}" alt="" draggable="false">` : ICON_SCAN}</span>
+      <b>${esc(p.name || "우리 집")}</b>
+      <span>${p.scan.source === "floorplan_image" ? "도면으로 만든 집" : p.scan.scanned_by === "customer" ? "셀프 스캔" : "기사 방문 스캔"}, 제품 ${p.scene_state.placements.length}개${p.updated_at ? `, ${timeKo(p.updated_at)} 수정` : ""}</span>
       <span class="go">이어서 꾸미기</span></a></li>`).join("")
     : `<li class="empty">아직 저장한 집이 없어요. 스캔을 올리거나, 꾸미던 집 화면에서 저장을 누르면 여기에 모여요.</li>`;
 }
