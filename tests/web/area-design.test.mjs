@@ -73,3 +73,14 @@ test('필요할 때 고르는 기준 벽은 선택 영역과 실제 길이가 �
  assert.equal(draft.designWallOverlaps(kitchen,{start:[5,4],end:[8,8]}),false);
  assert.equal(draft.designWallOverlaps(kitchen,{start:[6,0],end:[8,0]}),false);
 });
+test('경계가 모호하다는 채팅 응답은 기존 영역을 해제하고 그 초안은 보관한다',()=>{
+ const fs=fresh();draft.selectDesignZone(fs,kitchen);fs.skus=['D'];
+ const r=draft.applyPatch(fs,{zone_id:null},fs.draftRev,{...h,zones:()=>zones});
+ assert.equal(fs.zone,null);assert.equal(fs.scope,null);assert.deepEqual(fs.skus,[]);assert.ok(r.changed.includes('zone'));
+ draft.selectDesignZone(fs,kitchen);assert.deepEqual(fs.skus,['D']);
+});
+test('가전 없이를 고른 뒤 새 가전을 채팅에서 추가하면 추천·선택 흐름으로 돌아온다',()=>{
+ const fs=fresh();draft.selectDesignZone(fs,kitchen);fs.no_appliances=true;fs.pickMode='none';
+ draft.applyPatch(fs,{no_appliances:false,categories:['dishwasher'],recommend:true},fs.draftRev,h);
+ assert.equal(fs.no_appliances,false);assert.equal(fs.pickMode,'recommend');
+});
