@@ -305,3 +305,16 @@ def test_living_apply_preserves_an_actual_installed_kitchen(env):
     for old in before["placements"]:
         for key in ("sku", "center_xz", "yaw_rad", "size_m", "cab", "in_cab"):
             assert by[old["placement_id"]].get(key) == old.get(key)
+
+
+def test_raw_dining_remains_generic_in_actual_assist_and_cannot_get_tv_auto(env):
+    svc, c, pid, kitchen, living = env
+    z = svc.create_zone(pid, "dining", [[4, 1], [6, 1], [6, 3], [4, 3]], name="식사 자리")
+    before = copy.deepcopy(svc.get_zone(pid, z["zone_id"]))
+    out = draft(c, pid, "식사 자리를 꾸며줘")
+    assert out["patch"]["zone_id"] == z["zone_id"]
+    assert out["patch"]["zone_purpose"] == "dining"
+    assert out["ask"]["key"] == "interests" and "침대" not in str(out["ask"])
+    r = c.post(f"/api/projects/{pid}/design/area/preview", json={"zone_id": z["zone_id"], "action": "tv_storage"})
+    assert r.status_code == 422
+    assert svc.get_zone(pid, z["zone_id"]) == before

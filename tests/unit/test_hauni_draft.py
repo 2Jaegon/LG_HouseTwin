@@ -137,3 +137,28 @@ def test_area_keeps_existing_appliances_and_can_add_a_new_one_in_the_same_senten
     assert out["patch"]["categories"] == ["dishwasher"]
     legacy = read_design_turn("기존 가전을 유지할게요", {"scope": "kitchen"})
     assert "keep_existing" not in legacy["patch"] and "no_appliances" not in legacy["patch"]
+
+
+@pytest.mark.parametrize("purpose", ["dining", "dressroom", "utility", "bathroom", "other"])
+def test_area_other_raw_purposes_receive_generic_manual_questions(purpose):
+    out = read_design_turn("좋아", area_draft(purpose, scope="space"))
+    assert out["ask"]["key"] == "interests"
+    text = str(out["ask"])
+    assert "가구" in text or "수납" in text
+    assert all(word not in text for word in ("냉장고", "싱크", "급배수", "침대", "책상", "옷장"))
+
+
+def test_area_dining_is_not_a_kitchen_alias_and_its_raw_purpose_is_preserved():
+    d = {"area_first": True, "zones": [{"zone_id": "dining_only", "name": "식사 자리", "purpose": "dining"}]}
+    out = read_design_turn("주방을 꾸며줘", d)
+    assert not out["patch"].get("zone_id") and out["ask"]["key"] == "zone"
+    named = read_design_turn("식사 자리를 꾸며줘", d)
+    assert named["patch"]["zone_id"] == "dining_only"
+    assert named["patch"]["zone_purpose"] == "dining"
+    assert named["patch"].get("scope") != "kitchen"
+
+
+@pytest.mark.parametrize("purpose", ["bedroom", "room", "study"])
+def test_only_the_supported_room_purposes_get_room_manual_choices(purpose):
+    out = read_design_turn("좋아", area_draft(purpose, scope="space"))
+    assert out["ask"]["key"] == "interests" and "침대" in str(out["ask"])
