@@ -2635,7 +2635,7 @@ export async function customer(pid) {
   const createZone = guard(async (poly) => {
     const purpose = "kitchen";
     const n = zones.filter((z) => z.purpose === purpose).length;
-    const z = await post(`/api/projects/${pid}/zones`, { purpose, polygon_m: poly, name: PURPOSE[purpose] + (n ? ` ${n + 1}` : "") });
+    const z = await post(`/api/projects/${pid}/zones`, { purpose, polygon_m: poly, name: PURPOSE[purpose] + (n ? ` ${n + 1}` : ""), replace_overlap: true });
     zoneSel = z.zone_id; draft = [];
     toast(`${z.name} 영역을 만들었어요. ‘추천’ 탭에서 들어가는 제품을 확인하세요`); setTab("zones");
     await refresh(true);

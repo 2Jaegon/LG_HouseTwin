@@ -139,11 +139,11 @@ def create_zone(
     project_id: PID = None,
     name: Annotated[Optional[str], Field(max_length=60)] = None,
 ) -> dict:
-    """평면도 위에 영역을 만든다. 보통은 고객이 웹에서 그리지만 대화로도 만들 수 있다."""
+    """평면도 위에 영역을 만든다. 겹친 기존 영역은 그 자리를 내주고 남은 곳은 '기타'가 된다."""
     for x, y in polygon_m:
         if not (math.isfinite(x) and math.isfinite(y) and abs(x) <= 1000 and abs(y) <= 1000):
             raise Invalid("영역 좌표는 -1000~1000 범위의 유한한 숫자여야 합니다.")
-    return svc().create_zone(_pid(project_id), purpose, polygon_m, None, name)
+    return svc().create_zone(_pid(project_id), purpose, polygon_m, None, name, replace_overlap=True)
 
 
 @mcp.tool()

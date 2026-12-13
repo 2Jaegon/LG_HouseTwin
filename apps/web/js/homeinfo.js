@@ -492,11 +492,14 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const del = () => api(`/api/projects/${pid}/${kind}/${t.id}`, withTok({ method: "DELETE" }));
     const patch = () => api(`/api/projects/${pid}/${kind}/${t.id}`, withTok({ method: "PATCH", body: JSON.stringify(t.back) }));
     // 기록 하나 = 한 일을 거꾸로 하는 요청. make 없음: back이면 PATCH, 아니면 만든 것을 지운다.
-    // make만: 지운 것을 다시 만든다. make와 back: 지우고 원래대로 다시 만든다(확인 전 출처까지), 못 지우면 PATCH만. restore: 지운 영역을 서버가 같이 빠진 제품과 함께 되살린다
+    // make만: 지운 것을 다시 만든다. make와 back: 지우고 원래대로 다시 만든다(확인 전 출처까지), 못 지우면 PATCH만. restore: 지운 영역을 서버가 같이 빠진 제품과 함께 되살린다. made: 그린 영역을 지우고 겹침 정리도 푼다
     // 그 사이 직접 지운 것이면 서버가 404를 준다: 되돌릴 것이 없으니 넘어간다
     if (t.restore) {
       await post(`/api/projects/${pid}/zones/${t.id}/restore`, {}).catch(() => null);
       sel = { type: t.type, id: t.id };
+    } else if (t.made) { // 그린 영역: 지우고, 겹쳐서 줄이거나 지운 기존 영역도 서버가 원래대로
+      await post(`/api/projects/${pid}/zones/${t.id}/undo-create`, {}).catch(() => null);
+      if (sel?.id === t.id) sel = null;
     } else if (t.make && (!t.back || (await del().then(() => true, () => false)))) {
       const r = await post(`/api/projects/${pid}/${kind}`, t.make);
       const id = t.type === "pin" ? r.pin.pin_id : r.zone_id;
@@ -659,10 +662,12 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     if (tool === "zone") {
       const s = snapOf();
       if (!s.close) { draft.push(s.point); render(); return; }
-      const r = await post(`/api/projects/${pid}/zones`, { purpose: newPurpose, polygon_m: draft });
-      hist.push({ type: "zone", id: r.zone_id });
+      // 겹친 기존 영역은 서버가 그 자리를 떼고 남은 곳을 '기타'로 바꾼다. 되돌리면 그것까지 원래대로
+      const r = await post(`/api/projects/${pid}/zones`, { purpose: newPurpose, polygon_m: draft, replace_overlap: true });
+      hist.push({ type: "zone", id: r.zone_id, made: true });
       draft = []; // 그리기는 그대로 둔다: 같은 용도로 다음 영역을 이어서 그린다 (끝내기는 손 모양·Esc)
-      toast(`${PURPOSE[newPurpose]} 영역을 만들었어요. 이어서 그리거나, 목록에서 골라 용도를 바꿀 수 있어요`);
+      toast(r.clip ? `${PURPOSE[newPurpose]} 영역을 만들었어요. 겹친 영역의 나머지는 기타로 바꿨어요`
+        : `${PURPOSE[newPurpose]} 영역을 만들었어요. 이어서 그리거나, 목록에서 골라 용도를 바꿀 수 있어요`);
       await changed();
       return;
     }
