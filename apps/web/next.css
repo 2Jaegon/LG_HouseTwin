@@ -179,7 +179,8 @@ html[data-ui="next"] .studio .lib .prod .place-btn {
   flex: 1 1 100%; width: 100%; height: 36px; margin: 0; border-radius: 999px;
   background: transparent; color: var(--nx-ink); border: 1.5px solid var(--nx-ink); font-weight: 700;
 }
-html[data-ui="next"] .studio .lib .prod .place-btn:hover { background: var(--nx-ink); color: var(--nx-panel); }
+html[data-ui="next"] .studio .lib .prod .place-btn { background: var(--nx-ink); border-color: var(--nx-ink); color: var(--nx-panel); } /* Juice 편집 화면: 놓기 단추는 꽉 찬 잉크색 */
+html[data-ui="next"] .studio .lib .prod .place-btn:hover { background: var(--nx-stage-3); border-color: var(--nx-stage-3); color: var(--nx-panel); }
 html[data-ui="next"] .studio .lib .prod.armed { background: transparent; box-shadow: none; }
 html[data-ui="next"] .studio .lib .prod.armed .dot.tile { box-shadow: inset 0 0 0 2px var(--nx-red); }
 html[data-ui="next"] .studio .lib .prod.armed .place-btn { background: var(--nx-red); border-color: var(--nx-red); color: var(--nx-panel); }
@@ -447,3 +448,21 @@ html[data-ui="next"] { caret-color: var(--nx-red); accent-color: var(--nx-red); 
   html[data-ui="next"] :is(.hero-copy, .hero .start-box, .nx-fig) { animation: none; }
   html[data-ui="next"] .hero .sample:hover { transform: none; }
 }
+
+
+/* 구매·설치 판 (Juice 편집 화면에서 가져옴): 3D 위 오른쪽 아래 짙은 카드, 합계는 크게, 신청 단추만 레드 */
+html[data-ui="next"] .studio:not(.app) .side .order-bar:not(.folded) {
+  padding: 16px; border: 1px solid var(--nx-stage-line); border-radius: var(--nx-r2);
+  background: var(--nx-stage-2); color: var(--nx-on-stage); box-shadow: none; min-width: 280px; margin-bottom: 12px; /* 하우니 단추와 겹치지 않게 */
+}
+html[data-ui="next"] .studio:not(.app) .side .order-bar .order-total { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 12px; padding: 0 28px 12px 0; }
+html[data-ui="next"] .studio:not(.app) .side .order-bar .order-total[hidden] { display: none; }
+html[data-ui="next"] .studio:not(.app) .side .order-bar .order-total > span:first-child { font-size: 13px; color: var(--nx-on-stage-mute); }
+html[data-ui="next"] .studio:not(.app) .side .order-bar .order-total > b { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--nx-on-stage); }
+html[data-ui="next"] .studio:not(.app) .side .order-bar .order-total > :is(small, .order-benefit-sub) { grid-column: 1 / -1; font-size: 12px; color: var(--nx-on-stage-mute); }
+html[data-ui="next"] .studio:not(.app) .side .order-bar :is(#orderBtn) { width: 100%; height: 48px; border-radius: var(--nx-r1); }
+html[data-ui="next"] .studio:not(.app) .side .order-bar #orderBtn.primary { background: var(--nx-red); border-color: var(--nx-red); color: var(--nx-on-stage); box-shadow: none; }
+html[data-ui="next"] .studio:not(.app) .side .order-bar #orderBtn.ghost { background: var(--nx-stage-3); color: var(--nx-on-stage); }
+html[data-ui="next"] .studio:not(.app) .side .order-bar:not(.folded) .order-fold { color: var(--nx-on-stage-mute); }
+html[data-ui="next"] .studio:not(.app) .side .order-bar:not(.folded) .order-fold:hover { background: var(--nx-stage-3); color: var(--nx-on-stage); }
+html[data-ui="next"] .studio:not(.app) .order-bar.folded .order-fold { background: var(--nx-stage-2); color: var(--nx-on-stage); border: 1px solid var(--nx-stage-line); box-shadow: none; }
