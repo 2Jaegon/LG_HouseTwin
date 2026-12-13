@@ -648,3 +648,11 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
   .studio.app .measure-card .mc-x { top: 8px; right: 68px; width: 44px; height: 44px; } /* 오른쪽 끝은 하우니 단추 자리 */
   .studio.app:has(.measure-card:not([hidden])) .sim-switches { visibility: hidden; }
 }
+
+/* 맞춤가구: 미리보는 장이 있으면 '이 장 적용'이 다음 할 일. 그동안 '변경 저장'은 흰 단추 (빨강은 하나) */
+.studio.run-on:not(.hd-on) .run-ed:has(.re-pend) #reOk { background: var(--sheet); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+/* 휴대폰 시트 안 누르는 것은 모두 44px 이상 (탭·칩·세 칸 고르기 포함) */
+@media (max-width: 900px) {
+  .studio.app :is(.side .side-body, #simctl, #selList) :is(button, select, input:not([type="checkbox"], [type="radio"], [type="range"])) { min-height: 44px; }
+  .studio.app :is(.side .side-body, #simctl) .hp-hand { min-width: 44px; }
+}
