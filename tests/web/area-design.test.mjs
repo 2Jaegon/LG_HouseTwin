@@ -113,3 +113,8 @@ test('채팅의 동명 방 선택은 내부 ID 대신 도면 위치가 다른 �
  const names=beds.map(z=>area.designZoneLabel(z,zones));assert.notEqual(names[0],names[1]);assert.ok(names.every(n=>n.includes('방')&&n.includes('도면')&&!n.includes('b1')&&!n.includes('b2')));
  assert.equal(area.designZoneLabel(kitchen,zones),'주방');
 });
+test('옛 벽 한 면을 보존해 열되 사용자가 처음부터를 누르면 새 영역 선택으로 시작한다',()=>{
+ const fs=fresh();draft.restoreDraft(fs,{v:1,scope:'wall',wall_id:'w2',wall_range_mm:[200,2600],skus:['D']},{zones});
+ assert.equal(fs.scope,'wall');assert.equal(fs.areaFirst,false);
+ draft.applyPatch(fs,{reset:true},fs.draftRev||0,h);assert.equal(fs.areaFirst,true);assert.equal(fs.wall_id,null);assert.match(flowHtml(fs,h),/어느 공간을 꾸밀까요/);
+});
