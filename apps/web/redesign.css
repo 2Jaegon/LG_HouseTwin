@@ -605,7 +605,7 @@ body:has(.mk-asking) .onb:not(.comparison-brief) .onb-card { max-height: calc(10
   .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar .primary { min-height: 40px; padding: 8px 14px; border-radius: 999px; }
   .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .lib { padding-bottom: var(--order-h, 53px); }
   .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel):has(.order-bar:not(.folded)) { --order-h: 116px; }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .side.side { display: none; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel):has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .side.side { display: none; } /* 고른 동안 .side는 왼쪽 도구 판이라 오른쪽 칸이 열려도 남긴다 */
 }
 
 /* 대화 입력창 초점: 잉크 테두리 한 겹 (두 겹 테두리 없이) */
